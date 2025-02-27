@@ -4,10 +4,12 @@ import trafilatura
 
 def get_repo_files(repo_name: str) -> List[Dict]:
     """Get list of files from a GitHub repository"""
+    print(f"\nFetching files from repository: {repo_name}")
     url = f"https://api.github.com/repos/{repo_name}/contents"
     response = requests.get(url)
     if response.status_code == 200:
         return response.json()
+    print(f"Error fetching repository: {response.status_code}")
     return []
 
 def get_file_content(url: str) -> str:
@@ -22,23 +24,33 @@ def find_matching_docs(repo1: str, repo2: str) -> List[Dict]:
     Find code files and their corresponding documentation files by matching names
     where one ends with 'code.txt' and the other is the same name without 'code.txt'
     """
-    print("\nFetching files from repositories...")
-    files1 = get_repo_files(repo1)
-    files2 = get_repo_files(repo2)
+    print("\nExamining repository pairs...")
 
-    matches = []
-    # Look for files ending with 'code.txt'
+    # Get files from both repositories
+    files1 = get_repo_files(repo1)  # Code repository
+    files2 = get_repo_files(repo2)  # Documentation repository
+
+    # First, find all code files
     code_files = [f for f in files1 if f['name'].lower().endswith('code.txt')]
 
-    print(f"\nFound {len(code_files)} potential code files")
+    print("\nCode files found:")
+    for file in code_files:
+        print(f"- {file['name']}")
 
+    print(f"\nTotal code files found: {len(code_files)}")
+
+    # Get all potential documentation files
+    doc_files = [f for f in files2 if f['name'].lower().endswith('.txt')]
+    print(f"\nPotential documentation files found: {len(doc_files)}")
+
+    matches = []
     for code_file in code_files:
         # Get the base name by removing 'code.txt'
         base_name = code_file['name'][:-8]  # Remove 'code.txt'
         doc_name = base_name + '.txt'
 
         # Find matching documentation file
-        matching_docs = [f for f in files2 if f['name'].lower() == doc_name.lower()]
+        matching_docs = [f for f in doc_files if f['name'].lower() == doc_name.lower()]
 
         if matching_docs:
             code_content = get_file_content(code_file['download_url'])
@@ -54,7 +66,39 @@ def find_matching_docs(repo1: str, repo2: str) -> List[Dict]:
             })
             print(f"Matched: {code_file['name']} ↔ {matching_docs[0]['name']}")
 
+    print(f"\nTotal matches found: {len(matches)}")
     return matches
+
+def analyze_documentation():
+    """Analyze documentation files for quantum computing concepts"""
+    print("Starting documentation analysis...")
+
+    matches = find_matching_docs(
+        "Silver0351/Quantum-Architecture",  # Repository containing code files
+        "Silver0351/Topological-Quantum-Architecture-Readme"  # Repository containing documentation
+    )
+
+    print(f"Found {len(matches)} matching code-documentation pairs")
+
+    docs_analysis = {}
+    for match in matches:
+        print(f"\nAnalyzing pair: {match['code_file']} - {match['doc_file']}")
+
+        # Extract implementation details from documentation
+        implementation_details = extract_implementation_details(match['doc_content'])
+
+        docs_analysis[match['code_file']] = {
+            'doc_file': match['doc_file'],
+            'implementation': implementation_details,
+            'code_content': match['code_content'],
+            'doc_content': match['doc_content'],
+            'code_url': match['code_url'],
+            'doc_url': match['doc_url']
+        }
+
+        print(f"Extracted implementation details from documentation")
+
+    return docs_analysis
 
 def extract_implementation_details(content: str) -> Dict[str, str]:
     """Extract implementation details and system integration aspects"""
@@ -88,36 +132,6 @@ def extract_implementation_details(content: str) -> Dict[str, str]:
         for section, lines in sections.items()
         if lines
     }
-
-def analyze_documentation():
-    """Analyze documentation files for quantum computing concepts"""
-    print("Starting documentation analysis...")
-
-    matches = find_matching_docs(
-        "Silver0351/Topological-Quantum-Architecture-Readme",
-        "Silver0351/Quantum-Architecture"
-    )
-    print(f"Found {len(matches)} matching code-documentation pairs")
-
-    docs_analysis = {}
-    for match in matches:
-        print(f"\nAnalyzing pair: {match['code_file']} - {match['doc_file']}")
-
-        # Extract implementation details from documentation
-        implementation_details = extract_implementation_details(match['doc_content'])
-
-        docs_analysis[match['code_file']] = {
-            'doc_file': match['doc_file'],
-            'implementation': implementation_details,
-            'code_content': match['code_content'],
-            'doc_content': match['doc_content'],
-            'code_url': match['code_url'],
-            'doc_url': match['doc_url']
-        }
-
-        print(f"Extracted {len(implementation_details)} sections of implementation details")
-
-    return docs_analysis
 
 # Debug test
 if __name__ == "__main__":
