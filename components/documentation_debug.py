@@ -1,53 +1,92 @@
 import streamlit as st
-from utils.repo_searcher import analyze_documentation
+from utils.documentation_database import populate_database, DocumentEntry
 from utils.math_renderer import render_math_equation
 
 def debug_documentation_viewer():
     """
-    Debug viewer for documentation matching results
+    Debug viewer for documentation matching results with database integration
     """
     st.header("Documentation Analysis Debug View")
 
     if st.button("Analyze Documentation"):
-        with st.spinner("Analyzing documentation from repositories..."):
-            docs = analyze_documentation()
+        with st.spinner("Analyzing documentation from repository..."):
+            # Initialize and populate the database
+            doc_db = populate_database()
+            documents = doc_db.get_all_documents()
 
-            st.write(f"Found {len(docs)} code-documentation pairs")
+            st.write(f"Found {len(documents)} documents")
 
-            for code_file, info in docs.items():
-                with st.expander(f"📄 {code_file} ↔️ {info['doc_file']}"):
-                    # Implementation Details
-                    st.subheader("Implementation Details")
+            # Filter options
+            doc_type = st.selectbox(
+                "Filter by type",
+                ["All", "Code Files", "Documentation Files"]
+            )
 
+            # Concept filter
+            concept_filter = st.multiselect(
+                "Filter by concepts",
+                ["quantum_states", "quantum_gates", "topology", 
+                 "error_correction", "system_integration"]
+            )
+
+            filtered_docs = []
+            for doc in documents:
+                # Apply document type filter
+                if doc_type == "All" or \
+                   (doc_type == "Code Files" and doc.is_code) or \
+                   (doc_type == "Documentation Files" and not doc.is_code):
+                    # Apply concept filter
+                    if not concept_filter or \
+                       any(concept in doc.concepts for concept in concept_filter):
+                        filtered_docs.append(doc)
+
+            st.write(f"Showing {len(filtered_docs)} matching documents")
+
+            for doc in filtered_docs:
+                with st.expander(f"📄 {doc.title}"):
+                    # Show related file if exists
+                    if doc.related_file:
+                        st.info(f"Related file: {doc.related_file}")
+
+                    # Display concepts found
+                    st.write("### Concepts Found:")
+                    for concept, terms in doc.concepts.items():
+                        st.write(f"**{concept}:** {', '.join(terms)}")
+
+                    # Content sections
                     tabs = st.tabs([
-                        "Overview",
-                        "Implementation",
-                        "System Integration",
-                        "Quantum-Classical Interface"
+                        "Content Preview",
+                        "Implementation Details",
+                        "Mathematical Notation"
                     ])
 
-                    for tab, section in zip(tabs, info['implementation'].keys()):
-                        with tab:
-                            if info['implementation'][section]:
-                                st.write(info['implementation'][section])
-                            else:
-                                st.info("No details found for this section")
+                    with tabs[0]:
+                        st.text_area(
+                            "Document Content",
+                            doc.content[:500] + "..." if len(doc.content) > 500 else doc.content,
+                            height=200
+                        )
 
-                    # Code Preview
-                    st.subheader("Code Preview")
-                    st.code(info['code_content'][:500] + "..." if len(info['code_content']) > 500 else info['code_content'])
+                    with tabs[1]:
+                        # Extract implementation-related content
+                        impl_content = "\n".join(
+                            line for line in doc.content.split("\n")
+                            if any(kw in line.lower() for kw in [
+                                "implement", "system", "integration",
+                                "interface", "architecture"
+                            ])
+                        )
+                        if impl_content:
+                            st.write(impl_content)
+                        else:
+                            st.info("No implementation details found")
 
-                    # Documentation Content
-                    st.subheader("Documentation Preview")
-                    st.text_area(
-                        "Raw Documentation",
-                        info['doc_content'][:500] + "..." if len(info['doc_content']) > 500 else info['doc_content'],
-                        height=200
-                    )
-
-                    # LaTeX Equations Found
-                    st.subheader("LaTeX Equations")
-                    import re
-                    equations = re.findall(r'\$(.*?)\$', info['doc_content'])
-                    for eq in equations:
-                        render_math_equation(eq)
+                    with tabs[2]:
+                        # Find and render LaTeX equations
+                        import re
+                        equations = re.findall(r'\$(.*?)\$', doc.content)
+                        if equations:
+                            for eq in equations:
+                                render_math_equation(eq)
+                        else:
+                            st.info("No mathematical notation found")
