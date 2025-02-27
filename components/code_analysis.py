@@ -257,7 +257,7 @@ def render_implementation():
                         st.session_state.open_concept = None
                     else:
                         st.session_state.open_concept = idx
-                    st.experimental_rerun()
+                    st.rerun()
 
                 # Display file title below button
                 st.markdown(f"""
