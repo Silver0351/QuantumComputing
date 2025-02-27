@@ -29,15 +29,17 @@ def get_base_name(filename: str) -> str:
     print(f"Getting base name for: {filename}")
     filename_lower = filename.lower()
 
-    if filename_lower.endswith(' code.txt'):
+    if filename_lower.endswith(' code code.txt'):
+        base_name = filename[:-14]  # Remove ' code code.txt'
+    elif filename_lower.endswith(' code.txt'):
         base_name = filename[:-9]  # Remove ' code.txt'
-        print(f"Found code file, base name: {base_name}")
-        return base_name
     elif filename_lower.endswith('.txt'):
         base_name = filename[:-4]  # Remove '.txt'
-        print(f"Found documentation file, base name: {base_name}")
-        return base_name
-    return filename
+    else:
+        base_name = filename
+
+    print(f"Base name: {base_name}")
+    return base_name
 
 def find_matching_file(base_name: str, code_files: List[Dict], is_looking_for_code: bool = True) -> Optional[Dict]:
     """Find matching file using fuzzy matching"""
@@ -47,13 +49,14 @@ def find_matching_file(base_name: str, code_files: List[Dict], is_looking_for_co
 
     # Special handling for known problematic pairs
     special_cases = {
-        'frarctalencoding': 'Frarctal encoding code.txt' if is_looking_for_code else 'Frarctal encoding.txt',
-        'holographicameoba': 'Holographic ameoba code code.txt' if is_looking_for_code else 'Holographic ameoba.txt'
+        'fractalencoding': ('Fractal encoding.txt', 'Frarctal encoding code.txt'),
+        'holographicameoba': ('Holographic ameoba.txt', 'Holographic ameoba code code.txt')
     }
 
     # Check if this is a special case
     if normalized_base.replace(' ', '') in special_cases:
-        expected_name = special_cases[normalized_base.replace(' ', '')]
+        readme_name, code_name = special_cases[normalized_base.replace(' ', '')]
+        expected_name = code_name if is_looking_for_code else readme_name
         print(f"Handling special case: {expected_name}")
         for file in code_files:
             normalized_file = normalize_filename(file['name'])
