@@ -100,7 +100,13 @@ def debug_documentation_viewer():
                                 # Get the associated code file
                                 code_segment = doc_db.code_library.get_segment(doc.related_file)
                                 if code_segment:
-                                    st.code(code_segment.content, language=code_segment.language)
+                                    # Display code in scrollable text area
+                                    st.text_area(
+                                        "Code Content",
+                                        code_segment.content,
+                                        height=200,
+                                        key=f"code_{doc.title}"
+                                    )
                                     if code_segment.concepts:
                                         st.write("### Code Concepts:")
                                         for concept, terms in code_segment.concepts.items():
