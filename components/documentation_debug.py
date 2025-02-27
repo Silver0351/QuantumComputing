@@ -15,18 +15,13 @@ def debug_documentation_viewer():
             # Initialize and populate database
             doc_db = populate_database()
 
-            # Get all documents
-            documents = doc_db.get_all_documents()
+            # Get all documents but filter out code files
+            all_docs = doc_db.get_all_documents()
+            documents = [doc for doc in all_docs if not doc.is_code]
 
-            st.write(f"Found {len(documents)} documents")
+            st.write(f"Found {len(documents)} documentation entries")
 
             # Filter options
-            doc_type = st.selectbox(
-                "Filter by type",
-                ["All", "Code Files", "Documentation Files"]
-            )
-
-            # Concept filter
             concept_filter = st.multiselect(
                 "Filter by concepts",
                 ["quantum_states", "quantum_gates", "topology", 
@@ -36,14 +31,11 @@ def debug_documentation_viewer():
             # Filter documents based on selection
             filtered_docs = []
             for doc in documents:
-                if doc_type == "All" or \
-                   (doc_type == "Code Files" and doc.is_code) or \
-                   (doc_type == "Documentation Files" and not doc.is_code):
-                    if not concept_filter or \
-                       any(concept in doc.concepts for concept in concept_filter):
-                        filtered_docs.append(doc)
+                if not concept_filter or \
+                   any(concept in doc.concepts for concept in concept_filter):
+                    filtered_docs.append(doc)
 
-            st.write(f"Showing {len(filtered_docs)} matching documents")
+            st.write(f"Showing {len(filtered_docs)} documentation entries")
 
             # Display documents with their related code
             for doc in filtered_docs:
@@ -53,7 +45,7 @@ def debug_documentation_viewer():
                     with col1:
                         st.subheader("Documentation")
                         if doc.related_file:
-                            st.info(f"Related file: {doc.related_file}")
+                            st.info(f"Related code file: {doc.related_file}")
 
                         st.write("### Concepts Found:")
                         for concept, terms in doc.concepts.items():
@@ -63,13 +55,8 @@ def debug_documentation_viewer():
                         st.subheader("Associated Code")
                         if doc.related_file:
                             try:
-                                # If this is a code file, get it directly
-                                if doc.is_code:
-                                    code_segment = doc_db.code_library.get_segment(doc.title)
-                                else:
-                                    # If this is a documentation file, get the associated code file
-                                    code_segment = doc_db.code_library.get_segment(doc.related_file)
-
+                                # Get the associated code file
+                                code_segment = doc_db.code_library.get_segment(doc.related_file)
                                 if code_segment:
                                     st.code(code_segment.content, language=code_segment.language)
                                     if code_segment.concepts:
