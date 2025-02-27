@@ -40,8 +40,7 @@ def get_all_concepts() -> Dict[str, List[Dict]]:
             {'name': 'Classical Interface', 'file_title': 'Classical Integration'},
             {'name': 'Hybrid Computing System', 'file_title': 'Hybrid Computer'},
             {'name': 'Measurement Interface', 'file_title': 'Measurement System'},
-            {'name': 'Control System Integration', 'file_title': 'Control Interface'},
-            {'name': 'Hardware Abstraction', 'file_title': 'Hardware Layer'}
+            {'name': 'Control System Integration', 'file_title': 'Control Interface'}
         ],
         'Data Processing': [
             {'name': 'Quantum Data Compression', 'file_title': 'Data Compressor'},
@@ -89,8 +88,7 @@ def get_all_concepts() -> Dict[str, List[Dict]]:
             {'name': 'Resource Allocator', 'file_title': 'Resource System'},
             {'name': 'Memory Management', 'file_title': 'Memory Manager'},
             {'name': 'Process Scheduler', 'file_title': 'Scheduler'},
-            {'name': 'Resource Monitor', 'file_title': 'Resource Monitor'},
-            {'name': 'Optimization Controller', 'file_title': 'Resource Optimizer'}
+            {'name': 'Resource Monitor', 'file_title': 'Resource Monitor'}
         ],
         'Performance Optimization': [
             {'name': 'System Optimizer', 'file_title': 'Performance Optimizer'},
@@ -196,14 +194,14 @@ def render_implementation():
 
     # Display category selection
     st.markdown("### Select a Category")
-    col1, col2, col3 = st.columns([1, 2, 1])
-    with col2:
-        selected_category = st.selectbox(
-            "",
-            options=list(concept_categories.keys()),
-            format_func=lambda x: f"{x} ({len(concept_categories[x])} concepts)",
-            key="category_selector"
-        )
+
+    # Use full width for category selector
+    selected_category = st.selectbox(
+        "",
+        options=list(concept_categories.keys()),
+        format_func=lambda x: f"{x} ({len(concept_categories[x])} concepts)",
+        key="category_selector"
+    )
 
     st.markdown("<hr>", unsafe_allow_html=True)
 
@@ -222,8 +220,10 @@ def render_implementation():
 
         for idx, concept_data in enumerate(concepts):
             with cols[idx % 3]:
-                # Create button container
-                st.markdown("<div style='text-align: center; margin-bottom: 1em;'>", unsafe_allow_html=True)
+                # Create button container with consistent height
+                st.markdown("""
+                <div style='text-align: center; margin-bottom: 1.5em; min-height: 80px;'>
+                """, unsafe_allow_html=True)
 
                 if st.button(
                     f"📚 {concept_data['name']}", 
@@ -234,7 +234,7 @@ def render_implementation():
 
                 # Display file title below button
                 st.markdown(f"""
-                <div style='font-size: 0.8em; color: #666; text-align: center;'>
+                <div style='font-size: 0.8em; color: #666; text-align: center; padding: 5px 0;'>
                 ({concept_data['file_title']})
                 </div>
                 """, unsafe_allow_html=True)
