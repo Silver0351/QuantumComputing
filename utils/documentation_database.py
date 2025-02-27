@@ -16,6 +16,10 @@ class DocumentEntry:
     concepts: Dict[str, List[str]]
     timestamp: str
 
+def normalize_filename(filename: str) -> str:
+    """Normalize filename for comparison"""
+    return filename.lower().strip().replace(' ', '')
+
 def get_base_name(filename: str) -> str:
     """Extract base name from file name, removing 'code' suffix and extension"""
     print(f"Getting base name for: {filename}")
@@ -29,11 +33,13 @@ def get_base_name(filename: str) -> str:
         return base_name
     return filename
 
-def get_related_filename(base_name: str, want_code_file: bool) -> str:
-    """Get the related filename based on the base name"""
-    related_file = f"{base_name} code.txt" if want_code_file else f"{base_name}.txt"
-    print(f"Creating related filename: {related_file} (code_file={want_code_file})")
-    return related_file
+def find_matching_file(filename: str, all_files: List[Dict]) -> Optional[Dict]:
+    """Find matching file using fuzzy matching"""
+    normalized_name = normalize_filename(filename)
+    for file in all_files:
+        if normalize_filename(file['name']) == normalized_name:
+            return file
+    return None
 
 class DocumentationDatabase:
     def __init__(self):
@@ -100,57 +106,97 @@ class DocumentationDatabase:
         ]
 
 def populate_database() -> DocumentationDatabase:
-    """Populate the database with documents from the repository"""
+    """Populate the database with documents from both repositories"""
     db = DocumentationDatabase()
 
-    # Get repository contents
-    url = "https://api.github.com/repos/Silver0351/Topological-Quantum-Architecture-Readme/contents"
-    response = requests.get(url)
+    # Get repository contents from both repositories
+    readme_url = "https://api.github.com/repos/Silver0351/Topological-Quantum-Architecture-Readme/contents"
+    code_url = "https://api.github.com/repos/Silver0351/Topological-Quantum-Architecture-Code-segments/contents"
 
-    if response.status_code != 200:
-        print(f"Error fetching repository: {response.status_code}")
+    readme_response = requests.get(readme_url)
+    code_response = requests.get(code_url)
+
+    if readme_response.status_code != 200 or code_response.status_code != 200:
+        print(f"Error fetching repositories: Readme {readme_response.status_code}, Code {code_response.status_code}")
         return db
 
-    files = response.json()
+    readme_files = readme_response.json()
+    code_files = code_response.json()
 
-    for file in files:
-        if file['name'].endswith('.txt'):
-            # Get file content
+    # Process readme files first
+    for file in readme_files:
+        if file['name'].endswith('.txt') and not file['name'].lower().endswith(' code.txt'):
             content_response = requests.get(file['download_url'])
             if content_response.status_code == 200:
                 content = content_response.text
-                is_code = file['name'].lower().endswith(' code.txt')
                 base_name = get_base_name(file['name'])
 
-                # Get related filename
-                related_doc = get_related_filename(base_name, not is_code)
+                # Look for matching code file
+                expected_code_name = f"{base_name} code.txt"
+                matching_code = find_matching_file(expected_code_name, code_files)
+
+                if matching_code:
+                    print(f"Found matching code file: {matching_code['name']} for {file['name']}")
+                    related_doc = matching_code['name']
+                else:
+                    print(f"No matching code file found for: {file['name']}")
+                    related_doc = f"{base_name} code.txt"  # Store expected name anyway
 
                 # Create document entry
                 entry = DocumentEntry(
                     title=file['name'],
                     content=content,
-                    categories=['code'] if is_code else ['documentation'],
-                    is_code=is_code,
+                    categories=['documentation'],
+                    is_code=False,
                     related_file=related_doc,
                     concepts=analyze_file_content(content),
                     timestamp=datetime.now().isoformat()
                 )
 
                 db.add_document(entry)
-                print(f"Added document: {file['name']}")
 
-                # If this is a code file, also add it to the code library
-                if is_code:
-                    code_segment = CodeSegment(
-                        title=file['name'],
-                        content=content,
-                        language=detect_language(content),
-                        concepts=analyze_code_content(content),
-                        related_doc=related_doc,
-                        timestamp=datetime.now().isoformat()
-                    )
-                    db.code_library.add_segment(code_segment)
-                    print(f"Added code segment: {file['name']}")
+    # Process code files
+    for file in code_files:
+        if file['name'].lower().endswith(' code.txt'):
+            content_response = requests.get(file['download_url'])
+            if content_response.status_code == 200:
+                content = content_response.text
+                base_name = get_base_name(file['name'])
+
+                # Look for matching readme file
+                expected_readme_name = f"{base_name}.txt"
+                matching_readme = find_matching_file(expected_readme_name, readme_files)
+
+                if matching_readme:
+                    print(f"Found matching readme file: {matching_readme['name']} for {file['name']}")
+                    related_doc = matching_readme['name']
+                else:
+                    print(f"No matching readme file found for: {file['name']}")
+                    related_doc = f"{base_name}.txt"  # Store expected name anyway
+
+                # Create document entry
+                entry = DocumentEntry(
+                    title=file['name'],
+                    content=content,
+                    categories=['code'],
+                    is_code=True,
+                    related_file=related_doc,
+                    concepts=analyze_file_content(content),
+                    timestamp=datetime.now().isoformat()
+                )
+
+                db.add_document(entry)
+
+                # Add to code library
+                code_segment = CodeSegment(
+                    title=file['name'],
+                    content=content,
+                    language=detect_language(content),
+                    concepts=analyze_code_content(content),
+                    related_doc=related_doc,
+                    timestamp=datetime.now().isoformat()
+                )
+                db.code_library.add_segment(code_segment)
 
     return db
 
