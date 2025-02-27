@@ -6,6 +6,8 @@ from datetime import datetime
 from typing import Dict, List
 from utils.math_renderer import render_math_equation
 from utils.documentation_database import DocumentEntry, CodeSegment, populate_database
+from utils.babel_library_cache import BabelLibraryCache
+from utils.concept_transformer import ConceptTransformer
 
 def render_implementation():
     """Render the concept implementation explorer"""
@@ -80,7 +82,6 @@ def get_all_concepts() -> List[Dict]:
         'file_title': 'Phase Control',
         'description': """
         # Phase Gate Control System
-
         ## Theoretical Foundation
         The phase gate is a fundamental single-qubit quantum operation that introduces a phase difference between computational basis states. This operation is crucial for quantum algorithms and error correction protocols.
 
@@ -260,6 +261,7 @@ def get_all_concepts() -> List[Dict]:
         """
     })
 
+    # ... (rest of the concept definitions remain unchanged)
     concepts.append({
         'name': 'CNOT Gate Systems',
         'file_title': 'CNOT Operations', 
@@ -554,7 +556,7 @@ def get_all_concepts() -> List[Dict]:
                 control2 = np.trace(np.trace(rho_reshaped, axis1=0, axis2=1), 
                                   axis1=2, axis2=3)
                 target = np.trace(np.trace(rho_reshaped, axis1=0, axis2=1), 
-                                axis1=0, axis2=1)
+                                axis1=0, axis1=1)
 
                 return control1, control2, target
         ```
@@ -628,14 +630,14 @@ def get_all_concepts() -> List[Dict]:
         1. **Advanced Control**
            - Optimal control sequences
            - Machine learning optimization
+           - Noise-resilient gates
            - Adaptive calibration
-           - Error-resilient implementation
 
         2. **Performance Updates**
            - Faster gate time
            - Higher fidelity
-           - Reduced overhead
-           - Better scalability
+           - Better connectivity
+           - Lower cross-talk
 
         3. **Integration Features**
            - Multi-gate optimization
@@ -1039,9 +1041,62 @@ def get_all_concepts() -> List[Dict]:
         ```python
         class QuantumMemory:
             def __init__(self):
-                self.coherence_time = 1e-3  # 1 millisecond
+self.coherence_time = 1e-3  # 1 millisecond
                 self.storage_fidelity = 0.999
-                self.error_## System Integration
+                self.error_rate = 1e-4
+                self.max_storage_time = 1e-2  # 10 milliseconds
+
+            def store_state(self, qubit_state: np.ndarray, storage_time: float) -> np.ndarray:
+                '''
+                Store qubit state in quantum memory
+                Args:
+                    qubit_state: State to be stored
+                    storage_time: Duration of storage
+                Returns:
+                    Retrieved state after storage
+                '''
+                # Validate input state
+                self._validate_state(qubit_state)
+
+                # Validate storage time
+                self._validate_storage_time(storage_time)
+
+                # Simulate storage and decoherence
+                retrieved_state = self._simulate_storage(qubit_state, storage_time)
+
+                # Verify state after retrieval
+                self._verify_state(retrieved_state)
+
+                return retrieved_state
+
+            def _validate_state(self, state: np.ndarray) -> None:
+                '''Validate input quantum state'''
+                if not np.isclose(np.sum(np.abs(state)**2), 1.0, atol=1e-6):
+                    raise ValueError("Input state must be normalized")
+
+            def _validate_storage_time(self, time: float) -> None:
+                '''Validate storage time'''
+                if time > self.max_storage_time:
+                    raise ValueError(f"Storage time exceeds maximum ({self.max_storage_time} s)")
+
+            def _simulate_storage(self, state: np.ndarray, time: float) -> np.ndarray:
+                '''Simulate storage and decoherence'''
+                # Calculate decoherence factor
+                decoherence = np.exp(-time / self.coherence_time)
+
+                # Apply decoherence to state
+                decohered_state = state * decoherence
+
+                # Normalize state
+                return decohered_state / np.linalg.norm(decohered_state)
+
+            def _verify_state(self, state: np.ndarray) -> None:
+                '''Verify state after retrieval'''
+                if not np.isclose(np.sum(np.abs(state)**2), 1.0, atol=1e-6):
+                    raise ValueError("Retrieved state is not normalized")
+        ```
+
+        ## System Integration
         The quantum memory interfaces with various components:
 
         1. **Hardware Layer**
@@ -1598,3 +1653,8 @@ def get_all_concepts() -> List[Dict]:
                 '''Apply error mitigation techniques'''
                 # Implement error mitigation techniques
                 return circuit
+        ```
+        """
+    })
+
+    return concepts
