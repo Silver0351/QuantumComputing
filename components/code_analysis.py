@@ -51,13 +51,11 @@ def get_all_concepts() -> Dict[str, List[Dict]]:
 
     # Remove duplicates and sort within each category
     for category in categories:
-        # Remove duplicates while preserving order
         seen = set()
         categories[category] = [
             item for item in categories[category]
             if item['name'] not in seen and not seen.add(item['name'])
         ]
-        # Sort by concept name
         categories[category].sort(key=lambda x: x['name'])
 
     return categories
@@ -69,13 +67,17 @@ def display_concept_details(concept_data: Dict):
     name = concept_data['name']
 
     # Create full-width container
-    with st.container():
-        # Title and description
-        st.markdown(f"""
-        <h2 style='text-align: center; color: #1E88E5;'>{name}</h2>
-        <hr>
-        """, unsafe_allow_html=True)
+    st.markdown(f"""
+    <div style='padding: 1em; background-color: #f0f2f6; border-radius: 10px;'>
+    <h2 style='text-align: center; color: #1E88E5;'>{name}</h2>
+    <hr>
+    </div>
+    """, unsafe_allow_html=True)
 
+    # Create two columns for layout
+    col1, col2 = st.columns([2, 1])
+
+    with col1:
         # Theoretical Foundation
         st.markdown("### 📚 Theoretical Foundation")
         st.markdown(doc.content)
@@ -88,6 +90,7 @@ def display_concept_details(concept_data: Dict):
             for eq in equations:
                 render_math_equation(eq)
 
+    with col2:
         # Implementation Details
         if code:
             st.markdown("### 💻 Implementation")
@@ -100,15 +103,15 @@ def display_concept_details(concept_data: Dict):
                 st.markdown("### 🔍 Example Usage")
                 st.code(example_code, language="python")
 
-            # Show related concepts
-            if code.concepts:
-                st.markdown("### 🔗 Related Concepts")
-                for category, terms in code.concepts.items():
-                    st.markdown(f"**{category.replace('_', ' ').title()}:**")
-                    st.markdown("- " + "\n- ".join(terms))
+        # Show related concepts
+        if code and code.concepts:
+            st.markdown("### 🔗 Related Concepts")
+            for category, terms in code.concepts.items():
+                st.markdown(f"**{category.replace('_', ' ').title()}:**")
+                st.markdown("- " + "\n- ".join(terms))
 
-        # Add visual separator
-        st.markdown("<hr>", unsafe_allow_html=True)
+    # Add visual separator
+    st.markdown("<hr>", unsafe_allow_html=True)
 
 def extract_example_from_content(content: str) -> str:
     """Extract example code from documentation content"""
@@ -117,6 +120,11 @@ def extract_example_from_content(content: str) -> str:
     return code_blocks[0].strip() if code_blocks else ""
 
 def render_implementation():
+    # Initialize session state for selected concept
+    if 'selected_concept' not in st.session_state:
+        st.session_state.selected_concept = None
+        st.session_state.selected_category = None
+
     st.markdown("""
     <h1 style='text-align: center;'>Quantum Computing Implementation Explorer</h1>
     <p style='text-align: center;'>Explore comprehensive implementations of quantum computing concepts, 
@@ -144,9 +152,10 @@ def render_implementation():
                     if st.button(
                         f"📚 {concept_data['name']}", 
                         key=f"btn_{category}_{concept_data['name']}",
-                        use_container_width=True  # Make buttons full width
+                        use_container_width=True
                     ):
-                        display_concept_details(concept_data)
+                        st.session_state.selected_concept = concept_data
+                        st.session_state.selected_category = category
 
             # Add search functionality
             st.markdown("### 🔍 Search Concepts")
@@ -169,6 +178,16 @@ def render_implementation():
                             f"🔍 {concept['name']}", 
                             key=f"search_btn_{category}_{concept['name']}"
                         ):
-                            display_concept_details(concept)
+                            st.session_state.selected_concept = concept
+                            st.session_state.selected_category = category
                 else:
                     st.info("No matching concepts found")
+
+            # Display selected concept details if in this category
+            if (st.session_state.selected_concept and 
+                st.session_state.selected_category == category):
+                # Create a container for concept details
+                with st.container():
+                    st.markdown("<div style='margin-top: 2em;'>", unsafe_allow_html=True)
+                    display_concept_details(st.session_state.selected_concept)
+                    st.markdown("</div>", unsafe_allow_html=True)
