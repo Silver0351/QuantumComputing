@@ -19,33 +19,44 @@ def render_implementation():
     if 'open_concept' not in st.session_state:
         st.session_state.open_concept = None
 
-    # Create columns for better layout
-    cols = st.columns([2, 8])
+    # Display concepts in a grid layout
+    col1, col2, col3 = st.columns(3)
+    cols = [col1, col2, col3]
 
-    # Left sidebar with concept buttons
-    with cols[0]:
-        st.markdown("### Concepts")
-        for idx, concept in enumerate(concepts):
+    for idx, concept in enumerate(concepts):
+        with cols[idx % 3]:
+            # Create button container with consistent height
+            st.markdown("""
+            <div style='text-align: center; margin-bottom: 1.5em; min-height: 80px;'>
+            """, unsafe_allow_html=True)
+
             if st.button(
                 f"📚 {concept['name']}", 
                 key=f"btn_{idx}",
-                help=concept['file_title'],
                 use_container_width=True
             ):
                 st.session_state.open_concept = idx if st.session_state.open_concept != idx else None
 
-    # Right content area
-    with cols[1]:
-        if st.session_state.open_concept is not None:
-            concept = concepts[st.session_state.open_concept]
-            st.markdown(f"## {concept['name']} ({concept['file_title']})")
-            st.markdown(concept['description'])
+            # Display file title below button
+            st.markdown(f"""
+            <div style='font-size: 0.8em; color: #666; text-align: center; padding: 5px 0;'>
+            ({concept['file_title']})
+            </div>
+            </div>
+            """, unsafe_allow_html=True)
 
-            # Extract and render equations if present
-            if "equation" in concept['description'].lower():
-                equations = re.findall(r'\$(.*?)\$', concept['description'])
-                for eq in equations:
-                    render_math_equation(eq)
+    # Display content for selected concept
+    if st.session_state.open_concept is not None:
+        st.markdown("---")
+        concept = concepts[st.session_state.open_concept]
+        st.markdown(f"## {concept['name']} ({concept['file_title']})")
+        st.markdown(concept['description'])
+
+        # Extract and render equations if present
+        if "equation" in concept['description'].lower():
+            equations = re.findall(r'\$(.*?)\$', concept['description'])
+            for eq in equations:
+                render_math_equation(eq)
 
 def create_documentation_entry(name: str, content: str) -> DocumentEntry:
     """Create a documentation entry with provided content"""
