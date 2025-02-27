@@ -12,10 +12,13 @@ from utils.concept_transformer import ConceptTransformer
 def render_implementation():
     """Render the concept implementation explorer"""
     st.title("Quantum Computing Implementation Explorer")
-    st.write("Explore comprehensive implementations of quantum computing concepts")
 
     # Get all concepts
     concepts = get_all_concepts()
+
+    # Display concept counter
+    st.info(f"Total Concepts: {len(concepts)}")
+    st.write("Explore comprehensive implementations of quantum computing concepts")
 
     # Initialize session state for currently open concept
     if 'open_concept' not in st.session_state:
@@ -1037,7 +1040,7 @@ def get_all_concepts() -> List[Dict]:
         'description': """
         # Quantum Memory System
 
-        ## Theoretical Foundation
+        ## TheoreticalFoundation
         Quantum memory is a crucial component for storing and retrieving quantum states while preserving their## Theoretical Foundation
         Quantum memory is a crucial component for storing and retrieving quantum states while preserving their quantum properties. It forms the backbone of quantum repeaters and quantum computers.
 
