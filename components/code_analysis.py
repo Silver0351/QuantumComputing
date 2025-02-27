@@ -652,7 +652,7 @@ def get_all_concepts() -> List[Dict]:
            - Adaptive calibration
 
         2. **Performance Updates**
-           - Faster gate time
+           - Reduced gate time
            - Higher fidelity
            - Better connectivity
            - Lower cross-talk
@@ -1038,6 +1038,7 @@ def get_all_concepts() -> List[Dict]:
         # Quantum Memory System
 
         ## Theoretical Foundation
+        Quantum memory is a crucial component for storing and retrieving quantum states while preserving their## Theoretical Foundation
         Quantum memory is a crucial component for storing and retrieving quantum states while preserving their quantum properties. It forms the backbone of quantum repeaters and quantum computers.
 
         ### Core Principles
@@ -1578,76 +1579,285 @@ def get_all_concepts() -> List[Dict]:
 
     concepts.append({
         'name': 'Quantum Circuit Compiler',
-        'file_title': 'Quantum Circuit Compilation',
+        'file_title': 'Circuit Compilation',
         'description': """
         # Quantum Circuit Compiler
 
         ## Theoretical Foundation
-        Quantum circuit compilation transforms high-level quantum algorithms into low-level instructions executable on specific quantum hardware.  This system provides an efficient compilation pipeline, optimizing for different hardware constraints.
+        Quantum circuit compilation transforms high-level quantum algorithms into optimized sequences of physical operations executable on quantum hardware. This system implements sophisticated compilation strategies for efficient quantum computation.
 
         ### Core Principles
-        - **Gate Decomposition**: Breaking down complex gates into native gates
-        - **Optimization Techniques**: Minimizing the number of gates and qubits
-        - **Hardware Mapping**: Assigning logical qubits to physical qubits
-        - **Error Mitigation**: Reducing the impact of noise and errors
+        - **Gate Decomposition**: Breaking down complex operations into hardware-native gates
+        - **Circuit Optimization**: Minimizing gate count and circuit depth
+        - **Qubit Mapping**: Optimal physical qubit assignment considering connectivity
+        - **Error Mitigation**: Compiler-level error suppression techniques
 
         ## Mathematical Framework
         ### Gate Set Transformation
-        Converting a quantum circuit with arbitrary gates into a circuit with only native gates.
+        Native gate decomposition follows the form:
+        $U = \prod_i U_i$ where $U_i$ are native gates
 
-        ### Optimization Algorithms
-        Employing various optimization algorithms to reduce circuit complexity.
+        ### Optimization Metrics
+        Circuit cost function:
+        $C(U) = \alpha N_g + \beta D + \gamma E$
+        where:
+        - $N_g$: Gate count
+        - $D$: Circuit depth
+        - $E$: Estimated error rate
+        - $\alpha, \beta, \gamma$: Weighting parameters
 
         ## Implementation Code Structure
         ```python
         class QuantumCircuitCompiler:
             def __init__(self):
-                self.native_gates = ['h', 'x', 'cx']  # Example native gates
-                self.optimization_level = 'medium'
+                self.native_gates = {
+                    'single_qubit': ['RX', 'RY', 'RZ'],
+                    'two_qubit': ['CNOT', 'CZ'],
+                    'measurements': ['MeasureZ']
+                }
+                self.optimization_levels = {
+                    'O0': 'No optimization',
+                    'O1': 'Light optimization',
+                    'O2': 'Medium optimization',
+                    'O3': 'Aggressive optimization'
+                }
+                self.qubit_connectivity = None
+                self.error_rates = {}
+                self.current_optimization_level = 'O2'
 
-            def compile_circuit(self, circuit):
+            def compile_circuit(self, circuit: Dict, target_backend: str = None) -> Dict:
                 '''
-                Compile a high-level quantum circuit into low-level instructions
+                Compile quantum circuit for target hardware
                 Args:
-                    circuit: The high-level quantum circuit (e.g., as a list of gates)
+                    circuit: High-level quantum circuit description
+                    target_backend: Target quantum hardware backend
                 Returns:
-                    The compiled quantum circuit ready for execution on hardware
+                    Compiled circuit optimized for target hardware
                 '''
+                # Initialize compilation pipeline
+                compiled_circuit = self._initialize_compilation(circuit)
+
                 # Perform gate decomposition
-                circuit = self._decompose_gates(circuit)
+                compiled_circuit = self._decompose_gates(compiled_circuit)
 
-                # Apply optimization strategies
-                circuit = self._optimize_circuit(circuit)
+                # Apply optimizations based on level
+                compiled_circuit = self._optimize_circuit(compiled_circuit)
 
-                # Map logical qubits to physical qubits
-                circuit = self._map_qubits(circuit)
+                # Map logical to physical qubits
+                compiled_circuit = self._map_qubits(compiled_circuit)
 
-                # Perform error mitigation
-                circuit = self._mitigate_errors(circuit)
+                # Apply error mitigation
+                compiled_circuit = self._mitigate_errors(compiled_circuit)
 
-                return circuit
+                # Verify compilation results
+                self._verify_compilation(compiled_circuit)
 
+                return compiled_circuit
 
-            def _decompose_gates(self, circuit):
-                '''Decompose non-native gates into native gates'''
-                # Implement decomposition logic
-                return circuit
+            def _initialize_compilation(self, circuit: Dict) -> Dict:
+                '''Initialize compilation process and validate input'''
+                # Validate circuit structure
+                self._validate_circuit(circuit)
 
-            def _optimize_circuit(self, circuit):
-                '''Optimize the circuit using various strategies'''
-                # Implement optimization algorithms
-                return circuit
+                # Initialize target-specific parameters
+                self._initialize_backend_parameters()
 
-            def _map_qubits(self, circuit):
+                # Create initial circuit representation
+                return self._create_initial_representation(circuit)
+
+            def _decompose_gates(self, circuit: Dict) -> Dict:
+                '''Decompose non-native gates into native gate sequences'''
+                decomposed_circuit = circuit.copy()
+
+                for gate in circuit['gates']:
+                    if not self._is_native_gate(gate):
+                        native_sequence = self._get_native_decomposition(gate)
+                        decomposed_circuit = self._replace_gate_with_sequence(
+                            decomposed_circuit, gate, native_sequence)
+
+                return decomposed_circuit
+
+            def _optimize_circuit(self, circuit: Dict) -> Dict:
+                '''Apply optimization strategies based on current level'''
+                if self.current_optimization_level == 'O0':
+                    return circuit
+
+                optimized_circuit = circuit.copy()
+
+                # Apply commutation rules
+                optimized_circuit = self._apply_commutation_rules(optimized_circuit)
+
+                # Cancel adjacent inverse gates
+                optimized_circuit = self._cancel_inverse_gates(optimized_circuit)
+
+                if self.current_optimization_level in ['O2', 'O3']:
+                    # Apply template matching
+                    optimized_circuit = self._apply_templates(optimized_circuit)
+
+                    # Perform peephole optimization
+                    optimized_circuit = self._peephole_optimization(optimized_circuit)
+
+                if self.current_optimization_level == 'O3':
+                    # Apply aggressive optimization strategies
+                    optimized_circuit = self._aggressive_optimization(optimized_circuit)
+
+                return optimized_circuit
+
+            def _map_qubits(self, circuit: Dict) -> Dict:
                 '''Map logical qubits to physical qubits'''
-                # Implement qubit mapping logic
+                if not self.qubit_connectivity:
+                    return circuit
+
+                # Build interaction graph
+                interaction_graph = self._build_interaction_graph(circuit)
+
+                # Find optimal mapping
+                initial_mapping = self._find_initial_mapping(interaction_graph)
+
+                # Apply mapping and insert SWAP gates as needed
+                mapped_circuit = self._apply_mapping(circuit, initial_mapping)
+
+                return mapped_circuit
+
+            def _mitigate_errors(self, circuit: Dict) -> Dict:
+                '''Apply error mitigation techniques'''
+                mitigated_circuit = circuit.copy()
+
+                # Apply dynamical decoupling
+                mitigated_circuit = self._apply_dynamical_decoupling(mitigated_circuit)
+
+                # Insert error detection sequences
+                mitigated_circuit = self._insert_error_detection(mitigated_circuit)
+
+                # Optimize pulse parameters
+                mitigated_circuit = self._optimize_pulses(mitigated_circuit)
+
+                return mitigated_circuit
+
+            def _verify_compilation(self, circuit: Dict) -> None:
+                '''Verify compiled circuit meets all constraints'''
+                # Check native gate constraints
+                self._verify_native_gates(circuit)
+
+                # Verify connectivity constraints
+                self._verify_connectivity(circuit)
+
+                # Check timing constraints
+                self._verify_timing(circuit)
+
+                # Verify error bounds
+                self._verify_error_bounds(circuit)
+
+            def set_optimization_level(self, level: str) -> None:
+                '''Set the optimization level for compilation'''
+                if level not in self.optimization_levels:
+                    raise ValueError(f"Invalid optimization level. Choose from: {list(self.optimization_levels.keys())}")
+                self.current_optimization_level = level
+
+            def _get_native_decomposition(self, gate: Dict) -> List[Dict]:
+                '''Get native gate sequence for non-native gate'''
+                # Implement decomposition rules for different gates
+                if gate['name'] == 'TOFFOLI':
+                    return self._decompose_toffoli()
+                elif gate['name'] == 'SWAP':
+                    return self._decompose_swap()
+                # Add more decomposition rules as needed
+                return []
+
+            def _apply_templates(self, circuit: Dict) -> Dict:
+                '''Apply circuit optimization templates'''
+                # Implement template matching and replacement
                 return circuit
 
-            def _mitigate_errors(self, circuit):
-                '''Apply error mitigation techniques'''
-                # Implement error mitigation techniques
+            def _aggressive_optimization(self, circuit: Dict) -> Dict:
+                '''Apply aggressive optimization strategies'''
+                # Implement advanced optimization techniques
                 return circuit
         ```
+
+        ## System Integration
+        The quantum circuit compiler integrates with various components:
+
+        1. **Frontend Interface**
+           - Circuit description language
+           - Visual circuit editor
+           - Optimization controls
+           - Compilation feedback
+
+        2. **Backend Systems**
+           - Hardware abstraction layer
+           - Native gate interface
+           - Error characterization
+           - Performance monitoring
+
+        3. **Analysis Tools**
+           - Circuit visualization
+           - Resource estimation
+           - Error analysis
+           - Performance profiling
+
+        ## Performance Metrics
+        Key performance indicators:
+
+        1. **Compilation Efficiency**
+           - Gate count reduction
+           - Circuit depth minimization
+           - Compilation time
+           - Resource utilization
+
+        2. **Output Quality**
+           - Fidelity preservation
+           - Error rates
+           - Success probability
+           - Hardware compatibility
+
+        3. **Scalability**
+           - Multi-qubit circuits
+           - Complex algorithms
+           - Hardware adaptation
+           - Resource management
+
+        ## Application Areas
+        The circuit compiler enables various applications:
+
+        1. **Quantum Algorithms**
+           - Algorithm implementation
+           - Circuit optimization
+           - Resource estimation
+           - Performance analysis
+
+        2. **Hardware Integration**
+           - Native gate mapping
+           - Error mitigation
+           - Hardware calibration
+           - System verification
+
+        3. **Development Tools**
+           - Circuit design
+           - Debugging tools
+           - Performance analysis
+           - Documentation generation
+
+        ## Future Enhancements
+        Planned improvements to the circuit compiler:
+
+        1. **Advanced Optimization**
+           - Machine learning optimization
+           - Quantum-inspired algorithms
+           - Dynamic compilation
+           - Adaptive optimization
+
+        2. **Error Handling**
+           - Advanced error correction
+           - Noise-aware compilation
+           - Fault-tolerant compilation
+           - Error tracking
+
+        3. **Integration Features**
+           - Cloud compilation
+           - Remote execution
+           - Multi-platform support
+           - Automated testing
         """
     })
 
