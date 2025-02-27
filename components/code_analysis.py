@@ -30,6 +30,9 @@ def get_all_concepts() -> Dict[str, List[Dict]]:
                 None
             )
 
+            # Extract file title without extension
+            file_title = doc.title.replace('.txt', '')
+
             # Map concepts to categories
             for category, concepts in doc.concepts.items():
                 mapped_category = {
@@ -46,7 +49,8 @@ def get_all_concepts() -> Dict[str, List[Dict]]:
                         categories[mapped_category].append({
                             'name': concept,
                             'doc': doc,
-                            'code': code_entry
+                            'code': code_entry,
+                            'file_title': file_title
                         })
 
     # Remove duplicates and sort within each category
@@ -65,11 +69,13 @@ def display_concept_details(concept_data: Dict):
     doc = concept_data['doc']
     code = concept_data['code']
     name = concept_data['name']
+    file_title = concept_data['file_title']
 
-    # Create full-width container
+    # Create full-width container with concept and file title
     st.markdown(f"""
     <div style='padding: 1em; background-color: #f0f2f6; border-radius: 10px;'>
     <h2 style='text-align: center; color: #1E88E5;'>{name}</h2>
+    <h4 style='text-align: center; color: #666;'>File: {file_title}</h4>
     <hr>
     </div>
     """, unsafe_allow_html=True)
@@ -144,18 +150,30 @@ def render_implementation():
             st.markdown(f"## {category}")
 
             # Create a grid layout for concept buttons
-            cols = st.columns(4)  # Use 4 columns for better space utilization
+            cols = st.columns(3)  # Use 3 columns for wider buttons
 
             # Display concept buttons
             for idx, concept_data in enumerate(concepts):
-                with cols[idx % 4]:
+                with cols[idx % 3]:
+                    # Create button container with concept name and file title
+                    st.markdown(f"""
+                    <div style='text-align: center; margin-bottom: 1em;'>
+                    """, unsafe_allow_html=True)
+
                     if st.button(
-                        f"📚 {concept_data['name']}", 
+                        f"📚 {concept_data['name']}",
                         key=f"btn_{category}_{concept_data['name']}",
                         use_container_width=True
                     ):
                         st.session_state.selected_concept = concept_data
                         st.session_state.selected_category = category
+
+                    # Display file title below button
+                    st.markdown(f"""
+                    <div style='font-size: 0.8em; color: #666; text-align: center;'>
+                    ({concept_data['file_title']})
+                    </div>
+                    """, unsafe_allow_html=True)
 
             # Add search functionality
             st.markdown("### 🔍 Search Concepts")
@@ -168,18 +186,23 @@ def render_implementation():
             if search_term:
                 filtered_concepts = [
                     c for c in concepts 
-                    if search_term.lower() in c['name'].lower()
+                    if search_term.lower() in c['name'].lower() or 
+                    search_term.lower() in c['file_title'].lower()
                 ]
 
                 if filtered_concepts:
                     st.markdown("#### Search Results:")
                     for concept in filtered_concepts:
-                        if st.button(
-                            f"🔍 {concept['name']}", 
-                            key=f"search_btn_{category}_{concept['name']}"
-                        ):
-                            st.session_state.selected_concept = concept
-                            st.session_state.selected_category = category
+                        col1, col2 = st.columns([3, 1])
+                        with col1:
+                            if st.button(
+                                f"🔍 {concept['name']}",
+                                key=f"search_btn_{category}_{concept['name']}"
+                            ):
+                                st.session_state.selected_concept = concept
+                                st.session_state.selected_category = category
+                        with col2:
+                            st.markdown(f"({concept['file_title']})")
                 else:
                     st.info("No matching concepts found")
 
