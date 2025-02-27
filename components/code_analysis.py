@@ -215,16 +215,21 @@ def render_implementation():
     all_docs = db.get_all_documents()
     concepts = []
 
+    # Process and filter documents
+    print(f"\nProcessing {len(all_docs)} documents...")
     for doc in all_docs:
-        if not doc.is_code:  # Only process documentation entries
+        # Only process documentation entries (not code entries)
+        if not doc.is_code:
+            concept_name = doc.title.replace('.txt', '').replace(' Documentation', '')
+            print(f"Adding concept: {concept_name}")
             concepts.append({
-                'name': doc.title.replace('.txt', '').replace(' Documentation', ''),
+                'name': concept_name,
                 'file_title': doc.title,
                 'description': doc.content
             })
 
     # Display concept counter
-    st.info(f"Total Concepts: {len(concepts)}")
+    st.info(f"Total Concepts Available: {len(concepts)}")
     st.write("Explore comprehensive implementations of quantum computing concepts")
 
     # Initialize session state
@@ -243,7 +248,7 @@ def render_implementation():
                 if concept_idx < len(concepts):
                     concept = concepts[concept_idx]
                     with col:
-                        # Create button container
+                        # Create button
                         is_selected = st.session_state.open_concept == concept_idx
                         button_type = "primary" if is_selected else "secondary"
 
@@ -270,95 +275,87 @@ def render_implementation():
             try:
                 # Parse content sections
                 content = concept['description']
+                lines = content.split('\n')
                 sections = {
-                    "Description": "",
-                    "Mathematical Framework": "",
-                    "Implementation": "",
-                    "Examples": ""
+                    "Description": [],
+                    "Mathematical Framework": [],
+                    "Implementation": [],
+                    "Examples": []
                 }
 
-                # Parse sections using markdown headers
                 current_section = "Description"
-                current_content = []
-
-                for line in content.split('\n'):
-                    # Check for section headers (both ## and # formats)
+                for line in lines:
                     if line.strip().startswith('#'):
-                        # Extract section name without # symbols
                         section_name = line.strip().lstrip('#').strip()
-
-                        # Save current section content before moving to new section
-                        if current_content:
-                            sections[current_section] = '\n'.join(current_content)
-                            current_content = []
-
-                        # Update current section if it matches our predefined sections
                         if section_name in sections:
                             current_section = section_name
                             continue
+                    sections[current_section].append(line)
 
-                    # Add line to current section
-                    current_content.append(line)
+                # Convert lists to strings
+                for section in sections:
+                    sections[section] = '\n'.join(sections[section])
 
-                # Add the last section's content
-                if current_content:
-                    sections[current_section] = '\n'.join(current_content)
-
-                # Create tabs for sections
-                tabs = st.tabs(list(sections.keys()))
+                # Create section tabs
+                section_tabs = st.tabs(list(sections.keys()))
 
                 # Description tab
-                with tabs[0]:
+                with section_tabs[0]:
                     if sections["Description"].strip():
                         st.markdown(sections["Description"])
                     else:
                         st.info("No description available for this concept.")
 
                 # Mathematical Framework tab
-                with tabs[1]:
+                with section_tabs[1]:
                     math_content = sections["Mathematical Framework"]
                     if math_content.strip():
-                        # Display non-equation text
-                        text_parts = re.split(r'\$(.*?)\$', math_content)
-                        for i, part in enumerate(text_parts):
-                            if i % 2 == 0:  # Text part
-                                if part.strip():
-                                    st.markdown(part)
-                            else:  # Equation part
-                                render_math_equation(part)
+                        # Split content into text and equations
+                        parts = re.split(r'(\$.*?\$)', math_content, flags=re.DOTALL)
+                        for part in parts:
+                            if part.startswith('$') and part.endswith('$'):
+                                # Render equation
+                                render_math_equation(part[1:-1])
+                            elif part.strip():
+                                # Render text
+                                st.markdown(part)
                     else:
                         st.info("No mathematical framework provided for this concept.")
 
                 # Implementation tab
-                with tabs[2]:
+                with section_tabs[2]:
                     impl_content = sections["Implementation"]
                     if impl_content.strip():
                         # Split content into text and code blocks
-                        parts = re.split(r'(```python\n.*?```)', impl_content, flags=re.DOTALL)
+                        parts = re.split(r'(```.*?```)', impl_content, flags=re.DOTALL)
                         for part in parts:
-                            if part.strip().startswith('```python'):
-                                # Extract and display code
-                                code = part.strip().replace('```python\n', '').replace('```', '')
-                                st.code(code, language='python')
+                            if part.strip().startswith('```'):
+                                # Extract language and code
+                                lines = part.split('\n')
+                                if len(lines) > 1:
+                                    lang = lines[0].replace('```', '').strip()
+                                    code = '\n'.join(lines[1:-1])
+                                    st.code(code, language=lang)
                             elif part.strip():
-                                # Display regular text
                                 st.markdown(part)
                     else:
-                        st.info("No implementation code provided for this concept.")
+                        st.info("No implementation provided for this concept.")
 
                 # Examples tab
-                with tabs[3]:
+                with section_tabs[3]:
                     examples_content = sections["Examples"]
                     if examples_content.strip():
                         # Split content into text and code blocks
-                        parts = re.split(r'(```python\n.*?```)', examples_content, flags=re.DOTALL)
+                        parts = re.split(r'(```.*?```)', examples_content, flags=re.DOTALL)
                         for part in parts:
-                            if part.strip().startswith('```python'):
-                                # Extract and display code
-                                code = part.strip().replace('```python\n', '').replace('```', '')
-                                st.code(code, language='python')
+                            if part.strip().startswith('```'):
+                                # Extract language and code
+                                lines = part.split('\n')
+                                if len(lines) > 1:
+                                    lang = lines[0].replace('```', '').strip()
+                                    code = '\n'.join(lines[1:-1])
+                                    st.code(code, language=lang)
                             elif part.strip():
-                                # Display regular text
                                 st.markdown(part)
                     else:
                         st.info("No examples provided for this concept.")
