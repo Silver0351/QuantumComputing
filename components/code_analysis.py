@@ -241,18 +241,17 @@ def render_implementation():
     # Create tabs for different views
     overview_tab, details_tab = st.tabs(["Concept Overview", "Implementation Details"])
 
-    # Display concept counter in overview tab
+    # Overview Tab
     with overview_tab:
         st.info(f"Total Concepts Available: {len(concepts)}")
 
-        # Display concepts in a grid
-        for idx in range(0, len(concepts), 3):
+        # Display concepts in a grid layout (similar to debug documentation)
+        for i in range(0, len(concepts), 3):
             cols = st.columns(3)
-            for col_idx, col in enumerate(cols):
-                concept_idx = idx + col_idx
-                if concept_idx < len(concepts):
-                    concept = concepts[concept_idx]
-                    with col:
+            for j in range(3):
+                if i + j < len(concepts):
+                    concept = concepts[i + j]
+                    with cols[j]:
                         st.markdown(f"### {concept['name']}")
                         if concept['brief_description']:
                             description = concept['brief_description']
@@ -261,7 +260,7 @@ def render_implementation():
                             st.write(description)
                         st.caption(concept['file_title'])
 
-    # Implementation Details tab
+    # Implementation Details Tab
     with details_tab:
         # Sidebar for concept selection
         selected_concept = st.sidebar.selectbox(
@@ -275,7 +274,14 @@ def render_implementation():
             concept = next(c for c in concepts if c['name'] == selected_concept)
 
             try:
-                # Parse sections from content
+                # Display concept title and source
+                st.header(concept['name'])
+                st.subheader(f"Source: {concept['file_title']}")
+
+                # Create tabs for different aspects
+                tabs = st.tabs(["Description", "Mathematical Framework", "Implementation", "Examples"])
+
+                # Process content
                 content = concept['full_content']
                 sections = {
                     "Description": "",
@@ -284,12 +290,12 @@ def render_implementation():
                     "Examples": ""
                 }
 
-                # Parse the content into sections
+                # Parse sections
                 current_section = "Description"
                 current_content = []
 
                 for line in content.split('\n'):
-                    if line.strip().startswith('#') and not line.startswith('###'):
+                    if line.strip().startswith('##'):
                         section_name = line.strip().lstrip('#').strip()
                         if section_name in sections:
                             if current_content:
@@ -303,15 +309,15 @@ def render_implementation():
                 if current_content:
                     sections[current_section] = '\n'.join(current_content)
 
-                # Create tabs for sections
-                section_tabs = st.tabs(list(sections.keys()))
-
                 # Description tab
-                with section_tabs[0]:
-                    st.markdown(sections["Description"])
+                with tabs[0]:
+                    if sections["Description"].strip():
+                        st.markdown(sections["Description"])
+                    else:
+                        st.info("No description available.")
 
                 # Mathematical Framework tab
-                with section_tabs[1]:
+                with tabs[1]:
                     math_content = sections["Mathematical Framework"]
                     if math_content.strip():
                         # Split into text and equations
@@ -325,7 +331,7 @@ def render_implementation():
                         st.info("No mathematical framework available.")
 
                 # Implementation tab
-                with section_tabs[2]:
+                with tabs[2]:
                     impl_content = sections["Implementation"]
                     if impl_content.strip():
                         # Split into text and code blocks
@@ -343,7 +349,7 @@ def render_implementation():
                         st.info("No implementation available.")
 
                 # Examples tab
-                with section_tabs[3]:
+                with tabs[3]:
                     examples_content = sections["Examples"]
                     if examples_content.strip():
                         # Split into text and code blocks
