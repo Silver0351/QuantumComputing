@@ -63,7 +63,7 @@ class DocumentationDatabase:
         self.cursor.execute('''
         CREATE TABLE IF NOT EXISTS documents (
             id INTEGER PRIMARY KEY,
-            title TEXT NOT NULL,
+            title TEXT NOT NULL UNIQUE,
             content TEXT NOT NULL,
             categories TEXT NOT NULL,
             is_code BOOLEAN NOT NULL,
@@ -76,20 +76,24 @@ class DocumentationDatabase:
 
     def add_document(self, entry: DocumentEntry):
         """Add a document to the database"""
-        self.cursor.execute('''
-        INSERT INTO documents 
-        (title, content, categories, is_code, related_file, concepts, timestamp)
-        VALUES (?, ?, ?, ?, ?, ?, ?)
-        ''', (
-            entry.title,
-            entry.content,
-            json.dumps(entry.categories),
-            entry.is_code,
-            entry.related_file,
-            json.dumps(entry.concepts),
-            entry.timestamp
-        ))
-        self.conn.commit()
+        try:
+            self.cursor.execute('''
+            INSERT INTO documents 
+            (title, content, categories, is_code, related_file, concepts, timestamp)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            ''', (
+                entry.title,
+                entry.content,
+                json.dumps(entry.categories),
+                entry.is_code,
+                entry.related_file,
+                json.dumps(entry.concepts),
+                entry.timestamp
+            ))
+            self.conn.commit()
+            print(f"Added document: {entry.title}")
+        except sqlite3.IntegrityError:
+            print(f"Document already exists: {entry.title}")
 
     def get_document(self, title: str) -> Optional[DocumentEntry]:
         """Retrieve a document by title"""
@@ -184,7 +188,7 @@ def populate_database() -> DocumentationDatabase:
                 )
 
                 db.add_document(entry)
-                print(f"Added document: {file['name']}")
+                
 
                 # If this is a code file, also add it to the code library
                 if is_code:
@@ -197,5 +201,6 @@ def populate_database() -> DocumentationDatabase:
                         timestamp=datetime.now().isoformat()
                     )
                     db.code_library.add_segment(code_segment)
+                    print(f"Added code segment: {file['name']}")
 
     return db

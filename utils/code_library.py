@@ -17,13 +17,13 @@ class CodeLibrary:
         self.conn = sqlite3.connect(':memory:')
         self.cursor = self.conn.cursor()
         self._create_tables()
-    
+
     def _create_tables(self):
         """Create the necessary database tables"""
         self.cursor.execute('''
         CREATE TABLE IF NOT EXISTS code_segments (
             id INTEGER PRIMARY KEY,
-            title TEXT NOT NULL,
+            title TEXT NOT NULL UNIQUE,
             content TEXT NOT NULL,
             language TEXT NOT NULL,
             concepts TEXT NOT NULL,
@@ -35,25 +35,31 @@ class CodeLibrary:
 
     def add_segment(self, segment: CodeSegment):
         """Add a code segment to the database"""
-        self.cursor.execute('''
-        INSERT INTO code_segments 
-        (title, content, language, concepts, related_doc, timestamp)
-        VALUES (?, ?, ?, ?, ?, ?)
-        ''', (
-            segment.title,
-            segment.content,
-            segment.language,
-            json.dumps(segment.concepts),
-            segment.related_doc,
-            segment.timestamp
-        ))
-        self.conn.commit()
+        try:
+            self.cursor.execute('''
+            INSERT INTO code_segments 
+            (title, content, language, concepts, related_doc, timestamp)
+            VALUES (?, ?, ?, ?, ?, ?)
+            ''', (
+                segment.title,
+                segment.content,
+                segment.language,
+                json.dumps(segment.concepts),
+                segment.related_doc,
+                segment.timestamp
+            ))
+            self.conn.commit()
+            print(f"Added code segment: {segment.title}")
+        except sqlite3.IntegrityError:
+            print(f"Code segment already exists: {segment.title}")
 
     def get_segment(self, title: str) -> Optional[CodeSegment]:
         """Retrieve a code segment by title"""
+        print(f"Looking for code segment: {title}")
         self.cursor.execute('SELECT * FROM code_segments WHERE title = ?', (title,))
         row = self.cursor.fetchone()
         if row:
+            print(f"Found code segment: {row[1]}")
             return CodeSegment(
                 title=row[1],
                 content=row[2],
@@ -62,6 +68,7 @@ class CodeLibrary:
                 related_doc=row[5],
                 timestamp=row[6]
             )
+        print(f"No code segment found for title: {title}")
         return None
 
     def get_all_segments(self) -> List[CodeSegment]:
@@ -99,7 +106,6 @@ class CodeLibrary:
 
 def detect_language(content: str) -> str:
     """Detect the programming language of a code segment"""
-    # Simple language detection based on keywords and syntax
     language_indicators = {
         'python': ['def ', 'import ', 'class ', 'print(', '    '],
         'javascript': ['function', 'const ', 'let ', 'var ', '=>'],
@@ -114,7 +120,7 @@ def detect_language(content: str) -> str:
                 scores[lang] += 1
 
     if not any(scores.values()):
-        return 'unknown'
+        return 'text'
     return max(scores.items(), key=lambda x: x[1])[0]
 
 def analyze_code_content(content: str) -> Dict[str, List[str]]:
@@ -140,10 +146,10 @@ def analyze_code_content(content: str) -> Dict[str, List[str]]:
 
     found_concepts = {}
     content_lower = content.lower()
-    
+
     for category, keywords in concepts.items():
         matches = [kw for kw in keywords if kw in content_lower]
         if matches:
             found_concepts[category] = matches
-    
+
     return found_concepts
