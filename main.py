@@ -136,9 +136,8 @@ def main():
         st.session_state.progress = 0.8
 
     elif section == "Interactive Examples":
-        st.header("Interactive Examples")
-        with st.expander("Quantum Circuit Simulator"):
-            st.write("Interactive quantum circuit simulation coming soon...")
+        from components.interactive_examples import render_interactive_examples
+        render_interactive_examples()
         st.session_state.progress = 1.0
 
     elif section == "Debug Documentation":
