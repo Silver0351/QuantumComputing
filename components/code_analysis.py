@@ -5,7 +5,9 @@ import numpy as np
 import streamlit as st
 from utils.ai_assistant import MultiAIAssistant, AIResponse
 from utils.code_library import CodeLibrary
-from utils.documentation_database import DocumentationDatabase
+from utils.documentation_database import DocumentationDatabase, populate_database
+import re
+from datetime import datetime
 
 @dataclass
 class AnalysisResult:
@@ -94,13 +96,6 @@ class CodeAnalyzer:
                 for suggestion in suggestions
             ])
             combined["confidence"] = max(combined["confidence"], confidence)
-
-        # Sort and deduplicate suggestions
-        combined["suggestions"] = sorted(
-            set(s[0] for s in combined["suggestions"]),
-            key=lambda x: len([s for s in combined["suggestions"] if s[0] == x]),
-            reverse=True
-        )
 
         return combined
 
@@ -209,3 +204,67 @@ class CodeAnalyzer:
         st.subheader("Recommended Optimization Paths")
         for path in result.optimization_paths:
             st.write(f"📈 {path}")
+
+def render_implementation():
+    """Render the concept implementation explorer"""
+    st.title("Quantum Computing Implementation Explorer")
+
+    # Get all concepts from the documentation database
+    db = populate_database()
+    all_docs = db.get_all_documents()
+    concepts = []
+
+    for doc in all_docs:
+        if not doc.is_code:  # Only process documentation entries
+            concepts.append({
+                'name': doc.title.replace('.txt', '').replace(' Documentation', ''),
+                'file_title': doc.title,
+                'description': doc.content
+            })
+
+    # Display concept counter
+    st.info(f"Total Concepts: {len(concepts)}")
+    st.write("Explore comprehensive implementations of quantum computing concepts")
+
+    # Initialize session state for currently open concept
+    if 'open_concept' not in st.session_state:
+        st.session_state.open_concept = None
+
+    # Display concepts in a grid layout
+    col1, col2, col3 = st.columns(3)
+    cols = [col1, col2, col3]
+
+    for idx, concept in enumerate(concepts):
+        with cols[idx % 3]:
+            # Create button container with consistent height
+            st.markdown("""
+            <div style='text-align: center; margin-bottom: 1.5em; min-height: 80px;'>
+            """, unsafe_allow_html=True)
+
+            if st.button(
+                f"📚 {concept['name']}", 
+                key=f"btn_{idx}",
+                use_container_width=True
+            ):
+                st.session_state.open_concept = idx if st.session_state.open_concept != idx else None
+
+            # Display file title below button
+            st.markdown(f"""
+            <div style='font-size: 0.8em; color: #666; text-align: center; padding: 5px 0;'>
+            ({concept['file_title']})
+            </div>
+            </div>
+            """, unsafe_allow_html=True)
+
+    # Display content for selected concept
+    if st.session_state.open_concept is not None:
+        st.markdown("---")
+        concept = concepts[st.session_state.open_concept]
+        st.markdown(f"## {concept['name']} ({concept['file_title']})")
+        st.markdown(concept['description'])
+
+        # Extract and render equations if present
+        if "equation" in concept['description'].lower():
+            equations = re.findall(r'\$(.*?)\$', concept['description'])
+            for eq in equations:
+                st.latex(eq)
