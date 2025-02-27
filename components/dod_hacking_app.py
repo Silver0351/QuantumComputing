@@ -208,18 +208,19 @@ def render_dod_hacking_app():
         audio_fig = create_audio_mask_visualization(data_freq, mask_freq)
         st.plotly_chart(audio_fig)
 
-        # Add mathematical explanation with tooltip
+        # Add mathematical explanation
         st.write("### Signal Composition")
-        with st.expander("📐 Mathematical Framework", expanded=True):
-            render_math_equation(r"S(t) = \sum_{k=1}^{M} A_k \sin(2\pi f_k t + \phi_k) \cdot M(t)")
-            st.info("""
-            **Signal Components:**
-            - S(t): Final steganographic signal
-            - A_k: Carefully chosen amplitudes
-            - f_k: Frequency components
-            - φ_k: Phase relationships
-            - M(t): Masking function
-            """)
+        # Remove nested expander and use direct markdown
+        st.markdown("#### Mathematical Framework")
+        render_math_equation(r"S(t) = \sum_{k=1}^{M} A_k \sin(2\pi f_k t + \phi_k) \cdot M(t)")
+        st.info("""
+        **Signal Components:**
+        - S(t): Final steganographic signal
+        - A_k: Carefully chosen amplitudes
+        - f_k: Frequency components
+        - φ_k: Phase relationships
+        - M(t): Masking function
+        """)
 
     # Security Implementation
     st.header("Security Architecture")
