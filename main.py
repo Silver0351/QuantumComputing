@@ -2,6 +2,7 @@ import streamlit as st
 import graphviz as graphviz
 from components import code_analysis, architecture_viz, quantum_concepts
 from components.documentation_debug import debug_documentation_viewer
+from components.dod_hacking_app import render_dod_hacking_app
 from utils import code_highlighter
 
 def init_session_state():
@@ -26,7 +27,8 @@ def main():
     section = st.sidebar.radio(
         "Select Section",
         ["Introduction", "Quantum Concepts", "Architecture", 
-         "Code Implementation", "Interactive Examples", "Debug Documentation"]
+         "Code Implementation", "Interactive Examples", "Debug Documentation",
+         "DOD Hacking App"]
     )
 
     st.sidebar.progress(st.session_state.progress)
@@ -142,6 +144,9 @@ def main():
 
     elif section == "Debug Documentation":
         debug_documentation_viewer()
+
+    elif section == "DOD Hacking App":
+        render_dod_hacking_app()
 
 if __name__ == "__main__":
     main()
