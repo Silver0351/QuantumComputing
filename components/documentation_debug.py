@@ -40,6 +40,17 @@ def debug_documentation_viewer():
             add_debug_log(f"Documentation files: {len(documents)}")
             add_debug_log(f"Code files: {len([doc for doc in all_docs if doc.is_code])}")
 
+            # Create alphabetical list of all current pairs
+            add_debug_log("\nCurrent Document-Code Pairs:")
+            all_pairs = []
+            for doc in sorted(documents, key=lambda x: x.title):
+                pair_info = f"{doc.title} ↔ {doc.related_file if doc.related_file else 'NO MATCH'}"
+                all_pairs.append(pair_info)
+                add_debug_log(pair_info)
+
+            # Display total count
+            add_debug_log(f"\nTotal pairs found: {len(all_pairs)}")
+
             # Display unmatched documents
             unmatched_docs = [doc for doc in documents if not doc.related_file]
             if unmatched_docs:
