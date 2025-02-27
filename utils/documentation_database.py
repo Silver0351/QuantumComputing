@@ -47,7 +47,7 @@ def find_matching_file(base_name: str, code_files: List[Dict], is_looking_for_co
 
     # Special handling for known problematic pairs
     special_cases = {
-        'fractalencoding': 'Fractal encoding code.txt' if is_looking_for_code else 'Fractal encoding.txt',
+        'frarctalencoding': 'Frarctal encoding code.txt' if is_looking_for_code else 'Frarctal encoding.txt',
         'holographicamoeba': 'Holographic ameoba code.txt' if is_looking_for_code else 'Holographic ameoba.txt'
     }
 
@@ -56,7 +56,9 @@ def find_matching_file(base_name: str, code_files: List[Dict], is_looking_for_co
         expected_name = special_cases[normalized_base.replace(' ', '')]
         print(f"Handling special case: {expected_name}")
         for file in code_files:
-            if normalize_filename(file['name']) == normalize_filename(expected_name):
+            normalized_file = normalize_filename(file['name'])
+            normalized_expected = normalize_filename(expected_name)
+            if normalized_file == normalized_expected:
                 print(f"Found special case match: {file['name']}")
                 return file
 
