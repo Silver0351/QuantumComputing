@@ -10,6 +10,22 @@ def debug_documentation_viewer():
     """
     st.header("Documentation Analysis Debug View")
 
+    # Initialize debug log container
+    if 'debug_logs' not in st.session_state:
+        st.session_state.debug_logs = []
+
+    # Create a container for debug logs
+    debug_container = st.empty()
+
+    def add_debug_log(message):
+        timestamp = datetime.now().strftime("%H:%M:%S")
+        st.session_state.debug_logs.append(f"[{timestamp}] {message}")
+        # Keep only last 100 logs
+        if len(st.session_state.debug_logs) > 100:
+            st.session_state.debug_logs = st.session_state.debug_logs[-100:]
+        debug_text = "\n".join(st.session_state.debug_logs)
+        debug_container.text_area("Debug Logs", debug_text, height=200)
+
     if st.button("Analyze Documentation"):
         with st.spinner("Analyzing documentation and code..."):
             # Initialize and populate database
@@ -19,7 +35,18 @@ def debug_documentation_viewer():
             all_docs = doc_db.get_all_documents()
             documents = [doc for doc in all_docs if not doc.is_code]
 
-            st.write(f"Found {len(documents)} documentation entries")
+            # Debug information
+            add_debug_log(f"Total documents found: {len(all_docs)}")
+            add_debug_log(f"Documentation files: {len(documents)}")
+            add_debug_log(f"Code files: {len([doc for doc in all_docs if doc.is_code])}")
+
+            # Display unmatched documents
+            unmatched_docs = [doc for doc in documents if not doc.related_file]
+            if unmatched_docs:
+                st.warning("Unmatched Documentation Files:")
+                for doc in unmatched_docs:
+                    add_debug_log(f"Unmatched doc: {doc.title}")
+                    st.text(f"- {doc.title}")
 
             # Filter options
             concept_filter = st.multiselect(
@@ -29,13 +56,13 @@ def debug_documentation_viewer():
             )
 
             # Filter documents based on selection
-            filtered_docs = []
-            for doc in documents:
-                if not concept_filter or \
-                   any(concept in doc.concepts for concept in concept_filter):
-                    filtered_docs.append(doc)
+            filtered_docs = sorted([
+                doc for doc in documents 
+                if not concept_filter or 
+                any(concept in doc.concepts for concept in concept_filter)
+            ], key=lambda x: x.title)
 
-            st.write(f"Showing {len(filtered_docs)} documentation entries")
+            st.text(f"Displaying {len(filtered_docs)} documentation-code pairs")
 
             # Display documents with their related code
             for doc in filtered_docs:
@@ -46,6 +73,10 @@ def debug_documentation_viewer():
                         st.subheader("Documentation")
                         if doc.related_file:
                             st.info(f"Related code file: {doc.related_file}")
+                            add_debug_log(f"Processing pair: {doc.title} ↔ {doc.related_file}")
+                        else:
+                            st.warning("No related code file found")
+                            add_debug_log(f"No code file found for: {doc.title}")
 
                         st.write("### Concepts Found:")
                         for concept, terms in doc.concepts.items():
@@ -65,8 +96,10 @@ def debug_documentation_viewer():
                                             st.write(f"**{concept}:** {', '.join(terms)}")
                                 else:
                                     st.warning(f"No matching code segment found for: {doc.related_file}")
+                                    add_debug_log(f"Failed to retrieve code segment for: {doc.related_file}")
                             except Exception as e:
                                 st.error(f"Error loading code segment: {str(e)}")
+                                add_debug_log(f"Error processing code segment: {str(e)}")
 
                     # Content tabs
                     tabs = st.tabs([

@@ -18,27 +18,54 @@ class DocumentEntry:
 
 def normalize_filename(filename: str) -> str:
     """Normalize filename for comparison"""
-    return filename.lower().strip().replace(' ', '')
+    return (filename.lower()
+            .strip()
+            .replace('-', ' ')
+            .replace('_', ' ')
+            .replace('.txt', ''))
 
 def get_base_name(filename: str) -> str:
     """Extract base name from file name, removing 'code' suffix and extension"""
     print(f"Getting base name for: {filename}")
-    if filename.lower().endswith(' code.txt'):
+    filename_lower = filename.lower()
+
+    if filename_lower.endswith(' code.txt'):
         base_name = filename[:-9]  # Remove ' code.txt'
         print(f"Found code file, base name: {base_name}")
         return base_name
-    elif filename.lower().endswith('.txt'):
+    elif filename_lower.endswith('.txt'):
         base_name = filename[:-4]  # Remove '.txt'
         print(f"Found documentation file, base name: {base_name}")
         return base_name
     return filename
 
-def find_matching_file(filename: str, all_files: List[Dict]) -> Optional[Dict]:
+def find_matching_file(base_name: str, code_files: List[Dict], is_looking_for_code: bool = True) -> Optional[Dict]:
     """Find matching file using fuzzy matching"""
-    normalized_name = normalize_filename(filename)
-    for file in all_files:
-        if normalize_filename(file['name']) == normalized_name:
-            return file
+    normalized_base = normalize_filename(base_name)
+    print(f"Looking for matching {'code' if is_looking_for_code else 'readme'} file for: {base_name}")
+    print(f"Normalized base name: {normalized_base}")
+
+    # Try multiple variations
+    variations = [
+        f"{base_name} code.txt" if is_looking_for_code else f"{base_name}.txt",
+        f"{base_name.lower()} code.txt" if is_looking_for_code else f"{base_name.lower()}.txt",
+        f"{base_name.upper()} code.txt" if is_looking_for_code else f"{base_name.upper()}.txt",
+        f"{base_name.title()} code.txt" if is_looking_for_code else f"{base_name.title()}.txt"
+    ]
+
+    for variation in variations:
+        print(f"Trying variation: {variation}")
+        normalized_variation = normalize_filename(variation)
+        for file in code_files:
+            normalized_file = normalize_filename(file['name'])
+            if normalized_file == normalized_variation:
+                print(f"Found match: {file['name']}")
+                return file
+            elif normalized_file.replace(' code', '') == normalized_base:
+                print(f"Found match using base comparison: {file['name']}")
+                return file
+
+    print(f"No match found for {base_name}")
     return None
 
 class DocumentationDatabase:
@@ -154,13 +181,9 @@ def populate_database() -> DocumentationDatabase:
 
             readme_content = readme_content_response.text
 
-            # Look for matching code file with case-insensitive comparison
-            expected_code_name = f"{base_name} code.txt"
-            matching_code = None
-            for code_file in code_files:
-                if normalize_filename(code_file['name']) == normalize_filename(expected_code_name):
-                    matching_code = code_file
-                    break
+            # Find matching code file using the new function
+            matching_code = find_matching_file(base_name, code_files)
+            matched_name = matching_code['name'] if matching_code else None
 
             if matching_code:
                 # Get code content
@@ -174,7 +197,7 @@ def populate_database() -> DocumentationDatabase:
 
                 print(f"\nProcessing pair {total_pairs}:")
                 print(f"README: {readme_file['name']}")
-                print(f"CODE: {matching_code['name']}")
+                print(f"CODE: {matching_code['name']} (matched with {matched_name})")
 
                 # Add readme entry
                 readme_entry = DocumentEntry(
@@ -214,8 +237,7 @@ def populate_database() -> DocumentationDatabase:
                 processed_pairs.add(pair_key)
             else:
                 print(f"\nWARNING: No matching code file found for: {readme_file['name']}")
-                print(f"Expected code file name: {expected_code_name}")
-                print("Available code files (normalized):")
+                print(f"Available code files (normalized):")
                 for cf in code_files:
                     if cf['name'].lower().endswith(' code.txt'):
                         print(f"- {normalize_filename(cf['name'])}")
