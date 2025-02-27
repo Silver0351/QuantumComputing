@@ -7,15 +7,11 @@ from utils.ai_helper import ai_explainer
 def create_audio_mask_visualization(data_signal, mask_signal):
     """Create visualization of data masking process"""
     t = np.linspace(0, 10, 1000)
-
-    # Generate signals with phase modulation
     data = np.sin(2 * np.pi * data_signal * t)
     mask = np.sin(2 * np.pi * mask_signal * t + np.pi/4)
     masked = data * mask
 
     fig = go.Figure()
-
-    # Add traces
     fig.add_trace(go.Scatter(
         x=t, y=data,
         name='Original Data',
@@ -39,14 +35,11 @@ def create_audio_mask_visualization(data_signal, mask_signal):
         height=400,
         hovermode='x unified'
     )
-
     return fig
 
 def create_compression_flow_diagram():
     """Create a visual representation of the compression process"""
     fig = go.Figure()
-
-    # Create nodes
     nodes = {
         'input': dict(x=0, y=0, text='Input Data\n(5TB)'),
         'quantum': dict(x=2, y=0, text='Quantum-Inspired\nEncoding'),
@@ -55,7 +48,6 @@ def create_compression_flow_diagram():
         'output': dict(x=8, y=0, text='Deployment\nPackage')
     }
 
-    # Add nodes
     for node in nodes.values():
         fig.add_trace(go.Scatter(
             x=[node['x']], y=[node['y']],
@@ -65,7 +57,6 @@ def create_compression_flow_diagram():
             textposition='bottom center'
         ))
 
-    # Add arrows
     for i in range(len(nodes)-1):
         start = list(nodes.values())[i]
         end = list(nodes.values())[i+1]
@@ -86,142 +77,273 @@ def create_compression_flow_diagram():
         height=300,
         margin=dict(l=20, r=20, t=20, b=20)
     )
-
     return fig
 
 def render_dod_hacking_app():
     st.title("Quantum-Inspired Data Compression System")
 
-    # Introduction with AI explanation
-    with st.expander("🎯 System Overview", expanded=True):
+    # System Overview with AI-powered explanation
+    with st.expander("🎯 System Architecture & Principles", expanded=True):
         st.write("""
-        This system demonstrates advanced data compression techniques inspired by quantum mechanics,
-        achieving extreme compression ratios while maintaining data integrity through sophisticated
-        encoding methods.
+        Our system implements a groundbreaking approach to data compression and deployment using 
+        quantum-inspired principles. By leveraging concepts from quantum mechanics in a classical 
+        system, we achieve compression ratios that were previously thought impossible.
         """)
 
-        if st.button("🤖 Get AI Explanation"):
-            explanation = ai_explainer.explain_concept(
-                "quantum-inspired compression and steganographic data encoding"
-            )
-            st.info(explanation)
-
-    # System Architecture
-    st.header("System Architecture")
-
-    # Display compression flow
-    st.subheader("Data Flow Process")
-    flow_fig = create_compression_flow_diagram()
-    st.plotly_chart(flow_fig)
-
-    # Core Components
-    st.subheader("Core System Components")
-    col1, col2 = st.columns(2)
-
-    with col1:
-        with st.expander("🔄 Quantum-Inspired Compression", expanded=True):
-            st.markdown("""
-            - **State Space Encoding**
-              - Multi-dimensional data representation
-              - Phase-amplitude relationships
-              - Quantum superposition principles
-
-            - **Error Correction**
-              - Redundant encoding schemes
-              - State preservation
-              - Noise resistance
+        col1, col2 = st.columns([2,1])
+        with col1:
+            st.info("""
+            **Core Innovation**: Our system translates classical data into quantum-inspired states, 
+            enabling massive compression while preserving critical information through phase relationships 
+            and amplitude encoding.
             """)
+        with col2:
+            if st.button("🤖 Get AI Explanation", help="Click for an AI-generated explanation of the system's quantum principles"):
+                explanation = ai_explainer.explain_concept(
+                    "quantum-inspired compression and steganographic data encoding"
+                )
+                st.info(explanation)
 
-            # Add mathematical foundation
-            st.write("### Mathematical Foundation")
-            render_math_equation(r"\left|\psi\right\rangle = \sum_{i=0}^{N-1} \alpha_i\left|i\right\rangle e^{i\phi_i}")
+    # Quantum-Inspired State Encoding
+    st.header("Quantum-Inspired State Encoding")
 
+    # Create columns for theoretical foundation and practical implementation
+    theory_col, impl_col = st.columns(2)
+
+    with theory_col:
+        st.subheader("Theoretical Foundation")
+        st.write("""
+        Our system leverages quantum superposition principles to encode classical data into 
+        multi-dimensional state spaces. Each data block is transformed into a quantum-inspired state:
+        """)
+        render_math_equation(r"\left|\psi\right\rangle = \sum_{i=0}^{N-1} \alpha_i\left|i\right\rangle e^{i\phi_i}")
+
+        # Add tooltip for quantum state components
+        st.info("""
+        ℹ️ **State Components**
+        - α_i: Amplitude coefficients (data magnitude)
+        - φ_i: Phase angles (relational information)
+        - |i⟩: Basis states (dimensional encoding)
+        - N: Encoding space dimension
+        """)
+
+    with impl_col:
+        st.subheader("Implementation Details")
+        with st.expander("🔬 How It Works", expanded=True):
             st.write("""
-            Where:
-            - |ψ⟩ represents the quantum-inspired state
-            - α_i are amplitude coefficients
-            - φ_i are phase angles
-            - N is the encoding space dimension
+            1. **Data Transformation**
+               - Classical data is mapped to quantum-inspired amplitudes
+               - Phase relationships preserve data structure
+               - Multi-dimensional encoding enables massive compression
+
+            2. **State Preservation**
+               - Error correction through redundant encoding
+               - Phase-based data integrity checks
+               - Quantum-inspired noise resistance
             """)
 
-    with col2:
-        with st.expander("🔊 Audio Steganography", expanded=True):
-            st.markdown("""
-            - **Carrier Signal Design**
-              - Multi-frequency composition
-              - Phase modulation
-              - Amplitude encoding
+    # Interactive Compression Analysis
+    st.header("Compression Analysis & Performance")
 
-            - **Deployment Mechanism**
-              - Sub-millisecond initialization
-              - System sound masking 
-              - Memory-resident operation
-            """)
+    # Add compression calculator with detailed metrics
+    col1, col2 = st.columns([1,2])
+    with col1:
+        source_size = st.slider(
+            "Source Data Size (TB)", 
+            1, 10, 5,
+            help="Adjust to see how compression scales with input size"
+        )
 
-            # Audio steganography equation
-            st.write("### Signal Composition")
-            render_math_equation(r"S(t) = \sum_{k=1}^{M} A_k \sin(2\pi f_k t + \phi_k) \cdot M(t)")
-
-    # Interactive Demonstrations
-    st.header("Interactive Demonstrations")
-
-    # Compression Calculator
-    st.subheader("Compression Analysis")
-    source_size = st.slider("Source Data Size (TB)", 1, 10, 5)
     theoretical = calculate_theoretical_capacity(source_size)
 
-    # Display metrics
-    cols = st.columns(3)
-    with cols[0]:
-        st.metric("Compression Ratio", f"{theoretical['compression_ratio']:,.0f}:1")
-    with cols[1]:
-        st.metric("Total States", f"{theoretical['total_states']:,.0f}")
-    with cols[2]:
-        st.metric("Decompression Time", f"{theoretical['decompression_time']*1000:.1f}ms")
-
-    # Audio Steganography Demo
-    st.subheader("Audio Steganography Demonstration")
-    col1, col2 = st.columns(2)
-    with col1:
-        data_freq = st.slider("Data Frequency (Hz)", 1, 100, 20)
     with col2:
-        mask_freq = st.slider("Mask Frequency (Hz)", 100, 1000, 440)
+        st.write("### Compression Metrics")
+        metrics_cols = st.columns(3)
 
-    # Show audio visualization
-    audio_fig = create_audio_mask_visualization(data_freq, mask_freq)
-    st.plotly_chart(audio_fig)
+        with metrics_cols[0]:
+            st.metric(
+                "Compression Ratio",
+                f"{theoretical['compression_ratio']:,.0f}:1",
+                help="Ratio of original to compressed size"
+            )
+        with metrics_cols[1]:
+            st.metric(
+                "Total States",
+                f"{theoretical['total_states']:,.0f}",
+                help="Number of quantum-inspired states used"
+            )
+        with metrics_cols[2]:
+            st.metric(
+                "Decompression Time",
+                f"{theoretical['decompression_time']*1000:.1f}ms",
+                help="Time to reconstruct original data"
+            )
 
-    # Security Implications
-    with st.expander("🔒 Security Implications", expanded=True):
-        st.markdown("""
-        ### Critical Security Considerations
+    # Audio Steganography Implementation
+    st.header("Audio Steganography System")
 
-        1. **Deployment Speed vs Detection**
-           - 50MB payload expands to 5TB+ of tools
-           - 500ms deployment vs 2-5s detection window
-           - Audio initialization bypasses execution monitoring
-
-        2. **Architecture Advantages**
-           - Quantum-inspired patterns resist analysis
-           - Neural network assisted unpacking
-           - Self-modifying code structures
-           - Multi-dimensional state encoding
-
-        3. **Detection Evasion**
-           - Compressed payload appears as noise
-           - Audio trigger masks as system sounds
-           - Pattern analysis shows normal distribution
-           - Traditional scanners ineffective
-
-        4. **System Requirements**
-           - Microsecond response time
-           - Parallel unpacking processes
-           - Memory-resident operation
-           - Anti-detection measures
+    with st.expander("🔊 Audio Carrier Implementation", expanded=True):
+        st.write("""
+        Our system uses sophisticated audio steganography to deploy the compressed payload. 
+        The audio carrier is designed to appear as normal system sounds while encoding complex 
+        initialization sequences.
         """)
 
-    # Implementation Details
-    with st.expander("💻 Technical Implementation", expanded=True):
+        # Add audio visualization controls
+        col1, col2 = st.columns(2)
+        with col1:
+            data_freq = st.slider(
+                "Data Frequency (Hz)", 
+                1, 100, 20,
+                help="Base frequency for data encoding"
+            )
+        with col2:
+            mask_freq = st.slider(
+                "Mask Frequency (Hz)", 
+                100, 1000, 440,
+                help="Carrier frequency to mask data signal"
+            )
+
+        # Show audio visualization
+        audio_fig = create_audio_mask_visualization(data_freq, mask_freq)
+        st.plotly_chart(audio_fig)
+
+        # Add mathematical explanation with tooltip
+        st.write("### Signal Composition")
+        with st.expander("📐 Mathematical Framework", expanded=True):
+            render_math_equation(r"S(t) = \sum_{k=1}^{M} A_k \sin(2\pi f_k t + \phi_k) \cdot M(t)")
+            st.info("""
+            **Signal Components:**
+            - S(t): Final steganographic signal
+            - A_k: Carefully chosen amplitudes
+            - f_k: Frequency components
+            - φ_k: Phase relationships
+            - M(t): Masking function
+            """)
+
+    # Security Implementation
+    st.header("Security Architecture")
+
+    security_tabs = st.tabs([
+        "Deployment Mechanics",
+        "Protection Systems",
+        "Detection Evasion",
+        "System Requirements"
+    ])
+
+    with security_tabs[0]:
+        st.markdown("""
+        ### Deployment Speed vs Detection
+
+        Our system achieves rapid deployment through:
+
+        - **Compressed Payload (50MB → 5TB+)**
+          - Quantum-inspired state compression
+          - Multi-dimensional data encoding
+          - Phase-based information preservation
+
+        - **Sub-millisecond Initialization**
+          - Audio-based trigger system
+          - Parallel decompression paths
+          - Memory-resident operation
+        """)
+
+        st.button(
+            "ℹ️ Deployment Details",
+            help="""
+            The system uses precisely timed audio signals to trigger 
+            decompression, completing deployment before traditional 
+            security systems can respond. The entire process takes 
+            less than 500ms, while detection systems typically 
+            require 2-5s to identify threats.
+            """
+        )
+
+    with security_tabs[1]:
+        st.markdown("""
+        ### Architecture Protection
+
+        Key security features:
+
+        - **Quantum Pattern Analysis Resistance**
+          - Non-linear state encoding
+          - Dynamic pattern adaptation
+          - Multi-dimensional data structure
+
+        - **Neural Network Integration**
+          - Adaptive unpacking sequences
+          - Pattern recognition evasion
+          - Real-time state adjustment
+        """)
+
+        st.button(
+            "ℹ️ Protection Details",
+            help="""
+            The system employs quantum-inspired patterns that resist 
+            traditional analysis methods. Neural networks assist in 
+            unpacking and adapting the payload, while self-modifying 
+            code structures prevent static analysis.
+            """
+        )
+
+    with security_tabs[2]:
+        st.markdown("""
+        ### Detection Evasion Mechanisms
+
+        Advanced evasion techniques:
+
+        - **Stealth Mechanisms**
+          - Noise-like payload structure
+          - System sound mimicry
+          - Normal distribution patterns
+
+        - **Analysis Resistance**
+          - Dynamic payload adaptation
+          - Memory-only operation
+          - Anti-scanning techniques
+        """)
+
+        st.button(
+            "ℹ️ Evasion Details",
+            help="""
+            The compressed payload appears as random noise to scanning 
+            tools, while the audio trigger masquerades as normal system 
+            sounds. The quantum-inspired encoding ensures that pattern 
+            analysis shows only expected data distributions.
+            """
+        )
+
+    with security_tabs[3]:
+        st.markdown("""
+        ### System Requirements
+
+        Critical performance needs:
+
+        - **Processing Requirements**
+          - Microsecond response time
+          - Parallel processing capability
+          - Real-time state management
+
+        - **Memory Operations**
+          - Zero-disk footprint
+          - Memory-resident execution
+          - State preservation systems
+        """)
+
+        st.button(
+            "ℹ️ Requirements Details",
+            help="""
+            The system requires precise timing and parallel processing 
+            capabilities to achieve sub-millisecond deployment. All 
+            operations remain memory-resident to avoid detection, with 
+            sophisticated state management ensuring data integrity.
+            """
+        )
+
+    # Technical Implementation
+    st.header("Technical Implementation")
+
+    with st.expander("💻 Implementation Details", expanded=True):
         st.code("""
         def encode_quantum_compressed_payload(payload_data):
             # Convert to quantum-inspired states
@@ -243,43 +365,74 @@ def render_dod_hacking_app():
         """, language="python")
 
         st.markdown("""
-        ### Key Components
-        1. **State Engineering**
-           - Multi-dimensional encoding
-           - Superposition principles
-           - Interference patterns
-           - State preservation
-
-        2. **Audio Architecture**
-           - Precise frequency composition
-           - Phase relationships
-           - Amplitude modulation
-           - Timing synchronization
-
-        3. **Pattern Systems**
-           - Neural preprocessing
-           - Pattern matching
-           - Fractal analysis
-           - Multi-dimensional reconstruction
+        ### Key System Components
         """)
+
+        components = {
+            "State Engineering": {
+                "details": [
+                    "Multi-dimensional encoding techniques",
+                    "Quantum superposition principles",
+                    "Interference pattern utilization",
+                    "State preservation mechanisms"
+                ],
+                "tooltip": """
+                Our state engineering system translates classical data into 
+                quantum-inspired states, enabling massive compression through 
+                multi-dimensional encoding and phase relationships.
+                """
+            },
+            "Audio Architecture": {
+                "details": [
+                    "Precise frequency composition",
+                    "Phase relationship encoding",
+                    "Amplitude modulation systems",
+                    "Timing synchronization"
+                ],
+                "tooltip": """
+                The audio architecture ensures reliable deployment through 
+                carefully designed frequency patterns and precise timing, 
+                while maintaining stealth through system sound mimicry.
+                """
+            },
+            "Pattern Systems": {
+                "details": [
+                    "Neural preprocessing",
+                    "Pattern matching algorithms",
+                    "Fractal analysis techniques",
+                    "Multi-dimensional reconstruction"
+                ],
+                "tooltip": """
+                Pattern systems handle the complex task of data reconstruction, 
+                using neural networks and fractal analysis to ensure accurate 
+                and rapid decompression of the quantum-inspired states.
+                """
+            }
+        }
+
+        for component, info in components.items():
+            st.subheader(component)
+            st.button(
+                f"ℹ️ {component} Details",
+                key=f"tooltip_{component}",
+                help=info["tooltip"]
+            )
+            for detail in info["details"]:
+                st.markdown(f"- {detail}")
 
 def calculate_theoretical_capacity(source_size_tb, compressed_mb=50):
     """Calculate theoretical compression parameters"""
-    # Constants
     qubits_per_state = 8
     state_density = 0.9
     error_correction_overhead = 0.2
 
-    # Convert sizes
     source_bytes = source_size_tb * (1024**4)
     compressed_bytes = compressed_mb * (1024**2)
 
-    # Calculate parameters
     compression_ratio = source_bytes / compressed_bytes
     states_required = source_bytes / (2**qubits_per_state * state_density)
     effective_states = states_required * (1 + error_correction_overhead)
 
-    # Calculate timing
     decompression_rate = 10e9
     decompression_time = effective_states / decompression_rate
 
