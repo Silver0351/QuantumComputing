@@ -18,17 +18,22 @@ class DocumentEntry:
 
 def get_base_name(filename: str) -> str:
     """Extract base name from file name, removing 'code' suffix and extension"""
+    print(f"Getting base name for: {filename}")
     if filename.lower().endswith(' code.txt'):
-        return filename[:-9]  # Remove ' code.txt'
+        base_name = filename[:-9]  # Remove ' code.txt'
+        print(f"Found code file, base name: {base_name}")
+        return base_name
     elif filename.lower().endswith('.txt'):
-        return filename[:-4]  # Remove '.txt'
+        base_name = filename[:-4]  # Remove '.txt'
+        print(f"Found documentation file, base name: {base_name}")
+        return base_name
     return filename
 
 def get_related_filename(base_name: str, want_code_file: bool) -> str:
     """Get the related filename based on the base name"""
-    if want_code_file:
-        return f"{base_name} code.txt"  # Add space before 'code'
-    return f"{base_name}.txt"
+    related_file = f"{base_name} code.txt" if want_code_file else f"{base_name}.txt"
+    print(f"Creating related filename: {related_file} (code_file={want_code_file})")
+    return related_file
 
 class DocumentationDatabase:
     def __init__(self):
@@ -56,6 +61,10 @@ class DocumentationDatabase:
     def add_document(self, entry: DocumentEntry):
         """Add a document to the database"""
         try:
+            print(f"\nAdding document: {entry.title}")
+            print(f"Is code file: {entry.is_code}")
+            print(f"Related file: {entry.related_file}")
+
             self.cursor.execute('''
             INSERT INTO documents 
             (title, content, categories, is_code, related_file, concepts, timestamp)
@@ -70,7 +79,7 @@ class DocumentationDatabase:
                 entry.timestamp
             ))
             self.conn.commit()
-            print(f"Added document: {entry.title}")
+            print(f"Successfully added document: {entry.title}")
         except sqlite3.IntegrityError:
             print(f"Document already exists: {entry.title}")
 

@@ -17,6 +17,7 @@ class CodeLibrary:
         self.conn = sqlite3.connect(':memory:')
         self.cursor = self.conn.cursor()
         self._create_tables()
+        print("Initialized CodeLibrary")
 
     def _create_tables(self):
         """Create the necessary database tables"""
@@ -36,6 +37,9 @@ class CodeLibrary:
     def add_segment(self, segment: CodeSegment):
         """Add a code segment to the database"""
         try:
+            print(f"\nAdding code segment: {segment.title}")
+            print(f"Related documentation: {segment.related_doc}")
+
             self.cursor.execute('''
             INSERT INTO code_segments 
             (title, content, language, concepts, related_doc, timestamp)
@@ -49,15 +53,16 @@ class CodeLibrary:
                 segment.timestamp
             ))
             self.conn.commit()
-            print(f"Added code segment: {segment.title}")
+            print(f"Successfully added code segment: {segment.title}")
         except sqlite3.IntegrityError:
             print(f"Code segment already exists: {segment.title}")
 
     def get_segment(self, title: str) -> Optional[CodeSegment]:
         """Retrieve a code segment by title"""
-        print(f"Looking for code segment: {title}")
+        print(f"\nLooking for code segment: {title}")
         self.cursor.execute('SELECT * FROM code_segments WHERE title = ?', (title,))
         row = self.cursor.fetchone()
+
         if row:
             print(f"Found code segment: {row[1]}")
             return CodeSegment(
@@ -69,11 +74,36 @@ class CodeLibrary:
                 timestamp=row[6]
             )
         print(f"No code segment found for title: {title}")
+
+        # Try with explicit ' code.txt' suffix
+        if not title.lower().endswith(' code.txt'):
+            alternate_title = title[:-4] + ' code.txt' if title.lower().endswith('.txt') else title + ' code.txt'
+            print(f"Trying alternate title: {alternate_title}")
+            return self.get_segment(alternate_title)
+
         return None
 
     def get_all_segments(self) -> List[CodeSegment]:
         """Retrieve all code segments"""
         self.cursor.execute('SELECT * FROM code_segments')
+        return [
+            CodeSegment(
+                title=row[1],
+                content=row[2],
+                language=row[3],
+                concepts=json.loads(row[4]),
+                related_doc=row[5],
+                timestamp=row[6]
+            )
+            for row in self.cursor.fetchall()
+        ]
+
+    def search_by_concept(self, concept: str) -> List[CodeSegment]:
+        """Search code segments by quantum computing concept"""
+        self.cursor.execute(
+            'SELECT * FROM code_segments WHERE concepts LIKE ?',
+            (f'%{concept}%',)
+        )
         return [
             CodeSegment(
                 title=row[1],
@@ -135,21 +165,3 @@ def detect_language(content: str) -> str:
     if not any(scores.values()):
         return 'text'
     return max(scores.items(), key=lambda x: x[1])[0]
-
-def search_by_concept(self, concept: str) -> List[CodeSegment]:
-        """Search code segments by quantum computing concept"""
-        self.cursor.execute(
-            'SELECT * FROM code_segments WHERE concepts LIKE ?',
-            (f'%{concept}%',)
-        )
-        return [
-            CodeSegment(
-                title=row[1],
-                content=row[2],
-                language=row[3],
-                concepts=json.loads(row[4]),
-                related_doc=row[5],
-                timestamp=row[6]
-            )
-            for row in self.cursor.fetchall()
-        ]
