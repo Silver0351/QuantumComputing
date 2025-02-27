@@ -221,30 +221,30 @@ def render_implementation():
         if not doc.is_code:
             concept_name = doc.title.replace('.txt', '').replace(' Documentation', '')
             print(f"Adding concept: {concept_name}")
-            concept_description = ""
+
+            # Extract first paragraph as brief description
+            brief_description = ""
             if doc.content:
-                # Extract first paragraph as brief description
                 paragraphs = doc.content.split('\n\n')
                 for p in paragraphs:
                     if p.strip() and not p.startswith('#'):
-                        concept_description = p.strip()
+                        brief_description = p.strip()
                         break
 
             concepts.append({
                 'name': concept_name,
-                'description': concept_description,
+                'brief_description': brief_description,
                 'file_title': doc.title,
                 'full_content': doc.content
             })
 
-    # Display concept counter
-    st.info(f"Total Concepts Available: {len(concepts)}")
-
     # Create tabs for different views
     overview_tab, details_tab = st.tabs(["Concept Overview", "Implementation Details"])
 
-    # Concept Overview Tab
+    # Display concept counter in overview tab
     with overview_tab:
+        st.info(f"Total Concepts Available: {len(concepts)}")
+
         # Display concepts in a grid
         for idx in range(0, len(concepts), 3):
             cols = st.columns(3)
@@ -254,11 +254,14 @@ def render_implementation():
                     concept = concepts[concept_idx]
                     with col:
                         st.markdown(f"### {concept['name']}")
-                        if concept['description']:
-                            st.write(concept['description'][:200] + "..." if len(concept['description']) > 200 else concept['description'])
+                        if concept['brief_description']:
+                            description = concept['brief_description']
+                            if len(description) > 200:
+                                description = description[:200] + "..."
+                            st.write(description)
                         st.caption(concept['file_title'])
 
-    # Implementation Details Tab
+    # Implementation Details tab
     with details_tab:
         # Sidebar for concept selection
         selected_concept = st.sidebar.selectbox(
@@ -272,43 +275,47 @@ def render_implementation():
             concept = next(c for c in concepts if c['name'] == selected_concept)
 
             try:
-                # Parse content sections
+                # Parse sections from content
                 content = concept['full_content']
                 sections = {
-                    "Description": [],
-                    "Mathematical Framework": [],
-                    "Implementation": [],
-                    "Examples": []
+                    "Description": "",
+                    "Mathematical Framework": "",
+                    "Implementation": "",
+                    "Examples": ""
                 }
 
+                # Parse the content into sections
                 current_section = "Description"
+                current_content = []
+
                 for line in content.split('\n'):
-                    if line.strip().startswith('#'):
+                    if line.strip().startswith('#') and not line.startswith('###'):
                         section_name = line.strip().lstrip('#').strip()
                         if section_name in sections:
+                            if current_content:
+                                sections[current_section] = '\n'.join(current_content)
                             current_section = section_name
+                            current_content = []
                             continue
-                    sections[current_section].append(line)
+                    current_content.append(line)
 
-                # Convert lists to strings
-                for section in sections:
-                    sections[section] = '\n'.join(sections[section])
+                # Add the last section
+                if current_content:
+                    sections[current_section] = '\n'.join(current_content)
 
-                # Create section tabs
+                # Create tabs for sections
                 section_tabs = st.tabs(list(sections.keys()))
 
                 # Description tab
                 with section_tabs[0]:
-                    if sections["Description"].strip():
-                        st.markdown(sections["Description"])
-                    else:
-                        st.info("No description available.")
+                    st.markdown(sections["Description"])
 
                 # Mathematical Framework tab
                 with section_tabs[1]:
                     math_content = sections["Mathematical Framework"]
                     if math_content.strip():
-                        parts = re.split(r'(\$.*?\$)', math_content, flags=re.DOTALL)
+                        # Split into text and equations
+                        parts = re.split(r'(\$.*?\$)', math_content)
                         for part in parts:
                             if part.startswith('$') and part.endswith('$'):
                                 render_math_equation(part[1:-1])
@@ -321,12 +328,13 @@ def render_implementation():
                 with section_tabs[2]:
                     impl_content = sections["Implementation"]
                     if impl_content.strip():
+                        # Split into text and code blocks
                         parts = re.split(r'(```.*?```)', impl_content, flags=re.DOTALL)
                         for part in parts:
                             if part.strip().startswith('```'):
                                 lines = part.split('\n')
                                 if len(lines) > 1:
-                                    lang = lines[0].replace('```', '').strip()
+                                    lang = lines[0].replace('```', '').strip() or 'python'
                                     code = '\n'.join(lines[1:-1])
                                     st.code(code, language=lang)
                             elif part.strip():
@@ -338,12 +346,13 @@ def render_implementation():
                 with section_tabs[3]:
                     examples_content = sections["Examples"]
                     if examples_content.strip():
+                        # Split into text and code blocks
                         parts = re.split(r'(```.*?```)', examples_content, flags=re.DOTALL)
                         for part in parts:
                             if part.strip().startswith('```'):
                                 lines = part.split('\n')
                                 if len(lines) > 1:
-                                    lang = lines[0].replace('```', '').strip()
+                                    lang = lines[0].replace('```', '').strip() or 'python'
                                     code = '\n'.join(lines[1:-1])
                                     st.code(code, language=lang)
                             elif part.strip():
