@@ -163,7 +163,14 @@ def populate_database() -> DocumentationDatabase:
             if content_response.status_code == 200:
                 content = content_response.text
                 is_code = file['name'].lower().endswith('code.txt')
-                base_name = file['name'][:-8] if is_code else file['name'][:-4]
+
+                # Handle filenames and relationships
+                if is_code:
+                    base_name = file['name'][:-8]  # Remove 'code.txt'
+                    related_doc = f"{base_name}.txt"
+                else:
+                    base_name = file['name'][:-4]  # Remove '.txt'
+                    related_doc = f"{base_name}code.txt"
 
                 # Create document entry
                 entry = DocumentEntry(
@@ -171,7 +178,7 @@ def populate_database() -> DocumentationDatabase:
                     content=content,
                     categories=['code'] if is_code else ['documentation'],
                     is_code=is_code,
-                    related_file=f"{base_name}{'code.txt' if not is_code else '.txt'}",
+                    related_file=related_doc,
                     concepts=analyze_file_content(content),
                     timestamp=datetime.now().isoformat()
                 )
@@ -186,7 +193,7 @@ def populate_database() -> DocumentationDatabase:
                         content=content,
                         language=detect_language(content),
                         concepts=analyze_code_content(content),
-                        related_doc=f"{base_name}.txt",
+                        related_doc=related_doc,
                         timestamp=datetime.now().isoformat()
                     )
                     db.code_library.add_segment(code_segment)

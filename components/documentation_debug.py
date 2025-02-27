@@ -62,13 +62,17 @@ def debug_documentation_viewer():
                     with col2:
                         st.subheader("Associated Code")
                         if doc.related_file:
-                            # Find matching code segment from the code library
-                            related_code = doc_db.code_library.get_segment(doc.related_file)
-                            if related_code:
-                                st.code(related_code.content, language=related_code.language)
-                                if related_code.concepts:
+                            # Find matching code segment
+                            if doc.is_code:
+                                code_segment = doc_db.code_library.get_segment(doc.title)
+                            else:
+                                code_segment = doc_db.code_library.get_segment(doc.related_file)
+
+                            if code_segment:
+                                st.code(code_segment.content, language=code_segment.language)
+                                if code_segment.concepts:
                                     st.write("### Code Concepts:")
-                                    for concept, terms in related_code.concepts.items():
+                                    for concept, terms in code_segment.concepts.items():
                                         st.write(f"**{concept}:** {', '.join(terms)}")
                             else:
                                 st.warning("No matching code segment found")
