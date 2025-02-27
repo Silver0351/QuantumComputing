@@ -991,7 +991,7 @@ The quantum memory interfaces with various components:
            - Preparation fidelity > 99.9%
            - Phase precision < 0.01 rad
            - Amplitude precision < 0.1%
-           - Error rates < 10⁻⁴
+           - Error rates < 10-⁴
 
         2. **Operation Speed**
            - Preparation time < 100ns
