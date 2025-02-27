@@ -3,15 +3,36 @@ from data.quantum_concepts import QUANTUM_CONCEPTS
 from utils.ai_helper import ai_explainer
 from utils.math_renderer import render_quantum_state, render_math_equation, render_circuit_equation
 from utils.documentation_database import populate_database
-from math import cos, sin
+from math import cos, sin, pi
 import numpy as np
+import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d import Axes3D
+
+def visualize_cymatic_pattern(frequencies, amplitudes):
+    """Create a 3D visualization of cymatic patterns"""
+    fig = plt.figure(figsize=(8, 6))
+    ax = fig.add_subplot(111, projection='3d')
+
+    x = np.linspace(0, 10, 100)
+    y = np.linspace(0, 10, 100)
+    X, Y = np.meshgrid(x, y)
+
+    Z = np.zeros_like(X)
+    for f, a in zip(frequencies, amplitudes):
+        Z += a * np.sin(f * X) * np.sin(f * Y)
+
+    ax.plot_surface(X, Y, Z, cmap='viridis')
+    ax.set_xlabel('X')
+    ax.set_ylabel('Y')
+    ax.set_zlabel('Amplitude')
+
+    return fig
 
 def get_concept_categories():
     """Get all concepts organized by categories from the documentation database"""
     db = populate_database()
     all_docs = db.get_all_documents()
 
-    # Organize concepts by category
     categorized_concepts = {
         'quantum_states': [],
         'quantum_gates': [],
@@ -34,25 +55,23 @@ def get_concept_categories():
 def render_concepts():
     st.header("Quantum Computing Concepts")
 
-    # Get all concepts from database
     concept_categories = get_concept_categories()
 
-    # Create tabs for main categories
     concept_tabs = st.tabs([
         "Quantum States & Operations",
         "Topological Protection",
         "Error Correction",
         "System Integration",
-        "Concept Browser"
+        "Practical Examples"
     ])
 
     with concept_tabs[0]:
         st.subheader("Quantum States and Operations")
 
-        # Interactive state visualization
         st.write("""
         Quantum states and operations form the foundation of our topological architecture.
         These concepts enable robust quantum information processing through geometric protection.
+        Below is an interactive demonstration of quantum state manipulation and visualization.
         """)
 
         col1, col2 = st.columns(2)
@@ -61,7 +80,7 @@ def render_concepts():
             beta = (1 - alpha**2)**0.5
 
         with col2:
-            phase = st.slider("Phase angle (φ)", 0.0, 2*3.14159, 0.0, 0.01)
+            phase = st.slider("Phase angle (φ)", 0.0, 2*pi, 0.0, 0.01)
             beta = beta * complex(cos(phase), sin(phase))
 
         # Display quantum state
@@ -70,7 +89,7 @@ def render_concepts():
             f"|ψ⟩ = {alpha:.3f}|0⟩ + {beta:.3f}|1⟩"
         )
 
-        # Gate operations
+        # Gate operations with explanations
         st.subheader("Quantum Gate Operations")
         gate_choice = st.selectbox(
             "Select a quantum gate",
@@ -81,27 +100,32 @@ def render_concepts():
             "Hadamard": {
                 "matrix": r"H = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}",
                 "effect": r"|0⟩ \rightarrow \frac{1}{\sqrt{2}}(|0⟩ + |1⟩)",
-                "system_role": "Creates superposition states for quantum parallelism"
+                "system_role": "Creates superposition states for quantum parallelism",
+                "implementation": "Used in our system for initializing quantum data encoding"
             },
             "CNOT": {
                 "matrix": r"CNOT = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix}",
                 "effect": r"|1⟩|x⟩ \rightarrow |1⟩|x \oplus 1⟩",
-                "system_role": "Implements controlled operations for error correction"
+                "system_role": "Implements controlled operations for error correction",
+                "implementation": "Critical for implementing error detection circuits"
             },
             "Phase": {
                 "matrix": r"S = \begin{pmatrix} 1 & 0 \\ 0 & i \end{pmatrix}",
                 "effect": r"|1⟩ \rightarrow i|1⟩",
-                "system_role": "Provides phase control for topological operations"
+                "system_role": "Provides phase control for topological operations",
+                "implementation": "Used in topological braiding operations"
             },
             "Toffoli": {
                 "matrix": r"T = |0⟩⟨0|\otimes I \otimes I + |1⟩⟨1|\otimes CNOT",
                 "effect": r"|a,b,c⟩ \rightarrow |a,b,c \oplus (a \cdot b)⟩",
-                "system_role": "Implements universal quantum computation primitives"
+                "system_role": "Implements universal quantum computation primitives",
+                "implementation": "Forms the basis for complex quantum algorithms"
             }
         }
 
         st.write(f"### {gate_choice} Gate")
         st.write(f"**System Role:** {gates[gate_choice]['system_role']}")
+        st.write(f"**Implementation:** {gates[gate_choice]['implementation']}")
         st.write("Matrix representation:")
         render_math_equation(gates[gate_choice]["matrix"])
         st.write("Effect on quantum states:")
@@ -169,34 +193,57 @@ def render_concepts():
                 st.write(explanation)
 
     with concept_tabs[4]:
-        st.subheader("Concept Browser")
-        st.write("Explore all quantum computing concepts in our system")
+        st.subheader("Practical Examples")
+        st.write("""
+        Our system implements quantum-inspired algorithms using classical systems.
+        Below is a demonstration of our Cymatic Data Network, which uses wave patterns
+        to encode and process information, inspired by quantum mechanical principles.
+        """)
 
-        # Filter by category
-        selected_category = st.selectbox(
-            "Filter by category",
-            list(concept_categories.keys())
-        )
+        # Interactive Cymatic visualization
+        st.write("### Cymatic Data Encoding")
+        num_waves = st.slider("Number of wave components", 1, 5, 3)
 
-        # Display concepts
-        for concept in concept_categories[selected_category]:
-            with st.expander(f"📚 {concept.title()}"):
-                # Get concept details from AI explainer
-                details = ai_explainer.get_concept_details(concept)
+        frequencies = []
+        amplitudes = []
+        for i in range(num_waves):
+            col1, col2 = st.columns(2)
+            with col1:
+                freq = st.slider(f"Frequency {i+1}", 0.1, 5.0, 1.0, 0.1)
+                frequencies.append(freq)
+            with col2:
+                amp = st.slider(f"Amplitude {i+1}", 0.0, 1.0, 0.5, 0.1)
+                amplitudes.append(amp)
 
-                st.write("### Basic Explanation")
-                st.write(details['explanation'])
+        # Create and display the visualization
+        fig = visualize_cymatic_pattern(frequencies, amplitudes)
+        st.pyplot(fig)
+        plt.close(fig)
 
-                if details['math_formulation']:
-                    st.write("### Mathematical Formulation")
-                    render_math_equation(details['math_formulation'])
+        st.write("""
+        ### Implementation Details
+        The Cymatic Data Network demonstrates several quantum-inspired principles:
+        1. **Superposition**: Multiple wave patterns combine to create complex states
+        2. **Interference**: Wave patterns interact constructively and destructively
+        3. **State Measurement**: Pattern analysis extracts encoded information
+        4. **Error Correction**: Redundant encoding provides noise resistance
+        """)
 
-                if details['examples']:
-                    st.write("### Examples")
-                    for example in details['examples']:
-                        st.write(f"- {example}")
+        # Example code
+        st.write("### Example Implementation")
+        st.code("""
+        def encode_data(self, data):
+            '''
+            Encode numerical data into wave patterns
+            '''
+            frequencies = np.linspace(20, 20000, len(data))
+            amplitudes = data / np.max(np.abs(data))
+            phases = np.random.uniform(0, 2 * np.pi, len(data))
 
-                if details['applications']:
-                    st.write("### Applications in Our System")
-                    for app in details['applications']:
-                        st.write(f"- {app}")
+            # Generate wave patterns
+            sine_waves = [
+                amplitudes[i] * np.sin(2 * np.pi * frequencies[i] * time + phases[i])
+                for i in range(len(data))
+            ]
+            return sine_waves
+        """, language="python")
