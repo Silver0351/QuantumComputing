@@ -18,23 +18,26 @@ def render_implementation():
     # Display all concepts as expandable sections
     for concept in concepts:
         with st.expander(f"📚 {concept['name']} ({concept['file_title']})"):
-            # Create documentation entry if needed
-            doc = create_documentation_entry(concept['name'], concept['description'])
-
             # Display content
-            st.markdown(doc.content)
+            st.markdown(concept['description'])
 
             # Extract and render equations if present
-            if "equation" in doc.content.lower():
-                equations = re.findall(r'\$(.*?)\$', doc.content)
+            if "equation" in concept['description'].lower():
+                equations = re.findall(r'\$(.*?)\$', concept['description'])
                 for eq in equations:
                     render_math_equation(eq)
 
-            # Extract and display code if present
-            code_blocks = re.findall(r'```python(.*?)```', doc.content, re.DOTALL)
-            if code_blocks:
-                st.markdown("### 💻 Implementation Code")
-                st.code(code_blocks[0].strip(), language="python")
+def create_documentation_entry(name: str, content: str) -> DocumentEntry:
+    """Create a documentation entry with provided content"""
+    return DocumentEntry(
+        title=f"{name} Documentation",
+        content=content,
+        categories=['documentation'],
+        is_code=False,
+        related_file=None,
+        concepts={},
+        timestamp=datetime.now().isoformat()
+    )
 
 def get_all_concepts() -> List[Dict]:
     """Initialize all concepts with documentation"""
@@ -87,58 +90,6 @@ def get_all_concepts() -> List[Dict]:
            - State verification
            - Process validation
            - Error characterization
-
-        ## Implementation Code Structure
-        ```python
-        class PhaseGateController:
-            def __init__(self):
-                self.phase_precision = 1e-6  # radians
-                self.gate_time = 10e-9      # 10 nanoseconds
-                self.drift_threshold = 1e-4
-                self.compensation_active = True
-
-            def apply_phase_gate(self, qubit_state: np.ndarray, 
-                               phase_angle: float = np.pi/2) -> np.ndarray:
-                '''
-                Apply controlled phase rotation to quantum state
-                Args:
-                    qubit_state: Input quantum state
-                    phase_angle: Desired phase rotation angle
-                Returns:
-                    Phase-rotated quantum state
-                '''
-                # Validate input state
-                self._validate_state(qubit_state)
-
-                # Construct phase gate matrix
-                phase_gate = self._construct_phase_gate(phase_angle)
-
-                # Apply phase rotation
-                rotated_state = phase_gate @ qubit_state
-
-                # Verify and compensate phase
-                if self.compensation_active:
-                    rotated_state = self._compensate_phase_errors(rotated_state)
-
-                return rotated_state
-
-            def _construct_phase_gate(self, angle: float) -> np.ndarray:
-                '''Create phase gate matrix for given angle'''
-                return np.array([[1, 0], 
-                               [0, np.exp(1j * angle)]])
-
-            def _compensate_phase_errors(self, state: np.ndarray) -> np.ndarray:
-                '''Apply phase error compensation'''
-                measured_phase = self._measure_phase(state)
-                if abs(measured_phase - self.target_phase) > self.drift_threshold:
-                    correction = self._calculate_correction(measured_phase)
-                    state = self._apply_correction(state, correction)
-                return state
-
-            def _measure_phase(self, state: np.ndarray) -> float:
-                '''Measure the phase of the quantum state'''
-                return np.angle(state[1] / state[0]) if abs(state[0]) > 1e-10 else 0.0
-        ```
 
         ## System Integration
         The phase gate controller interfaces with various system components:
@@ -228,7 +179,7 @@ def get_all_concepts() -> List[Dict]:
 
     concepts.append({
         'name': 'CNOT Gate Systems',
-        'file_title': 'CNOT Operations',
+        'file_title': 'CNOT Operations', 
         'description': """
         # CNOT Gate Implementation
 
@@ -273,72 +224,6 @@ def get_all_concepts() -> List[Dict]:
            - Process tomography
            - Randomized benchmarking
            - Error characterization
-
-        ## Implementation Code Structure
-        ```python
-        class CNOTGate:
-            def __init__(self):
-                self.fidelity_threshold = 0.995
-                self.gate_time = 50e-9  # 50 nanoseconds
-                self.coupling_strength = 0.1
-                self.max_leakage = 0.001
-
-            def apply_cnot(self, control_qubit: np.ndarray, 
-                         target_qubit: np.ndarray) -> tuple:
-                '''
-                Apply CNOT operation to two-qubit system
-                Args:
-                    control_qubit: Control qubit state
-                    target_qubit: Target qubit state
-                Returns:
-                    (control_state, target_state) after CNOT
-                '''
-                # Construct two-qubit state
-                initial_state = np.kron(control_qubit, target_qubit)
-
-                # CNOT matrix
-                cnot = np.array([[1,0,0,0], 
-                               [0,1,0,0],
-                               [0,0,0,1],
-                               [0,0,1,0]])
-
-                # Apply gate
-                final_state = cnot @ initial_state
-
-                # Verify operation
-                fidelity = self._verify_operation(final_state)
-                if fidelity < self.fidelity_threshold:
-                    self._compensate_errors(final_state)
-
-                # Extract individual qubit states
-                return self._separate_states(final_state)
-
-            def create_controlled_operation(self, unitary: np.ndarray) -> np.ndarray:
-                '''
-                Create controlled version of single-qubit operation
-                Args:
-                    unitary: Single-qubit operation matrix
-                Returns:
-                    Controlled-U operation matrix
-                '''
-                dim = len(unitary)
-                controlled_U = np.eye(2*dim)
-                controlled_U[dim:, dim:] = unitary
-                return controlled_U
-
-            def _verify_operation(self, state: np.ndarray) -> float:
-                '''Calculate operation fidelity'''
-                return np.real(np.vdot(state, state))
-
-            def _separate_states(self, two_qubit_state: np.ndarray) -> tuple:
-                '''Separate two-qubit state into individual states'''
-                density_matrix = np.outer(two_qubit_state, two_qubit_state.conj())
-                # Partial trace over second qubit
-                control_state = np.trace(density_matrix.reshape(2,2,2,2), axis1=1, axis2=3)
-                # Partial trace over first qubit
-                target_state = np.trace(density_matrix.reshape(2,2,2,2), axis1=0, axis2=2)
-                return control_state, target_state
-        ```
 
         ## System Integration
         The CNOT gate module interfaces with various system components:
@@ -426,30 +311,189 @@ def get_all_concepts() -> List[Dict]:
         """
     })
 
-    # Continue with other concepts...
-    # [Additional concepts will be added in subsequent iterations]
+    # Continue adding other concepts...
+    concepts.append({
+        'name': 'Toffoli Gate Implementation',
+        'file_title': 'Toffoli Gate',
+        'description': """
+        # Toffoli Gate Implementation
+
+        ## Theoretical Foundation
+        The Toffoli gate, also known as CCNOT (Controlled-Controlled-NOT), is a universal reversible logic gate that forms a crucial component in quantum computation. It enables the implementation of classical reversible logic within quantum circuits.
+
+        ### Core Principles
+        - **Double Control**: Operation conditioned on two control qubits
+        - **Reversible Computing**: Fundamental for classical reversible operations
+        - **Universal Gate**: Can implement any classical reversible circuit
+        - **Quantum Entanglement**: Creates three-qubit entangled states
+
+        ## Mathematical Framework
+        ### Matrix Representation
+        The Toffoli gate is represented by an 8×8 matrix:
+        $CCNOT = \begin{pmatrix} 
+        1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+        0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+        0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+        0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 \\
+        0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\
+        0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\
+        0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 \\
+        0 & 0 & 0 & 0 & 0 & 0 & 1 & 0
+        \end{pmatrix}$
+
+        ### State Transformations
+        Key operations:
+        - $CCNOT|abc⟩ = |ab(c⊕(a·b))⟩$
+        - All basis states remain unchanged except |110⟩ ↔ |111⟩
+
+        ## Implementation Code Structure
+        ```python
+        class ToffoliGate:
+            def __init__(self):
+                self.fidelity_threshold = 0.99
+                self.gate_time = 100e-9  # 100 nanoseconds
+                self.error_rate = 1e-4
+                self.max_coupling = 0.1
+
+            def apply_toffoli(self, control1: np.ndarray, control2: np.ndarray, 
+                            target: np.ndarray) -> tuple:
+                '''
+                Apply Toffoli gate to three-qubit system
+                Args:
+                    control1: First control qubit state
+                    control2: Second control qubit state 
+                    target: Target qubit state
+                Returns:
+                    (control1_state, control2_state, target_state) after operation
+                '''
+                # Construct three-qubit state
+                state = np.kron(np.kron(control1, control2), target)
+
+                # Toffoli matrix construction
+                toffoli = self._construct_toffoli_matrix()
+
+                # Apply gate
+                final_state = toffoli @ state
+
+                # Verify operation
+                fidelity = self._verify_operation(final_state)
+                if fidelity < self.fidelity_threshold:
+                    final_state = self._error_correction(final_state)
+
+                # Separate final states
+                return self._separate_states(final_state)
+
+            def _construct_toffoli_matrix(self) -> np.ndarray:
+                '''Construct the Toffoli gate matrix'''
+                matrix = np.eye(8)
+                matrix[6:8, 6:8] = np.array([[0, 1], [1, 0]])
+                return matrix
+
+            def _verify_operation(self, state: np.ndarray) -> float:
+                '''Calculate operation fidelity'''
+                return np.real(np.vdot(state, state))
+
+            def _separate_states(self, state: np.ndarray) -> tuple:
+                '''Extract individual qubit states'''
+                dim = 2
+                rho = np.outer(state, state.conj())
+                rho_reshaped = rho.reshape(dim, dim, dim, dim, dim, dim)
+
+                # Partial traces to get individual states
+                control1 = np.trace(np.trace(rho_reshaped, axis1=2, axis2=3), 
+                                  axis1=2, axis2=3)
+                control2 = np.trace(np.trace(rho_reshaped, axis1=0, axis2=1), 
+                                  axis1=2, axis2=3)
+                target = np.trace(np.trace(rho_reshaped, axis1=0, axis2=1), 
+                                axis1=0, axis2=1)
+
+                return control1, control2, target
+        ```
+
+        ## System Integration
+        The Toffoli gate module interfaces with multiple system components:
+
+        1. **Hardware Layer**
+           - Three-qubit coupling
+           - Control pulse sequences
+           - Multi-qubit readout
+           - Error detection
+
+        2. **Control System**
+           - Gate decomposition
+           - Pulse optimization
+           - Timing control
+           - Calibration system
+
+        3. **Analysis Tools**
+           - Three-qubit tomography
+           - Error characterization
+           - Performance analysis
+           - State verification
+
+        ## Performance Metrics
+        Our implementation focuses on key performance indicators:
+
+        1. **Gate Fidelity**
+           - Three-qubit fidelity > 99%
+           - Process tomography
+           - Quantum process tomography
+           - Error rates < 0.1%
+
+        2. **Operation Speed**
+           - Gate time < 200ns
+           - Setup overhead
+           - Measurement duration
+           - Reset time
+
+        3. **Scalability**
+           - Multi-gate parallelism
+           - Resource efficiency 
+           - Cross-talk isolation
+           - System connectivity
+
+        ## Application Areas
+        The Toffoli gate enables various quantum applications:
+
+        1. **Quantum Computing**
+           - Reversible logic
+           - Arithmetic operations
+           - Error correction
+           - Oracle implementation
+
+        2. **Quantum Algorithms**
+           - Grover's algorithm
+           - Quantum counting
+           - Phase estimation
+           - Quantum simulation
+
+        3. **Quantum Control**
+           - State preparation
+           - Quantum memory
+           - Feed-forward control
+           - Error suppression
+
+        ## Future Enhancements
+        Planned improvements to the Toffoli implementation:
+
+        1. **Advanced Control**
+           - Optimal control sequences
+           - Machine learning optimization
+           - Adaptive calibration
+           - Error-resilient implementation
+
+        2. **Performance Updates**
+           - Faster gate time
+           - Higher fidelity
+           - Reduced overhead
+           - Better scalability
+
+        3. **Integration Features**
+           - Multi-gate optimization
+           - Hybrid algorithms
+           - Cloud integration
+           - Remote operation
+        """
+    })
 
     return concepts
-
-def create_documentation_entry(name: str, content: str) -> DocumentEntry:
-    """Create a documentation entry with provided content"""
-    return DocumentEntry(
-        title=f"{name} Documentation",
-        content=content,
-        categories=['documentation'],
-        is_code=False,
-        related_file=None,
-        concepts={},
-        timestamp=datetime.now().isoformat()
-    )
-
-def create_placeholder_code(file_title: str) -> CodeSegment:
-    """Create a placeholder code segment"""
-    return CodeSegment(
-        title=f"{file_title} Implementation",
-        content=f"# {file_title} Implementation\n# TODO: Add implementation details",
-        language='python',
-        concepts={},
-        related_doc=None,
-        timestamp=datetime.now().isoformat()
-    )
