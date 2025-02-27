@@ -156,7 +156,7 @@ class DocumentationDatabase:
         ]
 
 def populate_database() -> DocumentationDatabase:
-    """Populate the database with documents from both repositories"""
+    """Populate the database with documents from both repositories, falling back to sample data if API calls fail."""
     db = DocumentationDatabase()
     processed_pairs = set()  # Track processed pairs to avoid duplicates
 
@@ -169,6 +169,79 @@ def populate_database() -> DocumentationDatabase:
 
     if readme_response.status_code != 200 or code_response.status_code != 200:
         print(f"Error fetching repositories: Readme {readme_response.status_code}, Code {code_response.status_code}")
+        # Add sample quantum concepts if repository fetch fails
+        sample_concepts = {
+            "Quantum States": """
+            # Quantum States
+            ## Description
+            Fundamental quantum mechanical states and their properties in quantum computing.
+
+            ## Mathematical Framework
+            The quantum state can be represented as:
+            $|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$
+            where $|\\alpha|^2 + |\\beta|^2 = 1$
+
+            ## Implementation
+            ```python
+            class QuantumState:
+                def __init__(self, alpha, beta):
+                    self.alpha = alpha
+                    self.beta = beta
+
+                def normalize(self):
+                    norm = np.sqrt(abs(self.alpha)**2 + abs(self.beta)**2)
+                    self.alpha /= norm
+                    self.beta /= norm
+            ```
+
+            ## Examples
+            ```python
+            # Create a superposition state
+            state = QuantumState(1/np.sqrt(2), 1/np.sqrt(2))
+            state.normalize()
+            ```
+            """,
+
+            "Quantum Gates": """
+            # Quantum Gates
+            ## Description
+            Basic quantum operations that manipulate quantum states.
+
+            ## Mathematical Framework
+            Hadamard gate matrix:
+            $H = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$
+
+            ## Implementation
+            ```python
+            def hadamard_gate(state):
+                H = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
+                return H @ state
+            ```
+
+            ## Examples
+            ```python
+            # Apply Hadamard to |0⟩ state
+            zero_state = np.array([1, 0])
+            superposition = hadamard_gate(zero_state)
+            ```
+            """
+        }
+
+        # Add sample concepts to database
+        for title, content in sample_concepts.items():
+            doc_entry = DocumentEntry(
+                title=f"{title} Documentation",
+                content=content,
+                categories=['documentation'],
+                is_code=False,
+                related_file=None,
+                concepts={
+                    'quantum_states': ['qubit', 'superposition'],
+                    'quantum_gates': ['hadamard', 'unitary']
+                },
+                timestamp=datetime.now().isoformat()
+            )
+            db.add_document(doc_entry)
         return db
 
     readme_files = readme_response.json()
