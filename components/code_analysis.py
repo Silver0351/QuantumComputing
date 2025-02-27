@@ -162,17 +162,157 @@ def get_all_concepts() -> Dict[str, List[Dict]]:
                 # Quantum Entanglement Generation
 
                 ## Theoretical Foundation
-                Entanglement represents quantum correlations between particles that persist regardless of separation. This "spooky action at a distance" is crucial for quantum communication and computation.
+                Quantum entanglement is a fundamental phenomenon where quantum states of particles become correlated in such a way that the quantum state of each particle cannot be described independently. This "spooky action at a distance" (as Einstein called it) forms the backbone of many quantum information protocols.
+
+                ### Core Principles
+                - **Non-local Correlations**: Measurements on entangled particles show correlations regardless of distance
+                - **State Inseparability**: Entangled states cannot be factored into individual particle states
+                - **Bell's Theorem**: Quantum correlations violate classical bounds
+                - **Entanglement Measures**: Quantitative metrics for entanglement strength
 
                 ## Mathematical Framework
-                Bell states represent maximally entangled states:
+                ### Bell States
+                The four maximally entangled two-qubit states:
                 $|Φ^+⟩ = \frac{1}{\sqrt{2}}(|00⟩ + |11⟩)$
+                $|Φ^-⟩ = \frac{1}{\sqrt{2}}(|00⟩ - |11⟩)$
+                $|Ψ^+⟩ = \frac{1}{\sqrt{2}}(|01⟩ + |10⟩)$
+                $|Ψ^-⟩ = \frac{1}{\sqrt{2}}(|01⟩ - |10⟩)$
 
-                ## Implementation Approach
-                Our entanglement generator utilizes:
-                - CNOT gate operations
-                - Bell state preparation
-                - Entanglement verification
+                ### Entanglement Metrics
+                - **Concurrence**: $C(ρ) = max(0, λ_1 - λ_2 - λ_3 - λ_4)$
+                - **von Neumann Entropy**: $S(ρ_A) = -Tr(ρ_A log_2 ρ_A)$
+                - **Negativity**: $\mathcal{N}(ρ) = \frac{||ρ^{T_A}||_1 - 1}{2}$
+
+                ## Implementation Strategy
+                Our entanglement generation system implements sophisticated protocols for creating and verifying entangled states:
+
+                1. **State Preparation**
+                   - High-fidelity initial state creation
+                   - Controlled interaction mechanisms
+                   - State tomography verification
+
+                2. **Entanglement Operations**
+                   - CNOT gate implementation
+                   - Phase-controlled interactions
+                   - Multi-qubit operations
+
+                3. **Verification Protocol**
+                   - Bell state measurement
+                   - State tomography
+                   - Entanglement witness evaluation
+
+                ## System Integration
+                The entanglement generator interfaces with multiple system components:
+
+                1. **Control System**
+                   - Precise timing control
+                   - Multi-qubit manipulation
+                   - Feedback mechanisms
+
+                2. **Measurement System**
+                   - Joint state detection
+                   - Correlation measurements
+                   - Real-time state verification
+
+                3. **Error Correction**
+                   - Decoherence protection
+                   - Environmental noise suppression
+                   - State purification
+
+                ## Performance Metrics
+                Our implementation focuses on key performance indicators:
+
+                1. **Fidelity**
+                   - Bell state fidelity > 99%
+                   - State purity > 98%
+                   - CHSH violation > 2.8
+
+                2. **Generation Rate**
+                   - MHz repetition rate
+                   - Microsecond preparation time
+                   - High success probability
+
+                3. **Scalability**
+                   - Multi-pair generation
+                   - Resource efficiency
+                   - Network integration
+
+                ## Implementation Code Structure
+                ```python
+                class EntanglementGenerator:
+                    def __init__(self):
+                        self.fidelity_threshold = 0.99
+                        self.success_probability = 0.95
+                        self.repetition_rate = 1e6  # 1 MHz
+
+                    def generate_bell_state(self, bell_type: str = 'Phi+'):
+                        '''
+                        Generate a specific Bell state
+                        Types: Phi+, Phi-, Psi+, Psi-
+                        '''
+                        # Initialize qubits
+                        q1, q2 = self._initialize_qubits()
+
+                        # Apply Hadamard to first qubit
+                        q1 = self._apply_hadamard(q1)
+
+                        # Apply CNOT
+                        q1, q2 = self._apply_cnot(q1, q2)
+
+                        # Additional operations for specific Bell states
+                        if bell_type in ['Phi-', 'Psi-']:
+                            q2 = self._apply_phase(q2)
+
+                        return self._verify_entanglement(q1, q2)
+
+                    def _verify_entanglement(self, q1, q2):
+                        '''
+                        Perform state tomography and calculate fidelity
+                        '''
+                        density_matrix = self._state_tomography(q1, q2)
+                        fidelity = self._calculate_fidelity(density_matrix)
+
+                        if fidelity < self.fidelity_threshold:
+                            raise ValueError(f"Entanglement fidelity {fidelity:.3f} below threshold")
+
+                        return q1, q2, fidelity
+                ```
+
+                ## Application Areas
+                Our entanglement generator enables various quantum protocols:
+
+                1. **Quantum Communication**
+                   - Quantum teleportation
+                   - Dense coding
+                   - Quantum key distribution
+
+                2. **Quantum Computing**
+                   - Resource state preparation
+                   - Error correction
+                   - Quantum algorithms
+
+                3. **Quantum Sensing**
+                   - Enhanced measurement
+                   - Quantum imaging
+                   - Precision metrology
+
+                ## Future Enhancements
+                Planned improvements to the entanglement generation system:
+
+                1. **Advanced Protocols**
+                   - Multi-particle entanglement
+                   - Continuous variable systems
+                   - Hybrid entanglement
+
+                2. **Performance Upgrades**
+                   - Higher fidelity generation
+                   - Faster operation rates
+                   - Improved scalability
+
+                3. **Integration Features**
+                   - Network distribution
+                   - On-demand generation
+                   - Adaptive protocols
                 """
             },
             {
@@ -441,7 +581,7 @@ def display_concept_details(concept_data: Dict):
 
     # Create full-width container
     st.markdown(f"""
-    <div style='padding: 1em; background-color: #f0f2f6; border-radius: 10px;'>
+    <div style='padding: 1em; background-color: #f0f2f6; border-radius: 10px; margin-bottom: 2em;'>
     <h2 style='text-align: center; color: #1E88E5;'>{name}</h2>
     <h4 style='text-align: center; color: #666;'>File: {file_title}</h4>
     <hr>
@@ -460,34 +600,26 @@ def display_concept_details(concept_data: Dict):
         """)
         return
 
-    # Create two columns for layout
-    col1, col2 = st.columns([2, 1])
+    # Use full width for content
+    if concept_data.get('doc'):
+        st.markdown(concept_data['doc'].content)
 
-    with col1:
-        st.markdown("### 📚 Theoretical Foundation")
-        if concept_data.get('doc'):
-            st.markdown(concept_data['doc'].content)
-        else:
-            st.markdown("Documentation not available yet.")
-
-        if concept_data.get('doc') and "equation" in concept_data['doc'].content.lower():
-            st.markdown("### 🔢 Mathematical Framework")
+        # Extract and render equations if present
+        if "equation" in concept_data['doc'].content.lower():
             import re
             equations = re.findall(r'\$(.*?)\$', concept_data['doc'].content)
             for eq in equations:
                 render_math_equation(eq)
 
-    with col2:
-        if concept_data.get('code'):
-            st.markdown("### 💻 Implementation")
-            with st.expander("View Code Implementation", expanded=True):
-                st.code(concept_data['code'].content, language="python")
+    # Add visual separator before related concepts
+    st.markdown("<hr>", unsafe_allow_html=True)
 
-            if concept_data['code'].concepts:
-                st.markdown("### 🔗 Related Concepts")
-                for category, terms in concept_data['code'].concepts.items():
-                    st.markdown(f"**{category.replace('_', ' ').title()}:**")
-                    st.markdown("- " + "\n- ".join(terms))
+    # Show related concepts if available
+    if concept_data.get('code') and concept_data['code'].concepts:
+        st.markdown("### 🔗 Related Concepts")
+        for category, terms in concept_data['code'].concepts.items():
+            st.markdown(f"**{category.replace('_', ' ').title()}:**")
+            st.markdown("- " + "\n- ".join(terms))
 
 def render_implementation():
     # Initialize session state
