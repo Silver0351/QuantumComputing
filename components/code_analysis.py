@@ -21,7 +21,11 @@ def get_all_concepts() -> Dict[str, List[Dict]]:
         'Visualization': [],
         'Data Processing': [],
         'Network Architecture': [],
-        'Security Protocols': []
+        'Security Protocols': [],
+        'Quantum-Inspired Algorithms': [],
+        'Resource Management': [],
+        'Performance Optimization': [],
+        'Hardware Integration': []
     }
 
     # Process all documents to extract concepts with full details
@@ -46,8 +50,12 @@ def get_all_concepts() -> Dict[str, List[Dict]]:
                     'quantum_gates': 'Quantum Gates',
                     'error_correction': 'Error Correction',
                     'topology': 'Topology',
-                    'system_integration': 'System Integration'
-                }.get(category, 'Implementation')
+                    'system_integration': 'System Integration',
+                    'quantum_inspired': 'Quantum-Inspired Algorithms',
+                    'resource_management': 'Resource Management',
+                    'performance': 'Performance Optimization',
+                    'hardware': 'Hardware Integration'
+                }.get(category, determine_category(file_title, doc.content))
 
                 for concept in concepts:
                     concept_entries.append({
@@ -90,27 +98,36 @@ def determine_category(title: str, content: str) -> str:
     content_lower = content.lower()
 
     category_keywords = {
-        'Quantum States': ['state', 'qubit', 'superposition', 'quantum'],
-        'Quantum Gates': ['gate', 'circuit', 'operation'],
-        'Error Correction': ['error', 'correction', 'fault', 'stabilizer'],
-        'Topology': ['topology', 'geometric', 'manifold', 'surface'],
-        'System Integration': ['interface', 'integration', 'system', 'classical'],
-        'Data Processing': ['data', 'processing', 'analysis', 'compression'],
-        'Network Architecture': ['network', 'communication', 'protocol'],
-        'Security Protocols': ['security', 'encryption', 'protection'],
-        'Analysis Tools': ['tool', 'analysis', 'debugging'],
-        'Visualization': ['visual', 'display', 'plot', 'graph']
+        'Quantum States': ['state', 'qubit', 'superposition', 'quantum', 'entanglement'],
+        'Quantum Gates': ['gate', 'circuit', 'operation', 'transform'],
+        'Error Correction': ['error', 'correction', 'fault', 'stabilizer', 'resilient'],
+        'Topology': ['topology', 'geometric', 'manifold', 'surface', 'braiding'],
+        'System Integration': ['interface', 'integration', 'system', 'classical', 'hybrid'],
+        'Data Processing': ['data', 'processing', 'analysis', 'compression', 'encoding'],
+        'Network Architecture': ['network', 'communication', 'protocol', 'routing'],
+        'Security Protocols': ['security', 'encryption', 'protection', 'cryptographic'],
+        'Analysis Tools': ['tool', 'analysis', 'debugging', 'monitoring', 'profiling'],
+        'Visualization': ['visual', 'display', 'plot', 'graph', 'render'],
+        'Quantum-Inspired Algorithms': ['algorithm', 'optimization', 'quantum-inspired', 'simulation'],
+        'Resource Management': ['resource', 'allocation', 'scheduling', 'management'],
+        'Performance Optimization': ['performance', 'optimization', 'efficiency', 'tuning'],
+        'Hardware Integration': ['hardware', 'device', 'physical', 'interface', 'driver']
     }
 
-    # Score each category based on keyword matches
+    # Score each category based on keyword matches with context awareness
     scores = {category: 0 for category in category_keywords}
 
     for category, keywords in category_keywords.items():
         for keyword in keywords:
+            # Check title with higher weight
             if keyword in title_lower:
-                scores[category] += 2  # Title matches are weighted more
+                scores[category] += 3
+            # Check for exact matches in content
             if keyword in content_lower:
                 scores[category] += 1
+            # Check for compound terms
+            if all(k in content_lower for k in keyword.split()):
+                scores[category] += 2
 
     # Return the category with highest score, default to 'Implementation'
     best_category = max(scores.items(), key=lambda x: x[1])
