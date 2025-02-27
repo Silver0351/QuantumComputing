@@ -33,14 +33,93 @@ def main():
 
     if section == "Introduction":
         st.header("Introduction to Topological Quantum Architecture")
+
+        # System Overview
         st.write("""
-        This interactive documentation provides a comprehensive guide to understanding
-        and implementing Topological Quantum Architecture. Navigate through different
-        sections using the sidebar to learn about various aspects of the system.
+        Welcome to the Topological Quantum Architecture documentation platform. This comprehensive system 
+        integrates advanced quantum computing concepts with practical implementation tools, focusing on 
+        topological protection and error correction in quantum architectures.
+
+        ### System Architecture
+        Our platform consists of five interconnected components:
+
+        1. **Quantum Concepts Engine**: 
+           - Interactive visualization of quantum states and operations
+           - Real-time manipulation of quantum parameters
+           - Mathematical foundations with LaTeX rendering
+
+        2. **Architecture Visualization**:
+           - Topological quantum circuit representations
+           - Error correction mechanisms
+           - System integration diagrams
+
+        3. **Code Implementation Framework**:
+           - Quantum circuit implementation examples
+           - Error correction protocols
+           - Integration patterns
+
+        4. **Interactive Examples**:
+           - Live quantum circuit simulation
+           - Real-time state visualization
+           - Error correction demonstrations
+
+        5. **Documentation Debug Tools**:
+           - Cross-repository documentation matching
+           - Code-documentation pair analysis
+           - Concept extraction and verification
         """)
 
-        st.image("assets/quantum_circuit.svg",
-                caption="Quantum Circuit Representation")
+        # Architecture Diagram
+        st.subheader("System Integration Diagram")
+        graph = graphviz.Digraph()
+        graph.attr(rankdir='LR')
+
+        # Add nodes
+        graph.node("concepts", "Quantum\nConcepts", shape="box")
+        graph.node("arch", "Architecture\nVisualization", shape="box")
+        graph.node("code", "Code\nImplementation", shape="box")
+        graph.node("interactive", "Interactive\nExamples", shape="box")
+        graph.node("debug", "Debug\nTools", shape="box")
+        graph.node("core", "Core System", shape="ellipse")
+
+        # Add edges
+        graph.edge("concepts", "core")
+        graph.edge("arch", "core")
+        graph.edge("code", "core")
+        graph.edge("interactive", "core")
+        graph.edge("core", "debug")
+
+        st.graphviz_chart(graph)
+
+        # Key Features
+        st.subheader("Key Features")
+        col1, col2 = st.columns(2)
+
+        with col1:
+            st.write("""
+            💫 **Quantum Visualization**
+            - Interactive state manipulation
+            - Circuit diagram rendering
+            - Real-time simulation
+
+            🔒 **Topological Protection**
+            - Error correction implementation
+            - Stability analysis
+            - Fault tolerance metrics
+            """)
+
+        with col2:
+            st.write("""
+            📚 **Documentation Integration**
+            - Cross-repository analysis
+            - Automated concept matching
+            - Code-doc pair verification
+
+            🔧 **Development Tools**
+            - Interactive debugging
+            - Real-time validation
+            - Comprehensive testing
+            """)
 
         st.session_state.progress = 0.2
 
