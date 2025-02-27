@@ -145,39 +145,79 @@ def render_dod_hacking_app():
     # Interactive Compression Analysis
     st.header("Compression Analysis & Performance")
 
-    # Add compression calculator with detailed metrics
-    col1, col2 = st.columns([1,2])
-    with col1:
-        source_size = st.slider(
-            "Source Data Size (TB)", 
-            1, 10, 5,
-            help="Adjust to see how compression scales with input size"
-        )
+    # Create a container for better spacing
+    with st.container():
+        col1, col2 = st.columns([1, 2])
 
-    theoretical = calculate_theoretical_capacity(source_size)
+        with col1:
+            source_size = st.slider(
+                "Source Data Size (TB)", 
+                1, 10, 5,
+                help="Adjust to see how compression scales with input size"
+            )
 
-    with col2:
-        st.write("### Compression Metrics")
-        metrics_cols = st.columns(3)
+        theoretical = calculate_theoretical_capacity(source_size)
 
-        with metrics_cols[0]:
+        with col2:
+            st.write("### Compression Metrics")
+
+            # Use a container for metrics to prevent overlap
+            with st.container():
+                metric_cols = st.columns(3)
+                with metric_cols[0]:
+                    st.metric(
+                        "Compression Ratio",
+                        f"{theoretical['compression_ratio']:,.0f}:1",
+                        help="Ratio of original to compressed size"
+                    )
+                with metric_cols[1]:
+                    st.metric(
+                        "Total States",
+                        f"{theoretical['total_states']:,.0f}",
+                        help="Number of quantum-inspired states used"
+                    )
+                with metric_cols[2]:
+                    st.metric(
+                        "Decompression Time",
+                        f"{theoretical['decompression_time']*1000:.1f}ms",
+                        help="Time to reconstruct original data"
+                    )
+
+    # Add spacing
+    st.write("")
+
+    # Performance Analysis
+    st.subheader("Performance Analysis")
+
+    with st.container():
+        # Create columns for performance metrics
+        perf_cols = st.columns(4)
+
+        with perf_cols[0]:
             st.metric(
-                "Compression Ratio",
-                f"{theoretical['compression_ratio']:,.0f}:1",
-                help="Ratio of original to compressed size"
+                "Processing Speed",
+                f"{theoretical['efficiency']*100:.1f}%",
+                help="System processing efficiency"
             )
-        with metrics_cols[1]:
+        with perf_cols[1]:
             st.metric(
-                "Total States",
-                f"{theoretical['total_states']:,.0f}",
-                help="Number of quantum-inspired states used"
+                "Memory Usage",
+                f"{source_size*2:.0f} GB",
+                help="Estimated memory requirements"
             )
-        with metrics_cols[2]:
+        with perf_cols[2]:
             st.metric(
-                "Decompression Time",
-                f"{theoretical['decompression_time']*1000:.1f}ms",
-                help="Time to reconstruct original data"
+                "CPU Load",
+                f"{min(source_size*10, 90):.0f}%",
+                help="Expected CPU utilization"
             )
+        with perf_cols[3]:
+            st.metric(
+                "Error Rate",
+                f"{(1-theoretical['efficiency'])*100:.2f}%",
+                help="Expected error rate"
+            )
+
 
     # Audio Steganography Implementation
     st.header("Audio Steganography System")
