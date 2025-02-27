@@ -1,9 +1,56 @@
 import streamlit as st
+import plotly.graph_objects as go
+import numpy as np
 from data.quantum_concepts import QUANTUM_CONCEPTS
 from utils.ai_helper import ai_explainer
 from utils.math_renderer import render_quantum_state, render_math_equation, render_circuit_equation
 from utils.documentation_database import populate_database
 from math import cos, sin, pi
+
+def create_bloch_sphere(theta, phi):
+    """Create an interactive Bloch sphere visualization using plotly"""
+    # Calculate the point on the Bloch sphere
+    x = sin(theta) * cos(phi)
+    y = sin(theta) * sin(phi)
+    z = cos(theta)
+
+    # Create the sphere
+    u = np.linspace(0, 2*pi, 100)
+    v = np.linspace(0, pi, 100)
+    x_sphere = np.outer(np.cos(u), np.sin(v))
+    y_sphere = np.outer(np.sin(u), np.sin(v))
+    z_sphere = np.outer(np.ones(100), np.cos(v))
+
+    # Create the figure
+    fig = go.Figure()
+
+    # Add the sphere surface
+    fig.add_trace(go.Surface(
+        x=x_sphere, y=y_sphere, z=z_sphere,
+        opacity=0.3,
+        showscale=False
+    ))
+
+    # Add the state vector
+    fig.add_trace(go.Scatter3d(
+        x=[0, x], y=[0, y], z=[0, z],
+        mode='lines+markers',
+        line=dict(color='red', width=5),
+        marker=dict(size=[0, 8])
+    ))
+
+    # Update layout
+    fig.update_layout(
+        width=600,
+        height=600,
+        scene=dict(
+            xaxis_title="X",
+            yaxis_title="Y",
+            zaxis_title="Z"
+        )
+    )
+
+    return fig
 
 def get_concept_categories():
     """Get all concepts organized by categories from the documentation database"""
@@ -51,14 +98,21 @@ def render_concepts():
         Below is an interactive demonstration of quantum state manipulation and visualization.
         """)
 
+        # Interactive Bloch sphere
+        st.write("### Bloch Sphere Visualization")
         col1, col2 = st.columns(2)
         with col1:
-            alpha = st.slider("State amplitude (α)", -1.0, 1.0, 0.707, 0.001)
-            beta = (1 - alpha**2)**0.5
-
+            theta = st.slider("Polar angle (θ)", 0.0, pi, pi/2, 0.01)
         with col2:
-            phase = st.slider("Phase angle (φ)", 0.0, 2*pi, 0.0, 0.01)
-            beta = beta * complex(cos(phase), sin(phase))
+            phi = st.slider("Azimuthal angle (φ)", 0.0, 2*pi, 0.0, 0.01)
+
+        # Calculate quantum state parameters
+        alpha = cos(theta/2)
+        beta = sin(theta/2) * complex(cos(phi), sin(phi))
+
+        # Display the Bloch sphere
+        fig = create_bloch_sphere(theta, phi)
+        st.plotly_chart(fig)
 
         # Display quantum state
         render_quantum_state(

@@ -1,7 +1,7 @@
 [project]
 name = "repl-nix-workspace"
 version = "0.1.0"
-description = "Add your description here"
+description = "Topological Quantum Architecture Documentation Platform"
 requires-python = ">=3.11"
 dependencies = [
     "components>=0.0.1a0",
@@ -16,6 +16,10 @@ dependencies = [
     "trafilatura>=2.0.0",
     "transformers>=4.49.0",
     "twilio>=9.4.6",
+    "plotly>=5.19.0",
+    "sympy>=1.12",
+    "qutip>=4.7.3",
+    "networkx>=3.2.1",
 ]
 
 [[tool.uv.index]]
