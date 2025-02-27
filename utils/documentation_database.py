@@ -24,6 +24,12 @@ def get_base_name(filename: str) -> str:
         return filename[:-4]  # Remove '.txt'
     return filename
 
+def get_related_filename(base_name: str, want_code_file: bool) -> str:
+    """Get the related filename based on the base name"""
+    if want_code_file:
+        return f"{base_name} code.txt"  # Add space before 'code'
+    return f"{base_name}.txt"
+
 class DocumentationDatabase:
     def __init__(self):
         self.conn = sqlite3.connect(':memory:')
@@ -107,11 +113,8 @@ def populate_database() -> DocumentationDatabase:
                 is_code = file['name'].lower().endswith(' code.txt')
                 base_name = get_base_name(file['name'])
 
-                # Handle filenames and relationships
-                if is_code:
-                    related_doc = f"{base_name}.txt"
-                else:
-                    related_doc = f"{base_name} code.txt"
+                # Get related filename
+                related_doc = get_related_filename(base_name, not is_code)
 
                 # Create document entry
                 entry = DocumentEntry(
