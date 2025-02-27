@@ -103,7 +103,7 @@ def create_qr_compression_viz(compression_ratio, block_size, pattern_type):
                 compressed[i//block_size, j//block_size] = (
                     np.mean(block) * compression_ratio * 
                     (1 + 0.2 * np.std(block))  # Adjust for pattern complexity
-                )
+                    )
 
     # Create visualization
     fig = go.Figure()
@@ -215,31 +215,41 @@ def render_dod_hacking_app():
     # Display metrics with explanations
     col1, col2, col3 = st.columns(3)
     with col1:
-        st.metric(
-            "Compression Ratio", 
-            f"{theoretical['compression_ratio']:,.0f}:1",
-            help="Ratio of original size to compressed size"
+        st.markdown(
+            f"**Compression Ratio**\n\n"
+            f"<div style='font-size: 1.2em; word-wrap: break-word;'>"
+            f"{theoretical['compression_ratio']:,.0f}:1</div>",
+            unsafe_allow_html=True
         )
+        st.caption("Ratio of original size to compressed size")
     with col2:
-        st.metric(
-            "Quantum States", 
-            f"{theoretical['total_states']:,.0f}",
-            help="Number of quantum-inspired states needed"
+        st.markdown(
+            f"**Quantum States**\n\n"
+            f"<div style='font-size: 1.2em; word-wrap: break-word;'>"
+            f"{theoretical['total_states']:,.0f}</div>",
+            unsafe_allow_html=True
         )
+        st.caption("Number of quantum-inspired states needed")
     with col3:
-        st.metric(
-            "Decompression Time", 
-            f"{theoretical['decompression_time']*1000:.1f}ms",
-            help="Theoretical time to unpack data"
+        st.markdown(
+            f"**Decompression Time**\n\n"
+            f"<div style='font-size: 1.2em; word-wrap: break-word;'>"
+            f"{theoretical['decompression_time']*1000:.1f}ms</div>",
+            unsafe_allow_html=True
         )
+        st.caption("Theoretical time to unpack data")
 
-    # Efficiency explanation
-    st.write(f"""
-    **System Efficiency: {theoretical['efficiency']*100:.1f}%**
-    - Includes {int((1-theoretical['efficiency'])*100)}% overhead for error correction
-    - Maintains data integrity through redundant encoding
-    - Achieves sub-second decompression for multi-terabyte payloads
-    """)
+    # Efficiency explanation with larger font
+    st.markdown(
+        f"### System Efficiency\n"
+        f"<div style='font-size: 1.1em;'>"
+        f"**Overall Efficiency: {theoretical['efficiency']*100:.1f}%**<br>"
+        f"• Includes {int((1-theoretical['efficiency'])*100)}% overhead for error correction<br>"
+        f"• Maintains data integrity through redundant encoding<br>"
+        f"• Achieves sub-second decompression for multi-terabyte payloads"
+        f"</div>",
+        unsafe_allow_html=True
+    )
 
     # Pattern Encoding Section
     st.write("### Multi-Dimensional Pattern Encoding")
