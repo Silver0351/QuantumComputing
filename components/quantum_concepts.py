@@ -4,29 +4,6 @@ from utils.ai_helper import ai_explainer
 from utils.math_renderer import render_quantum_state, render_math_equation, render_circuit_equation
 from utils.documentation_database import populate_database
 from math import cos, sin, pi
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-
-def visualize_cymatic_pattern(frequencies, amplitudes):
-    """Create a 3D visualization of cymatic patterns"""
-    fig = plt.figure(figsize=(8, 6))
-    ax = fig.add_subplot(111, projection='3d')
-
-    x = np.linspace(0, 10, 100)
-    y = np.linspace(0, 10, 100)
-    X, Y = np.meshgrid(x, y)
-
-    Z = np.zeros_like(X)
-    for f, a in zip(frequencies, amplitudes):
-        Z += a * np.sin(f * X) * np.sin(f * Y)
-
-    ax.plot_surface(X, Y, Z, cmap='viridis')
-    ax.set_xlabel('X')
-    ax.set_ylabel('Y')
-    ax.set_zlabel('Amplitude')
-
-    return fig
 
 def get_concept_categories():
     """Get all concepts organized by categories from the documentation database"""
@@ -89,7 +66,7 @@ def render_concepts():
             f"|ψ⟩ = {alpha:.3f}|0⟩ + {beta:.3f}|1⟩"
         )
 
-        # Gate operations with explanations
+        # Gate operations
         st.subheader("Quantum Gate Operations")
         gate_choice = st.selectbox(
             "Select a quantum gate",
@@ -196,41 +173,10 @@ def render_concepts():
         st.subheader("Practical Examples")
         st.write("""
         Our system implements quantum-inspired algorithms using classical systems.
-        Below is a demonstration of our Cymatic Data Network, which uses wave patterns
-        to encode and process information, inspired by quantum mechanical principles.
+        Below is an example from our Cymatic Data Network implementation, which
+        demonstrates quantum-inspired data encoding techniques.
         """)
 
-        # Interactive Cymatic visualization
-        st.write("### Cymatic Data Encoding")
-        num_waves = st.slider("Number of wave components", 1, 5, 3)
-
-        frequencies = []
-        amplitudes = []
-        for i in range(num_waves):
-            col1, col2 = st.columns(2)
-            with col1:
-                freq = st.slider(f"Frequency {i+1}", 0.1, 5.0, 1.0, 0.1)
-                frequencies.append(freq)
-            with col2:
-                amp = st.slider(f"Amplitude {i+1}", 0.0, 1.0, 0.5, 0.1)
-                amplitudes.append(amp)
-
-        # Create and display the visualization
-        fig = visualize_cymatic_pattern(frequencies, amplitudes)
-        st.pyplot(fig)
-        plt.close(fig)
-
-        st.write("""
-        ### Implementation Details
-        The Cymatic Data Network demonstrates several quantum-inspired principles:
-        1. **Superposition**: Multiple wave patterns combine to create complex states
-        2. **Interference**: Wave patterns interact constructively and destructively
-        3. **State Measurement**: Pattern analysis extracts encoded information
-        4. **Error Correction**: Redundant encoding provides noise resistance
-        """)
-
-        # Example code
-        st.write("### Example Implementation")
         st.code("""
         def encode_data(self, data):
             '''
@@ -247,3 +193,12 @@ def render_concepts():
             ]
             return sine_waves
         """, language="python")
+
+        st.write("""
+        ### Implementation Details
+        The Cymatic Data Network demonstrates several quantum-inspired principles:
+        1. **Superposition**: Multiple wave patterns combine to create complex states
+        2. **Interference**: Wave patterns interact constructively and destructively
+        3. **State Measurement**: Pattern analysis extracts encoded information
+        4. **Error Correction**: Redundant encoding provides noise resistance
+        """)

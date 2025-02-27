@@ -6,9 +6,11 @@ requires-python = ">=3.11"
 dependencies = [
     "components>=0.0.1a0",
     "graphviz>=0.20.3",
+    "matplotlib>=3.10.0",
     "numpy>=2.2.3",
     "openai>=1.64.0",
     "pygments>=2.19.1",
+    "scipy>=1.15.2",
     "streamlit>=1.42.2",
     "torch>=2.6.0",
     "trafilatura>=2.0.0",
