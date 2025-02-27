@@ -6,6 +6,7 @@ import streamlit as st
 from utils.ai_assistant import MultiAIAssistant, AIResponse
 from utils.code_library import CodeLibrary
 from utils.documentation_database import DocumentationDatabase, populate_database
+from utils.math_renderer import render_math_equation
 import re
 from datetime import datetime
 
@@ -226,45 +227,78 @@ def render_implementation():
     st.info(f"Total Concepts: {len(concepts)}")
     st.write("Explore comprehensive implementations of quantum computing concepts")
 
-    # Initialize session state for currently open concept
+    # Initialize session state
     if 'open_concept' not in st.session_state:
         st.session_state.open_concept = None
 
-    # Display concepts in a grid layout
-    col1, col2, col3 = st.columns(3)
-    cols = [col1, col2, col3]
+    # Create tabs for different sections
+    overview_tab, details_tab = st.tabs(["Concept Overview", "Implementation Details"])
 
-    for idx, concept in enumerate(concepts):
-        with cols[idx % 3]:
-            # Create button container with consistent height
-            st.markdown("""
-            <div style='text-align: center; margin-bottom: 1.5em; min-height: 80px;'>
-            """, unsafe_allow_html=True)
+    with overview_tab:
+        # Display concepts in a grid layout
+        col1, col2, col3 = st.columns(3)
+        cols = [col1, col2, col3]
 
-            if st.button(
-                f"📚 {concept['name']}", 
-                key=f"btn_{idx}",
-                use_container_width=True
-            ):
-                st.session_state.open_concept = idx if st.session_state.open_concept != idx else None
+        for idx, concept in enumerate(concepts):
+            with cols[idx % 3]:
+                # Create button container with consistent height
+                st.markdown("""
+                <div style='text-align: center; margin-bottom: 1.5em; min-height: 80px;'>
+                """, unsafe_allow_html=True)
 
-            # Display file title below button
-            st.markdown(f"""
-            <div style='font-size: 0.8em; color: #666; text-align: center; padding: 5px 0;'>
-            ({concept['file_title']})
-            </div>
-            </div>
-            """, unsafe_allow_html=True)
+                # Use a unique key for each button
+                button_key = f"concept_btn_{idx}"
+                if st.button(
+                    f"📚 {concept['name']}", 
+                    key=button_key,
+                    use_container_width=True
+                ):
+                    if st.session_state.open_concept == idx:
+                        st.session_state.open_concept = None
+                    else:
+                        st.session_state.open_concept = idx
+                    st.experimental_rerun()
 
-    # Display content for selected concept
-    if st.session_state.open_concept is not None:
-        st.markdown("---")
-        concept = concepts[st.session_state.open_concept]
-        st.markdown(f"## {concept['name']} ({concept['file_title']})")
-        st.markdown(concept['description'])
+                # Display file title below button
+                st.markdown(f"""
+                <div style='font-size: 0.8em; color: #666; text-align: center; padding: 5px 0;'>
+                ({concept['file_title']})
+                </div>
+                </div>
+                """, unsafe_allow_html=True)
 
-        # Extract and render equations if present
-        if "equation" in concept['description'].lower():
-            equations = re.findall(r'\$(.*?)\$', concept['description'])
-            for eq in equations:
-                st.latex(eq)
+    with details_tab:
+        # Display content for selected concept
+        if st.session_state.open_concept is not None:
+            concept = concepts[st.session_state.open_concept]
+            st.markdown(f"## {concept['name']}")
+            st.markdown(f"**Source: {concept['file_title']}**")
+
+            # Create sections for different parts of the documentation
+            sections = ["Description", "Mathematical Framework", "Implementation", "Examples"]
+            section_tabs = st.tabs(sections)
+
+            with section_tabs[0]:
+                st.markdown(concept['description'])
+
+            with section_tabs[1]:
+                # Extract and render equations if present
+                if "equation" in concept['description'].lower():
+                    equations = re.findall(r'\$(.*?)\$', concept['description'])
+                    for eq in equations:
+                        render_math_equation(eq)
+
+            with section_tabs[2]:
+                # Extract code blocks if present
+                code_blocks = re.findall(r'```python\n(.*?)```', concept['description'], re.DOTALL)
+                if code_blocks:
+                    for i, code in enumerate(code_blocks):
+                        st.code(code, language='python')
+                else:
+                    st.info("No implementation code available in this section.")
+
+            with section_tabs[3]:
+                st.markdown("### Interactive Examples")
+                st.info("Select specific examples to run and visualize the concept.")
+        else:
+            st.info("👈 Select a concept from the overview to see its details")
