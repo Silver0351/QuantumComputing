@@ -1,12 +1,13 @@
 import streamlit as st
 from utils.code_highlighter import highlight_code
-from utils.documentation_database import populate_database
+from utils.documentation_database import populate_database, DocumentEntry, CodeSegment
 from utils.code_library import CodeLibrary
 from utils.math_renderer import render_math_equation
 from typing import Dict, List
+from datetime import datetime
 
 def get_all_concepts() -> Dict[str, List[Dict]]:
-    """Initialize all 68 concepts with placeholders where needed"""
+    """Initialize all 68 concepts with documentation from database"""
     concepts = {
         'Quantum States': [
             {'name': 'Quantum Superposition', 'file_title': 'Quantum State Preparation'},
@@ -106,16 +107,105 @@ def get_all_concepts() -> Dict[str, List[Dict]]:
         ]
     }
 
-    # Initialize placeholder documentation
+    # Load documentation database
+    db = populate_database()
+    all_docs = db.get_all_documents()
+
+    # Match documentation with concepts
     for category in concepts:
         for concept in concepts[category]:
-            concept.update({
-                'doc': None,
-                'code': None,
-                'placeholder': True
-            })
+            # Find matching documentation based on both concept name and file title
+            matching_docs = [
+                doc for doc in all_docs 
+                if not doc.is_code and 
+                (concept['file_title'].lower() in doc.title.lower() or
+                 any(concept['name'].lower() in term.lower() 
+                     for terms in doc.concepts.values() 
+                     for term in terms))
+            ]
+
+            if matching_docs:
+                doc = matching_docs[0]
+                # Find corresponding code file
+                code_entry = next(
+                    (d for d in all_docs 
+                     if d.is_code and d.title == doc.related_file),
+                    None
+                )
+
+                concept.update({
+                    'doc': doc,
+                    'code': code_entry,
+                    'placeholder': False
+                })
+            else:
+                # Keep as placeholder with empty template
+                concept.update({
+                    'doc': create_placeholder_doc(concept['name']),
+                    'code': create_placeholder_code(concept['file_title']),
+                    'placeholder': True
+                })
 
     return concepts
+
+def create_placeholder_doc(concept_name: str) -> DocumentEntry:
+    """Create a placeholder documentation entry"""
+    return DocumentEntry(
+        title=f"{concept_name} Documentation",
+        content=f"""
+# {concept_name}
+
+## Theoretical Foundation
+This concept explores advanced quantum computing principles...
+
+## Mathematical Framework
+The mathematical representation includes...
+
+## Implementation Approach
+The implementation strategy focuses on...
+
+## Integration Details
+System integration considerations include...
+        """.strip(),
+        categories=['documentation'],
+        is_code=False,
+        related_file=None,
+        concepts={},
+        timestamp=datetime.now().isoformat()
+    )
+
+def create_placeholder_code(file_title: str) -> CodeSegment:
+    """Create a placeholder code segment"""
+    return CodeSegment(
+        title=f"{file_title} Implementation",
+        content=f"""
+# {file_title} Implementation
+# TODO: Add implementation details
+
+class {file_title.replace(' ', '')}:
+    def __init__(self):
+        '''
+        Initialize the implementation
+        '''
+        pass
+
+    def process(self):
+        '''
+        Main processing logic
+        '''
+        pass
+
+    def analyze(self):
+        '''
+        Analysis functionality
+        '''
+        pass
+""".strip(),
+        language='python',
+        concepts={},
+        related_doc=None,
+        timestamp=datetime.now().isoformat()
+    )
 
 def display_concept_details(concept_data: Dict):
     """Display comprehensive information about a concept"""
