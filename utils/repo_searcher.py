@@ -19,30 +19,33 @@ def get_file_content(url: str) -> str:
         return response.text
     return ""
 
-def find_matching_docs(repo1: str, repo2: str) -> List[Dict]:
+def find_matching_docs(repo_name: str) -> List[Dict]:
     """
-    Find code files and their corresponding documentation files by matching names
-    where one ends with 'code.txt' and the other is the same name without 'code.txt'
+    Find pairs of code files and documentation files within the same repository
     """
-    print("\nExamining repository pairs...")
+    print("\nExamining repository...")
 
-    # Get files from both repositories
-    files1 = get_repo_files(repo1)  # Code repository
-    files2 = get_repo_files(repo2)  # Documentation repository
+    # Get all files from the repository
+    files = get_repo_files(repo_name)
 
-    # First, find all code files
-    code_files = [f for f in files1 if f['name'].lower().endswith('code.txt')]
+    # Find code files and documentation files
+    code_files = []
+    doc_files = []
+
+    for file in files:
+        if file['name'].lower().endswith('code.txt'):
+            code_files.append(file)
+        elif file['name'].lower().endswith('.txt'):
+            doc_files.append(file)
 
     print("\nCode files found:")
     for file in code_files:
         print(f"- {file['name']}")
 
     print(f"\nTotal code files found: {len(code_files)}")
+    print(f"Potential documentation files found: {len(doc_files)}")
 
-    # Get all potential documentation files
-    doc_files = [f for f in files2 if f['name'].lower().endswith('.txt')]
-    print(f"\nPotential documentation files found: {len(doc_files)}")
-
+    # Match code files with their documentation
     matches = []
     for code_file in code_files:
         # Get the base name by removing 'code.txt'
@@ -69,22 +72,49 @@ def find_matching_docs(repo1: str, repo2: str) -> List[Dict]:
     print(f"\nTotal matches found: {len(matches)}")
     return matches
 
+def extract_implementation_details(content: str) -> Dict[str, str]:
+    """Extract implementation details and system integration aspects"""
+    sections = {
+        'overview': [],
+        'implementation': [],
+        'system_integration': [],
+        'quantum_classical_interface': []
+    }
+
+    current_section = 'overview'
+    for line in content.split('\n'):
+        line = line.strip()
+        lower_line = line.lower()
+
+        # Determine section based on content
+        if 'implementation' in lower_line or 'how it works' in lower_line:
+            current_section = 'implementation'
+        elif 'system' in lower_line or 'integration' in lower_line:
+            current_section = 'system_integration'
+        elif 'quantum' in lower_line and 'classical' in lower_line:
+            current_section = 'quantum_classical_interface'
+
+        if line:
+            sections[current_section].append(line)
+
+    return {
+        section: '\n'.join(lines)
+        for section, lines in sections.items()
+        if lines
+    }
+
 def analyze_documentation():
     """Analyze documentation files for quantum computing concepts"""
     print("Starting documentation analysis...")
 
-    matches = find_matching_docs(
-        "Silver0351/Quantum-Architecture",  # Repository containing code files
-        "Silver0351/Topological-Quantum-Architecture-Readme"  # Repository containing documentation
-    )
+    matches = find_matching_docs("Silver0351/Topological-Quantum-Architecture-Readme")
 
-    print(f"Found {len(matches)} matching code-documentation pairs")
+    print(f"Found {len(matches)} code-documentation pairs")
 
     docs_analysis = {}
     for match in matches:
         print(f"\nAnalyzing pair: {match['code_file']} - {match['doc_file']}")
 
-        # Extract implementation details from documentation
         implementation_details = extract_implementation_details(match['doc_content'])
 
         docs_analysis[match['code_file']] = {
@@ -96,42 +126,9 @@ def analyze_documentation():
             'doc_url': match['doc_url']
         }
 
-        print(f"Extracted implementation details from documentation")
+        print("Extracted implementation details from documentation")
 
     return docs_analysis
-
-def extract_implementation_details(content: str) -> Dict[str, str]:
-    """Extract implementation details and system integration aspects"""
-    sections = {
-        'overview': [],
-        'implementation': [],
-        'system_integration': [],
-        'quantum_classical_interface': []
-    }
-
-    current_section = []
-    current_type = 'overview'
-
-    for line in content.split('\n'):
-        line = line.strip()
-        lower_line = line.lower()
-
-        # Determine section type based on content
-        if any(kw in lower_line for kw in ['implement', 'execution', 'process']):
-            current_type = 'implementation'
-        elif any(kw in lower_line for kw in ['system', 'integrat', 'architectur']):
-            current_type = 'system_integration'
-        elif any(kw in lower_line for kw in ['classical', 'interface', 'quantum-classical']):
-            current_type = 'quantum_classical_interface'
-
-        if line:
-            sections[current_type].append(line)
-
-    return {
-        section: '\n'.join(lines)
-        for section, lines in sections.items()
-        if lines
-    }
 
 # Debug test
 if __name__ == "__main__":
