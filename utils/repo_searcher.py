@@ -48,10 +48,10 @@ def find_duplicate_files(repo1: str, repo2: str) -> List[Dict]:
 def search_quantum_concepts(content: str) -> Dict[str, List[str]]:
     """Search for quantum computing concepts in the content"""
     concepts = {
-        'quantum_states': ['quantum state', 'superposition', 'qubit state', 'wave function'],
-        'quantum_gates': ['quantum gate', 'hadamard', 'cnot', 'pauli', 'quantum circuit'],
-        'topology': ['topological', 'topology', 'geometric phase', 'berry phase', 'anyons'],
-        'error_correction': ['error correction', 'quantum error', 'stabilizer', 'surface code']
+        'quantum_states': ['quantum state', 'superposition', 'qubit state', 'wave function', 'quantum mechanics'],
+        'quantum_gates': ['quantum gate', 'hadamard', 'cnot', 'pauli', 'quantum circuit', 'unitary'],
+        'topology': ['topological', 'topology', 'geometric phase', 'berry phase', 'anyons', 'manifold'],
+        'error_correction': ['error correction', 'quantum error', 'stabilizer', 'surface code', 'fault tolerance']
     }
 
     matches = {}
@@ -66,13 +66,18 @@ def search_quantum_concepts(content: str) -> Dict[str, List[str]]:
 
 def analyze_documentation():
     """Analyze documentation files for quantum computing concepts"""
+    print("Starting documentation analysis...")
+
+    print("\nFetching files from both repositories...")
     duplicates = find_duplicate_files(
         "Silver0351/Topological-Quantum-Architecture-Readme",
-        "Silver0351/Quantum-Architecture"  # Assuming this is the second repo
+        "Silver0351/Quantum-Architecture"
     )
+    print(f"Found {len(duplicates)} duplicate files")
 
     concept_docs = {}
     for doc in duplicates:
+        print(f"\nAnalyzing file: {doc['name']}")
         concepts = search_quantum_concepts(doc['content'])
         if concepts:
             concept_docs[doc['name']] = {
@@ -80,12 +85,18 @@ def analyze_documentation():
                 'content': doc['content'],
                 'url': doc['url']
             }
+            print("Found concepts:")
+            for concept, terms in concepts.items():
+                print(f"  - {concept}: {', '.join(terms)}")
 
     return concept_docs
 
-# Example usage
+# Debug test
 if __name__ == "__main__":
+    print("=== Quantum Documentation Analysis ===")
     docs = analyze_documentation()
+
+    print("\nSummary of findings:")
     for filename, info in docs.items():
         print(f"\nFile: {filename}")
         print("Concepts found:")
