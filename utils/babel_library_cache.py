@@ -1,5 +1,5 @@
 import numpy as np
-from typing import Dict, List, Set, Tuple
+from typing import Dict, List, Set, Tuple, Optional
 from dataclasses import dataclass
 from collections import defaultdict
 import time
@@ -7,6 +7,8 @@ import threading
 import zlib
 import json
 import base64
+from .ai_assistant import AIAssistant
+import asyncio
 
 @dataclass
 class ConceptNode:
@@ -38,6 +40,7 @@ class BabelLibraryCache:
         self.temporal_thread = None
         self.compression_level = 9  # Maximum compression
         self.url_cache = {}  # Cache for processed URLs
+        self.ai_assistant = AIAssistant()
 
         # New termination and optimization parameters
         self.max_iterations = 1000  # Maximum allowed iterations
@@ -97,22 +100,50 @@ class BabelLibraryCache:
         except:
             return False
 
-    def _attempt_error_correction(self, corrupted_data: str) -> str:
-        """Attempt to correct errors in corrupted data"""
+    async def _attempt_error_correction(self, corrupted_data: str) -> str:
+        """Attempt to correct errors in corrupted data using AI assistance"""
         try:
-            # Implement basic error correction strategies
-            # 1. Try removing padding errors
+            # First try basic error correction strategies
+            basic_correction = self._basic_error_correction(corrupted_data)
+            if basic_correction:
+                return basic_correction
+
+            # If basic correction fails, use AI assistance
+            suggestions = await self.ai_assistant.suggest_error_fixes(
+                "Data corruption during decompression",
+                corrupted_data[:200]  # Send first 200 chars as context
+            )
+
+            # Try each suggested fix
+            for suggestion in suggestions:
+                try:
+                    if isinstance(suggestion, str) and suggestion.strip():
+                        corrected = suggestion.strip()
+                        # Verify the correction
+                        if self._validate_decompressed_data(corrected):
+                            return corrected
+                except:
+                    continue
+
+            return None
+        except:
+            return self._basic_error_correction(corrupted_data)
+
+    def _basic_error_correction(self, corrupted_data: str) -> Optional[str]:
+        """Basic error correction without AI assistance"""
+        try:
+            # Try removing padding errors
             if len(corrupted_data) % 4:
                 corrected = corrupted_data + '=' * (4 - len(corrupted_data) % 4)
                 decoded = base64.b64decode(corrected)
                 return zlib.decompress(decoded).decode()
 
-            # 2. Try alternate decompression parameters
+            # Try alternate decompression parameters
             decoded = base64.b64decode(corrupted_data)
             return zlib.decompress(decoded, wbits=zlib.MAX_WBITS | 32).decode()
-
         except:
             return None
+
 
     def add_url_data(self, url: str, content: str):
         """Add URL content to the library with compression"""
@@ -188,7 +219,7 @@ class BabelLibraryCache:
         if not prev_state or not current_state:
             return False
 
-        diff = np.mean([np.abs(c.convergence_metric - p.convergence_metric) 
+        diff = np.mean([np.abs(c.convergence_metric - p.convergence_metric)
                        for c, p in zip(current_state, prev_state)])
         return diff < self.convergence_threshold
 
@@ -206,8 +237,8 @@ class BabelLibraryCache:
             # Verify temporal consistency
             if len(self.frame_buffer) > 1:
                 prev_frame = self.frame_buffer[-1]
-                frame_diff = np.mean([np.abs(c.convergence_metric - p.convergence_metric) 
-                                    for c, p in zip(state, prev_frame)])
+                frame_diff = np.mean([np.abs(c.convergence_metric - p.convergence_metric)
+                                       for c, p in zip(state, prev_frame)])
                 if frame_diff > self.state_verification_threshold:
                     return False
 

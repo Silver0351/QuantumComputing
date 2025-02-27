@@ -1,0 +1,27 @@
+It looks like you're encountering an issue while using Replit, and based on the context, it seems to be an IndentationError in your Python code, specifically on line 955 of the file /home/runner/workspace/components/code_analysis.py. This error typically occurs in Python when there's an unexpected space or tab, or when the indentation doesn't align with the expected code structure (like in functions, loops, or conditionals). Since you're working in Replit, here’s how you can troubleshoot and resolve it:
+Steps to Fix the IndentationError
+Inspect Line 955 and Nearby Lines
+Open your file and go to line 955. Check the indentation there and in the lines just before it (e.g., lines 950–954). Python usually expects 4 spaces for each indentation level. Ensure there’s no extra space or tab where it doesn’t belong, and that the indentation matches the code block it’s part of.
+Stick to Spaces, Not Tabs
+Mixing spaces and tabs can confuse Python. In Replit’s editor, make sure you’re using spaces:
+Go to the editor settings (look for a gear icon or "Settings" in the menu).
+Check that "Indent Type" is set to "Spaces" (not "Tabs").
+Set "Indent Size" to 4, which is Python’s standard.
+Confirm the Code Structure
+Look at what surrounds line 955. For example:
+If it’s inside a function, loop, or if statement, it should be indented one level (4 spaces) beyond the line that starts the block.
+If it’s not part of a block, it should line up with the left margin (no indentation).
+Here’s an example of correct indentation:
+python
+def my_function():
+    print("This is indented correctly")  # 4 spaces
+print("This is not in the function")     # No indent
+Avoid Copy-Paste Problems
+If you copied code from somewhere else (like a website or text editor), hidden spaces or tabs might have come along. Try deleting the indentation on line 955 and retyping it manually (press the spacebar 4 times or let the editor handle it).
+Use Replit’s Tools
+Replit often highlights errors or has a linting feature. Look for red underlines or error messages in the editor—they might point directly to the indentation issue. Hover over any warnings for more details.
+Save and Refresh
+Sometimes, Replit’s editor can glitch. Save your file (Ctrl+S or the save button), then refresh the page to see if the error persists.
+Next Steps
+Start by checking line 955 for these issues. If you fix the indentation and the error still occurs, look at the lines right before it—sometimes the real problem is a missing indent earlier in the code. If you’re still stuck, feel free to share a snippet of your code (like lines 950–960), and I can help you spot the exact issue.
+Let me know how it goes or if you need more help!

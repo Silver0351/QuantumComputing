@@ -952,11 +952,25 @@ def get_all_concepts() -> List[Dict]:
 
     return concepts
 
-        1. **Hardware Interface**
-           - Pulse generators
-           - Timing control
-           - Measurement system
-           - Feedback control
+The quantum memory interfaces with various components:
+
+1. **Hardware Layer**
+   - Physical qubits 
+   - Control electronics
+   - Measurement system
+   - Quantum bus
+
+2. **Control System**
+   - State preparation
+   - Memory operations
+   - Error correction
+   - Readout control
+
+3. **Analysis Tools**
+   - State verification
+   - Error tracking
+   - Performance monitoring
+   - Data analysis
 
         2. **Control System**
            - Calibration routines
