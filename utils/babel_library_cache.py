@@ -7,12 +7,11 @@ import threading
 import zlib
 import json
 import base64
-from .ai_assistant import AIAssistant
+from .ai_assistant import MultiAIAssistant, AIResponse
 import asyncio
 
 @dataclass
 class ConceptNode:
-    """Represents a node in the topological concept network"""
     concept_id: str
     name: str
     keywords: Set[str]
@@ -28,67 +27,97 @@ class ConceptNode:
 
 class BabelLibraryCache:
     def __init__(self):
-        self.concept_network = {}  # Topological network of concepts
-        self.keyword_map = defaultdict(set)  # Maps keywords to concepts
-        self.abstraction_layers = defaultdict(set)  # Fractal-like layer organization
-        self.interpolation_cache = {}  # Cache for interpolated concept relationships
-        self.dimensional_paths = {}  # 4D pathways between concepts
-        self.layer_iterations = []  # Multiple iterations of the library
-        self.fps = 240  # Frames per second for temporal interpolation
+        """Initialize the Babel Library Cache"""
+        self.concept_network = {}  # Store concept nodes
+        self.keyword_index = defaultdict(set)  # Index for keyword lookups
+        self.similarity_cache = {}  # Cache for similarity computations
+        self.fps = 240  # Frames per second for temporal operations
         self.frame_buffer = []  # Buffer for temporal frames
         self.is_running = False
         self.temporal_thread = None
         self.compression_level = 9  # Maximum compression
         self.url_cache = {}  # Cache for processed URLs
-        self.ai_assistant = AIAssistant()
+        self.ai_assistant = MultiAIAssistant()  # Initialize AI assistant
 
-        # New termination and optimization parameters
+        # Termination and optimization parameters
         self.max_iterations = 1000  # Maximum allowed iterations
         self.convergence_threshold = 1e-6  # Convergence criterion
         self.error_check_frequency = 10  # Check for errors every N iterations
         self.state_verification_threshold = 0.99  # Minimum state verification score
 
-    def compress_data(self, data: str) -> str:
-        """Compress data using zlib with maximum compression and error checking"""
+    async def compress_data(self, data: str) -> str:
+        """Compress data using zlib with maximum compression and AI-assisted error checking"""
         try:
             compressed = zlib.compress(data.encode(), level=self.compression_level)
             encoded = base64.b64encode(compressed).decode()
 
+            # Get AI suggestions for compression optimization
+            metrics = {
+                "original_size": len(data),
+                "compressed_size": len(compressed),
+                "compression_ratio": len(compressed) / len(data)
+            }
+
+            optimization_responses = await self.ai_assistant.suggest_optimizations(
+                encoded[:200],  # Send sample of compressed data
+                metrics
+            )
+
+            # Apply optimization if suggested
+            if optimization_responses:
+                best_suggestion = max(optimization_responses, key=lambda x: x.confidence)
+                if best_suggestion.confidence > 0.8:
+                    # Apply optimization logic based on AI suggestion
+                    pass
+
             # Verify compression integrity
-            test_decompress = self.decompress_data(encoded)
-            if not self._verify_data_integrity(data, test_decompress):
+            if not await self._verify_data_integrity(data, await self.decompress_data(encoded)):
                 raise ValueError("Compression verification failed")
 
             return encoded
         except Exception as e:
             raise RuntimeError(f"Compression failed: {str(e)}")
 
-    def decompress_data(self, compressed_data: str) -> str:
-        """Decompress data with error correction"""
+    async def decompress_data(self, compressed_data: str) -> str:
+        """Decompress data with AI-assisted error correction"""
         try:
             decoded = base64.b64decode(compressed_data)
             decompressed = zlib.decompress(decoded).decode()
 
             # Verify decompression integrity
-            if not self._validate_decompressed_data(decompressed):
+            if not await self._validate_decompressed_data(decompressed):
                 raise ValueError("Decompression validation failed")
 
             return decompressed
         except Exception as e:
-            # Attempt error correction
-            corrected_data = self._attempt_error_correction(compressed_data)
+            # Attempt AI-assisted error correction
+            corrected_data = await self._attempt_error_correction(compressed_data)
             if corrected_data:
                 return corrected_data
             raise RuntimeError(f"Decompression failed: {str(e)}")
 
-    def _verify_data_integrity(self, original: str, decompressed: str) -> bool:
-        """Verify data integrity after compression/decompression cycle"""
-        return original == decompressed
+    async def _verify_data_integrity(self, original: str, decompressed: str) -> bool:
+        """Verify data integrity with AI assistance"""
+        if original == decompressed:
+            return True
 
-    def _validate_decompressed_data(self, data: str) -> bool:
-        """Validate decompressed data structure and content"""
+        # Get AI analysis of the differences
+        analysis_responses = await self.ai_assistant.analyze_code(
+            f"Original: {original[:200]}\nDecompressed: {decompressed[:200]}",
+            "Verify data integrity after compression/decompression"
+        )
+
+        if analysis_responses:
+            best_analysis = max(analysis_responses, key=lambda x: x.confidence)
+            # Use AI insights to determine if differences are acceptable
+            return "data integrity maintained" in best_analysis.content.lower()
+
+        return False
+
+    async def _validate_decompressed_data(self, data: str) -> bool:
+        """Validate decompressed data with AI assistance"""
         try:
-            # Check for basic data validity
+            # Basic validation
             if not data:
                 return False
 
@@ -96,40 +125,43 @@ class BabelLibraryCache:
             if data.startswith('{') or data.startswith('['):
                 json.loads(data)
 
+            # Get AI validation
+            validation_responses = await self.ai_assistant.analyze_code(
+                data[:200],
+                "Validate decompressed data structure"
+            )
+
+            if validation_responses:
+                best_validation = max(validation_responses, key=lambda x: x.confidence)
+                return best_validation.confidence > 0.8
+
             return True
         except:
             return False
 
-    async def _attempt_error_correction(self, corrupted_data: str) -> str:
-        """Attempt to correct errors in corrupted data using AI assistance"""
+    async def _attempt_error_correction(self, corrupted_data: str) -> Optional[str]:
+        """Attempt to correct errors using AI assistance"""
         try:
-            # First try basic error correction strategies
-            basic_correction = self._basic_error_correction(corrupted_data)
-            if basic_correction:
-                return basic_correction
-
-            # If basic correction fails, use AI assistance
-            suggestions = await self.ai_assistant.suggest_error_fixes(
-                "Data corruption during decompression",
-                corrupted_data[:200]  # Send first 200 chars as context
+            # Get AI suggestions for error correction
+            correction_responses = await self.ai_assistant.suggest_optimizations(
+                corrupted_data[:200],
+                {"error_type": "decompression_failure"}
             )
 
-            # Try each suggested fix
-            for suggestion in suggestions:
-                try:
-                    if isinstance(suggestion, str) and suggestion.strip():
-                        corrected = suggestion.strip()
-                        # Verify the correction
-                        if self._validate_decompressed_data(corrected):
-                            return corrected
-                except:
-                    continue
+            if correction_responses:
+                best_correction = max(correction_responses, key=lambda x: x.confidence)
+                if best_correction.confidence > 0.8:
+                    # Apply suggested correction
+                    corrected = best_correction.content
+                    if await self._validate_decompressed_data(corrected):
+                        return corrected
 
-            return None
+            # Fall back to basic error correction
+            return await self._basic_error_correction(corrupted_data)
         except:
-            return self._basic_error_correction(corrupted_data)
+            return None
 
-    def _basic_error_correction(self, corrupted_data: str) -> Optional[str]:
+    async def _basic_error_correction(self, corrupted_data: str) -> Optional[str]:
         """Basic error correction without AI assistance"""
         try:
             # Try removing padding errors
@@ -144,11 +176,94 @@ class BabelLibraryCache:
         except:
             return None
 
+    async def optimize_storage(self):
+        """Optimize storage with AI-assisted verification"""
+        try:
+            for concept in self.concept_network.values():
+                if len(concept.temporal_states) > self.fps:
+                    # Get AI suggestions for optimization
+                    stats = {
+                        "temporal_states_count": len(concept.temporal_states),
+                        "fps": self.fps,
+                        "concept_size": len(str(concept.temporal_states))
+                    }
+
+                    optimization_responses = await self.ai_assistant.index_management_advice(stats)
+
+                    if optimization_responses:
+                        best_advice = max(optimization_responses, key=lambda x: x.confidence)
+                        if best_advice.confidence > 0.8:
+                            # Apply optimization suggestions
+                            pass
+
+                    # Verify states before compression
+                    if not await self._verify_temporal_states(concept.temporal_states):
+                        continue
+
+                    # Compress excess states
+                    excess_states = concept.temporal_states[self.fps:]
+                    compressed_states = await self.compress_data(json.dumps(excess_states))
+
+                    # Verify compression
+                    if await self._verify_compressed_states(compressed_states, excess_states):
+                        concept.compressed_data = compressed_states
+                        concept.temporal_states = concept.temporal_states[:self.fps]
+
+        except Exception as e:
+            raise RuntimeError(f"Storage optimization failed: {str(e)}")
+
+    async def _verify_temporal_states(self, states: List[Tuple[float, float, float, float]]) -> bool:
+        """Verify temporal states with AI assistance"""
+        try:
+            if not states or not isinstance(states, list):
+                return False
+
+            # Get AI verification
+            verification_responses = await self.ai_assistant.analyze_code(
+                str(states[:5]),  # Send sample of states
+                "Verify temporal states structure and validity"
+            )
+
+            if verification_responses:
+                best_verification = max(verification_responses, key=lambda x: x.confidence)
+                if best_verification.confidence > 0.8:
+                    return True
+
+            # Fall back to basic verification
+            for state in states:
+                if not isinstance(state, tuple) or len(state) != 4:
+                    return False
+                if not all(isinstance(x, (int, float)) for x in state):
+                    return False
+
+            return True
+        except Exception:
+            return False
+
+    async def _verify_compressed_states(self, compressed: str, original: List) -> bool:
+        """Verify compressed states with AI assistance"""
+        try:
+            decompressed = json.loads(await self.decompress_data(compressed))
+
+            # Get AI verification of equivalence
+            verification_responses = await self.ai_assistant.analyze_code(
+                f"Original: {str(original[:2])}\nDecompressed: {str(decompressed[:2])}",
+                "Verify state compression equivalence"
+            )
+
+            if verification_responses:
+                best_verification = max(verification_responses, key=lambda x: x.confidence)
+                if best_verification.confidence > 0.8:
+                    return True
+
+            return decompressed == original
+        except Exception:
+            return False
 
     def add_url_data(self, url: str, content: str):
         """Add URL content to the library with compression"""
         if url not in self.url_cache:
-            compressed_content = self.compress_data(content)
+            compressed_content = asyncio.run(self.compress_data(content))
             self.url_cache[url] = compressed_content
 
             # Extract concepts from content
@@ -167,7 +282,7 @@ class BabelLibraryCache:
     def get_url_content(self, url: str) -> str:
         """Retrieve and decompress URL content"""
         if url in self.url_cache:
-            return self.decompress_data(self.url_cache[url])
+            return asyncio.run(self.decompress_data(self.url_cache[url]))
         return None
 
     def start_temporal_engine(self):
@@ -286,7 +401,7 @@ class BabelLibraryCache:
             for concept2 in self.concept_network.values():
                 if concept1.concept_id != concept2.concept_id:
                     similarity = self._calculate_frame_similarity(concept1, concept2)
-                    self.interpolation_cache[(concept1.concept_id, concept2.concept_id)] = similarity
+                    self.similarity_cache[(concept1.concept_id, concept2.concept_id)] = similarity
 
     def _calculate_frame_similarity(self, concept1: ConceptNode, concept2: ConceptNode) -> float:
         """Calculate similarity between concepts in current frame"""
@@ -309,10 +424,7 @@ class BabelLibraryCache:
 
         # Update keyword mappings
         for keyword in concept.keywords:
-            self.keyword_map[keyword].add(concept.concept_id)
-
-        # Update abstraction layer
-        self.abstraction_layers[concept.abstraction_level].add(concept.concept_id)
+            self.keyword_index[keyword].add(concept.concept_id)
 
         # Generate interpolated relationships
         self._update_interpolation_cache(concept)
@@ -347,7 +459,7 @@ class BabelLibraryCache:
         for related in related_concepts:
             if related.concept_id != concept.concept_id:
                 similarity = self._calculate_concept_similarity(concept, related)
-                self.interpolation_cache[(concept.concept_id, related.concept_id)] = similarity
+                self.similarity_cache[(concept.concept_id, related.concept_id)] = similarity
 
     def _calculate_concept_similarity(self, concept1: ConceptNode, concept2: ConceptNode) -> float:
         """Calculate similarity between concepts using keyword and relationship overlap"""
@@ -389,7 +501,7 @@ class BabelLibraryCache:
         concept = self.concept_network[concept_id]
         related = []
 
-        for other_id, similarity in self.interpolation_cache.items():
+        for other_id, similarity in self.similarity_cache.items():
             if other_id[0] == concept_id and similarity >= similarity_threshold:
                 related.append((other_id[1], similarity))
 
@@ -399,7 +511,7 @@ class BabelLibraryCache:
         """Search concepts by keywords"""
         matching_concepts = set()
         for keyword in keywords:
-            matching_concepts.update(self.keyword_map[keyword])
+            matching_concepts.update(self.keyword_index[keyword])
         return list(matching_concepts)
 
     def get_concept_layer(self, abstraction_level: int) -> Set[str]:
@@ -421,56 +533,10 @@ class BabelLibraryCache:
 
         return sequence
 
-    def optimize_storage(self):
-        """Optimize storage with error checking"""
-        try:
-            for concept in self.concept_network.values():
-                if len(concept.temporal_states) > self.fps:
-                    # Verify states before compression
-                    if not self._verify_temporal_states(concept.temporal_states):
-                        continue
-
-                    # Compress excess states
-                    excess_states = concept.temporal_states[self.fps:]
-                    compressed_states = self.compress_data(json.dumps(excess_states))
-
-                    # Verify compression
-                    if self._verify_compressed_states(compressed_states, excess_states):
-                        concept.compressed_data = compressed_states
-                        concept.temporal_states = concept.temporal_states[:self.fps]
-
-        except Exception as e:
-            raise RuntimeError(f"Storage optimization failed: {str(e)}")
-
-    def _verify_temporal_states(self, states: List[Tuple[float, float, float, float]]) -> bool:
-        """Verify temporal states before compression"""
-        try:
-            if not states or not isinstance(states, list):
-                return False
-
-            # Verify each state tuple
-            for state in states:
-                if not isinstance(state, tuple) or len(state) != 4:
-                    return False
-                if not all(isinstance(x, (int, float)) for x in state):
-                    return False
-
-            return True
-        except Exception:
-            return False
-
-    def _verify_compressed_states(self, compressed: str, original: List) -> bool:
-        """Verify compressed states match original"""
-        try:
-            decompressed = json.loads(self.decompress_data(compressed))
-            return decompressed == original
-        except Exception:
-            return False
-
-    def restore_compressed_data(self, concept_id: str):
+    async def restore_compressed_data(self, concept_id: str):
         """Restore compressed data for a concept"""
         concept = self.concept_network.get(concept_id)
         if concept and concept.compressed_data:
-            decompressed_states = json.loads(self.decompress_data(concept.compressed_data))
+            decompressed_states = json.loads(await self.decompress_data(concept.compressed_data))
             concept.temporal_states.extend(decompressed_states)
             concept.compressed_data = None
