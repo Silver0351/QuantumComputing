@@ -56,11 +56,14 @@ def find_matching_file(base_name: str, code_files: List[Dict], is_looking_for_co
     # Check if this is a special case
     if normalized_base.replace(' ', '') in special_cases:
         readme_name, code_name = special_cases[normalized_base.replace(' ', '')]
+        print(f"Special case: readme='{readme_name}', code='{code_name}'")
         expected_name = code_name if is_looking_for_code else readme_name
-        print(f"Handling special case: {expected_name}")
+        print(f"Looking for: {expected_name}")
+
         for file in code_files:
             normalized_file = normalize_filename(file['name'])
             normalized_expected = normalize_filename(expected_name)
+            print(f"Comparing: {normalized_file} with {normalized_expected}")
             if normalized_file == normalized_expected:
                 print(f"Found special case match: {file['name']}")
                 return file
