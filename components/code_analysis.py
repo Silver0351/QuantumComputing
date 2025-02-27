@@ -5,10 +5,7 @@ import numpy as np
 import streamlit as st
 from utils.ai_assistant import MultiAIAssistant, AIResponse
 from utils.code_library import CodeLibrary
-from utils.documentation_database import DocumentationDatabase, populate_database
-from utils.math_renderer import render_math_equation
-import re
-from datetime import datetime
+from utils.documentation_database import DocumentationDatabase
 
 @dataclass
 class AnalysisResult:
