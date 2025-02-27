@@ -13,25 +13,28 @@ def render_implementation():
     st.write("Explore comprehensive implementations of quantum computing concepts")
 
     # Get all concepts
-    all_concepts = get_all_concepts()
+    concepts = get_all_concepts()
 
     # Display all concepts as expandable sections
-    for concept in all_concepts:
+    for concept in concepts:
         with st.expander(f"📚 {concept['name']} ({concept['file_title']})"):
-            if concept.get('doc'):
-                st.markdown(concept['doc'].content)
+            # Create documentation entry if needed
+            doc = create_documentation_entry(concept['name'], concept['description'])
 
-                # Extract and render equations if present
-                if "equation" in concept['doc'].content.lower():
-                    equations = re.findall(r'\$(.*?)\$', concept['doc'].content)
-                    for eq in equations:
-                        render_math_equation(eq)
+            # Display content
+            st.markdown(doc.content)
 
-            if concept.get('code') and concept['code'].concepts:
-                st.markdown("### 🔗 Related Concepts")
-                for category, terms in concept['code'].concepts.items():
-                    st.markdown(f"**{category.replace('_', ' ').title()}:**")
-                    st.markdown("- " + "\n- ".join(terms))
+            # Extract and render equations if present
+            if "equation" in doc.content.lower():
+                equations = re.findall(r'\$(.*?)\$', doc.content)
+                for eq in equations:
+                    render_math_equation(eq)
+
+            # Extract and display code if present
+            code_blocks = re.findall(r'```python(.*?)```', doc.content, re.DOTALL)
+            if code_blocks:
+                st.markdown("### 💻 Implementation Code")
+                st.code(code_blocks[0].strip(), language="python")
 
 def get_all_concepts() -> List[Dict]:
     """Initialize all concepts with documentation"""
