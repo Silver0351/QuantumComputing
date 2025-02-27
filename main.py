@@ -4,6 +4,7 @@ from components import code_analysis, architecture_viz, quantum_concepts
 from components.documentation_debug import debug_documentation_viewer
 from components.dod_hacking_app import render_dod_hacking_app
 from utils import code_highlighter
+from utils.ai_helper import ai_explainer
 
 def init_session_state():
     if 'progress' not in st.session_state:
@@ -34,93 +35,129 @@ def main():
     st.sidebar.progress(st.session_state.progress)
 
     if section == "Introduction":
-        st.header("Introduction to Topological Quantum Architecture")
+        st.header("Welcome to Quantum Computing Innovation")
 
-        # System Overview
-        st.write("""
-        Welcome to the Topological Quantum Architecture documentation platform. This comprehensive system 
-        integrates advanced quantum computing concepts with practical implementation tools, focusing on 
-        topological protection and error correction in quantum architectures.
+        # Overview with AI-powered explanation
+        with st.expander("🌟 Platform Overview", expanded=True):
+            st.write("""
+            Welcome to our advanced quantum computing platform that bridges theoretical concepts 
+            with practical implementations. This comprehensive system integrates quantum computing 
+            principles with robust error correction and topological protection mechanisms.
+            """)
 
-        ### System Architecture
-        Our platform consists of five interconnected components:
+            if st.button("🤖 Get AI Explanation"):
+                explanation = ai_explainer.explain_concept(
+                    "quantum computing topological protection and error correction"
+                )
+                st.info(explanation)
 
-        1. **Quantum Concepts Engine**: 
-           - Interactive visualization of quantum states and operations
-           - Real-time manipulation of quantum parameters
-           - Mathematical foundations with LaTeX rendering
+        # Core Components
+        st.subheader("Core System Components")
+        cols = st.columns(2)
 
-        2. **Architecture Visualization**:
-           - Topological quantum circuit representations
-           - Error correction mechanisms
-           - System integration diagrams
+        with cols[0]:
+            with st.expander("🎯 Key Features", expanded=True):
+                st.markdown("""
+                - **Interactive Visualization**
+                  - Real-time quantum state manipulation
+                  - Dynamic circuit simulations
+                  - Topological pattern analysis
 
-        3. **Code Implementation Framework**:
-           - Quantum circuit implementation examples
-           - Error correction protocols
-           - Integration patterns
+                - **Error Protection**
+                  - Topological error correction
+                  - State stabilization
+                  - Quantum noise reduction
 
-        4. **Interactive Examples**:
-           - Live quantum circuit simulation
-           - Real-time state visualization
-           - Error correction demonstrations
+                - **Learning Tools**
+                  - Step-by-step tutorials
+                  - Interactive code examples
+                  - Real-time feedback
+                """)
 
-        5. **Documentation Debug Tools**:
-           - Cross-repository documentation matching
-           - Code-documentation pair analysis
-           - Concept extraction and verification
-        """)
+        with cols[1]:
+            with st.expander("🔧 Technical Capabilities", expanded=True):
+                st.markdown("""
+                - **Quantum Operations**
+                  - State preparation and measurement
+                  - Gate-level manipulations
+                  - Error detection and correction
 
-        # Architecture Diagram
-        st.subheader("System Integration Diagram")
+                - **System Integration**
+                  - Classical-quantum interface
+                  - Hardware abstraction layer
+                  - Extensible architecture
+
+                - **Development Tools**
+                  - Code analysis and optimization
+                  - Performance profiling
+                  - Debugging utilities
+                """)
+
+        # System Architecture Diagram
+        st.subheader("System Architecture")
+
+        # Create an enhanced architecture diagram
         graph = graphviz.Digraph()
-        graph.attr(rankdir='LR')
+        graph.attr(rankdir='TB')
 
-        # Add nodes
-        graph.node("concepts", "Quantum\nConcepts", shape="box")
-        graph.node("arch", "Architecture\nVisualization", shape="box")
-        graph.node("code", "Code\nImplementation", shape="box")
-        graph.node("interactive", "Interactive\nExamples", shape="box")
-        graph.node("debug", "Debug\nTools", shape="box")
-        graph.node("core", "Core System", shape="ellipse")
+        # Add main components
+        with graph.subgraph(name='cluster_0') as c:
+            c.attr(label='Core System')
+            c.attr(style='rounded')
+            c.node('quantum_core', 'Quantum\nProcessing Core', shape='doubleoctagon')
+            c.node('error_correction', 'Error\nCorrection', shape='box')
+            c.node('topo_protection', 'Topological\nProtection', shape='box')
 
-        # Add edges
-        graph.edge("concepts", "core")
-        graph.edge("arch", "core")
-        graph.edge("code", "core")
-        graph.edge("interactive", "core")
-        graph.edge("core", "debug")
+        # Add interface layer
+        with graph.subgraph(name='cluster_1') as c:
+            c.attr(label='Interface Layer')
+            c.attr(style='rounded')
+            c.node('visualization', 'Interactive\nVisualization', shape='box')
+            c.node('analysis', 'Analysis\nTools', shape='box')
+            c.node('simulation', 'Quantum\nSimulation', shape='box')
+
+        # Add user layer
+        with graph.subgraph(name='cluster_2') as c:
+            c.attr(label='User Interface')
+            c.attr(style='rounded')
+            c.node('ui', 'Web Interface', shape='box')
+            c.node('api', 'API Access', shape='box')
+
+        # Add connections
+        graph.edge('ui', 'visualization')
+        graph.edge('ui', 'analysis')
+        graph.edge('api', 'simulation')
+        graph.edge('visualization', 'quantum_core')
+        graph.edge('analysis', 'error_correction')
+        graph.edge('simulation', 'topo_protection')
+        graph.edge('error_correction', 'quantum_core')
+        graph.edge('topo_protection', 'quantum_core')
 
         st.graphviz_chart(graph)
 
-        # Key Features
-        st.subheader("Key Features")
-        col1, col2 = st.columns(2)
+        # Getting Started Guide
+        st.subheader("Getting Started")
+        with st.expander("📚 Quick Start Guide", expanded=True):
+            st.markdown("""
+            1. **Explore Quantum Concepts**
+               - Start with basic quantum states
+               - Learn about quantum gates
+               - Understand error correction
 
-        with col1:
-            st.write("""
-            💫 **Quantum Visualization**
-            - Interactive state manipulation
-            - Circuit diagram rendering
-            - Real-time simulation
+            2. **Try Interactive Examples**
+               - Manipulate quantum states
+               - Visualize quantum circuits
+               - Test error correction
 
-            🔒 **Topological Protection**
-            - Error correction implementation
-            - Stability analysis
-            - Fault tolerance metrics
+            3. **Develop Your Applications**
+               - Use our API
+               - Implement quantum algorithms
+               - Deploy quantum-inspired solutions
             """)
 
-        with col2:
-            st.write("""
-            📚 **Documentation Integration**
-            - Cross-repository analysis
-            - Automated concept matching
-            - Code-doc pair verification
-
-            🔧 **Development Tools**
-            - Interactive debugging
-            - Real-time validation
-            - Comprehensive testing
+            st.info("""
+            💡 **Pro Tip**: Use the navigation sidebar to move between different sections 
+            and explore our comprehensive documentation and interactive examples.
             """)
 
         st.session_state.progress = 0.2
