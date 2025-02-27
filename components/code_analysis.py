@@ -28,7 +28,7 @@ def get_all_concepts() -> Dict[str, List[Dict]]:
         'Hardware Integration': []
     }
 
-    # Process all documents to extract concepts with full details
+    # Process all documents to extract concepts
     for doc in all_docs:
         if not doc.is_code:  # Process README files
             # Find corresponding code file
@@ -40,10 +40,20 @@ def get_all_concepts() -> Dict[str, List[Dict]]:
             # Extract file title without extension
             file_title = doc.title.replace('.txt', '')
 
-            # Process concepts from different categories
-            concept_entries = []
+            # Always add the file title itself as a concept
+            main_concept = {
+                'name': file_title.replace('_', ' ').title(),
+                'category': determine_category(file_title, doc.content),
+                'doc': doc,
+                'code': code_entry,
+                'file_title': file_title
+            }
 
-            # Extract direct concepts from concepts dictionary
+            # Add to appropriate category
+            if main_concept['category'] in categories:
+                categories[main_concept['category']].append(main_concept)
+
+            # Process concepts from the content
             for category, concepts in doc.concepts.items():
                 mapped_category = {
                     'quantum_states': 'Quantum States',
@@ -54,32 +64,36 @@ def get_all_concepts() -> Dict[str, List[Dict]]:
                     'quantum_inspired': 'Quantum-Inspired Algorithms',
                     'resource_management': 'Resource Management',
                     'performance': 'Performance Optimization',
-                    'hardware': 'Hardware Integration'
+                    'hardware': 'Hardware Integration',
+                    'data_processing': 'Data Processing',
+                    'network': 'Network Architecture',
+                    'security': 'Security Protocols',
+                    'analysis': 'Analysis Tools',
+                    'visualization': 'Visualization'
                 }.get(category, determine_category(file_title, doc.content))
 
+                # Add each concept
                 for concept in concepts:
-                    concept_entries.append({
+                    concept_entry = {
                         'name': concept,
-                        'category': mapped_category,
+                        'doc': doc,
+                        'code': code_entry,
+                        'file_title': file_title
+                    }
+                    if mapped_category in categories:
+                        categories[mapped_category].append(concept_entry)
+
+            # Extract additional concepts from content
+            content_concepts = extract_content_concepts(doc.content)
+            for concept in content_concepts:
+                concept_category = determine_category(concept, doc.content)
+                if concept_category in categories:
+                    categories[concept_category].append({
+                        'name': concept,
                         'doc': doc,
                         'code': code_entry,
                         'file_title': file_title
                     })
-
-            # Extract additional concepts from title and content
-            main_concept = {
-                'name': file_title.replace('_', ' ').title(),
-                'category': determine_category(file_title, doc.content),
-                'doc': doc,
-                'code': code_entry,
-                'file_title': file_title
-            }
-            concept_entries.append(main_concept)
-
-            # Add concepts to appropriate categories
-            for entry in concept_entries:
-                if entry['category'] in categories:
-                    categories[entry['category']].append(entry)
 
     # Remove duplicates and sort within each category
     for category in categories:
@@ -91,6 +105,25 @@ def get_all_concepts() -> Dict[str, List[Dict]]:
         categories[category].sort(key=lambda x: x['name'])
 
     return categories
+
+def extract_content_concepts(content: str) -> List[str]:
+    """Extract additional concepts from content based on common patterns"""
+    concepts = set()
+
+    # Look for section headers
+    import re
+    headers = re.findall(r'#+\s*(.+)', content)
+    for header in headers:
+        if len(header.split()) <= 4:  # Reasonable concept length
+            concepts.add(header.strip())
+
+    # Look for emphasized terms
+    emphasized = re.findall(r'\*\*(.*?)\*\*', content)
+    for term in emphasized:
+        if len(term.split()) <= 4:
+            concepts.add(term.strip())
+
+    return list(concepts)
 
 def determine_category(title: str, content: str) -> str:
     """Determine the most appropriate category for a concept based on its title and content"""
