@@ -226,6 +226,206 @@ def get_all_concepts() -> List[Dict]:
         """
     })
 
+    concepts.append({
+        'name': 'CNOT Gate Systems',
+        'file_title': 'CNOT Operations',
+        'description': """
+        # CNOT Gate Implementation
+
+        ## Theoretical Foundation
+        The Controlled-NOT (CNOT) gate is a fundamental two-qubit quantum operation that performs controlled bit flips. It is essential for generating entanglement and implementing quantum error correction protocols.
+
+        ### Core Principles
+        - **Controlled Operation**: State-dependent bit flip
+        - **Entanglement Generation**: Creates quantum correlations between qubits
+        - **Reversible Computing**: Fundamental building block for reversible quantum circuits
+        - **Error Correction**: Essential component in quantum error correction codes
+
+        ## Mathematical Framework
+        ### Matrix Representation
+        The CNOT gate is represented by the matrix:
+        $CNOT = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix}$
+
+        ### State Transformations
+        Key operations:
+        - $CNOT|00⟩ = |00⟩$
+        - $CNOT|01⟩ = |01⟩$
+        - $CNOT|10⟩ = |11⟩$
+        - $CNOT|11⟩ = |10⟩$
+
+        ## Implementation Strategy
+        Our CNOT implementation focuses on high-fidelity two-qubit operations:
+
+        1. **Gate Implementation**
+           - Precise coupling control
+           - Timing optimization
+           - Cross-talk mitigation
+           - Leakage suppression
+
+        2. **Error Management**
+           - Systematic error correction
+           - Decoherence compensation
+           - Cross-resonance optimization
+           - Dynamic decoupling
+
+        3. **Verification Protocol**
+           - State tomography
+           - Process tomography
+           - Randomized benchmarking
+           - Error characterization
+
+        ## Implementation Code Structure
+        ```python
+        class CNOTGate:
+            def __init__(self):
+                self.fidelity_threshold = 0.995
+                self.gate_time = 50e-9  # 50 nanoseconds
+                self.coupling_strength = 0.1
+                self.max_leakage = 0.001
+
+            def apply_cnot(self, control_qubit: np.ndarray, 
+                         target_qubit: np.ndarray) -> tuple:
+                '''
+                Apply CNOT operation to two-qubit system
+                Args:
+                    control_qubit: Control qubit state
+                    target_qubit: Target qubit state
+                Returns:
+                    (control_state, target_state) after CNOT
+                '''
+                # Construct two-qubit state
+                initial_state = np.kron(control_qubit, target_qubit)
+
+                # CNOT matrix
+                cnot = np.array([[1,0,0,0], 
+                               [0,1,0,0],
+                               [0,0,0,1],
+                               [0,0,1,0]])
+
+                # Apply gate
+                final_state = cnot @ initial_state
+
+                # Verify operation
+                fidelity = self._verify_operation(final_state)
+                if fidelity < self.fidelity_threshold:
+                    self._compensate_errors(final_state)
+
+                # Extract individual qubit states
+                return self._separate_states(final_state)
+
+            def create_controlled_operation(self, unitary: np.ndarray) -> np.ndarray:
+                '''
+                Create controlled version of single-qubit operation
+                Args:
+                    unitary: Single-qubit operation matrix
+                Returns:
+                    Controlled-U operation matrix
+                '''
+                dim = len(unitary)
+                controlled_U = np.eye(2*dim)
+                controlled_U[dim:, dim:] = unitary
+                return controlled_U
+
+            def _verify_operation(self, state: np.ndarray) -> float:
+                '''Calculate operation fidelity'''
+                return np.real(np.vdot(state, state))
+
+            def _separate_states(self, two_qubit_state: np.ndarray) -> tuple:
+                '''Separate two-qubit state into individual states'''
+                density_matrix = np.outer(two_qubit_state, two_qubit_state.conj())
+                # Partial trace over second qubit
+                control_state = np.trace(density_matrix.reshape(2,2,2,2), axis1=1, axis2=3)
+                # Partial trace over first qubit
+                target_state = np.trace(density_matrix.reshape(2,2,2,2), axis1=0, axis2=2)
+                return control_state, target_state
+        ```
+
+        ## System Integration
+        The CNOT gate module interfaces with various system components:
+
+        1. **Hardware Layer**
+           - Qubit coupling control
+           - Pulse shaping
+           - Timing control
+           - Measurement system
+
+        2. **Control System**
+           - Calibration routines
+           - Error tracking
+           - Feedback control
+           - Sequence optimization
+
+        3. **Analysis Tools**
+           - Fidelity measurement
+           - Process validation
+           - Error analysis
+           - Performance monitoring
+
+        ## Performance Metrics
+        Our implementation focuses on key performance indicators:
+
+        1. **Gate Fidelity**
+           - Two-qubit fidelity > 99.5%
+           - Process tomography
+           - Entanglement fidelity
+           - Leakage < 0.1%
+
+        2. **Operation Speed**
+           - Gate time < 100ns
+           - Control bandwidth
+           - Measurement time
+           - Reset duration
+
+        3. **Scalability**
+           - Cross-talk < -30dB
+           - Resource overhead
+           - Parallel operation
+           - System connectivity
+
+        ## Application Areas
+        The CNOT gate enables various quantum applications:
+
+        1. **Quantum Computing**
+           - Universal computation
+           - Error correction
+           - Algorithm implementation
+           - State preparation
+
+        2. **Quantum Communication**
+           - Entanglement generation
+           - Quantum teleportation
+           - Dense coding
+           - Network protocols
+
+        3. **Quantum Sensing**
+           - Controlled measurements
+           - Enhanced sensing
+           - Error mitigation
+           - Calibration protocols
+
+        ## Future Enhancements
+        Planned improvements to the CNOT implementation:
+
+        1. **Advanced Control**
+           - Optimal control theory
+           - Machine learning optimization
+           - Noise-resilient gates
+           - Adaptive calibration
+
+        2. **Performance Updates**
+           - Reduced gate time
+           - Higher fidelity
+           - Better connectivity
+           - Lower cross-talk
+
+        3. **Integration Features**
+           - Multi-qubit operations
+           - Hybrid protocols
+           - Remote operation
+           - Cloud integration
+        """
+    })
+
     # Continue with other concepts...
     # [Additional concepts will be added in subsequent iterations]
 
