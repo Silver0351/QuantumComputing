@@ -5,8 +5,8 @@ from utils.code_library import CodeLibrary
 from utils.math_renderer import render_math_equation
 from typing import Dict, List
 
-def get_categorized_concepts() -> Dict[str, List[str]]:
-    """Fetch and categorize all concepts from the documentation database"""
+def get_all_concepts() -> Dict[str, List[Dict]]:
+    """Fetch all concepts with their full documentation"""
     db = populate_database()
     all_docs = db.get_all_documents()
 
@@ -21,9 +21,16 @@ def get_categorized_concepts() -> Dict[str, List[str]]:
         'Visualization': []
     }
 
-    # Categorize concepts from documentation
+    # Process all documents to extract concepts with full details
     for doc in all_docs:
-        if not doc.is_code:  # Only process README files
+        if not doc.is_code:  # Process README files
+            # Find corresponding code file
+            code_entry = next(
+                (d for d in all_docs if d.is_code and d.title == doc.related_file),
+                None
+            )
+
+            # Map concepts to categories
             for category, concepts in doc.concepts.items():
                 mapped_category = {
                     'quantum_states': 'Quantum States',
@@ -33,119 +40,135 @@ def get_categorized_concepts() -> Dict[str, List[str]]:
                     'system_integration': 'System Integration'
                 }.get(category, 'Implementation')
 
+                # Add concept with full documentation
                 if mapped_category in categories:
-                    categories[mapped_category].extend(concepts)
+                    for concept in concepts:
+                        categories[mapped_category].append({
+                            'name': concept,
+                            'doc': doc,
+                            'code': code_entry
+                        })
 
-    # Remove duplicates and sort
+    # Remove duplicates and sort within each category
     for category in categories:
-        categories[category] = sorted(list(set(categories[category])))
+        # Remove duplicates while preserving order
+        seen = set()
+        categories[category] = [
+            item for item in categories[category]
+            if item['name'] not in seen and not seen.add(item['name'])
+        ]
+        # Sort by concept name
+        categories[category].sort(key=lambda x: x['name'])
 
     return categories
 
-def display_concept_details(concept: str, doc_entry, code_entry):
-    """Display detailed information about a concept"""
-    st.write(f"## {concept}")
+def display_concept_details(concept_data: Dict):
+    """Display comprehensive information about a concept"""
+    doc = concept_data['doc']
+    code = concept_data['code']
+    name = concept_data['name']
 
-    # Display README content
-    st.write("### Theoretical Foundation")
-    st.write(doc_entry.content)
+    # Create full-width container
+    with st.container():
+        # Title and description
+        st.markdown(f"""
+        <h2 style='text-align: center; color: #1E88E5;'>{name}</h2>
+        <hr>
+        """, unsafe_allow_html=True)
 
-    # Display mathematical formulation if present
-    if "equation" in doc_entry.content.lower():
-        st.write("### Mathematical Framework")
-        # Extract and render equations
-        import re
-        equations = re.findall(r'\$(.*?)\$', doc_entry.content)
-        for eq in equations:
-            render_math_equation(eq)
+        # Theoretical Foundation
+        st.markdown("### 📚 Theoretical Foundation")
+        st.markdown(doc.content)
 
-    # Display implementation details
-    st.write("### Implementation Details")
-    if code_entry:
-        st.code(code_entry.content, language="python")
+        # Mathematical Framework
+        if "equation" in doc.content.lower():
+            st.markdown("### 🔢 Mathematical Framework")
+            import re
+            equations = re.findall(r'\$(.*?)\$', doc.content)
+            for eq in equations:
+                render_math_equation(eq)
 
-        # Display concepts found in code
-        if code_entry.concepts:
-            st.write("### Related Concepts")
-            for category, terms in code_entry.concepts.items():
-                st.write(f"**{category}:** {', '.join(terms)}")
+        # Implementation Details
+        if code:
+            st.markdown("### 💻 Implementation")
+            with st.expander("View Code Implementation", expanded=True):
+                st.code(code.content, language="python")
 
-    # Implementation notes and usage examples
-    st.write("### Usage Examples")
-    example_code = extract_example_from_content(doc_entry.content)
-    if example_code:
-        st.code(example_code, language="python")
+            # Extract and show example usage
+            example_code = extract_example_from_content(doc.content)
+            if example_code:
+                st.markdown("### 🔍 Example Usage")
+                st.code(example_code, language="python")
+
+            # Show related concepts
+            if code.concepts:
+                st.markdown("### 🔗 Related Concepts")
+                for category, terms in code.concepts.items():
+                    st.markdown(f"**{category.replace('_', ' ').title()}:**")
+                    st.markdown("- " + "\n- ".join(terms))
+
+        # Add visual separator
+        st.markdown("<hr>", unsafe_allow_html=True)
 
 def extract_example_from_content(content: str) -> str:
     """Extract example code from documentation content"""
     import re
-    # Look for code blocks in markdown
     code_blocks = re.findall(r'```python(.*?)```', content, re.DOTALL)
-    if code_blocks:
-        return code_blocks[0].strip()
-    return ""
+    return code_blocks[0].strip() if code_blocks else ""
 
 def render_implementation():
-    st.header("Code Implementation Explorer")
+    st.markdown("""
+    <h1 style='text-align: center;'>Quantum Computing Implementation Explorer</h1>
+    <p style='text-align: center;'>Explore comprehensive implementations of quantum computing concepts, 
+    including theoretical foundations, mathematical frameworks, and practical code examples.</p>
+    <hr>
+    """, unsafe_allow_html=True)
 
-    st.write("""
-    Explore detailed implementations of quantum computing concepts in our system. 
-    Each concept includes theoretical background, mathematical foundations, and 
-    practical implementation details.
-    """)
+    # Get all concepts with full documentation
+    concept_categories = get_all_concepts()
 
-    # Get all concepts
-    concepts = get_categorized_concepts()
-
-    # Create tabs for different categories
-    category_tabs = st.tabs(list(concepts.keys()))
-
-    # Initialize database connection
-    db = populate_database()
+    # Create tabs for categories
+    category_tabs = st.tabs(list(concept_categories.keys()))
 
     # Display concepts for each category
-    for i, (category, concept_list) in enumerate(concepts.items()):
+    for i, (category, concepts) in enumerate(concept_categories.items()):
         with category_tabs[i]:
-            st.subheader(f"{category} Concepts")
+            st.markdown(f"## {category}")
 
-            # Create columns for better layout
-            cols = st.columns(3)
-            col_idx = 0
+            # Create a grid layout for concept buttons
+            cols = st.columns(4)  # Use 4 columns for better space utilization
 
-            for concept in concept_list:
-                with cols[col_idx]:
-                    # Create button for each concept
-                    if st.button(f"📚 {concept}", key=f"btn_{category}_{concept}"):
-                        # Find corresponding documentation and code
-                        docs = [doc for doc in db.get_all_documents() 
-                               if not doc.is_code and any(concept.lower() in c 
-                               for concepts in doc.concepts.values() 
-                               for c in concepts)]
-
-                        if docs:
-                            doc_entry = docs[0]
-                            # Find related code file
-                            code_entry = next((doc for doc in db.get_all_documents() 
-                                             if doc.is_code and doc.title == doc_entry.related_file), 
-                                            None)
-
-                            display_concept_details(concept, doc_entry, code_entry)
-                        else:
-                            st.warning(f"No documentation found for {concept}")
-
-                # Cycle through columns
-                col_idx = (col_idx + 1) % 3
+            # Display concept buttons
+            for idx, concept_data in enumerate(concepts):
+                with cols[idx % 4]:
+                    if st.button(
+                        f"📚 {concept_data['name']}", 
+                        key=f"btn_{category}_{concept_data['name']}",
+                        use_container_width=True  # Make buttons full width
+                    ):
+                        display_concept_details(concept_data)
 
             # Add search functionality
-            st.write("### Search Concepts")
-            search_term = st.text_input("Search", key=f"search_{category}")
+            st.markdown("### 🔍 Search Concepts")
+            search_term = st.text_input(
+                "Enter search term",
+                key=f"search_{category}",
+                placeholder="Search concepts in this category..."
+            )
+
             if search_term:
-                filtered_concepts = [c for c in concept_list 
-                                  if search_term.lower() in c.lower()]
+                filtered_concepts = [
+                    c for c in concepts 
+                    if search_term.lower() in c['name'].lower()
+                ]
+
                 if filtered_concepts:
-                    st.write("Found concepts:")
+                    st.markdown("#### Search Results:")
                     for concept in filtered_concepts:
-                        st.button(f"🔍 {concept}", 
-                                key=f"search_btn_{category}_{concept}")
+                        if st.button(
+                            f"🔍 {concept['name']}", 
+                            key=f"search_btn_{category}_{concept['name']}"
+                        ):
+                            display_concept_details(concept)
                 else:
                     st.info("No matching concepts found")
