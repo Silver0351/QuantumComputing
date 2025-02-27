@@ -1,7 +1,9 @@
 import streamlit as st
 from data.quantum_concepts import QUANTUM_CONCEPTS
 from utils.ai_helper import ai_explainer
-from utils.math_renderer import render_quantum_state, render_math_equation
+from utils.math_renderer import render_quantum_state, render_math_equation, render_circuit_equation
+from math import cos, sin
+
 
 def render_concepts():
     st.header("Quantum Computing Concepts")
@@ -21,10 +23,21 @@ def render_concepts():
         """
         st.write(basic_explanation)
 
-        # Example of a quantum state with mathematical notation
+        # Interactive state visualization
+        st.subheader("Interactive State Visualization")
+        col1, col2 = st.columns(2)
+        with col1:
+            alpha = st.slider("α value", -1.0, 1.0, 0.707, 0.001)
+            beta = (1 - alpha**2)**0.5  # Ensure normalization
+
+        with col2:
+            phase = st.slider("Phase (φ)", 0.0, 2*3.14159, 0.0, 0.01)
+            beta = beta * complex(cos(phase), sin(phase))
+
+        # Display state with current parameters
         render_quantum_state(
-            "A general single-qubit state:",
-            r"|ψ⟩ = α|0⟩ + β|1⟩, where |α|² + |β|² = 1"
+            "Current quantum state:",
+            f"|ψ⟩ = {alpha:.3f}|0⟩ + {beta:.3f}|1⟩"
         )
 
         with st.expander("🤖 AI-Powered Detailed Explanation"):
@@ -40,10 +53,25 @@ def render_concepts():
 
         # Common gates with mathematical representations
         gates = {
-            "Hadamard": r"H = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}",
-            "CNOT": r"CNOT = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix}",
-            "Phase": r"S = \begin{pmatrix} 1 & 0 \\ 0 & i \end{pmatrix}",
-            "Toffoli": "The Toffoli gate performs a controlled-controlled-NOT operation"
+            "Hadamard": {
+                "matrix": r"H = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}",
+                "effect": r"|0⟩ \rightarrow \frac{1}{\sqrt{2}}(|0⟩ + |1⟩)",
+                "description": "Creates superposition states"
+            },
+            "CNOT": {
+                "matrix": r"CNOT = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix}",
+                "effect": r"|1⟩|x⟩ \rightarrow |1⟩|x \oplus 1⟩",
+                "description": "Two-qubit controlled operation"
+            },
+            "Phase": {
+                "matrix": r"S = \begin{pmatrix} 1 & 0 \\ 0 & i \end{pmatrix}",
+                "effect": r"|1⟩ \rightarrow i|1⟩",
+                "description": "Adds a phase of i to |1⟩"
+            },
+            "Toffoli": {
+                "description": "Three-qubit controlled-controlled-NOT gate",
+                "effect": r"|a,b,c⟩ \rightarrow |a,b,c \oplus (a \cdot b)⟩"
+            }
         }
 
         selected_gate = st.selectbox(
@@ -52,8 +80,14 @@ def render_concepts():
         )
 
         st.write(f"### {selected_gate} Gate")
-        if selected_gate != "Toffoli":
-            render_math_equation(gates[selected_gate])
+        st.write(gates[selected_gate]["description"])
+
+        if "matrix" in gates[selected_gate]:
+            st.write("Matrix representation:")
+            render_math_equation(gates[selected_gate]["matrix"])
+
+        st.write("Effect on quantum states:")
+        render_circuit_equation("", gates[selected_gate]["effect"])
 
         with st.expander(f"🤖 AI Analysis of {selected_gate} Gate"):
             gate_analysis = ai_explainer.explain_concept(f"{selected_gate} gate in quantum computing")
@@ -68,7 +102,11 @@ def render_concepts():
         st.write(topology_explanation)
 
         # Example of topological concepts with mathematical notation
+        st.write("Aharonov-Bohm Effect:")
         render_math_equation(r"\oint_C A \cdot dl = \Phi_B")
+
+        st.write("Berry Phase:")
+        render_math_equation(r"\gamma = i \oint \langle \psi(R)|\nabla_R|\psi(R)\rangle \cdot dR")
 
         with st.expander("🤖 AI-Powered Implementation Insights"):
             topology_insights = ai_explainer.explain_concept("topological protection in quantum computing")
@@ -82,10 +120,19 @@ def render_concepts():
         """
         st.write(error_explanation)
 
-        # Example of error correction code with mathematical notation
+        # Example of error correction codes
+        st.write("### Common Error Correction Codes")
+
+        # Bit-flip code
         render_quantum_state(
-            "The bit-flip code encoding:",
+            "Bit-flip code encoding:",
             r"|ψ⟩ → α|000⟩ + β|111⟩"
+        )
+
+        # Phase-flip code
+        render_quantum_state(
+            "Phase-flip code encoding:",
+            r"|ψ⟩ → α(|+⟩|+⟩|+⟩) + β(|-⟩|-⟩|-⟩)"
         )
 
         with st.expander("🤖 AI-Generated Error Correction Strategies"):
