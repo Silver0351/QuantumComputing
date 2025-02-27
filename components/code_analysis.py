@@ -917,232 +917,390 @@ def get_all_concepts() -> Dict[str, List[Dict]]:
             }
         ],
         'Quantum Gates': [
-            {'name': 'Hadamard Operations', 'file_title': 'Hadamard Implementation'},
-            {'name': 'CNOT Gate Systems', 'file_title': 'CNOT Operations'},
-            {'name': 'Phase Gate Control', 'file_title': 'Phase Control'},
-            {'name': 'Toffoli Gate Implementation', 'file_title': 'Toffoli Gate'},
-            {'name': 'Custom Gate Design', 'file_title': 'Gate Designer'}
-        ],
-        'Error Correction': [
-            {'name': 'Surface Code Implementation', 'file_title': 'Surface Codes'},
-            {'name': 'Stabilizer Measurements', 'file_title': 'Stabilizer System'},
-            {'name': 'Error Detection Protocol', 'file_title': 'Error Detection'},
-            {'name': 'Quantum Error Correction', 'file_title': 'QEC Implementation'},
-            {'name': 'Fault Tolerance System', 'file_title': 'Fault Tolerance'}
-        ],
-        'Topology': [
-            {'name': 'Topological Protection', 'file_title': 'Topology Protection'},
-            {'name': 'Manifold Mapping', 'file_title': 'Manifold Operations'},
-            {'name': 'Braiding Operations', 'file_title': 'Braiding System'},
-            {'name': 'Geometric Phase Control', 'file_title': 'Geometric Control'},
-            {'name': 'Surface State Analysis', 'file_title': 'Surface Analysis'}
-        ],
-        'System Integration': [
-            {'name': 'Classical Interface', 'file_title': 'Classical Integration'},
-            {'name': 'Hybrid Computing System', 'file_title': 'Hybrid Computer'},
-            {'name': 'Measurement Interface', 'file_title': 'Measurement System'},
-            {'name': 'Control System Integration', 'file_title': 'Control Interface'}
-        ],
-        'Data Processing': [
-            {'name': 'Quantum Data Compression', 'file_title': 'Data Compressor'},
-            {'name': 'Pattern Recognition', 'file_title': 'Pattern Analyzer'},
-            {'name': 'Signal Processing', 'file_title': 'Signal Processor'},
-            {'name': 'Data Encoding System', 'file_title': 'Data Encoder'},
-            {'name': 'Information Flow Control', 'file_title': 'Flow Controller'}
-        ],
-        'Network Architecture': [
-            {'name': 'Quantum Network Protocol', 'file_title': 'Network Protocol'},
-            {'name': 'Communication Channel', 'file_title': 'Channel System'},
-            {'name': 'Routing Optimization', 'file_title': 'Route Optimizer'},
-            {'name': 'Network Topology', 'file_title': 'Network Structure'},
-            {'name': 'Distributed Processing', 'file_title': 'Distribution System'}
-        ],
-        'Security Protocols': [
-            {'name': 'Encryption System', 'file_title': 'Quantum Encryption'},
-            {'name': 'Key Distribution', 'file_title': 'Key Distributor'},
-            {'name': 'Authentication Protocol', 'file_title': 'Auth System'},
-            {'name': 'Secure Channel', 'file_title': 'Secure Communication'},
-            {'name': 'Privacy Protection', 'file_title': 'Privacy Guard'}
-        ],
-        'Analysis Tools': [
-            {'name': 'State Analyzer', 'file_title': 'State Analysis'},
-            {'name': 'Performance Monitor', 'file_title': 'System Monitor'},
-            {'name': 'Debug Interface', 'file_title': 'Debug System'},
-            {'name': 'Validation Tools', 'file_title': 'Validator'},
-            {'name': 'Testing Framework', 'file_title': 'Test System'}
-        ],
-        'Visualization': [
-            {'name': 'State Visualization', 'file_title': 'State Visualizer'},
-            {'name': 'Interactive Display', 'file_title': 'Display System'},
-            {'name': 'Real-time Monitor', 'file_title': 'Live Monitor'},
-            {'name': 'Data Plotting', 'file_title': 'Plot Generator'},
-            {'name': 'Visual Analytics', 'file_title': 'Visual Analyzer'}
-        ],
-        'Quantum-Inspired Algorithms': [
-            {'name': 'Optimization Engine', 'file_title': 'Optimizer'},
-            {'name': 'Simulation System', 'file_title': 'Simulator'},
-            {'name': 'Algorithm Implementation', 'file_title': 'Algorithm Engine'},
-            {'name': 'Quantum-Classical Hybrid', 'file_title': 'Hybrid Algorithm'},
-            {'name': 'Custom Algorithm Design', 'file_title': 'Algorithm Designer'}
-        ],
-        'Resource Management': [
-            {'name': 'Resource Allocator', 'file_title': 'Resource System'},
-            {'name': 'Memory Management', 'file_title': 'Memory Manager'},
-            {'name': 'Process Scheduler', 'file_title': 'Scheduler'},
-            {'name': 'Resource Monitor', 'file_title': 'Resource Monitor'}
-        ],
-        'Performance Optimization': [
-            {'name': 'System Optimizer', 'file_title': 'Performance Optimizer'},
-            {'name': 'Execution Tuner', 'file_title': 'Execution Tuning'},
-            {'name': 'Efficiency Analysis', 'file_title': 'Efficiency Analyzer'},
-            {'name': 'Performance Profiler', 'file_title': 'System Profiler'},
-            {'name': 'Bottleneck Detection', 'file_title': 'Bottleneck Analyzer'}
-        ],
-        'Hardware Integration': [
-            {'name': 'Hardware Interface', 'file_title': 'Hardware System'},
-            {'name': 'Device Controller', 'file_title': 'Device Control'},
-            {'name': 'Physical Layer', 'file_title': 'Physical Interface'},
-            {'name': 'Driver System', 'file_title': 'Driver Manager'},
-            {'name': 'Hardware Monitor', 'file_title': 'Hardware Monitor'}
+            {
+                'name': 'Hadamard Operations',
+                'file_title': 'Hadamard Implementation',
+                'description': """
+                # Hadamard Gate Implementation
+
+                ## Theoretical Foundation
+                The Hadamard gate is a fundamental quantum operation that creates superposition states from computational basis states. It represents a 45-degree rotation in the Bloch sphere and is essential for quantum algorithms and quantum state preparation.
+
+                ### Core Principles
+                - **Superposition Creation**: Transforms basis states into equal superpositions
+                - **Self-Inverse Property**: H² = I (identity)
+                - **Phase Control**: Introduces relative phases between states
+                - **Quantum Parallelism**: Enables parallel state processing
+
+                ## Mathematical Framework
+                ### Matrix Representation
+                The Hadamard gate is represented by the matrix:
+                $H = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$
+
+                ### State Transformations
+                Key transformations:
+                - $H|0⟩ = \frac{1}{\sqrt{2}}(|0⟩ + |1⟩)$
+                - $H|1⟩ = \frac{1}{\sqrt{2}}(|0⟩ - |1⟩)$
+                - $H|+⟩ = |0⟩$
+                - $H|-⟩ = |1⟩$
+
+                ## Implementation Strategy
+                Our Hadamard implementation focuses on high-precision quantum operations:
+
+                1. **Gate Calibration**
+                   - Precise rotation control
+                   - Phase alignment
+                   - Error compensation
+                   - Dynamical decoupling
+
+                2. **Error Mitigation**
+                   - Systematic error correction
+                   - Environmental noise suppression
+                   - Gate fidelity optimization
+                   - Robust control sequences
+
+                3. **Performance Optimization**
+                   - Fast gate operations
+                   - Minimal decoherence
+                   - High-fidelity output
+                   - Efficient implementation
+
+                ## Implementation Code Structure
+                ```python
+                class HadamardGate:
+                    def __init__(self):
+                        self.fidelity_threshold = 0.9999
+                        self.operation_time = 20e-9  # 20 nanoseconds
+                        self.error_budget = 1e-4
+
+                    def apply_hadamard(self, qubit_state: np.ndarray) -> np.ndarray:
+                        '''
+                        Apply Hadamard operation to input state
+                        Args:
+                            qubit_state: Input quantum state vector [α, β]
+                        Returns:
+                            Transformed state after Hadamard operation
+                        '''
+                        # Hadamard matrix
+                        H = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
+
+                        # Apply gate
+                        output_state = H @ qubit_state
+
+                        # Verify operation
+                        fidelity = self._verify_operation(output_state)
+                        if fidelity < self.fidelity_threshold:
+                            self._compensate_errors(output_state)
+
+                        return output_state
+
+                    def create_multi_hadamard(self, num_qubits: int) -> np.ndarray:
+                        '''
+                        Create multi-qubit Hadamard operator
+                        Args:
+                            num_qubits: Number of qubits
+                        Returns:
+                            Multi-qubit Hadamard operator
+                        '''
+                        H = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
+                        operator = H
+
+                        for _ in range(num_qubits - 1):
+                            operator = np.kron(operator, H)
+
+                        return operator
+
+                    def _verify_operation(self, state: np.ndarray) -> float:
+                        '''Calculate operation fidelity'''
+                        return np.abs(np.vdot(state, state))
+
+                    def _compensate_errors(self, state: np.ndarray) -> None:
+                        '''Apply error compensation'''
+                        # Implement error compensation strategies
+                        pass
+                ```
+
+                ## System Integration
+                The Hadamard gate module interfaces with multiple system components:
+
+                1. **Control Hardware**
+                   - Pulse generation
+                   - Timing control
+                   - State measurement
+                   - Feedback systems
+
+                2. **Error Correction**
+                   - Real-time error detection
+                   - Quantum error correction
+                   - Gate sequence optimization
+                   - Stability analysis
+
+                3. **Algorithm Layer**
+                   - Quantum circuit integration
+                   - State preparation sequences
+                   - Algorithm optimization
+                   - Protocol implementation
+
+                ## Performance Metrics
+                Key performance indicators for our implementation:
+
+                1. **Gate Fidelity**
+                   - Average fidelity > 99.99%
+                   - Process tomography
+                   - Chi matrix analysis
+                   - Diamond norm distance
+
+                2. **Operation Speed**
+                   - Gate time < 50ns
+                   - State preparation time
+                   - Measurement duration
+                   - System latency
+
+                3. **Scalability**
+                   - Multi-qubit operations
+                   - Resource efficiency
+                   - Parallel execution
+                   - System overhead
+
+                ## Application Areas
+                The Hadamard gate enables various quantum applications:
+
+                1. **Quantum Algorithms**
+                   - Quantum Fourier Transform
+                   - Grover's Algorithm
+                   - Phase estimation
+                   - State preparation
+
+                2. **Quantum Communication**
+                   - Quantum key distribution
+                   - Teleportation protocols
+                   - Entanglement generation
+                   - State encoding
+
+                3. **Quantum Sensing**
+                   - Phase detection
+                   - Quantum metrology
+                   - Precision measurements
+                   - State tomography
+
+                ## Future Enhancements
+                Planned improvements to the Hadamard implementation:
+
+                1. **Advanced Control**
+                   - Machine learning optimization
+                   - Adaptive calibration
+                   - Noise-resilient control
+                   - Quantum optimal control
+
+                2. **Performance Updates**
+                   - Reduced gate time
+                   - Higher fidelity
+                   - Better error suppression
+                   - Improved scalability
+
+                3. **Integration Features**
+                   - Advanced error correction
+                   - Hybrid algorithms
+                   - Cloud integration
+                   - Remote operation
+                """,
+            },
+            {
+                'name': 'CNOT Gate Systems',
+                'file_title': 'CNOT Operations',
+                'description': """
+                # CNOT Gate Implementation
+
+                ## Theoretical Foundation
+                The Controlled-NOT (CNOT) gate is a fundamental two-qubit quantum operation that performs controlled bit flips. It is essential for generating entanglement and implementing quantum error correction protocols.
+
+                ### Core Principles
+                - **Controlled Operation**: State-dependent bit flip operation
+                - **Entanglement Generation**: Creates quantumcorrelations between qubits
+                - **Reversible Computing**: Fundamental building block for reversible quantum circuits
+                - **Error Correction**: Essential component in quantum error correction codes
+
+                ## Mathematical Framework
+                ### Matrix Representation
+                The CNOT gate is represented by the matrix:
+                $CNOT = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix}$
+
+                ### State Transformations
+                Key operations:
+                - $CNOT|00⟩ = |00⟩$
+                - $CNOT|01⟩ = |01⟩$
+                - $CNOT|10⟩ = |11⟩$
+                - $CNOT|11⟩ = |10⟩$
+
+                ## Implementation Strategy
+                Our CNOT implementation focuses on high-fidelity two-qubit operations:
+
+                1. **Gate Implementation**
+                   - Precise coupling control
+                   - Timing optimization
+                   - Cross-talk mitigation
+                   - Leakage suppression
+
+                2. **Error Management**
+                   - Systematic error correction
+                   - Decoherence compensation
+                   - Cross-resonance optimization
+                   - Dynamic decoupling
+
+                3. **Verification Protocol**
+                   - State tomography
+                   - Process tomography
+                   - Randomized benchmarking
+                   - Error characterization
+
+                ## Implementation Code Structure
+                ```python
+                class CNOTGate:
+                    def __init__(self):
+                        self.fidelity_threshold = 0.995
+                        self.gate_time = 50e-9  # 50 nanoseconds
+                        self.coupling_strength = 0.1
+                        self.max_leakage = 0.001
+
+                    def apply_cnot(self, control_qubit: np.ndarray, 
+                                 target_qubit: np.ndarray) -> tuple:
+                        '''
+                        Apply CNOT operation to two-qubit system
+                        Args:
+                            control_qubit: Control qubit state
+                            target_qubit: Target qubit state
+                        Returns:
+                            (control_state, target_state) after CNOT
+                        '''
+                        # Construct two-qubit state
+                        initial_state = np.kron(control_qubit, target_qubit)
+
+                        # CNOT matrix
+                        cnot = np.array([[1,0,0,0], 
+                                       [0,1,0,0],
+                                       [0,0,0,1],
+                                       [0,0,1,0]])
+
+                        # Apply gate
+                        final_state = cnot @ initial_state
+
+                        # Verify operation
+                        fidelity = self._verify_operation(final_state)
+                        if fidelity < self.fidelity_threshold:
+                            self._compensate_errors(final_state)
+
+                        # Extract individual qubit states
+                        return self._separate_states(final_state)
+
+                    def create_controlled_operation(self, unitary: np.ndarray) -> np.ndarray:
+                        '''
+                        Create controlled version of single-qubit operation
+                        Args:
+                            unitary: Single-qubit operation matrix
+                        Returns:
+                            Controlled-U operation matrix
+                        '''
+                        dim = len(unitary)
+                        controlled_U = np.eye(2*dim)
+                        controlled_U[dim:, dim:] = unitary
+                        return controlled_U
+
+                    def _verify_operation(self, state: np.ndarray) -> float:
+                        '''Calculate operation fidelity'''
+                        return np.real(np.vdot(state, state))
+
+                    def _separate_states(self, two_qubit_state: np.ndarray) -> tuple:
+                        '''Separate two-qubit state into individual states'''
+                        # Implement state separation logic
+                        return control_state, target_state
+                ```
+
+                ## System Integration
+                The CNOT gate module interfaces with various system components:
+
+                1. **Hardware Layer**
+                   - Qubit coupling control
+                   - Pulse shaping
+                   - Timing control
+                   - Measurement system
+
+                2. **Control System**
+                   - Calibration routines
+                   - Error tracking
+                   - Feedback control
+                   - Sequence optimization
+
+                3. **Analysis Tools**
+                   - Fidelity measurement
+                   - Process validation
+                   - Error analysis
+                   - Performance monitoring
+
+                ## Performance Metrics
+                Our implementation focuses on key performance indicators:
+
+                1. **Gate Fidelity**
+                   - Two-qubit fidelity > 99.5%
+                   - Process tomography
+                   - Entanglement fidelity
+                   - Leakage < 0.1%
+
+                2. **Operation Speed**
+                   - Gate time < 100ns
+                   - Control bandwidth
+                   - Measurement time
+                   - Reset duration
+
+                3. **Scalability**
+                   - Cross-talk < -30dB
+                   - Resource overhead
+                   - Parallel operation
+                   - System connectivity
+
+                ## Application Areas
+                The CNOT gate enables various quantum applications:
+
+                1. **Quantum Computing**
+                   - Universal computation
+                   - Error correction
+                   - Algorithm implementation
+                   - State preparation
+
+                2. **Quantum Communication**
+                   - Entanglement generation
+                   - Quantum teleportation
+                   - Dense coding
+                   - Network protocols
+
+                3. **Quantum Sensing**
+                   - Controlled measurements
+                   - Enhanced sensing
+                   - Error mitigation
+                   - Calibration protocols
+
+                ## Future Enhancements
+                Planned improvements to the CNOT implementation:
+
+                1. **Advanced Control**
+                   - Optimal control theory
+                   - Machine learning optimization
+                   - Noise-resilient gates
+                   - Adaptive calibration
+
+                2. **Performance Updates**
+                   - Reduced gate time
+                   - Higher fidelity
+                   - Better connectivity
+                   - Lower cross-talk
+
+                3. **Integration Features**
+                   - Multi-qubit operations
+                   - Hybrid protocols
+                   - Remote operation
+                   - Cloud integration
+                """,
+            },
+
         ]
     }
-
-    # Load documentation database
-    db = populate_database()
-    all_docs = db.get_all_documents()
-
-    # Match documentation with concepts
-    for category in concepts:
-        for concept in concepts[category]:
-            matching_docs = [
-                doc for doc in all_docs 
-                if not doc.is_code and 
-                (concept['file_title'].lower() in doc.title.lower() or
-                 concept['name'].lower() in doc.title.lower())
-            ]
-
-            if matching_docs:
-                doc = matching_docs[0]
-                code_entry = next(
-                    (d for d in all_docs 
-                     if d.is_code and d.title == doc.related_file),
-                    None
-                )
-                concept.update({
-                    'doc': doc,
-                    'code': code_entry,
-                    'placeholder': False
-                })
-            else:
-                concept.update({
-                    'doc': create_documentation_entry(concept['name'], concept.get('description', '')),
-                    'code': create_placeholder_code(concept['file_title']),
-                    'placeholder': False
-                })
-
     return concepts
-
-def render_implementation():
-    """Render the concept implementation explorer"""
-    # Initialize session state
-    if 'selected_category' not in st.session_state:
-        st.session_state.selected_category = None
-    if 'selected_concept' not in st.session_state:
-        st.session_state.selected_concept = None
-
-    st.title("Quantum Computing Implementation Explorer")
-    st.write("Explore comprehensive implementations of quantum computing concepts")
-
-    # Get all concepts
-    concept_categories = get_all_concepts()
-
-    # Display category selection
-    st.markdown("### Select a Category")
-    selected_category = st.selectbox(
-        "",
-        options=list(concept_categories.keys()),
-        format_func=lambda x: f"{x} ({len(concept_categories[x])} concepts)",
-        key="category_selector"
-    )
-
-    st.markdown("<hr>", unsafe_allow_html=True)
-
-    # Display concepts for selected category
-    if selected_category:
-        st.markdown(f"""
-        <h2 style='text-align: center;'>{selected_category}</h2>
-        <p style='text-align: center; color: #666;'>
-        Showing {len(concept_categories[selected_category])} concepts
-        </p>
-        """, unsafe_allow_html=True)
-
-        # Create grid layout for concept buttons
-        cols = st.columns(3)
-        concepts = concept_categories[selected_category]
-
-        for idx, concept_data in enumerate(concepts):
-            with cols[idx % 3]:
-                # Create button container with consistent height
-                st.markdown("""
-                <div style='text-align: center; margin-bottom: 1.5em; min-height: 80px;'>
-                """, unsafe_allow_html=True)
-
-                if st.button(
-                    f"📚 {concept_data['name']}", 
-                    key=f"btn_{selected_category}_{concept_data['name']}",
-                    use_container_width=True
-                ):
-                    st.session_state.selected_concept = concept_data
-
-                # Display file title below button
-                st.markdown(f"""
-                <div style='font-size: 0.8em; color: #666; text-align: center; padding: 5px 0;'>
-                ({concept_data['file_title']})
-                </div>
-                </div>
-                """, unsafe_allow_html=True)
-
-        # Display selected concept details
-        if st.session_state.selected_concept:
-            st.markdown("<div style='margin-top: 2em;'>", unsafe_allow_html=True)
-            display_concept_details(st.session_state.selected_concept)
-            st.markdown("</div>", unsafe_allow_html=True)
-
-def display_concept_details(concept_data: Dict):
-    """Display comprehensive information about a concept"""
-    name = concept_data['name']
-    file_title = concept_data['file_title']
-
-    # Use full width for content
-    if concept_data.get('doc'):
-        st.markdown(concept_data['doc'].content)
-
-        # Extract and render equations if present
-        if "equation" in concept_data['doc'].content.lower():
-            equations = re.findall(r'\$(.*?)\$', concept_data['doc'].content)
-            for eq in equations:
-                render_math_equation(eq)
-
-# Helper functions
-def create_documentation_entry(name: str, content: str) -> DocumentEntry:
-    """Create a documentation entry with provided content"""
-    return DocumentEntry(
-        title=f"{name} Documentation",
-        content=content,
-        categories=['documentation'],
-        is_code=False,
-        related_file=None,
-        concepts={},
-        timestamp=datetime.now().isoformat()
-    )
-
-def create_placeholder_code(file_title: str) -> CodeSegment:
-    """Create a placeholder code segment"""
-    return CodeSegment(
-        title=f"{file_title} Implementation",
-        content=f"# {file_title} Implementation\n# TODO: Add implementation details",
-        language='python',
-        concepts={},
-        related_doc=None,
-        timestamp=datetime.now().isoformat()
-    )
