@@ -215,6 +215,7 @@ def get_all_concepts() -> List[Dict]:
                 self.gate_time = 10e-9      # 10 nanoseconds
                 self.drift_threshold = 1e-4
                 self.compensation_active = True
+                self.target_phase = np.pi/2 # Added target phase for compensation
 
             def apply_phase_gate(self, qubit_state: np.ndarray, 
                                phase_angle: float = np.pi/2) -> np.ndarray:
@@ -257,11 +258,21 @@ def get_all_concepts() -> List[Dict]:
             def _measure_phase(self, state: np.ndarray) -> float:
                 '''Measure the phase of the quantum state'''
                 return np.angle(state[1] / state[0]) if abs(state[0]) > 1e-10 else 0.0
+
+            def _calculate_correction(self, measured_phase):
+                return self.target_phase - measured_phase
+
+            def _apply_correction(self, state, correction):
+                return state * np.exp(-1j * correction)
+
+            def _validate_state(self, state):
+                if not np.isclose(np.linalg.norm(state),1):
+                    raise ValueError("Qubit state must be normalized")
+
         ```
         """
     })
 
-    # ... (rest of the concept definitions remain unchanged)
     concepts.append({
         'name': 'CNOT Gate Systems',
         'file_title': 'CNOT Operations', 
@@ -374,6 +385,10 @@ def get_all_concepts() -> List[Dict]:
                 # Partial trace over first qubit
                 target_state = np.trace(density_matrix.reshape(2,2,2,2), axis1=0, axis2=2)
                 return control_state, target_state
+
+            def _compensate_errors(self, state):
+                # Placeholder for error compensation
+                pass
         ```
 
         ## System Integration
@@ -462,7 +477,6 @@ def get_all_concepts() -> List[Dict]:
         """
     })
 
-    # Continue adding other concepts...
     concepts.append({
         'name': 'Toffoli Gate Implementation',
         'file_title': 'Toffoli Gate',
@@ -559,6 +573,10 @@ def get_all_concepts() -> List[Dict]:
                                 axis1=0, axis1=1)
 
                 return control1, control2, target
+
+            def _error_correction(self, state):
+                # Placeholder for error correction
+                pass
         ```
 
         ## System Integration
@@ -921,6 +939,10 @@ def get_all_concepts() -> List[Dict]:
                 '''Apply correction pulse to improve state fidelity'''
                 # Implement correction pulse sequence
                 return state
+
+            def _check_phase_precision(self, state):
+                # Placeholder for phase precision check
+                return True
         ```
 
         ## System Integration
@@ -1021,7 +1043,7 @@ def get_all_concepts() -> List[Dict]:
         ### Core Principles
         - **Coherence Preservation**: Maintaining quantum state integrity
         - **State Recovery**: Reliable retrieval of stored states
-        - **Error Protection**: Active and passive error suppression
+        - **ErrorProtection**: Active and passive error suppression
         - **Interface Management**: Quantum-classical information boundary
 
         ## Mathematical Framework
@@ -1041,61 +1063,33 @@ def get_all_concepts() -> List[Dict]:
         ```python
         class QuantumMemory:
             def __init__(self):
-self.coherence_time = 1e-3  # 1 millisecond
+                self.coherence_time = 1e-3  # 1 millisecond
                 self.storage_fidelity = 0.999
                 self.error_rate = 1e-4
-                self.max_storage_time = 1e-2  # 10 milliseconds
 
-            def store_state(self, qubit_state: np.ndarray, storage_time: float) -> np.ndarray:
-                '''
-                Store qubit state in quantum memory
-                Args:
-                    qubit_state: State to be stored
-                    storage_time: Duration of storage
-                Returns:
-                    Retrieved state after storage
-                '''
-                # Validate input state
-                self._validate_state(qubit_state)
+            def store_state(self, qubit_state: np.ndarray) -> np.ndarray:
+                '''Store a quantum state in memory'''
+                # Check for errors and apply error correction if needed.
+                corrected_state = self._error_correction(qubit_state)
 
-                # Validate storage time
-                self._validate_storage_time(storage_time)
+                # Simulate state storage with decay
+                stored_state = corrected_state * np.exp(-1j * np.pi/2 * (np.random.rand() * self.error_rate))
 
-                # Simulate storage and decoherence
-                retrieved_state = self._simulate_storage(qubit_state, storage_time)
+                return stored_state
 
-                # Verify state after retrieval
-                self._verify_state(retrieved_state)
+            def retrieve_state(self, stored_state: np.ndarray) -> np.ndarray:
+                '''Retrieve stored state from memory'''
+                # Simulate retrieval process
+                retrieved_state = stored_state
 
                 return retrieved_state
 
-            def _validate_state(self, state: np.ndarray) -> None:
-                '''Validate input quantum state'''
-                if not np.isclose(np.sum(np.abs(state)**2), 1.0, atol=1e-6):
-                    raise ValueError("Input state must be normalized")
+            def _error_correction(self, state):
+                '''Apply error correction to quantum state'''
+                # Placeholder for error correction
+                pass
 
-            def _validate_storage_time(self, time: float) -> None:
-                '''Validate storage time'''
-                if time > self.max_storage_time:
-                    raise ValueError(f"Storage time exceeds maximum ({self.max_storage_time} s)")
-
-            def _simulate_storage(self, state: np.ndarray, time: float) -> np.ndarray:
-                '''Simulate storage and decoherence'''
-                # Calculate decoherence factor
-                decoherence = np.exp(-time / self.coherence_time)
-
-                # Apply decoherence to state
-                decohered_state = state * decoherence
-
-                # Normalize state
-                return decohered_state / np.linalg.norm(decohered_state)
-
-            def _verify_state(self, state: np.ndarray) -> None:
-                '''Verify state after retrieval'''
-                if not np.isclose(np.sum(np.abs(state)**2), 1.0, atol=1e-6):
-                    raise ValueError("Retrieved state is not normalized")
         ```
-
         ## System Integration
         The quantum memory interfaces with various components:
 
@@ -1654,6 +1648,209 @@ self.coherence_time = 1e-3  # 1 millisecond
                 # Implement error mitigation techniques
                 return circuit
         ```
+        """
+    })
+
+    concepts.append({
+        'name': 'Quantum State Tomography',
+        'file_title': 'State Measurement',
+        'description': """
+        # Quantum State Tomography System
+
+        ## Theoretical Foundation
+        Quantum state tomography is the process of reconstructing quantum states through a series of measurements. It provides complete information about quantum systems through systematic measurement and analysis.
+
+        ### Core Principles
+        - **Complete Measurement**: Full state reconstruction
+        - **Multiple Bases**: Measurements in complementary bases
+        - **Statistical Analysis**: Error estimation and confidence bounds
+        - **Optimization Methods**: Maximum likelihood estimation
+
+        ## Mathematical Framework
+        ### Density Matrix Reconstruction
+        The density matrix is reconstructed using measurement outcomes:
+        $ρ = \sum_{i,j} r_{ij}|i⟩⟨j|$
+
+        ### Measurement Operators
+        Measurement in basis α:
+        $M_α = |α⟩⟨α|$
+
+        ## Implementation Code Structure
+        ```python
+        class QuantumStateTomography:
+            def __init__(self):
+                self.measurement_bases = ['X', 'Y', 'Z']
+                self.confidence_threshold = 0.99
+                self.max_iterations = 1000
+                self.convergence_threshold = 1e-6
+
+            def reconstruct_state(self, measurements: Dict[str, List[float]]) -> np.ndarray:
+                '''
+                Reconstruct quantum state from measurement data
+                Args:
+                    measurements: Dictionary of measurement results in different bases
+                Returns:
+                    Reconstructed density matrix
+                '''
+                # Validate measurements
+                self._validate_measurements(measurements)
+
+                # Initialize density matrix
+                rho = self._initialize_density_matrix()
+
+                # Perform maximum likelihood estimation
+                rho = self._maximum_likelihood_estimation(measurements, rho)
+
+                # Verify physical properties
+                self._verify_physical_properties(rho)
+
+                return rho
+
+            def _validate_measurements(self, measurements: Dict[str, List[float]]) -> None:
+                '''Validate measurement data'''
+                for basis in self.measurement_bases:
+                    if basis not in measurements:
+                        raise ValueError(f"Missing measurements in {basis} basis")
+
+                    if not all(0 <= p <= 1 for p in measurements[basis]):
+                        raise ValueError(f"Invalid probabilities in {basis} basis")
+
+            def _initialize_density_matrix(self) -> np.ndarray:
+                '''Initialize maximally mixed state'''
+                dim = 2  # For single qubit
+                return np.eye(dim) / dim
+
+            def _maximum_likelihood_estimation(self, measurements: Dict[str, List[float]], 
+                                            initial_rho: np.ndarray) -> np.ndarray:
+                '''Perform maximum likelihood estimation'''
+                rho = initial_rho.copy()
+                prev_likelihood = -np.inf
+
+                for _ in range(self.max_iterations):
+                    # Update density matrix
+                    rho = self._update_density_matrix(measurements, rho)
+
+                    # Calculate likelihood
+                    likelihood = self._calculate_likelihood(measurements, rho)
+
+                    # Check convergence
+                    if abs(likelihood - prev_likelihood) < self.convergence_threshold:
+                        break
+
+                    prev_likelihood = likelihood
+
+                return rho
+
+            def _update_density_matrix(self, measurements: Dict[str, List[float]], 
+                                     rho: np.ndarray) -> np.ndarray:
+                '''Update density matrix based on measurements'''
+                # Implement iterative update rule
+                return rho
+
+            def _calculate_likelihood(self, measurements: Dict[str, List[float]], 
+                                   rho: np.ndarray) -> float:
+                '''Calculate likelihood of measurements given density matrix'''
+                likelihood = 0.0
+                for basis, probs in measurements.items():
+                    basis_operator = self._get_basis_operator(basis)
+                    predicted_prob = np.trace(rho @ basis_operator)
+                    likelihood += np.sum(probs * np.log(predicted_prob))
+                return likelihood
+
+            def _verify_physical_properties(self, rho: np.ndarray) -> None:
+                '''Verify physicality of reconstructed state'''
+                # Check hermiticity
+                if not np.allclose(rho, rho.conj().T):
+                    raise ValueError("Non-hermitian density matrix")
+
+                # Check positive semidefiniteness
+                eigenvals = np.linalg.eigvals(rho)
+                if not all(ev >= -self.convergence_threshold for ev in eigenvals):
+                    raise ValueError("Non-positive density matrix")
+
+                # Check trace normalization
+                if not np.isclose(np.trace(rho), 1.0):
+                    raise ValueError("Trace not normalized to 1")
+
+            def _get_basis_operator(self, basis: str) -> np.ndarray:
+                if basis == 'Z':
+                    return np.array([[1, 0], [0, 0]])
+                elif basis == 'X':
+                    return np.array([[0.5, 0.5], [0.5, 0.5]])
+                elif basis == 'Y':
+                    return np.array([[0.5, -0.5j], [0.5j, 0.5]])
+                else:
+                    raise ValueError(f"Unknown basis: {basis}")
+        ```
+
+        ## System Integration
+        The quantum state tomography system interfaces with several components:
+
+        1. **Quantum Hardware**
+           - Qubits
+           - Measurement apparatus
+           - State preparation system
+           - Control electronics
+
+        2. **Data Acquisition**
+           - Measurement data collection
+           - Noise reduction
+           - Data processing
+
+        3. **Classical Computer**
+           - State reconstruction algorithms
+           - Data analysis
+           - Result interpretation
+
+        ## Performance Metrics
+        Key performance indicators:
+
+        1. **Reconstruction Fidelity**
+           - Accuracy of reconstructed state
+           - Confidence intervals
+           - Robustness to noise
+
+        2. **Efficiency**
+           - Number of measurements
+           - Computational time
+           - Resource utilization
+
+        3. **Scalability**
+           - Multi-qubit tomography
+           - High-dimensional systems
+           - System integration
+
+        ## Application Areas
+        Quantum state tomography is crucial for:
+
+        1. **Quantum Computing**
+           - Verification of quantum gates
+           - Characterization of quantum systems
+           - Quantum algorithm testing
+
+        2. **Quantum Communication**
+           - Quantum state verification
+           - Characterization of quantum channels
+
+        3. **Quantum Sensing**
+           - Sensor calibration
+           - Measurement accuracy assessment
+
+        ## Future Enhancements
+        Planned improvements:
+
+        1. **Advanced Algorithms**
+           - Improved reconstruction algorithms
+           - Robustness to noise and errors
+
+        2. **Improved Performance**
+           - Faster reconstruction times
+           - Reduced measurement overhead
+
+        3. **Scalability and Integration**
+           - Multi-qubit tomography capabilities
+           - Integration with other quantum systems
+           - Advanced data analysis tools
         """
     })
 
