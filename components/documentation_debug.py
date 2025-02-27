@@ -1,6 +1,8 @@
 import streamlit as st
 from utils.documentation_database import populate_database, DocumentEntry
+from utils.code_library import CodeLibrary, CodeSegment, analyze_code_content
 from utils.math_renderer import render_math_equation
+from datetime import datetime
 
 def debug_documentation_viewer():
     """
@@ -9,12 +11,16 @@ def debug_documentation_viewer():
     st.header("Documentation Analysis Debug View")
 
     if st.button("Analyze Documentation"):
-        with st.spinner("Analyzing documentation from repository..."):
-            # Initialize and populate the database
+        with st.spinner("Analyzing documentation and code..."):
+            # Initialize databases
             doc_db = populate_database()
-            documents = doc_db.get_all_documents()
+            code_lib = CodeLibrary()
 
-            st.write(f"Found {len(documents)} documents")
+            # Get all documents and code segments
+            documents = doc_db.get_all_documents()
+            code_segments = code_lib.get_all_segments()
+
+            st.write(f"Found {len(documents)} documents and {len(code_segments)} code segments")
 
             # Filter options
             doc_type = st.selectbox(
@@ -29,31 +35,44 @@ def debug_documentation_viewer():
                  "error_correction", "system_integration"]
             )
 
+            # Filter documents based on selection
             filtered_docs = []
             for doc in documents:
-                # Apply document type filter
                 if doc_type == "All" or \
                    (doc_type == "Code Files" and doc.is_code) or \
                    (doc_type == "Documentation Files" and not doc.is_code):
-                    # Apply concept filter
                     if not concept_filter or \
                        any(concept in doc.concepts for concept in concept_filter):
                         filtered_docs.append(doc)
 
             st.write(f"Showing {len(filtered_docs)} matching documents")
 
+            # Display documents with their related code
             for doc in filtered_docs:
                 with st.expander(f"📄 {doc.title}"):
-                    # Show related file if exists
-                    if doc.related_file:
-                        st.info(f"Related file: {doc.related_file}")
+                    col1, col2 = st.columns(2)
 
-                    # Display concepts found
-                    st.write("### Concepts Found:")
-                    for concept, terms in doc.concepts.items():
-                        st.write(f"**{concept}:** {', '.join(terms)}")
+                    with col1:
+                        st.subheader("Documentation")
+                        if doc.related_file:
+                            st.info(f"Related file: {doc.related_file}")
 
-                    # Content sections
+                        st.write("### Concepts Found:")
+                        for concept, terms in doc.concepts.items():
+                            st.write(f"**{concept}:** {', '.join(terms)}")
+
+                    with col2:
+                        st.subheader("Associated Code")
+                        if doc.related_file:
+                            # Find matching code segment
+                            code_title = doc.related_file.replace('.txt', 'code.txt')
+                            code_segment = code_lib.get_segment(code_title)
+                            if code_segment:
+                                st.code(code_segment.content, language=code_segment.language)
+                            else:
+                                st.warning("No matching code segment found")
+
+                    # Content tabs
                     tabs = st.tabs([
                         "Content Preview",
                         "Implementation Details",
@@ -68,7 +87,6 @@ def debug_documentation_viewer():
                         )
 
                     with tabs[1]:
-                        # Extract implementation-related content
                         impl_content = "\n".join(
                             line for line in doc.content.split("\n")
                             if any(kw in line.lower() for kw in [
@@ -82,7 +100,6 @@ def debug_documentation_viewer():
                             st.info("No implementation details found")
 
                     with tabs[2]:
-                        # Find and render LaTeX equations
                         import re
                         equations = re.findall(r'\$(.*?)\$', doc.content)
                         if equations:
