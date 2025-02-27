@@ -18,7 +18,10 @@ def get_all_concepts() -> Dict[str, List[Dict]]:
         'System Integration': [],
         'Implementation': [],
         'Analysis Tools': [],
-        'Visualization': []
+        'Visualization': [],
+        'Data Processing': [],
+        'Network Architecture': [],
+        'Security Protocols': []
     }
 
     # Process all documents to extract concepts with full details
@@ -33,7 +36,10 @@ def get_all_concepts() -> Dict[str, List[Dict]]:
             # Extract file title without extension
             file_title = doc.title.replace('.txt', '')
 
-            # Map concepts to categories
+            # Process concepts from different categories
+            concept_entries = []
+
+            # Extract direct concepts from concepts dictionary
             for category, concepts in doc.concepts.items():
                 mapped_category = {
                     'quantum_states': 'Quantum States',
@@ -43,15 +49,29 @@ def get_all_concepts() -> Dict[str, List[Dict]]:
                     'system_integration': 'System Integration'
                 }.get(category, 'Implementation')
 
-                # Add concept with full documentation
-                if mapped_category in categories:
-                    for concept in concepts:
-                        categories[mapped_category].append({
-                            'name': concept,
-                            'doc': doc,
-                            'code': code_entry,
-                            'file_title': file_title
-                        })
+                for concept in concepts:
+                    concept_entries.append({
+                        'name': concept,
+                        'category': mapped_category,
+                        'doc': doc,
+                        'code': code_entry,
+                        'file_title': file_title
+                    })
+
+            # Extract additional concepts from title and content
+            main_concept = {
+                'name': file_title.replace('_', ' ').title(),
+                'category': determine_category(file_title, doc.content),
+                'doc': doc,
+                'code': code_entry,
+                'file_title': file_title
+            }
+            concept_entries.append(main_concept)
+
+            # Add concepts to appropriate categories
+            for entry in concept_entries:
+                if entry['category'] in categories:
+                    categories[entry['category']].append(entry)
 
     # Remove duplicates and sort within each category
     for category in categories:
@@ -63,6 +83,38 @@ def get_all_concepts() -> Dict[str, List[Dict]]:
         categories[category].sort(key=lambda x: x['name'])
 
     return categories
+
+def determine_category(title: str, content: str) -> str:
+    """Determine the most appropriate category for a concept based on its title and content"""
+    title_lower = title.lower()
+    content_lower = content.lower()
+
+    category_keywords = {
+        'Quantum States': ['state', 'qubit', 'superposition', 'quantum'],
+        'Quantum Gates': ['gate', 'circuit', 'operation'],
+        'Error Correction': ['error', 'correction', 'fault', 'stabilizer'],
+        'Topology': ['topology', 'geometric', 'manifold', 'surface'],
+        'System Integration': ['interface', 'integration', 'system', 'classical'],
+        'Data Processing': ['data', 'processing', 'analysis', 'compression'],
+        'Network Architecture': ['network', 'communication', 'protocol'],
+        'Security Protocols': ['security', 'encryption', 'protection'],
+        'Analysis Tools': ['tool', 'analysis', 'debugging'],
+        'Visualization': ['visual', 'display', 'plot', 'graph']
+    }
+
+    # Score each category based on keyword matches
+    scores = {category: 0 for category in category_keywords}
+
+    for category, keywords in category_keywords.items():
+        for keyword in keywords:
+            if keyword in title_lower:
+                scores[category] += 2  # Title matches are weighted more
+            if keyword in content_lower:
+                scores[category] += 1
+
+    # Return the category with highest score, default to 'Implementation'
+    best_category = max(scores.items(), key=lambda x: x[1])
+    return best_category[0] if best_category[1] > 0 else 'Implementation'
 
 def display_concept_details(concept_data: Dict):
     """Display comprehensive information about a concept"""
