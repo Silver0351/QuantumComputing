@@ -46,12 +46,33 @@ def find_duplicate_files(repo1: str, repo2: str) -> List[Dict]:
     return duplicates
 
 def search_quantum_concepts(content: str) -> Dict[str, List[str]]:
-    """Search for quantum computing concepts in the content"""
+    """Search for quantum computing concepts and their implementation details"""
     concepts = {
-        'quantum_states': ['quantum state', 'superposition', 'qubit state', 'wave function', 'quantum mechanics'],
-        'quantum_gates': ['quantum gate', 'hadamard', 'cnot', 'pauli', 'quantum circuit', 'unitary'],
-        'topology': ['topological', 'topology', 'geometric phase', 'berry phase', 'anyons', 'manifold'],
-        'error_correction': ['error correction', 'quantum error', 'stabilizer', 'surface code', 'fault tolerance']
+        'quantum_states': [
+            'quantum state', 'superposition', 'qubit state', 'wave function',
+            'state representation', 'quantum memory', 'state preparation',
+            'quantum-classical interface'
+        ],
+        'quantum_gates': [
+            'quantum gate', 'hadamard', 'cnot', 'pauli', 'quantum circuit',
+            'gate implementation', 'quantum operations', 'classical control',
+            'gate sequence'
+        ],
+        'topology': [
+            'topological', 'topology', 'geometric phase', 'berry phase',
+            'anyons', 'manifold', 'topological protection', 'stability',
+            'quantum geometry'
+        ],
+        'error_correction': [
+            'error correction', 'quantum error', 'stabilizer', 'surface code',
+            'fault tolerance', 'error mitigation', 'noise reduction',
+            'quantum robustness'
+        ],
+        'system_integration': [
+            'classical-quantum interface', 'hybrid computing',
+            'quantum control system', 'measurement feedback',
+            'quantum-inspired algorithm'
+        ]
     }
 
     matches = {}
@@ -80,9 +101,21 @@ def analyze_documentation():
         print(f"\nAnalyzing file: {doc['name']}")
         concepts = search_quantum_concepts(doc['content'])
         if concepts:
+            # Extract implementation details and system integration aspects
+            content_sections = doc['content'].split('\n\n')
+            relevant_sections = []
+            for section in content_sections:
+                if any(keyword in section.lower() for keyword in [
+                    'implementation', 'system', 'architecture',
+                    'integration', 'interface', 'classical',
+                    'practical', 'application'
+                ]):
+                    relevant_sections.append(section)
+
             concept_docs[doc['name']] = {
                 'concepts': concepts,
                 'content': doc['content'],
+                'implementation_details': '\n\n'.join(relevant_sections),
                 'url': doc['url']
             }
             print("Found concepts:")
