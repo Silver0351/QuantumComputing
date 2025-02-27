@@ -210,7 +210,7 @@ def render_implementation():
     """Render the concept implementation explorer"""
     st.title("Quantum Computing Implementation Explorer")
 
-    # Get all concepts from the documentation database
+    # Get concepts from the documentation database
     db = populate_database()
     all_docs = db.get_all_documents()
     concepts = []
@@ -218,29 +218,34 @@ def render_implementation():
     # Process and filter documents
     print(f"\nProcessing {len(all_docs)} documents...")
     for doc in all_docs:
-        # Only process documentation entries (not code entries)
         if not doc.is_code:
             concept_name = doc.title.replace('.txt', '').replace(' Documentation', '')
             print(f"Adding concept: {concept_name}")
+            concept_description = ""
+            if doc.content:
+                # Extract first paragraph as brief description
+                paragraphs = doc.content.split('\n\n')
+                for p in paragraphs:
+                    if p.strip() and not p.startswith('#'):
+                        concept_description = p.strip()
+                        break
+
             concepts.append({
                 'name': concept_name,
+                'description': concept_description,
                 'file_title': doc.title,
-                'description': doc.content
+                'full_content': doc.content
             })
 
     # Display concept counter
     st.info(f"Total Concepts Available: {len(concepts)}")
-    st.write("Explore comprehensive implementations of quantum computing concepts")
 
-    # Initialize session state
-    if 'open_concept' not in st.session_state:
-        st.session_state.open_concept = None
-
-    # Create tabs for different sections
+    # Create tabs for different views
     overview_tab, details_tab = st.tabs(["Concept Overview", "Implementation Details"])
 
+    # Concept Overview Tab
     with overview_tab:
-        # Display concepts in a grid layout
+        # Display concepts in a grid
         for idx in range(0, len(concepts), 3):
             cols = st.columns(3)
             for col_idx, col in enumerate(cols):
@@ -248,34 +253,27 @@ def render_implementation():
                 if concept_idx < len(concepts):
                     concept = concepts[concept_idx]
                     with col:
-                        # Create button
-                        is_selected = st.session_state.open_concept == concept_idx
-                        button_type = "primary" if is_selected else "secondary"
-
-                        if st.button(
-                            f"📚 {concept['name']}", 
-                            key=f"concept_{concept_idx}",
-                            type=button_type,
-                            use_container_width=True
-                        ):
-                            st.session_state.open_concept = concept_idx if not is_selected else None
-                            st.rerun()
-
-                        # Display file title
+                        st.markdown(f"### {concept['name']}")
+                        if concept['description']:
+                            st.write(concept['description'][:200] + "..." if len(concept['description']) > 200 else concept['description'])
                         st.caption(concept['file_title'])
 
+    # Implementation Details Tab
     with details_tab:
-        if st.session_state.open_concept is not None:
-            concept = concepts[st.session_state.open_concept]
+        # Sidebar for concept selection
+        selected_concept = st.sidebar.selectbox(
+            "Select Concept",
+            options=[c['name'] for c in concepts],
+            index=None,
+            placeholder="Choose a concept..."
+        )
 
-            # Display concept title
-            st.header(concept['name'])
-            st.subheader(f"Source: {concept['file_title']}")
+        if selected_concept:
+            concept = next(c for c in concepts if c['name'] == selected_concept)
 
             try:
                 # Parse content sections
-                content = concept['description']
-                lines = content.split('\n')
+                content = concept['full_content']
                 sections = {
                     "Description": [],
                     "Mathematical Framework": [],
@@ -284,7 +282,7 @@ def render_implementation():
                 }
 
                 current_section = "Description"
-                for line in lines:
+                for line in content.split('\n'):
                     if line.strip().startswith('#'):
                         section_name = line.strip().lstrip('#').strip()
                         if section_name in sections:
@@ -304,33 +302,28 @@ def render_implementation():
                     if sections["Description"].strip():
                         st.markdown(sections["Description"])
                     else:
-                        st.info("No description available for this concept.")
+                        st.info("No description available.")
 
                 # Mathematical Framework tab
                 with section_tabs[1]:
                     math_content = sections["Mathematical Framework"]
                     if math_content.strip():
-                        # Split content into text and equations
                         parts = re.split(r'(\$.*?\$)', math_content, flags=re.DOTALL)
                         for part in parts:
                             if part.startswith('$') and part.endswith('$'):
-                                # Render equation
                                 render_math_equation(part[1:-1])
                             elif part.strip():
-                                # Render text
                                 st.markdown(part)
                     else:
-                        st.info("No mathematical framework provided for this concept.")
+                        st.info("No mathematical framework available.")
 
                 # Implementation tab
                 with section_tabs[2]:
                     impl_content = sections["Implementation"]
                     if impl_content.strip():
-                        # Split content into text and code blocks
                         parts = re.split(r'(```.*?```)', impl_content, flags=re.DOTALL)
                         for part in parts:
                             if part.strip().startswith('```'):
-                                # Extract language and code
                                 lines = part.split('\n')
                                 if len(lines) > 1:
                                     lang = lines[0].replace('```', '').strip()
@@ -339,17 +332,15 @@ def render_implementation():
                             elif part.strip():
                                 st.markdown(part)
                     else:
-                        st.info("No implementation provided for this concept.")
+                        st.info("No implementation available.")
 
                 # Examples tab
                 with section_tabs[3]:
                     examples_content = sections["Examples"]
                     if examples_content.strip():
-                        # Split content into text and code blocks
                         parts = re.split(r'(```.*?```)', examples_content, flags=re.DOTALL)
                         for part in parts:
                             if part.strip().startswith('```'):
-                                # Extract language and code
                                 lines = part.split('\n')
                                 if len(lines) > 1:
                                     lang = lines[0].replace('```', '').strip()
@@ -358,11 +349,10 @@ def render_implementation():
                             elif part.strip():
                                 st.markdown(part)
                     else:
-                        st.info("No examples provided for this concept.")
+                        st.info("No examples available.")
 
             except Exception as e:
                 st.error(f"Error displaying concept details: {str(e)}")
-                st.info("Please try selecting the concept again.")
-
+                st.info("Please try selecting another concept.")
         else:
-            st.info("👈 Select a concept from the overview to see its details")
+            st.info("👈 Select a concept from the sidebar to view implementation details")
