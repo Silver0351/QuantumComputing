@@ -124,35 +124,57 @@ def populate_database() -> DocumentationDatabase:
     readme_files = readme_response.json()
     code_files = code_response.json()
 
+    # Print all files for debugging
+    print("\nFound README files:")
+    readme_file_names = [f['name'] for f in readme_files if f['name'].endswith('.txt') and not f['name'].lower().endswith(' code.txt')]
+    for name in sorted(readme_file_names):
+        print(f"- {name}")
+
+    print("\nFound CODE files:")
+    code_file_names = [f['name'] for f in code_files if f['name'].lower().endswith(' code.txt')]
+    for name in sorted(code_file_names):
+        print(f"- {name}")
+
     # Process readme files and find their code counterparts
+    total_pairs = 0
     for readme_file in readme_files:
         if readme_file['name'].endswith('.txt') and not readme_file['name'].lower().endswith(' code.txt'):
             base_name = get_base_name(readme_file['name'])
             pair_key = normalize_filename(base_name)
 
             if pair_key in processed_pairs:
+                print(f"Skipping already processed pair: {base_name}")
                 continue
 
             # Get readme content
             readme_content_response = requests.get(readme_file['download_url'])
             if readme_content_response.status_code != 200:
+                print(f"Failed to get readme content: {readme_file['name']}")
                 continue
 
             readme_content = readme_content_response.text
 
-            # Look for matching code file
+            # Look for matching code file with case-insensitive comparison
             expected_code_name = f"{base_name} code.txt"
-            matching_code = find_matching_file(expected_code_name, code_files)
+            matching_code = None
+            for code_file in code_files:
+                if normalize_filename(code_file['name']) == normalize_filename(expected_code_name):
+                    matching_code = code_file
+                    break
 
             if matching_code:
                 # Get code content
                 code_content_response = requests.get(matching_code['download_url'])
                 if code_content_response.status_code != 200:
+                    print(f"Failed to get code content: {matching_code['name']}")
                     continue
 
                 code_content = code_content_response.text
+                total_pairs += 1
 
-                print(f"Processing pair: {readme_file['name']} ↔ {matching_code['name']}")
+                print(f"\nProcessing pair {total_pairs}:")
+                print(f"README: {readme_file['name']}")
+                print(f"CODE: {matching_code['name']}")
 
                 # Add readme entry
                 readme_entry = DocumentEntry(
@@ -191,8 +213,15 @@ def populate_database() -> DocumentationDatabase:
 
                 processed_pairs.add(pair_key)
             else:
-                print(f"No matching code file found for: {readme_file['name']}")
+                print(f"\nWARNING: No matching code file found for: {readme_file['name']}")
+                print(f"Expected code file name: {expected_code_name}")
+                print("Available code files (normalized):")
+                for cf in code_files:
+                    if cf['name'].lower().endswith(' code.txt'):
+                        print(f"- {normalize_filename(cf['name'])}")
 
+    print(f"\nTotal pairs processed: {total_pairs}")
+    print(f"Processed pairs: {len(processed_pairs)}")
     return db
 
 def analyze_file_content(content: str) -> Dict[str, List[str]]:
