@@ -15,17 +15,30 @@ def render_implementation():
     # Get all concepts
     concepts = get_all_concepts()
 
-    # Display all concepts as expandable sections
-    for concept in concepts:
-        with st.expander(f"📚 {concept['name']} ({concept['file_title']})"):
-            # Display content
-            st.markdown(concept['description'])
+    # Initialize session state for currently open concept
+    if 'open_concept' not in st.session_state:
+        st.session_state.open_concept = None
 
-            # Extract and render equations if present
-            if "equation" in concept['description'].lower():
-                equations = re.findall(r'\$(.*?)\$', concept['description'])
-                for eq in equations:
-                    render_math_equation(eq)
+    # Display all concepts as expandable sections
+    for idx, concept in enumerate(concepts):
+        # If this concept is clicked, update the open concept
+        if st.button(f"📚 {concept['name']} ({concept['file_title']})", key=f"btn_{idx}"):
+            if st.session_state.open_concept == idx:
+                st.session_state.open_concept = None  # Close if already open
+            else:
+                st.session_state.open_concept = idx  # Open this concept
+
+        # Show content if this is the open concept
+        if st.session_state.open_concept == idx:
+            with st.expander(f"📚 {concept['name']}", expanded=True):
+                # Display content
+                st.markdown(concept['description'])
+
+                # Extract and render equations if present
+                if "equation" in concept['description'].lower():
+                    equations = re.findall(r'\$(.*?)\$', concept['description'])
+                    for eq in equations:
+                        render_math_equation(eq)
 
 def create_documentation_entry(name: str, content: str) -> DocumentEntry:
     """Create a documentation entry with provided content"""
@@ -174,6 +187,58 @@ def get_all_concepts() -> List[Dict]:
            - Hybrid algorithms
            - Cloud integration
            - Remote operation
+
+        ## Implementation Code Structure
+        ```python
+        class PhaseGateController:
+            def __init__(self):
+                self.phase_precision = 1e-6  # radians
+                self.gate_time = 10e-9      # 10 nanoseconds
+                self.drift_threshold = 1e-4
+                self.compensation_active = True
+
+            def apply_phase_gate(self, qubit_state: np.ndarray, 
+                               phase_angle: float = np.pi/2) -> np.ndarray:
+                '''
+                Apply controlled phase rotation to quantum state
+                Args:
+                    qubit_state: Input quantum state
+                    phase_angle: Desired phase rotation angle
+                Returns:
+                    Phase-rotated quantum state
+                '''
+                # Validate input state
+                self._validate_state(qubit_state)
+
+                # Construct phase gate matrix
+                phase_gate = self._construct_phase_gate(phase_angle)
+
+                # Apply phase rotation
+                rotated_state = phase_gate @ qubit_state
+
+                # Verify and compensate phase
+                if self.compensation_active:
+                    rotated_state = self._compensate_phase_errors(rotated_state)
+
+                return rotated_state
+
+            def _construct_phase_gate(self, angle: float) -> np.ndarray:
+                '''Create phase gate matrix for given angle'''
+                return np.array([[1, 0], 
+                               [0, np.exp(1j * angle)]])
+
+            def _compensate_phase_errors(self, state: np.ndarray) -> np.ndarray:
+                '''Apply phase error compensation'''
+                measured_phase = self._measure_phase(state)
+                if abs(measured_phase - self.target_phase) > self.drift_threshold:
+                    correction = self._calculate_correction(measured_phase)
+                    state = self._apply_correction(state, correction)
+                return state
+
+            def _measure_phase(self, state: np.ndarray) -> float:
+                '''Measure the phase of the quantum state'''
+                return np.angle(state[1] / state[0]) if abs(state[0]) > 1e-10 else 0.0
+        ```
         """
     })
 
@@ -224,6 +289,72 @@ def get_all_concepts() -> List[Dict]:
            - Process tomography
            - Randomized benchmarking
            - Error characterization
+
+        ## Implementation Code Structure
+        ```python
+        class CNOTGate:
+            def __init__(self):
+                self.fidelity_threshold = 0.995
+                self.gate_time = 50e-9  # 50 nanoseconds
+                self.coupling_strength = 0.1
+                self.max_leakage = 0.001
+
+            def apply_cnot(self, control_qubit: np.ndarray, 
+                         target_qubit: np.ndarray) -> tuple:
+                '''
+                Apply CNOT operation to two-qubit system
+                Args:
+                    control_qubit: Control qubit state
+                    target_qubit: Target qubit state
+                Returns:
+                    (control_state, target_state) after CNOT
+                '''
+                # Construct two-qubit state
+                initial_state = np.kron(control_qubit, target_qubit)
+
+                # CNOT matrix
+                cnot = np.array([[1,0,0,0], 
+                               [0,1,0,0],
+                               [0,0,0,1],
+                               [0,0,1,0]])
+
+                # Apply gate
+                final_state = cnot @ initial_state
+
+                # Verify operation
+                fidelity = self._verify_operation(final_state)
+                if fidelity < self.fidelity_threshold:
+                    self._compensate_errors(final_state)
+
+                # Extract individual qubit states
+                return self._separate_states(final_state)
+
+            def create_controlled_operation(self, unitary: np.ndarray) -> np.ndarray:
+                '''
+                Create controlled version of single-qubit operation
+                Args:
+                    unitary: Single-qubit operation matrix
+                Returns:
+                    Controlled-U operation matrix
+                '''
+                dim = len(unitary)
+                controlled_U = np.eye(2*dim)
+                controlled_U[dim:, dim:] = unitary
+                return controlled_U
+
+            def _verify_operation(self, state: np.ndarray) -> float:
+                '''Calculate operation fidelity'''
+                return np.real(np.vdot(state, state))
+
+            def _separate_states(self, two_qubit_state: np.ndarray) -> tuple:
+                '''Separate two-qubit state into individual states'''
+                density_matrix = np.outer(two_qubit_state, two_qubit_state.conj())
+                # Partial trace over second qubit
+                control_state = np.trace(density_matrix.reshape(2,2,2,2), axis1=1, axis2=3)
+                # Partial trace over first qubit
+                target_state = np.trace(density_matrix.reshape(2,2,2,2), axis1=0, axis2=2)
+                return control_state, target_state
+        ```
 
         ## System Integration
         The CNOT gate module interfaces with various system components:
