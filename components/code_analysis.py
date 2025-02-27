@@ -19,26 +19,33 @@ def render_implementation():
     if 'open_concept' not in st.session_state:
         st.session_state.open_concept = None
 
-    # Display all concepts as expandable sections
-    for idx, concept in enumerate(concepts):
-        # If this concept is clicked, update the open concept
-        if st.button(f"📚 {concept['name']} ({concept['file_title']})", key=f"btn_{idx}"):
-            if st.session_state.open_concept == idx:
-                st.session_state.open_concept = None  # Close if already open
-            else:
-                st.session_state.open_concept = idx  # Open this concept
+    # Create columns for better layout
+    cols = st.columns([2, 8])
 
-        # Show content if this is the open concept
-        if st.session_state.open_concept == idx:
-            with st.expander(f"📚 {concept['name']}", expanded=True):
-                # Display content
-                st.markdown(concept['description'])
+    # Left sidebar with concept buttons
+    with cols[0]:
+        st.markdown("### Concepts")
+        for idx, concept in enumerate(concepts):
+            if st.button(
+                f"📚 {concept['name']}", 
+                key=f"btn_{idx}",
+                help=concept['file_title'],
+                use_container_width=True
+            ):
+                st.session_state.open_concept = idx if st.session_state.open_concept != idx else None
 
-                # Extract and render equations if present
-                if "equation" in concept['description'].lower():
-                    equations = re.findall(r'\$(.*?)\$', concept['description'])
-                    for eq in equations:
-                        render_math_equation(eq)
+    # Right content area
+    with cols[1]:
+        if st.session_state.open_concept is not None:
+            concept = concepts[st.session_state.open_concept]
+            st.markdown(f"## {concept['name']} ({concept['file_title']})")
+            st.markdown(concept['description'])
+
+            # Extract and render equations if present
+            if "equation" in concept['description'].lower():
+                equations = re.findall(r'\$(.*?)\$', concept['description'])
+                for eq in equations:
+                    render_math_equation(eq)
 
 def create_documentation_entry(name: str, content: str) -> DocumentEntry:
     """Create a documentation entry with provided content"""
