@@ -4,6 +4,7 @@ import json
 import requests
 from dataclasses import dataclass
 from datetime import datetime
+from utils.code_library import CodeLibrary, CodeSegment, analyze_code_content, detect_language
 
 @dataclass
 class DocumentEntry:
@@ -15,12 +16,48 @@ class DocumentEntry:
     concepts: Dict[str, List[str]]
     timestamp: str
 
+def analyze_file_content(content: str) -> Dict[str, List[str]]:
+    """Analyze file content for quantum computing concepts"""
+    concepts = {
+        'quantum_states': [
+            'quantum state', 'superposition', 'qubit state', 'wave function',
+            'quantum mechanics', 'quantum memory', 'state preparation'
+        ],
+        'quantum_gates': [
+            'quantum gate', 'hadamard', 'cnot', 'pauli', 'quantum circuit',
+            'unitary', 'gate operation', 'quantum operation'
+        ],
+        'topology': [
+            'topological', 'topology', 'geometric phase', 'berry phase',
+            'anyons', 'manifold', 'topological protection', 'stability'
+        ],
+        'error_correction': [
+            'error correction', 'quantum error', 'stabilizer', 'surface code',
+            'fault tolerance', 'error mitigation', 'quantum robustness'
+        ],
+        'system_integration': [
+            'classical-quantum interface', 'hybrid computing',
+            'quantum control', 'measurement', 'quantum-inspired'
+        ]
+    }
+
+    found_concepts = {}
+    content_lower = content.lower()
+
+    for category, keywords in concepts.items():
+        matches = [kw for kw in keywords if kw in content_lower]
+        if matches:
+            found_concepts[category] = matches
+
+    return found_concepts
+
 class DocumentationDatabase:
     def __init__(self):
         self.conn = sqlite3.connect(':memory:')
         self.cursor = self.conn.cursor()
         self._create_tables()
-    
+        self.code_library = CodeLibrary()
+
     def _create_tables(self):
         """Create the necessary database tables"""
         self.cursor.execute('''
@@ -70,6 +107,22 @@ class DocumentationDatabase:
             )
         return None
 
+    def get_all_documents(self) -> List[DocumentEntry]:
+        """Retrieve all documents"""
+        self.cursor.execute('SELECT * FROM documents')
+        return [
+            DocumentEntry(
+                title=row[1],
+                content=row[2],
+                categories=json.loads(row[3]),
+                is_code=bool(row[4]),
+                related_file=row[5],
+                concepts=json.loads(row[6]),
+                timestamp=row[7]
+            )
+            for row in self.cursor.fetchall()
+        ]
+
     def search_by_concept(self, concept: str) -> List[DocumentEntry]:
         """Search documents by quantum computing concept"""
         self.cursor.execute(
@@ -89,71 +142,20 @@ class DocumentationDatabase:
             for row in self.cursor.fetchall()
         ]
 
-    def get_all_documents(self) -> List[DocumentEntry]:
-        """Retrieve all documents"""
-        self.cursor.execute('SELECT * FROM documents')
-        return [
-            DocumentEntry(
-                title=row[1],
-                content=row[2],
-                categories=json.loads(row[3]),
-                is_code=bool(row[4]),
-                related_file=row[5],
-                concepts=json.loads(row[6]),
-                timestamp=row[7]
-            )
-            for row in self.cursor.fetchall()
-        ]
-
-def analyze_file_content(content: str) -> Dict[str, List[str]]:
-    """Analyze file content for quantum computing concepts"""
-    concepts = {
-        'quantum_states': [
-            'quantum state', 'superposition', 'qubit state', 'wave function',
-            'quantum mechanics', 'quantum memory', 'state preparation'
-        ],
-        'quantum_gates': [
-            'quantum gate', 'hadamard', 'cnot', 'pauli', 'quantum circuit',
-            'unitary', 'gate operation', 'quantum operation'
-        ],
-        'topology': [
-            'topological', 'topology', 'geometric phase', 'berry phase',
-            'anyons', 'manifold', 'topological protection', 'stability'
-        ],
-        'error_correction': [
-            'error correction', 'quantum error', 'stabilizer', 'surface code',
-            'fault tolerance', 'error mitigation', 'quantum robustness'
-        ],
-        'system_integration': [
-            'classical-quantum interface', 'hybrid computing',
-            'quantum control', 'measurement', 'quantum-inspired'
-        ]
-    }
-
-    found_concepts = {}
-    content_lower = content.lower()
-    
-    for category, keywords in concepts.items():
-        matches = [kw for kw in keywords if kw in content_lower]
-        if matches:
-            found_concepts[category] = matches
-    
-    return found_concepts
-
 def populate_database() -> DocumentationDatabase:
     """Populate the database with documents from the repository"""
     db = DocumentationDatabase()
-    
+
     # Get repository contents
     url = "https://api.github.com/repos/Silver0351/Topological-Quantum-Architecture-Readme/contents"
     response = requests.get(url)
-    
+
     if response.status_code != 200:
         print(f"Error accessing repository: {response.status_code}")
         return db
 
     files = response.json()
-    
+
     for file in files:
         if file['name'].endswith('.txt'):
             # Get file content
@@ -162,7 +164,7 @@ def populate_database() -> DocumentationDatabase:
                 content = content_response.text
                 is_code = file['name'].lower().endswith('code.txt')
                 base_name = file['name'][:-8] if is_code else file['name'][:-4]
-                
+
                 # Create document entry
                 entry = DocumentEntry(
                     title=file['name'],
@@ -173,8 +175,20 @@ def populate_database() -> DocumentationDatabase:
                     concepts=analyze_file_content(content),
                     timestamp=datetime.now().isoformat()
                 )
-                
+
                 db.add_document(entry)
                 print(f"Added document: {file['name']}")
+
+                # If this is a code file, also add it to the code library
+                if is_code:
+                    code_segment = CodeSegment(
+                        title=file['name'],
+                        content=content,
+                        language=detect_language(content),
+                        concepts=analyze_code_content(content),
+                        related_doc=f"{base_name}.txt",
+                        timestamp=datetime.now().isoformat()
+                    )
+                    db.code_library.add_segment(code_segment)
 
     return db

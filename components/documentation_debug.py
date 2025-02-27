@@ -12,15 +12,13 @@ def debug_documentation_viewer():
 
     if st.button("Analyze Documentation"):
         with st.spinner("Analyzing documentation and code..."):
-            # Initialize databases
+            # Initialize and populate database
             doc_db = populate_database()
-            code_lib = CodeLibrary()
 
-            # Get all documents and code segments
+            # Get all documents
             documents = doc_db.get_all_documents()
-            code_segments = code_lib.get_all_segments()
 
-            st.write(f"Found {len(documents)} documents and {len(code_segments)} code segments")
+            st.write(f"Found {len(documents)} documents")
 
             # Filter options
             doc_type = st.selectbox(
@@ -64,11 +62,14 @@ def debug_documentation_viewer():
                     with col2:
                         st.subheader("Associated Code")
                         if doc.related_file:
-                            # Find matching code segment
-                            code_title = doc.related_file.replace('.txt', 'code.txt')
-                            code_segment = code_lib.get_segment(code_title)
-                            if code_segment:
-                                st.code(code_segment.content, language=code_segment.language)
+                            # Find matching code segment from the code library
+                            related_code = doc_db.code_library.get_segment(doc.related_file)
+                            if related_code:
+                                st.code(related_code.content, language=related_code.language)
+                                if related_code.concepts:
+                                    st.write("### Code Concepts:")
+                                    for concept, terms in related_code.concepts.items():
+                                        st.write(f"**{concept}:** {', '.join(terms)}")
                             else:
                                 st.warning("No matching code segment found")
 
