@@ -211,12 +211,20 @@ def render_implementation():
     concept_categories = get_all_concepts()
 
     # Create tabs for categories
-    category_tabs = st.tabs(list(concept_categories.keys()))
+    category_tabs = st.tabs([
+        f"{category} ({len(concepts)})" 
+        for category, concepts in concept_categories.items()
+    ])
 
     # Display concepts for each category
     for i, (category, concepts) in enumerate(concept_categories.items()):
         with category_tabs[i]:
-            st.markdown(f"## {category}")
+            st.markdown(f"""
+            <h2 style='text-align: center;'>{category}</h2>
+            <p style='text-align: center; color: #666;'>
+            {len(concepts)} Concepts Available
+            </p>
+            """, unsafe_allow_html=True)
 
             # Create a grid layout for concept buttons
             cols = st.columns(3)  # Use 3 columns for wider buttons
@@ -230,7 +238,7 @@ def render_implementation():
                     """, unsafe_allow_html=True)
 
                     if st.button(
-                        f"📚 {concept_data['name']}",
+                        f"📚 {concept_data['name']}", 
                         key=f"btn_{category}_{concept_data['name']}",
                         use_container_width=True
                     ):
@@ -265,7 +273,7 @@ def render_implementation():
                         col1, col2 = st.columns([3, 1])
                         with col1:
                             if st.button(
-                                f"🔍 {concept['name']}",
+                                f"🔍 {concept['name']}", 
                                 key=f"search_btn_{category}_{concept['name']}"
                             ):
                                 st.session_state.selected_concept = concept
