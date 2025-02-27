@@ -86,43 +86,6 @@ class CodeLibrary:
             for row in self.cursor.fetchall()
         ]
 
-    def search_by_concept(self, concept: str) -> List[CodeSegment]:
-        """Search code segments by quantum computing concept"""
-        self.cursor.execute(
-            'SELECT * FROM code_segments WHERE concepts LIKE ?',
-            (f'%{concept}%',)
-        )
-        return [
-            CodeSegment(
-                title=row[1],
-                content=row[2],
-                language=row[3],
-                concepts=json.loads(row[4]),
-                related_doc=row[5],
-                timestamp=row[6]
-            )
-            for row in self.cursor.fetchall()
-        ]
-
-def detect_language(content: str) -> str:
-    """Detect the programming language of a code segment"""
-    language_indicators = {
-        'python': ['def ', 'import ', 'class ', 'print(', '    '],
-        'javascript': ['function', 'const ', 'let ', 'var ', '=>'],
-        'java': ['public class', 'private', 'void', 'String[]'],
-        'cpp': ['#include', 'std::', 'void', 'int main']
-    }
-
-    scores = {lang: 0 for lang in language_indicators}
-    for lang, indicators in language_indicators.items():
-        for indicator in indicators:
-            if indicator in content:
-                scores[lang] += 1
-
-    if not any(scores.values()):
-        return 'text'
-    return max(scores.items(), key=lambda x: x[1])[0]
-
 def analyze_code_content(content: str) -> Dict[str, List[str]]:
     """Analyze code content for quantum computing concepts"""
     concepts = {
@@ -153,3 +116,40 @@ def analyze_code_content(content: str) -> Dict[str, List[str]]:
             found_concepts[category] = matches
 
     return found_concepts
+
+def detect_language(content: str) -> str:
+    """Detect the programming language of a code segment"""
+    language_indicators = {
+        'python': ['def ', 'import ', 'class ', 'print(', '    '],
+        'javascript': ['function', 'const ', 'let ', 'var ', '=>'],
+        'java': ['public class', 'private', 'void', 'String[]'],
+        'cpp': ['#include', 'std::', 'void', 'int main']
+    }
+
+    scores = {lang: 0 for lang in language_indicators}
+    for lang, indicators in language_indicators.items():
+        for indicator in indicators:
+            if indicator in content:
+                scores[lang] += 1
+
+    if not any(scores.values()):
+        return 'text'
+    return max(scores.items(), key=lambda x: x[1])[0]
+
+def search_by_concept(self, concept: str) -> List[CodeSegment]:
+        """Search code segments by quantum computing concept"""
+        self.cursor.execute(
+            'SELECT * FROM code_segments WHERE concepts LIKE ?',
+            (f'%{concept}%',)
+        )
+        return [
+            CodeSegment(
+                title=row[1],
+                content=row[2],
+                language=row[3],
+                concepts=json.loads(row[4]),
+                related_doc=row[5],
+                timestamp=row[6]
+            )
+            for row in self.cursor.fetchall()
+        ]
