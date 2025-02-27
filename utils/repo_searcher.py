@@ -18,34 +18,41 @@ def get_file_content(url: str) -> str:
     return ""
 
 def find_matching_docs(repo1: str, repo2: str) -> List[Dict]:
-    """Find code files and their corresponding documentation files"""
+    """
+    Find code files and their corresponding documentation files by matching names
+    where one ends with 'code.txt' and the other is the same name without 'code.txt'
+    """
+    print("\nFetching files from repositories...")
     files1 = get_repo_files(repo1)
     files2 = get_repo_files(repo2)
 
     matches = []
-    for file1 in files1:
-        if file1['name'].lower().endswith('code.txt'):
-            # Remove 'code.txt' and search for corresponding doc file
-            base_name = file1['name'].lower().replace('code.txt', '.txt')
-            matching_docs = [f for f in files2 if f['name'].lower() == base_name]
+    # Look for files ending with 'code.txt'
+    code_files = [f for f in files1 if f['name'].lower().endswith('code.txt')]
 
-            if matching_docs:
-                code_content = get_file_content(file1['download_url'])
-                doc_content = get_file_content(matching_docs[0]['download_url'])
+    print(f"\nFound {len(code_files)} potential code files")
 
-                # Only include if content contains quantum-related terms
-                if any(term in code_content.lower() + doc_content.lower() for term in [
-                    'quantum', 'qubit', 'superposition', 'entanglement',
-                    'topology', 'error correction', 'gate', 'circuit'
-                ]):
-                    matches.append({
-                        'code_file': file1['name'],
-                        'doc_file': matching_docs[0]['name'],
-                        'code_content': code_content,
-                        'doc_content': doc_content,
-                        'code_url': file1['download_url'],
-                        'doc_url': matching_docs[0]['download_url']
-                    })
+    for code_file in code_files:
+        # Get the base name by removing 'code.txt'
+        base_name = code_file['name'][:-8]  # Remove 'code.txt'
+        doc_name = base_name + '.txt'
+
+        # Find matching documentation file
+        matching_docs = [f for f in files2 if f['name'].lower() == doc_name.lower()]
+
+        if matching_docs:
+            code_content = get_file_content(code_file['download_url'])
+            doc_content = get_file_content(matching_docs[0]['download_url'])
+
+            matches.append({
+                'code_file': code_file['name'],
+                'doc_file': matching_docs[0]['name'],
+                'code_content': code_content,
+                'doc_content': doc_content,
+                'code_url': code_file['download_url'],
+                'doc_url': matching_docs[0]['download_url']
+            })
+            print(f"Matched: {code_file['name']} ↔ {matching_docs[0]['name']}")
 
     return matches
 
@@ -86,7 +93,6 @@ def analyze_documentation():
     """Analyze documentation files for quantum computing concepts"""
     print("Starting documentation analysis...")
 
-    print("\nFetching files and matching code with documentation...")
     matches = find_matching_docs(
         "Silver0351/Topological-Quantum-Architecture-Readme",
         "Silver0351/Quantum-Architecture"
