@@ -108,6 +108,7 @@ class DocumentationDatabase:
 def populate_database() -> DocumentationDatabase:
     """Populate the database with documents from both repositories"""
     db = DocumentationDatabase()
+    processed_pairs = set()  # Track processed pairs to avoid duplicates
 
     # Get repository contents from both repositories
     readme_url = "https://api.github.com/repos/Silver0351/Topological-Quantum-Architecture-Readme/contents"
@@ -123,80 +124,74 @@ def populate_database() -> DocumentationDatabase:
     readme_files = readme_response.json()
     code_files = code_response.json()
 
-    # Process readme files first
-    for file in readme_files:
-        if file['name'].endswith('.txt') and not file['name'].lower().endswith(' code.txt'):
-            content_response = requests.get(file['download_url'])
-            if content_response.status_code == 200:
-                content = content_response.text
-                base_name = get_base_name(file['name'])
+    # Process readme files and find their code counterparts
+    for readme_file in readme_files:
+        if readme_file['name'].endswith('.txt') and not readme_file['name'].lower().endswith(' code.txt'):
+            base_name = get_base_name(readme_file['name'])
+            pair_key = normalize_filename(base_name)
 
-                # Look for matching code file
-                expected_code_name = f"{base_name} code.txt"
-                matching_code = find_matching_file(expected_code_name, code_files)
+            if pair_key in processed_pairs:
+                continue
 
-                if matching_code:
-                    print(f"Found matching code file: {matching_code['name']} for {file['name']}")
-                    related_doc = matching_code['name']
-                else:
-                    print(f"No matching code file found for: {file['name']}")
-                    related_doc = f"{base_name} code.txt"  # Store expected name anyway
+            # Get readme content
+            readme_content_response = requests.get(readme_file['download_url'])
+            if readme_content_response.status_code != 200:
+                continue
 
-                # Create document entry
-                entry = DocumentEntry(
-                    title=file['name'],
-                    content=content,
+            readme_content = readme_content_response.text
+
+            # Look for matching code file
+            expected_code_name = f"{base_name} code.txt"
+            matching_code = find_matching_file(expected_code_name, code_files)
+
+            if matching_code:
+                # Get code content
+                code_content_response = requests.get(matching_code['download_url'])
+                if code_content_response.status_code != 200:
+                    continue
+
+                code_content = code_content_response.text
+
+                print(f"Processing pair: {readme_file['name']} ↔ {matching_code['name']}")
+
+                # Add readme entry
+                readme_entry = DocumentEntry(
+                    title=readme_file['name'],
+                    content=readme_content,
                     categories=['documentation'],
                     is_code=False,
-                    related_file=related_doc,
-                    concepts=analyze_file_content(content),
+                    related_file=matching_code['name'],
+                    concepts=analyze_file_content(readme_content),
                     timestamp=datetime.now().isoformat()
                 )
+                db.add_document(readme_entry)
 
-                db.add_document(entry)
-
-    # Process code files
-    for file in code_files:
-        if file['name'].lower().endswith(' code.txt'):
-            content_response = requests.get(file['download_url'])
-            if content_response.status_code == 200:
-                content = content_response.text
-                base_name = get_base_name(file['name'])
-
-                # Look for matching readme file
-                expected_readme_name = f"{base_name}.txt"
-                matching_readme = find_matching_file(expected_readme_name, readme_files)
-
-                if matching_readme:
-                    print(f"Found matching readme file: {matching_readme['name']} for {file['name']}")
-                    related_doc = matching_readme['name']
-                else:
-                    print(f"No matching readme file found for: {file['name']}")
-                    related_doc = f"{base_name}.txt"  # Store expected name anyway
-
-                # Create document entry
-                entry = DocumentEntry(
-                    title=file['name'],
-                    content=content,
+                # Add code entry
+                code_entry = DocumentEntry(
+                    title=matching_code['name'],
+                    content=code_content,
                     categories=['code'],
                     is_code=True,
-                    related_file=related_doc,
-                    concepts=analyze_file_content(content),
+                    related_file=readme_file['name'],
+                    concepts=analyze_file_content(code_content),
                     timestamp=datetime.now().isoformat()
                 )
-
-                db.add_document(entry)
+                db.add_document(code_entry)
 
                 # Add to code library
                 code_segment = CodeSegment(
-                    title=file['name'],
-                    content=content,
-                    language=detect_language(content),
-                    concepts=analyze_code_content(content),
-                    related_doc=related_doc,
+                    title=matching_code['name'],
+                    content=code_content,
+                    language=detect_language(code_content),
+                    concepts=analyze_code_content(code_content),
+                    related_doc=readme_file['name'],
                     timestamp=datetime.now().isoformat()
                 )
                 db.code_library.add_segment(code_segment)
+
+                processed_pairs.add(pair_key)
+            else:
+                print(f"No matching code file found for: {readme_file['name']}")
 
     return db
 
