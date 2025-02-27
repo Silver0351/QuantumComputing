@@ -48,7 +48,7 @@ def find_matching_file(base_name: str, code_files: List[Dict], is_looking_for_co
     # Special handling for known problematic pairs
     special_cases = {
         'frarctalencoding': 'Frarctal encoding code.txt' if is_looking_for_code else 'Frarctal encoding.txt',
-        'holographicamoeba': 'Holographic ameoba code.txt' if is_looking_for_code else 'Holographic ameoba.txt'
+        'holographicameoba': 'Holographic ameoba code code.txt' if is_looking_for_code else 'Holographic ameoba.txt'
     }
 
     # Check if this is a special case
