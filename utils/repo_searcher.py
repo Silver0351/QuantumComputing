@@ -17,112 +17,101 @@ def get_file_content(url: str) -> str:
         return response.text
     return ""
 
-def find_duplicate_files(repo1: str, repo2: str) -> List[Dict]:
-    """Find files that exist in both repositories with similar content"""
+def find_matching_docs(repo1: str, repo2: str) -> List[Dict]:
+    """Find code files and their corresponding documentation files"""
     files1 = get_repo_files(repo1)
     files2 = get_repo_files(repo2)
 
-    duplicates = []
+    matches = []
     for file1 in files1:
-        file1_name = file1['name'].lower()
-        # Find matching file in repo2
-        matching_files = [f for f in files2 if f['name'].lower() == file1_name]
+        if file1['name'].lower().endswith('code.txt'):
+            # Remove 'code.txt' and search for corresponding doc file
+            base_name = file1['name'].lower().replace('code.txt', '.txt')
+            matching_docs = [f for f in files2 if f['name'].lower() == base_name]
 
-        if matching_files:
-            content1 = get_file_content(file1['download_url'])
-            content2 = get_file_content(matching_files[0]['download_url'])
+            if matching_docs:
+                code_content = get_file_content(file1['download_url'])
+                doc_content = get_file_content(matching_docs[0]['download_url'])
 
-            # Add file if it contains quantum computing related terms
-            if any(term in content1.lower() for term in [
-                'quantum', 'qubit', 'superposition', 'entanglement',
-                'topology', 'error correction', 'gate', 'circuit'
-            ]):
-                duplicates.append({
-                    'name': file1['name'],
-                    'content': content1,
-                    'url': file1['download_url']
-                })
-
-    return duplicates
-
-def search_quantum_concepts(content: str) -> Dict[str, List[str]]:
-    """Search for quantum computing concepts and their implementation details"""
-    concepts = {
-        'quantum_states': [
-            'quantum state', 'superposition', 'qubit state', 'wave function',
-            'state representation', 'quantum memory', 'state preparation',
-            'quantum-classical interface'
-        ],
-        'quantum_gates': [
-            'quantum gate', 'hadamard', 'cnot', 'pauli', 'quantum circuit',
-            'gate implementation', 'quantum operations', 'classical control',
-            'gate sequence'
-        ],
-        'topology': [
-            'topological', 'topology', 'geometric phase', 'berry phase',
-            'anyons', 'manifold', 'topological protection', 'stability',
-            'quantum geometry'
-        ],
-        'error_correction': [
-            'error correction', 'quantum error', 'stabilizer', 'surface code',
-            'fault tolerance', 'error mitigation', 'noise reduction',
-            'quantum robustness'
-        ],
-        'system_integration': [
-            'classical-quantum interface', 'hybrid computing',
-            'quantum control system', 'measurement feedback',
-            'quantum-inspired algorithm'
-        ]
-    }
-
-    matches = {}
-    content_lower = content.lower()
-
-    for concept, keywords in concepts.items():
-        found_terms = [term for term in keywords if term in content_lower]
-        if found_terms:
-            matches[concept] = found_terms
+                # Only include if content contains quantum-related terms
+                if any(term in code_content.lower() + doc_content.lower() for term in [
+                    'quantum', 'qubit', 'superposition', 'entanglement',
+                    'topology', 'error correction', 'gate', 'circuit'
+                ]):
+                    matches.append({
+                        'code_file': file1['name'],
+                        'doc_file': matching_docs[0]['name'],
+                        'code_content': code_content,
+                        'doc_content': doc_content,
+                        'code_url': file1['download_url'],
+                        'doc_url': matching_docs[0]['download_url']
+                    })
 
     return matches
+
+def extract_implementation_details(content: str) -> Dict[str, str]:
+    """Extract implementation details and system integration aspects"""
+    sections = {
+        'overview': [],
+        'implementation': [],
+        'system_integration': [],
+        'quantum_classical_interface': []
+    }
+
+    current_section = []
+    current_type = 'overview'
+
+    for line in content.split('\n'):
+        line = line.strip()
+        lower_line = line.lower()
+
+        # Determine section type based on content
+        if any(kw in lower_line for kw in ['implement', 'execution', 'process']):
+            current_type = 'implementation'
+        elif any(kw in lower_line for kw in ['system', 'integrat', 'architectur']):
+            current_type = 'system_integration'
+        elif any(kw in lower_line for kw in ['classical', 'interface', 'quantum-classical']):
+            current_type = 'quantum_classical_interface'
+
+        if line:
+            sections[current_type].append(line)
+
+    return {
+        section: '\n'.join(lines)
+        for section, lines in sections.items()
+        if lines
+    }
 
 def analyze_documentation():
     """Analyze documentation files for quantum computing concepts"""
     print("Starting documentation analysis...")
 
-    print("\nFetching files from both repositories...")
-    duplicates = find_duplicate_files(
+    print("\nFetching files and matching code with documentation...")
+    matches = find_matching_docs(
         "Silver0351/Topological-Quantum-Architecture-Readme",
         "Silver0351/Quantum-Architecture"
     )
-    print(f"Found {len(duplicates)} duplicate files")
+    print(f"Found {len(matches)} matching code-documentation pairs")
 
-    concept_docs = {}
-    for doc in duplicates:
-        print(f"\nAnalyzing file: {doc['name']}")
-        concepts = search_quantum_concepts(doc['content'])
-        if concepts:
-            # Extract implementation details and system integration aspects
-            content_sections = doc['content'].split('\n\n')
-            relevant_sections = []
-            for section in content_sections:
-                if any(keyword in section.lower() for keyword in [
-                    'implementation', 'system', 'architecture',
-                    'integration', 'interface', 'classical',
-                    'practical', 'application'
-                ]):
-                    relevant_sections.append(section)
+    docs_analysis = {}
+    for match in matches:
+        print(f"\nAnalyzing pair: {match['code_file']} - {match['doc_file']}")
 
-            concept_docs[doc['name']] = {
-                'concepts': concepts,
-                'content': doc['content'],
-                'implementation_details': '\n\n'.join(relevant_sections),
-                'url': doc['url']
-            }
-            print("Found concepts:")
-            for concept, terms in concepts.items():
-                print(f"  - {concept}: {', '.join(terms)}")
+        # Extract implementation details from documentation
+        implementation_details = extract_implementation_details(match['doc_content'])
 
-    return concept_docs
+        docs_analysis[match['code_file']] = {
+            'doc_file': match['doc_file'],
+            'implementation': implementation_details,
+            'code_content': match['code_content'],
+            'doc_content': match['doc_content'],
+            'code_url': match['code_url'],
+            'doc_url': match['doc_url']
+        }
+
+        print(f"Extracted {len(implementation_details)} sections of implementation details")
+
+    return docs_analysis
 
 # Debug test
 if __name__ == "__main__":
@@ -130,8 +119,9 @@ if __name__ == "__main__":
     docs = analyze_documentation()
 
     print("\nSummary of findings:")
-    for filename, info in docs.items():
-        print(f"\nFile: {filename}")
-        print("Concepts found:")
-        for concept, terms in info['concepts'].items():
-            print(f"- {concept}: {', '.join(terms)}")
+    for code_file, info in docs.items():
+        print(f"\nCode File: {code_file}")
+        print(f"Documentation File: {info['doc_file']}")
+        print("Implementation sections found:")
+        for section, content in info['implementation'].items():
+            print(f"- {section}: {len(content)} characters")

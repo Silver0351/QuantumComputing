@@ -12,26 +12,42 @@ def debug_documentation_viewer():
         with st.spinner("Analyzing documentation from repositories..."):
             docs = analyze_documentation()
 
-            st.write(f"Found {len(docs)} relevant documentation files")
+            st.write(f"Found {len(docs)} code-documentation pairs")
 
-            for filename, info in docs.items():
-                with st.expander(f"📄 {filename}"):
-                    st.write("### Concepts Found:")
-                    for concept, terms in info['concepts'].items():
-                        st.write(f"**{concept}:** {', '.join(terms)}")
+            for code_file, info in docs.items():
+                with st.expander(f"📄 {code_file} ↔️ {info['doc_file']}"):
+                    # Implementation Details
+                    st.subheader("Implementation Details")
 
-                    st.write("### Implementation Details:")
-                    if info.get('implementation_details'):
-                        content_preview = info['implementation_details']
-                        st.text_area("System Integration and Implementation", content_preview, height=200)
+                    tabs = st.tabs([
+                        "Overview",
+                        "Implementation",
+                        "System Integration",
+                        "Quantum-Classical Interface"
+                    ])
 
-                    st.write("### Content Preview:")
-                    content_preview = info['content'][:500] + "..." if len(info['content']) > 500 else info['content']
-                    st.text_area("Raw Content", content_preview, height=200)
+                    for tab, section in zip(tabs, info['implementation'].keys()):
+                        with tab:
+                            if info['implementation'][section]:
+                                st.write(info['implementation'][section])
+                            else:
+                                st.info("No details found for this section")
 
-                    st.write("### LaTeX Equations Found:")
-                    # Simple equation detection (can be improved)
+                    # Code Preview
+                    st.subheader("Code Preview")
+                    st.code(info['code_content'][:500] + "..." if len(info['code_content']) > 500 else info['code_content'])
+
+                    # Documentation Content
+                    st.subheader("Documentation Preview")
+                    st.text_area(
+                        "Raw Documentation",
+                        info['doc_content'][:500] + "..." if len(info['doc_content']) > 500 else info['doc_content'],
+                        height=200
+                    )
+
+                    # LaTeX Equations Found
+                    st.subheader("LaTeX Equations")
                     import re
-                    equations = re.findall(r'\$(.*?)\$', info['content'])
+                    equations = re.findall(r'\$(.*?)\$', info['doc_content'])
                     for eq in equations:
                         render_math_equation(eq)
