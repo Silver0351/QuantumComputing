@@ -12,10 +12,10 @@ from typing import Optional
 
 CONCEPT_CHECKLIST = {
     "quantum_states": {
-        "status": "in_progress",
+        "status": "completed",
         "sections": {
             "theoretical": True,
-            "architecture_integration": False,
+            "architecture_integration": True,
             "mathematical": True,
             "formatting": True
         }
@@ -24,8 +24,8 @@ CONCEPT_CHECKLIST = {
         "status": "in_progress",
         "sections": {
             "theoretical": True,
-            "architecture_integration": False,
-            "mathematical": True,
+            "architecture_integration": True,
+            "mathematical": False,
             "formatting": True
         }
     },
@@ -33,8 +33,8 @@ CONCEPT_CHECKLIST = {
         "status": "in_progress",
         "sections": {
             "theoretical": True,
-            "architecture_integration": False,
-            "mathematical": True,
+            "architecture_integration": True,
+            "mathematical": False,
             "formatting": True
         }
     },
@@ -902,10 +902,14 @@ def print_concept_status():
         complete = all(sections.values())
         icon = "✅" if complete else "🔄"
 
-        st.write(f"\n{icon} **{concept.replace('_', ' ').title()}**")
+        st.markdown(f"\n{icon} **{concept.replace('_', ' ').title()}**")
         for section, done in sections.items():
             status = "✓" if done else "×"
-            st.write(f"  - {section.title()}: {status}")
+            st.markdown(f"  - {section.title()}: {status}")
+
+        if not complete:
+            remaining = [s.title() for s, d in sections.items() if not d]
+            st.markdown(f"  *Remaining work: {', '.join(remaining)}*")
 
 if __name__ == "__main__":
     debug_documentation_viewer()
