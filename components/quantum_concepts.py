@@ -322,70 +322,175 @@ def render_concepts():
                 return alpha * psi_0 + beta * psi_1
             """, language="python")
 
-    with tabs[1]:  # Quantum Gates
+    with tabs[1]:  # Enhanced Quantum Gates
         st.header("Quantum Gates")
 
-        # Gate selection
-        gate_type = st.selectbox(
-            "Select Quantum Gate",
-            ["Hadamard", "CNOT", "Phase", "Toffoli"]
-        )
+        with st.expander("📚 Quantum Gate Theory", expanded=True):
+            st.write("""
+            ### Fundamental Concepts
+            Quantum gates are the building blocks of quantum circuits and algorithms. Our system
+            implements these through:
 
-        # Gate information
-        gates = {
-            "Hadamard": {
-                "matrix": r"H = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}",
-                "effect": r"|0\rangle \rightarrow \frac{1}{\sqrt{2}}(|0\rangle + |1\rangle)",
-                "description": """
-                The Hadamard gate creates quantum superposition states. It's fundamental for:
-                - Quantum algorithm initialization
-                - Creating equal superpositions
-                - Quantum Fourier transforms
-                """
-            },
-            "CNOT": {
-                "matrix": r"CNOT = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix}",
-                "effect": r"|1\rangle|x\rangle \rightarrow |1\rangle|x \oplus 1\rangle",
-                "description": """
-                The CNOT (Controlled-NOT) gate is essential for:
-                - Creating entangled states
-                - Implementing quantum error correction
-                - Building universal quantum circuits
-                """
-            },
-            "Phase": {
-                "matrix": r"S = \begin{pmatrix} 1 & 0 \\ 0 & i \end{pmatrix}",
-                "effect": r"|1\rangle \rightarrow i|1\rangle",
-                "description": """
-                The Phase gate introduces quantum phases:
-                - Crucial for quantum interference
-                - Used in quantum Fourier transforms
-                - Important for topological quantum computing
-                """
-            },
-            "Toffoli": {
-                "matrix": r"T = |0\rangle\langle0|\otimes I \otimes I + |1\rangle\langle1|\otimes CNOT",
-                "effect": r"|a,b,c\rangle \rightarrow |a,b,c \oplus (a \cdot b)\rangle",
-                "description": """
-                The Toffoli (CCNOT) gate enables:
-                - Classical reversible computation
-                - Universal quantum computation
-                - Quantum error correction
-                """
-            }
-        }
+            1. **Unitary Operations**
+               - Reversible quantum transformations
+               - Preserve quantum state normalization
+               - Implementation: Geometric phase control
 
+            2. **Universal Gate Sets**
+               - Complete set for quantum computation
+               - Combination enables arbitrary operations
+               - Implementation: Optimized gate decomposition
+
+            3. **Multi-Qubit Operations**
+               - Entanglement generation
+               - Controlled operations
+               - Implementation: Topologically protected gates
+            """)
+
+        # Enhanced gate selection
         col1, col2 = st.columns(2)
         with col1:
+            gate_type = st.selectbox(
+                "Select Quantum Gate",
+                ["Hadamard", "CNOT", "Phase", "Toffoli"],
+                help="Choose a quantum gate to explore its properties"
+            )
+
+            st.write("### Gate Properties")
+            gates = {
+                "Hadamard": {
+                    "matrix": r"H = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}",
+                    "effect": r"|0\rangle \rightarrow \frac{1}{\sqrt{2}}(|0\rangle + |1\rangle)",
+                    "description": """
+                    The Hadamard gate creates quantum superposition states. Key features:
+                    - Creates equal superpositions
+                    - Self-inverse operation (H² = I)
+                    - Essential for quantum algorithms
+
+                    System Implementation:
+                    - Realized through wave pattern manipulation
+                    - Protected by geometric phase control
+                    - Verified through state tomography
+                    """,
+                    "applications": [
+                        "Quantum algorithm initialization",
+                        "Quantum Fourier transform",
+                        "Bell state preparation"
+                    ]
+                },
+                "CNOT": {
+                    "matrix": r"CNOT = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix}",
+                    "effect": r"|1\rangle|x\rangle \rightarrow |1\rangle|x \oplus 1\rangle",
+                    "description": """
+                    The CNOT (Controlled-NOT) gate is fundamental for multi-qubit operations:
+                    - Creates quantum entanglement
+                    - Two-qubit controlled operation
+                    - Essential for error correction
+
+                    System Implementation:
+                    - Implemented through controlled phase shifts
+                    - Protected by topological encoding
+                    - Verified through bell state tomography
+                    """,
+                    "applications": [
+                        "Quantum error correction",
+                        "Entanglement generation",
+                        "Quantum teleportation"
+                    ]
+                },
+                "Phase": {
+                    "matrix": r"S = \begin{pmatrix} 1 & 0 \\ 0 & i \end{pmatrix}",
+                    "effect": r"|1\rangle \rightarrow i|1\rangle",
+                    "description": """
+                    The Phase gate introduces quantum phases:
+                    - Adds relative phase of i
+                    - Preserves computational basis states
+                    - Key for interference effects
+
+                    System Implementation:
+                    - Geometric phase accumulation
+                    - Protected by dynamic decoupling
+                    - Monitored through interferometry
+                    """,
+                    "applications": [
+                        "Quantum phase estimation",
+                        "Topological quantum computing",
+                        "Quantum state preparation"
+                    ]
+                },
+                "Toffoli": {
+                    "matrix": r"T = |0\rangle\langle0|\otimes I \otimes I + |1\rangle\langle1|\otimes CNOT",
+                    "effect": r"|a,b,c\rangle \rightarrow |a,b,c \oplus (a \cdot b)\rangle",
+                    "description": """
+                    The Toffoli (CCNOT) gate enables universal quantum computation:
+                    - Three-qubit controlled operation
+                    - Reversible classical computation
+                    - Universal for quantum computing
+
+                    System Implementation:
+                    - Decomposed into primitive gates
+                    - Error-protected implementation
+                    - Verified through process tomography
+                    """,
+                    "applications": [
+                        "Universal quantum computation",
+                        "Quantum arithmetic",
+                        "Reversible classical operations"
+                    ]
+                }
+            }
+
+        with col2:
             st.write("### Matrix Representation")
             render_math_equation(gates[gate_type]["matrix"])
-
             st.write("### Effect on States")
             render_circuit_equation("", gates[gate_type]["effect"])
 
-        with col2:
-            st.write("### Applications")
-            st.write(gates[gate_type]["description"])
+        # Enhanced gate description and applications
+        st.write("### Gate Description")
+        st.write(gates[gate_type]["description"])
+
+        # Applications with interactive elements
+        st.write("### Applications")
+        for app in gates[gate_type]["applications"]:
+            with st.expander(f"🔍 {app}", expanded=False):
+                explanation = ai_explainer.explain_concept(f"{gate_type} gate in {app}")
+                st.write(explanation)
+
+        # Implementation example
+        with st.expander("💻 Implementation Details", expanded=True):
+            st.code(f"""
+            def apply_{gate_type.lower()}_gate(quantum_state: np.ndarray) -> np.ndarray:
+                '''
+                Apply {gate_type} gate to quantum state with error protection
+                '''
+                # Initialize protection scheme
+                protected_state = encode_topological(quantum_state)
+
+                # Apply gate operation
+                if '{gate_type}' == 'Hadamard':
+                    result = hadamard_transform(protected_state)
+                elif '{gate_type}' == 'CNOT':
+                    result = controlled_not(protected_state)
+                elif '{gate_type}' == 'Phase':
+                    result = phase_shift(protected_state)
+                else:  # Toffoli
+                    result = toffoli_operation(protected_state)
+
+                # Error correction and verification
+                corrected_state = error_correct(result)
+                verify_state_fidelity(corrected_state)
+
+                return corrected_state
+            """, language="python")
+
+            st.write("""
+            ### Implementation Notes:
+            1. **Topological Protection**: States are encoded in protected subspaces
+            2. **Error Correction**: Continuous monitoring and correction
+            3. **Verification**: State fidelity checking after operations
+            4. **Optimization**: Automated gate decomposition for efficiency
+            """)
 
     with tabs[2]:  # Error Correction
         st.header("Quantum Error Correction")
