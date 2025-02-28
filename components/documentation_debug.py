@@ -3,12 +3,123 @@ from utils.documentation_database import populate_database
 from utils.code_library import CodeLibrary, CodeSegment, analyze_code_content
 from utils.math_renderer import render_math_equation
 from datetime import datetime
-from typing import List, Tuple, Dict
+from typing import List, Tuple, Dict, Optional
 import numpy as np
 import scipy.linalg
 import queue
 import threading
-from typing import Optional
+import os
+
+# Repository paths configuration
+REPO_PATHS = {
+    "quantum_states": {
+        "code": "src/quantum/states.py",
+        "docs": "docs/quantum_states/README.md"
+    },
+    "quantum_gates": {
+        "code": "src/quantum/gates.py",
+        "docs": "docs/quantum_gates/README.md"
+    },
+    "topology": {
+        "code": "src/quantum/topology.py",
+        "docs": "docs/topology/README.md"
+    },
+    "error_correction": {
+        "code": "src/quantum/error_correction.py",
+        "docs": "docs/error_correction/README.md"
+    },
+    "system_integration": {
+        "code": "src/quantum/system_integration.py",
+        "docs": "docs/system_integration/README.md"
+    }
+}
+
+def load_readme_content(concept: str) -> str:
+    """Load README content for a given concept"""
+    try:
+        if concept in REPO_PATHS:
+            readme_path = REPO_PATHS[concept]["docs"]
+            if os.path.exists(readme_path):
+                with open(readme_path, 'r') as f:
+                    return f.read()
+    except Exception as e:
+        st.error(f"Error loading README for {concept}: {str(e)}")
+    return get_detailed_concept_explanation(concept)  # Fallback to built-in explanation
+
+def load_implementation_code(concept: str) -> str:
+    """Load implementation code for a given concept"""
+    try:
+        if concept in REPO_PATHS:
+            code_path = REPO_PATHS[concept]["code"]
+            if os.path.exists(code_path):
+                with open(code_path, 'r') as f:
+                    return f.read()
+    except Exception as e:
+        st.error(f"Error loading code for {concept}: {str(e)}")
+    return get_implementation_details(concept)  # Fallback to built-in implementation
+
+def debug_documentation_viewer():
+    """Debug viewer for documentation with enhanced concept explanations"""
+    st.header("Quantum Computing Concepts Explorer")
+    st.write("Explore the fundamental concepts powering our quantum architecture.")
+
+    # Initialize session state for tracking open concept
+    if 'current_concept' not in st.session_state:
+        st.session_state.current_concept = None
+
+    # Create concept filter
+    concept_list = list(REPO_PATHS.keys())
+
+    for concept in concept_list:
+        # Create unique button key
+        button_key = f"concept_{concept}"
+
+        # Button to toggle concept visibility
+        if st.button(f"🔍 {concept.title().replace('_', ' ')}", key=button_key):
+            if st.session_state.current_concept == button_key:
+                st.session_state.current_concept = None
+            else:
+                st.session_state.current_concept = button_key
+
+        # Show content if this concept is selected
+        if st.session_state.current_concept == button_key:
+            st.markdown("---")
+
+            # Repository Links
+            st.markdown("### 📚 Repository References")
+            if concept in REPO_PATHS:
+                code_path = REPO_PATHS[concept]["code"]
+                docs_path = REPO_PATHS[concept]["docs"]
+                st.markdown(f"""
+                - [View Implementation Code]({code_path})
+                - [View Concept Documentation]({docs_path})
+                """)
+
+            # Implementation code in expander
+            with st.expander("🔍 View Implementation Details", expanded=False):
+                code_content = load_implementation_code(concept)
+                st.code(code_content, language="python")
+
+            # Concept documentation from README
+            readme_content = load_readme_content(concept)
+            st.markdown(readme_content)
+
+            # Architectural integration
+            st.markdown("### 🏗️ Integration in Our Architecture")
+            st.markdown(get_architectural_integration(concept))
+
+            # Mathematical framework in expandable section
+            with st.expander("📐 Mathematical Framework", expanded=False):
+                equations = get_mathematical_framework(concept)
+                for eq, description in equations:
+                    st.write(f"**{description}:**")
+                    render_math_equation(eq)
+
+            st.markdown("---")
+
+    # Display concept status checklist
+    if st.checkbox("Show Development Status"):
+        print_concept_status()
 
 CONCEPT_CHECKLIST = {
     "quantum_states": {
@@ -57,72 +168,6 @@ CONCEPT_CHECKLIST = {
         }
     }
 }
-
-def debug_documentation_viewer():
-    """Debug viewer for documentation with enhanced concept explanations"""
-    st.header("Quantum Computing Concepts Explorer")
-    st.write("Explore the fundamental concepts powering our quantum architecture.")
-
-    # Initialize session state for tracking open concept
-    if 'current_concept' not in st.session_state:
-        st.session_state.current_concept = None
-
-    # Populate database
-    doc_db = populate_database()
-    all_docs = doc_db.get_all_documents()
-    documents = [doc for doc in all_docs if not doc.is_code]
-
-    # Create concept filter
-    concept_list = ["quantum_states", "quantum_gates", "topology", 
-                   "error_correction", "system_integration"]
-
-    for concept in concept_list:
-        # Create unique button key
-        button_key = f"concept_{concept}"
-
-        # Button to toggle concept visibility
-        if st.button(f"🔍 {concept.title().replace('_', ' ')}", key=button_key):
-            if st.session_state.current_concept == button_key:
-                st.session_state.current_concept = None
-            else:
-                st.session_state.current_concept = button_key
-
-        # Show content if this concept is selected
-        if st.session_state.current_concept == button_key:
-            st.markdown("---")
-
-            # Repository Links
-            st.markdown("### 📚 Repository References")
-            code_file = f"src/quantum/{concept}.py"
-            readme_file = f"docs/{concept}/README.md"
-            st.markdown(f"""
-            - [View Implementation Code]({code_file})
-            - [View Concept Documentation]({readme_file})
-            """)
-
-            # Implementation code in expander
-            with st.expander("🔍 View Implementation Details", expanded=False):
-                st.code(get_implementation_details(concept), language="python")
-
-            # Concept deep dive
-            st.markdown(get_concept_deep_dive(concept))
-
-            # Architectural integration
-            st.markdown("### 🏗️ Integration in Our Architecture")
-            st.markdown(get_architectural_integration(concept))
-
-            # Mathematical framework in expandable section
-            with st.expander("📐 Mathematical Framework", expanded=False):
-                equations = get_mathematical_framework(concept)
-                for eq, description in equations:
-                    st.write(f"**{description}:**")
-                    render_math_equation(eq)
-
-            st.markdown("---")
-
-    # Display concept status checklist
-    if st.checkbox("Show Development Status"):
-        print_concept_status()
 
 def get_concept_deep_dive(concept: str) -> str:
     """Provide comprehensive deep dive into each concept"""
