@@ -343,35 +343,54 @@ def create_bloch_sphere(theta: float, phi: float) -> go.Figure:
     return fig
 
 def render_error_correction_circuit(code_type: str) -> go.Figure:
-    """Create visualization for error correction circuits with dark theme"""
+    """Create enhanced visualization for error correction circuits with dark theme"""
     fig = go.Figure()
 
     if code_type == "3-Qubit Code":
         qubits = 3
-        steps = 4
-        # Add specific gates for 3-qubit code
+        steps = 6
+        # Enhanced gates for 3-qubit code
         gates = [
-            {'type': 'CNOT', 'control': 0, 'target': 1, 'step': 1},
-            {'type': 'CNOT', 'control': 0, 'target': 2, 'step': 2}
+            {'type': 'H', 'qubit': 0, 'step': 1},
+            {'type': 'CNOT', 'control': 0, 'target': 1, 'step': 2},
+            {'type': 'CNOT', 'control': 0, 'target': 2, 'step': 3},
+            {'type': 'M', 'qubit': 0, 'step': 4},  # Measurement
+            {'type': 'M', 'qubit': 1, 'step': 4},
+            {'type': 'M', 'qubit': 2, 'step': 4},
+            {'type': 'R', 'qubit': 1, 'step': 5},  # Recovery
         ]
     elif code_type == "Shor Code":
         qubits = 9
-        steps = 6
-        # Add specific gates for Shor code
+        steps = 8
+        # Enhanced gates for Shor code
         gates = [
             {'type': 'H', 'qubit': 0, 'step': 1},
             {'type': 'CNOT', 'control': 0, 'target': 3, 'step': 2},
-            {'type': 'CNOT', 'control': 0, 'target': 6, 'step': 3}
+            {'type': 'CNOT', 'control': 0, 'target': 6, 'step': 3},
+            {'type': 'H', 'qubit': 0, 'step': 4},
+            {'type': 'H', 'qubit': 3, 'step': 4},
+            {'type': 'H', 'qubit': 6, 'step': 4},
+            {'type': 'CNOT', 'control': 0, 'target': 1, 'step': 5},
+            {'type': 'CNOT', 'control': 3, 'target': 4, 'step': 5},
+            {'type': 'CNOT', 'control': 6, 'target': 7, 'step': 5},
+            {'type': 'M', 'qubit': 1, 'step': 6},  # Syndrome measurements
+            {'type': 'M', 'qubit': 4, 'step': 6},
+            {'type': 'M', 'qubit': 7, 'step': 6},
         ]
     else:  # Surface code
         qubits = 5
-        steps = 5
+        steps = 7
         gates = [
-            {'type': 'X', 'qubit': 2, 'step': 2},
-            {'type': 'Z', 'qubit': 3, 'step': 3}
+            {'type': 'H', 'qubit': 2, 'step': 1},
+            {'type': 'CNOT', 'control': 2, 'target': 1, 'step': 2},
+            {'type': 'CNOT', 'control': 2, 'target': 3, 'step': 3},
+            {'type': 'Z', 'qubit': 2, 'step': 4},
+            {'type': 'M', 'qubit': 1, 'step': 5},
+            {'type': 'M', 'qubit': 3, 'step': 5},
+            {'type': 'R', 'qubit': 2, 'step': 6},
         ]
 
-    # Create qubit lines
+    # Create qubit lines with enhanced styling
     for i in range(qubits):
         fig.add_trace(go.Scatter(
             x=[0, steps+1],
@@ -381,9 +400,52 @@ def render_error_correction_circuit(code_type: str) -> go.Figure:
             name=f'Qubit {i}'
         ))
 
-    # Add gates
+        # Add qubit labels
+        fig.add_annotation(
+            x=-0.2,
+            y=i,
+            text=f'|q{i}⟩',
+            showarrow=False,
+            font=dict(size=14, color='white')
+        )
+
+    # Add gates with enhanced visuals
     for gate in gates:
-        if 'control' in gate:  # CNOT gate
+        if gate['type'] == 'M':  # Measurement
+            fig.add_shape(
+                type='rect',
+                x0=gate['step']-0.2,
+                y0=gate['qubit']-0.2,
+                x1=gate['step']+0.2,
+                y1=gate['qubit']+0.2,
+                line=dict(color='white', width=2),
+                fillcolor='rgba(255,0,0,0.3)'
+            )
+            fig.add_annotation(
+                x=gate['step'],
+                y=gate['qubit'],
+                text='M',
+                showarrow=False,
+                font=dict(size=12, color='white')
+            )
+        elif gate['type'] == 'R':  # Recovery operation
+            fig.add_shape(
+                type='rect',
+                x0=gate['step']-0.2,
+                y0=gate['qubit']-0.2,
+                x1=gate['step']+0.2,
+                y1=gate['qubit']+0.2,
+                line=dict(color='white', width=2),
+                fillcolor='rgba(0,255,0,0.3)'
+            )
+            fig.add_annotation(
+                x=gate['step'],
+                y=gate['qubit'],
+                text='R',
+                showarrow=False,
+                font=dict(size=12, color='white')
+            )
+        elif 'control' in gate:  # CNOT gate
             fig.add_trace(go.Scatter(
                 x=[gate['step'], gate['step']],
                 y=[gate['control'], gate['target']],
@@ -414,7 +476,7 @@ def render_error_correction_circuit(code_type: str) -> go.Figure:
                 x1=gate['step']+0.2,
                 y1=gate['qubit']+0.2,
                 line=dict(color='white', width=2),
-                fillcolor='rgba(0,0,0,0.5)'
+                fillcolor='rgba(0,0,255,0.3)'
             )
             fig.add_annotation(
                 x=gate['step'],
@@ -424,7 +486,7 @@ def render_error_correction_circuit(code_type: str) -> go.Figure:
                 font=dict(size=12, color='white')
             )
 
-    # Update layout with dark theme
+    # Update layout with enhanced dark theme
     fig.update_layout(
         title=dict(
             text=f"{code_type} Circuit",
@@ -957,62 +1019,131 @@ def render_interactive_examples():
 
         with st.expander("ℹ️ About Error Correction", expanded=True):
             st.write("""
-            Explore how quantum error correction protects quantum information from decoherence
-            and errors. This demonstration shows various error correction codes and their effects.
+            Quantum error correction is essential for maintaining quantum information integrity.
+            This demonstration shows various error correction codes and their mechanisms for
+            protecting quantum states against decoherence and errors.
+
+            ### Key Concepts
+
+            1. **Quantum Errors**
+               - Bit flips: |0⟩ ↔ |1⟩
+               - Phase flips: |+⟩ ↔ |-⟩
+               - Combined errors: Both bit and phase flips
+
+            2. **Error Detection**
+               - Syndrome measurements
+               - Stabilizer operators
+               - Non-demolition measurements
+
+            3. **Error Correction**
+               - Redundant encoding
+               - Majority voting
+               - Topological protection
             """)
 
-        # Error type selection
+        # Error type selection with enhanced descriptions
         error_type = st.selectbox(
             "Select Error Type",
             ["Bit Flip", "Phase Flip", "Combined"],
-            key="error_correction_type"
+            key="error_correction_type",
+            help="Choose the type of error to protect against"
         )
 
-        # Error correction code selection
+        # Error correction code selection with descriptions
+        code_descriptions = {
+            "3-Qubit Code": "Basic repetition code for bit-flip protection",
+            "Shor Code": "Protects against both bit and phase flips",
+            "Surface Code": "Topological code with high error threshold"
+        }
+
         code_type = st.selectbox(
             "Select Correction Code",
-            ["3-Qubit Code", "Shor Code", "Surface Code"],
-            key="correction_code_type"
+            list(code_descriptions.keys()),
+            key="correction_code_type",
+            help="Choose the error correction strategy"
         )
 
+        # Show code description
+        st.info(code_descriptions[code_type])
+
         # Display error correction visualization
-        st.subheader("Error Correction Visualization")
+        st.subheader("Error Correction Circuit")
+        circuit_fig = render_error_correction_circuit(code_type)
+        st.plotly_chart(circuit_fig, use_container_width=True)
 
-        # Show the encoding process
+        # Show the encoding process with mathematical notation
         st.write("### Quantum State Encoding")
-        if code_type == "3-Qubit Code":
-            render_quantum_state(
-                "Initial State:",
-                r"|ψ⟩ = α|0⟩ + β|1⟩"
-            )
-            render_quantum_state(
-                "Encoded State:",
-                r"|ψ⟩ → α|000⟩ + β|111⟩"
-            )
-        elif code_type == "Shor Code":
-            render_quantum_state(
-                "Initial State:",
-                r"|ψ⟩ = α|0⟩ + β|1⟩"
-            )
-            render_quantum_state(
-                "Encoded State:",
-                r"|ψ⟩ → α(|+++⟩ + |---⟩) + β(|+++⟩ - |---⟩)"
-            )
 
-        # Show correction process
-        st.write("### Error Detection and Correction")
-        st.write("""
-        1. **Syndrome Measurement**: Detect error type and location
-        2. **Error Classification**: Identify the correction operation
-        3. **Correction Application**: Apply recovery operation
-        4. **State Verification**: Verify corrected state
-        """)
+        encoding_examples = {
+            "3-Qubit Code": {
+                "initial": r"|ψ⟩ = α|0⟩ + β|1⟩",
+                "encoded": r"|ψ⟩ → α|000⟩ + β|111⟩",
+                "description": "Protects against single bit-flip errors through triple redundancy"
+            },
+            "Shor Code": {
+                "initial": r"|ψ⟩ = α|0⟩ + β|1⟩",
+                "encoded": r"|ψ⟩ → α(|+++⟩ + |---⟩) + β(|+++⟩ - |---⟩)",
+                "description": "Concatenated code protecting against both bit and phase flips"
+            },
+            "Surface Code": {
+                "initial": r"|ψ⟩ = α|0⟩ + β|1⟩",
+                "encoded": r"|ψ⟩ → α|L0⟩ + β|L1⟩",
+                "description": "Topological encoding with local stabilizer measurements"
+            }
+        }
 
-        # Add performance metrics
+        col1, col2 = st.columns(2)
+        with col1:
+            st.write("**Initial State:**")
+            render_quantum_state("", encoding_examples[code_type]["initial"])
+            st.write("**Encoded State:**")
+            render_quantum_state("", encoding_examples[code_type]["encoded"])
+
+        with col2:
+            st.write("**Code Properties:**")
+            st.info(encoding_examples[code_type]["description"])
+
+        # Error correction process explanation
+        st.write("### Error Detection and Correction Process")
+        steps = st.tabs([
+            "1. State Preparation",
+            "2. Error Detection",
+            "3. Syndrome Measurement",
+            "4. Error Correction"
+        ])
+
+        with steps[0]:
+            st.write("""
+            The initial quantum state is encoded into a larger Hilbert space using
+            additional qubits. This redundancy provides the foundation for error detection.
+            """)
+
+        with steps[1]:
+            st.write("""
+            The system continuously monitors for errors using stabilizer measurements.
+            These measurements are designed to detect errors without disturbing the
+            quantum information.
+            """)
+
+        with steps[2]:
+            st.write("""
+            Syndrome measurements provide information about potential errors without
+            revealing the actual quantum state, preserving quantum coherence while
+            identifying error locations.
+            """)
+
+        with steps[3]:
+            st.write("""
+            Based on syndrome measurements, specific correction operations are applied
+            to restore the quantum state to its intended form.
+            """)
+
+        # Add performance metrics with enhanced styling
         st.subheader("Error Correction Performance")
         metrics = st.columns(3)
 
-        with metrics[0]:            st.metric(
+        with metrics[0]:
+            st.metric(
                 "Error Detection Rate",
                 "99.9%",
                 delta="Optimal",
@@ -1034,10 +1165,6 @@ def render_interactive_examples():
                 delta="Excellent",
                 help="Fidelity of the corrected quantum state"
             )
-        
-        st.subheader("Error Correction Circuit")
-        circuit_fig = render_error_correction_circuit(code_type)
-        st.plotly_chart(circuit_fig)
 
 def create_ferrofluid_pattern(pattern: np.ndarray) -> go.Figure:
     """Create a 3D visualization of ferrofluid patterns"""
