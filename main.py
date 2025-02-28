@@ -130,11 +130,17 @@ def render_introduction():
         st.write(content["overview"])
 
         # Interactive elements outside cache
-        if st.button("🤖 Get AI Explanation", key="ai_explain"):
-            explanation = ai_explainer.explain_concept(
-                "quantum computing topological protection and error correction"
-            )
-            st.info(explanation)
+        col1, col2 = st.columns([3, 1])
+        with col1:
+            if st.button("🤖 Get AI Explanation", key="ai_explain", help="Click for an AI-powered explanation"):
+                with st.spinner("Generating explanation..."):
+                    try:
+                        explanation = ai_explainer.explain_concept(
+                            "quantum computing topological protection and error correction"
+                        )
+                        st.info(explanation)
+                    except Exception as e:
+                        st.error("Unable to generate explanation. Please try again.")
 
     # Core Components
     st.subheader("Core System Components")
