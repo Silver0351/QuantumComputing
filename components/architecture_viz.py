@@ -316,7 +316,9 @@ def create_3d_topology_graph():
                 zerolinecolor='rgba(128, 128, 128, 0.4)',
                 showline=True,
                 showticklabels=True,
-                title='Layer Depth'
+                title='Layer Depth',
+                titlefont=dict(color='white'),
+                tickfont=dict(color='white')
             ),
             yaxis=dict(
                 showgrid=True,
@@ -327,7 +329,9 @@ def create_3d_topology_graph():
                 zerolinecolor='rgba(128, 128, 128, 0.4)',
                 showline=True,
                 showticklabels=True,
-                title='Feature Space'
+                title='Feature Space',
+                titlefont=dict(color='white'),
+                tickfont=dict(color='white')
             ),
             zaxis=dict(
                 showgrid=True,
@@ -338,27 +342,29 @@ def create_3d_topology_graph():
                 zerolinecolor='rgba(128, 128, 128, 0.4)',
                 showline=True,
                 showticklabels=True,
-                title='Processing Depth'
+                title='Processing Depth',
+                titlefont=dict(color='white'),
+                tickfont=dict(color='white')
             ),
             camera=dict(
                 up=dict(x=0, y=0, z=1),
                 center=dict(x=0, y=0, z=0),
                 eye=dict(x=2, y=2, z=1.5)
             ),
-            bgcolor='rgba(255, 255, 255, 0.95)'
+            bgcolor='black'
         ),
         hoverdistance=100,  # Increase hover detection distance
         hoverlabel=dict(
             bgcolor='white',
             font_size=14,
             font_family="Arial",
-            bordercolor='rgba(0, 0, 0, 0.1)',
+            bordercolor='rgba(0, 0, 0, 0.2)',
             align='left',
         ),
         margin=dict(l=0, r=0, t=0, b=0),
         showlegend=False,
         height=800,
-        paper_bgcolor='rgba(255, 255, 255, 0.95)'
+        paper_bgcolor='black'
     )
 
     return fig
