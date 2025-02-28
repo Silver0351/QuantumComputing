@@ -2,7 +2,6 @@ import streamlit as st
 import numpy as np
 import plotly.graph_objects as go
 from utils.math_renderer import render_math_equation
-from utils.ai_helper import ai_explainer
 
 def create_audio_mask_visualization(data_signal, mask_signal):
     """Create visualization of data masking process"""
@@ -135,7 +134,7 @@ def render_dod_hacking_app():
 
     st.title("Quantum-Inspired Data Compression System")
 
-    # System Overview with AI-powered explanation
+    # System Overview
     with st.expander("🎯 System Architecture & Principles", expanded=True):
         st.write("""
         Our system implements a groundbreaking approach to data compression and deployment using 
@@ -151,11 +150,7 @@ def render_dod_hacking_app():
             and amplitude encoding.
             """)
         with col2:
-            if st.button("🤖 Get AI Explanation", help="Click for an AI-generated explanation of the system's quantum principles"):
-                explanation = ai_explainer.explain_concept(
-                    "quantum-inspired compression and steganographic data encoding"
-                )
-                st.info(explanation)
+            pass #Removed the button
 
     # Quantum-Inspired State Encoding
     st.header("Quantum-Inspired State Encoding")
@@ -171,7 +166,6 @@ def render_dod_hacking_app():
         """)
         render_math_equation(r"\left|\psi\right\rangle = \sum_{i=0}^{N-1} \alpha_i\left|i\right\rangle e^{i\phi_i}")
 
-        # Add tooltip for quantum state components
         st.info("""
         ℹ️ **State Components**
         - α_i: Amplitude coefficients (data magnitude)
@@ -200,7 +194,6 @@ def render_dod_hacking_app():
 
     # Create a container for better metrics spacing
     with st.container():
-        # Source size control in its own row
         source_size = st.slider(
             "Source Data Size (TB)", 
             1, 10, 5,
@@ -307,7 +300,6 @@ def render_dod_hacking_app():
 
         # Add mathematical explanation
         st.write("### Signal Composition")
-        # Remove nested expander and use direct markdown
         st.markdown("#### Mathematical Framework")
         render_math_equation(r"S(t) = \sum_{k=1}^{M} A_k \sin(2\pi f_k t + \phi_k) \cdot M(t)")
         st.info("""
