@@ -6,6 +6,9 @@ from datetime import datetime
 from typing import List, Tuple, Dict
 import numpy as np
 import scipy.linalg
+import queue
+import threading
+from typing import Optional
 
 CONCEPT_CHECKLIST = {
     "quantum_states": {
@@ -676,7 +679,7 @@ def get_detailed_concept_explanation(concept: str) -> str:
 def get_implementation_details(concept: str) -> str:
     """Generate detailed implementation information with code examples"""
     implementations = {
-        "quantum_states": """
+        "quantum_states": '''
         ```python
         class QuantumState:
             def __init__(self, alpha: complex, beta: complex):
@@ -710,9 +713,8 @@ def get_implementation_details(concept: str) -> str:
                 z = abs(self.alpha)**2 - abs(self.beta)**2
                 return np.array([x, y, z])
         ```
-        """,
-
-        "quantum_gates": """
+        ''',
+        "quantum_gates": '''
         ```python
         class QuantumGates:
             def __init__(self):
@@ -744,9 +746,8 @@ def get_implementation_details(concept: str) -> str:
                 """Create phase rotation gate matrix."""
                 return np.array([[1, 0], [0, np.exp(1j * phi)]])
         ```
-        """,
-
-        "topology": """
+        ''',
+        "topology": '''
         ```python
         class TopologicalQubit:
             def __init__(self, size: int = 4):
@@ -774,9 +775,8 @@ def get_implementation_details(concept: str) -> str:
                     return (self.lattice[i,j] ^ self.lattice[i+1,j] ^ 
                            self.lattice[i,j+1] ^ self.lattice[i+1,j+1])
         ```
-        """,
-
-        "error_correction": """
+        ''',
+        "error_correction": '''
         ```python
         class ErrorCorrection:
             def __init__(self, code_type: str = "surface"):
@@ -799,9 +799,8 @@ def get_implementation_details(concept: str) -> str:
                 correction = self._determine_correction(syndrome)
                 return self._apply_correction(state, correction)
         ```
-        """,
-
-        "system_integration": """
+        ''',
+        "system_integration": '''
         ```python
         class QuantumClassicalInterface:
             def __init__(self):
@@ -830,7 +829,7 @@ def get_implementation_details(concept: str) -> str:
                 except queue.Empty:
                     return None
         ```
-        """
+        '''
     }
     return implementations.get(concept, "Implementation details not available.")
 
