@@ -821,7 +821,7 @@ def render_interactive_examples():
         st.plotly_chart(fig, use_container_width=True)
 
         # Show quantum state representation
-st.subheader("Quantum State Representation")
+        st.subheader("Quantum State Representation")
         with st.expander("🔬 State Analysis", expanded=True):
             total_amplitude = sum(amplitudes)
             normalized_amps = [amp/total_amplitude for amp in amplitudes]
