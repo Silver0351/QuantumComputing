@@ -71,6 +71,21 @@ REPO_PATHS = {
     },
     "quantum_tomography": {
         "code": "src/quantum/tomography.py",
+    },
+    "quantum_networking": {
+        "code": "src/quantum/networking.py",
+    },
+    "quantum_memory": {
+        "code": "src/quantum/memory.py",
+    },
+    "quantum_compilation": {
+        "code": "src/quantum/compilation.py",
+    },
+    "quantum_verification": {
+        "code": "src/quantum/verification.py",
+    },
+    "quantum_validation": {
+        "code": "src/quantum/validation.py",
     }
 }
 
@@ -91,6 +106,20 @@ def load_implementation_code(concept: str) -> str:
 def debug_documentation_viewer():
     """Debug viewer for documentation with enhanced concept explanations"""
     st.header("Quantum Computing Concepts Explorer")
+
+    # Calculate total concepts
+    total_concepts = len(REPO_PATHS)
+    completed_concepts = sum(1 for c in CONCEPT_CHECKLIST.values()
+                             if all(c["sections"].values()))
+
+    # Display concept counter
+    st.write(f"""
+    ### Progress Overview
+    Currently documenting {total_concepts} quantum computing concepts.
+    - ✅ Completed: {completed_concepts}
+    - 🔄 In Progress: {total_concepts - completed_concepts}
+    """)
+
     st.write("Welcome to our comprehensive guide to quantum computing concepts. Each section provides an in-depth exploration of fundamental quantum computing principles and their implementation in our architecture.")
 
     # Initialize session state for tracking open concept
@@ -1052,13 +1081,7 @@ def get_implementation_details(concept: str) -> str:
                     )
                 return results
 
-            def correct_errors(self, state: np.ndarray, 
-                                 syndrome: Dict[str, float]) -> np.ndarray:
-                """Apply error correction based on syndrome."""
-                correction = self._determine_correction(syndrome)
-                return self._apply_correction(state, correction)
-        ```
-        ''',
+            def correct_errors(self, state: np''',
         "system_integration": '''
         ```python
         class QuantumClassicalInterface:
@@ -1087,329 +1110,3 @@ def get_implementation_details(concept: str) -> str:
                     return self.result_queue.get(timeout=timeout)
                 except queue.Empty:
                     return None
-        ```
-        ''',
-        "quantum_circuits": "Implementation details not available.",
-        "quantum_algorithms": "Implementation details not available.",
-        "quantum_optimization": "Implementation details not available.",
-        "quantum_machine_learning": "Implementation details not available.",
-        "quantum_simulation": "Implementation details not available.",
-        "quantum_information": "Implementation details not available.",
-        "quantum_entanglement": "Implementation details not available.",
-        "quantum_teleportation": "Implementation details not available.",
-        "quantum_cryptography": "Implementation details not available.",
-        "quantum_error_mitigation": "Implementation details not available.",
-        "quantum_noise": "Implementation details not available.",
-        "quantum_measurement": "Implementation details not available.",
-        "quantum_decoherence": "Implementation details not available.",
-        "quantum_control": "Implementation details not available.",
-        "quantum_tomography": "Implementation details not available."
-    }
-    return implementations.get(concept, "Implementation details not available.")
-
-
-def get_mathematical_framework(concept: str) -> List[Tuple[str, str]]:
-    """Generate relevant mathematical equations and descriptions"""
-    frameworks = {
-        "quantum_states": [
-            (r"|\psi\rangle = \alpha|0\rangle + \beta|1\rangle",
-             "Quantum State"),
-            (r"\rho = \sum_i p_i|\psi_i\rangle\langle\psi_i|",
-             "Density Matrix"),
-            (r"U|\psi\rangle = e^{-iHt/\hbar}|\psi\rangle",
-             "Time Evolution"),
-            (r"P(0) = |\langle 0|\psi\rangle|^2 = |\alpha|^2",
-             "Measurement Probability"),
-            (r"\vec{r} = (2\Re(\alpha\beta^*), 2\Im(\alpha\beta^*), |\alpha|^2-|\beta|^2)",
-             "Bloch Vector"),
-            (r"\rho = \frac{1}{2}(I + \vec{r}\cdot\vec{\sigma})",
-             "Density Matrix in Bloch Form")
-        ],
-        "quantum_gates": [
-            (r"H = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}",
-             "Hadamard Gate"),
-            (r"X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}",
-             "Pauli-X Gate"),
-            (r"Y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}",
-             "Pauli-Y Gate"),
-            (r"Z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}",
-             "Pauli-Z Gate"),
-            (r"R_\phi = \begin{pmatrix} 1 & 0 \\ 0 & e^{i\phi} \end{pmatrix}",
-             "Phase Gate"),
-            (r"CNOT = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix}",
-             "CNOT Gate"),
-            (r"U(\theta,\phi,\lambda) = \begin{pmatrix} \cos(\theta/2) & -e^{i\lambda}\sin(\theta/2) \\ e^{i\phi}\sin(\theta/2) & e^{i(\phi+\lambda)}\cos(\theta/2) \end{pmatrix}",
-             "Universal Single-Qubit Gate"),
-            (r"U_1(\lambda) = \begin{pmatrix} 1 & 0 \\ 0 & e^{i\lambda} \end{pmatrix}",
-             "U1 Gate"),
-            (r"U_2(\phi,\lambda) = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & -e^{i\lambda} \\ e^{i\phi} & e^{i(\phi+\lambda)} \end{pmatrix}",
-             "U2 Gate"),
-            (r"U_3(\theta,\phi,\lambda) = \begin{pmatrix} \cos(\theta/2) & -e^{i\lambda}\sin(\theta/2) \\ e^{i\phi}\sin(\theta/2) & e^{i(\phi+\lambda)}\cos(\theta/2) \end{pmatrix}",
-             "U3 Gate")
-        ],
-        "topology": [
-            (r"H = -\sum_{i,j} Z_i Z_j - \sum_i X_i",
-             "Toric Code Hamiltonian"),
-            (r"A_v = \prod_{i \in v} X_i",
-             "Vertex Operator"),
-            (r"B_p = \prod_{i \in p} Z_i",
-             "Plaquette Operator"),
-            (r"\gamma = e^{i\pi/4}",
-             "Braiding Phase"),
-            (r"W_L = \prod_{i \in L} X_i",
-             "Logical Wilson Loop"),
-            (r"M_L = \prod_{i \in L'} Z_i",
-             "Logical 't Hooft Loop")
-        ],
-        "error_correction": [
-            (r"S_i = \prod_{j \in \partial i} \sigma^x_j \prod_{k \in i} \sigma^z_k",
-             "Surface Code Stabilizer"),
-            (r"|\psi_L\rangle = \alpha|000\rangle + \beta|111\rangle",
-             "Three-Qubit Code"),
-            (r"F = \sqrt{\langle\psi|U^\dagger U|\psi\rangle}",
-             "Gate Fidelity"),
-            (r"E = \sum_k E_k\rho E_k^\dagger",
-             "Error Channel"),
-            (r"P_c = 1 - \sum_k |\langle\psi|E_k|\psi\rangle|^2",
-             "Error Detection Probability")
-        ],
-        "system_integration": [
-            (r"C = \sum_{i=1}^N c_i \hat{H}_i",
-             "System Hamiltonian"),
-            (r"\dot{\rho} = -i[\hat{H}, \rho]",
-             "von Neumann Equation"),
-            (r"H_{\text{int}} = g(a^\dagger\sigma^- + a\sigma^+)",
-             "Interaction Hamiltonian"),
-            (r"\mathcal{L}[\rho] = -\frac{i}{\hbar}[H,\rho] + \sum_k \gamma_k\mathcal{D}[L_k]\rho",
-             "Master Equation")
-        ],
-        "quantum_circuits": [],
-        "quantum_algorithms": [],
-        "quantum_optimization": [],
-        "quantum_machine_learning": [],
-        "quantum_simulation": [],
-        "quantum_information": [],
-        "quantum_entanglement": [],
-        "quantum_teleportation": [],
-        "quantum_cryptography": [],
-        "quantum_error_mitigation": [],
-        "quantum_noise": [],
-        "quantum_measurement": [],
-        "quantum_decoherence": [],
-        "quantum_control": [],
-        "quantum_tomography": []
-    }
-    return frameworks.get(concept, [("No equations available", "No mathematical framework found")])
-
-
-CONCEPT_CHECKLIST = {
-    "quantum_states": {
-        "status": "completed",
-        "sections": {
-            "theoretical": True,
-            "architecture_integration": True,
-            "mathematical": True,
-            "formatting": True
-        }
-    },
-    "quantum_gates": {
-        "status": "completed",
-        "sections": {
-            "theoretical": True,
-            "architecture_integration": True,
-            "mathematical": True,
-            "formatting": True
-        }
-    },
-    "topology": {
-        "status": "completed",
-        "sections": {
-            "theoretical": True,
-            "architecture_integration": True,
-            "mathematical": True,
-            "formatting": True
-        }
-    },
-    "error_correction": {
-        "status": "completed",
-        "sections": {
-            "theoretical": True,
-            "architecture_integration": False,
-            "mathematical": True,
-            "formatting": True
-        }
-    },
-    "system_integration": {
-        "status": "completed",
-        "sections": {
-            "theoretical": True,
-            "architecture_integration": False,
-            "mathematical": True,
-            "formatting": True
-        }
-    },
-    "quantum_circuits": {
-        "status": "in progress",
-        "sections": {
-            "theoretical": False,
-            "architecture_integration": False,
-            "mathematical": False,
-            "formatting": False
-        }
-    },
-    "quantum_algorithms": {
-        "status": "in progress",
-        "sections": {
-            "theoretical": False,
-            "architecture_integration": False,
-            "mathematical": False,
-            "formatting": False
-        }
-    },
-    "quantum_optimization": {
-        "status": "in progress",
-        "sections": {
-            "theoretical": False,
-            "architecture_integration": False,
-            "mathematical": False,
-            "formatting": False
-        }
-    },
-    "quantum_machine_learning": {
-        "status": "in progress",
-        "sections": {
-            "theoretical": False,
-            "architecture_integration": False,
-            "mathematical": False,
-            "formatting": False
-        }
-    },
-    "quantum_simulation": {
-        "status": "in progress",
-        "sections": {
-            "theoretical": False,
-            "architecture_integration": False,
-            "mathematical": False,
-            "formatting": False
-        }
-    },
-    "quantum_information": {
-        "status": "completed",
-        "sections": {
-            "theoretical": True,
-            "architecture_integration": True,
-            "mathematical": True,
-            "formatting": True
-        }
-    },
-    "quantum_entanglement": {
-        "status": "completed",
-        "sections": {
-            "theoretical": True,
-            "architecture_integration": True,
-            "mathematical": True,
-            "formatting": True
-        }
-    },
-    "quantum_teleportation": {
-        "status": "completed",
-        "sections": {
-            "theoretical": True,
-            "architecture_integration": True,
-            "mathematical": True,
-            "formatting": True
-        }
-    },
-    "quantum_cryptography": {
-        "status": "completed",
-        "sections": {
-            "theoretical": True,
-            "architecture_integration": True,
-            "mathematical": True,
-            "formatting": True
-        }
-    },
-    "quantum_error_mitigation": {
-        "status": "completed",
-        "sections": {
-            "theoretical": True,
-            "architecture_integration": True,
-            "mathematical": True,
-            "formatting": True
-        }
-    },
-    "quantum_noise": {
-        "status": "in_progress",
-        "sections": {
-            "theoretical": True,
-            "architecture_integration": True,
-            "mathematical": False,
-            "formatting": True
-        }
-    },
-    "quantum_measurement": {
-        "status": "in_progress",
-        "sections": {
-            "theoretical": True,
-            "architecture_integration": True,
-            "mathematical": False,
-            "formatting": True
-        }
-    },
-    "quantum_decoherence": {
-        "status": "in_progress",
-        "sections": {
-            "theoretical": True,
-            "architecture_integration": True,
-            "mathematical": False,
-            "formatting": True
-        }
-    },
-    "quantum_control": {
-        "status": "in_progress",
-        "sections": {
-            "theoretical": True,
-            "architecture_integration": True,
-            "mathematical": False,
-            "formatting": True
-        }
-    },
-    "quantum_tomography": {
-        "status": "in_progress",
-        "sections": {
-            "theoretical": True,
-            "architecture_integration": True,
-            "mathematical": False,
-            "formatting": True
-        }
-    }
-}
-
-
-def print_concept_status():
-    """Generate a status report of concept completion"""
-    total = len(CONCEPT_CHECKLIST)
-    completed = sum(1 for c in CONCEPT_CHECKLIST.values()
-                   if all(c["sections"].values()))
-
-    st.write("### Development Status")
-    st.progress(completed / total)
-    st.write(f"**Overall Progress:** {completed}/{total} concepts fully completed")
-
-    for concept, details in CONCEPT_CHECKLIST.items():
-        sections = details["sections"]
-        complete = all(sections.values())
-        icon = "✅" if complete else "🔄"
-
-        st.markdown(f"\n{icon} **{concept.replace('_', ' ').title()}**")
-        for section, done in sections.items():
-            status = "✓" if done else "×"
-            st.markdown(f"  - {section.title()}: {status}")
-
-        if not complete:
-            remaining = [s.title() for s, d in sections.items() if not d]
-            st.markdown(f"  *Remaining work: {', '.join(remaining)}*")
-
-
-if __name__ == "__main__":
-    debug_documentation_viewer()
