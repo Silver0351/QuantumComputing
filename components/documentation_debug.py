@@ -70,16 +70,12 @@ def debug_documentation_viewer():
                             st.warning("No related code file found")
                             add_debug_log(f"No code file found for: {doc.title}")
 
-                        # Concept list
+                        # Concept list with detailed explanations
                         st.write("### Concepts Found")
                         for concept, terms in doc.concepts.items():
-                            st.write(f"**{concept.title()}**")
-                            st.write(f"Key Terms: {', '.join(terms)}")
-
-                            # Display detailed explanation
-                            st.markdown("#### Detailed Explanation")
-                            detailed_explanation = get_detailed_concept_explanation(concept)
-                            st.write(detailed_explanation)
+                            st.markdown(f"#### {concept.title()}")
+                            st.write(f"**Key Terms:** {', '.join(terms)}")
+                            st.write(get_detailed_concept_explanation(concept))
 
                     with col2:
                         st.subheader("Associated Code")
@@ -137,108 +133,49 @@ def debug_documentation_viewer():
                                 render_math_equation(eq)
 
 def get_detailed_concept_explanation(concept: str) -> str:
-    """Provide comprehensive explanations from readme files for quantum computing concepts"""
+    """Provide comprehensive explanations from readme files"""
     explanations = {
         "quantum_states": """
         ### Quantum States and Superposition
 
-        A foundational concept in quantum computing that enables the revolutionary power of quantum algorithms.
+        A foundational concept in quantum computing that enables quantum algorithms:
 
         1. **State Representation**
-           - **Pure States**: |ψ⟩ = α|0⟩ + β|1⟩
-             * Complex amplitudes α, β
-             * Probability conservation |α|² + |β|² = 1
-             * Phase relationships maintained
-           - **Mixed States**: ρ = Σᵢ pᵢ|ψᵢ⟩⟨ψᵢ|
-             * Statistical mixture of pure states
-             * Density matrix formalism
-             * Handles decoherence effects
-           - **Geometric Visualization**: Bloch sphere
-             * 3D representation of qubit states
-             * Quantum gates as rotations
-             * Visualization of quantum operations
+           - Pure States (|ψ⟩ = α|0⟩ + β|1⟩)
+           - Mixed States (Density Matrix)
+           - Bloch Sphere Visualization
 
         2. **Key Properties**
-           - **Quantum Superposition**
-             * Multiple states simultaneously
-             * Exponential state space growth
-             * Basis for quantum parallelism
-           - **Phase Relationships**
-             * Complex amplitude interference
-             * Quantum phase kickback
-             * Geometric phase accumulation
-           - **Entanglement**
-             * Non-local correlations
-             * Resource for quantum teleportation
-             * Key to quantum error correction
-           - **Measurement**
-             * Probabilistic collapse
-             * Born rule probabilities
-             * Quantum state tomography
+           - Quantum Superposition
+           - Phase Relationships
+           - Entanglement
+           - Measurement
 
-        3. **System Implementation**
-           - **Wave-based Encoding**
-             * Photonic qubits
-             * Trapped ions
-             * Superconducting circuits
-           - **Geometric Phase Control**
-             * Adiabatic evolution
-             * Holonomic quantum gates
-             * Robust state manipulation
-           - **High-precision State Preparation**
-             * Pulse sequence optimization
-             * Error-resistant initialization
-             * Fidelity verification
-           - **Non-destructive Measurement**
-             * Quantum non-demolition (QND)
-             * Weak measurements
-             * Continuous monitoring
-
-        4. **Advanced Applications**
-           - **Quantum Algorithm Initialization**
-             * Grover state preparation
-             * Quantum Fourier transform
-             * Amplitude amplification
-           - **Error Correction Encoding**
-             * Stabilizer states
-             * Logical qubit encoding
-             * Syndrome extraction
-           - **Quantum Memory**
-             * Coherence time extension
-             * Dynamic decoupling
-             * Protected subspaces
-           - **State Characterization**
-             * Process tomography
-             * Randomized benchmarking
-             * Cross-entropy benchmarking
+        3. **Implementation Methods**
+           - Wave-based Encoding
+           - Geometric Control
+           - State Preparation
+           - Measurement Protocols
         """,
         "quantum_gates": """
         ### Quantum Gates and Operations
 
-        The building blocks of quantum computation:
+        Essential operations for quantum computation:
 
         1. **Universal Gate Set**
-           - Single-Qubit Gates: {H, T, S, X, Y, Z}
-           - Two-Qubit Gates: CNOT
-           - Three-Qubit Gates: Toffoli, Fredkin
+           - Single-Qubit Gates
+           - Two-Qubit Gates
+           - Multi-Qubit Operations
 
-        2. **Gate Properties**
-           - Unitarity: Information preservation
-           - Reversibility: Quantum operations
-           - Composition: Gate sequences
-           - Error Rates: Gate fidelity
+        2. **Implementation**
+           - Physical Realization
+           - Error Mitigation
+           - Control Systems
 
-        3. **Implementation Methods**
-           - Geometric Phase Accumulation
-           - Adiabatic Evolution
-           - Dynamical Decoupling
-           - Composite Pulse Sequences
-
-        4. **Advanced Operations**
-           - Non-demolition Measurements
-           - Quantum Error Correction
-           - Fault-Tolerant Operations
-           - State Preparation and Measurement (SPAM)
+        3. **Applications**
+           - Algorithm Implementation
+           - Error Correction
+           - State Manipulation
         """,
         "topology": """
         ### Topological Quantum Computing
@@ -272,31 +209,22 @@ def get_detailed_concept_explanation(concept: str) -> str:
         "error_correction": """
         ### Quantum Error Correction
 
-        Maintaining quantum information integrity:
+        Protecting quantum information:
 
-        1. **Error Types and Sources**
-           - Bit Flips (X errors)
-           - Phase Flips (Z errors)
-           - Combined Errors (Y errors)
-           - Environmental Decoherence
+        1. **Error Types**
+           - Bit Flips
+           - Phase Flips
+           - Combined Errors
 
-        2. **Correction Codes**
+        2. **Correction Methods**
            - Surface Codes
            - Stabilizer Codes
-           - Concatenated Codes
-           - Topological Codes
+           - Recovery Operations
 
-        3. **Detection Methods**
-           - Syndrome Measurements
-           - Parity Checks
-           - Quantum State Tomography
-           - Error Tracking
-
-        4. **Recovery Operations**
-           - Active Feedback
-           - Quantum Feedback Control
-           - Error Mitigation
-           - State Purification
+        3. **Implementation**
+           - Syndrome Measurement
+           - Error Detection
+           - Correction Protocols
         """,
         "system_integration": """
         ### Quantum-Classical System Integration
@@ -328,100 +256,32 @@ def get_detailed_concept_explanation(concept: str) -> str:
            - System Diagnostics
         """
     }
-    return explanations.get(concept, "Detailed explanation not available for this concept.")
+    return explanations.get(concept, "Detailed explanation not available.")
 
 def get_implementation_details(concept: str) -> str:
-    """Generate detailed implementation information with code examples"""
+    """Generate implementation details"""
     implementations = {
         "quantum_states": """
         ```python
         class QuantumState:
-            def __init__(self, alpha: complex, beta: complex):
-                """Initialize a single qubit quantum state."""
-                self.alpha = alpha  # Amplitude for |0⟩
-                self.beta = beta   # Amplitude for |1⟩
+            def __init__(self, alpha, beta):
+                self.alpha = alpha
+                self.beta = beta
                 self.normalize()
 
             def normalize(self):
-                """Ensure state normalization."""
                 norm = np.sqrt(abs(self.alpha)**2 + abs(self.beta)**2)
                 self.alpha /= norm
                 self.beta /= norm
-
-            def evolve(self, hamiltonian: np.ndarray, time: float):
-                """Time evolution under given Hamiltonian."""
-                U = scipy.linalg.expm(-1j * hamiltonian * time)
-                state_vector = np.array([self.alpha, self.beta])
-                evolved = U @ state_vector
-                self.alpha, self.beta = evolved
-                self.normalize()
-
-            def measure(self) -> int:
-                """Perform measurement in computational basis."""
-                prob_0 = abs(self.alpha)**2
-                return 0 if np.random.random() < prob_0 else 1
-
-            def get_bloch_vector(self) -> np.ndarray:
-                """Convert to Bloch sphere representation."""
-                # Calculate Bloch sphere coordinates
-                x = 2 * np.real(self.alpha * np.conj(self.beta))
-                y = 2 * np.imag(self.alpha * np.conj(self.beta))
-                z = abs(self.alpha)**2 - abs(self.beta)**2
-                return np.array([x, y, z])
-
-            def apply_pauli(self, pauli_type: str):
-                """Apply Pauli operator (X, Y, or Z)."""
-                if pauli_type == 'X':
-                    self.alpha, self.beta = self.beta, self.alpha
-                elif pauli_type == 'Y':
-                    self.alpha, self.beta = -1j*self.beta, 1j*self.alpha
-                elif pauli_type == 'Z':
-                    self.beta = -self.beta
-
-            def get_density_matrix(self) -> np.ndarray:
-                """Convert to density matrix representation."""
-                state = np.array([[self.alpha], [self.beta]])
-                return state @ state.conj().T
-        ```
-
-        ### Usage Examples:
-        ```python
-        # Create a superposition state
-        psi = QuantumState(1/np.sqrt(2), 1/np.sqrt(2))
-
-        # Time evolution
-        H = np.array([[1, 1], [1, -1]]) / np.sqrt(2)  # Hadamard
-        psi.evolve(H, np.pi/4)
-
-        # Measurement statistics
-        measurements = [psi.measure() for _ in range(1000)]
-        prob_0 = sum(m == 0 for m in measurements) / len(measurements)
-
-        # Bloch sphere visualization
-        bloch_coords = psi.get_bloch_vector()
         ```
         """,
         "quantum_gates": """
         ```python
-        class QuantumGates:
-            @staticmethod
-            def hadamard() -> np.ndarray:
-                return np.array([[1, 1], [1, -1]]) / np.sqrt(2)
+        def hadamard_gate():
+            return np.array([[1, 1], [1, -1]]) / np.sqrt(2)
 
-            @staticmethod
-            def phase(phi: float) -> np.ndarray:
-                return np.array([[1, 0], [0, np.exp(1j * phi)]])
-
-            @staticmethod
-            def cnot() -> np.ndarray:
-                return np.array([[1,0,0,0], [0,1,0,0], 
-                               [0,0,0,1], [0,0,1,0]])
-
-            def apply_gate(self, state: QuantumState, 
-                         gate: np.ndarray) -> QuantumState:
-                state_vector = np.array([state.alpha, state.beta])
-                result = gate @ state_vector
-                return QuantumState(result[0], result[1])
+        def phase_gate(phi):
+            return np.array([[1, 0], [0, np.exp(1j * phi)]])
         ```
         """,
         "error_correction": """
@@ -447,39 +307,34 @@ def get_implementation_details(concept: str) -> str:
                 return results
 
             def correct_errors(self, state: QuantumState, 
-                             syndrome: Dict[str, float]) -> QuantumState:
+                                 syndrome: Dict[str, float]) -> QuantumState:
                 '''Apply error correction based on syndrome'''
                 correction = self._determine_correction(syndrome)
                 return self._apply_correction(state, correction)
         ```
+        """,
+        "system_integration": """
+        ```python
+        # Example code for system integration
+        import qiskit
+        # ...rest of the code for system integration...
+        ```
         """
     }
-    return implementations.get(concept, "Implementation details not available for this concept.")
+    return implementations.get(concept, "Implementation details not available.")
 
 def get_mathematical_framework(concept: str) -> List[Tuple[str, str]]:
-    """Generate relevant mathematical equations and descriptions"""
+    """Generate mathematical equations and descriptions"""
     frameworks = {
         "quantum_states": [
             (r"|\psi\rangle = \alpha|0\rangle + \beta|1\rangle", 
-             "Quantum State Superposition"),
+             "Quantum State"),
             (r"\rho = \sum_i p_i|\psi_i\rangle\langle\psi_i|", 
-             "Density Matrix Representation"),
-            (r"U|\psi\rangle = e^{-iHt/\hbar}|\psi\rangle", 
-             "Time Evolution"),
-            (r"P(0) = |\langle 0|\psi\rangle|^2 = |\alpha|^2",
-             "Measurement Probability"),
-            (r"\vec{r} = (2\Re(\alpha\beta^*), 2\Im(\alpha\beta^*), |\alpha|^2-|\beta|^2)",
-             "Bloch Vector Representation"),
-            (r"\rho = \frac{1}{2}(I + \vec{r}\cdot\vec{\sigma})",
-             "Density Matrix in Bloch Form")
+             "Density Matrix")
         ],
         "quantum_gates": [
-            (r"H = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}", 
-             "Hadamard Gate"),
-            (r"CNOT = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix}", 
-             "CNOT Gate"),
-            (r"U = e^{i\phi}|0\rangle\langle0| + e^{-i\phi}|1\rangle\langle1|", 
-             "Phase Gate")
+            (r"H = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}",
+             "Hadamard Gate")
         ],
         "error_correction": [
             (r"S_i = \prod_{j \in \partial i} \sigma^x_j \prod_{k \in i} \sigma^z_k", 
@@ -488,9 +343,13 @@ def get_mathematical_framework(concept: str) -> List[Tuple[str, str]]:
              "Three-Qubit Code"),
             (r"F = \sqrt{\langle\psi|U^\dagger U|\psi\rangle}", 
              "Gate Fidelity")
+        ],
+        "system_integration":[
+            (r"C = \sum_{i=1}^N c_i \hat{H}_i", "System Hamiltonian"),
+            (r"\dot{\rho} = -i[\hat{H}, \rho]", "von Neumann Equation")
         ]
     }
-    return frameworks.get(concept, [("No equations available", "No mathematical framework found")])
+    return frameworks.get(concept, [("No equations available", "No framework found")])
 
 def get_theoretical_background(title: str) -> str:
     """Generate theoretical background based on document title"""
@@ -501,3 +360,6 @@ def get_implementation_overview(title: str) -> str:
     """Generate implementation overview based on document title"""
     # Implementation would return implementation details for the given title
     return f"Implementation overview for {title}"
+
+if __name__ == "__main__":
+    debug_documentation_viewer()
