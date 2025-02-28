@@ -400,6 +400,36 @@ def get_node_explanation(node_name):
         • Dropout rate: 0.2
         • Activation: ReLU
         """,
+        'Preprocessing': """
+        Preprocessing module handles initial data transformation:
+
+        **Core Operations:**
+        • Data cleaning and filtering
+        • Outlier detection and handling
+        • Missing value imputation
+        • Feature standardization
+
+        **Performance Metrics:**
+        • Real-time processing
+        • Automated validation
+        • Error detection
+        • Quality assurance checks
+        """,
+        'Feature Preparation': """
+        Feature preparation module implements advanced data engineering:
+
+        **Processing Pipeline:**
+        • Automated feature generation
+        • Dimensionality reduction
+        • Feature selection algorithms
+        • Cross-validation methods
+
+        **Engineering Aspects:**
+        • Statistical analysis
+        • Information gain calculation
+        • Correlation analysis
+        • Feature importance ranking
+        """,
         'Hidden Layer 1': """
         First hidden layer implements core neural network operations:
 
@@ -429,6 +459,36 @@ def get_node_explanation(node_name):
         • Scaled dot-product attention
         • Residual connections
         • Layer normalization
+        """,
+        'Transformer Block': """
+        Transformer block utilizes advanced neural architectures:
+
+        **Core Components:**
+        • Multi-head attention mechanism
+        • Position-wise feed-forward networks
+        • Layer normalization layers
+        • Residual connections
+
+        **Processing Features:**
+        • Parallel computation
+        • Context-aware processing
+        • Long-range dependency modeling
+        • Adaptive feature transformation
+        """,
+        'Residual Block': """
+        Residual connections enhance gradient flow and feature preservation:
+
+        **Architecture Components:**
+        • Skip connections
+        • Identity mappings
+        • Feature aggregation
+        • Gradient highways
+
+        **Advantages:**
+        • Improved gradient flow
+        • Better feature preservation
+        • Reduced vanishing gradients
+        • Enhanced training stability
         """,
         'Hidden Layer 2': """
         Second hidden layer with specialized feature processing:
@@ -475,6 +535,21 @@ def get_node_explanation(node_name):
         • Pattern abstraction
         • Feature importance scoring
         """,
+        'Normalization': """
+        Advanced normalization techniques for stable training:
+
+        **Normalization Types:**
+        • Batch normalization
+        • Layer normalization
+        • Instance normalization
+        • Group normalization
+
+        **Benefits:**
+        • Improved training stability
+        • Faster convergence
+        • Reduced internal covariate shift
+        • Better gradient flow
+        """,
         'Optimization': """
         Neural network optimization and parameter updates:
 
@@ -504,37 +579,7 @@ def get_node_explanation(node_name):
         • Confidence thresholding
         • Output formatting
         • Performance monitoring
-        """,
-        'feature_prep': """
-        Feature preparation module handles data preprocessing and feature engineering:
-
-        **Preprocessing Steps:**
-        • Data cleaning and normalization
-        • Feature scaling and standardization
-        • Dimensionality reduction techniques
-        • Feature selection and engineering
-
-        **Module Status:**
-        • Processing status: Active
-        • Efficiency: 95%
-        """,
-        'transformer_block': """
-        Transformer block utilizes self-attention and feed-forward networks:
-
-        **Block Components:**
-        • Multi-head self-attention mechanism
-        • Positional encoding
-        • Feed-forward neural network
-        • Layer normalization
-
-        **Block Status:**
-        • Processing status: Active
-        • Performance: Optimal
-        """,
-        'preprocessing': """Preprocessing steps for data cleaning and initial feature scaling.""",
-        'residual_connections': """Residual block that enhances gradient flow and feature preservation.""",
-        'normalization': """Normalization layer for batch or layer normalization.""",
-
+        """
     }
     return explanations.get(node_name, "No explanation available.")
 
