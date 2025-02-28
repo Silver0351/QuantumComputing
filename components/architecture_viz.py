@@ -28,16 +28,30 @@ def create_3d_topology_graph():
                    "• Dropout: 0.2<br>" +
                    "• Batch Norm: Active"
         },
-        'feature_prep': {
-            'pos': [-1.5, 0.5, 0.5],
-            'name': 'Feature Preparation',
+        'preprocessing': {
+            'pos': [-1.75, 0.5, 0.25],
+            'name': 'Preprocessing',
             'color': 'rgb(255, 127, 14)',
+            'state_space_radius': 0.25,
+            'text': "<b>Preprocessing</b><br><br>" +
+                   "<b>Operations:</b><br>" +
+                   "• Data cleaning<br>" +
+                   "• Normalization<br>" +
+                   "• Feature scaling<br><br>" +
+                   "<b>Status:</b><br>" +
+                   "• Active: True<br>" +
+                   "• Efficiency: 98%"
+        },
+        'feature_prep': {
+            'pos': [-1.5, 0.75, 0.5],
+            'name': 'Feature Preparation',
+            'color': 'rgb(44, 160, 44)',
             'state_space_radius': 0.25,
             'text': "<b>Feature Preparation</b><br><br>" +
                    "<b>Operations:</b><br>" +
-                   "• Data preprocessing<br>" +
-                   "• Feature scaling<br>" +
-                   "• Dimensionality reduction<br><br>" +
+                   "• Feature engineering<br>" +
+                   "• Dimensionality reduction<br>" +
+                   "• Feature selection<br><br>" +
                    "<b>Status:</b><br>" +
                    "• Processing: Active<br>" +
                    "• Efficiency: 95%"
@@ -45,7 +59,7 @@ def create_3d_topology_graph():
         'hidden_layer_1': {
             'pos': [-1, 1, 1],
             'name': 'Hidden Layer 1',
-            'color': 'rgb(44, 160, 44)',
+            'color': 'rgb(214, 39, 40)',
             'state_space_radius': 0.4,
             'text': "<b>Hidden Layer 1</b><br><br>" +
                    "<b>Architecture:</b><br>" +
@@ -59,7 +73,7 @@ def create_3d_topology_graph():
         'attention_mechanism': {
             'pos': [-0.5, 0.5, 0.5],
             'name': 'Attention Module',
-            'color': 'rgb(214, 39, 40)',
+            'color': 'rgb(148, 103, 189)',
             'state_space_radius': 0.3,
             'text': "<b>Attention Module</b><br><br>" +
                    "<b>Operations:</b><br>" +
@@ -73,7 +87,7 @@ def create_3d_topology_graph():
         'transformer_block': {
             'pos': [-0.5, 1.5, 1.0],
             'name': 'Transformer Block',
-            'color': 'rgb(148, 103, 189)',
+            'color': 'rgb(140, 86, 75)',
             'state_space_radius': 0.3,
             'text': "<b>Transformer Block</b><br><br>" +
                    "<b>Components:</b><br>" +
@@ -84,10 +98,24 @@ def create_3d_topology_graph():
                    "• Processing: Active<br>" +
                    "• Performance: Optimal"
         },
+        'residual_connections': {
+            'pos': [-0.25, 1.25, 0.75],
+            'name': 'Residual Block',
+            'color': 'rgb(227, 119, 194)',
+            'state_space_radius': 0.25,
+            'text': "<b>Residual Block</b><br><br>" +
+                   "<b>Functions:</b><br>" +
+                   "• Skip connections<br>" +
+                   "• Gradient flow<br>" +
+                   "• Feature preservation<br><br>" +
+                   "<b>Status:</b><br>" +
+                   "• Active paths: All<br>" +
+                   "• Performance: High"
+        },
         'hidden_layer_2': {
             'pos': [0, 2, 0],
             'name': 'Hidden Layer 2',
-            'color': 'rgb(140, 86, 75)',
+            'color': 'rgb(127, 127, 127)',
             'state_space_radius': 0.35,
             'text': "<b>Hidden Layer 2</b><br><br>" +
                    "<b>Architecture:</b><br>" +
@@ -101,7 +129,7 @@ def create_3d_topology_graph():
         'parallel_processing': {
             'pos': [0, 0, 2],
             'name': 'Parallel Processing',
-            'color': 'rgb(227, 119, 194)',
+            'color': 'rgb(188, 189, 34)',
             'state_space_radius': 0.35,
             'text': "<b>Parallel Processing</b><br><br>" +
                    "<b>Computation:</b><br>" +
@@ -115,7 +143,7 @@ def create_3d_topology_graph():
         'feature_extraction': {
             'pos': [1, 1, 1],
             'name': 'Feature Extraction',
-            'color': 'rgb(127, 127, 127)',
+            'color': 'rgb(23, 190, 207)',
             'state_space_radius': 0.4,
             'text': "<b>Feature Extraction</b><br><br>" +
                    "<b>Operations:</b><br>" +
@@ -126,10 +154,24 @@ def create_3d_topology_graph():
                    "• Precision: High<br>" +
                    "• Features: Rich"
         },
+        'normalization': {
+            'pos': [1.25, 1.25, 0.75],
+            'name': 'Normalization',
+            'color': 'rgb(31, 119, 180)',
+            'state_space_radius': 0.25,
+            'text': "<b>Normalization</b><br><br>" +
+                   "<b>Operations:</b><br>" +
+                   "• Batch normalization<br>" +
+                   "• Layer normalization<br>" +
+                   "• Feature scaling<br><br>" +
+                   "<b>Status:</b><br>" +
+                   "• Active: True<br>" +
+                   "• Performance: Optimal"
+        },
         'optimization': {
             'pos': [1.5, 0.5, 0.5],
             'name': 'Optimization',
-            'color': 'rgb(188, 189, 34)',
+            'color': 'rgb(255, 127, 14)',
             'state_space_radius': 0.25,
             'text': "<b>Optimization</b><br><br>" +
                    "<b>Parameters:</b><br>" +
@@ -143,7 +185,7 @@ def create_3d_topology_graph():
         'output_layer': {
             'pos': [2, 0, 0],
             'name': 'Output Layer',
-            'color': 'rgb(23, 190, 207)',
+            'color': 'rgb(44, 160, 44)',
             'state_space_radius': 0.3,
             'text': "<b>Output Layer</b><br><br>" +
                    "<b>Architecture:</b><br>" +
@@ -158,15 +200,18 @@ def create_3d_topology_graph():
 
     # Define main neural pathways
     edges = [
-        ('input_layer', 'feature_prep', 'Initial Processing'),
+        ('input_layer', 'preprocessing', 'Initial Processing'),
+        ('preprocessing', 'feature_prep', 'Feature Engineering'),
         ('feature_prep', 'hidden_layer_1', 'Feature Flow'),
         ('hidden_layer_1', 'attention_mechanism', 'Attention Processing'),
         ('attention_mechanism', 'transformer_block', 'Transform Flow'),
-        ('transformer_block', 'hidden_layer_2', 'Context Integration'),
+        ('transformer_block', 'residual_connections', 'Residual Path'),
+        ('residual_connections', 'hidden_layer_2', 'Enhanced Features'),
         ('hidden_layer_1', 'parallel_processing', 'Parallel Distribution'),
         ('hidden_layer_2', 'feature_extraction', 'Feature Learning'),
+        ('feature_extraction', 'normalization', 'Feature Normalization'),
         ('parallel_processing', 'feature_extraction', 'Merged Processing'),
-        ('feature_extraction', 'optimization', 'Parameter Updates'),
+        ('normalization', 'optimization', 'Optimized Features'),
         ('optimization', 'output_layer', 'Final Output')
     ]
 
@@ -177,7 +222,10 @@ def create_3d_topology_graph():
         ('hidden_layer_1', 'feature_extraction', 'Skip Connection'),
         ('attention_mechanism', 'optimization', 'Direct Optimization'),
         ('parallel_processing', 'output_layer', 'Fast Forward'),
-        ('hidden_layer_2', 'output_layer', 'Residual Connection')
+        ('hidden_layer_2', 'output_layer', 'Residual Connection'),
+        ('preprocessing', 'hidden_layer_1', 'Direct Features'),
+        ('transformer_block', 'feature_extraction', 'Direct Features'),
+        ('residual_connections', 'optimization', 'Quick Optimization')
     ]
 
     # Create the 3D visualization
@@ -225,14 +273,9 @@ def create_3d_topology_graph():
                 font_size=14,
                 font_family="Arial",
                 align='left',
-                namelength=-1,  # Show full name
-                bordercolor='rgba(0, 0, 0, 0.2)',
-                font=dict(
-                    size=13,
-                    family="Arial",
-                    color='black'
-                )
+                namelength=-1
             ),
+            clickmode='event+select',
             showlegend=False
         ))
 
@@ -264,13 +307,7 @@ def create_3d_topology_graph():
                     dash='solid' if path_idx == 0 else 'dot'
                 ),
                 opacity=0.7 if path_idx == 0 else 0.3,
-                hovertext=[f"{edge[2]}<br>Path: {edge[0]} → {edge[1]}"],
-                hoverinfo='text',
-                hoverlabel=dict(
-                    bgcolor='white',
-                    font_size=12,
-                    font_family="Arial"
-                ),
+                hoverinfo='skip',
                 showlegend=False
             ))
 
@@ -294,13 +331,8 @@ def create_3d_topology_graph():
                 width=2,
                 dash='dash'
             ),
-            hovertext=[f"Alternative Path: {alt_edge[2]}"],
-            hoverinfo='text',
-            hoverlabel=dict(
-                bgcolor='white',
-                font_size=12,
-                font_family="Arial"
-            ),
+            opacity=0.3,
+            hoverinfo='skip',
             showlegend=False
         ))
 
@@ -350,7 +382,7 @@ def create_3d_topology_graph():
             ),
             bgcolor='black'
         ),
-        hoverdistance=100,  # Increase hover detection distance
+        hoverdistance=100,
         hoverlabel=dict(
             bgcolor='white',
             font_size=14,
@@ -361,7 +393,8 @@ def create_3d_topology_graph():
         margin=dict(l=0, r=0, t=0, b=0),
         showlegend=False,
         height=800,
-        paper_bgcolor='black'
+        paper_bgcolor='black',
+        clickmode='event+select'
     )
 
     return fig
@@ -514,7 +547,11 @@ def get_node_explanation(node_name):
         **Block Status:**
         • Processing status: Active
         • Performance: Optimal
-        """
+        """,
+        'preprocessing': """Preprocessing steps for data cleaning and initial feature scaling.""",
+        'residual_connections': """Residual block that enhances gradient flow and feature preservation.""",
+        'normalization': """Normalization layer for batch or layer normalization.""",
+
     }
     return explanations.get(node_name, "No explanation available.")
 
@@ -561,7 +598,7 @@ def render_architecture():
         selected_component = st.selectbox(
             "Select layer to explore",
             ["Input Layer", "Hidden Layer 1", "Attention Module", "Hidden Layer 2",
-             "Parallel Processing", "Feature Extraction", "Optimization", "Output Layer", "feature_prep", "transformer_block"]
+             "Parallel Processing", "Feature Extraction", "Optimization", "Output Layer", "feature_prep", "transformer_block", "preprocessing", "residual_connections", "normalization"]
         )
 
         st.markdown("### Layer Description")
