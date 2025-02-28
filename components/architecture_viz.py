@@ -10,174 +10,143 @@ def create_flow_animation(t, frequency=1, phase=0):
            np.cos(4 * np.pi * frequency * t + phase) * 0.1
 
 def create_3d_topology_graph():
-    """Create an interactive 3D visualization of the system's topological architecture"""
-    # Enhanced nodes with detailed state information
+    """Create an interactive 3D visualization of the neural network architecture"""
+    # Define neural network layers and processing nodes
     nodes = {
-        'input': {
+        'input_layer': {
             'pos': [-2, 0, 0],
             'name': 'Input Layer',
             'color': 'rgb(31, 119, 180)',
             'state_space_radius': 0.3,
-            'tooltip': """Input Layer
-
-            State Transitions:
-            • Classical → Quantum Encoding
-              - Data normalization
-              - Feature extraction
-              - State preparation
-
-            Processing Pipeline:
-            • Parallel stream initialization
-            • Dimensional mapping
-            • Phase space preparation
-            • Error boundary definition
-
-            Current State:
-            • Amplitude: Classical values
-            • Phase: Initial configuration
-            • Dimension: N-dimensional mapping"""
+            'text': "Input Layer<br><br>" + 
+                   "Neural Processing:<br>" +
+                   "• Feature normalization<br>" +
+                   "• Input dimensionality: 256<br>" +
+                   "• Batch processing<br><br>" +
+                   "Current State:<br>" +
+                   "• Activation: ReLU<br>" +
+                   "• Dropout: 0.2<br>" +
+                   "• Batch Norm: Active"
         },
-        'quantum_encoding': {
+        'hidden_layer_1': {
             'pos': [-1, 1, 1],
-            'name': 'Quantum State Encoding',
+            'name': 'Hidden Layer 1',
             'color': 'rgb(255, 127, 14)',
             'state_space_radius': 0.4,
-            'tooltip': """Quantum State Encoding
-
-            Encoding Process:
-            • State Space Mapping
-              - Multi-dimensional encoding
-              - Phase relationship preservation
-              - Amplitude distribution
-
-            Optimization:
-            • Dynamic compression
-            • State fidelity verification
-            • Entropy minimization
-            • Topological embedding
-
-            Current State:
-            • Coherence: Maintained
-            • Fidelity: Optimized
-            • Entropy: Minimized"""
+            'text': "Hidden Layer 1<br><br>" +
+                   "Architecture:<br>" +
+                   "• Neurons: 512<br>" +
+                   "• Activation: ReLU<br>" +
+                   "• Weight Init: He Normal<br><br>" +
+                   "Performance:<br>" +
+                   "• Gradient Flow: Stable<br>" +
+                   "• Learning Rate: Adaptive"
         },
-        # Add intermediate processing nodes
-        'state_prep': {
+        'attention_mechanism': {
             'pos': [-0.5, 0.5, 0.5],
-            'name': 'State Preparation',
+            'name': 'Attention Module',
             'color': 'rgb(44, 160, 44)',
-            'state_space_radius': 0.2,
-            'tooltip': """State Preparation
-
-            Operations:
-            • Initial state configuration
-            • Basis state selection
-            • Phase alignment
-            • Amplitude normalization"""
+            'state_space_radius': 0.25,
+            'text': "Attention Module<br><br>" +
+                   "Operations:<br>" +
+                   "• Self-attention<br>" +
+                   "• Multi-head processing<br>" +
+                   "• Context aggregation<br><br>" +
+                   "Metrics:<br>" +
+                   "• Heads: 8<br>" +
+                   "• Attention Score: High"
         },
-        'error_correction': {
+        'hidden_layer_2': {
             'pos': [0, 2, 0],
-            'name': 'Error Correction',
-            'color': 'rgb(44, 160, 44)',
-            'state_space_radius': 0.35,
-            'tooltip': """Error Correction
-
-            Protection Mechanisms:
-            • Surface Code Implementation
-              - Stabilizer measurements
-              - Syndrome detection
-              - Error correction
-
-            Real-time Monitoring:
-            • State fidelity tracking
-            • Error rate analysis
-            • Correction verification
-
-            Current State:
-            • Error Rate: Monitored
-            • Protection: Active
-            • Stability: Maintained"""
-        },
-        'parallel_proc': {
-            'pos': [0, 0, 2],
-            'name': 'Parallel Processing',
+            'name': 'Hidden Layer 2',
             'color': 'rgb(214, 39, 40)',
             'state_space_radius': 0.35,
-            'tooltip': """Parallel Processing
-
-            Execution Paths:
-            • Multi-threaded Operations
-              - State transformation
-              - Error correction
-              - Resource allocation
-
-            Synchronization:
-            • State coherence
-            • Resource management
-            • Operation timing
-
-            Performance:
-            • Throughput: Optimized
-            • Latency: Minimized
-            • Efficiency: Maximized"""
+            'text': "Hidden Layer 2<br><br>" +
+                   "Architecture:<br>" +
+                   "• Neurons: 256<br>" +
+                   "• Activation: ReLU<br>" +
+                   "• Residual Connections<br><br>" +
+                   "Status:<br>" +
+                   "• Gradient: Healthy<br>" +
+                   "• Features: Specialized"
         },
-        'state_transform': {
-            'pos': [1, 1, 1],
-            'name': 'State Transformation',
+        'parallel_processing': {
+            'pos': [0, 0, 2],
+            'name': 'Parallel Processing',
             'color': 'rgb(148, 103, 189)',
-            'state_space_radius': 0.4,
-            'tooltip': """State Transformation
-
-            Quantum Operations:
-            • Unitary Transformations
-              - Phase manipulation
-              - Amplitude adjustment
-              - Basis transformation
-
-            Optimization:
-            • Operation scheduling
-            • Resource allocation
-            • State verification
-
-            Current State:
-            • Operations: In progress
-            • Fidelity: Monitored
-            • Resources: Allocated"""
+            'state_space_radius': 0.35,
+            'text': "Parallel Processing<br><br>" +
+                   "Computation:<br>" +
+                   "• GPU acceleration<br>" +
+                   "• Batch parallelization<br>" +
+                   "• Dynamic batching<br><br>" +
+                   "Metrics:<br>" +
+                   "• Utilization: 85%<br>" +
+                   "• Throughput: Optimal"
         },
-        'output': {
+        'feature_extraction': {
+            'pos': [1, 1, 1],
+            'name': 'Feature Extraction',
+            'color': 'rgb(140, 86, 75)',
+            'state_space_radius': 0.4,
+            'text': "Feature Extraction<br><br>" +
+                   "Operations:<br>" +
+                   "• Deep feature learning<br>" +
+                   "• Pattern recognition<br>" +
+                   "• Feature mapping<br><br>" +
+                   "Status:<br>" +
+                   "• Precision: High<br>" +
+                   "• Features: Rich"
+        },
+        'optimization': {
+            'pos': [1.5, 0.5, 0.5],
+            'name': 'Optimization',
+            'color': 'rgb(227, 119, 194)',
+            'state_space_radius': 0.25,
+            'text': "Optimization<br><br>" +
+                   "Parameters:<br>" +
+                   "• Algorithm: Adam<br>" +
+                   "• Learning rate: 0.001<br>" +
+                   "• Weight decay: 1e-5<br><br>" +
+                   "Performance:<br>" +
+                   "• Loss: Decreasing<br>" +
+                   "• Convergence: Stable"
+        },
+        'output_layer': {
             'pos': [2, 0, 0],
             'name': 'Output Layer',
-            'color': 'rgb(140, 86, 75)',
+            'color': 'rgb(127, 127, 127)',
             'state_space_radius': 0.3,
-            'tooltip': """Output Layer
-
-            Measurement Process:
-            • State Collapse
-              - Basis selection
-              - Measurement execution
-              - Result verification
-
-            Classical Translation:
-            • Data reconstruction
-            • Error analysis
-            • Format conversion
-
-            Final State:
-            • Results: Verified
-            • Accuracy: Confirmed
-            • Format: Classical"""
+            'text': "Output Layer<br><br>" +
+                   "Architecture:<br>" +
+                   "• Neurons: 128<br>" +
+                   "• Activation: Softmax<br>" +
+                   "• Output dim: Task-specific<br><br>" +
+                   "Status:<br>" +
+                   "• Confidence: High<br>" +
+                   "• Predictions: Ready"
         }
     }
 
-    # Enhanced edges with complex flow patterns
+    # Define neural pathways and connections
     edges = [
-        ('input', 'state_prep', 'Initial Data Flow'),
-        ('state_prep', 'quantum_encoding', 'State Preparation'),
-        ('quantum_encoding', 'error_correction', 'Protected State Transfer'),
-        ('quantum_encoding', 'parallel_proc', 'Parallel Distribution'),
-        ('error_correction', 'state_transform', 'Error-Protected Flow'),
-        ('parallel_proc', 'state_transform', 'Synchronized Operations'),
-        ('state_transform', 'output', 'Classical Reconstruction')
+        ('input_layer', 'hidden_layer_1', 'Forward Propagation'),
+        ('hidden_layer_1', 'attention_mechanism', 'Attention Processing'),
+        ('attention_mechanism', 'hidden_layer_2', 'Context Integration'),
+        ('hidden_layer_1', 'parallel_processing', 'Parallel Distribution'),
+        ('hidden_layer_2', 'feature_extraction', 'Feature Learning'),
+        ('parallel_processing', 'feature_extraction', 'Merged Processing'),
+        ('feature_extraction', 'optimization', 'Parameter Updates'),
+        ('optimization', 'output_layer', 'Prediction Generation')
+    ]
+
+    # Alternative processing paths
+    alt_paths = [
+        ('input_layer', 'parallel_processing', 'Direct Processing'),
+        ('hidden_layer_1', 'feature_extraction', 'Skip Connection'),
+        ('attention_mechanism', 'optimization', 'Direct Optimization'),
+        ('parallel_processing', 'output_layer', 'Fast Forward'),
+        ('hidden_layer_2', 'output_layer', 'Residual Connection')
     ]
 
     # Create the 3D visualization
@@ -218,12 +187,17 @@ def create_3d_topology_graph():
             ),
             text=[node['name']],
             textposition='top center',
-            hovertext=[node['tooltip']],
+            hovertext=[node['text']],
             hoverinfo='text',
+            hoverlabel=dict(
+                bgcolor='white',
+                font_size=14,
+                font_family="Arial"
+            ),
             showlegend=False
         ))
 
-    # Add edges with enhanced flow visualization
+    # Add neural pathways with flow visualization
     for edge in edges:
         start = nodes[edge[0]]['pos']
         end = nodes[edge[1]]['pos']
@@ -246,15 +220,50 @@ def create_3d_topology_graph():
                 x=x, y=y, z=z,
                 mode='lines',
                 line=dict(
-                    color='rgb(128, 128, 128)',
+                    color=nodes[edge[0]]['color'],
                     width=3 if path_idx == 0 else 1,
                     dash='solid' if path_idx == 0 else 'dot'
                 ),
                 opacity=0.7 if path_idx == 0 else 0.3,
-                hovertext=[edge[2]],
+                hovertext=[f"{edge[2]}<br>Path: {edge[0]} → {edge[1]}"],
                 hoverinfo='text',
+                hoverlabel=dict(
+                    bgcolor='white',
+                    font_size=12,
+                    font_family="Arial"
+                ),
                 showlegend=False
             ))
+
+    # Add alternative neural pathways
+    for alt_edge in alt_paths:
+        start = nodes[alt_edge[0]]['pos']
+        end = nodes[alt_edge[1]]['pos']
+
+        pts = np.linspace(0, 1, 50)
+        x = np.array([start[0] + (end[0] - start[0])*t for t in pts])
+        y = np.array([start[1] + (end[1] - start[1])*t + 
+                     create_flow_animation(t, frequency=0.5, phase=np.pi/4) for t in pts])
+        z = np.array([start[2] + (end[2] - start[2])*t + 
+                     create_flow_animation(t, frequency=0.75, phase=np.pi/3) for t in pts])
+
+        fig.add_trace(go.Scatter3d(
+            x=x, y=y, z=z,
+            mode='lines',
+            line=dict(
+                color='rgba(150, 150, 150, 0.5)',
+                width=2,
+                dash='dash'
+            ),
+            hovertext=[f"Alternative Path: {alt_edge[2]}"],
+            hoverinfo='text',
+            hoverlabel=dict(
+                bgcolor='white',
+                font_size=12,
+                font_family="Arial"
+            ),
+            showlegend=False
+        ))
 
     # Update layout for enhanced 3D visualization
     fig.update_layout(
@@ -278,122 +287,151 @@ def create_3d_topology_graph():
     return fig
 
 def get_node_explanation(node_name):
-    """Get detailed explanation for each architectural component"""
+    """Get detailed explanation for each neural network component"""
     explanations = {
         'Input Layer': """
-        The Input Layer serves as the gateway for classical data into our quantum-inspired system:
+        The Input Layer processes raw data and prepares it for neural network processing:
 
         **Data Processing Pipeline:**
         • Automated data normalization and preprocessing
-        • Advanced feature extraction using neural networks
-        • Parallel data stream management
-        • Real-time data validation and optimization
+        • Feature scaling and standardization
+        • Batch preparation and management
+        • Input validation and optimization
 
-        **State Preparation:**
-        • Initial quantum-inspired state configuration
-        • Phase space mapping
-        • Amplitude distribution optimization
-        • Error boundary definition
+        **Layer Configuration:**
+        • Input dimensionality: 256
+        • Batch normalization
+        • Dropout rate: 0.2
+        • Activation: ReLU
         """,
-        'Quantum State Encoding': """
-        Quantum State Encoding transforms classical information into our quantum-inspired framework:
+        'Hidden Layer 1': """
+        First hidden layer implements core neural network operations:
 
-        **Encoding Process:**
-        • Multi-dimensional state space mapping
-        • Phase and amplitude encoding schemes
-        • Quantum superposition principle implementation
-        • Topological state representation
+        **Layer Architecture:**
+        • 512 neurons with ReLU activation
+        • He normal weight initialization
+        • Batch normalization
+        • Dropout for regularization
 
-        **Optimization Features:**
-        • Dynamic state compression
-        • Entropy-based encoding optimization
-        • Phase space efficiency maximization
-        • State fidelity verification
+        **Processing Features:**
+        • Gradient flow optimization
+        • Adaptive learning rates
+        • Weight updates and backpropagation
+        • Feature transformation
         """,
-        'Error Correction': """
-        Error Correction implements sophisticated topological protection mechanisms:
+        'Attention Module': """
+        Attention mechanism enhances feature relevance and context:
 
-        **Protection Systems:**
-        • Surface code implementation
-        • Real-time stabilizer measurements
-        • Topological error detection
-        • State recovery protocols
+        **Attention Operations:**
+        • Multi-head self-attention
+        • Context vector computation
+        • Attention score calculation
+        • Position-wise feed-forward
+
+        **Implementation Details:**
+        • 8 attention heads
+        • Scaled dot-product attention
+        • Residual connections
+        • Layer normalization
+        """,
+        'Hidden Layer 2': """
+        Second hidden layer with specialized feature processing:
+
+        **Layer Configuration:**
+        • 256 neurons with ReLU activation
+        • Residual connections
+        • Layer normalization
+        • Specialized feature detection
 
         **Advanced Features:**
-        • Adaptive error threshold adjustment
-        • Multi-layer protection schemes
-        • Quantum-inspired syndrome measurement
-        • State preservation optimization
+        • Gradient monitoring
+        • Feature specialization
+        • Adaptive computation
+        • Performance optimization
         """,
         'Parallel Processing': """
-        Parallel Processing enables simultaneous quantum-inspired operations:
+        Enables efficient parallel neural computations:
 
         **Processing Architecture:**
-        • Multi-threaded state manipulation
-        • Distributed quantum operations
-        • Synchronization mechanisms
-        • Resource allocation optimization
+        • GPU-accelerated computations
+        • Batch parallelization
+        • Dynamic batch sizing
+        • Resource optimization
 
         **System Features:**
-        • Dynamic load balancing
-        • State coherence maintenance
-        • Parallel error correction
-        • Real-time performance optimization
+        • Load balancing
+        • Memory management
+        • Throughput optimization
+        • Resource utilization
         """,
-        'State Transformation': """
-        State Transformation applies sophisticated quantum-inspired operations:
+        'Feature Extraction': """
+        Advanced feature learning and pattern recognition:
 
-        **Transformation Mechanisms:**
-        • Unitary transformation implementation
-        • Non-linear operation handling
-        • Phase space manipulation
-        • State measurement protocols
+        **Extraction Process:**
+        • Deep feature learning
+        • Pattern recognition
+        • Feature mapping
+        • Dimensionality reduction
 
-        **Advanced Features:**
-        • Adaptive transformation optimization
-        • State fidelity preservation
-        • Quantum-inspired gate operations
-        • Measurement-based feedback
+        **Key Capabilities:**
+        • High-precision extraction
+        • Rich feature representation
+        • Pattern abstraction
+        • Feature importance scoring
+        """,
+        'Optimization': """
+        Neural network optimization and parameter updates:
+
+        **Optimization Process:**
+        • Adam optimizer
+        • Learning rate scheduling
+        • Weight decay implementation
+        • Gradient clipping
+
+        **Performance Metrics:**
+        • Loss monitoring
+        • Convergence tracking
+        • Parameter updates
+        • Learning stability
         """,
         'Output Layer': """
-        Output Layer converts quantum-inspired states back to classical form:
+        Final layer for prediction generation:
 
-        **Output Processing:**
-        • State measurement and collapse
-        • Classical data reconstruction
-        • Result verification and validation
-        • Error margin analysis
+        **Layer Architecture:**
+        • Task-specific output dimension
+        • Softmax activation
+        • Output normalization
+        • Prediction confidence scoring
 
-        **System Features:**
-        • Adaptive output optimization
-        • Multi-format data translation
-        • Result confidence scoring
-        • Performance metrics tracking
+        **Processing Features:**
+        • Result validation
+        • Confidence thresholding
+        • Output formatting
+        • Performance monitoring
         """
     }
     return explanations.get(node_name, "No explanation available.")
 
 def render_architecture():
-    """Render the interactive architecture visualization"""
-    st.title("Quantum-Inspired Topological Architecture")
+    """Render the interactive neural network visualization"""
+    st.title("Neural Network Architecture")
 
     with st.expander("ℹ️ About the Architecture", expanded=True):
         st.write("""
-        Our system implements a sophisticated quantum-inspired architecture that leverages 
-        topological protection and parallel processing. The interactive visualization below 
-        demonstrates how different components interact to process and transform data through 
-        quantum-inspired states.
+        Our neural network implements a sophisticated architecture with attention mechanisms 
+        and parallel processing capabilities. The interactive visualization below demonstrates 
+        how different components process and transform data through the network.
 
         **Key Features:**
-        • Multi-dimensional state space encoding
-        • Parallel processing pathways
-        • Topological error protection
-        • Real-time state transformation
+        • Multi-layer neural processing
+        • Attention-based feature enhancement
+        • Parallel computation paths
+        • Advanced optimization techniques
         """)
 
         if st.button("🤖 Get AI Explanation"):
             explanation = ai_explainer.explain_concept(
-                "quantum-inspired topological architecture and its components"
+                "neural network architecture and its components"
             )
             st.info(explanation)
 
@@ -401,98 +439,98 @@ def render_architecture():
     col1, col2 = st.columns([2, 1])
 
     with col1:
-        st.subheader("Interactive Architecture Visualization")
+        st.subheader("Interactive Neural Network Visualization")
         st.info("""
         **Interactive Features:**
-        • Hover over nodes to see detailed information
+        • Hover over nodes to see layer details
         • Click and drag to rotate the visualization
         • Scroll to zoom in/out
-        • Hover over edges to see data flow information
+        • Hover over connections to see data flow
         """)
         fig = create_3d_topology_graph()
         st.plotly_chart(fig, use_container_width=True)
 
     with col2:
-        st.subheader("Component Details")
+        st.subheader("Layer Details")
         selected_component = st.selectbox(
-            "Select component to explore",
-            ["Input Layer", "Quantum State Encoding", "Error Correction",
-             "Parallel Processing", "State Transformation", "Output Layer", "State Preparation"]
+            "Select layer to explore",
+            ["Input Layer", "Hidden Layer 1", "Attention Module", "Hidden Layer 2",
+             "Parallel Processing", "Feature Extraction", "Optimization", "Output Layer"]
         )
 
-        st.markdown("### Component Description")
+        st.markdown("### Layer Description")
         st.markdown(get_node_explanation(selected_component))
 
-    # System Flow with Enhanced Explanation
-    st.subheader("System Flow & State Transitions")
+    # Neural Network Flow
+    st.subheader("Neural Network Flow & Processing")
     st.write("""
-    Our architecture processes data through multiple parallel paths, leveraging quantum-inspired 
-    principles for optimal performance. The system implements a sophisticated flow of operations:
+    Our architecture processes data through multiple parallel paths, implementing
+    sophisticated neural network operations:
     """)
 
     col1, col2, col3 = st.columns(3)
 
     with col1:
         st.markdown("""
-        **🔄 Data Ingestion & Encoding**
-        1. Data Preprocessing
+        **🔄 Input Processing**
+        1. Data Preparation
            • Normalization
-           • Feature extraction
-           • State preparation
-        2. Quantum Encoding
-           • Phase encoding
-           • Amplitude mapping
-           • State space optimization
+           • Feature scaling
+           • Batch processing
+        2. Initial Layer
+           • Feature transformation
+           • Activation functions
+           • Batch normalization
         """)
 
     with col2:
         st.markdown("""
-        **🛡️ Protection & Processing**
-        1. Error Protection
-           • Topological guards
-           • Surface code implementation
-           • State stabilization
+        **🛡️ Hidden Layer Processing**
+        1. Feature Learning
+           • Deep transformations
+           • Attention mechanisms
+           • Pattern recognition
         2. Parallel Operations
-           • Multi-threaded processing
-           • State synchronization
+           • GPU acceleration
+           • Batch parallelization
            • Resource optimization
         """)
 
     with col3:
         st.markdown("""
-        **🎯 Transformation & Output**
-        1. State Operations
-           • Unitary transformations
-           • Non-linear operations
-           • Phase manipulation
-        2. Classical Output
-           • State measurement
-           • Data reconstruction
-           • Result verification
+        **🎯 Output Generation**
+        1. Final Processing
+           • Feature aggregation
+           • State transformation
+           • Output preparation
+        2. Prediction
+           • Confidence scoring
+           • Result validation
+           • Output formatting
         """)
 
     # Performance Characteristics
     with st.expander("🎯 Performance Characteristics"):
         st.write("""
-        Our architecture achieves superior performance through sophisticated quantum-inspired mechanisms:
+        Our neural network achieves superior performance through sophisticated mechanisms:
 
-        **1. Parallel Processing Optimization**
-        - Multiple quantum-inspired operations execute simultaneously
-        - Dynamic load balancing and resource allocation
-        - Real-time performance monitoring and adjustment
+        **1. Processing Optimization**
+        - Multiple operations execute in parallel
+        - Dynamic batch sizing and resource allocation
+        - Real-time performance monitoring
 
-        **2. Topological Protection Enhancement**
-        - Error rates minimized through geometric properties
-        - Multi-layer protection schemes
-        - Adaptive error threshold adjustment
+        **2. Learning Enhancement**
+        - Advanced optimization algorithms
+        - Adaptive learning rates
+        - Gradient flow optimization
 
-        **3. State Preservation Technology**
-        - Quantum coherence maintained through advanced techniques
-        - Phase space optimization
-        - State fidelity verification
+        **3. Feature Processing**
+        - Rich feature extraction
+        - Pattern recognition
+        - Attention-based enhancement
 
-        **4. Efficient Encoding Systems**
-        - Data compression leverages quantum-inspired principles
-        - Entropy-based optimization
-        - Dynamic state space mapping
+        **4. Output Generation**
+        - Confidence-based prediction
+        - Result validation
+        - Performance tracking
         """)
