@@ -89,6 +89,144 @@ REPO_PATHS = {
     }
 }
 
+def get_implementation_details(concept: str) -> str:
+    """Generate detailed implementation information with code examples"""
+    implementations = {
+        "quantum_states": '''
+        ```python
+        class QuantumState:
+            def __init__(self, alpha: complex = 1.0, beta: complex = 0.0):
+                """Initialize a quantum state."""
+                self.alpha = alpha
+                self.beta = beta
+                self._normalize()
+
+            def _normalize(self):
+                """Normalize the quantum state."""
+                norm = np.sqrt(abs(self.alpha)**2 + abs(self.beta)**2)
+                self.alpha /= norm
+                self.beta /= norm
+
+            def evolve(self, hamiltonian: np.ndarray, time: float):
+                """Evolve the state under a Hamiltonian."""
+                evolution = scipy.linalg.expm(-1j * hamiltonian * time)
+                state_vector = np.array([self.alpha, self.beta])
+                new_state = evolution @ state_vector
+                self.alpha, self.beta = new_state
+
+            def measure(self) -> int:
+                """Perform a measurement in the computational basis."""
+                prob_0 = abs(self.alpha)**2
+                return 0 if np.random.random() < prob_0 else 1
+        ```
+        ''',
+        "quantum_gates": '''
+        ```python
+        class QuantumGate:
+            def __init__(self, matrix: np.ndarray):
+                """Initialize a quantum gate with its matrix representation."""
+                self.matrix = matrix
+                self._validate_unitary()
+
+            def _validate_unitary(self):
+                """Verify the gate matrix is unitary."""
+                adj = self.matrix.conj().T
+                prod = self.matrix @ adj
+                if not np.allclose(prod, np.eye(len(prod))):
+                    raise ValueError("Gate matrix must be unitary")
+
+            def apply(self, state: np.ndarray) -> np.ndarray:
+                """Apply the gate to a quantum state."""
+                return self.matrix @ state
+        ```
+        ''',
+        "topology": '''
+        ```python
+        class TopologicalQubit:
+            def __init__(self):
+                """Initialize a topologically protected qubit."""
+                self.state = None
+                self.stabilizers = []
+                self.error_syndrome = None
+
+            def initialize(self):
+                """Prepare the initial topological state."""
+                self.state = self._create_ground_state()
+                self.error_syndrome = self._measure_stabilizers()
+
+            def _create_ground_state(self) -> np.ndarray:
+                """Create the ground state of the topological system."""
+                # Implementation details
+                pass
+
+            def _measure_stabilizers(self) -> Dict[str, float]:
+                """Measure all stabilizer operators."""
+                results = {}
+                for stabilizer in self.stabilizers:
+                    results[stabilizer.id] = stabilizer.measure()
+                return results
+        ```
+        ''',
+        "error_correction": '''
+        ```python
+        class ErrorCorrection:
+            def __init__(self, code_distance: int):
+                """Initialize the error correction system."""
+                self.code_distance = code_distance
+                self.stabilizers = self._initialize_stabilizers()
+                self.correction_rules = self._build_correction_rules()
+
+            def _initialize_stabilizers(self) -> List[str]:
+                """Set up the stabilizer generators."""
+                return [f"S{i}" for i in range(self.code_distance**2)]
+
+            def detect_errors(self, state: np.ndarray) -> Dict[str, float]:
+                """Measure stabilizers to detect errors."""
+                results = {}
+                for stabilizer in self.stabilizers:
+                    results[stabilizer] = self._measure_stabilizer(state, stabilizer)
+                return results
+
+            def correct_errors(self, state: np.ndarray, syndrome: Dict[str, float]) -> np.ndarray:
+                """Apply error correction based on syndrome."""
+                correction = self._determine_correction(syndrome)
+                return self._apply_correction(state, correction)
+        ```
+        ''',
+        "system_integration": '''
+        ```python
+        class QuantumClassicalInterface:
+            def __init__(self):
+                """Initialize the quantum-classical interface."""
+                self.classical_queue = queue.Queue()
+                self.result_queue = queue.Queue()
+                self.control_thread = None
+
+            def start_control_system(self):
+                """Start the classical control system."""
+                self.control_thread = threading.Thread(target=self._control_loop)
+                self.control_thread.start()
+
+            def _control_loop(self):
+                """Main control loop for quantum system."""
+                while True:
+                    try:
+                        command = self.classical_queue.get(timeout=1.0)
+                        result = self._execute_quantum_operation(command)
+                        self.result_queue.put(result)
+                    except queue.Empty:
+                        continue
+
+            def get_result(self, timeout: float = None) -> Optional[Dict]:
+                """Get results from quantum operations."""
+                try:
+                    return self.result_queue.get(timeout=timeout)
+                except queue.Empty:
+                    return None
+        ```
+        '''
+    }
+    return implementations.get(concept, "Implementation details not available.")
 
 def load_implementation_code(concept: str) -> str:
     """Load implementation code for a given concept"""
@@ -944,9 +1082,7 @@ def get_concept_content(concept: str) -> str:
         - Compressed sensing
         - Adaptive protocols
 
-        ## Data Analysis
-
-        Advanced analysis capabilities include:
+        ## Data# Advanced analysis capabilities include:
         - Maximum likelihood estimation
         - Error analysis
         - Fidelity calculation
@@ -964,149 +1100,149 @@ def get_concept_content(concept: str) -> str:
     return contents.get(concept, "Content being developed...")
 
 
-def get_implementation_details(concept: str) -> str:
-    """Generate detailed implementation information with code examples"""
-    implementations = {
-        "quantum_states": '''
-        ```python
-        class QuantumState:
-            def __init__(self, alpha: complex, beta: complex):
-                self.alpha = alpha  # Amplitude for |0⟩
-                self.beta = beta   # Amplitude for |1⟩
-                self.normalize()
+def get_mathematical_framework(concept: str) -> List[Tuple[str, str]]:
+    """Retrieve mathematical equations and descriptions for each concept."""
+    # Placeholder: Replace with actual mathematical framework
+    equations = {
+        "quantum_states": [
+            (r"\ket{\psi} = \alpha\ket{0} + \beta\ket{1}", "Superposition state"),
+            (r"\rho = \sum_i p_i \ket{\psi_i}\bra{\psi_i}", "Density matrix"),
+        ],
+        "quantum_gates": [
+            (r"H = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}", "Hadamard gate"),
+            (r"X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}", "Pauli-X gate"),
+        ],
+        "topology": [
+            (r"\pi_1(M)", "Fundamental group of manifold"),
+            (r"c_1(E)", "First Chern class"),
+        ],
+        "error_correction": [
+            (r"C = \frac{1}{2} \sum_i \sigma_i^z \sigma_{i+1}^z", "Surface code stabilizer"),
+            (r"d(C)", "Code distance"),
+        ],
+        "system_integration": [
+            (r"H_{qc} = H_q + H_c + H_{int}", "Hamiltonian of combined system"),
+            (r"U_{qc}", "Joint unitary evolution operator"),
+        ],
+        "quantum_circuits": [
+            (r"U = U_n \cdots U_1", "Circuit unitary operator"),
+            (r"C = \left< \psi \mid U \mid \psi \right>", "Circuit output"),
+        ],
+        "quantum_algorithms": [
+            (r"QFT", "Quantum Fourier Transform"),
+            (r"Grover", "Grover's algorithm"),
+        ],
+        "quantum_optimization": [
+            (r"H = H_C + H_B", "Cost function decomposition"),
+            (r"\gamma_i", "Optimization parameters"),
+        ],
+        "quantum_machine_learning": [
+            (r"QNN", "Quantum Neural Network"),
+            (r"\phi(\theta,x)", "Parameterized quantum circuit"),
+        ],
+        "quantum_simulation": [
+            (r"H = \sum_i J_i \sigma_i \sigma_{i+1}", "Heisenberg model Hamiltonian"),
+            (r"e^{-iHt}", "Time evolution operator"),
+        ],
+        "quantum_information": [
+            (r"I(\rho)", "Quantum mutual information"),
+            (r"H(\rho)", "Von Neumann entropy"),
+        ],
+        "quantum_entanglement": [
+            (r"\ket{\Phi^+} = \frac{1}{\sqrt{2}} (\ket{00} + \ket{11})", "Bell state"),
+            (r"E(|\psi\rangle)", "Entanglement"),
+        ],
+        "quantum_teleportation": [
+            (r"\ket{\psi} = \alpha\ket{0} + \beta\ket{1}", "Qubit to teleport"),
+            (r"|\Phi^+\rangle = \frac{1}{\sqrt{2}}(\ket{00} + \ket{11})", "Bell state"),
+        ],
+        "quantum_cryptography": [
+            (r"BB84", "BB84 protocol"),
+            (r"E91", "E91 protocol"),
+        ],
+        "quantum_error_mitigation": [
+            (r"ZNE", "Zero-Noise Extrapolation"),
+            (r"PEC", "Probabilistic Error Cancellation"),
+        ],
+        "quantum_noise": [
+            (r"\mathcal{E}(\rho)", "Noise channel"),
+            (r"H_noise", "Noise Hamiltonian"),
+        ],
+        "quantum_measurement": [
+            (r"\langle O \rangle = \text{Tr}(O\rho)", "Expectation value"),
+            (r"P_i", "Measurement probabilities"),
+        ],
+        "quantum_decoherence": [
+            (r"\Gamma", "Decoherence rate"),
+            (r"T_2", "Decoherence time"),
+        ],
+        "quantum_control": [
+            (r"H(t)", "Time-dependent Hamiltonian"),
+            (r"U(t)", "Time evolution operator"),
+        ],
+        "quantum_tomography": [
+            (r"\rho", "Density matrix"),
+            (r"\chi", "Process matrix"),
+        ],
+        "quantum_networking": [
+            (r"Quantum network topology", "network topology"),
+            (r"Quantum repeater", "quantum repeater"),
+        ],
+        "quantum_memory": [
+            (r"Quantum memory capacity", "capacity"),
+            (r"Storage time", "time"),
+        ],
+        "quantum_compilation": [
+            (r"Quantum circuit compilation", "compilation"),
+            (r"Optimization", "optimization"),
+        ],
+        "quantum_verification": [
+            (r"Quantum verification", "verification"),
+            (r"Verification methods", "methods"),
+        ],
+        "quantum_validation": [
+            (r"Quantum validation", "validation"),
+            (r"Validation methods", "methods"),
+        ],
+    }
+    return equations.get(concept, [])
 
-            def normalize(self):
-                """Ensure state normalization."""
-                norm = np.sqrt(abs(self.alpha)**2 + abs(self.beta)**2)
-                self.alpha /= norm
-                self.beta /= norm
 
-            def evolve(self, hamiltonian: np.ndarray, time: float):
-                """Time evolution under given Hamiltonian."""
-                U = scipy.linalg.expm(-1j * hamiltonian * time)
-                state_vector = np.array([self.alpha, self.beta])
-                evolved = U @ state_vector
-                self.alpha, self.beta = evolved
-                self.normalize()
+def print_concept_status():
+    """Display the development status of each concept."""
+    st.write("## Development Status Checklist")
+    for concept, data in CONCEPT_CHECKLIST.items():
+        st.markdown(f"### {concept.title().replace('_', ' ')}")
+        for section, status in data["sections"].items():
+            st.write(f"- {section.title()}: {'✅' if status else '❌'}")
+        st.markdown("---")
 
-            def measure(self) -> int:
-                """Perform measurement in computational basis."""
-                prob_0 = abs(self.alpha)**2
-                return 0 if np.random.random() < prob_0 else 1
 
-            def get_bloch_vector(self) -> np.ndarray:
-                """Convert to Bloch sphere representation."""
-                x = 2 * np.real(self.alpha * np.conj(self.beta))
-                y = 2 * np.imag(self.alpha * np.conj(self.beta))
-                z = abs(self.alpha)**2 - abs(self.beta)**2
-                return np.array([x, y, z])
-        ```
-        ''',
-        "quantum_gates": '''
-        ```python
-        class QuantumGates:
-            def __init__(self):
-                """Initialize quantum gates implementation."""
-                pass
-
-            @staticmethod
-            def hadamard() -> np.ndarray:
-                """Create Hadamard gate matrix."""
-                return np.array([[1, 1], [1, -1]]) / np.sqrt(2)
-
-            @staticmethod
-            def pauli_x() -> np.ndarray:
-                """Create Pauli-X (NOT) gate matrix."""
-                return np.array([[0, 1], [1, 0]])
-
-            @staticmethod
-            def pauli_y() -> np.ndarray:
-                """Create Pauli-Y gate matrix."""
-                return np.array([[0, -1j], [1j, 0]])
-
-            @staticmethod
-            def pauli_z() -> np.ndarray:
-                """Create Pauli-Z gate matrix."""
-                return np.array([[1, 0], [0, -1]])
-
-            @staticmethod
-            def phase(phi: float) -> np.ndarray:
-                """Create phase rotation gate matrix."""
-                return np.array([[1, 0], [0, np.exp(1j * phi)]])
-        ```
-        ''',
-        "topology": '''
-        ```python
-        class TopologicalQubit:
-            def __init__(self, size: int = 4):
-                """Initialize topological qubit with given lattice size."""
-                self.size = size
-                self.lattice = np.zeros((size, size), dtype=int)
-                self.stabilizers = self._initialize_stabilizers()
-
-            def _initialize_stabilizers(self) -> List[Tuple[int, int, str]]:
-                """Initialize stabilizer operators."""
-                stabilizers = []
-                for i in range(self.size-1):
-                    for j in range(self.size-1):
-                        stabilizers.append((i, j, 'plaquette'))
-                        stabilizers.append((i, j, 'vertex'))
-                return stabilizers
-
-            def measure_stabilizer(self, pos: Tuple[int, int], type: str) -> int:
-                """Measure a stabilizer operator."""
-                i, j = pos
-                if type == 'plaquette':
-                    return (self.lattice[i,j] + self.lattice[i+1,j] + 
-                           self.lattice[i,j+1] + self.lattice[i+1,j+1]) % 2
-                else:  # vertex
-                    return (self.lattice[i,j] ^ self.lattice[i+1,j] ^ 
-                           self.lattice[i,j+1] ^ self.lattice[i+1,j+1])
-        ```
-        ''',
-        "error_correction": '''
-        ```python
-        class ErrorCorrection:
-            def __init__(self, code_type: str = "surface"):
-                """Initialize error correction with specified code type."""
-                self.code_type = code_type
-                self.stabilizers = self._initialize_stabilizers()
-
-            def measure_syndrome(self, state: np.ndarray) -> Dict[str, float]:
-                """Perform syndrome measurements."""
-                results = {}
-                for stabilizer in self.stabilizers:
-                    results[str(stabilizer)] = self._measure_stabilizer(
-                        state, stabilizer
-                    )
-                return results
-
-            def correct_errors(self, state: np''',
-        "system_integration": '''
-        ```python
-        class QuantumClassicalInterface:
-            def __init__(self):
-                """Initialize quantum-classical interface."""
-                self.control_queue = queue.Queue()
-                self.result_queue = queue.Queue()
-                self.running = False
-                self.control_thread = None
-
-            def start_control_system(self):
-                """Start the control system thread."""
-                self.running = True
-                self.control_thread = threading.Thread(
-                    target=self._control_loop
-                )
-                self.control_thread.start()
-
-            def submit_operation(self, operation: Dict) -> None:
-                """Submit operation to control system."""
-                self.control_queue.put(operation)
-
-            def get_result(self, timeout: float = 1.0) -> Optional[Dict]:
-                """Get result of operation."""
-                try:
-                    return self.result_queue.get(timeout=timeout)
-                except queue.Empty:
-                    return None
+# Sample CONCEPT_CHECKLIST (Replace with your actual data)
+CONCEPT_CHECKLIST = {
+    "quantum_states": {"sections": {"introduction": True, "implementation": True, "measurement": False}},
+    "quantum_gates": {"sections": {"introduction": True, "implementation": True, "optimization": False}},
+    "topology": {"sections": {"introduction": True, "implementation": False, "applications": False}},
+    "error_correction": {"sections": {"introduction": True, "implementation": False, "applications": False}},
+    "system_integration": {"sections": {"introduction": True, "implementation": True, "applications": False}},
+    "quantum_circuits": {"sections": {"introduction": True, "implementation": True, "optimization": False}},
+    "quantum_algorithms": {"sections": {"introduction": True, "implementation": False, "applications": False}},
+    "quantum_optimization": {"sections": {"introduction": True, "implementation": False, "applications": False}},
+    "quantum_machine_learning": {"sections": {"introduction": True, "implementation": False, "applications": False}},
+    "quantum_simulation": {"sections": {"introduction": True, "implementation": False, "applications": False}},
+    "quantum_information": {"sections": {"introduction": True, "implementation": False, "applications": False}},
+    "quantum_entanglement": {"sections": {"introduction": True, "implementation": False, "applications": False}},
+    "quantum_teleportation": {"sections": {"introduction": True, "implementation": False, "applications": False}},
+    "quantum_cryptography": {"sections": {"introduction": True, "implementation": False, "applications": False}},
+    "quantum_error_mitigation": {"sections": {"introduction": True, "implementation": False, "applications": False}},
+    "quantum_noise": {"sections": {"introduction": True, "implementation": False, "applications": False}},
+    "quantum_measurement": {"sections": {"introduction": True, "implementation": False, "applications": False}},
+    "quantum_decoherence": {"sections": {"introduction": True, "implementation": False, "applications": False}},
+    "quantum_control": {"sections": {"introduction": True, "implementation": False, "applications": False}},
+    "quantum_tomography": {"sections": {"introduction": True, "implementation": False, "applications": False}},
+    "quantum_networking": {"sections": {"introduction": False, "implementation": False, "applications": False}},
+    "quantum_memory": {"sections": {"introduction": False, "implementation": False, "applications": False}},
+    "quantum_compilation": {"sections": {"introduction": False, "implementation": False, "applications": False}},
+    "quantum_verification": {"sections": {"introduction": False, "implementation": False, "applications": False}},
+    "quantum_validation": {"sections": {"introduction": False, "implementation": False, "applications": False}},
+}
