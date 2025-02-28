@@ -182,12 +182,12 @@ def render_interactive_examples():
     algorithms using classical systems.
     """)
 
-    # Create main sections using tabs
+    # Create main sections using tabs - Fixed number of tabs
     tabs = st.tabs([
         "Wave Pattern Analysis",
         "Quantum Circuit Design",
         "Quantum State Encoding",
-        "Compression Analysis"
+        "System Integration"
     ])
 
     # Tab 1: Wave Pattern Analysis
@@ -438,12 +438,8 @@ def render_interactive_examples():
             ```
             """)
 
-    # Compression Analysis Section
-    with tabs[4]:
-        # Compression Analysis Section
-        st.header("Quantum-Inspired Compression Analysis")
-
-        with st.expander("🔍 Understanding Compression", expanded=True):
+        # Add compression analysis to this tab
+        with st.expander("🔍 Integration & Compression Analysis", expanded=True):
             col1, col2 = st.columns([2,1])
             with col1:
                 st.write("""
@@ -456,8 +452,7 @@ def render_interactive_examples():
                 """)
             with col2:
                 if st.button("🤖 AI Explain", help="Get detailed explanation of compression mechanism"):
-                    # Placeholder - Requires ai_explainer object definition
-                    explanation = "AI explanation would go here if ai_explainer was defined" #Placeholder
+                    explanation = "AI explanation would go here"
                     st.info(explanation)
 
         # Performance Analysis
@@ -534,6 +529,7 @@ def render_interactive_examples():
                     value,
                     help=f"Performance metric for {metric.lower()}"
                 )
+
 
 def create_ferrofluid_pattern(pattern: np.ndarray) -> go.Figure:
     """Create a 3D visualization of ferrofluid patterns"""
