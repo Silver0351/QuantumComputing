@@ -380,60 +380,70 @@ def create_interactive_compression_viz(data_size: int, compression_ratio: float)
         hovertemplate='Position: (%{x}, %{y})<br>Value: %{z:.2f}<extra>Compressed Data</extra>'
     ))
 
-    # Add information annotations
-    fig.add_annotation(
-        text=f"Original Size: {data_size:.1f} TB",
-        xref="paper", yref="paper",
-        x=0.02, y=1.12,
-        showarrow=False,
-        font=dict(size=12, color='white'),
-        bgcolor='rgba(0,0,0,0.7)',
-        bordercolor='white',
-        borderwidth=1
-    )
-
-    fig.add_annotation(
-        text=f"Compression Ratio: {compression_ratio:.0f}:1",
-        xref="paper", yref="paper",
-        x=0.25, y=1.12,
-        showarrow=False,
-        font=dict(size=12, color='white'),
-        bgcolor='rgba(0,0,0,0.7)',
-        bordercolor='white',
-        borderwidth=1
-    )
-
-    # Add buttons to switch between views with enhanced styling
-    fig.update_layout(
-        updatemenus=[dict(
-            type="buttons",
-            direction="right",
-            x=0.7,
-            y=1.2,
-            showactive=True,
+    # Add information annotations with improved positioning
+    annotations = [
+        dict(
+            text=f"Original Size: {data_size:.1f} TB",
+            x=0.02, y=1.15,
+            xref="paper", yref="paper",
+            showarrow=False,
+            font=dict(size=12, color='white'),
             bgcolor='rgba(0,0,0,0.7)',
-            font=dict(color='white'),
-            buttons=list([
-                dict(
-                    label="Original Data",
-                    method="update",
-                    args=[{"visible": [True, False]}],
-                ),
-                dict(
-                    label="Compressed Data",
-                    method="update",
-                    args=[{"visible": [False, True]}],
-                )
-            ])
-        )],
+            bordercolor='white',
+            borderwidth=1,
+            align='left'
+        ),
+        dict(
+            text=f"Compression Ratio: {compression_ratio:.0f}:1",
+            x=0.35, y=1.15,
+            xref="paper", yref="paper",
+            showarrow=False,
+            font=dict(size=12, color='white'),
+            bgcolor='rgba(0,0,0,0.7)',
+            bordercolor='white',
+            borderwidth=1,
+            align='left'
+        )
+    ]
+
+    # Add buttons to switch between views with enhanced styling and positioning
+    updatemenus = [dict(
+        type="buttons",
+        direction="right",
+        x=0.85,  # Moved further right
+        y=1.15,  # Aligned with annotations
+        xanchor='right',
+        yanchor='top',
+        showactive=True,
+        bgcolor='rgba(0,0,0,0.7)',
+        font=dict(color='white'),
+        buttons=list([
+            dict(
+                label="Original Data",
+                method="update",
+                args=[{"visible": [True, False]}],
+            ),
+            dict(
+                label="Compressed Data",
+                method="update",
+                args=[{"visible": [False, True]}],
+            )
+        ])
+    )]
+
+    # Update layout with improved spacing and dark theme
+    fig.update_layout(
         title=dict(
             text="Data Compression Visualization",
-            font=dict(color='white', size=20)
+            font=dict(color='white', size=20),
+            y=0.95  # Adjusted title position
         ),
+        annotations=annotations,
+        updatemenus=updatemenus,
         paper_bgcolor='black',
         plot_bgcolor='black',
-        height=500,
-        margin=dict(t=100, b=50, l=50, r=50),
+        height=550,  # Increased height to accommodate annotations
+        margin=dict(t=120, b=50, l=50, r=50),  # Increased top margin
         xaxis=dict(
             title="X Position",
             color='white',
