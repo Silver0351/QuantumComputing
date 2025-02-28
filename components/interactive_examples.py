@@ -173,7 +173,84 @@ def create_quantum_circuit_visualization() -> go.Figure:
 
     return fig
 
+def render_compression_metrics(prefix: str):
+    """Helper function to render compression metrics with unique keys"""
+    metric_cols = st.columns(3)
+
+    with metric_cols[0]:
+        compression_ratio = st.slider(
+            "Target Compression Ratio",
+            min_value=100,
+            max_value=10000,
+            value=1000,
+            step=100,
+            help="Higher ratios mean more aggressive compression",
+            key=f"{prefix}_compression_ratio"
+        )
+        st.metric(
+            "Compression Ratio",
+            f"{compression_ratio}:1",
+            delta="Target",
+            help="Ratio of original to compressed size"
+        )
+
+    with metric_cols[1]:
+        data_size = st.number_input(
+            "Input Data Size (TB)",
+            min_value=1,
+            max_value=100,
+            value=5,
+            help="Size of data to compress",
+            key=f"{prefix}_data_size"
+        )
+        compressed_size = data_size * 1024 / compression_ratio
+        st.metric(
+            "Compressed Size",
+            f"{compressed_size:.2f} GB",
+            delta=f"-{(1 - 1/compression_ratio)*100:.1f}%",
+            help="Final size after compression"
+        )
+
+    with metric_cols[2]:
+        reliability = st.slider(
+            "Reliability Factor",
+            min_value=0.8,
+            max_value=0.99,
+            value=0.95,
+            step=0.01,
+            help="Higher values mean more reliable compression",
+            key=f"{prefix}_reliability"
+        )
+        st.metric(
+            "Error Rate",
+            f"{(1-reliability)*100:.2f}%",
+            delta="Acceptable",
+            help="Expected error rate in decompression"
+        )
+
+    return data_size, compression_ratio, reliability
+
+def render_performance_metrics(data_size: int, prefix: str):
+    """Helper function to render performance metrics"""
+    performance_data = {
+        'Compression Time': f"{data_size * 0.1:.2f}s",
+        'Decompression Time': f"{data_size * 0.2:.2f}s",
+        'Memory Usage': f"{data_size * 2:.0f}GB",
+        'CPU Utilization': f"{min(data_size * 10, 90):.0f}%"
+    }
+
+    perf_cols = st.columns(len(performance_data))
+    for i, (metric, value) in enumerate(performance_data.items()):
+        with perf_cols[i]:
+            st.metric(
+                metric,
+                value,
+                help=f"Performance metric for {metric.lower()}",
+                key=f"{prefix}_perf_{i}"
+            )
+
 def render_interactive_examples():
+    """Main function to render interactive examples"""
     st.title("Interactive Examples")
 
     st.write("""
@@ -187,8 +264,7 @@ def render_interactive_examples():
         "Wave Pattern Analysis",
         "Quantum Circuit Design",
         "Quantum State Encoding",
-        "System Integration",
-        "Compression Analysis"
+        "System Integration"
     ])
 
     # Tab 1: Wave Pattern Analysis
@@ -208,7 +284,7 @@ def render_interactive_examples():
             "Number of components",
             1, 3, 2,
             help="Adjust the number of wave components to combine",
-            key="wave_num_components"
+            key="wave_pattern_num_components"
         )
 
         # Create columns for wave parameters
@@ -225,7 +301,7 @@ def render_interactive_examples():
                     0.1, 5.0, 1.0 + i,
                     0.1,
                     help=f"Oscillation frequency of component {i+1}",
-                    key=f"wave_freq_{i}"
+                    key=f"wave_pattern_freq_{i}"
                 )
                 frequencies.append(freq)
 
@@ -235,7 +311,7 @@ def render_interactive_examples():
                     0.0, 1.0, 0.5,
                     0.1,
                     help=f"Wave height of component {i+1}",
-                    key=f"wave_amp_{i}"
+                    key=f"wave_pattern_amp_{i}"
                 )
                 amplitudes.append(amp)
 
@@ -245,15 +321,15 @@ def render_interactive_examples():
                     0.0, 2*np.pi, 0.0,
                     0.1,
                     help=f"Phase shift of component {i+1}",
-                    key=f"wave_phase_{i}"
+                    key=f"wave_pattern_phase_{i}"
                 )
                 phases.append(phase)
 
-        # Display enhanced wave visualization
+        # Display wave visualization
         fig = create_wave_visualization(frequencies, amplitudes)
         st.plotly_chart(fig, use_container_width=True)
 
-        # Show quantum state representation with improved formatting
+        # Show quantum state representation
         st.subheader("Quantum State Representation")
         with st.expander("🔬 State Analysis", expanded=True):
             total_amplitude = sum(amplitudes)
@@ -373,10 +449,11 @@ def render_interactive_examples():
         except ValueError:
             st.error("Please enter valid numbers separated by commas")
 
-    # Tab 4: System Integration
+    # Tab 4: System Integration and Compression
     with tabs[3]:
-        st.header("System Integration")
+        st.header("System Integration & Compression")
 
+        # System Integration Section
         with st.expander("ℹ️ About Integration", expanded=True):
             st.write("""
             This demonstration shows how our quantum-inspired components integrate
@@ -384,67 +461,10 @@ def render_interactive_examples():
             computing concepts.
             """)
 
-        # Create integration example
-        st.subheader("Integration Components")
+        # Compression Analysis
+        st.subheader("Quantum-Inspired Compression")
 
-        component_tabs = st.tabs([
-            "Data Processing",
-            "State Transformation",
-            "Classical Interface"
-        ])
-
-        with component_tabs[0]:
-            st.write("""
-            ### Data Processing Pipeline
-            ```python
-            def process_quantum_data(data):
-                # Convert to quantum format
-                quantum_state = convert_to_quantum_state(data)
-
-                # Apply quantum operations
-                processed_state = apply_quantum_operations(quantum_state)
-
-                # Convert back to classical format
-                result = measure_quantum_state(processed_state)
-                return result
-            ```
-            """)
-
-        with component_tabs[1]:
-            st.write("""
-            ### State Transformation
-            ```python
-            def transform_state(state, operation):
-                # Apply quantum transformation
-                if operation == 'hadamard':
-                    return apply_hadamard(state)
-                elif operation == 'phase':
-                    return apply_phase_shift(state)
-                return state
-            ```
-            """)
-
-        with component_tabs[2]:
-            st.write("""
-            ### Classical Interface
-            ```python
-            class QuantumClassicalInterface:
-                def __init__(self):
-                    self.quantum_processor = QuantumProcessor()
-                    self.classical_processor = ClassicalProcessor()
-
-                def process_hybrid(self, data):
-                    # Process in quantum system
-                    q_result = self.quantum_processor.process(data)
-
-                    # Post-process in classical system
-                    final_result = self.classical_processor.post_process(q_result)
-                    return final_result
-            ```
-            """)
-
-        # Add compression analysis to this tab
-        with st.expander("🔍 Integration & Compression Analysis", expanded=True):
+        with st.expander("🔍 Compression Analysis", expanded=True):
             col1, col2 = st.columns([2,1])
             with col1:
                 st.write("""
@@ -457,187 +477,17 @@ def render_interactive_examples():
                 """)
             with col2:
                 if st.button("🤖 AI Explain", 
-                           key="system_integration_ai_explain",
-                           help="Get detailed explanation of integration mechanism"):
-                    explanation = "AI explanation would go here"
-                    st.info(explanation)
-
-        # Performance Analysis
-        st.subheader("Compression Performance")
-
-        # Interactive metrics
-        metric_cols = st.columns(3)
-
-        with metric_cols[0]:
-            compression_ratio = st.slider(
-                "Target Compression Ratio",
-                min_value=100,
-                max_value=10000,
-                value=1000,
-                step=100,
-                help="Higher ratios mean more aggressive compression",
-                key="compression_ratio_slider"
-            )
-            st.metric(
-                "Compression Ratio",
-                f"{compression_ratio}:1",
-                delta="Target",
-                help="Ratio of original to compressed size"
-            )
-
-        with metric_cols[1]:
-            data_size = st.number_input(
-                "Input Data Size (TB)",
-                min_value=1,
-                max_value=100,
-                value=5,
-                help="Size of data to compress"
-            )
-            compressed_size = data_size * 1024 / compression_ratio
-            st.metric(
-                "Compressed Size",
-                f"{compressed_size:.2f} GB",
-                delta=f"-{(1 - 1/compression_ratio)*100:.1f}%",
-                help="Final size after compression"
-            )
-
-        with metric_cols[2]:
-            reliability = st.slider(
-                "Reliability Factor",
-                min_value=0.8,
-                max_value=0.99,
-                value=0.95,
-                step=0.01,
-                help="Higher values mean more reliable compression",
-                key="reliability_factor_slider"
-            )
-            st.metric(
-                "Error Rate",
-                f"{(1-reliability)*100:.2f}%",
-                delta="Acceptable",
-                help="Expected error rate in decompression"
-            )
-
-        # Performance visualization
-        st.subheader("Performance Analysis")
-
-        # Create performance visualization
-        performance_data = {
-            'Compression Time': f"{data_size * 0.1:.2f}s",
-            'Decompression Time': f"{data_size * 0.2:.2f}s",
-            'Memory Usage': f"{data_size * 2:.0f}GB",
-            'CPU Utilization': f"{min(data_size * 10, 90):.0f}%"
-        }
-
-        # Display performance metrics
-        perf_cols = st.columns(len(performance_data))
-        for col, (metric, value) in zip(perf_cols, performance_data.items()):
-            with col:
-                st.metric(
-                    metric,
-                    value,
-                    help=f"Performance metric for {metric.lower()}"
-                )
-
-
-    # Tab 5: Compression Analysis (This section was originally part of System Integration)
-    with tabs[4]:
-        st.header("Quantum-Inspired Compression Analysis")
-
-        with st.expander("🔍 Integration & Compression Analysis", expanded=True):
-            col1, col2 = st.columns([2,1])
-            with col1:
-                st.write("""
-                Our quantum-inspired compression system achieves remarkable compression ratios 
-                by encoding data into multi-dimensional state spaces. The system leverages:
-
-                1. **State Space Encoding**: Maps data to quantum-inspired amplitudes
-                2. **Phase Relationships**: Preserves data structure integrity
-                3. **Error Correction**: Ensures reliable decompression
-                """)
-            with col2:
-                if st.button("🤖 AI Explain", 
-                           key="compression_analysis_ai_explain",
+                           key="compression_ai_explain",
                            help="Get detailed explanation of compression mechanism"):
                     explanation = "AI explanation would go here"
                     st.info(explanation)
 
+        # Render metrics with unique keys
+        data_size, compression_ratio, reliability = render_compression_metrics("system_integration")
+
         # Performance Analysis
-        st.subheader("Compression Performance")
-
-        # Interactive metrics
-        metric_cols = st.columns(3)
-
-        with metric_cols[0]:
-            compression_ratio = st.slider(
-                "Target Compression Ratio",
-                min_value=100,
-                max_value=10000,
-                value=1000,
-                step=100,
-                help="Higher ratios mean more aggressive compression",
-                key="compression_ratio_slider_2"
-            )
-            st.metric(
-                "Compression Ratio",
-                f"{compression_ratio}:1",
-                delta="Target",
-                help="Ratio of original to compressed size"
-            )
-
-        with metric_cols[1]:
-            data_size = st.number_input(
-                "Input Data Size (TB)",
-                min_value=1,
-                max_value=100,
-                value=5,
-                help="Size of data to compress"
-            )
-            compressed_size = data_size * 1024 / compression_ratio
-            st.metric(
-                "Compressed Size",
-                f"{compressed_size:.2f} GB",
-                delta=f"-{(1 - 1/compression_ratio)*100:.1f}%",
-                help="Final size after compression"
-            )
-
-        with metric_cols[2]:
-            reliability = st.slider(
-                "Reliability Factor",
-                min_value=0.8,
-                max_value=0.99,
-                value=0.95,
-                step=0.01,
-                help="Higher values mean more reliable compression",
-                key="reliability_factor_slider_2"
-            )
-            st.metric(
-                "Error Rate",
-                f"{(1-reliability)*100:.2f}%",
-                delta="Acceptable",
-                help="Expected error rate in decompression"
-            )
-
-        # Performance visualization
         st.subheader("Performance Analysis")
-
-        # Create performance visualization
-        performance_data = {
-            'Compression Time': f"{data_size * 0.1:.2f}s",
-            'Decompression Time': f"{data_size * 0.2:.2f}s",
-            'Memory Usage': f"{data_size * 2:.0f}GB",
-            'CPU Utilization': f"{min(data_size * 10, 90):.0f}%"
-        }
-
-        # Display performance metrics
-        perf_cols = st.columns(len(performance_data))
-        for col, (metric, value) in zip(perf_cols, performance_data.items()):
-            with col:
-                st.metric(
-                    metric,
-                    value,
-                    help=f"Performance metric for {metric.lower()}"
-                )
+        render_performance_metrics(data_size, "system_integration")
 
 def create_ferrofluid_pattern(pattern: np.ndarray) -> go.Figure:
     """Create a 3D visualization of ferrofluid patterns"""
