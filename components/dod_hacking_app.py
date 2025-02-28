@@ -80,6 +80,21 @@ def create_compression_flow_diagram():
     return fig
 
 def render_dod_hacking_app():
+    # Add custom CSS for metrics
+    st.markdown("""
+        <style>
+        div[data-testid="metric-container"] {
+            padding: 10px;
+        }
+        div[data-testid="metric-container"] > div[data-testid="stMetricValue"] {
+            font-size: 16px !important;
+        }
+        div[data-testid="metric-container"] > div[data-testid="stMetricDelta"] {
+            font-size: 12px !important;
+        }
+        </style>
+    """, unsafe_allow_html=True)
+
     st.title("Quantum-Inspired Data Compression System")
 
     # System Overview with AI-powered explanation
@@ -166,21 +181,21 @@ def render_dod_hacking_app():
                 metric_cols = st.columns(3)
                 with metric_cols[0]:
                     st.metric(
-                        "Compression Ratio",
-                        f"{theoretical['compression_ratio']:,.0f}:1",
-                        help="Ratio of original to compressed size"
+                        label="Compression Ratio",
+                        value=f"{theoretical['compression_ratio']:,.0f}:1",
+                        help="Ratio of original to compressed size",
                     )
                 with metric_cols[1]:
                     st.metric(
-                        "Total States",
-                        f"{theoretical['total_states']:,.0f}",
-                        help="Number of quantum-inspired states used"
+                        label="Total States",
+                        value=f"{theoretical['total_states']:,.0f}",
+                        help="Number of quantum-inspired states used",
                     )
                 with metric_cols[2]:
                     st.metric(
-                        "Decompression Time",
-                        f"{theoretical['decompression_time']*1000:.1f}ms",
-                        help="Time to reconstruct original data"
+                        label="Decompression Time",
+                        value=f"{theoretical['decompression_time']*1000:.1f}ms",
+                        help="Time to reconstruct original data",
                     )
 
     # Add spacing
@@ -190,32 +205,32 @@ def render_dod_hacking_app():
     st.subheader("Performance Analysis")
 
     with st.container():
-        # Create columns for performance metrics
+        # Create columns for performance metrics with better spacing
         perf_cols = st.columns(4)
 
         with perf_cols[0]:
             st.metric(
-                "Processing Speed",
-                f"{theoretical['efficiency']*100:.1f}%",
-                help="System processing efficiency"
+                label="Processing Speed",
+                value=f"{theoretical['efficiency']*100:.1f}%",
+                help="System processing efficiency",
             )
         with perf_cols[1]:
             st.metric(
-                "Memory Usage",
-                f"{source_size*2:.0f} GB",
-                help="Estimated memory requirements"
+                label="Memory Usage",
+                value=f"{source_size*2:.0f} GB",
+                help="Estimated memory requirements",
             )
         with perf_cols[2]:
             st.metric(
-                "CPU Load",
-                f"{min(source_size*10, 90):.0f}%",
-                help="Expected CPU utilization"
+                label="CPU Load",
+                value=f"{min(source_size*10, 90):.0f}%",
+                help="Expected CPU utilization",
             )
         with perf_cols[3]:
             st.metric(
-                "Error Rate",
-                f"{(1-theoretical['efficiency'])*100:.2f}%",
-                help="Expected error rate"
+                label="Error Rate",
+                value=f"{(1-theoretical['efficiency'])*100:.2f}%",
+                help="Expected error rate",
             )
 
 
