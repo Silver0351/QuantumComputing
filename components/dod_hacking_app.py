@@ -80,17 +80,37 @@ def create_compression_flow_diagram():
     return fig
 
 def render_dod_hacking_app():
-    # Add custom CSS for metrics
+    # Add custom CSS for metrics with adjusted sizes and spacing
     st.markdown("""
         <style>
         div[data-testid="metric-container"] {
-            padding: 10px;
+            background-color: rgba(28, 131, 225, 0.1);
+            border: 1px solid rgba(28, 131, 225, 0.1);
+            padding: 5px 15px;
+            border-radius: 5px;
+            margin: 5px;
+            width: 100%;
+            overflow: hidden;
         }
+
+        div[data-testid="metric-container"] label {
+            font-size: 14px !important;
+            color: #0e1117;
+        }
+
         div[data-testid="metric-container"] > div[data-testid="stMetricValue"] {
-            font-size: 16px !important;
+            font-size: 14px !important;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
+
         div[data-testid="metric-container"] > div[data-testid="stMetricDelta"] {
             font-size: 12px !important;
+        }
+
+        div[data-testid="column"] {
+            padding: 0 5px;
         }
         </style>
     """, unsafe_allow_html=True)
@@ -160,7 +180,7 @@ def render_dod_hacking_app():
     # Interactive Compression Analysis
     st.header("Compression Analysis & Performance")
 
-    # Create a container for better spacing
+    # Create a container for better metrics spacing
     with st.container():
         col1, col2 = st.columns([1, 2])
 
@@ -176,7 +196,10 @@ def render_dod_hacking_app():
         with col2:
             st.write("### Compression Metrics")
 
-            # Use a container for metrics to prevent overlap
+            # Add spacing between title and metrics
+            st.write("")
+
+            # Use a container for metrics with better spacing
             with st.container():
                 metric_cols = st.columns(3)
                 with metric_cols[0]:
@@ -198,11 +221,12 @@ def render_dod_hacking_app():
                         help="Time to reconstruct original data",
                     )
 
-    # Add spacing
-    st.write("")
+    # Add vertical spacing between sections
+    st.write("\n\n")
 
-    # Performance Analysis
+    # Performance Analysis with improved spacing
     st.subheader("Performance Analysis")
+    st.write("")  # Add spacing after title
 
     with st.container():
         # Create columns for performance metrics with better spacing
@@ -233,6 +257,8 @@ def render_dod_hacking_app():
                 help="Expected error rate",
             )
 
+    # Add spacing before next section
+    st.write("\n\n")
 
     # Audio Steganography Implementation
     st.header("Audio Steganography System")
