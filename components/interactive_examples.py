@@ -248,6 +248,158 @@ def render_performance_metrics(data_size: int, prefix: str):
                 help=f"Performance metric for {metric.lower()}"
             )
 
+def create_bloch_sphere(theta: float, phi: float) -> go.Figure:
+    """Create an interactive Bloch sphere visualization"""
+    # Calculate the point on the Bloch sphere
+    u = np.linspace(0, 2*np.pi, 100)
+    v = np.linspace(0, np.pi, 100)
+    x = np.outer(np.cos(u), np.sin(v))
+    y = np.outer(np.sin(u), np.sin(v))
+    z = np.outer(np.ones(100), np.cos(v))
+
+    # Create the point to display
+    point_x = np.sin(theta) * np.cos(phi)
+    point_y = np.sin(theta) * np.sin(phi)
+    point_z = np.cos(theta)
+
+    fig = go.Figure()
+
+    # Add the sphere surface
+    fig.add_trace(go.Surface(
+        x=x, y=y, z=z,
+        opacity=0.3,
+        colorscale='Blues',
+        showscale=False
+    ))
+
+    # Add the state vector
+    fig.add_trace(go.Scatter3d(
+        x=[0, point_x],
+        y=[0, point_y],
+        z=[0, point_z],
+        mode='lines+markers',
+        line=dict(color='red', width=5),
+        marker=dict(size=[1, 8])
+    ))
+
+    # Update layout
+    fig.update_layout(
+        title="Bloch Sphere Representation",
+        width=500,
+        height=500,
+        scene=dict(
+            xaxis_title="X",
+            yaxis_title="Y",
+            zaxis_title="Z",
+            camera=dict(
+                eye=dict(x=1.5, y=1.5, z=1.5)
+            )
+        )
+    )
+
+    return fig
+
+def render_error_correction_circuit(code_type: str) -> go.Figure:
+    """Create visualization for error correction circuits"""
+    fig = go.Figure()
+
+    if code_type == "3-Qubit Code":
+        # Add 3-qubit code circuit elements
+        qubits = 3
+        steps = 4
+    elif code_type == "Shor Code":
+        # Add Shor code circuit elements
+        qubits = 9
+        steps = 6
+    else:
+        # Surface code visualization
+        qubits = 5
+        steps = 5
+
+    # Create qubit lines
+    for i in range(qubits):
+        fig.add_trace(go.Scatter(
+            x=[0, steps+1],
+            y=[i, i],
+            mode='lines',
+            line=dict(color='black', width=2),
+            name=f'Qubit {i}'
+        ))
+
+    # Add gates and measurements based on code type
+    # (Gate placement logic here)
+
+    fig.update_layout(
+        title=f"{code_type} Circuit",
+        showlegend=False,
+        plot_bgcolor='white',
+        height=300 * (qubits // 3),
+        xaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False,
+            range=[-0.5, steps+1.5]
+        ),
+        yaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False,
+            range=[-0.5, qubits-0.5]
+        )
+    )
+
+    return fig
+
+def create_interactive_compression_viz(data_size: int, compression_ratio: float) -> go.Figure:
+    """Create interactive visualization of data compression process"""
+    # Create sample data blocks
+    blocks = np.random.rand(20, 20) * data_size
+    compressed = blocks / compression_ratio
+
+    fig = go.Figure()
+
+    # Original data visualization
+    fig.add_trace(go.Heatmap(
+        z=blocks,
+        colorscale='Viridis',
+        name='Original Data'
+    ))
+
+    # Compressed data visualization
+    fig.add_trace(go.Heatmap(
+        z=compressed,
+        colorscale='Viridis',
+        visible=False,
+        name='Compressed Data'
+    ))
+
+    # Add buttons to switch between views
+    fig.update_layout(
+        updatemenus=[dict(
+            type="buttons",
+            direction="right",
+            x=0.7,
+            y=1.2,
+            showactive=True,
+            buttons=list([
+                dict(
+                    label="Original Data",
+                    method="update",
+                    args=[{"visible": [True, False]}]
+                ),
+                dict(
+                    label="Compressed Data",
+                    method="update",
+                    args=[{"visible": [False, True]}]
+                )
+            ])
+        )],
+        title="Data Compression Visualization",
+        height=500
+    )
+
+    return fig
+
 def render_interactive_examples():
     """Main function to render interactive examples"""
     st.title("Interactive Examples")
@@ -482,6 +634,29 @@ def render_interactive_examples():
         except ValueError:
             st.error("Please enter valid numbers separated by commas")
 
+        st.subheader("Bloch Sphere Visualization")
+        col1, col2 = st.columns(2)
+        with col1:
+            theta = st.slider(
+                "θ (Polar angle)",
+                0.0, np.pi, np.pi/2,
+                0.01,
+                help="Control the polar angle of the quantum state",
+                key="bloch_theta"
+            )
+        with col2:
+            phi = st.slider(
+                "φ (Azimuthal angle)",
+                0.0, 2*np.pi, 0.0,
+                0.01,
+                help="Control the azimuthal angle of the quantum state",
+                key="bloch_phi"
+            )
+
+        bloch_fig = create_bloch_sphere(theta, phi)
+        st.plotly_chart(bloch_fig)
+
+
     with tabs[3]:
         st.header("System Integration & Compression")
 
@@ -522,6 +697,9 @@ def render_interactive_examples():
         render_performance_metrics(data_size, "system_integration")
         st.subheader("Compression Process Visualization")
 
+        compression_fig = create_interactive_compression_viz(data_size, compression_ratio)
+        st.plotly_chart(compression_fig)
+
         process_steps = [
             "Data Input",
             "Quantum Encoding",
@@ -534,6 +712,7 @@ def render_interactive_examples():
         for i, step in enumerate(process_steps):
             progress.progress((i + 1) / len(process_steps))
             st.write(f"**Step {i+1}: {step}**")
+
 
 
     with tabs[4]:
@@ -619,6 +798,10 @@ def render_interactive_examples():
                 delta="Excellent",
                 help="Fidelity of the corrected quantum state"
             )
+        
+        st.subheader("Error Correction Circuit")
+        circuit_fig = render_error_correction_circuit(code_type)
+        st.plotly_chart(circuit_fig)
 
 def create_ferrofluid_pattern(pattern: np.ndarray) -> go.Figure:
     """Create a 3D visualization of ferrofluid patterns"""
