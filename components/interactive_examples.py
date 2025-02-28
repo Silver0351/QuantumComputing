@@ -351,29 +351,59 @@ def render_error_correction_circuit(code_type: str) -> go.Figure:
     return fig
 
 def create_interactive_compression_viz(data_size: int, compression_ratio: float) -> go.Figure:
-    """Create interactive visualization of data compression process"""
-    # Create sample data blocks
-    blocks = np.random.rand(20, 20) * data_size
+    """Create enhanced interactive visualization of data compression process"""
+    # Create sample data with more structure
+    x = np.linspace(0, 10, 20)
+    y = np.linspace(0, 10, 20)
+    X, Y = np.meshgrid(x, y)
+    blocks = np.sin(X) * np.cos(Y) * data_size  # Create structured pattern
     compressed = blocks / compression_ratio
 
     fig = go.Figure()
 
-    # Original data visualization
+    # Original data visualization with enhanced tooltips
     fig.add_trace(go.Heatmap(
         z=blocks,
         colorscale='Viridis',
-        name='Original Data'
+        name='Original Data',
+        hoverongaps=False,
+        hovertemplate='Position: (%{x}, %{y})<br>Value: %{z:.2f}<extra>Original Data</extra>'
     ))
 
-    # Compressed data visualization
+    # Compressed data visualization with enhanced tooltips
     fig.add_trace(go.Heatmap(
         z=compressed,
         colorscale='Viridis',
         visible=False,
-        name='Compressed Data'
+        name='Compressed Data',
+        hoverongaps=False,
+        hovertemplate='Position: (%{x}, %{y})<br>Value: %{z:.2f}<extra>Compressed Data</extra>'
     ))
 
-    # Add buttons to switch between views
+    # Add information annotations
+    fig.add_annotation(
+        text=f"Original Size: {data_size:.1f} TB",
+        xref="paper", yref="paper",
+        x=0.02, y=1.12,
+        showarrow=False,
+        font=dict(size=12, color='white'),
+        bgcolor='rgba(0,0,0,0.7)',
+        bordercolor='white',
+        borderwidth=1
+    )
+
+    fig.add_annotation(
+        text=f"Compression Ratio: {compression_ratio:.0f}:1",
+        xref="paper", yref="paper",
+        x=0.25, y=1.12,
+        showarrow=False,
+        font=dict(size=12, color='white'),
+        bgcolor='rgba(0,0,0,0.7)',
+        bordercolor='white',
+        borderwidth=1
+    )
+
+    # Add buttons to switch between views with enhanced styling
     fig.update_layout(
         updatemenus=[dict(
             type="buttons",
@@ -381,23 +411,125 @@ def create_interactive_compression_viz(data_size: int, compression_ratio: float)
             x=0.7,
             y=1.2,
             showactive=True,
+            bgcolor='rgba(0,0,0,0.7)',
+            font=dict(color='white'),
             buttons=list([
                 dict(
                     label="Original Data",
                     method="update",
-                    args=[{"visible": [True, False]}]
+                    args=[{"visible": [True, False]}],
                 ),
                 dict(
                     label="Compressed Data",
                     method="update",
-                    args=[{"visible": [False, True]}]
+                    args=[{"visible": [False, True]}],
                 )
             ])
         )],
-        title="Data Compression Visualization",
-        height=500
+        title=dict(
+            text="Data Compression Visualization",
+            font=dict(color='white', size=20)
+        ),
+        paper_bgcolor='black',
+        plot_bgcolor='black',
+        height=500,
+        margin=dict(t=100, b=50, l=50, r=50),
+        xaxis=dict(
+            title="X Position",
+            color='white',
+            gridcolor='rgba(128,128,128,0.2)',
+            showgrid=True
+        ),
+        yaxis=dict(
+            title="Y Position",
+            color='white',
+            gridcolor='rgba(128,128,128,0.2)',
+            showgrid=True
+        )
     )
 
+    return fig
+
+def render_compression_process(data_size: float, compression_ratio: float):
+    """Render detailed compression process visualization"""
+    st.write("### Compression Process Analysis")
+
+    # Create columns for process steps
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.write("#### Data Transformation Steps")
+        steps = [
+            "1. Data Preprocessing",
+            "2. Quantum State Encoding",
+            "3. Dimensional Reduction",
+            "4. Error Correction",
+            "5. Final Compression"
+        ]
+
+        # Create progress bars with descriptions
+        for i, step in enumerate(steps):
+            progress = (i + 1) / len(steps)
+            st.progress(progress)
+            st.write(f"**{step}**")
+
+            # Add detailed descriptions for each step
+            if i == 0:
+                st.info("Normalizing and structuring input data")
+            elif i == 1:
+                st.info("Mapping data to quantum-inspired states")
+            elif i == 2:
+                st.info("Reducing dimensionality while preserving information")
+            elif i == 3:
+                st.info("Implementing error correction protocols")
+            else:
+                st.info("Finalizing compressed data format")
+
+    with col2:
+        # Add compression metrics
+        st.write("#### Compression Metrics")
+        metrics = {
+            "Original Size": f"{data_size:.1f} TB",
+            "Compressed Size": f"{(data_size * 1024 / compression_ratio):.2f} GB",
+            "Compression Ratio": f"{compression_ratio:.0f}:1",
+            "Space Savings": f"{((compression_ratio - 1) / compression_ratio * 100):.1f}%"
+        }
+
+        for label, value in metrics.items():
+            st.metric(
+                label=label,
+                value=value,
+                help=f"Metric showing {label.lower()} for the compression process"
+            )
+
+def create_ferrofluid_pattern(pattern: np.ndarray) -> go.Figure:
+    """Create a 3D visualization of ferrofluid patterns"""
+    x = np.linspace(0, 10, 100)
+    y = np.linspace(0, 10, 100)
+    X, Y = np.meshgrid(x, y)
+    Z = np.outer(pattern, pattern)
+
+    fig = go.Figure(data=[
+        go.Surface(
+            z=Z,
+            colorscale='Viridis',
+            showscale=True
+        )
+    ])
+
+    fig.update_layout(
+        title='Ferrofluid Pattern Response',
+        scene=dict(
+            xaxis_title='X',
+            yaxis_title='Y',
+            zaxis_title='Response',
+            camera=dict(
+                eye=dict(x=1.5, y=1.5, z=1.5)
+            )
+        ),
+        height=500,
+        margin=dict(l=0, r=0, t=40, b=0)
+    )
     return fig
 
 def render_interactive_examples():
@@ -698,21 +830,9 @@ def render_interactive_examples():
         st.subheader("Compression Process Visualization")
 
         compression_fig = create_interactive_compression_viz(data_size, compression_ratio)
-        st.plotly_chart(compression_fig)
+        st.plotly_chart(compression_fig, use_container_width=True)
 
-        process_steps = [
-            "Data Input",
-            "Quantum Encoding",
-            "State Compression",
-            "Error Correction",
-            "Classical Output"
-        ]
-
-        progress = st.progress(0)
-        for i, step in enumerate(process_steps):
-            progress.progress((i + 1) / len(process_steps))
-            st.write(f"**Step {i+1}: {step}**")
-
+        render_compression_process(data_size, compression_ratio)
 
 
     with tabs[4]:
@@ -775,8 +895,7 @@ def render_interactive_examples():
         st.subheader("Error Correction Performance")
         metrics = st.columns(3)
 
-        with metrics[0]:
-            st.metric(
+        with metrics[0]:            st.metric(
                 "Error Detection Rate",
                 "99.9%",
                 delta="Optimal",
