@@ -78,6 +78,16 @@ def debug_documentation_viewer():
             # Display documents with their related code
             for doc in filtered_docs:
                 with st.expander(f"📄 {doc.title}"):
+                    # Add conversation link at the top
+                    if hasattr(doc, 'conversation_url'):
+                        st.markdown(f"""
+                        <div style='background-color: #1E1E1E; padding: 10px; border-radius: 5px; margin-bottom: 20px;'>
+                            <a href='{doc.conversation_url}' target='_blank' style='color: #00BFFF; text-decoration: none;'>
+                                📝 View Full Conversation History
+                            </a>
+                        </div>
+                        """, unsafe_allow_html=True)
+
                     col1, col2 = st.columns(2)
 
                     with col1:

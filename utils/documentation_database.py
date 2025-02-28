@@ -1,9 +1,9 @@
 import sqlite3
 from typing import Dict, List, Optional
-import json
-import requests
 from dataclasses import dataclass
 from datetime import datetime
+import json
+import requests
 from utils.code_library import CodeLibrary, CodeSegment, analyze_code_content, detect_language
 
 @dataclass
@@ -15,6 +15,7 @@ class DocumentEntry:
     related_file: Optional[str]
     concepts: Dict[str, List[str]]
     timestamp: str
+    conversation_url: Optional[str] = None  # Added field for conversation links
 
 def normalize_filename(filename: str) -> str:
     """Normalize filename for comparison"""
@@ -109,7 +110,8 @@ class DocumentationDatabase:
             is_code BOOLEAN NOT NULL,
             related_file TEXT,
             concepts TEXT NOT NULL,
-            timestamp TEXT NOT NULL
+            timestamp TEXT NOT NULL,
+            conversation_url TEXT  -- Added field for conversation links
         )
         ''')
         self.conn.commit()
@@ -120,11 +122,12 @@ class DocumentationDatabase:
             print(f"\nAdding document: {entry.title}")
             print(f"Is code file: {entry.is_code}")
             print(f"Related file: {entry.related_file}")
+            print(f"Conversation URL: {entry.conversation_url}")
 
             self.cursor.execute('''
             INSERT INTO documents 
-            (title, content, categories, is_code, related_file, concepts, timestamp)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
+            (title, content, categories, is_code, related_file, concepts, timestamp, conversation_url)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             ''', (
                 entry.title,
                 entry.content,
@@ -132,7 +135,8 @@ class DocumentationDatabase:
                 entry.is_code,
                 entry.related_file,
                 json.dumps(entry.concepts),
-                entry.timestamp
+                entry.timestamp,
+                entry.conversation_url
             ))
             self.conn.commit()
             print(f"Successfully added document: {entry.title}")
@@ -150,13 +154,14 @@ class DocumentationDatabase:
                 is_code=bool(row[4]),
                 related_file=row[5],
                 concepts=json.loads(row[6]),
-                timestamp=row[7]
+                timestamp=row[7],
+                conversation_url=row[8]
             )
             for row in self.cursor.fetchall()
         ]
 
 def populate_database() -> DocumentationDatabase:
-    """Populate the database with documents from both repositories, falling back to sample data if API calls fail."""
+    """Populate the database with documents and their conversation links"""
     db = DocumentationDatabase()
     processed_pairs = set()  # Track processed pairs to avoid duplicates
 
@@ -167,71 +172,80 @@ def populate_database() -> DocumentationDatabase:
     readme_response = requests.get(readme_url)
     code_response = requests.get(code_url)
 
+    # Generate base URL for conversations
+    base_conversation_url = "https://github.com/Silver0351/Topological-Quantum-Architecture-Readme/discussions"
+
+
     if readme_response.status_code != 200 or code_response.status_code != 200:
         print(f"Error fetching repositories: Readme {readme_response.status_code}, Code {code_response.status_code}")
-        # Add sample quantum concepts if repository fetch fails
+        # Add sample quantum concepts with conversation links if repository fetch fails
         sample_concepts = {
-            "Quantum States": """
-            # Quantum States
-            ## Description
-            Fundamental quantum mechanical states and their properties in quantum computing.
+            "Quantum States": {
+                "content": """
+                # Quantum States
+                ## Description
+                Fundamental quantum mechanical states and their properties in quantum computing.
 
-            ## Mathematical Framework
-            The quantum state can be represented as:
-            $|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$
-            where $|\\alpha|^2 + |\\beta|^2 = 1$
+                ## Mathematical Framework
+                The quantum state can be represented as:
+                $|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$
+                where $|\\alpha|^2 + |\\beta|^2 = 1$
 
-            ## Implementation
-            ```python
-            class QuantumState:
-                def __init__(self, alpha, beta):
-                    self.alpha = alpha
-                    self.beta = beta
+                ## Implementation
+                ```python
+                class QuantumState:
+                    def __init__(self, alpha, beta):
+                        self.alpha = alpha
+                        self.beta = beta
 
-                def normalize(self):
-                    norm = np.sqrt(abs(self.alpha)**2 + abs(self.beta)**2)
-                    self.alpha /= norm
-                    self.beta /= norm
-            ```
+                    def normalize(self):
+                        norm = np.sqrt(abs(self.alpha)**2 + abs(self.beta)**2)
+                        self.alpha /= norm
+                        self.beta /= norm
+                ```
 
-            ## Examples
-            ```python
-            # Create a superposition state
-            state = QuantumState(1/np.sqrt(2), 1/np.sqrt(2))
-            state.normalize()
-            ```
-            """,
+                ## Examples
+                ```python
+                # Create a superposition state
+                state = QuantumState(1/np.sqrt(2), 1/np.sqrt(2))
+                state.normalize()
+                ```
+                """,
+                "discussion_id": "1"  # Example discussion ID
+            },
+            "Quantum Gates": {
+                "content": """
+                # Quantum Gates
+                ## Description
+                Basic quantum operations that manipulate quantum states.
 
-            "Quantum Gates": """
-            # Quantum Gates
-            ## Description
-            Basic quantum operations that manipulate quantum states.
+                ## Mathematical Framework
+                Hadamard gate matrix:
+                $H = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$
 
-            ## Mathematical Framework
-            Hadamard gate matrix:
-            $H = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$
+                ## Implementation
+                ```python
+                def hadamard_gate(state):
+                    H = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
+                    return H @ state
+                ```
 
-            ## Implementation
-            ```python
-            def hadamard_gate(state):
-                H = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
-                return H @ state
-            ```
-
-            ## Examples
-            ```python
-            # Apply Hadamard to |0⟩ state
-            zero_state = np.array([1, 0])
-            superposition = hadamard_gate(zero_state)
-            ```
-            """
+                ## Examples
+                ```python
+                # Apply Hadamard to |0⟩ state
+                zero_state = np.array([1, 0])
+                superposition = hadamard_gate(zero_state)
+                ```
+                """,
+                "discussion_id": "2"  # Example discussion ID
+            }
         }
 
         # Add sample concepts to database
-        for title, content in sample_concepts.items():
+        for title, data in sample_concepts.items():
             doc_entry = DocumentEntry(
                 title=f"{title} Documentation",
-                content=content,
+                content=data["content"],
                 categories=['documentation'],
                 is_code=False,
                 related_file=None,
@@ -239,7 +253,8 @@ def populate_database() -> DocumentationDatabase:
                     'quantum_states': ['qubit', 'superposition'],
                     'quantum_gates': ['hadamard', 'unitary']
                 },
-                timestamp=datetime.now().isoformat()
+                timestamp=datetime.now().isoformat(),
+                conversation_url=f"{base_conversation_url}/{data['discussion_id']}"  # Add conversation URL
             )
             db.add_document(doc_entry)
         return db
@@ -303,7 +318,8 @@ def populate_database() -> DocumentationDatabase:
                     is_code=False,
                     related_file=matching_code['name'],
                     concepts=analyze_file_content(readme_content),
-                    timestamp=datetime.now().isoformat()
+                    timestamp=datetime.now().isoformat(),
+                    conversation_url = f"{base_conversation_url}/{total_pairs}"
                 )
                 db.add_document(readme_entry)
 
@@ -315,7 +331,8 @@ def populate_database() -> DocumentationDatabase:
                     is_code=True,
                     related_file=readme_file['name'],
                     concepts=analyze_file_content(code_content),
-                    timestamp=datetime.now().isoformat()
+                    timestamp=datetime.now().isoformat(),
+                    conversation_url = f"{base_conversation_url}/{total_pairs}"
                 )
                 db.add_document(code_entry)
 
