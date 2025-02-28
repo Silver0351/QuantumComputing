@@ -1,258 +1,413 @@
 import streamlit as st
 import plotly.graph_objects as go
 import numpy as np
-from data.quantum_concepts import QUANTUM_CONCEPTS
-from utils.ai_helper import ai_explainer
-from utils.math_renderer import render_quantum_state, render_math_equation, render_circuit_equation
-from utils.documentation_database import populate_database
 from math import cos, sin, pi
+from utils.math_renderer import render_quantum_state, render_math_equation, render_circuit_equation
+from utils.ai_helper import ai_explainer
+from utils.documentation_database import populate_database
 
-def create_bloch_sphere(theta, phi):
-    """Create an interactive Bloch sphere visualization using plotly"""
+def create_bloch_sphere(theta: float, phi: float) -> go.Figure:
+    """Create an interactive Bloch sphere visualization with enhanced dark theme"""
     # Calculate the point on the Bloch sphere
     x = sin(theta) * cos(phi)
     y = sin(theta) * sin(phi)
     z = cos(theta)
 
-    # Create the sphere
+    # Create the sphere surface
     u = np.linspace(0, 2*pi, 100)
     v = np.linspace(0, pi, 100)
     x_sphere = np.outer(np.cos(u), np.sin(v))
     y_sphere = np.outer(np.sin(u), np.sin(v))
     z_sphere = np.outer(np.ones(100), np.cos(v))
 
-    # Create the figure
     fig = go.Figure()
 
-    # Add the sphere surface
+    # Add the sphere surface with enhanced styling
     fig.add_trace(go.Surface(
         x=x_sphere, y=y_sphere, z=z_sphere,
         opacity=0.3,
+        colorscale='Blues',
         showscale=False
     ))
 
-    # Add the state vector
+    # Add the state vector with enhanced styling
     fig.add_trace(go.Scatter3d(
         x=[0, x], y=[0, y], z=[0, z],
         mode='lines+markers',
         line=dict(color='red', width=5),
-        marker=dict(size=[0, 8])
+        marker=dict(size=[1, 8], color='red')
     ))
 
-    # Update layout
+    # Add axis labels
+    axis_length = 1.5
+    # X-axis
+    fig.add_trace(go.Scatter3d(
+        x=[-axis_length, axis_length], y=[0, 0], z=[0, 0],
+        mode='lines',
+        line=dict(color='white', width=2),
+        name='X-axis'
+    ))
+    # Y-axis
+    fig.add_trace(go.Scatter3d(
+        x=[0, 0], y=[-axis_length, axis_length], z=[0, 0],
+        mode='lines',
+        line=dict(color='white', width=2),
+        name='Y-axis'
+    ))
+    # Z-axis
+    fig.add_trace(go.Scatter3d(
+        x=[0, 0], y=[0, 0], z=[-axis_length, axis_length],
+        mode='lines',
+        line=dict(color='white', width=2),
+        name='Z-axis'
+    ))
+
+    # Update layout with dark theme
     fig.update_layout(
+        title=dict(
+            text="Bloch Sphere Representation",
+            font=dict(size=24, color='white')
+        ),
         width=600,
         height=600,
+        paper_bgcolor='black',
         scene=dict(
-            xaxis_title="X",
-            yaxis_title="Y",
-            zaxis_title="Z"
+            xaxis=dict(
+                title="X", showbackground=False,
+                gridcolor='rgba(255, 255, 255, 0.1)',
+                color='white'
+            ),
+            yaxis=dict(
+                title="Y", showbackground=False,
+                gridcolor='rgba(255, 255, 255, 0.1)',
+                color='white'
+            ),
+            zaxis=dict(
+                title="Z", showbackground=False,
+                gridcolor='rgba(255, 255, 255, 0.1)',
+                color='white'
+            ),
+            bgcolor='black',
+            camera=dict(
+                eye=dict(x=1.5, y=1.5, z=1.5)
+            )
         )
     )
 
     return fig
 
-def get_concept_categories():
-    """Get all concepts organized by categories from the documentation database"""
-    db = populate_database()
-    all_docs = db.get_all_documents()
+def create_quantum_state_evolution(time_steps: int = 100) -> go.Figure:
+    """Create animation of quantum state evolution"""
+    t = np.linspace(0, 2*pi, time_steps)
+    x = np.cos(t)
+    y = np.sin(t)
+    z = np.cos(t/2)
 
-    categorized_concepts = {
-        'quantum_states': [],
-        'quantum_gates': [],
-        'topology': [],
-        'error_correction': [],
-        'system_integration': []
-    }
+    fig = go.Figure()
 
-    for doc in all_docs:
-        for category, concepts in doc.concepts.items():
-            if category in categorized_concepts:
-                categorized_concepts[category].extend(concepts)
+    # Add evolving state vector
+    fig.add_trace(go.Scatter3d(
+        x=x, y=y, z=z,
+        mode='lines',
+        line=dict(color='red', width=4),
+        name='State Evolution'
+    ))
 
-    # Remove duplicates and sort
-    for category in categorized_concepts:
-        categorized_concepts[category] = sorted(list(set(categorized_concepts[category])))
+    # Update layout with dark theme
+    fig.update_layout(
+        title=dict(
+            text="Quantum State Evolution",
+            font=dict(size=24, color='white')
+        ),
+        width=600,
+        height=600,
+        paper_bgcolor='black',
+        scene=dict(
+            xaxis=dict(range=[-1, 1], title="X", color='white'),
+            yaxis=dict(range=[-1, 1], title="Y", color='white'),
+            zaxis=dict(range=[-1, 1], title="Z", color='white'),
+            bgcolor='black'
+        )
+    )
 
-    return categorized_concepts
+    return fig
 
 def render_concepts():
-    st.header("Quantum Computing Concepts")
+    st.title("Quantum Computing Concepts")
 
-    concept_categories = get_concept_categories()
-
-    concept_tabs = st.tabs([
-        "Quantum States & Operations",
-        "Topological Protection",
-        "Error Correction",
-        "System Integration",
-        "Practical Examples"
-    ])
-
-    with concept_tabs[0]:
-        st.subheader("Quantum States and Operations")
-
+    # Introduction
+    with st.expander("🌟 Introduction to Quantum Computing", expanded=True):
         st.write("""
-        Quantum states and operations form the foundation of our topological architecture.
-        These concepts enable robust quantum information processing through geometric protection.
-        Below is an interactive demonstration of quantum state manipulation and visualization.
+        Quantum computing harnesses the principles of quantum mechanics to process information
+        in fundamentally new ways. This section explores key concepts through interactive
+        visualizations and explanations.
         """)
 
-        # Interactive Bloch sphere
-        st.write("### Bloch Sphere Visualization")
-        col1, col2 = st.columns(2)
-        with col1:
-            theta = st.slider("Polar angle (θ)", 0.0, pi, pi/2, 0.01)
-        with col2:
-            phi = st.slider("Azimuthal angle (φ)", 0.0, 2*pi, 0.0, 0.01)
+        if st.button("🤖 Get AI Explanation", key="intro_ai"):
+            explanation = ai_explainer.explain_concept(
+                "quantum computing basics and fundamental principles"
+            )
+            st.info(explanation)
 
-        # Calculate quantum state parameters
+    # Main content tabs
+    tabs = st.tabs([
+        "Quantum States",
+        "Quantum Gates",
+        "Error Correction",
+        "Topological Protection",
+        "Advanced Topics"
+    ])
+
+    with tabs[0]:  # Quantum States
+        st.header("Quantum States")
+
+        # Interactive Bloch sphere
+        st.subheader("Interactive Bloch Sphere")
+        col1, col2 = st.columns(2)
+
+        with col1:
+            theta = st.slider(
+                "Polar angle (θ)",
+                0.0, pi, pi/2,
+                0.01,
+                help="Control the polar angle of the quantum state"
+            )
+        with col2:
+            phi = st.slider(
+                "Azimuthal angle (φ)",
+                0.0, 2*pi, 0.0,
+                0.01,
+                help="Control the azimuthal angle of the quantum state"
+            )
+
+        # Show Bloch sphere
+        bloch_fig = create_bloch_sphere(theta, phi)
+        st.plotly_chart(bloch_fig, use_container_width=True)
+
+        # State information
+        st.subheader("Quantum State Analysis")
         alpha = cos(theta/2)
         beta = sin(theta/2) * complex(cos(phi), sin(phi))
 
-        # Display the Bloch sphere
-        fig = create_bloch_sphere(theta, phi)
-        st.plotly_chart(fig)
+        with st.expander("📊 State Details", expanded=True):
+            col1, col2 = st.columns(2)
+            with col1:
+                render_quantum_state(
+                    "State Vector:",
+                    f"|ψ⟩ = {alpha:.3f}|0⟩ + {beta:.3f}|1⟩"
+                )
+            with col2:
+                render_math_equation(
+                    r"\begin{bmatrix} \alpha \\ \beta \end{bmatrix} = " +
+                    r"\begin{bmatrix}" +
+                    f"{alpha:.3f} \\ {beta:.3f}" +
+                    r"\end{bmatrix}"
+                )
 
-        # Display quantum state
-        render_quantum_state(
-            "Current quantum state:",
-            f"|ψ⟩ = {alpha:.3f}|0⟩ + {beta:.3f}|1⟩"
-        )
+        # State evolution visualization
+        st.subheader("Quantum State Evolution")
+        evolution_fig = create_quantum_state_evolution()
+        st.plotly_chart(evolution_fig, use_container_width=True)
 
-        # Gate operations
-        st.subheader("Quantum Gate Operations")
-        gate_choice = st.selectbox(
-            "Select a quantum gate",
+    with tabs[1]:  # Quantum Gates
+        st.header("Quantum Gates")
+
+        # Gate selection
+        gate_type = st.selectbox(
+            "Select Quantum Gate",
             ["Hadamard", "CNOT", "Phase", "Toffoli"]
         )
 
+        # Gate information
         gates = {
             "Hadamard": {
                 "matrix": r"H = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}",
-                "effect": r"|0⟩ \rightarrow \frac{1}{\sqrt{2}}(|0⟩ + |1⟩)",
-                "system_role": "Creates superposition states for quantum parallelism",
-                "implementation": "Used in our system for initializing quantum data encoding"
+                "effect": r"|0\rangle \rightarrow \frac{1}{\sqrt{2}}(|0\rangle + |1\rangle)",
+                "description": """
+                The Hadamard gate creates quantum superposition states. It's fundamental for:
+                - Quantum algorithm initialization
+                - Creating equal superpositions
+                - Quantum Fourier transforms
+                """
             },
             "CNOT": {
                 "matrix": r"CNOT = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix}",
-                "effect": r"|1⟩|x⟩ \rightarrow |1⟩|x \oplus 1⟩",
-                "system_role": "Implements controlled operations for error correction",
-                "implementation": "Critical for implementing error detection circuits"
+                "effect": r"|1\rangle|x\rangle \rightarrow |1\rangle|x \oplus 1\rangle",
+                "description": """
+                The CNOT (Controlled-NOT) gate is essential for:
+                - Creating entangled states
+                - Implementing quantum error correction
+                - Building universal quantum circuits
+                """
             },
             "Phase": {
                 "matrix": r"S = \begin{pmatrix} 1 & 0 \\ 0 & i \end{pmatrix}",
-                "effect": r"|1⟩ \rightarrow i|1⟩",
-                "system_role": "Provides phase control for topological operations",
-                "implementation": "Used in topological braiding operations"
+                "effect": r"|1\rangle \rightarrow i|1\rangle",
+                "description": """
+                The Phase gate introduces quantum phases:
+                - Crucial for quantum interference
+                - Used in quantum Fourier transforms
+                - Important for topological quantum computing
+                """
             },
             "Toffoli": {
-                "matrix": r"T = |0⟩⟨0|\otimes I \otimes I + |1⟩⟨1|\otimes CNOT",
-                "effect": r"|a,b,c⟩ \rightarrow |a,b,c \oplus (a \cdot b)⟩",
-                "system_role": "Implements universal quantum computation primitives",
-                "implementation": "Forms the basis for complex quantum algorithms"
+                "matrix": r"T = |0\rangle\langle0|\otimes I \otimes I + |1\rangle\langle1|\otimes CNOT",
+                "effect": r"|a,b,c\rangle \rightarrow |a,b,c \oplus (a \cdot b)\rangle",
+                "description": """
+                The Toffoli (CCNOT) gate enables:
+                - Classical reversible computation
+                - Universal quantum computation
+                - Quantum error correction
+                """
             }
         }
 
-        st.write(f"### {gate_choice} Gate")
-        st.write(f"**System Role:** {gates[gate_choice]['system_role']}")
-        st.write(f"**Implementation:** {gates[gate_choice]['implementation']}")
-        st.write("Matrix representation:")
-        render_math_equation(gates[gate_choice]["matrix"])
-        st.write("Effect on quantum states:")
-        render_circuit_equation("", gates[gate_choice]["effect"])
+        col1, col2 = st.columns(2)
+        with col1:
+            st.write("### Matrix Representation")
+            render_math_equation(gates[gate_type]["matrix"])
 
-    with concept_tabs[1]:
-        st.subheader("Topological Protection")
-        st.write("""
-        Topological protection provides stability to quantum states through geometric properties.
-        Our system leverages these properties for robust quantum information processing.
-        """)
+            st.write("### Effect on States")
+            render_circuit_equation("", gates[gate_type]["effect"])
 
-        # Topological concepts visualization
-        st.write("### Key Topological Concepts")
-        for concept in concept_categories['topology']:
-            with st.expander(f"🔄 {concept.title()}"):
-                explanation = ai_explainer.explain_concept(
-                    f"{concept} in topological quantum computing"
-                )
-                st.write(explanation)
+        with col2:
+            st.write("### Applications")
+            st.write(gates[gate_type]["description"])
 
-        # Example: Berry Phase visualization
-        st.write("### Berry Phase Visualization")
-        render_math_equation(r"\gamma = i \oint \langle \psi(R)|\nabla_R|\psi(R)\rangle \cdot dR")
+    with tabs[2]:  # Error Correction
+        st.header("Quantum Error Correction")
 
-    with concept_tabs[2]:
-        st.subheader("Error Correction")
-        st.write("""
-        Quantum error correction is essential for maintaining quantum information integrity.
-        Our architecture implements various error correction protocols.
-        """)
-
-        # Error correction visualization
-        st.write("### Error Correction Codes")
-        code_type = st.selectbox(
-            "Select error correction type",
-            ["Bit-flip", "Phase-flip", "Surface code"]
+        # Error correction types
+        error_type = st.selectbox(
+            "Select Error Correction Method",
+            ["Bit Flip Code", "Phase Flip Code", "Shor Code"]
         )
 
-        if code_type == "Bit-flip":
-            render_quantum_state(
-                "Bit-flip code encoding:",
-                r"|ψ⟩ → α|000⟩ + β|111⟩"
-            )
-        elif code_type == "Phase-flip":
-            render_quantum_state(
-                "Phase-flip code encoding:",
-                r"|ψ⟩ → α(|+⟩|+⟩|+⟩) + β(|-⟩|-⟩|-⟩)"
-            )
-        else:
-            st.write("Surface code visualization coming soon...")
+        error_codes = {
+            "Bit Flip Code": {
+                "encoding": r"|ψ\rangle \rightarrow \alpha|000\rangle + \beta|111\rangle",
+                "description": """
+                The bit flip code protects against X errors (bit flips):
+                1. Encodes one logical qubit into three physical qubits
+                2. Uses majority voting for error correction
+                3. Can detect and correct single bit flip errors
+                """
+            },
+            "Phase Flip Code": {
+                "encoding": r"|ψ\rangle \rightarrow \alpha|+++\rangle + \beta|---\rangle",
+                "description": """
+                The phase flip code protects against Z errors (phase flips):
+                1. Uses the Hadamard basis for encoding
+                2. Detects phase errors through syndrome measurement
+                3. Preserves quantum superposition states
+                """
+            },
+            "Shor Code": {
+                "encoding": r"|ψ\rangle \rightarrow \alpha(|000\rangle + |111\rangle)^{\otimes 3}",
+                "description": """
+                The Shor code provides complete quantum error protection:
+                1. Protects against both bit and phase errors
+                2. Encodes one logical qubit into nine physical qubits
+                3. Can correct arbitrary single-qubit errors
+                """
+            }
+        }
 
-    with concept_tabs[3]:
-        st.subheader("System Integration")
+        # Display error correction information
+        st.write("### Quantum State Encoding")
+        render_quantum_state("", error_codes[error_type]["encoding"])
+
+        st.write("### Protection Mechanism")
+        st.write(error_codes[error_type]["description"])
+
+        # Add interactive error simulation
+        st.write("### Error Simulation")
+        error_rate = st.slider(
+            "Error Rate",
+            0.0, 1.0, 0.1,
+            0.01,
+            help="Probability of error occurrence"
+        )
+
+        success_rate = (1 - error_rate)**3 * 100  # Simple error model
+        st.metric(
+            "Error Correction Success Rate",
+            f"{success_rate:.1f}%",
+            delta=f"{100-success_rate:.1f}% failure rate"
+        )
+
+    with tabs[3]:  # Topological Protection
+        st.header("Topological Protection")
+
         st.write("""
-        System integration combines classical and quantum components for practical implementation.
+        Topological quantum computation provides inherent error protection through
+        geometric properties of quantum states. This approach offers robust
+        quantum information processing.
         """)
 
-        # Integration concepts
-        for concept in concept_categories['system_integration']:
-            with st.expander(f"🔌 {concept.title()}"):
-                explanation = ai_explainer.explain_concept(
-                    f"{concept} in quantum computing systems"
-                )
-                st.write(explanation)
+        # Add interactive demonstration of braiding
+        st.subheader("Anyonic Braiding Operations")
+        time = st.slider(
+            "Braiding Time",
+            0.0, 2*pi, 0.0,
+            0.1,
+            help="Control the braiding operation progress"
+        )
 
-    with concept_tabs[4]:
-        st.subheader("Practical Examples")
-        st.write("""
-        Our system implements quantum-inspired algorithms using classical systems.
-        Below is an example from our Cymatic Data Network implementation, which
-        demonstrates quantum-inspired data encoding techniques.
-        """)
+        # Simple visualization of braiding
+        x = np.cos(time)
+        y = np.sin(time)
 
-        st.code("""
-        def encode_data(self, data):
-            '''
-            Encode numerical data into wave patterns
-            '''
-            frequencies = np.linspace(20, 20000, len(data))
-            amplitudes = data / np.max(np.abs(data))
-            phases = np.random.uniform(0, 2 * np.pi, len(data))
+        fig = go.Figure()
+        fig.add_trace(go.Scatter(
+            x=[x, -x],
+            y=[y, -y],
+            mode='markers+text',
+            marker=dict(size=15, color=['red', 'blue']),
+            text=['Anyon 1', 'Anyon 2'],
+            textposition='top center'
+        ))
 
-            # Generate wave patterns
-            sine_waves = [
-                amplitudes[i] * np.sin(2 * np.pi * frequencies[i] * time + phases[i])
-                for i in range(len(data))
-            ]
-            return sine_waves
-        """, language="python")
+        fig.update_layout(
+            title=dict(
+                text="Anyonic Braiding Visualization",
+                font=dict(size=20, color='white')
+            ),
+            showlegend=False,
+            paper_bgcolor='black',
+            plot_bgcolor='black',
+            xaxis=dict(
+                range=[-2, 2],
+                showgrid=True,
+                gridcolor='rgba(128,128,128,0.2)',
+                color='white'
+            ),
+            yaxis=dict(
+                range=[-2, 2],
+                showgrid=True,
+                gridcolor='rgba(128,128,128,0.2)',
+                color='white'
+            ),
+            height=400
+        )
 
-        st.write("""
-        ### Implementation Details
-        The Cymatic Data Network demonstrates several quantum-inspired principles:
-        1. **Superposition**: Multiple wave patterns combine to create complex states
-        2. **Interference**: Wave patterns interact constructively and destructively
-        3. **State Measurement**: Pattern analysis extracts encoded information
-        4. **Error Correction**: Redundant encoding provides noise resistance
-        """)
+        st.plotly_chart(fig, use_container_width=True)
+
+    with tabs[4]:  # Advanced Topics
+        st.header("Advanced Topics")
+
+        advanced_topics = [
+            "Quantum Algorithms",
+            "Quantum Error Mitigation",
+            "Quantum Machine Learning",
+            "Topological Quantum Field Theory"
+        ]
+
+        for topic in advanced_topics:
+            with st.expander(f"🔬 {topic}"):
+                if st.button("Get AI Explanation", key=f"ai_{topic}"):
+                    explanation = ai_explainer.explain_concept(topic)
+                    st.info(explanation)
+
+if __name__ == "__main__":
+    render_concepts()
