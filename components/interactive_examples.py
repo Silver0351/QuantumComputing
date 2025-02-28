@@ -207,7 +207,8 @@ def render_interactive_examples():
         num_components = st.slider(
             "Number of components",
             1, 3, 2,
-            help="Adjust the number of wave components to combine"
+            help="Adjust the number of wave components to combine",
+            key="wave_num_components"
         )
 
         # Create columns for wave parameters
@@ -223,7 +224,8 @@ def render_interactive_examples():
                     f"Frequency {i+1} (Hz)",
                     0.1, 5.0, 1.0 + i,
                     0.1,
-                    help=f"Oscillation frequency of component {i+1}"
+                    help=f"Oscillation frequency of component {i+1}",
+                    key=f"wave_freq_{i}"
                 )
                 frequencies.append(freq)
 
@@ -232,7 +234,8 @@ def render_interactive_examples():
                     f"Amplitude {i+1}",
                     0.0, 1.0, 0.5,
                     0.1,
-                    help=f"Wave height of component {i+1}"
+                    help=f"Wave height of component {i+1}",
+                    key=f"wave_amp_{i}"
                 )
                 amplitudes.append(amp)
 
@@ -241,7 +244,8 @@ def render_interactive_examples():
                     f"Phase {i+1} (rad)",
                     0.0, 2*np.pi, 0.0,
                     0.1,
-                    help=f"Phase shift of component {i+1}"
+                    help=f"Phase shift of component {i+1}",
+                    key=f"wave_phase_{i}"
                 )
                 phases.append(phase)
 
@@ -471,7 +475,8 @@ def render_interactive_examples():
                 max_value=10000,
                 value=1000,
                 step=100,
-                help="Higher ratios mean more aggressive compression"
+                help="Higher ratios mean more aggressive compression",
+                key="compression_ratio_slider"
             )
             st.metric(
                 "Compression Ratio",
@@ -503,7 +508,8 @@ def render_interactive_examples():
                 max_value=0.99,
                 value=0.95,
                 step=0.01,
-                help="Higher values mean more reliable compression"
+                help="Higher values mean more reliable compression",
+                key="reliability_factor_slider"
             )
             st.metric(
                 "Error Rate",
@@ -569,7 +575,8 @@ def render_interactive_examples():
                 max_value=10000,
                 value=1000,
                 step=100,
-                help="Higher ratios mean more aggressive compression"
+                help="Higher ratios mean more aggressive compression",
+                key="compression_ratio_slider_2"
             )
             st.metric(
                 "Compression Ratio",
@@ -601,7 +608,8 @@ def render_interactive_examples():
                 max_value=0.99,
                 value=0.95,
                 step=0.01,
-                help="Higher values mean more reliable compression"
+                help="Higher values mean more reliable compression",
+                key="reliability_factor_slider_2"
             )
             st.metric(
                 "Error Rate",
