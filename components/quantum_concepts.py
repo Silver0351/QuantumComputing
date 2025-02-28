@@ -442,29 +442,45 @@ def render_concepts():
                     explanation = ai_explainer.explain_concept(topic)
                     st.info(explanation)
 
-    # Add cache metrics to sidebar
+    # Add cache metrics to sidebar with real performance data
     if st.sidebar.checkbox("Show System Performance Metrics"):
         st.sidebar.write("### System Performance")
+
+        metrics = quantum_cache.get_performance_metrics()
 
         metrics_col1, metrics_col2 = st.sidebar.columns(2)
         with metrics_col1:
             st.metric(
                 "Cache Hit Rate",
-                "95%",
-                delta="↑2%",
+                f"{metrics['hit_rate']:.1f}%",
+                delta=f"↑{(metrics['hit_rate'] - 90):.1f}%" if metrics['hit_rate'] > 90 else f"↓{(90 - metrics['hit_rate']):.1f}%",
                 help="Percentage of visualization requests served from cache"
             )
         with metrics_col2:
             st.metric(
                 "Response Time",
-                "50ms",
-                delta="↓10ms",
+                f"{metrics['avg_response_time']*1000:.0f}ms",
+                delta=f"↓{((0.1 - metrics['avg_response_time'])*1000):.0f}ms" if metrics['avg_response_time'] < 0.1 else f"↑{((metrics['avg_response_time'] - 0.1)*1000):.0f}ms",
                 help="Average time to render visualizations"
             )
 
+        # Add compression metrics
+        st.sidebar.write("### Data Compression")
+        st.sidebar.metric(
+            "Compression Ratio",
+            f"{metrics['avg_compression_ratio']:.1f}x",
+            delta="Optimal" if metrics['avg_compression_ratio'] > 2 else "Good",
+            help="Average data compression ratio achieved"
+        )
+
+        # Add temporal index status
         st.sidebar.write("### Temporal Index Status")
-        st.sidebar.progress(0.8)
-        st.sidebar.caption("Index Optimization: 80%")
+        latest_snapshot = quantum_cache.get_latest_snapshot()
+        if latest_snapshot:
+            index_health = len(quantum_cache._temporal_index) / 1000  # Normalize to 0-1
+            st.sidebar.progress(min(1.0, index_health))
+            st.sidebar.caption(f"Index Size: {len(quantum_cache._temporal_index)} snapshots")
+            st.sidebar.caption(f"Last Update: {datetime.fromtimestamp(latest_snapshot.timestamp).strftime('%H:%M:%S')}")
 
 if __name__ == "__main__":
     render_concepts()
