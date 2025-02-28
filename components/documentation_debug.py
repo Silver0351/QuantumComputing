@@ -9,46 +9,46 @@ import scipy.linalg
 
 CONCEPT_CHECKLIST = {
     "quantum_states": {
-        "status": "completed",
+        "status": "in_progress",
         "sections": {
             "theoretical": True,
-            "implementation": True,
+            "architecture_integration": False,
             "mathematical": True,
             "formatting": True
         }
     },
     "quantum_gates": {
-        "status": "completed",
+        "status": "in_progress",
         "sections": {
             "theoretical": True,
-            "implementation": True, 
-            "mathematical": False,    
+            "architecture_integration": False,
+            "mathematical": True,
             "formatting": True
         }
     },
     "topology": {
-        "status": "completed",
+        "status": "in_progress",
         "sections": {
             "theoretical": True,
-            "implementation": True, 
-            "mathematical": False,    
+            "architecture_integration": False,
+            "mathematical": True,
             "formatting": True
         }
     },
     "error_correction": {
-        "status": "completed",
+        "status": "in_progress",
         "sections": {
             "theoretical": True,
-            "implementation": True,
+            "architecture_integration": False,
             "mathematical": True,
             "formatting": True
         }
     },
     "system_integration": {
-        "status": "completed",
+        "status": "in_progress",
         "sections": {
             "theoretical": True,
-            "implementation": True, 
+            "architecture_integration": False,
             "mathematical": True,
             "formatting": True
         }
@@ -56,109 +56,303 @@ CONCEPT_CHECKLIST = {
 }
 
 def debug_documentation_viewer():
-    """
-    Debug viewer for documentation matching results with enhanced concept explanations
-    """
-    st.header("Documentation Analysis Debug View")
+    """Debug viewer for documentation with enhanced concept explanations"""
+    st.header("Quantum Computing Concepts Explorer")
+    st.write("Explore the fundamental concepts powering our quantum architecture.")
 
     # Initialize session state for tracking open concept
     if 'current_concept' not in st.session_state:
         st.session_state.current_concept = None
 
-    # Add debug log container
-    if 'debug_logs' not in st.session_state:
-        st.session_state.debug_logs = []
+    # Populate database
+    doc_db = populate_database()
+    all_docs = doc_db.get_all_documents()
+    documents = [doc for doc in all_docs if not doc.is_code]
 
-    def add_debug_log(message):
-        timestamp = datetime.now().strftime("%H:%M:%S")
-        st.session_state.debug_logs.append(f"[{timestamp}] {message}")
-        if len(st.session_state.debug_logs) > 100:
-            st.session_state.debug_logs = st.session_state.debug_logs[-100:]
+    # Create concept filter
+    concept_list = ["quantum_states", "quantum_gates", "topology", 
+                   "error_correction", "system_integration"]
 
-    if st.button("Analyze Documentation"):
-        with st.spinner("Analyzing documentation and code..."):
-            # Initialize and populate database
-            doc_db = populate_database()
-            all_docs = doc_db.get_all_documents()
-            documents = [doc for doc in all_docs if not doc.is_code]
+    for concept in concept_list:
+        # Create unique button key
+        button_key = f"concept_{concept}"
 
-            # Filter options
-            concept_filter = st.multiselect(
-                "Filter by concepts",
-                ["quantum_states", "quantum_gates", "topology", 
-                 "error_correction", "system_integration"]
-            )
+        # Button to toggle concept visibility
+        if st.button(f"🔍 {concept.title().replace('_', ' ')}", key=button_key):
+            if st.session_state.current_concept == button_key:
+                st.session_state.current_concept = None
+            else:
+                st.session_state.current_concept = button_key
 
-            # Filter documents based on selection
-            filtered_docs = sorted([
-                doc for doc in documents 
-                if not concept_filter or 
-                any(concept in doc.concepts for concept in concept_filter)
-            ], key=lambda x: x.title)
+        # Show content if this concept is selected
+        if st.session_state.current_concept == button_key:
+            st.markdown("---")
 
-            st.write(f"### Found {len(filtered_docs)} Documents")
+            # Implementation code link
+            with st.expander("📚 View Implementation Code", expanded=False):
+                st.code(get_implementation_details(concept), language="python")
 
-            # Display documents with enhanced explanations
-            for doc in filtered_docs:
-                with st.expander(f"📄 {doc.title}", expanded=False):
-                    col1, col2 = st.columns(2)
+            # Concept deep dive
+            st.markdown(get_concept_deep_dive(concept))
 
-                    with col1:
-                        st.subheader("Documentation")
-                        # Concept list with detailed explanations
-                        st.write("### Concepts Found")
-                        for concept, terms in doc.concepts.items():
-                            # Create unique key for each concept button
-                            button_key = f"{doc.title}_{concept}"
+            # Architectural integration
+            st.markdown("### 🏗️ Integration in Our Architecture")
+            st.markdown(get_architectural_integration(concept))
 
-                            # Button to toggle concept visibility
-                            if st.button(f"🔍 {concept.title()}", key=button_key):
-                                # Toggle concept visibility
-                                if st.session_state.current_concept == button_key:
-                                    st.session_state.current_concept = None
-                                else:
-                                    st.session_state.current_concept = button_key
+            # Mathematical framework in expandable section
+            with st.expander("📐 Mathematical Framework", expanded=False):
+                equations = get_mathematical_framework(concept)
+                for eq, description in equations:
+                    st.write(f"**{description}:**")
+                    render_math_equation(eq)
 
-                            # Show content if this concept is selected
-                            if st.session_state.current_concept == button_key:
-                                st.markdown("---")
-                                st.write(f"**Key Terms:** {', '.join(terms)}")
-
-                                # Display detailed concept explanation in a clean layout
-                                explanation = get_detailed_concept_explanation(concept)
-                                st.markdown(explanation)
-
-                                # Display implementation details
-                                st.markdown("### Implementation Details")
-                                implementation = get_implementation_details(concept)
-                                st.code(implementation, language="python")
-
-                                # Display mathematical framework
-                                st.markdown("### Mathematical Framework")
-                                equations = get_mathematical_framework(concept)
-                                for eq, description in equations:
-                                    st.write(f"**{description}:**")
-                                    render_math_equation(eq)
-
-                                st.markdown("---")
-
-                    with col2:
-                        st.subheader("Code Implementation")
-                        if doc.related_file:
-                            try:
-                                code_segment = doc_db.code_library.get_segment(doc.related_file)
-                                if code_segment:
-                                    st.code(code_segment.content, language="python")
-                                else:
-                                    st.warning(f"No matching code segment found for: {doc.related_file}")
-                            except Exception as e:
-                                st.error(f"Error loading code segment: {str(e)}")
-                        else:
-                            st.warning("No related code file found")
+            st.markdown("---")
 
     # Display concept status checklist
-    if st.checkbox("Show Concept Status"):
+    if st.checkbox("Show Development Status"):
         print_concept_status()
+
+def get_concept_deep_dive(concept: str) -> str:
+    """Provide comprehensive deep dive into each concept"""
+    deep_dives = {
+        "quantum_states": """
+        ### Quantum States in Our System 🌊
+
+        Quantum states form the fundamental building blocks of our quantum computing platform, 
+        enabling powerful computational capabilities through quantum superposition and entanglement.
+
+        #### Core Implementation Aspects
+        1. **State Representation**
+           - Custom implementation of pure and mixed quantum states
+           - Efficient state vector manipulation
+           - Advanced density matrix operations
+           - Real-time Bloch sphere visualization
+
+        2. **State Evolution**
+           - Coherent quantum operations
+           - Time-dependent Hamiltonian evolution
+           - Customizable gate sequences
+           - Error-resistant state preparation
+
+        3. **Measurement Framework**
+           - Quantum non-demolition measurements
+           - State tomography protocols
+           - Real-time state verification
+           - Error detection mechanisms
+
+        #### System Integration Features
+        - Direct interface with quantum memory units
+        - Real-time state monitoring and visualization
+        - Automated error correction triggers
+        - Quantum-classical state conversion protocols
+        """,
+
+        "quantum_gates": """
+        ### Quantum Gates in Our Architecture 🎛️
+
+        Our quantum gate implementation provides a comprehensive set of operations
+        for quantum state manipulation and algorithm execution.
+
+        #### Key Components
+        1. **Universal Gate Set**
+           - Complete single-qubit operation library
+           - Optimized two-qubit interactions
+           - Custom multi-qubit gates
+           - Automated gate decomposition
+
+        2. **Control Systems**
+           - Precise timing control
+           - Dynamic phase correction
+           - Real-time gate calibration 
+           - Error-compensated operations
+
+        3. **Gate Optimization**
+           - Quantum compiler integration
+           - Gate sequence optimization
+           - Parallel operation scheduling
+           - Hardware-specific adaptations
+        """,
+
+        "topology": """
+        ### Topological Protection Mechanisms 🛡️
+
+        Our topological quantum architecture provides robust protection against
+        decoherence and errors through geometric phase properties.
+
+        #### Protection Features
+        1. **Topological Encoding**
+           - Surface code implementation
+           - Majorana zero mode utilization
+           - Edge state protection
+           - Non-local information storage
+
+        2. **Error Resilience**
+           - Geometric phase stability
+           - Protected gate operations
+           - Robust state maintenance
+           - Environmental noise isolation
+
+        3. **System Verification**
+           - Topological invariant monitoring
+           - Braiding operation validation
+           - State fidelity tracking
+           - Real-time error detection
+        """,
+
+        "error_correction": """
+        ### Quantum Error Correction Framework 🔧
+
+        Our error correction system provides comprehensive protection against
+        quantum errors while maintaining system performance.
+
+        #### Implementation Features
+        1. **Error Detection**
+           - Continuous syndrome measurement
+           - Real-time error tracking
+           - Multi-qubit correlation analysis
+           - Environmental noise monitoring
+
+        2. **Correction Protocols**
+           - Surface code implementation
+           - Automated error recovery
+           - Stabilizer measurement optimization
+           - Fault-tolerant operations
+
+        3. **Performance Optimization**
+           - Resource overhead reduction
+           - Parallel syndrome processing
+           - Dynamic correction adaptation
+           - Error threshold optimization
+        """,
+
+        "system_integration": """
+        ### System Integration Architecture 🔄
+
+        Our system integration layer provides seamless connection between
+        quantum and classical components of the architecture.
+
+        #### Integration Features
+        1. **Interface Layer**
+           - Quantum-classical communication
+           - State preparation protocols
+           - Measurement processing
+           - Resource management
+
+        2. **Control Systems**
+           - Real-time feedback loops
+           - Dynamic calibration
+           - Error tracking
+           - Performance monitoring
+
+        3. **Development Tools**
+           - Interactive debugging
+           - State visualization
+           - Performance profiling
+           - System diagnostics
+        """
+    }
+    return deep_dives.get(concept, "Concept details not available.")
+
+def get_architectural_integration(concept: str) -> str:
+    """Explain how each concept integrates into our architecture"""
+    integrations = {
+        "quantum_states": """
+        In our architecture, quantum states serve as the fundamental data units:
+
+        1. **Storage Layer**
+           - Quantum memory modules
+           - State preservation systems
+           - Coherence protection mechanisms
+
+        2. **Processing Layer**
+           - State manipulation protocols
+           - Quantum algorithm execution
+           - Error detection interfaces
+
+        3. **Interface Layer**
+           - Classical-quantum conversion
+           - Measurement feedback systems
+           - State visualization tools
+        """,
+
+        "quantum_gates": """
+        Our gate implementation forms the core processing unit:
+
+        1. **Execution Layer**
+           - Gate scheduling system
+           - Operation optimization
+           - Parallel execution handling
+
+        2. **Control Layer**
+           - Pulse generation
+           - Timing synchronization
+           - Error compensation
+
+        3. **Verification Layer**
+           - Gate fidelity monitoring
+           - Process tomography
+           - Performance metrics
+        """,
+
+        "topology": """
+        Topological protection is integrated throughout our system:
+
+        1. **Hardware Layer**
+           - Physical qubit layout
+           - Protection circuits
+           - Noise isolation systems
+
+        2. **Control Layer**
+           - Braiding operations
+           - State verification
+           - Error detection
+
+        3. **Logic Layer**
+           - Protected memory
+           - Fault-tolerant gates
+           - Error correction
+        """,
+
+        "error_correction": """
+        Error correction is implemented across multiple system layers:
+
+        1. **Detection Layer**
+           - Syndrome measurement
+           - Error tracking
+           - State verification
+
+        2. **Correction Layer**
+           - Recovery operations
+           - State restoration
+           - Performance optimization
+
+        3. **Monitoring Layer**
+           - Error rate tracking
+           - System performance
+           - Resource utilization
+        """,
+
+        "system_integration": """
+        System integration connects all architectural components:
+
+        1. **Hardware Interface**
+           - Device control
+           - Signal processing
+           - Resource management
+
+        2. **Software Stack**
+           - Control systems
+           - User interface
+           - Development tools
+
+        3. **Monitoring System**
+           - Performance tracking
+           - Error detection
+           - Resource optimization
+        """
+    }
+    return integrations.get(concept, "Integration details not available.")
+
 
 def get_detailed_concept_explanation(concept: str) -> str:
     """Provide comprehensive explanations from readme files"""
@@ -600,7 +794,7 @@ def get_implementation_details(concept: str) -> str:
                 return results
 
             def correct_errors(self, state: np.ndarray, 
-                             syndrome: Dict[str, float]) -> np.ndarray:
+                                 syndrome: Dict[str, float]) -> np.ndarray:
                 """Apply error correction based on syndrome."""
                 correction = self._determine_correction(syndrome)
                 return self._apply_correction(state, correction)
@@ -694,23 +888,13 @@ def get_mathematical_framework(concept: str) -> List[Tuple[str, str]]:
     }
     return frameworks.get(concept, [("No equations available", "No mathematical framework found")])
 
-def get_theoretical_background(title: str) -> str:
-    """Generate theoretical background based on document title"""
-    # Implementation would return theoretical background for the given title
-    return f"Theoretical background for {title}"
-
-def get_implementation_overview(title: str) -> str:
-    """Generate implementation overview based on document title"""
-    # Implementation would return implementation details for the given title
-    return f"Implementation overview for {title}"
-
 def print_concept_status():
     """Generate a status report of concept completion"""
     total = len(CONCEPT_CHECKLIST)
     completed = sum(1 for c in CONCEPT_CHECKLIST.values() 
                    if all(c["sections"].values()))
 
-    st.write("### Concept Completion Status")
+    st.write("### Development Status")
     st.progress(completed / total)
     st.write(f"**Overall Progress:** {completed}/{total} concepts fully completed")
 
@@ -723,7 +907,6 @@ def print_concept_status():
         for section, done in sections.items():
             status = "✓" if done else "×"
             st.write(f"  - {section.title()}: {status}")
-
 
 if __name__ == "__main__":
     debug_documentation_viewer()
