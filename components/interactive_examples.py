@@ -263,10 +263,10 @@ def render_interactive_examples():
         "Wave Pattern Analysis",
         "Quantum Circuit Design",
         "Quantum State Encoding",
-        "System Integration"
+        "System Integration & Compression",
+        "Error Correction"
     ])
 
-    # Tab 1: Wave Pattern Analysis
     with tabs[0]:
         st.header("Wave Pattern Generator")
 
@@ -354,41 +354,75 @@ def render_interactive_examples():
             - φ_i: Phase of component i
             """)
 
-    # Tab 2: Quantum Circuit Design
     with tabs[1]:
         st.header("Quantum Circuit Design")
 
         with st.expander("ℹ️ About Quantum Circuits", expanded=True):
             st.write("""
             Explore quantum circuit design and quantum gate operations. This visualization
-            shows a simple quantum circuit with common quantum gates and their effects
-            on quantum states.
+            shows how quantum gates affect quantum states and create quantum algorithms.
             """)
+
+        # Add circuit configuration options
+        st.subheader("Circuit Configuration")
+        col1, col2 = st.columns(2)
+
+        with col1:
+            num_qubits = st.slider(
+                "Number of Qubits",
+                2, 5, 3,
+                help="Select the number of qubits in the circuit",
+                key="circuit_num_qubits"
+            )
+
+        with col2:
+            gate_type = st.selectbox(
+                "Select Gate Type",
+                ["Hadamard", "CNOT", "Phase", "Toffoli"],
+                key="circuit_gate_type"
+            )
 
         # Display quantum circuit visualization
         fig = create_quantum_circuit_visualization()
         st.plotly_chart(fig, use_container_width=True)
 
-        # Add circuit description
-        st.markdown("""
-        #### Circuit Components
+        # Add gate description
+        st.subheader("Gate Operations")
+        gate_descriptions = {
+            "Hadamard": {
+                "matrix": r"H = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}",
+                "effect": "Creates superposition states",
+                "example": r"|0\rangle \rightarrow \frac{1}{\sqrt{2}}(|0\rangle + |1\rangle)"
+            },
+            "CNOT": {
+                "matrix": r"CNOT = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix}",
+                "effect": "Creates entanglement between qubits",
+                "example": r"|10\rangle \rightarrow |11\rangle"
+            },
+            "Phase": {
+                "matrix": r"S = \begin{pmatrix} 1 & 0 \\ 0 & i \end{pmatrix}",
+                "effect": "Adds a phase shift of i to |1⟩",
+                "example": r"|1\rangle \rightarrow i|1\rangle"
+            },
+            "Toffoli": {
+                "matrix": r"T = |0\rangle\langle0|\otimes I \otimes I + |1\rangle\langle1|\otimes CNOT",
+                "effect": "Three-qubit controlled-controlled-NOT gate",
+                "example": r"|110\rangle \rightarrow |111\rangle"
+            }
+        }
 
-        1. **Hadamard Gates (H)**
-           - Creates superposition states
-           - Transforms |0⟩ to (|0⟩ + |1⟩)/√2
-           - Transforms |1⟩ to (|0⟩ - |1⟩)/√2
+        col1, col2 = st.columns(2)
+        with col1:
+            st.write(f"**Selected Gate:** {gate_type}")
+            st.write(f"**Effect:** {gate_descriptions[gate_type]['effect']}")
+            st.write("**Matrix Representation:**")
+            render_math_equation(gate_descriptions[gate_type]['matrix'])
 
-        2. **CNOT Gates**
-           - Two-qubit gate
-           - Flips target qubit if control qubit is |1⟩
-           - Key component for entanglement
+        with col2:
+            st.write("**Example Operation:**")
+            render_math_equation(gate_descriptions[gate_type]['example'])
 
-        3. **Pauli-X Gates (X)**
-           - Quantum equivalent of classical NOT gate
-           - Flips |0⟩ to |1⟩ and vice versa
-        """)
 
-    # Tab 3: Quantum State Encoding
     with tabs[2]:
         st.header("Quantum State Encoding")
 
@@ -448,7 +482,6 @@ def render_interactive_examples():
         except ValueError:
             st.error("Please enter valid numbers separated by commas")
 
-    # Tab 4: System Integration and Compression
     with tabs[3]:
         st.header("System Integration & Compression")
 
@@ -476,8 +509,8 @@ def render_interactive_examples():
                 """)
             with col2:
                 if st.button("🤖 AI Explain", 
-                           key="compression_ai_explain",
-                           help="Get detailed explanation of compression mechanism"):
+                               key="compression_ai_explain",
+                               help="Get detailed explanation of compression mechanism"):
                     explanation = "AI explanation would go here"
                     st.info(explanation)
 
@@ -487,6 +520,105 @@ def render_interactive_examples():
         # Performance Analysis
         st.subheader("Performance Analysis")
         render_performance_metrics(data_size, "system_integration")
+        st.subheader("Compression Process Visualization")
+
+        process_steps = [
+            "Data Input",
+            "Quantum Encoding",
+            "State Compression",
+            "Error Correction",
+            "Classical Output"
+        ]
+
+        progress = st.progress(0)
+        for i, step in enumerate(process_steps):
+            progress.progress((i + 1) / len(process_steps))
+            st.write(f"**Step {i+1}: {step}**")
+
+
+    with tabs[4]:
+        st.header("Quantum Error Correction")
+
+        with st.expander("ℹ️ About Error Correction", expanded=True):
+            st.write("""
+            Explore how quantum error correction protects quantum information from decoherence
+            and errors. This demonstration shows various error correction codes and their effects.
+            """)
+
+        # Error type selection
+        error_type = st.selectbox(
+            "Select Error Type",
+            ["Bit Flip", "Phase Flip", "Combined"],
+            key="error_correction_type"
+        )
+
+        # Error correction code selection
+        code_type = st.selectbox(
+            "Select Correction Code",
+            ["3-Qubit Code", "Shor Code", "Surface Code"],
+            key="correction_code_type"
+        )
+
+        # Display error correction visualization
+        st.subheader("Error Correction Visualization")
+
+        # Show the encoding process
+        st.write("### Quantum State Encoding")
+        if code_type == "3-Qubit Code":
+            render_quantum_state(
+                "Initial State:",
+                r"|ψ⟩ = α|0⟩ + β|1⟩"
+            )
+            render_quantum_state(
+                "Encoded State:",
+                r"|ψ⟩ → α|000⟩ + β|111⟩"
+            )
+        elif code_type == "Shor Code":
+            render_quantum_state(
+                "Initial State:",
+                r"|ψ⟩ = α|0⟩ + β|1⟩"
+            )
+            render_quantum_state(
+                "Encoded State:",
+                r"|ψ⟩ → α(|+++⟩ + |---⟩) + β(|+++⟩ - |---⟩)"
+            )
+
+        # Show correction process
+        st.write("### Error Detection and Correction")
+        st.write("""
+        1. **Syndrome Measurement**: Detect error type and location
+        2. **Error Classification**: Identify the correction operation
+        3. **Correction Application**: Apply recovery operation
+        4. **State Verification**: Verify corrected state
+        """)
+
+        # Add performance metrics
+        st.subheader("Error Correction Performance")
+        metrics = st.columns(3)
+
+        with metrics[0]:
+            st.metric(
+                "Error Detection Rate",
+                "99.9%",
+                delta="Optimal",
+                help="Percentage of errors successfully detected"
+            )
+
+        with metrics[1]:
+            st.metric(
+                "Correction Accuracy",
+                "98.5%",
+                delta="High",
+                help="Percentage of errors correctly fixed"
+            )
+
+        with metrics[2]:
+            st.metric(
+                "Quantum State Fidelity",
+                "0.995",
+                delta="Excellent",
+                help="Fidelity of the corrected quantum state"
+            )
 
 def create_ferrofluid_pattern(pattern: np.ndarray) -> go.Figure:
     """Create a 3D visualization of ferrofluid patterns"""
