@@ -582,19 +582,34 @@ def render_architecture():
         • Double-click to reset view
         """)
 
-        # Create placeholder for node information
-        node_info = st.empty()
+    # Create placeholder for node information
+    info_container = st.container()
 
-        # Display the visualization
-        fig = create_3d_topology_graph()
+    with info_container:
+        st.markdown("### Node Information")
+        st.markdown("Click on a node to see its details")
 
-        # Handle click events.  This line assumes a function 'plotly_chart' exists that handles the chart and returns click data.  Adjust as needed for your actual Streamlit version and setup.
-        selected_points = st.plotly_chart(fig, use_container_width=True, key='network_viz')
+    # Display the visualization
+    fig = create_3d_topology_graph()
 
-        if selected_points is not None and len(selected_points) > 0:
-            # Display node information in the placeholder
-            point_index = selected_points['points'][0]['pointIndex']
-            node_info.markdown(selected_points['points'][0]['customdata'])
+    # Handle click events with Plotly callback
+    selected_node = st.plotly_chart(
+        fig,
+        use_container_width=True,
+        key='network_viz',
+        config={
+            'displayModeBar': True,
+            'scrollZoom': True,
+        }
+    )
+
+    # Update info container when node is clicked
+    if selected_node and 'points' in selected_node:
+        for point in selected_node['points']:
+            if 'customdata' in point:
+                with info_container:
+                    st.markdown("### Node Details")
+                    st.markdown(point['customdata'])
 
     with col2:
         st.subheader("Architecture Overview")
