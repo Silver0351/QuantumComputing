@@ -67,22 +67,20 @@ def create_wave_visualization(frequencies: List[float], amplitudes: List[float])
 
     return fig
 
-def create_quantum_circuit_visualization() -> go.Figure:
-    """Create a visualization of a quantum circuit"""
-    # Circuit layout
+def create_quantum_circuit_visualization(num_qubits: int = 3, selected_gate: str = "Hadamard") -> go.Figure:
+    """Create a visualization of a quantum circuit with dynamic gate selection"""
     fig = go.Figure()
 
     # Define circuit components
-    qubits = 3
     steps = 4
 
     # Create qubit lines
-    for i in range(qubits):
+    for i in range(num_qubits):
         fig.add_trace(go.Scatter(
             x=[0, steps+1],
             y=[i, i],
             mode='lines',
-            line=dict(color='black', width=2),
+            line=dict(color='white', width=2),
             name=f'Qubit {i}'
         ))
 
@@ -92,81 +90,126 @@ def create_quantum_circuit_visualization() -> go.Figure:
             y=i,
             text=f'|q{i}⟩',
             showarrow=False,
-            font=dict(size=14)
+            font=dict(size=14, color='white')
         )
 
-    # Add gates
-    gates = [
-        {'type': 'H', 'qubit': 0, 'step': 1},
-        {'type': 'X', 'qubit': 1, 'step': 1},
-        {'type': 'CNOT', 'control': 0, 'target': 1, 'step': 2},
-        {'type': 'H', 'qubit': 2, 'step': 2},
-        {'type': 'CNOT', 'control': 1, 'target': 2, 'step': 3}
-    ]
+    # Add gates based on selection
+    gates = []
+    if selected_gate == "Hadamard":
+        gates = [
+            {'type': 'H', 'qubit': 0, 'step': 1},
+            {'type': 'H', 'qubit': 1, 'step': 2}
+        ]
+    elif selected_gate == "CNOT":
+        gates = [
+            {'type': 'CNOT', 'control': 0, 'target': 1, 'step': 2}
+        ]
+    elif selected_gate == "Phase":
+        gates = [
+            {'type': 'S', 'qubit': 0, 'step': 1},
+            {'type': 'S', 'qubit': 1, 'step': 2}
+        ]
+    elif selected_gate == "Toffoli":
+        gates = [
+            {'type': 'Toffoli', 'control1': 0, 'control2': 1, 'target': 2, 'step': 2}
+        ]
 
+    # Draw gates
     for gate in gates:
-        if 'control' in gate:
-            # Draw CNOT gate
+        if 'control' in gate:  # CNOT gate
             fig.add_trace(go.Scatter(
                 x=[gate['step'], gate['step']],
                 y=[gate['control'], gate['target']],
                 mode='lines',
-                line=dict(color='black', width=2),
+                line=dict(color='white', width=2),
                 showlegend=False
             ))
-            # Add control point
             fig.add_trace(go.Scatter(
                 x=[gate['step']],
                 y=[gate['control']],
                 mode='markers',
-                marker=dict(size=10, color='black'),
+                marker=dict(size=10, color='white'),
                 showlegend=False
             ))
-            # Add target circle
             fig.add_shape(
                 type='circle',
                 x0=gate['step']-0.2,
                 y0=gate['target']-0.2,
                 x1=gate['step']+0.2,
                 y1=gate['target']+0.2,
-                line=dict(color='black', width=2)
+                line=dict(color='white', width=2)
             )
-        else:
-            # Add single qubit gate
+        elif 'control1' in gate:  # Toffoli gate
+            fig.add_trace(go.Scatter(
+                x=[gate['step'], gate['step']],
+                y=[gate['control1'], gate['target']],
+                mode='lines',
+                line=dict(color='white', width=2),
+                showlegend=False
+            ))
+            fig.add_trace(go.Scatter(
+                x=[gate['step']],
+                y=[gate['control1']],
+                mode='markers',
+                marker=dict(size=10, color='white'),
+                showlegend=False
+            ))
+            fig.add_trace(go.Scatter(
+                x=[gate['step']],
+                y=[gate['control2']],
+                mode='markers',
+                marker=dict(size=10, color='white'),
+                showlegend=False
+            ))
+            fig.add_shape(
+                type='circle',
+                x0=gate['step']-0.2,
+                y0=gate['target']-0.2,
+                x1=gate['step']+0.2,
+                y1=gate['target']+0.2,
+                line=dict(color='white', width=2)
+            )
+        else:  # Single qubit gate
             fig.add_shape(
                 type='rect',
                 x0=gate['step']-0.2,
                 y0=gate['qubit']-0.2,
                 x1=gate['step']+0.2,
                 y1=gate['qubit']+0.2,
-                line=dict(color='black', width=2),
-                fillcolor='white'
+                line=dict(color='white', width=2),
+                fillcolor='rgba(0,0,0,0.5)'
             )
             fig.add_annotation(
                 x=gate['step'],
                 y=gate['qubit'],
                 text=gate['type'],
                 showarrow=False,
-                font=dict(size=12)
+                font=dict(size=12, color='white')
             )
 
-    # Update layout
+    # Update layout with dark theme
     fig.update_layout(
-        title="Quantum Circuit Visualization",
+        title=dict(
+            text="Quantum Circuit Visualization",
+            font=dict(color='white', size=20)
+        ),
         showlegend=False,
-        plot_bgcolor='white',
+        plot_bgcolor='black',
+        paper_bgcolor='black',
         height=300,
         xaxis=dict(
             showgrid=False,
             zeroline=False,
             showticklabels=False,
-            range=[-0.5, steps+1.5]
+            range=[-0.5, steps+1.5],
+            color='white'
         ),
         yaxis=dict(
             showgrid=False,
             zeroline=False,
             showticklabels=False,
-            range=[-0.5, qubits-0.5]
+            range=[-0.5, num_qubits-0.5],
+            color='white'
         ),
         margin=dict(l=50, r=50, t=50, b=50)
     )
@@ -300,21 +343,33 @@ def create_bloch_sphere(theta: float, phi: float) -> go.Figure:
     return fig
 
 def render_error_correction_circuit(code_type: str) -> go.Figure:
-    """Create visualization for error correction circuits"""
+    """Create visualization for error correction circuits with dark theme"""
     fig = go.Figure()
 
     if code_type == "3-Qubit Code":
-        # Add 3-qubit code circuit elements
         qubits = 3
         steps = 4
+        # Add specific gates for 3-qubit code
+        gates = [
+            {'type': 'CNOT', 'control': 0, 'target': 1, 'step': 1},
+            {'type': 'CNOT', 'control': 0, 'target': 2, 'step': 2}
+        ]
     elif code_type == "Shor Code":
-        # Add Shor code circuit elements
         qubits = 9
         steps = 6
-    else:
-        # Surface code visualization
+        # Add specific gates for Shor code
+        gates = [
+            {'type': 'H', 'qubit': 0, 'step': 1},
+            {'type': 'CNOT', 'control': 0, 'target': 3, 'step': 2},
+            {'type': 'CNOT', 'control': 0, 'target': 6, 'step': 3}
+        ]
+    else:  # Surface code
         qubits = 5
         steps = 5
+        gates = [
+            {'type': 'X', 'qubit': 2, 'step': 2},
+            {'type': 'Z', 'qubit': 3, 'step': 3}
+        ]
 
     # Create qubit lines
     for i in range(qubits):
@@ -322,30 +377,78 @@ def render_error_correction_circuit(code_type: str) -> go.Figure:
             x=[0, steps+1],
             y=[i, i],
             mode='lines',
-            line=dict(color='black', width=2),
+            line=dict(color='white', width=2),
             name=f'Qubit {i}'
         ))
 
-    # Add gates and measurements based on code type
-    # (Gate placement logic here)
+    # Add gates
+    for gate in gates:
+        if 'control' in gate:  # CNOT gate
+            fig.add_trace(go.Scatter(
+                x=[gate['step'], gate['step']],
+                y=[gate['control'], gate['target']],
+                mode='lines',
+                line=dict(color='white', width=2),
+                showlegend=False
+            ))
+            fig.add_trace(go.Scatter(
+                x=[gate['step']],
+                y=[gate['control']],
+                mode='markers',
+                marker=dict(size=10, color='white'),
+                showlegend=False
+            ))
+            fig.add_shape(
+                type='circle',
+                x0=gate['step']-0.2,
+                y0=gate['target']-0.2,
+                x1=gate['step']+0.2,
+                y1=gate['target']+0.2,
+                line=dict(color='white', width=2)
+            )
+        else:  # Single qubit gate
+            fig.add_shape(
+                type='rect',
+                x0=gate['step']-0.2,
+                y0=gate['qubit']-0.2,
+                x1=gate['step']+0.2,
+                y1=gate['qubit']+0.2,
+                line=dict(color='white', width=2),
+                fillcolor='rgba(0,0,0,0.5)'
+            )
+            fig.add_annotation(
+                x=gate['step'],
+                y=gate['qubit'],
+                text=gate['type'],
+                showarrow=False,
+                font=dict(size=12, color='white')
+            )
 
+    # Update layout with dark theme
     fig.update_layout(
-        title=f"{code_type} Circuit",
+        title=dict(
+            text=f"{code_type} Circuit",
+            font=dict(color='white', size=20)
+        ),
         showlegend=False,
-        plot_bgcolor='white',
+        plot_bgcolor='black',
+        paper_bgcolor='black',
         height=300 * (qubits // 3),
         xaxis=dict(
             showgrid=False,
             zeroline=False,
             showticklabels=False,
-            range=[-0.5, steps+1.5]
+            range=[-0.5, steps+1.5],
+            color='white'
         ),
         yaxis=dict(
             showgrid=False,
             zeroline=False,
             showticklabels=False,
-            range=[-0.5, qubits-0.5]
-        )
+            range=[-0.5, qubits-0.5],
+            color='white'
+        ),
+        margin=dict(l=50, r=50, t=50, b=50)
     )
 
     return fig
@@ -677,7 +780,7 @@ def render_interactive_examples():
             )
 
         # Display quantum circuit visualization
-        fig = create_quantum_circuit_visualization()
+        fig = create_quantum_circuit_visualization(num_qubits, gate_type)
         st.plotly_chart(fig, use_container_width=True)
 
         # Add gate description
@@ -751,7 +854,7 @@ def render_interactive_examples():
                     x=list(range(len(data))),
                     y=normalized,
                     name="Normalized Data",
-                    marker_color='rgb(31, 119, 180)'
+                    marker_color='rgb(31, 119, 180)')
                 ))
                 fig.update_layout(
                     title="Data Distribution",
