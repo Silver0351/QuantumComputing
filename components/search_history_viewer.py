@@ -15,7 +15,7 @@ def render_search_history():
 
     # Sidebar filters
     st.sidebar.header("Search Filters")
-    
+
     # Get all available concepts from documentation database
     db = populate_database()
     all_docs = db.get_all_documents()
@@ -38,53 +38,58 @@ def render_search_history():
         help="Filter entries by their temporal index"
     )
 
-    # Display search history entries
-    if selected_concepts:
-        entries = []
-        for concept in selected_concepts:
-            entries.extend(search_history_indexer.get_entries_by_concept(concept))
-    else:
-        entries = search_history_indexer.get_entries_by_temporal_range(
-            temporal_range[0], temporal_range[1]
-        )
+    try:
+        # Display search history entries
+        if selected_concepts:
+            entries = []
+            for concept in selected_concepts:
+                entries.extend(search_history_indexer.get_entries_by_concept(concept))
+        else:
+            entries = search_history_indexer.get_entries_by_temporal_range(
+                temporal_range[0], temporal_range[1]
+            )
 
-    # Display entries
-    st.write(f"### Found {len(entries)} Related Entries")
+        # Display entries
+        st.write(f"### Found {len(entries)} Related Entries")
 
-    for entry in entries:
-        with st.expander(f"🔗 {entry.title}", expanded=False):
-            # URL and timestamp
-            st.markdown(f"""
-            <div style='background-color: #1E1E1E; padding: 10px; border-radius: 5px; margin-bottom: 10px;'>
-                <a href='{entry.url}' target='_blank' style='color: #00BFFF; text-decoration: none;'>
-                    {entry.url}
-                </a>
-                <br>
-                <small style='color: #888;'>Indexed: {datetime.fromisoformat(entry.timestamp).strftime('%Y-%m-%d %H:%M:%S')}</small>
-            </div>
-            """, unsafe_allow_html=True)
+        for entry in entries:
+            with st.expander(f"🔗 {entry.title}", expanded=False):
+                # URL and timestamp
+                st.markdown(f"""
+                <div style='background-color: #1E1E1E; padding: 10px; border-radius: 5px; margin-bottom: 10px;'>
+                    <a href='{entry.url}' target='_blank' style='color: #00BFFF; text-decoration: none;'>
+                        {entry.url}
+                    </a>
+                    <br>
+                    <small style='color: #888;'>Indexed: {datetime.fromisoformat(entry.timestamp).strftime('%Y-%m-%d %H:%M:%S')}</small>
+                </div>
+                """, unsafe_allow_html=True)
 
-            # Content summary
-            st.write("#### Content Summary")
-            st.text(entry.content_summary + "...")
+                # Content summary
+                st.write("#### Content Summary")
+                st.text(entry.content_summary + "...")
 
-            # Display concepts and tags
-            col1, col2 = st.columns(2)
-            
-            with col1:
-                st.write("#### Related Concepts")
-                for category, terms in entry.concepts.items():
-                    st.write(f"**{category}:**")
-                    for term in terms:
-                        st.markdown(f"- {term}")
+                # Display concepts and tags
+                col1, col2 = st.columns(2)
 
-            with col2:
-                st.write("#### Category Tags")
-                for tag in entry.category_tags:
-                    st.markdown(f"- {tag}")
+                with col1:
+                    st.write("#### Related Concepts")
+                    for category, terms in entry.concepts.items():
+                        st.write(f"**{category}:**")
+                        for term in terms:
+                            st.markdown(f"- {term}")
 
-            # Add temporal index information
-            st.info(f"Temporal Index: {entry.temporal_index}")
+                with col2:
+                    st.write("#### Category Tags")
+                    for tag in entry.category_tags:
+                        st.markdown(f"- {tag}")
+
+                # Add temporal index information
+                st.info(f"Temporal Index: {entry.temporal_index}")
+
+    except Exception as e:
+        st.error(f"Error displaying search history: {str(e)}")
+        st.info("Please try refreshing the page or adjusting the filters.")
 
 if __name__ == "__main__":
     render_search_history()

@@ -6,6 +6,7 @@ import json
 from utils.documentation_database import analyze_file_content
 import trafilatura
 import requests
+import threading
 
 @dataclass
 class SearchHistoryEntry:
@@ -20,14 +21,30 @@ class SearchHistoryEntry:
 
 class SearchHistoryIndexer:
     """Manages and indexes search history with concept mapping"""
+    _instance = None
+    _thread_local = threading.local()
+
     def __init__(self):
-        self.conn = sqlite3.connect(':memory:')
-        self.cursor = self.conn.cursor()
-        self._create_tables()
+        """Initialize the indexer with thread-local storage"""
+        self._ensure_database()
+
+    @classmethod
+    def get_instance(cls):
+        """Get singleton instance with thread-local storage"""
+        if cls._instance is None:
+            cls._instance = SearchHistoryIndexer()
+        return cls._instance
+
+    def _ensure_database(self):
+        """Ensure database connection exists for current thread"""
+        if not hasattr(self._thread_local, 'conn'):
+            self._thread_local.conn = sqlite3.connect(':memory:', check_same_thread=False)
+            self._thread_local.cursor = self._thread_local.conn.cursor()
+            self._create_tables()
 
     def _create_tables(self):
         """Create necessary database tables"""
-        self.cursor.execute('''
+        self._thread_local.cursor.execute('''
         CREATE TABLE IF NOT EXISTS search_history (
             id INTEGER PRIMARY KEY,
             url TEXT NOT NULL UNIQUE,
@@ -39,15 +56,16 @@ class SearchHistoryIndexer:
             temporal_index INTEGER NOT NULL
         )
         ''')
-        self.conn.commit()
+        self._thread_local.conn.commit()
 
     async def index_url(self, url: str) -> Optional[SearchHistoryEntry]:
         """Index a URL and analyze its content for quantum concepts"""
+        self._ensure_database()
         try:
             # Fetch content using trafilatura for better text extraction
             downloaded = trafilatura.fetch_url(url)
             content = trafilatura.extract(downloaded)
-            
+
             if not content:
                 return None
 
@@ -82,7 +100,8 @@ class SearchHistoryIndexer:
 
     def _store_entry(self, entry: SearchHistoryEntry):
         """Store a search history entry in the database"""
-        self.cursor.execute('''
+        self._ensure_database()
+        self._thread_local.cursor.execute('''
         INSERT INTO search_history 
         (url, title, timestamp, content_summary, concepts, category_tags, temporal_index)
         VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -95,18 +114,19 @@ class SearchHistoryIndexer:
             json.dumps(entry.category_tags),
             entry.temporal_index
         ))
-        self.conn.commit()
+        self._thread_local.conn.commit()
 
     def _get_next_temporal_index(self) -> int:
         """Get next temporal index value"""
-        self.cursor.execute('SELECT MAX(temporal_index) FROM search_history')
-        result = self.cursor.fetchone()[0]
+        self._ensure_database()
+        self._thread_local.cursor.execute('SELECT MAX(temporal_index) FROM search_history')
+        result = self._thread_local.cursor.fetchone()[0]
         return (result or 0) + 1
 
     def _generate_category_tags(self, content: str, concepts: Dict[str, List[str]]) -> List[str]:
         """Generate category tags based on content and concepts"""
         tags = set()
-        
+
         # Add concept-based tags
         for category, terms in concepts.items():
             tags.add(category)
@@ -124,22 +144,24 @@ class SearchHistoryIndexer:
 
     def get_entries_by_concept(self, concept: str) -> List[SearchHistoryEntry]:
         """Retrieve entries related to a specific concept"""
-        self.cursor.execute('''
+        self._ensure_database()
+        self._thread_local.cursor.execute('''
         SELECT * FROM search_history 
         WHERE concepts LIKE ?
         ''', (f'%{concept}%',))
-        
-        return [self._row_to_entry(row) for row in self.cursor.fetchall()]
+
+        return [self._row_to_entry(row) for row in self._thread_local.cursor.fetchall()]
 
     def get_entries_by_temporal_range(self, start_index: int, end_index: int) -> List[SearchHistoryEntry]:
         """Retrieve entries within a temporal index range"""
-        self.cursor.execute('''
+        self._ensure_database()
+        self._thread_local.cursor.execute('''
         SELECT * FROM search_history 
         WHERE temporal_index BETWEEN ? AND ?
         ORDER BY temporal_index
         ''', (start_index, end_index))
-        
-        return [self._row_to_entry(row) for row in self.cursor.fetchall()]
+
+        return [self._row_to_entry(row) for row in self._thread_local.cursor.fetchall()]
 
     def _row_to_entry(self, row) -> SearchHistoryEntry:
         """Convert database row to SearchHistoryEntry"""
@@ -153,5 +175,10 @@ class SearchHistoryIndexer:
             temporal_index=row[7]
         )
 
-# Global indexer instance
-search_history_indexer = SearchHistoryIndexer()
+    def __del__(self):
+        """Cleanup database connections"""
+        if hasattr(self._thread_local, 'conn'):
+            self._thread_local.conn.close()
+
+# Global indexer instance with thread-safe access
+search_history_indexer = SearchHistoryIndexer.get_instance()
