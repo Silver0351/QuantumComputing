@@ -275,11 +275,10 @@ def create_3d_topology_graph():
                 align='left',
                 namelength=-1
             ),
-            clickmode='event+select',
             showlegend=False
         ))
 
-    # Add neural pathways with enhanced flow visualization
+    # Add neural pathways with flow visualization
     for edge in edges:
         start = nodes[edge[0]]['pos']
         end = nodes[edge[1]]['pos']
@@ -388,13 +387,12 @@ def create_3d_topology_graph():
             font_size=14,
             font_family="Arial",
             bordercolor='rgba(0, 0, 0, 0.2)',
-            align='left',
+            align='left'
         ),
         margin=dict(l=0, r=0, t=0, b=0),
         showlegend=False,
         height=800,
-        paper_bgcolor='black',
-        clickmode='event+select'
+        paper_bgcolor='black'
     )
 
     return fig
