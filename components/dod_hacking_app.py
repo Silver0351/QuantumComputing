@@ -200,44 +200,42 @@ def render_dod_hacking_app():
 
     # Create a container for better metrics spacing
     with st.container():
-        col1, col2 = st.columns([1, 2])
-
-        with col1:
-            source_size = st.slider(
-                "Source Data Size (TB)", 
-                1, 10, 5,
-                help="Adjust to see how compression scales with input size"
-            )
+        # Source size control in its own row
+        source_size = st.slider(
+            "Source Data Size (TB)", 
+            1, 10, 5,
+            help="Adjust to see how compression scales with input size"
+        )
 
         theoretical = calculate_theoretical_capacity(source_size)
 
+        # Add spacing
+        st.write("")
+
+        # Metrics in full-width row with even spacing
+        st.subheader("Compression Metrics")
+
+        # Create three evenly spaced columns
+        col1, col2, col3 = st.columns([1, 1, 1])
+
+        with col1:
+            st.metric(
+                label="Compression Ratio",
+                value=f"{theoretical['compression_ratio']:,.0f}:1",
+                help="Ratio of original to compressed size",
+            )
         with col2:
-            st.write("### Compression Metrics")
-
-            # Add spacing between title and metrics
-            st.write("")
-
-            # Use a container for metrics with better spacing
-            with st.container():
-                metric_cols = st.columns(3)
-                with metric_cols[0]:
-                    st.metric(
-                        label="Compression Ratio",
-                        value=f"{theoretical['compression_ratio']:,.0f}:1",
-                        help="Ratio of original to compressed size",
-                    )
-                with metric_cols[1]:
-                    st.metric(
-                        label="Total States",
-                        value=f"{theoretical['total_states']:,.0f}",
-                        help="Number of quantum-inspired states used",
-                    )
-                with metric_cols[2]:
-                    st.metric(
-                        label="Decompression Time",
-                        value=f"{theoretical['decompression_time']*1000:.1f}ms",
-                        help="Time to reconstruct original data",
-                    )
+            st.metric(
+                label="Total States",
+                value=f"{theoretical['total_states']:,.0f}",
+                help="Number of quantum-inspired states used",
+            )
+        with col3:
+            st.metric(
+                label="Decompression Time",
+                value=f"{theoretical['decompression_time']*1000:.1f}ms",
+                help="Time to reconstruct original data",
+            )
 
     # Add vertical spacing between sections
     st.write("\n\n")
@@ -247,28 +245,28 @@ def render_dod_hacking_app():
     st.write("")  # Add spacing after title
 
     with st.container():
-        # Create columns for performance metrics with better spacing
-        perf_cols = st.columns(4)
+        # Create evenly spaced columns for performance metrics
+        col1, col2, col3, col4 = st.columns([1, 1, 1, 1])
 
-        with perf_cols[0]:
+        with col1:
             st.metric(
                 label="Processing Speed",
                 value=f"{theoretical['efficiency']*100:.1f}%",
                 help="System processing efficiency",
             )
-        with perf_cols[1]:
+        with col2:
             st.metric(
                 label="Memory Usage",
                 value=f"{source_size*2:.0f} GB",
                 help="Estimated memory requirements",
             )
-        with perf_cols[2]:
+        with col3:
             st.metric(
                 label="CPU Load",
                 value=f"{min(source_size*10, 90):.0f}%",
                 help="Expected CPU utilization",
             )
-        with perf_cols[3]:
+        with col4:
             st.metric(
                 label="Error Rate",
                 value=f"{(1-theoretical['efficiency'])*100:.2f}%",
