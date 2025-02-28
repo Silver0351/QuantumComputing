@@ -538,6 +538,144 @@ def get_node_explanation(node_name):
     }
     return explanations.get(node_name, "No explanation available.")
 
+def get_node_info(node_name):
+    """Get node information in formatted HTML"""
+    nodes = {
+        'input_layer': {
+            'text': "<b>Input Layer</b><br><br>" + 
+                   "<b>Neural Processing:</b><br>" +
+                   "• Feature normalization<br>" +
+                   "• Input dimensionality: 256<br>" +
+                   "• Batch processing<br><br>" +
+                   "<b>Current State:</b><br>" +
+                   "• Activation: ReLU<br>" +
+                   "• Dropout: 0.2<br>" +
+                   "• Batch Norm: Active"
+        },
+        'preprocessing': {
+            'text': "<b>Preprocessing</b><br><br>" +
+                   "<b>Operations:</b><br>" +
+                   "• Data cleaning<br>" +
+                   "• Normalization<br>" +
+                   "• Feature scaling<br><br>" +
+                   "<b>Status:</b><br>" +
+                   "• Active: True<br>" +
+                   "• Efficiency: 98%"
+        },
+        'feature_preparation': {
+            'text': "<b>Feature Preparation</b><br><br>" +
+                   "<b>Operations:</b><br>" +
+                   "• Feature engineering<br>" +
+                   "• Dimensionality reduction<br>" +
+                   "• Feature selection<br><br>" +
+                   "<b>Status:</b><br>" +
+                   "• Processing: Active<br>" +
+                   "• Efficiency: 95%"
+        },
+        'hidden_layer_1': {
+            'text': "<b>Hidden Layer 1</b><br><br>" +
+                   "<b>Architecture:</b><br>" +
+                   "• Neurons: 512<br>" +
+                   "• Activation: ReLU<br>" +
+                   "• Weight Init: He Normal<br><br>" +
+                   "<b>Performance:</b><br>" +
+                   "• Gradient Flow: Stable<br>" +
+                   "• Learning Rate: Adaptive"
+        },
+        'attention_module': {
+            'text': "<b>Attention Module</b><br><br>" +
+                   "<b>Operations:</b><br>" +
+                   "• Self-attention<br>" +
+                   "• Multi-head processing<br>" +
+                   "• Context aggregation<br><br>" +
+                   "<b>Metrics:</b><br>" +
+                   "• Heads: 8<br>" +
+                   "• Attention Score: High"
+        },
+        'transformer_block': {
+            'text': "<b>Transformer Block</b><br><br>" +
+                   "<b>Components:</b><br>" +
+                   "• Multi-head attention<br>" +
+                   "• Feed-forward network<br>" +
+                   "• Layer normalization<br><br>" +
+                   "<b>Status:</b><br>" +
+                   "• Processing: Active<br>" +
+                   "• Performance: Optimal"
+        },
+        'residual_block': {
+            'text': "<b>Residual Block</b><br><br>" +
+                   "<b>Functions:</b><br>" +
+                   "• Skip connections<br>" +
+                   "• Gradient flow<br>" +
+                   "• Feature preservation<br><br>" +
+                   "<b>Status:</b><br>" +
+                   "• Active paths: All<br>" +
+                   "• Performance: High"
+        },
+        'hidden_layer_2': {
+            'text': "<b>Hidden Layer 2</b><br><br>" +
+                   "<b>Architecture:</b><br>" +
+                   "• Neurons: 256<br>" +
+                   "• Activation: ReLU<br>" +
+                   "• Residual Connections<br><br>" +
+                   "<b>Status:</b><br>" +
+                   "• Gradient: Healthy<br>" +
+                   "• Features: Specialized"
+        },
+        'parallel_processing': {
+            'text': "<b>Parallel Processing</b><br><br>" +
+                   "<b>Computation:</b><br>" +
+                   "• GPU acceleration<br>" +
+                   "• Batch parallelization<br>" +
+                   "• Dynamic batching<br><br>" +
+                   "<b>Metrics:</b><br>" +
+                   "• Utilization: 85%<br>" +
+                   "• Throughput: Optimal"
+        },
+        'feature_extraction': {
+            'text': "<b>Feature Extraction</b><br><br>" +
+                   "<b>Operations:</b><br>" +
+                   "• Deep feature learning<br>" +
+                   "• Pattern recognition<br>" +
+                   "• Feature mapping<br><br>" +
+                   "<b>Status:</b><br>" +
+                   "• Precision: High<br>" +
+                   "• Features: Rich"
+        },
+        'normalization': {
+            'text': "<b>Normalization</b><br><br>" +
+                   "<b>Operations:</b><br>" +
+                   "• Batch normalization<br>" +
+                   "• Layer normalization<br>" +
+                   "• Feature scaling<br><br>" +
+                   "<b>Status:</b><br>" +
+                   "• Active: True<br>" +
+                   "• Performance: Optimal"
+        },
+        'optimization': {
+            'text': "<b>Optimization</b><br><br>" +
+                   "<b>Parameters:</b><br>" +
+                   "• Algorithm: Adam<br>" +
+                   "• Learning rate: 0.001<br>" +
+                   "• Weight decay: 1e-5<br><br>" +
+                   "<b>Performance:</b><br>" +
+                   "• Loss: Decreasing<br>" +
+                   "• Convergence: Stable"
+        },
+        'output_layer': {
+            'text': "<b>Output Layer</b><br><br>" +
+                   "<b>Architecture:</b><br>" +
+                   "• Neurons: 128<br>" +
+                   "• Activation: Softmax<br>" +
+                   "• Output dim: Task-specific<br><br>" +
+                   "<b>Status:</b><br>" +
+                   "• Confidence: High<br>" +
+                   "• Predictions: Ready"
+        }
+    }
+    node_key = node_name.lower().replace(" ", "_")
+    return nodes.get(node_key, {'text': 'Node information not available'})['text']
+
 def render_architecture():
     """Render the interactive neural network visualization"""
     st.title("Neural Network Architecture")
@@ -590,7 +728,7 @@ def render_architecture():
         # Display node information
         if selected_node:
             st.markdown("### Node Details")
-            st.markdown(nodes[selected_node.lower().replace(" ", "_")]['text'])
+            st.markdown(get_node_info(selected_node))
             st.markdown("### Detailed Description")
             st.markdown(get_node_explanation(selected_node))
 
