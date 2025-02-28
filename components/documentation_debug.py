@@ -58,6 +58,22 @@ def load_implementation_code(concept: str) -> str:
         st.error(f"Error loading code for {concept}: {str(e)}")
     return get_implementation_details(concept)  # Fallback to built-in implementation
 
+def display_readme(concept: str):
+    """Display README content in a formatted way"""
+    try:
+        if concept in REPO_PATHS:
+            readme_path = REPO_PATHS[concept]["docs"]
+            if os.path.exists(readme_path):
+                with open(readme_path, 'r') as f:
+                    content = f.read()
+                    st.markdown(content)
+            else:
+                st.warning(f"README file not found for {concept}")
+                st.markdown(get_concept_deep_dive(concept))  # Fallback to built-in content
+    except Exception as e:
+        st.error(f"Error displaying README: {str(e)}")
+        st.markdown(get_concept_deep_dive(concept))  # Fallback to built-in content
+
 def debug_documentation_viewer():
     """Debug viewer for documentation with enhanced concept explanations"""
     st.header("Quantum Computing Concepts Explorer")
@@ -90,10 +106,15 @@ def debug_documentation_viewer():
             if concept in REPO_PATHS:
                 code_path = REPO_PATHS[concept]["code"]
                 docs_path = REPO_PATHS[concept]["docs"]
-                st.markdown(f"""
-                - [View Implementation Code]({code_path})
-                - [View Concept Documentation]({docs_path})
-                """)
+
+                col1, col2 = st.columns(2)
+                with col1:
+                    if st.button("📖 View Documentation", key=f"docs_{concept}"):
+                        display_readme(concept)
+                with col2:
+                    if st.button("💻 View Implementation", key=f"code_{concept}"):
+                        code_content = load_implementation_code(concept)
+                        st.code(code_content, language="python")
 
             # Implementation code in expander
             with st.expander("🔍 View Implementation Details", expanded=False):
