@@ -110,6 +110,30 @@ REPO_PATHS = {
     },
     "quantum_compiler": {
         "code": "src/quantum/compiler.py",
+    },
+    "quantum_annealing": {
+        "code": "src/quantum/annealing.py",
+    },
+    "quantum_phase_estimation": {
+        "code": "src/quantum/phase_estimation.py",
+    },
+    "quantum_walks": {
+        "code": "src/quantum/walks.py",
+    },
+    "quantum_channels": {
+        "code": "src/quantum/channels.py",
+    },
+    "quantum_coherence": {
+        "code": "src/quantum/coherence.py",
+    },
+    "quantum_metrology": {
+        "code": "src/quantum/metrology.py",
+    },
+    "quantum_sensing": {
+        "code": "src/quantum/sensing.py",
+    },
+    "quantum_photonics": {
+        "code": "src/quantum/photonics.py",
     }
 }
 
@@ -336,6 +360,46 @@ def get_implementation_details(concept: str) -> str:
             def compile_circuit(self, circuit):
                 # ... compilation procedures ...
                 pass
+        ```
+        """,
+        "quantum_annealing": """
+        ```python
+        # Quantum Annealing Implementation (Placeholder)
+        ```
+        """,
+        "quantum_phase_estimation": """
+        ```python
+        # Quantum Phase Estimation Implementation (Placeholder)
+        ```
+        """,
+        "quantum_walks": """
+        ```python
+        # Quantum Walks Implementation (Placeholder)
+        ```
+        """,
+        "quantum_channels": """
+        ```python
+        # Quantum Channels Implementation (Placeholder)
+        ```
+        """,
+        "quantum_coherence": """
+        ```python
+        # Quantum Coherence Implementation (Placeholder)
+        ```
+        """,
+        "quantum_metrology": """
+        ```python
+        # Quantum Metrology Implementation (Placeholder)
+        ```
+        """,
+        "quantum_sensing": """
+        ```python
+        # Quantum Sensing Implementation (Placeholder)
+        ```
+        """,
+        "quantum_photonics": """
+        ```python
+        # Quantum Photonics Implementation (Placeholder)
         ```
         """
     }
@@ -973,7 +1037,7 @@ def get_concept_content(concept: str) -> str:
 
         ## Protocol Implementation
 
-        We support multiple quantum cryptographic protocols:
+        Wesupport multiple quantum cryptographic protocols:
 
         - BB84 quantum key distribution
         - E91 entanglement-based protocol
@@ -1618,6 +1682,253 @@ def get_concept_content(concept: str) -> str:
         - Circuit optimization
         - Hardware mapping
         - Performance improvement
+        """,
+        "quantum_annealing": """
+        # Quantum Annealing: Optimization through Quantum Evolution
+
+        Our quantum annealing implementation provides a specialized approach to solving 
+        optimization problems by leveraging quantum fluctuations and tunneling effects.
+
+        ## Core Principles
+
+        The annealing process utilizes:
+        - Quantum tunneling effects
+        - Adiabatic evolution
+        - Energy landscape exploration
+        - Ground state preparation
+
+        ## Implementation Features
+
+        Our system implements:
+        - Programmable annealing schedules
+        - Problem Hamiltonian encoding
+        - Real-time monitoring
+        - Result analysis tools
+
+        ## Applications
+
+        Quantum annealing solves:
+        - Combinatorial optimization
+        - Machine learning problems
+        - Portfolio optimization
+        - Route planning
+        """,
+
+        "quantum_phase_estimation": """
+        # Quantum Phase Estimation: Precision Quantum Measurements
+
+        Our quantum phase estimation implementation enables high-precision measurements 
+        of quantum phase differences, crucial for many quantum algorithms.
+
+        ## Core Components
+
+        The system includes:
+        - Controlled phase operations
+        - Quantum Fourier transforms
+        - Measurement protocols
+        - Error analysis tools
+
+        ## Implementation Details
+
+        Features include:
+        - Adaptive phase estimation
+        - Bayesian updates
+        - Real-time feedback
+        - Precision optimization
+
+        ## Applications
+
+        Phase estimation enables:
+        - Quantum chemistry calculations
+        - Period finding
+        - Eigenvalue estimation
+        - Quantum sensing
+        """,
+
+        "quantum_walks": """
+        # Quantum Walks: Quantum Enhanced Search and Transport
+
+        Our quantum walks implementation provides a framework for quantum-enhanced 
+        exploration of graph structures and search problems.
+
+        ## Walk Types
+
+        We support various quantum walks:
+        - Discrete-time walks
+        - Continuous-time walks
+        - Coined quantum walks
+        - Multi-particle walks
+
+        ## Implementation Features
+
+        The system includes:
+        - Graph structure definition
+        - Walk evolution simulation
+        - Measurement protocols
+        - Analysis tools
+
+        ## Applications
+
+        Quantum walks enable:
+        - Search algorithms
+        - Transport simulation
+        - Graph analysis
+        - Algorithm speedup
+        """,
+
+        "quantum_channels": """
+        # Quantum Channels: Modeling Quantum Evolution
+
+        Our quantum channels implementation provides a comprehensive framework for 
+        modeling quantum evolution and noise processes.
+
+        ## Channel Types
+
+        We support various channels:
+        - Depolarizing channels
+        - Amplitude damping
+        - Phase damping
+        - Generalized channels
+
+        ## Implementation Features
+
+        The system includes:
+        - Channel composition
+        - Process tomography
+        - Error analysis
+        - Fidelity metrics
+
+        ## Applications
+
+        Channels model:
+        - Noise processes
+        - System evolution
+        - Decoherence effects
+        - Error propagation
+        """,
+
+        "quantum_coherence": """
+        # Quantum Coherence: Managing Quantum Superposition
+
+        Our quantum coherence implementation provides tools for characterizing and 
+        maintaining quantum superposition states.
+
+        ## Core Features
+
+        We implement:
+        - Coherence measures
+        - Protection protocols
+        - Monitoring tools
+        - Recovery methods
+
+        ## Implementation Details
+
+        The system includes:
+        - Real-time monitoring
+        - Coherence preservation
+        - Error mitigation
+        - Performance analysis
+
+        ## Applications
+
+        Coherence management enables:
+        - Quantum computation
+        - Quantum sensing
+        - Quantum memory
+        - Quantum communication
+        """,
+
+        "quantum_metrology": """
+        # Quantum Metrology: Enhanced Measurement Precision
+
+        Our quantum metrology implementation leverages quantum effects to achieve 
+        unprecedented measurement precision.
+
+        ## Measurement Strategies
+
+        We implement:
+        - Entanglement-enhanced sensing
+        - Quantum parameter estimation
+        - Adaptive measurements
+        - Multi-parameter estimation
+
+        ## Implementation Features
+
+        The system includes:
+        - Precision calculations
+        - Resource optimization
+        - Error analysis
+        - Performance metrics
+
+        ## Applications
+
+        Quantum metrology enables:
+        - Atomic clocks
+        - Gravitational sensing
+        - Magnetic field detection
+        - Phase measurements
+        """,
+
+        "quantum_sensing": """
+        # Quantum Sensing: Detecting Physical Quantities
+
+        Our quantum sensing implementation utilizes quantum systems for ultra-sensitive 
+        detection of physical quantities.
+
+        ## Sensing Modalities
+
+        We support:
+        - Magnetic field sensing
+        - Electric field detection
+        - Temperature measurement
+        - Force detection
+
+        ## Implementation Features
+
+        The system includes:
+        - Sensor calibration
+        - Signal processing
+        - Noise reduction
+        - Data analysis
+
+        ## Applications
+
+        Quantum sensing enables:
+        - Medical imaging
+        - Navigation systems
+        - Material analysis
+        - Environmental monitoring
+        """,
+
+        "quantum_photonics": """
+        # Quantum Photonics: Light-Based Quantum Systems
+
+        Our quantum photonics implementation provides tools for manipulating and 
+        utilizing quantum states of light.
+
+        ## Core Components
+
+        We implement:
+        - Single-photon sources
+        - Quantum interference
+        - State manipulation
+        - Detection systems
+
+        ## Implementation Features
+
+        The system includes:
+        - Photon generation
+        - State preparation
+        - Measurement protocols
+        - Analysis tools
+
+        ## Applications
+
+        Quantum photonics enables:
+        - Quantum communication
+        - Quantum cryptography
+        - Quantum sensing
+        - Quantum computation
         """
     }
     return contents.get(concept, "Content being developed...")
@@ -1758,7 +2069,40 @@ def get_mathematical_framework(concept: str) -> List[Tuple[str, str]]:
         "quantum_compiler":[
             (r"Compilation process", "process"),
             (r"Circuit optimization", "optimization"),
+        ],
+        "quantum_annealing":[
+            (r"Ising Hamiltonian", "Ising Model"),
+            (r"Adiabatic evolution", "Adiabatic Process")
+        ],
+        "quantum_phase_estimation":[
+            (r"\theta = \frac{2\pi}{N}", "Phase"),
+            (r"QFT", "Quantum Fourier Transform")
+        ],
+        "quantum_walks":[
+            (r"U_W", "Walk Operator"),
+            (r"| \psi \rangle", "State")
+        ],
+        "quantum_channels":[
+            (r"\mathcal{E}(\rho)", "Channel Operator"),
+            (r"\rho", "Density Matrix")
+        ],
+        "quantum_coherence":[
+            (r"T_2", "Coherence Time"),
+            (r"\rho(t) = e^{-iHt}\rho e^{iHt}", "Time Evolution")
+        ],
+        "quantum_metrology":[
+            (r"\Delta \phi", "Phase Uncertainty"),
+            (r"N", "Number of Qubits")
+        ],
+        "quantum_sensing":[
+            (r"Sensitivity", "Sensitivity"),
+            (r"Noise", "Noise")
+        ],
+        "quantum_photonics":[
+            (r"| \psi \rangle", "Photon State"),
+            (r"\hat{a}^{\dagger}", "Creation Operator")
         ]
+
     }
     return equations.get(concept, [])
 
@@ -1864,6 +2208,78 @@ CONCEPT_CHECKLIST = {
         }
     },
     "quantum_compiler": {
+        "status": "in_progress",
+        "sections": {
+            "theoretical": True,
+            "architecture_integration": True,
+            "mathematical": False,
+            "formatting": True
+        }
+    },
+    "quantum_annealing": {
+        "status": "in_progress",
+        "sections": {
+            "theoretical": True,
+            "architecture_integration": True,
+            "mathematical": False,
+            "formatting": True
+        }
+    },
+    "quantum_phase_estimation": {
+        "status": "in_progress",
+        "sections": {
+            "theoretical": True,
+            "architecture_integration": True,
+            "mathematical": False,
+            "formatting": True
+        }
+    },
+    "quantum_walks": {
+        "status": "in_progress",
+        "sections": {
+            "theoretical": True,
+            "architecture_integration": True,
+            "mathematical": False,
+            "formatting": True
+        }
+    },
+    "quantum_channels": {
+        "status": "in_progress",
+        "sections": {
+            "theoretical": True,
+            "architecture_integration": True,
+            "mathematical": False,
+            "formatting": True
+        }
+    },
+    "quantum_coherence": {
+        "status": "in_progress",
+        "sections": {
+            "theoretical": True,
+            "architecture_integration": True,
+            "mathematical": False,
+            "formatting": True
+        }
+    },
+    "quantum_metrology": {
+        "status": "in_progress",
+        "sections": {
+            "theoretical": True,
+            "architecture_integration": True,
+            "mathematical": False,
+            "formatting": True
+        }
+    },
+    "quantum_sensing": {
+        "status": "in_progress",
+        "sections": {
+            "theoretical": True,
+            "architecture_integration": True,
+            "mathematical": False,
+            "formatting": True
+        }
+    },
+    "quantum_photonics": {
         "status": "in_progress",
         "sections": {
             "theoretical": True,
