@@ -56,6 +56,21 @@ REPO_PATHS = {
     },
     "quantum_error_mitigation": {
         "code": "src/quantum/error_mitigation.py",
+    },
+    "quantum_noise": {
+        "code": "src/quantum/noise.py",
+    },
+    "quantum_measurement": {
+        "code": "src/quantum/measurement.py",
+    },
+    "quantum_decoherence": {
+        "code": "src/quantum/decoherence.py",
+    },
+    "quantum_control": {
+        "code": "src/quantum/control.py",
+    },
+    "quantum_tomography": {
+        "code": "src/quantum/tomography.py",
     }
 }
 
@@ -756,6 +771,165 @@ def get_concept_content(concept: str) -> str:
         - Gate fidelity enhancement
         - State preparation optimization
         - Measurement accuracy increase
+        """,
+        "quantum_noise": """
+        # Quantum Noise: Understanding and Mitigating Environmental Effects
+
+        Quantum noise represents one of the fundamental challenges in quantum computing systems. 
+        Our implementation provides comprehensive tools for characterizing, modeling, and mitigating 
+        various types of quantum noise that affect our quantum systems.
+
+        ## Noise Characterization
+
+        We employ sophisticated techniques for identifying and measuring different noise sources:
+        - Coherent and incoherent noise processes
+        - Environmental coupling effects
+        - Control system imperfections
+        - Measurement-induced noise
+
+        ## Mitigation Strategies
+
+        Our framework implements various noise reduction approaches:
+        - Dynamical decoupling sequences
+        - Optimal control techniques
+        - Environmental isolation methods
+        - Feedback-based noise suppression
+
+        ## System Integration
+
+        The noise management system integrates seamlessly with other components:
+        - Real-time noise monitoring
+        - Adaptive error correction
+        - Performance optimization
+        - System calibration
+        """,
+
+        "quantum_measurement": """
+        # Quantum Measurement: Extracting Information from Quantum Systems
+
+        Our quantum measurement framework provides sophisticated tools for extracting information 
+        from quantum systems while minimizing unwanted disturbance. This critical component 
+        bridges the quantum and classical domains in our architecture.
+
+        ## Measurement Strategies
+
+        We implement various measurement approaches:
+        - Projective measurements
+        - Weak measurements
+        - Continuous monitoring
+        - Quantum non-demolition measurements
+
+        ## Implementation Details
+
+        Our measurement system features:
+        - High-fidelity readout
+        - Real-time feedback
+        - Error-robust protocols
+        - Efficient state discrimination
+
+        ## Data Processing
+
+        Advanced processing capabilities include:
+        - Signal filtering and analysis
+        - State reconstruction
+        - Error detection
+        - Measurement validation
+        """,
+
+        "quantum_decoherence": """
+        # Quantum Decoherence: Managing Quantum State Degradation
+
+        Decoherence management is crucial for maintaining quantum information integrity. Our 
+        implementation provides tools for understanding, tracking, and mitigating decoherence 
+        effects in quantum systems.
+
+        ## Decoherence Mechanisms
+
+        We analyze and address various decoherence channels:
+        - Phase decoherence
+        - Amplitude damping
+        - Thermal relaxation
+        - Environmental coupling
+
+        ## Protection Strategies
+
+        Our system implements multiple protection methods:
+        - Dynamical decoupling
+        - Decoherence-free subspaces
+        - Environmental engineering
+        - Quantum error correction
+
+        ## Monitoring and Control
+
+        Comprehensive monitoring capabilities include:
+        - Real-time coherence tracking
+        - Environment characterization
+        - System optimization
+        - Performance analysis
+        """,
+
+        "quantum_control": """
+        # Quantum Control: Precise Manipulation of Quantum Systems
+
+        Our quantum control framework enables precise manipulation of quantum systems through 
+        sophisticated control techniques. This system is essential for implementing quantum 
+        algorithms and maintaining quantum state quality.
+
+        ## Control Techniques
+
+        We implement advanced control methods:
+        - Optimal control theory
+        - Pulse shaping
+        - Feedback control
+        - Adaptive protocols
+
+        ## Implementation Features
+
+        The control system includes:
+        - Real-time feedback
+        - Error compensation
+        - System optimization
+        - Performance monitoring
+
+        ## Applications
+
+        Control capabilities support:
+        - Gate implementation
+        - State preparation
+        - Error suppression
+        - System calibration
+        """,
+
+        "quantum_tomography": """
+        # Quantum Tomography: Complete System Characterization
+
+        Our quantum tomography implementation provides tools for complete characterization 
+        of quantum states and processes. This capability is essential for system validation 
+        and optimization.
+
+        ## Tomography Methods
+
+        We support various tomography approaches:
+        - State tomography
+        - Process tomography
+        - Compressed sensing
+        - Adaptive protocols
+
+        ## Data Analysis
+
+        Advanced analysis capabilities include:
+        - Maximum likelihood estimation
+        - Error analysis
+        - Fidelity calculation
+        - Uncertainty quantification
+
+        ## System Integration
+
+        The tomography framework integrates with:
+        - Measurement systems
+        - Control protocols
+        - Calibration routines
+        - Validation tools
         """
     }
     return contents.get(concept, "Content being developed...")
@@ -924,7 +1098,12 @@ def get_implementation_details(concept: str) -> str:
         "quantum_entanglement": "Implementation details not available.",
         "quantum_teleportation": "Implementation details not available.",
         "quantum_cryptography": "Implementation details not available.",
-        "quantum_error_mitigation": "Implementation details not available."
+        "quantum_error_mitigation": "Implementation details not available.",
+        "quantum_noise": "Implementation details not available.",
+        "quantum_measurement": "Implementation details not available.",
+        "quantum_decoherence": "Implementation details not available.",
+        "quantum_control": "Implementation details not available.",
+        "quantum_tomography": "Implementation details not available."
     }
     return implementations.get(concept, "Implementation details not available.")
 
@@ -1013,7 +1192,12 @@ def get_mathematical_framework(concept: str) -> List[Tuple[str, str]]:
         "quantum_entanglement": [],
         "quantum_teleportation": [],
         "quantum_cryptography": [],
-        "quantum_error_mitigation": []
+        "quantum_error_mitigation": [],
+        "quantum_noise": [],
+        "quantum_measurement": [],
+        "quantum_decoherence": [],
+        "quantum_control": [],
+        "quantum_tomography": []
     }
     return frameworks.get(concept, [("No equations available", "No mathematical framework found")])
 
@@ -1151,6 +1335,51 @@ CONCEPT_CHECKLIST = {
             "theoretical": True,
             "architecture_integration": True,
             "mathematical": True,
+            "formatting": True
+        }
+    },
+    "quantum_noise": {
+        "status": "in_progress",
+        "sections": {
+            "theoretical": True,
+            "architecture_integration": True,
+            "mathematical": False,
+            "formatting": True
+        }
+    },
+    "quantum_measurement": {
+        "status": "in_progress",
+        "sections": {
+            "theoretical": True,
+            "architecture_integration": True,
+            "mathematical": False,
+            "formatting": True
+        }
+    },
+    "quantum_decoherence": {
+        "status": "in_progress",
+        "sections": {
+            "theoretical": True,
+            "architecture_integration": True,
+            "mathematical": False,
+            "formatting": True
+        }
+    },
+    "quantum_control": {
+        "status": "in_progress",
+        "sections": {
+            "theoretical": True,
+            "architecture_integration": True,
+            "mathematical": False,
+            "formatting": True
+        }
+    },
+    "quantum_tomography": {
+        "status": "in_progress",
+        "sections": {
+            "theoretical": True,
+            "architecture_integration": True,
+            "mathematical": False,
             "formatting": True
         }
     }
