@@ -1,5 +1,5 @@
 import streamlit as st
-from utils.documentation_database import populate_database, DocumentEntry
+from utils.documentation_database import populate_database
 from utils.code_library import CodeLibrary, CodeSegment, analyze_code_content
 from utils.math_renderer import render_math_equation
 from datetime import datetime
@@ -12,6 +12,10 @@ def debug_documentation_viewer():
     Debug viewer for documentation matching results with enhanced concept explanations
     """
     st.header("Documentation Analysis Debug View")
+
+    # Initialize session state for tracking open concept
+    if 'current_concept' not in st.session_state:
+        st.session_state.current_concept = None
 
     # Initialize debug log container
     if 'debug_logs' not in st.session_state:
@@ -73,9 +77,20 @@ def debug_documentation_viewer():
                         # Concept list with detailed explanations
                         st.write("### Concepts Found")
                         for concept, terms in doc.concepts.items():
-                            st.markdown(f"#### {concept.title()}")
-                            st.write(f"**Key Terms:** {', '.join(terms)}")
-                            st.write(get_detailed_concept_explanation(concept))
+                            # Create a unique key for each button
+                            button_key = f"{doc.title}_{concept}"
+
+                            # Check if this button should be expanded
+                            if st.button(f"🔍 {concept.title()}", key=button_key):
+                                # Close previously open concept and open this one
+                                st.session_state.current_concept = button_key
+
+                            # Show content if this concept is selected
+                            if st.session_state.current_concept == button_key:
+                                st.markdown("---")
+                                st.write(f"**Key Terms:** {', '.join(terms)}")
+                                st.write(get_detailed_concept_explanation(concept))
+                                st.markdown("---")
 
                     with col2:
                         st.subheader("Associated Code")
@@ -83,12 +98,8 @@ def debug_documentation_viewer():
                             try:
                                 code_segment = doc_db.code_library.get_segment(doc.related_file)
                                 if code_segment:
-                                    st.text_area(
-                                        "Code Implementation",
-                                        code_segment.content,
-                                        height=200,
-                                        key=f"code_{doc.title}"
-                                    )
+                                    st.code(code_segment.content, language="python")
+
                                     if code_segment.concepts:
                                         st.write("### Implementation Details")
                                         for concept, terms in code_segment.concepts.items():
@@ -101,13 +112,13 @@ def debug_documentation_viewer():
                                 st.error(f"Error loading code segment: {str(e)}")
 
                     # Content tabs with enhanced information
-                    tabs = st.tabs([
+                    theoretical_tab, implementation_tab, math_tab = st.tabs([
                         "Theoretical Foundation",
                         "Implementation Details",
                         "Mathematical Framework"
                     ])
 
-                    with tabs[0]:
+                    with theoretical_tab:
                         st.write("### Theoretical Background")
                         st.write(get_theoretical_background(doc.title))
                         # Add concept-specific theories
@@ -115,7 +126,7 @@ def debug_documentation_viewer():
                             st.write(f"#### {concept.title()}")
                             st.write(get_detailed_concept_explanation(concept))
 
-                    with tabs[1]:
+                    with implementation_tab:
                         st.write("### System Implementation")
                         st.write(get_implementation_overview(doc.title))
                         # Add concept-specific implementations
@@ -123,7 +134,7 @@ def debug_documentation_viewer():
                             st.write(f"#### {concept.title()}")
                             st.write(get_implementation_details(concept))
 
-                    with tabs[2]:
+                    with math_tab:
                         st.write("### Mathematical Framework")
                         for concept in doc.concepts:
                             st.write(f"#### {concept.title()}")
