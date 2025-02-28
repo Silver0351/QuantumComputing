@@ -134,6 +134,30 @@ REPO_PATHS = {
     },
     "quantum_photonics": {
         "code": "src/quantum/photonics.py",
+    },
+    "quantum_spectroscopy": {
+        "code": "src/quantum/spectroscopy.py",
+    },
+    "quantum_communications": {
+        "code": "src/quantum/communications.py",
+    },
+    "quantum_dynamics": {
+        "code": "src/quantum/dynamics.py",
+    },
+    "quantum_architecture": {
+        "code": "src/quantum/architecture.py",
+    },
+    "quantum_resource_estimation": {
+        "code": "src/quantum/resource_estimation.py",
+    },
+    "quantum_chemistry": {
+        "code": "src/quantum/chemistry.py",
+    },
+    "quantum_finance": {
+        "code": "src/quantum/finance.py",
+    },
+    "quantum_optimization_methods": {
+        "code": "src/quantum/optimization_methods.py",
     }
 }
 
@@ -400,6 +424,46 @@ def get_implementation_details(concept: str) -> str:
         "quantum_photonics": """
         ```python
         # Quantum Photonics Implementation (Placeholder)
+        ```
+        """,
+        "quantum_spectroscopy": """
+        ```python
+        #Quantum Spectroscopy Implementation (Placeholder)
+        ```
+        """,
+        "quantum_communications": """
+        ```python
+        #Quantum Communications Implementation (Placeholder)
+        ```
+        """,
+        "quantum_dynamics": """
+        ```python
+        #Quantum Dynamics Implementation (Placeholder)
+        ```
+        """,
+        "quantum_architecture": """
+        ```python
+        #Quantum Architecture Implementation (Placeholder)
+        ```
+        """,
+        "quantum_resource_estimation": """
+        ```python
+        #Quantum Resource Estimation Implementation (Placeholder)
+        ```
+        """,
+        "quantum_chemistry": """
+        ```python
+        #Quantum Chemistry Implementation (Placeholder)
+        ```
+        """,
+        "quantum_finance": """
+        ```python
+        #Quantum Finance Implementation (Placeholder)
+        ```
+        """,
+        "quantum_optimization_methods": """
+        ```python
+        #Quantum Optimization Methods Implementation (Placeholder)
         ```
         """
     }
@@ -1929,6 +1993,254 @@ def get_concept_content(concept: str) -> str:
         - Quantum cryptography
         - Quantum sensing
         - Quantum computation
+        """,
+        "quantum_spectroscopy": """
+        # Quantum Spectroscopy: Analyzing Quantum Systems
+
+        Our quantum spectroscopy implementation provides advanced tools for analyzing 
+        and characterizing quantum systems through their energy spectra and dynamic 
+        responses.
+
+        ## Spectroscopic Techniques
+
+        We implement various spectroscopic methods:
+        - Absorption spectroscopy
+        - Emission spectroscopy
+        - Raman spectroscopy
+        - Time-resolved spectroscopy
+
+        ## Implementation Features
+
+        The system includes:
+        - High-resolution measurements
+        - Multi-dimensional spectroscopy
+        - Quantum state tomography
+        - Dynamic response analysis
+
+        ## Applications
+
+        Quantum spectroscopy enables:
+        - Material characterization
+        - Chemical analysis
+        - State verification
+        - Process validation
+        """,
+
+        "quantum_communications": """
+        # Quantum Communications: Secure Information Transfer
+
+        Our quantum communications framework provides comprehensive tools for secure 
+        quantum information transfer across networks.
+
+        ## Communication Protocols
+
+        We implement various protocols:
+        - Quantum key distribution
+        - Quantum teleportation
+        - Entanglement distribution
+        - Quantum repeaters
+
+        ## Implementation Features
+
+        The system includes:
+        - Error correction
+        - Authentication
+        - Network routing
+        - Performance monitoring
+
+        ## Applications
+
+        Quantum communications enable:
+        - Secure key exchange
+        - Distributed computing
+        - Quantum networks
+        - Secure messaging
+        """,
+
+        "quantum_dynamics": """
+        # Quantum Dynamics: Evolution of Quantum Systems
+
+        Our quantum dynamics implementation provides tools for analyzing and 
+        controlling the time evolution of quantum systems.
+
+        ## Dynamic Methods
+
+        We support various approaches:
+        - Schrödinger evolution
+        - Master equations
+        - Quantum trajectories
+        - Open system dynamics
+
+        ## Implementation Features
+
+        The system includes:
+        - Time evolution simulation
+        - Decoherence modeling
+        - Control optimization
+        - State tracking
+
+        ## Applications
+
+        Quantum dynamics enables:
+        - Process optimization
+        - System control
+        - Error mitigation
+        - Performance prediction
+        """,
+
+        "quantum_architecture": """
+        # Quantum Architecture: System Design and Integration
+
+        Our quantum architecture implementation provides frameworks for designing 
+        and implementing quantum computing systems.
+
+        ## Design Principles
+
+        We focus on key aspects:
+        - Scalability
+        - Error resilience
+        - Resource efficiency
+        - System integration
+
+        ## Implementation Features
+
+        The system includes:
+        - Hardware abstraction
+        - Control systems
+        - Error management
+        - Performance optimization
+
+        ## Applications
+
+        Architecture design enables:
+        - System scaling
+        - Resource management
+        - Performance tuning
+        - Integration testing
+        """,
+
+        "quantum_resource_estimation": """
+        # Quantum Resource Estimation: Computing Requirements Analysis
+
+        Our quantum resource estimation framework provides tools for analyzing and 
+        optimizing quantum computing resource requirements.
+
+        ## Estimation Methods
+
+        We analyze various resources:
+        - Qubit requirements
+        - Gate counts
+        - Circuit depth
+        - Error correction overhead
+
+        ## Implementation Features
+
+        The system includes:
+        - Resource tracking
+        - Optimization tools
+        - Performance analysis
+        - Scaling predictions
+
+        ## Applications
+
+        Resource estimation enables:
+        - Algorithm optimization
+        - Hardware planning
+        - Performance forecasting
+        - Cost analysis
+        """,
+
+        "quantum_chemistry": """
+        # Quantum Chemistry: Molecular Simulation
+
+        Our quantum chemistry implementation provides tools for simulating and 
+        analyzing molecular systems using quantum computing.
+
+        ## Simulation Methods
+
+        We implement various approaches:
+        - Electronic structure calculation
+        - Molecular dynamics
+        - Reaction pathways
+        - Energy optimization
+
+        ## Implementation Features
+
+        The system includes:
+        - Hamiltonian construction
+        - State preparation
+        - Measurement protocols
+        - Result analysis
+
+        ## Applications
+
+        Quantum chemistry enables:
+        - Drug discovery
+        - Material design
+        - Reaction optimization
+        - Property prediction
+        """,
+
+        "quantum_finance": """
+        # Quantum Finance: Financial Modeling and Optimization
+
+        Our quantum finance implementation provides tools for solving complex 
+        financial problems using quantum computing.
+
+        ## Financial Methods
+
+        We implement various approaches:
+        - Portfolio optimization
+        - Risk analysis
+        - Option pricing
+        - Market simulation
+
+        ## Implementation Features
+
+        The system includes:
+        - Problem encoding
+        - Solution optimization
+        - Risk assessment
+        - Performance analysis
+
+        ## Applications
+
+        Quantum finance enables:
+        - Investment optimization
+        - Risk management
+        - Market analysis
+        - Trading strategies
+        """,
+
+        "quantum_optimization_methods": """
+        # Quantum Optimization Methods: Advanced Problem Solving
+
+        Our quantum optimization methods implementation provides specialized tools 
+        for solving complex optimization problems.
+
+        ## Optimization Techniques
+
+        We implement various methods:
+        - Quantum annealing
+        - Variational algorithms
+        - Adiabatic optimization
+        - Hybrid approaches
+
+        ## Implementation Features
+
+        The system includes:
+        - Problem encoding
+        - Algorithm selection
+        - Solution validation
+        - Performance analysis
+
+        ## Applications
+
+        Optimization methods enable:
+        - Logistics optimization
+        - Network design
+        - Resource allocation
+        - Schedule optimization
         """
     }
     return contents.get(concept, "Content being developed...")
@@ -2038,78 +2350,111 @@ def get_mathematical_framework(concept: str) -> List[Tuple[str, str]]:
             (r"Quantum validation", "validation"),
             (r"Validation methods", "methods"),
         ],
-        "quantum_hardware":[
+        "quantum_hardware": [
             (r"Qubit", "fundamental unit"),
             (r"Gate", "operation"),
         ],
-        "quantum_feedback":[
+        "quantum_feedback": [
             (r"Feedback loop", "control"),
             (r"Error correction", "mitigation"),
         ],
-        "quantum_calibration":[
+        "quantum_calibration": [
             (r"Calibration parameters", "parameters"),
             (r"Fidelity", "accuracy"),
         ],
-        "quantum_characterization":[
+        "quantum_characterization": [
             (r"Noise characterization", "noise"),
             (r"Gate characterization", "gates"),
         ],
-        "quantum_debugging":[
+        "quantum_debugging": [
             (r"Debugging tools", "tools"),
             (r"Error detection", "errors"),
         ],
-        "quantum_visualization":[
+        "quantum_visualization": [
             (r"Visualization techniques", "techniques"),
             (r"Data representation", "representation"),
         ],
-        "quantum_benchmarking":[
+        "quantum_benchmarking": [
             (r"Benchmarking metrics", "metrics"),
             (r"Performance evaluation", "evaluation"),
         ],
-        "quantum_compiler":[
+        "quantum_compiler": [
             (r"Compilation process", "process"),
             (r"Circuit optimization", "optimization"),
         ],
-        "quantum_annealing":[
+        "quantum_annealing": [
             (r"Ising Hamiltonian", "Ising Model"),
             (r"Adiabatic evolution", "Adiabatic Process")
         ],
-        "quantum_phase_estimation":[
+        "quantum_phase_estimation": [
             (r"\theta = \frac{2\pi}{N}", "Phase"),
             (r"QFT", "Quantum Fourier Transform")
         ],
-        "quantum_walks":[
+        "quantum_walks": [
             (r"U_W", "Walk Operator"),
             (r"| \psi \rangle", "State")
         ],
-        "quantum_channels":[
+        "quantum_channels": [
             (r"\mathcal{E}(\rho)", "Channel Operator"),
             (r"\rho", "Density Matrix")
         ],
-        "quantum_coherence":[
+        "quantum_coherence": [
             (r"T_2", "Coherence Time"),
             (r"\rho(t) = e^{-iHt}\rho e^{iHt}", "Time Evolution")
         ],
-        "quantum_metrology":[
+        "quantum_metrology": [
             (r"\Delta \phi", "Phase Uncertainty"),
             (r"N", "Number of Qubits")
         ],
-        "quantum_sensing":[
+        "quantum_sensing": [
             (r"Sensitivity", "Sensitivity"),
             (r"Noise", "Noise")
         ],
-        "quantum_photonics":[
+        "quantum_photonics": [
             (r"| \psi \rangle", "Photon State"),
             (r"\hat{a}^{\dagger}", "Creation Operator")
-        ]
+        ],
+        "quantum_spectroscopy": [
+            (r"E_n", "Energy Levels"),
+            (r"\omega", "Transition Frequency")
+        ],
+        "quantum_communications": [
+            (r"QKD", "Quantum Key Distribution"),
+            (r"Quantum Teleportation", "Quantum Teleportation")
+        ],
+        "quantum_dynamics": [
+            (r"i\hbar\frac{\partial}{\partial t}\ket{\psi} = \hat{H}\ket{\psi}", "Time-dependent Schrödinger equation"),
+            (r"\dot{\rho} = -i/\hbar[H,\rho] + \mathcal{L}(\rho)", "Lindblad master equation")
 
+        ],
+        "quantum_architecture": [
+            (r"Qubit layout", "Qubit arrangement"),
+            (r"Connectivity", "Coupling between qubits")
+        ],
+        "quantum_resource_estimation": [
+            (r"N", "Number of qubits"),
+            (r"C", "Circuit depth")
+        ],
+        "quantum_chemistry": [
+            (r"H", "Hamiltonian"),
+            (r"\psi", "Wave function")
+
+        ],
+        "quantum_finance": [
+            (r"Portfolio optimization", "Portfolio optimization"),
+            (r"Risk management", "Risk management")
+        ],
+        "quantum_optimization_methods": [
+            (r"Quantum Annealing", "Quantum Annealing"),
+            (r"Variational Quantum Eigensolver (VQE)", "Variational Quantum Eigensolver")
+        ]
     }
     return equations.get(concept, [])
 
 
 def print_concept_status():
     """Display the development status of each concept."""
-    st.write("## Development Status Checklist")
+    st.write("## Development StatusChecklist")
     for concept, data in CONCEPT_CHECKLIST.items():
         st.markdown(f"### {concept.title().replace('_', ' ')}")
         for section, status in data["sections"].items():
@@ -2280,6 +2625,78 @@ CONCEPT_CHECKLIST = {
         }
     },
     "quantum_photonics": {
+        "status": "in_progress",
+        "sections": {
+            "theoretical": True,
+            "architecture_integration": True,
+            "mathematical": False,
+            "formatting": True
+        }
+    },
+    "quantum_spectroscopy": {
+        "status": "in_progress",
+        "sections": {
+            "theoretical": True,
+            "architecture_integration": True,
+            "mathematical": False,
+            "formatting": True
+        }
+    },
+    "quantum_communications": {
+        "status": "in_progress",
+        "sections": {
+            "theoretical": True,
+            "architecture_integration": True,
+            "mathematical": False,
+            "formatting": True
+        }
+    },
+    "quantum_dynamics": {
+        "status": "in_progress",
+        "sections": {
+            "theoretical": True,
+            "architecture_integration": True,
+            "mathematical": False,
+            "formatting": True
+        }
+    },
+    "quantum_architecture": {
+        "status": "in_progress",
+        "sections": {
+            "theoretical": True,
+            "architecture_integration": True,
+            "mathematical": False,
+            "formatting": True
+        }
+    },
+    "quantum_resource_estimation": {
+        "status": "in_progress",
+        "sections": {
+            "theoretical": True,
+            "architecture_integration": True,
+            "mathematical": False,
+            "formatting": True
+        }
+    },
+    "quantum_chemistry": {
+        "status": "in_progress",
+        "sections": {
+            "theoretical": True,
+            "architecture_integration": True,
+            "mathematical": False,
+            "formatting": True
+        }
+    },
+    "quantum_finance": {
+        "status": "in_progress",
+        "sections": {
+            "theoretical": True,
+            "architecture_integration": True,
+            "mathematical": False,
+            "formatting": True
+        }
+    },
+    "quantum_optimization_methods": {
         "status": "in_progress",
         "sections": {
             "theoretical": True,
