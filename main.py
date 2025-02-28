@@ -2,7 +2,7 @@ import streamlit as st
 import graphviz as graphviz
 from components import code_analysis, architecture_viz, quantum_concepts
 from components.documentation_debug import debug_documentation_viewer
-from components.dod_hacking_app import render_dod_hacking_app
+from components.jail_break_app import render_jail_break_app  # Updated import
 from components.search_history_viewer import render_search_history
 from utils import code_highlighter
 from utils.ai_helper import ai_explainer
@@ -24,13 +24,13 @@ def main():
 
     st.title("Topological Quantum Architecture Documentation")
 
-    # Updated sidebar navigation to include Search History
+    # Updated sidebar navigation with new name
     st.sidebar.title("Navigation")
     section = st.sidebar.radio(
         "Select Section",
         ["Introduction", "Quantum Concepts", "Architecture", 
          "Interactive Examples", "Debug Documentation",
-         "Search History", "DOD Hacking App"]
+         "Search History", "Jail Break App"]  # Updated name
     )
 
     st.sidebar.progress(st.session_state.progress)
@@ -145,8 +145,8 @@ def main():
     elif section == "Search History":
         render_search_history()
 
-    elif section == "DOD Hacking App":
-        render_dod_hacking_app()
+    elif section == "Jail Break App":  # Updated section name
+        render_jail_break_app()  # Updated function call
 
 def create_architecture_diagram():
     """Create an enhanced architecture diagram"""
