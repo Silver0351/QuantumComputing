@@ -197,6 +197,27 @@ REPO_PATHS = {
     },
     "quantum_networking_protocols": {
         "code": "src/quantum/networking_protocols.py",
+    },
+    "quantum_holography": {
+        "code": "src/quantum/holography.py",
+    },
+    "quantum_thermodynamics": {
+        "code": "src/quantum/thermodynamics.py",
+    },
+    "quantum_game_theory": {
+        "code": "src/quantum/game_theory.py",
+    },
+    "quantum_contextuality": {
+        "code": "src/quantum/contextuality.py",
+    },
+    "quantum_foundations": {
+        "code": "src/quantum/foundations.py",
+    },
+    "quantum_biology": {
+        "code": "src/quantum/biology.py",
+    },
+    "quantum_cosmology": {
+        "code": "src/quantum/cosmology.py",
     }
 }
 
@@ -720,6 +741,225 @@ def get_implementation_details(concept: str) -> str:
         - Quantum simulation
         - Algorithm optimization
         - Data compression
+        """,
+
+        "quantum_holography": """
+        # Quantum Holography: Encoding Quantum Information in Space
+
+        Our quantum holography implementation explores the intersection of quantum 
+        information and holographic principles, providing new ways to encode and 
+        manipulate quantum information spatially.
+
+        ## Holographic Principles
+
+        We implement various approaches:
+        - Quantum state holography
+        - Holographic quantum memory
+        - Spatial quantum encoding
+        - Phase-space representations
+
+        ## Implementation Features
+
+        The system includes:
+        - Holographic encoding
+        - State reconstruction
+        - Error correction
+        - Spatial multiplexing
+
+        ## Applications
+
+        Quantum holography enables:
+        - Information storage
+        - State visualization
+        - Complex encoding
+        - Pattern recognition
+        """,
+
+        "quantum_thermodynamics": """
+        # Quantum Thermodynamics: Energy and Information
+
+        Our quantum thermodynamics implementation bridges quantum mechanics and 
+        thermodynamics, exploring fundamental relationships between energy, 
+        information, and quantum systems.
+
+        ## Thermodynamic Principles
+
+        We study various aspects:
+        - Quantum heat engines
+        - Information thermodynamics
+        - Fluctuation theorems
+        - Non-equilibrium dynamics
+
+        ## Implementation Features
+
+        The system includes:
+        - Work extraction
+        - Heat flow analysis
+        - Entropy calculations
+        - Efficiency optimization
+
+        ## Applications
+
+        Quantum thermodynamics enables:
+        - Energy harvesting
+        - Thermal computing
+        - Resource theories
+        - Process optimization
+        """,
+
+        "quantum_game_theory": """
+        # Quantum Game Theory: Strategic Quantum Interactions
+
+        Our quantum game theory implementation explores how quantum mechanics 
+        affects strategic decision-making and game-theoretical scenarios.
+
+        ## Game Types
+
+        We implement various games:
+        - Quantum prisoner's dilemma
+        - Quantum battleship
+        - Quantum auctions
+        - Entanglement games
+
+        ## Implementation Features
+
+        The system includes:
+        - Strategy analysis
+        - Quantum payoff calculations
+        - Nash equilibrium finding
+        - Entanglement utilization
+
+        ## Applications
+
+        Quantum games enable:
+        - Decision optimization
+        - Strategy development
+        - Resource allocation
+        - Conflict resolution
+        """,
+
+        "quantum_contextuality": """
+        # Quantum Contextuality: Non-Classical Behavior
+
+        Our quantum contextuality implementation explores one of the most 
+        fundamental non-classical aspects of quantum mechanics.
+
+        ## Contextual Features
+
+        We study various aspects:
+        - Measurement contexts
+        - Contextual inequalities
+        - State-independent contextuality
+        - Temporal contextuality
+
+        ## Implementation Features
+
+        The system includes:
+        - Context testing
+        - Inequality verification
+        - State preparation
+        - Measurement protocols
+
+        ## Applications
+
+        Contextuality enables:
+        - Resource verification
+        - Protocol design
+        - Quantum advantage
+        - Fundamental tests
+        """,
+
+        "quantum_foundations": """
+        # Quantum Foundations: Basic Principles and Interpretations
+
+        Our quantum foundations implementation explores the fundamental 
+        principles and interpretations of quantum mechanics.
+
+        ## Foundation Areas
+
+        We examine various aspects:
+        - Measurement problem
+        - Quantum ontology
+        - Causality
+        - Non-locality
+
+        ## Implementation Features
+
+        The system includes:
+        - Interpretational frameworks
+        - Experimental tests
+        - Theoretical models
+        - Conceptual analysis
+
+        ## Applications
+
+        Foundation studies enable:
+        - Protocol design
+        - Interpretation testing
+        - Resource theories
+        - Fundamental understanding
+        """,
+
+        "quantum_biology": """
+        # Quantum Biology: Quantum Effects in Living Systems
+
+        Our quantum biology implementation explores quantum phenomena in 
+        biological systems and their functional significance.
+
+        ## Biological Systems
+
+        We study various processes:
+        - Photosynthesis
+        - Enzyme catalysis
+        - Mutation mechanisms
+        - Neural quantum effects
+
+        ## Implementation Features
+
+        The system includes:
+        - Environment modeling
+        - Coherence analysis
+        - Energy transfer
+        - Process simulation
+
+        ## Applications
+
+        Quantum biology enables:
+        - Drug design
+        - Process optimization
+        - System understanding
+        - Bio-inspired quantum technology
+        """,
+
+        "quantum_cosmology": """
+        # Quantum Cosmology: Universe at Quantum Scale
+
+        Our quantum cosmology implementation explores the application of 
+        quantum mechanics to cosmological systems and early universe phenomena.
+
+        ## Cosmological Features
+
+        We study various aspects:
+        - Early universe
+        - Quantum gravity
+        - Cosmic inflation
+        - Space-time emergence
+
+        ## Implementation Features
+
+        The system includes:
+        - Universe modeling
+        - Quantum gravity effects
+        - Cosmological evolution
+        - Observable predictions
+
+        ## Applications
+
+        Quantum cosmology enables:
+        - Universe simulation
+        - Early-time modeling
+        - Fundamental theories
+        - Observable predictions
         """
     }
     return implementations.get(concept, "Implementation details not available.")
