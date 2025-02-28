@@ -854,14 +854,19 @@ def render_interactive_examples():
                     x=list(range(len(data))),
                     y=normalized,
                     name="Normalized Data",
-                    marker_color='rgb(31, 119, 180)')
+                    marker_color='rgb(31, 119, 180)'
                 ))
                 fig.update_layout(
                     title="Data Distribution",
                     xaxis_title="Index",
                     yaxis_title="Normalized Value",
                     height=300,
-                    showlegend=False
+                    showlegend=False,
+                    paper_bgcolor='black',
+                    plot_bgcolor='black',
+                    font=dict(color='white'),
+                    xaxis=dict(color='white', gridcolor='rgba(128,128,128,0.2)'),
+                    yaxis=dict(color='white', gridcolor='rgba(128,128,128,0.2)')
                 )
                 st.plotly_chart(fig, use_container_width=True)
 
@@ -922,7 +927,6 @@ def render_interactive_examples():
                 st.write("""
                 Our quantum-inspired compression system achieves remarkable compression ratios 
                 by encoding data into multi-dimensional state spaces. The system leverages:
-
                 1. **State Space Encoding**: Maps data to quantum-inspired amplitudes
                 2. **Phase Relationships**: Preserves data structure integrity
                 3. **Error Correction**: Ensures reliable decompression
