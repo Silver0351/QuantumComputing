@@ -58,7 +58,7 @@ def debug_documentation_viewer():
 
             # Display documents with enhanced explanations
             for doc in filtered_docs:
-                with st.expander(f"📄 {doc.title}"):
+                with st.expander(f"📄 {doc.title}", expanded=False):
                     col1, col2 = st.columns(2)
 
                     with col1:
@@ -70,13 +70,16 @@ def debug_documentation_viewer():
                             st.warning("No related code file found")
                             add_debug_log(f"No code file found for: {doc.title}")
 
-                        st.write("### Concepts Found:")
+                        # Concept list
+                        st.write("### Concepts Found")
                         for concept, terms in doc.concepts.items():
-                            with st.expander(f"🔍 {concept.title()}", expanded=True):
-                                st.write(f"**Key Terms:** {', '.join(terms)}")
-                                st.write("\n**Detailed Explanation:**")
-                                detailed_explanation = get_detailed_concept_explanation(concept)
-                                st.write(detailed_explanation)
+                            st.write(f"**{concept.title()}**")
+                            st.write(f"Key Terms: {', '.join(terms)}")
+
+                            # Display detailed explanation without nesting expanders
+                            st.markdown("#### Detailed Explanation")
+                            detailed_explanation = get_detailed_concept_explanation(concept)
+                            st.write(detailed_explanation)
 
                     with col2:
                         st.subheader("Associated Code")
@@ -91,10 +94,10 @@ def debug_documentation_viewer():
                                         key=f"code_{doc.title}"
                                     )
                                     if code_segment.concepts:
-                                        st.write("### Implementation Details:")
+                                        st.write("### Implementation Details")
                                         for concept, terms in code_segment.concepts.items():
-                                            st.write(f"**{concept}:**")
-                                            st.write(f"- Key components: {', '.join(terms)}")
+                                            st.write(f"**{concept}**")
+                                            st.write(f"Key components: {', '.join(terms)}")
                                             st.write(get_implementation_details(concept))
                                 else:
                                     st.warning(f"No matching code segment found for: {doc.related_file}")
@@ -111,16 +114,27 @@ def debug_documentation_viewer():
                     with tabs[0]:
                         st.write("### Theoretical Background")
                         st.write(get_theoretical_background(doc.title))
+                        # Add concept-specific theories
+                        for concept in doc.concepts:
+                            st.write(f"#### {concept.title()}")
+                            st.write(get_detailed_concept_explanation(concept))
 
                     with tabs[1]:
                         st.write("### System Implementation")
                         st.write(get_implementation_overview(doc.title))
+                        # Add concept-specific implementations
+                        for concept in doc.concepts:
+                            st.write(f"#### {concept.title()}")
+                            st.write(get_implementation_details(concept))
 
                     with tabs[2]:
-                        equations = get_mathematical_framework(doc.title)
-                        for eq, description in equations:
-                            st.write(f"**{description}:**")
-                            render_math_equation(eq)
+                        st.write("### Mathematical Framework")
+                        for concept in doc.concepts:
+                            st.write(f"#### {concept.title()}")
+                            equations = get_mathematical_framework(concept)
+                            for eq, description in equations:
+                                st.write(f"**{description}:**")
+                                render_math_equation(eq)
 
 def get_detailed_concept_explanation(concept: str) -> str:
     """Provide comprehensive explanations from readme files for quantum computing concepts"""
