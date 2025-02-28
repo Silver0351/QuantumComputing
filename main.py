@@ -23,12 +23,12 @@ def main():
 
     st.title("Topological Quantum Architecture Documentation")
 
-    # Sidebar navigation
+    # Sidebar navigation - Removed "Code Implementation" from the options
     st.sidebar.title("Navigation")
     section = st.sidebar.radio(
         "Select Section",
         ["Introduction", "Quantum Concepts", "Architecture", 
-         "Code Implementation", "Interactive Examples", "Debug Documentation",
+         "Interactive Examples", "Debug Documentation",
          "DOD Hacking App"]
     )
 
@@ -169,10 +169,6 @@ def main():
     elif section == "Architecture":
         architecture_viz.render_architecture()
         st.session_state.progress = 0.6
-
-    elif section == "Code Implementation":
-        code_analysis.render_implementation()
-        st.session_state.progress = 0.8
 
     elif section == "Interactive Examples":
         from components.interactive_examples import render_interactive_examples
