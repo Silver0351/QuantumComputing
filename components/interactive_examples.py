@@ -452,7 +452,9 @@ def render_interactive_examples():
                 3. **Error Correction**: Ensures reliable decompression
                 """)
             with col2:
-                if st.button("🤖 AI Explain", help="Get detailed explanation of compression mechanism"):
+                if st.button("🤖 AI Explain", 
+                           key="system_integration_ai_explain",
+                           help="Get detailed explanation of integration mechanism"):
                     explanation = "AI explanation would go here"
                     st.info(explanation)
 
@@ -548,7 +550,9 @@ def render_interactive_examples():
                 3. **Error Correction**: Ensures reliable decompression
                 """)
             with col2:
-                if st.button("🤖 AI Explain", help="Get detailed explanation of compression mechanism"):
+                if st.button("🤖 AI Explain", 
+                           key="compression_analysis_ai_explain",
+                           help="Get detailed explanation of compression mechanism"):
                     explanation = "AI explanation would go here"
                     st.info(explanation)
 
