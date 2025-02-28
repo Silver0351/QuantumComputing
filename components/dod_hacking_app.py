@@ -83,34 +83,52 @@ def render_dod_hacking_app():
     # Add custom CSS for metrics with adjusted sizes and spacing
     st.markdown("""
         <style>
+        /* Container styling */
         div[data-testid="metric-container"] {
             background-color: rgba(28, 131, 225, 0.1);
             border: 1px solid rgba(28, 131, 225, 0.1);
-            padding: 5px 15px;
+            padding: 10px;
             border-radius: 5px;
-            margin: 5px;
-            width: 100%;
-            overflow: hidden;
+            margin: 5px 0;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
         }
 
+        /* Label styling */
         div[data-testid="metric-container"] label {
-            font-size: 14px !important;
-            color: #0e1117;
-        }
-
-        div[data-testid="metric-container"] > div[data-testid="stMetricValue"] {
-            font-size: 14px !important;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        div[data-testid="metric-container"] > div[data-testid="stMetricDelta"] {
             font-size: 12px !important;
+            color: #0e1117;
+            margin-bottom: 5px;
+            font-weight: 500;
         }
 
+        /* Value styling */
+        div[data-testid="metric-container"] > div[data-testid="stMetricValue"] {
+            font-size: 13px !important;
+            font-weight: normal;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: visible;
+        }
+
+        /* Delta styling */
+        div[data-testid="metric-container"] > div[data-testid="stMetricDelta"] {
+            font-size: 11px !important;
+            margin-top: 3px;
+        }
+
+        /* Column styling */
         div[data-testid="column"] {
-            padding: 0 5px;
+            padding: 0 3px;
+        }
+
+        /* Stmetric styling */
+        div[data-testid="stMetricValue"] > div {
+            white-space: nowrap;
+            overflow: visible;
+            text-overflow: unset;
+            max-width: none;
         }
         </style>
     """, unsafe_allow_html=True)
