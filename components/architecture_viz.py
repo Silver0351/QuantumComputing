@@ -224,7 +224,14 @@ def create_3d_topology_graph():
                 bgcolor='white',
                 font_size=14,
                 font_family="Arial",
-                align='left'
+                align='left',
+                namelength=-1,  # Show full name
+                bordercolor='rgba(0, 0, 0, 0.2)',
+                font=dict(
+                    size=13,
+                    family="Arial",
+                    color='black'
+                )
             ),
             showlegend=False
         ))
@@ -297,23 +304,61 @@ def create_3d_topology_graph():
             showlegend=False
         ))
 
-    # Update layout for enhanced 3D visualization
+    # Update layout for enhanced 3D visualization with grid
     fig.update_layout(
         scene=dict(
-            xaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
-            yaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
-            zaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
+            xaxis=dict(
+                showgrid=True,
+                gridwidth=1,
+                gridcolor='rgba(128, 128, 128, 0.2)',
+                zeroline=True,
+                zerolinewidth=2,
+                zerolinecolor='rgba(128, 128, 128, 0.4)',
+                showline=True,
+                showticklabels=True,
+                title='Layer Depth'
+            ),
+            yaxis=dict(
+                showgrid=True,
+                gridwidth=1,
+                gridcolor='rgba(128, 128, 128, 0.2)',
+                zeroline=True,
+                zerolinewidth=2,
+                zerolinecolor='rgba(128, 128, 128, 0.4)',
+                showline=True,
+                showticklabels=True,
+                title='Feature Space'
+            ),
+            zaxis=dict(
+                showgrid=True,
+                gridwidth=1,
+                gridcolor='rgba(128, 128, 128, 0.2)',
+                zeroline=True,
+                zerolinewidth=2,
+                zerolinecolor='rgba(128, 128, 128, 0.4)',
+                showline=True,
+                showticklabels=True,
+                title='Processing Depth'
+            ),
             camera=dict(
                 up=dict(x=0, y=0, z=1),
                 center=dict(x=0, y=0, z=0),
                 eye=dict(x=2, y=2, z=1.5)
             ),
-            bgcolor='rgba(0,0,0,0)'
+            bgcolor='rgba(255, 255, 255, 0.95)'
+        ),
+        hoverdistance=100,  # Increase hover detection distance
+        hoverlabel=dict(
+            bgcolor='white',
+            font_size=14,
+            font_family="Arial",
+            bordercolor='rgba(0, 0, 0, 0.1)',
+            align='left',
         ),
         margin=dict(l=0, r=0, t=0, b=0),
         showlegend=False,
         height=800,
-        paper_bgcolor='rgba(0,0,0,0)'
+        paper_bgcolor='rgba(255, 255, 255, 0.95)'
     )
 
     return fig
