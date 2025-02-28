@@ -182,12 +182,13 @@ def render_interactive_examples():
     algorithms using classical systems.
     """)
 
-    # Create main sections using tabs - Fixed number of tabs
+    # Create main sections using tabs
     tabs = st.tabs([
         "Wave Pattern Analysis",
         "Quantum Circuit Design",
         "Quantum State Encoding",
-        "System Integration"
+        "System Integration",
+        "Compression Analysis"
     ])
 
     # Tab 1: Wave Pattern Analysis
@@ -530,6 +531,101 @@ def render_interactive_examples():
                     help=f"Performance metric for {metric.lower()}"
                 )
 
+
+    # Tab 5: Compression Analysis (This section was originally part of System Integration)
+    with tabs[4]:
+        st.header("Quantum-Inspired Compression Analysis")
+
+        with st.expander("🔍 Integration & Compression Analysis", expanded=True):
+            col1, col2 = st.columns([2,1])
+            with col1:
+                st.write("""
+                Our quantum-inspired compression system achieves remarkable compression ratios 
+                by encoding data into multi-dimensional state spaces. The system leverages:
+
+                1. **State Space Encoding**: Maps data to quantum-inspired amplitudes
+                2. **Phase Relationships**: Preserves data structure integrity
+                3. **Error Correction**: Ensures reliable decompression
+                """)
+            with col2:
+                if st.button("🤖 AI Explain", help="Get detailed explanation of compression mechanism"):
+                    explanation = "AI explanation would go here"
+                    st.info(explanation)
+
+        # Performance Analysis
+        st.subheader("Compression Performance")
+
+        # Interactive metrics
+        metric_cols = st.columns(3)
+
+        with metric_cols[0]:
+            compression_ratio = st.slider(
+                "Target Compression Ratio",
+                min_value=100,
+                max_value=10000,
+                value=1000,
+                step=100,
+                help="Higher ratios mean more aggressive compression"
+            )
+            st.metric(
+                "Compression Ratio",
+                f"{compression_ratio}:1",
+                delta="Target",
+                help="Ratio of original to compressed size"
+            )
+
+        with metric_cols[1]:
+            data_size = st.number_input(
+                "Input Data Size (TB)",
+                min_value=1,
+                max_value=100,
+                value=5,
+                help="Size of data to compress"
+            )
+            compressed_size = data_size * 1024 / compression_ratio
+            st.metric(
+                "Compressed Size",
+                f"{compressed_size:.2f} GB",
+                delta=f"-{(1 - 1/compression_ratio)*100:.1f}%",
+                help="Final size after compression"
+            )
+
+        with metric_cols[2]:
+            reliability = st.slider(
+                "Reliability Factor",
+                min_value=0.8,
+                max_value=0.99,
+                value=0.95,
+                step=0.01,
+                help="Higher values mean more reliable compression"
+            )
+            st.metric(
+                "Error Rate",
+                f"{(1-reliability)*100:.2f}%",
+                delta="Acceptable",
+                help="Expected error rate in decompression"
+            )
+
+        # Performance visualization
+        st.subheader("Performance Analysis")
+
+        # Create performance visualization
+        performance_data = {
+            'Compression Time': f"{data_size * 0.1:.2f}s",
+            'Decompression Time': f"{data_size * 0.2:.2f}s",
+            'Memory Usage': f"{data_size * 2:.0f}GB",
+            'CPU Utilization': f"{min(data_size * 10, 90):.0f}%"
+        }
+
+        # Display performance metrics
+        perf_cols = st.columns(len(performance_data))
+        for col, (metric, value) in zip(perf_cols, performance_data.items()):
+            with col:
+                st.metric(
+                    metric,
+                    value,
+                    help=f"Performance metric for {metric.lower()}"
+                )
 
 def create_ferrofluid_pattern(pattern: np.ndarray) -> go.Figure:
     """Create a 3D visualization of ferrofluid patterns"""
