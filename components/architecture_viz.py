@@ -231,7 +231,7 @@ def create_3d_topology_graph():
     # Create the 3D visualization
     fig = go.Figure()
 
-    # Add nodes with click events instead of hover
+    # Add nodes with click events
     for node_id, node in nodes.items():
         # Create state space sphere
         theta = np.linspace(0, 2*np.pi, 30)
@@ -251,7 +251,7 @@ def create_3d_topology_graph():
             hoverinfo='skip'
         ))
 
-        # Add node marker with click interaction
+        # Add clickable node marker
         fig.add_trace(go.Scatter3d(
             x=[node['pos'][0]],
             y=[node['pos'][1]],
@@ -374,18 +374,10 @@ def create_3d_topology_graph():
             ),
             bgcolor='black'
         ),
-        hoverdistance=100,
-        hoverlabel=dict(
-            bgcolor='white',
-            font_size=14,
-            font_family="Arial",
-            bordercolor='rgba(0, 0, 0, 0.2)',
-            align='left'
-        ),
         margin=dict(l=0, r=0, t=0, b=0),
         showlegend=False,
         height=800,
-        paper_bgcolor='black'
+        paper_bgcolor='black',
     )
 
     return fig
@@ -582,34 +574,33 @@ def render_architecture():
         • Double-click to reset view
         """)
 
-    # Create placeholder for node information
-    info_container = st.container()
+        # Display the visualization
+        fig = create_3d_topology_graph()
 
-    with info_container:
-        st.markdown("### Node Information")
-        st.markdown("Click on a node to see its details")
+        # Create placeholder for node information
+        node_info = st.empty()
 
-    # Display the visualization
-    fig = create_3d_topology_graph()
+        # Handle click events
+        clicked_point = st.plotly_chart(
+            fig,
+            use_container_width=True,
+            key='network_viz',
+            config={
+                'displayModeBar': True,
+                'scrollZoom': True,
+            }
+        )
 
-    # Handle click events with Plotly callback
-    selected_node = st.plotly_chart(
-        fig,
-        use_container_width=True,
-        key='network_viz',
-        config={
-            'displayModeBar': True,
-            'scrollZoom': True,
-        }
-    )
+        # Show node information when clicked
+        if st.session_state.get('clicked_node_info'):
+            node_info.markdown(st.session_state.clicked_node_info)
 
-    # Update info container when node is clicked
-    if selected_node and 'points' in selected_node:
-        for point in selected_node['points']:
+        # Update session state when a node is clicked
+        if clicked_point and 'points' in clicked_point and len(clicked_point['points']) > 0:
+            point = clicked_point['points'][0]
             if 'customdata' in point:
-                with info_container:
-                    st.markdown("### Node Details")
-                    st.markdown(point['customdata'])
+                st.session_state.clicked_node_info = point['customdata']
+                node_info.markdown(point['customdata'])
 
     with col2:
         st.subheader("Architecture Overview")
