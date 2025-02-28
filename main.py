@@ -29,7 +29,7 @@ def main():
         "Select Section",
         ["Introduction", "Quantum Concepts", "Architecture", 
          "Interactive Examples", "Debug Documentation",
-         "Jail Break App"]  # Removed Search History
+         "Secret App"]  # Updated section name
     )
 
     st.sidebar.progress(st.session_state.progress)
@@ -141,7 +141,7 @@ def main():
     elif section == "Debug Documentation":
         debug_documentation_viewer()
 
-    elif section == "Jail Break App":  # Updated section name
+    elif section == "Secret App":  # Updated section condition
         render_jail_break_app()
 
 def create_architecture_diagram():
