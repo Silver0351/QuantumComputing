@@ -554,32 +554,95 @@ def get_implementation_details(concept: str) -> str:
         topological quantum protection, paving the way for more robust and scalable 
         quantum computing systems.
         """,
-        "error_correction": '''
-        ```python
-        class ErrorCorrection:
-            def __init__(self, code_distance: int):
-                """Initialize the error correction system."""
-                self.code_distance = code_distance
-                self.stabilizers = self._initialize_stabilizers()
-                self.correction_rules = self._build_correction_rules()
+        "error_correction": """
+        # Quantum Error Correction: Protecting Quantum Information
 
-            def _initialize_stabilizers(self) -> List[str]:
-                """Set up the stabilizer generators."""
-                return [f"S{i}" for i in range(self.code_distance**2)]
+        Our quantum error correction implementation provides a robust framework for detecting 
+        and correcting errors in quantum computations. This critical component ensures the 
+        reliability and scalability of our quantum computing platform.
 
-            def detect_errors(self, state: np.ndarray) -> Dict[str, float]:
-                """Measure stabilizers to detect errors."""
-                results = {}
-                for stabilizer in self.stabilizers:
-                    results[stabilizer] = self._measure_stabilizer(state, stabilizer)
-                return results
+        ## Understanding Quantum Error Correction
 
-            def correct_errors(self, state: np.ndarray, syndrome: Dict[str, float]) -> np.ndarray:
-                """Apply error correction based on syndrome."""
-                correction = self._determine_correction(syndrome)
-                return self._apply_correction(state, correction)
-        ```
-        ''',
+        Unlike classical error correction, quantum error correction must overcome unique 
+        challenges posed by the quantum nature of information:
+        - The no-cloning theorem prevents simple backup copies
+        - Measurements can disturb quantum states
+        - Errors can be continuous rather than discrete
+        - Multiple error types (bit flips, phase flips, etc.) must be handled
+
+        Our implementation addresses these challenges through sophisticated error detection 
+        and correction protocols.
+
+        ## Implementation Architecture
+
+        Our error correction system comprises several integrated components:
+
+        ### Error Detection
+        Advanced error detection mechanisms include:
+        - Syndrome measurements
+        - Parity checks
+        - Stabilizer measurements
+        - Continuous monitoring
+
+        ### Error Classification
+        Sophisticated error analysis capabilities:
+        - Error type identification
+        - Error rate estimation
+        - Correlation analysis
+        - Pattern recognition
+
+        ### Correction Protocols
+        Comprehensive error correction strategies:
+        - Surface code implementation
+        - Topological code support
+        - Active error correction
+        - Passive error suppression
+
+        ## System Integration
+
+        The error correction module integrates seamlessly with other platform components:
+
+        ### Hardware Interface
+        Direct coupling with quantum hardware:
+        - Real-time monitoring
+        - Fast feedback loops
+        - Adaptive correction
+        - Hardware-specific optimization
+
+        ### Control Systems
+        Sophisticated control mechanisms:
+        - Error tracking
+        - Correction scheduling
+        - Resource management
+        - Performance optimization
+
+        ### Analysis Tools
+        Comprehensive system analysis:
+        - Error rate tracking
+        - Performance metrics
+        - Quality assessment
+        - System validation
+
+        ## Real-World Applications
+
+        Our error correction implementation enables:
+
+        - **Large-Scale Quantum Computing**: Maintaining coherence in large qubit systems
+        - **Quantum Memory**: Protected storage of quantum information
+        - **Quantum Communication**: Error-resistant quantum state transfer
+        - **Fault-Tolerant Computing**: Reliable quantum computations
+
+        ## Future Developments
+
+        We continue to enhance our error correction capabilities:
+        - Advanced code implementations
+        - Machine learning integration
+        - Hardware-specific optimizations
+        - Performance improvements
+
+        Through ongoing research and development, we're pushing the boundaries of quantum 
+        error correction, making reliable quantum computation a reality.
+        """,
         "system_integration": '''
         ```python
         class QuantumClassicalInterface:
