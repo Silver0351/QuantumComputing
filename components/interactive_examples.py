@@ -72,7 +72,7 @@ def create_quantum_circuit_visualization(num_qubits: int = 3, selected_gate: str
     fig = go.Figure()
 
     # Define circuit components
-    steps = 4
+    steps = 6  # Increased number of steps for more complex circuits
 
     # Create qubit lines
     for i in range(num_qubits):
@@ -93,51 +93,61 @@ def create_quantum_circuit_visualization(num_qubits: int = 3, selected_gate: str
             font=dict(size=14, color='white')
         )
 
-    # Add gates based on selection
+    # Add gates based on selection with more complex configurations
     gates = []
     if selected_gate == "Hadamard":
         gates = [
             {'type': 'H', 'qubit': 0, 'step': 1},
-            {'type': 'H', 'qubit': 1, 'step': 2}
+            {'type': 'H', 'qubit': 1, 'step': 2},
+            {'type': 'CNOT', 'control': 0, 'target': 1, 'step': 3},
+            {'type': 'H', 'qubit': 2, 'step': 3},
+            {'type': 'M', 'qubit': 0, 'step': 4},  # Added measurement
+            {'type': 'M', 'qubit': 1, 'step': 4}
         ]
     elif selected_gate == "CNOT":
         gates = [
-            {'type': 'CNOT', 'control': 0, 'target': 1, 'step': 2}
+            {'type': 'H', 'qubit': 0, 'step': 1},
+            {'type': 'CNOT', 'control': 0, 'target': 1, 'step': 2},
+            {'type': 'CNOT', 'control': 1, 'target': 2, 'step': 3},
+            {'type': 'H', 'qubit': 0, 'step': 4},
+            {'type': 'M', 'qubit': 1, 'step': 5}  # Added measurement
         ]
     elif selected_gate == "Phase":
         gates = [
             {'type': 'S', 'qubit': 0, 'step': 1},
-            {'type': 'S', 'qubit': 1, 'step': 2}
+            {'type': 'H', 'qubit': 1, 'step': 1},
+            {'type': 'CNOT', 'control': 0, 'target': 1, 'step': 2},
+            {'type': 'S', 'qubit': 1, 'step': 3},
+            {'type': 'H', 'qubit': 1, 'step': 4},
+            {'type': 'M', 'qubit': 1, 'step': 5}  # Added measurement
         ]
     elif selected_gate == "Toffoli":
         gates = [
-            {'type': 'Toffoli', 'control1': 0, 'control2': 1, 'target': 2, 'step': 2}
+            {'type': 'H', 'qubit': 0, 'step': 1},
+            {'type': 'Toffoli', 'control1': 0, 'control2': 1, 'target': 2, 'step': 2},
+            {'type': 'CNOT', 'control': 1, 'target': 2, 'step': 3},
+            {'type': 'H', 'qubit': 2, 'step': 4},
+            {'type': 'M', 'qubit': 2, 'step': 5}  # Added measurement
         ]
 
-    # Draw gates
+    # Draw gates with enhanced visualization
     for gate in gates:
-        if 'control' in gate:  # CNOT gate
-            fig.add_trace(go.Scatter(
-                x=[gate['step'], gate['step']],
-                y=[gate['control'], gate['target']],
-                mode='lines',
-                line=dict(color='white', width=2),
-                showlegend=False
-            ))
-            fig.add_trace(go.Scatter(
-                x=[gate['step']],
-                y=[gate['control']],
-                mode='markers',
-                marker=dict(size=10, color='white'),
-                showlegend=False
-            ))
+        if gate['type'] == 'M':  # Measurement gate
             fig.add_shape(
-                type='circle',
+                type='rect',
                 x0=gate['step']-0.2,
-                y0=gate['target']-0.2,
+                y0=gate['qubit']-0.2,
                 x1=gate['step']+0.2,
-                y1=gate['target']+0.2,
-                line=dict(color='white', width=2)
+                y1=gate['qubit']+0.2,
+                line=dict(color='white', width=2),
+                fillcolor='rgba(255,0,0,0.3)'
+            )
+            fig.add_annotation(
+                x=gate['step'],
+                y=gate['qubit'],
+                text='M',
+                showarrow=False,
+                font=dict(size=12, color='white')
             )
         elif 'control1' in gate:  # Toffoli gate
             fig.add_trace(go.Scatter(
@@ -169,6 +179,29 @@ def create_quantum_circuit_visualization(num_qubits: int = 3, selected_gate: str
                 y1=gate['target']+0.2,
                 line=dict(color='white', width=2)
             )
+        elif 'control' in gate:  # CNOT gate
+            fig.add_trace(go.Scatter(
+                x=[gate['step'], gate['step']],
+                y=[gate['control'], gate['target']],
+                mode='lines',
+                line=dict(color='white', width=2),
+                showlegend=False
+            ))
+            fig.add_trace(go.Scatter(
+                x=[gate['step']],
+                y=[gate['control']],
+                mode='markers',
+                marker=dict(size=10, color='white'),
+                showlegend=False
+            ))
+            fig.add_shape(
+                type='circle',
+                x0=gate['step']-0.2,
+                y0=gate['target']-0.2,
+                x1=gate['step']+0.2,
+                y1=gate['target']+0.2,
+                line=dict(color='white', width=2)
+            )
         else:  # Single qubit gate
             fig.add_shape(
                 type='rect',
@@ -177,7 +210,7 @@ def create_quantum_circuit_visualization(num_qubits: int = 3, selected_gate: str
                 x1=gate['step']+0.2,
                 y1=gate['qubit']+0.2,
                 line=dict(color='white', width=2),
-                fillcolor='rgba(0,0,0,0.5)'
+                fillcolor='rgba(0,0,255,0.3)'
             )
             fig.add_annotation(
                 x=gate['step'],
@@ -187,7 +220,7 @@ def create_quantum_circuit_visualization(num_qubits: int = 3, selected_gate: str
                 font=dict(size=12, color='white')
             )
 
-    # Update layout with dark theme
+    # Update layout with enhanced dark theme
     fig.update_layout(
         title=dict(
             text="Quantum Circuit Visualization",
@@ -788,7 +821,7 @@ def render_interactive_examples():
         st.plotly_chart(fig, use_container_width=True)
 
         # Show quantum state representation
-        st.subheader("Quantum State Representation")
+st.subheader("Quantum State Representation")
         with st.expander("🔬 State Analysis", expanded=True):
             total_amplitude = sum(amplitudes)
             normalized_amps = [amp/total_amplitude for amp in amplitudes]
@@ -1140,31 +1173,102 @@ def render_interactive_examples():
 
         # Add performance metrics with enhanced styling
         st.subheader("Error Correction Performance")
+
+        # Add interactive controls for performance metrics
+        col1, col2 = st.columns(2)
+        with col1:
+            detection_rate = st.slider(
+                "Error Detection Threshold",
+                min_value=90.0,
+                max_value=99.9,
+                value=99.9,
+                step=0.1,
+                help="Target error detection rate",
+                key="error_detection_rate"
+            )
+
+            correction_accuracy = st.slider(
+                "Correction Accuracy Target",
+                min_value=90.0,
+                max_value=99.9,
+                value=98.5,
+                step=0.1,
+                help="Target correction accuracy",
+                key="correction_accuracy"
+            )
+
+        with col2:
+            state_fidelity = st.slider(
+                "Quantum State Fidelity",
+                min_value=0.900,
+                max_value=0.999,
+                value=0.995,
+                step=0.001,
+                help="Target state fidelity",
+                key="state_fidelity"
+            )
+
+            error_threshold = st.slider(
+                "Error Threshold",
+                min_value=0.001,
+                max_value=0.100,
+                value=0.010,
+                step=0.001,
+                help="Maximum acceptable error rate",
+                key="error_threshold"
+            )
+
+        # Display performance metrics with updated values
         metrics = st.columns(3)
 
         with metrics[0]:
             st.metric(
                 "Error Detection Rate",
-                "99.9%",
-                delta="Optimal",
+                f"{detection_rate}%",
+                delta="Optimal" if detection_rate > 99.0 else "Needs Improvement",
                 help="Percentage of errors successfully detected"
             )
 
         with metrics[1]:
             st.metric(
                 "Correction Accuracy",
-                "98.5%",
-                delta="High",
+                f"{correction_accuracy}%",
+                delta="High" if correction_accuracy > 98.0 else "Moderate",
                 help="Percentage of errors correctly fixed"
             )
 
         with metrics[2]:
             st.metric(
                 "Quantum State Fidelity",
-                "0.995",
-                delta="Excellent",
+                f"{state_fidelity:.3f}",
+                delta="Excellent" if state_fidelity > 0.99 else "Good",
                 help="Fidelity of the corrected quantum state"
             )
+
+        # Add performance analysis
+        st.write("### Performance Analysis")
+
+        if detection_rate > 99.0 and correction_accuracy > 98.0 and state_fidelity > 0.99:
+            st.success("""
+            The error correction system is performing optimally:
+            - High error detection rate ensures reliable error identification
+            - Strong correction accuracy maintains quantum information
+            - Excellent state fidelity indicates minimal information loss
+            """)
+        elif detection_rate > 95.0 and correction_accuracy > 95.0 and state_fidelity > 0.95:
+            st.info("""
+            The error correction system is performing adequately:
+            - Good error detection with room for improvement
+            - Acceptable correction accuracy
+            - Moderate state fidelity maintenance
+            """)
+        else:
+            st.warning("""
+            The error correction system needs optimization:
+            - Error detection rate below target threshold
+            - Correction accuracy requires improvement
+            - State fidelity should be enhanced
+            """)
 
 def create_ferrofluid_pattern(pattern: np.ndarray) -> go.Figure:
     """Create a 3D visualization of ferrofluid patterns"""
