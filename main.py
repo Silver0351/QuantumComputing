@@ -4,7 +4,6 @@ from components import code_analysis, architecture_viz, quantum_concepts
 from components.documentation_debug import debug_documentation_viewer
 from components.jail_break_app import render_jail_break_app
 from utils import code_highlighter
-from utils.ai_helper import ai_explainer
 
 # Enhanced session state management
 def init_session_state():
@@ -119,31 +118,15 @@ def get_introduction_content():
     }
 
 def render_introduction():
-    """Non-cached introduction section renderer with interactive elements"""
+    """Non-cached introduction section renderer"""
     st.header("Welcome to Quantum Computing Innovation")
 
     # Get cached content
     content = get_introduction_content()
 
-    # Overview with AI-powered explanation
+    # Overview section
     with st.expander("🌟 Platform Overview", expanded=True):
         st.write(content["overview"])
-
-        # Interactive elements in their own container
-        with st.container():
-            if st.button("🤖 Get AI Explanation", key="ai_explain_btn"):
-                try:
-                    with st.spinner("Generating explanation..."):
-                        explanation = ai_explainer.explain_concept(
-                            "quantum computing topological protection and error correction"
-                        )
-                        if explanation:
-                            st.success("Explanation generated successfully!")
-                            st.info(explanation)
-                        else:
-                            st.warning("No explanation available for this topic.")
-                except Exception as e:
-                    st.error(f"Error generating explanation: {str(e)}")
 
     # Core Components
     st.subheader("Core System Components")
