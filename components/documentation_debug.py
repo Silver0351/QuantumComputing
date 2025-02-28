@@ -147,127 +147,320 @@ def get_detailed_concept_explanation(concept: str) -> str:
     """Provide comprehensive explanations from readme files"""
     explanations = {
         "quantum_states": """
-        ### Quantum States and Superposition
+        ### Quantum States and Superposition 🌊
 
-        A foundational concept in quantum computing that enables quantum algorithms:
+        A foundational concept in quantum computing that enables the revolutionary power of quantum algorithms:
 
-        1. **State Representation**
-           - Pure States (|ψ⟩ = α|0⟩ + β|1⟩)
-           - Mixed States (Density Matrix)
-           - Bloch Sphere Visualization
+        1. **State Representation & Mathematics** 📊
+           - **Pure States**
+             * Superposition state: |ψ⟩ = α|0⟩ + β|1⟩
+             * Complex amplitudes with |α|² + |β|² = 1
+             * Phase relationships and interference effects
+           - **Mixed States**
+             * Density matrix: ρ = Σᵢ pᵢ|ψᵢ⟩⟨ψᵢ|
+             * Statistical mixtures of pure states
+             * Decoherence and environmental effects
+           - **Geometric Visualization**
+             * Bloch sphere representation
+             * Quantum gates as rotations
+             * State tomography techniques
 
-        2. **Key Properties**
-           - Quantum Superposition
-           - Phase Relationships
-           - Entanglement
-           - Measurement
+        2. **Key Quantum Properties** 🔄
+           - **Superposition**
+             * Simultaneous existence in multiple states
+             * Quantum parallelism foundation
+             * Exponential state space scaling
+           - **Phase Relationships**
+             * Complex amplitude interference
+             * Quantum phase kickback effects
+             * Geometric phase accumulation
+           - **Entanglement**
+             * Non-local quantum correlations
+             * Resource for quantum teleportation
+             * Essential for error correction
+           - **Measurement**
+             * Probabilistic collapse mechanics
+             * Born rule probability distribution
+             * Weak measurement techniques
 
-        3. **Implementation Methods**
-           - Wave-based Encoding
-           - Geometric Control
-           - State Preparation
-           - Measurement Protocols
+        3. **Physical Implementation** 🔬
+           - **State Preparation**
+             * Initialization protocols
+             * Cooling and reset procedures
+             * Fidelity verification methods
+           - **Manipulation Techniques**
+             * Coherent control methods
+             * Pulse sequence optimization
+             * Dynamic decoupling schemes
+           - **Measurement Systems**
+             * Quantum non-demolition (QND)
+             * Continuous weak measurements
+             * State tomography protocols
+
+        4. **Applications & Algorithms** 💻
+           - **Quantum Computing**
+             * Algorithm initialization
+             * Quantum Fourier transform
+             * Amplitude amplification
+           - **Quantum Communication**
+             * State teleportation
+             * Dense coding protocols
+             * Key distribution schemes
+           - **Quantum Sensing**
+             * Enhanced measurement precision
+             * Quantum metrology
+             * Noise spectroscopy
         """,
+
         "quantum_gates": """
-        ### Quantum Gates and Operations
+        ### Quantum Gates and Operations 🎛️
 
-        Essential operations for quantum computation:
+        The fundamental building blocks for quantum computation:
 
-        1. **Universal Gate Set**
-           - Single-Qubit Gates
-           - Two-Qubit Gates
-           - Multi-Qubit Operations
+        1. **Universal Gate Set** 🔧
+           - **Single-Qubit Gates**
+             * Hadamard (H): Superposition creation
+             * Phase (S, T): Phase manipulation
+             * Pauli (X,Y,Z): State flips and rotations
+           - **Two-Qubit Gates**
+             * CNOT: Entanglement generation
+             * SWAP: State exchange
+             * Controlled-Phase: Phase entanglement
+           - **Multi-Qubit Gates**
+             * Toffoli: Universal classical computation
+             * Fredkin: Reversible computation
+             * Custom composite gates
 
-        2. **Implementation**
-           - Physical Realization
-           - Error Mitigation
-           - Control Systems
+        2. **Gate Properties** ⚙️
+           - **Mathematical Structure**
+             * Unitary evolution
+             * Reversible operations
+             * Quantum circuits composition
+           - **Error Characteristics**
+             * Gate fidelity metrics
+             * Error rates and types
+             * Coherence time limitations
+           - **Implementation Constraints**
+             * Physical connectivity
+             * Gate time requirements
+             * Control precision needs
 
-        3. **Applications**
-           - Algorithm Implementation
-           - Error Correction
-           - State Manipulation
+        3. **Advanced Operations** 🎯
+           - **Quantum Control**
+             * Pulse shaping techniques
+             * Optimal control theory
+             * Dynamical decoupling
+           - **Error Mitigation**
+             * Composite pulse sequences
+             * Dynamical decoupling
+             * Gate calibration methods
+           - **Gate Verification**
+             * Process tomography
+             * Randomized benchmarking
+             * Cross-entropy benchmarking
+
+        4. **Applications & Protocols** 📱
+           - **Algorithm Implementation**
+             * Circuit decomposition
+             * Gate sequence optimization
+             * Resource estimation
+           - **Error Correction**
+             * Stabilizer operations
+             * Syndrome measurements
+             * Recovery procedures
+           - **Quantum Simulation**
+             * Hamiltonian evolution
+             * Adiabatic processes
+             * Digital quantum simulation
         """,
+
         "topology": """
-        ### Topological Quantum Computing
+        ### Topological Quantum Computing 🌀
 
-        Protected quantum computation through geometric properties:
+        Protected quantum computation through geometric and topological properties:
 
-        1. **Topological Protection**
-           - Geometric Phase Invariants
-           - Non-Abelian Anyons
-           - Braiding Operations
-           - Ground State Manifolds
+        1. **Topological Protection** 🛡️
+           - **Fundamental Concepts**
+             * Non-local information encoding
+             * Geometric phase invariants
+             * Topological order
+           - **Physical Systems**
+             * Anyonic excitations
+             * Majorana zero modes
+             * Edge states
+           - **Protection Mechanisms**
+             * Gap protection
+             * Symmetry protection
+             * Topological invariants
 
-        2. **Implementation Features**
-           - Surface Code Architecture
-           - Edge Mode Engineering
-           - Majorana Zero Modes
-           - Topological Qubits
+        2. **Implementation Architecture** 🏗️
+           - **Hardware Platforms**
+             * Superconducting systems
+             * Fractional quantum Hall states
+             * Topological insulators
+           - **Control Systems**
+             * Braiding operations
+             * Measurement protocols
+             * Error detection
+           - **Integration Methods**
+             * Hybrid quantum systems
+             * Classical control interface
+             * Readout mechanisms
 
-        3. **Error Protection**
-           - Non-Local Information Encoding
-           - Decoherence Resistance
-           - Stable Ground States
-           - Protected Gate Operations
+        3. **Error Resilience** 🔐
+           - **Protection Features**
+             * Non-local encoding
+             * Decoherence resistance
+             * Error suppression
+           - **Verification Methods**
+             * State validation
+             * Process certification
+             * System calibration
+           - **Recovery Procedures**
+             * Error correction
+             * State restoration
+             * System reinitialization
 
-        4. **System Integration**
-           - Hybrid Quantum Systems
-           - Classical Control Interface
-           - Measurement Protocols
-           - State Verification
+        4. **Advanced Applications** 🚀
+           - **Quantum Computing**
+             * Universal computation
+             * Fault-tolerant operations
+             * Scalable architectures
+           - **Quantum Memory**
+             * Protected storage
+             * Long coherence times
+             * Information retrieval
+           - **Quantum Simulation**
+             * Many-body systems
+             * Topological phases
+             * Dynamic evolution
         """,
+
         "error_correction": """
-        ### Quantum Error Correction
+        ### Quantum Error Correction 🔧
 
-        Protecting quantum information:
+        Essential techniques for maintaining quantum information integrity:
 
-        1. **Error Types**
-           - Bit Flips
-           - Phase Flips
-           - Combined Errors
+        1. **Error Types & Sources** 🔍
+           - **Quantum Errors**
+             * Bit flips (X errors)
+             * Phase flips (Z errors)
+             * Combined errors (Y errors)
+           - **Environmental Effects**
+             * Decoherence
+             * Thermal noise
+             * Control imperfections
+           - **System-Specific Issues**
+             * Cross-talk
+             * Leakage
+             * Measurement errors
 
-        2. **Correction Methods**
-           - Surface Codes
-           - Stabilizer Codes
-           - Recovery Operations
+        2. **Correction Codes** 📚
+           - **Stabilizer Codes**
+             * Surface codes
+             * Color codes
+             * Bacon-Shor codes
+           - **Concatenated Codes**
+             * Recursive protection
+             * Code concatenation
+             * Threshold theorems
+           - **Topological Codes**
+             * Lattice structures
+             * Boundary conditions
+             * Logical operations
 
-        3. **Implementation**
-           - Syndrome Measurement
-           - Error Detection
-           - Correction Protocols
+        3. **Implementation Methods** ⚡
+           - **Syndrome Measurement**
+             * Ancilla qubits
+             * Parity checks
+             * Error tracking
+           - **Recovery Operations**
+             * Correction protocols
+             * Feedback control
+             * State restoration
+           - **Verification**
+             * Syndrome validation
+             * Success metrics
+             * Performance analysis
+
+        4. **Advanced Techniques** 🎯
+           - **Fault Tolerance**
+             * Error thresholds
+             * Logical gates
+             * Resource overhead
+           - **Dynamic Correction**
+             * Real-time feedback
+             * Adaptive protocols
+             * Continuous monitoring
+           - **Optimization**
+             * Resource efficiency
+             * Code selection
+             * Implementation tradeoffs
         """,
+
         "system_integration": """
-        ### Quantum-Classical System Integration
+        ### Quantum-Classical System Integration 🔄
 
         Bridging quantum and classical computing domains:
 
-        1. **Interface Architecture**
-           - Control Systems
-           - Measurement Interface
-           - Classical Processing
-           - Data Flow Management
+        1. **Architecture Design** 🏗️
+           - **Interface Layers**
+             * Control systems
+             * Data flow management
+             * Signal processing
+           - **Communication Protocols**
+             * Quantum-classical conversion
+             * Data synchronization
+             * Error handling
+           - **System Components**
+             * Hardware abstraction
+             * Software stack
+             * Resource management
 
-        2. **Performance Optimization**
-           - Resource Allocation
-           - Execution Scheduling
-           - Memory Management
-           - I/O Operations
+        2. **Control Systems** 🎮
+           - **Real-time Control**
+             * Feedback loops
+             * State monitoring
+             * Error correction
+           - **Calibration**
+             * System characterization
+             * Parameter optimization
+             * Performance tuning
+           - **Automation**
+             * Workflow management
+             * Task scheduling
+             * Resource allocation
 
-        3. **Monitoring Systems**
-           - Real-time Feedback
-           - Error Detection
-           - State Verification
-           - Performance Metrics
+        3. **Performance Optimization** 📈
+           - **Resource Management**
+             * Memory allocation
+             * Processing distribution
+             * I/O handling
+           - **Execution Efficiency**
+             * Pipeline optimization
+             * Latency reduction
+             * Throughput maximization
+           - **Error Mitigation**
+             * Noise reduction
+             * Error correction
+             * Stability enhancement
 
-        4. **Development Tools**
-           - Debugging Interface
-           - Visualization Tools
-           - Performance Profiling
-           - System Diagnostics
+        4. **Development Tools** 🛠️
+           - **Debugging Interface**
+             * Error tracking
+             * State visualization
+             * Performance profiling
+           - **Analysis Tools**
+             * System diagnostics
+             * Performance metrics
+             * Quality assessment
+           - **Documentation**
+             * System specifications
+             * API documentation
+             * Usage guidelines
         """
     }
-    return explanations.get(concept, "Detailed explanation not available.")
+    return explanations.get(concept, "Detailed explanation not available for this concept.")
 
 def get_implementation_details(concept: str) -> str:
     """Generate implementation details"""
