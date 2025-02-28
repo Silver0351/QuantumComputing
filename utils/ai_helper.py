@@ -1,24 +1,18 @@
 import os
 from typing import Optional
 import streamlit as st
-import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
 
 class AIExplainer:
     def __init__(self):
-        """Initialize the AI explainer with proper error handling"""
+        """Initialize the AI explainer with basic configuration"""
         self.initialized = True
 
     def explain_concept(self, concept_text: str, include_math: bool = True) -> str:
         """
         Generate an explanation for a quantum computing concept.
-
-        Args:
-            concept_text: The concept to explain
-            include_math: Whether to include mathematical notation
+        Uses pre-defined explanations for reliability.
         """
         try:
-            # For demo, return a pre-written explanation
             explanations = {
                 "quantum computing topological protection and error correction": """
                 Quantum computing systems use two main approaches for protecting quantum information:
@@ -45,28 +39,6 @@ class AIExplainer:
             )
 
         except Exception as e:
-            st.error(f"Error generating explanation: {str(e)}")
-            return "Unable to generate explanation at this time. Please try again later."
-
-    def analyze_circuit(self, circuit_description: str) -> dict:
-        """
-        Analyze a quantum circuit and provide structured insights.
-
-        Returns:
-            dict: Contains explanation, mathematical representation, and key operations
-        """
-        #This function is no longer used in the revised code.  Keeping it for completeness in case it is restored later.
-        return {}
-
-
-    def get_concept_details(self, concept_name: str) -> dict:
-        """
-        Get detailed information about a quantum computing concept.
-
-        Returns:
-            dict: Contains explanation, mathematical formulation, and examples
-        """
-        #This function is no longer used in the revised code. Keeping it for completeness in case it is restored later.
-        return {}
+            return f"Unable to generate explanation at this time: {str(e)}"
 
 ai_explainer = AIExplainer()
