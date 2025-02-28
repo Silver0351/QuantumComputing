@@ -6,26 +6,26 @@ from utils.documentation_database import populate_database
 from utils.math_renderer import render_quantum_state, render_math_equation
 
 def create_wave_visualization(frequencies: List[float], amplitudes: List[float]) -> go.Figure:
-    """Create an interactive visualization of wave patterns"""
+    """Create an enhanced interactive visualization of wave patterns"""
     t = np.linspace(0, 10, 1000)
     y = np.zeros_like(t)
 
-    # Combine wave components
+    # Combine wave components with enhanced visualization
+    fig = go.Figure()
+
+    # Add combined wave with improved styling
     for f, a in zip(frequencies, amplitudes):
         y += a * np.sin(2 * np.pi * f * t)
 
-    # Create interactive plot
-    fig = go.Figure()
-
-    # Add combined wave
     fig.add_trace(go.Scatter(
         x=t, y=y,
         mode='lines',
         name='Combined Wave',
-        line=dict(color='rgb(31, 119, 180)', width=3)
+        line=dict(color='rgb(31, 119, 180)', width=3),
+        hovertemplate='Time: %{x:.2f}<br>Amplitude: %{y:.2f}'
     ))
 
-    # Add individual components
+    # Add individual components with enhanced styling
     colors = ['rgb(255, 127, 14)', 'rgb(44, 160, 44)', 'rgb(214, 39, 40)']
     for i, (f, a) in enumerate(zip(frequencies, amplitudes)):
         component = a * np.sin(2 * np.pi * f * t)
@@ -34,48 +34,143 @@ def create_wave_visualization(frequencies: List[float], amplitudes: List[float])
             mode='lines',
             name=f'Component {i+1}',
             line=dict(color=colors[i % len(colors)], width=2, dash='dot'),
-            visible='legendonly'
+            visible='legendonly',
+            hovertemplate=f'Component {i+1}<br>Frequency: {f:.1f} Hz<br>Amplitude: {a:.2f}'
         ))
 
+    # Update layout with improved styling
     fig.update_layout(
-        title="Wave Pattern Visualization",
-        xaxis_title="Time",
+        title=dict(
+            text="Wave Pattern Visualization",
+            font=dict(size=24)
+        ),
+        xaxis_title="Time (s)",
         yaxis_title="Amplitude",
-        height=400,
+        height=500,
         showlegend=True,
         plot_bgcolor='white',
-        margin=dict(l=40, r=40, t=60, b=40)
+        paper_bgcolor='white',
+        margin=dict(l=40, r=40, t=60, b=40),
+        legend=dict(
+            yanchor="top",
+            y=0.99,
+            xanchor="right",
+            x=0.99,
+            bgcolor='rgba(255, 255, 255, 0.8)'
+        ),
+        hovermode='x unified'
     )
+
+    # Add grid for better readability
+    fig.update_xaxes(showgrid=True, gridwidth=1, gridcolor='lightgray')
+    fig.update_yaxes(showgrid=True, gridwidth=1, gridcolor='lightgray')
+
     return fig
 
-def create_ferrofluid_pattern(pattern: np.ndarray) -> go.Figure:
-    """Create a 3D visualization of ferrofluid patterns"""
-    x = np.linspace(0, 10, 100)
-    y = np.linspace(0, 10, 100)
-    X, Y = np.meshgrid(x, y)
-    Z = np.outer(pattern, pattern)
+def create_quantum_circuit_visualization() -> go.Figure:
+    """Create a visualization of a quantum circuit"""
+    # Circuit layout
+    fig = go.Figure()
 
-    fig = go.Figure(data=[
-        go.Surface(
-            z=Z,
-            colorscale='Viridis',
-            showscale=True
+    # Define circuit components
+    qubits = 3
+    steps = 4
+
+    # Create qubit lines
+    for i in range(qubits):
+        fig.add_trace(go.Scatter(
+            x=[0, steps+1],
+            y=[i, i],
+            mode='lines',
+            line=dict(color='black', width=2),
+            name=f'Qubit {i}'
+        ))
+
+        # Add qubit labels
+        fig.add_annotation(
+            x=-0.2,
+            y=i,
+            text=f'|q{i}⟩',
+            showarrow=False,
+            font=dict(size=14)
         )
-    ])
 
-    fig.update_layout(
-        title='Ferrofluid Pattern Response',
-        scene=dict(
-            xaxis_title='X',
-            yaxis_title='Y',
-            zaxis_title='Response',
-            camera=dict(
-                eye=dict(x=1.5, y=1.5, z=1.5)
+    # Add gates
+    gates = [
+        {'type': 'H', 'qubit': 0, 'step': 1},
+        {'type': 'X', 'qubit': 1, 'step': 1},
+        {'type': 'CNOT', 'control': 0, 'target': 1, 'step': 2},
+        {'type': 'H', 'qubit': 2, 'step': 2},
+        {'type': 'CNOT', 'control': 1, 'target': 2, 'step': 3}
+    ]
+
+    for gate in gates:
+        if 'control' in gate:
+            # Draw CNOT gate
+            fig.add_trace(go.Scatter(
+                x=[gate['step'], gate['step']],
+                y=[gate['control'], gate['target']],
+                mode='lines',
+                line=dict(color='black', width=2),
+                showlegend=False
+            ))
+            # Add control point
+            fig.add_trace(go.Scatter(
+                x=[gate['step']],
+                y=[gate['control']],
+                mode='markers',
+                marker=dict(size=10, color='black'),
+                showlegend=False
+            ))
+            # Add target circle
+            fig.add_shape(
+                type='circle',
+                x0=gate['step']-0.2,
+                y0=gate['target']-0.2,
+                x1=gate['step']+0.2,
+                y1=gate['target']+0.2,
+                line=dict(color='black', width=2)
             )
+        else:
+            # Add single qubit gate
+            fig.add_shape(
+                type='rect',
+                x0=gate['step']-0.2,
+                y0=gate['qubit']-0.2,
+                x1=gate['step']+0.2,
+                y1=gate['qubit']+0.2,
+                line=dict(color='black', width=2),
+                fillcolor='white'
+            )
+            fig.add_annotation(
+                x=gate['step'],
+                y=gate['qubit'],
+                text=gate['type'],
+                showarrow=False,
+                font=dict(size=12)
+            )
+
+    # Update layout
+    fig.update_layout(
+        title="Quantum Circuit Visualization",
+        showlegend=False,
+        plot_bgcolor='white',
+        height=300,
+        xaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False,
+            range=[-0.5, steps+1.5]
         ),
-        height=500,
-        margin=dict(l=0, r=0, t=40, b=0)
+        yaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False,
+            range=[-0.5, qubits-0.5]
+        ),
+        margin=dict(l=50, r=50, t=50, b=50)
     )
+
     return fig
 
 def render_interactive_examples():
@@ -90,9 +185,9 @@ def render_interactive_examples():
     # Create main sections using tabs
     tabs = st.tabs([
         "Wave Pattern Analysis",
+        "Quantum Circuit Design",
         "Quantum State Encoding",
-        "System Integration",
-        "Compression Analysis" #New Tab
+        "Compression Analysis"
     ])
 
     # Tab 1: Wave Pattern Analysis
@@ -106,7 +201,7 @@ def render_interactive_examples():
             create complex patterns, similar to quantum superposition.
             """)
 
-        # Wave controls in columns
+        # Wave controls with improved layout
         st.subheader("Wave Components")
         num_components = st.slider(
             "Number of components",
@@ -124,7 +219,7 @@ def render_interactive_examples():
         for i in range(num_components):
             with parameter_cols[0]:
                 freq = st.slider(
-                    f"Frequency {i+1}",
+                    f"Frequency {i+1} (Hz)",
                     0.1, 5.0, 1.0 + i,
                     0.1,
                     help=f"Oscillation frequency of component {i+1}"
@@ -142,18 +237,18 @@ def render_interactive_examples():
 
             with parameter_cols[2]:
                 phase = st.slider(
-                    f"Phase {i+1}",
+                    f"Phase {i+1} (rad)",
                     0.0, 2*np.pi, 0.0,
                     0.1,
                     help=f"Phase shift of component {i+1}"
                 )
                 phases.append(phase)
 
-        # Display wave visualization
+        # Display enhanced wave visualization
         fig = create_wave_visualization(frequencies, amplitudes)
         st.plotly_chart(fig, use_container_width=True)
 
-        # Show quantum state representation
+        # Show quantum state representation with improved formatting
         st.subheader("Quantum State Representation")
         with st.expander("🔬 State Analysis", expanded=True):
             total_amplitude = sum(amplitudes)
@@ -163,23 +258,58 @@ def render_interactive_examples():
                 for i, (amp, phase) in enumerate(zip(normalized_amps, phases))
             ])
 
+            st.markdown("#### Quantum State")
             render_quantum_state(
                 "Encoded State:",
                 f"|ψ⟩ = {state_str}"
             )
 
-            st.write("### Mathematical Description")
+            st.markdown("#### Mathematical Description")
             render_math_equation(r"\psi(t) = \sum_{i} A_i \sin(2\pi f_i t + \phi_i)")
 
-            st.write("""
+            st.markdown("""
             Where:
             - A_i: Amplitude of component i
             - f_i: Frequency of component i
             - φ_i: Phase of component i
             """)
 
-    # Tab 2: Quantum State Encoding
+    # Tab 2: Quantum Circuit Design
     with tabs[1]:
+        st.header("Quantum Circuit Design")
+
+        with st.expander("ℹ️ About Quantum Circuits", expanded=True):
+            st.write("""
+            Explore quantum circuit design and quantum gate operations. This visualization
+            shows a simple quantum circuit with common quantum gates and their effects
+            on quantum states.
+            """)
+
+        # Display quantum circuit visualization
+        fig = create_quantum_circuit_visualization()
+        st.plotly_chart(fig, use_container_width=True)
+
+        # Add circuit description
+        st.markdown("""
+        #### Circuit Components
+
+        1. **Hadamard Gates (H)**
+           - Creates superposition states
+           - Transforms |0⟩ to (|0⟩ + |1⟩)/√2
+           - Transforms |1⟩ to (|0⟩ - |1⟩)/√2
+
+        2. **CNOT Gates**
+           - Two-qubit gate
+           - Flips target qubit if control qubit is |1⟩
+           - Key component for entanglement
+
+        3. **Pauli-X Gates (X)**
+           - Quantum equivalent of classical NOT gate
+           - Flips |0⟩ to |1⟩ and vice versa
+        """)
+
+    # Tab 3: Quantum State Encoding
+    with tabs[2]:
         st.header("Quantum State Encoding")
 
         with st.expander("ℹ️ About State Encoding", expanded=True):
@@ -238,8 +368,8 @@ def render_interactive_examples():
         except ValueError:
             st.error("Please enter valid numbers separated by commas")
 
-    # Tab 3: System Integration
-    with tabs[2]:
+    # Tab 4: System Integration
+    with tabs[3]:
         st.header("System Integration")
 
         with st.expander("ℹ️ About Integration", expanded=True):
@@ -308,8 +438,8 @@ def render_interactive_examples():
             ```
             """)
 
-    #New Section: Compression Analysis
-    with tabs[3]:
+    # Compression Analysis Section
+    with tabs[4]:
         # Compression Analysis Section
         st.header("Quantum-Inspired Compression Analysis")
 
@@ -404,3 +534,33 @@ def render_interactive_examples():
                     value,
                     help=f"Performance metric for {metric.lower()}"
                 )
+
+def create_ferrofluid_pattern(pattern: np.ndarray) -> go.Figure:
+    """Create a 3D visualization of ferrofluid patterns"""
+    x = np.linspace(0, 10, 100)
+    y = np.linspace(0, 10, 100)
+    X, Y = np.meshgrid(x, y)
+    Z = np.outer(pattern, pattern)
+
+    fig = go.Figure(data=[
+        go.Surface(
+            z=Z,
+            colorscale='Viridis',
+            showscale=True
+        )
+    ])
+
+    fig.update_layout(
+        title='Ferrofluid Pattern Response',
+        scene=dict(
+            xaxis_title='X',
+            yaxis_title='Y',
+            zaxis_title='Response',
+            camera=dict(
+                eye=dict(x=1.5, y=1.5, z=1.5)
+            )
+        ),
+        height=500,
+        margin=dict(l=0, r=0, t=40, b=0)
+    )
+    return fig
