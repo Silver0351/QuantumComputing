@@ -317,7 +317,6 @@ def create_3d_topology_graph():
                 showline=True,
                 showticklabels=True,
                 title='Layer Depth',
-                titlefont=dict(color='white'),
                 tickfont=dict(color='white')
             ),
             yaxis=dict(
@@ -330,7 +329,6 @@ def create_3d_topology_graph():
                 showline=True,
                 showticklabels=True,
                 title='Feature Space',
-                titlefont=dict(color='white'),
                 tickfont=dict(color='white')
             ),
             zaxis=dict(
@@ -343,7 +341,6 @@ def create_3d_topology_graph():
                 showline=True,
                 showticklabels=True,
                 title='Processing Depth',
-                titlefont=dict(color='white'),
                 tickfont=dict(color='white')
             ),
             camera=dict(
