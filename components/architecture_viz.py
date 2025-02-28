@@ -561,58 +561,38 @@ def render_architecture():
             )
             st.info(explanation)
 
-    # Create columns for visualization and node info
+    # Create columns for visualization and controls
     col1, col2 = st.columns([2, 1])
 
     with col1:
         st.subheader("Interactive Neural Network Visualization")
-        st.info("""
-        **Interactive Features:**
-        • Click on nodes to see detailed information
-        • Click and drag to rotate the visualization
-        • Scroll to zoom in/out
-        • Double-click to reset view
-        """)
-
         # Display the visualization
         fig = create_3d_topology_graph()
-
-        # Create placeholder for node information
-        node_info = st.empty()
-
-        # Handle click events
-        clicked_point = st.plotly_chart(
-            fig,
-            use_container_width=True,
-            key='network_viz',
-            config={
-                'displayModeBar': True,
-                'scrollZoom': True,
-            }
-        )
-
-        # Show node information when clicked
-        if st.session_state.get('clicked_node_info'):
-            node_info.markdown(st.session_state.clicked_node_info)
-
-        # Update session state when a node is clicked
-        if clicked_point and 'points' in clicked_point and len(clicked_point['points']) > 0:
-            point = clicked_point['points'][0]
-            if 'customdata' in point:
-                st.session_state.clicked_node_info = point['customdata']
-                node_info.markdown(point['customdata'])
+        st.plotly_chart(fig, use_container_width=True)
 
     with col2:
-        st.subheader("Architecture Overview")
-        st.write("""
-        Our neural network implements a sophisticated architecture with:
-        • Multi-layer processing
-        • Attention mechanisms
-        • Parallel computation
-        • Advanced optimization
+        st.subheader("Node Information")
+        # Create dropdown for node selection
+        node_options = [
+            "Input Layer", "Preprocessing", "Feature Preparation",
+            "Hidden Layer 1", "Attention Module", "Transformer Block",
+            "Residual Block", "Hidden Layer 2", "Parallel Processing",
+            "Feature Extraction", "Normalization", "Optimization",
+            "Output Layer"
+        ]
 
-        Click on any node in the visualization to see detailed information.
-        """)
+        selected_node = st.selectbox(
+            "Select a node to view details",
+            node_options,
+            key="node_selector"
+        )
+
+        # Display node information
+        if selected_node:
+            st.markdown("### Node Details")
+            st.markdown(nodes[selected_node.lower().replace(" ", "_")]['text'])
+            st.markdown("### Detailed Description")
+            st.markdown(get_node_explanation(selected_node))
 
     # Neural Network Flow
     st.subheader("Neural Network Flow & Processing")
