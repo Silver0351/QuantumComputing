@@ -245,8 +245,7 @@ def render_performance_metrics(data_size: int, prefix: str):
             st.metric(
                 metric,
                 value,
-                help=f"Performance metric for {metric.lower()}",
-                key=f"{prefix}_perf_{i}"
+                help=f"Performance metric for {metric.lower()}"
             )
 
 def render_interactive_examples():
