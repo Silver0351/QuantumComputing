@@ -221,8 +221,9 @@ REPO_PATHS = {
     }
 }
 
+@st.cache_data
 def get_concept_content(concept: str) -> str:
-    """Generate rich content for quantum computing concepts"""
+    """Generate rich content for quantum computing concepts with caching"""
     contents = {
         "quantum_states": """
         # Understanding Quantum States: The Foundation of Quantum Computing
@@ -328,8 +329,9 @@ def get_concept_content(concept: str) -> str:
     }
     return contents.get(concept, "Content being developed...")
 
+@st.cache_data
 def get_implementation_details(concept: str) -> str:
-    """Generate detailed implementation information with code examples"""
+    """Generate detailed implementation information with code examples and caching"""
     implementations = {
         "quantum_states": '''
         ```python
