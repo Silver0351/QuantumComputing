@@ -26,7 +26,23 @@ REPO_PATHS = {
     },
     "system_integration": {
         "code": "src/quantum/system_integration.py",
+    },
+    "quantum_circuits": {
+        "code": "src/quantum/circuits.py",
+    },
+    "quantum_algorithms": {
+        "code": "src/quantum/algorithms.py",
+    },
+    "quantum_optimization": {
+        "code": "src/quantum/optimization.py",
+    },
+    "quantum_machine_learning": {
+        "code": "src/quantum/ml.py",
+    },
+    "quantum_simulation": {
+        "code": "src/quantum/simulation.py",
     }
+    # Additional concepts will be added in subsequent updates
 }
 
 
@@ -52,9 +68,8 @@ def debug_documentation_viewer():
     if 'current_concept' not in st.session_state:
         st.session_state.current_concept = None
 
-    # Create concept filter
-    concept_list = ["quantum_states", "quantum_gates", "topology", 
-                   "error_correction", "system_integration"]
+    # Create concept filter with expanded list
+    concept_list = list(REPO_PATHS.keys())
 
     for concept in concept_list:
         # Create unique button key
@@ -104,6 +119,7 @@ def debug_documentation_viewer():
     # Display concept status checklist
     if st.checkbox("Show Development Status"):
         print_concept_status()
+
 
 def get_concept_content(concept: str) -> str:
     """Generate comprehensive narrative content for each concept"""
@@ -164,7 +180,6 @@ def get_concept_content(concept: str) -> str:
         error detection protocols. These mechanisms ensure the reliability and stability of our 
         quantum state operations.
         """,
-        # Additional concepts will be added here
         "quantum_gates": """
         # Quantum Gates: The Building Blocks of Quantum Computation
 
@@ -299,9 +314,195 @@ def get_concept_content(concept: str) -> str:
         The classical control system handles the post-processing of measurement results. This may include 
         classical computation to interpret the results or to perform further analysis.
 
+        """,
+        "quantum_circuits": """
+        # Quantum Circuits: Building Complex Quantum Operations
+
+        Quantum circuits form the backbone of our quantum computing platform, providing a structured way to 
+        combine quantum gates and measurements into meaningful computational sequences. Our implementation 
+        focuses on creating efficient, reliable, and scalable circuit architectures that can handle complex 
+        quantum algorithms while maintaining quantum coherence.
+
+        ## Circuit Design Philosophy
+
+        Our quantum circuit framework is built on principles that maximize both performance and reliability. 
+        We emphasize modular design, allowing circuits to be composed from smaller, well-tested components. 
+        This approach enables efficient circuit optimization and verification while maintaining the flexibility 
+        needed for diverse quantum applications.
+
+        ## Implementation Features
+
+        The circuit implementation includes sophisticated capabilities for circuit manipulation and analysis:
+
+        - Advanced circuit optimization techniques that minimize gate count and circuit depth
+        - Automated error checking and validation of circuit configurations
+        - Real-time circuit visualization and simulation capabilities
+        - Comprehensive circuit analysis tools for performance evaluation
+
+        ## Integration with Quantum Hardware
+
+        Our circuits are designed to interface seamlessly with our quantum hardware layer:
+
+        - Direct mapping to physical qubit layouts
+        - Hardware-aware optimization strategies
+        - Real-time feedback and control systems
+        - Dynamic circuit adjustment capabilities
+
+        ## Performance Considerations
+
+        We've implemented several key features to ensure optimal circuit performance:
+
+        - Parallel circuit execution where possible
+        - Efficient circuit decomposition strategies
+        - Advanced error mitigation techniques
+        - Comprehensive circuit validation systems
+        """,
+
+        "quantum_algorithms": """
+        # Quantum Algorithms: Harnessing Quantum Advantage
+
+        Our quantum algorithm implementation represents the culmination of our quantum computing architecture, 
+        providing a comprehensive framework for developing and executing quantum algorithms that can achieve 
+        quantum advantage in practical applications.
+
+        ## Algorithm Framework
+
+        The system supports a wide range of quantum algorithms, from fundamental protocols to advanced 
+        applications:
+
+        - Quantum Fourier Transform and its applications
+        - Quantum phase estimation protocols
+        - Grover's search algorithm and variants
+        - Quantum machine learning algorithms
+        - Quantum simulation protocols
+
+        ## Implementation Strategy
+
+        Our implementation focuses on creating practical, efficient quantum algorithms that can run on 
+        real quantum hardware:
+
+        - Robust error handling and mitigation
+        - Efficient circuit compilation
+        - Optimal resource utilization
+        - Comprehensive performance analysis
+
+        ## System Integration
+
+        The algorithms are tightly integrated with our quantum computing stack:
+
+        - Direct hardware interface for optimal execution
+        - Classical pre- and post-processing capabilities
+        - Comprehensive benchmarking tools
+        - Advanced debugging and visualization features
+        """,
+
+        "quantum_optimization": """
+        # Quantum Optimization: Solving Complex Problems
+
+        Our quantum optimization framework leverages quantum effects to solve complex optimization problems 
+        that are intractable on classical computers. We've implemented a comprehensive suite of quantum 
+        optimization techniques that can be applied to real-world problems.
+
+        ## Optimization Techniques
+
+        The framework includes various quantum optimization approaches:
+
+        - Quantum Approximate Optimization Algorithm (QAOA)
+        - Quantum Adiabatic Optimization
+        - Variational Quantum Eigensolver (VQE)
+        - Quantum Annealing Protocols
+
+        ## Implementation Details
+
+        Our implementation focuses on practical applications and performance:
+
+        - Efficient problem encoding
+        - Adaptive optimization strategies
+        - Hardware-efficient ansatz designs
+        - Comprehensive result analysis
+
+        ## Real-world Applications
+
+        The system is designed to tackle practical optimization problems:
+
+        - Portfolio optimization
+        - Traffic flow optimization
+        - Supply chain optimization
+        - Resource allocation problems
+        """,
+
+        "quantum_machine_learning": """
+        # Quantum Machine Learning: Next-Generation AI
+
+        Our quantum machine learning implementation combines quantum computing capabilities with machine 
+        learning algorithms to create powerful hybrid quantum-classical learning systems. This integration 
+        enables new approaches to data analysis and pattern recognition.
+
+        ## Core Capabilities
+
+        The framework supports various quantum machine learning paradigms:
+
+        - Quantum Neural Networks
+        - Quantum Support Vector Machines
+        - Quantum Principal Component Analysis
+        - Quantum Clustering Algorithms
+
+        ## Implementation Architecture
+
+        Our implementation emphasizes practical applicability:
+
+        - Efficient data encoding schemes
+        - Hybrid quantum-classical optimization
+        - Scalable learning protocols
+        - Comprehensive performance metrics
+
+        ## Applications and Use Cases
+
+        The system is designed for practical machine learning tasks:
+
+        - Pattern recognition
+        - Data classification
+        - Feature extraction
+        - Anomaly detection
+        """,
+
+        "quantum_simulation": """
+        # Quantum Simulation: Modeling Quantum Systems
+
+        Our quantum simulation framework provides tools for simulating quantum systems that are 
+        intractable on classical computers. This implementation enables the study of complex quantum 
+        phenomena and their applications.
+
+        ## Simulation Capabilities
+
+        The framework supports various types of quantum simulations:
+
+        - Many-body quantum systems
+        - Molecular dynamics
+        - Quantum chemistry calculations
+        - Condensed matter physics
+
+        ## Implementation Features
+
+        Our implementation focuses on accuracy and efficiency:
+
+        - Time-dependent simulation protocols
+        - State evolution tracking
+        - Measurement and analysis tools
+        - Error mitigation strategies
+
+        ## Applications
+
+        The system supports various scientific applications:
+
+        - Drug discovery
+        - Materials science
+        - Chemical reaction dynamics
+        - Quantum field theory
         """
     }
     return contents.get(concept, "Content being developed...")
+
 
 def get_implementation_details(concept: str) -> str:
     """Generate detailed implementation information with code examples"""
@@ -456,7 +657,12 @@ def get_implementation_details(concept: str) -> str:
                 except queue.Empty:
                     return None
         ```
-        '''
+        ''',
+        "quantum_circuits": "Implementation details not available.",
+        "quantum_algorithms": "Implementation details not available.",
+        "quantum_optimization": "Implementation details not available.",
+        "quantum_machine_learning": "Implementation details not available.",
+        "quantum_simulation": "Implementation details not available."
     }
     return implementations.get(concept, "Implementation details not available.")
 
@@ -465,11 +671,11 @@ def get_mathematical_framework(concept: str) -> List[Tuple[str, str]]:
     """Generate relevant mathematical equations and descriptions"""
     frameworks = {
         "quantum_states": [
-            (r"|\psi\rangle = \alpha|0\rangle + \beta|1\rangle", 
+            (r"|\psi\rangle = \alpha|0\rangle + \beta|1\rangle",
              "Quantum State"),
-            (r"\rho = \sum_i p_i|\psi_i\rangle\langle\psi_i|", 
+            (r"\rho = \sum_i p_i|\psi_i\rangle\langle\psi_i|",
              "Density Matrix"),
-            (r"U|\psi\rangle = e^{-iHt/\hbar}|\psi\rangle", 
+            (r"U|\psi\rangle = e^{-iHt/\hbar}|\psi\rangle",
              "Time Evolution"),
             (r"P(0) = |\langle 0|\psi\rangle|^2 = |\alpha|^2",
              "Measurement Probability"),
@@ -479,17 +685,17 @@ def get_mathematical_framework(concept: str) -> List[Tuple[str, str]]:
              "Density Matrix in Bloch Form")
         ],
         "quantum_gates": [
-            (r"H = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}", 
+            (r"H = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}",
              "Hadamard Gate"),
-            (r"X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}", 
+            (r"X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}",
              "Pauli-X Gate"),
-            (r"Y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}", 
+            (r"Y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}",
              "Pauli-Y Gate"),
-            (r"Z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}", 
+            (r"Z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}",
              "Pauli-Z Gate"),
-            (r"R_\phi = \begin{pmatrix} 1 & 0 \\ 0 & e^{i\phi} \end{pmatrix}", 
+            (r"R_\phi = \begin{pmatrix} 1 & 0 \\ 0 & e^{i\phi} \end{pmatrix}",
              "Phase Gate"),
-            (r"CNOT = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix}", 
+            (r"CNOT = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix}",
              "CNOT Gate"),
             (r"U(\theta,\phi,\lambda) = \begin{pmatrix} \cos(\theta/2) & -e^{i\lambda}\sin(\theta/2) \\ e^{i\phi}\sin(\theta/2) & e^{i(\phi+\lambda)}\cos(\theta/2) \end{pmatrix}",
              "Universal Single-Qubit Gate"),
@@ -501,41 +707,46 @@ def get_mathematical_framework(concept: str) -> List[Tuple[str, str]]:
              "U3 Gate")
         ],
         "topology": [
-            (r"H = -\sum_{i,j} Z_i Z_j - \sum_i X_i", 
+            (r"H = -\sum_{i,j} Z_i Z_j - \sum_i X_i",
              "Toric Code Hamiltonian"),
-            (r"A_v = \prod_{i \in v} X_i", 
+            (r"A_v = \prod_{i \in v} X_i",
              "Vertex Operator"),
-            (r"B_p = \prod_{i \in p} Z_i", 
+            (r"B_p = \prod_{i \in p} Z_i",
              "Plaquette Operator"),
-            (r"\gamma = e^{i\pi/4}", 
+            (r"\gamma = e^{i\pi/4}",
              "Braiding Phase"),
-            (r"W_L = \prod_{i \in L} X_i", 
+            (r"W_L = \prod_{i \in L} X_i",
              "Logical Wilson Loop"),
-            (r"M_L = \prod_{i \in L'} Z_i", 
+            (r"M_L = \prod_{i \in L'} Z_i",
              "Logical 't Hooft Loop")
         ],
         "error_correction": [
-            (r"S_i = \prod_{j \in \partial i} \sigma^x_j \prod_{k \in i} \sigma^z_k", 
+            (r"S_i = \prod_{j \in \partial i} \sigma^x_j \prod_{k \in i} \sigma^z_k",
              "Surface Code Stabilizer"),
-            (r"|\psi_L\rangle = \alpha|000\rangle + \beta|111\rangle", 
+            (r"|\psi_L\rangle = \alpha|000\rangle + \beta|111\rangle",
              "Three-Qubit Code"),
-            (r"F = \sqrt{\langle\psi|U^\dagger U|\psi\rangle}", 
+            (r"F = \sqrt{\langle\psi|U^\dagger U|\psi\rangle}",
              "Gate Fidelity"),
             (r"E = \sum_k E_k\rho E_k^\dagger",
              "Error Channel"),
             (r"P_c = 1 - \sum_k |\langle\psi|E_k|\psi\rangle|^2",
              "Error Detection Probability")
         ],
-        "system_integration":[
-            (r"C = \sum_{i=1}^N c_i \hat{H}_i", 
+        "system_integration": [
+            (r"C = \sum_{i=1}^N c_i \hat{H}_i",
              "System Hamiltonian"),
-            (r"\dot{\rho} = -i[\hat{H}, \rho]", 
+            (r"\dot{\rho} = -i[\hat{H}, \rho]",
              "von Neumann Equation"),
             (r"H_{\text{int}} = g(a^\dagger\sigma^- + a\sigma^+)",
              "Interaction Hamiltonian"),
             (r"\mathcal{L}[\rho] = -\frac{i}{\hbar}[H,\rho] + \sum_k \gamma_k\mathcal{D}[L_k]\rho",
              "Master Equation")
-        ]
+        ],
+        "quantum_circuits": [],
+        "quantum_algorithms": [],
+        "quantum_optimization": [],
+        "quantum_machine_learning": [],
+        "quantum_simulation": []
     }
     return frameworks.get(concept, [("No equations available", "No mathematical framework found")])
 
@@ -585,13 +796,59 @@ CONCEPT_CHECKLIST = {
             "mathematical": True,
             "formatting": True
         }
+    },
+    "quantum_circuits": {
+        "status": "in progress",
+        "sections": {
+            "theoretical": False,
+            "architecture_integration": False,
+            "mathematical": False,
+            "formatting": False
+        }
+    },
+    "quantum_algorithms": {
+        "status": "in progress",
+        "sections": {
+            "theoretical": False,
+            "architecture_integration": False,
+            "mathematical": False,
+            "formatting": False
+        }
+    },
+    "quantum_optimization": {
+        "status": "in progress",
+        "sections": {
+            "theoretical": False,
+            "architecture_integration": False,
+            "mathematical": False,
+            "formatting": False
+        }
+    },
+    "quantum_machine_learning": {
+        "status": "in progress",
+        "sections": {
+            "theoretical": False,
+            "architecture_integration": False,
+            "mathematical": False,
+            "formatting": False
+        }
+    },
+    "quantum_simulation": {
+        "status": "in progress",
+        "sections": {
+            "theoretical": False,
+            "architecture_integration": False,
+            "mathematical": False,
+            "formatting": False
+        }
     }
 }
+
 
 def print_concept_status():
     """Generate a status report of concept completion"""
     total = len(CONCEPT_CHECKLIST)
-    completed = sum(1 for c in CONCEPT_CHECKLIST.values() 
+    completed = sum(1 for c in CONCEPT_CHECKLIST.values()
                    if all(c["sections"].values()))
 
     st.write("### Development Status")
@@ -611,6 +868,7 @@ def print_concept_status():
         if not complete:
             remaining = [s.title() for s, d in sections.items() if not d]
             st.markdown(f"  *Remaining work: {', '.join(remaining)}*")
+
 
 if __name__ == "__main__":
     debug_documentation_viewer()
