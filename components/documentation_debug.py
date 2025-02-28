@@ -76,7 +76,7 @@ def debug_documentation_viewer():
                             st.write(f"**{concept.title()}**")
                             st.write(f"Key Terms: {', '.join(terms)}")
 
-                            # Display detailed explanation without nesting expanders
+                            # Display detailed explanation
                             st.markdown("#### Detailed Explanation")
                             detailed_explanation = get_detailed_concept_explanation(concept)
                             st.write(detailed_explanation)
