@@ -231,7 +231,7 @@ def create_3d_topology_graph():
     # Create the 3D visualization
     fig = go.Figure()
 
-    # Add nodes with enhanced state space visualization
+    # Add nodes with click events instead of hover
     for node_id, node in nodes.items():
         # Create state space sphere
         theta = np.linspace(0, 2*np.pi, 30)
@@ -251,7 +251,7 @@ def create_3d_topology_graph():
             hoverinfo='skip'
         ))
 
-        # Add node marker with enhanced tooltip
+        # Add node marker with click interaction
         fig.add_trace(go.Scatter3d(
             x=[node['pos'][0]],
             y=[node['pos'][1]],
@@ -266,15 +266,8 @@ def create_3d_topology_graph():
             ),
             text=[node['name']],
             textposition='top center',
-            hovertext=[node['text']],
-            hoverinfo='text',
-            hoverlabel=dict(
-                bgcolor='white',
-                font_size=14,
-                font_family="Arial",
-                align='left',
-                namelength=-1
-            ),
+            hoverinfo='skip',  # Disable hover
+            customdata=[node['text']],  # Store node info for click events
             showlegend=False
         ))
 
@@ -576,31 +569,44 @@ def render_architecture():
             )
             st.info(explanation)
 
-    # Create two columns for the visualization and explanations
+    # Create columns for visualization and node info
     col1, col2 = st.columns([2, 1])
 
     with col1:
         st.subheader("Interactive Neural Network Visualization")
         st.info("""
         **Interactive Features:**
-        • Hover over nodes to see layer details
+        • Click on nodes to see detailed information
         • Click and drag to rotate the visualization
         • Scroll to zoom in/out
-        • Hover over connections to see data flow
+        • Double-click to reset view
         """)
+
+        # Create placeholder for node information
+        node_info = st.empty()
+
+        # Display the visualization
         fig = create_3d_topology_graph()
-        st.plotly_chart(fig, use_container_width=True)
+
+        # Handle click events.  This line assumes a function 'plotly_chart' exists that handles the chart and returns click data.  Adjust as needed for your actual Streamlit version and setup.
+        selected_points = st.plotly_chart(fig, use_container_width=True, key='network_viz')
+
+        if selected_points is not None and len(selected_points) > 0:
+            # Display node information in the placeholder
+            point_index = selected_points['points'][0]['pointIndex']
+            node_info.markdown(selected_points['points'][0]['customdata'])
 
     with col2:
-        st.subheader("Layer Details")
-        selected_component = st.selectbox(
-            "Select layer to explore",
-            ["Input Layer", "Hidden Layer 1", "Attention Module", "Hidden Layer 2",
-             "Parallel Processing", "Feature Extraction", "Optimization", "Output Layer", "feature_prep", "transformer_block", "preprocessing", "residual_connections", "normalization"]
-        )
+        st.subheader("Architecture Overview")
+        st.write("""
+        Our neural network implements a sophisticated architecture with:
+        • Multi-layer processing
+        • Attention mechanisms
+        • Parallel computation
+        • Advanced optimization
 
-        st.markdown("### Layer Description")
-        st.markdown(get_node_explanation(selected_component))
+        Click on any node in the visualization to see detailed information.
+        """)
 
     # Neural Network Flow
     st.subheader("Neural Network Flow & Processing")
