@@ -482,13 +482,48 @@ def get_detailed_concept_explanation(concept: str) -> str:
 def get_implementation_details(concept: str) -> str:
     """Generate detailed implementation information with code examples"""
     implementations = {
+        "quantum_states": """
+        ```python
+        class QuantumState:
+            def __init__(self, alpha: complex, beta: complex):
+                self.alpha = alpha  # Amplitude for |0⟩
+                self.beta = beta   # Amplitude for |1⟩
+                self.normalize()
+
+            def normalize(self):
+                """Ensure state normalization."""
+                norm = np.sqrt(abs(self.alpha)**2 + abs(self.beta)**2)
+                self.alpha /= norm
+                self.beta /= norm
+
+            def evolve(self, hamiltonian: np.ndarray, time: float):
+                """Time evolution under given Hamiltonian."""
+                U = scipy.linalg.expm(-1j * hamiltonian * time)
+                state_vector = np.array([self.alpha, self.beta])
+                evolved = U @ state_vector
+                self.alpha, self.beta = evolved
+                self.normalize()
+
+            def measure(self) -> int:
+                """Perform measurement in computational basis."""
+                prob_0 = abs(self.alpha)**2
+                return 0 if np.random.random() < prob_0 else 1
+
+            def get_bloch_vector(self) -> np.ndarray:
+                """Convert to Bloch sphere representation."""
+                x = 2 * np.real(self.alpha * np.conj(self.beta))
+                y = 2 * np.imag(self.alpha * np.conj(self.beta))
+                z = abs(self.alpha)**2 - abs(self.beta)**2
+                return np.array([x, y, z])
+        ```
+        """,
+
         "quantum_gates": """
         ```python
-        import numpy as np
-        from typing import List, Union, Optional
-
         class QuantumGates:
-            """Implementation of quantum gates and operations."""
+            def __init__(self):
+                """Initialize quantum gates implementation."""
+                pass
 
             @staticmethod
             def hadamard() -> np.ndarray:
@@ -514,75 +549,14 @@ def get_implementation_details(concept: str) -> str:
             def phase(phi: float) -> np.ndarray:
                 """Create phase rotation gate matrix."""
                 return np.array([[1, 0], [0, np.exp(1j * phi)]])
-
-            @staticmethod
-            def cnot() -> np.ndarray:
-                """Create CNOT (Controlled-NOT) gate matrix."""
-                return np.array([[1,0,0,0], [0,1,0,0], 
-                               [0,0,0,1], [0,0,1,0]])
-
-            @staticmethod
-            def toffoli() -> np.ndarray:
-                """Create Toffoli (CCNOT) gate matrix."""
-                matrix = np.eye(8)
-                matrix[6:8, 6:8] = np.array([[0, 1], [1, 0]])
-                return matrix
-
-            def compose_gates(self, gates: List[np.ndarray]) -> np.ndarray:
-                """Compose multiple quantum gates."""
-                result = gates[0]
-                for gate in gates[1:]:
-                    result = np.dot(gate, result)
-                return result
-
-            def apply_gate(self, state: np.ndarray, 
-                         gate: np.ndarray) -> np.ndarray:
-                """Apply quantum gate to state vector."""
-                return np.dot(gate, state)
-
-            def measure_state(self, state: np.ndarray, 
-                            shots: int = 1000) -> dict:
-                """Perform measurement in computational basis."""
-                probabilities = np.abs(state) ** 2
-                measurements = np.random.choice(
-                    range(len(state)), 
-                    size=shots, 
-                    p=probabilities
-                )
-                counts = {
-                    format(i, f'0{int(np.log2(len(state)))}'+'b'): 0 
-                    for i in range(len(state))
-                }
-                for m in measurements:
-                    counts[format(m, f'0{int(np.log2(len(state)))}'+'b')] += 1
-                return counts
-
-        # Usage Example:
-        gates = QuantumGates()
-
-        # Create superposition with Hadamard
-        initial_state = np.array([1, 0])  # |0⟩ state
-        h_gate = gates.hadamard()
-        superposition = gates.apply_gate(initial_state, h_gate)
-
-        # Apply phase rotation
-        phase_gate = gates.phase(np.pi/4)
-        rotated_state = gates.apply_gate(superposition, phase_gate)
-
-        # Measure results
-        measurements = gates.measure_state(rotated_state, shots=1000)
         ```
         """,
 
         "topology": """
         ```python
-        import numpy as np
-        from typing import List, Tuple, Optional
-
         class TopologicalQubit:
-            """Implementation of a topologically protected qubit."""
-
             def __init__(self, size: int = 4):
+                """Initialize topological qubit with given lattice size."""
                 self.size = size
                 self.lattice = np.zeros((size, size), dtype=int)
                 self.stabilizers = self._initialize_stabilizers()
@@ -592,83 +566,52 @@ def get_implementation_details(concept: str) -> str:
                 stabilizers = []
                 for i in range(self.size-1):
                     for j in range(self.size-1):
-                        # Plaquette operators
                         stabilizers.append((i, j, 'plaquette'))
-                        # Vertex operators
                         stabilizers.append((i, j, 'vertex'))
                 return stabilizers
 
-            def measure_stabilizer(self, pos: Tuple[int, int], 
-                                 type: str) -> int:
+            def measure_stabilizer(self, pos: Tuple[int, int], type: str) -> int:
                 """Measure a stabilizer operator."""
                 i, j = pos
                 if type == 'plaquette':
-                    # Measure Z-type stabilizer
                     return (self.lattice[i,j] + self.lattice[i+1,j] + 
                            self.lattice[i,j+1] + self.lattice[i+1,j+1]) % 2
                 else:  # vertex
-                    # Measure X-type stabilizer
                     return (self.lattice[i,j] ^ self.lattice[i+1,j] ^ 
                            self.lattice[i,j+1] ^ self.lattice[i+1,j+1])
+        ```
+        """,
 
-            def apply_logical_x(self):
-                """Apply logical X operation."""
-                for i in range(self.size):
-                    self.lattice[i,0] = (self.lattice[i,0] + 1) % 2
+        "error_correction": """
+        ```python
+        class ErrorCorrection:
+            def __init__(self, code_type: str = "surface"):
+                """Initialize error correction with specified code type."""
+                self.code_type = code_type
+                self.stabilizers = self._initialize_stabilizers()
 
-            def apply_logical_z(self):
-                """Apply logical Z operation."""
-                for i in range(self.size):
-                    self.lattice[0,i] = (self.lattice[0,i] + 1) % 2
+            def measure_syndrome(self, state: np.ndarray) -> Dict[str, float]:
+                """Perform syndrome measurements."""
+                results = {}
+                for stabilizer in self.stabilizers:
+                    results[str(stabilizer)] = self._measure_stabilizer(
+                        state, stabilizer
+                    )
+                return results
 
-            def measure_syndrome(self) -> List[Tuple[int, int, int]]:
-                """Measure all stabilizers to detect errors."""
-                syndrome = []
-                for i, j, type in self.stabilizers:
-                    result = self.measure_stabilizer((i,j), type)
-                    if result == 1:  # Non-trivial syndrome
-                        syndrome.append((i, j, type))
-                return syndrome
-
-            def correct_errors(self, syndrome: List[Tuple[int, int, int]]):
+            def correct_errors(self, state: np.ndarray, 
+                             syndrome: Dict[str, float]) -> np.ndarray:
                 """Apply error correction based on syndrome."""
-                for i, j, type in syndrome:
-                    if type == 'plaquette':
-                        # Apply X correction
-                        self.lattice[i,j] = (self.lattice[i,j] + 1) % 2
-                    else:  # vertex
-                        # Apply Z correction
-                        self.lattice[i,j] ^= 1
-
-        # Usage Example:
-        topo_qubit = TopologicalQubit(size=4)
-
-        # Measure initial syndrome
-        initial_syndrome = topo_qubit.measure_syndrome()
-
-        # Apply logical operation
-        topo_qubit.apply_logical_x()
-
-        # Measure syndrome after operation
-        final_syndrome = topo_qubit.measure_syndrome()
-
-        # Correct any detected errors
-        topo_qubit.correct_errors(final_syndrome)
+                correction = self._determine_correction(syndrome)
+                return self._apply_correction(state, correction)
         ```
         """,
 
         "system_integration": """
         ```python
-        import numpy as np
-        from typing import Dict, List, Optional
-        import threading
-        import queue
-        import time
-
         class QuantumClassicalInterface:
-            """Interface between quantum and classical systems."""
-
             def __init__(self):
+                """Initialize quantum-classical interface."""
                 self.control_queue = queue.Queue()
                 self.result_queue = queue.Queue()
                 self.running = False
@@ -682,104 +625,16 @@ def get_implementation_details(concept: str) -> str:
                 )
                 self.control_thread.start()
 
-            def stop_control_system(self):
-                """Stop the control system thread."""
-                self.running = False
-                if self.control_thread:
-                    self.control_thread.join()
-
-            def _control_loop(self):
-                """Main control loop."""
-                while self.running:
-                    try:
-                        # Get next control operation
-                        operation = self.control_queue.get(timeout=0.1)
-
-                        # Process operation
-                        result = self._process_operation(operation)
-
-                        # Store result
-                        self.result_queue.put(result)
-                    except queue.Empty:
-                        continue
-
-            def _process_operation(self, 
-                                operation: Dict) -> Dict:
-                """Process a quantum operation."""
-                op_type = operation['type']
-                if op_type == 'measure':
-                    return self._perform_measurement(
-                        operation['qubits']
-                    )
-                elif op_type == 'gate':
-                    return self._apply_gate(
-                        operation['gate'],
-                        operation['qubits']
-                    )
-                return {'error': 'Unknown operation'}
-
-            def submit_operation(self, 
-                               operation: Dict) -> None:
+            def submit_operation(self, operation: Dict) -> None:
                 """Submit operation to control system."""
                 self.control_queue.put(operation)
 
-            def get_result(self, 
-                          timeout: float = 1.0) -> Optional[Dict]:
+            def get_result(self, timeout: float = 1.0) -> Optional[Dict]:
                 """Get result of operation."""
                 try:
                     return self.result_queue.get(timeout=timeout)
                 except queue.Empty:
                     return None
-
-            def _perform_measurement(self, 
-                                  qubits: List[int]) -> Dict:
-                """Perform measurement on specified qubits."""
-                # Simulation of measurement
-                results = {}
-                for qubit in qubits:
-                    results[qubit] = np.random.randint(2)
-                return {
-                    'type': 'measurement',
-                    'results': results
-                }
-
-            def _apply_gate(self, 
-                          gate: str, 
-                          qubits: List[int]) -> Dict:
-                """Apply quantum gate to specified qubits."""
-                # Simulation of gate application
-                return {
-                    'type': 'gate',
-                    'gate': gate,
-                    'qubits': qubits,
-                    'status': 'success'
-                }
-
-        # Usage Example:
-        interface = QuantumClassicalInterface()
-        interface.start_control_system()
-
-        # Submit measurement operation
-        interface.submit_operation({
-            'type': 'measure',
-            'qubits': [0, 1, 2]
-        })
-
-        # Get measurement result
-        result = interface.get_result()
-
-        # Submit gate operation
-        interface.submit_operation({
-            'type': 'gate',
-            'gate': 'H',
-            'qubits': [0]
-        })
-
-        # Get gate result
-        gate_result = interface.get_result()
-
-        # Cleanup
-        interface.stop_control_system()
         ```
         """
     }
