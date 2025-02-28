@@ -15,10 +15,13 @@ gatherUsageStats = false
 
 [runner]
 fastReruns = true
+maxCachedMessageAge = 300
 
 [client]
 showErrorDetails = false
 toolbarMode = "minimal"
+caching = true
 
 [logger]
-level = "warning"
+level = "error"
+messageFormat = "%(asctime)s %(levelname)s %(message)s"
