@@ -3,6 +3,7 @@ import graphviz as graphviz
 from components import code_analysis, architecture_viz, quantum_concepts
 from components.documentation_debug import debug_documentation_viewer
 from components.dod_hacking_app import render_dod_hacking_app
+from components.search_history_viewer import render_search_history
 from utils import code_highlighter
 from utils.ai_helper import ai_explainer
 
@@ -23,13 +24,13 @@ def main():
 
     st.title("Topological Quantum Architecture Documentation")
 
-    # Sidebar navigation - Removed "Code Implementation" from the options
+    # Updated sidebar navigation to include Search History
     st.sidebar.title("Navigation")
     section = st.sidebar.radio(
         "Select Section",
         ["Introduction", "Quantum Concepts", "Architecture", 
          "Interactive Examples", "Debug Documentation",
-         "DOD Hacking App"]
+         "Search History", "DOD Hacking App"]
     )
 
     st.sidebar.progress(st.session_state.progress)
@@ -95,44 +96,7 @@ def main():
 
         # System Architecture Diagram
         st.subheader("System Architecture")
-
-        # Create an enhanced architecture diagram
-        graph = graphviz.Digraph()
-        graph.attr(rankdir='TB')
-
-        # Add main components
-        with graph.subgraph(name='cluster_0') as c:
-            c.attr(label='Core System')
-            c.attr(style='rounded')
-            c.node('quantum_core', 'Quantum\nProcessing Core', shape='doubleoctagon')
-            c.node('error_correction', 'Error\nCorrection', shape='box')
-            c.node('topo_protection', 'Topological\nProtection', shape='box')
-
-        # Add interface layer
-        with graph.subgraph(name='cluster_1') as c:
-            c.attr(label='Interface Layer')
-            c.attr(style='rounded')
-            c.node('visualization', 'Interactive\nVisualization', shape='box')
-            c.node('analysis', 'Analysis\nTools', shape='box')
-            c.node('simulation', 'Quantum\nSimulation', shape='box')
-
-        # Add user layer
-        with graph.subgraph(name='cluster_2') as c:
-            c.attr(label='User Interface')
-            c.attr(style='rounded')
-            c.node('ui', 'Web Interface', shape='box')
-            c.node('api', 'API Access', shape='box')
-
-        # Add connections
-        graph.edge('ui', 'visualization')
-        graph.edge('ui', 'analysis')
-        graph.edge('api', 'simulation')
-        graph.edge('visualization', 'quantum_core')
-        graph.edge('analysis', 'error_correction')
-        graph.edge('simulation', 'topo_protection')
-        graph.edge('error_correction', 'quantum_core')
-        graph.edge('topo_protection', 'quantum_core')
-
+        graph = create_architecture_diagram()
         st.graphviz_chart(graph)
 
         # Getting Started Guide
@@ -178,8 +142,51 @@ def main():
     elif section == "Debug Documentation":
         debug_documentation_viewer()
 
+    elif section == "Search History":
+        render_search_history()
+
     elif section == "DOD Hacking App":
         render_dod_hacking_app()
+
+def create_architecture_diagram():
+    """Create an enhanced architecture diagram"""
+    graph = graphviz.Digraph()
+    graph.attr(rankdir='TB')
+
+    # Add main components
+    with graph.subgraph(name='cluster_0') as c:
+        c.attr(label='Core System')
+        c.attr(style='rounded')
+        c.node('quantum_core', 'Quantum\nProcessing Core', shape='doubleoctagon')
+        c.node('error_correction', 'Error\nCorrection', shape='box')
+        c.node('topo_protection', 'Topological\nProtection', shape='box')
+
+    # Add interface layer
+    with graph.subgraph(name='cluster_1') as c:
+        c.attr(label='Interface Layer')
+        c.attr(style='rounded')
+        c.node('visualization', 'Interactive\nVisualization', shape='box')
+        c.node('analysis', 'Analysis\nTools', shape='box')
+        c.node('simulation', 'Quantum\nSimulation', shape='box')
+
+    # Add user layer
+    with graph.subgraph(name='cluster_2') as c:
+        c.attr(label='User Interface')
+        c.attr(style='rounded')
+        c.node('ui', 'Web Interface', shape='box')
+        c.node('api', 'API Access', shape='box')
+
+    # Add connections
+    graph.edge('ui', 'visualization')
+    graph.edge('ui', 'analysis')
+    graph.edge('api', 'simulation')
+    graph.edge('visualization', 'quantum_core')
+    graph.edge('analysis', 'error_correction')
+    graph.edge('simulation', 'topo_protection')
+    graph.edge('error_correction', 'quantum_core')
+    graph.edge('topo_protection', 'quantum_core')
+
+    return graph
 
 if __name__ == "__main__":
     main()
