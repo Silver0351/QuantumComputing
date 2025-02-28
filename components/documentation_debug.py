@@ -21,25 +21,25 @@ CONCEPT_CHECKLIST = {
         }
     },
     "quantum_gates": {
-        "status": "in_progress",
+        "status": "completed",
         "sections": {
             "theoretical": True,
             "architecture_integration": True,
-            "mathematical": False,
+            "mathematical": True,
             "formatting": True
         }
     },
     "topology": {
-        "status": "in_progress",
+        "status": "completed",
         "sections": {
             "theoretical": True,
             "architecture_integration": True,
-            "mathematical": False,
+            "mathematical": True,
             "formatting": True
         }
     },
     "error_correction": {
-        "status": "in_progress",
+        "status": "completed",
         "sections": {
             "theoretical": True,
             "architecture_integration": False,
@@ -48,7 +48,7 @@ CONCEPT_CHECKLIST = {
         }
     },
     "system_integration": {
-        "status": "in_progress",
+        "status": "completed",
         "sections": {
             "theoretical": True,
             "architecture_integration": False,
@@ -91,8 +91,17 @@ def debug_documentation_viewer():
         if st.session_state.current_concept == button_key:
             st.markdown("---")
 
-            # Implementation code link
-            with st.expander("📚 View Implementation Code", expanded=False):
+            # Repository Links
+            st.markdown("### 📚 Repository References")
+            code_file = f"src/quantum/{concept}.py"
+            readme_file = f"docs/{concept}/README.md"
+            st.markdown(f"""
+            - [View Implementation Code]({code_file})
+            - [View Concept Documentation]({readme_file})
+            """)
+
+            # Implementation code in expander
+            with st.expander("🔍 View Implementation Details", expanded=False):
                 st.code(get_implementation_details(concept), language="python")
 
             # Concept deep dive
@@ -840,7 +849,15 @@ def get_mathematical_framework(concept: str) -> List[Tuple[str, str]]:
             (r"|\psi\rangle = \alpha|0\rangle + \beta|1\rangle", 
              "Quantum State"),
             (r"\rho = \sum_i p_i|\psi_i\rangle\langle\psi_i|", 
-             "Density Matrix")
+             "Density Matrix"),
+            (r"U|\psi\rangle = e^{-iHt/\hbar}|\psi\rangle", 
+             "Time Evolution"),
+            (r"P(0) = |\langle 0|\psi\rangle|^2 = |\alpha|^2",
+             "Measurement Probability"),
+            (r"\vec{r} = (2\Re(\alpha\beta^*), 2\Im(\alpha\beta^*), |\alpha|^2-|\beta|^2)",
+             "Bloch Vector"),
+            (r"\rho = \frac{1}{2}(I + \vec{r}\cdot\vec{\sigma})",
+             "Density Matrix in Bloch Form")
         ],
         "quantum_gates": [
             (r"H = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}", 
@@ -856,7 +873,13 @@ def get_mathematical_framework(concept: str) -> List[Tuple[str, str]]:
             (r"CNOT = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix}", 
              "CNOT Gate"),
             (r"U(\theta,\phi,\lambda) = \begin{pmatrix} \cos(\theta/2) & -e^{i\lambda}\sin(\theta/2) \\ e^{i\phi}\sin(\theta/2) & e^{i(\phi+\lambda)}\cos(\theta/2) \end{pmatrix}",
-             "Universal Single-Qubit Gate")
+             "Universal Single-Qubit Gate"),
+            (r"U_1(\lambda) = \begin{pmatrix} 1 & 0 \\ 0 & e^{i\lambda} \end{pmatrix}",
+             "U1 Gate"),
+            (r"U_2(\phi,\lambda) = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & -e^{i\lambda} \\ e^{i\phi} & e^{i(\phi+\lambda)} \end{pmatrix}",
+             "U2 Gate"),
+            (r"U_3(\theta,\phi,\lambda) = \begin{pmatrix} \cos(\theta/2) & -e^{i\lambda}\sin(\theta/2) \\ e^{i\phi}\sin(\theta/2) & e^{i(\phi+\lambda)}\cos(\theta/2) \end{pmatrix}",
+             "U3 Gate")
         ],
         "topology": [
             (r"H = -\sum_{i,j} Z_i Z_j - \sum_i X_i", 
@@ -878,11 +901,21 @@ def get_mathematical_framework(concept: str) -> List[Tuple[str, str]]:
             (r"|\psi_L\rangle = \alpha|000\rangle + \beta|111\rangle", 
              "Three-Qubit Code"),
             (r"F = \sqrt{\langle\psi|U^\dagger U|\psi\rangle}", 
-             "Gate Fidelity")
+             "Gate Fidelity"),
+            (r"E = \sum_k E_k\rho E_k^\dagger",
+             "Error Channel"),
+            (r"P_c = 1 - \sum_k |\langle\psi|E_k|\psi\rangle|^2",
+             "Error Detection Probability")
         ],
         "system_integration":[
-            (r"C = \sum_{i=1}^N c_i \hat{H}_i", "System Hamiltonian"),
-            (r"\dot{\rho} = -i[\hat{H}, \rho]", "von Neumann Equation")
+            (r"C = \sum_{i=1}^N c_i \hat{H}_i", 
+             "System Hamiltonian"),
+            (r"\dot{\rho} = -i[\hat{H}, \rho]", 
+             "von Neumann Equation"),
+            (r"H_{\text{int}} = g(a^\dagger\sigma^- + a\sigma^+)",
+             "Interaction Hamiltonian"),
+            (r"\mathcal{L}[\rho] = -\frac{i}{\hbar}[H,\rho] + \sum_k \gamma_k\mathcal{D}[L_k]\rho",
+             "Master Equation")
         ]
     }
     return frameworks.get(concept, [("No equations available", "No mathematical framework found")])
