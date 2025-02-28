@@ -18,131 +18,162 @@ def create_3d_topology_graph():
             'name': 'Input Layer',
             'color': 'rgb(31, 119, 180)',
             'state_space_radius': 0.3,
-            'text': "Input Layer<br><br>" + 
-                   "Neural Processing:<br>" +
+            'text': "<b>Input Layer</b><br><br>" + 
+                   "<b>Neural Processing:</b><br>" +
                    "• Feature normalization<br>" +
                    "• Input dimensionality: 256<br>" +
                    "• Batch processing<br><br>" +
-                   "Current State:<br>" +
+                   "<b>Current State:</b><br>" +
                    "• Activation: ReLU<br>" +
                    "• Dropout: 0.2<br>" +
                    "• Batch Norm: Active"
         },
+        'feature_prep': {
+            'pos': [-1.5, 0.5, 0.5],
+            'name': 'Feature Preparation',
+            'color': 'rgb(255, 127, 14)',
+            'state_space_radius': 0.25,
+            'text': "<b>Feature Preparation</b><br><br>" +
+                   "<b>Operations:</b><br>" +
+                   "• Data preprocessing<br>" +
+                   "• Feature scaling<br>" +
+                   "• Dimensionality reduction<br><br>" +
+                   "<b>Status:</b><br>" +
+                   "• Processing: Active<br>" +
+                   "• Efficiency: 95%"
+        },
         'hidden_layer_1': {
             'pos': [-1, 1, 1],
             'name': 'Hidden Layer 1',
-            'color': 'rgb(255, 127, 14)',
+            'color': 'rgb(44, 160, 44)',
             'state_space_radius': 0.4,
-            'text': "Hidden Layer 1<br><br>" +
-                   "Architecture:<br>" +
+            'text': "<b>Hidden Layer 1</b><br><br>" +
+                   "<b>Architecture:</b><br>" +
                    "• Neurons: 512<br>" +
                    "• Activation: ReLU<br>" +
                    "• Weight Init: He Normal<br><br>" +
-                   "Performance:<br>" +
+                   "<b>Performance:</b><br>" +
                    "• Gradient Flow: Stable<br>" +
                    "• Learning Rate: Adaptive"
         },
         'attention_mechanism': {
             'pos': [-0.5, 0.5, 0.5],
             'name': 'Attention Module',
-            'color': 'rgb(44, 160, 44)',
-            'state_space_radius': 0.25,
-            'text': "Attention Module<br><br>" +
-                   "Operations:<br>" +
+            'color': 'rgb(214, 39, 40)',
+            'state_space_radius': 0.3,
+            'text': "<b>Attention Module</b><br><br>" +
+                   "<b>Operations:</b><br>" +
                    "• Self-attention<br>" +
                    "• Multi-head processing<br>" +
                    "• Context aggregation<br><br>" +
-                   "Metrics:<br>" +
+                   "<b>Metrics:</b><br>" +
                    "• Heads: 8<br>" +
                    "• Attention Score: High"
+        },
+        'transformer_block': {
+            'pos': [-0.5, 1.5, 1.0],
+            'name': 'Transformer Block',
+            'color': 'rgb(148, 103, 189)',
+            'state_space_radius': 0.3,
+            'text': "<b>Transformer Block</b><br><br>" +
+                   "<b>Components:</b><br>" +
+                   "• Multi-head attention<br>" +
+                   "• Feed-forward network<br>" +
+                   "• Layer normalization<br><br>" +
+                   "<b>Status:</b><br>" +
+                   "• Processing: Active<br>" +
+                   "• Performance: Optimal"
         },
         'hidden_layer_2': {
             'pos': [0, 2, 0],
             'name': 'Hidden Layer 2',
-            'color': 'rgb(214, 39, 40)',
+            'color': 'rgb(140, 86, 75)',
             'state_space_radius': 0.35,
-            'text': "Hidden Layer 2<br><br>" +
-                   "Architecture:<br>" +
+            'text': "<b>Hidden Layer 2</b><br><br>" +
+                   "<b>Architecture:</b><br>" +
                    "• Neurons: 256<br>" +
                    "• Activation: ReLU<br>" +
                    "• Residual Connections<br><br>" +
-                   "Status:<br>" +
+                   "<b>Status:</b><br>" +
                    "• Gradient: Healthy<br>" +
                    "• Features: Specialized"
         },
         'parallel_processing': {
             'pos': [0, 0, 2],
             'name': 'Parallel Processing',
-            'color': 'rgb(148, 103, 189)',
+            'color': 'rgb(227, 119, 194)',
             'state_space_radius': 0.35,
-            'text': "Parallel Processing<br><br>" +
-                   "Computation:<br>" +
+            'text': "<b>Parallel Processing</b><br><br>" +
+                   "<b>Computation:</b><br>" +
                    "• GPU acceleration<br>" +
                    "• Batch parallelization<br>" +
                    "• Dynamic batching<br><br>" +
-                   "Metrics:<br>" +
+                   "<b>Metrics:</b><br>" +
                    "• Utilization: 85%<br>" +
                    "• Throughput: Optimal"
         },
         'feature_extraction': {
             'pos': [1, 1, 1],
             'name': 'Feature Extraction',
-            'color': 'rgb(140, 86, 75)',
+            'color': 'rgb(127, 127, 127)',
             'state_space_radius': 0.4,
-            'text': "Feature Extraction<br><br>" +
-                   "Operations:<br>" +
+            'text': "<b>Feature Extraction</b><br><br>" +
+                   "<b>Operations:</b><br>" +
                    "• Deep feature learning<br>" +
                    "• Pattern recognition<br>" +
                    "• Feature mapping<br><br>" +
-                   "Status:<br>" +
+                   "<b>Status:</b><br>" +
                    "• Precision: High<br>" +
                    "• Features: Rich"
         },
         'optimization': {
             'pos': [1.5, 0.5, 0.5],
             'name': 'Optimization',
-            'color': 'rgb(227, 119, 194)',
+            'color': 'rgb(188, 189, 34)',
             'state_space_radius': 0.25,
-            'text': "Optimization<br><br>" +
-                   "Parameters:<br>" +
+            'text': "<b>Optimization</b><br><br>" +
+                   "<b>Parameters:</b><br>" +
                    "• Algorithm: Adam<br>" +
                    "• Learning rate: 0.001<br>" +
                    "• Weight decay: 1e-5<br><br>" +
-                   "Performance:<br>" +
+                   "<b>Performance:</b><br>" +
                    "• Loss: Decreasing<br>" +
                    "• Convergence: Stable"
         },
         'output_layer': {
             'pos': [2, 0, 0],
             'name': 'Output Layer',
-            'color': 'rgb(127, 127, 127)',
+            'color': 'rgb(23, 190, 207)',
             'state_space_radius': 0.3,
-            'text': "Output Layer<br><br>" +
-                   "Architecture:<br>" +
+            'text': "<b>Output Layer</b><br><br>" +
+                   "<b>Architecture:</b><br>" +
                    "• Neurons: 128<br>" +
                    "• Activation: Softmax<br>" +
                    "• Output dim: Task-specific<br><br>" +
-                   "Status:<br>" +
+                   "<b>Status:</b><br>" +
                    "• Confidence: High<br>" +
                    "• Predictions: Ready"
         }
     }
 
-    # Define neural pathways and connections
+    # Define main neural pathways
     edges = [
-        ('input_layer', 'hidden_layer_1', 'Forward Propagation'),
+        ('input_layer', 'feature_prep', 'Initial Processing'),
+        ('feature_prep', 'hidden_layer_1', 'Feature Flow'),
         ('hidden_layer_1', 'attention_mechanism', 'Attention Processing'),
-        ('attention_mechanism', 'hidden_layer_2', 'Context Integration'),
+        ('attention_mechanism', 'transformer_block', 'Transform Flow'),
+        ('transformer_block', 'hidden_layer_2', 'Context Integration'),
         ('hidden_layer_1', 'parallel_processing', 'Parallel Distribution'),
         ('hidden_layer_2', 'feature_extraction', 'Feature Learning'),
         ('parallel_processing', 'feature_extraction', 'Merged Processing'),
         ('feature_extraction', 'optimization', 'Parameter Updates'),
-        ('optimization', 'output_layer', 'Prediction Generation')
+        ('optimization', 'output_layer', 'Final Output')
     ]
 
-    # Alternative processing paths
+    # Alternative neural pathways
     alt_paths = [
         ('input_layer', 'parallel_processing', 'Direct Processing'),
+        ('feature_prep', 'transformer_block', 'Quick Transform'),
         ('hidden_layer_1', 'feature_extraction', 'Skip Connection'),
         ('attention_mechanism', 'optimization', 'Direct Optimization'),
         ('parallel_processing', 'output_layer', 'Fast Forward'),
@@ -172,7 +203,7 @@ def create_3d_topology_graph():
             hoverinfo='skip'
         ))
 
-        # Add node marker
+        # Add node marker with enhanced tooltip
         fig.add_trace(go.Scatter3d(
             x=[node['pos'][0]],
             y=[node['pos'][1]],
@@ -192,12 +223,13 @@ def create_3d_topology_graph():
             hoverlabel=dict(
                 bgcolor='white',
                 font_size=14,
-                font_family="Arial"
+                font_family="Arial",
+                align='left'
             ),
             showlegend=False
         ))
 
-    # Add neural pathways with flow visualization
+    # Add neural pathways with enhanced flow visualization
     for edge in edges:
         start = nodes[edge[0]]['pos']
         end = nodes[edge[1]]['pos']
@@ -235,7 +267,7 @@ def create_3d_topology_graph():
                 showlegend=False
             ))
 
-    # Add alternative neural pathways
+    # Add alternative paths
     for alt_edge in alt_paths:
         start = nodes[alt_edge[0]]['pos']
         end = nodes[alt_edge[1]]['pos']
@@ -408,6 +440,32 @@ def get_node_explanation(node_name):
         • Confidence thresholding
         • Output formatting
         • Performance monitoring
+        """,
+        'feature_prep': """
+        Feature preparation module handles data preprocessing and feature engineering:
+
+        **Preprocessing Steps:**
+        • Data cleaning and normalization
+        • Feature scaling and standardization
+        • Dimensionality reduction techniques
+        • Feature selection and engineering
+
+        **Module Status:**
+        • Processing status: Active
+        • Efficiency: 95%
+        """,
+        'transformer_block': """
+        Transformer block utilizes self-attention and feed-forward networks:
+
+        **Block Components:**
+        • Multi-head self-attention mechanism
+        • Positional encoding
+        • Feed-forward neural network
+        • Layer normalization
+
+        **Block Status:**
+        • Processing status: Active
+        • Performance: Optimal
         """
     }
     return explanations.get(node_name, "No explanation available.")
@@ -455,7 +513,7 @@ def render_architecture():
         selected_component = st.selectbox(
             "Select layer to explore",
             ["Input Layer", "Hidden Layer 1", "Attention Module", "Hidden Layer 2",
-             "Parallel Processing", "Feature Extraction", "Optimization", "Output Layer"]
+             "Parallel Processing", "Feature Extraction", "Optimization", "Output Layer", "feature_prep", "transformer_block"]
         )
 
         st.markdown("### Layer Description")
