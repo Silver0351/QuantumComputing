@@ -59,6 +59,109 @@ def create_architecture_diagram():
 
     return graph
 
+@st.cache_data
+def get_introduction_content():
+    """Cached introduction content"""
+    return {
+        "overview": """
+        Welcome to our advanced quantum computing platform that bridges theoretical concepts 
+        with practical implementations. This comprehensive system integrates quantum computing 
+        principles with robust error correction and topological protection mechanisms.
+        """,
+        "key_features": """
+        - **Interactive Visualization**
+          - Real-time quantum state manipulation
+          - Dynamic circuit simulations
+          - Topological pattern analysis
+
+        - **Error Protection**
+          - Topological error correction
+          - State stabilization
+          - Quantum noise reduction
+
+        - **Learning Tools**
+          - Step-by-step tutorials
+          - Interactive code examples
+          - Real-time feedback
+        """,
+        "technical_capabilities": """
+        - **Quantum Operations**
+          - State preparation and measurement
+          - Gate-level manipulations
+          - Error detection and correction
+
+        - **System Integration**
+          - Classical-quantum interface
+          - Hardware abstraction layer
+          - Extensible architecture
+
+        - **Development Tools**
+          - Code analysis and optimization
+          - Performance profiling
+          - Debugging utilities
+        """,
+        "getting_started": """
+        1. **Explore Quantum Concepts**
+           - Start with basic quantum states
+           - Learn about quantum gates
+           - Understand error correction
+
+        2. **Try Interactive Examples**
+           - Manipulate quantum states
+           - Visualize quantum circuits
+           - Test error correction
+
+        3. **Develop Your Applications**
+           - Use our API
+           - Implement quantum algorithms
+           - Deploy quantum-inspired solutions
+        """
+    }
+
+def render_introduction():
+    """Non-cached introduction section renderer with interactive elements"""
+    st.header("Welcome to Quantum Computing Innovation")
+
+    # Get cached content
+    content = get_introduction_content()
+
+    # Overview with AI-powered explanation
+    with st.expander("🌟 Platform Overview", expanded=True):
+        st.write(content["overview"])
+
+        # Interactive elements outside cache
+        if st.button("🤖 Get AI Explanation", key="ai_explain"):
+            explanation = ai_explainer.explain_concept(
+                "quantum computing topological protection and error correction"
+            )
+            st.info(explanation)
+
+    # Core Components
+    st.subheader("Core System Components")
+    cols = st.columns(2)
+
+    with cols[0]:
+        with st.expander("🎯 Key Features", expanded=True):
+            st.markdown(content["key_features"])
+
+    with cols[1]:
+        with st.expander("🔧 Technical Capabilities", expanded=True):
+            st.markdown(content["technical_capabilities"])
+
+    # System Architecture Diagram
+    st.subheader("System Architecture")
+    graph = create_architecture_diagram()
+    st.graphviz_chart(graph)
+
+    # Getting Started Guide
+    st.subheader("Getting Started")
+    with st.expander("📚 Quick Start Guide", expanded=True):
+        st.markdown(content["getting_started"])
+        st.info("""
+        💡 **Pro Tip**: Use the navigation sidebar to move between different sections 
+        and explore our comprehensive documentation and interactive examples.
+        """)
+
 def main():
     st.set_page_config(
         page_title="Topological Quantum Architecture Documentation",
@@ -121,97 +224,6 @@ def main():
         if "secret" not in st.session_state.loaded_components:
             render_jail_break_app()
             st.session_state.loaded_components.add("secret")
-
-@st.cache_data
-def render_introduction():
-    """Cached introduction section renderer"""
-    st.header("Welcome to Quantum Computing Innovation")
-
-    # Overview with AI-powered explanation
-    with st.expander("🌟 Platform Overview", expanded=True):
-        st.write("""
-        Welcome to our advanced quantum computing platform that bridges theoretical concepts 
-        with practical implementations. This comprehensive system integrates quantum computing 
-        principles with robust error correction and topological protection mechanisms.
-        """)
-
-        if st.button("🤖 Get AI Explanation"):
-            explanation = ai_explainer.explain_concept(
-                "quantum computing topological protection and error correction"
-            )
-            st.info(explanation)
-
-    # Core Components
-    st.subheader("Core System Components")
-    cols = st.columns(2)
-
-    with cols[0]:
-        with st.expander("🎯 Key Features", expanded=True):
-            st.markdown("""
-            - **Interactive Visualization**
-              - Real-time quantum state manipulation
-              - Dynamic circuit simulations
-              - Topological pattern analysis
-
-            - **Error Protection**
-              - Topological error correction
-              - State stabilization
-              - Quantum noise reduction
-
-            - **Learning Tools**
-              - Step-by-step tutorials
-              - Interactive code examples
-              - Real-time feedback
-            """)
-
-    with cols[1]:
-        with st.expander("🔧 Technical Capabilities", expanded=True):
-            st.markdown("""
-            - **Quantum Operations**
-              - State preparation and measurement
-              - Gate-level manipulations
-              - Error detection and correction
-
-            - **System Integration**
-              - Classical-quantum interface
-              - Hardware abstraction layer
-              - Extensible architecture
-
-            - **Development Tools**
-              - Code analysis and optimization
-              - Performance profiling
-              - Debugging utilities
-            """)
-
-    # System Architecture Diagram
-    st.subheader("System Architecture")
-    graph = create_architecture_diagram()
-    st.graphviz_chart(graph)
-
-    # Getting Started Guide
-    st.subheader("Getting Started")
-    with st.expander("📚 Quick Start Guide", expanded=True):
-        st.markdown("""
-        1. **Explore Quantum Concepts**
-           - Start with basic quantum states
-           - Learn about quantum gates
-           - Understand error correction
-
-        2. **Try Interactive Examples**
-           - Manipulate quantum states
-           - Visualize quantum circuits
-           - Test error correction
-
-        3. **Develop Your Applications**
-           - Use our API
-           - Implement quantum algorithms
-           - Deploy quantum-inspired solutions
-        """)
-
-        st.info("""
-        💡 **Pro Tip**: Use the navigation sidebar to move between different sections 
-        and explore our comprehensive documentation and interactive examples.
-        """)
 
 if __name__ == "__main__":
     main()
