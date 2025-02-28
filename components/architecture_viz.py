@@ -4,156 +4,197 @@ import numpy as np
 from utils.ai_helper import ai_explainer
 import graphviz
 
-def create_flow_animation(t):
-    """Create animated flow paths for data movement visualization"""
-    return np.sin(2 * np.pi * t) * 0.2
+def create_flow_animation(t, frequency=1, phase=0):
+    """Create animated flow paths with customizable patterns"""
+    return np.sin(2 * np.pi * frequency * t + phase) * 0.2 + \
+           np.cos(4 * np.pi * frequency * t + phase) * 0.1
 
 def create_3d_topology_graph():
     """Create an interactive 3D visualization of the system's topological architecture"""
-    # Enhanced nodes with detailed tooltips and state information
+    # Enhanced nodes with detailed state information
     nodes = {
         'input': {
             'pos': [-2, 0, 0],
             'name': 'Input Layer',
             'color': 'rgb(31, 119, 180)',
+            'state_space_radius': 0.3,
             'tooltip': """Input Layer
-            • Data preprocessing and normalization
-            • Feature extraction pipeline
-            • Quantum state preparation
-            • Parallel data streams
 
             State Transitions:
-            • Classical → Quantum-inspired encoding
-            • Feature space → State space mapping
-            • Dimensional reduction → Multi-dimensional expansion"""
+            • Classical → Quantum Encoding
+              - Data normalization
+              - Feature extraction
+              - State preparation
+
+            Processing Pipeline:
+            • Parallel stream initialization
+            • Dimensional mapping
+            • Phase space preparation
+            • Error boundary definition
+
+            Current State:
+            • Amplitude: Classical values
+            • Phase: Initial configuration
+            • Dimension: N-dimensional mapping"""
         },
         'quantum_encoding': {
             'pos': [-1, 1, 1],
             'name': 'Quantum State Encoding',
             'color': 'rgb(255, 127, 14)',
+            'state_space_radius': 0.4,
             'tooltip': """Quantum State Encoding
-            • Multi-dimensional state mapping
-            • Phase and amplitude encoding
-            • Superposition principles
-            • State space optimization
 
-            Transformation Process:
-            • Amplitude distribution optimization
-            • Phase relationship preservation
-            • Topological state embedding
-            • Error boundary definition"""
+            Encoding Process:
+            • State Space Mapping
+              - Multi-dimensional encoding
+              - Phase relationship preservation
+              - Amplitude distribution
+
+            Optimization:
+            • Dynamic compression
+            • State fidelity verification
+            • Entropy minimization
+            • Topological embedding
+
+            Current State:
+            • Coherence: Maintained
+            • Fidelity: Optimized
+            • Entropy: Minimized"""
+        },
+        # Add intermediate processing nodes
+        'state_prep': {
+            'pos': [-0.5, 0.5, 0.5],
+            'name': 'State Preparation',
+            'color': 'rgb(44, 160, 44)',
+            'state_space_radius': 0.2,
+            'tooltip': """State Preparation
+
+            Operations:
+            • Initial state configuration
+            • Basis state selection
+            • Phase alignment
+            • Amplitude normalization"""
         },
         'error_correction': {
             'pos': [0, 2, 0],
             'name': 'Error Correction',
             'color': 'rgb(44, 160, 44)',
+            'state_space_radius': 0.35,
             'tooltip': """Error Correction
-            • Topological protection layers
-            • Surface code implementation
-            • Real-time error detection
-            • State stabilization
 
             Protection Mechanisms:
-            • Geometric phase preservation
-            • Syndrome measurement and correction
-            • State fidelity verification
-            • Dynamic error threshold adjustment"""
+            • Surface Code Implementation
+              - Stabilizer measurements
+              - Syndrome detection
+              - Error correction
+
+            Real-time Monitoring:
+            • State fidelity tracking
+            • Error rate analysis
+            • Correction verification
+
+            Current State:
+            • Error Rate: Monitored
+            • Protection: Active
+            • Stability: Maintained"""
         },
         'parallel_proc': {
             'pos': [0, 0, 2],
             'name': 'Parallel Processing',
             'color': 'rgb(214, 39, 40)',
+            'state_space_radius': 0.35,
             'tooltip': """Parallel Processing
-            • Multi-threaded operations
-            • State synchronization
-            • Distributed computing
-            • Resource optimization
 
-            Concurrent Operations:
-            • State transformation parallelization
-            • Resource allocation optimization
-            • Load balancing and distribution
-            • Real-time performance monitoring"""
+            Execution Paths:
+            • Multi-threaded Operations
+              - State transformation
+              - Error correction
+              - Resource allocation
+
+            Synchronization:
+            • State coherence
+            • Resource management
+            • Operation timing
+
+            Performance:
+            • Throughput: Optimized
+            • Latency: Minimized
+            • Efficiency: Maximized"""
         },
         'state_transform': {
             'pos': [1, 1, 1],
             'name': 'State Transformation',
             'color': 'rgb(148, 103, 189)',
+            'state_space_radius': 0.4,
             'tooltip': """State Transformation
-            • Unitary operations
-            • Non-linear transformations
-            • Phase manipulation
-            • State measurement
 
-            Transformation Sequence:
-            • Initial state preparation
-            • Quantum-inspired operations
-            • Phase space manipulation
-            • Measurement preparation"""
+            Quantum Operations:
+            • Unitary Transformations
+              - Phase manipulation
+              - Amplitude adjustment
+              - Basis transformation
+
+            Optimization:
+            • Operation scheduling
+            • Resource allocation
+            • State verification
+
+            Current State:
+            • Operations: In progress
+            • Fidelity: Monitored
+            • Resources: Allocated"""
         },
         'output': {
             'pos': [2, 0, 0],
             'name': 'Output Layer',
             'color': 'rgb(140, 86, 75)',
+            'state_space_radius': 0.3,
             'tooltip': """Output Layer
-            • State measurement
-            • Classical reconstruction
-            • Result verification
-            • Output optimization
 
-            Output Processing:
-            • State collapse and measurement
-            • Error margin analysis
-            • Classical data reconstruction
-            • Result validation protocols"""
+            Measurement Process:
+            • State Collapse
+              - Basis selection
+              - Measurement execution
+              - Result verification
+
+            Classical Translation:
+            • Data reconstruction
+            • Error analysis
+            • Format conversion
+
+            Final State:
+            • Results: Verified
+            • Accuracy: Confirmed
+            • Format: Classical"""
         }
     }
 
-    # Enhanced edges with flow information and state transitions
+    # Enhanced edges with complex flow patterns
     edges = [
-        ('input', 'quantum_encoding', 'Classical → Quantum State Flow'),
+        ('input', 'state_prep', 'Initial Data Flow'),
+        ('state_prep', 'quantum_encoding', 'State Preparation'),
         ('quantum_encoding', 'error_correction', 'Protected State Transfer'),
-        ('quantum_encoding', 'parallel_proc', 'Parallel State Distribution'),
-        ('error_correction', 'state_transform', 'Error-Protected States'),
+        ('quantum_encoding', 'parallel_proc', 'Parallel Distribution'),
+        ('error_correction', 'state_transform', 'Error-Protected Flow'),
         ('parallel_proc', 'state_transform', 'Synchronized Operations'),
-        ('state_transform', 'output', 'Quantum → Classical Output')
+        ('state_transform', 'output', 'Classical Reconstruction')
     ]
 
     # Create the 3D visualization
     fig = go.Figure()
 
-    # Add nodes with enhanced tooltips and visual effects
+    # Add nodes with enhanced state space visualization
     for node_id, node in nodes.items():
-        # Add main node
-        fig.add_trace(go.Scatter3d(
-            x=[node['pos'][0]],
-            y=[node['pos'][1]],
-            z=[node['pos'][2]],
-            mode='markers+text',
-            name=node['name'],
-            marker=dict(
-                size=20,
-                color=node['color'],
-                symbol='circle',
-                line=dict(color='white', width=2),
-                opacity=0.9
-            ),
-            text=[node['name']],
-            textposition='top center',
-            hovertext=[node['tooltip']],
-            hoverinfo='text',
-            showlegend=False
-        ))
-
-        # Add state space visualization around node
-        theta = np.linspace(0, 2*np.pi, 20)
-        phi = np.linspace(0, np.pi, 20)
-        r = 0.2  # Radius of state space
+        # Create state space sphere
+        theta = np.linspace(0, 2*np.pi, 30)
+        phi = np.linspace(0, np.pi, 30)
+        r = node['state_space_radius']
 
         x = node['pos'][0] + r * np.outer(np.cos(theta), np.sin(phi))
         y = node['pos'][1] + r * np.outer(np.sin(theta), np.sin(phi))
-        z = node['pos'][2] + r * np.outer(np.ones(20), np.cos(phi))
+        z = node['pos'][2] + r * np.outer(np.ones(30), np.cos(phi))
 
+        # Add state space surface
         fig.add_trace(go.Surface(
             x=x, y=y, z=z,
             colorscale=[[0, node['color']], [1, 'white']],
@@ -162,47 +203,56 @@ def create_3d_topology_graph():
             hoverinfo='skip'
         ))
 
+        # Add node marker
+        fig.add_trace(go.Scatter3d(
+            x=[node['pos'][0]],
+            y=[node['pos'][1]],
+            z=[node['pos'][2]],
+            mode='markers+text',
+            name=node['name'],
+            marker=dict(
+                size=15,
+                color=node['color'],
+                symbol='circle',
+                line=dict(color='white', width=2)
+            ),
+            text=[node['name']],
+            textposition='top center',
+            hovertext=[node['tooltip']],
+            hoverinfo='text',
+            showlegend=False
+        ))
+
     # Add edges with enhanced flow visualization
     for edge in edges:
         start = nodes[edge[0]]['pos']
         end = nodes[edge[1]]['pos']
 
-        # Create curved path with multiple points
-        pts = np.linspace(0, 1, 50)
+        # Create multiple flow paths
+        num_paths = 3
+        for path_idx in range(num_paths):
+            pts = np.linspace(0, 1, 50)
+            phase = 2 * np.pi * path_idx / num_paths
 
-        # Create helix-like path for data flow
-        x = np.array([start[0] + (end[0] - start[0])*t for t in pts])
-        y = np.array([start[1] + (end[1] - start[1])*t + create_flow_animation(t) for t in pts])
-        z = np.array([start[2] + (end[2] - start[2])*t + create_flow_animation(t + 0.25) for t in pts])
+            # Create helix-like paths with varying patterns
+            x = np.array([start[0] + (end[0] - start[0])*t for t in pts])
+            y = np.array([start[1] + (end[1] - start[1])*t + 
+                         create_flow_animation(t, frequency=1+path_idx, phase=phase) for t in pts])
+            z = np.array([start[2] + (end[2] - start[2])*t + 
+                         create_flow_animation(t, frequency=2+path_idx, phase=phase+np.pi/2) for t in pts])
 
-        # Add main flow path
-        fig.add_trace(go.Scatter3d(
-            x=x, y=y, z=z,
-            mode='lines',
-            line=dict(
-                color='rgb(128, 128, 128)',
-                width=4
-            ),
-            hovertext=[edge[2]],
-            hoverinfo='text',
-            showlegend=False
-        ))
-
-        # Add parallel flow paths for visual effect
-        offset = 0.1
-        for i in [-1, 1]:
+            # Add flow path
             fig.add_trace(go.Scatter3d(
-                x=x,
-                y=y + i*offset*create_flow_animation(pts),
-                z=z + i*offset*create_flow_animation(pts + 0.5),
+                x=x, y=y, z=z,
                 mode='lines',
                 line=dict(
                     color='rgb(128, 128, 128)',
-                    width=2,
-                    dash='dot'
+                    width=3 if path_idx == 0 else 1,
+                    dash='solid' if path_idx == 0 else 'dot'
                 ),
-                opacity=0.5,
-                hoverinfo='skip',
+                opacity=0.7 if path_idx == 0 else 0.3,
+                hovertext=[edge[2]],
+                hoverinfo='text',
                 showlegend=False
             ))
 
@@ -215,13 +265,13 @@ def create_3d_topology_graph():
             camera=dict(
                 up=dict(x=0, y=0, z=1),
                 center=dict(x=0, y=0, z=0),
-                eye=dict(x=1.5, y=1.5, z=1.5)
+                eye=dict(x=2, y=2, z=1.5)
             ),
             bgcolor='rgba(0,0,0,0)'
         ),
         margin=dict(l=0, r=0, t=0, b=0),
         showlegend=False,
-        height=700,
+        height=800,
         paper_bgcolor='rgba(0,0,0,0)'
     )
 
@@ -367,7 +417,7 @@ def render_architecture():
         selected_component = st.selectbox(
             "Select component to explore",
             ["Input Layer", "Quantum State Encoding", "Error Correction",
-             "Parallel Processing", "State Transformation", "Output Layer"]
+             "Parallel Processing", "State Transformation", "Output Layer", "State Preparation"]
         )
 
         st.markdown("### Component Description")
