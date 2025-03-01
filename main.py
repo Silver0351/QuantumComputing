@@ -15,6 +15,15 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+# Initialize session state variables
+if 'initialized' not in st.session_state:
+    st.session_state.initialized = True
+    st.session_state.progress = 0.0
+    st.session_state.current_section = "Introduction"
+    st.session_state.loaded_components = set()
+    st.session_state.last_interaction = 0
+    st.session_state.component_states = {}
+
 @st.cache_data(show_spinner=False)
 def get_introduction_content():
     """Cached introduction content"""
@@ -96,38 +105,6 @@ def render_introduction():
         logger.error(f"Error rendering introduction: {str(e)}", exc_info=True)
         st.error("Failed to load introduction section. Please try refreshing the page.")
 
-def init_session_state():
-    """Initialize session state with proper typing and defaults"""
-    try:
-        # Initialize all required session state variables at startup
-        defaults = {
-            'progress': 0.0,
-            'current_section': "Introduction",
-            'loaded_components': set(),
-            'last_interaction': 0,  # Changed from None to 0
-            'component_states': {}
-        }
-
-        for key, default_value in defaults.items():
-            if key not in st.session_state:
-                st.session_state[key] = default_value
-
-        logger.info("Session state initialized successfully")
-    except Exception as e:
-        logger.error(f"Failed to initialize session state: {str(e)}")
-        raise
-
-def get_session_value(key, default=None):
-    """Safely get session state value"""
-    try:
-        # Ensure numeric values are properly initialized
-        if key == 'last_interaction':
-            return int(st.session_state.get(key, 0))
-        return st.session_state.get(key, default)
-    except Exception as e:
-        logger.error(f"Error accessing session state key {key}: {str(e)}")
-        return default
-
 @st.cache_resource(show_spinner=False)
 def create_architecture_diagram():
     """Create an enhanced architecture diagram with caching"""
@@ -176,31 +153,23 @@ def create_architecture_diagram():
 def render_section_with_error_boundary(section_name, render_func):
     """Wrapper to handle section rendering with proper error handling"""
     try:
-        # Create unique key for this section's components
-        base_key = f"section_{section_name}"
-
-        # Check if we need to render this section
-        if section_name not in get_session_value('loaded_components', set()):
+        if section_name not in st.session_state.loaded_components:
             with st.spinner(f"Loading {section_name}..."):
                 render_func()
                 st.session_state.loaded_components.add(section_name)
                 logger.info(f"Successfully rendered section: {section_name}")
 
-        # Update last interaction timestamp with proper integer handling
-        st.session_state.last_interaction = get_session_value('last_interaction', 0) + 1
+        st.session_state.last_interaction += 1
 
     except Exception as e:
         logger.error(f"Error rendering section {section_name}: {str(e)}", exc_info=True)
         st.error(f"Error loading section: {str(e)}")
-        if 'loaded_components' in st.session_state:
-            st.session_state.loaded_components.discard(section_name)
+        if section_name in st.session_state.loaded_components:
+            st.session_state.loaded_components.remove(section_name)
 
 def main():
     try:
         logger.info("Starting application...")
-
-        # Initialize session state before any UI rendering
-        init_session_state()
 
         st.set_page_config(
             page_title="Quantum Computing Platform",
@@ -209,26 +178,28 @@ def main():
             initial_sidebar_state="expanded"
         )
 
-        # Optimized sidebar navigation
+        # Sidebar navigation
         st.sidebar.title("Navigation")
+
+        # Use a stable key for the radio button
         section = st.sidebar.radio(
             "Select Section",
             ["Introduction", "Quantum Concepts", "Architecture", 
              "Interactive Examples", "Debug Documentation",
              "Secret App"],
-            key="nav_radio"  # Simplified key to avoid state conflicts
+            key="navigation"
         )
 
-        # Progress tracking
-        st.sidebar.progress(get_session_value('progress', 0.0))
+        # Progress tracking with stable state
+        st.sidebar.progress(st.session_state.progress)
 
         # Handle section changes
-        if section != get_session_value('current_section'):
+        if section != st.session_state.current_section:
             st.session_state.current_section = section
             st.session_state.loaded_components.clear()
             logger.info(f"Switching to section: {section}")
 
-        # Render sections with error boundaries and progress tracking
+        # Render sections with error boundaries
         if section == "Introduction":
             render_section_with_error_boundary("intro", render_introduction)
             st.session_state.progress = 0.2
@@ -260,7 +231,6 @@ def main():
 
 if __name__ == "__main__":
     try:
-        logger.info("Initializing main program...")
         main()
     except Exception as e:
         logger.error(f"Fatal error in main program: {str(e)}", exc_info=True)
