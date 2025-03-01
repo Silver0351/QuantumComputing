@@ -1,9 +1,4 @@
 import streamlit as st
-
-# Initialize basic session state only once
-if "progress" not in st.session_state:
-    st.session_state.progress = 0.0
-
 import logging
 import sys
 import graphviz as graphviz
@@ -11,6 +6,7 @@ from components import code_analysis, architecture_viz, quantum_concepts
 from components.documentation_debug import debug_documentation_viewer
 from components.jail_break_app import render_jail_break_app
 from utils import code_highlighter
+from components.library_architecture import render_library_architecture
 
 # Configure logging
 logging.basicConfig(
@@ -153,41 +149,56 @@ def main():
             initial_sidebar_state="expanded"
         )
 
-        # Simple sidebar navigation
+        # Initialize session state for navigation and progress
+        if "current_page" not in st.session_state:
+            st.session_state.current_page = "Introduction"
+        if "progress" not in st.session_state:
+            st.session_state.progress = 0.0
+
+        # Enhanced navigation with radio buttons
         st.sidebar.title("Navigation")
-        section = st.sidebar.selectbox(
+        st.session_state.current_page = st.sidebar.radio(
             "Select Section",
             ["Introduction", "Quantum Concepts", "Architecture", 
-             "Interactive Examples", "Debug Documentation",
-             "Secret App"]
+             "Interactive Examples", "Library Architecture", 
+             "Debug Documentation", "Secret App"],
+            index=["Introduction", "Quantum Concepts", "Architecture", 
+                   "Interactive Examples", "Library Architecture", 
+                   "Debug Documentation", "Secret App"].index(st.session_state.current_page)
         )
 
         # Progress tracking
         st.sidebar.progress(st.session_state.progress)
 
-        # Simple section rendering without complex state management
-        if section == "Introduction":
+        # Page rendering with enhanced progress tracking
+        if st.session_state.current_page == "Introduction":
             render_introduction()
-            st.session_state.progress = 0.2
+            st.session_state.progress = max(st.session_state.progress, 0.2)
 
-        elif section == "Quantum Concepts":
+        elif st.session_state.current_page == "Quantum Concepts":
             quantum_concepts.render_concepts()
-            st.session_state.progress = 0.4
+            st.session_state.progress = max(st.session_state.progress, 0.4)
 
-        elif section == "Architecture":
+        elif st.session_state.current_page == "Architecture":
             architecture_viz.render_architecture()
-            st.session_state.progress = 0.6
+            st.session_state.progress = max(st.session_state.progress, 0.6)
 
-        elif section == "Interactive Examples":
+        elif st.session_state.current_page == "Interactive Examples":
             from components.interactive_examples import render_interactive_examples
             render_interactive_examples()
-            st.session_state.progress = 1.0
+            st.session_state.progress = max(st.session_state.progress, 0.8)
 
-        elif section == "Debug Documentation":
+        elif st.session_state.current_page == "Library Architecture":
+            render_library_architecture()
+            st.session_state.progress = max(st.session_state.progress, 0.9)
+
+        elif st.session_state.current_page == "Debug Documentation":
             debug_documentation_viewer()
+            st.session_state.progress = max(st.session_state.progress, 0.95)
 
-        elif section == "Secret App":
+        elif st.session_state.current_page == "Secret App":
             render_jail_break_app()
+            st.session_state.progress = max(st.session_state.progress, 1.0)
 
     except Exception as e:
         logger.error(f"Critical error during startup: {str(e)}", exc_info=True)
