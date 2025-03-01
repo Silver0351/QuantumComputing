@@ -4,97 +4,67 @@ import numpy as np
 from math import cos, sin, pi
 from utils.math_renderer import render_quantum_state, render_math_equation, render_circuit_equation
 from utils.ai_helper import ai_explainer
-from utils.documentation_database import populate_database
-from utils.cache_manager import CalculationCache
-import json
-from datetime import datetime
-import random
 
-# Initialize cache
-calculation_cache = CalculationCache()
-
-def cache_quantum_calculation(calc_type: str, params: dict, calculation_func):
-    """Wrapper to handle caching of quantum calculations"""
-    # Try to get cached result
-    cached_result = calculation_cache.get_cached_result(calc_type, params)
-    if cached_result:
-        return go.Figure(cached_result)
-
-    # Calculate and cache if not found
-    result = calculation_func(**params)
-    calculation_cache.cache_result(calc_type, params, result.to_dict())
-    return result
-
+@st.cache_data(show_spinner=False)
 def create_bloch_sphere(theta: float, phi: float) -> go.Figure:
-    """Create an interactive Bloch sphere visualization with caching"""
-    params = {'theta': theta, 'phi': phi}
+    """Create an interactive Bloch sphere visualization with Streamlit caching"""
+    # Calculate the point on the Bloch sphere
+    x = sin(theta) * cos(phi)
+    y = sin(theta) * sin(phi)
+    z = cos(theta)
 
-    def calculate_bloch(**params):
-        theta, phi = params['theta'], params['phi']
-        # Calculate the point on the Bloch sphere
-        x = sin(theta) * cos(phi)
-        y = sin(theta) * sin(phi)
-        z = cos(theta)
+    # Create the sphere surface
+    u = np.linspace(0, 2*pi, 100)
+    v = np.linspace(0, pi, 100)
+    x_sphere = np.outer(np.cos(u), np.sin(v))
+    y_sphere = np.outer(np.sin(u), np.sin(v))
+    z_sphere = np.outer(np.ones(100), np.cos(v))
 
-        # Create the sphere surface
-        u = np.linspace(0, 2*pi, 100)
-        v = np.linspace(0, pi, 100)
-        x_sphere = np.outer(np.cos(u), np.sin(v))
-        y_sphere = np.outer(np.sin(u), np.sin(v))
-        z_sphere = np.outer(np.ones(100), np.cos(v))
+    fig = go.Figure()
 
-        fig = go.Figure()
+    # Add the sphere surface with enhanced styling
+    fig.add_trace(go.Surface(
+        x=x_sphere, y=y_sphere, z=z_sphere,
+        opacity=0.3,
+        colorscale='Blues',
+        showscale=False
+    ))
 
-        # Add the sphere surface with enhanced styling
-        fig.add_trace(go.Surface(
-            x=x_sphere, y=y_sphere, z=z_sphere,
-            opacity=0.3,
-            colorscale='Blues',
-            showscale=False
-        ))
+    # Add the state vector with enhanced styling
+    fig.add_trace(go.Scatter3d(
+        x=[0, x], y=[0, y], z=[0, z],
+        mode='lines+markers',
+        line=dict(color='red', width=5),
+        marker=dict(size=[1, 8], color='red')
+    ))
 
-        # Add the state vector with enhanced styling
-        fig.add_trace(go.Scatter3d(
-            x=[0, x], y=[0, y], z=[0, z],
-            mode='lines+markers',
-            line=dict(color='red', width=5),
-            marker=dict(size=[1, 8], color='red')
-        ))
-
-        # Update layout with dark theme
-        fig.update_layout(
-            title=dict(
-                text="Bloch Sphere Representation",
-                font=dict(size=24, color='white')
+    # Update layout with enhanced styling
+    fig.update_layout(
+        title=dict(
+            text="Bloch Sphere Representation",
+            font=dict(size=24)
+        ),
+        width=600,
+        height=600,
+        scene=dict(
+            xaxis=dict(
+                title="X", showbackground=False,
+                gridcolor='rgba(128, 128, 128, 0.1)'
             ),
-            width=600,
-            height=600,
-            paper_bgcolor='black',
-            scene=dict(
-                xaxis=dict(
-                    title="X", showbackground=False,
-                    gridcolor='rgba(255, 255, 255, 0.1)',
-                    color='white'
-                ),
-                yaxis=dict(
-                    title="Y", showbackground=False,
-                    gridcolor='rgba(255, 255, 255, 0.1)',
-                    color='white'
-                ),
-                zaxis=dict(
-                    title="Z", showbackground=False,
-                    gridcolor='rgba(255, 255, 255, 0.1)',
-                    color='white'
-                ),
-                bgcolor='black',
-                camera=dict(
-                    eye=dict(x=1.5, y=1.5, z=1.5)
-                )
+            yaxis=dict(
+                title="Y", showbackground=False,
+                gridcolor='rgba(128, 128, 128, 0.1)'
+            ),
+            zaxis=dict(
+                title="Z", showbackground=False,
+                gridcolor='rgba(128, 128, 128, 0.1)'
+            ),
+            camera=dict(
+                eye=dict(x=1.5, y=1.5, z=1.5)
             )
         )
-        return fig
-
-    return cache_quantum_calculation('bloch_sphere', params, calculate_bloch)
+    )
+    return fig
 
 def create_quantum_state_evolution(time_steps: int = 100) -> go.Figure:
     """Create animation of quantum state evolution with caching"""
@@ -135,22 +105,17 @@ def create_quantum_state_evolution(time_steps: int = 100) -> go.Figure:
         )
         return fig
 
-    return cache_quantum_calculation('quantum_evolution', params, calculate_evolution)
+    @st.cache_data(show_spinner=False)
+    def cached_calculate_evolution(**params):
+        return calculate_evolution(**params)
+
+    return cached_calculate_evolution(**params)
+
 
 def render_concepts():
     st.title("Quantum Computing Concepts")
 
-    # Add system status indicator (removed due to cache_manager changes)
-
-    # Enhanced Introduction
-    with st.expander("🌟 Introduction to Quantum Computing", expanded=True):
-        st.write("""
-        Welcome to our advanced quantum computing educational platform. This system combines 
-        theoretical quantum mechanics with practical implementations through interactive 
-        visualizations and real-time simulations.
-        """)
-
-    # Main content tabs with enhanced information
+    # Main content tabs
     tabs = st.tabs([
         "Quantum States",
         "Quantum Gates",
@@ -159,7 +124,7 @@ def render_concepts():
         "System Implementation"
     ])
 
-    with tabs[0]:  # Enhanced Quantum States
+    with tabs[0]:  # Quantum States
         st.header("Quantum States")
 
         with st.expander("📚 Theoretical Foundation", expanded=True):
@@ -178,7 +143,7 @@ def render_concepts():
             - |α|² + |β|² = 1 (normalization)
             """)
 
-        # Interactive Bloch sphere with enhanced controls
+        # Interactive Bloch sphere with controls
         st.subheader("Interactive Bloch Sphere")
         col1, col2 = st.columns(2)
 
@@ -197,11 +162,11 @@ def render_concepts():
                 key="bloch_phi"
             )
 
-        # Show cached Bloch sphere
+        # Show Bloch sphere
         bloch_fig = create_bloch_sphere(theta, phi)
         st.plotly_chart(bloch_fig, use_container_width=True)
 
-        # Enhanced state analysis
+        # State analysis
         st.subheader("Quantum State Analysis")
         alpha = cos(theta/2)
         beta = sin(theta/2) * complex(cos(phi), sin(phi))
@@ -836,45 +801,7 @@ def render_concepts():
             - **Quantum Phase Estimation (QPE)**: A fundamental building block for many quantum algorithms, allowing for the estimation of eigenvalues.
             """)
 
-    # Add cache metrics to sidebar with real performance data
-    if st.sidebar.checkbox("Show System Performance Metrics"):
-        st.sidebar.write("### System Performance")
-
-        metrics = calculation_cache.get_performance_metrics()
-
-        metrics_col1, metrics_col2 = st.sidebar.columns(2)
-        with metrics_col1:
-            st.metric(
-                "Cache Hit Rate",
-                f"{metrics['hit_rate']:.1f}%",
-                delta=f"↑{(metrics['hit_rate'] - 90):.1f}%" if metrics['hit_rate'] > 90 else f"↓{(90 - metrics['hit_rate']):.1f}%",
-                help="Percentage of visualization requests served from cache"
-            )
-        with metrics_col2:
-            st.metric(
-                "Response Time",
-                f"{metrics['avg_response_time']*1000:.0f}ms",
-                delta=f"↓{((0.1 - metrics['avg_response_time'])*1000):.0f}ms" if metrics['avg_response_time'] < 0.1 else f"↑{((metrics['avg_response_time'] - 0.1)*1000):.0f}ms",
-                help="Average time to render visualizations"
-            )
-
-        # Add compression metrics
-        st.sidebar.write("### Data Compression")
-        st.sidebar.metric(
-            "Compression Ratio",
-            f"{metrics['avg_compression_ratio']:.1f}x",
-            delta="Optimal" if metrics['avg_compression_ratio'] > 2 else "Good",
-            help="Average data compression ratio achieved"
-        )
-
-        # Add temporal index status
-        st.sidebar.write("### Temporal Index Status")
-        latest_snapshot = calculation_cache.get_latest_snapshot()
-        if latest_snapshot:
-            index_health = len(calculation_cache._temporal_index) / 1000  # Normalize to 0-1
-            st.sidebar.progress(min(1.0, index_health))
-            st.sidebar.caption(f"Index Size: {len(calculation_cache._temporal_index)} snapshots")
-            st.sidebar.caption(f"Last Update: {datetime.fromtimestamp(latest_snapshot.timestamp).strftime('%H:%M:%S')}")
+    # Removed cache metrics from sidebar as cache_manager is removed
 
 if __name__ == "__main__":
     render_concepts()
