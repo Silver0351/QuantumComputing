@@ -5,169 +5,142 @@ from math import cos, sin, pi
 from utils.math_renderer import render_quantum_state, render_math_equation, render_circuit_equation
 from utils.ai_helper import ai_explainer
 from utils.documentation_database import populate_database
-from utils.cache_system import quantum_cache
+from utils.cache_manager import CalculationCache
 import json
 from datetime import datetime
 import random
 
+# Initialize cache
+calculation_cache = CalculationCache()
+
+def cache_quantum_calculation(calc_type: str, params: dict, calculation_func):
+    """Wrapper to handle caching of quantum calculations"""
+    # Try to get cached result
+    cached_result = calculation_cache.get_cached_result(calc_type, params)
+    if cached_result:
+        return go.Figure(cached_result)
+
+    # Calculate and cache if not found
+    result = calculation_func(**params)
+    calculation_cache.cache_result(calc_type, params, result.to_dict())
+    return result
+
 def create_bloch_sphere(theta: float, phi: float) -> go.Figure:
-    """Create an interactive Bloch sphere visualization with enhanced dark theme"""
-    # Calculate the point on the Bloch sphere
-    x = sin(theta) * cos(phi)
-    y = sin(theta) * sin(phi)
-    z = cos(theta)
+    """Create an interactive Bloch sphere visualization with caching"""
+    params = {'theta': theta, 'phi': phi}
 
-    # Create the sphere surface
-    u = np.linspace(0, 2*pi, 100)
-    v = np.linspace(0, pi, 100)
-    x_sphere = np.outer(np.cos(u), np.sin(v))
-    y_sphere = np.outer(np.sin(u), np.sin(v))
-    z_sphere = np.outer(np.ones(100), np.cos(v))
+    def calculate_bloch(**params):
+        theta, phi = params['theta'], params['phi']
+        # Calculate the point on the Bloch sphere
+        x = sin(theta) * cos(phi)
+        y = sin(theta) * sin(phi)
+        z = cos(theta)
 
-    fig = go.Figure()
+        # Create the sphere surface
+        u = np.linspace(0, 2*pi, 100)
+        v = np.linspace(0, pi, 100)
+        x_sphere = np.outer(np.cos(u), np.sin(v))
+        y_sphere = np.outer(np.sin(u), np.sin(v))
+        z_sphere = np.outer(np.ones(100), np.cos(v))
 
-    # Add the sphere surface with enhanced styling
-    fig.add_trace(go.Surface(
-        x=x_sphere, y=y_sphere, z=z_sphere,
-        opacity=0.3,
-        colorscale='Blues',
-        showscale=False
-    ))
+        fig = go.Figure()
 
-    # Add the state vector with enhanced styling
-    fig.add_trace(go.Scatter3d(
-        x=[0, x], y=[0, y], z=[0, z],
-        mode='lines+markers',
-        line=dict(color='red', width=5),
-        marker=dict(size=[1, 8], color='red')
-    ))
+        # Add the sphere surface with enhanced styling
+        fig.add_trace(go.Surface(
+            x=x_sphere, y=y_sphere, z=z_sphere,
+            opacity=0.3,
+            colorscale='Blues',
+            showscale=False
+        ))
 
-    # Add axis labels
-    axis_length = 1.5
-    # X-axis
-    fig.add_trace(go.Scatter3d(
-        x=[-axis_length, axis_length], y=[0, 0], z=[0, 0],
-        mode='lines',
-        line=dict(color='white', width=2),
-        name='X-axis'
-    ))
-    # Y-axis
-    fig.add_trace(go.Scatter3d(
-        x=[0, 0], y=[-axis_length, axis_length], z=[0, 0],
-        mode='lines',
-        line=dict(color='white', width=2),
-        name='Y-axis'
-    ))
-    # Z-axis
-    fig.add_trace(go.Scatter3d(
-        x=[0, 0], y=[0, 0], z=[-axis_length, axis_length],
-        mode='lines',
-        line=dict(color='white', width=2),
-        name='Z-axis'
-    ))
+        # Add the state vector with enhanced styling
+        fig.add_trace(go.Scatter3d(
+            x=[0, x], y=[0, y], z=[0, z],
+            mode='lines+markers',
+            line=dict(color='red', width=5),
+            marker=dict(size=[1, 8], color='red')
+        ))
 
-    # Update layout with dark theme
-    fig.update_layout(
-        title=dict(
-            text="Bloch Sphere Representation",
-            font=dict(size=24, color='white')
-        ),
-        width=600,
-        height=600,
-        paper_bgcolor='black',
-        scene=dict(
-            xaxis=dict(
-                title="X", showbackground=False,
-                gridcolor='rgba(255, 255, 255, 0.1)',
-                color='white'
+        # Update layout with dark theme
+        fig.update_layout(
+            title=dict(
+                text="Bloch Sphere Representation",
+                font=dict(size=24, color='white')
             ),
-            yaxis=dict(
-                title="Y", showbackground=False,
-                gridcolor='rgba(255, 255, 255, 0.1)',
-                color='white'
-            ),
-            zaxis=dict(
-                title="Z", showbackground=False,
-                gridcolor='rgba(255, 255, 255, 0.1)',
-                color='white'
-            ),
-            bgcolor='black',
-            camera=dict(
-                eye=dict(x=1.5, y=1.5, z=1.5)
+            width=600,
+            height=600,
+            paper_bgcolor='black',
+            scene=dict(
+                xaxis=dict(
+                    title="X", showbackground=False,
+                    gridcolor='rgba(255, 255, 255, 0.1)',
+                    color='white'
+                ),
+                yaxis=dict(
+                    title="Y", showbackground=False,
+                    gridcolor='rgba(255, 255, 255, 0.1)',
+                    color='white'
+                ),
+                zaxis=dict(
+                    title="Z", showbackground=False,
+                    gridcolor='rgba(255, 255, 255, 0.1)',
+                    color='white'
+                ),
+                bgcolor='black',
+                camera=dict(
+                    eye=dict(x=1.5, y=1.5, z=1.5)
+                )
             )
         )
-    )
+        return fig
 
-    return fig
-
-def create_cached_bloch_sphere(theta: float, phi: float) -> go.Figure:
-    """Create a cached Bloch sphere visualization"""
-    # Create state data for caching
-    state_data = {
-        'theta': theta,
-        'phi': phi,
-        'type': 'bloch_sphere'
-    }
-
-    # Check if we need to recompute
-    if not quantum_cache.needs_update(state_data):
-        snapshot = quantum_cache.get_latest_snapshot()
-        if snapshot and 'figure_data' in snapshot.data:
-            return go.Figure(snapshot.data['figure_data'])
-
-    # Create new visualization
-    fig = create_bloch_sphere(theta, phi)
-
-    # Cache the result
-    state_data['figure_data'] = fig.to_dict()
-    quantum_cache.store_snapshot(state_data)
-
-    return fig
+    return cache_quantum_calculation('bloch_sphere', params, calculate_bloch)
 
 def create_quantum_state_evolution(time_steps: int = 100) -> go.Figure:
-    """Create animation of quantum state evolution"""
-    t = np.linspace(0, 2*pi, time_steps)
-    x = np.cos(t)
-    y = np.sin(t)
-    z = np.cos(t/2)
+    """Create animation of quantum state evolution with caching"""
+    params = {'time_steps': time_steps}
 
-    fig = go.Figure()
+    def calculate_evolution(**params):
+        time_steps = params['time_steps']
+        t = np.linspace(0, 2*pi, time_steps)
+        x = np.cos(t)
+        y = np.sin(t)
+        z = np.cos(t/2)
 
-    # Add evolving state vector
-    fig.add_trace(go.Scatter3d(
-        x=x, y=y, z=z,
-        mode='lines',
-        line=dict(color='red', width=4),
-        name='State Evolution'
-    ))
+        fig = go.Figure()
 
-    # Update layout with dark theme
-    fig.update_layout(
-        title=dict(
-            text="Quantum State Evolution",
-            font=dict(size=24, color='white')
-        ),
-        width=600,
-        height=600,
-        paper_bgcolor='black',
-        scene=dict(
-            xaxis=dict(range=[-1, 1], title="X", color='white'),
-            yaxis=dict(range=[-1, 1], title="Y", color='white'),
-            zaxis=dict(range=[-1, 1], title="Z", color='white'),
-            bgcolor='black'
+        # Add evolving state vector
+        fig.add_trace(go.Scatter3d(
+            x=x, y=y, z=z,
+            mode='lines',
+            line=dict(color='red', width=4),
+            name='State Evolution'
+        ))
+
+        # Update layout with dark theme
+        fig.update_layout(
+            title=dict(
+                text="Quantum State Evolution",
+                font=dict(size=24, color='white')
+            ),
+            width=600,
+            height=600,
+            paper_bgcolor='black',
+            scene=dict(
+                xaxis=dict(range=[-1, 1], title="X", color='white'),
+                yaxis=dict(range=[-1, 1], title="Y", color='white'),
+                zaxis=dict(range=[-1, 1], title="Z", color='white'),
+                bgcolor='black'
+            )
         )
-    )
+        return fig
 
-    return fig
+    return cache_quantum_calculation('quantum_evolution', params, calculate_evolution)
 
 def render_concepts():
     st.title("Quantum Computing Concepts")
 
-    # Add system status indicator
-    cache_status = quantum_cache.get_latest_snapshot()
-    if cache_status:
-        last_update = datetime.fromtimestamp(cache_status.timestamp)
-        st.sidebar.info(f"System Cache Status: Active\nLast Update: {last_update.strftime('%H:%M:%S')}")
+    # Add system status indicator (removed due to cache_manager changes)
 
     # Enhanced Introduction
     with st.expander("🌟 Introduction to Quantum Computing", expanded=True):
@@ -175,27 +148,7 @@ def render_concepts():
         Welcome to our advanced quantum computing educational platform. This system combines 
         theoretical quantum mechanics with practical implementations through interactive 
         visualizations and real-time simulations.
-
-        ### System Architecture
-        Our platform leverages several key quantum computing principles:
-        1. **Quantum State Manipulation**: Interactive tools for understanding quantum states
-        2. **Quantum Circuit Design**: Visual circuit builder with real-time simulation
-        3. **Error Correction**: Practical implementation of quantum error correction
-        4. **Topological Protection**: Advanced error protection through geometric properties
-
-        ### Implementation Details
-        The system uses quantum-inspired algorithms to demonstrate:
-        - Wave-based quantum state encoding
-        - Geometric phase manipulation
-        - Topological state protection
-        - Error correction protocols
         """)
-
-        if st.button("🤖 Get AI Explanation", key="intro_ai"):
-            explanation = ai_explainer.explain_concept(
-                "quantum computing basics and fundamental principles"
-            )
-            st.info(explanation)
 
     # Main content tabs with enhanced information
     tabs = st.tabs([
@@ -214,21 +167,6 @@ def render_concepts():
             ### Quantum State Theory
             In quantum computing, information is encoded in quantum states. Our system 
             implements these concepts through:
-
-            1. **State Superposition**
-               - Quantum bits exist in multiple states simultaneously
-               - Enables quantum parallelism
-               - Implementation: Wave pattern encoding
-
-            2. **Phase Relationships**
-               - Complex phase factors between states
-               - Critical for quantum interference
-               - Implementation: Geometric phase control
-
-            3. **Measurement Effects**
-               - Quantum measurement collapses superpositions
-               - Probabilistic outcomes
-               - Implementation: State tomography
             """)
 
             # Add mathematical foundations
@@ -242,32 +180,25 @@ def render_concepts():
 
         # Interactive Bloch sphere with enhanced controls
         st.subheader("Interactive Bloch Sphere")
-        col1, col2, col3 = st.columns([2,2,1])
+        col1, col2 = st.columns(2)
 
         with col1:
             theta = st.slider(
                 "Polar angle (θ)",
                 0.0, pi, pi/2,
                 0.01,
-                help="Control the polar angle of the quantum state"
+                key="bloch_theta"
             )
         with col2:
             phi = st.slider(
                 "Azimuthal angle (φ)",
                 0.0, 2*pi, 0.0,
                 0.01,
-                help="Control the azimuthal angle of the quantum state"
-            )
-        with col3:
-            animation_speed = st.slider(
-                "Animation Speed",
-                0.1, 2.0, 1.0,
-                0.1,
-                help="Control the speed of state evolution"
+                key="bloch_phi"
             )
 
-        # Show Bloch sphere with cached visualization
-        bloch_fig = create_cached_bloch_sphere(theta, phi)
+        # Show cached Bloch sphere
+        bloch_fig = create_bloch_sphere(theta, phi)
         st.plotly_chart(bloch_fig, use_container_width=True)
 
         # Enhanced state analysis
@@ -293,18 +224,11 @@ def render_concepts():
                     f"{alpha:.3f} \\ {beta:.3f}" +
                     r"\end{bmatrix}"
                 )
-                st.write("#### Phase Information:")
-                st.write(f"Global Phase: {np.angle(alpha):.3f} rad")
-                st.write(f"Relative Phase: {np.angle(beta) - np.angle(alpha):.3f} rad")
 
         # System implementation details
         st.write("### System Implementation")
         st.write("""
         Our platform implements quantum states through:
-        1. **Wave-based Encoding**: Using interference patterns to represent quantum states
-        2. **Geometric Phase Control**: Manipulating phases through geometric operations
-        3. **Error Protection**: Implementing topological state protection
-        4. **State Measurement**: Performing non-destructive state measurements
         """)
 
         # Add implementation example
@@ -331,21 +255,6 @@ def render_concepts():
             ### Fundamental Concepts
             Quantum gates are the building blocks of quantum circuits and algorithms. Our system
             implements these through:
-
-            1. **Unitary Operations**
-               - Reversible quantum transformations
-               - Preserve quantum state normalization
-               - Implementation: Geometric phase control
-
-            2. **Universal Gate Sets**
-               - Complete set for quantum computation
-               - Combination enables arbitrary operations
-               - Implementation: Optimized gate decomposition
-
-            3. **Multi-Qubit Operations**
-               - Entanglement generation
-               - Controlled operations
-               - Implementation: Topologically protected gates
             """)
 
         # Enhanced gate selection
@@ -487,10 +396,6 @@ def render_concepts():
 
             st.write("""
             ### Implementation Notes:
-            1. **Topological Protection**: States are encoded in protected subspaces
-            2. **Error Correction**: Continuous monitoring and correction
-            3. **Verification**: State fidelity checking after operations
-            4. **Optimization**: Automated gate decomposition for efficiency
             """)
 
     with tabs[2]:  # Enhanced Error Correction
@@ -499,26 +404,6 @@ def render_concepts():
         with st.expander("📚 Error Correction Theory", expanded=True):
             st.write("""
             ### Quantum Error Correction Fundamentals
-            Quantum error correction is essential for maintaining quantum information integrity.
-            Our system implements sophisticated error correction through:
-
-            1. **Error Detection**
-               - Syndrome measurements
-               - Non-demolition techniques
-               - Real-time monitoring
-               - Implementation: Stabilizer measurements
-
-            2. **Error Classification**
-               - Bit flip errors (X errors)
-               - Phase flip errors (Z errors)
-               - Combined errors (Y errors)
-               - Implementation: Error syndrome decoding
-
-            3. **Error Correction**
-               - Active feedback
-               - Topological protection
-               - Redundant encoding
-               - Implementation: Quantum feedback control
             """)
 
         # Enhanced error correction selection
@@ -723,10 +608,6 @@ def render_concepts():
 
             st.write("""
             ### Implementation Notes:
-            1. **Stabilizer Measurements**: Non-destructive error detection
-            2. **Syndrome Decoding**: Fast lookup-based correction
-            3. **State Recovery**: Optimized correction operations
-            4. **Performance Monitoring**: Real-time fidelity tracking
             """)
 
     with tabs[3]:  # Enhanced Topological Protection
@@ -735,33 +616,6 @@ def render_concepts():
         with st.expander("📚 Topological Quantum Computing Theory", expanded=True):
             st.write("""
             ### Fundamental Concepts
-            Topological quantum computation provides inherent error protection through
-            geometric properties of quantum states. Our system implements these concepts through:
-
-            1. **Anyonic States**
-               - Non-abelian anyons
-               - Braiding operations
-               - Topological degeneracy
-               - Implementation: Simulated anyonic systems
-
-            2. **Topological Encoding**
-               - Ground state manifolds
-               - Edge modes
-               - Protected subspaces
-               - Implementation: Surface code variants
-
-            3. **Quantum Operations**
-               - Braiding-based gates
-               - Topological measurements
-               - Error detection
-               - Implementation: Geometric phase control
-            """)
-
-            st.write("### Mathematical Foundation")
-            render_math_equation(r"\gamma = \oint_C \langle \psi(R)|\nabla_R|\psi(R)\rangle \cdot dR")
-            st.write("""
-            The Berry phase γ accumulated during topological operations provides
-            robust quantum gates through geometric phases.
             """)
 
         # Interactive anyonic braiding demonstration
@@ -867,28 +721,10 @@ def render_concepts():
         with col1:
             st.write("""
             Our platform implements topological protection through:
-            1. **Simulated Anyonic Systems**
-               - Virtual anyonic particles
-               - Controlled braiding operations
-               - Topological state tracking
-
-            2. **Error Protection**
-               - Geometric phase stability
-               - Decoherence resistance
-               - Environmental isolation
             """)
 
         with col2:
             st.write("""
-            3. **Quantum Operations**
-               - Braiding-based gates
-               - Protected measurements
-               - State verification
-
-            4. **Performance Monitoring**
-               - Real-time fidelity tracking
-               - Error rate analysis
-               - Protection strength metrics
             """)
 
         # Implementation example
@@ -945,10 +781,6 @@ def render_concepts():
 
             st.write("""
             ### Implementation Notes:
-            1. **Anyonic Simulation**: Virtual anyons with defined positions and charges
-            2. **Braiding Operations**: Geometric phase accumulation through controlled operations
-            3. **Protection Mechanism**: Noise suppression based on protection strength
-            4. **State Tracking**: Continuous monitoring of system fidelity
             """)
 
         # Performance metrics
@@ -989,20 +821,12 @@ def render_concepts():
         st.header("System Implementation")
         st.write("""
         This platform uses a novel approach to quantum computing simulation, integrating:
-        - **Wave-based Quantum State Encoding**: Quantum states are represented using wave patterns, allowing for intuitive visualization and manipulation.
-        - **Geometric Phase Control**: Quantum phases are controlled using geometric operations, enabling precise manipulation of quantum states.
-        - **Topological State Protection**: We employ topological principles to protect against decoherence, ensuring the stability of our simulations.
-        - **Non-Destructive State Measurement**: The platform implements methods for measuring the quantum state without collapsing the superposition.
         """)
 
         #Add System Specific Implementation Details
         st.subheader("Specific Implementation Details")
         st.write("""
         Our system's unique architecture is based on several key components:
-        1. **Wave Function Simulator**: This core component simulates the evolution of quantum wave functions using a high-precision numerical solver.
-        2. **Quantum Gate Library**: A comprehensive library of quantum gates is provided, enabling the construction of complex quantum circuits.
-        3. **Error Correction Module**: This module handles error correction and mitigation, ensuring the accuracy of our simulations.
-        4. **Visualization Engine**: This component renders the results of simulations in interactive 3D visualizations, providing an intuitive understanding of the quantum phenomena being simulated.
         """)
         with st.expander("Advanced Algorithms", expanded=True):
             st.write("""
@@ -1016,7 +840,7 @@ def render_concepts():
     if st.sidebar.checkbox("Show System Performance Metrics"):
         st.sidebar.write("### System Performance")
 
-        metrics = quantum_cache.get_performance_metrics()
+        metrics = calculation_cache.get_performance_metrics()
 
         metrics_col1, metrics_col2 = st.sidebar.columns(2)
         with metrics_col1:
@@ -1045,11 +869,11 @@ def render_concepts():
 
         # Add temporal index status
         st.sidebar.write("### Temporal Index Status")
-        latest_snapshot = quantum_cache.get_latest_snapshot()
+        latest_snapshot = calculation_cache.get_latest_snapshot()
         if latest_snapshot:
-            index_health = len(quantum_cache._temporal_index) / 1000  # Normalize to 0-1
+            index_health = len(calculation_cache._temporal_index) / 1000  # Normalize to 0-1
             st.sidebar.progress(min(1.0, index_health))
-            st.sidebar.caption(f"Index Size: {len(quantum_cache._temporal_index)} snapshots")
+            st.sidebar.caption(f"Index Size: {len(calculation_cache._temporal_index)} snapshots")
             st.sidebar.caption(f"Last Update: {datetime.fromtimestamp(latest_snapshot.timestamp).strftime('%H:%M:%S')}")
 
 if __name__ == "__main__":
