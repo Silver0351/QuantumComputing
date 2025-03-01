@@ -225,14 +225,14 @@ class TemporalMathIndex:
             nested_state = self.create_nested_bloch_state(value)
             coordinates.bloch_state = nested_state
 
-            # Create Babel index
+            # Create Babel index with holographic encoding
             babel_index = self.create_babel_index(value, dimension=3)
 
-            # Update infinite dimensional cache
+            # Update infinite dimensional cache with holographic encoding
             self.infinite_cache.babel_indices[key] = babel_index
             self.infinite_cache.dimension_map.setdefault(babel_index.dimension, {})[key] = value
 
-            # Position in star structure
+            # Position in star structure with temporal consistency
             star_position = (
                 self.star_structure.trough_depth * cos(2 * pi * timestamp),
                 self.star_structure.trough_depth * sin(2 * pi * timestamp),
@@ -254,29 +254,30 @@ class TemporalMathIndex:
                 dimension_data={}
             )
 
-            # Store in compressed cache
+            # Get compressed library cache instance
             compressed_cache = get_compressed_library_cache()
-            value_hash = compressed_cache.store_entry(
-                CacheEntry(
-                    key=key,
-                    metadata=metadata or {
-                        'type': 'temporal_calculation',
-                        'frame': self.current_frame,
-                        'coordinates': coordinates,
-                        'dependencies': dependencies or [],
-                        'star_position': star_position,
-                        'babel_index': babel_index
-                    },
-                    data=value,
-                    spatial_frame=spatial_frame,
-                    star_position=self.star_structure
+            if compressed_cache:
+                value_hash = compressed_cache.store_entry(
+                    CacheEntry(
+                        key=key,
+                        metadata=metadata or {
+                            'type': 'temporal_calculation',
+                            'frame': self.current_frame,
+                            'coordinates': coordinates,
+                            'dependencies': dependencies or [],
+                            'star_position': star_position,
+                            'babel_index': babel_index
+                        },
+                        data=value,
+                        spatial_frame=spatial_frame,
+                        star_position=self.star_structure
+                    )
                 )
-            )
 
-            # Update indexes
-            self.frames[self.current_frame] = value_hash
-            self.coordinate_map[coordinates] = self.current_frame
-            self.bloch_states[self.current_frame] = spatial_frame
+                # Update indexes
+                self.frames[self.current_frame] = value_hash
+                self.coordinate_map[coordinates] = self.current_frame
+                self.bloch_states[self.current_frame] = spatial_frame
 
             # Update logic loop state
             self.update_logic_loop_state()

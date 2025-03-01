@@ -22,13 +22,6 @@ class StateIndexManager:
                            visualization_type: str) -> bool:
         """
         Updates all indexes with new state parameters
-
-        Args:
-            state_params: Dictionary containing theta, phi and other state parameters
-            visualization_type: Type of visualization (e.g. "bloch_sphere")
-
-        Returns:
-            bool: Success status of the update
         """
         try:
             # Generate timestamp for temporal indexing
@@ -40,7 +33,7 @@ class StateIndexManager:
                 state_params['phi']
             )
 
-            # Update temporal index
+            # Update temporal index with holographic encoding
             temporal_key = f"state_{current_time.isoformat()}"
             self.temporal_index.store_calculation(
                 temporal_key,
@@ -48,10 +41,15 @@ class StateIndexManager:
                     'coordinates': coords,
                     'params': state_params,
                     'type': visualization_type
+                },
+                metadata={
+                    'timestamp': current_time.isoformat(),
+                    'visualization_type': visualization_type,
+                    'coordinate_system': 'bloch_sphere'
                 }
             )
 
-            # Update babel routing chains
+            # Generate routing key and store in babel cache
             routing_key = self._generate_routing_key(coords)
             self.babel_cache.store_entry(
                 routing_key,
