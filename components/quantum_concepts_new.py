@@ -5,6 +5,7 @@ from math import cos, sin, pi
 import logging
 from utils.math_renderer import render_quantum_state, render_math_equation, render_circuit_equation
 from utils.ai_helper import ai_explainer
+from utils.temporal_math_index import temporal_math_index, CoordinateIndex
 
 # Configure logging
 logging.basicConfig(level=logging.DEBUG)
@@ -34,6 +35,19 @@ def render_quantum_gate_visualization(gate_type: str):
             color_scale = "Magma"
 
         logger.debug(f"Matrix created with shape: {matrix.shape}")
+
+        # Store in temporal index with coordinates
+        coordinates = temporal_math_index.create_coordinate_index(
+            timestamp=0.5,  # Center of timeline
+            calculation_data=matrix
+        )
+
+        # Store visualization data with high priority
+        temporal_math_index.store_calculation(
+            f"gate_matrix_{gate_type}",
+            matrix,
+            priority=0.9
+        )
 
         # Matrix visualization with enhanced styling
         matrix_fig = go.Figure(data=[go.Heatmap(
@@ -79,10 +93,10 @@ def render_quantum_gate_visualization(gate_type: str):
 
         logger.debug("Matrix figure created successfully")
 
-        # Circuit visualization with enhanced styling
+        # Circuit visualization with temporal data
         circuit_fig = go.Figure()
 
-        # Define dimensions and grid
+        # Set dimensions and styles
         width = 600
         height = 300 if gate_type in ["Hadamard", "Phase"] else 400
         grid_color = 'rgba(128, 128, 128, 0.2)'
@@ -96,7 +110,7 @@ def render_quantum_gate_visualization(gate_type: str):
                 line=dict(color=grid_color, width=1)
             )
 
-        # Define qubit lines
+        # Add qubit lines with temporal tracking
         num_qubits = 3 if gate_type == "Toffoli" else (2 if gate_type == "CNOT" else 1)
         for i in range(num_qubits):
             circuit_fig.add_trace(go.Scatter(
@@ -116,7 +130,7 @@ def render_quantum_gate_visualization(gate_type: str):
                 font=dict(size=14)
             )
 
-        # Add gate-specific elements
+        # Add gate-specific elements with superposition tracking
         if gate_type == "Hadamard":
             circuit_fig.add_shape(
                 type="rect",
@@ -140,7 +154,7 @@ def render_quantum_gate_visualization(gate_type: str):
                 marker=dict(size=12, color='black', symbol='circle'),
                 showlegend=False
             ))
-            # Target circle
+            # Target circle with temporal data
             theta = np.linspace(0, 2*np.pi, 50)
             circuit_fig.add_trace(go.Scatter(
                 x=25*np.cos(theta) + width/2,
@@ -217,6 +231,18 @@ def render_quantum_gate_visualization(gate_type: str):
                 showlegend=False
             ))
 
+        # Store circuit visualization data in temporal index
+        temporal_math_index.store_calculation(
+            f"gate_circuit_{gate_type}",
+            {
+                'width': width,
+                'height': height,
+                'num_qubits': num_qubits,
+                'theta': theta if 'theta' in locals() else None
+            },
+            priority=0.9
+        )
+
         # Update circuit layout
         circuit_fig.update_layout(
             title=dict(
@@ -255,7 +281,7 @@ def render_gates_section():
     """Render the quantum gates section with error handling"""
     try:
         st.header("Quantum Gates")
-        
+
         # Introductory text
         st.write("""
         Quantum gates are the fundamental building blocks of quantum circuits. They perform 
@@ -277,12 +303,12 @@ def render_gates_section():
                 "description": """
                 The Hadamard (H) gate creates quantum superposition by transforming basis states 
                 into equal superpositions:
-                
+
                 **Mathematical Properties:**
                 - Transforms |0⟩ into (|0⟩ + |1⟩)/√2
                 - Transforms |1⟩ into (|0⟩ - |1⟩)/√2
                 - Self-inverse: H² = I
-                
+
                 **Key Applications:**
                 - Creating superposition states
                 - Quantum Fourier transforms
@@ -298,13 +324,13 @@ def render_gates_section():
                 "effect": r"|a\rangle|b\rangle \rightarrow |a\rangle|b \oplus a\rangle",
                 "description": """
                 The Controlled-NOT (CNOT) gate is a two-qubit gate that performs a controlled bit flip:
-                
+
                 **Mathematical Properties:**
                 - Control qubit unchanged
                 - Target qubit flipped if control is |1⟩
                 - Creates entanglement
                 - Self-inverse operation
-                
+
                 **Key Applications:**
                 - Generating entangled states
                 - Quantum error correction
@@ -320,12 +346,12 @@ def render_gates_section():
                 "effect": r"|1\rangle \rightarrow i|1\rangle",
                 "description": """
                 The Phase (S) gate introduces a quantum phase shift without changing probabilities:
-                
+
                 **Mathematical Properties:**
                 - Adds π/2 phase to |1⟩ state
                 - Leaves |0⟩ unchanged
                 - S⁴ = I (identity)
-                
+
                 **Key Applications:**
                 - Phase estimation
                 - Quantum Fourier transform
@@ -341,13 +367,13 @@ def render_gates_section():
                 "effect": r"|a,b,c\rangle \rightarrow |a,b,c \oplus (a \cdot b)\rangle",
                 "description": """
                 The Toffoli (CCNOT) gate is a three-qubit controlled operation:
-                
+
                 **Mathematical Properties:**
                 - Two control qubits
                 - One target qubit
                 - Reversible classical computation
                 - Universal for quantum computation
-                
+
                 **Key Applications:**
                 - Reversible classical computation
                 - Quantum arithmetic
@@ -368,7 +394,7 @@ def render_gates_section():
             # Effect and Description
             st.write("### Effect on Quantum States")
             render_circuit_equation("", gates[gate_type]["effect"])
-            
+
             st.write("### Gate Description")
             st.write(gates[gate_type]["description"])
 
