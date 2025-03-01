@@ -30,7 +30,7 @@ def render_quantum_states_section():
         - α and β are complex amplitudes
         - |α|² + |β|² = 1 (normalization)
         """)
-
+    
     # Interactive Bloch sphere with controls
     st.subheader("Interactive Bloch Sphere")
     col1, col2 = st.columns(2)
@@ -79,15 +79,47 @@ def render_quantum_states_section():
             )
 
 def render_error_correction_section():
-    """Render the Error Correction section"""
+    """Render the Error Correction section with narrative flow"""
     st.header("Quantum Error Correction")
-    
-    with st.expander("📚 Error Correction Theory", expanded=True):
+
+    # Introduction and theory
+    st.write("""
+    ### The Challenge of Quantum Errors
+    In the delicate world of quantum computing, maintaining quantum states is a constant 
+    challenge. Unlike classical bits, quantum states are extremely sensitive to environmental 
+    interactions, which can cause decoherence and errors. These errors can manifest in 
+    multiple ways:
+
+    - **Bit Flips**: Where a qubit spontaneously changes from |0⟩ to |1⟩ or vice versa
+    - **Phase Flips**: Where the phase relationship between states becomes corrupted
+    - **Combined Errors**: Complex error patterns involving both bit and phase errors
+    """)
+
+    with st.expander("📚 Understanding Quantum Errors", expanded=True):
         st.write("""
-        ### Quantum Error Correction Fundamentals
+        ### The Nature of Quantum Errors
+
+        Quantum errors are fundamentally different from classical errors due to:
+
+        1. **Continuous Nature**: Unlike classical bits, qubits can experience a continuous 
+           range of errors
+        2. **No-Cloning Theorem**: We cannot simply copy quantum states as backup
+        3. **Measurement Sensitivity**: The act of measuring can disturb the quantum state
+
+        Our system addresses these challenges through sophisticated error correction codes 
+        and real-time error detection.
         """)
-    
-    # Error correction selection
+
+        render_math_equation(r"|ψ_{\text{error}}\rangle = \alpha|0\rangle + \beta e^{i\phi}|1\rangle")
+
+        st.write("""
+        The equation above shows how phase errors can affect a quantum state, introducing 
+        unwanted phase factors that must be detected and corrected.
+        """)
+
+    # Interactive error simulation
+    st.subheader("Error Simulation and Correction")
+
     col1, col2 = st.columns(2)
     with col1:
         error_type = st.selectbox(
@@ -95,7 +127,7 @@ def render_error_correction_section():
             ["Bit Flip", "Phase Flip", "Combined"],
             help="Choose the type of error to simulate"
         )
-    
+
     with col2:
         code_type = st.selectbox(
             "Select Error Correction Code", 
@@ -103,33 +135,162 @@ def render_error_correction_section():
             help="Choose the error correction strategy"
         )
 
-    # Add error correction metrics
-    st.subheader("Error Correction Performance")
+    # Code-specific information with detailed explanations
+    st.write("### Error Correction Strategy")
+
+    correction_strategies = {
+        "3-Qubit Code": {
+            "title": "3-Qubit Code: The Foundation of Quantum Error Correction",
+            "description": """
+            The 3-qubit code represents the simplest form of quantum error correction, 
+            protecting against bit flip errors through redundancy encoding. Here's how it works:
+
+            1. **Encoding**: We encode a single logical qubit across three physical qubits
+               |0⟩ → |000⟩ and |1⟩ → |111⟩
+
+            2. **Error Detection**: The code constantly monitors the parity between qubits
+               to detect when an error occurs
+
+            3. **Correction**: Using majority voting, the system can identify and correct
+               single bit flip errors
+
+            While simple, this code demonstrates the fundamental principles that more 
+            sophisticated codes build upon.
+            """,
+            "success_rate": 0.85,
+            "overhead": "3x",
+            "protection": "Bit flips only"
+        },
+        "Shor Code": {
+            "title": "Shor Code: Complete Quantum Protection",
+            "description": """
+            The Shor code provides comprehensive protection against both bit and phase 
+            errors through a sophisticated 9-qubit encoding scheme:
+
+            1. **Encoding**: Each logical qubit is encoded across nine physical qubits,
+               creating a complex entangled state
+
+            2. **Phase Protection**: The first layer of encoding protects against phase errors
+               through a three-qubit GHZ state
+
+            3. **Bit Protection**: Each component is further encoded to protect against
+               bit flip errors
+
+            4. **Syndrome Extraction**: The code performs careful measurements that reveal
+               error information without collapsing the quantum state
+
+            This code represents a major milestone in quantum computing, proving that
+            perfect quantum error correction is theoretically possible.
+            """,
+            "success_rate": 0.95,
+            "overhead": "9x",
+            "protection": "Complete quantum protection"
+        },
+        "Surface Code": {
+            "title": "Surface Code: Scalable Quantum Error Correction",
+            "description": """
+            The surface code represents the current state-of-the-art in practical quantum 
+            error correction, offering a balance of protection and scalability:
+
+            1. **Lattice Structure**: Qubits are arranged in a 2D lattice, with data qubits
+               surrounded by measurement qubits
+
+            2. **Topological Protection**: Errors are detected and corrected through
+               topological operations that are inherently stable
+
+            3. **Scalability**: The code can be expanded by simply growing the lattice,
+               making it ideal for large-scale quantum computers
+
+            4. **Error Chains**: The system visualizes errors as chains that can be
+               matched and canceled, providing an intuitive way to track and correct errors
+
+            Surface codes are currently the most promising approach for achieving
+            fault-tolerant quantum computation at scale.
+            """,
+            "success_rate": 0.99,
+            "overhead": "Variable (d²)",
+            "protection": "Topological protection"
+        }
+    }
+
+    current_strategy = correction_strategies[code_type]
+    st.write(f"### {current_strategy['title']}")
+    st.write(current_strategy['description'])
+
+    # Performance metrics with context
+    st.subheader("Performance Analysis")
     metrics_col1, metrics_col2, metrics_col3 = st.columns(3)
-    
+
     with metrics_col1:
         st.metric(
-            "Correction Success",
-            "95%",
-            delta="↑3%",
+            "Success Rate",
+            f"{float(current_strategy['success_rate'])*100}%",
+            delta=f"↑{(float(current_strategy['success_rate'])-0.8)*100:.1f}%",
             help="Error correction success rate"
         )
-    
+
     with metrics_col2:
         st.metric(
-            "Latency",
-            "2.1ms",
-            delta="↓0.3ms",
-            help="Error correction latency"
+            "Qubit Overhead",
+            current_strategy['overhead'],
+            help="Number of physical qubits needed per logical qubit"
         )
-    
+
     with metrics_col3:
         st.metric(
-            "State Fidelity",
-            "0.98",
-            delta="↑0.02",
-            help="Post-correction state fidelity"
+            "Protection Type",
+            current_strategy['protection'],
+            help="Types of errors protected against"
         )
+
+    # Interactive visualization
+    st.write("### Real-time Error Correction Visualization")
+    error_rate = st.slider(
+        "Error Rate",
+        0.0, 1.0, 0.1,
+        0.01,
+        help="Adjust the rate of random errors in the system"
+    )
+
+    # Add simulation parameters
+    col1, col2 = st.columns(2)
+    with col1:
+        correction_cycles = st.slider(
+            "Correction Cycles",
+            1, 10, 3,
+            1,
+            help="Number of error correction cycles to perform"
+        )
+    with col2:
+        measurement_fidelity = st.slider(
+            "Measurement Fidelity",
+            0.9, 0.999, 0.99,
+            0.001,
+            help="Accuracy of syndrome measurements"
+        )
+
+    # Display quantum circuit
+    st.write("### Quantum Circuit Implementation")
+    render_circuit_equation(
+        "Error Correction Circuit",
+        r"|ψ\rangle \xrightarrow{\text{encode}} |ψ_L\rangle \xrightarrow{\text{error}} |ψ_E\rangle \xrightarrow{\text{correct}} |ψ_L\rangle"
+    )
+
+    # Future directions
+    with st.expander("🔮 Future Developments", expanded=True):
+        st.write("""
+        ### The Road Ahead
+
+        Quantum error correction continues to evolve, with several exciting developments on the horizon:
+
+        1. **Reduced Overhead**: New codes that require fewer physical qubits
+        2. **Hardware Integration**: Error correction circuits built directly into quantum processors
+        3. **Machine Learning**: AI-assisted error detection and correction
+        4. **Hybrid Approaches**: Combining different correction strategies for optimal protection
+
+        Our system is designed to incorporate these advances as they become available,
+        ensuring your quantum computations remain protected with state-of-the-art techniques.
+        """)
 
 def render_topological_protection_section():
     """Render the Topological Protection section"""

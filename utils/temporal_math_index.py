@@ -215,7 +215,7 @@ class TemporalMathIndex:
             logger.error(f"Error interpolating star structure: {str(e)}")
             return None
 
-    def store_calculation(self, key: str, value: Any, dependencies: Optional[List[str]] = None):
+    def store_calculation(self, key: str, value: Any, dependencies: Optional[List[str]] = None, metadata: Optional[Dict[str, Any]] = None):
         """Store a calculation with infinite dimensional nested Bloch states"""
         try:
             timestamp = self.current_frame / self.frame_count
@@ -259,7 +259,7 @@ class TemporalMathIndex:
             value_hash = compressed_cache.store_entry(
                 CacheEntry(
                     key=key,
-                    metadata={
+                    metadata=metadata or {
                         'type': 'temporal_calculation',
                         'frame': self.current_frame,
                         'coordinates': coordinates,
@@ -550,6 +550,47 @@ class TemporalMathIndex:
             logger.error(f"Error validating temporal loop: {str(e)}")
             validation_results['index_errors'].append(f"Validation error: {str(e)}")
             return validation_results
+
+    def store_error_correction_data(self, correction_type: str, data: Any) -> str:
+        """Store error correction data with proper indexing"""
+        try:
+            # Create temporal index for error correction data
+            timestamp = self.current_frame / self.frame_count
+            coordinates = self.create_coordinate_index(timestamp, data)
+
+            # Create nested Bloch states for error correction
+            nested_state = self.create_nested_bloch_state(data, dimension=4)  # Higher dimension for error correction
+            coordinates.bloch_state = nested_state
+
+            # Create specialized Babel index for error correction
+            babel_index = self.create_babel_index(data, dimension=4)
+
+            # Create entry key with proper routing
+            key = f"error_correction_{correction_type}_{self.current_frame}"
+
+            # Store calculation with enhanced metadata
+            self.store_calculation(
+                key=key,
+                value=data,
+                dependencies=[
+                    'quantum_state_base',
+                    'error_detection_system',
+                    'correction_protocols'
+                ],
+                metadata={
+                    'type': 'error_correction',
+                    'correction_type': correction_type,
+                    'temporal_index': timestamp,
+                    'routing_path': f'/quantum_concepts/error_correction/{correction_type}'
+                }
+            )
+
+            logger.debug(f"Stored error correction data: {key} with temporal indexing")
+            return key
+
+        except Exception as e:
+            logger.error(f"Error storing error correction data: {str(e)}")
+            raise
 
 
 # Global instance

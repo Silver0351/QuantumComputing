@@ -2,6 +2,8 @@ import numpy as np
 import logging
 from utils.temporal_math_index import temporal_math_index
 from utils.compressed_library_cache import compressed_library_cache
+from datetime import datetime
+from typing import Dict, Any
 
 # Configure logging
 logging.basicConfig(level=logging.DEBUG)
@@ -113,3 +115,38 @@ def get_quantum_state(frame_index: int) -> np.ndarray:
     except Exception as e:
         logger.error("Error retrieving quantum state: %s", str(e))
         return None
+
+def visualize_error_correction(correction_type: str, error_rate: float) -> Dict[str, Any]:
+    """Visualize error correction with proper index routing"""
+    try:
+        # Create error correction data
+        correction_data = {
+            'type': correction_type,
+            'error_rate': error_rate,
+            'timestamp': datetime.now().isoformat()
+        }
+
+        # Store with proper indexing
+        key = temporal_math_index.store_error_correction_data(
+            correction_type=correction_type,
+            data=correction_data
+        )
+
+        # Validate indices
+        validation_results = temporal_math_index.validate_temporal_loop()
+        if not validation_results['loop_complete']:
+            logger.warning(
+                "Error correction visualization indices incomplete:\n" +
+                f"Errors: {validation_results['index_errors']}\n" +
+                f"Missing: {validation_results['missing_connections']}"
+            )
+
+        return {
+            'key': key,
+            'validation': validation_results,
+            'routing_path': f'/quantum_concepts/error_correction/{correction_type}'
+        }
+
+    except Exception as e:
+        logger.error(f"Error in error correction visualization: {str(e)}")
+        raise
