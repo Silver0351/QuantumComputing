@@ -2,11 +2,8 @@ import streamlit as st
 import logging
 import sys
 import graphviz as graphviz
-from components import code_analysis, architecture_viz, quantum_concepts
-from components.documentation_debug import debug_documentation_viewer
-from components.jail_break_app import render_jail_break_app
-from utils import code_highlighter
-from components.library_architecture import render_library_architecture
+from typing import Dict, Optional, Callable
+from dataclasses import dataclass
 
 # Configure logging
 logging.basicConfig(
@@ -16,193 +13,294 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-@st.cache_data(show_spinner=False)
-def get_introduction_content():
-    """Cached introduction content"""
-    return {
-        "overview": """
-        Welcome to our advanced quantum computing platform that bridges theoretical concepts 
-        with practical implementations. This comprehensive system integrates quantum computing 
-        principles with robust error correction and topological protection mechanisms.
-        """,
-        "key_features": """
-        - **Interactive Visualization**
-          - Real-time quantum state manipulation
-          - Dynamic circuit simulations
-          - Topological pattern analysis
+@dataclass
+class Page:
+    """Represents a single page in our quantum computing 'book'"""
+    title: str
+    render_func: Callable
+    description: str
+    icon: str
 
-        - **Error Protection**
-          - Topological error correction
-          - State stabilization
-          - Quantum noise reduction
+class Book:
+    """Represents a collection of related pages"""
+    def __init__(self, title: str, description: str, icon: str):
+        self.title = title
+        self.description = description
+        self.icon = icon
+        self.pages: Dict[str, Page] = {}
 
-        - **Learning Tools**
-          - Step-by-step tutorials
-          - Interactive code examples
-          - Real-time feedback
-        """,
-        "technical_capabilities": """
-        - **Quantum Operations**
-          - State preparation and measurement
-          - Gate-level manipulations
-          - Error detection and correction
+    def add_page(self, key: str, page: Page):
+        """Add a page to this book"""
+        self.pages[key] = page
 
-        - **System Integration**
-          - Classical-quantum interface
-          - Hardware abstraction layer
-          - Extensible architecture
+class QuantumLibrary:
+    """Main class representing our quantum computing library"""
+    def __init__(self):
+        self.books: Dict[str, Book] = {}
+        self._initialize_library()
 
-        - **Development Tools**
-          - Code analysis and optimization
-          - Performance profiling
-          - Debugging utilities
-        """
-    }
-
-def render_introduction():
-    """Non-cached introduction section renderer"""
-    try:
-        st.header("Welcome to Quantum Computing Innovation")
-
-        # Get cached content
-        content = get_introduction_content()
-
-        # Overview section
-        with st.expander("🌟 Platform Overview", expanded=True):
-            st.write(content["overview"])
-
-        # Core Components
-        st.subheader("Core System Components")
-        cols = st.columns(2)
-
-        with cols[0]:
-            with st.expander("🎯 Key Features", expanded=True):
-                st.markdown(content["key_features"])
-
-        with cols[1]:
-            with st.expander("🔧 Technical Capabilities", expanded=True):
-                st.markdown(content["technical_capabilities"])
-
-        # System Architecture Diagram
-        st.subheader("System Architecture")
-        graph = create_architecture_diagram()
-        if graph:
-            st.graphviz_chart(graph, use_container_width=True)
-        else:
-            st.error("Failed to load architecture diagram")
-
-    except Exception as e:
-        logger.error(f"Error rendering introduction: {str(e)}", exc_info=True)
-        st.error("Failed to load introduction section. Please try refreshing the page.")
-
-@st.cache_resource(show_spinner=False)
-def create_architecture_diagram():
-    """Create an enhanced architecture diagram with caching"""
-    try:
-        graph = graphviz.Digraph()
-        graph.attr(rankdir='TB')
-
-        # Add main components
-        with graph.subgraph(name='cluster_0') as c:
-            c.attr(label='Core System')
-            c.attr(style='rounded')
-            c.node('quantum_core', 'Quantum\nProcessing Core', shape='doubleoctagon')
-            c.node('error_correction', 'Error\nCorrection', shape='box')
-            c.node('topo_protection', 'Topological\nProtection', shape='box')
-
-        # Add interface layer
-        with graph.subgraph(name='cluster_1') as c:
-            c.attr(label='Interface Layer')
-            c.attr(style='rounded')
-            c.node('visualization', 'Interactive\nVisualization', shape='box')
-            c.node('analysis', 'Analysis\nTools', shape='box')
-            c.node('simulation', 'Quantum\nSimulation', shape='box')
-
-        # Add user layer
-        with graph.subgraph(name='cluster_2') as c:
-            c.attr(label='User Interface')
-            c.attr(style='rounded')
-            c.node('ui', 'Web Interface', shape='box')
-            c.node('api', 'API Access', shape='box')
-
-        # Add connections
-        graph.edge('ui', 'visualization')
-        graph.edge('ui', 'analysis')
-        graph.edge('api', 'simulation')
-        graph.edge('visualization', 'quantum_core')
-        graph.edge('analysis', 'error_correction')
-        graph.edge('simulation', 'topo_protection')
-        graph.edge('error_correction', 'quantum_core')
-        graph.edge('topo_protection', 'quantum_core')
-
-        return graph
-    except Exception as e:
-        logger.error(f"Failed to create architecture diagram: {str(e)}")
-        return None
-
-def main():
-    try:
-        st.set_page_config(
-            page_title="Quantum Computing Platform",
-            page_icon="🔄",
-            layout="wide",
-            initial_sidebar_state="expanded"
+    def _initialize_library(self):
+        """Initialize all books and their pages"""
+        # Quantum States Book
+        states_book = Book(
+            "Quantum States",
+            "Explore quantum states and their manipulations",
+            "🔮"
         )
+        states_book.add_page("overview", Page(
+            "Overview",
+            self._render_states_overview,
+            "Introduction to quantum states",
+            "📚"
+        ))
+        states_book.add_page("visualization", Page(
+            "Interactive Visualization",
+            self._render_states_visualization,
+            "Visualize quantum states",
+            "📊"
+        ))
+        self.books["states"] = states_book
 
-        # Initialize session state for navigation and progress
-        if "current_page" not in st.session_state:
-            st.session_state.current_page = "Introduction"
-        if "progress" not in st.session_state:
-            st.session_state.progress = 0.0
-
-        # Enhanced navigation with radio buttons
-        st.sidebar.title("Navigation")
-        st.session_state.current_page = st.sidebar.radio(
-            "Select Section",
-            ["Introduction", "Quantum Concepts", "Architecture", 
-             "Interactive Examples", "Library Architecture", 
-             "Debug Documentation", "Secret App"],
-            index=["Introduction", "Quantum Concepts", "Architecture", 
-                   "Interactive Examples", "Library Architecture", 
-                   "Debug Documentation", "Secret App"].index(st.session_state.current_page)
+        # Error Correction Book
+        error_book = Book(
+            "Error Correction",
+            "Learn about quantum error correction",
+            "🛡️"
         )
+        error_book.add_page("overview", Page(
+            "Overview",
+            self._render_error_overview,
+            "Introduction to error correction",
+            "📚"
+        ))
+        self.books["error_correction"] = error_book
 
-        # Progress tracking
-        st.sidebar.progress(st.session_state.progress)
+        # Architecture Book
+        architecture_book = Book(
+            "Architecture",
+            "Explore the system architecture",
+            "🏗️"
+        )
+        architecture_book.add_page("overview", Page(
+            "Overview",
+            self._render_architecture_overview,
+            "System architecture overview",
+            "📚"
+        ))
+        self.books["architecture"] = architecture_book
 
-        # Page rendering with enhanced progress tracking
-        if st.session_state.current_page == "Introduction":
-            render_introduction()
-            st.session_state.progress = max(st.session_state.progress, 0.2)
+        # Interactive Examples Book
+        interactive_examples_book = Book(
+            "Interactive Examples",
+            "Try out interactive examples",
+            "💡"
+        )
+        interactive_examples_book.add_page("overview", Page(
+            "Overview",
+            self._render_interactive_examples_overview,
+            "Interactive examples",
+            "📚"
+        ))
+        self.books["interactive_examples"] = interactive_examples_book
 
-        elif st.session_state.current_page == "Quantum Concepts":
-            quantum_concepts.render_concepts()
-            st.session_state.progress = max(st.session_state.progress, 0.4)
 
-        elif st.session_state.current_page == "Architecture":
+        # Library Architecture Book
+        library_architecture_book = Book(
+            "Library Architecture",
+            "Understand the library's architecture",
+            "📚"
+        )
+        library_architecture_book.add_page("overview", Page(
+            "Overview",
+            self._render_library_architecture,
+            "Library architecture details",
+            "🏗️"
+        ))
+        self.books["library_architecture"] = library_architecture_book
+
+        # Debug Documentation Book
+        debug_documentation_book = Book(
+            "Debug Documentation",
+            "Debug documentation",
+            "🐞"
+        )
+        debug_documentation_book.add_page("overview", Page(
+            "Overview",
+            self._render_debug_documentation,
+            "Debug documentation",
+            "📚"
+        ))
+        self.books["debug_documentation"] = debug_documentation_book
+
+        # Secret App Book
+        secret_app_book = Book(
+            "Secret App",
+            "Secret App",
+            "🤫"
+        )
+        secret_app_book.add_page("overview", Page(
+            "Overview",
+            self._render_secret_app,
+            "Secret App",
+            "🤫"
+        ))
+        self.books["secret_app"] = secret_app_book
+
+
+    def _render_states_overview(self):
+        """Render quantum states overview page"""
+        try:
+            from components.quantum_concepts import render_quantum_states_section
+            render_quantum_states_section()
+        except Exception as e:
+            st.error(f"Error loading quantum states section: {str(e)}")
+            logger.error(f"Failed to render quantum states: {str(e)}", exc_info=True)
+
+    def _render_states_visualization(self):
+        """Render quantum states visualization page"""
+        try:
+            from components.quantum_concepts import render_bloch_sphere_section
+            render_bloch_sphere_section()
+        except Exception as e:
+            st.error(f"Error loading visualization: {str(e)}")
+            logger.error(f"Failed to render visualization: {str(e)}", exc_info=True)
+
+    def _render_error_overview(self):
+        """Render error correction overview page"""
+        try:
+            from components.quantum_concepts import render_error_correction_section
+            render_error_correction_section()
+        except Exception as e:
+            st.error(f"Error loading error correction section: {str(e)}")
+            logger.error(f"Failed to render error correction: {str(e)}", exc_info=True)
+
+    def _render_architecture_overview(self):
+        try:
             architecture_viz.render_architecture()
-            st.session_state.progress = max(st.session_state.progress, 0.6)
+        except Exception as e:
+            st.error(f"Error rendering architecture: {str(e)}")
+            logger.error(f"Failed to render architecture: {str(e)}", exc_info=True)
 
-        elif st.session_state.current_page == "Interactive Examples":
+    def _render_interactive_examples_overview(self):
+        try:
             from components.interactive_examples import render_interactive_examples
             render_interactive_examples()
-            st.session_state.progress = max(st.session_state.progress, 0.8)
+        except Exception as e:
+            st.error(f"Error rendering interactive examples: {str(e)}")
+            logger.error(f"Failed to render interactive examples: {str(e)}", exc_info=True)
 
-        elif st.session_state.current_page == "Library Architecture":
+    def _render_library_architecture(self):
+        try:
+            from components.library_architecture import render_library_architecture
             render_library_architecture()
-            st.session_state.progress = max(st.session_state.progress, 0.9)
+        except Exception as e:
+            st.error(f"Error rendering library architecture: {str(e)}")
+            logger.error(f"Failed to render library architecture: {str(e)}", exc_info=True)
 
-        elif st.session_state.current_page == "Debug Documentation":
+    def _render_debug_documentation(self):
+        try:
+            from components.documentation_debug import debug_documentation_viewer
             debug_documentation_viewer()
-            st.session_state.progress = max(st.session_state.progress, 0.95)
+        except Exception as e:
+            st.error(f"Error rendering debug documentation: {str(e)}")
+            logger.error(f"Failed to render debug documentation: {str(e)}", exc_info=True)
 
-        elif st.session_state.current_page == "Secret App":
+    def _render_secret_app(self):
+        try:
+            from components.jail_break_app import render_jail_break_app
             render_jail_break_app()
-            st.session_state.progress = max(st.session_state.progress, 1.0)
+        except Exception as e:
+            st.error(f"Error rendering secret app: {str(e)}")
+            logger.error(f"Failed to render secret app: {str(e)}", exc_info=True)
+
+
+def render_bookshelf():
+    """Render the main navigation 'bookshelf'"""
+    st.markdown("""
+    <div style='text-align: center; padding: 20px 0;'>
+        <h1>📚 Quantum Computing Library</h1>
+        <p style='font-size: 1.2em; color: #666;'>
+            Explore our comprehensive collection of quantum computing knowledge
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    # Initialize library if not in session state
+    if 'library' not in st.session_state:
+        st.session_state.library = QuantumLibrary()
+
+    # Initialize navigation state
+    if 'current_book' not in st.session_state:
+        st.session_state.current_book = None
+    if 'current_page' not in st.session_state:
+        st.session_state.current_page = None
+
+    # Sidebar navigation
+    with st.sidebar:
+        st.title("Navigation")
+
+        # Book selection
+        selected_book = st.selectbox(
+            "Select a Book",
+            options=list(st.session_state.library.books.keys()),
+            format_func=lambda x: f"{st.session_state.library.books[x].icon} {st.session_state.library.books[x].title}",
+            key='book_selector'
+        )
+
+        if selected_book != st.session_state.current_book:
+            st.session_state.current_book = selected_book
+            st.session_state.current_page = None
+
+        # Page selection for current book
+        if selected_book:
+            current_book = st.session_state.library.books[selected_book]
+            selected_page = st.selectbox(
+                "Select a Page",
+                options=list(current_book.pages.keys()),
+                format_func=lambda x: f"{current_book.pages[x].icon} {current_book.pages[x].title}",
+                key='page_selector'
+            )
+            st.session_state.current_page = selected_page
+
+    # Content rendering with error boundary
+    try:
+        if st.session_state.current_book and st.session_state.current_page:
+            book = st.session_state.library.books[st.session_state.current_book]
+            page = book.pages[st.session_state.current_page]
+            page.render_func()
+        else:
+            # Show library overview
+            col1, col2 = st.columns([2, 1])
+            with col1:
+                st.write("### Available Books")
+                for book_id, book in st.session_state.library.books.items():
+                    st.markdown(f"""
+                    <div style='padding: 10px; margin: 5px; border-radius: 5px; background-color: #f8f9fa;'>
+                        <h4>{book.icon} {book.title}</h4>
+                        <p>{book.description}</p>
+                    </div>
+                    """, unsafe_allow_html=True)
+
+            with col2:
+                st.write("### Quick Stats")
+                st.metric("Total Books", len(st.session_state.library.books))
+                total_pages = sum(len(book.pages) for book in st.session_state.library.books.values())
+                st.metric("Total Pages", total_pages)
 
     except Exception as e:
-        logger.error(f"Critical error during startup: {str(e)}", exc_info=True)
-        st.error(f"Error during startup: {str(e)}")
+        st.error(f"Error rendering content: {str(e)}")
+        logger.error(f"Failed to render content: {str(e)}", exc_info=True)
+
+def main():
+    """Main application entry point"""
+    st.set_page_config(
+        page_title="Quantum Computing Library",
+        page_icon="📚",
+        layout="wide",
+        initial_sidebar_state="expanded"
+    )
+
+    render_bookshelf()
 
 if __name__ == "__main__":
     main()
