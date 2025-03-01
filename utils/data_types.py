@@ -4,6 +4,16 @@ from typing import Dict, List, Any, Optional, Tuple, NamedTuple, Set
 import numpy as np
 
 @dataclass
+class TertiaryLink:
+    """Represents a relationship between entries"""
+    target_key: str  # Key of the related entry
+    relationship_type: str  # Type of relationship (e.g., "parent", "child", "similar")
+    weight: float  # Relationship strength (0-1)
+    branch_weights: Dict[str, float]  # Branch-specific relationship weights
+    context_relevance: Dict[str, float]  # Relevance scores for different contexts
+    spatial_connection: Optional[Tuple[float, float, float]] = None  # Connection in star structure
+
+@dataclass
 class BlochCoordinate:
     """Represents a position in the Bloch sphere"""
     theta: float  # Polar angle
@@ -67,17 +77,6 @@ class SpatialFrame:
     star_position: Optional[Tuple[float, float, float]] = None  # Position in star structure
     babel_index: Optional[BabelIndex] = None  # Position in Babel library
     dimension_data: Optional[Dict[int, Any]] = None  # Data across dimensions
-
-@dataclass
-class TertiaryLink:
-    """Represents a relationship between entries"""
-    target_key: str  # Key of the related entry
-    relationship_type: str  # Type of relationship (e.g., "parent", "child", "similar")
-    weight: float  # Relationship strength (0-1)
-    branch_weights: Dict[str, float]  # Branch-specific relationship weights
-    context_relevance: Dict[str, float]  # Relevance scores for different contexts
-    spatial_connection: Optional[Tuple[float, float, float]] = None  # Connection in star structure
-
 
 @dataclass
 class CoordinateIndex:
