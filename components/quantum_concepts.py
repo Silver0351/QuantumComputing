@@ -9,56 +9,183 @@ from utils.temporal_math_index import temporal_math_index, CoordinateIndex
 from datetime import datetime
 from utils.compressed_library_cache import compressed_library_cache
 from utils.babel_library_cache import babel_library_cache
-from typing import Tuple, Dict, List
+from typing import Tuple, Dict, List, Optional
 
 # Configure logging
 logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger(__name__)
 
+class SectionContent:
+    """Class to manage expandable section content"""
+    def __init__(self, section_key: str):
+        self.key = section_key
+        self.narrative = create_immersive_narrative(section_key)
+        self.expanded = False
+        self.session_key = f"section_{section_key}"
+
+        # Initialize section state if not exists
+        if self.session_key not in st.session_state:
+            st.session_state[self.session_key] = {
+                'expanded': False,
+                'active_tab': 0,
+                'show_advanced': False
+            }
+
+    def get_content(self, content_type: str) -> List[str]:
+        """Get content by type with fallback defaults"""
+        try:
+            if content_type in self.narrative:
+                return self.narrative[content_type]
+            return []
+        except Exception as e:
+            logger.error(f"Error getting content for {self.key}: {str(e)}")
+            return []
+
+    def render_theoretical_foundation(self):
+        """Render theoretical foundation with expandable sections"""
+        with st.expander("📚 Theoretical Foundation", expanded=st.session_state[self.session_key]['expanded']):
+            # Core concepts section
+            st.write("### Core Concepts")
+            core_concepts = self.get_content('core_concepts')
+            for concept in core_concepts:
+                st.markdown(concept)  # Use markdown for better formatting
+
+            # Mathematical framework
+            st.write("### Mathematical Framework")
+            equations = self.narrative.get('mathematical_foundation', {}).get('equations', [])
+            for equation in equations:
+                try:
+                    render_math_equation(equation)
+                except Exception as e:
+                    logger.error(f"Error rendering equation: {str(e)}")
+                    st.warning("Could not render equation")
+
+            # Historical context
+            if self.get_content('historical_context'):
+                with st.expander("📜 Historical Context", expanded=False):
+                    for item in self.get_content('historical_context'):
+                        st.write(item)
+
+    def render_interactive_elements(self):
+        """Render interactive elements section"""
+        elements = self.get_content('interactive_elements')
+        if elements:
+            with st.expander("🔄 Interactive Elements", expanded=st.session_state[self.session_key]['show_advanced']):
+                for element in elements:
+                    st.write(element)
+
+    def render_practical_applications(self):
+        """Render practical applications section"""
+        applications = self.get_content('practical_applications')
+        if applications:
+            with st.expander("🔬 Practical Applications", expanded=False):
+                for app in applications:
+                    st.write(app)
+
+                # Future developments subsection
+                developments = self.get_content('future_developments')
+                if developments:
+                    st.write("### Future Applications")
+                    for dev in developments:
+                        st.write(dev)
+
+    def render_advanced_topics(self):
+        """Render advanced topics section"""
+        with st.expander("🎓 Advanced Topics", expanded=False):
+            advanced_topics = self.get_content('advanced_topics')
+            if advanced_topics:
+                for topic in advanced_topics:
+                    st.write(topic)
+            else:
+                st.info("Advanced topics will be populated here")
+
+            # Implementation details subsection
+            if self.get_content('implementation_details'):
+                st.write("### Implementation Details")
+                for detail in self.get_content('implementation_details'):
+                    st.code(detail, language="python")
+
+    def render_visualizations(self):
+        """Render visualization components"""
+        visual_data = self.narrative.get('visual_components', {})
+        if visual_data:
+            with st.expander("📊 Visualizations", expanded=True):
+                st.subheader("Interactive Visualizations")
+                # Placeholder for visualization rendering logic
+                if 'coordinates' in visual_data:
+                    st.write("Quantum state coordinates available")
+                if 'temporal_states' in visual_data:
+                    st.write("Temporal evolution data available")
+
+    def toggle_section(self, section_name: str):
+        """Toggle section expansion state"""
+        if section_name in st.session_state[self.session_key]:
+            st.session_state[self.session_key][section_name] = not st.session_state[self.session_key][section_name]
+
 def create_immersive_narrative(concept_key: str, depth_level: int = 3) -> dict:
     """Create immersive narrative using library capabilities"""
     try:
         # Get temporal index data
-        temporal_data = temporal_math_index.get_calculation(concept_key)
+        temporal_data = temporal_math_index.get_calculation(concept_key) or {}
 
         # Retrieve compressed information
-        compressed_data = compressed_library_cache.get_entry(concept_key)
+        compressed_data = compressed_library_cache.get_entry(concept_key) or {}
 
         # Access multi-dimensional structure
         star_structure = babel_library_cache.get_star_structure(concept_key)
 
-        # Build narrative layers
+        # Build narrative layers with default values
         narrative = {
             'core_concepts': temporal_data.get('core_concepts', []),
-            'mathematical_foundation': temporal_data.get('mathematics', {}),
+            'mathematical_foundation': temporal_data.get('mathematics', {'equations': []}),
             'practical_applications': compressed_data.get('applications', []),
             'interactive_elements': star_structure.get('interaction_points', []),
-            'visual_components': star_structure.get('visualization_data', {})
+            'visual_components': star_structure.get('visualization_data', {}),
+            'advanced_topics': [],
+            'historical_context': [],
+            'future_developments': [],
+            'implementation_details': [],
+            'related_concepts': []
         }
 
+        # Ensure core_concepts is never empty
+        if not narrative['core_concepts']:
+            narrative['core_concepts'] = [
+                "This section contains fundamental quantum computing concepts.",
+                "Explore the mathematical foundations and practical applications.",
+                "Discover interactive visualizations and real-time simulations."
+            ]
+
+        logger.debug(f"Created narrative for {concept_key} with {len(narrative['core_concepts'])} core concepts")
         return narrative
 
     except Exception as e:
         logger.error(f"Error creating immersive narrative: {str(e)}")
-        return {}
+        return {
+            'core_concepts': [
+                "This section contains fundamental quantum computing concepts.",
+                "Explore the mathematical foundations and practical applications.",
+                "Discover interactive visualizations and real-time simulations."
+            ],
+            'mathematical_foundation': {'equations': []},
+            'practical_applications': [],
+            'interactive_elements': [],
+            'visual_components': {},
+            'advanced_topics': [],
+            'historical_context': [],
+            'future_developments': [],
+            'implementation_details': [],
+            'related_concepts': []
+        }
 
+# Section rendering functions with expanded structure support
 def render_quantum_states_section():
     """Render the Quantum States section with immersive narrative"""
-    narrative = create_immersive_narrative('quantum_states')
-
+    section = SectionContent('quantum_states')
     st.header("Quantum States")
 
-    # Core theoretical foundation
-    with st.expander("📚 Theoretical Foundation", expanded=True):
-        st.write(f"""
-        ### Quantum State Theory
-        {narrative['core_concepts'][0] if narrative['core_concepts'] else 'Loading...'}
-        """)
-
-        # Mathematical representation with dynamic equations
-        st.write("### Mathematical Representation")
-        for equation in narrative['mathematical_foundation'].get('equations', []):
-            render_math_equation(equation)
+    # Core content
+    section.render_theoretical_foundation()
 
     # Interactive Bloch sphere with controls
     st.subheader("Interactive Bloch Sphere")
@@ -83,48 +210,18 @@ def render_quantum_states_section():
     bloch_fig = create_bloch_sphere(theta, phi)
     st.plotly_chart(bloch_fig, use_container_width=True)
 
-    # State analysis
-    st.subheader("Quantum State Analysis")
-    alpha = cos(theta/2)
-    beta = sin(theta/2) * complex(cos(phi), sin(phi))
-
-    with st.expander("📊 State Details", expanded=True):
-        col1, col2 = st.columns(2)
-        with col1:
-            render_quantum_state(
-                "State Vector:",
-                f"|ψ⟩ = {alpha:.3f}|0⟩ + {beta:.3f}|1⟩"
-            )
-            st.write("#### Probabilities:")
-            st.write(f"P(|0⟩) = {abs(alpha)**2:.3f}")
-            st.write(f"P(|1⟩) = {abs(beta)**2:.3f}")
-
-        with col2:
-            render_math_equation(
-                r"\begin{bmatrix} \alpha \\ \beta \end{bmatrix} = " +
-                r"\begin{bmatrix}" +
-                f"{alpha:.3f} \\ {beta:.3f}" +
-                r"\end{bmatrix}"
-            )
+    # Additional sections
+    section.render_practical_applications()
+    section.render_advanced_topics()
+    section.render_interactive_elements()
 
 def render_error_correction_section():
     """Render the Error Correction section with immersive narrative"""
-    narrative = create_immersive_narrative('error_correction')
+    section = SectionContent('error_correction')
     st.header("Quantum Error Correction")
 
     # Introduction and theory
-    st.write(f"""
-    ### The Challenge of Quantum Errors
-    {narrative['core_concepts'][0] if narrative['core_concepts'] else 'Loading...'}
-    """)
-
-    with st.expander("📚 Understanding Quantum Errors", expanded=True):
-        st.write(f"""
-        ### The Nature of Quantum Errors
-        {narrative['core_concepts'][1] if len(narrative['core_concepts']) > 1 else 'Loading...'}
-        """)
-        for equation in narrative['mathematical_foundation'].get('equations', []):
-            render_math_equation(equation)
+    section.render_theoretical_foundation()
 
     # Interactive error simulation
     st.subheader("Error Simulation and Correction")
@@ -285,88 +382,15 @@ def render_error_correction_section():
     )
 
     # Future directions
-    with st.expander("🔮 Future Developments", expanded=True):
-        st.write("""
-        ### The Road Ahead
-        Quantum error correction continues to evolve, with several exciting developments on the horizon:
-
-        1. **Reduced Overhead**: New codes that require fewer physical qubits
-        2. **Hardware Integration**: Error correction circuits built directly into quantum processors
-        3. **Machine Learning**: AI-assisted error detection and correction
-        4. **Hybrid Approaches**: Combining different correction strategies for optimal protection
-
-        Our system is designed to incorporate these advances as they become available,
-        ensuring your quantum computations remain protected with state-of-the-art techniques.
-        """)
+    section.render_advanced_topics()
 
 def render_topological_protection_section():
     """Render the Topological Protection section with comprehensive narrative"""
-    narrative = create_immersive_narrative('topological_protection')
+    section = SectionContent('topological_protection')
     st.header("Topological Protection")
 
     # Introduction and theory
-    st.write(f"""
-    ### Introduction to Topological Quantum Computing
-    {narrative['core_concepts'][0] if narrative['core_concepts'] else '''
-    Topological quantum computing represents a revolutionary approach to building fault-tolerant 
-    quantum computers. By leveraging the principles of topology - the mathematical study of 
-    properties preserved under continuous deformations - we can create quantum systems that 
-    are inherently protected against errors.
-
-    Key advantages of topological protection include:
-    - **Global Protection**: Errors affecting local regions cannot disturb the encoded information
-    - **Stable Operations**: Quantum gates implemented through robust topological operations
-    - **Scalable Architecture**: Natural compatibility with large-scale quantum systems
-    - **Hardware-Level Protection**: Error prevention at the physical level rather than software correction
-    '''}
-    """)
-
-    with st.expander("📚 Theoretical Foundation", expanded=True):
-        st.write(f"""
-        ### Fundamental Concepts of Topological Protection
-        {narrative['core_concepts'][1] if len(narrative['core_concepts']) > 1 else '''
-        Topological protection works through several key mechanisms:
-
-        1. **Anyonic Excitations**: 
-           - Exotic quasi-particles existing in 2D systems
-           - Exhibit fractional statistics unlike bosons or fermions
-           - Serve as robust quantum information carriers
-
-        2. **Braiding Operations**: 
-           - Topologically protected quantum gates
-           - Immune to local perturbations
-           - Implementation through particle exchange paths
-
-        3. **Non-Abelian Statistics**: 
-           - Complex quantum operations through particle exchange
-           - Path-dependent operations enable quantum computation
-           - Inherent protection through topological invariance
-
-        4. **Ground State Degeneracy**: 
-           - Multiple equivalent lowest-energy states
-           - Information encoded in global properties
-           - Protected subspace for quantum computation
-        '''}
-        """)
-
-        # Add mathematical representation with enhanced explanations
-        st.write("### Mathematical Framework")
-        render_math_equation(r"|\psi_{\text{topo}}\rangle = \sum_i \alpha_i |a_i\rangle")
-
-        st.write("""
-        Where |a_i⟩ represents different anyonic configurations, and αi are complex amplitudes 
-        that remain protected under local perturbations. The system evolves through:
-        """)
-
-        render_math_equation(r"U_{\text{braid}} = e^{i\phi} \prod_{j} \sigma_j")
-
-        st.write("""
-        Here, σ_j represents elementary braiding operations, and φ is the accumulated 
-        geometric phase. The topological nature ensures that small perturbations δ 
-        cannot affect the operation:
-        """)
-
-        render_math_equation(r"U_{\text{braid}} + \delta \approx U_{\text{braid}}")
+    section.render_theoretical_foundation()
 
     # Enhanced interactive visualization section
     st.subheader("Interactive Anyonic Braiding")
@@ -406,7 +430,6 @@ def render_topological_protection_section():
     # Create interactive Bloch sphere representation
     fig = visualize_anyonic_braiding(time, braiding_type, topology_protection)
     st.plotly_chart(fig, use_container_width=True)
-
 
     # State evolution visualization
     st.write("### Quantum State Evolution")
@@ -448,99 +471,7 @@ def render_topological_protection_section():
         )
 
     # Implementation details with enhanced code examples
-    with st.expander("💻 Implementation Details", expanded=True):
-        st.write("""
-        ### System Implementation
-        Our topological protection system implements several sophisticated features:
-
-        1. **Anyonic State Tracking**: 
-           - Real-time monitoring of anyonic positions
-           - Continuous braiding trajectory optimization
-           - State vector evolution tracking
-
-        2. **Error Detection**: 
-           - Measurement of topological invariants
-           - Syndrome extraction through non-local operators
-           - Real-time error rate estimation
-
-        3. **Braiding Optimization**: 
-           - Automated selection of optimal braiding sequences
-           - Quantum circuit compilation to topological operations
-           - Error-resistant gate implementation
-
-        4. **Stability Analysis**: 
-           - Real-time assessment of protection strength
-           - Environmental noise characterization
-           - Decoherence rate monitoring
-        """)
-
-        st.code("""
-        class TopologicalProtection:
-            def __init__(self, anyon_type: str, protection_strength: float):
-                self.anyon_type = anyon_type
-                self.protection_strength = protection_strength
-                self.braiding_history = []
-                self.syndrome_measurements = []
-
-            def perform_braiding(self, anyon1: int, anyon2: int) -> None:
-                '''Execute a topologically protected braiding operation'''
-                # Calculate geometric phase
-                phase = self._calculate_berry_phase(anyon1, anyon2)
-
-                # Apply topological protection
-                protected_phase = self._apply_protection(phase)
-
-                # Update quantum state
-                self.state = self._update_protected_state(protected_phase)
-
-                # Record operation history
-                self._record_braiding_operation(anyon1, anyon2, protected_phase)
-
-            def measure_topological_invariants(self) -> Dict[str, float]:
-                '''Measure system's topological invariants'''
-                invariants = {
-                    'winding_number': self._calculate_winding_number(),
-                    'braiding_phase': self._get_accumulated_phase(),
-                    'protection_strength': self.protection_strength
-                }
-                return invariants
-
-            def optimize_braiding_sequence(self, target_operation: str) -> List[str]:
-                '''Optimize a sequence of braiding operations'''
-                # Implementation details...
-                return optimal_sequence
-        """, language="python")
-
-    # Future developments with expanded scope
-    with st.expander("🔮 Future Developments", expanded=True):
-        st.write("""
-        ### The Road Ahead in Topological Protection
-
-        Several exciting developments are on the horizon:
-
-        1. **Hardware Integration**: 
-           - Direct implementation in quantum devices
-           - Custom-designed topological qubits
-           - Integrated measurement systems
-
-        2. **Advanced Anyons**: 
-           - New types of non-Abelian anyons
-           - Higher-order topological effects
-           - Multi-particle braiding protocols
-
-        3. **Hybrid Systems**: 
-           - Combining topological and conventional protection
-           - Adaptive error correction strategies
-           - Multi-layer protection schemes
-
-        4. **Scalable Architectures**: 
-           - Larger topologically protected systems
-           - Distributed quantum computation
-           - Modular topological quantum computers
-
-        These advances will further enhance the robustness of quantum computations 
-        and bring us closer to practical quantum computing.
-        """)
+    section.render_advanced_topics()
 
     # Add validation of temporal indexing
     try:
@@ -712,7 +643,7 @@ def visualize_anyonic_braiding(time: float, braiding_type: str, topology_protect
 
 def render_system_implementation_section():
     """Render the System Implementation section with immersive narrative"""
-    narrative = create_immersive_narrative('system_implementation')
+    section = SectionContent('system_implementation')
     st.header("System Implementation")
     st.write(f"""
     This platform uses a novel approach to quantum computing simulation, integrating:
@@ -732,49 +663,33 @@ def render_system_implementation_section():
     """)
 
     st.write("### Advanced Algorithms")
-    st.write(f"""
-    Our system implements various advanced quantum algorithms, including:
-    - **Quantum Fourier Transform (QFT)**: {narrative['core_concepts'][0] if narrative['core_concepts'] else 'Loading...'}
-    - **Grover's Algorithm**: {narrative['core_concepts'][1] if len(narrative['core_concepts']) > 1 else 'Loading...'}
-    - **Quantum Phase Estimation (QPE)**: {narrative['core_concepts'][2] if len(narrative['core_concepts']) > 2 else 'Loading...'}
-    """)
-
+    section.render_theoretical_foundation()
 
 def render_library_architecture_section():
     """Render the Library Architecture section with detailed explanations and immersive narrative"""
-    narrative = create_immersive_narrative('library_architecture')
+    section = SectionContent('library_architecture')
     st.header("Library Architecture")
     
+
     st.write(f"""
     Our quantum computing platform utilizes a sophisticated library architecture that combines 
     temporal indexing, infinite-dimensional data structures, and advanced compression techniques.
     """)
 
     # Overview Section
-    with st.expander("📚 Library Overview", expanded=True):
-        st.write(f"""
-        ### The Star of Bethlehem Structure
-        {narrative['core_concepts'][0] if narrative['core_concepts'] else 'Loading...'}
-        """)
+    section.render_theoretical_foundation()
 
     # Temporal Indexing
-    with st.expander("⏱️ Temporal Mathematical Indexing"):
-        st.write(f"""
-        ### Temporal-Spatial Organization
-        {narrative['core_concepts'][1] if len(narrative['core_concepts']) > 1 else 'Loading...'}
-        """)
+    section.render_practical_applications()
 
     # Compression Methods
-    with st.expander("🔄 Compression & Optimization"):
-        st.write(f"""
-        ### Advanced Compression Techniques 
-        {narrative['core_concepts'][2] if len(narrative['core_concepts']) > 2 else 'Loading...'}
-        """)
+    section.render_advanced_topics()
 
     # Performance Metrics
     st.subheader("Library Performance")
     metrics_col1, metrics_col2, metrics_col3 = st.columns(3)
     
+
     with metrics_col1:
         st.metric(
             "Compression Ratio",
@@ -783,6 +698,7 @@ def render_library_architecture_section():
             help="Current data compression efficiency"
         )
         
+
     with metrics_col2:
         st.metric(
             "Dimensional Access",
@@ -791,6 +707,7 @@ def render_library_architecture_section():
             help="Average access time across dimensions"
         )
         
+
     with metrics_col3:
         st.metric(
             "Coherence Score",
@@ -813,6 +730,7 @@ def render_quantum_gate_visualization(gate_type: str):
             matrix = np.array([[1, 0], [0, 1j]], dtype=complex)
         else:  # Toffoli
             matrix = np.eye(8)
+            matrix[6:8, 6:8] = np.array([[0, 1], [1, 0]])
 
         logger.debug(f"Matrix created with shape: {matrix.shape}")
 
@@ -927,7 +845,7 @@ def render_quantum_gate_visualization(gate_type: str):
                 showlegend=False
             ))
             # Connecting line
-            circuit_fig.add_trace(go.Scatter(
+            circuit_figfig.add_trace(go.Scatter(
                 x=[width/2, width/2],
                 y=[0, 200],
                 mode='lines',
@@ -956,7 +874,7 @@ def render_quantum_gate_visualization(gate_type: str):
 def render_gates_section():
     """Render the quantum gates section with error handling and immersive narrative"""
     try:
-        narrative = create_immersive_narrative('quantum_gates')
+        section = SectionContent('quantum_gates')
         st.header("Quantum Gates")
 
         # Interactive gate selection
@@ -968,144 +886,9 @@ def render_gates_section():
 
         # Create circuit visualization
         try:
-            # Create circuit figure
-            circuit_fig = go.Figure()
-
-            # Define dimensions
-            width = 600
-            height = 300 if gate_type in ["Hadamard", "Phase"] else 400
-
-            # Define theta for circular elements
-            theta = np.linspace(0, 2*np.pi, 50)
-
-            # Add qubit lines
-            num_qubits = 3 if gate_type == "Toffoli" else (2 if gate_type == "CNOT" else 1)
-            for i in range(num_qubits):
-                circuit_fig.add_trace(go.Scatter(
-                    x=[0, width],
-                    y=[i * 100, i * 100],
-                    mode='lines',
-                    line=dict(color='black', width=1),
-                    showlegend=False
-                ))
-
-            # Draw gate-specific elements
-            if gate_type == "Hadamard":
-                # Add Hadamard gate box
-                circuit_fig.add_trace(go.Scatter(
-                    x=[width/2 - 25, width/2 + 25, width/2 + 25, width/2 - 25, width/2 - 25],
-                    y=[75, 75, 125, 125, 75],
-                    mode='lines',
-                    line=dict(color='blue', width=2),
-                    fill='toself',
-                    fillcolor='rgba(0, 0, 255, 0.1)',
-                    name='H'
-                ))
-                circuit_fig.add_annotation(
-                    x=width/2,
-                    y=100,
-                    text='H',
-                    showarrow=False,
-                    font=dict(size=16)
-                )
-
-            elif gate_type == "CNOT":
-                # Add control point
-                circuit_fig.add_trace(go.Scatter(
-                    x=[width/2],
-                    y=[0],
-                    mode='markers',
-                    marker=dict(size=10, color='black'),
-                    showlegend=False
-                ))
-                # Add target circle
-                x_circle = width/2 + 15 * np.cos(theta)
-                y_circle = 100 + 15 * np.sin(theta)
-                circuit_fig.add_trace(go.Scatter(
-                    x=x_circle,
-                    y=y_circle,
-                    mode='lines',
-                    line=dict(color='black', width=2),
-                    showlegend=False
-                ))
-                # Add vertical line
-                circuit_fig.add_trace(go.Scatter(
-                    x=[width/2, width/2],
-                    y=[0, 100],
-                    mode='lines',
-                    line=dict(color='black', width=2),
-                    showlegend=False
-                ))
-
-            elif gate_type == "Phase":
-                # Add phase gate
-                circuit_fig.add_trace(go.Scatter(
-                    x=[width/2 - 25, width/2 + 25, width/2 + 25, width/2 - 25, width/2 - 25],
-                    y=[75, 75, 125, 125, 75],
-                    mode='lines',
-                    line=dict(color='green', width=2),
-                    fill='toself',
-                    fillcolor='rgba(0, 255, 0, 0.1)',
-                    name='P'
-                ))
-                circuit_fig.add_annotation(
-                    x=width/2,
-                    y=100,
-                    text='P',
-                    showarrow=False,
-                    font=dict(size=16)
-                )
-
-            else:  # Toffoli
-                # Add control points
-                circuit_fig.add_trace(go.Scatter(
-                    x=[width/2, width/2],
-                    y=[0, 100],
-                    mode='markers',
-                    marker=dict(size=10, color='black'),
-                    showlegend=False
-                ))
-                # Add target circle
-                x_circle = width/2 + 15 * np.cos(theta)
-                y_circle = 200 + 15 * np.sin(theta)
-                circuit_fig.add_trace(go.Scatter(
-                    x=x_circle,
-                    y=y_circle,
-                    mode='lines',
-                    line=dict(color='black', width=2),
-                    showlegend=False
-                ))
-                # Add vertical lines
-                circuit_fig.add_trace(go.Scatter(
-                    x=[width/2, width/2],
-                    y=[0, 200],
-                    mode='lines',
-                    line=dict(color='black', width=2),
-                    showlegend=False
-                ))
-
-            # Update layout
-            circuit_fig.update_layout(
-                width=width,
-                height=height,
-                showlegend=False,
-                plot_bgcolor='white',
-                xaxis=dict(
-                    showgrid=False,
-                    zeroline=False,
-                    showticklabels=False,
-                    range=[0, width]
-                ),
-                yaxis=dict(
-                    showgrid=False,
-                    zeroline=False,
-                    showticklabels=False,
-                    range=[-50, height-50]
-                )
-            )
-
-            # Create matrix visualization
-            matrix_fig = create_gate_matrix(gate_type)
+            matrix_fig, circuit_fig = render_quantum_gate_visualization(gate_type)
+            if matrix_fig is None or circuit_fig is None:
+                return None, None
 
             # Display visualizations
             col1, col2 = st.columns(2)
@@ -1117,7 +900,7 @@ def render_gates_section():
                 st.plotly_chart(matrix_fig, use_container_width=True)
 
         except Exception as e:
-            logger.error(f"Error creating gate visualization: {str(e)}")
+            logger.error(f"Error creating gate visualization:{str(e)}")
             st.error("Error creating gate visualization. Please try a different gate type.")
             return None, None
 
