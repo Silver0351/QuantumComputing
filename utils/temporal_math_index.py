@@ -1,4 +1,4 @@
-"""Temporal mathematical indexing system with Bloch sphere state representation"""
+"""Temporal mathematical indexing system with infinite dimensional nested Bloch sphere representation"""
 import numpy as np
 from typing import Dict, List, Any, Optional, Tuple
 from dataclasses import dataclass
@@ -6,19 +6,16 @@ import logging
 from math import cos, sin, pi
 from utils.data_types import (
     BlochCoordinate, SpatialFrame, CoordinateIndex, 
-    CacheEntry, CompressionConfig, AudioEncoding, ToneMatrix
+    CacheEntry, CompressionConfig, AudioEncoding, ToneMatrix,
+    TertiaryLink, ParallelTreeNode, StarStructure, BabelIndex,
+    InfiniteDimensionalCache, LogicLoopState
 )
 
 logger = logging.getLogger(__name__)
 
-def get_compressed_library_cache():
-    """Lazy import to avoid circular dependency"""
-    from utils.compressed_library_cache import compressed_library_cache
-    return compressed_library_cache
-
 class TemporalMathIndex:
-    def __init__(self, frame_count: int = 120):
-        """Initialize the temporal mathematical index with enhanced features"""
+    def __init__(self, frame_count: int = 120, initial_dimensions: int = 3):
+        """Initialize the temporal mathematical index with infinite dimensional support"""
         self.frame_count = frame_count
         self.current_frame = 0
         self.frames: List[Optional[str]] = [None] * frame_count
@@ -26,8 +23,269 @@ class TemporalMathIndex:
         self.coordinate_map: Dict[CoordinateIndex, int] = {}
         self.priority_buffer: Dict[str, Dict[str, Any]] = {}
         self.bloch_states: Dict[int, SpatialFrame] = {}
+
+        # Initialize star structure
+        self.star_structure = StarStructure(
+            center_coordinate=(0, 0, 0),
+            trough_count=8,
+            trough_depth=0.5,
+            crest_height=1.0,
+            rotation_angle=0,
+            nested_spheres={},
+            connection_strengths={},
+            dimensional_layers={},
+            babel_coordinates={}
+        )
+
+        # Initialize infinite dimensional cache
+        self.infinite_cache = InfiniteDimensionalCache(
+            babel_indices={},
+            dimension_map={},
+            compression_ratios={},
+            star_structures={},
+            nested_relations={}
+        )
+
+        # Initialize logic loop state
+        self.logic_loop = LogicLoopState(
+            loop_complete=False,
+            stability_score=0.0,
+            branch_coherence={},
+            quantum_entanglement=0.0,
+            gradient_smoothness=0.0,
+            tertiary_connectivity=0.0,
+            star_stability=0.0,
+            nested_coherence=0.0,
+            dimensional_harmony=0.0,
+            babel_connectivity=0.0,
+            infinite_expansion_factor=1.0
+        )
+
         self.config = CompressionConfig()
-        logger.info(f"Initialized TemporalMathIndex with {frame_count} frames")
+        logger.info(f"Initialized TemporalMathIndex with {frame_count} frames and {initial_dimensions} dimensions")
+
+    def create_babel_index(self, data: Any, dimension: int) -> BabelIndex:
+        """Create a Babel library index for data in given dimension"""
+        try:
+            # Generate deterministic hash for data
+            hash_val = hash(str(data))
+
+            # Map hash to Babel coordinates
+            hexagon = format(hash_val & 0xFFFFFF, '06x')
+            shelf = (hash_val >> 24) & 0xFF
+            volume = (hash_val >> 32) & 0xFF
+            page = (hash_val >> 40) & 0xFF
+            line = (hash_val >> 48) & 0xFF
+            character = (hash_val >> 56) & 0xFF
+
+            # Create nested indices for dimensional expansion
+            nested_indices = []
+            if dimension > 0:
+                nested_data = f"{data}_dim_{dimension-1}"
+                nested_index = self.create_babel_index(nested_data, dimension-1)
+                nested_indices.append(nested_index)
+
+            return BabelIndex(
+                hexagon=hexagon,
+                shelf=shelf,
+                volume=volume,
+                page=page,
+                line=line,
+                character=character,
+                dimension=dimension,
+                nested_indices=nested_indices
+            )
+        except Exception as e:
+            logger.error(f"Error creating Babel index: {str(e)}")
+            return None
+
+    def create_nested_bloch_state(self, data: Any, dimension: int = 3) -> BlochCoordinate:
+        """Create nested Bloch states within infinite dimensional space"""
+        try:
+            # Create base Bloch coordinate
+            base_state = self.create_bloch_coordinate(data)
+            base_state.dimension_index = dimension
+            base_state.babel_hash = str(hash(str(data)))
+
+            if dimension <= 0:
+                return base_state
+
+            # Generate nested states
+            nested_states = []
+            for i in range(8):  # Create 8 nested states per dimension
+                nested_data = data if isinstance(data, np.ndarray) else str(data) + f"_dim_{dimension}_pos_{i}"
+                nested_state = self.create_nested_bloch_state(nested_data, dimension - 1)
+
+                # Position in trough
+                trough_position = i / 8
+                crest_height = 0.5 + 0.5 * sin(2 * pi * trough_position)
+
+                nested_state.trough_position = trough_position
+                nested_state.crest_height = crest_height
+                nested_states.append(nested_state)
+
+            base_state.nested_states = nested_states
+            return base_state
+
+        except Exception as e:
+            logger.error(f"Error creating nested Bloch state: {str(e)}")
+            return None
+
+    def update_logic_loop_state(self):
+        """Update the state of the temporal logic loop"""
+        try:
+            # Calculate stability metrics
+            stability = sum(1 for frame in self.frames if frame is not None) / self.frame_count
+            coherence = np.mean([state.coordinates.r for state in self.bloch_states.values()])
+
+            # Calculate dimensional metrics
+            dim_harmony = np.mean([
+                len(star.nested_spheres) / self.frame_count 
+                for star in self.infinite_cache.star_structures.values()
+            ])
+
+            # Update logic loop state
+            self.logic_loop.stability_score = stability
+            self.logic_loop.nested_coherence = coherence
+            self.logic_loop.dimensional_harmony = dim_harmony
+            self.logic_loop.babel_connectivity = len(self.infinite_cache.babel_indices) / self.frame_count
+
+            # Check if loop is complete
+            self.logic_loop.loop_complete = (
+                stability > 0.8 and
+                coherence > 0.7 and
+                dim_harmony > 0.6 and
+                self.logic_loop.babel_connectivity > 0.5
+            )
+
+            logger.debug(f"Updated logic loop state: stability={stability:.2f}, coherence={coherence:.2f}")
+
+        except Exception as e:
+            logger.error(f"Error updating logic loop state: {str(e)}")
+
+    def interpolate_star_structure(self, start_frame: int, end_frame: int, current_frame: int) -> StarStructure:
+        """Interpolate between star structures across dimensions"""
+        try:
+            # Get start and end frames
+            start_hash = self.frames[start_frame]
+            end_hash = self.frames[end_frame]
+
+            if not (start_hash and end_hash):
+                return None
+
+            compressed_cache = get_compressed_library_cache()
+            start_entry = compressed_cache.get_entry(start_hash)
+            end_entry = compressed_cache.get_entry(end_hash)
+
+            if not (start_entry and end_entry):
+                return None
+
+            # Calculate interpolation progress
+            progress = (current_frame - start_frame) / (end_frame - start_frame)
+
+            # Interpolate star structure parameters
+            start_star = start_entry.star_position
+            end_star = end_entry.star_position
+
+            interpolated_star = StarStructure(
+                center_coordinate=tuple(
+                    start + (end - start) * progress 
+                    for start, end in zip(start_star.center_coordinate, end_star.center_coordinate)
+                ),
+                trough_count=start_star.trough_count,  # Maintain constant structure
+                trough_depth=start_star.trough_depth + (end_star.trough_depth - start_star.trough_depth) * progress,
+                crest_height=start_star.crest_height + (end_star.crest_height - start_star.crest_height) * progress,
+                rotation_angle=start_star.rotation_angle + (end_star.rotation_angle - start_star.rotation_angle) * progress,
+                nested_spheres={},
+                connection_strengths={},
+                dimensional_layers={},
+                babel_coordinates={}
+            )
+
+            # Interpolate across dimensions
+            for dim in start_star.dimensional_layers.keys():
+                if dim in end_star.dimensional_layers:
+                    interpolated_star.dimensional_layers[dim] = self.interpolate_star_structure(
+                        start_frame, end_frame, current_frame
+                    )
+
+            return interpolated_star
+
+        except Exception as e:
+            logger.error(f"Error interpolating star structure: {str(e)}")
+            return None
+
+    def store_calculation(self, key: str, value: Any, dependencies: Optional[List[str]] = None):
+        """Store a calculation with infinite dimensional nested Bloch states"""
+        try:
+            timestamp = self.current_frame / self.frame_count
+            coordinates = self.create_coordinate_index(timestamp, value)
+
+            # Create nested Bloch states across dimensions
+            nested_state = self.create_nested_bloch_state(value)
+            coordinates.bloch_state = nested_state
+
+            # Create Babel index
+            babel_index = self.create_babel_index(value, dimension=3)
+
+            # Update infinite dimensional cache
+            self.infinite_cache.babel_indices[key] = babel_index
+            self.infinite_cache.dimension_map.setdefault(babel_index.dimension, {})[key] = value
+
+            # Position in star structure
+            star_position = (
+                self.star_structure.trough_depth * cos(2 * pi * timestamp),
+                self.star_structure.trough_depth * sin(2 * pi * timestamp),
+                self.star_structure.crest_height * cos(4 * pi * timestamp)
+            )
+
+            # Create spatial frame with infinite dimensional data
+            spatial_frame = SpatialFrame(
+                coordinates=nested_state,
+                superposition_states=nested_state.nested_states or [],
+                timestamp=timestamp,
+                frame_index=self.current_frame,
+                audio_signal=np.fft.ifft(nested_state.frequency_bands).real if isinstance(value, np.ndarray) else None,
+                hash_cache={},
+                tertiary_links={},
+                cross_branch_links={},
+                star_position=star_position,
+                babel_index=babel_index,
+                dimension_data={}
+            )
+
+            # Store in compressed cache
+            compressed_cache = get_compressed_library_cache()
+            value_hash = compressed_cache.store_entry(
+                CacheEntry(
+                    key=key,
+                    metadata={
+                        'type': 'temporal_calculation',
+                        'frame': self.current_frame,
+                        'coordinates': coordinates,
+                        'dependencies': dependencies or [],
+                        'star_position': star_position,
+                        'babel_index': babel_index
+                    },
+                    data=value,
+                    spatial_frame=spatial_frame,
+                    star_position=self.star_structure
+                )
+            )
+
+            # Update indexes
+            self.frames[self.current_frame] = value_hash
+            self.coordinate_map[coordinates] = self.current_frame
+            self.bloch_states[self.current_frame] = spatial_frame
+
+            # Update logic loop state
+            self.update_logic_loop_state()
+
+            logger.debug(f"Stored calculation {key} with infinite dimensional structure at frame {self.current_frame}")
+
+        except Exception as e:
+            logger.error(f"Error storing calculation: {str(e)}")
+            raise
 
     def encode_tone_matrix(self, data: Any) -> ToneMatrix:
         """Encode data into a tone matrix for compression"""
@@ -100,51 +358,48 @@ class TemporalMathIndex:
             logger.error(f"Error creating Bloch coordinates: {str(e)}")
             return BlochCoordinate(theta=0, phi=0, r=1, phase=0)
 
+
     def store_calculation(self, key: str, value: Any, dependencies: Optional[List[str]] = None):
-        """Store a calculation with Bloch sphere state and audio encoding"""
+        """Store a calculation with infinite dimensional nested Bloch states"""
         try:
             timestamp = self.current_frame / self.frame_count
             coordinates = self.create_coordinate_index(timestamp, value)
 
-            # Generate superposition states with audio encoding
-            superposition_states = []
-            for i in range(8):  # Create 8 superposition states
-                phase_shift = 2 * pi * i / 8
-                bloch_coord = BlochCoordinate(
-                    theta=coordinates.bloch_state.theta,
-                    phi=coordinates.bloch_state.phi + phase_shift,
-                    r=coordinates.bloch_state.r,
-                    phase=coordinates.bloch_state.phase + phase_shift,
-                    frequency_bands=coordinates.bloch_state.frequency_bands,
-                    tone_matrix=coordinates.bloch_state.tone_matrix
-                )
-                superposition_states.append(bloch_coord)
+            # Create nested Bloch states across dimensions
+            nested_state = self.create_nested_bloch_state(value)
+            coordinates.bloch_state = nested_state
 
-            # Create audio encoding
-            if isinstance(value, np.ndarray):
-                audio_signal = np.fft.ifft(coordinates.bloch_state.frequency_bands).real
-            else:
-                audio_signal = None
+            # Create Babel index
+            babel_index = self.create_babel_index(value, dimension=3)
 
-            # Create spatial frame with audio
+            # Update infinite dimensional cache
+            self.infinite_cache.babel_indices[key] = babel_index
+            self.infinite_cache.dimension_map.setdefault(babel_index.dimension, {})[key] = value
+
+            # Position in star structure
+            star_position = (
+                self.star_structure.trough_depth * cos(2 * pi * timestamp),
+                self.star_structure.trough_depth * sin(2 * pi * timestamp),
+                self.star_structure.crest_height * cos(4 * pi * timestamp)
+            )
+
+            # Create spatial frame with infinite dimensional data
             spatial_frame = SpatialFrame(
-                coordinates=coordinates.bloch_state,
-                superposition_states=superposition_states,
+                coordinates=nested_state,
+                superposition_states=nested_state.nested_states or [],
                 timestamp=timestamp,
                 frame_index=self.current_frame,
-                audio_signal=audio_signal,
-                hash_cache={}  # Initialize empty hash cache
+                audio_signal=np.fft.ifft(nested_state.frequency_bands).real if isinstance(value, np.ndarray) else None,
+                hash_cache={},
+                tertiary_links={},
+                cross_branch_links={},
+                star_position=star_position,
+                babel_index=babel_index,
+                dimension_data={}
             )
 
             # Store in compressed cache
             compressed_cache = get_compressed_library_cache()
-            audio_encoding = AudioEncoding(
-                frequency_bands=[(f, f + 100) for f in np.linspace(20, 20000, 32)],
-                amplitude_matrix=np.array([s.tone_matrix.amplitudes for s in superposition_states]),
-                phase_matrix=np.array([s.tone_matrix.phases for s in superposition_states]),
-                compression_ratio=0.1  # Will be updated with actual ratio
-            )
-
             value_hash = compressed_cache.store_entry(
                 CacheEntry(
                     key=key,
@@ -152,116 +407,29 @@ class TemporalMathIndex:
                         'type': 'temporal_calculation',
                         'frame': self.current_frame,
                         'coordinates': coordinates,
-                        'dependencies': dependencies or []
+                        'dependencies': dependencies or [],
+                        'star_position': star_position,
+                        'babel_index': babel_index
                     },
                     data=value,
                     spatial_frame=spatial_frame,
-                    audio_encoding=audio_encoding,
-                    priority=coordinates.priority
+                    star_position=self.star_structure
                 )
             )
 
+            # Update indexes
             self.frames[self.current_frame] = value_hash
             self.coordinate_map[coordinates] = self.current_frame
             self.bloch_states[self.current_frame] = spatial_frame
-            self.update_priority_buffer(key, value, coordinates.priority)
 
-            logger.debug(f"Stored calculation {key} with Bloch state and audio encoding at frame {self.current_frame}")
+            # Update logic loop state
+            self.update_logic_loop_state()
+
+            logger.debug(f"Stored calculation {key} with infinite dimensional structure at frame {self.current_frame}")
 
         except Exception as e:
             logger.error(f"Error storing calculation: {str(e)}")
             raise
-
-    def interpolate_calculation(self, key: str, start_frame: int, end_frame: int, 
-                           current_frame: int) -> Any:
-        """Interpolate between calculations using Bloch sphere states and audio transitions"""
-        try:
-            # Get start and end states
-            start_state = self.bloch_states.get(start_frame)
-            end_state = self.bloch_states.get(end_frame)
-
-            if not start_state or not end_state:
-                return self.get_calculation(key, end_frame)
-
-            # Calculate interpolation progress
-            progress = (current_frame - start_frame) / (end_frame - start_frame)
-
-            # Interpolate through Bloch sphere coordinates
-            theta = start_state.coordinates.theta + (end_state.coordinates.theta - start_state.coordinates.theta) * progress
-            phi = start_state.coordinates.phi + (end_state.coordinates.phi - start_state.coordinates.phi) * progress
-            r = start_state.coordinates.r + (end_state.coordinates.r - start_state.coordinates.r) * progress
-            phase = start_state.coordinates.phase + (end_state.coordinates.phase - start_state.coordinates.phase) * progress
-
-            # Interpolate frequency bands if available
-            if (start_state.coordinates.frequency_bands is not None and 
-                end_state.coordinates.frequency_bands is not None):
-                freq_bands = (start_state.coordinates.frequency_bands * (1 - progress) + 
-                            end_state.coordinates.frequency_bands * progress)
-            else:
-                freq_bands = None
-
-            # Interpolate tone matrix if available
-            if (start_state.coordinates.tone_matrix is not None and 
-                end_state.coordinates.tone_matrix is not None):
-                amplitudes = (start_state.coordinates.tone_matrix.amplitudes * (1 - progress) + 
-                            end_state.coordinates.tone_matrix.amplitudes * progress)
-                phases = (start_state.coordinates.tone_matrix.phases * (1 - progress) + 
-                         end_state.coordinates.tone_matrix.phases * progress)
-                tone_matrix = ToneMatrix(
-                    frequencies=start_state.coordinates.tone_matrix.frequencies,
-                    amplitudes=amplitudes,
-                    phases=phases,
-                    time_points=start_state.coordinates.tone_matrix.time_points,
-                    encoded_data=b''  # Will be regenerated if needed
-                )
-            else:
-                tone_matrix = None
-
-            # Create interpolated Bloch state
-            interpolated_state = BlochCoordinate(
-                theta=theta, 
-                phi=phi, 
-                r=r, 
-                phase=phase,
-                frequency_bands=freq_bands,
-                tone_matrix=tone_matrix
-            )
-
-            # Convert back to calculation value
-            return self.convert_bloch_to_value(interpolated_state, key)
-
-        except Exception as e:
-            logger.error(f"Error interpolating calculation: {str(e)}")
-            return None
-
-    def convert_bloch_to_value(self, bloch_state: BlochCoordinate, key: str) -> Any:
-        """Convert Bloch sphere coordinates back to calculation value"""
-        try:
-            # Get original value type from cache
-            orig_value = self.get_calculation(key, None)
-            if orig_value is None:
-                return None
-
-            if isinstance(orig_value, np.ndarray):
-                # Convert back to matrix form
-                magnitude = bloch_state.r
-                phase_factor = np.exp(1j * bloch_state.phase)
-
-                # Use frequency bands if available
-                if bloch_state.frequency_bands is not None:
-                    return np.fft.ifft2(bloch_state.frequency_bands).real
-
-                return magnitude * phase_factor * np.array([
-                    [cos(bloch_state.theta/2), -sin(bloch_state.theta/2) * np.exp(-1j * bloch_state.phi)],
-                    [sin(bloch_state.theta/2) * np.exp(1j * bloch_state.phi), cos(bloch_state.theta/2)]
-                ])
-            else:
-                # For non-array types, return original value
-                return orig_value
-
-        except Exception as e:
-            logger.error(f"Error converting Bloch state to value: {str(e)}")
-            return None
 
     def create_coordinate_index(self, timestamp: float, calculation_data: Any) -> CoordinateIndex:
         """Generate spatial coordinates with Bloch sphere state"""
@@ -283,7 +451,9 @@ class TemporalMathIndex:
                 temporal=timestamp,
                 spatial=spatial,
                 bloch_state=bloch_state,
-                priority=priority
+                priority=priority,
+                branch_context={"main": 1.0},
+                tertiary_priorities={"main": {"calculation": 0.8, "visualization": 0.7}}
             )
         except Exception as e:
             logger.error(f"Error creating coordinate index: {str(e)}")
@@ -303,7 +473,7 @@ class TemporalMathIndex:
             logger.error(f"Error updating priority buffer: {str(e)}")
 
     def get_calculation(self, key: str, frame_index: Optional[int] = None) -> Any:
-        """Get a calculation with Bloch state tracking"""
+        """Get a calculation with tertiary link tracking"""
         try:
             if key in self.priority_buffer and frame_index is None:
                 return self.priority_buffer[key]['value']
@@ -356,7 +526,7 @@ class TemporalMathIndex:
     def clear_frame(self, frame_index: int):
         """Clear a specific frame"""
         self.frames[frame_index] = None
-
+    
     def get_dependencies(self, key: str) -> List[str]:
         """Get dependencies for a calculation"""
         for frame_hash in self.frames:
@@ -374,6 +544,7 @@ class TemporalMathIndex:
             if dep in self.calculation_cache:
                 # Trigger recalculation (implementation depends on specific needs)
                 pass
+
 
 # Global instance
 temporal_math_index = TemporalMathIndex()
