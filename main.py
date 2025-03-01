@@ -280,9 +280,25 @@ def render_bookshelf():
             )
             st.session_state.current_page = selected_page
 
+        # Add separator
+        st.markdown("---")
+
+        # Secret App Section (separated from main navigation)
+        st.markdown("### 🤫 Advanced Access")
+        if st.button("Access Secret App", key="secret_app_button"):
+            st.session_state.current_book = "secret_app"
+            st.session_state.current_page = "overview"
+
     # Content rendering with error boundary
     try:
-        if st.session_state.current_book and st.session_state.current_page:
+        if st.session_state.current_book == "secret_app":
+            # Render secret app
+            try:
+                from components.jail_break_app import render_jail_break_app
+                render_jail_break_app()
+            except Exception as e:
+                st.error(f"Error accessing advanced features: {str(e)}")
+        elif st.session_state.current_book and st.session_state.current_page:
             book = st.session_state.library.books[st.session_state.current_book]
             page = book.pages[st.session_state.current_page]
             page.render_func()
