@@ -1,13 +1,8 @@
 import streamlit as st
 
-# Initialize session state first, before any other imports or operations
-if "initialized" not in st.session_state:
-    st.session_state.initialized = True
+# Initialize basic session state only once
+if "progress" not in st.session_state:
     st.session_state.progress = 0.0
-    st.session_state.current_section = "Introduction"
-    st.session_state.loaded_components = set()
-    st.session_state.last_interaction = 0
-    st.session_state.component_states = {}
 
 import logging
 import sys
@@ -71,7 +66,6 @@ def get_introduction_content():
 def render_introduction():
     """Non-cached introduction section renderer"""
     try:
-        logger.info("Rendering introduction section")
         st.header("Welcome to Quantum Computing Innovation")
 
         # Get cached content
@@ -101,7 +95,6 @@ def render_introduction():
         else:
             st.error("Failed to load architecture diagram")
 
-        logger.info("Introduction section rendered successfully")
     except Exception as e:
         logger.error(f"Error rendering introduction: {str(e)}", exc_info=True)
         st.error("Failed to load introduction section. Please try refreshing the page.")
@@ -151,23 +144,8 @@ def create_architecture_diagram():
         logger.error(f"Failed to create architecture diagram: {str(e)}")
         return None
 
-def render_section_with_error_boundary(section_name, render_func):
-    """Wrapper to handle section rendering with proper error handling"""
-    try:
-        if section_name not in st.session_state.loaded_components:
-            with st.spinner(f"Loading {section_name}..."):
-                render_func()
-                st.session_state.loaded_components.add(section_name)
-                logger.info(f"Successfully rendered section: {section_name}")
-
-    except Exception as e:
-        logger.error(f"Error rendering section {section_name}: {str(e)}", exc_info=True)
-        st.error(f"Error loading section: {str(e)}")
-
 def main():
     try:
-        logger.info("Starting application...")
-
         st.set_page_config(
             page_title="Quantum Computing Platform",
             page_icon="🔄",
@@ -175,61 +153,45 @@ def main():
             initial_sidebar_state="expanded"
         )
 
-        # Sidebar navigation
+        # Simple sidebar navigation
         st.sidebar.title("Navigation")
-
-        # Keep track of previous section to detect changes
-        previous_section = st.session_state.current_section
-
-        # Navigation with stable key and no state clearing
-        current_section = st.sidebar.radio(
+        section = st.sidebar.selectbox(
             "Select Section",
             ["Introduction", "Quantum Concepts", "Architecture", 
              "Interactive Examples", "Debug Documentation",
-             "Secret App"],
-            key="navigation"
+             "Secret App"]
         )
-
-        # Only update progress when section changes
-        if current_section != previous_section:
-            st.session_state.current_section = current_section
-            logger.info(f"Switching to section: {current_section}")
 
         # Progress tracking
         st.sidebar.progress(st.session_state.progress)
 
-        # Render current section
-        if current_section == "Introduction":
-            render_section_with_error_boundary("intro", render_introduction)
+        # Simple section rendering without complex state management
+        if section == "Introduction":
+            render_introduction()
             st.session_state.progress = 0.2
 
-        elif current_section == "Quantum Concepts":
-            render_section_with_error_boundary("concepts", quantum_concepts.render_concepts)
+        elif section == "Quantum Concepts":
+            quantum_concepts.render_concepts()
             st.session_state.progress = 0.4
 
-        elif current_section == "Architecture":
-            render_section_with_error_boundary("arch", architecture_viz.render_architecture)
+        elif section == "Architecture":
+            architecture_viz.render_architecture()
             st.session_state.progress = 0.6
 
-        elif current_section == "Interactive Examples":
-            def render_examples():
-                from components.interactive_examples import render_interactive_examples
-                render_interactive_examples()
-            render_section_with_error_boundary("examples", render_examples)
+        elif section == "Interactive Examples":
+            from components.interactive_examples import render_interactive_examples
+            render_interactive_examples()
             st.session_state.progress = 1.0
 
-        elif current_section == "Debug Documentation":
-            render_section_with_error_boundary("debug", debug_documentation_viewer)
+        elif section == "Debug Documentation":
+            debug_documentation_viewer()
 
-        elif current_section == "Secret App":
-            render_section_with_error_boundary("secret", render_jail_break_app)
+        elif section == "Secret App":
+            render_jail_break_app()
 
     except Exception as e:
         logger.error(f"Critical error during startup: {str(e)}", exc_info=True)
         st.error(f"Error during startup: {str(e)}")
 
 if __name__ == "__main__":
-    try:
-        main()
-    except Exception as e:
-        logger.error(f"Fatal error in main program: {str(e)}", exc_info=True)
+    main()
