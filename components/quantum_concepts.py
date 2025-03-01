@@ -297,173 +297,193 @@ def render_concepts():
 
         with col2:
             st.write("### Matrix Representation")
-            render_math_equation(gates[gate_type]["matrix"])
-            st.write("### Effect on States")
-            render_circuit_equation("", gates[gate_type]["effect"])
+            # Create matrix representation based on gate type
+            if gate_type == "Hadamard":
+                matrix = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
+            elif gate_type == "CNOT":
+                matrix = np.array([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]])
+            elif gate_type == "Phase":
+                matrix = np.array([[1, 0], [0, 1j]], dtype=complex)
+            else:  # Toffoli
+                matrix = np.eye(8)
 
-            # Add visual representation of the matrix
+            # Create matrix visualization
             matrix_fig = go.Figure(data=[go.Heatmap(
-                z=np.array([[1, 1], [1, -1]]) / np.sqrt(2) if gate_type == "Hadamard"
-                else np.array([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]) if gate_type == "CNOT"
-                else np.array([[1, 0], [0, 1j]]) if gate_type == "Phase"
-                else np.eye(8),
+                z=np.real(matrix) if gate_type != "Phase" else np.abs(matrix),
+                text=[[f"{x:.2f}" for x in row] for row in matrix],
+                texttemplate="%{text}",
                 colorscale='Viridis',
                 showscale=False
             )])
 
             matrix_fig.update_layout(
-                title="Matrix Visualization",
-                width=300,
-                height=300,
-                xaxis=dict(showticklabels=False),
-                yaxis=dict(showticklabels=False)
+                title=dict(
+                    text="Matrix Representation",
+                    x=0.5,
+                    y=0.95
+                ),
+                width=400,
+                height=400,
+                xaxis=dict(
+                    showticklabels=False,
+                    showgrid=False,
+                    zeroline=False
+                ),
+                yaxis=dict(
+                    showticklabels=False,
+                    showgrid=False,
+                    zeroline=False
+                )
             )
 
             st.plotly_chart(matrix_fig, use_container_width=True)
 
-        # Gate description and applications
-        st.write("### Gate Description")
-        st.write(gates[gate_type]["description"])
+            st.write("### Effect on States")
+            render_circuit_equation("", gates[gate_type]["effect"])
 
-        # Applications with interactive elements
-        st.write("### Applications")
-        for app in gates[gate_type]["applications"]:
-            with st.expander(f"🔍 {app}", expanded=False):
-                explanation = ai_explainer.explain_concept(f"{gate_type} gate in {app}")
-                st.write(explanation if explanation else "")
+            # Gate description and applications
+            st.write("### Gate Description")
+            st.write(gates[gate_type]["description"])
 
-        # Circuit visualization
-        st.write("### Circuit Visualization")
+            # Applications with interactive elements
+            st.write("### Applications")
+            for app in gates[gate_type]["applications"]:
+                with st.expander(f"🔍 {app}", expanded=False):
+                    explanation = ai_explainer.explain_concept(f"{gate_type} gate in {app}")
+                    st.write(explanation if explanation else "")
 
-        # Create the circuit diagram using Plotly
-        circuit_fig = go.Figure()
+            # Circuit visualization
+            st.write("### Circuit Visualization")
 
-        # Set dimensions based on gate type
-        width = 800
-        height = 400 if gate_type in ["Hadamard", "Phase"] else 600
+            # Create the circuit diagram using Plotly
+            circuit_fig = go.Figure()
 
-        # Add qubit lines
-        num_qubits = 3 if gate_type == "Toffoli" else (2 if gate_type == "CNOT" else 1)
-        for i in range(num_qubits):
-            circuit_fig.add_trace(go.Scatter(
-                x=[0, width],
-                y=[i * 100, i * 100],
-                mode='lines',
-                line=dict(color='black', width=1),
-                showlegend=False
-            ))
+            # Set dimensions based on gate type
+            width = 800
+            height = 400 if gate_type in ["Hadamard", "Phase"] else 600
 
-        # Add gate-specific elements
-        if gate_type == "Hadamard":
-            # Add H gate box
-            circuit_fig.add_shape(
-                type="rect",
-                x0=width/2 - 20, y0=-20,
-                x1=width/2 + 20, y1=20,
-                line=dict(color="black"),
-                fillcolor="white"
-            )
-            circuit_fig.add_annotation(
-                x=width/2, y=0,
-                text="H",
-                showarrow=False
-            )
+            # Add qubit lines
+            num_qubits = 3 if gate_type == "Toffoli" else (2 if gate_type == "CNOT" else 1)
+            for i in range(num_qubits):
+                circuit_fig.add_trace(go.Scatter(
+                    x=[0, width],
+                    y=[i * 100, i * 100],
+                    mode='lines',
+                    line=dict(color='black', width=1),
+                    showlegend=False
+                ))
 
-        elif gate_type == "CNOT":
-            # Add control point
-            circuit_fig.add_trace(go.Scatter(
-                x=[width/2],
-                y=[0],
-                mode='markers',
-                marker=dict(size=10, color='black'),
-                showlegend=False
-            ))
-            # Add target circle
-            theta = np.linspace(0, 2*np.pi, 50)
-            circuit_fig.add_trace(go.Scatter(
-                x=20*np.cos(theta) + width/2,
-                y=20*np.sin(theta) + 100,
-                mode='lines',
-                line=dict(color='black'),
-                showlegend=False
-            ))
-            # Add connecting line
-            circuit_fig.add_trace(go.Scatter(
-                x=[width/2, width/2],
-                y=[0, 100],
-                mode='lines',
-                line=dict(color='black'),
-                showlegend=False
-            ))
+            # Add gate-specific elements
+            if gate_type == "Hadamard":
+                # Add H gate box
+                circuit_fig.add_shape(
+                    type="rect",
+                    x0=width/2 - 20, y0=-20,
+                    x1=width/2 + 20, y1=20,
+                    line=dict(color="black"),
+                    fillcolor="white"
+                )
+                circuit_fig.add_annotation(
+                    x=width/2, y=0,
+                    text="H",
+                    showarrow=False
+                )
 
-        elif gate_type == "Phase":
-            # Add S gate box
-            circuit_fig.add_shape(
-                type="rect",
-                x0=width/2 - 20, y0=-20,
-                x1=width/2 + 20, y1=20,
-                line=dict(color="black"),
-                fillcolor="white"
-            )
-            circuit_fig.add_annotation(
-                x=width/2, y=0,
-                text="S",
-                showarrow=False
-            )
-
-        elif gate_type == "Toffoli":
-            # Add control points
-            for i in range(2):
+            elif gate_type == "CNOT":
+                # Add control point
                 circuit_fig.add_trace(go.Scatter(
                     x=[width/2],
-                    y=[i * 100],
+                    y=[0],
                     mode='markers',
                     marker=dict(size=10, color='black'),
                     showlegend=False
                 ))
-            # Add target circle
-            theta = np.linspace(0, 2*np.pi, 50)
-            circuit_fig.add_trace(go.Scatter(
-                x=20*np.cos(theta) + width/2,
-                y=20*np.sin(theta) + 200,
-                mode='lines',
-                line=dict(color='black'),
-                showlegend=False
-            ))
-            # Add connecting line
-            circuit_fig.add_trace(go.Scatter(
-                x=[width/2, width/2],
-                y=[0, 200],
-                mode='lines',
-                line=dict(color='black'),
-                showlegend=False
-            ))
+                # Add target circle
+                theta = np.linspace(0, 2*np.pi, 50)
+                circuit_fig.add_trace(go.Scatter(
+                    x=20*np.cos(theta) + width/2,
+                    y=20*np.sin(theta) + 100,
+                    mode='lines',
+                    line=dict(color='black'),
+                    showlegend=False
+                ))
+                # Add connecting line
+                circuit_fig.add_trace(go.Scatter(
+                    x=[width/2, width/2],
+                    y=[0, 100],
+                    mode='lines',
+                    line=dict(color='black'),
+                    showlegend=False
+                ))
 
-        # Update layout
-        circuit_fig.update_layout(
-            showlegend=False,
-            plot_bgcolor='white',
-            width=width,
-            height=height,
-            xaxis=dict(
-                showgrid=False,
-                zeroline=False,
-                showline=False,
-                showticklabels=False,
-                range=[0, width]
-            ),
-            yaxis=dict(
-                showgrid=False,
-                zeroline=False,
-                showline=False,
-                showticklabels=False,
-                range=[-50, num_qubits * 100 + 50]
+            elif gate_type == "Phase":
+                # Add S gate box
+                circuit_fig.add_shape(
+                    type="rect",
+                    x0=width/2 - 20, y0=-20,
+                    x1=width/2 + 20, y1=20,
+                    line=dict(color="black"),
+                    fillcolor="white"
+                )
+                circuit_fig.add_annotation(
+                    x=width/2, y=0,
+                    text="S",
+                    showarrow=False
+                )
+
+            elif gate_type == "Toffoli":
+                # Add control points
+                for i in range(2):
+                    circuit_fig.add_trace(go.Scatter(
+                        x=[width/2],
+                        y=[i * 100],
+                        mode='markers',
+                        marker=dict(size=10, color='black'),
+                        showlegend=False
+                    ))
+                # Add target circle
+                theta = np.linspace(0, 2*np.pi, 50)
+                circuit_fig.add_trace(go.Scatter(
+                    x=20*np.cos(theta) + width/2,
+                    y=20*np.sin(theta) + 200,
+                    mode='lines',
+                    line=dict(color='black'),
+                    showlegend=False
+                ))
+                # Add connecting line
+                circuit_fig.add_trace(go.Scatter(
+                    x=[width/2, width/2],
+                    y=[0, 200],
+                    mode='lines',
+                    line=dict(color='black'),
+                    showlegend=False
+                ))
+
+            # Update layout
+            circuit_fig.update_layout(
+                showlegend=False,
+                plot_bgcolor='white',
+                width=width,
+                height=height,
+                margin=dict(l=50, r=50, t=50, b=50),
+                xaxis=dict(
+                    showgrid=False,
+                    zeroline=False,
+                    showline=False,
+                    showticklabels=False,
+                    range=[0, width]
+                ),
+                yaxis=dict(
+                    showgrid=False,
+                    zeroline=False,
+                    showline=False,
+                    showticklabels=False,
+                    range=[-50, num_qubits * 100 + 50]
+                )
             )
-        )
 
-        # Display the circuit visualization
-        st.plotly_chart(circuit_fig, use_container_width=True)
-
+            # Display the circuit visualization
+            st.plotly_chart(circuit_fig, use_container_width=True)
 
     with tabs[2]:  # Enhanced Error Correction
         st.header("Quantum Error Correction")
@@ -874,7 +894,7 @@ def render_concepts():
                 f"{noise_suppression:.1f}%",
                 delta=f"{'↑' if noise_suppression > 95 else '↓'}{abs(noise_suppression - 95):.1f}%",
                 help="Percentage of environmental noise suppressed"
-            )
+)
 
         with metrics_col3:
             st.metric(
