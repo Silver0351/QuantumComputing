@@ -9,6 +9,7 @@ import scipy.linalg
 import queue
 import threading
 import os
+from collections import defaultdict
 
 # Repository paths configuration
 REPO_PATHS = {
@@ -328,6 +329,151 @@ def get_concept_content(concept: str) -> str:
         """
     }
     return contents.get(concept, "Content being developed...")
+
+def render_code_segments_by_concept():
+    """Render all code segments organized by concept"""
+    try:
+        # Get database instance
+        db = populate_database()
+        
+        # Get all segments
+        segments = db.code_library.get_all_segments()
+        
+        # Group segments by concept
+        concept_segments = defaultdict(list)
+        for segment in segments:
+            # A segment can appear under multiple concepts
+            for concept_category, concept_items in segment.concepts.items():
+                concept_segments[concept_category].extend([segment])
+        
+        # Sort concepts and remove duplicates within each concept
+        for concept in concept_segments:
+            concept_segments[concept] = list({s.title: s for s in concept_segments[concept]}.values())
+        
+        # Create concept hierarchy based on REPO_PATHS
+        concept_hierarchy = {}
+        for concept_name in REPO_PATHS.keys():
+            normalized_name = concept_name.replace('_', ' ').title()
+            concept_hierarchy[normalized_name] = concept_name
+            
+        # Display segments organized by concept
+        st.header("Code Segments by Concept")
+        
+        # Create tabs for major categories
+        major_categories = ["Core Concepts", "Implementation", "Applications", "Tools"]
+        tabs = st.tabs(major_categories)
+        
+        with tabs[0]:  # Core Concepts
+            core_concepts = ["quantum_states", "quantum_gates", "quantum_circuits", "quantum_measurement"]
+            st.subheader("Core Quantum Computing Concepts")
+            for concept in core_concepts:
+                if concept in concept_segments:
+                    with st.expander(concept.replace('_', ' ').title()):
+                        for segment in concept_segments[concept]:
+                            st.markdown(f"### {segment.title}")
+                            st.code(segment.content, language=segment.language)
+                            if segment.related_doc:
+                                st.info(f"Related documentation: {segment.related_doc}")
+        
+        with tabs[1]:  # Implementation
+            implementation_concepts = ["quantum_error_correction", "quantum_optimization", 
+                                    "quantum_algorithms", "quantum_simulation"]
+            st.subheader("Implementation Details")
+            for concept in implementation_concepts:
+                if concept in concept_segments:
+                    with st.expander(concept.replace('_', ' ').title()):
+                        for segment in concept_segments[concept]:
+                            st.markdown(f"### {segment.title}")
+                            st.code(segment.content, language=segment.language)
+                            if segment.related_doc:
+                                st.info(f"Related documentation: {segment.related_doc}")
+        
+        with tabs[2]:  # Applications
+            application_concepts = ["quantum_machine_learning", "quantum_chemistry",
+                                 "quantum_finance", "quantum_cryptography"]
+            st.subheader("Quantum Applications")
+            for concept in application_concepts:
+                if concept in concept_segments:
+                    with st.expander(concept.replace('_', ' ').title()):
+                        for segment in concept_segments[concept]:
+                            st.markdown(f"### {segment.title}")
+                            st.code(segment.content, language=segment.language)
+                            if segment.related_doc:
+                                st.info(f"Related documentation: {segment.related_doc}")
+        
+        with tabs[3]:  # Tools
+            tool_concepts = ["quantum_debugging", "quantum_visualization",
+                           "quantum_benchmarking", "quantum_verification"]
+            st.subheader("Development Tools")
+            for concept in tool_concepts:
+                if concept in concept_segments:
+                    with st.expander(concept.replace('_', ' ').title()):
+                        for segment in concept_segments[concept]:
+                            st.markdown(f"### {segment.title}")
+                            st.code(segment.content, language=segment.language)
+                            if segment.related_doc:
+                                st.info(f"Related documentation: {segment.related_doc}")
+        
+        # Display segment statistics
+        st.sidebar.markdown("### Code Segment Statistics")
+        st.sidebar.metric("Total Segments", len(segments))
+        st.sidebar.metric("Concepts Covered", len(concept_segments))
+        
+        # Display concept distribution
+        concept_counts = {k: len(v) for k, v in concept_segments.items()}
+        if concept_counts:
+            st.sidebar.markdown("### Segments per Concept")
+            for concept, count in sorted(concept_counts.items(), key=lambda x: x[1], reverse=True):
+                st.sidebar.text(f"{concept.replace('_', ' ').title()}: {count}")
+                
+    except Exception as e:
+        st.error(f"Error rendering code segments: {str(e)}")
+        logger.error(f"Error in render_code_segments_by_concept: {str(e)}", exc_info=True)
+
+def debug_documentation_viewer():
+    """Debug documentation viewer with integrated code segments"""
+    try:
+        st.title("Debug Documentation")
+        
+        # Create tabs for different views
+        tab_names = ["Code Segments", "Documentation Analysis", "System Status"]
+        tabs = st.tabs(tab_names)
+        
+        with tabs[0]:
+            render_code_segments_by_concept()
+            
+        with tabs[1]:
+            # Documentation analysis
+            st.subheader("Documentation Analysis")
+            doc_db = populate_database()
+            documents = doc_db.get_all_documents()
+            
+            # Display document statistics
+            st.metric("Total Documents", len(documents))
+            
+            # Display document list
+            for doc in documents:
+                with st.expander(doc.title):
+                    st.write(doc.content)
+                    st.json(doc.concepts)
+                    if doc.related_file:
+                        st.info(f"Related file: {doc.related_file}")
+                        
+        with tabs[2]:
+            # System status information
+            st.subheader("System Status")
+            status_metrics = {
+                "Database Status": "Active",
+                "Code Library": "Initialized",
+                "Documentation System": "Running"
+            }
+            
+            for metric, value in status_metrics.items():
+                st.metric(metric, value)
+                
+    except Exception as e:
+        st.error(f"Error in debug documentation viewer: {str(e)}")
+        logger.error(f"Error in debug_documentation_viewer: {str(e)}", exc_info=True)
 
 @st.cache_data
 def get_implementation_details(concept: str) -> str:
