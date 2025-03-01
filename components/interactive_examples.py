@@ -1,6 +1,7 @@
 import streamlit as st
 import numpy as np
 import plotly.graph_objects as go
+from typing import List, Dict, Any, Optional
 from utils.temporal_math_index import temporal_math_index
 from utils.quantum_state_visualizer import interpolate_quantum_state
 
@@ -847,7 +848,7 @@ def render_interactive_examples():
             # Create visualization columns
             viz_cols = st.columns(2)
 
-            with viz_cols[0]:  # Fixed missing closing bracket
+            with viz_cols[0]:
                 # Show bar chart
                 fig = go.Figure()
                 fig.add_trace(go.Bar(
