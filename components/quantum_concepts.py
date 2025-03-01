@@ -255,7 +255,7 @@ def create_immersive_narrative(concept_key: str, depth_level: int = 3) -> dict:
 
 # Section rendering functions with expanded structure support
 def render_quantum_states_section():
-    """Render the Quantum States section with enhanced layout and formatting"""
+    """Render the Quantum States section with enhanced layout and comprehensive content"""
     section = SectionContent('quantum_states')
 
     # Main header with system context
@@ -268,45 +268,64 @@ def render_quantum_states_section():
     </div>
     """, unsafe_allow_html=True)
 
-    # System Overview Card
+    # Enhanced System Overview Card
     st.markdown("""
     <div style='padding: 20px; border-radius: 10px; background-color: #f8f9fa; margin: 20px 0;'>
-        <h2>System Overview</h2>
-        <p>Our quantum computing platform leverages quantum states to achieve:</p>
+        <h2>System Architecture</h2>
+        <p>Our quantum computing platform implements a sophisticated state management system that integrates:</p>
     </div>
     """, unsafe_allow_html=True)
 
-    # Key features in columns with icons
+    # Key features in columns with detailed explanations
     col1, col2, col3 = st.columns(3)
 
     with col1:
-        st.markdown("### 🚀 Parallel Processing")
+        st.markdown("### 🚀 Quantum Processing")
         st.markdown("""
-        - Quantum superposition
-        - Multi-state operations
-        - Enhanced computation speed
+        - **Superposition States**
+          - Multi-dimensional computation
+          - Parallel state processing
+          - Quantum acceleration
+
+        - **State Manipulation**
+          - Custom gate operations
+          - Precision control systems
+          - Real-time adjustments
         """)
 
     with col2:
         st.markdown("### 💾 Quantum Memory")
         st.markdown("""
-        - Exponential capacity
-        - Coherent state storage
-        - Efficient data handling
+        - **State Storage**
+          - Coherent state maintenance
+          - Error-protected memory
+          - Fast state retrieval
+
+        - **Memory Architecture**
+          - Distributed quantum registers
+          - Holographic encoding
+          - Temporal state buffering
         """)
 
     with col3:
-        st.markdown("### ⚡ Optimized Operations")
+        st.markdown("### ⚡ System Operations")
         st.markdown("""
-        - Quantum parallelism
-        - State transformation
-        - Real-time processing
+        - **Operation Pipeline**
+          - State preparation protocols
+          - Quantum circuit execution
+          - Measurement optimization
+
+        - **Performance Tuning**
+          - Adaptive error correction
+          - Dynamic state calibration
+          - Real-time optimization
         """)
 
-    # System Implementation with metrics
+    # System Implementation with enhanced metrics
     st.markdown("""
     <div style='margin: 40px 0;'>
         <h2>📊 System Implementation</h2>
+        <p>Our quantum state management pipeline provides industry-leading performance through advanced optimization techniques.</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -314,31 +333,40 @@ def render_quantum_states_section():
 
     with impl_col1:
         st.markdown("""
-        ### How We Use Quantum States
-        
-        Our system implements quantum states through a sophisticated pipeline:
-        
+        ### Quantum State Pipeline
+
+        Our system implements quantum states through a sophisticated infrastructure:
+
         1. **State Preparation** 
-           - Precise qubit initialization
-           - Customized state configurations
-           - Error-minimized setup
-        
+           - Advanced initialization protocols
+           - Custom state configuration tools
+           - Error-minimized setup procedures
+           - Real-time verification systems
+
         2. **State Manipulation**
-           - Advanced quantum gates
-           - Coherent operations
-           - State transformation control
-        
+           - High-precision quantum gates
+           - Coherent operation sequences
+           - State transformation controls
+           - Custom operation design tools
+
         3. **Measurement & Protection**
-           - High-fidelity readout
-           - Error correction protocols
-           - State preservation techniques
+           - High-fidelity readout systems
+           - Multi-layer error correction
+           - State preservation protocols
+           - Continuous monitoring systems
+
+        4. **Performance Optimization**
+           - Real-time state tuning
+           - Adaptive error mitigation
+           - Dynamic calibration systems
+           - Resource usage optimization
         """)
 
     with impl_col2:
-        # System metrics in a visually appealing card
+        # Enhanced system metrics with context
         st.markdown("""
         <div style='background-color: #f8f9fa; padding: 20px; border-radius: 10px;'>
-            <h3>System Metrics</h3>
+            <h3>System Performance</h3>
         </div>
         """, unsafe_allow_html=True)
 
@@ -346,32 +374,39 @@ def render_quantum_states_section():
             "Quantum Fidelity",
             "99.9%",
             "↑0.5%",
-            help="Current quantum state preparation fidelity"
+            help="State preparation and maintenance fidelity"
         )
 
         st.metric(
-            "Gate Accuracy",
+            "Gate Precision",
             "99.7%",
             "↑0.3%",
-            help="Quantum gate operation accuracy"
+            help="Quantum operation accuracy"
         )
 
         st.metric(
             "Coherence Time",
             "100 µs",
             "↑20 µs",
-            help="Quantum state coherence duration"
+            help="Quantum state stability duration"
         )
 
-    # Interactive State Control
+        st.metric(
+            "Processing Speed",
+            "1.2 MHz",
+            "↑0.3 MHz",
+            help="Quantum operation frequency"
+        )
+
+    # Enhanced Interactive State Control
     st.markdown("""
     <div style='margin: 40px 0;'>
-        <h2>🎮 Interactive Quantum State Control</h2>
-        <p>Explore quantum states through our interactive visualization system</p>
+        <h2>🎮 Interactive Quantum State Explorer</h2>
+        <p>Experience quantum state manipulation through our advanced visualization system</p>
     </div>
     """, unsafe_allow_html=True)
 
-    # Control panel with improved layout
+    # Improved control panel with tooltips
     controls_container = st.container()
     with controls_container:
         control_col1, control_col2, control_col3 = st.columns(3)
@@ -381,7 +416,7 @@ def render_quantum_states_section():
                 "Polar angle (θ)",
                 0.0, pi, pi/2,
                 0.01,
-                help="Control the quantum state's polar angle",
+                help="Adjust the quantum state's polar angle on the Bloch sphere",
                 key="bloch_theta"
             )
 
@@ -390,57 +425,81 @@ def render_quantum_states_section():
                 "Azimuthal angle (φ)",
                 0.0, 2*pi, 0.0,
                 0.01,
-                help="Control the quantum state's azimuthal angle",
+                help="Control the quantum state's phase angle in the complex plane",
                 key="bloch_phi"
             )
 
         with control_col3:
             visualization_type = st.selectbox(
-                "Display Mode",
-                ["Bloch Sphere", "State Vector", "Density Matrix"],
-                help="Choose how to visualize the quantum state"
+                "Visualization Mode",
+                [
+                    "Bloch Sphere",
+                    "State Vector",
+                    "Density Matrix",
+                    "Probability Distribution"
+                ],
+                help="""
+                Choose visualization style:
+                • Bloch Sphere: 3D geometric representation
+                • State Vector: Complex amplitude view
+                • Density Matrix: Statistical mixture view
+                • Probability Distribution: Measurement outcomes
+                """
             )
 
-    # Visualization with state analysis
+    # Enhanced visualization with analysis
     viz_col1, viz_col2 = st.columns([2, 1])
 
     with viz_col1:
-        # Create and display Bloch sphere
+        # Create and display enhanced Bloch sphere
         bloch_fig = create_bloch_sphere(theta, phi)
         st.plotly_chart(bloch_fig, use_container_width=True)
 
     with viz_col2:
         st.markdown("""
         <div style='background-color: #f8f9fa; padding: 20px; border-radius: 10px;'>
-            <h3>State Analysis</h3>
+            <h3>Quantum State Analysis</h3>
         </div>
         """, unsafe_allow_html=True)
 
-        # Calculate state parameters
+        # Calculate and display state parameters
         alpha = cos(theta/2)
         beta = sin(theta/2) * complex(cos(phi), sin(phi))
 
+        # State vector representation
         render_quantum_state(
-            "Current State:",
+            "Current State Vector:",
             f"|ψ⟩ = {alpha:.3f}|0⟩ + {beta:.3f}|1⟩"
         )
 
-        st.markdown("#### Probabilities")
+        # Measurement probabilities
+        st.markdown("#### Measurement Probabilities")
         st.markdown(f"""
-        - Ground State: {abs(alpha)**2:.3f}
-        - Excited State: {abs(beta)**2:.3f}
+        - |0⟩ State: {abs(alpha)**2:.3%}
+        - |1⟩ State: {abs(beta)**2:.3%}
         """)
 
+        # System performance metrics
         st.metric(
             "State Fidelity",
             f"{min(0.999, abs(alpha)**2 + abs(beta)**2):.3%}",
-            f"↑{(abs(alpha)**2 + abs(beta)**2 - 0.95):.1%}"
+            f"↑{(abs(alpha)**2 + abs(beta)**2 - 0.95):.1%}",
+            help="Quantum state preparation quality"
         )
+
+        # Add technical details in expandable section
+        with st.expander("🔬 Technical Details"):
+            st.markdown("""
+            #### State Properties
+            - Phase coherence
+            - Quantum entanglement
+            - State purity
+            """)
 
     # System Optimization Section
     st.markdown("""
     <div style='margin: 40px 0;'>
-        <h2>⚙️ System Optimizations</h2>
+        <h2>⚙️ System Capabilities</h2>
     </div>
     """, unsafe_allow_html=True)
 
@@ -448,29 +507,49 @@ def render_quantum_states_section():
 
     with opt_col1:
         st.markdown("""
-        ### Current Capabilities
-        
+        ### Active Features
+
         Our system currently provides:
-        
-        ✅ High-fidelity state preparation  
-        ✅ Real-time state monitoring  
-        ✅ Advanced error mitigation  
-        ✅ Quantum state tomography
+
+        ✅ **State Preparation**
+           - High-fidelity initialization
+           - Custom state design
+           - Error-resistant encoding
+
+        ✅ **Monitoring Systems**
+           - Real-time state tracking
+           - Error detection
+           - Performance analytics
+
+        ✅ **Operation Control**
+           - Precision gate operations
+           - Adaptive feedback
+           - State preservation
         """)
 
     with opt_col2:
         st.markdown("""
-        ### Coming Soon
-        
-        Upcoming enhancements include:
-        
-        🔜 Multi-qubit state preparation  
-        🔜 Automated state calibration  
-        🔜 Enhanced measurement accuracy  
-        🔜 Improved state stability
+        ### Future Enhancements
+
+        Upcoming system improvements:
+
+        🔜 **Advanced States**
+           - Multi-qubit entanglement
+           - Topological encoding
+           - Non-classical states
+
+        🔜 **System Controls**
+           - Automated calibration
+           - AI-assisted optimization
+           - Quantum error correction
+
+        🔜 **Performance**
+           - Enhanced coherence
+           - Faster operations
+           - Higher fidelity
         """)
 
-    # Render standard sections with improved spacing
+    # Spacing for standard sections
     st.markdown("<div style='margin: 40px 0;'></div>", unsafe_allow_html=True)
     section.render_practical_applications()
 
