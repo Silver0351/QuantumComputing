@@ -1,6 +1,16 @@
+import streamlit as st
+
+# Initialize session state first, before any other imports or operations
+if "initialized" not in st.session_state:
+    st.session_state.initialized = True
+    st.session_state.progress = 0.0
+    st.session_state.current_section = "Introduction"
+    st.session_state.loaded_components = set()
+    st.session_state.last_interaction = 0
+    st.session_state.component_states = {}
+
 import logging
 import sys
-import streamlit as st
 import graphviz as graphviz
 from components import code_analysis, architecture_viz, quantum_concepts
 from components.documentation_debug import debug_documentation_viewer
@@ -14,15 +24,6 @@ logging.basicConfig(
     stream=sys.stdout
 )
 logger = logging.getLogger(__name__)
-
-# Initialize session state variables
-if 'initialized' not in st.session_state:
-    st.session_state.initialized = True
-    st.session_state.progress = 0.0
-    st.session_state.current_section = "Introduction"
-    st.session_state.loaded_components = set()
-    st.session_state.last_interaction = 0
-    st.session_state.component_states = {}
 
 @st.cache_data(show_spinner=False)
 def get_introduction_content():
@@ -159,13 +160,9 @@ def render_section_with_error_boundary(section_name, render_func):
                 st.session_state.loaded_components.add(section_name)
                 logger.info(f"Successfully rendered section: {section_name}")
 
-        st.session_state.last_interaction += 1
-
     except Exception as e:
         logger.error(f"Error rendering section {section_name}: {str(e)}", exc_info=True)
         st.error(f"Error loading section: {str(e)}")
-        if section_name in st.session_state.loaded_components:
-            st.session_state.loaded_components.remove(section_name)
 
 def main():
     try:
@@ -181,8 +178,11 @@ def main():
         # Sidebar navigation
         st.sidebar.title("Navigation")
 
-        # Use a stable key for the radio button
-        section = st.sidebar.radio(
+        # Keep track of previous section to detect changes
+        previous_section = st.session_state.current_section
+
+        # Navigation with stable key and no state clearing
+        current_section = st.sidebar.radio(
             "Select Section",
             ["Introduction", "Quantum Concepts", "Architecture", 
              "Interactive Examples", "Debug Documentation",
@@ -190,39 +190,38 @@ def main():
             key="navigation"
         )
 
-        # Progress tracking with stable state
+        # Only update progress when section changes
+        if current_section != previous_section:
+            st.session_state.current_section = current_section
+            logger.info(f"Switching to section: {current_section}")
+
+        # Progress tracking
         st.sidebar.progress(st.session_state.progress)
 
-        # Handle section changes
-        if section != st.session_state.current_section:
-            st.session_state.current_section = section
-            st.session_state.loaded_components.clear()
-            logger.info(f"Switching to section: {section}")
-
-        # Render sections with error boundaries
-        if section == "Introduction":
+        # Render current section
+        if current_section == "Introduction":
             render_section_with_error_boundary("intro", render_introduction)
             st.session_state.progress = 0.2
 
-        elif section == "Quantum Concepts":
+        elif current_section == "Quantum Concepts":
             render_section_with_error_boundary("concepts", quantum_concepts.render_concepts)
             st.session_state.progress = 0.4
 
-        elif section == "Architecture":
+        elif current_section == "Architecture":
             render_section_with_error_boundary("arch", architecture_viz.render_architecture)
             st.session_state.progress = 0.6
 
-        elif section == "Interactive Examples":
+        elif current_section == "Interactive Examples":
             def render_examples():
                 from components.interactive_examples import render_interactive_examples
                 render_interactive_examples()
             render_section_with_error_boundary("examples", render_examples)
             st.session_state.progress = 1.0
 
-        elif section == "Debug Documentation":
+        elif current_section == "Debug Documentation":
             render_section_with_error_boundary("debug", debug_documentation_viewer)
 
-        elif section == "Secret App":
+        elif current_section == "Secret App":
             render_section_with_error_boundary("secret", render_jail_break_app)
 
     except Exception as e:
