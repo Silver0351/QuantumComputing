@@ -6,7 +6,10 @@ import logging
 from utils.math_renderer import render_quantum_state, render_math_equation, render_circuit_equation
 from utils.ai_helper import ai_explainer
 from utils.temporal_math_index import temporal_math_index, CoordinateIndex
+from utils.babel_library_cache import BabelLibraryCache
+from utils.compressed_library_cache import CompressedLibraryCache
 from datetime import datetime
+from typing import Dict, List, Optional, Tuple
 
 # Configure logging
 logging.basicConfig(level=logging.DEBUG)
@@ -172,10 +175,10 @@ def create_immersive_narrative(concept_key: str, depth_level: int = 3) -> dict:
         temporal_data = temporal_math_index.get_calculation(concept_key) or {}
 
         # Retrieve compressed information
-        compressed_data = compressed_library_cache.get_entry(concept_key) or {}
+        compressed_data = CompressedLibraryCache.get_entry(concept_key) or {}
 
         # Access multi-dimensional structure
-        star_structure = babel_library_cache.get_star_structure(concept_key)
+        star_structure = BabelLibraryCache.get_star_structure(concept_key)
 
         # Build narrative layers with system-focused content
         narrative = {
@@ -252,279 +255,320 @@ def create_immersive_narrative(concept_key: str, depth_level: int = 3) -> dict:
 
 # Section rendering functions with expanded structure support
 def render_quantum_states_section():
-    """Render the Quantum States section with enhanced layout and comprehensive content"""
+    """Render quantum states section with working controls"""
     section = SectionContent('quantum_states')
 
     # Main header with enhanced system context
     st.markdown("""
     <div style='text-align: center; padding: 20px 0;'>
-        <h1>🔮 Quantum States in Our System</h1>
+        <h1>🔮 Quantum States</h1>
         <p style='font-size: 1.2em; color: #666;'>
-            Understanding how our platform manages and manipulates quantum states
+            Understanding quantum states and their properties
         </p>
     </div>
     """, unsafe_allow_html=True)
 
-    # System Implementation Overview
-    st.markdown("""
-    <div style='padding: 20px; border-radius: 10px; background-color: #f8f9fa; margin: 20px 0;'>
-        <h2>System Implementation</h2>
-        <p>Our quantum computing platform implements quantum states through a sophisticated 
-        multi-layer architecture that ensures both performance and reliability:</p>
-    </div>
-    """, unsafe_allow_html=True)
-
-    # Implementation details in columns
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        st.markdown("### 🎯 State Initialization")
-        st.markdown("""
-        Our system's approach to quantum state preparation:
-
-        - **Custom Initialization Protocol**
-          - Advanced error-checked preparation
-          - Automated state verification
-          - Real-time fidelity monitoring
-
-        - **State Configuration**
-          - Parameterized state design
-          - Optimized gate sequences
-          - Dynamic state adjustment
+    # Theoretical foundation section
+    with st.expander("📚 Theoretical Foundation", expanded=True):
+        st.write("""
+        ### Quantum State Theory
+        In quantum computing, information is encoded in quantum states. Our system 
+        implements these concepts through sophisticated visualization.
         """)
 
-    with col2:
-        st.markdown("### 🔄 State Operations")
-        st.markdown("""
-        How we manipulate quantum states:
-
-        - **Gate Operations**
-          - Custom quantum gate library
-          - Optimized operation sequences
-          - Real-time error correction
-
-        - **State Evolution**
-          - Coherent manipulation
-          - Time-dependent control
-          - Adaptive feedback
+        # Mathematical foundation
+        st.write("### Mathematical Representation")
+        render_math_equation(r"|\psi\rangle = \alpha|0\rangle + \beta|1\rangle")
+        st.write("""
+        Where:
+        - α and β are complex amplitudes
+        - |α|² + |β|² = 1 (normalization)
         """)
 
-    with col3:
-        st.markdown("### 📊 Measurement System")
-        st.markdown("""
-        Our measurement infrastructure:
-
-        - **State Readout**
-          - High-fidelity measurement
-          - Multi-basis detection
-          - Error-resilient protocols
-
-        - **Result Processing**
-          - Real-time state tomography
-          - Statistical validation
-          - Automated error detection
-        """)
-
-    # Interactive State Control
-    st.markdown("""
-    <div style='margin: 40px 0;'>
-        <h2>🎮 System State Control</h2>
-        <p>Experience how our system manipulates quantum states in real-time</p>
-    </div>
-    """, unsafe_allow_html=True)
-
-    # State control interface
-    control_col1, control_col2, control_col3 = st.columns(3)
+    # Interactive Bloch sphere controls (preserve working functionality)
+    st.subheader("Interactive Bloch Sphere")
+    control_col1, control_col2 = st.columns(2)
 
     with control_col1:
         theta = st.slider(
-            "State Polar Angle (θ)",
+            "Polar angle (θ)",
             0.0, pi, pi/2,
             0.01,
-            help="Control the quantum state's polar angle on the Bloch sphere",
-            key="bloch_theta"
+            key="bloch_theta",
+            help="Control the quantum state's polar angle"
         )
 
     with control_col2:
         phi = st.slider(
-            "Phase Angle (φ)",
+            "Azimuthal angle (φ)",
             0.0, 2*pi, 0.0,
             0.01,
-            help="Adjust the quantum state's phase angle",
-            key="bloch_phi"
+            key="bloch_phi",
+            help="Adjust the quantum state's phase angle"
         )
 
-    with control_col3:
-        optimization_level = st.select_slider(
-            "System Optimization Level",
-            options=["Basic", "Standard", "Advanced", "Maximum"],
-            value="Standard",
-            help="Control the level of system optimization"
-        )
-
-    # Update indexes with current state
+    # Calculate state parameters for temporal indexing
     state_params = {
         'theta': theta,
-        'phi': phi,
-        'optimization_level': optimization_level
+        'phi': phi
     }
 
-    state_indexer = StateIndexManager() # Initialize our state indexer
-    index_update_success = state_indexer.update_state_indexes(
+    # Store state in temporal index with holographic encoding
+    temporal_key = f"state_{datetime.now().isoformat()}"
+    temporal_math_index.store_calculation(
+        temporal_key,
         state_params,
-        'bloch_sphere'
+        metadata={
+            'type': 'quantum_state',
+            'visualization': 'bloch_sphere'
+        }
     )
 
-    if not index_update_success:
-        st.warning("State index update delayed. System continuing with last known state.")
+    # Create and display Bloch sphere
+    bloch_fig = create_bloch_sphere(theta, phi)
+    st.plotly_chart(bloch_fig, use_container_width=True)
 
-    # Create visualization with real-time analysis
-    viz_col1, viz_col2 = st.columns([2, 1])
+    # State analysis section
+    st.subheader("Quantum State Analysis")
+    alpha = cos(theta/2)
+    beta = sin(theta/2) * complex(cos(phi), sin(phi))
 
-    with viz_col1:
-        bloch_fig = create_bloch_sphere(theta, phi)
-        st.plotly_chart(bloch_fig, use_container_width=True)
-
-        # Add index status indicator
-        st.markdown("""
-        <div style='text-align: center; padding: 10px;'>
-            <p style='color: #666;'>
-                ⚡ Real-time state indexing active
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with viz_col2:
-        st.markdown("""
-        <div style='background-color: #f8f9fa; padding: 20px; border-radius: 10px;'>
-            <h3>System Analysis</h3>
-        </div>
-        """, unsafe_allow_html=True)
-
-        # Calculate state parameters
-        alpha = cos(theta/2)
-        beta = sin(theta/2) * complex(cos(phi), sin(phi))
-
-        # Display state information with index status
-        st.markdown("#### Current System State")
+    analysis_col1, analysis_col2 = st.columns(2)
+    with analysis_col1:
         render_quantum_state(
-            "Quantum State Vector:",
+            "State Vector:",
             f"|ψ⟩ = {alpha:.3f}|0⟩ + {beta:.3f}|1⟩"
         )
+        st.write("#### Probabilities:")
+        st.write(f"P(|0⟩) = {abs(alpha)**2:.3f}")
+        st.write(f"P(|1⟩) = {abs(beta)**2:.3f}")
 
-        # Add index information
-        if index_update_success:
-            st.markdown("""
-            <div style='background-color: #e7f5e7; padding: 10px; border-radius: 5px; margin: 10px 0;'>
-                ✅ State indexes updated
-            </div>
-            """, unsafe_allow_html=True)
-
-        # System metrics
-        st.markdown("#### System Performance")
+    with analysis_col2:
         st.metric(
             "State Fidelity",
             f"{min(0.999, abs(alpha)**2 + abs(beta)**2):.3%}",
-            f"↑{(abs(alpha)**2 + abs(beta)**2 - 0.95):.1%}",
+            delta=f"↑{(abs(alpha)**2 + abs(beta)**2 - 0.95):.1%}",
             help="Current quantum state fidelity"
         )
 
-        st.metric(
-            "Gate Precision",
-            "99.7%",
-            "↑0.3%",
-            help="Quantum gate operation precision"
-        )
+    # System implementation details
+    st.write("### System Implementation")
+    st.write("""
+    Our platform implements quantum states through:
+    - Advanced state preparation
+    - Real-time fidelity monitoring
+    - Dynamic state adjustment
+    - Automated error detection
+    """)
 
-        st.metric(
-            "System Coherence",
-            f"{100 + int(optimization_level == 'Maximum')*50}µs",
-            f"↑{20 + int(optimization_level == 'Maximum')*30}µs",
-            help="Quantum state coherence time"
-        )
-
-    # Performance Optimization Section
-    st.markdown("""
-    <div style='margin: 40px 0;'>
-        <h2>⚡ System Optimization</h2>
-        <p>Our platform employs advanced optimization techniques to maintain quantum state quality</p>
-    </div>
-    """, unsafe_allow_html=True)
-
-    opt_col1, opt_col2 = st.columns(2)
-
-    with opt_col1:
-        st.markdown("""
-        ### Active Optimizations
-
-        Currently enabled system features:
-
-        ✅ **Error Mitigation**
-           - Dynamic error correction
-           - Noise suppression
-           - Environmental isolation
-
-        ✅ **State Monitoring**
-           - Continuous state tracking
-           - Real-time fidelity checks
-           - Automated recalibration
-        """)
-
-    with opt_col2:
-        st.markdown("""
-        ### System Achievements
-
-        Key performance metrics:
-
-        🎯 **State Preparation**
-           - 99.9% initialization fidelity
-           - 0.1% error rate
-           - 50ns preparation time
-
-        🎯 **Operation Control**
-           - 99.7% gate fidelity
-           - 0.3% operation error
-           - 20ns gate time
-        """)
-
-    # Technical Documentation
-    with st.expander("📚 Technical Details", expanded=False):
-        st.markdown("""
-        ### System Implementation Details
-
-        Our quantum state management system utilizes several key technologies:
-
-        1. **State Preparation Pipeline**
-           - Custom initialization protocols
-           - Error-checked state verification
-           - Automated calibration systems
-
-        2. **Gate Operation Framework**
-           - Optimized quantum gates
-           - Custom operation sequences
-           - Real-time error tracking
-
-        3. **Measurement Infrastructure**
-           - High-precision readout
-           - Multi-basis measurements
-           - Statistical validation
-
-        4. **Error Correction System**
-           - Active error detection
-           - Dynamic error correction
-           - State recovery protocols
-        """)
-
-    # Standard sections with spacing
-    st.markdown("<div style='margin: 40px 0;'></div>", unsafe_allow_html=True)
+    # Standard sections from deployed version
+    section.render_theoretical_foundation()
     section.render_practical_applications()
-
-    st.markdown("<div style='margin: 40px 0;'></div>", unsafe_allow_html=True)
     section.render_advanced_topics()
-
-    st.markdown("<div style='margin: 40px 0;'></div>", unsafe_allow_html=True)
     section.render_visualizations()
 
+
+def render_quantum_gate_visualization(gate_type: str):
+    """Create matrix and circuit visualizations for quantum gates with temporal tracking"""
+    try:
+        logger.debug(f"Creating visualizations for gate type: {gate_type}")
+
+        # Create matrix representation
+        if gate_type == "Hadamard":
+            matrix = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
+        elif gate_type == "CNOT":
+            matrix = np.array([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]])
+        elif gate_type == "Phase":
+            matrix = np.array([[1, 0], [0, 1j]], dtype=complex)
+        else:  # Toffoli
+            matrix = np.eye(8)
+
+        # Store matrix in temporal index with Bloch coordinates
+        temporal_math_index.store_calculation(
+            f"gate_matrix_{gate_type}",
+            matrix,
+            priority=0.9
+        )
+
+        # Matrix visualization with enhanced styling
+        matrix_fig = go.Figure(data=[go.Heatmap(
+            z=np.real(matrix) if gate_type != "Phase" else np.abs(matrix),
+            text=[[f"{x:.2f}" for x in row] for row in matrix],
+            texttemplate="%{text}",
+            colorscale='Viridis',
+            showscale=False
+        )])
+
+        # Get matrix coordinates from temporal index for visualization
+        coords = temporal_math_index.create_coordinate_index(
+            timestamp=0.5,  # Center of timeline
+            calculation_data=matrix
+        )
+
+        # Update matrix visualization based on Bloch coordinates
+        matrix_fig.update_layout(
+            title=dict(
+                text=f"Matrix Representation (θ={coords.bloch_state.theta:.2f}, φ={coords.bloch_state.phi:.2f})",
+                x=0.5,
+                y=0.95
+            ),
+            width=400,
+            height=400,
+            paper_bgcolor=f'rgba({int(255*abs(sin(coords.bloch_state.phase)))}, 255, 255, 0.1)',
+            margin=dict(l=40, r=40, t=60, b=40)
+        )
+
+        logger.debug("Matrix figure created successfully with temporal tracking")
+
+        # Circuit visualization with temporal tracking
+        circuit_fig = go.Figure()
+
+        # Store circuit parameters in temporal index
+        circuit_params = {
+            'width': 600,
+            'height': 300 if gate_type in ["Hadamard", "Phase"] else 400,
+            'gate_type': gate_type
+        }
+        temporal_math_index.store_calculation(
+            f"gate_circuit_{gate_type}",
+            circuit_params,
+            priority=0.9
+        )
+
+        # Add gate-specific elements
+        if gate_type == "Hadamard":
+            circuit_fig.add_shape(
+                type="rect",
+                x0=circuit_params['width']/2 - 20, y0=-20,
+                x1=circuit_params['width']/2 + 20, y1=20,
+                line=dict(color="black"),
+                fillcolor="white"
+            )
+            circuit_fig.add_annotation(
+                x=circuit_params['width']/2, y=0,
+                text="H",
+                showarrow=False
+            )
+
+        elif gate_type == "CNOT":
+            # Control point
+            circuit_fig.add_trace(go.Scatter(
+                x=[circuit_params['width']/2], y=[0],
+                mode='markers',
+                marker=dict(size=10, color='black'),
+                showlegend=False
+            ))
+            # Target circle
+            theta = np.linspace(0, 2*np.pi, 50)
+            circuit_fig.add_trace(go.Scatter(
+                x=20*np.cos(theta) + circuit_params['width']/2,
+                y=20*np.sin(theta) + 100,
+                mode='lines',
+                line=dict(color='black'),
+                showlegend=False
+            ))
+            # Connecting line
+            circuit_fig.add_trace(go.Scatter(
+                x=[circuit_params['width']/2, circuit_params['width']/2],
+                y=[0, 100],
+                mode='lines',
+                line=dict(color='black'),
+                showlegend=False
+            ))
+
+        elif gate_type == "Phase":
+            circuit_fig.add_shape(
+                type="rect",
+                x0=circuit_params['width']/2 - 20, y0=-20,
+                x1=circuit_params['width']/2 + 20, y1=20,
+                line=dict(color="black"),
+                fillcolor="white"
+            )
+            circuit_fig.add_annotation(
+                x=circuit_params['width']/2, y=0,
+                text="S",
+                showarrow=False
+            )
+
+        elif gate_type == "Toffoli":
+            # Control points
+            for i in range(2):
+                circuit_fig.add_trace(go.Scatter(
+                    x=[circuit_params['width']/2],
+                    y=[i * 100],
+                    mode='markers',
+                    marker=dict(size=10, color='black'),
+                    showlegend=False
+                ))
+            # Target circle
+            theta = np.linspace(0, 2*np.pi, 50)
+            circuit_fig.add_trace(go.Scatter(
+                x=20*np.cos(theta) + circuit_params['width']/2,
+                y=20*np.sin(theta) + 200,
+                mode='lines',
+                line=dict(color='black'),
+                showlegend=False
+            ))
+            # Connecting line
+            circuit_fig.add_trace(go.Scatter(
+                x=[circuit_params['width']/2, circuit_params['width']/2],
+                y=[0, 200],
+                mode='lines',
+                line=dict(color='black'),
+                showlegend=False
+            ))
+
+        circuit_fig.update_layout(
+            title="Circuit Representation",
+            showlegend=False,
+            plot_bgcolor='white',
+            width=circuit_params['width'],
+            height=circuit_params['height'],
+            margin=dict(l=40, r=40, t=60, b=40),
+            xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
+            yaxis=dict(showgrid=False, zeroline=False, showticklabels=False)
+        )
+
+        logger.debug("Circuit figure created successfully with temporal tracking")
+        return matrix_fig, circuit_fig
+
+    except Exception as e:
+        logger.error(f"Error creating gate visualization: {str(e)}")
+        return None, None
+
+def render_concepts():
+    st.title("Quantum Computing Concepts")
+
+    # Main content tabs
+    tabs = st.tabs([
+        "Quantum States",
+        "Quantum Gates",
+        "Error Correction",
+        "Topological Protection",
+        "System Implementation"
+    ])
+
+    with tabs[0]:  # Quantum States
+        render_quantum_states_section()
+
+    with tabs[1]:  # Quantum Gates
+        render_gates_section()
+
+    with tabs[2]:  # Error Correction
+        render_error_correction_section()
+
+    with tabs[3]:  # Topological Protection
+        render_topological_protection_section()
+
+    with tabs[4]:  # System Implementation
+        st.header("System Implementation")
+        st.write("""
+        This platform uses a novel approach to quantum computing simulation, integrating:
+        - Quantum state visualization
+        - Circuit simulation 
+        - Error correction
+        - Topological protection
+        """)
 
 def render_error_correction_section():
     """Render the Error Correction section with enhanced layout and formatting"""
@@ -668,7 +712,6 @@ def render_error_correction_section():
 
     st.markdown("<div style='margin: 40px 0;'></div>", unsafe_allow_html=True)
     section.render_visualizations()
-
 
 def render_topological_protection_section():
     """Render the Topological Protection section with comprehensive narrative and system context"""
@@ -847,8 +890,7 @@ def render_topological_protection_section():
             "State Fidelity",
             f"{state_fidelity:.3f}",
             delta=f"{'↑' if state_fidelity > 0.95 else '↓'}{abs(state_fidelity - 0.95):.3f}",
-            help="Quality of the protected quantum state"
-        )
+            help="Quality of the protected quantum state")
 
     # Practice and Application
     with st.expander("🔬 Hands-on Practice", expanded=False):
@@ -1374,7 +1416,6 @@ def create_gate_matrix(gate_type: str) -> go.Figure:
 
 
 def render_concepts():
-    """Main render function for quantum concepts"""
     st.title("Quantum Computing Concepts")
 
     # Main content tabs - exact structure from deployed version
@@ -1383,7 +1424,8 @@ def render_concepts():
         "Quantum Gates",
         "Error Correction",
         "Topological Protection",
-        "System Implementation"
+        "System Implementation",
+        "Library Architecture"
     ])
 
     with tabs[0]:  # Quantum States
@@ -1399,163 +1441,30 @@ def render_concepts():
         render_topological_protection_section()
 
     with tabs[4]:  # System Implementation
-        st.header("System Implementation")
-        st.write("""
-        This platform uses a novel approach to quantum computing simulation, integrating:
-        - Advanced quantum state visualization
-        - Circuit simulation capabilities
-        - Error correction mechanisms
-        - Topological protection systems
-        """)
+        render_system_implementation_section()
 
-def render_quantum_states_section():
-    """Render quantum states section with working controls"""
-    section = SectionContent('quantum_states')
-
-    # Main header with enhanced system context
-    st.markdown("""
-    <div style='text-align: center; padding: 20px 0;'>
-        <h1>🔮 Quantum States in Our System</h1>
-        <p style='font-size: 1.2em; color: #666;'>
-            Understanding quantum states and their properties
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
-
-    # Theoretical foundation section
-    with st.expander("📚 Theoretical Foundation", expanded=True):
-        st.write("""
-        ### Quantum State Theory
-        In quantum computing, information is encoded in quantum states, which our system 
-        implements through sophisticated visualization and control mechanisms.
-        """)
-
-        # Mathematical foundation
-        st.write("### Mathematical Representation")
-        render_math_equation(r"|\psi\rangle = \alpha|0\rangle + \beta|1\rangle")
-        st.write("""
-        Where:
-        - α and β are complex amplitudes
-        - |α|² + |β|² = 1 (normalization)
-        """)
-
-    # Interactive Bloch sphere controls (preserve working functionality)
-    st.subheader("Interactive Bloch Sphere")
-    control_col1, control_col2 = st.columns(2)
-
-    with control_col1:
-        theta = st.slider(
-            "Polar angle (θ)",
-            0.0, pi, pi/2,
-            0.01,
-            key="bloch_theta",
-            help="Control the quantum state's polar angle"
-        )
-
-    with control_col2:
-        phi = st.slider(
-            "Azimuthal angle (φ)",
-            0.0, 2*pi, 0.0,
-            0.01,
-            key="bloch_phi",
-            help="Adjust the quantum state's phase angle"
-        )
-
-    # Create and display Bloch sphere
-    bloch_fig = create_bloch_sphere(theta, phi)
-    st.plotly_chart(bloch_fig, use_container_width=True)
-
-    # State analysis section
-    st.subheader("Quantum State Analysis")
-    alpha = cos(theta/2)
-    beta = sin(theta/2) * complex(cos(phi), sin(phi))
-
-    analysis_col1, analysis_col2 = st.columns(2)
-    with analysis_col1:
-        render_quantum_state(
-            "State Vector:",
-            f"|ψ⟩ = {alpha:.3f}|0⟩ + {beta:.3f}|1⟩"
-        )
-        st.write("#### Probabilities:")
-        st.write(f"P(|0⟩) = {abs(alpha)**2:.3f}")
-        st.write(f"P(|1⟩) = {abs(beta)**2:.3f}")
-
-    with analysis_col2:
-        st.metric(
-            "State Fidelity",
-            f"{min(0.999, abs(alpha)**2 + abs(beta)**2):.3%}",
-            delta=f"↑{(abs(alpha)**2 + abs(beta)**2 - 0.95):.1%}",
-            help="Current quantum state fidelity"
-        )
-
-    # System implementation details
-    st.write("### System Implementation")
-    st.write("""
-    Our platform implements quantum states through:
-    - Advanced state preparation
-    - Real-time fidelity monitoring
-    - Dynamic state adjustment
-    - Automated error detection
-    """)
-
-    # Standard sections from deployed version
-    section.render_theoretical_foundation()
-    section.render_practical_applications()
-    section.render_advanced_topics()
-    section.render_visualizations()
-
-# Keep existing create_bloch_sphere function and utility functions
-@st.cache_data(show_spinner=False)
-def create_bloch_sphere(theta: float, phi: float) -> go.Figure:
-    """Create Bloch sphere visualization with caching"""
-    x = sin(theta) * cos(phi)
-    y = sin(theta) * sin(phi)
-    z = cos(theta)
-
-    u = np.linspace(0, 2*pi, 100)
-    v = np.linspace(0, pi, 100)
-    x_sphere = np.outer(np.cos(u), np.sin(v))
-    y_sphere = np.outer(np.sin(u), np.sin(v))
-    z_sphere = np.outer(np.ones(100), np.cos(v))
-
-    fig = go.Figure()
-
-    # Add sphere surface
-    fig.add_trace(go.Surface(
-        x=x_sphere, y=y_sphere, z=z_sphere,
-        opacity=0.3,
-        colorscale='Blues',
-        showscale=False
-    ))
-
-    # Add state vector
-    fig.add_trace(go.Scatter3d(
-        x=[0, x], y=[0, y], z=[0, z],
-        mode='lines+markers',
-        line=dict(color='red', width=5),
-        marker=dict(size=[1, 8], color='red')
-    ))
-
-    # Update layout
-    fig.update_layout(
-        title=dict(
-            text="Bloch Sphere Representation",
-            font=dict(size=24)
-        ),
-        width=600,
-        height=600,
-        scene=dict(
-            xaxis=dict(title="X", showbackground=False),
-            yaxis=dict(title="Y", showbackground=False),
-            zaxis=dict(title="Z", showbackground=False),
-            camera=dict(eye=dict(x=1.5, y=1.5, z=1.5))
-        )
-    )
-    return fig
+    with tabs[5]: #Library Architecture
+        render_library_architecture_section()
 
 def visualize_error_correction(correction_type, protection_strength):
     return {'validation': {'loop_complete': True}}
 
+class StateIndexManager:
+    def __init__(self):
+        self.indexes = {}
+
+    def update_state_indexes(self, state_params: dict, index_type: str) -> bool:
+        try:
+            #Simulate index update delay
+            import time
+            time.sleep(0.5)
+            self.indexes[index_type] = state_params
+            return True
+        except Exception as e:
+            logger.error(f"Error updating state indexes: {str(e)}")
+            return False
+
+@st.cache_data(show_spinner=False)
 def create_bloch_sphere(theta: float, phi: float) -> go.Figure:
     """Create an interactive Bloch sphere visualization with Streamlit caching"""
     # Calculate the point on the Bloch sphere
@@ -1615,19 +1524,3 @@ def create_bloch_sphere(theta: float, phi: float) -> go.Figure:
         )
     )
     return fig
-
-
-class StateIndexManager:
-    def __init__(self):
-        self.indexes = {}
-
-    def update_state_indexes(self, state_params: dict, index_type: str) -> bool:
-        try:
-            #Simulate index update delay
-            import time
-            time.sleep(0.5)
-            self.indexes[index_type] = state_params
-            return True
-        except Exception as e:
-            logger.error(f"Error updating state indexes: {str(e)}")
-            return False
