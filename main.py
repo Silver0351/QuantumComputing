@@ -7,7 +7,7 @@ from dataclasses import dataclass
 
 # Configure logging
 logging.basicConfig(
-    level=logging.ERROR,
+    level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     stream=sys.stdout
 )
@@ -41,135 +41,65 @@ class QuantumLibrary:
 
     def _initialize_library(self):
         """Initialize all books and their pages"""
-        # Fundamental Concepts Book
-        fundamentals_book = Book(
-            "Fundamental Concepts",
-            "Core quantum computing principles and theories",
-            "🎯"
+        # Core Quantum Concepts Book
+        quantum_book = Book(
+            "Quantum Concepts",
+            "Core quantum computing concepts and implementations",
+            "🔮"
         )
-        fundamentals_book.add_page("quantum_states", Page(
+        quantum_book.add_page("states", Page(
             "Quantum States",
             self._render_quantum_states,
             "Understanding quantum states and their properties",
-            "🔮"
+            "⚛️"
         ))
-        fundamentals_book.add_page("superposition", Page(
-            "Superposition & Entanglement",
-            self._render_superposition,
-            "Explore quantum superposition and entanglement",
-            "🌟"
-        ))
-        fundamentals_book.add_page("measurement", Page(
-            "Measurement Theory",
-            self._render_measurement,
-            "Quantum measurement principles",
-            "📏"
-        ))
-        self.books["fundamentals"] = fundamentals_book
-
-        # Quantum Operations Book
-        operations_book = Book(
-            "Quantum Operations",
-            "Quantum gates and circuit operations",
-            "⚡"
-        )
-        operations_book.add_page("basic_gates", Page(
-            "Basic Gates",
-            self._render_basic_gates,
-            "Fundamental quantum gates",
+        quantum_book.add_page("gates", Page(
+            "Quantum Gates",
+            self._render_quantum_gates,
+            "Quantum gate operations and circuits",
             "🔧"
         ))
-        operations_book.add_page("advanced_operations", Page(
-            "Advanced Operations",
-            self._render_advanced_operations,
-            "Complex quantum operations",
-            "🔬"
+        self.books["quantum"] = quantum_book
+
+        # System Architecture Book
+        architecture_book = Book(
+            "System Architecture",
+            "Platform architecture and implementation",
+            "🏗️"
+        )
+        architecture_book.add_page("overview", Page(
+            "Overview",
+            self._render_architecture_overview,
+            "System architecture overview",
+            "📊"
         ))
-        operations_book.add_page("circuit_design", Page(
-            "Circuit Design",
-            self._render_circuit_design,
-            "Quantum circuit construction",
-            "📝"
+        architecture_book.add_page("holographic", Page(
+            "Holographic System",
+            self._render_holographic_system,
+            "Holographic indexing and state management",
+            "🌌"
         ))
-        self.books["operations"] = operations_book
+        self.books["architecture"] = architecture_book
 
         # Error Management Book
         error_book = Book(
             "Error Management",
-            "Error detection and correction techniques",
+            "Error correction and protection",
             "🛡️"
         )
-        error_book.add_page("detection", Page(
-            "Error Detection",
-            self._render_error_detection,
-            "Detecting quantum errors",
-            "🔍"
-        ))
         error_book.add_page("correction", Page(
             "Error Correction",
             self._render_error_correction,
-            "Correcting quantum errors",
+            "Quantum error correction techniques",
             "🔧"
         ))
         error_book.add_page("topological", Page(
             "Topological Protection",
             self._render_topological_protection,
-            "Topological error protection",
+            "Topological quantum protection",
             "🌐"
         ))
-        self.books["error_management"] = error_book
-
-        # System Implementation Book
-        system_book = Book(
-            "System Implementation",
-            "Platform architecture and implementation",
-            "🏗️"
-        )
-        system_book.add_page("architecture", Page(
-            "Architecture Overview",
-            self._render_architecture,
-            "System architecture details",
-            "📊"
-        ))
-        system_book.add_page("state_management", Page(
-            "State Management",
-            self._render_state_management,
-            "Quantum state management",
-            "💾"
-        ))
-        system_book.add_page("optimization", Page(
-            "Performance Optimization",
-            self._render_optimization,
-            "System optimization techniques",
-            "⚙️"
-        ))
-        self.books["implementation"] = system_book
-
-        # Interactive Examples Book
-        examples_book = Book(
-            "Interactive Examples",
-            "Hands-on quantum computing demonstrations",
-            "🎮"
-        )
-        examples_book.add_page("state_manipulation", Page(
-            "State Manipulation",
-            self._render_state_manipulation,
-            "Interactive state manipulation",
-            "🎯"
-        ))
-        examples_book.add_page("circuit_building", Page(
-            "Circuit Building",
-            self._render_circuit_building,
-            "Build quantum circuits",
-            "🔨"
-        ))
-        examples_book.add_page("error_demo", Page(
-            "Error Correction Demo",
-            self._render_error_demo,
-            "Error correction demonstration",
-            "🎪"
-        ))
-        self.books["examples"] = examples_book
+        self.books["error"] = error_book
 
     def _render_quantum_states(self):
         """Render quantum states page"""
@@ -180,25 +110,35 @@ class QuantumLibrary:
             st.error(f"Error loading quantum states: {str(e)}")
             logger.error(f"Failed to render quantum states: {str(e)}", exc_info=True)
 
-    def _render_superposition(self):
-        st.write("Superposition & Entanglement content coming soon...")
+    def _render_quantum_gates(self):
+        """Render quantum gates page"""
+        try:
+            from components.quantum_concepts import render_gates_section
+            render_gates_section()
+        except Exception as e:
+            st.error(f"Error loading quantum gates: {str(e)}")
+            logger.error(f"Failed to render quantum gates: {str(e)}", exc_info=True)
 
-    def _render_measurement(self):
-        st.write("Measurement Theory content coming soon...")
+    def _render_architecture_overview(self):
+        """Render architecture overview page"""
+        try:
+            from components.architecture_viz import render_architecture
+            render_architecture()
+        except Exception as e:
+            st.error(f"Error loading architecture: {str(e)}")
+            logger.error(f"Failed to render architecture: {str(e)}", exc_info=True)
 
-    def _render_basic_gates(self):
-        st.write("Basic Gates content coming soon...")
-
-    def _render_advanced_operations(self):
-        st.write("Advanced Operations content coming soon...")
-
-    def _render_circuit_design(self):
-        st.write("Circuit Design content coming soon...")
-
-    def _render_error_detection(self):
-        st.write("Error Detection content coming soon...")
+    def _render_holographic_system(self):
+        """Render holographic system page"""
+        try:
+            from components.state_indexer import render_holographic_system
+            render_holographic_system()
+        except Exception as e:
+            st.error(f"Error loading holographic system: {str(e)}")
+            logger.error(f"Failed to render holographic system: {str(e)}", exc_info=True)
 
     def _render_error_correction(self):
+        """Render error correction page"""
         try:
             from components.quantum_concepts import render_error_correction_section
             render_error_correction_section()
@@ -207,6 +147,7 @@ class QuantumLibrary:
             logger.error(f"Failed to render error correction: {str(e)}", exc_info=True)
 
     def _render_topological_protection(self):
+        """Render topological protection page"""
         try:
             from components.quantum_concepts import render_topological_protection_section
             render_topological_protection_section()
@@ -214,31 +155,13 @@ class QuantumLibrary:
             st.error(f"Error loading topological protection: {str(e)}")
             logger.error(f"Failed to render topological protection: {str(e)}", exc_info=True)
 
-    def _render_architecture(self):
-        st.write("Architecture Overview content coming soon...")
-
-    def _render_state_management(self):
-        st.write("State Management content coming soon...")
-
-    def _render_optimization(self):
-        st.write("Performance Optimization content coming soon...")
-
-    def _render_state_manipulation(self):
-        st.write("State Manipulation content coming soon...")
-
-    def _render_circuit_building(self):
-        st.write("Circuit Building content coming soon...")
-
-    def _render_error_demo(self):
-        st.write("Error Correction Demo content coming soon...")
-
 def render_bookshelf():
     """Render the main navigation 'bookshelf'"""
     st.markdown("""
     <div style='text-align: center; padding: 20px 0;'>
         <h1>📚 Quantum Computing Library</h1>
         <p style='font-size: 1.2em; color: #666;'>
-            Explore our comprehensive collection of quantum computing knowledge
+            Explore our comprehensive quantum computing platform
         </p>
     </div>
     """, unsafe_allow_html=True)
@@ -283,22 +206,18 @@ def render_bookshelf():
         # Add separator
         st.markdown("---")
 
-        # Secret App Section (separated from main navigation)
+        # Secret App Access (separated from main navigation)
         st.markdown("### 🤫 Advanced Access")
-        if st.button("Access Secret App", key="secret_app_button"):
-            st.session_state.current_book = "secret_app"
-            st.session_state.current_page = "overview"
-
-    # Content rendering with error boundary
-    try:
-        if st.session_state.current_book == "secret_app":
-            # Render secret app
+        if st.button("Access Secret App"):
             try:
                 from components.jail_break_app import render_jail_break_app
                 render_jail_break_app()
             except Exception as e:
                 st.error(f"Error accessing advanced features: {str(e)}")
-        elif st.session_state.current_book and st.session_state.current_page:
+
+    # Content rendering
+    try:
+        if st.session_state.current_book and st.session_state.current_page:
             book = st.session_state.library.books[st.session_state.current_book]
             page = book.pages[st.session_state.current_page]
             page.render_func()
