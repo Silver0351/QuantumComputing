@@ -41,178 +41,196 @@ class QuantumLibrary:
 
     def _initialize_library(self):
         """Initialize all books and their pages"""
-        # Quantum States Book
-        states_book = Book(
-            "Quantum States",
-            "Explore quantum states and their manipulations",
-            "🔮"
+        # Fundamental Concepts Book
+        fundamentals_book = Book(
+            "Fundamental Concepts",
+            "Core quantum computing principles and theories",
+            "🎯"
         )
-        states_book.add_page("overview", Page(
-            "Overview",
-            self._render_states_overview,
-            "Introduction to quantum states",
-            "📚"
+        fundamentals_book.add_page("quantum_states", Page(
+            "Quantum States",
+            self._render_quantum_states,
+            "Understanding quantum states and their properties",
+            "🔮"
         ))
-        states_book.add_page("visualization", Page(
-            "Interactive Visualization",
-            self._render_states_visualization,
-            "Visualize quantum states",
-            "📊"
+        fundamentals_book.add_page("superposition", Page(
+            "Superposition & Entanglement",
+            self._render_superposition,
+            "Explore quantum superposition and entanglement",
+            "🌟"
         ))
-        self.books["states"] = states_book
+        fundamentals_book.add_page("measurement", Page(
+            "Measurement Theory",
+            self._render_measurement,
+            "Quantum measurement principles",
+            "📏"
+        ))
+        self.books["fundamentals"] = fundamentals_book
 
-        # Error Correction Book
+        # Quantum Operations Book
+        operations_book = Book(
+            "Quantum Operations",
+            "Quantum gates and circuit operations",
+            "⚡"
+        )
+        operations_book.add_page("basic_gates", Page(
+            "Basic Gates",
+            self._render_basic_gates,
+            "Fundamental quantum gates",
+            "🔧"
+        ))
+        operations_book.add_page("advanced_operations", Page(
+            "Advanced Operations",
+            self._render_advanced_operations,
+            "Complex quantum operations",
+            "🔬"
+        ))
+        operations_book.add_page("circuit_design", Page(
+            "Circuit Design",
+            self._render_circuit_design,
+            "Quantum circuit construction",
+            "📝"
+        ))
+        self.books["operations"] = operations_book
+
+        # Error Management Book
         error_book = Book(
-            "Error Correction",
-            "Learn about quantum error correction",
+            "Error Management",
+            "Error detection and correction techniques",
             "🛡️"
         )
-        error_book.add_page("overview", Page(
-            "Overview",
-            self._render_error_overview,
-            "Introduction to error correction",
-            "📚"
+        error_book.add_page("detection", Page(
+            "Error Detection",
+            self._render_error_detection,
+            "Detecting quantum errors",
+            "🔍"
         ))
-        self.books["error_correction"] = error_book
+        error_book.add_page("correction", Page(
+            "Error Correction",
+            self._render_error_correction,
+            "Correcting quantum errors",
+            "🔧"
+        ))
+        error_book.add_page("topological", Page(
+            "Topological Protection",
+            self._render_topological_protection,
+            "Topological error protection",
+            "🌐"
+        ))
+        self.books["error_management"] = error_book
 
-        # Architecture Book
-        architecture_book = Book(
-            "Architecture",
-            "Explore the system architecture",
+        # System Implementation Book
+        system_book = Book(
+            "System Implementation",
+            "Platform architecture and implementation",
             "🏗️"
         )
-        architecture_book.add_page("overview", Page(
-            "Overview",
-            self._render_architecture_overview,
-            "System architecture overview",
-            "📚"
+        system_book.add_page("architecture", Page(
+            "Architecture Overview",
+            self._render_architecture,
+            "System architecture details",
+            "📊"
         ))
-        self.books["architecture"] = architecture_book
+        system_book.add_page("state_management", Page(
+            "State Management",
+            self._render_state_management,
+            "Quantum state management",
+            "💾"
+        ))
+        system_book.add_page("optimization", Page(
+            "Performance Optimization",
+            self._render_optimization,
+            "System optimization techniques",
+            "⚙️"
+        ))
+        self.books["implementation"] = system_book
 
         # Interactive Examples Book
-        interactive_examples_book = Book(
+        examples_book = Book(
             "Interactive Examples",
-            "Try out interactive examples",
-            "💡"
+            "Hands-on quantum computing demonstrations",
+            "🎮"
         )
-        interactive_examples_book.add_page("overview", Page(
-            "Overview",
-            self._render_interactive_examples_overview,
-            "Interactive examples",
-            "📚"
+        examples_book.add_page("state_manipulation", Page(
+            "State Manipulation",
+            self._render_state_manipulation,
+            "Interactive state manipulation",
+            "🎯"
         ))
-        self.books["interactive_examples"] = interactive_examples_book
-
-
-        # Library Architecture Book
-        library_architecture_book = Book(
-            "Library Architecture",
-            "Understand the library's architecture",
-            "📚"
-        )
-        library_architecture_book.add_page("overview", Page(
-            "Overview",
-            self._render_library_architecture,
-            "Library architecture details",
-            "🏗️"
+        examples_book.add_page("circuit_building", Page(
+            "Circuit Building",
+            self._render_circuit_building,
+            "Build quantum circuits",
+            "🔨"
         ))
-        self.books["library_architecture"] = library_architecture_book
-
-        # Debug Documentation Book
-        debug_documentation_book = Book(
-            "Debug Documentation",
-            "Debug documentation",
-            "🐞"
-        )
-        debug_documentation_book.add_page("overview", Page(
-            "Overview",
-            self._render_debug_documentation,
-            "Debug documentation",
-            "📚"
+        examples_book.add_page("error_demo", Page(
+            "Error Correction Demo",
+            self._render_error_demo,
+            "Error correction demonstration",
+            "🎪"
         ))
-        self.books["debug_documentation"] = debug_documentation_book
+        self.books["examples"] = examples_book
 
-        # Secret App Book
-        secret_app_book = Book(
-            "Secret App",
-            "Secret App",
-            "🤫"
-        )
-        secret_app_book.add_page("overview", Page(
-            "Overview",
-            self._render_secret_app,
-            "Secret App",
-            "🤫"
-        ))
-        self.books["secret_app"] = secret_app_book
-
-
-    def _render_states_overview(self):
-        """Render quantum states overview page"""
+    def _render_quantum_states(self):
+        """Render quantum states page"""
         try:
             from components.quantum_concepts import render_quantum_states_section
             render_quantum_states_section()
         except Exception as e:
-            st.error(f"Error loading quantum states section: {str(e)}")
+            st.error(f"Error loading quantum states: {str(e)}")
             logger.error(f"Failed to render quantum states: {str(e)}", exc_info=True)
 
-    def _render_states_visualization(self):
-        """Render quantum states visualization page"""
-        try:
-            from components.quantum_concepts import render_bloch_sphere_section
-            render_bloch_sphere_section()
-        except Exception as e:
-            st.error(f"Error loading visualization: {str(e)}")
-            logger.error(f"Failed to render visualization: {str(e)}", exc_info=True)
+    def _render_superposition(self):
+        st.write("Superposition & Entanglement content coming soon...")
 
-    def _render_error_overview(self):
-        """Render error correction overview page"""
+    def _render_measurement(self):
+        st.write("Measurement Theory content coming soon...")
+
+    def _render_basic_gates(self):
+        st.write("Basic Gates content coming soon...")
+
+    def _render_advanced_operations(self):
+        st.write("Advanced Operations content coming soon...")
+
+    def _render_circuit_design(self):
+        st.write("Circuit Design content coming soon...")
+
+    def _render_error_detection(self):
+        st.write("Error Detection content coming soon...")
+
+    def _render_error_correction(self):
         try:
             from components.quantum_concepts import render_error_correction_section
             render_error_correction_section()
         except Exception as e:
-            st.error(f"Error loading error correction section: {str(e)}")
+            st.error(f"Error loading error correction: {str(e)}")
             logger.error(f"Failed to render error correction: {str(e)}", exc_info=True)
 
-    def _render_architecture_overview(self):
+    def _render_topological_protection(self):
         try:
-            architecture_viz.render_architecture()
+            from components.quantum_concepts import render_topological_protection_section
+            render_topological_protection_section()
         except Exception as e:
-            st.error(f"Error rendering architecture: {str(e)}")
-            logger.error(f"Failed to render architecture: {str(e)}", exc_info=True)
+            st.error(f"Error loading topological protection: {str(e)}")
+            logger.error(f"Failed to render topological protection: {str(e)}", exc_info=True)
 
-    def _render_interactive_examples_overview(self):
-        try:
-            from components.interactive_examples import render_interactive_examples
-            render_interactive_examples()
-        except Exception as e:
-            st.error(f"Error rendering interactive examples: {str(e)}")
-            logger.error(f"Failed to render interactive examples: {str(e)}", exc_info=True)
+    def _render_architecture(self):
+        st.write("Architecture Overview content coming soon...")
 
-    def _render_library_architecture(self):
-        try:
-            from components.library_architecture import render_library_architecture
-            render_library_architecture()
-        except Exception as e:
-            st.error(f"Error rendering library architecture: {str(e)}")
-            logger.error(f"Failed to render library architecture: {str(e)}", exc_info=True)
+    def _render_state_management(self):
+        st.write("State Management content coming soon...")
 
-    def _render_debug_documentation(self):
-        try:
-            from components.documentation_debug import debug_documentation_viewer
-            debug_documentation_viewer()
-        except Exception as e:
-            st.error(f"Error rendering debug documentation: {str(e)}")
-            logger.error(f"Failed to render debug documentation: {str(e)}", exc_info=True)
+    def _render_optimization(self):
+        st.write("Performance Optimization content coming soon...")
 
-    def _render_secret_app(self):
-        try:
-            from components.jail_break_app import render_jail_break_app
-            render_jail_break_app()
-        except Exception as e:
-            st.error(f"Error rendering secret app: {str(e)}")
-            logger.error(f"Failed to render secret app: {str(e)}", exc_info=True)
+    def _render_state_manipulation(self):
+        st.write("State Manipulation content coming soon...")
 
+    def _render_circuit_building(self):
+        st.write("Circuit Building content coming soon...")
+
+    def _render_error_demo(self):
+        st.write("Error Correction Demo content coming soon...")
 
 def render_bookshelf():
     """Render the main navigation 'bookshelf'"""
