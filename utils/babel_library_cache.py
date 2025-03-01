@@ -9,6 +9,10 @@ import json
 import base64
 from .ai_assistant import MultiAIAssistant, AIResponse
 import asyncio
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 @dataclass
 class ConceptNode:
@@ -25,6 +29,7 @@ class ConceptNode:
     convergence_metric: float = 0.0  # Track convergence for termination
     iteration_count: int = 0  # Track number of iterations
 
+
 class BabelLibraryCache:
     def __init__(self):
         """Initialize the Babel Library Cache"""
@@ -38,7 +43,7 @@ class BabelLibraryCache:
         self.compression_level = 9  # Maximum compression
         self.url_cache = {}  # Cache for processed URLs
         self.ai_assistant = MultiAIAssistant()  # Initialize AI assistant
-
+        self.dimensional_paths = {} #Added this line based on later use in _update_dimensional_mapping
         # Termination and optimization parameters
         self.max_iterations = 1000  # Maximum allowed iterations
         self.convergence_threshold = 1e-6  # Convergence criterion
@@ -540,3 +545,53 @@ class BabelLibraryCache:
             decompressed_states = json.loads(await self.decompress_data(concept.compressed_data))
             concept.temporal_states.extend(decompressed_states)
             concept.compressed_data = None
+
+    def get_star_structure(self, concept_key: str) -> dict:
+        """Get star structure data for visualization"""
+        try:
+            # Check if concept exists in network
+            if concept_key not in self.concept_network:
+                logger.warning(f"Concept {concept_key} not found in network")
+                return {
+                    'interaction_points': [],
+                    'visualization_data': {}
+                }
+
+            # Get concept node
+            concept = self.concept_network[concept_key]
+
+            # Build visualization data structure
+            visualization_data = {
+                'coordinates': concept.dimensional_coordinates,
+                'temporal_states': concept.temporal_states,
+                'abstraction_level': concept.abstraction_level
+            }
+
+            # Generate interaction points based on related concepts
+            interaction_points = [
+                {
+                    'id': related_id,
+                    'type': 'concept',
+                    'coordinates': self.concept_network[related_id].dimensional_coordinates
+                    if related_id in self.concept_network else (0, 0, 0, 0),
+                    'strength': self.similarity_cache.get(
+                        (concept_key, related_id), 0.0
+                    )
+                }
+                for related_id in concept.related_concepts
+            ]
+
+            return {
+                'interaction_points': interaction_points,
+                'visualization_data': visualization_data
+            }
+
+        except Exception as e:
+            logger.error(f"Error getting star structure for {concept_key}: {str(e)}")
+            return {
+                'interaction_points': [],
+                'visualization_data': {}
+            }
+
+# Global instance
+babel_library_cache = BabelLibraryCache()
