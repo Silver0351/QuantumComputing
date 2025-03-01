@@ -216,7 +216,7 @@ def main():
             ["Introduction", "Quantum Concepts", "Architecture", 
              "Interactive Examples", "Debug Documentation",
              "Secret App"],
-            key=f"nav_radio_{get_session_value('last_interaction', 0)}"
+            key="nav_radio"  # Simplified key to avoid state conflicts
         )
 
         # Progress tracking
