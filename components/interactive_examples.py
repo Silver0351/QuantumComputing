@@ -847,7 +847,7 @@ def render_interactive_examples():
             # Create visualization columns
             viz_cols = st.columns(2)
 
-            with viz_cols[0:
+            with viz_cols[0]:  # Fixed missing closing bracket
                 # Show bar chart
                 fig = go.Figure()
                 fig.add_trace(go.Bar(
