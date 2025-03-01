@@ -5,6 +5,7 @@ from math import cos, sin, pi
 import logging
 from utils.math_renderer import render_quantum_state, render_math_equation, render_circuit_equation
 from utils.ai_helper import ai_explainer
+from utils.temporal_math_index import temporal_math_index, CoordinateIndex
 
 # Configure logging
 logging.basicConfig(level=logging.DEBUG)
