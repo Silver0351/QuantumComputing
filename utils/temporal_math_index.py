@@ -283,6 +283,16 @@ class TemporalMathIndex:
 
             logger.debug(f"Stored calculation {key} with infinite dimensional structure at frame {self.current_frame}")
 
+            # Add validation after updates
+            validation_results = self.validate_temporal_loop()
+            if not validation_results['loop_complete']:
+                logger.warning(
+                    "Temporal loop validation failed:\n" +
+                    f"Errors: {validation_results['index_errors']}\n" +
+                    f"Missing: {validation_results['missing_connections']}\n" +
+                    f"Integrity: {validation_results['structure_integrity']:.2f}"
+                )
+
         except Exception as e:
             logger.error(f"Error storing calculation: {str(e)}")
             raise
@@ -358,78 +368,6 @@ class TemporalMathIndex:
             logger.error(f"Error creating Bloch coordinates: {str(e)}")
             return BlochCoordinate(theta=0, phi=0, r=1, phase=0)
 
-
-    def store_calculation(self, key: str, value: Any, dependencies: Optional[List[str]] = None):
-        """Store a calculation with infinite dimensional nested Bloch states"""
-        try:
-            timestamp = self.current_frame / self.frame_count
-            coordinates = self.create_coordinate_index(timestamp, value)
-
-            # Create nested Bloch states across dimensions
-            nested_state = self.create_nested_bloch_state(value)
-            coordinates.bloch_state = nested_state
-
-            # Create Babel index
-            babel_index = self.create_babel_index(value, dimension=3)
-
-            # Update infinite dimensional cache
-            self.infinite_cache.babel_indices[key] = babel_index
-            self.infinite_cache.dimension_map.setdefault(babel_index.dimension, {})[key] = value
-
-            # Position in star structure
-            star_position = (
-                self.star_structure.trough_depth * cos(2 * pi * timestamp),
-                self.star_structure.trough_depth * sin(2 * pi * timestamp),
-                self.star_structure.crest_height * cos(4 * pi * timestamp)
-            )
-
-            # Create spatial frame with infinite dimensional data
-            spatial_frame = SpatialFrame(
-                coordinates=nested_state,
-                superposition_states=nested_state.nested_states or [],
-                timestamp=timestamp,
-                frame_index=self.current_frame,
-                audio_signal=np.fft.ifft(nested_state.frequency_bands).real if isinstance(value, np.ndarray) else None,
-                hash_cache={},
-                tertiary_links={},
-                cross_branch_links={},
-                star_position=star_position,
-                babel_index=babel_index,
-                dimension_data={}
-            )
-
-            # Store in compressed cache
-            compressed_cache = get_compressed_library_cache()
-            value_hash = compressed_cache.store_entry(
-                CacheEntry(
-                    key=key,
-                    metadata={
-                        'type': 'temporal_calculation',
-                        'frame': self.current_frame,
-                        'coordinates': coordinates,
-                        'dependencies': dependencies or [],
-                        'star_position': star_position,
-                        'babel_index': babel_index
-                    },
-                    data=value,
-                    spatial_frame=spatial_frame,
-                    star_position=self.star_structure
-                )
-            )
-
-            # Update indexes
-            self.frames[self.current_frame] = value_hash
-            self.coordinate_map[coordinates] = self.current_frame
-            self.bloch_states[self.current_frame] = spatial_frame
-
-            # Update logic loop state
-            self.update_logic_loop_state()
-
-            logger.debug(f"Stored calculation {key} with infinite dimensional structure at frame {self.current_frame}")
-
-        except Exception as e:
-            logger.error(f"Error storing calculation: {str(e)}")
-            raise
 
     def create_coordinate_index(self, timestamp: float, calculation_data: Any) -> CoordinateIndex:
         """Generate spatial coordinates with Bloch sphere state"""
@@ -545,6 +483,80 @@ class TemporalMathIndex:
                 # Trigger recalculation (implementation depends on specific needs)
                 pass
 
+    def validate_temporal_loop(self) -> dict:
+        """Validate the temporal index structure and loop formation"""
+        validation_results = {
+            'loop_complete': False,
+            'index_errors': [],
+            'missing_connections': [],
+            'structure_integrity': 0.0
+        }
+
+        try:
+            # Check frame continuity
+            for i in range(self.frame_count):
+                if self.frames[i] is None:
+                    validation_results['index_errors'].append(f"Missing frame at index {i}")
+
+            # Verify coordinate mappings
+            for coord, frame_idx in self.coordinate_map.items():
+                if frame_idx >= self.frame_count:
+                    validation_results['index_errors'].append(
+                        f"Invalid frame index {frame_idx} for coordinate {coord}"
+                    )
+
+                if frame_idx not in self.bloch_states:
+                    validation_results['missing_connections'].append(
+                        f"Missing Bloch state for frame {frame_idx}"
+                    )
+
+            # Check Bloch state consistency
+            for frame_idx, state in self.bloch_states.items():
+                if not state.coordinates or not state.babel_index:
+                    validation_results['index_errors'].append(
+                        f"Incomplete state data at frame {frame_idx}"
+                    )
+
+            # Verify star structure connections
+            for dim, star in self.infinite_cache.star_structures.items():
+                if not star.nested_spheres or not star.dimensional_layers:
+                    validation_results['missing_connections'].append(
+                        f"Incomplete star structure at dimension {dim}"
+                    )
+
+            # Calculate structure integrity
+            total_frames = len([f for f in self.frames if f is not None])
+            total_states = len(self.bloch_states)
+            total_coords = len(self.coordinate_map)
+
+            if self.frame_count > 0:
+                validation_results['structure_integrity'] = (
+                    (total_frames + total_states + total_coords) / 
+                    (3 * self.frame_count)
+                )
+
+            # Check temporal loop completion
+            validation_results['loop_complete'] = (
+                len(validation_results['index_errors']) == 0 and
+                len(validation_results['missing_connections']) == 0 and
+                validation_results['structure_integrity'] > 0.9 and
+                self.logic_loop.loop_complete
+            )
+
+            logger.info(f"Temporal loop validation results: {validation_results}")
+            return validation_results
+
+        except Exception as e:
+            logger.error(f"Error validating temporal loop: {str(e)}")
+            validation_results['index_errors'].append(f"Validation error: {str(e)}")
+            return validation_results
+
 
 # Global instance
 temporal_math_index = TemporalMathIndex()
+
+def get_compressed_library_cache():
+    # Replace with your actual implementation to get the compressed cache
+    # This is a placeholder.  You need to provide the actual implementation
+    # for your compressed cache.
+    pass

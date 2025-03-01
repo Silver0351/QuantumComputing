@@ -7,26 +7,55 @@ from utils.compressed_library_cache import compressed_library_cache
 logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger(__name__)
 
+# Add validation check before interpolation
+
+def validate_quantum_indices(start_hash: str, end_hash: str) -> bool:
+    """Validate index connections for quantum state transition"""
+    try:
+        # Verify start and end states exist in cache
+        if not (compressed_library_cache.has_entry(start_hash) and 
+                compressed_library_cache.has_entry(end_hash)):
+            logger.error("Missing state entries in cache")
+            return False
+
+        # Get temporal index validation
+        validation = temporal_math_index.validate_temporal_loop()
+        if not validation['loop_complete']:
+            logger.error(
+                "Temporal loop validation failed during quantum state transition:\n" +
+                f"Errors: {validation['index_errors']}\n" +
+                f"Missing: {validation['missing_connections']}"
+            )
+            return False
+
+        return True
+
+    except Exception as e:
+        logger.error(f"Error validating quantum indices: {str(e)}")
+        return False
+
+# Update interpolate_quantum_state to use validation
 def interpolate_quantum_state(start_state: np.ndarray, end_state: np.ndarray, steps: int = 60):
     """Interpolate between quantum states using temporal math index and compressed cache"""
     try:
         logger.info("Starting quantum state interpolation")
+
         # Store states in compressed cache
         start_hash = compressed_library_cache.store_entry(
             start_state,
             {'type': 'quantum_state', 'position': 'start'}
         )
-        logger.debug("Stored start state with hash: %s", start_hash)
+        logger.debug(f"Stored start state with hash: {start_hash}")
 
         end_hash = compressed_library_cache.store_entry(
             end_state,
             {'type': 'quantum_state', 'position': 'end'}
         )
-        logger.debug("Stored end state with hash: %s", end_hash)
+        logger.debug(f"Stored end state with hash: {end_hash}")
 
-        # Store references in temporal index
-        temporal_math_index.store_calculation('quantum_state_start', start_hash)
-        temporal_math_index.store_calculation('quantum_state_end', end_hash)
+        # Validate indices before proceeding
+        if not validate_quantum_indices(start_hash, end_hash):
+            raise ValueError("Index validation failed for quantum state transition")
 
         # Calculate interpolation frames
         frames = temporal_math_index.get_interpolation_frames('quantum_state')
@@ -63,7 +92,7 @@ def interpolate_quantum_state(start_state: np.ndarray, end_state: np.ndarray, st
         return interpolated_states
 
     except Exception as e:
-        logger.error("Error during quantum state interpolation: %s", str(e))
+        logger.error(f"Error during quantum state interpolation: {str(e)}")
         raise
 
 def get_quantum_state(frame_index: int) -> np.ndarray:
