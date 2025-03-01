@@ -255,321 +255,373 @@ def create_immersive_narrative(concept_key: str, depth_level: int = 3) -> dict:
 
 # Section rendering functions with expanded structure support
 def render_quantum_states_section():
-    """Render the Quantum States section with immersive narrative"""
+    """Render the Quantum States section with enhanced layout and formatting"""
     section = SectionContent('quantum_states')
-    st.header("Quantum States in Our System")
 
-    # System context and relevance
-    st.write("""
-    # Understanding Quantum States
+    # Main header with system context
+    st.markdown("""
+    <div style='text-align: center; padding: 20px 0;'>
+        <h1>🔮 Quantum States in Our System</h1>
+        <p style='font-size: 1.2em; color: #666;'>
+            Explore how our platform harnesses quantum states for powerful computation
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
-    In our quantum computing platform, quantum states form the foundation of all computations 
-    and operations. These states allow us to:
+    # System Overview Card
+    st.markdown("""
+    <div style='padding: 20px; border-radius: 10px; background-color: #f8f9fa; margin: 20px 0;'>
+        <h2>System Overview</h2>
+        <p>Our quantum computing platform leverages quantum states to achieve:</p>
+    </div>
+    """, unsafe_allow_html=True)
 
-    - **Process Information**: Leverage quantum superposition for parallel processing
-    - **Store Data**: Utilize quantum memory with exponential capacity
-    - **Optimize Operations**: Achieve faster computation through quantum parallelism
-    """)
+    # Key features in columns with icons
+    col1, col2, col3 = st.columns(3)
 
-    # Core theoretical foundation with system applications
-    st.subheader("📚 System Implementation")
-
-    col1, col2 = st.columns([2, 1])
     with col1:
-        st.write("""
-        ### How We Use Quantum States
-
-        Our system harnesses quantum states through:
-        1. **State Preparation**: Precise initialization of quantum registers
-        2. **State Manipulation**: Advanced quantum gates and operations
-        3. **State Measurement**: Optimized readout techniques
-        4. **State Protection**: Advanced error correction methods
+        st.markdown("### 🚀 Parallel Processing")
+        st.markdown("""
+        - Quantum superposition
+        - Multi-state operations
+        - Enhanced computation speed
         """)
 
     with col2:
+        st.markdown("### 💾 Quantum Memory")
+        st.markdown("""
+        - Exponential capacity
+        - Coherent state storage
+        - Efficient data handling
+        """)
+
+    with col3:
+        st.markdown("### ⚡ Optimized Operations")
+        st.markdown("""
+        - Quantum parallelism
+        - State transformation
+        - Real-time processing
+        """)
+
+    # System Implementation with metrics
+    st.markdown("""
+    <div style='margin: 40px 0;'>
+        <h2>📊 System Implementation</h2>
+    </div>
+    """, unsafe_allow_html=True)
+
+    impl_col1, impl_col2 = st.columns([2, 1])
+
+    with impl_col1:
+        st.markdown("""
+        ### How We Use Quantum States
+        
+        Our system implements quantum states through a sophisticated pipeline:
+        
+        1. **State Preparation** 
+           - Precise qubit initialization
+           - Customized state configurations
+           - Error-minimized setup
+        
+        2. **State Manipulation**
+           - Advanced quantum gates
+           - Coherent operations
+           - State transformation control
+        
+        3. **Measurement & Protection**
+           - High-fidelity readout
+           - Error correction protocols
+           - State preservation techniques
+        """)
+
+    with impl_col2:
+        # System metrics in a visually appealing card
+        st.markdown("""
+        <div style='background-color: #f8f9fa; padding: 20px; border-radius: 10px;'>
+            <h3>System Metrics</h3>
+        </div>
+        """, unsafe_allow_html=True)
+
         st.metric(
-            "System Quantum Fidelity",
+            "Quantum Fidelity",
             "99.9%",
             "↑0.5%",
             help="Current quantum state preparation fidelity"
         )
 
-    # Interactive Bloch sphere with enhanced controls
-    st.subheader("Interactive Quantum State Visualization")
-
-    # Control panel
-    control_col1, control_col2, control_col3 = st.columns(3)
-
-    with control_col1:
-        theta = st.slider(
-            "Polar angle (θ)",
-            0.0, pi, pi/2,
-            0.01,
-            help="Control the quantum state's polar angle",
-            key="bloch_theta"
+        st.metric(
+            "Gate Accuracy",
+            "99.7%",
+            "↑0.3%",
+            help="Quantum gate operation accuracy"
         )
 
-    with control_col2:
-        phi = st.slider(
-            "Azimuthal angle (φ)",
-            0.0, 2*pi, 0.0,
-            0.01,
-            help="Control the quantum state's azimuthal angle",
-            key="bloch_phi"
+        st.metric(
+            "Coherence Time",
+            "100 µs",
+            "↑20 µs",
+            help="Quantum state coherence duration"
         )
 
-    with control_col3:
-        visualization_type = st.selectbox(
-            "Display Mode",
-            ["Bloch Sphere", "State Vector", "Density Matrix"],
-            help="Choose how to visualize the quantum state"
-        )
+    # Interactive State Control
+    st.markdown("""
+    <div style='margin: 40px 0;'>
+        <h2>🎮 Interactive Quantum State Control</h2>
+        <p>Explore quantum states through our interactive visualization system</p>
+    </div>
+    """, unsafe_allow_html=True)
 
-    # Create and display visualization
-    bloch_fig = create_bloch_sphere(theta, phi)
-    st.plotly_chart(bloch_fig, use_container_width=True)
+    # Control panel with improved layout
+    controls_container = st.container()
+    with controls_container:
+        control_col1, control_col2, control_col3 = st.columns(3)
 
-    # State analysis with system context
-    st.subheader("Real-time State Analysis")
+        with control_col1:
+            theta = st.slider(
+                "Polar angle (θ)",
+                0.0, pi, pi/2,
+                0.01,
+                help="Control the quantum state's polar angle",
+                key="bloch_theta"
+            )
 
-    # Calculate state parameters
-    alpha = cos(theta/2)
-    beta = sin(theta/2) * complex(cos(phi), sin(phi))
+        with control_col2:
+            phi = st.slider(
+                "Azimuthal angle (φ)",
+                0.0, 2*pi, 0.0,
+                0.01,
+                help="Control the quantum state's azimuthal angle",
+                key="bloch_phi"
+            )
 
-    analysis_col1, analysis_col2 = st.columns(2)
+        with control_col3:
+            visualization_type = st.selectbox(
+                "Display Mode",
+                ["Bloch Sphere", "State Vector", "Density Matrix"],
+                help="Choose how to visualize the quantum state"
+            )
 
-    with analysis_col1:
-        st.write("### Quantum State Parameters")
+    # Visualization with state analysis
+    viz_col1, viz_col2 = st.columns([2, 1])
+
+    with viz_col1:
+        # Create and display Bloch sphere
+        bloch_fig = create_bloch_sphere(theta, phi)
+        st.plotly_chart(bloch_fig, use_container_width=True)
+
+    with viz_col2:
+        st.markdown("""
+        <div style='background-color: #f8f9fa; padding: 20px; border-radius: 10px;'>
+            <h3>State Analysis</h3>
+        </div>
+        """, unsafe_allow_html=True)
+
+        # Calculate state parameters
+        alpha = cos(theta/2)
+        beta = sin(theta/2) * complex(cos(phi), sin(phi))
+
         render_quantum_state(
             "Current State:",
             f"|ψ⟩ = {alpha:.3f}|0⟩ + {beta:.3f}|1⟩"
         )
 
-        st.write("#### System Measurements:")
-        st.write(f"- Ground State Probability: {abs(alpha)**2:.3f}")
-        st.write(f"- Excited State Probability: {abs(beta)**2:.3f}")
+        st.markdown("#### Probabilities")
+        st.markdown(f"""
+        - Ground State: {abs(alpha)**2:.3f}
+        - Excited State: {abs(beta)**2:.3f}
+        """)
 
-        # Add system performance metrics
         st.metric(
-            "State Preparation Fidelity",
+            "State Fidelity",
             f"{min(0.999, abs(alpha)**2 + abs(beta)**2):.3%}",
             f"↑{(abs(alpha)**2 + abs(beta)**2 - 0.95):.1%}"
         )
 
-    with analysis_col2:
-        st.write("### State Matrix Representation")
-        render_math_equation(
-            r"\begin{bmatrix} \alpha \\ \beta \end{bmatrix} = " +
-            r"\begin{bmatrix}" +
-            f"{alpha:.3f} \\ {beta:.3f}" +
-            r"\end{bmatrix}"
-        )
+    # System Optimization Section
+    st.markdown("""
+    <div style='margin: 40px 0;'>
+        <h2>⚙️ System Optimizations</h2>
+    </div>
+    """, unsafe_allow_html=True)
 
-        # Add system applications
-        st.write("#### Applications in Our System:")
-        st.write("- Quantum Algorithm Initialization")
-        st.write("- Error Correction Encoding")
-        st.write("- State Tomography")
-
-    # Future developments and optimizations
-    st.subheader("System Optimizations")
     opt_col1, opt_col2 = st.columns(2)
 
     with opt_col1:
-        st.write("### Current Capabilities")
-        st.write("""
-        - High-fidelity state preparation
-        - Real-time state monitoring
-        - Advanced error mitigation
-        - Quantum state tomography
+        st.markdown("""
+        ### Current Capabilities
+        
+        Our system currently provides:
+        
+        ✅ High-fidelity state preparation  
+        ✅ Real-time state monitoring  
+        ✅ Advanced error mitigation  
+        ✅ Quantum state tomography
         """)
 
     with opt_col2:
-        st.write("### Upcoming Enhancements")
-        st.write("""
-        - Multi-qubit state preparation
-        - Automated state calibration
-        - Enhanced measurement accuracy
-        - Improved state stability
+        st.markdown("""
+        ### Coming Soon
+        
+        Upcoming enhancements include:
+        
+        🔜 Multi-qubit state preparation  
+        🔜 Automated state calibration  
+        🔜 Enhanced measurement accuracy  
+        🔜 Improved state stability
         """)
 
+    # Render standard sections with improved spacing
+    st.markdown("<div style='margin: 40px 0;'></div>", unsafe_allow_html=True)
     section.render_practical_applications()
+
+    st.markdown("<div style='margin: 40px 0;'></div>", unsafe_allow_html=True)
     section.render_advanced_topics()
+
+    st.markdown("<div style='margin: 40px 0;'></div>", unsafe_allow_html=True)
     section.render_visualizations()
 
-
 def render_error_correction_section():
-    """Render the Error Correction section with immersive narrative"""
+    """Render the Error Correction section with enhanced layout and formatting"""
     section = SectionContent('error_correction')
-    st.header("Quantum Error Correction")
 
-    # Introduction and theory
-    section.render_theoretical_foundation()
-    section.render_system_context()
+    # Main header with system context
+    st.markdown("""
+    <div style='text-align: center; padding: 20px 0;'>
+        <h1>🛡️ Quantum Error Correction</h1>
+        <p style='font-size: 1.2em; color: #666;'>
+            Discover how our system protects quantum information from errors
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    # System Overview Card
+    st.markdown("""
+    <div style='padding: 20px; border-radius: 10px; background-color: #f8f9fa; margin: 20px 0;'>
+        <h2>Error Protection Framework</h2>
+        <p>Our platform employs sophisticated error correction techniques to maintain quantum coherence:</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    # Key features in columns with icons
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.markdown("### 🔍 Error Detection")
+        st.markdown("""
+        - Real-time monitoring
+        - Syndrome measurements
+        - Quantum state verification
+        """)
+
+    with col2:
+        st.markdown("### 🔧 Error Correction")
+        st.markdown("""
+        - Active feedback control
+        - Quantum redundancy
+        - State recovery
+        """)
+
+    with col3:
+        st.markdown("### 🛡️ Error Prevention")
+        st.markdown("""
+        - Hardware optimization
+        - Noise suppression
+        - Decoherence protection
+        """)
 
     # Interactive error simulation
-    st.subheader("Error Simulation and Correction")
-    col1, col2 = st.columns(2)
-    with col1:
+    st.markdown("""
+    <div style='margin: 40px 0;'>
+        <h2>🎮 Interactive Error Simulation</h2>
+        <p>Explore different error types and correction strategies</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    # Control panel with improved layout
+    sim_col1, sim_col2 = st.columns(2)
+    with sim_col1:
         error_type = st.selectbox(
             "Select Error Type",
             ["Bit Flip", "Phase Flip", "Combined"],
             help="Choose the type of error to simulate"
         )
 
-    with col2:
+    with sim_col2:
         code_type = st.selectbox(
             "Select Error Correction Code", 
             ["3-Qubit Code", "Shor Code", "Surface Code"],
             help="Choose the error correction strategy"
         )
 
-    # Code-specific information with detailed explanations
-    st.write("### Error Correction Strategy")
-
-    correction_strategies = {
-        "3-Qubit Code": {
-            "title": "3-Qubit Code: The Foundation of Quantum Error Correction",
-            "description": """
-            The 3-qubit code represents the simplest form of quantum error correction, 
-            protecting against bit flip errors through redundancy encoding. Here's how it works:
-
-            1. **Encoding**: We encode a single logical qubit across three physical qubits
-               |0⟩ → |000⟩ and |1⟩ → |111⟩
-
-            2. **Error Detection**: The code constantly monitors the parity between qubits
-               to detect when an error occurs
-
-            3. **Correction**: Using majority voting, the system can identify and correct
-               single bit flip errors
-
-            While simple, this code demonstrates the fundamental principles that more 
-            sophisticated codes build upon.
-            """,
-            "success_rate": 0.85,
-            "overhead": "3x",
-            "protection": "Bit flips only"
-        },
-        "Shor Code": {
-            "title": "Shor Code: Complete Quantum Protection",
-            "description": """
-            The Shor code provides comprehensive protection against both bit and phase 
-            errors through a sophisticated 9-qubit encoding scheme:
-
-            1. **Encoding**: Each logical qubit is encoded across nine physical qubits,
-               creating a complex entangled state
-
-            2. **Phase Protection**: The first layer of encoding protects against phase errors
-               through a three-qubit GHZ state
-
-            3. **Bit Protection**: Each component is further encoded to protect against
-               bit flip errors
-
-            4. **Syndrome Extraction**: The code performs careful measurements that reveal
-               error information without collapsing the quantum state
-
-            This code represents a major milestone in quantum computing, proving that
-            perfect quantum error correction is theoretically possible.
-            """,
-            "success_rate": 0.95,
-            "overhead": "9x",
-            "protection": "Complete quantum protection"
-        },
-        "Surface Code": {
-            "title": "Surface Code: Scalable Quantum Error Correction",
-            "description": """
-            The surface code represents the current state-of-the-art in practical quantum 
-            error correction, offering a balance of protection and scalability:
-
-            1. **Lattice Structure**: Qubits are arranged in a 2D lattice, with data qubits
-               surrounded by measurement qubits
-
-            2. **Topological Protection**: Errors are detected and corrected through
-               topological operations that are inherently stable
-
-            3. **Scalability**: The code can be expanded by simply growing the lattice,
-               making it ideal for large-scale quantum computers
-
-            4. **Error Chains**: The system visualizes errors as chains that can be
-               matched and canceled, providing an intuitive way to track and correct errors
-
-            Surface codes are currently the most promising approach for achieving
-            fault-tolerant quantum computation at scale.
-            """,
-            "success_rate": 0.99,
-            "overhead": "Variable (d²)",
-            "protection": "Topological protection"
-        }
-    }
-
-    current_strategy = correction_strategies[code_type]
-    st.write(f"### {current_strategy['title']}")
-    st.write(current_strategy['description'])
-
-    # Performance metrics with context
-    st.subheader("Performance Analysis")
-    metrics_col1, metrics_col2, metrics_col3 = st.columns(3)
-
-    with metrics_col1:
-        st.metric(
-            "Success Rate",
-            f"{float(current_strategy['success_rate'])*100}%",
-            delta=f"↑{(float(current_strategy['success_rate'])-0.8)*100:.1f}%",
-            help="Error correction success rate"
-        )
-
-    with metrics_col2:
-        st.metric(
-            "Qubit Overhead",
-            current_strategy['overhead'],
-            help="Number of physical qubits needed per logical qubit"
-        )
-
-    with metrics_col3:
-        st.metric(
-            "Protection Type",
-            current_strategy['protection'],
-            help="Types of errors protected against"
-        )
-
-    # Interactive visualization
-    st.write("### Real-time Error Correction Visualization")
-    error_rate = st.slider(
-        "Error Rate",
-        0.0, 1.0, 0.1,
-        0.01,
-        help="Adjust the rate of random errors in the system"
-    )
-
     # Add simulation parameters
-    col1, col2 = st.columns(2)
-    with col1:
+    param_col1, param_col2 = st.columns(2)
+    with param_col1:
+        error_rate = st.slider(
+            "Error Rate",
+            0.0, 1.0, 0.1,
+            0.01,
+            help="Adjust the rate of random errors in the system"
+        )
+
+    with param_col2:
         correction_cycles = st.slider(
             "Correction Cycles",
             1, 10, 3,
             1,
             help="Number of error correction cycles to perform"
         )
-    with col2:
-        measurement_fidelity = st.slider(
-            "Measurement Fidelity",
-            0.9, 0.999, 0.99,
-            0.001,
-            help="Accuracy of syndrome measurements"
+
+    # Performance metrics with visual emphasis
+    st.markdown("""
+    <div style='margin: 40px 0;'>
+        <h2>📊 Performance Analysis</h2>
+    </div>
+    """, unsafe_allow_html=True)
+
+    metrics_col1, metrics_col2, metrics_col3 = st.columns(3)
+
+    with metrics_col1:
+        st.metric(
+            "Success Rate",
+            "95.5%",
+            "↑2.3%",
+            help="Error correction success rate"
         )
 
-    # Display quantum circuit
-    st.write("### Quantum Circuit Implementation")
-    render_circuit_equation(
-        "Error Correction Circuit",
-        r"|ψ\rangle \xrightarrow{\text{encode}} |ψ_L\rangle \xrightarrow{\text{error}} |ψ_E\rangle \xrightarrow{\text{correct}} |ψ_L\rangle"
-    )
+    with metrics_col2:
+        st.metric(
+            "Qubit Overhead",
+            "3x",
+            help="Number of physical qubits needed per logical qubit"
+        )
 
-    # Future directions
+    with metrics_col3:
+        st.metric(
+            "Cycle Time",
+            "1.2 µs",
+            "↓0.3 µs",
+            help="Time per error correction cycle"
+        )
+
+    # Circuit visualization
+    st.markdown("""
+    <div style='margin: 40px 0;'>
+        <h2>⚛️ Quantum Circuit Implementation</h2>
+    </div>
+    """, unsafe_allow_html=True)
+
+    circuit_eq = r"|ψ\rangle \xrightarrow{\text{encode}} |ψ_L\rangle \xrightarrow{\text{error}} |ψ_E\rangle \xrightarrow{\text{correct}} |ψ_L\rangle"
+    render_circuit_equation("Error Correction Circuit", circuit_eq)
+
+    # Render standard sections with improved spacing
+    st.markdown("<div style='margin: 40px 0;'></div>", unsafe_allow_html=True)
+    section.render_practical_applications()
+
+    st.markdown("<div style='margin: 40px 0;'></div>", unsafe_allow_html=True)
     section.render_advanced_topics()
-    section.render_visualizations()
-    section.render_system_context()
 
+    st.markdown("<div style='margin: 40px 0;'></div>", unsafe_allow_html=True)
+    section.render_visualizations()
 
 def render_topological_protection_section():
     """Render the Topological Protection section with comprehensive narrative and system context"""
@@ -849,15 +901,14 @@ def calculate_braiding_path(t: np.ndarray, braiding_type: str) -> Tuple[np.ndarr
             y = np.sin(t)
             z = np.zeros_like(t)
         elif braiding_type == "Double Exchange":
-            x = (1.0 + 0.2 * np.sin(t)) * np.cos(2 * t)
-            y = (1.0 + 0.2 * np.sin(t)) * np.sin(2 * t)
-            z = 0.3 * np.sin(t)
+            x = np.cos(2*t)
+            y = np.sin(2*t)
+            z = 0.2 * np.sin(4*t)
         else:  # Full Braid
-            x = (1.0 + 0.3 * np.sin(2 * t)) * np.cos(3 * t)
-            y = (1.0 + 0.3 * np.sin(2 * t)) * np.sin(3 * t)
-            z = 0.5 * np.sin(2 * t)
+            x = np.cos(t) * (1 + 0.3*np.cos(3*t))
+            y = np.sin(t) * (1 + 0.3*np.cos(3*t))
+            z = 0.3 * np.sin(3*t)
 
-        logger.debug(f"Path calculated: points={len(x)}, max_coords=({np.max(x):.2f}, {np.max(y):.2f}, {np.max(z):.2f})")
         return x, y, z
 
     except Exception as e:
