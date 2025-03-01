@@ -241,11 +241,6 @@ def render_concepts():
                     - Creates equal superpositions
                     - Self-inverse operation (H² = I)
                     - Essential for quantum algorithms
-
-                    System Implementation:
-                    - Realized through wave pattern manipulation
-                    - Protected by geometric phase control
-                    - Verified through state tomography
                     """,
                     "applications": [
                         "Quantum algorithm initialization",
@@ -261,11 +256,6 @@ def render_concepts():
                     - Creates quantum entanglement
                     - Two-qubit controlled operation
                     - Essential for error correction
-
-                    System Implementation:
-                    - Implemented through controlled phase shifts
-                    - Protected by topological encoding
-                    - Verified through bell state tomography
                     """,
                     "applications": [
                         "Quantum error correction",
@@ -281,16 +271,11 @@ def render_concepts():
                     - Adds relative phase of i
                     - Preserves computational basis states
                     - Key for interference effects
-
-                    System Implementation:
-                    - Geometric phase accumulation
-                    - Protected by dynamic decoupling
-                    - Monitored through interferometry
                     """,
                     "applications": [
                         "Quantum phase estimation",
-                        "Topological quantum computing",
-                        "Quantum state preparation"
+                        "Quantum state preparation",
+                        "Quantum interference"
                     ]
                 },
                 "Toffoli": {
@@ -301,11 +286,6 @@ def render_concepts():
                     - Three-qubit controlled operation
                     - Reversible classical computation
                     - Universal for quantum computing
-
-                    System Implementation:
-                    - Decomposed into primitive gates
-                    - Error-protected implementation
-                    - Verified through process tomography
                     """,
                     "applications": [
                         "Universal quantum computation",
@@ -321,7 +301,7 @@ def render_concepts():
             st.write("### Effect on States")
             render_circuit_equation("", gates[gate_type]["effect"])
 
-        # Enhanced gate description and applications
+        # Gate description and applications
         st.write("### Gate Description")
         st.write(gates[gate_type]["description"])
 
@@ -330,38 +310,140 @@ def render_concepts():
         for app in gates[gate_type]["applications"]:
             with st.expander(f"🔍 {app}", expanded=False):
                 explanation = ai_explainer.explain_concept(f"{gate_type} gate in {app}")
-                st.write(explanation)
+                st.write(explanation if explanation else "")
 
-        # Implementation example
-        with st.expander("💻 Implementation Details", expanded=True):
-            st.code(f"""
-            def apply_{gate_type.lower()}_gate(quantum_state: np.ndarray) -> np.ndarray:
-                '''
-                Apply {gate_type} gate to quantum state with error protection
-                '''
-                # Initialize protection scheme
-                protected_state = encode_topological(quantum_state)
+        # Circuit visualization
+        st.write("### Circuit Visualization")
+        def create_gate_visualization(gate_type: str) -> go.Figure:
+            # Create base circuit diagram
+            fig = go.Figure()
 
-                # Apply gate operation
-                if '{gate_type}' == 'Hadamard':
-                    result = hadamard_transform(protected_state)
-                elif '{gate_type}' == 'CNOT':
-                    result = controlled_not(protected_state)
-                elif '{gate_type}' == 'Phase':
-                    result = phase_shift(protected_state)
-                else:  # Toffoli
-                    result = toffoli_operation(protected_state)
+            # Set up the layout
+            width = 800
+            height = 400
 
-                # Error correction and verification
-                corrected_state = error_correct(result)
-                verify_state_fidelity(corrected_state)
+            if gate_type == "CNOT" or gate_type == "Toffoli":
+                height = 600
 
-                return corrected_state
-            """, language="python")
+            # Add qubit lines
+            num_qubits = 3 if gate_type == "Toffoli" else (2 if gate_type == "CNOT" else 1)
+            for i in range(num_qubits):
+                fig.add_trace(go.Scatter(
+                    x=[0, width],
+                    y=[i * 100, i * 100],
+                    mode='lines',
+                    line=dict(color='black', width=1),
+                    showlegend=False
+                ))
 
-            st.write("""
-            ### Implementation Notes:
-            """)
+            # Add gate symbols based on type
+            if gate_type == "Hadamard":
+                # Add H gate box
+                fig.add_shape(type="rect",
+                    x0=width/2 - 20, y0=-20,
+                    x1=width/2 + 20, y1=20,
+                    line=dict(color="black"),
+                    fillcolor="white"
+                )
+                fig.add_annotation(
+                    x=width/2, y=0,
+                    text="H",
+                    showarrow=False
+                )
+            elif gate_type == "CNOT":
+                # Add control point
+                fig.add_trace(go.Scatter(
+                    x=[width/2],
+                    y=[0],
+                    mode='markers',
+                    marker=dict(size=10, color='black'),
+                    showlegend=False
+                ))
+                # Add target circle
+                theta = np.linspace(0, 2*np.pi, 50)
+                fig.add_trace(go.Scatter(
+                    x=20*np.cos(theta) + width/2,
+                    y=20*np.sin(theta) + 100,
+                    mode='lines',
+                    line=dict(color='black'),
+                    showlegend=False
+                ))
+                # Add connecting line
+                fig.add_trace(go.Scatter(
+                    x=[width/2, width/2],
+                    y=[0, 100],
+                    mode='lines',
+                    line=dict(color='black'),
+                    showlegend=False
+                ))
+            elif gate_type == "Phase":
+                # Add S gate box
+                fig.add_shape(type="rect",
+                    x0=width/2 - 20, y0=-20,
+                    x1=width/2 + 20, y1=20,
+                    line=dict(color="black"),
+                    fillcolor="white"
+                )
+                fig.add_annotation(
+                    x=width/2, y=0,
+                    text="S",
+                    showarrow=False
+                )
+            elif gate_type == "Toffoli":
+                # Add control points
+                for i in range(2):
+                    fig.add_trace(go.Scatter(
+                        x=[width/2],
+                        y=[i * 100],
+                        mode='markers',
+                        marker=dict(size=10, color='black'),
+                        showlegend=False
+                    ))
+                # Add target circle
+                theta = np.linspace(0, 2*np.pi, 50)
+                fig.add_trace(go.Scatter(
+                    x=20*np.cos(theta) + width/2,
+                    y=20*np.sin(theta) + 200,
+                    mode='lines',
+                    line=dict(color='black'),
+                    showlegend=False
+                ))
+                # Add connecting line
+                fig.add_trace(go.Scatter(
+                    x=[width/2, width/2],
+                    y=[0, 200],
+                    mode='lines',
+                    line=dict(color='black'),
+                    showlegend=False
+                ))
+
+            # Update layout
+            fig.update_layout(
+                showlegend=False,
+                plot_bgcolor='white',
+                width=width,
+                height=height,
+                xaxis=dict(
+                    showgrid=False,
+                    zeroline=False,
+                    showline=False,
+                    showticklabels=False,
+                    range=[0, width]
+                ),
+                yaxis=dict(
+                    showgrid=False,
+                    zeroline=False,
+                    showline=False,
+                    showticklabels=False,
+                    range=[-50, num_qubits * 100 + 50]
+                )
+            )
+
+            return fig
+
+        # Display the gate visualization
+        st.plotly_chart(create_gate_visualization(gate_type), use_container_width=True)
+
 
     with tabs[2]:  # Enhanced Error Correction
         st.header("Quantum Error Correction")
@@ -802,6 +884,7 @@ def render_concepts():
             """)
 
     # Removed cache metrics from sidebar as cache_manager is removed
+
 
 if __name__ == "__main__":
     render_concepts()
