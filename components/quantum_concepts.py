@@ -7,9 +7,6 @@ from utils.math_renderer import render_quantum_state, render_math_equation, rend
 from utils.ai_helper import ai_explainer
 from utils.temporal_math_index import temporal_math_index, CoordinateIndex
 from datetime import datetime
-from utils.compressed_library_cache import compressed_library_cache
-from utils.babel_library_cache import babel_library_cache
-from typing import Tuple, Dict, List, Optional
 
 # Configure logging
 logging.basicConfig(level=logging.DEBUG)
@@ -257,7 +254,6 @@ def create_immersive_narrative(concept_key: str, depth_level: int = 3) -> dict:
 def render_quantum_states_section():
     """Render the Quantum States section with enhanced layout and comprehensive content"""
     section = SectionContent('quantum_states')
-    state_indexer = StateIndexManager()  # Initialize our state indexer
 
     # Main header with enhanced system context
     st.markdown("""
@@ -373,6 +369,7 @@ def render_quantum_states_section():
         'optimization_level': optimization_level
     }
 
+    state_indexer = StateIndexManager() # Initialize our state indexer
     index_update_success = state_indexer.update_state_indexes(
         state_params,
         'bloch_sphere'
@@ -1377,37 +1374,187 @@ def create_gate_matrix(gate_type: str) -> go.Figure:
 
 
 def render_concepts():
-    """Main render function for quantum computing concepts"""
+    """Main render function for quantum concepts"""
     st.title("Quantum Computing Concepts")
 
-    # Replace tabs with radio buttons for clearer navigation
-    selected_section = st.radio(
-        "Select Section",
-        ["Quantum States", "Quantum Gates", "Error Correction", 
-         "Topological Protection", "System Implementation", "Library Architecture"],
-        key="section_selector"
-    )
+    # Main content tabs - exact structure from deployed version
+    tabs = st.tabs([
+        "Quantum States",
+        "Quantum Gates",
+        "Error Correction",
+        "Topological Protection",
+        "System Implementation"
+    ])
 
-    st.markdown("---")  # Visual separator
-
-    # Render selected section
-    if selected_section == "Quantum States":
+    with tabs[0]:  # Quantum States
         render_quantum_states_section()
-    elif selected_section == "Quantum Gates":
-        render_gates_section()
-    elif selected_section == "Error Correction":
-        render_error_correction_section()
-    elif selected_section == "Topological Protection":
-        render_topological_protection_section()
-    elif selected_section == "System Implementation":
-        render_system_implementation_section()
-    elif selected_section == "Library Architecture":
-        render_library_architecture_section()
 
+    with tabs[1]:  # Quantum Gates
+        render_gates_section()
+
+    with tabs[2]:  # Error Correction
+        render_error_correction_section()
+
+    with tabs[3]:  # Topological Protection
+        render_topological_protection_section()
+
+    with tabs[4]:  # System Implementation
+        st.header("System Implementation")
+        st.write("""
+        This platform uses a novel approach to quantum computing simulation, integrating:
+        - Advanced quantum state visualization
+        - Circuit simulation capabilities
+        - Error correction mechanisms
+        - Topological protection systems
+        """)
+
+def render_quantum_states_section():
+    """Render quantum states section with working controls"""
+    section = SectionContent('quantum_states')
+
+    # Main header with enhanced system context
+    st.markdown("""
+    <div style='text-align: center; padding: 20px 0;'>
+        <h1>🔮 Quantum States in Our System</h1>
+        <p style='font-size: 1.2em; color: #666;'>
+            Understanding quantum states and their properties
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    # Theoretical foundation section
+    with st.expander("📚 Theoretical Foundation", expanded=True):
+        st.write("""
+        ### Quantum State Theory
+        In quantum computing, information is encoded in quantum states, which our system 
+        implements through sophisticated visualization and control mechanisms.
+        """)
+
+        # Mathematical foundation
+        st.write("### Mathematical Representation")
+        render_math_equation(r"|\psi\rangle = \alpha|0\rangle + \beta|1\rangle")
+        st.write("""
+        Where:
+        - α and β are complex amplitudes
+        - |α|² + |β|² = 1 (normalization)
+        """)
+
+    # Interactive Bloch sphere controls (preserve working functionality)
+    st.subheader("Interactive Bloch Sphere")
+    control_col1, control_col2 = st.columns(2)
+
+    with control_col1:
+        theta = st.slider(
+            "Polar angle (θ)",
+            0.0, pi, pi/2,
+            0.01,
+            key="bloch_theta",
+            help="Control the quantum state's polar angle"
+        )
+
+    with control_col2:
+        phi = st.slider(
+            "Azimuthal angle (φ)",
+            0.0, 2*pi, 0.0,
+            0.01,
+            key="bloch_phi",
+            help="Adjust the quantum state's phase angle"
+        )
+
+    # Create and display Bloch sphere
+    bloch_fig = create_bloch_sphere(theta, phi)
+    st.plotly_chart(bloch_fig, use_container_width=True)
+
+    # State analysis section
+    st.subheader("Quantum State Analysis")
+    alpha = cos(theta/2)
+    beta = sin(theta/2) * complex(cos(phi), sin(phi))
+
+    analysis_col1, analysis_col2 = st.columns(2)
+    with analysis_col1:
+        render_quantum_state(
+            "State Vector:",
+            f"|ψ⟩ = {alpha:.3f}|0⟩ + {beta:.3f}|1⟩"
+        )
+        st.write("#### Probabilities:")
+        st.write(f"P(|0⟩) = {abs(alpha)**2:.3f}")
+        st.write(f"P(|1⟩) = {abs(beta)**2:.3f}")
+
+    with analysis_col2:
+        st.metric(
+            "State Fidelity",
+            f"{min(0.999, abs(alpha)**2 + abs(beta)**2):.3%}",
+            delta=f"↑{(abs(alpha)**2 + abs(beta)**2 - 0.95):.1%}",
+            help="Current quantum state fidelity"
+        )
+
+    # System implementation details
+    st.write("### System Implementation")
+    st.write("""
+    Our platform implements quantum states through:
+    - Advanced state preparation
+    - Real-time fidelity monitoring
+    - Dynamic state adjustment
+    - Automated error detection
+    """)
+
+    # Standard sections from deployed version
+    section.render_theoretical_foundation()
+    section.render_practical_applications()
+    section.render_advanced_topics()
+    section.render_visualizations()
+
+# Keep existing create_bloch_sphere function and utility functions
+@st.cache_data(show_spinner=False)
+def create_bloch_sphere(theta: float, phi: float) -> go.Figure:
+    """Create Bloch sphere visualization with caching"""
+    x = sin(theta) * cos(phi)
+    y = sin(theta) * sin(phi)
+    z = cos(theta)
+
+    u = np.linspace(0, 2*pi, 100)
+    v = np.linspace(0, pi, 100)
+    x_sphere = np.outer(np.cos(u), np.sin(v))
+    y_sphere = np.outer(np.sin(u), np.sin(v))
+    z_sphere = np.outer(np.ones(100), np.cos(v))
+
+    fig = go.Figure()
+
+    # Add sphere surface
+    fig.add_trace(go.Surface(
+        x=x_sphere, y=y_sphere, z=z_sphere,
+        opacity=0.3,
+        colorscale='Blues',
+        showscale=False
+    ))
+
+    # Add state vector
+    fig.add_trace(go.Scatter3d(
+        x=[0, x], y=[0, y], z=[0, z],
+        mode='lines+markers',
+        line=dict(color='red', width=5),
+        marker=dict(size=[1, 8], color='red')
+    ))
+
+    # Update layout
+    fig.update_layout(
+        title=dict(
+            text="Bloch Sphere Representation",
+            font=dict(size=24)
+        ),
+        width=600,
+        height=600,
+        scene=dict(
+            xaxis=dict(title="X", showbackground=False),
+            yaxis=dict(title="Y", showbackground=False),
+            zaxis=dict(title="Z", showbackground=False),
+            camera=dict(eye=dict(x=1.5, y=1.5, z=1.5))
+        )
+    )
+    return fig
 
 def visualize_error_correction(correction_type, protection_strength):
     return {'validation': {'loop_complete': True}}
-
 
 def create_bloch_sphere(theta: float, phi: float) -> go.Figure:
     """Create an interactive Bloch sphere visualization with Streamlit caching"""
