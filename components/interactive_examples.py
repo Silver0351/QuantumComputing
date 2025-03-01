@@ -1,9 +1,8 @@
 import streamlit as st
 import numpy as np
 import plotly.graph_objects as go
-from typing import Dict, List
-from utils.documentation_database import populate_database
-from utils.math_renderer import render_quantum_state, render_math_equation
+from utils.temporal_math_index import temporal_math_index
+from utils.quantum_state_visualizer import interpolate_quantum_state
 
 def create_wave_visualization(frequencies: List[float], amplitudes: List[float]) -> go.Figure:
     """Create an enhanced interactive visualization of wave patterns"""
@@ -324,391 +323,297 @@ def render_performance_metrics(data_size: int, prefix: str):
                 help=f"Performance metric for {metric.lower()}"
             )
 
-def create_bloch_sphere(theta: float, phi: float) -> go.Figure:
+def create_bloch_sphere(theta, phi):
     """Create an interactive Bloch sphere visualization"""
-    # Calculate the point on the Bloch sphere
+    # Calculate quantum state coordinates
+    x = np.sin(theta) * np.cos(phi)
+    y = np.sin(theta) * np.sin(phi)
+    z = np.cos(theta)
+
+    # Store state in temporal index
+    temporal_math_index.store_calculation(
+        'bloch_state',
+        np.array([x, y, z]),
+        dependencies=['theta', 'phi']
+    )
+
+    # Create sphere
     u = np.linspace(0, 2*np.pi, 100)
     v = np.linspace(0, np.pi, 100)
-    x = np.outer(np.cos(u), np.sin(v))
-    y = np.outer(np.sin(u), np.sin(v))
-    z = np.outer(np.ones(100), np.cos(v))
+    x_sphere = np.outer(np.cos(u), np.sin(v))
+    y_sphere = np.outer(np.sin(u), np.sin(v))
+    z_sphere = np.outer(np.ones(np.size(u)), np.cos(v))
 
-    # Create the point to display
-    point_x = np.sin(theta) * np.cos(phi)
-    point_y = np.sin(theta) * np.sin(phi)
-    point_z = np.cos(theta)
-
+    # Create figure
     fig = go.Figure()
 
-    # Add the sphere surface
+    # Add sphere surface
     fig.add_trace(go.Surface(
-        x=x, y=y, z=z,
+        x=x_sphere, y=y_sphere, z=z_sphere,
         opacity=0.3,
-        colorscale='Blues',
-        showscale=False
+        showscale=False,
+        colorscale='Blues'
     ))
 
-    # Add the state vector
+    # Add state vector
     fig.add_trace(go.Scatter3d(
-        x=[0, point_x],
-        y=[0, point_y],
-        z=[0, point_z],
+        x=[0, x], y=[0, y], z=[0, z],
         mode='lines+markers',
-        line=dict(color='red', width=5),
-        marker=dict(size=[1, 8])
+        line=dict(width=5, color='red'),
+        marker=dict(size=[0, 8]),
+        showlegend=False
     ))
 
     # Update layout
     fig.update_layout(
-        title="Bloch Sphere Representation",
-        width=500,
-        height=500,
-        scene=dict(
-            xaxis_title="X",
-            yaxis_title="Y",
-            zaxis_title="Z",
-            camera=dict(
-                eye=dict(x=1.5, y=1.5, z=1.5)
-            )
-        )
+        scene = dict(
+            xaxis = dict(range=[-1,1], title='X'),
+            yaxis = dict(range=[-1,1], title='Y'),
+            zaxis = dict(range=[-1,1], title='Z'),
+            aspectmode='cube'
+        ),
+        width=600,
+        height=600,
+        margin=dict(l=0, r=0, b=0, t=0),
+        showlegend=False
     )
 
     return fig
 
-def render_error_correction_circuit(code_type: str) -> go.Figure:
-    """Create enhanced visualization for error correction circuits with dark theme"""
+def render_error_correction_circuit(code_type: str):
+    """Create visualization for quantum error correction circuits"""
+    # Initialize figure
     fig = go.Figure()
 
-    if code_type == "3-Qubit Code":
-        qubits = 3
-        steps = 6
-        # Enhanced gates for 3-qubit code
-        gates = [
-            {'type': 'H', 'qubit': 0, 'step': 1},
-            {'type': 'CNOT', 'control': 0, 'target': 1, 'step': 2},
-            {'type': 'CNOT', 'control': 0, 'target': 2, 'step': 3},
-            {'type': 'M', 'qubit': 0, 'step': 4},  # Measurement
-            {'type': 'M', 'qubit': 1, 'step': 4},
-            {'type': 'M', 'qubit': 2, 'step': 4},
-            {'type': 'R', 'qubit': 1, 'step': 5},  # Recovery
-        ]
-    elif code_type == "Shor Code":
-        qubits = 9
-        steps = 8
-        # Enhanced gates for Shor code
-        gates = [
-            {'type': 'H', 'qubit': 0, 'step': 1},
-            {'type': 'CNOT', 'control': 0, 'target': 3, 'step': 2},
-            {'type': 'CNOT', 'control': 0, 'target': 6, 'step': 3},
-            {'type': 'H', 'qubit': 0, 'step': 4},
-            {'type': 'H', 'qubit': 3, 'step': 4},
-            {'type': 'H', 'qubit': 6, 'step': 4},
-            {'type': 'CNOT', 'control': 0, 'target': 1, 'step': 5},
-            {'type': 'CNOT', 'control': 3, 'target': 4, 'step': 5},
-            {'type': 'CNOT', 'control': 6, 'target': 7, 'step': 5},
-            {'type': 'M', 'qubit': 1, 'step': 6},  # Syndrome measurements
-            {'type': 'M', 'qubit': 4, 'step': 6},
-            {'type': 'M', 'qubit': 7, 'step': 6},
-        ]
-    else:  # Surface code
-        qubits = 5
-        steps = 7
-        gates = [
-            {'type': 'H', 'qubit': 2, 'step': 1},
-            {'type': 'CNOT', 'control': 2, 'target': 1, 'step': 2},
-            {'type': 'CNOT', 'control': 2, 'target': 3, 'step': 3},
-            {'type': 'Z', 'qubit': 2, 'step': 4},
-            {'type': 'M', 'qubit': 1, 'step': 5},
-            {'type': 'M', 'qubit': 3, 'step': 5},
-            {'type': 'R', 'qubit': 2, 'step': 6},
-        ]
+    # Circuit layout parameters
+    qubit_spacing = 1
+    time_spacing = 1
+    max_qubits = 9 if code_type == "Shor Code" else 3
 
-    # Create qubit lines with enhanced styling
-    for i in range(qubits):
+    # Add qubit lines
+    for i in range(max_qubits):
+        y = -i * qubit_spacing
         fig.add_trace(go.Scatter(
-            x=[0, steps+1],
-            y=[i, i],
+            x=[0, 8],
+            y=[y, y],
             mode='lines',
-            line=dict(color='white', width=2),
-            name=f'Qubit {i}'
+            line=dict(color='black', width=1),
+            showlegend=False
         ))
 
-        # Add qubit labels
-        fig.add_annotation(
-            x=-0.2,
-            y=i,
-            text=f'|q{i}⟩',
-            showarrow=False,
-            font=dict(size=14, color='white')
-        )
+    # Add gates based on code type
+    if code_type == "3-Qubit Code":
+        # Add CNOT gates
+        add_cnot_gate(fig, 1, 0, 1)
+        add_cnot_gate(fig, 1, 0, 2)
+    elif code_type == "Shor Code":
+        # Add Hadamard and CNOT gates for Shor code
+        add_hadamard_gate(fig, 1, 0)
+        add_cnot_gate(fig, 2, 0, 3)
+        add_cnot_gate(fig, 2, 0, 6)
 
-    # Add gates with enhanced visuals
-    for gate in gates:
-        if gate['type'] == 'M':  # Measurement
-            fig.add_shape(
-                type='rect',
-                x0=gate['step']-0.2,
-                y0=gate['qubit']-0.2,
-                x1=gate['step']+0.2,
-                y1=gate['qubit']+0.2,
-                line=dict(color='white', width=2),
-                fillcolor='rgba(255,0,0,0.3)'
-            )
-            fig.add_annotation(
-                x=gate['step'],
-                y=gate['qubit'],
-                text='M',
-                showarrow=False,
-                font=dict(size=12, color='white')
-            )
-        elif gate['type'] == 'R':  # Recovery operation
-            fig.add_shape(
-                type='rect',
-                x0=gate['step']-0.2,
-                y0=gate['qubit']-0.2,
-                x1=gate['step']+0.2,
-                y1=gate['qubit']+0.2,
-                line=dict(color='white', width=2),
-                fillcolor='rgba(0,255,0,0.3)'
-            )
-            fig.add_annotation(
-                x=gate['step'],
-                y=gate['qubit'],
-                text='R',
-                showarrow=False,
-                font=dict(size=12, color='white')
-            )
-        elif 'control' in gate:  # CNOT gate
-            fig.add_trace(go.Scatter(
-                x=[gate['step'], gate['step']],
-                y=[gate['control'], gate['target']],
-                mode='lines',
-                line=dict(color='white', width=2),
-                showlegend=False
-            ))
-            fig.add_trace(go.Scatter(
-                x=[gate['step']],
-                y=[gate['control']],
-                mode='markers',
-                marker=dict(size=10, color='white'),
-                showlegend=False
-            ))
-            fig.add_shape(
-                type='circle',
-                x0=gate['step']-0.2,
-                y0=gate['target']-0.2,
-                x1=gate['step']+0.2,
-                y1=gate['target']+0.2,
-                line=dict(color='white', width=2)
-            )
-        else:  # Single qubit gate
-            fig.add_shape(
-                type='rect',
-                x0=gate['step']-0.2,
-                y0=gate['qubit']-0.2,
-                x1=gate['step']+0.2,
-                y1=gate['qubit']+0.2,
-                line=dict(color='white', width=2),
-                fillcolor='rgba(0,0,255,0.3)'
-            )
-            fig.add_annotation(
-                x=gate['step'],
-                y=gate['qubit'],
-                text=gate['type'],
-                showarrow=False,
-                font=dict(size=12, color='white')
-            )
-
-    # Update layout with enhanced dark theme
+    # Update layout
     fig.update_layout(
-        title=dict(
-            text=f"{code_type} Circuit",
-            font=dict(color='white', size=20)
-        ),
         showlegend=False,
-        plot_bgcolor='black',
-        paper_bgcolor='black',
-        height=300 * (qubits // 3),
+        plot_bgcolor='white',
+        width=800,
+        height=400 if code_type == "3-Qubit Code" else 800,
         xaxis=dict(
             showgrid=False,
             zeroline=False,
+            showline=False,
             showticklabels=False,
-            range=[-0.5, steps+1.5],
-            color='white'
+            range=[-1, 9]
         ),
         yaxis=dict(
             showgrid=False,
             zeroline=False,
+            showline=False,
             showticklabels=False,
-            range=[-0.5, qubits-0.5],
-            color='white'
-        ),
-        margin=dict(l=50, r=50, t=50, b=50)
+            range=[-max_qubits+0.5, 0.5]
+        )
     )
 
     return fig
 
-def create_interactive_compression_viz(data_size: int, compression_ratio: float) -> go.Figure:
-    """Create enhanced interactive visualization of data compression process"""
-    # Create sample data with more structure
-    x = np.linspace(0, 10, 20)
-    y = np.linspace(0, 10, 20)
-    X, Y = np.meshgrid(x, y)
-    blocks = np.sin(X) * np.cos(Y) * data_size  # Create structured pattern
-    compressed = blocks / compression_ratio
+def add_cnot_gate(fig, x, control, target):
+    """Add CNOT gate to circuit diagram"""
+    y_control = -control
+    y_target = -target
 
+    # Add control point
+    fig.add_trace(go.Scatter(
+        x=[x], y=[y_control],
+        mode='markers',
+        marker=dict(size=10, color='black'),
+        showlegend=False
+    ))
+
+    # Add target circle
+    theta = np.linspace(0, 2*np.pi, 50)
+    fig.add_trace(go.Scatter(
+        x=0.2*np.cos(theta) + x,
+        y=0.2*np.sin(theta) + y_target,
+        mode='lines',
+        line=dict(color='black'),
+        showlegend=False
+    ))
+
+    # Add vertical line
+    fig.add_trace(go.Scatter(
+        x=[x, x],
+        y=[y_control, y_target],
+        mode='lines',
+        line=dict(color='black'),
+        showlegend=False
+    ))
+
+def add_hadamard_gate(fig, x, qubit):
+    """Add Hadamard gate to circuit diagram"""
+    y = -qubit
+
+    # Add rectangle
+    fig.add_shape(
+        type="rect",
+        x0=x-0.2, y0=y-0.2,
+        x1=x+0.2, y1=y+0.2,
+        line=dict(color="black"),
+        fillcolor="white"
+    )
+
+    # Add H label
+    fig.add_annotation(
+        x=x, y=y,
+        text="H",
+        showarrow=False
+    )
+
+def create_interactive_compression_viz(data_size, compression_ratio):
+    """Create visualization for quantum-inspired compression process"""
+    # Generate sample data points
+    x = np.linspace(0, data_size, 100)
+    y_original = np.sin(x/5) * np.exp(-x/data_size)
+    y_compressed = np.sin(x/5) * np.exp(-x/(data_size*compression_ratio))
+
+    # Store in temporal index for smooth transitions
+    temporal_math_index.store_calculation(
+        'compression_data',
+        {'original': y_original, 'compressed': y_compressed},
+        dependencies=['data_size', 'compression_ratio']
+    )
+
+    # Create figure
     fig = go.Figure()
 
-    # Original data visualization with enhanced tooltips
-    fig.add_trace(go.Heatmap(
-        z=blocks,
-        colorscale='Viridis',
+    # Add original data trace
+    fig.add_trace(go.Scatter(
+        x=x, y=y_original,
+        mode='lines',
         name='Original Data',
-        hoverongaps=False,
-        hovertemplate='Position: (%{x}, %{y})<br>Value: %{z:.2f}<extra>Original Data</extra>'
+        line=dict(color='blue', width=2)
     ))
 
-    # Compressed data visualization with enhanced tooltips
-    fig.add_trace(go.Heatmap(
-        z=compressed,
-        colorscale='Viridis',
-        visible=False,
+    # Add compressed data trace
+    fig.add_trace(go.Scatter(
+        x=x, y=y_compressed,
+        mode='lines',
         name='Compressed Data',
-        hoverongaps=False,
-        hovertemplate='Position: (%{x}, %{y})<br>Value: %{z:.2f}<extra>Compressed Data</extra>'
+        line=dict(color='red', width=2, dash='dash')
     ))
 
-    # Add information annotations with improved positioning
-    annotations = [
-        dict(
-            text=f"Original Size: {data_size:.1f} TB",
-            x=0.02, y=1.15,
-            xref="paper", yref="paper",
-            showarrow=False,
-            font=dict(size=12, color='white'),
-            bgcolor='rgba(0,0,0,0.7)',
-            bordercolor='white',
-            borderwidth=1,
-            align='left'
-        ),
-        dict(
-            text=f"Compression Ratio: {compression_ratio:.0f}:1",
-            x=0.35, y=1.15,
-            xref="paper", yref="paper",
-            showarrow=False,
-            font=dict(size=12, color='white'),
-            bgcolor='rgba(0,0,0,0.7)',
-            bordercolor='white',
-            borderwidth=1,
-            align='left'
-        )
-    ]
-
-    # Add buttons to switch between views with enhanced styling and positioning
-    updatemenus = [dict(
-        type="buttons",
-        direction="right",
-        x=0.85,  # Moved further right
-        y=1.15,  # Aligned with annotations
-        xanchor='right',
-        yanchor='top',
-        showactive=True,
-        bgcolor='rgba(0,0,0,0.7)',
-        font=dict(color='white'),
-        buttons=list([
-            dict(
-                label="Original Data",
-                method="update",
-                args=[{"visible": [True, False]}],
-            ),
-            dict(
-                label="Compressed Data",
-                method="update",
-                args=[{"visible": [False, True]}],
-            )
-        ])
-    )]
-
-    # Update layout with improved spacing and dark theme
+    # Update layout
     fig.update_layout(
-        title=dict(
-            text="Data Compression Visualization",
-            font=dict(color='white', size=20),
-            y=0.95  # Adjusted title position
-        ),
-        annotations=annotations,
-        updatemenus=updatemenus,
-        paper_bgcolor='black',
-        plot_bgcolor='black',
-        height=550,  # Increased height to accommodate annotations
-        margin=dict(t=120, b=50, l=50, r=50),  # Increased top margin
-        xaxis=dict(
-            title="X Position",
-            color='white',
-            gridcolor='rgba(128,128,128,0.2)',
-            showgrid=True
-        ),
-        yaxis=dict(
-            title="Y Position",
-            color='white',
-            gridcolor='rgba(128,128,128,0.2)',
-            showgrid=True
-        )
+        title='Data Compression Visualization',
+        xaxis_title='Data Point Index',
+        yaxis_title='Value',
+        width=800,
+        height=400,
+        showlegend=True
     )
 
     return fig
 
-def render_compression_process(data_size: float, compression_ratio: float):
-    """Render detailed compression process visualization"""
-    st.write("### Compression Process Analysis")
+def render_quantum_state(title: str, state_str: str):
+    """Render quantum state with LaTeX formatting"""
+    st.write(f"### {title}")
+    st.latex(state_str)
 
-    # Create columns for process steps
-    col1, col2 = st.columns(2)
+def render_math_equation(equation: str):
+    """Render mathematical equation with LaTeX formatting"""
+    st.latex(equation)
 
-    with col1:
-        st.write("#### Data Transformation Steps")
-        steps = [
-            "1. Data Preprocessing",
-            "2. Quantum State Encoding",
-            "3. Dimensional Reduction",
-            "4. Error Correction",
-            "5. Final Compression"
-        ]
+def render_compression_metrics(prefix: str):
+    """Render metrics for compression visualization"""
+    cols = st.columns(3)
 
-        # Create progress bars with descriptions
-        for i, step in enumerate(steps):
-            progress = (i + 1) / len(steps)
-            st.progress(progress)
-            st.write(f"**{step}**")
+    data_size = st.slider(
+        "Data Size (KB)",
+        min_value=1,
+        max_value=1000,
+        value=100,
+        key=f"{prefix}_data_size"
+    )
 
-            # Add detailed descriptions for each step
-            if i == 0:
-                st.info("Normalizing and structuring input data")
-            elif i == 1:
-                st.info("Mapping data to quantum-inspired states")
-            elif i == 2:
-                st.info("Reducing dimensionality while preserving information")
-            elif i == 3:
-                st.info("Implementing error correction protocols")
-            else:
-                st.info("Finalizing compressed data format")
+    compression_ratio = st.slider(
+        "Compression Ratio",
+        min_value=1.0,
+        max_value=10.0,
+        value=4.0,
+        step=0.1,
+        key=f"{prefix}_compression_ratio"
+    )
 
-    with col2:
-        # Add compression metrics
-        st.write("#### Compression Metrics")
-        metrics = {
-            "Original Size": f"{data_size:.1f} TB",
-            "Compressed Size": f"{(data_size * 1024 / compression_ratio):.2f} GB",
-            "Compression Ratio": f"{compression_ratio:.0f}:1",
-            "Space Savings": f"{((compression_ratio - 1) / compression_ratio * 100):.1f}%"
-        }
+    reliability = st.slider(
+        "Reliability Score",
+        min_value=0.0,
+        max_value=1.0,
+        value=0.95,
+        step=0.01,
+        key=f"{prefix}_reliability"
+    )
 
-        for label, value in metrics.items():
-            st.metric(
-                label=label,
-                value=value,
-                help=f"Metric showing {label.lower()} for the compression process"
-            )
+    return data_size, compression_ratio, reliability
+
+def render_compression_process(data_size, compression_ratio):
+    """Render the compression process explanation"""
+    st.write("### Compression Process Steps")
+
+    steps = st.tabs([
+        "1. Data Encoding",
+        "2. Dimensional Reduction",
+        "3. State Compression",
+        "4. Error Checking"
+    ])
+
+    with steps[0]:
+        st.write("""
+        The input data is encoded into a quantum-inspired state space,
+        preserving critical relationships between data points.
+        """)
+        render_math_equation(r"|\psi\rangle = \sum_{i=0}^{N-1} \alpha_i |i\rangle")
+
+    with steps[1]:
+        st.write("""
+        The high-dimensional data is projected onto a lower-dimensional
+        subspace while maintaining essential features.
+        """)
+        render_math_equation(r"|\psi'\rangle = P|\psi\rangle")
+
+    with steps[2]:
+        st.write("""
+        The projected state is compressed using quantum-inspired
+        algorithms, reducing the required storage space.
+        """)
+        compression_factor = f"{compression_ratio:.1f}"
+        st.info(f"Current compression factor: {compression_factor}x")
+
+    with steps[3]:
+        st.write("""
+        Error checking ensures the compressed data maintains
+        accuracy within acceptable bounds.
+        """)
+        st.progress(0.95)  # Example reliability score
+
 
 def create_ferrofluid_pattern(pattern: np.ndarray) -> go.Figure:
     """Create a 3D visualization of ferrofluid patterns"""
@@ -942,7 +847,7 @@ def render_interactive_examples():
             # Create visualization columns
             viz_cols = st.columns(2)
 
-            with viz_cols[0]:
+            with viz_cols[0:
                 # Show bar chart
                 fig = go.Figure()
                 fig.add_trace(go.Bar(
