@@ -15,20 +15,34 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Enhanced session state management
 def init_session_state():
     """Initialize session state with proper typing and defaults"""
     try:
-        if 'progress' not in st.session_state:
-            st.session_state.progress = 0.0
-        if 'current_section' not in st.session_state:
-            st.session_state.current_section = "Introduction"
-        if 'loaded_components' not in st.session_state:
-            st.session_state.loaded_components = set()
+        # Initialize all required session state variables at startup
+        defaults = {
+            'progress': 0.0,
+            'current_section': "Introduction",
+            'loaded_components': set(),
+            'last_interaction': None,
+            'component_states': {}
+        }
+
+        for key, default_value in defaults.items():
+            if key not in st.session_state:
+                st.session_state[key] = default_value
+
         logger.info("Session state initialized successfully")
     except Exception as e:
         logger.error(f"Failed to initialize session state: {str(e)}")
         raise
+
+def get_session_value(key, default=None):
+    """Safely get session state value"""
+    try:
+        return st.session_state.get(key, default)
+    except Exception as e:
+        logger.error(f"Error accessing session state key {key}: {str(e)}")
+        return default
 
 @st.cache_resource(show_spinner=False)
 def create_architecture_diagram():
@@ -159,19 +173,31 @@ def render_introduction():
 def render_section_with_error_boundary(section_name, render_func):
     """Wrapper to handle section rendering with proper error handling"""
     try:
-        if section_name not in st.session_state.loaded_components:
-            render_func()
-            st.session_state.loaded_components.add(section_name)
-            logger.info(f"Successfully rendered section: {section_name}")
+        # Create unique key for this section's components
+        base_key = f"section_{section_name}"
+
+        # Check if we need to render this section
+        if section_name not in get_session_value('loaded_components', set()):
+            with st.spinner(f"Loading {section_name}..."):
+                render_func()
+                st.session_state.loaded_components.add(section_name)
+                logger.info(f"Successfully rendered section: {section_name}")
+
+        # Update last interaction timestamp
+        st.session_state.last_interaction = st.session_state.get('last_interaction', 0) + 1
+
     except Exception as e:
         logger.error(f"Error rendering section {section_name}: {str(e)}", exc_info=True)
         st.error(f"Error loading section: {str(e)}")
-        if "loaded_components" in st.session_state:
+        if 'loaded_components' in st.session_state:
             st.session_state.loaded_components.discard(section_name)
 
 def main():
     try:
         logger.info("Starting application...")
+
+        # Initialize session state before any UI rendering
+        init_session_state()
 
         st.set_page_config(
             page_title="Quantum Computing Platform",
@@ -180,9 +206,6 @@ def main():
             initial_sidebar_state="expanded"
         )
 
-        # Initialize session state
-        init_session_state()
-
         # Optimized sidebar navigation
         st.sidebar.title("Navigation")
         section = st.sidebar.radio(
@@ -190,19 +213,19 @@ def main():
             ["Introduction", "Quantum Concepts", "Architecture", 
              "Interactive Examples", "Debug Documentation",
              "Secret App"],
-            key="nav_radio"
+            key=f"nav_radio_{get_session_value('last_interaction', 0)}"
         )
 
         # Progress tracking
-        st.sidebar.progress(st.session_state.progress)
+        st.sidebar.progress(get_session_value('progress', 0.0))
 
-        # Content rendering with proper error handling
-        if section != st.session_state.current_section:
+        # Handle section changes
+        if section != get_session_value('current_section'):
             st.session_state.current_section = section
             st.session_state.loaded_components.clear()
             logger.info(f"Switching to section: {section}")
 
-        # Render sections with error boundaries
+        # Render sections with error boundaries and progress tracking
         if section == "Introduction":
             render_section_with_error_boundary("intro", render_introduction)
             st.session_state.progress = 0.2
