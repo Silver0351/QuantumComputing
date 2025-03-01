@@ -15,80 +15,6 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-def init_session_state():
-    """Initialize session state with proper typing and defaults"""
-    try:
-        # Initialize all required session state variables at startup
-        defaults = {
-            'progress': 0.0,
-            'current_section': "Introduction",
-            'loaded_components': set(),
-            'last_interaction': None,
-            'component_states': {}
-        }
-
-        for key, default_value in defaults.items():
-            if key not in st.session_state:
-                st.session_state[key] = default_value
-
-        logger.info("Session state initialized successfully")
-    except Exception as e:
-        logger.error(f"Failed to initialize session state: {str(e)}")
-        raise
-
-def get_session_value(key, default=None):
-    """Safely get session state value"""
-    try:
-        return st.session_state.get(key, default)
-    except Exception as e:
-        logger.error(f"Error accessing session state key {key}: {str(e)}")
-        return default
-
-@st.cache_resource(show_spinner=False)
-def create_architecture_diagram():
-    """Create an enhanced architecture diagram with caching"""
-    try:
-        graph = graphviz.Digraph()
-        graph.attr(rankdir='TB')
-
-        # Add main components
-        with graph.subgraph(name='cluster_0') as c:
-            c.attr(label='Core System')
-            c.attr(style='rounded')
-            c.node('quantum_core', 'Quantum\nProcessing Core', shape='doubleoctagon')
-            c.node('error_correction', 'Error\nCorrection', shape='box')
-            c.node('topo_protection', 'Topological\nProtection', shape='box')
-
-        # Add interface layer
-        with graph.subgraph(name='cluster_1') as c:
-            c.attr(label='Interface Layer')
-            c.attr(style='rounded')
-            c.node('visualization', 'Interactive\nVisualization', shape='box')
-            c.node('analysis', 'Analysis\nTools', shape='box')
-            c.node('simulation', 'Quantum\nSimulation', shape='box')
-
-        # Add user layer
-        with graph.subgraph(name='cluster_2') as c:
-            c.attr(label='User Interface')
-            c.attr(style='rounded')
-            c.node('ui', 'Web Interface', shape='box')
-            c.node('api', 'API Access', shape='box')
-
-        # Add connections
-        graph.edge('ui', 'visualization')
-        graph.edge('ui', 'analysis')
-        graph.edge('api', 'simulation')
-        graph.edge('visualization', 'quantum_core')
-        graph.edge('analysis', 'error_correction')
-        graph.edge('simulation', 'topo_protection')
-        graph.edge('error_correction', 'quantum_core')
-        graph.edge('topo_protection', 'quantum_core')
-
-        return graph
-    except Exception as e:
-        logger.error(f"Failed to create architecture diagram: {str(e)}")
-        return None
-
 @st.cache_data(show_spinner=False)
 def get_introduction_content():
     """Cached introduction content"""
@@ -170,6 +96,83 @@ def render_introduction():
         logger.error(f"Error rendering introduction: {str(e)}", exc_info=True)
         st.error("Failed to load introduction section. Please try refreshing the page.")
 
+def init_session_state():
+    """Initialize session state with proper typing and defaults"""
+    try:
+        # Initialize all required session state variables at startup
+        defaults = {
+            'progress': 0.0,
+            'current_section': "Introduction",
+            'loaded_components': set(),
+            'last_interaction': 0,  # Changed from None to 0
+            'component_states': {}
+        }
+
+        for key, default_value in defaults.items():
+            if key not in st.session_state:
+                st.session_state[key] = default_value
+
+        logger.info("Session state initialized successfully")
+    except Exception as e:
+        logger.error(f"Failed to initialize session state: {str(e)}")
+        raise
+
+def get_session_value(key, default=None):
+    """Safely get session state value"""
+    try:
+        # Ensure numeric values are properly initialized
+        if key == 'last_interaction':
+            return int(st.session_state.get(key, 0))
+        return st.session_state.get(key, default)
+    except Exception as e:
+        logger.error(f"Error accessing session state key {key}: {str(e)}")
+        return default
+
+@st.cache_resource(show_spinner=False)
+def create_architecture_diagram():
+    """Create an enhanced architecture diagram with caching"""
+    try:
+        graph = graphviz.Digraph()
+        graph.attr(rankdir='TB')
+
+        # Add main components
+        with graph.subgraph(name='cluster_0') as c:
+            c.attr(label='Core System')
+            c.attr(style='rounded')
+            c.node('quantum_core', 'Quantum\nProcessing Core', shape='doubleoctagon')
+            c.node('error_correction', 'Error\nCorrection', shape='box')
+            c.node('topo_protection', 'Topological\nProtection', shape='box')
+
+        # Add interface layer
+        with graph.subgraph(name='cluster_1') as c:
+            c.attr(label='Interface Layer')
+            c.attr(style='rounded')
+            c.node('visualization', 'Interactive\nVisualization', shape='box')
+            c.node('analysis', 'Analysis\nTools', shape='box')
+            c.node('simulation', 'Quantum\nSimulation', shape='box')
+
+        # Add user layer
+        with graph.subgraph(name='cluster_2') as c:
+            c.attr(label='User Interface')
+            c.attr(style='rounded')
+            c.node('ui', 'Web Interface', shape='box')
+            c.node('api', 'API Access', shape='box')
+
+        # Add connections
+        graph.edge('ui', 'visualization')
+        graph.edge('ui', 'analysis')
+        graph.edge('api', 'simulation')
+        graph.edge('visualization', 'quantum_core')
+        graph.edge('analysis', 'error_correction')
+        graph.edge('simulation', 'topo_protection')
+        graph.edge('error_correction', 'quantum_core')
+        graph.edge('topo_protection', 'quantum_core')
+
+        return graph
+    except Exception as e:
+        logger.error(f"Failed to create architecture diagram: {str(e)}")
+        return None
+
 def render_section_with_error_boundary(section_name, render_func):
     """Wrapper to handle section rendering with proper error handling"""
     try:
@@ -183,8 +186,8 @@ def render_section_with_error_boundary(section_name, render_func):
                 st.session_state.loaded_components.add(section_name)
                 logger.info(f"Successfully rendered section: {section_name}")
 
-        # Update last interaction timestamp
-        st.session_state.last_interaction = st.session_state.get('last_interaction', 0) + 1
+        # Update last interaction timestamp with proper integer handling
+        st.session_state.last_interaction = get_session_value('last_interaction', 0) + 1
 
     except Exception as e:
         logger.error(f"Error rendering section {section_name}: {str(e)}", exc_info=True)

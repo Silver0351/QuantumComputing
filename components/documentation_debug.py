@@ -1,15 +1,14 @@
 import streamlit as st
 from utils.documentation_database import populate_database
 from utils.code_library import CodeLibrary, CodeSegment, analyze_code_content
-from utils.math_renderer import render_math_equation
 from datetime import datetime
-from typing import List, Tuple, Dict, Optional
-import numpy as np
-import scipy.linalg
-import queue
-import threading
-import os
+from typing import List, Dict, Tuple
+import plotly.graph_objects as go
 from collections import defaultdict
+import logging
+
+# Set up logging
+logger = logging.getLogger(__name__)
 
 # Repository paths configuration
 REPO_PATHS = {
@@ -330,205 +329,116 @@ def get_concept_content(concept: str) -> str:
     }
     return contents.get(concept, "Content being developed...")
 
-def render_code_segments_by_concept():
+def render_code_segments():
     """Render all code segments organized by concept"""
     try:
-        # Get database instance
+        # Get database instance and segments
         db = populate_database()
-        
-        # Get all segments
         segments = db.code_library.get_all_segments()
         
         # Group segments by concept
         concept_segments = defaultdict(list)
+        uncategorized = []
         
-        # Initialize all possible concepts from REPO_PATHS
-        all_concepts = set(REPO_PATHS.keys())
-        
-        # Group segments by concept with extensive logging
+        # Process each segment
         for segment in segments:
-            logger.info(f"Processing segment: {segment.title}")
-            # Handle both direct concepts and analyzed concepts
-            all_segment_concepts = set()
-            
-            # Add concepts from segment.concepts dictionary
+            categorized = False
             if hasattr(segment, 'concepts') and segment.concepts:
-                for concept_category, concept_items in segment.concepts.items():
+                for concept_category, _ in segment.concepts.items():
                     concept_segments[concept_category].append(segment)
-                    all_segment_concepts.add(concept_category)
-                    logger.info(f"Added segment to concept category: {concept_category}")
+                    categorized = True
             
-            # Check title for additional concept matching
-            segment_title_lower = segment.title.lower()
-            for concept in all_concepts:
-                concept_terms = concept.replace('_', ' ').lower().split()
-                if any(term in segment_title_lower for term in concept_terms):
-                    concept_segments[concept].append(segment)
-                    all_segment_concepts.add(concept)
-                    logger.info(f"Added segment to concept based on title match: {concept}")
-            
-            if not all_segment_concepts:
-                logger.warning(f"No concepts found for segment: {segment.title}")
-                concept_segments['uncategorized'].append(segment)
+            # If not categorized, add to uncategorized list
+            if not categorized:
+                uncategorized.append(segment)
         
-        # Remove duplicates while preserving order
+        # Remove duplicates in each category
         for concept in concept_segments:
             concept_segments[concept] = list({s.title: s for s in concept_segments[concept]}.values())
         
-        # Create organized category structure
+        # Define categories and their concepts
         categories = {
             "Core Concepts": [
-                "quantum_states", "quantum_gates", "quantum_circuits", "quantum_measurement",
-                "quantum_entanglement", "quantum_teleportation", "quantum_information"
+                "quantum_states", "quantum_gates", "quantum_circuits", 
+                "quantum_measurement", "quantum_entanglement"
             ],
             "Implementation": [
-                "quantum_error_correction", "quantum_optimization", "quantum_algorithms",
-                "quantum_simulation", "quantum_control", "quantum_verification",
-                "quantum_compilation", "quantum_noise", "quantum_decoherence"
+                "quantum_error_correction", "quantum_optimization",
+                "quantum_algorithms", "quantum_simulation"
             ],
             "Applications": [
-                "quantum_machine_learning", "quantum_chemistry", "quantum_finance",
-                "quantum_cryptography", "quantum_optimization_methods", "quantum_ml_applications",
-                "quantum_sensing", "quantum_metrology"
+                "quantum_machine_learning", "quantum_chemistry",
+                "quantum_finance", "quantum_cryptography"
             ],
-            "Hardware": [
-                "quantum_hardware", "quantum_superconducting", "quantum_ion_traps",
-                "quantum_neutral_atoms", "quantum_photonics"
-            ],
-            "Error Management": [
-                "quantum_error_correction", "quantum_error_mitigation",
-                "quantum_error_bounds", "quantum_fault_tolerance"
-            ],
-            "System Integration": [
-                "quantum_classical_interface", "quantum_networking",
-                "quantum_communications", "quantum_memory"
-            ],
-            "Advanced Topics": [
-                "quantum_topology", "quantum_field_theory", "quantum_materials",
-                "quantum_thermodynamics", "quantum_foundations"
-            ],
-            "Development Tools": [
-                "quantum_debugging", "quantum_visualization", "quantum_benchmarking",
-                "quantum_verification", "quantum_validation"
+            "System Components": [
+                "quantum_memory", "quantum_networking",
+                "quantum_control", "quantum_classical_interface"
             ]
         }
         
-        # Display segments organized by categories
-        st.title("Quantum Computing Code Repository")
-        st.markdown("""
-        This section contains all quantum computing code segments organized by category.
-        Each segment includes its implementation details and related documentation.
-        """)
+        # Create tabs
+        st.title("Quantum Computing Code Segments")
+        tabs = st.tabs(list(categories.keys()) + ["Uncategorized"])
         
-        # Create tabs for each major category
-        tabs = st.tabs(list(categories.keys()))
-        
-        # Render segments in each category tab
-        for tab, (category, concepts) in zip(tabs, categories.items()):
-            with tab:
+        # Render each category in its tab
+        for idx, (category, concepts) in enumerate(categories.items()):
+            with tabs[idx]:
                 st.header(category)
-                
-                # Display segments for each concept in this category
                 for concept in concepts:
-                    if concept in concept_segments and concept_segments[concept]:
-                        with st.expander(f"{concept.replace('_', ' ').title()} ({len(concept_segments[concept])} segments)"):
-                            for segment in concept_segments[concept]:
-                                col1, col2 = st.columns([3, 1])
-                                with col1:
-                                    st.markdown(f"### {segment.title}")
-                                with col2:
-                                    if segment.related_doc:
-                                        st.info("📝 Has documentation")
-                                
-                                # Show code with syntax highlighting
+                    if concept in concept_segments:
+                        segments_list = concept_segments[concept]
+                        with st.expander(f"{concept.replace('_', ' ').title()} ({len(segments_list)} segments)"):
+                            for segment in segments_list:
+                                st.markdown(f"### {segment.title}")
                                 st.code(segment.content, language=segment.language)
-                                
-                                # Show metadata
                                 if segment.related_doc:
-                                    with st.expander("View Related Documentation"):
+                                    with st.expander("View Documentation"):
                                         st.markdown(segment.related_doc)
-                                
                                 st.markdown("---")
         
-        # Display statistics in sidebar
-        st.sidebar.markdown("### Repository Statistics")
-        st.sidebar.metric("Total Code Segments", len(segments))
-        st.sidebar.metric("Concepts Covered", len([c for c in concept_segments if concept_segments[c]]))
+        # Render uncategorized segments
+        with tabs[-1]:
+            st.header("Uncategorized Segments")
+            for segment in uncategorized:
+                with st.expander(segment.title):
+                    st.code(segment.content, language=segment.language)
+                    if segment.related_doc:
+                        with st.expander("View Documentation"):
+                            st.markdown(segment.related_doc)
+                    st.markdown("---")
         
-        # Show concept distribution
-        st.sidebar.markdown("### Segment Distribution")
-        concept_counts = {k: len(v) for k, v in concept_segments.items() if v}
+        # Display statistics
+        st.sidebar.markdown("### Statistics")
+        st.sidebar.metric("Total Segments", len(segments))
+        st.sidebar.metric("Categorized", len(segments) - len(uncategorized))
+        st.sidebar.metric("Uncategorized", len(uncategorized))
+        
+        # Display distribution chart
+        concept_counts = {k: len(v) for k, v in concept_segments.items()}
         if concept_counts:
-            # Create a bar chart of segment distribution
-            import plotly.graph_objects as go
-            
-            concept_names = list(concept_counts.keys())
-            counts = list(concept_counts.values())
-            
             fig = go.Figure(data=[go.Bar(
-                x=counts,
-                y=[c.replace('_', ' ').title() for c in concept_names],
+                x=list(concept_counts.values()),
+                y=[k.replace('_', ' ').title() for k in concept_counts.keys()],
                 orientation='h'
             )])
-            
             fig.update_layout(
                 title="Segments per Concept",
-                xaxis_title="Number of Segments",
-                yaxis_title="Concept",
-                height=max(400, len(concept_counts) * 20)
+                height=max(400, len(concept_counts) * 30)
             )
-            
             st.sidebar.plotly_chart(fig, use_container_width=True)
-        
+            
     except Exception as e:
         logger.error(f"Error rendering code segments: {str(e)}", exc_info=True)
         st.error(f"Error displaying code segments: {str(e)}")
-        raise
 
 def debug_documentation_viewer():
-    """Debug documentation viewer with integrated code segments"""
+    """Debug documentation viewer"""
     try:
         st.title("Debug Documentation")
-        
-        # Create tabs for different views
-        tab_names = ["Code Segments", "Documentation Analysis", "System Status"]
-        tabs = st.tabs(tab_names)
-        
-        with tabs[0]:
-            render_code_segments_by_concept()
-            
-        with tabs[1]:
-            # Documentation analysis
-            st.subheader("Documentation Analysis")
-            doc_db = populate_database()
-            documents = doc_db.get_all_documents()
-            
-            # Display document statistics
-            st.metric("Total Documents", len(documents))
-            
-            # Display document list
-            for doc in documents:
-                with st.expander(doc.title):
-                    st.write(doc.content)
-                    st.json(doc.concepts)
-                    if doc.related_file:
-                        st.info(f"Related file: {doc.related_file}")
-                        
-        with tabs[2]:
-            # System status information
-            st.subheader("System Status")
-            status_metrics = {
-                "Database Status": "Active",
-                "Code Library": "Initialized",
-                "Documentation System": "Running"
-            }
-            
-            for metric, value in status_metrics.items():
-                st.metric(metric, value)
-                
+        render_code_segments()
     except Exception as e:
+        logger.error(f"Error in debug documentation viewer: {str(e)}", exc_info=True)
         st.error(f"Error in debug documentation viewer: {str(e)}")
-        logger.error(f"Error in debug_documentation_viewer: {str(e)}", exc_info=True)
 
 @st.cache_data
 def get_implementation_details(concept: str) -> str:
