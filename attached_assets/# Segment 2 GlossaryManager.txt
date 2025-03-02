@@ -1,0 +1,47 @@
+# Segment 2: GlossaryManager
+# Description: Manages glossary data retrieval based on operation types using a mock HashCache.
+
+from typing import Dict, Optional
+import os
+
+class HashCache:
+    def __init__(self, video_file):
+        # Mock data since actual video processing isn't feasible on Replit
+        self.data = {"key1": "value1", "key2": "value2"}
+
+    def get_data(self, query_hash):
+        return self.data.get(query_hash, None)
+
+class GlossaryManager:
+    def __init__(self):
+        self.glossaries: Dict[str, HashCache] = {}
+
+    def load_glossary(self, version: str) -> 'HashCache':
+        if version not in self.glossaries:
+            video_file = f"glossary_{version}.mp4"
+            # On Replit, simulate loading with mock data if file doesn't exist
+            if not os.path.exists(video_file):
+                print(f"Warning: {video_file} not found. Using mock data.")
+            self.glossaries[version] = HashCache(video_file)
+        return self.glossaries[version]
+
+    def get_data(self, operation_type: str, query_hash: str) -> Optional[str]:
+        version = select_glossary_for_operation(operation_type)
+        glossary = self.load_glossary(version)
+        return glossary.get_data(query_hash)
+
+def select_glossary_for_operation(operation_type: str) -> str:
+    if operation_type == 'probabilistic':
+        return "2.1"
+    elif operation_type == 'permutation':
+        return "3.0"
+    return "1.0"
+
+if __name__ == "__main__":
+    manager = GlossaryManager()
+    data = manager.get_data('probabilistic', 'key1')
+    print(f"Retrieved data: {data}")  # Should print "value1"
+    data = manager.get_data('permutation', 'key2')
+    print(f"Retrieved data: {data}")  # Should print "value2"
+    data = manager.get_data('default', 'key3')
+    print(f"Retrieved data: {data}")  # Should print "None"
