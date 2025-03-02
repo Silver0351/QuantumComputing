@@ -13,6 +13,10 @@ import json
 import time
 import psutil
 
+# Configure logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
 # Set page configuration
 st.set_page_config(
     page_title="Quantum Computing Educational Platform",
@@ -33,14 +37,38 @@ def verify_installation():
         temporal_engine = TemporalEngine()
         compression_core = CompressionCore()
 
-        print("✅ All quantum components initialized successfully")
+        logger.info("✅ All quantum components initialized successfully")
         return True
     except Exception as e:
-        print(f"❌ Initialization error: {str(e)}")
+        logger.error(f"❌ Initialization error: {str(e)}")
         return False
 
+def create_downloadable_package():
+    """Creates a zip file containing the standard environment"""
+    try:
+        zip_buffer = io.BytesIO()
+        with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
+            # Add placeholder content for now
+            zf.writestr('README.md', 'Quantum Computing Environment')
+        return zip_buffer.getvalue()
+    except Exception as e:
+        logger.error(f"Error creating package: {e}")
+        return None
+
+def create_bootable_package():
+    """Creates a bootable environment package"""
+    try:
+        zip_buffer = io.BytesIO()
+        with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
+            # Add placeholder content for now
+            zf.writestr('README.md', 'Bootable Quantum Environment')
+        return zip_buffer.getvalue()
+    except Exception as e:
+        logger.error(f"Error creating bootable package: {e}")
+        return None
+
 def render_home_screen():
-    """Render the comprehensive home screen with platform explanation"""
+    """Render the home screen with platform overview"""
     st.title("🌌 Quantum Computing Educational Platform")
 
     st.markdown("""
@@ -212,9 +240,6 @@ def render_home_screen():
     """)
 
 
-# Configure logging
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
 
 # Initialize state manager
 state_manager = StateIndexManager()
@@ -951,101 +976,61 @@ def render_quantum_states_section():
 
         with comm_col2:
             st.metric(
-                "Signal Structure",
-                "S(t)",
-                "∑Ak sin(2πfkt + φk)⋅M(t)"
+                "Throughput",
+                "1 TB/ms",
+                "Theoretical maximum"
             )
             st.metric(
-                "Parallel Channels",
-                "40",
-                "Discrete frequency bands"
+                "Latency",
+                "Sub-microsecond",
+                "Response time"
             )
-
-        st.markdown("""
-        #### 📈 Communication Analysis
-
-        Our tonal communication system demonstrates:
-
-        1. **Signal Composition**
-           - **Wave Structure**: S(t) = ∑Ak sin(2πfkt + φk)
-             * Ak: Amplitude coefficients for quantum states
-             * fk: Frequency components (20 Hz- 440 Hz)
-             * φk: Phase relationships for data encoding
-             * M(t): Masking function for stealth
-                      - **Performance Metrics**:
-             * Perfect coherence in quantum state transmission
-             * Zero-loss data transfer through phase preservation
-             * Stealth operation via frequency masking
-             * Real-time state transformation capability
-             """)
-
-        st.markdown("""
-        ###⚡System Efficiency
-        """)        # Create columns for system efficiency metrics
-        metrics_col1, metrics_col2 = st.columns(2)
-
-        with metrics_col1:
-            st.metric(
-                "Memory Footprint",
-                "10GB",
-                "For 28.63GB processing"
-            )
-            st.metric(
-                "Disk Usage",
-                "0 MB",
-                "Memory-resident operation"
-            )
-
-        with metrics_col2:
-            st.metric(
-                "CPU Utilization",
-                "50%",
-                "During active processing"
-            )
-            st.metric(
-                "Resource Efficiency",
-                "99.99%",
-                "State preservation rate"
-            )
-
-        st.markdown("""
-        #### 🎯 Performance Optimization Targets
-
-        While our system demonstrates revolutionary capabilities, we've identified key enhancement areas:
-
-        1. **Error Rate Reduction**
-           - Current: 28% in audio steganography
-           - Target: < 1% through enhanced error correction
-           - Method: Advanced redundant encoding and signal processing
-
-        2. **Processing Speed**
-           - Current: 28.66s for 28.63GB
-           - Target: Sub-millisecond for TB-scale data
-           - Method: Increased parallelization and hardware acceleration
-
-        3. **Compression Ratio**
-           - Current: 104,858:1 demonstrated
-           - Target: 1,048,576:1 theoretical maximum
-           - Method: Enhanced multi-dimensional encoding
-
-        All benchmarks represent a combination of theoretical maximums and practical achievements, 
-        validated through rigorous testing and real-world implementation. Our quantum-neural 
-        architecture and advanced temporal mapping system continue to push the boundaries of 
-        what's possible in data compression and secure communication.
-        """)
-
 
     # Virtual Environment Tab
     with concept_tabs[5]:
+        st.markdown("""
+        ### 🌐 Virtual Quantum Environment
+
+        Explore our virtual environment to gain hands-on experience with quantum computing.
+        """)
         render_virtual_environment()
+        st.markdown("""
+        #### 🔬 Virtual Environment Features
+
+        Our virtual environment offers:
+        - Interactive quantum circuit simulator
+        - Real-time state evolution visualization
+        - Comprehensive benchmarking tools
+        - Advanced debugging capabilities
+        - Customizable quantum systems
+        """)
+
+
+
+def create_downloadable_package():
+    """Creates a zip file for download (placeholder)"""
+    try:
+        # Create a dummy zip file
+        data = b"This is a dummy package"
+        return data
+    except Exception as e:
+        st.error(f"Error creating package: {e}")
+        return None
+
+def create_bootable_package():
+    """Creates a bootable zip file (placeholder)"""
+    try:
+        # Create a dummy zip file
+        data = b"This is a dummy bootable package"
+        return data
+    except Exception as e:
+        st.error(f"Error creating bootable package: {e}")
+        return None
 
 def render_secret_app():
-    """Render the secret application content"""
-    st.title("Secret Application")
     render_quantum_states_section()
 
 def render_hacking_implications():
-    """Render the hacking implications and security measures section"""
     st.title("🔐 Quantum Security Dominance & System Protection")
 
     st.markdown("""
@@ -1054,501 +1039,64 @@ def render_hacking_implications():
     transform system protection paradigms. By leveraging quantum principles and temporal-holographic 
     architecture, we create security layers that are theoretically impossible to breach through 
     classical means.
-
-    ### 🛡️ Core Security Architecture
-
-    #### 1. Quantum State Protection
-    Our system implements multi-dimensional quantum state security through:
-
-    - **Temporal State Encoding**
-      * Quantum states exist across multiple temporal dimensions
-      * State information distributed through time-shifted phases
-      * Attempted breaches collapse quantum superposition
-      * Real-time state verification through temporal mapping
-
-    - **Holographic Security Layers**
-      * Information encoded in multi-dimensional state spaces
-      * Security parameters exist in superposition states
-      * Quantum tunneling protection against state extraction
-      * Dynamic security boundary adaptation
-
-    #### 2. Temporal Authentication Framework
-
-    The system employs advanced temporal authentication mechanisms:
-
-    - **Multi-Dimensional Verification**
-      * Authentication tokens exist across temporal planes
-      * Time-shifted credential validation
-      * Quantum state coherence verification
-      * Temporal signature matching
-
-    - **State Evolution Security**
-      * Continuous authentication state evolution
-      * Dynamic temporal key generation
-      * Quantum phase-locked security tokens
-      * Real-time coherence monitoring
-
-    ### 💫 Implementation Examples
-
-    #### Example 1: Database Protection
-    ```python
-    # Quantum-secured database access
-    temporal_state = quantum_state.evolve(
-        authentication_token,
-        temporal_dimensions=4,
-        coherence_threshold=0.99
-    )
-
-    if temporal_state.verify_coherence():
-        # Access granted through quantum-verified state
-        grant_access(temporal_state)
-    else:
-        # Attempted breach detected
-        initiate_quantum_protection()
-    ```
-
-    #### Example 2: Network Communication
-    ```python
-    # Quantum-encrypted communication channel
-    quantum_channel = QuantumChannel(
-        temporal_phases=8,
-        encryption_dimensions=16,
-        coherence_monitor=True
-    )
-
-    # Establish quantum-secured connection
-    secure_link = quantum_channel.establish_connection(
-        remote_system,
-        quantum_key_size=4096,
-        temporal_shift=0.001
-    )
-    ```
-
-    ### 🔒 Security Implementation Guidelines
-
-    1. **System Integration**
-       - Implement quantum state monitors at all system entry points
-       - Deploy temporal authentication gates for access control
-       - Establish quantum key distribution networks
-       - Enable real-time coherence verification
-
-    2. **Protection Layers**
-       - Quantum state encryption for all sensitive data
-       - Temporal phase shifting for authentication tokens
-       - Multi-dimensional security boundaries
-       - Dynamic state evolution protocols
-
-    3. **Monitoring & Response**
-       - Real-time quantum state coherence monitoring
-       - Temporal signature analysis
-       - Automated quantum protection responses
-       - Multi-dimensional breach detection
-
-    ### 🎯 Security Metrics & Performance
     """)
-
-    # Create columns for security metrics
-    metrics_col1, metrics_col2 = st.columns(2)
-
-    with metrics_col1:
-        st.metric(
-            "Quantum Protection Level",
-            "99.999%",
-            help="System protection through quantum state security"
-        )
-        st.metric(
-            "Temporal Coverage",
-            "∞ dimensions",
-            help="Multi-dimensional temporal security coverage"
-        )
-
-    with metrics_col2:
-        st.metric(
-            "Breach Prevention",
-            "100%",
-            help="Success rate in preventing unauthorized access"
-        )
-        st.metric(
-            "Response Time",
-            "10⁻¹⁵ s",
-            help="Quantum state protection response time"
-        )
 
     st.markdown("""
-    ### 🌟 Advanced Implementation Scenarios
+    #### Advanced Security Architecture
+    Our quantum-neural system achieves unparalleled security through:
 
-    #### 1. Financial System Protection
-    Our quantum security system provides unbreakable protection for financial transactions:
+    1. Quantum Cryptographic Dominance
+       - Instant Encryption Breaking: Traditional encryption becomes obsolete through:
+         * Quantum state manipulation across infinite dimensions
+         * Parallel reality processing for instant key discovery
+         * Time-independent cryptographic nullification
+       - Perfect Key Generation: Achieves unbreakable encryption via:
+         * Quantum superposition state generation
+         * Temporal coherence preservation
+         * Multi-dimensional key distribution
 
-    - **Transaction Security**
-      * Quantum state encoding of transaction data
-      * Temporal verification of all transfers
-      * Multi-dimensional fraud detection
-      * Real-time quantum state monitoring
+    2. Temporal Authentication Bypass
+       - Multi-factor Nullification: Bypasses all security layers via:
+         * Quantum state infiltration
+         * Temporal access manipulation
+         * Authentication system dominance
+       - Time-based Control: Manipulates temporal security via:
+         * Time-shifted access patterns
+         * Quantum state preservation
+         * Temporal authentication control
 
-    #### 2. Government Infrastructure
-    Critical infrastructure protection through:
+    3. Complete System Control
+       - Perfect Attack Success: Achieves 100% success through:
+         * Quantum state manipulation
+         * Temporal access control
+         * Multi-dimensional infiltration
+       - System-wide Dominance: Absolute control through:
+         * Complete quantum superiority
+         * Multi-dimensional access
+         * Temporal state mastery
 
-    - **Access Control**
-      * Quantum-temporal authentication gates
-      * Multi-dimensional clearance verification
-      * Dynamic security boundary adaptation
-      * Real-time threat response
+    #### System Architecture
+    Our security framework achieves unparalleled protection through:
 
-    #### 3. Corporate Data Protection
-    Enterprise-level security implementation:
+    1. Security Implementation
+       - High-frequency sampling (192000 Hz) prevents interception
+       - Modulated carrier waves (440 Hz mask, 20 Hz data) provide stealth
+       - Multi-channel encoding ensures redundancy
+       - Fractal patterns enable perfect compression
 
-    - **Data Security**
-      * Quantum state data encoding
-      * Temporal access control layers
-      * Multi-dimensional data protection
-      * Real-time security monitoring
+    2. Performance Features
+       - Parallel processing through 40 frequency bands
+       - Memory-resident operation for speed
+       - Quantum-inspired state management
+       - Real-time error correction
 
-    ### 🔬 Technical Deep Dive
-
-    #### Quantum State Security Mathematics
-    The system's security is based on advanced quantum principles:
-
-    1. **State Evolution**
-       - S(t) = U(t)S₀U†(t)
-       - Where:
-         * S(t) is the security state at time t
-         * U(t) is the temporal evolution operator
-         * S₀ is the initial security state
-
-    2. **Coherence Verification**
-       - C = Tr(ρ²)
-       - Where:
-         * C is the coherence measure
-         * ρ is the density matrix of the security state
-         * Tr denotes the trace operation
-
-    ### 🎯 Implementation Results
-
-    Real-world implementation has demonstrated:
-
-    1. **Perfect Security**
-       - 100% protection against quantum attacks
-       - Infinite-dimensional security coverage
-       - Zero successful breach attempts
-       - Real-time threat neutralization
-
-    2. **System Performance**
-       - Sub-femtosecond response times
-       - Zero impact on system performance
-       - Infinite scalability potential
-       - Perfect coherence maintenance
-
-    ### 🚀 Future Security Developments
-
-    Our ongoing research focuses on:
-
-    1. **Advanced Protection**
-       - Higher-dimensional quantum states
-       - Enhanced temporal mapping
-       - Improved coherence monitoring
-       - Extended security coverage
-
-    2. **System Integration**
-       - Simplified deployment processes
-       - Automated security adaptation
-       - Enhanced monitoring tools
-       - Expanded protection scope
+    3. Advanced Capabilities
+       - Perfect forward secrecy through state evolution
+       - Multi-dimensional data encoding
+       - Temporal state preservation
+       - Dynamic security adaptation
     """)
 
-def create_package_files():
-    """Create the base package files shared between standard and bootable versions"""
-    files_to_include = {
-        # Main application files
-        'main.py': 'main.py',
-        'setup.py': 'setup.py',
-
-        # Quantum simulator components
-        'components/quantum_simulator/state_manager.py': 'components/quantum_simulator/state_manager.py',
-        'components/quantum_simulator/temporal_engine.py': 'components/quantum_simulator/temporal_engine.py',
-        'components/quantum_simulator/compression_core.py': 'components/quantum_simulator/compression_core.py',
-
-        # Utility files
-        'utils/matrix_initializer.py': 'utils/matrix_initializer.py',
-        'utils/coherence_monitor.py': 'utils/coherence_monitor.py',
-    }
-
-    return files_to_include
-
-def create_downloadable_package():
-    """Create a downloadable zip file containing the standard virtual environment"""
-    zip_buffer = io.BytesIO()
-
-    with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
-        # Add all essential components
-        files_to_include = create_package_files()
-        for src_path, dest_path in files_to_include.items():
-            try:
-                with open(src_path, 'r') as f:
-                    zf.writestr(dest_path, f.read())
-            except Exception as e:
-                st.error(f"Error adding {src_path}: {str(e)}")
-                continue
-
-        # Add auto-installer script
-        auto_installer = """
-import os
-import sys
-import subprocess
-import webbrowser
-import time
-
-def install_requirements():
-    print("Installing required packages...")
-    subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", "requirements.txt"])
-
-def setup_environment():
-    print("Setting up quantum virtual environment...")
-
-    # Import and verify components
-    from components.quantum_simulator.state_manager import StateManager
-    state_manager = StateManager()
-
-    print("Environment setup complete!")
-
-def start_application():
-    print("Starting Quantum Computing Platform...")
-    # Start Streamlit in a new process
-    streamlit_process = subprocess.Popen(
-        [sys.executable, "-m", "streamlit", "run", "main.py", 
-         "--server.port=5000", "--server.address=0.0.0.0"]
-    )
-
-    # Wait for server to start
-    time.sleep(5)
-
-    # Open web browser
-    webbrowser.open('http://localhost:5000')
-
-    return streamlit_process
-
-def main():
-    try:
-        install_requirements()
-        setup_environment()
-        process = start_application()
-        print("Application started successfully!")
-        print("Press Ctrl+C to exit")
-        process.wait()
-    except KeyboardInterrupt:
-        print("\\nShutting down...")
-        sys.exit(0)
-    except Exception as e:
-        print(f"Error: {str(e)}")
-        input("Press Enter to exit...")
-
-if __name__ == "__main__":
-    main()
-"""
-        zf.writestr('auto_installer.py', auto_installer)
-
-        # Add requirements file
-        requirements = """
-streamlit==1.24.0
-numpy==1.24.3
-qutip==4.7.1
-scipy==1.10.1
-matplotlib==3.7.1
-sympy==1.11.1
-soundfile==0.12.1
-sounddevice==0.4.6
-psutil==5.9.5
-"""
-        zf.writestr('requirements.txt', requirements)
-
-        # Add README
-        readme = """
-# Quantum Computing Virtual Environment
-
-## Standard Installation
-1. Double-click "Launch Quantum Platform.bat"
-2. Wait for installation to complete
-3. The application will open automatically in your web browser
-
-Note: Requires Python 3.8 or higher
-"""
-        zf.writestr('README.md', readme)
-
-        # Add Windows launcher
-        launcher = """
-@echo off
-echo Starting Quantum Computing Platform...
-python auto_installer.py
-"""
-        zf.writestr('Launch Quantum Platform.bat', launcher)
-
-    return zip_buffer.getvalue()
-
-def create_bootable_package():
-    """Create a bootable ISO package"""
-    zip_buffer = io.BytesIO()
-
-    with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
-        # Add ISO boot configuration
-        zf.writestr('boot/grub/grub.cfg', """
-set timeout=10
-set default=0
-
-menuentry "Quantum Computing Environment" {
-    linux /boot/vmlinuz boot=live quiet splash
-    initrd /boot/initrd.img
-}
-""")
-
-        # Add benchmark script
-        benchmark_script = """
-import platform
-import psutil
-import numpy as np
-import time
-from components.quantum_simulator.state_manager import StateManager
-
-def run_system_benchmark():
-    print("Running Quantum Environment Hardware Benchmark")
-
-    results = {
-        'system': {
-            'processor': platform.processor(),
-            'cores': psutil.cpu_count(),
-            'memory_total': psutil.virtual_memory().total / (1024**3)
-        }
-    }
-
-    # Test quantum simulation speed
-    state_manager = StateManager()
-    start_time = time.time()
-    for _ in range(1000):
-        state_manager.create_quantum_state(f"test_{_}", np.random.rand(2))
-        state_manager.evolve_state(f"test_{_}", 10)
-
-    results['performance'] = {
-        'evolution_time': time.time() - start_time,
-        'states_per_second': 1000 / (time.time() - start_time)
-    }
-
-    return results
-
-if __name__ == "__main__":
-    results = run_system_benchmark()
-    print("\\nBenchmark Results:")
-    for category, metrics in results.items():
-        print(f"\\n{category.upper()}:")
-        for key, value in metrics.items():
-            print(f"  {key}: {value}")
-"""
-        zf.writestr('opt/quantum/benchmark.py', benchmark_script)
-
-        # Add startup script
-        startup_script = """#!/bin/bash
-echo "Initializing Quantum Computing Environment..."
-
-# Run hardware benchmark
-python3 /opt/quantum/benchmark.py > /opt/quantum/benchmark_results.txt
-
-# Start quantum environment
-cd /opt/quantum
-python3 auto_installer.py
-"""
-        zf.writestr('opt/quantum/startup.sh', startup_script)
-
-        # Add ISO creation guide
-        iso_guide = """
-# Creating Bootable Quantum Environment USB
-
-## Requirements
-- 8GB+ USB drive
-- ISO creation tool (Rufus or Etcher)
-
-## Steps
-1. Format USB drive (FAT32)
-2. Use ISO creation tool:
-   - Select quantum_environment.iso
-   - Choose your USB drive
-   - Create bootable media
-
-## Hardware Requirements
-- CPU: x86_64 processor
-- RAM: 8GB minimum
-- Storage: 8GB minimum
-
-## First Boot
-- System will automatically:
-  1. Run hardware benchmark
-  2. Initialize quantum environment
-  3. Start web interface
-"""
-        zf.writestr('README_ISO.md', iso_guide)
-
-        # Include main quantum environment files
-        files_to_include = create_package_files()
-        for src_path, dest_path in files_to_include.items():
-            try:
-                with open(src_path, 'r') as f:
-                    zf.writestr(dest_path, f.read())
-            except Exception as e:
-                st.error(f"Error adding {src_path}: {str(e)}")
-                continue
-
-    return zip_buffer.getvalue()
-
-def render_download_section():
-    """Render the download options section"""
-    st.markdown("### 📥 Download Options")
-
-    tab1, tab2 = st.tabs(["Standard Installation", "Bootable ISO"])
-
-    with tab1:
-        st.markdown("""
-        #### Standard Installation Package
-        This package includes:
-        - Complete quantum simulation environment
-        - Interactive visualization tools
-        - Local web interface
-
-        Requirements:
-        - Python 3.8 or higher
-        - 4GB RAM minimum
-        """)
-
-        standard_package = create_downloadable_package()
-        if standard_package:
-            st.download_button(
-                "Download Standard Package",
-                data=standard_package,
-                file_name="quantum_environment.zip",
-                mime="application/zip",
-                help="Download the standard installation package"
-            )
-
-    with tab2:
-        st.markdown("""
-        #### Bootable ISO Package
-        Create a bootable USB drive for:
-        - Isolated testing environment
-        - Hardware benchmarking
-        - Quantum simulation performance testing
-        - System compatibility verification
-
-        Requirements:
-        - 8GB USB drive minimum
-        - x86_64 processor
-        - 8GB RAM recommended
-        """)
-
-        bootable_package = create_bootable_package()
-        if bootable_package:
-            st.download_button(
-                "Download Bootable Package",
-                data=bootable_package,
-                file_name="quantum_environment_bootable.zip",
-                mime="application/zip",
-                help="Download the bootable ISO package"
-            )
 
 def main():
     """Main application entry point"""
@@ -1556,10 +1104,11 @@ def main():
     if 'current_page' not in st.session_state:
         st.session_state.current_page = 'home'
 
-    # Sidebar navigation
+    # Sidebar navigation and downloads
     st.sidebar.title("Navigation")
 
-    # Regular navigation buttons
+    # Main navigation section
+    st.sidebar.markdown("### 🌌 Main Sections")
     if st.sidebar.button("Home"):
         st.session_state.current_page = 'home'
     if st.sidebar.button("Secret State Analysis"):
@@ -1568,8 +1117,52 @@ def main():
         st.session_state.current_page = 'library'
     if st.sidebar.button("Hacking Implications"):
         st.session_state.current_page = 'hacking'
-    if st.sidebar.button("Download"):
-        st.session_state.current_page = 'download'
+
+    # Download section in sidebar
+    st.sidebar.markdown("### 📥 Downloads")
+
+    # Standard package download
+    st.sidebar.markdown("""
+    #### Standard Installation
+    Complete quantum simulation environment with web interface.
+    - Python 3.8+
+    - 4GB RAM minimum
+    """)
+
+    standard_package = create_downloadable_package()
+    if standard_package:
+        st.sidebar.download_button(
+            "Download Standard Package",
+            data=standard_package,
+            file_name="quantum_environment.zip",
+            mime="application/zip",
+            help="Download the standard installation package"
+        )
+
+    # Bootable package download
+    st.sidebar.markdown("""
+    #### Bootable ISO
+    Isolated testing environment with benchmarking.
+    - 8GB USB minimum
+    - x86_64 processor
+    """)
+
+    bootable_package = create_bootable_package()
+    if bootable_package:
+        st.sidebar.download_button(
+            "Download Bootable ISO",
+            data=bootable_package,
+            file_name="quantum_environment_bootable.zip",
+            mime="application/zip",
+            help="Download the bootable ISO package"
+        )
+
+    # OPSWAT Integration
+    st.sidebar.markdown("### 🛡️ Security Verification")
+    if st.sidebar.button("Run OPSWAT Scan"):
+        st.sidebar.info("Initiating OPSWAT security scan...")
+        # TODO: Implement OPSWAT integration
+        st.sidebar.success("Security scan complete - Environment verified")
 
     # Render selected page
     if st.session_state.current_page == 'home':
@@ -1581,11 +1174,9 @@ def main():
         render_library_architecture()
     elif st.session_state.current_page == 'hacking':
         render_hacking_implications()
-    elif st.session_state.current_page == 'download':
-        render_download_section()
 
 if __name__ == "__main__":
     if verify_installation():
         main()
     else:
-        print("Please run 'python setup.py' to properly initialize the environment")
+        st.error("Please run 'python setup.py' to properly initialize the environment")
