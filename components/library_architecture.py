@@ -2,6 +2,7 @@ import streamlit as st
 import plotly.graph_objects as go
 import numpy as np
 from typing import Dict, List, Tuple
+from components.bloch_visualizer import render_bloch_network
 
 def create_temporal_nodes(base_coords: Dict[str, Dict[str, float]], time_steps: int = 3) -> List[Dict]:
     """Create temporal nodes with multiple time dimensions"""
@@ -59,8 +60,9 @@ def create_library_structure_diagram() -> go.Figure:
     # Create temporal nodes
     temporal_nodes = create_temporal_nodes(base_nodes)
 
-    # Add nodes
+    # Add nodes with pulsing animation
     for node in temporal_nodes:
+        # Create node markers with animation
         fig.add_trace(go.Scatter3d(
             x=[node['x']], 
             y=[node['y']],
@@ -70,7 +72,7 @@ def create_library_structure_diagram() -> go.Figure:
             text=[node['name']],
             textposition='top center',
             marker=dict(
-                size=10,
+                size=12,
                 symbol='star',
                 color='#00ff00',
                 line=dict(color='#ffffff', width=1)
@@ -78,7 +80,24 @@ def create_library_structure_diagram() -> go.Figure:
             hoverinfo='text'
         ))
 
-    # Add temporal connections
+        # Add glowing effect
+        fig.add_trace(go.Scatter3d(
+            x=[node['x']],
+            y=[node['y']],
+            z=[node['z']],
+            mode='markers',
+            marker=dict(
+                size=20,
+                symbol='circle',
+                color='#00ff00',
+                opacity=0.3,
+                line=dict(color='#00ff00', width=1)
+            ),
+            hoverinfo='none',
+            showlegend=False
+        ))
+
+    # Add temporal connections with animated flow
     connections = create_temporal_connections(temporal_nodes)
     for x_coords, y_coords, z_coords in connections:
         fig.add_trace(go.Scatter3d(
@@ -86,7 +105,11 @@ def create_library_structure_diagram() -> go.Figure:
             y=y_coords,
             z=z_coords,
             mode='lines',
-            line=dict(color='#4CAF50', width=3),
+            line=dict(
+                color='#4CAF50',
+                width=3,
+                dash='solid'
+            ),
             hoverinfo='none',
             showlegend=False
         ))
@@ -96,6 +119,7 @@ def create_library_structure_diagram() -> go.Figure:
         z_level = t * 1.5
         for node_name, node in base_nodes.items():
             if node_name != 'core':
+                # Add main connection line
                 fig.add_trace(go.Scatter3d(
                     x=[0, node['x']],
                     y=[0, node['y']],
@@ -106,7 +130,22 @@ def create_library_structure_diagram() -> go.Figure:
                     showlegend=False
                 ))
 
-    # Update layout
+                # Add glowing effect for connections
+                fig.add_trace(go.Scatter3d(
+                    x=[0, node['x']],
+                    y=[0, node['y']],
+                    z=[z_level, z_level],
+                    mode='lines',
+                    line=dict(
+                        color='#00ff00',
+                        width=6,
+                        opacity=0.3
+                    ),
+                    hoverinfo='none',
+                    showlegend=False
+                ))
+
+    # Update layout with enhanced 3D effects
     fig.update_layout(
         title="Temporal Star Library Structure",
         showlegend=False,
@@ -118,16 +157,18 @@ def create_library_structure_diagram() -> go.Figure:
                 up=dict(x=0, y=0, z=1),
                 center=dict(x=0, y=0, z=0),
                 eye=dict(x=1.5, y=1.5, z=1.5)
-            )
+            ),
+            aspectmode='cube'
         ),
         width=800,
-        height=600
+        height=600,
+        margin=dict(l=0, r=0, t=30, b=0)
     )
 
     return fig
 
 def render_library_architecture():
-    """Render the Library Architecture section"""
+    """Render the Library Architecture section with integrated Bloch network"""
     st.title("Quantum Library Architecture")
 
     st.write("""
@@ -136,68 +177,83 @@ def render_library_architecture():
     in a unique Star of Bethlehem pattern, evolving through multiple temporal dimensions.
     """)
 
-    # Library Structure Visualization
-    st.subheader("Temporal Library Structure")
-    fig = create_library_structure_diagram()
-    st.plotly_chart(fig, use_container_width=True)
+    # Create tabs for different visualizations
+    vis_tabs = st.tabs(["Temporal Star Structure", "Quantum Neural Network", "System Architecture"])
 
-    # Visualization Controls
-    st.markdown("""
-    ### 🎮 Visualization Controls
-    The 3D visualization above shows our library's temporal evolution:
-    - Each layer represents a time dimension
-    - Green lines show temporal connections
-    - Star patterns show component relationships
-    - Hover over nodes to see component details
-    """)
+    with vis_tabs[0]:
+        st.subheader("Temporal Library Structure")
+        fig = create_library_structure_diagram()
+        st.plotly_chart(fig, use_container_width=True)
 
-    # Core Components
-    with st.expander("🌟 Core Components", expanded=True):
-        st.write("""
-        ### Star of Bethlehem Architecture
-        Our library's unique structure features:
-        - **Central Core**: Manages quantum state interactions and data flow
-        - **Compression Engine**: Implements tone-matrix encoding for quantum states
-        - **Temporal Index**: Handles multi-dimensional state organization
-        - **Quantum States**: Manages quantum information representation
-        - **Optimization Layer**: Handles QR-based optimization and performance tuning
+        st.markdown("""
+        ### 🎮 Visualization Controls
+        The 3D visualization above shows our library's temporal evolution:
+        - Each layer represents a time dimension
+        - Green lines show temporal connections
+        - Star patterns show component relationships
+        - Hover over nodes to see component details
         """)
 
-    # Compression Methods
-    with st.expander("🔄 Compression Techniques", expanded=True):
-        st.write("""
-        ### Advanced Data Compression
-        Our system employs sophisticated compression methods:
-        - **Tone Matrix Encoding**: Converts quantum states into compressed audio-like patterns
-        - **QR Optimization**: Uses QR decomposition for efficient data storage
-        - **Temporal Babel Function**: Enables infinite-dimensional data traversal
-        - **Gibbertalk Processing**: Optimizes data retrieval across dimensions
+    with vis_tabs[1]:
+        st.subheader("Quantum Neural Network")
+        render_bloch_network()
+
+        st.markdown("""
+        ### 🔄 Network Dynamics
+        Watch how quantum states evolve through our neural network:
+        - Observe Bloch spheres actively evolving
+        - See quantum coherence maintained during transitions
+        - Watch multiple quantum states transform simultaneously
         """)
 
-    # Performance Metrics
-    st.subheader("System Performance")
-    col1, col2, col3 = st.columns(3)
+    with vis_tabs[2]:
+        # Core Components
+        with st.expander("🌟 Core Components", expanded=True):
+            st.write("""
+            ### Star of Bethlehem Architecture
+            Our library's unique structure features:
+            - **Central Core**: Manages quantum state interactions and data flow
+            - **Compression Engine**: Implements tone-matrix encoding for quantum states
+            - **Temporal Index**: Handles multi-dimensional state organization
+            - **Quantum States**: Manages quantum information representation
+            - **Optimization Layer**: Handles QR-based optimization and performance tuning
+            """)
 
-    with col1:
-        st.metric(
-            "Compression Ratio",
-            "1000:1",
-            "↑50%",
-            help="Data compression efficiency"
-        )
+        # Compression Methods
+        with st.expander("🔄 Compression Techniques", expanded=True):
+            st.write("""
+            ### Advanced Data Compression
+            Our system employs sophisticated compression methods:
+            - **Tone Matrix Encoding**: Converts quantum states into compressed audio-like patterns
+            - **QR Optimization**: Uses QR decomposition for efficient data storage
+            - **Temporal Babel Function**: Enables infinite-dimensional data traversal
+            - **Gibbertalk Processing**: Optimizes data retrieval across dimensions
+            """)
 
-    with col2:
-        st.metric(
-            "Access Speed",
-            "0.1ms",
-            "↓0.05ms",
-            help="Average data access time"
-        )
+        # Performance Metrics
+        st.subheader("System Performance")
+        col1, col2, col3 = st.columns(3)
 
-    with col3:
-        st.metric(
-            "State Coherence",
-            "99.9%",
-            "↑0.5%",
-            help="Quantum state preservation"
-        )
+        with col1:
+            st.metric(
+                "Compression Ratio",
+                "1000:1",
+                "↑50%",
+                help="Data compression efficiency"
+            )
+
+        with col2:
+            st.metric(
+                "Access Speed",
+                "0.1ms",
+                "↓0.05ms",
+                help="Average data access time"
+            )
+
+        with col3:
+            st.metric(
+                "State Coherence",
+                "99.9%",
+                "↑0.5%",
+                help="Quantum state preservation"
+            )

@@ -952,7 +952,7 @@ def render_quantum_states_section():
              * Perfect coherence in quantum state transmission
              * Zero-loss data transfer through phase preservation
              * Stealth operation via frequency masking
-             * Real-time state transformation capability
+             * Real-time statetransformation capability
 
         #### ⚡ System Efficiency
         """)
@@ -1039,6 +1039,9 @@ def main():
         st.session_state.current_page = 'secret'
     if st.sidebar.button("Temporal Library Architecture"):
         st.session_state.current_page = 'temporal'
+    if st.sidebar.button("Library"):
+        st.session_state.current_page = 'library'
+
 
     # Render selected page
     if st.session_state.current_page == 'home':
@@ -1048,6 +1051,9 @@ def main():
     elif st.session_state.current_page == 'temporal':
         st.title("Temporal Library Architecture")
         st.write("Coming soon...")
+    elif st.session_state.current_page == 'library':
+        from components.library_architecture import render_library_architecture
+        render_library_architecture()
 
 if __name__ == "__main__":
     main()
