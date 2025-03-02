@@ -1,0 +1,26 @@
+import numpy as np
+
+class DataEncoder:
+    def __init__(self):
+        self.data_to_sound = {}
+        self.sound_to_data = {}
+
+    def encode_data(self, data):
+        if isinstance(data, list):
+            data = np.array(data)
+        amplitudes = data / np.max(np.abs(data)) if np.max(np.abs(data)) != 0 else data
+        frequencies = np.linspace(20, 20000, len(data))
+        phases = np.random.uniform(0, 2 * np.pi, len(data))
+        time = np.linspace(0, 1, 1000)
+        sine_waves = np.array([amplitudes[i] * np.sin(2 * np.pi * frequencies[i] * time + phases[i]) for i in range(len(data))])
+        data_hash = tuple(data)
+        self.data_to_sound[data_hash] = sine_waves
+        sound_key = (tuple(frequencies), tuple(phases))
+        self.sound_to_data[sound_key] = data
+        return sine_waves
+
+if __name__ == "__main__":
+    encoder = DataEncoder()
+    data = [0.1, 0.5, 0.9]
+    sine_waves = encoder.encode_data(data)
+    print("Encoded sine waves shape:", sine_waves.shape)
