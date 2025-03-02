@@ -74,7 +74,7 @@ def create_library_structure_diagram() -> go.Figure:
             textposition='top center',
             marker=dict(
                 size=12,
-                symbol='star',
+                symbol='circle',  # Changed from 'star' to 'circle'
                 color='#00ff00',
                 line=dict(color='#ffffff', width=1)
             ),
@@ -170,7 +170,7 @@ def create_library_structure_diagram() -> go.Figure:
 
 def render_library_architecture():
     """Render the Library Architecture section with integrated visualizations"""
-    st.title("Quantum Library Architecture")
+    st.title("Temporal Library Architecture") #Renamed Title
 
     st.write("""
     Our quantum computing library implements a sophisticated architecture that combines 

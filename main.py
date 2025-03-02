@@ -227,7 +227,7 @@ def render_quantum_states_section():
         "Compression Systems",
         "Security Applications",
         "Benchmarking",
-        "Virtual Environment"  # New tab added
+        "Virtual Environment"  
     ])
 
     # Quantum Foundations Tab
@@ -954,7 +954,7 @@ def render_quantum_states_section():
              * Stealth operation via frequency masking
              * Real-time statetransformation capability
 
-        #### ⚡ System Efficiency
+        #### ⚡System Efficiency
         """)
 
         # Create columns for system efficiency metrics
@@ -1032,15 +1032,10 @@ def main():
     # Regular navigation
     if st.sidebar.button("Home"):
         st.session_state.current_page = 'home'
-
-    # Advanced access section
-    st.sidebar.markdown("### 🤫 Advanced Access")
-    if st.sidebar.button("Secret Application"):
+    if st.sidebar.button("Secret State Analysis"):
         st.session_state.current_page = 'secret'
-    if st.sidebar.button("Temporal Library Architecture"):
-        st.session_state.current_page = 'temporal'
-    if st.sidebar.button("Library"):
-        st.session_state.current_page = 'library'
+    if st.sidebar.button("Temporal Library Architecture"):  # Changed button name
+        st.session_state.current_page = 'library'  # Keep the page name as 'library'
 
 
     # Render selected page
@@ -1048,10 +1043,7 @@ def main():
         render_home_screen()
     elif st.session_state.current_page == 'secret':
         render_secret_app()
-    elif st.session_state.current_page == 'temporal':
-        st.title("Temporal Library Architecture")
-        st.write("Coming soon...")
-    elif st.session_state.current_page == 'library':
+    elif st.session_state.current_page == 'library':  # Changed from 'temporal' to 'library'
         from components.library_architecture import render_library_architecture
         render_library_architecture()
 
