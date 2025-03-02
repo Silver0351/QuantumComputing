@@ -47,6 +47,18 @@ class SystemBenchmarkMetrics:
     parallel_efficiency: float = 0.7  # Parallel processing efficiency
     io_performance: float = 60.0  # I/O operations performance score
 
+    def to_dict(self):
+        """Convert metrics to dictionary format"""
+        return {
+            'cpu_usage': self.cpu_usage,
+            'memory_usage': self.memory_usage,
+            'processing_speed': self.processing_speed,
+            'quantum_efficiency': self.quantum_efficiency,
+            'error_rate': self.error_rate,
+            'parallel_efficiency': self.parallel_efficiency,
+            'io_performance': self.io_performance
+        }
+
     @classmethod
     def create_default(cls):
         """Create a default metrics object"""
@@ -57,17 +69,25 @@ class SystemBenchmarkMetrics:
         """Create metrics from actual system measurements"""
         try:
             process = psutil.Process()
+            # Get actual CPU and memory metrics
             cpu_percent = psutil.cpu_percent(interval=1)
             memory_percent = process.memory_percent()
+            
+            # Calculate remaining metrics
+            processing_speed = calculate_quantum_processing_speed()
+            quantum_eff = calculate_quantum_coherence()
+            error_rate = calculate_base_error_rate()
+            parallel_eff = 0.8  # Default parallel efficiency
+            io_perf = 75.0  # Default I/O performance
             
             return cls(
                 cpu_usage=cpu_percent,
                 memory_usage=memory_percent,
-                processing_speed=calculate_quantum_processing_speed(),
-                quantum_efficiency=calculate_quantum_coherence(),
-                error_rate=calculate_base_error_rate(),
-                parallel_efficiency=0.8,
-                io_performance=75.0
+                processing_speed=processing_speed,
+                quantum_efficiency=quantum_eff,
+                error_rate=error_rate,
+                parallel_efficiency=parallel_eff,
+                io_performance=io_perf
             )
         except Exception as e:
             logger.error(f"Error creating metrics from system stats: {str(e)}")
@@ -294,6 +314,9 @@ def run_system_benchmarks():
     try:
         # Create metrics object from system measurements
         raw_metrics = SystemBenchmarkMetrics.from_system_stats()
+        if not raw_metrics:
+            logger.warning("Failed to get system metrics, using defaults")
+            raw_metrics = SystemBenchmarkMetrics.create_default()
         
         return {
             'Processing Speed': raw_metrics.processing_speed,
@@ -329,15 +352,22 @@ def get_optimization_recommendations(benchmark_results):
         return []
 
     try:
-        raw_metrics = benchmark_results.get('raw_metrics')
-        if not raw_metrics or not isinstance(raw_metrics, SystemBenchmarkMetrics):
-            logger.warning("Invalid raw metrics")
+        if 'raw_metrics' not in benchmark_results:
+            logger.warning("No raw metrics found in benchmark results")
+            return []
+
+        raw_metrics = benchmark_results['raw_metrics']
+        if not isinstance(raw_metrics, SystemBenchmarkMetrics):
+            logger.warning("Invalid raw metrics type")
             return []
 
         recommendations = []
 
+        # Get metrics as dictionary for easier validation
+        metrics_dict = raw_metrics.to_dict()
+        
         # CPU Usage Check
-        if raw_metrics.cpu_usage > 70:
+        if metrics_dict['cpu_usage'] > 70:
             recommendations.append({
                 'type': 'CPU',
                 'issue': 'High CPU utilization detected',
@@ -347,7 +377,7 @@ def get_optimization_recommendations(benchmark_results):
             })
 
         # Memory Usage Check 
-        if raw_metrics.memory_usage > 60:
+        if metrics_dict['memory_usage'] > 60:
             recommendations.append({
                 'type': 'Memory',
                 'issue': 'Suboptimal memory usage patterns detected',
@@ -357,7 +387,7 @@ def get_optimization_recommendations(benchmark_results):
             })
 
         # Parallel Efficiency Check
-        if raw_metrics.parallel_efficiency < 0.7:
+        if metrics_dict['parallel_efficiency'] < 0.7:
             recommendations.append({
                 'type': 'Parallelization',
                 'issue': 'Suboptimal parallel processing efficiency',
@@ -367,7 +397,7 @@ def get_optimization_recommendations(benchmark_results):
             })
 
         # I/O Performance Check
-        if raw_metrics.io_performance < 50:
+        if metrics_dict['io_performance'] < 50:
             recommendations.append({
                 'type': 'I/O',
                 'issue': 'I/O bottleneck detected',
