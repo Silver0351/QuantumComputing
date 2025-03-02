@@ -94,20 +94,28 @@ def render_secret_app():
             st.error("Error promoting content to production")
 
     # Display content from either staging or production
-    header_content = content_mapper.retrieve_content(header_key)
-    overview_content = content_mapper.retrieve_content(overview_key)
+    header_data = content_mapper.retrieve_content(header_key)
+    overview_data = content_mapper.retrieve_content(overview_key)
 
-    # Display header
+    if header_data is None or overview_data is None:
+        st.error("Error retrieving content. Please ensure content is available in staging or production.")
+        return
+
+    # Extract content safely with fallbacks
+    header_content = header_data.get('content', {}) if isinstance(header_data, dict) else {}
+    overview_content = overview_data.get('content', {}) if isinstance(overview_data, dict) else {}
+
+    # Display header with safe fallbacks
     st.markdown(f"""
     <div style='text-align: center; padding: 20px 0;'>
-        <h1>{header_content['content']['title']}</h1>
+        <h1>{header_content.get('title', 'Quantum Computing Platform')}</h1>
         <p style='font-size: 1.2em; color: #666;'>
-            {header_content['content']['subtitle']}
+            {header_content.get('subtitle', 'Advanced Learning Through Holographic Temporal Indexing')}
         </p>
     </div>
     """, unsafe_allow_html=True)
 
-    st.write(header_content['content']['intro_text'])
+    st.write(header_content.get('intro_text', ''))
 
     # Main navigation tabs
     tabs = st.tabs([
@@ -120,19 +128,20 @@ def render_secret_app():
 
     # Overview tab with enhanced content
     with tabs[0]:
-        st.header(overview_content['content']['title'])
-        st.write(overview_content['content']['narrative_intro'])
+        st.header(overview_content.get('title', 'Journey Into Quantum Computing'))
+        st.write(overview_content.get('narrative_intro', ''))
 
-        # Display key capabilities
-        for capability in overview_content['content']['key_capabilities']:
-            st.subheader(capability['title'])
-            st.write(capability['description'])
+        # Display key capabilities with safe access
+        for capability in overview_content.get('key_capabilities', []):
+            st.subheader(capability.get('title', ''))
+            st.write(capability.get('description', ''))
             st.markdown("---")
 
-        # Display learning journey
-        st.subheader(overview_content['content']['learning_journey']['title'])
-        st.write(overview_content['content']['learning_journey']['description'])
-        for benefit in overview_content['content']['learning_journey']['benefits']:
+        # Display learning journey with safe access
+        learning_journey = overview_content.get('learning_journey', {})
+        st.subheader(learning_journey.get('title', ''))
+        st.write(learning_journey.get('description', ''))
+        for benefit in learning_journey.get('benefits', []):
             st.markdown(f"- {benefit}")
 
     # Placeholder for other tabs
