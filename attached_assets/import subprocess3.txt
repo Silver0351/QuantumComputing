@@ -1,0 +1,27 @@
+import subprocess
+
+def run_script(script_name):
+    subprocess.run(["python3", script_name])
+
+if __name__ == "__main__":
+    while True:
+        print("\nSelect an option to run:")
+        print("1. Fractal QR 3D Simulation")
+        print("2. Reactive Loop")
+        print("3. Schmitt Trigger Simulation")
+        print("4. Data Encoder")
+        print("5. Exit")
+        choice = input("Enter choice (1-5): ")
+
+        if choice == "1":
+            run_script("fractal_qr_3d.py")
+        elif choice == "2":
+            run_script("reactive_loop.py")
+        elif choice == "3":
+            run_script("schmitt_trigger.py")
+        elif choice == "4":
+            run_script("data_encoder.py")
+        elif choice == "5":
+            break
+        else:
+            print("Invalid choice")

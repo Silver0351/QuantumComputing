@@ -1,0 +1,27 @@
+import subprocess
+
+def run_script(script_name):
+    subprocess.run(["python3", script_name])
+
+if __name__ == "__main__":
+    while True:
+        print("\nSelect a simulation to run:")
+        print("1. Sivashinsky Equation")
+        print("2. Spin Network with GHZ State")
+        print("3. Spin Network with Fractal Growth")
+        print("4. Babel Index and Quantum Simulation")
+        print("5. Exit")
+        choice = input("Enter choice (1-5): ")
+
+        if choice == "1":
+            run_script("sivashinsky.py")
+        elif choice == "2":
+            run_script("spinnetwork_ghz.py")
+        elif choice == "3":
+            run_script("spinnetwork_fractal.py")
+        elif choice == "4":
+            run_script("babelindex_quantum.py")
+        elif choice == "5":
+            break
+        else:
+            print("Invalid choice")
