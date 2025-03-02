@@ -175,22 +175,27 @@ def create_unified_visualization() -> go.Figure:
     """Create a unified visualization combining all quantum concepts"""
     fig = go.Figure()
 
-    # Base node coordinates with Bloch sphere positions
+    # Expanded base node coordinates with more points
     base_nodes = {
         'core': {'x': 0, 'y': 0, 'z': 0, 'name': 'Core Quantum State'},
         'compression': {'x': 2, 'y': 2, 'z': 0, 'name': 'Compression Engine'},
         'temporal': {'x': -2, 'y': 2, 'z': 0, 'name': 'Temporal Index'},
         'quantum': {'x': -2, 'y': -2, 'z': 0, 'name': 'Quantum States'},
-        'optimization': {'x': 2, 'y': -2, 'z': 0, 'name': 'Optimization Layer'}
+        'optimization': {'x': 2, 'y': -2, 'z': 0, 'name': 'Optimization Layer'},
+        # Additional nodes
+        'memory': {'x': 3, 'y': 0, 'z': 1, 'name': 'Quantum Memory'},
+        'entanglement': {'x': -3, 'y': 0, 'z': 1, 'name': 'Entanglement Layer'},
+        'coherence': {'x': 0, 'y': 3, 'z': 1, 'name': 'Coherence Control'},
+        'error': {'x': 0, 'y': -3, 'z': 1, 'name': 'Error Correction'}
     }
 
     # Create Bloch sphere points with higher resolution
-    theta = np.linspace(0, 2*np.pi, 30)  # Increased resolution
-    phi = np.linspace(0, np.pi, 30)      # Increased resolution
+    theta = np.linspace(0, 2*np.pi, 30)
+    phi = np.linspace(0, np.pi, 30)
     theta_grid, phi_grid = np.meshgrid(theta, phi)
 
     # Function to create Bloch sphere at given coordinates
-    def add_bloch_sphere(x_center, y_center, z_center, scale=0.4):  # Adjusted scale
+    def add_bloch_sphere(x_center, y_center, z_center, scale=0.4, color='rgb(100,100,100)'):
         r = scale
         x = r * np.sin(phi_grid) * np.cos(theta_grid) + x_center
         y = r * np.sin(phi_grid) * np.sin(theta_grid) + y_center
@@ -201,7 +206,7 @@ def create_unified_visualization() -> go.Figure:
             x=x, y=y, z=z,
             opacity=0.1,
             showscale=False,
-            colorscale=[[0, 'rgb(100,100,100)'], [1, 'rgb(150,150,150)']],
+            colorscale=[[0, color], [1, color]],
             hoverinfo='none'
         ))
 
@@ -216,41 +221,41 @@ def create_unified_visualization() -> go.Figure:
             hoverinfo='none'
         ))
 
-    # Add Bloch spheres at each node
+    # Add Bloch spheres at each node with different colors
     for node in base_nodes.values():
-        add_bloch_sphere(node['x'], node['y'], node['z'])
+        if node['name'] == 'Core Quantum State':
+            add_bloch_sphere(node['x'], node['y'], node['z'], scale=0.5, color='rgb(150,150,150)')
+        else:
+            add_bloch_sphere(node['x'], node['y'], node['z'], color='rgb(100,100,100)')
 
-    # Add quantum state trajectory
-    t = np.linspace(0, 2*np.pi, 50)  # Increased resolution
-    quantum_path_x = 0.3 * np.cos(t)
-    quantum_path_y = 0.3 * np.sin(t)
-    quantum_path_z = 0.3 * np.sin(2*t)
+    # Add quantum state trajectories between nodes
+    for node_name, node in base_nodes.items():
+        if node_name != 'core':
+            # Create curved path to core
+            t = np.linspace(0, 1, 20)
+            x = node['x'] * (1-t)
+            y = node['y'] * (1-t)
+            z = node['z'] * np.sin(np.pi * t)
 
-    # Add state evolution path with yellow color
-    fig.add_trace(go.Scatter3d(
-        x=quantum_path_x,
-        y=quantum_path_y,
-        z=quantum_path_z,
-        mode='lines',
-        line=dict(color='rgb(255, 215, 0)', width=2),
-        name='Quantum Evolution Path',
-        showlegend=True
-    ))
+            # Add state evolution path
+            fig.add_trace(go.Scatter3d(
+                x=x, y=y, z=z,
+                mode='lines',
+                line=dict(color='rgb(255, 215, 0)', width=2),
+                showlegend=False
+            ))
 
-    # Add state points along the path in blue
-    fig.add_trace(go.Scatter3d(
-        x=quantum_path_x[::3],
-        y=quantum_path_y[::3],
-        z=quantum_path_z[::3],
-        mode='markers',
-        marker=dict(
-            size=6,
-            color='rgb(30, 144, 255)',
-            symbol='circle'
-        ),
-        name='Quantum States',
-        showlegend=True
-    ))
+            # Add quantum state points
+            fig.add_trace(go.Scatter3d(
+                x=x[::3], y=y[::3], z=z[::3],
+                mode='markers',
+                marker=dict(
+                    size=4,
+                    color='rgb(30, 144, 255)',
+                    symbol='circle'
+                ),
+                showlegend=False
+            ))
 
     # Add node connections with distinct colors
     for node_name, node in base_nodes.items():
@@ -265,7 +270,7 @@ def create_unified_visualization() -> go.Figure:
                     color='rgb(50, 205, 50)',
                     width=2
                 ),
-                name='Temporal Connections' if node_name == 'temporal' else None,
+                name='Quantum Channels' if node_name == 'temporal' else None,
                 showlegend=node_name == 'temporal'
             ))
 
@@ -300,33 +305,33 @@ def create_unified_visualization() -> go.Figure:
                 zeroline=False, 
                 showticklabels=False, 
                 showbackground=False,
-                range=[-2.5, 2.5]  # Fixed axis range
+                range=[-3.5, 3.5]
             ),
             yaxis=dict(
                 showgrid=False, 
                 zeroline=False, 
                 showticklabels=False, 
                 showbackground=False,
-                range=[-2.5, 2.5]  # Fixed axis range
+                range=[-3.5, 3.5]
             ),
             zaxis=dict(
                 showgrid=False, 
                 zeroline=False, 
                 showticklabels=False, 
                 showbackground=False,
-                range=[-2.5, 2.5]  # Fixed axis range
+                range=[-3.5, 3.5]
             ),
             camera=dict(
                 up=dict(x=0, y=0, z=1),
                 center=dict(x=0, y=0, z=0),
-                eye=dict(x=2.5, y=2.5, z=2.5)  # Adjusted camera position
+                eye=dict(x=3.5, y=3.5, z=3.5)
             ),
             aspectmode='cube',
-            aspectratio=dict(x=1, y=1, z=1),  # Force equal aspect ratio
+            aspectratio=dict(x=1, y=1, z=1),
             bgcolor='black'
         ),
         width=800,
-        height=800,  # Equal width and height
+        height=800,
         margin=dict(l=0, r=0, t=30, b=0),
         paper_bgcolor='black',
         plot_bgcolor='black'
