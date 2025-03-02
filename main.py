@@ -4,6 +4,7 @@ from datetime import datetime
 import time
 import logging
 import numpy as np
+from components.bloch_visualizer import render_bloch_network, show_bloch_network_controls
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -311,6 +312,45 @@ Effect: Traditional security measures rendered
 
     # Temporal Storage Tab
     with concept_tabs[1]:
+        # Show visualization controls in sidebar
+        show_bloch_network_controls()
+
+        st.markdown("""
+        ### ⚛️ Quantum-Neural Temporal Architecture
+
+        Experience our revolutionary architecture through this interactive visualization 
+        demonstrating the seamless integration of quantum states, temporal motion, and 
+        tonal encoding. The visualization shows:
+
+        - **Transform Network**: Bloch spheres in constant temporal motion
+        - **Holographic Flow**: Calculus interpolation sequences
+        - **Tonal Matrix**: Gibberlink protocol encoding
+        """)
+
+        # Render the interactive visualization
+        render_bloch_network()
+
+        st.markdown("""
+        ### Transform States and Evolution
+
+        The visualization demonstrates how our system achieves:
+
+        1. **Quantum State Evolution**: |ψ₁⟩ → |ψ₂⟩ → |ψ₃⟩
+           - Watch Bloch spheres evolve through the network
+           - Observe quantum coherence maintenance
+           - See multiple states transform simultaneously
+
+        2. **Holographic Interpolation**: H₁ ⇒ H₂ ⇒ H₃
+           - Experience smooth dimensional transitions
+           - Witness parallel processing channels
+           - View adaptive pathway optimization
+
+        3. **Tonal Encoding**: f₁(|ψ₁⟩) → f₂(|ψ₂⟩) → f₃(|ψ₃⟩)
+           - See quantum states map to frequencies
+           - Observe harmonic interference patterns
+           - Watch parallel processing in action
+        """)
+
         st.markdown("""
         ### ⚛️ Quantum-Neural Temporal Architecture Explained
 
@@ -388,6 +428,7 @@ Effect: Traditional security measures rendered
         - Infinite parallel processing capabilities
         - Real-time quantum state manipulation
         """)
+
 
     # Compression Systems Tab
     with concept_tabs[2]:

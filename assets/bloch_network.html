@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Transform Network Visualization</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #000; }
+        #scene { width: 100%; height: 100vh; }
+        .controls {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            color: #fff;
+        }
+        button {
+            margin: 5px;
+            padding: 8px 15px;
+            font-size: 14px;
+            cursor: pointer;
+            background: rgba(30, 60, 114, 0.8);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 4px;
+        }
+        button:hover {
+            background: rgba(30, 60, 114, 1);
+        }
+        select {
+            margin: 5px;
+            padding: 8px;
+            font-size: 14px;
+            background: rgba(30, 60, 114, 0.8);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div id="scene"></div>
+    <div class="controls">
+        <label for="networkSelect">Transform Mode:</label>
+        <select id="networkSelect">
+            <option value="quantum">Quantum Evolution</option>
+            <option value="holographic">Holographic Flow</option>
+            <option value="tonal">Tonal Matrix</option>
+        </select><br>
+        <button onclick="toggleEvolution()">Toggle Evolution</button>
+        <button onclick="resetNetwork()">Reset Network</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"></script>
+    <script>
+        // Scene setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('scene').appendChild(renderer.domElement);
+
+        // Orbit controls
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        camera.position.set(0, 2, 5);
+        controls.update();
+
+        // Network properties
+        const radius = 0.2;
+        const sphereMaterial = new THREE.MeshPhongMaterial({ 
+            color: 0x00ffff,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.8
+        });
+        const connectionMaterial = new THREE.LineBasicMaterial({ 
+            color: 0x4488ff,
+            transparent: true,
+            opacity: 0.5
+        });
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0x404040);
+        scene.add(ambientLight);
+        const pointLight = new THREE.PointLight(0xffffff, 1);
+        pointLight.position.set(5, 5, 5);
+        scene.add(pointLight);
+
+        // Create network nodes
+        const nodes = [];
+        const nodeCount = 64; // 4x4x4 grid
+        const spacing = 0.8;
+
+        // Create central sphere (larger)
+        const centralGeometry = new THREE.SphereGeometry(radius * 2, 32, 32);
+        const centralSphere = new THREE.Mesh(centralGeometry, sphereMaterial.clone());
+        scene.add(centralSphere);
+        nodes.push({
+            mesh: centralSphere,
+            basePosition: new THREE.Vector3(0, 0, 0),
+            phase: Math.random() * Math.PI * 2
+        });
+
+        // Create network of smaller spheres
+        for (let x = 0; x < 4; x++) {
+            for (let y = 0; y < 4; y++) {
+                for (let z = 0; z < 4; z++) {
+                    if (x === 2 && y === 2 && z === 2) continue; // Skip center
+                    const geometry = new THREE.SphereGeometry(radius, 16, 16);
+                    const sphere = new THREE.Mesh(geometry, sphereMaterial.clone());
+                    sphere.position.set(
+                        (x - 1.5) * spacing,
+                        (y - 1.5) * spacing,
+                        (z - 1.5) * spacing
+                    );
+                    scene.add(sphere);
+                    nodes.push({
+                        mesh: sphere,
+                        basePosition: sphere.position.clone(),
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+        }
+
+        // Create connections
+        const connections = [];
+        nodes.forEach((node, i) => {
+            nodes.forEach((otherNode, j) => {
+                if (i < j && node.mesh.position.distanceTo(otherNode.mesh.position) <= spacing * 1.5) {
+                    const geometry = new THREE.BufferGeometry().setFromPoints([
+                        node.mesh.position,
+                        otherNode.mesh.position
+                    ]);
+                    const line = new THREE.Line(geometry, connectionMaterial);
+                    scene.add(line);
+                    connections.push({
+                        line: line,
+                        start: node,
+                        end: otherNode
+                    });
+                }
+            });
+        });
+
+        // Animation parameters
+        let timeEvolution = true;
+        let evolutionMode = 'quantum';
+        const evolutionSpeed = 0.002;
+
+        function updateConnections() {
+            connections.forEach(conn => {
+                const positions = new Float32Array([
+                    conn.start.mesh.position.x, conn.start.mesh.position.y, conn.start.mesh.position.z,
+                    conn.end.mesh.position.x, conn.end.mesh.position.y, conn.end.mesh.position.z
+                ]);
+                conn.line.geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+                conn.line.geometry.attributes.position.needsUpdate = true;
+            });
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            if (timeEvolution) {
+                const time = Date.now() * evolutionSpeed;
+
+                nodes.forEach((node, index) => {
+                    if (index === 0) {
+                        // Central sphere rotation
+                        node.mesh.rotation.x = time * 0.5;
+                        node.mesh.rotation.y = time * 0.3;
+                    } else {
+                        switch(evolutionMode) {
+                            case 'quantum':
+                                // Quantum evolution - orbital motion
+                                const radius = node.basePosition.length();
+                                node.mesh.position.x = Math.cos(time + node.phase) * radius;
+                                node.mesh.position.y = Math.sin(time + node.phase) * radius;
+                                node.mesh.position.z = Math.cos(time * 0.5 + node.phase) * radius;
+                                break;
+                            case 'holographic':
+                                // Holographic flow - wave-like motion
+                                node.mesh.position.x = node.basePosition.x + Math.sin(time + node.basePosition.z) * 0.2;
+                                node.mesh.position.y = node.basePosition.y + Math.cos(time + node.basePosition.x) * 0.2;
+                                node.mesh.position.z = node.basePosition.z + Math.sin(time * 0.5 + node.basePosition.y) * 0.2;
+                                break;
+                            case 'tonal':
+                                // Tonal matrix - pulsing motion
+                                const scale = 0.8 + Math.sin(time * 3 + node.phase) * 0.2;
+                                node.mesh.scale.set(scale, scale, scale);
+                                break;
+                        }
+                    }
+                });
+
+                updateConnections();
+            }
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        function toggleEvolution() {
+            timeEvolution = !timeEvolution;
+        }
+
+        function resetNetwork() {
+            nodes.forEach(node => {
+                if (node.basePosition) {
+                    node.mesh.position.copy(node.basePosition);
+                }
+                node.mesh.scale.set(1, 1, 1);
+            });
+            updateConnections();
+        }
+
+        // Event listeners
+        document.getElementById('networkSelect').addEventListener('change', (e) => {
+            evolutionMode = e.target.value;
+            resetNetwork();
+        });
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        animate();
+    </script>
+</body>
+</html>
