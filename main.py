@@ -1,9 +1,160 @@
 import streamlit as st
+import numpy as np
+import plotly.graph_objects as go
 from components.state_indexer import content_mapper, StateIndexManager
 from datetime import datetime
 import time
 import logging
-import numpy as np
+
+def create_bloch_sphere_visualization(theta, phi, evolution_rate, energy_level, coupling_strength):
+    """Create an interactive 3D Bloch sphere visualization"""
+    # Generate sphere surface
+    u = np.linspace(0, 2*np.pi, 100)
+    v = np.linspace(0, np.pi, 100)
+    x = np.outer(np.cos(u), np.sin(v))
+    y = np.outer(np.sin(u), np.sin(v))
+    z = np.outer(np.ones(np.size(u)), np.cos(v))
+
+    # Calculate quantum state trajectory
+    t = np.linspace(0, 2*np.pi, 100)
+    x_trajectory = np.sin(theta) * np.cos(phi + evolution_rate*t)
+    y_trajectory = np.sin(theta) * np.sin(phi + evolution_rate*t)
+    z_trajectory = np.cos(theta) * np.ones_like(t)
+
+    # Create the 3D visualization
+    fig = go.Figure()
+
+    # Add Bloch sphere surface
+    fig.add_surface(
+        x=x, y=y, z=z,
+        opacity=0.3,
+        colorscale='Blues',
+        showscale=False
+    )
+
+    # Add state vector
+    fig.add_scatter3d(
+        x=[0, np.sin(theta)*np.cos(phi)],
+        y=[0, np.sin(theta)*np.sin(phi)],
+        z=[0, np.cos(theta)],
+        mode='lines+markers',
+        line=dict(color='red', width=3),
+        marker=dict(size=[0, 8]),
+        name='State Vector'
+    )
+
+    # Add trajectory
+    fig.add_scatter3d(
+        x=x_trajectory,
+        y=y_trajectory,
+        z=z_trajectory,
+        mode='lines',
+        line=dict(
+            color=np.linspace(0, 1, len(t)),
+            colorscale='Viridis',
+            width=4
+        ),
+        name='Evolution Path'
+    )
+
+    # Add coordinate axes
+    axis_length = 1.5
+    fig.add_scatter3d(
+        x=[-axis_length, axis_length], y=[0, 0], z=[0, 0],
+        mode='lines', line=dict(color='gray', width=1), name='X-axis'
+    )
+    fig.add_scatter3d(
+        x=[0, 0], y=[-axis_length, axis_length], z=[0, 0],
+        mode='lines', line=dict(color='gray', width=1), name='Y-axis'
+    )
+    fig.add_scatter3d(
+        x=[0, 0], y=[0, 0], z=[-axis_length, axis_length],
+        mode='lines', line=dict(color='gray', width=1), name='Z-axis'
+    )
+
+    # Update layout
+    fig.update_layout(
+        width=600,
+        height=600,
+        showlegend=False,
+        scene=dict(
+            xaxis=dict(title='X', range=[-1.5, 1.5]),
+            yaxis=dict(title='Y', range=[-1.5, 1.5]),
+            zaxis=dict(title='Z', range=[-1.5, 1.5]),
+            camera=dict(
+                eye=dict(x=1.5, y=1.5, z=1.5)
+            )
+        )
+    )
+
+    return fig
+
+def create_quantum_neural_visualization(neural_density, coherence_factor, temporal_depth):
+    """Create visualization of quantum neural network structure"""
+    # Generate network nodes
+    n_nodes = int(neural_density * 10)
+    node_x = np.random.rand(n_nodes)
+    node_y = np.random.rand(n_nodes)
+    node_z = np.random.rand(n_nodes)
+
+    # Generate connections based on coherence
+    edges_x = []
+    edges_y = []
+    edges_z = []
+    edge_colors = []
+
+    for i in range(n_nodes):
+        for j in range(i+1, n_nodes):
+            if np.random.rand() < coherence_factor:
+                edges_x.extend([node_x[i], node_x[j], None])
+                edges_y.extend([node_y[i], node_y[j], None])
+                edges_z.extend([node_z[i], node_z[j], None])
+                edge_colors.append(temporal_depth)
+
+    # Create the visualization
+    fig = go.Figure()
+
+    # Add edges (connections)
+    fig.add_scatter3d(
+        x=edges_x, y=edges_y, z=edges_z,
+        mode='lines',
+        line=dict(
+            color=edge_colors,
+            colorscale='Viridis',
+            width=2
+        ),
+        name='Neural Connections'
+    )
+
+    # Add nodes
+    fig.add_scatter3d(
+        x=node_x, y=node_y, z=node_z,
+        mode='markers',
+        marker=dict(
+            size=8,
+            color=np.random.rand(n_nodes),
+            colorscale='Viridis',
+            opacity=0.8
+        ),
+        name='Quantum States'
+    )
+
+    # Update layout
+    fig.update_layout(
+        width=600,
+        height=600,
+        showlegend=False,
+        scene=dict(
+            xaxis=dict(title='X', showgrid=False),
+            yaxis=dict(title='Y', showgrid=False),
+            zaxis=dict(title='Z', showgrid=False),
+            camera=dict(
+                eye=dict(x=1.5, y=1.5, z=1.5)
+            )
+        )
+    )
+
+    return fig
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -189,11 +340,11 @@ def render_quantum_states_section():
                         # Show evolution results
                         st.markdown(f"""
                         <div style='background-color: rgba(25, 25, 112, 0.2);
-                                  padding: 20px; border-radius: 10px; margin: 15px 0;
-                                  border: 2px solid rgba(25, 25, 112, 0.3);'>
+                                      padding: 20px; border-radius: 10px; margin: 15px 0;
+                                      border: 2px solid rgba(25, 25, 112, 0.3);'>
                             <h4 style='color: #1e3c72; margin: 0 0 15px 0;'>Evolution Results</h4>
                             <pre style='background-color: rgba(255,255,255,0.9);
-                                      padding: 15px; border-radius: 5px; font-family: monospace;'>
+                                          padding: 15px; border-radius: 5px; font-family: monospace;'>
     State Transitions:
     |ψ₀⟩ → |ψ₁⟩ → |ψ₂⟩ → |ψ₃⟩
     t₀   t₁   t₂   t₃
@@ -290,7 +441,6 @@ def render_quantum_states_section():
                     </div>
                 </div>
                 """, unsafe_allow_html=True)
-
 
 
         with main_col2:
@@ -426,7 +576,6 @@ Effect: Traditional security measures rendered
 
         """)
 
-        # Create columns for layout
         col1, col2 = st.columns([3, 2])
 
         with col1:
