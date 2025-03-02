@@ -50,7 +50,7 @@ def render_secret_app():
     </div>
     """, unsafe_allow_html=True)
 
-    # Key concepts section
+    # Key concepts section with updated content
     st.header("Key Quantum Concepts")
 
     col1, col2 = st.columns(2)
@@ -58,84 +58,145 @@ def render_secret_app():
     with col1:
         st.markdown("""
         ### 🌌 Quantum Superposition
-        The ability of quantum systems to exist in multiple states simultaneously, 
-        enabling parallel computation at an unprecedented scale.
+        The fundamental property allowing quantum systems to exist in multiple states 
+        simultaneously. This enables:
+        - Parallel quantum computation
+        - Enhanced algorithmic efficiency
+        - Novel state preparation techniques
 
         ### 🔄 Quantum Entanglement
-        A phenomenon where quantum particles become correlated in such a way that 
-        the quantum state of each particle cannot be described independently.
+        A profound quantum mechanical phenomenon where particles become correlated in ways that:
+        - Transcend classical physics
+        - Enable quantum teleportation
+        - Power quantum cryptography
         """)
 
     with col2:
         st.markdown("""
         ### 🛡️ Quantum Error Correction
-        Advanced techniques for protecting quantum information from decoherence 
-        and errors through redundant encoding.
+        Sophisticated techniques to protect quantum information through:
+        - Active error detection
+        - Redundant encoding schemes
+        - Real-time correction protocols
 
         ### 🎯 Quantum Measurement
-        The process of observing quantum systems, which fundamentally affects 
-        their state according to quantum mechanics.
+        The delicate process of extracting information from quantum systems:
+        - State collapse mechanics
+        - Non-demolition techniques
+        - Measurement-based control
         """)
 
-    # Advanced applications
+    # Advanced applications with enriched content
     st.header("Advanced Applications")
 
-    # Create three columns for applications
     app_col1, app_col2, app_col3 = st.columns(3)
 
     with app_col1:
         st.markdown("""
         #### 🧬 Quantum Chemistry
-        - Molecular simulations
-        - Drug discovery
-        - Material science
+        - Electronic structure calculations
+        - Reaction pathway optimization
+        - Molecular dynamics simulation
+        - Drug discovery acceleration
+        - Materials science research
         """)
 
     with app_col2:
         st.markdown("""
         #### 📊 Quantum Machine Learning
         - Quantum neural networks
-        - Pattern recognition
-        - Data classification
+        - Quantum feature spaces
+        - Quantum kernel methods
+        - Quantum clustering
+        - Quantum state tomography
         """)
 
     with app_col3:
         st.markdown("""
         #### 🔐 Quantum Cryptography
-        - Secure communication
-        - Key distribution
-        - Quantum signatures
+        - Quantum key distribution
+        - Post-quantum encryption
+        - Quantum digital signatures
+        - Quantum random numbers
+        - Quantum authentication
         """)
 
-    # System architecture
+    # System architecture with detailed components
     st.header("System Architecture")
     st.markdown("""
-    Our platform leverages advanced quantum computing principles through:
+    Our platform implements cutting-edge quantum computing principles through:
 
-    1. **Multi-dimensional State Space**: Utilizing advanced Hilbert space representations
-    2. **Temporal-Spatial Mapping**: Innovative approach to quantum state evolution
-    3. **Holographic Encoding**: Novel data representation techniques
-    4. **Quantum Error Mitigation**: Sophisticated error correction protocols
+    1. **Multi-dimensional State Space**
+        - Advanced Hilbert space representations
+        - Quantum state visualization
+        - Dynamic state evolution tracking
+
+    2. **Temporal-Spatial Mapping**
+        - Real-time quantum dynamics
+        - State trajectory analysis
+        - Coherence time optimization
+
+    3. **Holographic Encoding**
+        - Novel data representation
+        - Quantum state compression
+        - Error-resistant storage
+
+    4. **Quantum Error Mitigation**
+        - Active error correction
+        - Decoherence protection
+        - Noise suppression techniques
     """)
 
-    # Interactive elements
+    # Interactive elements with expanded content
     with st.expander("🎯 Research Objectives"):
         st.markdown("""
+        #### Current Research Focus:
         - Development of novel quantum algorithms
+            - Quantum optimization methods
+            - Quantum simulation techniques
+            - Quantum machine learning models
+
         - Implementation of error-resistant quantum gates
+            - Topological protection schemes
+            - Dynamical decoupling methods
+            - Error suppression protocols
+
         - Creation of scalable quantum architectures
+            - Modular quantum systems
+            - Quantum memory networks
+            - Hybrid quantum-classical interfaces
+
         - Integration of classical and quantum systems
+            - Optimal control theory
+            - Real-time feedback systems
+            - Classical-quantum communication
         """)
 
     with st.expander("📚 Educational Resources"):
         st.markdown("""
-        - Quantum computing fundamentals
-        - Advanced quantum mechanics
-        - Quantum algorithm design
-        - Quantum error correction techniques
+        #### Available Learning Materials:
+        - Quantum Computing Fundamentals
+            - Quantum mechanics basics
+            - Quantum circuit model
+            - Quantum algorithms
+
+        - Advanced Quantum Mechanics
+            - Density matrix formalism
+            - Open quantum systems
+            - Quantum channels
+
+        - Quantum Algorithm Design
+            - Grover's algorithm
+            - Shor's algorithm
+            - Quantum walks
+
+        - Quantum Error Correction
+            - Stabilizer codes
+            - Surface codes
+            - Fault tolerance
         """)
 
-    # Performance metrics
+    # Performance metrics with detailed tooltips
     st.header("System Performance")
 
     metrics_col1, metrics_col2, metrics_col3 = st.columns(3)
@@ -145,7 +206,7 @@ def render_secret_app():
             "Quantum Coherence",
             "97%",
             "↑2%",
-            help="System's quantum state maintenance capability"
+            help="Measure of quantum state preservation quality. Higher values indicate better quantum information retention."
         )
 
     with metrics_col2:
@@ -153,7 +214,7 @@ def render_secret_app():
             "Error Rate",
             "0.3%",
             "↓0.1%",
-            help="Current system error rate"
+            help="Rate of quantum operations resulting in errors. Lower values indicate better system reliability."
         )
 
     with metrics_col3:
@@ -161,7 +222,7 @@ def render_secret_app():
             "Quantum Volume",
             "32",
             "↑8",
-            help="Measure of quantum computer's capability"
+            help="Comprehensive metric combining number of qubits, gate fidelity, and connectivity."
         )
 
 if __name__ == "__main__":
