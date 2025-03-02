@@ -1,0 +1,31 @@
+import numpy as np
+
+def chunk_data(data, chunk_size=10):
+    """Split the data into chunks of a specified size."""
+    return [data[i:i+chunk_size] for i in range(0, len(data), chunk_size)]
+
+def encode_data_to_audio(data, chunk_size=10, sample_rate=44100, duration=0.1):
+    """Encode data into an audio signal by generating Lissajous-like tones for each chunk."""
+    chunks = chunk_data(data, chunk_size)
+    audio = []
+    for chunk in chunks:
+        tone = generate_tone_for_chunk(chunk, sample_rate, duration)
+        audio.append(tone)
+    return np.concatenate(audio)
+
+def generate_tone_for_chunk(chunk, sample_rate, duration):
+    """Generate a Lissajous-like tone for a data chunk."""
+    freq_x = 200 + (sum(ord(c) for c in chunk) % 1000)
+    freq_y = 200 + (len(chunk) * 100) % 1000
+    phase = (sum(ord(c) for c in chunk) / len(chunk)) % 360
+    amplitude = 0.5 + (len(chunk) / 20)
+    t = np.linspace(0, duration, int(sample_rate * duration), endpoint=False)
+    waveform = amplitude * (np.sin(2 * np.pi * freq_x * t + np.radians(phase)) +
+                            np.sin(2 * np.pi * freq_y * t + np.radians(phase)))
+    return waveform
+
+if __name__ == "__main__":
+    data = "example data to encode"
+    audio_signal = encode_data_to_audio(data)
+    print(f"Generated audio signal with shape: {audio_signal.shape}")
+    # Note: To play or save audio, install 'sounddevice' or 'wavio' via pip on Replit

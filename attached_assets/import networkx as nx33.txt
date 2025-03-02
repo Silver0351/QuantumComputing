@@ -1,0 +1,69 @@
+import networkx as nx
+import numpy as np
+from qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister, execute, Aer
+from qiskit.visualization import plot_state_city
+import matplotlib.pyplot as plt
+
+class SpinNetwork:
+    def __init__(self, num_qubits):
+        self.num_qubits = num_qubits
+        self.graph = nx.Graph()
+        for i in range(num_qubits):
+            self.graph.add_node(i)
+        self.qr = QuantumRegister(num_qubits)
+        self.cr = ClassicalRegister(num_qubits)
+        self.circuit = QuantumCircuit(self.qr, self.cr)
+
+    def add_edge(self, node1, node2):
+        self.graph.add_edge(node1, node2)
+
+    def prepare_ghz_state(self):
+        self.circuit.h(self.qr[0])
+        for i in range(1, self.num_qubits):
+            self.circuit.cx(self.qr[0], self.qr[i])
+
+    def apply_weak_measurement(self, target_node, weak_param=0.1):
+        self.circuit.ry(weak_param * np.pi, self.qr[target_node])
+        self.circuit.measure(self.qr[target_node], self.cr[target_node])
+
+    def simulate(self, shots=1000):
+        backend = Aer.get_backend('qasm_simulator')
+        job = execute(self.circuit, backend, shots=shots)
+        return job.result()
+
+    def get_statevector(self):
+        state_circuit = self.circuit.copy()
+        if self.circuit.cregs:
+            state_circuit.remove_final_measurements()
+        backend = Aer.get_backend('statevector_simulator')
+        job = execute(state_circuit, backend)
+        return job.result().get_statevector()
+
+    def visualize_state(self, state_vector):
+        plot_state_city(state_vector)
+        plt.savefig("ghz_state_city.png")
+        plt.close()
+
+    def visualize_network(self):
+        pos = nx.spring_layout(self.graph)
+        nx.draw(self.graph, pos, with_labels=True, node_color='lightblue', node_size=500, font_size=16, font_color='black')
+        plt.savefig("ghz_network.png")
+        plt.close()
+
+def run_simulation():
+    network = SpinNetwork(5)
+    network.add_edge(0, 1)
+    network.add_edge(1, 2)
+    network.add_edge(2, 3)
+    network.add_edge(3, 4)
+    network.prepare_ghz_state()
+    network.visualize_network()
+    initial_state = network.get_statevector()
+    network.visualize_state(initial_state)
+    network.apply_weak_measurement(2)
+    result = network.simulate()
+    print("Measurement Outcomes after weak measurement:", result.get_counts())
+    print("GHZ Spin Network simulation completed. Check 'ghz_network.png' and 'ghz_state_city.png'.")
+
+if __name__ == "__main__":
+    run_simulation()

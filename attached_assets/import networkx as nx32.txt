@@ -1,0 +1,81 @@
+import networkx as nx
+import numpy as np
+from qiskit import QuantumCircuit, QuantumRegister, execute, Aer
+import matplotlib.pyplot as plt
+
+class SpinNetwork:
+    def __init__(self, num_qubits, initial_spin_values=None):
+        self.num_qubits = num_qubits
+        self.graph = nx.Graph()
+        self.spin_values = initial_spin_values if initial_spin_values is not None else np.ones(num_qubits)
+        if len(self.spin_values) != num_qubits:
+            raise ValueError("Length of initial_spin_values must match num_qubits")
+        self.qubits = [QuantumRegister(1, name=f'q{i}') for i in range(num_qubits)]
+        self.circuit = QuantumCircuit(*self.qubits)
+        for i in range(num_qubits):
+            self.graph.add_node(i, spin=self.spin_values[i])
+            if self.spin_values[i] == -1:
+                self.circuit.x(i)
+
+    def add_edge(self, node1, node2):
+        self.graph.add_edge(node1, node2)
+
+    def apply_operation(self, operation, nodes):
+        if operation == 'H':
+            for node in nodes:
+                self.circuit.h(node)
+        elif operation == 'CNOT':
+            control, target = nodes
+            self.circuit.cx(control, target)
+
+    def fractal_structure(self, depth):
+        for _ in range(depth):
+            current_nodes = list(self.graph.nodes)
+            for node in current_nodes:
+                new_node = self.num_qubits
+                spin = np.random.choice([-1, 1])
+                self.graph.add_node(new_node, spin=spin)
+                self.graph.add_edge(node, new_node)
+                new_qubit = QuantumRegister(1, name=f'q{new_node}')
+                self.qubits.append(new_qubit)
+                self.circuit.add_register(new_qubit)
+                if spin == -1:
+                    self.circuit.x(new_node)
+                self.num_qubits += 1
+                self.spin_values = np.append(self.spin_values, spin)
+
+    def measure(self, shots=1):
+        meas_circuit = self.circuit.copy()
+        meas_circuit.measure_all()
+        backend = Aer.get_backend('qasm_simulator')
+        job = execute(meas_circuit, backend, shots=shots)
+        result = job.result()
+        counts = result.get_counts()
+        sample = list(counts.keys())[0]
+        for i in range(self.num_qubits):
+            self.spin_values[i] = 1 if sample[self.num_qubits - 1 - i] == '0' else -1
+            self.graph.nodes[i]['spin'] = self.spin_values[i]
+        return sample
+
+    def visualize(self):
+        pos = nx.spring_layout(self.graph)
+        spins = [self.graph.nodes[i]['spin'] for i in range(self.num_qubits)]
+        nx.draw(self.graph, pos, with_labels=True, node_color=spins, cmap=plt.get_cmap('coolwarm'), vmin=-1, vmax=1)
+        plt.savefig("fractal_network.png")
+        plt.close()
+
+def run_simulation():
+    spin_network = SpinNetwork(3, initial_spin_values=np.array([1, -1, 1]))
+    operations = [('H', [0]), ('CNOT', [0, 1]), ('H', [2])]
+    for op, nodes in operations:
+        spin_network.apply_operation(op, nodes)
+    spin_network.measure()
+    spin_network.visualize()
+    spin_network.fractal_structure(depth=1)
+    spin_network.apply_operation('H', [3])
+    spin_network.measure()
+    spin_network.visualize()
+    print("Fractal Spin Network simulation completed. Check 'fractal_network.png'.")
+
+if __name__ == "__main__":
+    run_simulation()
