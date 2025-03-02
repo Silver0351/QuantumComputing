@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Subdivision QR Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin: 20px; }
+        canvas { border: 1px solid black; margin-top: 20px; }
+        button { padding: 10px 20px; margin: 10px; }
+        input { padding: 5px; width: 200px; }
+        #decodedText { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Pixel Subdivision QR-Type Compression Demo</h1>
+    <p>Enter text to encode into color gradient:</p>
+    <input type="text" id="inputText" placeholder="Type something...">
+    <button onclick="encodeToGradient()">Encode</button>
+    <button onclick="decodeFromGradient()">Decode</button>
+    <canvas id="gradientCanvas" width="200" height="200"></canvas>
+    <p id="decodedText"></p>
+    <script>
+        const canvas = document.getElementById('gradientCanvas');
+        const ctx = canvas.getContext('2d');
+        let encodedData = [];
+
+        function encodeToGradient() {
+            const text = document.getElementById('inputText').value || 'Hello';
+            encodedData = text.split('').map(char => char.charCodeAt(0));
+            const gridSize = Math.ceil(Math.sqrt(encodedData.length));
+            const cellSize = canvas.width / gridSize;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            encodedData.forEach((code, i) => {
+                const x = (i % gridSize) * cellSize;
+                const y = Math.floor(i / gridSize) * cellSize;
+                const hue = (code % 360); // Map to HSL hue
+                ctx.fillStyle = `hsl(${hue}, 100%, 50%)`;
+                ctx.fillRect(x, y, cellSize, cellSize);
+            });
+        }
+
+        function decodeFromGradient() {
+            const decodedText = encodedData.map(code => String.fromCharCode(code)).join('');
+            document.getElementById('decodedText').textContent = `Decoded Text: ${decodedText}`;
+        }
+    </script>
+</body>
+</html>
