@@ -11,7 +11,7 @@ def main():
         initial_sidebar_state="expanded"
     )
 
-    # Initialize navigation state if not exists
+    # Initialize navigation state
     if 'current_page' not in st.session_state:
         st.session_state.current_page = 'home'
 
@@ -43,10 +43,10 @@ def main():
 
 def render_secret_app():
     """Render the secret application content with temporal indexing"""
-    # Store header content
+    # Store header content in temporal index
     header_content = {
-        'title': '🔮 Advanced Quantum Computation Platform',
-        'subtitle': 'Exploring the depths of quantum mechanics through advanced visualization'
+        'title': '🌟 Quantum Computing Platform',
+        'subtitle': 'Advanced Learning Through Holographic Temporal Indexing'
     }
     content_mapper.map_content_section('header', header_content)
 
@@ -60,289 +60,136 @@ def render_secret_app():
     </div>
     """, unsafe_allow_html=True)
 
-    # Key concepts section with temporal mapping
-    st.header("Key Quantum Concepts")
-    quantum_concepts = {
-        'superposition': {
-            'title': '🌌 Quantum Superposition',
-            'description': """The fundamental property allowing quantum systems to exist in multiple states 
-            simultaneously. This enables:
-            - Parallel quantum computation
-            - Enhanced algorithmic efficiency
-            - Novel state preparation techniques"""
-        },
-        'entanglement': {
-            'title': '🔄 Quantum Entanglement',
-            'description': """A profound quantum mechanical phenomenon where particles become correlated in ways that:
-            - Transcend classical physics
-            - Enable quantum teleportation
-            - Power quantum cryptography"""
-        },
-        'error_correction': {
-            'title': '🛡️ Quantum Error Correction',
-            'description': """Sophisticated techniques to protect quantum information through:
-            - Active error detection
-            - Redundant encoding schemes
-            - Real-time correction protocols"""
-        },
-        'measurement': {
-            'title': '🎯 Quantum Measurement',
-            'description': """The delicate process of extracting information from quantum systems:
-            - State collapse mechanics
-            - Non-demolition techniques
-            - Measurement-based control"""
-        }
-    }
-    content_mapper.map_content_section('quantum_concepts', quantum_concepts)
+    # Main navigation structure from deployed version
+    tabs = st.tabs([
+        "Overview",
+        "Quantum States",
+        "System Architecture",
+        "Learning Resources",
+        "Research Portal"
+    ])
 
-    # Display concepts in columns
-    col1, col2 = st.columns(2)
-    with col1:
-        st.markdown(f"""
-        ### {quantum_concepts['superposition']['title']}
-        {quantum_concepts['superposition']['description']}
-
-        ### {quantum_concepts['entanglement']['title']}
-        {quantum_concepts['entanglement']['description']}
-        """)
-
-    with col2:
-        st.markdown(f"""
-        ### {quantum_concepts['error_correction']['title']}
-        {quantum_concepts['error_correction']['description']}
-
-        ### {quantum_concepts['measurement']['title']}
-        {quantum_concepts['measurement']['description']}
-        """)
-
-    # Advanced applications with temporal mapping
-    st.header("Advanced Applications")
-    applications = {
-        'chemistry': {
-            'title': '🧬 Quantum Chemistry',
-            'points': [
-                'Electronic structure calculations',
-                'Reaction pathway optimization',
-                'Molecular dynamics simulation',
-                'Drug discovery acceleration',
-                'Materials science research'
-            ]
-        },
-        'ml': {
-            'title': '📊 Quantum Machine Learning',
-            'points': [
-                'Quantum neural networks',
-                'Quantum feature spaces',
-                'Quantum kernel methods',
-                'Quantum clustering',
-                'Quantum state tomography'
-            ]
-        },
-        'cryptography': {
-            'title': '🔐 Quantum Cryptography',
-            'points': [
-                'Quantum key distribution',
-                'Post-quantum encryption',
-                'Quantum digital signatures',
-                'Quantum random numbers',
-                'Quantum authentication'
+    # Overview tab
+    with tabs[0]:
+        overview = {
+            'title': 'Platform Overview',
+            'description': """
+            Our quantum computing platform combines advanced visualization techniques 
+            with holographic temporal indexing to create an immersive learning experience.
+            """,
+            'key_features': [
+                'Interactive quantum state visualization',
+                'Holographic content mapping',
+                'Temporal-spatial indexing',
+                'Advanced learning algorithms'
             ]
         }
-    }
-    content_mapper.map_content_section('applications', applications)
+        content_mapper.map_content_section('overview', overview)
 
-    # Display applications in columns
-    app_col1, app_col2, app_col3 = st.columns(3)
-    for col, (key, app) in zip([app_col1, app_col2, app_col3], applications.items()):
-        with col:
-            st.markdown(f"""
-            #### {app['title']}
-            """ + '\n'.join([f"- {point}" for point in app['points']]))
+        st.header(overview['title'])
+        st.write(overview['description'])
+        for feature in overview['key_features']:
+            st.markdown(f"- {feature}")
 
-    # System architecture with temporal mapping
-    architecture = {
-        'title': 'System Architecture',
-        'components': {
-            'state_space': {
-                'title': 'Multi-dimensional State Space',
-                'points': [
-                    'Advanced Hilbert space representations',
-                    'Quantum state visualization',
-                    'Dynamic state evolution tracking'
-                ]
-            },
-            'temporal_mapping': {
-                'title': 'Temporal-Spatial Mapping',
-                'points': [
-                    'Real-time quantum dynamics',
-                    'State trajectory analysis',
-                    'Coherence time optimization'
-                ]
-            },
-            'encoding': {
-                'title': 'Holographic Encoding',
-                'points': [
-                    'Novel data representation',
-                    'Quantum state compression',
-                    'Error-resistant storage'
-                ]
-            },
-            'error_mitigation': {
-                'title': 'Quantum Error Mitigation',
-                'points': [
-                    'Active error correction',
-                    'Decoherence protection',
-                    'Noise suppression techniques'
+    # Quantum States tab
+    with tabs[1]:
+        quantum_states = {
+            'title': 'Quantum States',
+            'content': {
+                'introduction': """
+                Explore quantum states through our interactive Bloch sphere visualization 
+                and temporal mapping system.
+                """,
+                'features': [
+                    'Real-time state manipulation',
+                    'Holographic state representation',
+                    'Temporal evolution tracking',
+                    'Interactive measurement simulation'
                 ]
             }
         }
-    }
-    content_mapper.map_content_section('system_architecture', architecture)
+        content_mapper.map_content_section('quantum_states', quantum_states)
 
-    # Display architecture
-    st.header(architecture['title'])
-    st.markdown("""
-    Our platform implements cutting-edge quantum computing principles through:
-    """)
-    for i, (key, component) in enumerate(architecture['components'].items(), 1):
-        st.markdown(f"""
-        {i}. **{component['title']}**
-            {chr(10).join([f"- {point}" for point in component['points']])}
-        """)
+        st.header(quantum_states['title'])
+        st.write(quantum_states['content']['introduction'])
+        for feature in quantum_states['content']['features']:
+            st.markdown(f"- {feature}")
 
-    # Research objectives with temporal mapping
-    research = {
-        'title': '🎯 Research Objectives',
-        'areas': {
-            'algorithms': {
-                'title': 'Development of novel quantum algorithms',
-                'points': [
-                    'Quantum optimization methods',
-                    'Quantum simulation techniques',
-                    'Quantum machine learning models'
-                ]
-            },
-            'gates': {
-                'title': 'Implementation of error-resistant quantum gates',
-                'points': [
-                    'Topological protection schemes',
-                    'Dynamical decoupling methods',
-                    'Error suppression protocols'
-                ]
-            },
-            'architectures': {
-                'title': 'Creation of scalable quantum architectures',
-                'points': [
-                    'Modular quantum systems',
-                    'Quantum memory networks',
-                    'Hybrid quantum-classical interfaces'
-                ]
-            },
-            'integration': {
-                'title': 'Integration of classical and quantum systems',
-                'points': [
-                    'Optimal control theory',
-                    'Real-time feedback systems',
-                    'Classical-quantum communication'
-                ]
-            }
+    # System Architecture tab
+    with tabs[2]:
+        architecture = {
+            'title': 'System Architecture',
+            'components': [
+                {
+                    'name': 'Holographic Engine',
+                    'description': 'Powers multi-dimensional content representation'
+                },
+                {
+                    'name': 'Temporal Index',
+                    'description': 'Manages time-based content organization'
+                },
+                {
+                    'name': 'Quantum Simulator',
+                    'description': 'Provides quantum state visualization'
+                }
+            ]
         }
-    }
-    content_mapper.map_content_section('research', research)
+        content_mapper.map_content_section('architecture', architecture)
 
-    # Display research objectives
-    with st.expander(research['title']):
-        st.markdown("#### Current Research Focus:")
-        for area in research['areas'].values():
-            st.markdown(f"""
-            - {area['title']}
-                {chr(10).join([f"    - {point}" for point in area['points']])}
-            """)
+        st.header(architecture['title'])
+        for component in architecture['components']:
+            st.subheader(component['name'])
+            st.write(component['description'])
 
-    # Educational resources with temporal mapping
-    education = {
-        'title': '📚 Educational Resources',
-        'materials': {
-            'fundamentals': {
-                'title': 'Quantum Computing Fundamentals',
-                'topics': [
-                    'Quantum mechanics basics',
-                    'Quantum circuit model',
-                    'Quantum algorithms'
-                ]
-            },
-            'advanced': {
-                'title': 'Advanced Quantum Mechanics',
-                'topics': [
-                    'Density matrix formalism',
-                    'Open quantum systems',
-                    'Quantum channels'
-                ]
-            },
-            'algorithms': {
-                'title': 'Quantum Algorithm Design',
-                'topics': [
-                    "Grover's algorithm",
-                    "Shor's algorithm",
-                    'Quantum walks'
-                ]
-            },
-            'error_correction': {
-                'title': 'Quantum Error Correction',
-                'topics': [
-                    'Stabilizer codes',
-                    'Surface codes',
-                    'Fault tolerance'
-                ]
-            }
+    # Learning Resources tab
+    with tabs[3]:
+        resources = {
+            'title': 'Learning Resources',
+            'categories': [
+                {
+                    'name': 'Beginner Track',
+                    'topics': ['Quantum Basics', 'State Vectors', 'Measurements']
+                },
+                {
+                    'name': 'Advanced Track',
+                    'topics': ['Quantum Algorithms', 'Error Correction', 'Quantum Protocols']
+                },
+                {
+                    'name': 'Research Track',
+                    'topics': ['Latest Papers', 'Research Tools', 'Collaboration Portal']
+                }
+            ]
         }
-    }
-    content_mapper.map_content_section('education', education)
+        content_mapper.map_content_section('resources', resources)
 
-    # Display educational resources
-    with st.expander(education['title']):
-        st.markdown("#### Available Learning Materials:")
-        for material in education['materials'].values():
-            st.markdown(f"""
-            - {material['title']}
-                {chr(10).join([f"    - {topic}" for topic in material['topics']])}
-            """)
+        st.header(resources['title'])
+        for category in resources['categories']:
+            with st.expander(category['name']):
+                for topic in category['topics']:
+                    st.markdown(f"- {topic}")
 
-    # Performance metrics with temporal mapping
-    metrics = {
-        'coherence': {
-            'title': 'Quantum Coherence',
-            'value': '97%',
-            'delta': '↑2%',
-            'help': 'Measure of quantum state preservation quality. Higher values indicate better quantum information retention.'
-        },
-        'error_rate': {
-            'title': 'Error Rate',
-            'value': '0.3%',
-            'delta': '↓0.1%',
-            'help': 'Rate of quantum operations resulting in errors. Lower values indicate better system reliability.'
-        },
-        'quantum_volume': {
-            'title': 'Quantum Volume',
-            'value': '32',
-            'delta': '↑8',
-            'help': 'Comprehensive metric combining number of qubits, gate fidelity, and connectivity.'
+    # Research Portal tab
+    with tabs[4]:
+        research = {
+            'title': 'Research Portal',
+            'areas': [
+                {
+                    'name': 'Current Projects',
+                    'items': ['Quantum Machine Learning', 'Error Correction', 'Quantum Chemistry']
+                },
+                {
+                    'name': 'Collaboration Tools',
+                    'items': ['Project Workspace', 'Data Sharing', 'Version Control']
+                }
+            ]
         }
-    }
-    content_mapper.map_content_section('metrics', metrics)
+        content_mapper.map_content_section('research', research)
 
-    # Display performance metrics
-    st.header("System Performance")
-    metrics_col1, metrics_col2, metrics_col3 = st.columns(3)
-
-    for col, metric in zip([metrics_col1, metrics_col2, metrics_col3], metrics.values()):
-        with col:
-            st.metric(
-                metric['title'],
-                metric['value'],
-                metric['delta'],
-                help=metric['help']
-            )
+        st.header(research['title'])
+        for area in research['areas']:
+            st.subheader(area['name'])
+            for item in area['items']:
+                st.markdown(f"- {item}")
 
 if __name__ == "__main__":
     main()
