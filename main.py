@@ -3,7 +3,7 @@ import numpy as np
 import logging
 import time
 from components.state_indexer import content_mapper, StateIndexManager
-from components.bloch_visualizer import render_bloch_network
+from components.bloch_visualizer import render_bloch_network, render_quantum_bloch_sphere
 from components.holographic_calc import render_holographic_calc
 from components.quantum_compression import render_compression_demo
 import streamlit.components.v1 as components
@@ -23,7 +23,7 @@ def show_bloch_network_controls():
     """Show controls for the Bloch network visualization"""
     st.markdown("""
     ### 🎮 Visualization Controls
-    
+
     **Transform Modes:**
     - **Quantum Evolution**: Orbital motion showing state transitions
     - **Holographic Flow**: Wave-like motion demonstrating calculus interpolation
@@ -34,7 +34,7 @@ def show_holographic_controls():
     """Show controls for the holographic visualization"""
     st.markdown("""
     ### 🎯 Interactive Features
-    
+
     - Drag the red and blue points to manipulate boundary states
     - Observe the corresponding geodesic in the bulk space
     - Monitor the quantum state transitions in real-time
@@ -106,11 +106,11 @@ def render_quantum_states_section():
 
             Below is a visualization of the Bloch sphere, a mathematical tool that helps us 
             understand and manipulate quantum states. Watch how the quantum state (represented 
-            by the blue arrow) responds to your controls:
+            by the red arrow) responds to your controls:
             """)
 
             # Add Bloch sphere visualization component
-            render_bloch_network()
+            render_quantum_bloch_sphere(theta, phi, amplitude)
 
         with vis_col2:
             st.markdown("""
