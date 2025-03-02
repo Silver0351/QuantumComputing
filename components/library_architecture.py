@@ -74,7 +74,7 @@ def create_library_structure_diagram() -> go.Figure:
             textposition='top center',
             marker=dict(
                 size=12,
-                symbol='circle',  # Changed from 'star' to 'circle'
+                symbol='circle',
                 color='#00ff00',
                 line=dict(color='#ffffff', width=1)
             ),
@@ -90,9 +90,8 @@ def create_library_structure_diagram() -> go.Figure:
             marker=dict(
                 size=20,
                 symbol='circle',
-                color='#00ff00',
-                opacity=0.3,
-                line=dict(color='#00ff00', width=1)
+                color='rgba(0, 255, 0, 0.3)',
+                line=dict(color='rgba(0, 255, 0, 0.3)', width=1)
             ),
             hoverinfo='none',
             showlegend=False
@@ -107,9 +106,8 @@ def create_library_structure_diagram() -> go.Figure:
             z=z_coords,
             mode='lines',
             line=dict(
-                color='#4CAF50',
-                width=3,
-                dash='solid'
+                color='rgba(76, 175, 80, 0.8)',
+                width=3
             ),
             hoverinfo='none',
             showlegend=False
@@ -126,21 +124,23 @@ def create_library_structure_diagram() -> go.Figure:
                     y=[0, node['y']],
                     z=[z_level, z_level],
                     mode='lines',
-                    line=dict(color='#00ff00', width=2),
+                    line=dict(
+                        color='rgba(0, 255, 0, 0.8)',
+                        width=2
+                    ),
                     hoverinfo='none',
                     showlegend=False
                 ))
 
-                # Add glowing effect for connections
+                # Add glowing effect for connections using rgba color
                 fig.add_trace(go.Scatter3d(
                     x=[0, node['x']],
                     y=[0, node['y']],
                     z=[z_level, z_level],
                     mode='lines',
                     line=dict(
-                        color='#00ff00',
-                        width=6,
-                        opacity=0.3
+                        color='rgba(0, 255, 0, 0.3)',
+                        width=6
                     ),
                     hoverinfo='none',
                     showlegend=False
@@ -170,7 +170,7 @@ def create_library_structure_diagram() -> go.Figure:
 
 def render_library_architecture():
     """Render the Library Architecture section with integrated visualizations"""
-    st.title("Temporal Library Architecture") #Renamed Title
+    st.title("Temporal Library Architecture")
 
     st.write("""
     Our quantum computing library implements a sophisticated architecture that combines 
