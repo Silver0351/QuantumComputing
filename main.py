@@ -20,6 +20,25 @@ st.set_page_config(
     layout="wide"
 )
 
+def verify_installation():
+    """Verify that all components are properly initialized"""
+    try:
+        # Import and test key components
+        from components.quantum_simulator.state_manager import StateManager
+        from components.quantum_simulator.temporal_engine import TemporalEngine
+        from components.quantum_simulator.compression_core import CompressionCore
+
+        # Initialize core components
+        state_manager = StateManager()
+        temporal_engine = TemporalEngine()
+        compression_core = CompressionCore()
+
+        print("✅ All quantum components initialized successfully")
+        return True
+    except Exception as e:
+        print(f"❌ Initialization error: {str(e)}")
+        return False
+
 def render_home_screen():
     """Render the comprehensive home screen with platform explanation"""
     st.title("🌌 Quantum Computing Educational Platform")
@@ -950,9 +969,9 @@ def render_quantum_states_section():
         Our tonal communication system demonstrates:
 
         1. **Signal Composition**
-           - **Wave Structure**: S(t) = ∑Ak sin(2πfkt + φk)⋅M(t)
+           - **Wave Structure**: S(t) = ∑Ak sin(2πfkt + φk)
              * Ak: Amplitude coefficients for quantum states
-             * fk: Frequency components (20 Hz<pre style='background-color: rgba(0, 0, 0, 0.05); padding: 10px; border-radius: 5px;'>            - 440 Hz)
+             * fk: Frequency components (20 Hz- 440 Hz)
              * φk: Phase relationships for data encoding
              * M(t): Masking function for stealth
                       - **Performance Metrics**:
@@ -1379,6 +1398,41 @@ def render_download_section():
                 mime="application/zip",
                 help="Download the bootable ISO package"
             )
+
+def main():
+    """Main application entry point"""
+    # Initialize session state
+    if 'current_page' not in st.session_state:
+        st.session_state.current_page = 'home'
+
+    # Sidebar navigation
+    st.sidebar.title("Navigation")
+
+    # Regular navigation buttons
+    if st.sidebar.button("Home"):
+        st.session_state.current_page = 'home'
+    if st.sidebar.button("Secret State Analysis"):
+        st.session_state.current_page = 'secret'
+    if st.sidebar.button("Temporal Library Architecture"):
+        st.session_state.current_page = 'library'
+    if st.sidebar.button("Hacking Implications"):
+        st.session_state.current_page = 'hacking'
+    if st.sidebar.button("Download"):
+        st.session_state.current_page = 'download'
+
+    # Render selected page
+    if st.session_state.current_page == 'home':
+        render_home_screen()
+    elif st.session_state.current_page == 'secret':
+        render_secret_app()
+    elif st.session_state.current_page == 'library':
+        from components.library_architecture import render_library_architecture
+        render_library_architecture()
+    elif st.session_state.current_page == 'hacking':
+        render_hacking_implications()
+        render_download_section()
+    elif st.session_state.current_page == 'download':
+        render_download_section()
 
 if __name__ == "__main__":
     if verify_installation():
