@@ -110,20 +110,37 @@ class ContentMapper:
                 logger.error(f"Content {temporal_key} not found in staging")
                 return False
 
-            staged_content = self.staging_space[temporal_key]
-            production_key = self.map_content_section(
-                temporal_key.split('_')[0],
-                staged_content['content'],
-                staged_content['metadata'],
-                staging=False
+            staged_data = self.staging_space[temporal_key]
+
+            # Ensure content structure is preserved
+            content = staged_data['content']
+            metadata = staged_data.get('metadata', {})
+            section_name = temporal_key.split('_')[0]
+
+            # Create new production temporal key
+            timestamp = datetime.now().isoformat()
+            production_key = f"{section_name}_{timestamp}"
+            backup_key = f"{section_name}_backup_{timestamp}"
+
+            # Calculate production coordinates
+            primary_coords = self._calculate_section_coordinates(section_name, staging=False)
+            secondary_coords = self._calculate_backup_coordinates(section_name, staging=False)
+
+            # Store in production with redundancy
+            self._store_with_redundancy(
+                production_key,
+                backup_key,
+                content,
+                primary_coords,
+                secondary_coords,
+                metadata,
+                section_name
             )
 
-            if production_key:
-                del self.staging_space[temporal_key]
-                logger.info(f"Content promoted from staging: {temporal_key} -> {production_key}")
-                return True
-
-            return False
+            # Remove from staging after successful promotion
+            del self.staging_space[temporal_key]
+            logger.info(f"Content promoted from staging: {temporal_key} -> {production_key}")
+            return True
 
         except Exception as e:
             logger.error(f"Error promoting content: {str(e)}")
@@ -182,14 +199,17 @@ class ContentMapper:
                              metadata: Optional[Dict],
                              section_name: str):
         """Store content with redundant routing for fault tolerance"""
+        # Prepare content structure
+        stored_content = {
+            'content': content,
+            'coordinates': primary_coords,
+            'section': section_name
+        }
+
         # Store primary copy
         self.temporal_index.store_calculation(
             primary_key,
-            {
-                'content': content,
-                'coordinates': primary_coords,
-                'section': section_name
-            },
+            stored_content,
             metadata={
                 'timestamp': datetime.now().isoformat(),
                 'coordinate_system': 'holographic_temporal',
@@ -199,7 +219,7 @@ class ContentMapper:
             }
         )
 
-        # Store backup copy
+        # Store backup copy with same structure
         self.temporal_index.store_calculation(
             backup_key,
             {
