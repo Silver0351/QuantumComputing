@@ -373,7 +373,20 @@ def render_visualization_tab():
 
     # Quantum States Visualization
     with vis_tabs[0]:
-        st.markdown("##### 🔮 Quantum State Visualization")
+        st.markdown("""
+        ##### 🔮 Quantum State Visualization
+
+        The Bloch sphere representation shown below is a geometric visualization of a quantum state:
+        - The surface represents all possible pure states of a qubit
+        - The red vector shows the current state vector
+        - Vertical position (Z-axis) represents the quantum state probability
+        - XY-plane position represents the phase relationship
+
+        Key Points:
+        - States at the poles (top/bottom) represent classical bits (|0⟩ and |1⟩)
+        - Equatorial states represent equal superpositions
+        - Vector length indicates state purity
+        """)
 
         # State selection
         num_qubits = st.slider("Number of Qubits", 1, 4, 2)
@@ -427,13 +440,48 @@ def render_visualization_tab():
 
             st.plotly_chart(fig, use_container_width=True)
 
+            # Add state-specific explanation
+            if state_type == "Superposition":
+                st.markdown("""
+                **Understanding Superposition States:**
+                - The vector represents a quantum state that is simultaneously in multiple basis states
+                - Current angle (π/4) creates an equal superposition of |0⟩ and |1⟩
+                - This state is crucial for quantum algorithms like Grover's search
+                """)
+            else:  # Entangled
+                st.markdown("""
+                **Understanding Entangled States:**
+                - The vector shows one qubit of an entangled pair
+                - Position at the equator (π/2) indicates maximum entanglement
+                - Phase angle (π/2) represents the correlation between qubits
+                """)
+
         else:
             # Custom state input
             st.text_input("Enter custom state vector (comma-separated)", "1,0")
+            st.markdown("""
+            **Custom State Configuration:**
+            - Enter the state vector components as comma-separated values
+            - Values will be normalized automatically
+            - Example: "1,0" represents the |0⟩ state
+            """)
 
     # System Performance Visualization
     with vis_tabs[1]:
-        st.markdown("##### 📈 Performance Visualization")
+        st.markdown("""
+        ##### 📈 Performance Visualization
+
+        This graph shows three key performance metrics over time:
+        - **Coherence (Blue)**: How well quantum states maintain their integrity
+        - **Fidelity (Orange)**: Accuracy of quantum operations
+        - **Error Rate (Green)**: Rate of quantum state errors
+
+        Interpretation Guide:
+        - Higher coherence and fidelity values are better (closer to 1.0)
+        - Lower error rates are better (closer to 0.0)
+        - Smooth curves indicate stable operation
+        - Sudden changes may indicate system disturbances
+        """)
 
         # Generate performance data
         times = np.linspace(0, 10, 100)
@@ -455,9 +503,29 @@ def render_visualization_tab():
         )
         st.plotly_chart(fig, use_container_width=True)
 
-    # Circuit Analysis
+        # Add performance insights
+        st.markdown("""
+        **Performance Insights:**
+        1. Coherence Decay: Natural exponential decay shows quantum decoherence
+        2. Fidelity Trend: Gradual decline indicates cumulative operation errors
+        3. Error Accumulation: Rising error rate reflects system noise build-up
+
+        **Optimization Opportunities:**
+        - Implement error correction when coherence drops below 0.9
+        - Recalibrate gates when fidelity falls under 0.95
+        - Reset quantum states if error rate exceeds 0.1
+        """)
+
+    # Circuit Analysis Tab
     with vis_tabs[2]:
-        st.markdown("##### 🔄 Quantum Circuit Analysis")
+        st.markdown("""
+        ##### 🔄 Quantum Circuit Analysis
+
+        This visualization shows the quantum circuit matrix representation:
+        - Colors indicate operation strength and type
+        - Darker regions show stronger quantum interactions
+        - Pattern symmetry reflects circuit optimization
+        """)
 
         circuit_type = st.selectbox(
             "Select Circuit Type",
@@ -480,9 +548,33 @@ def render_visualization_tab():
             )
             st.plotly_chart(fig, use_container_width=True)
 
-    # 3D Visualization
+            # Add circuit-specific explanation
+            if circuit_type == "Bell State":
+                st.markdown("""
+                **Bell State Circuit Analysis:**
+                - The 4x4 matrix represents a two-qubit quantum operation
+                - Diagonal elements show single-qubit operations
+                - Off-diagonal elements indicate qubit interactions
+                - Strong corner elements demonstrate entanglement
+                """)
+            else:
+                st.markdown("""
+                **Quantum Fourier Transform Circuit:**
+                - Matrix pattern shows the Fourier transformation decomposition
+                - Periodic structure indicates frequency components
+                - Color intensity represents operation significance
+                """)
+
+    # 3D Visualization Tab
     with vis_tabs[3]:
-        st.markdown("##### 🌐 3D System Visualization")
+        st.markdown("""
+        ##### 🌐 3D System Visualization
+
+        Choose from different 3D visualizations to understand quantum system behavior:
+        - **State Space**: Shows quantum state evolution in 3D
+        - **Entanglement Network**: Visualizes qubit interactions
+        - **Error Surface**: Maps quantum error distributions
+        """)
 
         visualization_type = st.selectbox(
             "Select Visualization",
@@ -493,6 +585,14 @@ def render_visualization_tab():
         fig = go.Figure()
 
         if visualization_type == "State Space":
+            st.markdown("""
+            **State Space Visualization:**
+            - Surface height shows quantum state probability
+            - Ripples indicate quantum interference patterns
+            - Peaks represent high-probability states
+            - Valleys show low-probability regions
+            """)
+
             # Generate sample state space data
             x = np.linspace(-2, 2, 20)
             y = np.linspace(-2, 2, 20)
@@ -503,6 +603,14 @@ def render_visualization_tab():
             title = "Quantum State Space"
 
         elif visualization_type == "Entanglement Network":
+            st.markdown("""
+            **Entanglement Network Visualization:**
+            - Nodes represent individual qubits
+            - Lines show entanglement connections
+            - Line thickness indicates entanglement strength
+            - Spatial layout reflects qubit proximity
+            """)
+
             # Generate sample network data
             nodes = np.random.rand(10, 3)
             edges = [(i, j) for i in range(len(nodes)) for j in range(i+1, len(nodes))
@@ -527,6 +635,14 @@ def render_visualization_tab():
             title = "Entanglement Network"
 
         else:  # Error Surface
+            st.markdown("""
+            **Error Surface Visualization:**
+            - Surface height represents error magnitude
+            - Peaks show high-error regions
+            - Valleys indicate stable operations
+            - Gradient shows error propagation paths
+            """)
+
             # Generate sample error surface
             x = np.linspace(0, 1, 20)
             y = np.linspace(0, 1, 20)
@@ -744,8 +860,8 @@ def render_data_processing_tab():
 
         try:
             # Check for CUDA availability (simulated)
-            gpu_available = True  # This should be actually checked with torch.cuda.is_available()
-            gpu_count = 1        # This should be torch.cuda.device_count()
+            gpu_available = True  
+            gpu_count = 1        
 
             if gpu_available:
                 col1, col2 = st.columns(2)
