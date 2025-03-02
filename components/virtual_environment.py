@@ -105,7 +105,6 @@ def render_initialization_tab():
             st.metric("Processing Speed", 
                      f"{metrics['processing_speed']:.1f} GB/s")
 
-@st.cache_data
 def render_virtual_environment():
     """Render the virtual environment interface"""
     st.markdown("""
