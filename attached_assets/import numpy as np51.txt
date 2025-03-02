@@ -1,0 +1,256 @@
+import numpy as np
+from scipy.spatial import Voronoi, voronoi_plot_2d
+import matplotlib.pyplot as plt
+import networkx as nx
+import hashlib
+from collections import defaultdict
+import time
+import threading
+
+# --- Fibonacci Spiral Voronoi Tiling ---
+
+def generate_fibonacci_spiral(n_points, radius=1.0):
+    """
+    Generate points in a 2D space using a Fibonacci spiral for even distribution.
+
+    Args:
+        n_points (int): Number of points to generate.
+        radius (float): Scaling factor for the spiral's radius.
+
+    Returns:
+        np.ndarray: Array of shape (n_points, 2) containing (x, y) coordinates.
+    """
+    indices = np.arange(0, n_points, dtype=float) + 0.5
+    r = np.sqrt(indices / n_points) * radius
+    theta = np.pi * (1 + 5**0.5) * indices  # Golden angle in radians
+    x = r * np.cos(theta)
+    y = r * np.sin(theta)
+    return np.column_stack((x, y))
+
+def create_voronoi_tiling(points):
+    """
+    Create a Voronoi diagram from a set of 2D points.
+
+    Args:
+        points (np.ndarray): Array of shape (n_points, 2) with point coordinates.
+
+    Returns:
+        Voronoi: A SciPy Voronoi object representing the tiling.
+    """
+    if points.shape[1] != 2:
+        raise ValueError("Points must be 2D for Voronoi tiling.")
+    return Voronoi(points)
+
+def visualize_voronoi(vor):
+    """
+    Visualize the Voronoi diagram using Matplotlib.
+
+    Args:
+        vor (Voronoi): The Voronoi object to plot.
+    """
+    voronoi_plot_2d(vor)
+    plt.title("Fibonacci Spiral Voronoi Tiling")
+    plt.xlabel("X-axis")
+    plt.ylabel("Y-axis")
+    # In Replit, plt.show() may work with the right backend; alternatively, save to file
+    plt.show()
+    # Uncomment the next line if plt.show() doesn't display in Replit
+    # plt.savefig('voronoi_plot.png')
+
+# --- Offset Matrix for Data Encoding ---
+
+def create_offset_matrix(characters):
+    """
+    Create a 3D offset matrix using a provided character set.
+
+    Args:
+        characters (list): List of characters to populate the matrix.
+
+    Returns:
+        np.ndarray: A 3D array of shape (len(characters), len(characters), len(characters)).
+    """
+    num_chars = len(characters)
+    i = np.arange(num_chars)[:, None, None]
+    j = np.arange(num_chars)[None, :, None]
+    k = np.arange(num_chars)[None, None, :]
+    indices = (i + j + k) % num_chars
+    matrix = np.array(characters)[indices]
+    return matrix
+
+def encode_data_with_sound(amplitude, timbre, pulse_times, characters, time_scale=1e9):
+    """
+    Encode data using sound properties to index into a 3D offset matrix.
+
+    Args:
+        amplitude (float): Value (0-1) to select the matrix layer.
+        timbre (float): Value (0-1) to select the matrix partition.
+        pulse_times (list): List of pulse times in nanoseconds.
+        characters (list): Characters used in the matrix.
+        time_scale (float, optional): Scaling factor for pulse times. Defaults to 1e9.
+
+    Returns:
+        str: Encoded data string.
+    """
+    if not 0 <= amplitude <= 1 or not 0 <= timbre <= 1:
+        raise ValueError("Amplitude and timbre must be between 0 and 1.")
+    
+    num_chars = len(characters)
+    offset_matrix = create_offset_matrix(characters)
+    
+    data = []
+    for pulse in pulse_times:
+        index = int(pulse / time_scale) % num_chars
+        layer = int(amplitude * (num_chars - 1))
+        partition = int(timbre * (num_chars - 1))
+        if not (0 <= layer < num_chars and 0 <= partition < num_chars and 0 <= index < num_chars):
+            raise ValueError(f"Invalid indices: layer={layer}, partition={partition}, index={index}")
+        data.append(offset_matrix[layer, partition, index])
+    return ''.join(data)
+
+# --- Mapping Data to Tiling ---
+
+def map_data_to_tiling(data, tiling_shape):
+    """
+    Map a flat list of data to a tiling grid with the specified shape.
+
+    Args:
+        data (list or np.ndarray): A flat sequence of data points to be mapped.
+        tiling_shape (tuple): The shape of the tiling grid (e.g., (rows, cols)).
+
+    Returns:
+        np.ndarray: A new NumPy array with the data reshaped to match tiling_shape.
+    """
+    total_size = np.prod(tiling_shape)
+    if len(data) != total_size:
+        raise ValueError(f"Data size ({len(data)}) does not match tiling size ({total_size})")
+    mapped_tiling = np.array(data).reshape(tiling_shape)
+    return mapped_tiling
+
+def retrieve_data_from_tiling(tiling, coordinates):
+    """
+    Retrieve data from a tiling structure at the specified coordinates.
+
+    Args:
+        tiling (np.ndarray): The tiling grid containing the mapped data.
+        coordinates (tuple): A tuple of indices (e.g., (row, col)) specifying the position.
+
+    Returns:
+        The value stored at the specified coordinates in the tiling.
+    """
+    try:
+        return tiling[coordinates]
+    except IndexError:
+        raise IndexError(f"Coordinates {coordinates} are out of bounds for tiling shape {tiling.shape}")
+
+# --- Babel Library ---
+
+class BabelLibrary:
+    def __init__(self):
+        self.graph = nx.DiGraph()
+        self.hash_cache = {}
+        self.glossary = defaultdict(list)
+        self.last_optimization = time.time()
+
+    def add_concept(self, term, data, related_terms=None):
+        """Add a concept to the library with optional related terms."""
+        term_hash = hashlib.md5(term.encode()).hexdigest()
+        if term_hash not in self.graph:
+            self.graph.add_node(term_hash, term=term, **data)
+            self.hash_cache[term] = term_hash
+            self.glossary[term].append(data)
+        
+        if related_terms:
+            for rel_term in related_terms:
+                rel_hash = hashlib.md5(rel_term.encode()).hexdigest()
+                if rel_hash not in self.graph:
+                    self.add_concept(rel_term, {"definition": f"Stub for {rel_term}"}, None)
+                self.graph.add_edge(term_hash, rel_hash, weight=1.0, last_accessed=0)
+
+    def search(self, term):
+        """Search for a term and return its data and related concepts."""
+        term_hash = self.hash_cache.get(term)
+        if not term_hash:
+            return "Term not found"
+        related = list(self.graph.successors(term_hash))
+        if related:  # Check if there are related terms to avoid IndexError
+            self.graph[term_hash][related[0]]["last_accessed"] = time.time()
+        return {
+            "term": term,
+            "data": self.graph.nodes[term_hash],
+            "related": [self.graph.nodes[n]["term"] for n in related]
+        }
+
+    def interpolate_weights(self):
+        """Adjust edge weights based on access patterns."""
+        current_time = time.time()
+        for u, v, data in self.graph.edges(data=True):
+            if data["last_accessed"] > self.last_optimization:
+                data["weight"] += 0.1 * (current_time - data["last_accessed"])
+            data["weight"] *= 0.99
+        self.last_optimization = current_time
+
+    def add_permutations(self, term, num_permutations=2):
+        """Generate and add permutations of a term."""
+        suffixes = ["s", "ed", "ing", "ly"]
+        for suffix in suffixes[:num_permutations]:
+            perm = term + suffix
+            self.add_concept(perm, {"definition": f"Permutation of {term}"}, [term])
+
+    def optimize_library(self, interval=60):
+        """Run periodic optimization in a background thread."""
+        while True:
+            time.sleep(interval)
+            self.interpolate_weights()
+
+# --- Main Execution ---
+
+if __name__ == "__main__":
+    print("Starting cohesive demonstration of all components...\n")
+
+    # 1. Fibonacci Spiral Voronoi Tiling
+    print("Generating and visualizing Voronoi tiling...")
+    points = generate_fibonacci_spiral(n_points=100, radius=10)
+    vor = create_voronoi_tiling(points)
+    visualize_voronoi(vor)
+    print("Voronoi tiling displayed (check Replit output or saved file).\n")
+
+    # 2. Offset Matrix Encoding
+    print("Encoding data with sound properties...")
+    characters = list('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789')
+    amplitude = 0.5
+    timbre = 0.7
+    pulse_times = [1e9 * i for i in range(36)]
+    encoded_data = encode_data_with_sound(amplitude, timbre, pulse_times, characters)
+    print(f"Encoded data: {encoded_data}\n")
+
+    # 3. Tiling Mapping
+    print("Mapping data to a tiling grid...")
+    data = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    tiling_shape = (3, 3)
+    tiling = map_data_to_tiling(data, tiling_shape)
+    print("Mapped tiling:\n", tiling)
+    value = retrieve_data_from_tiling(tiling, (1, 1))
+    print("Value at (1, 1):", value, "\n")
+
+    # 4. Babel Library
+    print("Building and querying the Babel Library...")
+    library = BabelLibrary()
+    library.add_concept("Fractal", {"definition": "A self-similar shape"}, ["Topology", "Recursion"])
+    library.add_concept("Topology", {"definition": "Study of spatial properties"}, ["Fractal"])
+    library.add_permutations("Fractal", num_permutations=2)
+    search_result = library.search("Fractal")
+    print("Search result for 'Fractal':", search_result, "\n")
+
+    # Start background optimization for Babel Library
+    print("Starting library optimization in background thread...")
+    thread = threading.Thread(target=library.optimize_library, args=(60,))
+    thread.daemon = True
+    thread.start()
+
+    # Keep the script running to observe background optimization
+    print("Script running. Press Ctrl+C to stop.")
+    try:
+        while True:
+            time.sleep(1)
+    except KeyboardInterrupt:
+        print("\nStopped by user.")

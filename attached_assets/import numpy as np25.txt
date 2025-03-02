@@ -1,0 +1,50 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+def compute_laplacian(u, dx):
+    return (np.roll(u, 1) - 2 * u + np.roll(u, -1)) / dx**2
+
+def compute_dx(u, dx):
+    return (np.roll(u, -1) - np.roll(u, 1)) / (2 * dx)
+
+def sivashinsky_equation(u, t, L=100, dx=1.0):
+    laplacian_u = compute_laplacian(u, dx)
+    du_dx = compute_dx(u, dx)
+    laplacian_du_dx = compute_laplacian(du_dx, dx)
+    du_dt = -u - u**3 - 0.006 * laplacian_u + 0.006 * laplacian_du_dx
+    return du_dt
+
+def simulate_sivashinsky(L=100, N=100, T=50, dt=0.1, u0=None):
+    x = np.linspace(0, L, N, endpoint=False)
+    dx = x[1] - x[0]
+    if u0 is None:
+        u0 = np.cos(2 * np.pi * x / L)
+    u = u0.copy()
+    num_steps = int(T / dt)
+    u_history = [u.copy()]
+
+    for _ in range(num_steps):
+        du_dt = sivashinsky_equation(u, None, L, dx)
+        u += dt * du_dt
+        u_history.append(u.copy())
+
+    return np.array(u_history)
+
+def run_simulation():
+    L = 100
+    N = 100
+    T = 50
+    dt = 0.1
+    u_history = simulate_sivashinsky(L, N, T, dt)
+    x = np.linspace(0, L, N, endpoint=False)
+    plt.plot(x, u_history[-1])
+    plt.title("Sivashinsky Equation Simulation (Final State)")
+    plt.xlabel("x")
+    plt.ylabel("u")
+    plt.grid(True)
+    plt.savefig("sivashinsky_final_state.png")
+    plt.close()
+    print("Sivashinsky simulation completed. Check 'sivashinsky_final_state.png'.")
+
+if __name__ == "__main__":
+    run_simulation()

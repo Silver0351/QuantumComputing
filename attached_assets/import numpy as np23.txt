@@ -1,0 +1,41 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+class SchmittTrigger:
+    def __init__(self, upper_threshold, lower_threshold):
+        self.upper_threshold = upper_threshold
+        self.lower_threshold = lower_threshold
+        self.state = 0
+
+    def process(self, input_signal):
+        if self.state == 0 and input_signal > self.upper_threshold:
+            self.state = 1
+        elif self.state == 1 and input_signal < self.lower_threshold:
+            self.state = 0
+        return self.state
+
+    def simulate(self, signal):
+        output = []
+        for s in signal:
+            output.append(self.process(s))
+        return np.array(output)
+
+def main():
+    t = np.linspace(0, 4 * np.pi, 1000)
+    signal = np.sin(t) + np.random.normal(0, 0.1, 1000)
+    trigger = SchmittTrigger(upper_threshold=0.5, lower_threshold=-0.5)
+    clean_signal = trigger.simulate(signal)
+    plt.figure(figsize=(10, 6))
+    plt.plot(t, signal, label='Noisy Input')
+    plt.plot(t, clean_signal, label='Schmitt Trigger Output', linestyle='--')
+    plt.title('Schmitt Trigger Simulation')
+    plt.xlabel('Time')
+    plt.ylabel('Amplitude')
+    plt.legend()
+    plt.grid(True)
+    plt.savefig("schmitt_trigger_plot.png")
+    plt.close()
+    print("Schmitt Trigger simulation completed. Check 'schmitt_trigger_plot.png'.")
+
+if __name__ == "__main__":
+    main()
