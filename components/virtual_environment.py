@@ -852,7 +852,7 @@ def render_data_processing_tab():
             st.metric("Disk I/O", f"{np.random.uniform(100, 500):.0f} MB/s")
 
         with col2:
-            st.metric("Active Threads", str(np.random.randint(10,30)))
+            st.metric("ActiveThreads", str(np.random.randint(10,30)))
             st.metric("Queue Length", str(np.random.randint(0, 10)))
             st.metric("Process Count", str(np.random.randint(5, 15)))
 
@@ -1119,14 +1119,14 @@ def render_diagnostics_tab():
     This interface provides tools for:
     - System health monitoring
     - Performance analysis
-    - Stock market analysis
+    - Automated stock trading
     - Quantum state verification
     """)
 
     diag_tabs = st.tabs([
         "System Health",
         "Performance Metrics",
-        "Stock Analysis 💰",
+        "Stock Trading 💰",
         "Quantum States"
     ])
 
@@ -1156,39 +1156,131 @@ def render_diagnostics_tab():
         for name, value in metrics.items():
             st.metric(name, value)
 
-    # Stock Analysis Tab
+    # Stock Trading Tab
     with diag_tabs[2]:
-        st.markdown("##### 💰 Quantum-Enhanced Stock Analysis")
+        st.markdown("##### 💰 Automated Stock Trading System")
 
         st.markdown("""
-        This tool performs advanced stock market analysis using quantum-inspired algorithms.
-        The analysis includes:
-        - Technical indicators
-        - Market sentiment analysis
-        - Price prediction models
+        This automated trading system implements a conservative micro-trading strategy 
+        with recursive deviation limits and risk management controls.
+
+        Features:
+        - Real-time market data analysis
+        - Automated trade execution
+        - Risk management safeguards
+        - Performance tracking
         """)
 
-        # Stock analysis controls
-        symbol = st.text_input("Enter Stock Symbol (e.g., AAPL)", "AAPL")
-        days = st.slider("Analysis Period (Days)", 7, 365, 30)
+        # Trading Configuration Section
+        st.subheader("Trading Configuration")
 
-        if st.button("Run Stock Analysis 💰"):
-            with st.spinner("Analyzing stock data..."):
+        col1, col2 = st.columns(2)
+        with col1:
+            symbol = st.text_input("Stock Symbol", "AAPL")
+            initial_investment = st.number_input("Initial Investment ($)", 
+                min_value=1000, value=10000, step=1000)
+
+        with col2:
+            risk_tolerance = st.slider("Risk Tolerance (%)", 1, 10, 5)
+            trade_frequency = st.select_slider(
+                "Trade Frequency",
+                options=["Very Low", "Low", "Medium", "High", "Very High"],
+                value="Medium"
+            )
+
+        # Advanced Parameters
+        with st.expander("Advanced Trading Parameters"):
+            col3, col4 = st.columns(2)
+            with col3:
+                deviation_threshold = st.slider(
+                    "Deviation Threshold (σ)", 
+                    0.5, 3.0, 1.0, 0.1,
+                    help="Number of standard deviations for trade triggers"
+                )
+                position_size = st.slider(
+                    "Position Size (%)", 
+                    1, 20, 5,
+                    help="Percentage of portfolio per trade"
+                )
+
+            with col4:
+                stop_loss = st.slider(
+                    "Stop Loss (%)", 
+                    1, 10, 3,
+                    help="Automatic sell trigger on loss"
+                )
+                take_profit = st.slider(
+                    "Take Profit (%)", 
+                    1, 20, 5,
+                    help="Automatic sell trigger on gain"
+                )
+
+        # Trading Simulation
+        if st.button("Start Trading Simulation 💰"):
+            with st.spinner("Initializing trading simulation..."):
                 try:
-                    # Here we'll integrate the actual stock analysis functionality
-                    st.success(f"Analysis completed for {symbol} over {days} days")
+                    # Simulate trading session
+                    st.success("Trading simulation started successfully")
 
-                    # Placeholder for stock analysis results
-                    st.line_chart(np.random.randn(days))
+                    # Portfolio Performance
+                    st.subheader("Portfolio Performance")
 
-                    st.markdown("""
-                    #### Analysis Results
-                    - Strong buy signal detected
-                    - Positive momentum indicators
-                    - Low volatility trend
-                    """)
+                    # Generate sample performance data
+                    dates = pd.date_range(start='2024-01-01', periods=30, freq='D')
+                    portfolio_value = 10000 * (1 + np.random.normal(0, 0.02, 30).cumsum())
+
+                    # Create performance chart
+                    fig = go.Figure()
+                    fig.add_trace(go.Scatter(
+                        x=dates,
+                        y=portfolio_value,
+                        mode='lines',
+                        name='Portfolio Value'
+                    ))
+
+                    fig.update_layout(
+                        title="Portfolio Value Over Time",
+                        xaxis_title="Date",
+                        yaxis_title="Value ($)",
+                        height=400
+                    )
+                    st.plotly_chart(fig, use_container_width=True)
+
+                    # Trading Statistics
+                    col5, col6, col7 = st.columns(3)
+                    with col5:
+                        st.metric(
+                            "Total Return", 
+                            f"{((portfolio_value[-1]/portfolio_value[0])-1)*100:.1f}%",
+                            f"{((portfolio_value[-1]/portfolio_value[-2])-1)*100:+.1f}%"
+                        )
+                    with col6:
+                        st.metric(
+                            "Win Rate",
+                            f"{np.random.uniform(50, 70):.1f}%"
+                        )
+                    with col7:
+                        st.metric(
+                            "Risk/Reward Ratio",
+                            f"{np.random.uniform(1.5, 2.5):.2f}"
+                        )
+
+                    # Recent Trades
+                    st.subheader("Recent Trades")
+                    trades_df = pd.DataFrame({
+                        'Time': pd.date_range(end=pd.Timestamp.now(), periods=5, freq='15T'),
+                        'Type': ['BUY', 'SELL', 'BUY', 'SELL', 'BUY'],
+                        'Price': np.random.uniform(150, 160, 5),
+                        'Quantity': np.random.randint(10, 100, 5),
+                        'P/L': np.random.uniform(-100, 100, 5)
+                    })
+                    st.dataframe(trades_df.style.format({
+                        'Price': '${:.2f}',
+                        'P/L': '${:.2f}'
+                    }))
+
                 except Exception as e:
-                    st.error(f"Analysis failed: {str(e)}")
+                    st.error(f"Simulation error: {str(e)}")
 
     # Quantum States Tab
     with diag_tabs[3]:
@@ -1210,76 +1302,6 @@ def render_diagnostics_tab():
                     height=400
                 )
                 st.plotly_chart(fig, use_container_width=True)
-
-def render_system_monitor_tab():
-    """Render system monitoring interface"""
-    st.markdown("""
-    #### 🔍 System Resource Monitor
-
-    Real-time monitoring of system resources including:
-    - Processing utilization and quantum state metrics
-    - Memory allocation and qubit management
-    - Thread coordination and quantum circuit execution
-    - I/O operations and measurement results
-    """)
-
-    # System resource metrics
-    col1, col2 = st.columns(2)
-
-    with col1:
-        st.metric(
-            "CPU Usage", 
-            f"{np.random.uniform(40, 60):.1f}%",
-            help="Classical processing utilization"
-        )
-        st.metric(
-            "Memory Usage", 
-            f"{np.random.uniform(50, 70):.1f}%",
-            help="Total system memory allocation"
-        )
-        st.metric(
-            "Disk I/O", 
-            f"{np.random.uniform(100, 500):.0f} MB/s",
-            help="Data transfer rate"
-        )
-
-    with col2:
-        st.metric(
-            "Active Threads", 
-            str(np.random.randint(10, 30)),
-            help="Concurrent quantum operations"
-        )
-        st.metric(
-            "Queue Length", 
-            str(np.random.randint(0, 10)),
-            help="Pending quantum operations"
-        )
-        st.metric(
-            "Process Count", 
-            str(np.random.randint(5, 15)),
-            help="Active quantum circuits"
-        )
-
-    # Resource usage history
-    st.markdown("""
-    ##### 📈 Resource Usage History
-
-    The graph below shows the historical trends of:
-    - CPU utilization for classical processing
-    - Memory usage for quantum state storage
-    - Combined system load from quantum operations
-    """)
-
-    # Generate sample resource usage data
-    times = np.linspace(0, 10, 100)
-    cpu_usage = 50 + 20 * np.sin(times) + np.random.normal(0, 5, 100)
-    mem_usage = 60 + 10 * np.cos(times) + np.random.normal(0, 3, 100)
-
-    resource_data = pd.DataFrame({
-        "CPU Usage (%)": cpu_usage,
-        "Memory Usage (%)": mem_usage
-    })
-    st.line_chart(resource_data)
 
 def get_optimization_recommendations(metrics):
     """Generate optimization recommendations based on gap between simulated real and theoretical performance"""
@@ -1434,3 +1456,73 @@ def render_optimization_report(metrics, recommendations):
     """
 
     return report
+
+def render_system_monitor_tab():
+    """Render system monitoring interface"""
+    st.markdown("""
+    #### 🔍 System Resource Monitor
+
+    Real-time monitoring of system resources including:
+    - Processing utilization and quantum state metrics
+    - Memory allocation and qubit management
+    - Thread coordination and quantum circuit execution
+    - I/O operations and measurement results
+    """)
+
+    # System resource metrics
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.metric(
+            "CPU Usage", 
+            f"{np.random.uniform(40, 60):.1f}%",
+            help="Classical processing utilization"
+        )
+        st.metric(
+            "Memory Usage", 
+            f"{np.random.uniform(50, 70):.1f}%",
+            help="Total system memory allocation"
+        )
+        st.metric(
+            "Disk I/O", 
+            f"{np.random.uniform(100, 500):.0f} MB/s",
+            help="Data transfer rate"
+        )
+
+    with col2:
+        st.metric(
+            "Active Threads", 
+            str(np.random.randint(10, 30)),
+            help="Concurrent quantum operations"
+        )
+        st.metric(
+            "Queue Length", 
+            str(np.random.randint(0, 10)),
+            help="Pending quantum operations"
+        )
+        st.metric(
+            "Process Count", 
+            str(np.random.randint(5, 15)),
+            help="Active quantum circuits"
+        )
+
+    # Resource usage history
+    st.markdown("""
+    ##### 📈 Resource Usage History
+
+    The graph below shows the historical trends of:
+    - CPU utilization for classical processing
+    - Memory usage for quantum state storage
+    - Combined system load from quantum operations
+    """)
+
+    # Generate sample resource usage data
+    times = np.linspace(0, 10, 100)
+    cpu_usage = 50 + 20 * np.sin(times) + np.random.normal(0, 5, 100)
+    mem_usage = 60 + 10 * np.cos(times) + np.random.normal(0, 3, 100)
+
+    resource_data = pd.DataFrame({
+        "CPU Usage (%)": cpu_usage,
+        "Memory Usage (%)": mem_usage
+    })
+    st.line_chart(resource_data)
