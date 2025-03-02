@@ -1,0 +1,33 @@
+def collect_metrics():
+    """Gather metrics from benchmarks and simulations."""
+    metrics = {}
+    
+    # Single task benchmark
+    single_metrics = run_benchmark(quantum_inspired_task, 10)
+    if single_metrics is None:
+        st.error("Single task benchmark failed.")
+        single_metrics = {"result": 0, "duration": 0.0, "memory_MB": 0.0, "cpu_percent": 0.0}
+    metrics["single_quantum_task"] = single_metrics
+    
+    # Parallel tasks benchmark
+    args_list = [(i,) for i in range(10)]
+    parallel_metrics = parallel_benchmark(quantum_inspired_task, args_list)
+    metrics["parallel_quantum_task"] = parallel_metrics
+    
+    # Holographic simulation
+    simulation_data = np.random.rand(1000)
+    start_time = time.time()
+    simulation_result = simulate_with_holographic_library(simulation_data, permutations=10)
+    simulation_time = time.time() - start_time
+    try:
+        memory_used = psutil.Process().memory_info().rss / 1024 ** 2
+    except psutil.Error:
+        memory_used = 0.0
+    metrics["holographic_simulation"] = {
+        "processed_data_mean": np.mean(simulation_result["data"]),
+        "permutations": simulation_result["permutations_run"],
+        "simulation_time": simulation_time,
+        "memory_MB": memory_used
+    }
+    
+    return metrics

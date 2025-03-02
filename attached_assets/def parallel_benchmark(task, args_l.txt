@@ -1,0 +1,25 @@
+def parallel_benchmark(task, args_list):
+    """Run tasks in parallel and collect aggregated metrics."""
+    with multiprocessing.Pool() as pool:
+        results = pool.starmap(run_benchmark, [(task, *args) for args in args_list])
+    
+    # Filter out invalid results and provide defaults
+    valid_results = [r for r in results if r is not None]
+    if not valid_results:
+        st.error("All parallel tasks failed to return metrics.")
+        return {
+            "results": [],
+            "average_duration": 0.0,
+            "total_memory_MB": 0.0,
+            "average_cpu_percent": 0.0
+        }
+    
+    durations = [r["duration"] for r in valid_results]
+    memories = [r["memory_MB"] for r in valid_results]
+    cpus = [r["cpu_percent"] for r in valid_results]
+    return {
+        "results": [r["result"] for r in valid_results],
+        "average_duration": np.mean(durations) if durations else 0.0,
+        "total_memory_MB": sum(memories) if memories else 0.0,
+        "average_cpu_percent": np.mean(cpus) if cpus else 0.0
+    }

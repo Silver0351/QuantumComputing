@@ -1,0 +1,137 @@
+import time
+import psutil
+import multiprocessing
+import streamlit as st
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+def simulate_with_holographic_library(data, permutations=10):
+    processed = {"data": data * 2, "permutations_run": permutations}
+    time.sleep(0.1)
+    return processed
+
+def quantum_inspired_task(x):
+    return x ** 2 + np.sin(x)
+
+def run_benchmark(task, *args):
+    start_time = time.time()
+    result = task(*args)
+    end_time = time.time()
+    duration = end_time - start_time
+    
+    try:
+        memory_used = psutil.Process().memory_info().rss / 1024 ** 2
+        cpu_usage = psutil.cpu_percent(interval=None)
+    except (AttributeError, ValueError, psutil.Error) as e:
+        st.warning(f"Unable to collect system metrics: {e}. Using default values.")
+        memory_used = 0.0
+        cpu_usage = 0.0
+    
+    return {
+        "result": result,
+        "duration": duration,
+        "memory_MB": memory_used,
+        "cpu_percent": cpu_usage
+    }
+
+def parallel_benchmark(task, args_list):
+    with multiprocessing.Pool() as pool:
+        results = pool.starmap(run_benchmark, [(task, *args) for args in args_list])
+    
+    valid_results = [r for r in results if r is not None]
+    if not valid_results:
+        st.error("All parallel tasks failed to return metrics.")
+        return {
+            "results": [],
+            "average_duration": 0.0,
+            "total_memory_MB": 0.0,
+            "average_cpu_percent": 0.0
+        }
+    
+    durations = [r["duration"] for r in valid_results]
+    memories = [r["memory_MB"] for r in valid_results]
+    cpus = [r["cpu_percent"] for r in valid_results]
+    return {
+        "results": [r["result"] for r in valid_results],
+        "average_duration": np.mean(durations) if durations else 0.0,
+        "total_memory_MB": sum(memories) if memories else 0.0,
+        "average_cpu_percent": np.mean(cpus) if cpus else 0.0
+    }
+
+def collect_metrics():
+    metrics = {}
+    single_metrics = run_benchmark(quantum_inspired_task, 10)
+    if single_metrics is None:
+        st.error("Single task benchmark failed.")
+        single_metrics = {"result": 0, "duration": 0.0, "memory_MB": 0.0, "cpu_percent": 0.0}
+    metrics["single_quantum_task"] = single_metrics
+    
+    args_list = [(i,) for i in range(10)]
+    parallel_metrics = parallel_benchmark(quantum_inspired_task, args_list)
+    metrics["parallel_quantum_task"] = parallel_metrics
+    
+    simulation_data = np.random.rand(1000)
+    start_time = time.time()
+    simulation_result = simulate_with_holographic_library(simulation_data, permutations=10)
+    simulation_time = time.time() - start_time
+    try:
+        memory_used = psutil.Process().memory_info().rss / 1024 ** 2
+    except psutil.Error:
+        memory_used = 0.0
+    metrics["holographic_simulation"] = {
+        "processed_data_mean": np.mean(simulation_result["data"]),
+        "permutations": simulation_result["permutations_run"],
+        "simulation_time": simulation_time,
+        "memory_MB": memory_used
+    }
+    
+    return metrics
+
+def suggest_optimizations(metrics):
+    suggestions = []
+    if metrics["single_quantum_task"]["memory_MB"] > 50:
+        suggestions.append("Reduce memory usage in quantum_inspired_task.")
+    if metrics["parallel_quantum_task"]["average_cpu_percent"] > 80:
+        suggestions.append("Optimize parallel tasks for CPU efficiency.")
+    if metrics["holographic_simulation"]["simulation_time"] > 2:
+        suggestions.append("Optimize holographic library.")
+    return suggestions
+
+def main():
+    st.title("Quantum-Inspired System Benchmarking")
+    optimize_memory = st.checkbox("Apply Memory Optimization (Simulated)")
+    
+    if st.button("Run Benchmarks"):
+        with st.spinner("Running benchmarks..."):
+            if optimize_memory:
+                def optimized_task(x):
+                    return x ** 2
+                global quantum_inspired_task
+                quantum_inspired_task = optimized_task
+                st.info("Running with optimized task.")
+            
+            metrics = collect_metrics()
+            st.subheader("Comprehensive Metrics")
+            st.json(metrics)
+            df = pd.DataFrame([{"Task": k, **v} for k, v in metrics.items()])
+            st.table(df)
+            
+            cpu_data = [
+                metrics["single_quantum_task"]["cpu_percent"],
+                metrics["parallel_quantum_task"]["average_cpu_percent"]
+            ]
+            fig, ax = plt.subplots()
+            ax.bar(["Single Task", "Parallel Task"], cpu_data)
+            ax.set_title("CPU Usage Across Tasks")
+            ax.set_ylabel("CPU (%)")
+            st.pyplot(fig)
+            
+            optimizations = suggest_optimizations(metrics)
+            if optimizations:
+                st.subheader("Optimization Suggestions")
+                for opt in optimizations:
+                    st.write(f"- {opt}")
+
+if __name__ == "__main__":
+    main()

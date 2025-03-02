@@ -1,0 +1,12 @@
+def run_benchmark(task, *args):
+    """Execute a task and collect time-based metrics only."""
+    start_time = time.time()
+    result = task(*args)
+    end_time = time.time()
+    duration = end_time - start_time
+    return {
+        "result": result,
+        "duration": duration,
+        "memory_MB": 0.0,  # Placeholder
+        "cpu_percent": 0.0  # Placeholder
+    }

@@ -6,33 +6,11 @@ import streamlit as st
 import time
 import logging
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Tuple, Any
-import networkx as nx
-import threading
-import queue
-import pandas as pd
 import psutil
 import multiprocessing
-
-from components.quantum_simulator.fractal_flux import FractalFluxEnvironment
-from components.quantum_simulator.matrix_initializer import MatrixInitializer, SystemMetrics
-from components.quantum_simulator.data_processors.tone_decoder import decode_numbers_to_data
-from components.quantum_simulator.data_processors.audio_processor import AudioUnpacker
-from components.quantum_simulator.data_processors.visual_encoder import encode_data_into_image
-from components.quantum_simulator.communication.fractal_comm import FractalCommunication
-from components.quantum_simulator.utils.glossary_manager import GlossaryManager
-from components.quantum_simulator.utils.curve_encoder import encode_instructions
-from components.quantum_simulator.system.daemon_processor import Daemon
-from components.quantum_simulator.data_processors.flubber_system import DancingFlubberDataSystem
-from components.quantum_simulator.data_processors.data_siphoner import DataSiphoner
-from components.quantum_simulator.utils.fractal_interpreter import execute_from_fractal
-from components.quantum_simulator.utils.steganography import encode_with_steganography_and_error_detection, decode_with_error_detection
-from components.quantum_simulator.communication.data_serializer import serialize_data, decode_serialized_data
-from components.quantum_simulator.data_processors.fractal_encoder import FractalPatternEncoder
-from components.quantum_simulator.utils.term_explorer import TermExplorer
-from components.quantum_simulator.data_processors.tone_analyzer import ToneAnalyzer
-from components.quantum_simulator.data_processors.tensor_processor import TensorProcessor
-from components.quantum_simulator.data_processors.video_processor import VideoProcessingService
+import pandas as pd
+import queue
+import threading
 
 logger = logging.getLogger(__name__)
 
@@ -59,141 +37,84 @@ class SystemBenchmarkMetrics:
             'io_performance': self.io_performance
         }
 
-    @classmethod
-    def create_default(cls):
-        """Create a default metrics object"""
-        return cls()
+def calculate_quantum_processing_speed():
+    """Calculate quantum processing speed based on current system state"""
+    return 500.0  # Placeholder value in operations/second
 
-    @classmethod
-    def from_system_stats(cls):
-        """Create metrics from actual system measurements"""
-        try:
-            process = psutil.Process()
-            # Get actual CPU and memory metrics
-            cpu_percent = psutil.cpu_percent(interval=1)
-            memory_percent = process.memory_percent()
-            
-            # Calculate remaining metrics
-            processing_speed = calculate_quantum_processing_speed()
-            quantum_eff = calculate_quantum_coherence()
-            error_rate = calculate_base_error_rate()
-            parallel_eff = 0.8  # Default parallel efficiency
-            io_perf = 75.0  # Default I/O performance
-            
-            return cls(
-                cpu_usage=cpu_percent,
-                memory_usage=memory_percent,
-                processing_speed=processing_speed,
-                quantum_efficiency=quantum_eff,
-                error_rate=error_rate,
-                parallel_efficiency=parallel_eff,
-                io_performance=io_perf
-            )
-        except Exception as e:
-            logger.error(f"Error creating metrics from system stats: {str(e)}")
-            return cls.create_default()
+def calculate_quantum_coherence():
+    """Calculate quantum coherence based on current system state"""
+    return 0.95  # Placeholder value
 
-def quantum_inspired_task(x):
-    """Example quantum-inspired computation for benchmarking"""
-    return x ** 2 + np.sin(x)
+def calculate_base_error_rate():
+    """Calculate base error rate for quantum operations"""
+    return 0.02  # Placeholder value
 
-def render_advanced_features_tab():
-    """Render advanced features interface"""
-    st.markdown("""
-    #### 🚀 Advanced Quantum Features
-    
-    Access advanced quantum computing features and research tools.
-    These tools provide deeper insights into quantum system behavior and performance.
-    """)
+def calculate_theoretical_speed_limit():
+    """Calculate theoretical speed limit based on system parameters"""
+    return 1000.0  # Placeholder value in operations/second
 
-    adv_tabs = st.tabs([
-        "System Optimization",
-        "Algorithm Testing",
-        "Research Tools",
-        "Custom Analysis"
-    ])
+def calculate_theoretical_error_minimum():
+    """Calculate theoretical minimum error rate"""
+    return 0.001  # Placeholder value
 
-    # System Optimization
-    with adv_tabs[0]:
-        st.markdown("##### ⚡ System Optimization Controls")
-
-        if st.button("Run System Analysis", key="run_system_analysis"):
-            with st.spinner("Running system analysis..."):
-                try:
-                    # Run system benchmarks
-                    current_metrics = run_system_benchmarks()
-                    
-                    if current_metrics and 'raw_metrics' in current_metrics:
-                        # Display metrics
-                        cols = st.columns(3)
-                        with cols[0]:
-                            st.metric("CPU Usage", f"{current_metrics['raw_metrics'].cpu_usage:.1f}%")
-                        with cols[1]:
-                            st.metric("Memory Usage", f"{current_metrics['raw_metrics'].memory_usage:.1f}%")
-                        with cols[2]:
-                            st.metric("Processing Speed", f"{current_metrics['raw_metrics'].processing_speed:.1f} ops/s")
-                        
-                        # Get and display recommendations
-                        recommendations = get_optimization_recommendations(current_metrics)
-                        if recommendations:
-                            st.success("Analysis complete! Found optimization opportunities.")
-                            
-                            for rec in recommendations:
-                                with st.expander(f"📌 {rec['type']}: {rec['issue']}", expanded=True):
-                                    st.markdown(f"""
-                                    **Recommendation:** {rec['recommendation']}  
-                                    **Expected Improvement:** {rec['expected_improvement']}
-                                    """)
-                                    
-                                    if st.button(f"Apply {rec['type']} Optimization", key=rec['action']):
-                                        with st.spinner(f"Applying {rec['type']} optimization..."):
-                                            result = apply_optimization(rec['action'])
-                                            if result['success']:
-                                                st.success(f"✅ {result['message']}")
-                                            else:
-                                                st.error(f"❌ {result['message']}")
-                        else:
-                            st.info("No optimization recommendations found. System is performing optimally!")
-                    else:
-                        st.warning("Unable to collect system metrics. Using default values.")
-                        current_metrics = run_system_benchmarks()  # Try again with defaults
-                        if current_metrics:
-                            st.info("Analysis completed with default metrics.")
-                except Exception as e:
-                    logger.error(f"System optimization error: {str(e)}")
-                    st.error(f"Analysis failed: {str(e)}")
-
-    # Algorithm Testing
-    with adv_tabs[1]:
-        st.markdown("##### 🧪 Quantum Algorithm Testing")
-        algo_type = st.selectbox(
-            "Select Algorithm",
-            ["Quantum Fourier Transform", "Grover's Search", "Shor's Algorithm", "Custom"]
+def create_benchmark_metrics():
+    """Create benchmark metrics with actual system measurements or defaults"""
+    try:
+        # Try to get actual system metrics
+        process = psutil.Process()
+        cpu_percent = psutil.cpu_percent(interval=1)
+        memory_percent = process.memory_percent()
+        
+        logger.info(f"Collected system metrics - CPU: {cpu_percent:.1f}%, Memory: {memory_percent:.1f}%")
+        
+        return SystemBenchmarkMetrics(
+            cpu_usage=cpu_percent,
+            memory_usage=memory_percent,
+            processing_speed=calculate_quantum_processing_speed(),
+            quantum_efficiency=calculate_quantum_coherence(),
+            error_rate=calculate_base_error_rate()
         )
+    except Exception as e:
+        logger.warning(f"Failed to collect system metrics: {str(e)}, using defaults")
+        return SystemBenchmarkMetrics()
 
-        if algo_type != "Custom":
-            num_qubits = st.slider("Number of Qubits", 2, 8, 4)
-            iterations = st.slider("Number of Iterations", 100, 1000, 500)
-            noise_level = st.slider("Noise Level", 0.0, 1.0, 0.1)
-
-            if st.button("Run Algorithm Test"):
-                with st.spinner("Running quantum algorithm simulation..."):
-                    try:
-                        # Simulate algorithm performance
-                        success_rate = np.random.uniform(0.7, 0.9)
-                        execution_time = np.random.uniform(0.1, 1.0)
-
-                        col1, col2 = st.columns(2)
-                        with col1:
-                            st.metric("Success Rate", f"{success_rate:.1%}")
-                            st.metric("Execution Time", f"{execution_time:.2f} s")
-
-                        with col2:
-                            st.metric("Gate Count", str(np.random.randint(10, 100)))
-                            st.metric("Circuit Depth", str(np.random.randint(5, 20)))
-                    except Exception as e:
-                        logger.error(f"Algorithm simulation error: {str(e)}")
-                        st.error("Algorithm simulation failed. Please check logs for details.")
+def run_system_benchmarks():
+    """Calculate system benchmarks and ensure valid metrics are returned"""
+    try:
+        logger.info("Starting system benchmarks collection...")
+        
+        # Create metrics object (will use defaults if system metrics fail)
+        metrics = create_benchmark_metrics()
+        metrics_dict = metrics.to_dict()
+        logger.info(f"Created metrics: {metrics_dict}")
+        
+        # Return metrics in standard format
+        return {
+            'Processing Speed': metrics.processing_speed,
+            'Quantum Coherence': metrics.quantum_efficiency,
+            'Error Rate': metrics.error_rate,
+            'Theoretical': {
+                'Speed': calculate_theoretical_speed_limit(),
+                'Coherence': 0.99,
+                'Error': calculate_theoretical_error_minimum()
+            },
+            'raw_metrics': metrics
+        }
+    except Exception as e:
+        logger.error(f"System benchmark error: {str(e)}")
+        # Always return valid metrics, even on error
+        default_metrics = SystemBenchmarkMetrics()
+        return {
+            'Processing Speed': default_metrics.processing_speed,
+            'Quantum Coherence': default_metrics.quantum_efficiency,
+            'Error Rate': default_metrics.error_rate,
+            'Theoretical': {
+                'Speed': calculate_theoretical_speed_limit(),
+                'Coherence': 0.99,
+                'Error': calculate_theoretical_error_minimum()
+            },
+            'raw_metrics': default_metrics
+        }
 
     # Research Tools
     with adv_tabs[2]:
@@ -230,7 +151,7 @@ def render_advanced_features_tab():
                     logger.error(f"Research analysis error: {str(e)}")
                     st.error("Analysis failed. Please check logs for details.")
 
-    # Custom Analysis
+    # Custom Analysis 
     with adv_tabs[3]:
         st.markdown("##### 🛠️ Custom Analysis Tools")
 
@@ -277,6 +198,7 @@ def render_advanced_features_tab():
                         logger.error(f"Custom analysis error: {str(e)}")
                         st.error(f"Analysis failed: {str(e)}")
 
+# Core utility functions
 def calculate_theoretical_speed_limit():
     """Calculate theoretical speed limit based on system parameters"""
     return 1000.0  # Placeholder value in operations/second
@@ -309,63 +231,25 @@ def get_error_correction_efficiency():
     """Get current error correction efficiency"""
     return 0.9  # Placeholder value
 
-def run_system_benchmarks():
-    """Calculate actual system benchmarks based on quantum simulation parameters"""
-    try:
-        # Create metrics object from system measurements
-        raw_metrics = SystemBenchmarkMetrics.from_system_stats()
-        if not raw_metrics:
-            logger.warning("Failed to get system metrics, using defaults")
-            raw_metrics = SystemBenchmarkMetrics.create_default()
-        
-        return {
-            'Processing Speed': raw_metrics.processing_speed,
-            'Quantum Coherence': raw_metrics.quantum_efficiency,
-            'Error Rate': raw_metrics.error_rate,
-            'Theoretical': {
-                'Speed': calculate_theoretical_speed_limit(),
-                'Coherence': 0.99,
-                'Error': calculate_theoretical_error_minimum()
-            },
-            'raw_metrics': raw_metrics
-        }
-    except Exception as e:
-        logger.error(f"System benchmark error: {str(e)}")
-        # Return default metrics on error
-        default_metrics = SystemBenchmarkMetrics.create_default()
-        return {
-            'Processing Speed': default_metrics.processing_speed,
-            'Quantum Coherence': default_metrics.quantum_efficiency,
-            'Error Rate': default_metrics.error_rate,
-            'Theoretical': {
-                'Speed': 1000.0,
-                'Coherence': 0.99,
-                'Error': 0.001
-            },
-            'raw_metrics': default_metrics
-        }
+
 
 def get_optimization_recommendations(benchmark_results):
     """Generate optimization recommendations based on benchmark results"""
     if not benchmark_results or not isinstance(benchmark_results, dict):
-        logger.warning("Invalid benchmark results")
+        logger.warning("Invalid benchmark results format")
+        return []
+
+    raw_metrics = benchmark_results.get('raw_metrics')
+    if not isinstance(raw_metrics, SystemBenchmarkMetrics):
+        logger.warning(f"Invalid raw metrics type: {type(raw_metrics)}")
         return []
 
     try:
-        if 'raw_metrics' not in benchmark_results:
-            logger.warning("No raw metrics found in benchmark results")
-            return []
-
-        raw_metrics = benchmark_results['raw_metrics']
-        if not isinstance(raw_metrics, SystemBenchmarkMetrics):
-            logger.warning("Invalid raw metrics type")
-            return []
-
+        metrics_dict = raw_metrics.to_dict()
+        logger.info(f"Analyzing metrics for optimization: {metrics_dict}")
+        
         recommendations = []
 
-        # Get metrics as dictionary for easier validation
-        metrics_dict = raw_metrics.to_dict()
-        
         # CPU Usage Check
         if metrics_dict['cpu_usage'] > 70:
             recommendations.append({
@@ -406,6 +290,7 @@ def get_optimization_recommendations(benchmark_results):
                 'action': 'enable_streaming_optimization'
             })
 
+        logger.info(f"Generated {len(recommendations)} optimization recommendations")
         return recommendations
 
     except Exception as e:
@@ -555,27 +440,14 @@ def render_virtual_environment():
     - Benchmark processing capabilities
     """)
 
-    # Initialize virtual environment components
-    if 'matrix_init' not in st.session_state:
-        st.session_state.matrix_init = MatrixInitializer()
-        st.session_state.flux_env = FractalFluxEnvironment()
-        st.session_state.audio_unpacker = AudioUnpacker()
-        st.session_state.fractal_comm = FractalCommunication()
-        st.session_state.glossary_manager = GlossaryManager()
-        st.session_state.daemon = Daemon()
-        st.session_state.flubber_system = DancingFlubberDataSystem()
-        st.session_state.data_siphoner = DataSiphoner()
-        st.session_state.fractal_encoder = FractalPatternEncoder()
-        st.session_state.term_explorer = TermExplorer({})
-        st.session_state.tone_analyzer = ToneAnalyzer()
-        st.session_state.tensor_processor = TensorProcessor()
-        st.session_state.video_processor = VideoProcessingService()
-        st.session_state.background_task_manager = BackgroundTaskManager()
-        st.session_state.daemon.start()
-        st.session_state.video_processor.start()
-        st.session_state.background_task_manager.start()
+    # Initialize session state
+    if 'initialization_status' not in st.session_state:
+        st.session_state.initialization_status = False
         st.session_state.coherence_monitor = CoherenceMonitor()
+        st.session_state.background_task_manager = BackgroundTaskManager()
+        st.session_state.background_task_manager.start()
         st.session_state.coherence_monitor.start_monitoring()
+        st.session_state.initialization_status = True
 
     # Create tabs for different components
     tabs = st.tabs([
@@ -621,6 +493,84 @@ def render_virtual_environment():
     with tabs[7]:
         render_terminology_tab()
 
+
+def render_advanced_features_tab():
+    """Render advanced features interface"""
+    st.markdown("""
+    #### 🚀 Advanced Quantum Features
+    
+    Access advanced quantum computing features and research tools.
+    These tools provide deeper insights into quantum system behavior and performance.
+    """)
+
+    if not st.session_state.initialization_status:
+        st.warning("Please initialize the system first")
+        return
+
+    adv_tabs = st.tabs([
+        "System Optimization",
+        "Algorithm Testing",
+        "Research Tools",
+        "Custom Analysis"
+    ])
+
+    # System Optimization
+    with adv_tabs[0]:
+        st.markdown("##### ⚡ System Optimization Controls")
+
+        if st.button("Run System Analysis", key="run_system_analysis"):
+            with st.spinner("Running system analysis..."):
+                try:
+                    # Get system metrics - will always return valid metrics
+                    current_metrics = run_system_benchmarks()
+                    raw_metrics = current_metrics.get('raw_metrics')
+                    
+                    # Display current metrics
+                    metrics_dict = raw_metrics.to_dict()
+                    cols = st.columns(3)
+                    with cols[0]:
+                        st.metric("CPU Usage", f"{metrics_dict['cpu_usage']:.1f}%")
+                    with cols[1]:
+                        st.metric("Memory Usage", f"{metrics_dict['memory_usage']:.1f}%")
+                    with cols[2]:
+                        st.metric("Processing Speed", f"{metrics_dict['processing_speed']:.1f} ops/s")
+                    
+                    # Get and display recommendations
+                    recommendations = get_optimization_recommendations(current_metrics)
+                    if recommendations:
+                        st.success("Analysis complete! Found optimization opportunities.")
+                        
+                        for rec in recommendations:
+                            with st.expander(f"📌 {rec['type']}: {rec['issue']}", expanded=True):
+                                st.markdown(f"""
+                                **Recommendation:** {rec['recommendation']}  
+                                **Expected Improvement:** {rec['expected_improvement']}
+                                """)
+                                
+                                if st.button(f"Apply {rec['type']} Optimization", key=rec['action']):
+                                    result = apply_optimization(rec['action'])
+                                    if result['success']:
+                                        st.success(f"✅ {result['message']}")
+                                    else:
+                                        st.error(f"❌ {result['message']}")
+                    else:
+                        st.info("No optimization recommendations found. System is performing optimally!")
+                except Exception as e:
+                    st.error("An unexpected error occurred during analysis. Using default values.")
+                    logger.error(f"System optimization error: {str(e)}")
+                    
+                    # Use default metrics to display something
+                    default_metrics = SystemBenchmarkMetrics()
+                    metrics_dict = default_metrics.to_dict()
+                    cols = st.columns(3)
+                    with cols[0]:
+                        st.metric("CPU Usage", f"{metrics_dict['cpu_usage']:.1f}%")
+                    with cols[1]:
+                        st.metric("Memory Usage", f"{metrics_dict['memory_usage']:.1f}%")
+                    with cols[2]:
+                        st.metric("Processing Speed", f"{metrics_dict['processing_speed']:.1f} ops/s")
+                    st.warning("Using default metrics due to data collection error")
+
 def render_advanced_features_tab():
     """Render advanced features interface"""
     st.markdown("""
@@ -652,45 +602,48 @@ def render_advanced_features_tab():
                     # Get system metrics
                     current_metrics = run_system_benchmarks()
                     
-                    if current_metrics and 'raw_metrics' in current_metrics:
-                        recommendations = get_optimization_recommendations(current_metrics)
+                    if not current_metrics:
+                        st.error("Failed to collect system metrics")
+                        logger.error("Benchmark returned no metrics")
+                        return
+                    
+                    raw_metrics = current_metrics.get('raw_metrics')
+                    if not raw_metrics or not isinstance(raw_metrics, SystemBenchmarkMetrics):
+                        st.error("Invalid metrics format")
+                        logger.error(f"Invalid raw metrics type: {type(raw_metrics)}")
+                        return
+                    
+                    # Display current metrics
+                    metrics_dict = raw_metrics.to_dict()
+                    cols = st.columns(3)
+                    with cols[0]:
+                        st.metric("CPU Usage", f"{metrics_dict['cpu_usage']:.1f}%")
+                    with cols[1]:
+                        st.metric("Memory Usage", f"{metrics_dict['memory_usage']:.1f}%")
+                    with cols[2]:
+                        st.metric("Processing Speed", f"{metrics_dict['processing_speed']:.1f} ops/s")
+                    
+                    # Get and display recommendations
+                    recommendations = get_optimization_recommendations(current_metrics)
+                    if recommendations:
+                        st.success("Analysis complete! Found optimization opportunities.")
                         
-                        if recommendations:
-                            st.success("Analysis complete! Found optimization opportunities.")
-                            
-                            # Display metrics
-                            cols = st.columns(3)
-                            with cols[0]:
-                                st.metric("CPU Usage", f"{current_metrics['raw_metrics'].cpu_usage:.1f}%")
-                            with cols[1]:
-                                st.metric("Memory Usage", f"{current_metrics['raw_metrics'].memory_usage:.1f}%")
-                            with cols[2]:
-                                st.metric("Processing Speed", f"{current_metrics['raw_metrics'].processing_speed:.1f} ops/s")
-                            
-                            # Display recommendations
-                            for rec in recommendations:
-                                with st.expander(f"📌 {rec['type']}: {rec['issue']}", expanded=True):
-                                    st.markdown(f"""
-                                    **Recommendation:** {rec['recommendation']}  
-                                    **Expected Improvement:** {rec['expected_improvement']}
-                                    """)
-                                    
-                                    if st.button(f"Apply {rec['type']} Optimization", key=rec['action']):
-                                        result = apply_optimization(rec['action'])
-                                        if result['success']:
-                                            st.success(f"✅ {result['message']}")
-                                        else:
-                                            st.error(f"❌ {result['message']}")
-                        else:
-                            st.info("No optimization recommendations found. System is performing optimally!")
+                        # Display recommendations
+                        for rec in recommendations:
+                            with st.expander(f"📌 {rec['type']}: {rec['issue']}", expanded=True):
+                                st.markdown(f"""
+                                **Recommendation:** {rec['recommendation']}  
+                                **Expected Improvement:** {rec['expected_improvement']}
+                                """)
+                                
+                                if st.button(f"Apply {rec['type']} Optimization", key=rec['action']):
+                                    result = apply_optimization(rec['action'])
+                                    if result['success']:
+                                        st.success(f"✅ {result['message']}")
+                                    else:
+                                        st.error(f"❌ {result['message']}")
                     else:
-                        st.warning("Unable to collect system metrics. Using default values.")
-                        # Try with default metrics
-                        default_metrics = run_system_benchmarks()
-                        if default_metrics:
-                            st.info("Analysis completed with default metrics.")
-                            recommendations = get_optimization_recommendations(default_metrics)
-                            # Display recommendations...
+                        st.info("No optimization recommendations found. System is performing optimally!")
                 except Exception as e:
                     st.error(f"Analysis failed: {str(e)}")
                     logger.error(f"System optimization error: {str(e)}")
