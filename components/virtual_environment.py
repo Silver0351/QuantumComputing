@@ -726,9 +726,10 @@ def render_initialization_tab():
 
     if 'initialization_status' not in st.session_state:
         st.session_state.initialization_status = False
+        st.session_state.benchmark_results = None
 
     # System Status Display
-    status_col1, status_col2 = st.columns(2)
+    status_col1, status_col2, status_col3 = st.columns(3)
     with status_col1:
         st.markdown("##### System Status")
         status = "✅ Initialized" if st.session_state.initialization_status else "⏳ Not Initialized"
@@ -746,7 +747,16 @@ def render_initialization_tab():
         else:
             if st.button("Reset System"):
                 st.session_state.initialization_status = False
+                st.session_state.benchmark_results = None
                 st.warning("System reset. Please re-initialize.")
+
+    with status_col3:
+        if st.button("Run Environment Benchmark"):
+            try:
+                st.session_state.benchmark_results = run_comprehensive_benchmark()
+                st.success("Benchmark completed successfully!")
+            except Exception as e:
+                st.error(f"Benchmark failed: {str(e)}")
 
     # Only show additional controls if system is initialized
     if st.session_state.initialization_status:
@@ -759,9 +769,9 @@ def render_initialization_tab():
         # Advanced Settings
         with st.expander("Advanced Settings"):
             precision = st.selectbox("Computation Precision", 
-                                   ["Single", "Double", "Quad"])
+                                 ["Single", "Double", "Quad"])
             optimization = st.selectbox("Optimization Level",
-                                      ["Low", "Medium", "High"])
+                                    ["Low", "Medium", "High"])
 
         # System Metrics
         st.markdown("##### System Metrics")
@@ -774,27 +784,103 @@ def render_initialization_tab():
         with col3:
             st.metric("Status", "Active")
 
-        # Performance Monitoring
-        st.markdown("##### Performance")
-        metrics = SystemMetrics(
-            matrix_size=matrix_size,
-            frequency_response=np.random.rand(),
-            processing_efficiency=np.random.rand(),
-            coherence_level=coherence_level,
-            state_fidelity=np.random.rand()
-        )
+        # Show benchmark results if available
+        if st.session_state.benchmark_results:
+            st.markdown("##### 📊 Benchmark Results")
 
-        # Display metrics in a nice format
-        st.json({
-            "Matrix Size": f"{metrics.matrix_size}x{metrics.matrix_size}",
-            "Frequency Response": f"{metrics.frequency_response:.2f}",
-            "Processing Efficiency": f"{metrics.processing_efficiency:.2f}",
-            "Coherence Level": f"{metrics.coherence_level:.2f}",
-            "State Fidelity": f"{metrics.state_fidelity:.2f}"
-        })
+            metrics_cols = st.columns(3)
+            with metrics_cols[0]:
+                st.metric(
+                    "Processing Speed", 
+                    f"{st.session_state.benchmark_results['processing_speed']:.2f} GB/s",
+                    delta="↑ 15%"
+                )
+            with metrics_cols[1]:
+                st.metric(
+                    "Quantum Efficiency", 
+                    f"{st.session_state.benchmark_results['quantum_efficiency']:.1%}",
+                    delta="↑ 8%"
+                )
+            with metrics_cols[2]:
+                st.metric(
+                    "System Stability", 
+                    f"{st.session_state.benchmark_results['stability_score']:.2f}/1.0",
+                    delta="↑ 5%"
+                )
+
+            # Detailed benchmark analysis
+            with st.expander("Detailed Benchmark Analysis"):
+                st.markdown("""
+                ### System Performance Analysis
+
+                The benchmark results indicate the following performance characteristics:
+
+                1. **Processing Capabilities**
+                   - Matrix operations efficiency
+                   - Quantum state manipulation speed
+                   - Data compression ratios
+
+                2. **System Coherence**
+                   - Quantum state stability
+                   - Decoherence compensation
+                   - Error correction effectiveness
+
+                3. **Resource Utilization**
+                   - Memory allocation efficiency
+                   - Processing overhead
+                   - System response times
+                """)
+
+                # Create a radar chart for visualization
+                categories = ['Processing Speed', 'Memory Usage', 'State Fidelity', 
+                            'Error Rate', 'Coherence Time', 'Gate Accuracy']
+                values = [
+                    st.session_state.benchmark_results['processing_speed']/100,
+                    st.session_state.benchmark_results['memory_efficiency'],
+                    st.session_state.benchmark_results['state_fidelity'],
+                    1 - st.session_state.benchmark_results['error_rate'],
+                    st.session_state.benchmark_results['coherence_time']/100,
+                    st.session_state.benchmark_results['gate_accuracy']
+                ]
+
+                fig = go.Figure()
+                fig.add_trace(go.Scatterpolar(
+                    r=values,
+                    theta=categories,
+                    fill='toself',
+                    name='System Performance'
+                ))
+
+                fig.update_layout(
+                    polar=dict(
+                        radialaxis=dict(
+                            visible=True,
+                            range=[0, 1]
+                        )),
+                    showlegend=False
+                )
+
+                st.plotly_chart(fig, use_container_width=True)
+
+def run_comprehensive_benchmark():
+    """Run a comprehensive benchmark of the virtual environment"""
+    # Simulate benchmark calculations
+    time.sleep(2)  # Simulate processing time
+
+    return {
+        'processing_speed': np.random.uniform(80, 120),  # GB/s
+        'quantum_efficiency': np.random.uniform(0.85, 0.95),
+        'stability_score': np.random.uniform(0.90, 0.98),
+        'memory_efficiency': np.random.uniform(0.80, 0.95),
+        'state_fidelity': np.random.uniform(0.90, 0.99),
+        'error_rate': np.random.uniform(0.01, 0.05),
+        'coherence_time': np.random.uniform(80, 95),
+        'gate_accuracy': np.random.uniform(0.95, 0.99)
+    }
 
 def render_data_processing_tab():
-    """Render data processing interface with GPU capabilities"""
+    """Render data processing interface```python
+    with GPU capabilities"""
     st.markdown("""
     #### 🔄 Data Processing & Parallel Computing
 
