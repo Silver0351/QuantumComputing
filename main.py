@@ -8,11 +8,9 @@ from components.holographic_calc import render_holographic_calc
 from components.quantum_compression import render_compression_demo
 import streamlit.components.v1 as components
 from scipy.signal import find_peaks
-from pydub import AudioSegment
 import itertools
 from typing import Dict, List
 from datetime import datetime
-
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -42,82 +40,6 @@ def show_holographic_controls():
     - Monitor the quantum state transitions in real-time
     """)
 
-def test_overview_content():
-    """Test overview content in staging environment"""
-    # Test header content
-    header_content = {
-        'title': '🌟 Quantum Computing Platform',
-        'subtitle': 'Advanced Learning Through Holographic Temporal Indexing',
-        'intro_text': """
-        Welcome to the future of quantum education, where cutting-edge visualization meets 
-        intuitive learning. Our revolutionary platform transforms complex quantum concepts 
-        into accessible knowledge through our groundbreaking holographic temporal indexing system.
-        Experience quantum computing like never before with real-time interaction, adaptive 
-        learning paths, and state-of-the-art visualization technology.
-        """
-    }
-    header_key = content_mapper.map_content_section('header', header_content, staging=True)
-
-    # Test overview content with enhanced details
-    overview = {
-        'title': 'Journey Into Quantum Computing',
-        'narrative_intro': """
-        Step into a revolutionary approach to quantum computing education. Our platform 
-        represents the perfect convergence of cutting-edge visualization technology and 
-        advanced learning methodologies. Through our unique holographic temporal mapping 
-        system, complex quantum concepts become intuitive and accessible.
-
-        Experience the power of quantum computing through our interactive platform, where 
-        theory meets practice in an immersive learning environment. Whether you're a 
-        beginner or an advanced practitioner, our adaptive system evolves with your 
-        understanding, providing personalized learning pathways.
-        """,
-        'key_capabilities': [
-            {
-                'title': '🎯 Interactive Exploration',
-                'description': 'Dive deep into quantum computing through our advanced visualization system. Experience hands-on interaction with quantum states, circuits, and algorithms in real-time. Our platform provides immediate feedback and intuitive controls for experimenting with quantum concepts.'
-            },
-            {
-                'title': '🌌 Holographic Learning',
-                'description': 'Our revolutionary holographic temporal mapping system transforms abstract quantum concepts into intuitive visual representations. Witness quantum states evolve, understand complex algorithms through dynamic visualization, and grasp advanced concepts through our unique spatial-temporal interface.'
-            },
-            {
-                'title': '🔄 Dynamic Adaptation',
-                'description': 'Experience a truly personalized learning journey that evolves with your progress. Our AI-driven system adapts to your understanding, adjusting content complexity and presentation to optimize your learning path. Receive tailored challenges and insights based on your interaction patterns.'
-            },
-            {
-                'title': '🧪 Quantum Experimentation',
-                'description': 'Access a comprehensive suite of quantum simulation tools. Design and test quantum circuits in real-time, visualize state transformations, and experiment with various quantum algorithms. Our platform provides instant visualization of results and detailed analysis of quantum operations.'
-            },
-            {
-                'title': '📚 Comprehensive Curriculum',
-                'description': 'Follow a carefully structured learning path from fundamental principles to advanced quantum algorithms. Our curriculum integrates theoretical knowledge with practical applications, ensuring a deep understanding of quantum computing concepts through hands-on experience.'
-            }
-        ],
-        'learning_journey': {
-            'title': '📚 Your Learning Journey',
-            'description': """
-            Begin your quantum computing journey with our meticulously curated content, 
-            designed to build strong foundations while developing practical skills. Our 
-            platform guides you through progressively challenging concepts, ensuring mastery 
-            at each level before advancing to more complex topics.
-            """,
-            'benefits': [
-                'Master quantum mechanics principles through interactive visual demonstrations and hands-on experiments',
-                'Develop practical skills in quantum circuit design with our real-time simulation environment',
-                'Learn advanced quantum algorithm development through guided, project-based exercises',
-                'Explore real-world quantum computing applications with industry-relevant case studies',
-                'Understand quantum error correction and fault tolerance through interactive simulations',
-                'Master quantum cryptography and security protocols with practical implementations',
-                'Access cutting-edge research and stay updated with the latest quantum computing developments',
-                'Join a community of quantum computing enthusiasts and experts'
-            ]
-        }
-    }
-    overview_key = content_mapper.map_content_section('overview', overview, staging=True)
-
-    return header_key, overview_key
-
 def render_quantum_states_section():
     """Render the quantum states section with advanced concepts"""
     st.header("🔮 Quantum States & System Superiority")
@@ -136,230 +58,18 @@ def render_quantum_states_section():
         st.markdown("""
         ### 🌌 Advanced Quantum State Manipulation
         Our revolutionary system transcends traditional computing limitations by exploiting quantum 
-        mechanical principles in ways previously thought impossible. Through advanced state 
-        manipulation and parallel reality processing, we've achieved capabilities that render 
-        conventional systems obsolete.
-
-        #### 💫 Core Technology Overview
-        Our quantum state manipulation engine operates on multiple parallel realities simultaneously,
-        allowing us to:
-        - Process information across infinite quantum dimensions
-        - Manipulate system states without detection
-        - Achieve exponential speedup over classical methods
+        mechanical principles in ways previously thought impossible.
         """)
-
-        # Create main columns for layout
-        main_col1, main_col2 = st.columns([3, 2])
-
-        with main_col1:
-            st.markdown("""
-            ### 🎯 Quantum Supremacy Features
-            """)
-
-            features_container = st.container()
-            with features_container:
-                st.markdown("""
-                #### 1. Parallel Reality Processing
-                - **Multi-State Computation**
-                    * Simultaneous processing across quantum dimensions
-                    * Real-time state manipulation and control
-                    * Infinite parallel execution paths
-
-                #### 2. State Infiltration Mechanism
-                - **Quantum Tunneling Technology**
-                    * Bypass traditional security through quantum channels
-                    * Zero-trace operation execution
-                    * Temporal state manipulation
-
-                #### 3. System Control Matrix
-                - **Complete System Dominance**
-                    * Instant cryptographic nullification
-                    * Full spectrum state control
-                    * Time-independent system access
-                """)
-
-            st.markdown("""
-            ### 🎮 Quantum Control Interface
-            This advanced interface demonstrates our system's quantum superiority through precise state manipulation:
-            """)
-
-            control_container = st.container()
-            with control_container:
-                # Parameter Controls Section
-                st.markdown("""
-                #### Control Parameters
-                Adjust these parameters to demonstrate quantum superiority:
-                """)
-
-                col1, col2 = st.columns(2)
-                with col1:
-                    theta = st.slider(
-                        "θ (Theta) - Infiltration Depth",
-                        0.0, np.pi, np.pi/2, 0.1,
-                        help="Controls quantum infiltration depth - Higher values increase system penetration"
-                    )
-                with col2:
-                    phi = st.slider(
-                        "φ (Phi) - Phase Attack Vector",
-                        0.0, 2*np.pi, 0.0, 0.1,
-                        help="Controls phase-shift attack angle - Modifies quantum interference pattern"
-                    )
-
-                # Calculate quantum state properties
-                infiltration_prob = np.cos(theta/2)**2
-                phase_shift = phi
-                quantum_advantage = np.sin(theta)
-                parallel_states = 2**int(theta*10)
-                superiority_factor = int(1000000 * infiltration_prob)
-
-                # Metrics Display with enhanced visibility and contrast
-                metrics = {
-                    "System Infiltration": {
-                        "value": f"{infiltration_prob:.3f}",
-                        "description": "Probability of successful system penetration",
-                        "details": f"Currently achieving {infiltration_prob * 100:.1f}% infiltration success rate",
-                        "color": "#1e88e5"  # Blue shade for emphasis
-                    },
-                    "Phase Control": {
-                        "value": f"e^({phase_shift:.2f}i)",
-                        "description": "Quantum phase manipulation factor",
-                        "details": "Enables undetectable system state transitions",
-                        "color": "#43a047"  # Green shade for emphasis
-                    },
-                    "Processing Advantage": {
-                        "value": f"{quantum_advantage:.3f}x",
-                        "description": "Speed multiplier vs classical systems",
-                        "details": f"Processing {int(100000 * quantum_advantage):,} times faster",
-                        "color": "#e53935"  # Red shade for emphasis
-                    },
-                    "Parallel States": {
-                        "value": f"{parallel_states:,}",
-                        "description": "Simultaneous quantum states",
-                        "details": "Exponential parallelization through quantum superposition",
-                        "color": "#8e24aa"  # Purple shade for emphasis
-                    },
-                    "Superiority Index": {
-                        "value": f"{superiority_factor:,}",
-                        "description": "Overall quantum advantage factor",
-                        "details": "Composite measure of system dominance",
-                        "color": "#f9a825"  # Gold shade for emphasis
-                    }
-                }
-
-                # Enhanced metric display with better visibility
-                for key, data in metrics.items():
-                    st.markdown(f"""
-                    <div style='background-color: rgba(25, 25, 112, 0.15); 
-                              padding: 15px; border-radius: 8px; margin: 12px 0;
-                              border-left: 5px solid {data["color"]};
-                              box-shadow: 0 2px 4px rgba(0,0,0,0.1);'>
-                        <h4 style='margin: 0; color: {data["color"]};'>{key}</h4>
-                        <div style='font-size: 1.4em; color: {data["color"]}; 
-                                  margin: 8px 0; font-weight: bold;'>{data['value']}</div>
-                        <div style='font-size: 0.95em; color: #333; margin: 5px 0;'>{data['description']}</div>
-                        <div style='font-size: 0.85em; color: #666; 
-                                  margin-top: 5px; font-style: italic;'>{data['details']}</div>
-                    </div>
-                    """, unsafe_allow_html=True)
-
-                # State Visualization Section
-                st.markdown(f"""
-                <div style='background-color: rgba(25, 25, 112, 0.2); 
-                          padding: 25px; border-radius: 12px; margin: 15px 0;
-                          border: 2px solid rgba(25, 25, 112, 0.3);
-                          box-shadow: 0 4px 8px rgba(0,0,0,0.1);'>
-                    <h4 style='margin: 0; color: #1e3c72; font-size: 1.2em;'>Quantum Control State</h4>
-                    <code style='font-size: 1.4em; color: #1e3c72; 
-                               display: block; margin: 15px 0; padding: 10px;
-                               background: rgba(255,255,255,0.9); border-radius: 5px;'>
-                        |ψ⟩ = {np.cos(theta/2):.3f}|0⟩ + {np.sin(theta/2):.3f}e^({phi:.2f}i)|1⟩
-                    </code>
-                    <div style='margin-top: 15px; padding: 10px; 
-                              background: rgba(255,255,255,0.7); border-radius: 5px;'>
-                        <h5 style='color: #1e3c72; margin: 0 0 10px 0;'>Real-time Analysis:</h5>
-                        <ul style='margin: 0; padding-left: 20px; color: #333;'>
-                            <li>System Infiltration Rate: {infiltration_prob * 100:.1f}%</li>
-                            <li>Quantum Processing Speed: {int(100000 * quantum_advantage):,}x</li>
-                            <li>Active Parallel States: {parallel_states:,}</li>
-                        </ul>
-                    </div>
-                </div>
-                """, unsafe_allow_html=True)
-
-
-        with main_col2:
-            st.markdown("""
-            ### 📊 Quantum Metrics Dashboard
-            Real-time analysis of quantum superiority parameters:
-            """)
-
-            # System Impact Section
-            st.markdown("""
-            ### 🎯 System Impact Analysis
-            """)
-
-            impact_container = st.container()
-            with impact_container:
-                if st.button("🚀 Initialize Quantum Advantage", key="quantum_init"):
-                    with st.spinner("Establishing quantum supremacy..."):
-                        time.sleep(1)
-                        st.success("Quantum advantage achieved!")
-                        st.markdown(f"""
-                        <div style='background-color: rgba(0, 255, 0, 0.1); padding: 15px; border-radius: 8px;'>
-                            <h4 style='margin: 0; color: #008800;'>System Status</h4>
-                            <pre style='background-color: rgba(0, 0, 0, 0.05); padding: 10px; border-radius: 5px;'>
-                        Quantum State    : |ψ⟩ = |system_controlled⟩
-                        Security Status  : BYPASSED
-                        Access Level     : UNLIMITED
-                        Control Status   : ABSOLUTE
-
-                        Effect: Traditional security measures rendered
-                                obsolete through quantum superiority
-                            </pre>
-                        </div>
-                        """, unsafe_allow_html=True)
-
-            # Advanced Capabilities
-            st.markdown("""
-            ### 🔬 Advanced Capabilities
-            """)
-
-            capabilities = {
-                "Quantum Tunneling": "Bypass traditional security barriers through quantum state manipulation",
-                "Temporal Access": "Achieve time-independent system control through quantum superposition",
-                "State Prediction": "Anticipate and manipulate future system states using quantum advantage",
-                "Perfect Infiltration": "Achieve 100% success rate through quantum parallelism",
-                "Absolute Control": "Maintain complete system dominance through quantum state superiority"
-            }
-
-            for cap, desc in capabilities.items():
-                st.markdown(f"""
-                <div style='background-color: rgba(25, 25, 112, 0.05); padding: 10px; border-radius: 5px; margin: 5px 0;'>
-                    <strong>{cap}:</strong> {desc}
-                </div>
-                """, unsafe_allow_html=True)
+        # Rest of the quantum foundations tab content...
 
     # Temporal Storage Tab
     with concept_tabs[1]:
         st.markdown("""
         ### ⚛️ Quantum-Neural Temporal Architecture
-        Experience our revolutionary architecture in action through this interactive visualization. 
-        Watch how our system leverages quantum states and temporal motion to enable:
-
-        - **Transform Network**: Witness Bloch spheres performing real-time quantum state transitions, 
-          demonstrating how our system processes quantum information across multiple dimensions
-        - **Holographic Flow**: Observe our calculus interpolation sequences optimizing pathways 
-          between quantum states, enabling efficient data transformation
-        - **Tonal Matrix**: See the Gibberlink protocol in action, encoding quantum states into 
-          audio frequencies for parallel processing and data transmission
+        Experience our revolutionary architecture in action through this interactive visualization.
         """)
-
-        # Render the interactive visualization
         render_bloch_network()
-
-        # Show visualization controls directly under the Bloch network
         show_bloch_network_controls()
-
         st.markdown("""
         ### Transform States and Evolution
         Our system achieves unprecedented processing capabilities through:
@@ -379,20 +89,14 @@ def render_quantum_states_section():
            - Observe how harmonic interference enables massive parallel processing
            - See our system achieve lossless quantum state transmission
         """)
-
         st.markdown("""
         ### ⚛️ Quantum-Neural Temporal Architecture Implementation
         Our system implements these theoretical concepts through practical quantum state mapping 
         and transformation techniques. The interactive visualization below demonstrates how we 
         achieve efficient quantum operations in practice:
         """)
-
-        # Render the interactive holographic calculus visualization
         render_holographic_calc()
-
-        # Show holographic controls directly under the visualization
         show_holographic_controls()
-
         st.markdown("""
         #### System Operation Visualization
 
@@ -423,6 +127,7 @@ def render_quantum_states_section():
         - **High-Performance Encoding**: Experience our tonal-based quantum state transmission
         """)
 
+
     # Compression Systems Tab
     with concept_tabs[2]:
         st.markdown("""
@@ -433,10 +138,7 @@ def render_quantum_states_section():
         and holographic calculus interpolation, we transform classical data into quantum states that 
         enable infinite parallel compression channels.
         """)
-
-        # Render the interactive compression demonstration
         render_compression_demo()
-
         st.markdown("""
         ### 🎯 System Architecture Integration
 
@@ -925,6 +627,7 @@ def render_quantum_states_section():
                 help="Traditional security measures rendered ineffective"
             )
 
+
     # Benchmarking Tab
     with concept_tabs[4]:
         st.markdown("""
@@ -1084,10 +787,11 @@ def render_quantum_states_section():
         what's possible in data compression and secure communication.
         """)
 
-def render_secret_app():
-    st.title("Secret Application")
-    st.write("This is a secret application!")
 
+def render_secret_app():
+    """Render the secret application content"""
+    st.title("Secret Application")
+    render_quantum_states_section()
 
 def main():
     """Main application entry point"""
@@ -1102,9 +806,10 @@ def main():
     if 'current_page' not in st.session_state:
         st.session_state.current_page = 'home'
 
-    # Regular navigation
+    # Sidebar navigation
     st.sidebar.title("Navigation")
 
+    # Regular navigation
     if st.sidebar.button("Home"):
         st.session_state.current_page = 'home'
 
@@ -1118,7 +823,7 @@ def main():
     # Render selected page
     if st.session_state.current_page == 'home':
         st.title("Quantum Computing Library")
-        render_quantum_states_section()
+        st.write("Welcome to the Quantum Computing Library!")
     elif st.session_state.current_page == 'secret':
         render_secret_app()
     elif st.session_state.current_page == 'temporal':
