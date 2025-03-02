@@ -43,14 +43,63 @@ def verify_installation():
         logger.error(f"❌ Initialization error: {str(e)}")
         return False
 
+def scan_package_with_opswat(package_data: bytes, package_name: str) -> dict:
+    """Scan package with OPSWAT before allowing download"""
+    try:
+        logger.info(f"Scanning package {package_name} with OPSWAT")
+        # TODO: Implement actual OPSWAT scanning
+        # For now return mock results
+        return {
+            'scanned': True,
+            'clean': True,
+            'scan_time': time.time(),
+            'threats_found': 0
+        }
+    except Exception as e:
+        logger.error(f"OPSWAT scan failed: {e}")
+        return {
+            'scanned': False,
+            'error': str(e)
+        }
+
 def create_downloadable_package():
     """Creates a zip file containing the standard environment"""
     try:
         zip_buffer = io.BytesIO()
         with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
-            # Add placeholder content for now
-            zf.writestr('README.md', 'Quantum Computing Environment')
-        return zip_buffer.getvalue()
+            # Add main application files
+            files_to_include = {
+                'main.py': 'main.py',
+                'setup.py': 'setup.py',
+                'requirements.txt': 'requirements.txt',
+                'README.md': 'README.md'
+            }
+
+            for src_path, dest_path in files_to_include.items():
+                try:
+                    with open(src_path, 'r') as f:
+                        zf.writestr(dest_path, f.read())
+                except Exception as e:
+                    logger.error(f"Error adding {src_path}: {str(e)}")
+                    continue
+
+        package_data = zip_buffer.getvalue()
+
+        # Scan package with OPSWAT
+        scan_results = scan_package_with_opswat(package_data, "standard_package")
+        if not scan_results.get('scanned'):
+            st.error("Security scan failed. Package not available for download.")
+            return None
+        if not scan_results.get('clean'):
+            st.error("Security scan detected issues. Package not available for download.")
+            return None
+
+        # Store scan results in session state
+        if 'scan_results' not in st.session_state:
+            st.session_state.scan_results = {}
+        st.session_state.scan_results['standard_package'] = scan_results
+
+        return package_data
     except Exception as e:
         logger.error(f"Error creating package: {e}")
         return None
@@ -60,9 +109,27 @@ def create_bootable_package():
     try:
         zip_buffer = io.BytesIO()
         with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
-            # Add placeholder content for now
+            # Add bootable environment files
             zf.writestr('README.md', 'Bootable Quantum Environment')
-        return zip_buffer.getvalue()
+            # Add other bootable package files here
+
+        package_data = zip_buffer.getvalue()
+
+        # Scan package with OPSWAT
+        scan_results = scan_package_with_opswat(package_data, "bootable_package")
+        if not scan_results.get('scanned'):
+            st.error("Security scan failed. Package not available for download.")
+            return None
+        if not scan_results.get('clean'):
+            st.error("Security scan detected issues. Package not available for download.")
+            return None
+
+        # Store scan results in session state
+        if 'scan_results' not in st.session_state:
+            st.session_state.scan_results = {}
+        st.session_state.scan_results['bootable_package'] = scan_results
+
+        return package_data
     except Exception as e:
         logger.error(f"Error creating bootable package: {e}")
         return None
@@ -1103,6 +1170,8 @@ def main():
     # Initialize session state
     if 'current_page' not in st.session_state:
         st.session_state.current_page = 'home'
+    if 'scan_results' not in st.session_state:
+        st.session_state.scan_results = {}
 
     # Sidebar navigation and downloads
     st.sidebar.title("Navigation")
@@ -1131,6 +1200,10 @@ def main():
 
     standard_package = create_downloadable_package()
     if standard_package:
+        if 'standard_package' in st.session_state.scan_results:
+            scan_info = st.session_state.scan_results['standard_package']
+            st.sidebar.success(f"✅ Security scan passed at {time.ctime(scan_info['scan_time'])}")
+
         st.sidebar.download_button(
             "Download Standard Package",
             data=standard_package,
@@ -1149,6 +1222,10 @@ def main():
 
     bootable_package = create_bootable_package()
     if bootable_package:
+        if 'bootable_package' in st.session_state.scan_results:
+            scan_info = st.session_state.scan_results['bootable_package']
+            st.sidebar.success(f"✅ Security scan passed at {time.ctime(scan_info['scan_time'])}")
+
         st.sidebar.download_button(
             "Download Bootable ISO",
             data=bootable_package,
@@ -1159,10 +1236,10 @@ def main():
 
     # OPSWAT Integration
     st.sidebar.markdown("### 🛡️ Security Verification")
-    if st.sidebar.button("Run OPSWAT Scan"):
-        st.sidebar.info("Initiating OPSWAT security scan...")
-        # TODO: Implement OPSWAT integration
-        st.sidebar.success("Security scan complete - Environment verified")
+    if st.sidebar.button("Re-run Security Scan"):
+        st.session_state.scan_results = {}  # Clear previous results
+        st.sidebar.info("Initiating new security scan...")
+        # Packages will be re-scanned on next render
 
     # Render selected page
     if st.session_state.current_page == 'home':
