@@ -1,0 +1,46 @@
+import numpy as np
+import json
+import matplotlib.pyplot as plt
+
+def generate_cymatic_pattern(tone):
+    """Generate a simplified cymatic pattern based on tone parameters."""
+    size = 100
+    x = np.linspace(0, 1, size)
+    y = np.linspace(0, 1, size)
+    X, Y = np.meshgrid(x, y)
+    freq = tone['frequency']
+    amp = tone['amplitude']
+    phase = tone['phase']
+    pattern = amp * np.sin(2 * np.pi * freq * X + phase) * np.sin(2 * np.pi * freq * Y + phase)
+    return pattern
+
+def combine_patterns_to_image(patterns):
+    """Combine multiple patterns into a single image by summing them."""
+    return np.sum(patterns, axis=0)
+
+def decode_cymatics_to_image(cymatic_data):
+    """Decode cymatic data back into an image."""
+    tones = []
+    for data in cymatic_data:
+        try:
+            tone = json.loads(data)
+            tones.append(tone)
+        except json.JSONDecodeError:
+            print(f"Warning: Failed to decode JSON: {data}")
+            continue
+    patterns = [generate_cymatic_pattern(tone) for tone in tones]
+    image = combine_patterns_to_image(patterns)
+    return image
+
+if __name__ == "__main__":
+    cymatic_data = [
+        '{"frequency": 1, "amplitude": 1.0, "phase": 0}',
+        '{"frequency": 2, "amplitude": 0.5, "phase": 0.5}',
+        '{"frequency": 3, "amplitude": 0.3, "phase": 1.0}'
+    ]
+    image = decode_cymatics_to_image(cymatic_data)
+    plt.imshow(image, cmap='gray')
+    plt.title("Reconstructed Image from Cymatic Data")
+    # plt.show()  # Uncomment if interactive plots work; otherwise, save to file
+    plt.savefig('cymatic_image.png')  # Save image for Replit compatibility
+    print("Image saved as 'cymatic_image.png'")

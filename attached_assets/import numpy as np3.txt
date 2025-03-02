@@ -1,0 +1,55 @@
+import numpy as np
+
+# Constants
+F_MIN = 1000  # Minimum frequency in Hz
+F_STEP = 10   # Frequency step in Hz per byte value
+NUM_BYTES = 256  # Number of possible byte values (0-255)
+SAMPLE_RATE = 44100  # Audio sample rate in Hz
+TONE_DURATION = 0.1  # Duration of each tone in seconds
+
+def analyze_tone(tone):
+    """Analyzes a tone to extract its dominant frequency using FFT."""
+    N = len(tone)
+    fft_result = np.fft.fft(tone)
+    frequencies = np.fft.fftfreq(N, d=1/SAMPLE_RATE)
+    positive_idx = np.where(frequencies > 0)
+    magnitude = np.abs(fft_result[positive_idx])
+    max_idx = np.argmax(magnitude)
+    dominant_freq = frequencies[positive_idx][max_idx]
+    return dominant_freq
+
+def get_byte_from_frequency(freq):
+    """Maps a frequency back to its corresponding byte value."""
+    byte_value = round((freq - F_MIN) / F_STEP)
+    if byte_value < 0 or byte_value >= NUM_BYTES:
+        raise ValueError(f"Frequency {freq} out of range for byte mapping")
+    return byte_value
+
+def decode_tone_to_byte(tone):
+    """Decodes a single tone into a byte by analyzing its frequency."""
+    freq = analyze_tone(tone)
+    byte_value = get_byte_from_frequency(freq)
+    return byte_value
+
+def decode_audio_to_data(audio):
+    """Decodes a list of tones into the original data as a bytearray."""
+    data = bytearray()
+    for tone in audio:
+        byte_value = decode_tone_to_byte(tone)
+        data.append(byte_value)
+    return data
+
+def generate_tone_for_byte(byte_value):
+    """Generates a tone for a given byte value (for testing)."""
+    freq = F_MIN + byte_value * F_STEP
+    t = np.linspace(0, TONE_DURATION, int(SAMPLE_RATE * TONE_DURATION), endpoint=False)
+    tone = np.sin(2 * np.pi * freq * t)
+    return tone
+
+if __name__ == "__main__":
+    # Test with bytes for 'A', 'B', 'C'
+    bytes_to_encode = [65, 66, 67]  # ASCII for 'A', 'B', 'C'
+    audio = [generate_tone_for_byte(b) for b in bytes_to_encode]
+    decoded_data = decode_audio_to_data(audio)
+    print("Decoded bytes:", decoded_data)
+    print("As text:", decoded_data.decode('ascii', errors='ignore'))
