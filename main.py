@@ -11,6 +11,7 @@ from scipy.signal import find_peaks
 import itertools
 from typing import Dict, List
 from datetime import datetime
+from components.virtual_environment import render_virtual_environment # New import
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -50,7 +51,8 @@ def render_quantum_states_section():
         "Temporal Storage", 
         "Compression Systems",
         "Security Applications",
-        "Benchmarking"
+        "Benchmarking",
+        "Virtual Environment"  # New tab added
     ])
 
     # Quantum Foundations Tab
@@ -832,6 +834,10 @@ def render_quantum_states_section():
         what's possible in data compression and secure communication.
         """)
 
+
+    # Virtual Environment Tab
+    with concept_tabs[5]:
+        render_virtual_environment()
 
 def render_secret_app():
     """Render the secret application content"""
