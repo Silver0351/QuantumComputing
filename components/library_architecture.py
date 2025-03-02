@@ -233,29 +233,34 @@ def create_unified_visualization() -> go.Figure:
     for node_name, node in base_nodes.items():
         if node_name != 'core':
             # Create smooth curved path to core using more points
-            t = np.linspace(0, 1, 50)  # Increased resolution
-            x = node['x'] * (1-t) * np.cos(np.pi * t)  # Added oscillation
-            y = node['y'] * (1-t) * np.cos(np.pi * t)  # Added oscillation
-            z = node['z'] * np.sin(2 * np.pi * t)  # Double frequency for more interesting paths
+            t = np.linspace(0, 1, 50)  # Increased resolution for smoother paths
 
-            # Add state evolution path
+            # Complex quantum state evolution path
+            x = node['x'] * (1-t) * (np.cos(3*np.pi*t) + 1)/2  # Triple frequency oscillation
+            y = node['y'] * (1-t) * (np.cos(3*np.pi*t) + 1)/2  # Matched oscillation
+            z = node['z'] * (np.sin(2*np.pi*t) * np.exp(-2*t))  # Decaying oscillation
+
+            # Add state evolution path with enhanced visibility
             fig.add_trace(go.Scatter3d(
                 x=x, y=y, z=z,
                 mode='lines',
-                line=dict(color='rgb(255, 215, 0)', width=2),  # Evolution paths in gold
+                line=dict(
+                    color='rgb(255, 215, 0)',  # Evolution paths in gold
+                    width=3,
+                ),
                 name='Evolution Paths' if node_name == 'memory' else None,
                 showlegend=node_name == 'memory',
                 hoverinfo='none'
             ))
 
-            # Add quantum state points
+            # Add quantum state points with increased density
             fig.add_trace(go.Scatter3d(
-                x=x[::3], y=y[::3], z=z[::3],
+                x=x[::2], y=y[::2], z=z[::2],  # More frequent points
                 mode='markers',
                 marker=dict(
                     size=4,
                     color='rgb(30, 144, 255)',  # State points in blue
-                    symbol='circle'
+                    symbol='circle',
                 ),
                 name='Quantum States' if node_name == 'memory' else None,
                 showlegend=node_name == 'memory',
