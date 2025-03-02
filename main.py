@@ -1,7 +1,12 @@
 import streamlit as st
 from components.state_indexer import content_mapper
 from datetime import datetime
-import time  # Add time import for sleep
+import time
+import logging
+
+# Configure logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 def test_overview_content():
     """Test overview content in staging environment"""
@@ -18,57 +23,31 @@ def test_overview_content():
     }
     header_key = content_mapper.map_content_section('header', header_content, staging=True)
 
-    # Test overview content with richer details from our repository
+    # Test overview content with richer details
     overview = {
         'title': 'Journey Into Quantum Computing',
         'narrative_intro': """
         Welcome to a revolutionary approach to quantum computing education. 
         Our platform represents the convergence of cutting-edge visualization 
         technology and advanced learning methodologies.
-
-        Through the power of holographic temporal indexing, we've created an 
-        immersive environment where abstract quantum concepts take tangible form, 
-        allowing you to explore and understand quantum mechanics like never before.
         """,
         'key_capabilities': [
             {
                 'title': '🎯 Interactive Exploration',
-                'description': """
-                Experience quantum computing through our advanced visualization system:
-                - Real-time manipulation of quantum states
-                - Interactive Bloch sphere representation
-                - Dynamic circuit construction and simulation
-                - Immediate feedback on quantum operations
-                """
+                'description': 'Experience quantum computing through our advanced visualization system'
             },
             {
                 'title': '🌌 Holographic Learning',
-                'description': """
-                Our unique holographic temporal mapping system provides:
-                - Multi-dimensional concept visualization
-                - Temporal evolution of quantum states
-                - Intuitive representation of quantum entanglement
-                - Visual quantum algorithm simulation
-                """
+                'description': 'Our unique holographic temporal mapping system'
             },
             {
                 'title': '🔄 Dynamic Adaptation',
-                'description': """
-                Personalized learning experience through:
-                - Adaptive difficulty progression
-                - Real-time concept mapping
-                - Interactive problem-solving
-                - Custom learning pathways
-                """
+                'description': 'Personalized learning experience'
             }
         ],
         'learning_journey': {
             'title': '📚 Your Learning Journey',
-            'description': """
-            Begin your quantum computing journey with carefully curated content that 
-            builds from fundamental concepts to advanced applications. Our platform 
-            guides you through:
-            """,
+            'description': 'Begin your quantum computing journey with carefully curated content',
             'benefits': [
                 'Foundational quantum mechanics principles',
                 'Hands-on quantum circuit design',
@@ -83,30 +62,46 @@ def test_overview_content():
 
 def render_secret_app():
     """Render the secret application content with temporal indexing"""
+    # Create a prominent container for status messages
+    status_container = st.empty()
+
     # Test content in staging first
     header_key, overview_key = test_overview_content()
 
-    # Create a container for promotion status
-    status_container = st.empty()
-
     # Verify content in staging before promoting to production
     if st.sidebar.button("Promote to Production"):
-        with st.spinner("Promoting content to production..."):
+        with status_container:
+            st.info("📤 Starting promotion process...")
+            time.sleep(0.5)  # Brief pause to show initial status
+
             try:
-                # Clear previous content
-                status_container.empty()
+                with st.spinner("🔄 Promoting content to production..."):
+                    progress_bar = st.progress(0)
 
-                promotion_success = (content_mapper.promote_from_staging(header_key) and 
-                                   content_mapper.promote_from_staging(overview_key))
+                    # Promote header content
+                    logger.info("Starting header content promotion")
+                    promotion_success_header = content_mapper.promote_from_staging(header_key)
+                    progress_bar.progress(50)
+                    time.sleep(1)  # Visual pause for first step
 
-                if promotion_success:
-                    status_container.success("Content successfully promoted to production! Refreshing page...")
-                    time.sleep(1)  # Brief pause to show the message
-                    st.rerun()
-                else:
-                    status_container.error("Error promoting content to production")
+                    # Promote overview content
+                    logger.info("Starting overview content promotion")
+                    promotion_success_overview = content_mapper.promote_from_staging(overview_key)
+                    progress_bar.progress(100)
+                    time.sleep(2)  # Longer pause to show completion
+
+                    if promotion_success_header and promotion_success_overview:
+                        st.success("✅ Content successfully promoted to production!")
+                        st.balloons()  # Add visual celebration
+                        time.sleep(5)  # Extended pause to ensure visibility
+                        st.rerun()  # Refresh the page
+                    else:
+                        st.error("❌ Error promoting content to production")
+                        time.sleep(3)  # Show error message longer
             except Exception as e:
-                status_container.error(f"Error during promotion: {str(e)}")
+                st.error(f"❌ Error during promotion: {str(e)}")
+                logger.error(f"Promotion error: {str(e)}")
+                time.sleep(3)  # Show error message longer
                 return
 
     try:
@@ -115,7 +110,8 @@ def render_secret_app():
         overview_data = content_mapper.retrieve_content(overview_key)
 
         if header_data is None or overview_data is None:
-            status_container.error("Error retrieving content. Please ensure content is available in staging or production.")
+            with status_container:
+                st.error("❌ Error retrieving content. Please ensure content is available in staging or production.")
             return
 
         # Display header with safe access
@@ -130,6 +126,11 @@ def render_secret_app():
         """, unsafe_allow_html=True)
 
         st.write(header_content.get('intro_text', ''))
+
+        # Environment indicator
+        st.sidebar.markdown("### 🔧 Environment Status")
+        environment = "Staging" if header_key in content_mapper.staging_space else "Production"
+        st.sidebar.info(f"Current Environment: {environment}")
 
         # Main navigation tabs
         tabs = st.tabs([
@@ -177,7 +178,9 @@ def render_secret_app():
             st.write("Content coming soon...")
 
     except Exception as e:
-        status_container.error(f"Error rendering content: {str(e)}")
+        with status_container:
+            logger.error(f"Error rendering content: {str(e)}")
+            st.error(f"❌ Error rendering content: {str(e)}")
 
 def main():
     """Main application entry point"""
