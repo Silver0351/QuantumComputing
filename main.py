@@ -87,79 +87,89 @@ def render_secret_app():
 
     # Verify content in staging before promoting to production
     if st.sidebar.button("Promote to Production"):
-        if (content_mapper.promote_from_staging(header_key) and 
-            content_mapper.promote_from_staging(overview_key)):
-            st.success("Content successfully promoted to production!")
-        else:
-            st.error("Error promoting content to production")
+        try:
+            promotion_success = (content_mapper.promote_from_staging(header_key) and 
+                               content_mapper.promote_from_staging(overview_key))
 
-    # Display content from either staging or production
-    header_data = content_mapper.retrieve_content(header_key)
-    overview_data = content_mapper.retrieve_content(overview_key)
+            if promotion_success:
+                st.success("Content successfully promoted to production!")
+                # Force refresh after successful promotion
+                st.experimental_rerun()
+            else:
+                st.error("Error promoting content to production")
+        except Exception as e:
+            st.error(f"Error during promotion: {str(e)}")
+            return
 
-    if header_data is None or overview_data is None:
-        st.error("Error retrieving content. Please ensure content is available in staging or production.")
-        return
+    try:
+        # Display content from either staging or production
+        header_data = content_mapper.retrieve_content(header_key)
+        overview_data = content_mapper.retrieve_content(overview_key)
 
-    # Extract content safely with fallbacks
-    header_content = header_data.get('content', {}) if isinstance(header_data, dict) else {}
-    overview_content = overview_data.get('content', {}) if isinstance(overview_data, dict) else {}
+        if header_data is None or overview_data is None:
+            st.error("Error retrieving content. Please ensure content is available in staging or production.")
+            return
 
-    # Display header with safe fallbacks
-    st.markdown(f"""
-    <div style='text-align: center; padding: 20px 0;'>
-        <h1>{header_content.get('title', 'Quantum Computing Platform')}</h1>
-        <p style='font-size: 1.2em; color: #666;'>
-            {header_content.get('subtitle', 'Advanced Learning Through Holographic Temporal Indexing')}
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
+        # Display header with safe access
+        header_content = header_data.get('content', {})
+        st.markdown(f"""
+        <div style='text-align: center; padding: 20px 0;'>
+            <h1>{header_content.get('title', 'Quantum Computing Platform')}</h1>
+            <p style='font-size: 1.2em; color: #666;'>
+                {header_content.get('subtitle', 'Advanced Learning Through Holographic Temporal Indexing')}
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
 
-    st.write(header_content.get('intro_text', ''))
+        st.write(header_content.get('intro_text', ''))
 
-    # Main navigation tabs
-    tabs = st.tabs([
-        "Overview",
-        "Quantum States",
-        "System Architecture",
-        "Learning Resources",
-        "Research Portal"
-    ])
+        # Main navigation tabs
+        tabs = st.tabs([
+            "Overview",
+            "Quantum States",
+            "System Architecture",
+            "Learning Resources",
+            "Research Portal"
+        ])
 
-    # Overview tab with enhanced content
-    with tabs[0]:
-        st.header(overview_content.get('title', 'Journey Into Quantum Computing'))
-        st.write(overview_content.get('narrative_intro', ''))
+        # Overview tab with enhanced content
+        with tabs[0]:
+            overview_content = overview_data.get('content', {})
+            st.header(overview_content.get('title', 'Journey Into Quantum Computing'))
+            st.write(overview_content.get('narrative_intro', ''))
 
-        # Display key capabilities with safe access
-        for capability in overview_content.get('key_capabilities', []):
-            st.subheader(capability.get('title', ''))
-            st.write(capability.get('description', ''))
-            st.markdown("---")
+            # Display key capabilities with safe access
+            for capability in overview_content.get('key_capabilities', []):
+                st.subheader(capability.get('title', ''))
+                st.write(capability.get('description', ''))
+                st.markdown("---")
 
-        # Display learning journey with safe access
-        learning_journey = overview_content.get('learning_journey', {})
-        st.subheader(learning_journey.get('title', ''))
-        st.write(learning_journey.get('description', ''))
-        for benefit in learning_journey.get('benefits', []):
-            st.markdown(f"- {benefit}")
+            # Display learning journey with safe access
+            learning_journey = overview_content.get('learning_journey', {})
+            st.subheader(learning_journey.get('title', ''))
+            st.write(learning_journey.get('description', ''))
+            for benefit in learning_journey.get('benefits', []):
+                st.markdown(f"- {benefit}")
 
-    # Placeholder for other tabs
-    with tabs[1]:
-        st.header("Quantum States")
-        st.write("Content coming soon...")
+        # Placeholder for other tabs
+        with tabs[1]:
+            st.header("Quantum States")
+            st.write("Content coming soon...")
 
-    with tabs[2]:
-        st.header("System Architecture")
-        st.write("Content coming soon...")
+        with tabs[2]:
+            st.header("System Architecture")
+            st.write("Content coming soon...")
 
-    with tabs[3]:
-        st.header("Learning Resources")
-        st.write("Content coming soon...")
+        with tabs[3]:
+            st.header("Learning Resources")
+            st.write("Content coming soon...")
 
-    with tabs[4]:
-        st.header("Research Portal")
-        st.write("Content coming soon...")
+        with tabs[4]:
+            st.header("Research Portal")
+            st.write("Content coming soon...")
+
+    except Exception as e:
+        st.error(f"Error rendering content: {str(e)}")
 
 def main():
     """Main application entry point"""

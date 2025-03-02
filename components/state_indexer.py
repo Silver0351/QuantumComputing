@@ -204,13 +204,15 @@ class ContentMapper:
                              section_name: str):
         """Store content with redundant routing for fault tolerance"""
         try:
-            # Prepare content structure
+            # Prepare content structure - maintain consistent structure for staging/production
             stored_content = {
                 'content': content,
                 'coordinates': primary_coords,
                 'section': section_name,
                 'metadata': metadata or {}
             }
+
+            logger.info(f"Storing content for {primary_key} with structure: {stored_content.keys()}")
 
             # Store primary copy
             self.temporal_index.store_calculation(
@@ -251,10 +253,11 @@ class ContentMapper:
                 'secondary': backup_coords
             }
 
-            # Add to retrieval cache
+            # Add to retrieval cache with consistent structure
             self.retrieval_cache[primary_key] = stored_content
 
             logger.info(f"Content stored with redundancy: {primary_key}")
+            return True
 
         except Exception as e:
             logger.error(f"Error storing content with redundancy: {str(e)}")
