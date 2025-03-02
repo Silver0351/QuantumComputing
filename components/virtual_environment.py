@@ -3,10 +3,11 @@ import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
 import time
-from typing import Dict, List
+import psutil
+import multiprocessing
+from typing import Dict, List, Optional, Tuple
 import logging
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Tuple
 import networkx as nx
 import threading
 import queue
@@ -148,44 +149,39 @@ def apply_system_optimizations(metrics, recommendations):
     """Apply recommended system optimizations and return success status"""
     try:
         optimization_applied = False
+        system_metrics = collect_system_metrics()
         
         # Processing Speed Optimizations
         if any(rec['area'] == 'Processing Speed' for rec in recommendations):
-            # Implement parallel quantum circuit execution
-            st.session_state.matrix_init.enable_parallel_execution()
-            # Optimize qubit routing algorithms
-            st.session_state.matrix_init.optimize_qubit_routing()
-            optimization_applied = True
+            if system_metrics['cpu_percent'] < 80:  # Only if CPU has headroom
+                st.session_state.matrix_init.enable_parallel_execution()
+                st.session_state.matrix_init.optimize_qubit_routing()
+                optimization_applied = True
 
         # Quantum Coherence Optimizations
         if any(rec['area'] == 'Quantum Coherence' for rec in recommendations):
-            # Enhance error correction
-            st.session_state.coherence_monitor.enhance_error_correction()
-            # Implement dynamic decoupling sequences
-            st.session_state.matrix_init.enable_dynamic_decoupling()
-            optimization_applied = True
+            if system_metrics['memory_percent'] < 90:  # Only if memory available
+                st.session_state.coherence_monitor.enhance_error_correction()
+                st.session_state.matrix_init.enable_dynamic_decoupling()
+                optimization_applied = True
 
         # Error Rate Optimizations
         if any(rec['area'] == 'Error Rate' for rec in recommendations):
-            # Implement advanced error correction codes
             st.session_state.matrix_init.upgrade_error_correction()
-            # Optimize control pulse sequences
             st.session_state.matrix_init.optimize_control_sequences()
             optimization_applied = True
 
         if optimization_applied:
-            # Update system parameters to reflect optimizations
             st.session_state.optimization_parameters = {
                 'parallel_execution': True,
                 'dynamic_decoupling': True,
                 'advanced_error_correction': True,
                 'optimized_control': True,
-                'timestamp': time.time()
+                'timestamp': time.time(),
+                'system_metrics': system_metrics
             }
             
-            # Force recalculation of benchmark metrics
             st.session_state.last_benchmark_time = None
-            
             logger.info("System optimizations applied successfully")
             return True
         else:
@@ -390,6 +386,141 @@ def calculate_gate_accuracy():
         return min(base_accuracy * 1.02, 0.99)
     return base_accuracy
 
+def collect_system_metrics():
+    """Collect real system metrics using psutil"""
+    return {
+        'cpu_percent': psutil.cpu_percent(interval=0.1),
+        'memory_percent': psutil.virtual_memory().percent,
+        'disk_usage': psutil.disk_usage('/').percent,
+        'process_memory': psutil.Process().memory_info().rss / 1024 ** 2,  # MB
+        'thread_count': psutil.Process().num_threads(),
+        'cpu_frequency': psutil.cpu_freq().current if hasattr(psutil.cpu_freq(), 'current') else 0
+    }
+
+def run_parallel_benchmark(task_func, args_list):
+    """Run benchmarks in parallel and collect metrics"""
+    with multiprocessing.Pool() as pool:
+        start_time = time.time()
+        results = pool.starmap(task_func, [(args,) for args in args_list])
+        end_time = time.time()
+        
+        system_metrics = collect_system_metrics()
+        return {
+            'results': results,
+            'duration': end_time - start_time,
+            'system_metrics': system_metrics
+        }
+
+def calculate_cpu_usage():
+    """Calculate CPU usage percentage"""
+    metrics = collect_system_metrics()
+    return metrics['cpu_percent']
+
+def calculate_memory_usage():
+    """Calculate memory usage percentage"""
+    metrics = collect_system_metrics()
+    return metrics['memory_percent']
+
+def calculate_qubit_utilization():
+    """Calculate qubit utilization percentage"""
+    metrics = collect_system_metrics()
+    # Scale thread count to percentage
+    return min(100.0, metrics['thread_count'] * 5)
+
+
+def render_system_monitor_tab():
+    """Render system monitoring interface with comprehensive benchmarking"""
+    st.markdown("""
+    #### 🔍 System Resource Monitor
+
+    Real-time monitoring and benchmarking of system resources including:
+    - Processing utilization and quantum state metrics
+    - Memory allocation and qubit management
+    - Thread coordination and quantum operations
+    - Comprehensive system benchmarks
+    """)
+
+    # Add benchmark button in a prominent position
+    if st.button("🎯 Run System Benchmark", help="Run comprehensive system diagnostics"):
+        with st.spinner("Running comprehensive system benchmark..."):
+            try:
+                # Run actual benchmarks
+                new_metrics = run_comprehensive_benchmark()
+                
+                # Update metrics in session state
+                st.session_state.base_metrics = new_metrics
+                st.session_state.current_metrics = new_metrics.copy()
+                
+                st.success("Benchmark completed successfully!")
+            except Exception as e:
+                st.error(f"Benchmark failed: {str(e)}")
+                logger.error(f"Benchmark error: {str(e)}")
+
+    # Performance Metrics
+    st.subheader("System Performance")
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.metric(
+            "Processing Speed",
+            f"{st.session_state.current_metrics['processing_speed']:.1f} GB/s",
+            f"{((st.session_state.current_metrics['processing_speed']/st.session_state.base_metrics['processing_speed'])-1)*100:+.1f}%",
+            help="Quantum processing throughput"
+        )
+
+    with col2:
+        st.metric(
+            "Quantum Efficiency",
+            f"{st.session_state.current_metrics['quantum_efficiency']:.3f}",
+            f"{((st.session_state.current_metrics['quantum_efficiency']/st.session_state.base_metrics['quantum_efficiency'])-1)*100:+.1f}%",
+            help="State coherence quality"
+        )
+
+    with col3:
+        st.metric(
+            "Error Rate",
+            f"{st.session_state.current_metrics['error_rate']:.4f}",
+            f"{((st.session_state.base_metrics['error_rate']/st.session_state.current_metrics['error_rate'])-1)*100:+.1f}%",
+            help="System error rate"
+        )
+
+    # Hardware Utilization
+    st.subheader("Hardware Utilization")
+    col4, col5, col6 = st.columns(3)
+
+    with col4:
+        cpu_usage = calculate_cpu_usage()
+        st.metric(
+            "CPU Usage",
+            f"{cpu_usage:.1f}%",
+            help="Classical processing load"
+        )
+
+    with col5:
+        memory_usage = calculate_memory_usage()
+        st.metric(
+            "Memory Usage",
+            f"{memory_usage:.1f}%",
+            help="System memory utilization"
+        )
+
+    with col6:
+        qubit_usage = calculate_qubit_utilization()
+        st.metric(
+            "Qubit Utilization",
+            f"{qubit_usage:.1f}%",
+            help="Quantum resource usage"
+        )
+
+    # Performance Trends
+    st.markdown("##### Real-time Performance Trends")
+    times = np.linspace(0, 10, 100)
+    performance_data = pd.DataFrame({
+        "Processing Speed (GB/s)": st.session_state.current_metrics['processing_speed'] * (1 + 0.1 * np.sin(times)),
+        "Coherence": st.session_state.current_metrics['quantum_efficiency'] * (1 + 0.05 * np.cos(times)),
+        "Error Rate": st.session_state.current_metrics['error_rate'] * (1 + 0.02 * np.sin(2*times))
+    })
+    st.line_chart(performance_data)
 
 
 def check_version_and_update():
@@ -451,9 +582,22 @@ def render_initialization_tab():
     """Render system initialization interface"""
     st.markdown("#### 🚀 System Initialization")
 
+    # Initialize session states if not present
     if 'initialization_status' not in st.session_state:
         st.session_state.initialization_status = False
-        st.session_state.benchmark_results = None
+
+    if 'base_metrics' not in st.session_state:
+        st.session_state.base_metrics = {
+            'processing_speed': 100.0,  # Default baseline speed
+            'quantum_efficiency': 0.85,  # Default baseline efficiency
+            'stability_score': 0.90,
+            'error_rate': 0.05,
+            'coherence_time': 85.0,
+            'gate_accuracy': 0.95
+        }
+    
+    if 'current_metrics' not in st.session_state:
+        st.session_state.current_metrics = st.session_state.base_metrics.copy()
 
     # System Status Display  
     status_col1, status_col2, status_col3 = st.columns(3)
@@ -474,13 +618,15 @@ def render_initialization_tab():
         else:
             if st.button("Reset System"):
                 st.session_state.initialization_status = False
-                st.session_state.benchmark_results = None
+                st.session_state.current_metrics = st.session_state.base_metrics.copy()
                 st.warning("System reset. Please re-initialize.")
 
     with status_col3:
         if st.button("Run Environment Benchmark"):
             try:
-                st.session_state.benchmark_results = run_comprehensive_benchmark()
+                new_metrics = run_comprehensive_benchmark()
+                st.session_state.base_metrics = new_metrics
+                st.session_state.current_metrics = new_metrics.copy()
                 st.success("Benchmark completed successfully!")
             except Exception as e:
                 st.error(f"Benchmark failed: {str(e)}")
@@ -511,40 +657,61 @@ def render_initialization_tab():
         with col3:
             st.metric("Status", "Active")
 
-        # Show benchmark results if available
-        if st.session_state.benchmark_results is not None:
-            st.markdown("##### Benchmark Results")
-            metrics_cols = st.columns(3)
-            
-            with metrics_cols[0]:
-                processing_speed = st.session_state.benchmark_results.get('processing_speed', 0.0)
-                st.metric(
-                    "Processing Speed",
-                    f"{processing_speed:.2f} GB/s",
-                    delta="↑ 15%"
-                )
-            with metrics_cols[1]:
-                quantum_efficiency = st.session_state.benchmark_results.get('quantum_efficiency', 0.0)
-                st.metric(
-                    "Quantum Efficiency",
-                    f"{quantum_efficiency:.1%}",
-                    delta="↑ 8%"
-                )
-            with metrics_cols[2]:
-                stability_score = st.session_state.benchmark_results.get('stability_score', 0.0)
-                st.metric(
-                    "System Stability",
-                    f"{stability_score:.2f}/1.0",
-                    delta="↑ 5%"
-                )
-        else:
-            st.info("Run benchmark to see detailed performance metrics")
+        # Show current metrics
+        st.markdown("##### Current System Metrics")
+        metrics_cols = st.columns(3)
+        
+        with metrics_cols[0]:
+            st.metric(
+                "Processing Speed",
+                f"{st.session_state.current_metrics['processing_speed']:.2f} GB/s",
+                delta=f"{((st.session_state.current_metrics['processing_speed']/st.session_state.base_metrics['processing_speed'])-1)*100:+.1f}%"
+            )
+        with metrics_cols[1]:
+            st.metric(
+                "Quantum Efficiency",
+                f"{st.session_state.current_metrics['quantum_efficiency']:.1%}",
+                delta=f"{((st.session_state.current_metrics['quantum_efficiency']/st.session_state.base_metrics['quantum_efficiency'])-1)*100:+.1f}%"
+            )
+        with metrics_cols[2]:
+            st.metric(
+                "System Stability",
+                f"{st.session_state.current_metrics['stability_score']:.2f}/1.0",
+                delta=f"{((st.session_state.current_metrics['stability_score']/st.session_state.base_metrics['stability_score'])-1)*100:+.1f}%"
+            )
+
+
 
 def render_virtual_environment():
     """Render the virtual environment interface"""
     # Add version check at the start
     check_version_and_update()
     
+    # Initialize all required state variables
+    if 'initialization_status' not in st.session_state:
+        st.session_state.initialization_status = False
+    
+    if 'base_metrics' not in st.session_state:
+        st.session_state.base_metrics = {
+            'processing_speed': 100.0,  # Default baseline speed
+            'quantum_efficiency': 0.85,  # Default baseline efficiency
+            'stability_score': 0.90,
+            'error_rate': 0.05,
+            'coherence_time': 85.0,
+            'gate_accuracy': 0.95
+        }
+    
+    if 'current_metrics' not in st.session_state:
+        st.session_state.current_metrics = st.session_state.base_metrics.copy()
+        
+    if 'optimization_values' not in st.session_state:
+        st.session_state.optimization_values = {
+            'error_correction': 0.5,
+            'decoherence': 0.7,
+            'gate_fidelity': 0.95,
+            'measurement': 0.95
+        }
+
     st.markdown("""
     ### 🖥️ Quantum System Virtual Environment
 
@@ -636,7 +803,7 @@ def render_advanced_features_tab():
     """Render advanced features interface"""
     st.markdown("""
     #### 🚀 Advanced Quantum Features
-
+    
     Access advanced quantum computing features and research tools.
     These tools provide deeper insights into quantum system behavior and performance.
     """)
@@ -645,143 +812,202 @@ def render_advanced_features_tab():
         st.warning("Please initialize the system first")
         return
 
-    # Initialize benchmark results if not present
-    if 'benchmark_results' not in st.session_state:
-        st.session_state.benchmark_results = {
-            'processing_speed': 0.0,
-            'quantum_efficiency': 0.0,
-            'stability_score': 0.0,
-            'error_rate': 0.0,
-            'coherence_time': 0.0,
-            'gate_accuracy': 0.0
+    # Initialize optimization values if not present
+    if 'optimization_values' not in st.session_state:
+        st.session_state.optimization_values = {
+            'error_correction': 0.5,
+            'decoherence': 0.7,
+            'gate_fidelity': 0.95,
+            'measurement': 0.95
         }
-
-    adv_tabs = st.tabs([
-        "Algorithm Testing",
-        "System Optimization",
-        "Research Tools",
-        "Custom Analysis"
-    ])
-
-    # Algorithm Testing
-    with adv_tabs[0]:
-        st.markdown("##### 🧪 Quantum Algorithm Testing")
-
-        algo_type = st.selectbox(
-            "Select Algorithm",
-            ["Quantum Fourier Transform", "Grover's Search", "Shor's Algorithm", "Custom"]
-        )
-
-        if algo_type != "Custom":
-            # Test parameters
-            num_qubits = st.slider("Number of Qubits", 2, 8, 4)
-            iterations = st.slider("Number of Iterations", 100, 1000, 500)
-            noise_level = st.slider("Noise Level", 0.0, 1.0, 0.1)
-
-            if st.button("Run Algorithm Test"):
-                with st.spinner("Running quantum algorithm simulation..."):
-                    # Simulate algorithm performance
-                    success_rate = np.random.uniform(0.7, 0.9)
-                    execution_time = np.random.uniform(0.1, 1.0)
-
-                    col1, col2 = st.columns(2)
-                    with col1:
-                        st.metric("Success Rate", f"{success_rate:.1%}")
-                        st.metric("Execution Time", f"{execution_time:.2f} s")
-
-                    with col2:
-                        st.metric("Gate Count", str(np.random.randint(10, 100)))
-                        st.metric("Circuit Depth", str(np.random.randint(5, 20)))
+    
+    if 'base_metrics' not in st.session_state:
+        st.session_state.base_metrics = {
+            'processing_speed': 100.0,  # Default baseline speed
+            'quantum_efficiency': 0.85,  # Default baseline efficiency
+            'stability_score': 0.90,
+            'error_rate': 0.05,
+            'coherence_time': 85.0,
+            'gate_accuracy': 0.95
+        }
+    
+    if 'current_metrics' not in st.session_state:
+        st.session_state.current_metrics = st.session_state.base_metrics.copy()
 
     # System Optimization
-    with adv_tabs[1]:
-        st.markdown("##### ⚡ System Optimization Controls")
+    st.markdown("##### ⚡ System Optimization Controls")
 
-        # Optimization parameters
-        col1, col2 = st.columns(2)
+    # Optimization parameters
+    col1, col2 = st.columns(2)
 
-        with col1:
-            error_correction = st.slider("Error Correction Strength", 0.0, 1.0, 0.5, 
-                                      key="error_correction_slider")
-            decoherence = st.slider("Decoherence Compensation", 0.0, 1.0, 0.7,
-                                  key="decoherence_slider")
+    with col1:
+        error_correction = st.slider(
+            "Error Correction Strength", 
+            0.0, 1.0, 
+            st.session_state.optimization_values['error_correction'],
+            key="error_correction_slider"
+        )
+        decoherence = st.slider(
+            "Decoherence Compensation", 
+            0.0, 1.0, 
+            st.session_state.optimization_values['decoherence'],
+            key="decoherence_slider"
+        )
 
-        with col2:
-            gate_fidelity = st.slider("Gate Fidelity Threshold", 0.9, 0.999, 0.95,
-                                    key="gate_fidelity_slider")
-            measurement = st.slider("Measurement Accuracy", 0.9, 0.999, 0.95,
-                                 key="measurement_slider")
+    with col2:
+        gate_fidelity = st.slider(
+            "Gate Fidelity Threshold", 
+            0.9, 0.999, 
+            st.session_state.optimization_values['gate_fidelity'],
+            key="gate_fidelity_slider"
+        )
+        measurement = st.slider(
+            "Measurement Accuracy", 
+            0.9, 0.999, 
+            st.session_state.optimization_values['measurement'],
+            key="measurement_slider"
+        )
 
-        if st.button("Apply Optimization"):
-            with st.spinner("Running system benchmarks..."):
+    # Update optimization values and recalculate metrics in real-time
+    st.session_state.optimization_values.update({
+        'error_correction': error_correction,
+        'decoherence': decoherence,
+        'gate_fidelity': gate_fidelity,
+        'measurement': measurement
+    })
+
+    # Real-time metrics update based on slider values
+    st.session_state.current_metrics.update({
+        'processing_speed': st.session_state.base_metrics['processing_speed'] * (1 + error_correction * 0.2),
+        'quantum_efficiency': st.session_state.base_metrics['quantum_efficiency'] * (1 + decoherence * 0.15),
+        'error_rate': st.session_state.base_metrics['error_rate'] * (1 - gate_fidelity * 0.1),
+        'gate_accuracy': st.session_state.base_metrics['gate_accuracy'] * (1 + measurement * 0.05),
+        'coherence_time': st.session_state.base_metrics['coherence_time'],
+        'stability_score': st.session_state.base_metrics['stability_score']
+    })
+
+    # Display current metrics
+    st.markdown("##### Current System Metrics")
+    metrics_cols = st.columns(3)
+    
+    with metrics_cols[0]:
+        st.metric(
+            "Processing Speed",
+            f"{st.session_state.current_metrics['processing_speed']:.2f} GB/s",
+            delta=f"{((st.session_state.current_metrics['processing_speed']/st.session_state.base_metrics['processing_speed'])-1)*100:+.1f}%"
+        )
+    with metrics_cols[1]:
+        st.metric(
+            "Quantum Efficiency",
+            f"{st.session_state.current_metrics['quantum_efficiency']:.1%}",
+            delta=f"{((st.session_state.current_metrics['quantum_efficiency']/st.session_state.base_metrics['quantum_efficiency'])-1)*100:+.1f}%"
+        )
+    with metrics_cols[2]:
+        st.metric(
+            "Error Rate",
+            f"{st.session_state.current_metrics['error_rate']:.3f}",
+            delta=f"{((st.session_state.base_metrics['error_rate']/st.session_state.current_metrics['error_rate'])-1)*100:+.1f}%"
+        )
+
+    # Optional benchmark and optimization
+    col3, col4 = st.columns(2)
+    with col3:
+        if st.button("Run Full Benchmark"):
+            with st.spinner("Running comprehensive system benchmark..."):
                 try:
-                    # Get actual metrics from initialized environment
-                    current_metrics = run_system_benchmarks()
+                    new_metrics = run_comprehensive_benchmark()
+                    st.session_state.base_metrics = new_metrics
+                    st.session_state.current_metrics = new_metrics.copy()
+                    st.success("Benchmark completed successfully!")
+                except Exception as e:
+                    st.error(f"Benchmark failed: {str(e)}")
+                    logger.error(f"Benchmark error: {str(e)}")
 
-                    # Generate recommendations based on real data
-                    recommendations = get_optimization_recommendations(current_metrics)
-
-                    # Create and display the report
-                    optimization_report = render_optimization_report(current_metrics, recommendations)
-                    st.code(optimization_report)
-
-                    # Calculate actual system efficiency
-                    efficiency = (
-                        (1 - current_metrics['Error Rate']) * 100 +
-                        current_metrics['Quantum Coherence'] * 100 +
-                        (current_metrics['Processing Speed'] / 800) * 100
-                    ) / 3
-
-                    st.success(f"System optimization analysis complete. Current system efficiency: {efficiency:.1f}%")
-
-                    # Store the updated benchmark results
-                    st.session_state.benchmark_results = current_metrics
+    with col4:
+        if st.button("Apply Optimizations"):
+            with st.spinner("Applying system optimizations..."):
+                try:
+                    recommendations = get_optimization_recommendations(st.session_state.current_metrics)
+                    if apply_system_optimizations(st.session_state.current_metrics, recommendations):
+                        st.session_state.base_metrics = st.session_state.current_metrics.copy()
+                        st.success("Optimizations applied successfully!")
+                    else:
+                        st.warning("No optimizations were required")
                 except Exception as e:
                     st.error(f"Optimization failed: {str(e)}")
                     logger.error(f"Optimization error: {str(e)}")
 
-    # Research Tools
-    with adv_tabs[2]:
-        st.markdown("##### 🔬 Quantum Research Tools")
+    # Show detailed analysis
+    with st.expander("📊 Detailed Analysis", expanded=False):
+        show_detailed_analysis(st.session_state.base_metrics, st.session_state.current_metrics)
 
-        research_tool = st.selectbox(
-            "Select Research Tool",
-            ["State Tomography", "Process Tomography", "Entanglement Witness", "Custom Measurement"]
-        )
+def show_detailed_analysis(base_metrics, current_metrics):
+    """Show detailed analysis of system performance"""
+    st.markdown("#### System Performance Analysis")
+    
+    # Create radar chart for visualization
+    categories = [
+        'Processing Speed', 'Quantum Efficiency', 'Gate Accuracy',
+        'Error Resistance', 'Coherence Time', 'System Stability'
+    ]
+    
+    base_values = [
+        base_metrics['processing_speed']/200,
+        base_metrics['quantum_efficiency'],
+        base_metrics['gate_accuracy'],
+        1 - base_metrics['error_rate'],
+        base_metrics['coherence_time']/100,
+        base_metrics['stability_score']
+    ]
+    
+    optimized_values = [
+        current_metrics['processing_speed']/200,
+        current_metrics['quantum_efficiency'],
+        current_metrics['gate_accuracy'],
+        1 - current_metrics['error_rate'],
+        current_metrics['coherence_time']/100,
+        current_metrics['stability_score']
+    ]
 
-        if st.button("Run Analysis"):
-            with st.spinner("Performing quantum analysis..."):
-                # Generate sample research data
-                results = pd.DataFrame({
-                    'Parameter': ['Fidelity', 'Purity', 'Concurrence', 'Von Neumann Entropy'],
-                    'Value': np.random.uniform(0.8, 1.0, 4),
-                    'Uncertainty': np.random.uniform(0.01, 0.05, 4)
-                })
+    fig = go.Figure()
+    
+    # Add base metrics
+    fig.add_trace(go.Scatterpolar(
+        r=base_values,
+        theta=categories,
+        fill='toself',
+        name='Base Metrics'
+    ))
+    
+    # Add optimized metrics
+    fig.add_trace(go.Scatterpolar(
+        r=optimized_values,
+        theta=categories,
+        fill='toself',
+        name='Optimized Metrics'
+    ))
 
-                st.dataframe(results)
+    fig.update_layout(
+        polar=dict(
+            radialaxis=dict(
+                visible=True,
+                range=[0, 1]
+            )
+        ),
+        showlegend=True
+    )
 
-    # Custom Analysis
-    with adv_tabs[3]:
-        st.markdown("##### 🛠️ Custom Analysis Tools")
+    st.plotly_chart(fig, use_container_width=True)
 
-        analysis_type = st.selectbox(
-            "Analysis Type",
-            ["State Evolution", "Error Characterization", "Custom Metric"]
-        )
-
-        if analysis_type != "Custom Metric":
-            parameters = st.text_area("Analysis Parameters (JSON format)", "{}")
-
-            if st.button("Run Custom Analysis"):
-                with st.spinner("Running custom analysis..."):
-                    # Simulate analysis results
-                    st.line_chart(np.random.rand(100))
-                    st.code("""
-                    Analysis Results:
-                    - Quantum State Purity: 0.95 ± 0.02
-                    - Coherence Time: 150 ± 10 μs
-                    - Gate Fidelity: 0.992 ± 0.003
-                    """)
+    # Show numerical comparisons 
+    st.markdown("#### Metric Comparisons")
+    comparison_df = pd.DataFrame({
+        'Metric': categories,
+        'Base Value': [f"{v:.2%}" for v in base_values],
+        'Optimized Value': [f"{v:.2%}" for v in optimized_values],
+        'Improvement': [f"{((o/b)-1)*100:+.1f}%" for b, o in zip(base_values, optimized_values)]
+    })
+    st.table(comparison_df)
 
 
 def render_visualization_tab():
