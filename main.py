@@ -1,20 +1,19 @@
 import streamlit as st
-from components.quantum_concepts import render_concepts
 
 def main():
     """Main application entry point"""
     st.set_page_config(
-        page_title="⚛️ Quantum Computing Platform",
-        page_icon="🔮",
+        page_title="Quantum Computing Library",
+        page_icon="📚",
         layout="wide",
         initial_sidebar_state="expanded"
     )
 
-    # Add sidebar navigation
+    # Initialize empty sidebar navigation
     st.sidebar.title("Navigation")
 
-    # Main content
-    render_concepts()
+    # Empty main content
+    st.title("Quantum Computing Library")
 
 if __name__ == "__main__":
     main()
