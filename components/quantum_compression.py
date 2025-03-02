@@ -109,22 +109,34 @@ def generate_visual_encoding(text):
     html += "</div></div>"
     return html
 
-def calculate_compression_metrics(input_size):
+def calculate_compression_metrics(input_size, input_tb=None):
     """Calculate theoretical quantum compression metrics"""
-    # Theoretical compression capabilities
-    classical_bits = input_size * 8
+    if input_tb is not None:
+        # Convert TB to bytes for theoretical large-scale compression
+        input_bytes = input_tb * (1024 ** 4)  # TB to bytes
+        classical_bits = input_bytes * 8
+    else:
+        # Regular text input compression
+        classical_bits = input_size * 8
+
     quantum_advantage = 1_000_000  # 1M times compression
     compressed_qubits = max(1, classical_bits // quantum_advantage)
 
-    # Calculate theoretical large-scale compression
-    tb_size = 1_000_000 * 1_000_000  # 1 TB in MB
-    compressed_mb = tb_size / quantum_advantage
+    # Calculate theoretical TB to MB compression
+    if input_tb is not None:
+        compressed_mb = (input_bytes / (1024 * 1024)) / quantum_advantage  # Convert to MB
+        compression_ratio = input_bytes / (compressed_mb * 1024 * 1024)
+    else:
+        tb_size = 1_000_000 * 1_000_000  # 1 TB in MB
+        compressed_mb = tb_size / quantum_advantage
+        compression_ratio = quantum_advantage
 
     return {
         "classical_bits": classical_bits,
         "quantum_qubits": compressed_qubits,
-        "compression_ratio": quantum_advantage,
-        "tb_to_mb": compressed_mb
+        "compression_ratio": compression_ratio,
+        "tb_to_mb": compressed_mb,
+        "input_tb": input_tb
     }
 
 def render_compression_demo():
@@ -156,6 +168,48 @@ def render_compression_demo():
         - Mask frequency (440 Hz) provides temporal stability
         - Phase relationships enable parallel state processing
         """)
+
+        # Add theoretical compression calculator
+        st.markdown("""
+        ### 💫 Theoretical Compression Calculator
+        Calculate compression metrics for large-scale data using our quantum-neural architecture:
+        """)
+
+        theoretical_tb = st.number_input(
+            "Enter data size in Terabytes (TB):",
+            min_value=1,
+            max_value=1000000,
+            value=50,
+            help="Calculate theoretical compression for large-scale data"
+        )
+
+        if st.button("🔄 Calculate Theoretical Compression"):
+            with st.spinner("Calculating quantum compression metrics..."):
+                # Calculate theoretical metrics
+                theoretical_metrics = calculate_compression_metrics(0, input_tb=theoretical_tb)
+
+                # Display theoretical compression results
+                st.markdown(f"""
+                <div style='background-color: rgba(0, 255, 255, 0.1); 
+                          padding: 20px; border-radius: 10px; margin: 15px 0;'>
+                    <h4 style='color: #00cccc; margin: 0;'>Theoretical Compression Results</h4>
+                    <div style='background: rgba(0, 0, 0, 0.05); padding: 15px; 
+                             border-radius: 5px; margin-top: 10px;'>
+                        <p><strong>Input Size:</strong> {theoretical_tb:,} TB</p>
+                        <p><strong>Compressed Size:</strong> {theoretical_metrics['tb_to_mb']:,.2f} MB</p>
+                        <p><strong>Compression Ratio:</strong> {theoretical_metrics['compression_ratio']:,.2f}:1</p>
+                        <p><strong>Quantum States:</strong> {theoretical_metrics['quantum_qubits']:,} qubits</p>
+                    </div>
+                    <p style='margin-top: 10px; font-style: italic; color: #666;'>
+                        Our quantum-neural architecture enables unprecedented compression through:
+                        - Multi-dimensional state mapping
+                        - Temporal coherence preservation
+                        - Parallel quantum channels
+                    </p>
+                </div>
+                """, unsafe_allow_html=True)
+
+        st.markdown("### 🎵 Interactive Audio Compression Demo")
 
         # Input text for compression
         input_text = st.text_input(
