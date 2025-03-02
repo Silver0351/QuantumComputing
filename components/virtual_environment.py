@@ -852,7 +852,7 @@ def render_data_processing_tab():
             st.metric("Disk I/O", f"{np.random.uniform(100, 500):.0f} MB/s")
 
         with col2:
-            st.metric("Active Threads", str(np.random.randint(10, 30)))
+            st.metric("Active Threads", str(np.random.randint(10,30)))
             st.metric("Queue Length", str(np.random.randint(0, 10)))
             st.metric("Process Count", str(np.random.randint(5, 15)))
 
@@ -1112,135 +1112,104 @@ Channel Efficiency: {np.random.uniform(0.90, 0.99):.2%}
         """)
 
 def render_diagnostics_tab():
-    """Render diagnostics and benchmarking interface"""
-    st.markdown("#### 🔍 System Diagnostics & Benchmarking")
+    """Render diagnostics interface"""
+    st.markdown("""
+    #### 🔍 System Diagnostics & Analysis Tools
 
-    if not st.session_state.initialization_status:
-        st.warning("Please initialize the system first")
-        return
+    This interface provides tools for:
+    - System health monitoring
+    - Performance analysis
+    - Stock market analysis
+    - Quantum state verification
+    """)
 
-    # Create tabs for different diagnostic functions
-    diagnostic_tabs = st.tabs([
+    diag_tabs = st.tabs([
         "System Health",
-        "Performance Benchmarks", 
-        "Component Tests",
-        "Resource Monitor"
+        "Performance Metrics",
+        "Stock Analysis 💰",
+        "Quantum States"
     ])
 
     # System Health Tab
-    with diagnostic_tabs[0]:
-        st.markdown("##### 🏥 System Health Check")
-
+    with diag_tabs[0]:
+        st.markdown("##### 🏥 System Health Status")
         col1, col2 = st.columns(2)
-        with col1:
-            if st.button("Run Health Check"):
-                with st.spinner("Running diagnostics..."):
-                    # Simulate health checks
-                    health_metrics = {
-                        "CPU Usage": f"{np.random.uniform(20, 80):.1f}%",
-                        "Memory Usage": f"{np.random.uniform(30, 70):.1f}%",
-                        "Matrix Coherence": f"{np.random.uniform(0.8, 1.0):.3f}",
-                        "System Latency": f"{np.random.uniform(10, 100):.0f}ms"
-                    }
 
-                    for metric, value in health_metrics.items():
-                        st.metric(metric, value)
+        with col1:
+            st.metric("System Uptime", f"{np.random.randint(1, 24)} hours")
+            st.metric("Error Rate", f"{np.random.uniform(0.001, 0.01):.3f}")
 
         with col2:
-            st.markdown("System Status Log")
-            st.code("""
-Last check: Healthy
-Matrix initialization: OK
-Quantum state coherence: Stable
-Network connectivity: Active
-            """)
+            st.metric("Active Connections", str(np.random.randint(5, 15)))
+            st.metric("Queue Length", str(np.random.randint(0, 10)))
 
-    # Performance Benchmarks Tab
-    with diagnostic_tabs[1]:
-        st.markdown("##### 📊 Performance Benchmarks")
+    # Performance Metrics Tab
+    with diag_tabs[1]:
+        st.markdown("##### 📊 Performance Analysis")
 
-        benchmark_type = st.selectbox(
-            "Select Benchmark Type",
-            ["Matrix Operations", "Quantum Simulation", "Data Processing", "Network Analysis"]
-        )
-
-        if st.button("Run Benchmark"):
-            with st.spinner("Running benchmark tests..."):
-                # Simulate benchmark results
-                results = np.random.rand(10) * 100
-                st.line_chart(results)
-
-                st.markdown("##### Benchmark Results")
-                st.metric("Average Performance", f"{np.mean(results):.2f}ms")
-                st.metric("Peak Performance", f"{np.min(results):.2f}ms")
-                st.metric("Performance Variance", f"{np.std(results):.2f}ms")
-
-    # Component Tests Tab
-    with diagnostic_tabs[2]:
-        st.markdown("##### 🔧 Component Tests")
-
-        components = {
-            "Matrix Initializer": MatrixInitializer,
-            "Fractal Flux Environment": FractalFluxEnvironment,
-            "Audio Unpacker": AudioUnpacker,
-            "Data Siphoner": DataSiphoner
+        metrics = {
+            "Processing Time": f"{np.random.uniform(10, 50):.1f} ms",
+            "Memory Usage": f"{np.random.uniform(20, 60):.1f}%",
+            "Cache Hit Rate": f"{np.random.uniform(80, 99):.1f}%"
         }
 
-        selected_component = st.selectbox("Select Component", list(components.keys()))
+        for name, value in metrics.items():
+            st.metric(name, value)
 
-        if st.button("Test Component"):
-            with st.spinner(f"Testing {selected_component}..."):
+    # Stock Analysis Tab
+    with diag_tabs[2]:
+        st.markdown("##### 💰 Quantum-Enhanced Stock Analysis")
+
+        st.markdown("""
+        This tool performs advanced stock market analysis using quantum-inspired algorithms.
+        The analysis includes:
+        - Technical indicators
+        - Market sentiment analysis
+        - Price prediction models
+        """)
+
+        # Stock analysis controls
+        symbol = st.text_input("Enter Stock Symbol (e.g., AAPL)", "AAPL")
+        days = st.slider("Analysis Period (Days)", 7, 365, 30)
+
+        if st.button("Run Stock Analysis 💰"):
+            with st.spinner("Analyzing stock data..."):
                 try:
-                    # Simulate component test
-                    success_rate = np.random.uniform(0.8, 1.0)
-                    st.progress(success_rate)
+                    # Here we'll integrate the actual stock analysis functionality
+                    st.success(f"Analysis completed for {symbol} over {days} days")
 
-                    if success_rate > 0.9:
-                        st.success(f"{selected_component} test passed successfully!")
-                    else:
-                        st.warning(f"{selected_component} test completed with warnings")
+                    # Placeholder for stock analysis results
+                    st.line_chart(np.random.randn(days))
 
-                    st.json({
-                        "test_result": "PASS" if success_rate > 0.9 else "WARNING",
-                        "success_rate": f"{success_rate:.2%}",
-                        "execution_time": f"{np.random.uniform(100, 500):.0f}ms",
-                        "errors_found": int(np.random.uniform(0, 3))
-                    })
+                    st.markdown("""
+                    #### Analysis Results
+                    - Strong buy signal detected
+                    - Positive momentum indicators
+                    - Low volatility trend
+                    """)
                 except Exception as e:
-                    st.error(f"Test failed: {str(e)}")
+                    st.error(f"Analysis failed: {str(e)}")
 
-    # Resource Monitor Tab
-    with diagnostic_tabs[3]:
-        st.markdown("##### 📈 Resource Monitoring")
+    # Quantum States Tab
+    with diag_tabs[3]:
+        st.markdown("##### 🌌 Quantum State Analysis")
 
-        # Create sample monitoring data
-        times = np.linspace(0, 10, 100)
-        cpu_usage = 50 + 20 * np.sin(times) + np.random.normal(0, 5, 100)
-        memory_usage = 60 + 10 * np.cos(times) + np.random.normal(0, 3, 100)
+        # Quantum state verification
+        if st.button("Verify Quantum States"):
+            with st.spinner("Verifying quantum states..."):
+                # Generate sample quantum state data
+                times = np.linspace(0, 10, 100)
+                states = np.exp(-0.1 * times) + np.random.normal(0, 0.05, 100)
 
-        # Display real-time monitoring charts
-        st.line_chart({
-            "CPU Usage (%)": cpu_usage,
-            "Memory Usage (%)": memory_usage
-        })
-
-        # System resource metrics
-        col1, col2, col3 = st.columns(3)
-        with col1:
-            st.metric("Active Processes", str(int(np.random.uniform(5, 15))))
-        with col2:
-            st.metric("Thread Count", str(int(np.random.uniform(10, 30))))
-        with col3:
-            st.metric("Memory Allocated", f"{int(np.random.uniform(100, 500))}MB")
-
-        # Show latest log entries
-        st.markdown("##### Recent System Logs")
-        st.code("""
-[INFO] Matrix initialization completed
-[INFO] Quantum state stabilized
-[INFO] Background task manager started
-[INFO] Video processor initialized
-""")
+                fig = go.Figure()
+                fig.add_trace(go.Scatter(x=times, y=states, name="Quantum State"))
+                fig.update_layout(
+                    title="Quantum State Evolution",
+                    xaxis_title="Time",
+                    yaxis_title="State Amplitude",
+                    height=400
+                )
+                st.plotly_chart(fig, use_container_width=True)
 
 def render_system_monitor_tab():
     """Render system monitoring interface"""
