@@ -73,11 +73,11 @@ def generate_visual_encoding(text):
 
     # Create enhanced color grid HTML with interactive features
     html = f"""
-    <div style="background: #000; padding: 20px; border-radius: 10px;">
-        <div style="margin-bottom: 15px; color: #0cc; font-size: 0.9em;">
+    <div style='background-color: rgba(25, 25, 112, 0.15); padding: 20px; border-radius: 10px;'>
+        <div style='margin-bottom: 15px; color: #0cc; font-size: 1.1em; text-align: center;'>
             Quantum State Matrix: {grid_size}x{grid_size} Dimensional Mapping
         </div>
-        <div style="display: grid; grid-template-columns: repeat({grid_size}, 1fr); gap: 2px;">
+        <div style='display: grid; grid-template-columns: repeat({grid_size}, 1fr); gap: 4px; justify-content: center;'>
     """
 
     for i, value in enumerate(ascii_values):
@@ -89,7 +89,7 @@ def generate_visual_encoding(text):
         # Add interactive cell with quantum state information
         html += f"""
         <div 
-            style="
+            style='
                 background: hsl({hue}, {saturation}%, {lightness}%);
                 width: 40px;
                 height: 40px;
@@ -97,12 +97,15 @@ def generate_visual_encoding(text):
                 transition: all 0.3s ease;
                 cursor: pointer;
                 position: relative;
-            "
+                margin: auto;
+            '
             onmouseover="this.style.transform='scale(1.1)';
                         this.style.zIndex='1';
-                        this.title='Quantum State {i+1}\\nASCII: {value}\\nChar: {chr(value)}\\nPhase: {hue}°'"
+                        this.style.boxShadow='0 0 10px rgba(0,255,255,0.3)';
+                        this.setAttribute('data-tooltip', 'Quantum State {i+1}\\nASCII: {value}\\nChar: {chr(value)}\\nPhase: {hue}°')"
             onmouseout="this.style.transform='scale(1)';
-                       this.style.zIndex='0';"
+                       this.style.zIndex='0';
+                       this.style.boxShadow='none';"
         ></div>
         """
 
@@ -110,23 +113,26 @@ def generate_visual_encoding(text):
     remaining = grid_size * grid_size - len(ascii_values)
     for _ in range(remaining):
         html += """
-        <div style="
+        <div style='
             background: rgba(20, 20, 30, 0.3);
             width: 40px;
             height: 40px;
             border-radius: 4px;
             transition: all 0.3s ease;
-        "></div>
+            margin: auto;
+        '></div>
         """
 
     html += """
         </div>
-        <div style="margin-top: 15px; color: #666; font-size: 0.9em; text-align: center;">
+        <div style='margin-top: 15px; color: #666; font-size: 0.9em; text-align: center;'>
             Hover over cells to view quantum state information
         </div>
     </div>
     """
-    return html
+
+    # Wrap the HTML in Streamlit components HTML
+    return st.components.v1.html(html, height=(grid_size * 50 + 100))
 
 def calculate_compression_metrics(input_size, input_tb=None):
     """Calculate theoretical quantum compression metrics"""
@@ -138,8 +144,15 @@ def calculate_compression_metrics(input_size, input_tb=None):
         # Regular text input compression
         classical_bits = input_size * 8
 
+    # Enhanced compression ratios for pixel subdivision method
     quantum_advantage = 1_000_000  # 1M times compression
-    compressed_qubits = max(1, classical_bits // quantum_advantage)
+    color_channels = 3  # RGB channels
+    phase_states = 360  # Degrees of phase angle
+    pixel_density = 4  # Subdivisions per pixel
+
+    # Calculate total quantum states needed
+    quantum_states = (classical_bits / (color_channels * phase_states * pixel_density))
+    compressed_qubits = max(1, int(quantum_states))
 
     # Calculate theoretical TB to MB compression
     if input_tb is not None:
@@ -147,13 +160,13 @@ def calculate_compression_metrics(input_size, input_tb=None):
         compression_ratio = input_bytes / (compressed_mb * 1024 * 1024)
 
         # Calculate theoretical throughput (TBPS)
-        processing_time = 0.001  # 1 millisecond theoretical processing time
+        processing_time = 0.0005  # 0.5 millisecond theoretical processing time (faster for visual method)
         tbps = input_tb / processing_time  # Terabytes per second
     else:
         tb_size = 1_000_000 * 1_000_000  # 1 TB in MB
         compressed_mb = tb_size / quantum_advantage
         compression_ratio = quantum_advantage
-        tbps = 1000  # Default theoretical throughput for small inputs
+        tbps = 2000  # Default theoretical throughput for small inputs (faster than audio method)
 
     return {
         "classical_bits": classical_bits,
@@ -161,7 +174,10 @@ def calculate_compression_metrics(input_size, input_tb=None):
         "compression_ratio": compression_ratio,
         "tb_to_mb": compressed_mb,
         "input_tb": input_tb,
-        "tbps": tbps
+        "tbps": tbps,
+        "color_channels": color_channels,
+        "phase_states": phase_states,
+        "pixel_density": pixel_density
     }
 
 def render_theoretical_compression_section(key_suffix):
@@ -388,7 +404,6 @@ def render_compression_demo():
             with st.spinner("Initializing quantum states..."):
                 # Generate and display visual encoding
                 visual_html = generate_visual_encoding(visual_text)
-                st.markdown(visual_html, unsafe_allow_html=True)
 
                 # Calculate and display compression metrics
                 metrics = calculate_compression_metrics(len(visual_text))
