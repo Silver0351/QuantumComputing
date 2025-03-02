@@ -1059,43 +1059,52 @@ def render_quantum_states_section():
                 st.error(f"❌ Error rendering content: {str(e)}")
 
 
-def render_overview():
-    st.title("Overview")
-    st.write("This is the overview section.")
+    def render_overview():
+        st.title("Overview")
+        st.write("This is the overview section.")
 
-def render_benchmarks():
-    st.title("Benchmarks")
-    st.write("This is the benchmarks section.")
+    def render_benchmarks():
+        st.title("Benchmarks")
+        st.write("This is the benchmarks section.")
 
 
-def main():
-    """Main application entry point"""
-    try:
-        # Set page config
+    def main():
+        """Main application entry point"""
         st.set_page_config(
-            page_title="Quantum Computing Platform",
-            page_icon="🌌",
-            layout="wide"
+            page_title="Quantum Computing Library",
+            page_icon="📚",
+            layout="wide",
+            initial_sidebar_state="expanded"
         )
 
-        # Create sidebar navigation
-        nav_selection = st.sidebar.radio(
-            "Navigation",
-            ["Overview", "Quantum States", "Temporal Library Architecture", "Benchmarks"]
-        )
+        # Initialize navigation state
+        if 'current_page' not in st.session_state:
+            st.session_state.current_page = 'home'
 
-        # Navigation router
-        if nav_selection == "Overview":
-            render_overview()
-        elif nav_selection == "Quantum States":
-            render_quantum_states_section()
-        elif nav_selection == "Temporal Library Architecture":
+        # Sidebar navigation
+        st.sidebar.title("Navigation")
+
+        # Regular navigation
+        if st.sidebar.button("Home"):
+            st.session_state.current_page = 'home'
+
+        # Separator
+        st.sidebar.markdown("---")
+
+        # Advanced access section
+        st.sidebar.markdown("### 🤫 Advanced Access")
+        if st.sidebar.button("Secret Application"):
+            st.session_state.current_page = 'secret'
+        if st.sidebar.button("Temporal Library Architecture"):
+            st.session_state.current_page = 'temporal'
+
+        # Render selected page
+        if st.session_state.current_page == 'home':
+            st.title("Quantum Computing Library")
+        elif st.session_state.current_page == 'secret':
+            render_secret_app()
+        elif st.session_state.current_page == 'temporal':
             render_temporal_library_viz()
-        elif nav_selection == "Benchmarks":
-            render_benchmarks()
 
-    except Exception as e:
-        st.error(f"An error occurred: {str(e)}")
-
-if __name__ == "__main__":
-    main()
+    if __name__ == "__main__":
+        main()
