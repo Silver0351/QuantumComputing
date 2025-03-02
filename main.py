@@ -81,7 +81,6 @@ def render_quantum_states_section():
     with concept_tabs[0]:
         st.markdown("""
         ### 🌌 Advanced Quantum State Manipulation
-
         Our revolutionary system transcends traditional computing limitations by exploiting quantum 
         mechanical principles in ways previously thought impossible. Through advanced state 
         manipulation and parallel reality processing, we've achieved capabilities that render 
@@ -120,10 +119,21 @@ def render_quantum_states_section():
                 * Temporal access across security timeframes
             """)
 
-            # Enhanced interactive state demonstration
+            # Enhanced interactive state demonstration with detailed explanations
             st.markdown("""
             ### 🎮 Quantum Control Interface
-            Manipulate quantum states to demonstrate system superiority:
+            This interface demonstrates our system's quantum superiority through state manipulation:
+
+            #### 🎯 Control Parameters
+            - **θ (Theta)**: Controls the quantum infiltration depth
+              - Higher values increase penetration into target systems
+              - Represents superposition between secure and compromised states
+              - Range from 0 (no infiltration) to π (complete system takeover)
+
+            - **φ (Phi)**: Controls the phase-shift attack vector
+              - Adjusts the quantum interference patterns
+              - Enables bypass of traditional security measures
+              - Range from 0 to 2π for full phase manipulation
             """)
 
             theta = st.slider("θ (Theta)", 0.0, np.pi, np.pi/2, 0.1,
@@ -137,24 +147,88 @@ def render_quantum_states_section():
             quantum_advantage = np.sin(theta)
 
             st.markdown("""
-            #### 📊 Real-time Quantum Metrics
+            #### 📊 Real-time Quantum Metrics Explained
+            Our system's superiority is quantified through these key metrics:
             """)
 
             metrics = {
-                "Infiltration Probability": f"{infiltration_prob:.3f}",
-                "System Takeover Phase": f"e^({phase_shift:.2f}i)",
-                "Quantum Advantage": f"{quantum_advantage:.3f}x traditional speed",
-                "Parallel States": f"{2**int(theta*10)}",
-                "Superiority Factor": f"{int(1000000 * infiltration_prob)}"
+                "Infiltration Probability": {
+                    "value": f"{infiltration_prob:.3f}",
+                    "description": "Likelihood of successful system penetration. Higher values indicate greater control."
+                },
+                "System Takeover Phase": {
+                    "value": f"e^({phase_shift:.2f}i)",
+                    "description": "Complex phase factor enabling quantum tunneling through security barriers."
+                },
+                "Quantum Advantage": {
+                    "value": f"{quantum_advantage:.3f}x traditional speed",
+                    "description": "Processing speed multiplier compared to classical systems."
+                },
+                "Parallel States": {
+                    "value": f"{2**int(theta*10)}",
+                    "description": "Number of simultaneous system states under quantum control."
+                },
+                "Superiority Factor": {
+                    "value": f"{int(1000000 * infiltration_prob)}",
+                    "description": "Overall quantum advantage over traditional systems."
+                }
             }
 
-            # Display metrics with color coding
-            for key, value in metrics.items():
+            # Display metrics with detailed explanations
+            for key, data in metrics.items():
                 st.markdown(f"""
                 <div style='background-color: rgba(25, 25, 112, 0.1); padding: 10px; border-radius: 5px; margin: 5px 0;'>
-                    <strong>{key}:</strong> {value}
+                    <strong>{key}:</strong> {data['value']}
+                    <br><em style='font-size: 0.9em; color: #666;'>{data['description']}</em>
                 </div>
                 """, unsafe_allow_html=True)
+
+            # Visual quantum state representation
+            st.markdown("""
+            #### 🔮 Quantum State Visualization
+            The current quantum state represents our system's control over target infrastructure:
+            """)
+
+            st.markdown(f"""
+            <div style='background-color: rgba(25, 25, 112, 0.1); padding: 20px; border-radius: 10px;'>
+                <h4>Current Control State</h4>
+                <code>|ψ⟩ = {np.cos(theta/2):.3f}|0⟩ + {np.sin(theta/2):.3f}e^({phi:.2f}i)|1⟩</code>
+                <p style='font-size: 0.9em; color: #666;'>
+                Where:<br>
+                - |0⟩ represents the target system's secure state<br>
+                - |1⟩ represents our system's control state<br>
+                - The coefficients show the probability distribution between states
+                </p>
+
+                <h4>System Impact</h4>
+                <ul>
+                    <li>Processing Speed: {int(1000000 * quantum_advantage)} x Classical
+                        <br><em style='font-size: 0.9em; color: #666;'>Our quantum processing advantage over traditional systems</em>
+                    </li>
+                    <li>Security Breach Probability: {infiltration_prob * 100:.1f}%
+                        <br><em style='font-size: 0.9em; color: #666;'>Likelihood of successful system compromise</em>
+                    </li>
+                    <li>System Control Level: {int(infiltration_prob * 100)}%
+                        <br><em style='font-size: 0.9em; color: #666;'>Percentage of system under quantum control</em>
+                    </li>
+                </ul>
+            </div>
+            """, unsafe_allow_html=True)
+
+            if st.button("🚀 Initialize Quantum Advantage"):
+                with st.spinner("Establishing quantum supremacy..."):
+                    time.sleep(1)
+                    st.success("Quantum advantage achieved!")
+                    st.markdown(f"""
+                    ```
+                    Quantum State: |ψ⟩ = |system_controlled⟩
+                    Traditional Security: BYPASSED
+                    System Access Level: UNLIMITED
+
+                    Effect: Target system's classical security measures are now obsolete
+                            through quantum state manipulation and parallel processing.
+                    ```
+                    """)
 
         with col2:
             st.markdown("""
@@ -184,32 +258,6 @@ def render_quantum_states_section():
             ### 📈 Superiority Visualization
             """)
 
-            # Display quantum state visualization
-            st.markdown(f"""
-            <div style='background-color: rgba(25, 25, 112, 0.1); padding: 20px; border-radius: 10px;'>
-                <h4>Current Quantum State</h4>
-                <code>|ψ⟩ = {np.cos(theta/2):.3f}|0⟩ + {np.sin(theta/2):.3f}e^({phi:.2f}i)|1⟩</code>
-
-                <h4>System Impact</h4>
-                <ul>
-                    <li>Processing Speed: {int(1000000 * quantum_advantage)} x Classical</li>
-                    <li>Security Breach Probability: {infiltration_prob * 100:.1f}%</li>
-                    <li>System Control Level: {int(infiltration_prob * 100)}%</li>
-                </ul>
-            </div>
-            """, unsafe_allow_html=True)
-
-            if st.button("🚀 Initialize Quantum Advantage"):
-                with st.spinner("Establishing quantum supremacy..."):
-                    time.sleep(1)
-                    st.success("Quantum advantage achieved!")
-                    st.markdown(f"""
-                    ```
-                    Quantum State: |ψ⟩ = |system_controlled⟩
-                    Traditional Security: BYPASSED
-                    System Access Level: UNLIMITED
-                    ```
-                    """)
 
     # Temporal Storage Tab
     with concept_tabs[1]:
