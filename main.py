@@ -1101,12 +1101,51 @@ logger = logging.getLogger(__name__)
 # Initialize state manager
 state_manager = StateIndexManager()
 
-def main():
-    if verify_installation():
-        render_home_screen()
-    else:
-        st.error("❌  Essential components missing. Please check the installation guide.")
+def render_secret_app():
+    st.title("Secret State Analysis")
+    st.write("This section will contain secret state analysis tools.")
 
+def render_hacking_implications():
+    st.title("Hacking Implications")
+    st.write("This section discusses the implications of hacking this system.")
+
+
+def main():
+    """Main application entry point"""
+    # Initialize session state
+    if 'current_page' not in st.session_state:
+        st.session_state.current_page = 'home'
+
+    # Sidebar navigation
+    st.sidebar.title("Navigation")
+
+    # Regular navigation buttons
+    if st.sidebar.button("Home"):
+        st.session_state.current_page = 'home'
+    if st.sidebar.button("Secret State Analysis"):
+        st.session_state.current_page = 'secret'
+    if st.sidebar.button("Temporal Library Architecture"):
+        st.session_state.current_page = 'library'
+    if st.sidebar.button("Hacking Implications"):
+        st.session_state.current_page = 'hacking'
+    if st.sidebar.button("Download"):
+        st.session_state.current_page = 'download'
+
+    # Render selected page
+    if st.session_state.current_page == 'home':
+        render_home_screen()
+    elif st.session_state.current_page == 'secret':
+        render_secret_app()
+    elif st.session_state.current_page == 'library':
+        from components.library_architecture import render_library_architecture
+        render_library_architecture()
+    elif st.session_state.current_page == 'hacking':
+        render_hacking_implications()
+    elif st.session_state.current_page == 'download':
+        render_download_section()
 
 if __name__ == "__main__":
-    main()
+    if verify_installation():
+        main()
+    else:
+        st.error("❌ Essential components missing. Please check the installation guide.")
