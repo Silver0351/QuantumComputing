@@ -210,14 +210,15 @@ def create_unified_visualization() -> go.Figure:
             hoverinfo='none'
         ))
 
-        # Add state vector
+        # Add state vector with improved visibility
         fig.add_trace(go.Scatter3d(
             x=[x_center, x_center + scale*0.8],
             y=[y_center, y_center],
             z=[z_center, z_center + scale*0.8],
             mode='lines',
-            line=dict(color='rgb(255, 50, 50)', width=3),
-            showlegend=False,
+            line=dict(color='rgb(255, 50, 50)', width=3),  # Core state vectors in red
+            name='State Vectors' if x_center == 0 and y_center == 0 else None,
+            showlegend=x_center == 0 and y_center == 0,
             hoverinfo='none'
         ))
 
@@ -228,21 +229,23 @@ def create_unified_visualization() -> go.Figure:
         else:
             add_bloch_sphere(node['x'], node['y'], node['z'], color='rgb(100,100,100)')
 
-    # Add quantum state trajectories between nodes
+    # Add quantum state trajectories between nodes with improved interpolation
     for node_name, node in base_nodes.items():
         if node_name != 'core':
-            # Create curved path to core
-            t = np.linspace(0, 1, 20)
-            x = node['x'] * (1-t)
-            y = node['y'] * (1-t)
-            z = node['z'] * np.sin(np.pi * t)
+            # Create smooth curved path to core using more points
+            t = np.linspace(0, 1, 50)  # Increased resolution
+            x = node['x'] * (1-t) * np.cos(np.pi * t)  # Added oscillation
+            y = node['y'] * (1-t) * np.cos(np.pi * t)  # Added oscillation
+            z = node['z'] * np.sin(2 * np.pi * t)  # Double frequency for more interesting paths
 
             # Add state evolution path
             fig.add_trace(go.Scatter3d(
                 x=x, y=y, z=z,
                 mode='lines',
-                line=dict(color='rgb(255, 215, 0)', width=2),
-                showlegend=False
+                line=dict(color='rgb(255, 215, 0)', width=2),  # Evolution paths in gold
+                name='Evolution Paths' if node_name == 'memory' else None,
+                showlegend=node_name == 'memory',
+                hoverinfo='none'
             ))
 
             # Add quantum state points
@@ -251,10 +254,12 @@ def create_unified_visualization() -> go.Figure:
                 mode='markers',
                 marker=dict(
                     size=4,
-                    color='rgb(30, 144, 255)',
+                    color='rgb(30, 144, 255)',  # State points in blue
                     symbol='circle'
                 ),
-                showlegend=False
+                name='Quantum States' if node_name == 'memory' else None,
+                showlegend=node_name == 'memory',
+                hoverinfo='none'
             ))
 
     # Add node connections with distinct colors
@@ -267,7 +272,7 @@ def create_unified_visualization() -> go.Figure:
                 z=[0, node['z']],
                 mode='lines',
                 line=dict(
-                    color='rgb(50, 205, 50)',
+                    color='rgb(50, 205, 50)',  # Channels in green
                     width=2
                 ),
                 name='Quantum Channels' if node_name == 'temporal' else None,
@@ -367,30 +372,15 @@ def render_library_architecture():
         ### 🌌 Integrated Quantum Concepts
         This comprehensive visualization demonstrates the integration of our key quantum computing concepts:
 
-        1. **State Vectors** (Red Arrows)
-           - Quantum state vectors showing directional evolution
-           - Represent pure quantum states in the Bloch sphere
-           - Indicate quantum information flow direction
+        1. **State Vectors** (Red Arrows):  Quantum state vectors showing directional evolution. Represent pure quantum states in the Bloch sphere. Indicate quantum information flow direction.
 
-        2. **Quantum Evolution** (Yellow Path)
-           - Continuous quantum state evolution trajectory
-           - Shows smooth transitions between states
-           - Demonstrates quantum superposition paths
+        2. **Quantum Evolution** (Gold Paths): Continuous quantum state evolution trajectory. Shows smooth transitions between states. Demonstrates quantum superposition paths.
 
-        3. **Quantum States** (Blue Points)
-           - Discrete quantum state measurements
-           - Key points in quantum evolution
-           - Quantum information storage nodes
+        3. **Quantum States** (Blue Points): Discrete quantum state measurements. Key points in quantum evolution. Quantum information storage nodes.
 
-        4. **Temporal Connections** (Green Lines)
-           - Multi-dimensional quantum channels
-           - State preservation pathways
-           - Quantum coherence maintenance routes
+        4. **Quantum Channels** (Green Lines): Multi-dimensional quantum channels. State preservation pathways. Quantum coherence maintenance routes.
 
-        5. **System Architecture**
-           - Grey wireframe spheres showing state spaces
-           - Black background enhancing visualization clarity
-           - Full 3D representation of quantum architecture
+        5. **System Architecture** (Grey Wireframe Spheres): Grey wireframe spheres showing state spaces. Black background enhancing visualization clarity. Full 3D representation of quantum architecture.
         """)
 
     with vis_tabs[1]:
