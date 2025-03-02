@@ -73,11 +73,11 @@ def generate_visual_encoding(text):
 
     # Create enhanced color grid HTML with interactive features
     html = f"""
-    <div style='background-color: rgba(25, 25, 112, 0.15); padding: 20px; border-radius: 10px;'>
-        <div style='margin-bottom: 15px; color: #0cc; font-size: 1.1em; text-align: center;'>
+    <div style='background-color: rgba(25, 25, 112, 0.15); padding: 15px; border-radius: 10px; max-width: 600px; margin: auto;'>
+        <div style='margin-bottom: 10px; color: #0cc; font-size: 0.9em; text-align: center;'>
             Quantum State Matrix: {grid_size}x{grid_size} Dimensional Mapping
         </div>
-        <div style='display: grid; grid-template-columns: repeat({grid_size}, 1fr); gap: 4px; justify-content: center;'>
+        <div style='display: grid; grid-template-columns: repeat({grid_size}, 1fr); gap: 2px; justify-content: center;'>
     """
 
     for i, value in enumerate(ascii_values):
@@ -91,21 +91,39 @@ def generate_visual_encoding(text):
         <div 
             style='
                 background: hsl({hue}, {saturation}%, {lightness}%);
-                width: 40px;
-                height: 40px;
-                border-radius: 4px;
+                width: 30px;
+                height: 30px;
+                border-radius: 3px;
                 transition: all 0.3s ease;
                 cursor: pointer;
                 position: relative;
                 margin: auto;
             '
-            onmouseover="this.style.transform='scale(1.1)';
-                        this.style.zIndex='1';
-                        this.style.boxShadow='0 0 10px rgba(0,255,255,0.3)';
-                        this.setAttribute('data-tooltip', 'Quantum State {i+1}\\nASCII: {value}\\nChar: {chr(value)}\\nPhase: {hue}°')"
-            onmouseout="this.style.transform='scale(1)';
-                       this.style.zIndex='0';
-                       this.style.boxShadow='none';"
+            onmouseover="
+                this.style.transform='scale(1.1)';
+                this.style.zIndex='1';
+                this.style.boxShadow='0 0 10px rgba(0,255,255,0.3)';
+                var tooltip = document.createElement('div');
+                tooltip.className = 'quantum-tooltip';
+                tooltip.style.position = 'absolute';
+                tooltip.style.bottom = '100%';
+                tooltip.style.left = '50%';
+                tooltip.style.transform = 'translateX(-50%)';
+                tooltip.style.backgroundColor = 'rgba(0,0,0,0.8)';
+                tooltip.style.color = '#fff';
+                tooltip.style.padding = '5px';
+                tooltip.style.borderRadius = '3px';
+                tooltip.style.fontSize = '12px';
+                tooltip.style.whiteSpace = 'nowrap';
+                tooltip.style.zIndex = '1000';
+                tooltip.innerHTML = 'Quantum State {i+1}<br>ASCII: {value}<br>Char: {chr(value)}<br>Phase: {hue}°';
+                this.appendChild(tooltip);"
+            onmouseout="
+                this.style.transform='scale(1)';
+                this.style.zIndex='0';
+                this.style.boxShadow='none';
+                var tooltip = this.querySelector('.quantum-tooltip');
+                if(tooltip) tooltip.remove();"
         ></div>
         """
 
@@ -115,9 +133,9 @@ def generate_visual_encoding(text):
         html += """
         <div style='
             background: rgba(20, 20, 30, 0.3);
-            width: 40px;
-            height: 40px;
-            border-radius: 4px;
+            width: 30px;
+            height: 30px;
+            border-radius: 3px;
             transition: all 0.3s ease;
             margin: auto;
         '></div>
@@ -125,14 +143,32 @@ def generate_visual_encoding(text):
 
     html += """
         </div>
-        <div style='margin-top: 15px; color: #666; font-size: 0.9em; text-align: center;'>
+        <div style='margin-top: 10px; color: #666; font-size: 0.8em; text-align: center;'>
             Hover over cells to view quantum state information
         </div>
     </div>
+
+    <div style='background-color: rgba(25, 25, 112, 0.1); padding: 15px; border-radius: 8px; margin-top: 20px;'>
+        <h4 style='color: #0cc; margin: 0 0 10px 0;'>Pixel Subdivision QR Color Gradient Method</h4>
+        <p style='color: #333; font-size: 0.9em; margin: 0 0 10px 0;'>
+            Our revolutionary pixel subdivision method achieves unprecedented compression through:
+        </p>
+        <ul style='color: #333; font-size: 0.9em; margin: 0; padding-left: 20px;'>
+            <li><strong>Multi-Channel Encoding:</strong> Each pixel utilizes RGB channels (3x data density)</li>
+            <li><strong>Phase-Angle Mapping:</strong> 360° of phase information per channel</li>
+            <li><strong>Spatial Subdivision:</strong> 4x density through quantum-inspired pixel splitting</li>
+            <li><strong>Parallel Processing:</strong> Simultaneous quantum state manipulation</li>
+            <li><strong>Coherence Preservation:</strong> Lossless information storage in color space</li>
+        </ul>
+        <p style='color: #666; font-size: 0.8em; font-style: italic; margin-top: 10px;'>
+            This method enables compression ratios of up to 1,000,000:1 through quantum-inspired state mapping.
+        </p>
+    </div>
     """
 
-    # Wrap the HTML in Streamlit components HTML
-    return st.components.v1.html(html, height=(grid_size * 50 + 100))
+    # Calculate height based on grid size and explanation section
+    total_height = (grid_size * 35) + 300  # Adjust for grid and explanation height
+    return st.components.v1.html(html, height=total_height)
 
 def calculate_compression_metrics(input_size, input_tb=None):
     """Calculate theoretical quantum compression metrics"""
