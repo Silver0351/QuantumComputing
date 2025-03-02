@@ -955,7 +955,7 @@ def render_quantum_states_section():
 
            - **Performance Metrics**:
              * Perfect coherence in quantum state transmission
-             * Zero-loss data transfer through phase preservation
+             * Zero-lossdata transfer through phase preservation
              * Stealth operation via frequency masking
              * Real-time statetransformation capability
 
@@ -1233,5 +1233,28 @@ def main():
                 help="Download the complete virtual environment package"
             )
 
+# Add initialization verification to main.py
+def verify_installation():
+    """Verify that all components are properly initialized"""
+    try:
+        # Import and test key components
+        from components.quantum_simulator.state_manager import StateManager
+        from components.quantum_simulator.temporal_engine import TemporalEngine
+        from components.quantum_simulator.compression_core import CompressionCore
+
+        # Initialize core components
+        state_manager = StateManager()
+        temporal_engine = TemporalEngine()
+        compression_core = CompressionCore()
+
+        print("✅ All quantum components initialized successfully")
+        return True
+    except Exception as e:
+        print(f"❌ Initialization error: {str(e)}")
+        return False
+
 if __name__ == "__main__":
-    main()
+    if verify_installation():
+        main()
+    else:
+        print("Please run 'python setup.py' to properly initialize the environment")
