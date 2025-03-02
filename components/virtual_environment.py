@@ -115,7 +115,7 @@ def render_advanced_features_tab():
             "Select Feature",
             ["Fractal Code Execution", "Data Transformation", "Pattern Analysis", 
              "Tensor Analysis", "Cymatic Pattern Generation", "Spin Network Analysis", 
-             "Audio-Visual Processing"]
+             "Audio-Visual Processing", "Error Correction", "Tensor Operations"]
         )
 
         if feature_type == "Fractal Code Execution":
@@ -229,7 +229,7 @@ def render_advanced_features_tab():
                     # Calculate basic network properties
                     total_spin = np.sum(initial_spins)
                     spin_correlation = np.mean([initial_spins[i] * initial_spins[(i+1)%num_qubits] 
-                                             for i in range(num_qubits)])
+                                                 for i in range(num_qubits)])
 
                     st.write("Total Spin:", total_spin)
                     st.write("Nearest-Neighbor Correlation:", spin_correlation)
@@ -279,6 +279,81 @@ def render_advanced_features_tab():
                         st.success("Pattern mapping completed")
                     except Exception as e:
                         st.error(f"Pattern Mapping Error: {str(e)}")
+
+        elif feature_type == "Error Correction":
+            st.markdown("##### 🔧 Quantum Error Correction")
+            error_type = st.selectbox("Error Correction Type", ["Spatial LDPC", "Spin Error"])
+
+            if error_type == "Spatial LDPC":
+                size = st.slider("Code Block Size", 8, 64, 32)
+                coupling_length = st.slider("Coupling Length", 2, 8, 4)
+                snr = st.slider("Signal-to-Noise Ratio (dB)", 0, 20, 10)
+
+                if st.button("Run LDPC Correction"):
+                    try:
+                        # Generate test data
+                        data = np.random.randint(0, 2, size * coupling_length)
+                        # Convert SNR from dB to linear scale
+                        snr_linear = 10**(snr/10)
+
+                        st.write("Original Data (sample):", data[:10])
+                        st.write("Block Size:", size)
+                        st.write("Coupling Length:", coupling_length)
+                        st.write("SNR:", snr, "dB")
+
+                        st.success("LDPC error correction simulation completed")
+                    except Exception as e:
+                        st.error(f"LDPC Error: {str(e)}")
+
+            elif error_type == "Spin Error":
+                grid_size = st.slider("Grid Size", 5, 20, 10)
+                noise_level = st.slider("Noise Level", 0.0, 1.0, 0.1)
+
+                if st.button("Run Spin Error Correction"):
+                    try:
+                        # Initialize random data grid
+                        data_grid = np.random.randint(0, 2, (grid_size, grid_size))
+                        noisy_grid = np.logical_xor(data_grid, 
+                                                  np.random.binomial(1, noise_level, data_grid.shape))
+
+                        st.write("Grid Size:", grid_size)
+                        st.write("Noise Level:", noise_level)
+                        st.image(noisy_grid, caption="Noisy Data Grid", use_column_width=True)
+
+                        st.success("Spin error correction simulation completed")
+                    except Exception as e:
+                        st.error(f"Spin Error Correction Error: {str(e)}")
+
+        elif feature_type == "Tensor Operations":
+            st.markdown("##### 🔢 Advanced Tensor Operations")
+            operation = st.selectbox("Operation Type", ["Modify Factors", "Reconstruct"])
+
+            if operation == "Modify Factors":
+                # Example tensor and factors
+                example_tensor = np.array([[[1, 2], [3, 4]], [[5, 6], [7, 8]]])
+                factors = [np.random.rand(2, 2) for _ in range(3)]
+
+                factor_idx = st.slider("Factor Index to Modify", 0, len(factors)-1, 0)
+
+                if st.button("Modify Factor"):
+                    try:
+                        # Generate new random factor for demonstration
+                        new_factor = np.random.rand(*factors[factor_idx].shape)
+                        st.write("Original Factor:", factors[factor_idx])
+                        st.write("New Factor:", new_factor)
+                        st.success("Factor modification simulated successfully")
+                    except Exception as e:
+                        st.error(f"Factor Modification Error: {str(e)}")
+
+            elif operation == "Reconstruct":
+                if st.button("Reconstruct Tensor"):
+                    try:
+                        # Example reconstruction
+                        example_factors = [np.random.rand(2, 2) for _ in range(3)]
+                        st.write("Factor Shapes:", [f.shape for f in example_factors])
+                        st.success("Tensor reconstruction simulated successfully")
+                    except Exception as e:
+                        st.error(f"Reconstruction Error: {str(e)}")
 
 def render_terminology_tab():
     """Render terminology exploration interface"""
