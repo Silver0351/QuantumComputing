@@ -184,24 +184,25 @@ def create_unified_visualization() -> go.Figure:
         'optimization': {'x': 2, 'y': -2, 'z': 0, 'name': 'Optimization Layer'}
     }
 
-    # Create Bloch sphere points
-    theta = np.linspace(0, 2*np.pi, 20)
-    phi = np.linspace(0, np.pi, 20)
+    # Create Bloch sphere points with higher resolution
+    theta = np.linspace(0, 2*np.pi, 30)  # Increased resolution
+    phi = np.linspace(0, np.pi, 30)      # Increased resolution
     theta_grid, phi_grid = np.meshgrid(theta, phi)
 
     # Function to create Bloch sphere at given coordinates
-    def add_bloch_sphere(x_center, y_center, z_center, scale=0.5):
+    def add_bloch_sphere(x_center, y_center, z_center, scale=0.4):  # Adjusted scale
         r = scale
         x = r * np.sin(phi_grid) * np.cos(theta_grid) + x_center
         y = r * np.sin(phi_grid) * np.sin(theta_grid) + y_center
         z = r * np.cos(phi_grid) + z_center
 
-        # Add sphere wireframe
+        # Add sphere surface with higher resolution wireframe
         fig.add_trace(go.Surface(
             x=x, y=y, z=z,
             opacity=0.1,
             showscale=False,
             colorscale=[[0, 'rgb(100,100,100)'], [1, 'rgb(150,150,150)']],
+            hoverinfo='none'
         ))
 
         # Add state vector
@@ -211,7 +212,8 @@ def create_unified_visualization() -> go.Figure:
             z=[z_center, z_center + scale*0.8],
             mode='lines',
             line=dict(color='rgb(255, 50, 50)', width=3),
-            showlegend=False
+            showlegend=False,
+            hoverinfo='none'
         ))
 
     # Add Bloch spheres at each node
@@ -219,7 +221,7 @@ def create_unified_visualization() -> go.Figure:
         add_bloch_sphere(node['x'], node['y'], node['z'])
 
     # Add quantum state trajectory
-    t = np.linspace(0, 2*np.pi, 30)
+    t = np.linspace(0, 2*np.pi, 50)  # Increased resolution
     quantum_path_x = 0.3 * np.cos(t)
     quantum_path_y = 0.3 * np.sin(t)
     quantum_path_z = 0.3 * np.sin(2*t)
@@ -280,7 +282,7 @@ def create_unified_visualization() -> go.Figure:
                 showlegend=False
             ))
 
-    # Update layout with black background and proper scaling
+    # Update layout with enhanced 3D effects and proper scaling
     fig.update_layout(
         title="Unified Quantum Architecture Visualization",
         showlegend=True,
@@ -293,19 +295,38 @@ def create_unified_visualization() -> go.Figure:
             bgcolor='rgba(0,0,0,0.5)'
         ),
         scene=dict(
-            xaxis=dict(showgrid=False, zeroline=False, showticklabels=False, showbackground=False),
-            yaxis=dict(showgrid=False, zeroline=False, showticklabels=False, showbackground=False),
-            zaxis=dict(showgrid=False, zeroline=False, showticklabels=False, showbackground=False),
+            xaxis=dict(
+                showgrid=False, 
+                zeroline=False, 
+                showticklabels=False, 
+                showbackground=False,
+                range=[-2.5, 2.5]  # Fixed axis range
+            ),
+            yaxis=dict(
+                showgrid=False, 
+                zeroline=False, 
+                showticklabels=False, 
+                showbackground=False,
+                range=[-2.5, 2.5]  # Fixed axis range
+            ),
+            zaxis=dict(
+                showgrid=False, 
+                zeroline=False, 
+                showticklabels=False, 
+                showbackground=False,
+                range=[-2.5, 2.5]  # Fixed axis range
+            ),
             camera=dict(
                 up=dict(x=0, y=0, z=1),
                 center=dict(x=0, y=0, z=0),
-                eye=dict(x=2, y=2, z=2)
+                eye=dict(x=2.5, y=2.5, z=2.5)  # Adjusted camera position
             ),
             aspectmode='cube',
+            aspectratio=dict(x=1, y=1, z=1),  # Force equal aspect ratio
             bgcolor='black'
         ),
         width=800,
-        height=800,  # Made square to maintain proper sphere scaling
+        height=800,  # Equal width and height
         margin=dict(l=0, r=0, t=30, b=0),
         paper_bgcolor='black',
         plot_bgcolor='black'
