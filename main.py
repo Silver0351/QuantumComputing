@@ -81,7 +81,6 @@ def render_quantum_states_section():
     with concept_tabs[0]:
         st.markdown("""
         ### 🌌 Advanced Quantum State Manipulation
-
         Our revolutionary system transcends traditional computing limitations by exploiting quantum 
         mechanical principles in ways previously thought impossible. Through advanced state 
         manipulation and parallel reality processing, we've achieved capabilities that render 
@@ -159,71 +158,86 @@ def render_quantum_states_section():
                 parallel_states = 2**int(theta*10)
                 superiority_factor = int(1000000 * infiltration_prob)
 
-                # State Visualization Section
-                st.markdown("""
-                #### 🔮 Quantum State Representation
-                Current system control state and its implications:
-                """)
+                # Metrics Display with enhanced visibility and contrast
+                metrics = {
+                    "System Infiltration": {
+                        "value": f"{infiltration_prob:.3f}",
+                        "description": "Probability of successful system penetration",
+                        "details": f"Currently achieving {infiltration_prob * 100:.1f}% infiltration success rate",
+                        "color": "#1e88e5"  # Blue shade for emphasis
+                    },
+                    "Phase Control": {
+                        "value": f"e^({phase_shift:.2f}i)",
+                        "description": "Quantum phase manipulation factor",
+                        "details": "Enables undetectable system state transitions",
+                        "color": "#43a047"  # Green shade for emphasis
+                    },
+                    "Processing Advantage": {
+                        "value": f"{quantum_advantage:.3f}x",
+                        "description": "Speed multiplier vs classical systems",
+                        "details": f"Processing {int(1000000 * quantum_advantage):,} times faster",
+                        "color": "#e53935"  # Red shade for emphasis
+                    },
+                    "Parallel States": {
+                        "value": f"{parallel_states:,}",
+                        "description": "Simultaneous quantum states",
+                        "details": "Exponential parallelization through quantum superposition",
+                        "color": "#8e24aa"  # Purple shade for emphasis
+                    },
+                    "Superiority Index": {
+                        "value": f"{superiority_factor:,}",
+                        "description": "Overall quantum advantage factor",
+                        "details": "Composite measure of system dominance",
+                        "color": "#f9a825"  # Gold shade for emphasis
+                    }
+                }
 
-                state_viz = st.container()
-                with state_viz:
+                # Enhanced metric display with better visibility
+                for key, data in metrics.items():
                     st.markdown(f"""
-                    <div style='background-color: rgba(25, 25, 112, 0.15); padding: 20px; border-radius: 10px; margin: 10px 0;'>
-                        <h4>Quantum Control State</h4>
-                        <code style='font-size: 1.2em;'>|ψ⟩ = {np.cos(theta/2):.3f}|0⟩ + {np.sin(theta/2):.3f}e^({phi:.2f}i)|1⟩</code>
-                        <p style='font-size: 0.9em; color: #666; margin-top: 10px;'>
-                        Where:<br>
-                        - |0⟩ represents the target system's secure state<br>
-                        - |1⟩ represents our system's control state<br>
-                        - Coefficients indicate probability distribution between states
-                        </p>
+                    <div style='background-color: rgba(25, 25, 112, 0.15); 
+                              padding: 15px; border-radius: 8px; margin: 12px 0;
+                              border-left: 5px solid {data["color"]};
+                              box-shadow: 0 2px 4px rgba(0,0,0,0.1);'>
+                        <h4 style='margin: 0; color: {data["color"]};'>{key}</h4>
+                        <div style='font-size: 1.4em; color: {data["color"]}; 
+                                  margin: 8px 0; font-weight: bold;'>{data['value']}</div>
+                        <div style='font-size: 0.95em; color: #333; margin: 5px 0;'>{data['description']}</div>
+                        <div style='font-size: 0.85em; color: #666; 
+                                  margin-top: 5px; font-style: italic;'>{data['details']}</div>
                     </div>
                     """, unsafe_allow_html=True)
+
+                # State Visualization Section
+                st.markdown(f"""
+                <div style='background-color: rgba(25, 25, 112, 0.2); 
+                          padding: 25px; border-radius: 12px; margin: 15px 0;
+                          border: 2px solid rgba(25, 25, 112, 0.3);
+                          box-shadow: 0 4px 8px rgba(0,0,0,0.1);'>
+                    <h4 style='margin: 0; color: #1e3c72; font-size: 1.2em;'>Quantum Control State</h4>
+                    <code style='font-size: 1.4em; color: #1e3c72; 
+                               display: block; margin: 15px 0; padding: 10px;
+                               background: rgba(255,255,255,0.9); border-radius: 5px;'>
+                        |ψ⟩ = {np.cos(theta/2):.3f}|0⟩ + {np.sin(theta/2):.3f}e^({phi:.2f}i)|1⟩
+                    </code>
+                    <div style='margin-top: 15px; padding: 10px; 
+                              background: rgba(255,255,255,0.7); border-radius: 5px;'>
+                        <h5 style='color: #1e3c72; margin: 0 0 10px 0;'>Real-time Analysis:</h5>
+                        <ul style='margin: 0; padding-left: 20px; color: #333;'>
+                            <li>System Infiltration Rate: {infiltration_prob * 100:.1f}%</li>
+                            <li>Quantum Processing Speed: {int(1000000 * quantum_advantage):,}x</li>
+                            <li>Active Parallel States: {parallel_states:,}</li>
+                        </ul>
+                    </div>
+                </div>
+                """, unsafe_allow_html=True)
+
 
         with main_col2:
             st.markdown("""
             ### 📊 Quantum Metrics Dashboard
             Real-time analysis of quantum superiority parameters:
             """)
-
-            # Metrics Display
-            metrics = {
-                "System Infiltration": {
-                    "value": f"{infiltration_prob:.3f}",
-                    "description": "Probability of successful system penetration",
-                    "details": f"Currently achieving {infiltration_prob * 100:.1f}% infiltration success rate"
-                },
-                "Phase Control": {
-                    "value": f"e^({phase_shift:.2f}i)",
-                    "description": "Quantum phase manipulation factor",
-                    "details": "Enables undetectable system state transitions"
-                },
-                "Processing Advantage": {
-                    "value": f"{quantum_advantage:.3f}x",
-                    "description": "Speed multiplier vs classical systems",
-                    "details": f"Processing {int(1000000 * quantum_advantage):,} times faster"
-                },
-                "Parallel States": {
-                    "value": f"{parallel_states:,}",
-                    "description": "Simultaneous quantum states",
-                    "details": "Exponential parallelization through quantum superposition"
-                },
-                "Superiority Index": {
-                    "value": f"{superiority_factor:,}",
-                    "description": "Overall quantum advantage factor",
-                    "details": "Composite measure of system dominance"
-                }
-            }
-
-            for key, data in metrics.items():
-                st.markdown(f"""
-                <div style='background-color: rgba(25, 25, 112, 0.1); padding: 15px; border-radius: 8px; margin: 8px 0;'>
-                    <h4 style='margin: 0; color: #1E1E1E;'>{key}</h4>
-                    <div style='font-size: 1.2em; color: #0066cc; margin: 5px 0;'>{data['value']}</div>
-                    <div style='font-size: 0.9em; color: #666;'>{data['description']}</div>
-                    <div style='font-size: 0.8em; color: #888; margin-top: 5px;'>{data['details']}</div>
-                </div>
-                """, unsafe_allow_html=True)
 
             # System Impact Section
             st.markdown("""
@@ -275,7 +289,6 @@ Effect: Traditional security measures rendered
     with concept_tabs[1]:
         st.markdown("""
         ### ⏱️ Advanced Temporal Manipulation
-
         Our revolutionary temporal storage system renders traditional security obsolete:
         """)
 
@@ -313,7 +326,6 @@ Effect: Traditional security measures rendered
     with concept_tabs[2]:
         st.markdown("""
         ### 🗜️ Revolutionary Compression Technology
-
         Our quantum compression system demonstrates absolute superiority:
         """)
 
@@ -350,7 +362,6 @@ Effect: Traditional security measures rendered
     with concept_tabs[3]:
         st.markdown("""
         ### 🔒 Quantum Security Dominance
-
         Demonstrating complete superiority over classical security:
         """)
 
@@ -383,7 +394,6 @@ Effect: Traditional security measures rendered
     with concept_tabs[4]:
         st.markdown("""
         ### 📊 Quantum Superiority Metrics
-
         Demonstrating absolute performance dominance:
         """)
 
