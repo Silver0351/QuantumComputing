@@ -143,24 +143,24 @@ def generate_visual_encoding(text):
 
     html += """
         </div>
-        <div style='margin-top: 10px; color: #666; font-size: 0.8em; text-align: center;'>
+        <div style='margin-top: 10px; color: #fff; font-size: 0.8em; text-align: center;'>
             Hover over cells to view quantum state information
         </div>
     </div>
 
-    <div style='background-color: rgba(25, 25, 112, 0.1); padding: 15px; border-radius: 8px; margin-top: 20px;'>
-        <h4 style='color: #0cc; margin: 0 0 10px 0;'>Pixel Subdivision QR Color Gradient Method</h4>
-        <p style='color: #333; font-size: 0.9em; margin: 0 0 10px 0;'>
+    <div style='background-color: rgba(0, 0, 0, 0.85); padding: 20px; border-radius: 8px; margin-top: 20px; color: #fff;'>
+        <h4 style='color: #0cc; margin: 0 0 15px 0;'>Pixel Subdivision QR Color Gradient Method</h4>
+        <p style='color: #fff; font-size: 0.9em; margin: 0 0 15px 0;'>
             Our revolutionary pixel subdivision method achieves unprecedented compression through:
         </p>
-        <ul style='color: #333; font-size: 0.9em; margin: 0; padding-left: 20px;'>
-            <li><strong>Multi-Channel Encoding:</strong> Each pixel utilizes RGB channels (3x data density)</li>
-            <li><strong>Phase-Angle Mapping:</strong> 360° of phase information per channel</li>
-            <li><strong>Spatial Subdivision:</strong> 4x density through quantum-inspired pixel splitting</li>
-            <li><strong>Parallel Processing:</strong> Simultaneous quantum state manipulation</li>
-            <li><strong>Coherence Preservation:</strong> Lossless information storage in color space</li>
+        <ul style='color: #fff; font-size: 0.9em; margin: 0; padding-left: 20px;'>
+            <li><strong style='color: #0cc;'>Multi-Channel Encoding:</strong> Each pixel utilizes RGB channels (3x data density)</li>
+            <li><strong style='color: #0cc;'>Phase-Angle Mapping:</strong> 360° of phase information per channel</li>
+            <li><strong style='color: #0cc;'>Spatial Subdivision:</strong> 4x density through quantum-inspired pixel splitting</li>
+            <li><strong style='color: #0cc;'>Parallel Processing:</strong> Simultaneous quantum state manipulation</li>
+            <li><strong style='color: #0cc;'>Coherence Preservation:</strong> Lossless information storage in color space</li>
         </ul>
-        <p style='color: #666; font-size: 0.8em; font-style: italic; margin-top: 10px;'>
+        <p style='color: #0cc; font-size: 0.9em; font-style: italic; margin-top: 15px;'>
             This method enables compression ratios of up to 1,000,000:1 through quantum-inspired state mapping.
         </p>
     </div>
