@@ -199,42 +199,57 @@ class ContentMapper:
                              metadata: Optional[Dict],
                              section_name: str):
         """Store content with redundant routing for fault tolerance"""
-        # Prepare content structure
-        stored_content = {
-            'content': content,
-            'coordinates': primary_coords,
-            'section': section_name
-        }
-
-        # Store primary copy
-        self.temporal_index.store_calculation(
-            primary_key,
-            stored_content,
-            metadata={
-                'timestamp': datetime.now().isoformat(),
-                'coordinate_system': 'holographic_temporal',
-                'section_type': section_name,
-                'route_type': 'primary',
-                **(metadata or {})
-            }
-        )
-
-        # Store backup copy with same structure
-        self.temporal_index.store_calculation(
-            backup_key,
-            {
+        try:
+            # Prepare content structure
+            stored_content = {
                 'content': content,
-                'coordinates': backup_coords,
+                'coordinates': primary_coords,
                 'section': section_name
-            },
-            metadata={
-                'timestamp': datetime.now().isoformat(),
-                'coordinate_system': 'holographic_temporal',
-                'section_type': section_name,
-                'route_type': 'backup',
-                **(metadata or {})
             }
-        )
+
+            # Store primary copy
+            self.temporal_index.store_calculation(
+                primary_key,
+                stored_content,
+                metadata={
+                    'timestamp': datetime.now().isoformat(),
+                    'coordinate_system': 'holographic_temporal',
+                    'section_type': section_name,
+                    'route_type': 'primary',
+                    **(metadata or {})
+                }
+            )
+
+            # Store backup copy with same structure
+            self.temporal_index.store_calculation(
+                backup_key,
+                {
+                    'content': content,
+                    'coordinates': backup_coords,
+                    'section': section_name
+                },
+                metadata={
+                    'timestamp': datetime.now().isoformat(),
+                    'coordinate_system': 'holographic_temporal',
+                    'section_type': section_name,
+                    'route_type': 'backup',
+                    **(metadata or {})
+                }
+            )
+
+            # Update parallel routes
+            self.parallel_routes[primary_key] = {
+                'primary': primary_coords,
+                'secondary': backup_coords
+            }
+
+            # Add to retrieval cache
+            self.retrieval_cache[primary_key] = stored_content
+
+            logger.info(f"Content stored with redundancy: {primary_key}")
+        except Exception as e:
+            logger.error(f"Error storing content with redundancy: {str(e)}")
+            raise
 
     def _get_dimension_index(self, section_name: str) -> int:
         """Get optimized dimension index for parallel retrieval"""
