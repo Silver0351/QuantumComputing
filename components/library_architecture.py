@@ -190,7 +190,7 @@ def render_library_architecture():
     with vis_tabs[0]:
         st.subheader("Temporal Library Structure")
         fig = create_library_structure_diagram()
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key="temporal_structure")
 
         st.markdown("""
         ### 🎮 Visualization Controls
@@ -232,9 +232,9 @@ def render_library_architecture():
         col1, col2 = st.columns([2, 1])
 
         with col1:
-            # Main temporal structure
+            # Main temporal structure with unique key
             fig = create_library_structure_diagram()
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, use_container_width=True, key="combined_temporal_structure")
 
         with col2:
             # Show holographic mapping
