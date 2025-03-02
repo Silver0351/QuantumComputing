@@ -1,17 +1,17 @@
 import streamlit as st
-from components.state_indexer import content_mapper, StateIndexManager
-from datetime import datetime
-import time
-import logging
 import numpy as np
+import logging
+import time
+from components.state_indexer import content_mapper, StateIndexManager
 from components.bloch_visualizer import render_bloch_network
 from components.holographic_calc import render_holographic_calc
 from components.quantum_compression import render_compression_demo
 import streamlit.components.v1 as components
 from scipy.signal import find_peaks
-from pydub import AudioSegment # Assuming pydub is used for audio processing.  Install with: pip install pydub
+from pydub import AudioSegment
 import itertools
 from typing import Dict, List
+from datetime import datetime
 
 
 # Configure logging
@@ -849,7 +849,7 @@ def render_quantum_states_section():
 
         3. **Security Implications**
            - **Attack Prevention**:
-             * Multi-dimensional attack surface
+             * Multi-dimensionalattack surface
              * Temporal state monitoring
              * Predictive security measures
            - **Response Capabilities**:
@@ -1083,3 +1083,47 @@ def render_quantum_states_section():
         architecture and advanced temporal mapping system continue to push the boundaries of 
         what's possible in data compression and secure communication.
         """)
+
+def render_secret_app():
+    st.title("Secret Application")
+    st.write("This is a secret application!")
+
+
+def main():
+    """Main application entry point"""
+    st.set_page_config(
+        page_title="Quantum Computing Library",
+        page_icon="📚",
+        layout="wide",
+        initial_sidebar_state="expanded"
+    )
+
+    # Initialize navigation state
+    if 'current_page' not in st.session_state:
+        st.session_state.current_page = 'home'
+
+    # Regular navigation
+    st.sidebar.title("Navigation")
+
+    if st.sidebar.button("Home"):
+        st.session_state.current_page = 'home'
+
+    # Advanced access section
+    st.sidebar.markdown("### 🤫 Advanced Access")
+    if st.sidebar.button("Secret Application"):
+        st.session_state.current_page = 'secret'
+    if st.sidebar.button("Temporal Library Architecture"):
+        st.session_state.current_page = 'temporal'
+
+    # Render selected page
+    if st.session_state.current_page == 'home':
+        st.title("Quantum Computing Library")
+        render_quantum_states_section()
+    elif st.session_state.current_page == 'secret':
+        render_secret_app()
+    elif st.session_state.current_page == 'temporal':
+        st.title("Temporal Library Architecture")
+        st.write("Coming soon...")
+
+if __name__ == "__main__":
+    main()
