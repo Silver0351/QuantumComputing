@@ -1,0 +1,37 @@
+import time
+import numpy as np
+
+def get_stimuli():
+    num_stimuli = np.random.randint(1, 5)
+    return [np.random.rand() for _ in range(num_stimuli)]
+
+def stimuli_to_tones(stimuli):
+    return [200 + 1800 * s for s in stimuli]
+
+def map_sound_to_fractal(tone):
+    depth = int((tone - 200) / 1800 * 5) + 1
+    return depth
+
+def execute_from_fractal(new_fractal):
+    actions = {
+        1: "Simple action",
+        2: "Moderate action",
+        3: "Complex action",
+        4: "Highly complex action",
+        5: "Extremely complex action"
+    }
+    action = actions.get(new_fractal, "Unknown action")
+    print(f"Executing: {action} (based on fractal depth {new_fractal})")
+
+def reactive_loop():
+    while True:
+        stimuli = get_stimuli()
+        tones = stimuli_to_tones(stimuli)
+        for tone in tones:
+            new_fractal = map_sound_to_fractal(tone)
+            execute_from_fractal(new_fractal)
+        time.sleep(1)
+
+if __name__ == "__main__":
+    print("Starting reactive loop...")
+    reactive_loop()

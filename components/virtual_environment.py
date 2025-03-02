@@ -7,6 +7,8 @@ import logging
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Tuple
 import networkx as nx
+import threading
+import queue
 
 from components.quantum_simulator.fractal_flux import FractalFluxEnvironment
 from components.quantum_simulator.matrix_initializer import MatrixInitializer, SystemMetrics
@@ -29,6 +31,42 @@ from components.quantum_simulator.data_processors.tensor_processor import Tensor
 from components.quantum_simulator.data_processors.video_processor import VideoProcessingService
 
 logger = logging.getLogger(__name__)
+
+class BackgroundTaskManager:
+    def __init__(self):
+        self.task_queue = queue.Queue()
+        self.running = False
+        self.thread = threading.Thread(target=self._process_tasks, daemon=True)
+
+    def start(self):
+        """Start the background task processor"""
+        if not self.running:
+            self.running = True
+            self.thread.start()
+            logger.info("Background task manager started")
+
+    def stop(self):
+        """Stop the background task processor"""
+        self.running = False
+        self.thread.join()
+        logger.info("Background task manager stopped")
+
+    def _process_tasks(self):
+        """Process tasks from the queue"""
+        while self.running:
+            try:
+                task, args = self.task_queue.get(timeout=1)
+                try:
+                    task(*args)
+                except Exception as e:
+                    logger.error(f"Task execution error: {str(e)}")
+            except queue.Empty:
+                continue
+
+    def add_task(self, task_func, *args):
+        """Add a task to the queue"""
+        self.task_queue.put((task_func, args))
+        logger.info(f"Added task: {task_func.__name__}")
 
 def render_virtual_environment():
     """Render the virtual environment interface"""
@@ -60,8 +98,10 @@ def render_virtual_environment():
         st.session_state.tone_analyzer = ToneAnalyzer()
         st.session_state.tensor_processor = TensorProcessor()
         st.session_state.video_processor = VideoProcessingService()
+        st.session_state.background_task_manager = BackgroundTaskManager() # Added line
         st.session_state.daemon.start()
         st.session_state.video_processor.start()
+        st.session_state.background_task_manager.start() # Added line
 
     # Create tabs for different components
     tabs = st.tabs([
@@ -368,9 +408,9 @@ def render_advanced_features_tab():
                     # Generate sample data
                     data = [np.random.rand(4) for _ in range(data_size)]
                     languages = {'English': {'words': ['quantum', 'state']},
-                               'Math': {'words': ['vector', 'matrix']}}
+                                  'Math': {'words': ['vector', 'matrix']}}
                     arithmetic_ops = {'add': {'complexity': 1}, 
-                                    'multiply': {'complexity': 2}}
+                                     'multiply': {'complexity': 2}}
                     repositories = [['data1', 'data2'], ['data3']]
 
                     # Placeholder for actual simulation - replace with your implementation
@@ -696,7 +736,7 @@ def render_data_processing_tab():
 
         elif test_type == "Curve Encoding":
             st.markdown("##### 〰️ Lissajous Curve Encoding Test")
-            test_instruction = "Test quantum instruction"
+            test_instruction = "Testquantum instruction"
             try:
                 result = encode_instructions(test_instruction)
                 st.success(f"Encoded Parameters: {result}")
@@ -804,6 +844,7 @@ def render_system_monitor_tab():
 
     if st.session_state.matrix_init.initialization_status:
         daemon = st.session_state.daemon
+        background_task_manager = st.session_state.background_task_manager # Added line
 
         # System parameter control
         st.markdown("##### System Parameters")
@@ -811,11 +852,11 @@ def render_system_monitor_tab():
         param_value = st.text_input("Parameter Value")
 
         if st.button("Set Parameter"):
-            daemon.add_instruction(f"SET {param_name} {param_value}", None)
+            background_task_manager.add_task(daemon.add_instruction, f"SET {param_name} {param_value}", None) # Modified line
             st.success(f"Parameter {param_name} set to {param_value}")
 
         # Task execution
         st.markdown("##### Task Execution")
         if st.button("Run Backup Task"):
-            daemon.add_instruction("RUN backup", "Backup test data")
+            background_task_manager.add_task(daemon.add_instruction, "RUN backup", "Backup test data") # Modified line
             st.success("Backup task initiated")

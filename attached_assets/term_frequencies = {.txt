@@ -1,0 +1,8 @@
+term_frequencies = {
+    "ion thruster": 10,
+    "electric propulsion": 8,
+    "plasma engine": 5
+}
+
+def frequency_score(terms: List[str]) -> int:
+    return sum(term_frequencies.get(term, 0) for term in terms)

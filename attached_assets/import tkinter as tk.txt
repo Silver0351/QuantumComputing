@@ -1,0 +1,78 @@
+import tkinter as tk
+from tkinter import ttk, messagebox
+import random
+import numpy as np
+
+class NuclearSimulatorGUI:
+    def __init__(self, master):
+        self.master = master
+        master.title("Nuclear Reaction Simulator")
+        master.geometry("800x600")
+        self.main_frame = ttk.Frame(master, padding="3 3 12 12")
+        self.main_frame.grid(column=0, row=0, sticky=(tk.N, tk.W, tk.E, tk.S))
+        master.columnconfigure(0, weight=1)
+        master.rowconfigure(0, weight=1)
+
+        self.components = {
+            "Coolant": {"Water": {"thermal_conductivity": 0.6, "cost_factor": 1.0}, "Helium": {"thermal_conductivity": 0.15, "cost_factor": 1.5}, "Sodium": {"thermal_conductivity": 0.07, "cost_factor": 2.0}, "Molten Salt": {"thermal_conductivity": 0.5, "cost_factor": 1.8}},
+            "Fuel": {"Uranium-235": {"energy_density": 80, "stability_factor": 0.9}, "Plutonium-239": {"energy_density": 90, "stability_factor": 0.7}, "Deuterium-Tritium": {"energy_density": 100, "stability_factor": 0.5}, "Thorium-232": {"energy_density": 70, "stability_factor": 0.95}},
+            "Moderator": {"Graphite": {"moderation_factor": 1.0, "cost_factor": 1.2}, "Heavy Water": {"moderation_factor": 1.2, "cost_factor": 2.5}, "None": {"moderation_factor": 0.0, "cost_factor": 0.0}, "Beryllium": {"moderation_factor": 0.8, "cost_factor": 1.5}}
+        }
+        
+        self.selected = {}
+        self.option_vars = {}
+        for i, (component, options) in enumerate(self.components.items()):
+            self.option_vars[component] = tk.StringVar(value=list(options.keys())[0])
+            label = ttk.Label(self.main_frame, text=f"Select {component}:")
+            label.grid(row=i, column=0, sticky=tk.W)
+            combo = ttk.Combobox(self.main_frame, textvariable=self.option_vars[component], values=list(options.keys()), state="readonly")
+            combo.grid(row=i, column=1, sticky=(tk.W, tk.E))
+            self.selected[component] = combo
+
+        self.simulate_button = ttk.Button(self.main_frame, text="Simulate", command=self.simulate)
+        self.simulate_button.grid(row=len(self.components), column=0, columnspan=2, pady=10)
+        self.output_frame = ttk.Frame(self.main_frame)
+        self.output_frame.grid(row=len(self.components) + 1, column=0, columnspan=2, sticky=(tk.N, tk.S, tk.E, tk.W))
+        self.output = tk.Text(self.output_frame, height=10, width=50)
+        self.output.grid(row=0, column=0, sticky=(tk.N, tk.S, tk.E, tk.W))
+        scrollbar = ttk.Scrollbar(self.output_frame, orient="vertical", command=self.output.yview)
+        scrollbar.grid(row=0, column=1, sticky=(tk.N, tk.S))
+        self.output["yscrollcommand"] = scrollbar.set
+        self.save_button = ttk.Button(self.main_frame, text="Save Results", command=self.save_results)
+        self.save_button.grid(row=len(self.components) + 2, column=0, columnspan=2, pady=10)
+
+    def simulate(self):
+        coolant = self.option_vars["Coolant"].get()
+        fuel = self.option_vars["Fuel"].get()
+        moderator = self.option_vars["Moderator"].get()
+        if moderator == "None" and fuel in ["Uranium-235", "Plutonium-239"]:
+            messagebox.showwarning("Invalid Selection", "Uranium-235 and Plutonium-239 require a moderator.")
+            return
+        coolant_props = self.components["Coolant"][coolant]
+        fuel_props = self.components["Fuel"][fuel]
+        moderator_props = self.components["Moderator"][moderator]
+        energy_output = (fuel_props["energy_density"] * moderator_props["moderation_factor"] * coolant_props["thermal_conductivity"])
+        energy_output = round(energy_output * random.uniform(0.9, 1.1), 2)
+        stability_index = fuel_props["stability_factor"] * moderator_props["moderation_factor"]
+        stability_index = round(stability_index * random.uniform(0.95, 1.05), 2)
+        cost_estimate = (coolant_props["cost_factor"] + fuel_props.get("cost_factor", 1.0) + moderator_props["cost_factor"]) * 100000
+        result = f"Simulation Results:\n- Coolant: {coolant}\n- Fuel: {fuel}\n- Moderator: {moderator}\n\nEnergy Output: {energy_output} MW\nStability Index: {stability_index}\nCost Estimate: ${cost_estimate:,}\n"
+        self.output.delete("1.0", tk.END)
+        self.output.insert(tk.END, result)
+
+    def save_results(self):
+        try:
+            result_text = self.output.get("1.0", tk.END).strip()
+            if not result_text:
+                messagebox.showwarning("No Results", "No simulation results to save.")
+                return
+            with open("simulation_results.txt", "w") as file:
+                file.write(result_text)
+            messagebox.showinfo("Save Results", "Results saved to simulation_results.txt")
+        except Exception as e:
+            messagebox.showerror("Error", f"Failed to save results: {str(e)}")
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    simulator = NuclearSimulatorGUI(root)
+    root.mainloop()
