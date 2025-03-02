@@ -1,73 +1,156 @@
 import streamlit as st
 import plotly.graph_objects as go
-from typing import Dict
+import numpy as np
+from typing import Dict, List, Tuple
+
+def create_temporal_nodes(base_coords: Dict[str, Dict[str, float]], time_steps: int = 3) -> List[Dict]:
+    """Create temporal nodes with multiple time dimensions"""
+    temporal_nodes = []
+    z_spacing = 1.5
+
+    for t in range(time_steps):
+        for name, node in base_coords.items():
+            temporal_nodes.append({
+                'x': node['x'],
+                'y': node['y'],
+                'z': t * z_spacing,
+                'name': f"{node['name']} t{t}",
+                'base_name': name,
+                'time_step': t
+            })
+    return temporal_nodes
+
+def create_temporal_connections(nodes: List[Dict]) -> List[Tuple[List, List, List]]:
+    """Create connections between temporal nodes"""
+    connections = []
+
+    # Group nodes by base name
+    node_groups = {}
+    for node in nodes:
+        if node['base_name'] not in node_groups:
+            node_groups[node['base_name']] = []
+        node_groups[node['base_name']].append(node)
+
+    # Create temporal connections
+    for group in node_groups.values():
+        sorted_group = sorted(group, key=lambda x: x['time_step'])
+        for i in range(len(sorted_group) - 1):
+            connections.append((
+                [sorted_group[i]['x'], sorted_group[i+1]['x']],
+                [sorted_group[i]['y'], sorted_group[i+1]['y']],
+                [sorted_group[i]['z'], sorted_group[i+1]['z']]
+            ))
+
+    return connections
 
 def create_library_structure_diagram() -> go.Figure:
-    """Create an interactive visualization of the library's star structure"""
+    """Create an interactive visualization of the library's temporal star structure"""
     fig = go.Figure()
-    
-    # Create the star structure nodes
-    nodes = {
+
+    # Base node coordinates
+    base_nodes = {
         'core': {'x': 0, 'y': 0, 'name': 'Core Library'},
         'compression': {'x': 2, 'y': 2, 'name': 'Compression Engine'},
         'temporal': {'x': -2, 'y': 2, 'name': 'Temporal Index'},
         'quantum': {'x': -2, 'y': -2, 'name': 'Quantum States'},
         'optimization': {'x': 2, 'y': -2, 'name': 'Optimization Layer'}
     }
-    
+
+    # Create temporal nodes
+    temporal_nodes = create_temporal_nodes(base_nodes)
+
     # Add nodes
-    for node in nodes.values():
-        fig.add_trace(go.Scatter(
+    for node in temporal_nodes:
+        fig.add_trace(go.Scatter3d(
             x=[node['x']], 
             y=[node['y']],
+            z=[node['z']],
             mode='markers+text',
             name=node['name'],
             text=[node['name']],
-            textposition='bottom center',
-            marker=dict(size=20, symbol='star', color='#00ff00'),
+            textposition='top center',
+            marker=dict(
+                size=10,
+                symbol='star',
+                color='#00ff00',
+                line=dict(color='#ffffff', width=1)
+            ),
             hoverinfo='text'
         ))
-    
-    # Add connections
-    for node_name, node in nodes.items():
-        if node_name != 'core':
-            fig.add_trace(go.Scatter(
-                x=[0, node['x']],
-                y=[0, node['y']],
-                mode='lines',
-                line=dict(color='#00ff00', width=2),
-                hoverinfo='none',
-                showlegend=False
-            ))
-    
+
+    # Add temporal connections
+    connections = create_temporal_connections(temporal_nodes)
+    for x_coords, y_coords, z_coords in connections:
+        fig.add_trace(go.Scatter3d(
+            x=x_coords,
+            y=y_coords,
+            z=z_coords,
+            mode='lines',
+            line=dict(color='#4CAF50', width=3),
+            hoverinfo='none',
+            showlegend=False
+        ))
+
+    # Add star connections within each time step
+    for t in range(3):  # 3 time steps
+        z_level = t * 1.5
+        for node_name, node in base_nodes.items():
+            if node_name != 'core':
+                fig.add_trace(go.Scatter3d(
+                    x=[0, node['x']],
+                    y=[0, node['y']],
+                    z=[z_level, z_level],
+                    mode='lines',
+                    line=dict(color='#00ff00', width=2),
+                    hoverinfo='none',
+                    showlegend=False
+                ))
+
     # Update layout
     fig.update_layout(
-        title="Star of Bethlehem Library Structure",
+        title="Temporal Star Library Structure",
         showlegend=False,
-        xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
-        yaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
-        plot_bgcolor='rgba(0,0,0,0)',
+        scene=dict(
+            xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
+            yaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
+            zaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
+            camera=dict(
+                up=dict(x=0, y=0, z=1),
+                center=dict(x=0, y=0, z=0),
+                eye=dict(x=1.5, y=1.5, z=1.5)
+            )
+        ),
         width=800,
         height=600
     )
-    
+
     return fig
 
 def render_library_architecture():
     """Render the Library Architecture section"""
     st.title("Quantum Library Architecture")
-    
+
     st.write("""
     Our quantum computing library implements a sophisticated architecture that combines 
     temporal indexing, quantum state compression, and advanced optimization techniques 
-    in a unique Star of Bethlehem pattern.
+    in a unique Star of Bethlehem pattern, evolving through multiple temporal dimensions.
     """)
-    
+
     # Library Structure Visualization
-    st.subheader("Library Structure")
+    st.subheader("Temporal Library Structure")
     fig = create_library_structure_diagram()
     st.plotly_chart(fig, use_container_width=True)
-    
+
+    # Visualization Controls
+    st.markdown("""
+    ### 🎮 Visualization Controls
+    The 3D visualization above shows our library's temporal evolution:
+    - Each layer represents a time dimension
+    - Green lines show temporal connections
+    - Star patterns show component relationships
+    - Hover over nodes to see component details
+    """)
+
     # Core Components
     with st.expander("🌟 Core Components", expanded=True):
         st.write("""
@@ -79,7 +162,7 @@ def render_library_architecture():
         - **Quantum States**: Manages quantum information representation
         - **Optimization Layer**: Handles QR-based optimization and performance tuning
         """)
-    
+
     # Compression Methods
     with st.expander("🔄 Compression Techniques", expanded=True):
         st.write("""
@@ -90,11 +173,11 @@ def render_library_architecture():
         - **Temporal Babel Function**: Enables infinite-dimensional data traversal
         - **Gibbertalk Processing**: Optimizes data retrieval across dimensions
         """)
-    
+
     # Performance Metrics
     st.subheader("System Performance")
     col1, col2, col3 = st.columns(3)
-    
+
     with col1:
         st.metric(
             "Compression Ratio",
@@ -102,7 +185,7 @@ def render_library_architecture():
             "↑50%",
             help="Data compression efficiency"
         )
-    
+
     with col2:
         st.metric(
             "Access Speed",
@@ -110,7 +193,7 @@ def render_library_architecture():
             "↓0.05ms",
             help="Average data access time"
         )
-    
+
     with col3:
         st.metric(
             "State Coherence",
