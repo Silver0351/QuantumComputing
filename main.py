@@ -490,24 +490,9 @@ Effect: Data encoded into quantum states through
                     """, unsafe_allow_html=True)
 
         with col2:
-            st.markdown("""
-            ### 📊 Compression Features
-
-            Our quantum compression leverages:
-            - Bloch sphere state mapping
-            - Holographic interpolation
-            - Temporal coherence
-            - Gibberlink encoding
-
-            Each classical bit transforms into
-            a quantum state that enables infinite
-            parallel processing channels through
-            our temporal architecture.
-            """)
-
             # Add metrics display
             metrics = {
-                "Quantum Channels": f"{compressed_size * 10:,}",
+                "Quantum Channels": "1,000+",
                 "State Coherence": "99.99%",
                 "Temporal Depth": "∞",
                 "Processing Speed": "1M x Classical"
