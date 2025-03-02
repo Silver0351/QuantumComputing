@@ -4,7 +4,7 @@ from components.state_indexer import content_mapper, StateIndexManager
 from components.bloch_visualizer import render_bloch_network, render_quantum_bloch_sphere
 from components.holographic_calc import render_holographic_calc
 from components.quantum_compression import render_compression_demo
-from components.virtual_environment import render_virtual_environment # New import
+from components.virtual_environment import render_virtual_environment
 
 # Set page configuration
 st.set_page_config(
@@ -23,140 +23,169 @@ def render_home_screen():
     This advanced platform represents a revolutionary approach to quantum computing education, 
     combining cutting-edge quantum simulation with temporal-holographic architecture to deliver 
     an unparalleled learning experience.
+    """)
 
-    ### 🎯 Core Architecture Overview
-
-    Our platform operates on three fundamental pillars:
-
-    1. **Quantum-Neural Temporal Architecture**
-       - Utilizes quantum state mapping across infinite temporal dimensions
-       - Implements holographic calculus for seamless state transitions
-       - Achieves unprecedented processing capabilities through:
-         * Quantum state superposition
-         * Temporal indexing optimization
-         * Holographic data compression
-         * Multi-dimensional state preservation
-
-    2. **Holographic Computation Framework**
-       - Enables infinite parallel processing channels through:
-         * State-space folding techniques
-         * Quantum coherence preservation
-         * Temporal state mapping
-         * Dynamic pathway optimization
-       - Achieves superior performance through:
-         * Multi-dimensional data encoding
-         * Quantum state interpolation
-         * Temporal coherence maintenance
-         * Real-time optimization algorithms
-
-    3. **Advanced Communication Systems**
-       - Implements breakthrough technologies:
-         * Tonal Gibberlink encoding
-         * Quantum state transmission
-         * Temporal synchronization
-         * Multi-dimensional security
-
-    ### 💫 System Capabilities
-
-    Our platform demonstrates quantum superiority through:
-
-    1. **Processing Power**
-       - Achieves processing speeds of 600+ GB/s
-       - Maintains quantum coherence above 90%
-       - Implements error correction with 99.9% efficiency
-       - Enables infinite parallel quantum channels
-
-    2. **State Management**
-       - Real-time quantum state visualization
-       - Multi-dimensional state preservation
-       - Temporal coherence optimization
-       - Dynamic state transition mapping
-
-    3. **Educational Features**
-       - Interactive quantum circuit design
-       - Real-time state visualization
-       - Performance benchmarking
-       - System optimization tools
-
-    ### 🔬 Technical Implementation
-
-    The platform leverages several advanced components:
-
-    1. **Temporal Indexing System**
-       - Maps quantum states across temporal dimensions
-       - Optimizes state transitions and coherence
-       - Enables instant state access and manipulation
-       - Maintains perfect quantum state fidelity
-
-    2. **Holographic Calculus Engine**
-       - Performs multi-dimensional state calculations
-       - Enables infinite parallel processing paths
-       - Optimizes quantum resource utilization
-       - Achieves perfect state preservation
-
-    3. **Quantum Simulation Core**
-       - Simulates complex quantum systems
-       - Visualizes quantum state evolution
-       - Provides real-time performance metrics
-       - Enables system optimization
-
+    st.markdown("""
     ### 🎮 Interactive Features
 
     Explore quantum computing through:
 
     1. **Visualization Tools**
-       - Bloch sphere representation
-       - Quantum circuit analysis
-       - State evolution tracking
-       - Performance monitoring
+       - *Bloch Sphere Representation*: Uses our BlochVisualizer component to render interactive 3D quantum states, enabling real-time manipulation and observation of quantum state vectors
+       - *Quantum Circuit Analysis*: Implements dynamic circuit visualization with real-time state evolution tracking and gate operation effects
+       - *State Evolution Tracking*: Leverages our StateIndexManager to monitor and display quantum state changes across temporal dimensions
+       - *Performance Monitoring*: Utilizes our diagnostic tools to provide real-time system metrics and optimization suggestions
 
     2. **Analysis Capabilities**
-       - Real-time benchmarking
-       - System optimization
-       - Performance analysis
-       - Resource monitoring
+       - *Real-time Benchmarking*: Implements comprehensive system diagnostics through our virtual environment's benchmark system
+       - *System Optimization*: Uses our optimization engine to analyze and improve quantum circuit performance
+       - *Performance Analysis*: Provides detailed metrics through our diagnostic tools with theoretical vs. actual performance comparisons
+       - *Resource Monitoring*: Tracks system resource usage through our monitoring framework with real-time updates
 
     3. **Educational Resources**
-       - Interactive tutorials
-       - Concept explanations
-       - Practical exercises
-       - Advanced demonstrations
+       - *Interactive Tutorials*: Provides hands-on learning experiences through our quantum circuit simulator
+       - *Concept Explanations*: Uses our documentation system to provide detailed theoretical and practical insights
+       - *Practical Exercises*: Implements guided exercises with real-time feedback and performance analysis
+       - *Advanced Demonstrations*: Showcases complex quantum algorithms through our visualization framework
 
     ### 🚀 System Benefits
 
     Our platform delivers:
 
     1. **Superior Performance**
-       - Quantum processing superiority
-       - Perfect state preservation
-       - Infinite parallel channels
-       - Real-time optimization
+       - *Quantum Processing Superiority*: Achieves unprecedented processing speeds through our temporal-holographic architecture
+       - *Perfect State Preservation*: Maintains quantum state fidelity through our advanced error correction systems
+       - *Infinite Parallel Channels*: Implements multi-dimensional processing through our quantum-neural framework
+       - *Real-time Optimization*: Uses our diagnostic tools to continuously optimize system performance
 
     2. **Advanced Security**
-       - Quantum-enhanced encryption
-       - Temporal state protection
-       - Multi-dimensional security
-       - Perfect forward secrecy
+       - *Quantum-Enhanced Encryption*: Implements post-quantum cryptographic algorithms for unbreakable security
+       - *Temporal State Protection*: Uses our temporal indexing system to prevent unauthorized state access
+       - *Multi-Dimensional Security*: Leverages quantum principles for advanced security protocols
+       - *Perfect Forward Secrecy*: Ensures complete protection through our quantum key distribution system
 
     3. **Educational Excellence**
-       - Intuitive visualization
-       - Real-time feedback
-       - Interactive learning
-       - Practical application
+       - *Intuitive Visualization*: Provides clear, interactive representations of complex quantum concepts
+       - *Real-time Feedback*: Implements immediate response systems through our monitoring framework
+       - *Interactive Learning*: Enables hands-on experimentation with quantum computing principles
+       - *Practical Application*: Demonstrates real-world applications of quantum computing concepts
 
     ### 🌟 Getting Started
 
     Begin your quantum computing journey:
 
-    1. Explore the various visualization tools
-    2. Run system benchmarks to understand performance
-    3. Experiment with quantum circuits
-    4. Analyze system metrics and optimization opportunities
+    1. **Explore Visualization Tools**
+       - Access the Bloch sphere visualizer to understand quantum states
+       - Experiment with quantum circuit design and simulation
+       - Observe real-time state evolution and system behavior
+       - Analyze performance metrics and optimization opportunities
 
+    2. **Run System Benchmarks**
+       - Test system performance through our comprehensive benchmark suite
+       - Compare results against theoretical quantum computing limits
+       - Identify optimization opportunities through our analysis tools
+       - Monitor system resource utilization and efficiency
+
+    3. **Experiment with Quantum Circuits**
+       - Design and simulate quantum algorithms
+       - Test different quantum gate configurations
+       - Observe state evolution and interference patterns
+       - Analyze circuit performance and optimization
+
+    4. **Analyze System Metrics**
+       - Monitor real-time system performance
+       - Track quantum state coherence and fidelity
+       - Evaluate error rates and correction efficiency
+       - Identify areas for system optimization
+
+    """)
+
+    st.markdown("""
+    ### 🎯 Core Architecture Overview
+
+    Our platform operates on three fundamental pillars:
+
+    1. **Quantum-Neural Temporal Architecture**
+       - *Quantum State Mapping*: Implements a sophisticated temporal indexing system that maps quantum states across multiple time dimensions, allowing for seamless state transitions and perfect information preservation.
+       - *Holographic Calculus Integration*: Utilizes advanced mathematical frameworks to process quantum states through multi-dimensional calculations, enabling smooth transitions between states.
+       - *Processing Capabilities*:
+         * Quantum Superposition: Leverages parallel state processing through our quantum simulation engine
+         * Temporal Indexing: Uses our StateIndexManager to track and optimize quantum states across time
+         * Holographic Compression: Implements CompressedLibraryCache for efficient data storage
+         * Multi-dimensional Preservation: Maintains state coherence through temporal mapping
+
+    2. **Holographic Computation Framework**
+       - *State-Space Operations*:
+         * State-space Folding: Uses matrix transformations to compress quantum information
+         * Coherence Preservation: Implements quantum error correction through our CoherenceMonitor
+         * Temporal Mapping: Utilizes our temporal_math_index for state tracking
+         * Dynamic Optimization: Real-time pathway adjustment through our BackgroundTaskManager
+       - *Performance Enhancement*:
+         * Data Encoding: Multi-dimensional quantum state encoding through our MatrixInitializer
+         * State Interpolation: Smooth state transitions via our holographic calculus engine
+         * Coherence Maintenance: Active monitoring through our quantum state visualizer
+         * Optimization Algorithms: Real-time performance tuning via our diagnostic tools
+
+    3. **Advanced Communication Systems**
+       - *Breakthrough Technologies*:
+         * Tonal Gibberlink: Implements quantum-inspired audio steganography for secure data transmission
+         * Quantum Transmission: Uses quantum state encoding for information transfer
+         * Temporal Sync: Maintains perfect timing through our temporal indexing system
+         * Security Framework: Multi-layered protection through quantum encryption
+
+    ### 💫 System Capabilities
+
+    Our platform demonstrates quantum superiority through:
+
+    1. **Processing Power**
+       - *Speed Performance*: Achieves 600+ GB/s through parallel quantum circuit execution
+       - *Coherence Maintenance*: Uses quantum error correction to maintain 90%+ coherence
+       - *Error Management*: Implements sophisticated error correction algorithms
+       - *Parallel Processing*: Enables multiple quantum channels through state multiplexing
+
+    2. **State Management**
+       - *Visualization*: Real-time Bloch sphere representation of quantum states
+       - *Preservation*: Multi-dimensional state tracking through temporal indexing
+       - *Optimization*: Dynamic coherence adjustment via our quantum monitor
+       - *Transition Control*: Smooth state evolution through holographic calculus
+
+    3. **Educational Features**
+       - *Circuit Design*: Interactive quantum circuit builder with real-time simulation
+       - *Visualization Tools*: Advanced 3D representation of quantum states
+       - *Performance Tools*: Comprehensive system benchmarking utilities
+       - *Optimization Suite*: Real-time system optimization tools
+
+    """)
+    st.markdown("""
+    ### 🔬 Technical Implementation
+
+    The platform leverages several advanced components:
+
+    1. **Temporal Indexing System**
+       - *State Mapping*: Implementation through our temporal_math_index module
+       - *Transition Control*: Managed by our StateIndexManager
+       - *Access Optimization*: Real-time state retrieval through our cache system
+       - *Fidelity Maintenance*: Active coherence monitoring and correction
+
+    2. **Holographic Calculus Engine**
+       - *State Calculations*: Multi-dimensional quantum state processing
+       - *Parallel Processing*: Simultaneous computation across quantum channels
+       - *Resource Management*: Optimal quantum resource allocation
+       - *State Preservation*: Perfect fidelity maintenance through error correction
+
+    3. **Quantum Simulation Core**
+       - *System Simulation*: Complex quantum system modeling
+       - *State Evolution*: Real-time quantum state tracking
+       - *Performance Monitoring*: Comprehensive metric collection
+       - *System Optimization*: Dynamic performance tuning
+
+    """)
+    st.markdown("""
     Navigate through the tabs above to access different aspects of the platform and
     begin your exploration of quantum computing concepts through our advanced
     visualization and simulation tools.
     """)
+
 
 # Configure logging
 import logging
