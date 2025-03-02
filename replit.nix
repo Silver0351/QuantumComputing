@@ -1,5 +1,22 @@
 {pkgs}: {
   deps = [
+    pkgs.portaudio
+    pkgs.libGLU
+    pkgs.libGL
+    pkgs.portmidi
+    pkgs.libpng
+    pkgs.fontconfig
+    pkgs.SDL2_ttf
+    pkgs.SDL2_mixer
+    pkgs.SDL2_image
+    pkgs.SDL2
+    pkgs.zlib
+    pkgs.openjpeg
+    pkgs.libwebp
+    pkgs.libtiff
+    pkgs.libjpeg
+    pkgs.libimagequant
+    pkgs.lcms2
     pkgs.libsndfile
     pkgs.postgresql
     pkgs.glibcLocales
