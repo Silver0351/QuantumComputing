@@ -955,7 +955,7 @@ def render_quantum_states_section():
 
            - **Performance Metrics**:
              * Perfect coherence in quantum state transmission
-             * Zero-lossdata transfer through phase preservation
+             * Zero-lossdata transfer through phasepreservation
              * Stealth operation via frequency masking
              * Real-time statetransformation capability
 
@@ -1098,7 +1098,7 @@ def create_downloadable_package():
         for directory in directories:
             zf.writestr(f"{directory}/.keep", "")
 
-        # Add all essential components
+        # Add all essential components (previous files remain unchanged)
         files_to_include = {
             # Main application files
             'main.py': 'main.py',
@@ -1128,7 +1128,73 @@ def create_downloadable_package():
                 st.error(f"Error adding {src_path}: {str(e)}")
                 continue
 
-        # Add comprehensive requirements file
+        # Add auto-installer script
+        auto_installer = """
+import os
+import sys
+import subprocess
+import webbrowser
+import time
+from pathlib import Path
+
+def install_requirements():
+    print("Installing required packages...")
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", "requirements.txt"])
+
+def setup_environment():
+    print("Setting up quantum virtual environment...")
+
+    # Import and verify components
+    from components.quantum_simulator.state_manager import StateManager
+    state_manager = StateManager()
+
+    print("Environment setup complete!")
+
+def start_application():
+    print("Starting Quantum Computing Platform...")
+    # Start Streamlit in a new process
+    streamlit_process = subprocess.Popen(
+        [sys.executable, "-m", "streamlit", "run", "main.py", 
+         "--server.port=5000", "--server.address=0.0.0.0"]
+    )
+
+    # Wait for server to start
+    time.sleep(5)
+
+    # Open web browser
+    webbrowser.open('http://localhost:5000')
+
+    return streamlit_process
+
+def main():
+    try:
+        install_requirements()
+        setup_environment()
+        process = start_application()
+        print("Application started successfully!")
+        print("Press Ctrl+C to exit")
+        process.wait()
+    except KeyboardInterrupt:
+        print("\\nShutting down...")
+        sys.exit(0)
+    except Exception as e:
+        print(f"Error: {str(e)}")
+        input("Press Enter to exit...")
+
+if __name__ == "__main__":
+    main()
+"""
+        zf.writestr('auto_installer.py', auto_installer)
+
+        # Add Windows launcher batch file
+        launcher_script = """
+@echo off
+echo Starting Quantum Computing Platform...
+python auto_installer.py
+"""
+        zf.writestr('Launch Quantum Platform.bat', launcher_script)
+
+        # Add requirements file with complete dependencies
         requirements = """
 streamlit==1.24.0
 numpy==1.24.3
@@ -1145,45 +1211,18 @@ sounddevice==0.4.6
 """
         zf.writestr('requirements.txt', requirements)
 
-        # Add detailed installation script
-        install_script = """
-import os
-import subprocess
-import sys
+        # Add simplified README
+        readme = """
+# Quantum Computing Virtual Environment
 
-def setup_virtual_environment():
-    print("Setting up quantum virtual environment...")
+To start the application:
+1. Double-click "Launch Quantum Platform.bat"
+2. Wait for installation to complete
+3. The application will open automatically in your web browser
 
-    # Install requirements
-    subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", "requirements.txt"])
-
-    # Initialize quantum simulator
-    from components.quantum_simulator.state_manager import StateManager
-    state_manager = StateManager()
-
-    print("Virtual environment setup complete!")
-    print("Run 'streamlit run main.py' to start the application")
-
-if __name__ == "__main__":
-    setup_virtual_environment()
+Note: Requires Python 3.8 or higher to be installed on your system.
 """
-        zf.writestr('setup.py', install_script)
-
-        # Add configuration file
-        config = """
-[server]
-headless = true
-address = "0.0.0.0"
-port = 5000
-
-[theme]
-primaryColor = "#1f77b4"
-backgroundColor = "#0e1117"
-secondaryBackgroundColor = "#31333F"
-textColor = "#fafafa"
-font = "sans serif"
-"""
-        zf.writestr('.streamlit/config.toml', config)
+        zf.writestr('README.md', readme)
 
     return zip_buffer.getvalue()
 
