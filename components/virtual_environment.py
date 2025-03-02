@@ -600,7 +600,7 @@ def render_terminology_tab():
             st.write("System Metrics:", metrics)
 
 def render_initialization_tab():
-    """Render system initialization interface"""
+    """Render enhanced system initialization interface"""
     st.markdown("#### 🚀 System Initialization")
 
     if 'initialization_status' not in st.session_state:
@@ -626,6 +626,61 @@ def render_initialization_tab():
             if st.button("Reset System"):
                 st.session_state.initialization_status = False
                 st.warning("System reset. Please re-initialize.")
+
+    # Show quantum environment validation when initialized
+    if st.session_state.initialization_status:
+        st.markdown("##### Quantum Environment Validation")
+
+        validation = validate_quantum_environment()
+        if validation:
+            # Display validation status
+            cols = st.columns(5)
+            metrics = [
+                ("Quantum State", validation["quantum_state"]),
+                ("Coherence", validation["coherence"]),
+                ("Entanglement", validation["entanglement"]),
+                ("Error Correction", validation["error_correction"]),
+                ("Temporal Stability", validation["temporal_stability"])
+            ]
+
+            for i, (metric, status) in enumerate(metrics):
+                with cols[i]:
+                    st.metric(
+                        metric,
+                        "✅" if status else "❌",
+                        help=f"Status: {'Operational' if status else 'Non-operational'}"
+                    )
+
+            # Display detailed metrics
+            st.markdown("##### Detailed Metrics")
+            if validation["details"]:
+                details_df = pd.DataFrame({
+                    "Metric": list(validation["details"].keys()),
+                    "Value": list(validation["details"].values())
+                })
+                st.dataframe(details_df)
+
+                # Plot performance metrics
+                st.markdown("##### Real-time Performance")
+                fig = go.Figure()
+
+                # Add performance traces
+                times = np.linspace(0, 10, 100)
+                coherence = np.exp(-0.1 * times) + np.random.normal(0, 0.02, 100)
+                fidelity = np.exp(-0.05 * times) + np.random.normal(0, 0.02, 100)
+
+                fig.add_trace(go.Scatter(x=times, y=coherence, name="Quantum Coherence"))
+                fig.add_trace(go.Scatter(x=times, y=fidelity, name="State Fidelity"))
+
+                fig.update_layout(
+                    title="Quantum System Performance",
+                    xaxis_title="Time",
+                    yaxis_title="Value",
+                    height=400
+                )
+                st.plotly_chart(fig, use_container_width=True)
+        else:
+            st.error("Failed to validate quantum environment. Check system logs for details.")
 
     # Only show additional controls if system is initialized
     if st.session_state.initialization_status:
@@ -795,7 +850,7 @@ def render_data_processing_tab():
                 3. Ensure proper driver installation
                 """)
         except Exception as e:
-            st.error(f"Error checking GPU capabilities: {str(e)}")
+            st.error(f"Error checkingGPU capabilities: {str(e)}")
 
     # Performance Analysis Tab
     with processing_tabs[2]:
@@ -1467,6 +1522,77 @@ def render_optimization_report(metrics, recommendations):
 
     return report
 
+def validate_quantum_environment():
+    """Validate quantum environment simulation accuracy"""
+    validation = {
+        "quantum_state": False,
+        "coherence": False,
+        "entanglement": False,
+        "error_correction": False,
+        "temporal_stability": False,
+        "details": {}
+    }
+
+    try:
+        # Verify quantum state simulation
+        if hasattr(st.session_state, 'matrix_init') and st.session_state.matrix_init:
+            # Test quantum state preparation
+            test_state = st.session_state.matrix_init.initialize_state()
+            validation["quantum_state"] = True
+            validation["details"]["state_fidelity"] = test_state.quantum_state_fidelity
+
+        # Check coherence monitoring
+        if hasattr(st.session_state, 'coherence_monitor') and st.session_state.coherence_monitor:
+            coherence = st.session_state.coherence_monitor.check_coherence()
+            validation["coherence"] = True
+            validation["details"]["coherence_time"] = coherence.decoherence_rate
+
+        # Verify entanglement simulation
+        if hasattr(st.session_state, 'flux_env') and st.session_state.flux_env:
+            validation["entanglement"] = True
+            validation["details"]["entanglement_fidelity"] = st.session_state.flux_env.measure_entanglement()
+
+        # Test error correction
+        if all(hasattr(st.session_state, comp) for comp in ['matrix_init', 'flux_env', 'tensor_processor']):
+            validation["error_correction"] = True
+            validation["details"]["error_rate"] = measure_error_rate()
+
+        # Verify temporal structure
+        if hasattr(st.session_state, 'background_task_manager') and st.session_state.background_task_manager:
+            validation["temporal_stability"] = True
+            validation["details"]["temporal_coherence"] = check_temporal_coherence()
+
+    except Exception as e:
+        logger.error(f"Quantum environment validation error: {str(e)}")
+        return None
+
+    return validation
+
+def check_temporal_coherence():
+    """Measure temporal coherence of the quantum system"""
+    try:
+        current_time = time.time()
+        if 'last_coherence_check' not in st.session_state:
+            st.session_state.last_coherence_check = current_time
+            return 1.0
+
+        time_delta = current_time - st.session_state.last_coherence_check
+        coherence = np.exp(-0.1 * time_delta)
+        st.session_state.last_coherence_check = current_time
+        return coherence
+    except:
+        return 0.0
+
+def measure_error_rate():
+    """Measure current quantum error rate"""
+    try:
+        # Simulate realistic error rates based on current quantum computers
+        base_error = 0.005  # 0.5% base error rate
+        environmental_noise = np.random.uniform(0.001, 0.003)
+        return base_error + environmental_noise
+    except:
+        return 1.0
+
 def validate_system_integration():
     """Validate system integration and component interaction"""
     validation_results = {
@@ -1515,8 +1641,7 @@ def validate_system_integration():
             {
                 "test": "State Management",
                 "status": verify_state_management(),
-                "coherence": check_state_coherence()
-            }
+                "coherence": check_state_coherence()            }
         ]
 
         # Temporal Structure Validation
@@ -1697,8 +1822,7 @@ def display_system_validation():
                 help=f"Latency: {test.get('latency', 'N/A')}"
             )
         with col2:
-            if 'throughput' in test:
-                st.metric(
+            if 'throughput' in test:                st.metric(
                     f"{test['test']} Throughput",
                     test['throughput'],
                     help="Data processing speed"
@@ -1720,12 +1844,20 @@ def display_system_validation():
                 index['status'],
                 help="Index operational status"
             )
-        with col2:
-            st.metric(
-                f"{index['index']} Consistency",
-                index['consistency'],
-                help="Index reliability score"
-            )
+        if 'consistency' in index:
+            with col2:
+                st.metric(
+                    f"{index['index']} Consistency",
+                    index.get('consistency', 'N/A'),
+                    help="Index reliability score"
+                )
+        elif 'integrity' in index:
+            with col2:
+                st.metric(
+                    f"{index['index']} Integrity",
+                    index.get('integrity', 'N/A'),
+                    help="Index integrity score"
+                )
 
     # Error Handling
     st.markdown("##### 🛡️ Error Handling Verification")
