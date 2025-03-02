@@ -75,7 +75,7 @@ def create_library_structure_diagram() -> go.Figure:
             marker=dict(
                 size=12,
                 symbol='circle',
-                color='#00ff00',
+                color='rgb(255, 50, 50)', # Core state vectors in red
                 line=dict(color='#ffffff', width=1)
             ),
             hoverinfo='text'
@@ -90,8 +90,8 @@ def create_library_structure_diagram() -> go.Figure:
             marker=dict(
                 size=20,
                 symbol='circle',
-                color='rgba(0, 255, 0, 0.3)',
-                line=dict(color='rgba(0, 255, 0, 0.3)', width=1)
+                color='rgba(255, 50, 50, 0.3)', # Core state vectors in red
+                line=dict(color='rgba(255, 50, 50, 0.3)', width=1)
             ),
             hoverinfo='none',
             showlegend=False
@@ -106,7 +106,7 @@ def create_library_structure_diagram() -> go.Figure:
             z=z_coords,
             mode='lines',
             line=dict(
-                color='rgba(76, 175, 80, 0.8)',
+                color='rgb(30, 144, 255)', # Temporal connections in blue
                 width=3
             ),
             hoverinfo='none',
@@ -125,7 +125,7 @@ def create_library_structure_diagram() -> go.Figure:
                     z=[z_level, z_level],
                     mode='lines',
                     line=dict(
-                        color='rgba(0, 255, 0, 0.8)',
+                        color='rgb(50, 205, 50)', # State trajectories in green
                         width=2
                     ),
                     hoverinfo='none',
@@ -139,7 +139,7 @@ def create_library_structure_diagram() -> go.Figure:
                     z=[z_level, z_level],
                     mode='lines',
                     line=dict(
-                        color='rgba(0, 255, 0, 0.3)',
+                        color='rgba(50, 205, 50, 0.3)', # State trajectories in green
                         width=6
                     ),
                     hoverinfo='none',
@@ -159,11 +159,14 @@ def create_library_structure_diagram() -> go.Figure:
                 center=dict(x=0, y=0, z=0),
                 eye=dict(x=1.5, y=1.5, z=1.5)
             ),
-            aspectmode='cube'
+            aspectmode='cube',
+            bgcolor='black' #Black background
         ),
         width=800,
         height=600,
-        margin=dict(l=0, r=0, t=30, b=0)
+        margin=dict(l=0, r=0, t=30, b=0),
+        paper_bgcolor='black' #Black background
+
     )
 
     return fig
@@ -198,7 +201,7 @@ def create_unified_visualization() -> go.Figure:
             x=x, y=y, z=z,
             opacity=0.1,
             showscale=False,
-            colorscale=[[0, 'rgb(240,240,240)'], [1, 'rgb(240,240,240)']],
+            colorscale=[[0, 'rgb(100,100,100)'], [1, 'rgb(150,150,150)']],
         ))
 
         # Add state vector
@@ -207,7 +210,7 @@ def create_unified_visualization() -> go.Figure:
             y=[y_center, y_center],
             z=[z_center, z_center + scale*0.8],
             mode='lines',
-            line=dict(color='rgba(30, 136, 229, 0.8)', width=2),
+            line=dict(color='rgb(255, 50, 50)', width=3),
             showlegend=False
         ))
 
@@ -215,85 +218,97 @@ def create_unified_visualization() -> go.Figure:
     for node in base_nodes.values():
         add_bloch_sphere(node['x'], node['y'], node['z'])
 
-    # Add quantum state trajectory (matching uploaded image style)
+    # Add quantum state trajectory
     t = np.linspace(0, 2*np.pi, 30)
     quantum_path_x = 0.3 * np.cos(t)
     quantum_path_y = 0.3 * np.sin(t)
     quantum_path_z = 0.3 * np.sin(2*t)
 
-    # Add state evolution path
+    # Add state evolution path with yellow color
     fig.add_trace(go.Scatter3d(
         x=quantum_path_x,
         y=quantum_path_y,
         z=quantum_path_z,
         mode='lines',
-        line=dict(color='rgba(30, 136, 229, 0.5)', width=1),
-        showlegend=False
+        line=dict(color='rgb(255, 215, 0)', width=2),
+        name='Quantum Evolution Path',
+        showlegend=True
     ))
 
-    # Add state points along the path
+    # Add state points along the path in blue
     fig.add_trace(go.Scatter3d(
         x=quantum_path_x[::3],
         y=quantum_path_y[::3],
         z=quantum_path_z[::3],
         mode='markers',
         marker=dict(
-            size=4,
-            color='rgb(30, 136, 229)',
+            size=6,
+            color='rgb(30, 144, 255)',
             symbol='circle'
         ),
-        showlegend=False
+        name='Quantum States',
+        showlegend=True
     ))
 
-    # Add node connections with subtle effect
+    # Add node connections with distinct colors
     for node_name, node in base_nodes.items():
         if node_name != 'core':
-            # Main connection
+            # Main connection in green
             fig.add_trace(go.Scatter3d(
                 x=[0, node['x']],
                 y=[0, node['y']],
                 z=[0, node['z']],
                 mode='lines',
                 line=dict(
-                    color='rgba(30, 136, 229, 0.6)',
-                    width=1
+                    color='rgb(50, 205, 50)',
+                    width=2
                 ),
-                showlegend=False
+                name='Temporal Connections' if node_name == 'temporal' else None,
+                showlegend=node_name == 'temporal'
             ))
 
-            # Glow effect
+            # Glow effect in lighter green
             fig.add_trace(go.Scatter3d(
                 x=[0, node['x']],
                 y=[0, node['y']],
                 z=[0, node['z']],
                 mode='lines',
                 line=dict(
-                    color='rgba(30, 136, 229, 0.2)',
-                    width=3
+                    color='rgba(50, 205, 50, 0.3)',
+                    width=4
                 ),
                 showlegend=False
             ))
 
-    # Update layout
+    # Update layout with black background and proper scaling
     fig.update_layout(
         title="Unified Quantum Architecture Visualization",
-        showlegend=False,
+        showlegend=True,
+        legend=dict(
+            yanchor="top",
+            y=0.99,
+            xanchor="left",
+            x=0.01,
+            font=dict(color='white'),
+            bgcolor='rgba(0,0,0,0.5)'
+        ),
         scene=dict(
-            xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
-            yaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
-            zaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
+            xaxis=dict(showgrid=False, zeroline=False, showticklabels=False, showbackground=False),
+            yaxis=dict(showgrid=False, zeroline=False, showticklabels=False, showbackground=False),
+            zaxis=dict(showgrid=False, zeroline=False, showticklabels=False, showbackground=False),
             camera=dict(
                 up=dict(x=0, y=0, z=1),
                 center=dict(x=0, y=0, z=0),
-                eye=dict(x=1.5, y=1.5, z=2)
+                eye=dict(x=2, y=2, z=2)
             ),
             aspectmode='cube',
-            bgcolor='white'
+            bgcolor='black'
         ),
         width=800,
-        height=600,
+        height=800,  # Made square to maintain proper sphere scaling
         margin=dict(l=0, r=0, t=30, b=0),
-        paper_bgcolor='white'
+        paper_bgcolor='black',
+        plot_bgcolor='black'
     )
 
     return fig
@@ -326,20 +341,30 @@ def render_library_architecture():
         ### 🌌 Integrated Quantum Concepts
         This comprehensive visualization demonstrates the integration of our key quantum computing concepts:
 
-        1. **Bloch Sphere States**
-           - Quantum state vectors shown as red arrows
-           - Green spherical surfaces representing state space
-           - State evolution paths shown in bright green
+        1. **State Vectors** (Red Arrows)
+           - Quantum state vectors showing directional evolution
+           - Represent pure quantum states in the Bloch sphere
+           - Indicate quantum information flow direction
 
-        2. **Temporal Architecture**
-           - Star-pattern node arrangement
-           - Glowing interconnections showing quantum channels
-           - Central core state coordination
+        2. **Quantum Evolution** (Yellow Path)
+           - Continuous quantum state evolution trajectory
+           - Shows smooth transitions between states
+           - Demonstrates quantum superposition paths
 
-        3. **Holographic Elements**
-           - State trajectory paths between nodes
-           - Multi-dimensional state mapping
-           - Coherent state preservation visualization
+        3. **Quantum States** (Blue Points)
+           - Discrete quantum state measurements
+           - Key points in quantum evolution
+           - Quantum information storage nodes
+
+        4. **Temporal Connections** (Green Lines)
+           - Multi-dimensional quantum channels
+           - State preservation pathways
+           - Quantum coherence maintenance routes
+
+        5. **System Architecture**
+           - Grey wireframe spheres showing state spaces
+           - Black background enhancing visualization clarity
+           - Full 3D representation of quantum architecture
         """)
 
     with vis_tabs[1]:
@@ -381,7 +406,6 @@ def render_library_architecture():
         """)
 
     with vis_tabs[4]:
-        # Core Components section remains unchanged
         with st.expander("🌟 Core Components", expanded=True):
             st.write("""
             ### Star of Bethlehem Architecture
@@ -393,7 +417,6 @@ def render_library_architecture():
             - **Optimization Layer**: Handles QR-based optimization and performance tuning
             """)
 
-        # Performance Metrics section remains unchanged
         st.subheader("System Performance")
         col1, col2, col3 = st.columns(3)
 
