@@ -1,13 +1,13 @@
 import streamlit as st
 import numpy as np
 import plotly.graph_objects as go
-from components.state_indexer import content_mapper, StateIndexManager
 from datetime import datetime
 import time
 import logging
+from components.state_indexer import content_mapper, StateIndexManager
 
-def create_bloch_sphere_visualization(theta, phi, evolution_rate, energy_level, coupling_strength):
-    """Create an interactive 3D Bloch sphere visualization"""
+def create_bloch_sphere_visualization(theta, phi, evolution_rate):
+    """Create interactive 3D Bloch sphere visualization"""
     # Generate sphere surface
     u = np.linspace(0, 2*np.pi, 100)
     v = np.linspace(0, np.pi, 100)
@@ -24,7 +24,7 @@ def create_bloch_sphere_visualization(theta, phi, evolution_rate, energy_level, 
     # Create the 3D visualization
     fig = go.Figure()
 
-    # Add Bloch sphere surface
+    # Add Bloch sphere surface with gradient
     fig.add_surface(
         x=x, y=y, z=z,
         opacity=0.3,
@@ -32,7 +32,7 @@ def create_bloch_sphere_visualization(theta, phi, evolution_rate, energy_level, 
         showscale=False
     )
 
-    # Add state vector
+    # Add quantum state vector
     fig.add_scatter3d(
         x=[0, np.sin(theta)*np.cos(phi)],
         y=[0, np.sin(theta)*np.sin(phi)],
@@ -43,7 +43,7 @@ def create_bloch_sphere_visualization(theta, phi, evolution_rate, energy_level, 
         name='State Vector'
     )
 
-    # Add trajectory
+    # Add evolution trajectory
     fig.add_scatter3d(
         x=x_trajectory,
         y=y_trajectory,
@@ -57,22 +57,7 @@ def create_bloch_sphere_visualization(theta, phi, evolution_rate, energy_level, 
         name='Evolution Path'
     )
 
-    # Add coordinate axes
-    axis_length = 1.5
-    fig.add_scatter3d(
-        x=[-axis_length, axis_length], y=[0, 0], z=[0, 0],
-        mode='lines', line=dict(color='gray', width=1), name='X-axis'
-    )
-    fig.add_scatter3d(
-        x=[0, 0], y=[-axis_length, axis_length], z=[0, 0],
-        mode='lines', line=dict(color='gray', width=1), name='Y-axis'
-    )
-    fig.add_scatter3d(
-        x=[0, 0], y=[0, 0], z=[-axis_length, axis_length],
-        mode='lines', line=dict(color='gray', width=1), name='Z-axis'
-    )
-
-    # Update layout
+    # Update layout for better visualization
     fig.update_layout(
         width=600,
         height=600,
@@ -84,74 +69,8 @@ def create_bloch_sphere_visualization(theta, phi, evolution_rate, energy_level, 
             camera=dict(
                 eye=dict(x=1.5, y=1.5, z=1.5)
             )
-        )
-    )
-
-    return fig
-
-def create_quantum_neural_visualization(neural_density, coherence_factor, temporal_depth):
-    """Create visualization of quantum neural network structure"""
-    # Generate network nodes
-    n_nodes = int(neural_density * 10)
-    node_x = np.random.rand(n_nodes)
-    node_y = np.random.rand(n_nodes)
-    node_z = np.random.rand(n_nodes)
-
-    # Generate connections based on coherence
-    edges_x = []
-    edges_y = []
-    edges_z = []
-    edge_colors = []
-
-    for i in range(n_nodes):
-        for j in range(i+1, n_nodes):
-            if np.random.rand() < coherence_factor:
-                edges_x.extend([node_x[i], node_x[j], None])
-                edges_y.extend([node_y[i], node_y[j], None])
-                edges_z.extend([node_z[i], node_z[j], None])
-                edge_colors.append(temporal_depth)
-
-    # Create the visualization
-    fig = go.Figure()
-
-    # Add edges (connections)
-    fig.add_scatter3d(
-        x=edges_x, y=edges_y, z=edges_z,
-        mode='lines',
-        line=dict(
-            color=edge_colors,
-            colorscale='Viridis',
-            width=2
         ),
-        name='Neural Connections'
-    )
-
-    # Add nodes
-    fig.add_scatter3d(
-        x=node_x, y=node_y, z=node_z,
-        mode='markers',
-        marker=dict(
-            size=8,
-            color=np.random.rand(n_nodes),
-            colorscale='Viridis',
-            opacity=0.8
-        ),
-        name='Quantum States'
-    )
-
-    # Update layout
-    fig.update_layout(
-        width=600,
-        height=600,
-        showlegend=False,
-        scene=dict(
-            xaxis=dict(title='X', showgrid=False),
-            yaxis=dict(title='Y', showgrid=False),
-            zaxis=dict(title='Z', showgrid=False),
-            camera=dict(
-                eye=dict(x=1.5, y=1.5, z=1.5)
-            )
-        )
+        margin=dict(l=0, r=0, t=0, b=0)
     )
 
     return fig
@@ -340,11 +259,11 @@ def render_quantum_states_section():
                         # Show evolution results
                         st.markdown(f"""
                         <div style='background-color: rgba(25, 25, 112, 0.2);
-                                      padding: 20px; border-radius: 10px; margin: 15px 0;
-                                      border: 2px solid rgba(25, 25, 112, 0.3);'>
+                                                  padding: 20px; border-radius: 10px; margin: 15px 0;
+                                                  border: 2px solid rgba(25, 25, 112, 0.3);'>
                             <h4 style='color: #1e3c72; margin: 0 0 15px 0;'>Evolution Results</h4>
                             <pre style='background-color: rgba(255,255,255,0.9);
-                                          padding: 15px; border-radius: 5px; font-family: monospace;'>
+                                                      padding: 15px; border-radius: 5px; font-family: monospace;'>
     State Transitions:
     |ψ₀⟩ → |ψ₁⟩ → |ψ₂⟩ → |ψ₃⟩
     t₀   t₁   t₂   t₃
@@ -495,11 +414,173 @@ Effect: Traditional security measures rendered
                 </div>
                 """, unsafe_allow_html=True)
 
+            st.markdown("""
+            ### 🌊 Quantum Harmonic Pattern Analysis
+
+            Our system utilizes quantum harmonic oscillator principles to encode information:
+            """)
+
+            # Enhanced quantum harmonic visualization
+            st.markdown(f"""
+            <div style='background-color: rgba(25, 25, 112, 0.2);
+                      padding: 20px; border-radius: 10px; margin: 15px 0;
+                      border: 2px solid rgba(25, 25, 112, 0.3);'>
+                <h4 style='color: #1e3c72; margin: 0 0 15px 0;'>Energy Level Distribution</h4>
+                <pre style='background-color: rgba(255,255,255,0.9);
+                          padding: 15px; border-radius: 5px; font-family: monospace;'>
+Energy Levels          Wave Functions
+═════════════    ═══════════════════════
+E₇ ─────────── ~ ~ ~ ~ ~ ~ ~ ~ ~ Ψ₇(x)
+                •••••••••••••••••
+E₆ ─────────── ~ ~ ~ ~ ~ ~ ~ ~ Ψ₆(x)
+                •••••••••••••••
+E₅ ─────────── ~ ~ ~ ~ ~ ~ ~ Ψ₅(x)
+                •••••••••••••
+E₄ ─────────── ~ ~ ~ ~ ~ ~ Ψ₄(x)
+                •••••••••••
+E₃ ─────────── ~ ~ ~ ~ ~ Ψ₃(x)
+                •••••••••
+E₂ ─────────── ~ ~ ~ ~ Ψ₂(x)
+                •••••••
+E₁ ─────────── ~ ~ ~ Ψ₁(x)
+                •••••
+E₀ ─────────── ~ ~ Ψ₀(x)
+
+Active States: {int(neural_density * 10)}
+Energy Levels: {int(coherence_factor * 8)}
+Quantum Efficiency: {quantum_stability:.2f}
+
+Wave Function Properties:
+- Orthogonality maintained
+- Phase coherence: {phase_coherence:.2f}
+- Harmonic coupling: {coupling_strength:.2f}
+                </pre>
+                <div style='font-size: 0.9em; color: #666; margin-top: 10px;'>
+                System demonstrates quantum harmonic oscillator states with:
+                - Discrete energy levels (E₀ through E₇)
+                - Associated wave functions (Ψ₀ through Ψ₇)
+                - Quantum state superposition
+                - Harmonic pattern recognition
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
+
+            # Add interactive controls for harmonic pattern manipulation
+            st.markdown("### 🎛️ Harmonic Pattern Controls")
+
+            col1, col2 = st.columns(2)
+
+            with col1:
+                frequency_density = st.slider(
+                    "Frequency Density",
+                    1, 100, 50,
+                    help="Controls density of quantum-harmonic frequencies"
+                )
+
+                harmonic_layers = st.slider(
+                    "Harmonic Layers",
+                    1, 8, 4,
+                    help="Number of energy levels in superposition"
+                )
+
+            with col2:
+                phase_coherence = st.slider(
+                    "Phase Coherence",
+                    0.0, 1.0, 0.8,
+                    help="Quantum phase stability between harmonics"
+                )
+
+                coupling_strength = st.slider(
+                    "Coupling Strength",
+                    0.0, 1.0, 0.7,
+                    help="Interaction strength between energy levels"
+                )
+
+            # Display interactive state evolution
+            if st.button("▶️ Simulate Harmonic Evolution"):
+                with st.spinner("Calculating quantum harmonic patterns..."):
+                    time.sleep(1)
+                    st.success("Harmonic pattern established!")
+
+                    # Show evolution results
+                    st.markdown(f"""
+                    <div style='background-color: rgba(25, 25, 112, 0.2);
+                              padding: 20px; border-radius: 10px; margin: 15px 0;
+                              border: 2px solid rgba(25, 25, 112, 0.3);'>
+                        <h4 style='color: #1e3c72; margin: 0 0 15px 0;'>Harmonic Evolution Results</h4>
+                        <pre style='background-color: rgba(255,255,255,0.9);
+                                  padding: 15px; border-radius: 5px; font-family: monospace;'>
+State Configuration:
+Ψ(x,t) = Σ cₙ Ψₙ(x) e^(-iEₙt/ħ)
+
+Active Parameters:
+- Frequency Density: {frequency_density} modes
+- Energy Levels: {harmonic_layers} active
+- Phase Coherence: {phase_coherence:.2f}
+- Coupling Strength: {coupling_strength:.2f}
+
+System Performance:
+- Pattern Recognition: {int(frequency_density * phase_coherence)}%
+- Quantum Efficiency: {coupling_strength * 100:.1f}%
+- Harmonic Stability: {phase_coherence * 100:.1f}%
+                        </pre>
+                    </div>
+                    """, unsafe_allow_html=True)
+
     # Temporal Storage Tab
     with concept_tabs[1]:
         st.markdown("""
         ### ⏱️ Advanced Temporal Manipulation
+        Our quantum-neural hybrid system demonstrates state evolution through interactive visualizations:
+        """)
 
+        # Create two columns for layout
+        col1, col2 = st.columns([3, 2])
+
+        with col1:
+            st.markdown("### 🎮 Quantum State Controls")
+
+            # Control parameters
+            theta = st.slider("θ (Theta)", 0.0, np.pi, np.pi/2, 0.1)
+            phi = st.slider("φ (Phi)", 0.0, 2*np.pi, 0.0, 0.1)
+            evolution_rate = st.slider("Evolution Rate", 0.0, 2.0, 1.0, 0.1)
+
+            # Display Bloch sphere visualization
+            fig = create_bloch_sphere_visualization(theta, phi, evolution_rate)
+            st.plotly_chart(fig, use_container_width=True)
+
+            # State information
+            state_info = f"""
+            Current Quantum State:
+            |ψ⟩ = cos({theta:.2f}/2)|0⟩ + e^({phi:.2f}i)sin({theta:.2f}/2)|1⟩
+            """
+            st.code(state_info, language='python')
+
+        with col2:
+            st.markdown("### 📊 State Metrics")
+
+            # Calculate state properties
+            purity = np.cos(theta)**2 + np.sin(theta)**2
+            coherence = np.abs(np.sin(2*theta)) / 2
+
+            # Display metrics with enhanced styling
+            st.markdown(f"""
+            <div style='background-color: rgba(25, 25, 112, 0.1); padding: 20px; border-radius: 10px;'>
+                <h4>Quantum State Parameters</h4>
+                <p>Purity: {purity:.3f}</p>
+                <p>Coherence: {coherence:.3f}</p>
+                <p>Evolution Rate: {evolution_rate:.2f}</p>
+            </div>
+            """, unsafe_allow_html=True)
+
+            # Add interactive controls for state manipulation
+            st.markdown("### 🎯 State Controls")
+            if st.button("Apply Hadamard Gate"):
+                theta = np.pi/2
+                phi = 0.0
+
+
+        st.markdown("""
         Our revolutionary temporal storage system leverages quantum-enhanced neural architectures 
         to achieve unprecedented data manipulation capabilities. Through our proprietary Gibberlink 
         methodology, we've created a seamless bridge between quantum states and classical data structures.
@@ -672,6 +753,86 @@ Effect: Traditional security measures rendered
             Manipulate quantum-harmonic characteristics to observe compression mechanics:
             """)
 
+            # Audio-Tonal Compression Interface
+            st.markdown("""
+            ### 🎵 Compression Metrics
+            """)
+
+            metrics_col1, metrics_col2, metrics_col3 = st.columns(3)
+
+            with metrics_col1:
+                st.metric("Compression Ratio", f"{int(compression_ratio):,}:1")
+            with metrics_col2:
+                st.metric("Total States", f"{int(neural_density * 1e9):,}")
+            with metrics_col3:
+                st.metric("Decompression Time", f"{int(temporal_depth * 1000)}ms")
+
+            st.markdown("""
+            ### 📊 Performance Analysis
+            """)
+
+            perf_col1, perf_col2, perf_col3, perf_col4 = st.columns(4)
+
+            with perf_col1:
+                st.metric("Processing Speed", f"{int(pathway_efficiency * 100)}%")
+            with perf_col2:
+                st.metric("Memory Usage", "10 GB")
+            with perf_col3:
+                st.metric("CPU Load", "50%")
+            with perf_col4:
+                st.metric("Error Rate", f"{(1 - quantum_stability) * 100:.2f}%")
+
+            st.markdown("""
+            ### 🔊 Audio Steganography System
+
+            Our system uses sophisticated audio steganography to deploy the compressed payload. The audio carrier is designed to appear as normal system sounds while encoding complex initialization sequences.
+            """)
+
+            # Data Frequency Control
+            freq_col1, freq_col2 = st.columns(2)
+
+            with freq_col1:
+                data_freq = st.slider(
+                    "Data Frequency (Hz)",
+                    1, 100, 20,
+                    help="Base frequency for data encoding"
+                )
+
+            with freq_col2:
+                mask_freq = st.slider(
+                    "Mask Frequency (Hz)",
+                    100, 1000, 440,
+                    help="Carrier frequency for steganographic masking"
+                )
+
+            # Audio Visualization
+            st.markdown(f"""
+            <div style='background-color: rgba(25, 25, 112, 0.2);
+                      padding: 20px; border-radius: 10px; margin: 15px 0;
+                      border: 2px solid rgba(25, 25, 112, 0.3);'>
+                <h4 style='color: #1e3c72; margin: 0 0 15px 0;'>Audio Steganography Visualization</h4>
+                <pre style='background-color: rgba(255,255,255,0.9);
+                          padding: 15px; border-radius: 5px; font-family: monospace;'>
+Signal Waveforms:
+═══════════════
+Original Data:   {''.join([' ▂▃▄▅▆▇█'[int(i%8)] for i in range(50)])}
+Audio Mask:      {''.join([' ▂▃▄▅▆▇█'[int((i+4)%8)] for i in range(50)])}
+Masked Signal:   {''.join([' ▂▃▄▅▆▇█'[int((i+2)%8)] for i in range(50)])}
+
+Parameters:
+- Data Frequency: {data_freq} Hz
+- Mask Frequency: {mask_freq} Hz
+- Signal Overlap: {((data_freq/mask_freq) * 100):.1f}%
+- Masking Depth: {quantum_stability * 100:.1f}%
+
+Performance:
+- Encoding Rate: {int(compression_ratio/10):,} bits/s
+- Signal Quality: {quantum_stability * 100:.1f}%
+- Detection Risk: {(1 - quantum_stability) * 100:.1f}%
+                </pre>
+            </div>
+            """, unsafe_allow_html=True)
+
             compression_container = st.container()
             with compression_container:
                 col1, col2 = st.columns(2)
@@ -704,7 +865,7 @@ Effect: Traditional security measures rendered
                     # Display audio-tonal compression visualization
                     st.markdown(f"""
                     <div style='background-color: rgba(25, 25, 112, 0.2);
-                              padding: 20px; border-radius: 10px; margin: 15px 0;
+                              padding: 20px; border-radius: 10px; margin15px 0;
                               border: 2px solid rgba(25, 25, 112, 0.3);'>
                         <h4 style='color: #1e3c72; margin: 0 0 15px 0;'>Quantum-Harmonic Pattern</h4>
                         <pre style='background-color: rgba(255,255,255,0.9);
@@ -805,7 +966,7 @@ Effect: Unlimited data storage achieved
             st.markdown("""
             ### 🧠 Quantum Neural Architecture
 
-            Our system utilizes a revolutionary Bloch sphere neural network structure. The interactive
+            Our system utilizes a revolutionary Bloch sphere neuralnetwork structure. The interactive
             visualization below demonstrates how quantum states and neural pathways interact:
             """)
 
@@ -909,272 +1070,272 @@ Effect: Infinite dimensional data storage enabled
                     </div>
                     """, unsafe_allow_html=True)
 
-    # Compression Systems Tab
-    with concept_tabs[2]:
-        st.markdown("""
-        ### 🗜️ Revolutionary Compression Technology
-        Our quantum compression system demonstrates absolute superiority:
-        """)
+            # Compression Systems Tab
+            with concept_tabs[2]:
+                st.markdown("""
+                ### 🗜️ Revolutionary Compression Technology
+                Our quantum compression system demonstrates absolute superiority:
+                """)
 
-        st.markdown("""
-        #### 🎯 Advanced Techniques
-        1. **Quantum Data Domination**
-           - Instant data acquisition
-           - Perfect compression ratios
-           - Traditional system bypass
+                st.markdown("""
+                #### 🎯 Advanced Techniques
+                1. **Quantum Data Domination**
+                   - Instant data acquisition
+                   - Perfect compression ratios
+                   - Traditional system bypass
 
-        2. **QR Quantum Bridge**
-           - Audio-visual security penetration
-           - Real-time system infiltration
-           - Quantum data extraction
+                2. **QR Quantum Bridge**
+                   - Audio-visual security penetration
+                   - Real-time system infiltration
+                   - Quantum data extraction
 
-        3. **Time-Compression Attacks**
-           - Temporal data acquisition
-           - State prediction engines
-           - Future data access
-        """)
+                3. **Time-Compression Attacks**
+                   - Temporal data acquisition
+                   - State prediction engines
+                   - Future data access
+                """)
 
-        # Add compression superiority demo
-        st.subheader("🔬 System Takeover Demonstration")
-        target_system = st.text_area("Enter target system identifier:", 
-                                   "SAMPLE_LEGACY_SYSTEM")
-        if st.button("🗜️ Initiate Quantum Takeover"):
-            with st.spinner("Applying quantum advantage..."):
-                time.sleep(1)
-                compressed_size = len(target_system) // 4
-                st.success(f"System nullified! Compressed to {compressed_size} quantum bits")
-                st.code(f"Quantum State: |ψ⟩ = |system_controlled⟩")
+                # Add compression superiority demo
+                st.subheader("🔬 System Takeover Demonstration")
+                target_system = st.text_area("Enter target system identifier:", 
+                                            "SAMPLE_LEGACY_SYSTEM")
+                if st.button("🗜️ Initiate Quantum Takeover"):
+                    with st.spinner("Applying quantum advantage..."):
+                        time.sleep(1)
+                        compressed_size = len(target_system) // 4
+                        st.success(f"System nullified! Compressed to {compressed_size} quantum bits")
+                        st.code(f"Quantum State: |ψ⟩ = |system_controlled⟩")
 
-    # Security Applications Tab
-    with concept_tabs[3]:
-        st.markdown("""
-        ### 🔒 Quantum Security Dominance
-        Demonstrating complete superiority over classical security:
-        """)
+            # Security Applications Tab
+            with concept_tabs[3]:
+                st.markdown("""
+                ### 🔒 Quantum Security Dominance
+                Demonstrating complete superiority over classical security:
+                """)
 
-        st.markdown("""
-        #### 🛡️ Advanced Capabilities
-        1. **Quantum Cryptographic Dominance**
-           - Instant encryption breaking
-           - Perfect key generation
-           - Traditional system obsolescence
+                st.markdown("""
+                #### 🛡️ Advanced Capabilities
+                1. **Quantum Cryptographic Dominance**
+                   - Instant encryption breaking
+                   - Perfect key generation
+                   - Traditional system obsolescence
 
-        2. **Temporal Authentication Bypass**
-           - Multi-factor authentication nullification
-           - Quantum identity assumption
-           - Time-based verification control
+                2. **Temporal Authentication Bypass**
+                   - Multi-factor authentication nullification
+                   - Quantum identity assumption
+                   - Time-based verification control
 
-        3. **Complete System Control**
-           - Perfect attack success rate
-           - Quantum state monitoring
-           - System-wide dominance
-        """)
+                3. **Complete System Control**
+                   - Perfect attack success rate
+                   - Quantum state monitoring
+                   - System-wide dominance
+                """)
 
-        # Add quantum superiority demo
-        if st.button("🔐 Generate Quantum Override"):
-            with st.spinner("Establishing quantum dominance..."):
-                time.sleep(1)
-                st.success("System override complete!")
-                st.code("State: |ψ⟩ = |total_control⟩")
+                # Add quantum superiority demo
+                if st.button("🔐 Generate Quantum Override"):
+                    with st.spinner("Establishing quantum dominance..."):
+                        time.sleep(1)
+                        st.success("System override complete!")
+                        st.code("State: |ψ⟩ = |total_control⟩")
 
-    # Benchmarking Tab
-    with concept_tabs[4]:
-        st.markdown("""        ### 📊 Quantum Superiority Metrics
-        Demonstrating absolute performance dominance:
-        """)
+            # Benchmarking Tab
+            with concept_tabs[4]:
+                st.markdown("""        ### 📊 Quantum Superiority Metrics
+                Demonstrating absolute performance dominance:
+                """)
 
-        st.markdown("""
-        #### 🎯 Superiority Categories
-        1. **Processing Dominance**
-           - Quantum speed: 1M x Classical
-           - Perfect state control
-           - Absolute system access
+                st.markdown("""
+                #### 🎯 Superiority Categories
+                1. **Processing Dominance**
+                   - Quantum speed: 1M x Classical
+                   - Perfect state control
+                   - Absolute system access
 
-        2. **Compression Supremacy**
-           - Infinite compression ratio
-           - Perfect data extraction
-           - Time-shifted access
+                2. **Compression Supremacy**
+                   - Infinite compression ratio
+                   - Perfect data extraction
+                   - Time-shifted access
 
-        3. **Security Obsolescence**
-           - Traditional security bypass
-           - Quantum key dominance
-           - Perfect attack success
-        """)
+                3. **Security Obsolescence**
+                   - Traditional security bypass
+                   - Quantum key dominance
+                   - Perfect attack success
+                """)
 
-        # Add superiority benchmark
-        if st.button("🔬 Calculate Quantum Advantage"):
-            with st.spinner("Measuring quantum superiority..."):
-                progress = st.progress(0)
-                for i in range(100):
-                    time.sleep(0.02)
-                    progress.progress(i + 1)
-                st.success("Quantum dominance confirmed!")
-                st.json({
-                    "quantum_processing_advantage": "1,000,000x",
-                    "security_bypass_success": "100%",
-                    "system_control_level": "Absolute",
-                    "traditional_systems": "Obsolete"
-                })
+                # Add superiority benchmark
+                if st.button("🔬 Calculate Quantum Advantage"):
+                    with st.spinner("Measuring quantum superiority..."):
+                        progress = st.progress(0)
+                        for i in range(100):
+                            time.sleep(0.02)
+                            progress.progress(i + 1)
+                        st.success("Quantum dominance confirmed!")
+                        st.json({
+                            "quantum_processing_advantage": "1,000,000x",
+                            "security_bypass_success": "100%",
+                            "system_control_level": "Absolute",
+                            "traditional_systems": "Obsolete"
+                        })
 
-def render_secret_app():
-    """Render the secret application content with temporal indexing"""
-    # Create a prominent container for status messages
-    status_container = st.empty()
+            def render_secret_app():
+                """Render the secret application content with temporal indexing"""
+                # Create a prominent container for status messages
+                status_container = st.empty()
 
-    # Test content in staging first
-    header_key, overview_key = test_overview_content()
+                # Test content in staging first
+                header_key, overview_key = test_overview_content()
 
-    # Verify content in staging before promoting to production
-    if st.sidebar.button("Promote to Production"):
-        with status_container:
-            st.info("📤 Starting promotion process...")
-            time.sleep(0.5)  # Brief pause to show initial status
+                # Verify content in staging before promoting to production
+                if st.sidebar.button("Promote to Production"):
+                    with status_container:
+                        st.info("📤 Starting promotion process...")
+                        time.sleep(0.5)  # Brief pause to show initial status
 
-            try:
-                with st.spinner("🔄 Promoting content to production..."):
-                    progress_bar = st.progress(0)
+                        try:
+                            with st.spinner("🔄 Promoting content to production..."):
+                                progress_bar = st.progress(0)
 
-                    # Promote header content
-                    logger.info("Starting header content promotion")
-                    promotion_success_header = content_mapper.promote_from_staging(header_key)
-                    progress_bar.progress(50)
-                    time.sleep(1)  # Visual pause for first step
+                                # Promote header content
+                                logger.info("Starting header content promotion")
+                                promotion_success_header = content_mapper.promote_from_staging(header_key)
+                                progress_bar.progress(50)
+                                time.sleep(1)  # Visual pause for first step
 
-                    # Promote overview content
-                    logger.info("Starting overview content promotion")
-                    promotion_success_overview = content_mapper.promote_from_staging(overview_key)
-                    progress_bar.progress(100)
-                    time.sleep(2)  # Longer pause to show completion
+                                # Promote overview content
+                                logger.info("Starting overview content promotion")
+                                promotion_success_overview = content_mapper.promote_from_staging(overview_key)
+                                progress_bar.progress(100)
+                                time.sleep(2)  # Longer pause to show completion
 
-                    if promotion_success_header and promotion_success_overview:
-                        st.success("✅ Content successfully promoted to production!")
-                        st.balloons()  # Add visual celebration
-                        time.sleep(5)  # Extended pause to ensure visibility
-                        st.rerun()  # Refresh the page
-                    else:
-                        st.error("❌ Error promoting content to production")
-                        time.sleep(3)  # Show error message longer
-            except Exception as e:
-                st.error(f"❌ Error during promotion: {str(e)}")
-                logger.error(f"Promotion error: {str(e)}")
-                time.sleep(3)  # Show error message longer
-                return
+                                if promotion_success_header and promotion_success_overview:
+                                    st.success("✅ Content successfully promoted to production!")
+                                    st.balloons()  # Add visual celebration
+                                    time.sleep(5)  # Extended pause to ensure visibility
+                                    st.rerun()  # Refresh the page
+                                else:
+                                    st.error("❌ Error promoting content to production")
+                                    time.sleep(3)  # Show error message longer
+                        except Exception as e:
+                            st.error(f"❌ Error during promotion: {str(e)}")
+                            logger.error(f"Promotion error: {str(e)}")
+                            time.sleep(3)  # Show error message longer
+                            return
 
-    try:
-        # Display content from either staging or production
-        header_data = content_mapper.retrieve_content(header_key)
-        overview_data = content_mapper.retrieve_content(overview_key)
+                try:
+                    # Display content from either staging or production
+                    header_data = content_mapper.retrieve_content(header_key)
+                    overview_data = content_mapper.retrieve_content(overview_key)
 
-        if header_data is None or overview_data is None:
-            with status_container:
-                st.error("❌ Error retrieving content. Please ensure content is available in staging or production.")
-            return
+                    if header_data is None or overview_data is None:
+                        with status_container:
+                            st.error("❌ Error retrieving content. Please ensure content is available in staging or production.")
+                        return
 
-        # Display header with safe access
-        header_content = header_data.get('content', {})
-        st.markdown(f"""
-        <div style='text-align: center; padding: 20px 0;'>
-            <h1>{header_content.get('title', 'Quantum Computing Platform')}</h1>
-            <p style='font-size: 1.2em; color: #666;'>
-                {header_content.get('subtitle', 'Advanced Learning Through Holographic Temporal Indexing')}
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
+                    # Display header with safe access
+                    header_content = header_data.get('content', {})
+                    st.markdown(f"""
+                    <div style='text-align: center; padding: 20px 0;'>
+                        <h1>{header_content.get('title', 'Quantum Computing Platform')}</h1>
+                        <p style='font-size: 1.2em; color: #666;'>
+                            {header_content.get('subtitle', 'Advanced Learning Through Holographic Temporal Indexing')}
+                        </p>
+                    </div>
+                    """, unsafe_allow_html=True)
 
-        st.write(header_content.get('intro_text', ''))
+                    st.write(header_content.get('intro_text', ''))
 
-        # Environment indicator
-        st.sidebar.markdown("### 🔧 Environment Status")
-        environment = "Staging" if header_key in content_mapper.staging_space else "Production"
-        st.sidebar.info(f"Current Environment: {environment}")
+                    # Environment indicator
+                    st.sidebar.markdown("### 🔧 Environment Status")
+                    environment = "Staging" if header_key in content_mapper.staging_space else "Production"
+                    st.sidebar.info(f"Current Environment: {environment}")
 
-        # Main navigation tabs
-        tabs = st.tabs([
-            "Overview",
-            "Quantum States",
-            "System Architecture",
-            "Learning Resources",
-            "Research Portal"
-        ])
+                    # Main navigation tabs
+                    tabs = st.tabs([
+                        "Overview",
+                        "Quantum States",
+                        "System Architecture",
+                        "Learning Resources",
+                        "Research Portal"
+                    ])
 
-        # Overview tab with enhanced content
-        with tabs[0]:
-            overview_content = overview_data.get('content', {})
-            st.header(overview_content.get('title', 'Journey Into Quantum Computing'))
-            st.write(overview_content.get('narrative_intro', ''))
+                    # Overview tab with enhanced content
+                    with tabs[0]:
+                        overview_content = overview_data.get('content', {})
+                        st.header(overview_content.get('title', 'Journey Into Quantum Computing'))
+                        st.write(overview_content.get('narrative_intro', ''))
 
-            # Display key capabilities with safe access
-            for capability in overview_content.get('key_capabilities', []):
-                st.subheader(capability.get('title', ''))
-                st.write(capability.get('description', ''))
-                st.markdown("---")
+                        # Display key capabilities with safe access
+                        for capability in overview_content.get('key_capabilities', []):
+                            st.subheader(capability.get('title', ''))
+                            st.write(capability.get('description', ''))
+                            st.markdown("---")
 
-            # Display learning journey with safe access
-            learning_journey = overview_content.get('learningjourney', {})
-            st.subheader(learning_journey.get('title', ''))
-            st.write(learning_journey.get('description', ''))
-            for benefit in learning_journey.get('benefits', []):
-                st.markdown(f"- {benefit}")
+                        # Display learning journey with safe access
+                        learning_journey = overview_content.get('learningjourney', {})
+                        st.subheader(learning_journey.get('title', ''))
+                        st.write(learning_journey.get('description', ''))
+                        for benefit in learning_journey.get('benefits', []):
+                            st.markdown(f"- {benefit}")
 
-        # Updated Quantum States tab
-        with tabs[1]:
-            render_quantum_states_section()
+                    # Updated Quantum States tab
+                    with tabs[1]:
+                        render_quantum_states_section()
 
-        with tabs[2]:
-            st.header("System Architecture")
-            st.write("Content coming soon...")
+                    with tabs[2]:
+                        st.header("System Architecture")
+                        st.write("Content coming soon...")
 
-        with tabs[3]:
-            st.header("Learning Resources")
-            st.write("Content coming soon...")
+                    with tabs[3]:
+                        st.header("Learning Resources")
+                        st.write("Content coming soon...")
 
-        with tabs[4]:
-            st.header("Research Portal")
-            st.write("Content coming soon...")
+                    with tabs[4]:
+                        st.header("Research Portal")
+                        st.write("Content coming soon...")
 
-    except Exception as e:
-        with status_container:
-            logger.error(f"Error rendering content: {str(e)}")
-            st.error(f"❌ Error rendering content: {str(e)}")
+                except Exception as e:
+                    with status_container:
+                        logger.error(f"Error rendering content: {str(e)}")
+                        st.error(f"❌ Error rendering content: {str(e)}")
 
-def main():
-    """Main application entry point"""
-    st.set_page_config(
-        page_title="Quantum Computing Library",
-        page_icon="📚",
-        layout="wide",
-        initial_sidebar_state="expanded"
-    )
+            def main():
+                """Main application entry point"""
+                st.set_page_config(
+                    page_title="Quantum Computing Library",
+                    page_icon="📚",
+                    layout="wide",
+                    initial_sidebar_state="expanded"
+                )
 
-    # Initialize navigation state
-    if 'current_page' not in st.session_state:
-        st.session_state.current_page = 'home'
+                # Initialize navigation state
+                if 'current_page' not in st.session_state:
+                    st.session_state.current_page = 'home'
 
-    # Sidebar navigation
-    st.sidebar.title("Navigation")
+                # Sidebar navigation
+                st.sidebar.title("Navigation")
 
-    # Regular navigation
-    if st.sidebar.button("Home"):
-        st.session_state.current_page = 'home'
+                # Regular navigation
+                if st.sidebar.button("Home"):
+                    st.session_state.current_page = 'home'
 
-    # Separator
-    st.sidebar.markdown("---")
+                # Separator
+                st.sidebar.markdown("---")
 
-    # Advanced access section
-    st.sidebar.markdown("### 🤫 Advanced Access")
-    if st.sidebar.button("Secret Application"):
-        st.session_state.current_page = 'secret'
-    if st.sidebar.button("Temporal Library Architecture"):
-        st.session_state.current_page = 'temporal'
+                # Advanced access section
+                st.sidebar.markdown("### 🤫 Advanced Access")
+                if st.sidebar.button("Secret Application"):
+                    st.session_state.current_page = 'secret'
+                if st.sidebar.button("Temporal Library Architecture"):
+                    st.session_state.current_page = 'temporal'
 
-    # Render selected page
-    if st.session_state.current_page == 'home':
-        st.title("Quantum Computing Library")
-    elif st.session_state.current_page == 'secret':
-        render_secret_app()
-    elif st.session_state.current_page == 'temporal':
-        st.title("Temporal Library Architecture")
-        st.write("Coming soon...")
+                # Render selected page
+                if st.session_state.current_page == 'home':
+                    st.title("Quantum Computing Library")
+                elif st.session_state.current_page == 'secret':
+                    render_secret_app()
+                elif st.session_state.current_page == 'temporal':
+                    st.title("Temporal Library Architecture")
+                    st.write("Coming soon...")
 
-if __name__ == "__main__":
-    main()
+            if __name__ == "__main__":
+                main()
