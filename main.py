@@ -215,6 +215,7 @@ def render_home_screen():
     """)
 
 
+
 # Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -990,6 +991,7 @@ def render_quantum_states_section():
 
         """)
 
+
     render_download_section()
 
 
@@ -1043,22 +1045,29 @@ def render_download_section():
 
         standard_package = create_downloadable_package()
         if standard_package:
+            # Get package as bytes for scanning
+            package_bytes = standard_package.getvalue()
+
             # Security scan for standard package
             with st.spinner("Scanning package for security..."):
-                scan_results = scanner.verify_file(standard_package)
+                try:
+                    scan_results = scanner.verify_file(package_bytes)
 
-                if scan_results.get("scan_results", {}).get("scan_all_result_a") == "Clear":
-                    st.success("✅ Security scan passed - File is safe to download")
-                    st.download_button(
-                        "Download Standard Package",
-                        data=standard_package,
-                        file_name="quantum_environment.zip",
-                        mime="application/zip",
-                        help="Download the standard installation package"
-                    )
-                else:
-                    st.error("❌ Security scan failed - Please try again later")
-                    st.info("Contact support if this issue persists")
+                    if scan_results.get("scan_results", {}).get("scan_all_result_a") == "Clear":
+                        st.success("✅ Security scan passed - File is safe to download")
+                        st.download_button(
+                            "Download Standard Package",
+                            data=package_bytes,
+                            file_name="quantum_environment.zip",
+                            mime="application/zip",
+                            help="Download the standard installation package"
+                        )
+                    else:
+                        st.error("❌ Security scan failed - Please try again later")
+                        st.info("Contact support if this issue persists")
+                except Exception as e:
+                    st.error(f"❌ Security scan error: {str(e)}")
+                    st.info("Please verify your API key or try again later")
 
     with tab2:
         st.markdown("""
@@ -1077,22 +1086,29 @@ def render_download_section():
 
         bootable_package = create_bootable_package()
         if bootable_package:
+            # Get package as bytes for scanning
+            bootable_bytes = bootable_package.getvalue()
+
             # Security scan for bootable package
             with st.spinner("Scanning bootable package for security..."):
-                scan_results = scanner.verify_file(bootable_package)
+                try:
+                    scan_results = scanner.verify_file(bootable_bytes)
 
-                if scan_results.get("scan_results", {}).get("scan_all_result_a") == "Clear":
-                    st.success("✅ Security scan passed - File is safe to download")
-                    st.download_button(
-                        "Download Bootable Package",
-                        data=bootable_package,
-                        file_name="quantum_environment_bootable.zip",
-                        mime="application/zip",
-                        help="Download the bootable ISO package"
-                    )
-                else:
-                    st.error("❌ Security scan failed - Please try again later")
-                    st.info("Contact support if this issue persists")
+                    if scan_results.get("scan_results", {}).get("scan_all_result_a") == "Clear":
+                        st.success("✅ Security scan passed - File is safe to download")
+                        st.download_button(
+                            "Download Bootable Package",
+                            data=bootable_bytes,
+                            file_name="quantum_environment_bootable.zip",
+                            mime="application/zip",
+                            help="Download the bootable ISO package"
+                        )
+                    else:
+                        st.error("❌ Security scan failed - Please try again later")
+                        st.info("Contact support if this issue persists")
+                except Exception as e:
+                    st.error(f"❌ Security scan error: {str(e)}")
+                    st.info("Please verify your API key or try again later")
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
