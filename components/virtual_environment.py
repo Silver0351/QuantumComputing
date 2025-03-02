@@ -645,6 +645,17 @@ def render_advanced_features_tab():
         st.warning("Please initialize the system first")
         return
 
+    # Initialize benchmark results if not present
+    if 'benchmark_results' not in st.session_state:
+        st.session_state.benchmark_results = {
+            'processing_speed': 0.0,
+            'quantum_efficiency': 0.0,
+            'stability_score': 0.0,
+            'error_rate': 0.0,
+            'coherence_time': 0.0,
+            'gate_accuracy': 0.0
+        }
+
     adv_tabs = st.tabs([
         "Algorithm Testing",
         "System Optimization",
@@ -690,34 +701,44 @@ def render_advanced_features_tab():
         col1, col2 = st.columns(2)
 
         with col1:
-            st.slider("Error Correction Strength", 0.0, 1.0, 0.5)
-            st.slider("Decoherence Compensation", 0.0, 1.0, 0.7)
+            error_correction = st.slider("Error Correction Strength", 0.0, 1.0, 0.5, 
+                                      key="error_correction_slider")
+            decoherence = st.slider("Decoherence Compensation", 0.0, 1.0, 0.7,
+                                  key="decoherence_slider")
 
         with col2:
-            st.slider("Gate Fidelity Threshold", 0.9, 0.999, 0.95)
-            st.slider("Measurement Accuracy", 0.9, 0.999, 0.95)
+            gate_fidelity = st.slider("Gate Fidelity Threshold", 0.9, 0.999, 0.95,
+                                    key="gate_fidelity_slider")
+            measurement = st.slider("Measurement Accuracy", 0.9, 0.999, 0.95,
+                                 key="measurement_slider")
 
         if st.button("Apply Optimization"):
             with st.spinner("Running system benchmarks..."):
-                # Get actual metrics from initialized environment
-                current_metrics = run_system_benchmarks()
+                try:
+                    # Get actual metrics from initialized environment
+                    current_metrics = run_system_benchmarks()
 
-                # Generate recommendations based on real data
-                recommendations = get_optimization_recommendations(current_metrics)
+                    # Generate recommendations based on real data
+                    recommendations = get_optimization_recommendations(current_metrics)
 
-                # Create and display the report
-                optimization_report = render_optimization_report(current_metrics, recommendations)
-                st.code(optimization_report)
+                    # Create and display the report
+                    optimization_report = render_optimization_report(current_metrics, recommendations)
+                    st.code(optimization_report)
 
-                # Calculate actual system efficiency
-                efficiency = (
-                    (1 - current_metrics['Error Rate']) * 100 +
-                    current_metrics['Quantum Coherence'] * 100 +
-                    (current_metrics['Processing Speed'] / 800) * 100
-                ) / 3
+                    # Calculate actual system efficiency
+                    efficiency = (
+                        (1 - current_metrics['Error Rate']) * 100 +
+                        current_metrics['Quantum Coherence'] * 100 +
+                        (current_metrics['Processing Speed'] / 800) * 100
+                    ) / 3
 
-                st.success(f"System optimization analysis complete. Current system efficiency: {efficiency:.1f}%")
+                    st.success(f"System optimization analysis complete. Current system efficiency: {efficiency:.1f}%")
 
+                    # Store the updated benchmark results
+                    st.session_state.benchmark_results = current_metrics
+                except Exception as e:
+                    st.error(f"Optimization failed: {str(e)}")
+                    logger.error(f"Optimization error: {str(e)}")
 
     # Research Tools
     with adv_tabs[2]:
