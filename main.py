@@ -48,7 +48,7 @@ def render_secret_app():
         'title': '🌟 Quantum Computing Platform',
         'subtitle': 'Advanced Learning Through Holographic Temporal Indexing'
     }
-    content_mapper.map_content_section('header', header_content)
+    header_key = content_mapper.map_content_section('header', header_content)
 
     # Display header
     st.markdown(f"""
@@ -69,127 +69,60 @@ def render_secret_app():
         "Research Portal"
     ])
 
-    # Overview tab
+    # Overview tab with temporal indexing
     with tabs[0]:
         overview = {
             'title': 'Platform Overview',
             'description': """
-            Our quantum computing platform combines advanced visualization techniques 
-            with holographic temporal indexing to create an immersive learning experience.
+            Welcome to our advanced quantum computing platform. We combine cutting-edge 
+            visualization techniques with holographic temporal indexing to create an 
+            immersive learning experience.
+
+            Our platform represents a breakthrough in quantum education, offering:
             """,
             'key_features': [
-                'Interactive quantum state visualization',
-                'Holographic content mapping',
-                'Temporal-spatial indexing',
-                'Advanced learning algorithms'
-            ]
+                'Interactive quantum state visualization and manipulation',
+                'Holographic content mapping with temporal coherence',
+                'Advanced quantum circuit design and simulation',
+                'Real-time quantum measurement demonstrations'
+            ],
+            'learning_path': """
+            Begin your quantum journey by exploring our interactive visualizations, 
+            then progress through our carefully curated learning modules to master 
+            quantum computing concepts.
+            """
         }
-        content_mapper.map_content_section('overview', overview)
+        overview_key = content_mapper.map_content_section('overview', overview)
 
+        # Display overview content
         st.header(overview['title'])
         st.write(overview['description'])
+
+        # Display key features in an organized way
+        st.subheader("🚀 Key Features")
         for feature in overview['key_features']:
             st.markdown(f"- {feature}")
 
-    # Quantum States tab
+        # Add learning path section
+        st.subheader("📚 Learning Path")
+        st.write(overview['learning_path'])
+
+    # Placeholder for other tabs
     with tabs[1]:
-        quantum_states = {
-            'title': 'Quantum States',
-            'content': {
-                'introduction': """
-                Explore quantum states through our interactive Bloch sphere visualization 
-                and temporal mapping system.
-                """,
-                'features': [
-                    'Real-time state manipulation',
-                    'Holographic state representation',
-                    'Temporal evolution tracking',
-                    'Interactive measurement simulation'
-                ]
-            }
-        }
-        content_mapper.map_content_section('quantum_states', quantum_states)
+        st.header("Quantum States")
+        st.write("Content coming soon...")
 
-        st.header(quantum_states['title'])
-        st.write(quantum_states['content']['introduction'])
-        for feature in quantum_states['content']['features']:
-            st.markdown(f"- {feature}")
-
-    # System Architecture tab
     with tabs[2]:
-        architecture = {
-            'title': 'System Architecture',
-            'components': [
-                {
-                    'name': 'Holographic Engine',
-                    'description': 'Powers multi-dimensional content representation'
-                },
-                {
-                    'name': 'Temporal Index',
-                    'description': 'Manages time-based content organization'
-                },
-                {
-                    'name': 'Quantum Simulator',
-                    'description': 'Provides quantum state visualization'
-                }
-            ]
-        }
-        content_mapper.map_content_section('architecture', architecture)
+        st.header("System Architecture")
+        st.write("Content coming soon...")
 
-        st.header(architecture['title'])
-        for component in architecture['components']:
-            st.subheader(component['name'])
-            st.write(component['description'])
-
-    # Learning Resources tab
     with tabs[3]:
-        resources = {
-            'title': 'Learning Resources',
-            'categories': [
-                {
-                    'name': 'Beginner Track',
-                    'topics': ['Quantum Basics', 'State Vectors', 'Measurements']
-                },
-                {
-                    'name': 'Advanced Track',
-                    'topics': ['Quantum Algorithms', 'Error Correction', 'Quantum Protocols']
-                },
-                {
-                    'name': 'Research Track',
-                    'topics': ['Latest Papers', 'Research Tools', 'Collaboration Portal']
-                }
-            ]
-        }
-        content_mapper.map_content_section('resources', resources)
+        st.header("Learning Resources")
+        st.write("Content coming soon...")
 
-        st.header(resources['title'])
-        for category in resources['categories']:
-            with st.expander(category['name']):
-                for topic in category['topics']:
-                    st.markdown(f"- {topic}")
-
-    # Research Portal tab
     with tabs[4]:
-        research = {
-            'title': 'Research Portal',
-            'areas': [
-                {
-                    'name': 'Current Projects',
-                    'items': ['Quantum Machine Learning', 'Error Correction', 'Quantum Chemistry']
-                },
-                {
-                    'name': 'Collaboration Tools',
-                    'items': ['Project Workspace', 'Data Sharing', 'Version Control']
-                }
-            ]
-        }
-        content_mapper.map_content_section('research', research)
-
-        st.header(research['title'])
-        for area in research['areas']:
-            st.subheader(area['name'])
-            for item in area['items']:
-                st.markdown(f"- {item}")
+        st.header("Research Portal")
+        st.write("Content coming soon...")
 
 if __name__ == "__main__":
     main()
