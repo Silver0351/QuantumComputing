@@ -16,6 +16,10 @@ from components.quantum_simulator.communication.fractal_comm import FractalCommu
 from components.quantum_simulator.utils.glossary_manager import GlossaryManager
 from components.quantum_simulator.utils.curve_encoder import encode_instructions
 from components.quantum_simulator.system.daemon_processor import Daemon
+from components.quantum_simulator.data_processors.flubber_system import DancingFlubberDataSystem
+from components.quantum_simulator.data_processors.data_siphoner import DataSiphoner
+from components.quantum_simulator.utils.fractal_interpreter import execute_from_fractal
+from components.quantum_simulator.utils.steganography import encode_with_steganography_and_error_detection, decode_with_error_detection
 
 logger = logging.getLogger(__name__)
 
@@ -42,6 +46,8 @@ def render_virtual_environment():
         st.session_state.fractal_comm = FractalCommunication()
         st.session_state.glossary_manager = GlossaryManager()
         st.session_state.daemon = Daemon()
+        st.session_state.flubber_system = DancingFlubberDataSystem()
+        st.session_state.data_siphoner = DataSiphoner()
         st.session_state.daemon.start()
 
     # Create tabs for different components
@@ -51,7 +57,8 @@ def render_virtual_environment():
         "Communication",
         "Visualization",
         "Diagnostics",
-        "System Monitor"
+        "System Monitor",
+        "Advanced Features"
     ])
 
     # System Initialization Tab
@@ -77,6 +84,10 @@ def render_virtual_environment():
     # System Monitor Tab
     with tabs[5]:
         render_system_monitor_tab()
+
+    # Advanced Features Tab
+    with tabs[6]:
+        render_advanced_features_tab()
 
 def render_initialization_tab():
     """Render system initialization interface"""
@@ -104,7 +115,8 @@ def render_data_processing_tab():
     if st.session_state.matrix_init.initialization_status:
         test_type = st.selectbox(
             "Select Test Type",
-            ["Tone Decoding", "Audio Processing", "Visual Encoding", "Curve Encoding"]
+            ["Tone Decoding", "Audio Processing", "Visual Encoding", "Curve Encoding",
+             "Flubber Data System", "Data Siphoning", "Steganography"]
         )
 
         if test_type == "Tone Decoding":
@@ -133,6 +145,39 @@ def render_data_processing_tab():
                 st.success(f"Encoded Parameters: {result}")
             except Exception as e:
                 st.error(f"Encoding Error: {str(e)}")
+
+        elif test_type == "Flubber Data System":
+            st.markdown("##### 🌊 Dancing Flubber Encoding Test")
+            test_data = b"Hello, Flubber!"
+            try:
+                flubber = st.session_state.flubber_system
+                video_path, audio_path = flubber.encode_data(test_data, None, None)
+                decoded = flubber.decode_data(video_path, audio_path)
+                st.success(f"Flubber Test Result: {decoded}")
+            except Exception as e:
+                st.error(f"Flubber Error: {str(e)}")
+
+        elif test_type == "Data Siphoning":
+            st.markdown("##### 📥 Data Siphon Test")
+            try:
+                siphoner = st.session_state.data_siphoner
+                test_data = [{'type': 'text', 'size': 1000, 'priority': 5}] * 100
+                siphoner.compile_data(test_data)
+                audio_data, samplerate = siphoner.encode_to_audio()
+                decoded = siphoner.decode_from_audio(audio_data, samplerate)
+                st.success("Data siphon test completed successfully")
+            except Exception as e:
+                st.error(f"Siphon Error: {str(e)}")
+
+        elif test_type == "Steganography":
+            st.markdown("##### 🔒 Steganography Test")
+            test_message = "Secret quantum message"
+            try:
+                encoded = encode_with_steganography_and_error_detection(test_message)
+                decoded = decode_with_error_detection(encoded)
+                st.success(f"Steganography Test Result: {decoded}")
+            except Exception as e:
+                st.error(f"Steganography Error: {str(e)}")
 
 def render_communication_tab():
     """Render communication system interface"""
@@ -217,3 +262,34 @@ def render_system_monitor_tab():
         if st.button("Run Backup Task"):
             daemon.add_instruction("RUN backup", "Backup test data")
             st.success("Backup task initiated")
+
+def render_advanced_features_tab():
+    """Render advanced features interface"""
+    st.markdown("#### 🔧 Advanced Features")
+
+    if st.session_state.matrix_init.initialization_status:
+        feature_type = st.selectbox(
+            "Select Feature",
+            ["Fractal Code Execution", "Data Transformation"]
+        )
+
+        if feature_type == "Fractal Code Execution":
+            st.markdown("##### 🌀 Fractal Code Test")
+            try:
+                sample_fractal = "example_fractal_data" #This needs a proper fractal data structure
+                execute_from_fractal(sample_fractal)
+                st.success("Fractal code execution completed")
+            except Exception as e:
+                st.error(f"Fractal Execution Error: {str(e)}")
+
+        elif feature_type == "Data Transformation":
+            st.markdown("##### 🔄 Data Transform Test")
+            transform_types = [
+                "Quantum State",
+                "Classical Data",
+                "Hybrid Processing"
+            ]
+            selected_transform = st.selectbox("Transform Type", transform_types)
+            if st.button("Run Transform"):
+                st.info(f"Selected transform: {selected_transform}")
+                st.success("Transform simulation complete")
