@@ -62,55 +62,10 @@ def render_quantum_states_section():
         classical physics give way to a fascinating world where particles can exist in multiple 
         states simultaneously, information can be instantly transmitted across any distance, and 
         computation takes on entirely new dimensions.
-
-        #### 💫 The Quantum Revolution
-
-        Imagine a world where a single particle can travel through multiple paths simultaneously, 
-        where information can be encoded in ways that classical computers could never achieve. 
-        This is the world of quantum computing, and it's not science fiction – it's the technology 
-        we're developing right now.
-
-        Our quantum computing platform harnesses three remarkable principles that seem to defy 
-        our everyday understanding of reality:
-
-        1. **The Magic of Superposition**
-           In our classical world, a coin can be either heads or tails. But in the quantum realm, 
-           it can be both simultaneously! This isn't just a curious phenomenon – it's a powerful 
-           computational resource that allows us to:
-           - Process multiple possibilities simultaneously
-           - Explore vast solution spaces instantly
-           - Solve problems that would take classical computers millennia
-
-        2. **The Mystery of Entanglement**
-           Einstein called it "spooky action at a distance" – when two quantum particles become 
-           entangled, they share a deep connection that transcends space and time. Through this 
-           phenomenon, we can:
-           - Create unbreakable encryption keys
-           - Transmit information instantaneously
-           - Build quantum networks of unprecedented security
-
-        3. **The Power of Coherence**
-           Like a perfectly tuned orchestra, quantum states maintain their delicate harmony 
-           through coherence. This quantum harmony enables:
-           - Long-lasting quantum memories
-           - Complex quantum algorithms
-           - Error-resistant quantum operations
         """)
 
-        # Create two columns for visualization and controls
+        # Create interactive controls first
         vis_col1, vis_col2 = st.columns([3, 2])
-
-        with vis_col1:
-            st.markdown("""
-            #### 🎯 The Bloch Sphere: Your Window into the Quantum World
-
-            Below is a visualization of the Bloch sphere, a mathematical tool that helps us 
-            understand and manipulate quantum states. Watch how the quantum state (represented 
-            by the red arrow) responds to your controls:
-            """)
-
-            # Add Bloch sphere visualization component
-            render_quantum_bloch_sphere(theta, phi, amplitude)
 
         with vis_col2:
             st.markdown("""
@@ -137,57 +92,87 @@ def render_quantum_states_section():
                 help="Controls the strength of the quantum state - like adjusting the volume of a wave"
             )
 
-            # Calculate and display quantum state properties
-            prob_0 = np.cos(theta/2)**2
-            prob_1 = np.sin(theta/2)**2
-            phase = phi
-            coherence = amplitude * np.sin(theta)
-
+        with vis_col1:
             st.markdown("""
-            #### 📊 Quantum State Analysis
+            #### 🎯 The Bloch Sphere: Your Window into the Quantum World
 
-            As you manipulate the controls, observe how the quantum state evolves. The 
-            mathematical representation below captures the complete state of our quantum system:
+            Below is a visualization of the Bloch sphere, a mathematical tool that helps us 
+            understand and manipulate quantum states. Watch how the quantum state (represented 
+            by the red arrow) responds to your controls:
             """)
 
-            # Display quantum state in mathematical notation with explanation
-            st.markdown(f"""
-            ```
-            |ψ⟩ = {amplitude * np.cos(theta/2):.3f}|0⟩ + {amplitude * np.sin(theta/2):.3f}e^({phi:.2f}i)|1⟩
-            ```
-            This elegant equation describes a quantum superposition of two basic states, |0⟩ and |1⟩, 
-            with complex amplitudes that determine their relative strengths and phases.
-            """)
+            # Add Bloch sphere visualization component after controls are defined
+            render_quantum_bloch_sphere(theta, phi, amplitude)
 
-            # Create metrics with narrative context
-            met_col1, met_col2 = st.columns(2)
-
-            with met_col1:
-                st.metric(
-                    "Ground State (|0⟩)",
-                    f"{prob_0:.3f}",
-                    help="Probability of finding the system in its ground state"
-                )
-                st.metric(
-                    "Quantum Phase",
-                    f"{phase:.2f}π",
-                    help="The phase angle determines interference patterns"
-                )
-
-            with met_col2:
-                st.metric(
-                    "Excited State (|1⟩)",
-                    f"{prob_1:.3f}",
-                    help="Probability of finding the system in its excited state"
-                )
-                st.metric(
-                    "Coherence",
-                    f"{coherence:.3f}",
-                    help="Measures the quantum nature of the state"
-                )
-
-        # Continue with advanced concepts in a narrative style
+        #Rest of the content
         st.markdown("""
+        #### 💫 The Quantum Revolution
+
+        Imagine a world where a single particle can travel through multiple paths simultaneously, 
+        where information can be encoded in ways that classical computers could never achieve. 
+        This is the world of quantum computing, and it's not science fiction – it's the technology 
+        we're developing right now.
+
+        Our quantum computing platform harnesses three remarkable principles that seem to defy 
+        our everyday understanding of reality:
+        """)
+
+        # Calculate and display quantum state properties
+        prob_0 = np.cos(theta/2)**2
+        prob_1 = np.sin(theta/2)**2
+        phase = phi
+        coherence = amplitude * np.sin(theta)
+
+        metrics_col1, metrics_col2 = st.columns(2)
+
+        with metrics_col1:
+            st.metric(
+                "Ground State (|0⟩)",
+                f"{prob_0:.3f}",
+                help="Probability of finding the system in its ground state"
+            )
+            st.metric(
+                "Quantum Phase",
+                f"{phase:.2f}π",
+                help="The phase angle determines interference patterns"
+            )
+
+        with metrics_col2:
+            st.metric(
+                "Excited State (|1⟩)",
+                f"{prob_1:.3f}",
+                help="Probability of finding the system in its excited state"
+            )
+            st.metric(
+                "Coherence",
+                f"{coherence:.3f}",
+                help="Measures the quantum nature of the state"
+            )
+
+        st.markdown("""
+        1. **The Magic of Superposition**
+           In our classical world, a coin can be either heads or tails. But in the quantum realm, 
+           it can be both simultaneously! This isn't just a curious phenomenon – it's a powerful 
+           computational resource that allows us to:
+           - Process multiple possibilities simultaneously
+           - Explore vast solution spaces instantly
+           - Solve problems that would take classical computers millennia
+
+        2. **The Mystery of Entanglement**
+           Einstein called it "spooky action at a distance" – when two quantum particles become 
+           entangled, they share a deep connection that transcends space and time. Through this 
+           phenomenon, we can:
+           - Create unbreakable encryption keys
+           - Transmit information instantaneously
+           - Build quantum networks of unprecedented security
+
+        3. **The Power of Coherence**
+           Like a perfectly tuned orchestra, quantum states maintain their delicate harmony 
+           through coherence. This quantum harmony enables:
+           - Long-lasting quantum memories
+           - Complex quantum algorithms
+           - Error-resistant quantum operations
+
         #### 🔬 The Quantum Advantage
 
         As you've just experienced through the interactive Bloch sphere, quantum states possess 
