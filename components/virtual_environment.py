@@ -106,30 +106,6 @@ def render_virtual_environment():
     with tabs[7]:
         render_terminology_tab()
 
-def render_terminology_tab():
-    """Render terminology exploration interface"""
-    st.markdown("#### 📚 Quantum Terminology Explorer")
-
-    if st.session_state.matrix_init.initialization_status:
-        # Add some sample terms
-        initial_terms = st.text_input(
-            "Enter initial terms (comma-separated):",
-            "quantum state, superposition, entanglement"
-        ).split(',')
-        initial_terms = [term.strip() for term in initial_terms]
-
-        if st.button("Explore Terminology"):
-            try:
-                explorer = st.session_state.term_explorer
-                results = explorer.explore_terminology(initial_terms)
-
-                st.markdown("##### Term Relationships")
-                for perm, related in results[:5]:  # Show top 5 relationships
-                    st.write(f"**Terms:** {' → '.join(perm)}")
-                    st.write(f"Related concepts: {', '.join(related)}")
-            except Exception as e:
-                st.error(f"Terminology exploration error: {str(e)}")
-
 def render_advanced_features_tab():
     """Render advanced features interface"""
     st.markdown("#### 🔧 Advanced Features")
@@ -137,7 +113,9 @@ def render_advanced_features_tab():
     if st.session_state.matrix_init.initialization_status:
         feature_type = st.selectbox(
             "Select Feature",
-            ["Fractal Code Execution", "Data Transformation", "Pattern Analysis", "Tensor Analysis", "Cymatic Pattern Generation", "Spin Network Analysis", "Audio-Visual Processing"]
+            ["Fractal Code Execution", "Data Transformation", "Pattern Analysis", 
+             "Tensor Analysis", "Cymatic Pattern Generation", "Spin Network Analysis", 
+             "Audio-Visual Processing"]
         )
 
         if feature_type == "Fractal Code Execution":
@@ -195,24 +173,136 @@ def render_advanced_features_tab():
                         st.write(f"Factor matrix {i}:", factor)
                 except Exception as e:
                     st.error(f"Tensor Analysis Error: {str(e)}")
+
         elif feature_type == "Cymatic Pattern Generation":
             st.markdown("##### 🌀 Cymatic Pattern Generation")
+            tones = st.slider("Number of Tones", 1, 5, 3)
+            freq_range = st.slider("Frequency Range (Hz)", 1, 1000, (100, 500))
+
             if st.button("Generate Pattern"):
-                st.info("Generating cymatic pattern...") # Placeholder - needs actual implementation
-                st.success("Cymatic pattern generated.") # Placeholder
+                try:
+                    cymatic_data = [
+                        {
+                            'frequency': np.random.randint(freq_range[0], freq_range[1]),
+                            'amplitude': np.random.uniform(0.1, 1.0),
+                            'phase': np.random.uniform(0, 2*np.pi)
+                        } for _ in range(tones)
+                    ]
+
+                    # Generate pattern
+                    size = 100
+                    x = np.linspace(0, 1, size)
+                    y = np.linspace(0, 1, size)
+                    X, Y = np.meshgrid(x, y)
+                    pattern = np.zeros((size, size))
+
+                    for tone in cymatic_data:
+                        freq = tone['frequency']
+                        amp = tone['amplitude']
+                        phase = tone['phase']
+                        pattern += amp * np.sin(2 * np.pi * freq * X + phase) * np.sin(2 * np.pi * freq * Y + phase)
+
+                    st.image(pattern, caption="Generated Cymatic Pattern", use_column_width=True)
+                    st.success("Cymatic pattern generated successfully")
+                except Exception as e:
+                    st.error(f"Pattern Generation Error: {str(e)}")
 
         elif feature_type == "Spin Network Analysis":
             st.markdown("##### 🕸️ Spin Network Analysis")
+            num_qubits = st.slider("Number of Qubits", 2, 8, 4)
+
             if st.button("Analyze Network"):
-                st.info("Analyzing spin network...") # Placeholder - needs actual implementation
-                st.success("Spin network analysis completed.") # Placeholder
+                try:
+                    # Initialize spin values
+                    initial_spins = np.random.choice([-1, 1], size=num_qubits)
+
+                    # Create graph structure
+                    graph_data = {
+                        'nodes': [{'id': i, 'spin': spin} for i, spin in enumerate(initial_spins)],
+                        'edges': [(i, (i+1) % num_qubits) for i in range(num_qubits)]
+                    }
+
+                    # Display network information
+                    st.write("Spin Configuration:", initial_spins)
+                    st.write("Network Edges:", graph_data['edges'])
+
+                    # Calculate basic network properties
+                    total_spin = np.sum(initial_spins)
+                    spin_correlation = np.mean([initial_spins[i] * initial_spins[(i+1)%num_qubits] 
+                                             for i in range(num_qubits)])
+
+                    st.write("Total Spin:", total_spin)
+                    st.write("Nearest-Neighbor Correlation:", spin_correlation)
+
+                    st.success("Spin network analysis completed")
+                except Exception as e:
+                    st.error(f"Network Analysis Error: {str(e)}")
 
         elif feature_type == "Audio-Visual Processing":
             st.markdown("##### 🎧 Audio-Visual Processing")
-            if st.button("Process Audio-Visual Data"):
-                st.info("Processing audio-visual data...") # Placeholder - needs actual implementation
-                st.success("Audio-visual processing completed.") # Placeholder
+            input_type = st.selectbox("Input Type", ["Tone Generation", "Pattern Mapping"])
 
+            if input_type == "Tone Generation":
+                freq = st.slider("Frequency (Hz)", 20, 2000, 440)
+                duration = st.slider("Duration (s)", 0.1, 2.0, 0.5)
+
+                if st.button("Generate and Process"):
+                    try:
+                        # Generate tone
+                        t = np.linspace(0, duration, int(44100 * duration))
+                        tone = np.sin(2 * np.pi * freq * t)
+
+                        # Process tone
+                        analyzer = st.session_state.tone_analyzer
+                        freq_analysis = analyzer.analyze_tone(tone)
+
+                        st.write("Frequency Analysis:", freq_analysis)
+                        st.success("Audio processing completed")
+                    except Exception as e:
+                        st.error(f"Audio Processing Error: {str(e)}")
+
+            else:  # Pattern Mapping
+                pattern_size = st.slider("Pattern Size", 10, 100, 50)
+
+                if st.button("Generate Pattern"):
+                    try:
+                        # Generate 2D pattern
+                        pattern = np.random.rand(pattern_size, pattern_size)
+
+                        # Map to audio parameters
+                        frequencies = np.mean(pattern, axis=0) * 1000 + 200  # Map to 200-1200 Hz
+                        amplitudes = np.mean(pattern, axis=1)
+
+                        st.write("Average Frequency:", np.mean(frequencies))
+                        st.write("Amplitude Range:", [np.min(amplitudes), np.max(amplitudes)])
+                        st.image(pattern, caption="Generated Pattern", use_column_width=True)
+                        st.success("Pattern mapping completed")
+                    except Exception as e:
+                        st.error(f"Pattern Mapping Error: {str(e)}")
+
+def render_terminology_tab():
+    """Render terminology exploration interface"""
+    st.markdown("#### 📚 Quantum Terminology Explorer")
+
+    if st.session_state.matrix_init.initialization_status:
+        # Add some sample terms
+        initial_terms = st.text_input(
+            "Enter initial terms (comma-separated):",
+            "quantum state, superposition, entanglement"
+        ).split(',')
+        initial_terms = [term.strip() for term in initial_terms]
+
+        if st.button("Explore Terminology"):
+            try:
+                explorer = st.session_state.term_explorer
+                results = explorer.explore_terminology(initial_terms)
+
+                st.markdown("##### Term Relationships")
+                for perm, related in results[:5]:  # Show top 5 relationships
+                    st.write(f"**Terms:** {' → '.join(perm)}")
+                    st.write(f"Related concepts: {', '.join(related)}")
+            except Exception as e:
+                st.error(f"Terminology exploration error: {str(e)}")
 
 def render_initialization_tab():
     """Render system initialization interface"""
