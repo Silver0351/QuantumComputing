@@ -1,6 +1,7 @@
 import streamlit as st
 from components.state_indexer import content_mapper
 from datetime import datetime
+import time  # Add time import for sleep
 
 def test_overview_content():
     """Test overview content in staging environment"""
@@ -85,21 +86,28 @@ def render_secret_app():
     # Test content in staging first
     header_key, overview_key = test_overview_content()
 
+    # Create a container for promotion status
+    status_container = st.empty()
+
     # Verify content in staging before promoting to production
     if st.sidebar.button("Promote to Production"):
-        try:
-            promotion_success = (content_mapper.promote_from_staging(header_key) and 
-                               content_mapper.promote_from_staging(overview_key))
+        with st.spinner("Promoting content to production..."):
+            try:
+                # Clear previous content
+                status_container.empty()
 
-            if promotion_success:
-                st.success("Content successfully promoted to production!")
-                # Force refresh after successful promotion
-                st.rerun()
-            else:
-                st.error("Error promoting content to production")
-        except Exception as e:
-            st.error(f"Error during promotion: {str(e)}")
-            return
+                promotion_success = (content_mapper.promote_from_staging(header_key) and 
+                                   content_mapper.promote_from_staging(overview_key))
+
+                if promotion_success:
+                    status_container.success("Content successfully promoted to production! Refreshing page...")
+                    time.sleep(1)  # Brief pause to show the message
+                    st.rerun()
+                else:
+                    status_container.error("Error promoting content to production")
+            except Exception as e:
+                status_container.error(f"Error during promotion: {str(e)}")
+                return
 
     try:
         # Display content from either staging or production
@@ -107,7 +115,7 @@ def render_secret_app():
         overview_data = content_mapper.retrieve_content(overview_key)
 
         if header_data is None or overview_data is None:
-            st.error("Error retrieving content. Please ensure content is available in staging or production.")
+            status_container.error("Error retrieving content. Please ensure content is available in staging or production.")
             return
 
         # Display header with safe access
@@ -169,7 +177,7 @@ def render_secret_app():
             st.write("Content coming soon...")
 
     except Exception as e:
-        st.error(f"Error rendering content: {str(e)}")
+        status_container.error(f"Error rendering content: {str(e)}")
 
 def main():
     """Main application entry point"""
