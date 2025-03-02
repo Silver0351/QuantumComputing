@@ -46,14 +46,73 @@ def verify_installation():
 def scan_package_with_opswat(package_data: bytes, package_name: str) -> dict:
     """Scan package with OPSWAT before allowing download"""
     try:
-        logger.info(f"Scanning package {package_name} with OPSWAT")
-        # TODO: Implement actual OPSWAT scanning
-        # For now return mock results
+        logger.info(f"Scanning package {package_name} with OPSWAT MetaDefender")
+
+        # Import required libraries
+        import requests
+        import hashlib
+        import os
+
+        # Get OPSWAT API key from environment
+        api_key = os.getenv('OPSWAT_API_KEY')
+        if not api_key:
+            raise ValueError("OPSWAT API key not found in environment")
+
+        # Calculate file hash
+        file_hash = hashlib.sha256(package_data).hexdigest()
+
+        # OPSWAT API endpoints
+        base_url = "https://api.metadefender.com/v4"
+        headers = {
+            "apikey": api_key,
+            "Content-Type": "application/octet-stream"
+        }
+
+        # First check if file was already scanned
+        hash_lookup_url = f"{base_url}/hash/{file_hash}"
+        response = requests.get(hash_lookup_url, headers=headers)
+
+        if response.status_code == 404:  # File not previously scanned
+            # Upload file for scanning
+            scan_url = f"{base_url}/file"
+            response = requests.post(
+                scan_url,
+                headers=headers,
+                data=package_data
+            )
+
+            if response.status_code != 200:
+                raise Exception(f"Failed to initiate scan: {response.text}")
+
+            data_id = response.json().get("data_id")
+
+            # Poll for results (wait up to 30 seconds)
+            for _ in range(30):
+                result_url = f"{base_url}/file/{data_id}"
+                result = requests.get(result_url, headers=headers)
+
+                if result.status_code == 200:
+                    scan_result = result.json()
+                    if scan_result.get("scan_results", {}).get("progress_percentage") == 100:
+                        break
+
+                time.sleep(1)
+
+            scan_data = result.json()
+        else:  # File was previously scanned
+            scan_data = response.json()
+
+        # Process scan results
+        scan_results = scan_data.get("scan_results", {})
+        total_avs = scan_results.get("total_avs", 0)
+        total_detected = scan_results.get("total_detected", 0)
+
         return {
             'scanned': True,
-            'clean': True,
+            'clean': total_detected == 0,
             'scan_time': time.time(),
-            'threats_found': 0,
+            'threats_found': total_detected,
+            'engines_used': total_avs,
             'package_data': package_data  # Store the package data with scan results
         }
     except Exception as e:
@@ -876,7 +935,7 @@ def render_quantum_states_section():
 
         When combined with our Tonal Gibberlink System, this creates an impenetrable 
         security framework that transcends traditional limitations and ensures absolute 
-        system dominance.
+        system dominance`.
         """)
 
         # Add interactive security demonstration
