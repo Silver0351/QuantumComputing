@@ -3,6 +3,7 @@ from components.state_indexer import content_mapper
 from datetime import datetime
 import time
 import logging
+import numpy as np  # Add numpy import for quantum state calculations
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -160,10 +161,88 @@ def render_secret_app():
             for benefit in learning_journey.get('benefits', []):
                 st.markdown(f"- {benefit}")
 
-        # Placeholder for other tabs
+        # Quantum States tab with interactive content
         with tabs[1]:
             st.header("Quantum States")
-            st.write("Content coming soon...")
+
+            st.markdown("""
+            ### Understanding Quantum States
+
+            Quantum states are the foundation of quantum computing. They represent the mathematical 
+            description of quantum systems and their properties.
+
+            #### Key Concepts:
+            """)
+
+            # Create columns for layout
+            col1, col2 = st.columns(2)
+
+            with col1:
+                st.markdown("""
+                🔸 **Superposition**
+                - A quantum state can exist in multiple states simultaneously
+                - Represented as a linear combination of basis states
+                - Collapses to a classical state upon measurement
+
+                🔸 **Quantum Bits (Qubits)**
+                - The fundamental unit of quantum information
+                - Can be in state |0⟩, |1⟩, or any superposition
+                - Visualized on the Bloch sphere
+                """)
+
+            with col2:
+                st.markdown("""
+                🔸 **Entanglement**
+                - Quantum correlation between multiple qubits
+                - Einstein's "spooky action at a distance"
+                - Key resource for quantum algorithms
+
+                🔸 **Quantum Measurement**
+                - Process of observing quantum states
+                - Changes the state irreversibly
+                - Yields probabilistic outcomes
+                """)
+
+            # Interactive demonstration section
+            st.markdown("### 🎮 Interactive Demonstrations")
+
+            # Add simple qubit state selector
+            st.subheader("Explore Qubit States")
+            theta = st.slider("θ (Theta)", 0.0, np.pi, np.pi/2, 0.1,
+                                help="Rotation angle from |0⟩ state (polar angle)")
+            phi = st.slider("φ (Phi)", 0.0, 2*np.pi, 0.0, 0.1,
+                               help="Phase angle (azimuthal angle)")
+
+            # State description
+            st.markdown(f"""
+            Current quantum state:
+            ```
+            |ψ⟩ = cos(θ/2)|0⟩ + e^(iφ)sin(θ/2)|1⟩
+            ```
+
+            This represents a single qubit state with:
+            - Probability of measuring |0⟩: {np.cos(theta/2)**2:.3f}
+            - Probability of measuring |1⟩: {np.sin(theta/2)**2:.3f}
+            """)
+
+            # Visualization section
+            st.markdown("### 📊 Visualizations")
+            st.info("""
+            The Bloch sphere visualization will be rendered here, showing the current
+            state vector based on the selected θ and φ angles.
+
+            - The blue arrow represents the quantum state vector
+            - |0⟩ is at the top of the sphere
+            - |1⟩ is at the bottom of the sphere
+            """)
+
+            # Resources section
+            st.markdown("### 📚 Additional Resources")
+            st.markdown("""
+            - [📖 Quantum Computing Primer](https://quantum-computing.ibm.com/composer/docs/iqx/guide/)
+            - [🎥 Video: Understanding Quantum States](https://www.youtube.com/watch?v=ZqF-9kJAyGM)
+            - [📑 Research Paper: Quantum State Tomography](https://arxiv.org/abs/quant-ph/0302028)
+            """)
 
         with tabs[2]:
             st.header("System Architecture")
