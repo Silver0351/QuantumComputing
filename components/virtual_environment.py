@@ -758,7 +758,7 @@ def render_terminology_tab():
         initial_terms = st.text_input(
             "Enter initial terms (comma-separated):",
             "quantum state, superposition, entanglement"
-        ).split(',')
+).split(',')
         initial_terms = [term.strip() for term in initial_terms]
 
         if st.button("Explore Terminology"):
@@ -825,7 +825,7 @@ def render_initialization_tab():
                     st.error(f"Initialization failed: {str(e)}")
         else:
             if st.button("Reset System"):
-                st.sessionstate.initialization_status = False
+                st.session_state.initialization_status = False
                 st.warning("System reset. Please re-initialize.")
 
     # Only show additional controls if system is initialized
