@@ -437,43 +437,41 @@ Effect: Traditional security measures rendered
             <div style='background-color: rgba(25, 25, 112, 0.15);
                       padding: 20px; border-radius: 10px; margin: 15px 0;
                       box-shadow: 0 4px 8px rgba(0,0,0,0.1);'>
-                <h4 style='color: #1e3c72; margin: 0 0 15px 0;'>Bloch Sphere Neural Network</h4>
+                <h4 style='color: #1e3c72; margin: 0 0 15px 0;'>Nested Bloch Sphere Network</h4>
                 <pre style='background-color: rgba(255,255,255,0.9);
                           padding: 15px; border-radius: 5px; font-family: monospace;'>
-┌──────────────────────┐
-│    Quantum Layer     │      ↑
-│   ⊗ ──⊛── ⊗ ──⊛     │    Bloch
-│   ╱  ╲╱  ╱  ╲╱      │   Sphere
-│  ⊛ ── ⊗ ── ⊛        │    Layer
-└──────────────────────┘      ↓
-       ↑    ↑    ↑
-┌──────────────────────┐
-│    Neural Layer      │      ↑
-│   □ ──■── □ ──■     │   Neural
-│   ╱  ╲╱  ╱  ╲╱      │  Pattern
-│  ■ ── □ ── ■        │   Layer
-└──────────────────────┘      ↓
-       ↑    ↑    ↑
-┌──────────────────────┐
-│   Temporal Layer     │      ↑
-│   ◇ ──◆── ◇ ──◆     │  Time
-│   ╱  ╲╱  ╱  ╲╱      │  State
-│  ◆ ── ◇ ── ◆        │  Layer
-└──────────────────────┘      ↓
+      ┌────────── Quantum Meta-State ──────────┐
+      │      ┌─── Bloch Network ────┐         │
+      │      │    ⊗───⊛───⊗        │         │
+      │      │    │╲ ╱│╲ ╱│        │         │
+      │      │    ⊛─⊗─⊛─⊗─⊛        │         │
+      │      │    │╱ ╲│╱ ╲│        │         │
+      │      │    ⊗───⊛───⊗        │         │
+      │      └──────────────────────┘         │
+      │  ┌───────────┐      ┌───────────┐     │
+      │  │  Neural   │      │ Temporal  │     │
+      │  │  Sphere   │      │  Sphere   │     │
+      │  │  □──■──□  │      │  ◇──◆──◇  │     │
+      │  │  │╲╱│╲╱│  │  ←→  │  │╲╱│╲╱│  │     │
+      │  │  ■──□──■  │      │  ◆──◇──◆  │     │
+      │  └───────────┘      └───────────┘     │
+      └────────────────────────────────────────┘
 
-⊗,⊛ : Bloch Sphere States (|ψ⟩)
-□,■ : Neural Processing Nodes
-◇,◆ : Temporal State Vectors
+Symbols:
+⊗,⊛ : Quantum States    │ □,■ : Neural Nodes
+◇,◆ : Temporal States   │ ←→ : State Synchronization
 
-Active States: {int(neural_density * 10)}
-Neural Paths: {int(neural_density * coherence_factor * 100)}
-Coherence: {quantum_stability:.2f}
+Network Stats:
+Active States    : {int(neural_density * 10)}
+Neural Paths     : {int(neural_density * coherence_factor * 100)}
+Quantum Coherence: {quantum_stability:.2f}
                 </pre>
                 <div style='font-size: 0.9em; color: #666; margin-top: 10px;'>
-                Multi-layer quantum-neural architecture:
-                - Quantum Layer: Bloch sphere quantum states in superposition
-                - Neural Layer: Adaptive neural pathways for pattern processing
-                - Temporal Layer: Time-state management and synchronization
+                Nested quantum-neural architecture featuring:
+                - Meta-state encapsulation of quantum networks
+                - Synchronized neural and temporal processing
+                - Multi-dimensional state interactions
+                - Holographic temporal mapping
                 </div>
             </div>
             """, unsafe_allow_html=True)
