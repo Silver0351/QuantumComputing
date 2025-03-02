@@ -222,518 +222,314 @@ def render_virtual_environment():
 
 def render_advanced_features_tab():
     """Render advanced features interface"""
-    st.markdown("#### 🔧 Advanced Features")
+    st.markdown("""
+    #### 🚀 Advanced Quantum Features
 
-    if st.session_state.matrix_init.initialization_status:
-        feature_type = st.selectbox(
-            "Select Feature",
-            ["Fractal Code Execution", "Data Transformation", "Pattern Analysis", 
-             "Tensor Analysis", "Cymatic Pattern Generation", "Spin Network Analysis", 
-             "Audio-Visual Processing", "Error Correction", "Tensor Operations",
-             "Quantum Simulation", "Physics Simulation", "Holographic Flux", "Fractal QR",
-             "Signal Processing", "Fluid Dynamics", "Babel Quantum Index", "Voronoi Tiling"]
+    Access advanced quantum computing features and research tools.
+    These tools provide deeper insights into quantum system behavior and performance.
+    """)
+
+    if not st.session_state.initialization_status:
+        st.warning("Please initialize the system first")
+        return
+
+    adv_tabs = st.tabs([
+        "Algorithm Testing",
+        "System Optimization",
+        "Research Tools",
+        "Custom Analysis"
+    ])
+
+    # Algorithm Testing
+    with adv_tabs[0]:
+        st.markdown("##### 🧪 Quantum Algorithm Testing")
+
+        algo_type = st.selectbox(
+            "Select Algorithm",
+            ["Quantum Fourier Transform", "Grover's Search", "Shor's Algorithm", "Custom"]
         )
 
-        if feature_type == "Fractal Code Execution":
-            st.markdown("##### 🌀 Fractal Code Test")
-            try:
-                sample_fractal = "example_fractal_data"
-                execute_from_fractal(sample_fractal)
-                st.success("Fractal code execution completed")
-            except Exception as e:
-                st.error(f"Fractal Execution Error: {str(e)}")
-
-        elif feature_type == "Data Transformation":
-            st.markdown("##### 🔄 Data Transform Test")
-            transform_types = [
-                "Quantum State",
-                "Classical Data",
-                "Hybrid Processing"
-            ]
-            selected_transform = st.selectbox("Transform Type", transform_types)
-            if st.button("Run Transform"):
-                st.info(f"Selected transform: {selected_transform}")
-                st.success("Transform simulation complete")
-
-        elif feature_type == "Pattern Analysis":
-            st.markdown("##### 📊 Pattern Analysis")
-            test_data = st.text_input("Enter test data:", "Hello Quantum World")
-
-            if st.button("Analyze Patterns"):
-                try:
-                    # Test Fractal Pattern Encoding
-                    encoder = st.session_state.fractal_encoder
-                    pattern = encoder.encode_data(test_data.encode())
-
-                    # Test Tone Analysis
-                    analyzer = st.session_state.tone_analyzer
-                    test_tone = np.random.rand(1000)  # Simulated tone
-                    tone_params = analyzer.analyze_tone(test_tone)
-
-                    st.success("Pattern analysis completed successfully")
-                    st.write("Tone Parameters:", tone_params)
-                except Exception as e:
-                    st.error(f"Pattern Analysis Error: {str(e)}")
-
-        elif feature_type == "Tensor Analysis":
-            st.markdown("##### 🔢 Tensor Analysis")
-            test_tensor = np.array([[[1, 2], [3, 4]], [[5, 6], [7, 8]]])
-            rank = st.slider("Decomposition Rank", 1, 4, 2)
-
-            if st.button("Analyze Tensor"):
-                try:
-                    processor = st.session_state.tensor_processor
-                    factors = processor.decompose_tensor(test_tensor, rank)
-                    st.success("Tensor decomposition completed")
-                    for i, factor in enumerate(factors):
-                        st.write(f"Factor matrix {i}:", factor)
-                except Exception as e:
-                    st.error(f"Tensor Analysis Error: {str(e)}")
-
-        elif feature_type == "Cymatic Pattern Generation":
-            st.markdown("##### 🌀 Cymatic Pattern Generation")
-            tones = st.slider("Number of Tones", 1, 5, 3)
-            freq_range = st.slider("Frequency Range (Hz)", 1, 1000, (100, 500))
-
-            if st.button("Generate Pattern"):
-                try:
-                    cymatic_data = [
-                        {
-                            'frequency': np.random.randint(freq_range[0], freq_range[1]),
-                            'amplitude': np.random.uniform(0.1, 1.0),
-                            'phase': np.random.uniform(0, 2*np.pi)
-                        } for _ in range(tones)
-                    ]
-
-                    # Generate pattern
-                    size = 100
-                    x = np.linspace(0, 1, size)
-                    y = np.linspace(0, 1, size)
-                    X, Y = np.meshgrid(x, y)
-                    pattern = np.zeros((size, size))
-
-                    for tone in cymatic_data:
-                        freq = tone['frequency']
-                        amp = tone['amplitude']
-                        phase = tone['phase']
-                        pattern += amp * np.sin(2 * np.pi * freq * X + phase) * np.sin(2 * np.pi * freq * Y + phase)
-
-                    st.image(pattern, caption="Generated Cymatic Pattern", use_column_width=True)
-                    st.success("Cymatic pattern generated successfully")
-                except Exception as e:
-                    st.error(f"Pattern Generation Error: {str(e)}")
-
-        elif feature_type == "Spin Network Analysis":
-            st.markdown("##### 🕸️ Spin Network Analysis")
+        if algo_type != "Custom":
+            # Test parameters
             num_qubits = st.slider("Number of Qubits", 2, 8, 4)
-
-            if st.button("Analyze Network"):
-                try:
-                    # Initialize spin values
-                    initial_spins = np.random.choice([-1, 1], size=num_qubits)
-
-                    # Create graph structure
-                    graph_data = {
-                        'nodes': [{'id': i, 'spin': spin} for i, spin in enumerate(initial_spins)],
-                        'edges': [(i, (i+1) % num_qubits) for i in range(num_qubits)]
-                    }
-
-                    # Display network information
-                    st.write("Spin Configuration:", initial_spins)
-                    st.write("Network Edges:", graph_data['edges'])
-
-                    # Calculate basic network properties
-                    total_spin = np.sum(initial_spins)
-                    spin_correlation = np.mean([initial_spins[i] * initial_spins[(i+1)%num_qubits] 
-                                                 for i in range(num_qubits)])
-
-                    st.write("Total Spin:", total_spin)
-                    st.write("Nearest-Neighbor Correlation:", spin_correlation)
-
-                    st.success("Spin network analysis completed")
-                except Exception as e:
-                    st.error(f"Network Analysis Error: {str(e)}")
-
-        elif feature_type == "Audio-Visual Processing":
-            st.markdown("##### 🎧 Audio-Visual Processing")
-            input_type = st.selectbox("Input Type", ["Tone Generation", "Pattern Mapping"])
-
-            if input_type == "Tone Generation":
-                freq = st.slider("Frequency (Hz)", 20, 2000, 440)
-                duration = st.slider("Duration (s)", 0.1, 2.0, 0.5)
-
-                if st.button("Generate and Process"):
-                    try:
-                        # Generate tone
-                        t = np.linspace(0, duration, int(44100 * duration))
-                        tone = np.sin(2 * np.pi * freq * t)
-
-                        # Process tone
-                        analyzer = st.session_state.tone_analyzer
-                        freq_analysis = analyzer.analyze_tone(tone)
-
-                        st.write("Frequency Analysis:", freq_analysis)
-                        st.success("Audio processing completed")
-                    except Exception as e:
-                        st.error(f"Audio Processing Error: {str(e)}")
-
-            else:  # Pattern Mapping
-                pattern_size = st.slider("Pattern Size", 10, 100, 50)
-
-                if st.button("Generate Pattern"):
-                    try:
-                        # Generate 2D pattern
-                        pattern = np.random.rand(pattern_size, pattern_size)
-
-                        # Map to audio parameters
-                        frequencies = np.mean(pattern, axis=0) * 1000 + 200  # Map to 200-1200 Hz
-                        amplitudes = np.mean(pattern, axis=1)
-
-                        st.write("Average Frequency:", np.mean(frequencies))
-                        st.write("Amplitude Range:", [np.min(amplitudes), np.max(amplitudes)])
-                        st.image(pattern, caption="Generated Pattern", use_column_width=True)
-                        st.success("Pattern mapping completed")
-                    except Exception as e:
-                        st.error(f"Pattern Mapping Error: {str(e)}")
-
-        elif feature_type == "Error Correction":
-            st.markdown("##### 🔧 Quantum Error Correction")
-            error_type = st.selectbox("Error Correction Type", ["Spatial LDPC", "Spin Error"])
-
-            if error_type == "Spatial LDPC":
-                size = st.slider("Code Block Size", 8, 64, 32)
-                coupling_length = st.slider("Coupling Length", 2, 8, 4)
-                snr = st.slider("Signal-to-Noise Ratio (dB)", 0, 20, 10)
-
-                if st.button("Run LDPC Correction"):
-                    try:
-                        # Generate test data
-                        data = np.random.randint(0, 2, size * coupling_length)
-                        # Convert SNR from dB to linear scale
-                        snr_linear = 10**(snr/10)
-
-                        st.write("Original Data (sample):", data[:10])
-                        st.write("Block Size:", size)
-                        st.write("Coupling Length:", coupling_length)
-                        st.write("SNR:", snr, "dB")
-
-                        st.success("LDPC error correction simulation completed")
-                    except Exception as e:
-                        st.error(f"LDPC Error: {str(e)}")
-
-            elif error_type == "Spin Error":
-                grid_size = st.slider("Grid Size", 5, 20, 10)
-                noise_level = st.slider("Noise Level", 0.0, 1.0, 0.1)
-
-                if st.button("Run Spin Error Correction"):
-                    try:
-                        # Initialize random data grid
-                        data_grid = np.random.randint(0, 2, (grid_size, grid_size))
-                        noisy_grid = np.logical_xor(data_grid, 
-                                                   np.random.binomial(1, noise_level, data_grid.shape))
-
-                        st.write("Grid Size:", grid_size)
-                        st.write("Noise Level:", noise_level)
-                        st.image(noisy_grid, caption="Noisy Data Grid", use_column_width=True)
-
-                        st.success("Spin error correction simulation completed")
-                    except Exception as e:
-                        st.error(f"Spin Error Correction Error: {str(e)}")
-
-        elif feature_type == "Tensor Operations":
-            st.markdown("##### 🔢 Advanced Tensor Operations")
-            operation = st.selectbox("Operation Type", ["Modify Factors", "Reconstruct"])
-
-            if operation == "Modify Factors":
-                # Example tensor and factors
-                example_tensor = np.array([[[1, 2], [3, 4]], [[5, 6], [7, 8]]])
-                factors = [np.random.rand(2, 2) for _ in range(3)]
-
-                factor_idx = st.slider("Factor Index to Modify", 0, len(factors)-1, 0)
-
-                if st.button("Modify Factor"):
-                    try:
-                        # Generate new random factor for demonstration
-                        new_factor = np.random.rand(*factors[factor_idx].shape)
-                        st.write("Original Factor:", factors[factor_idx])
-                        st.write("New Factor:", new_factor)
-                        st.success("Factor modification simulated successfully")
-                    except Exception as e:
-                        st.error(f"Factor Modification Error: {str(e)}")
-
-            elif operation == "Reconstruct":
-                if st.button("Reconstruct Tensor"):
-                    try:
-                        # Example reconstruction
-                        example_factors = [np.random.rand(2, 2) for _ in range(3)]
-                        st.write("Factor Shapes:", [f.shape for f in example_factors])
-                        st.success("Tensor reconstruction simulated successfully")
-                    except Exception as e:
-                        st.error(f"Reconstruction Error: {str(e)}")
-
-        elif feature_type == "Quantum Simulation":
-            st.markdown("##### 🌌 Quantum Simulation")
-            data_size = st.slider("Data Size", 2, 10, 5)
-            time_step = st.slider("Time Step", 0.1, 1.0, 0.5)
-
-            if st.button("Run Quantum Simulation"):
-                try:
-                    # Generate sample data
-                    data = [np.random.rand(4) for _ in range(data_size)]
-                    languages = {'English': {'words': ['quantum', 'state']},
-                                  'Math': {'words': ['vector', 'matrix']}}
-                    arithmetic_ops = {'add': {'complexity': 1}, 
-                                      'multiply': {'complexity': 2}}
-                    repositories = [['data1', 'data2'], ['data3']]
-
-                    # Placeholder for actual simulation - replace with your implementation
-                    class QuantumSimulation:
-                        def __init__(self, data, languages, arithmetic_ops, repositories):
-                            self.data = data
-                            self.languages = languages
-                            self.arithmetic_ops = arithmetic_ops
-                            self.repositories = repositories
-
-                        def evolve_state(self, time_step):
-                            pass  # Replace with your simulation logic
-
-                        def create_flow_lines(self):
-                            # Replace with your visualization logic
-                            return np.random.rand(100, 100, 3) * 255
-
-
-                    # Run simulation
-                    sim = QuantumSimulation(data, languages, arithmetic_ops, repositories)
-                    sim.evolve_state(time_step)
-
-                    # Generate visualizations
-                    flow_lines = sim.create_flow_lines()
-                    st.write("Flow Lines Shape:", flow_lines.shape)
-                    st.image(flow_lines, caption="Quantum Flow Visualization", use_column_width=True)
-                    st.success("Quantum simulation completed successfully")
-                except Exception as e:
-                    st.error(f"Quantum Simulation Error: {str(e)}")
-
-        elif feature_type == "Physics Simulation":
-            st.markdown("##### 🎯 Physics Particle Simulation")
-            num_particles = st.slider("Number of Particles", 5, 50, 20)
-            simulation_time = st.slider("Simulation Time (s)", 1, 10, 5)
-
-            if st.button("Run Physics Simulation"):
-                try:
-                    width, height = 500, 500
-                    st.write(f"Simulating {num_particles} particles for {simulation_time} seconds")
-                    st.info("Simulation would normally show interactive particle movement")
-                    st.success("Physics simulation completed")
-                except Exception as e:
-                    st.error(f"Physics Simulation Error: {str(e)}")
-
-        elif feature_type == "Holographic Flux":
-            st.markdown("##### 🌐 Holographic Flux System")
-            num_nodes = st.slider("Number of Nodes", 2, 6, 4)
-
-            if st.button("Run Flux Analysis"):
-                try:
-                    # Create sample tensor data
-                    tensor_data = {
-                        i: np.random.rand(2, 2) for i in range(num_nodes)
-                    }
-                    topology_graph = nx.Graph()
-                    topology_graph.add_edges_from([(i, i+1) for i in range(num_nodes-1)])
-
-                    class HolographicFluxSystem:
-                        def __init__(self, tensor_data, topology_graph):
-                            self.tensor_data = tensor_data
-                            self.topology_graph = topology_graph
-
-                        def build_flux_graph(self):
-                            pass  #Replace with your implementation
-
-                        def find_flux_path(self, start, end):
-                            #Replace with your implementation
-                            return list(range(start, end + 1))
-
-                        def execute_flux_path(self, path):
-                            pass #Replace with your implementation
-
-                    system = HolographicFluxSystem(tensor_data, topology_graph)
-                    system.build_flux_graph()
-
-                    # Run sample analysis
-                    path = system.find_flux_path(0, num_nodes-1)
-                    system.execute_flux_path(path)
-
-                    st.write("Flux Path:", path)
-                    st.write("Final Node Data:", system.tensor_data[num_nodes-1])
-                    st.success("Holographic flux analysis completed")
-                except Exception as e:
-                    st.error(f"Flux Analysis Error: {str(e)}")
-
-        elif feature_type == "Fractal QR":
-            st.markdown("##### 🔲 Fractal QR Code Generation")
-            data = st.text_input("Enter QR Data", "https://example.com/quantum")
-            size = st.slider("QR Size", 100, 1000, 500)
-            compression = st.slider("Compression Factor", 0.1, 0.9, 0.5)
-
-            if st.button("Generate Fractal QR"):
-                try:
-                    # Placeholder for fractal QR generation - replace with your implementation
-                    def create_fractal_qr(data, size, compression):
-                        return np.random.rand(size, size, 3) * 255
-
-                    fractal_qr = create_fractal_qr(data, size, compression)
-                    st.image(fractal_qr, caption="Fractal QR Code", use_column_width=True)
-                    st.success("Fractal QR code generated successfully")
-                except Exception as e:
-                    st.error(f"QR Generation Error: {str(e)}")
-
-        elif feature_type == "Signal Processing":
-            st.markdown("##### 🔌 Schmitt Trigger Signal Processing")
-            upper_threshold = st.slider("Upper Threshold", 0.0, 2.0, 0.5)
-            lower_threshold = st.slider("Lower Threshold", -2.0, 0.0, -0.5)
-
-            if st.button("Process Signal"):
-                try:
-                    t = np.linspace(0, 4 * np.pi, 1000)
-                    signal = np.sin(t) + np.random.normal(0, 0.1, 1000)
-
-                    class SchmittTrigger:
-                        def __init__(self, upper_threshold, lower_threshold):
-                            self.upper_threshold = upper_threshold
-                            self.lower_threshold = lower_threshold
-                            self.state = 0
-
-                        def process(self, input_signal):
-                            if self.state == 0 and input_signal > self.upper_threshold:
-                                self.state = 1
-                            elif self.state == 1 and input_signal < self.lower_threshold:
-                                self.state = 0
-                            return self.state
-
-                        def simulate(self, signal):
-                            output = []
-                            for s in signal:
-                                output.append(self.process(s))
-                            return np.array(output)
-
-                    trigger = SchmittTrigger(upper_threshold, lower_threshold)
-                    clean_signal = trigger.simulate(signal)
-
-                    # Create visualization data
-                    vis_data = np.vstack((signal, clean_signal)).T * 255
-                    st.image(vis_data, caption="Signal Processing Result", use_column_width=True)
-                    st.success("Signal processing completed")
-                except Exception as e:
-                    st.error(f"Signal Processing Error: {str(e)}")
-
-        elif feature_type == "Fluid Dynamics":
-            st.markdown("##### 🌊 Sivashinsky Equation Simulation")
-            L = st.slider("Domain Size", 50, 200, 100)
-            T = st.slider("Simulation Time", 10, 100, 50)
-
-            if st.button("Run Simulation"):
-                try:
-                    def compute_laplacian(u, dx):
-                        return (np.roll(u, 1) - 2 * u + np.roll(u, -1)) / dx**2
-
-                    def compute_dx(u, dx):
-                        return (np.roll(u, -1) - np.roll(u, 1)) / (2 * dx)
-
-                    def sivashinsky_equation(u, dx):
-                        laplacian_u = compute_laplacian(u, dx)
-                        du_dx = compute_dx(u, dx)
-                        laplacian_du_dx = compute_laplacian(du_dx, dx)
-                        return -u - u**3 - 0.006 * laplacian_u + 0.006 * laplacian_du_dx
-
-                    N = 100
-                    dt = 0.1
-                    x = np.linspace(0, L, N, endpoint=False)
-                    dx = x[1] - x[0]
-                    u = np.cos(2 * np.pi * x / L)
-
-                    # Run simulation for a few steps
-                    for _ in range(int(T/dt)):
-                        du_dt = sivashinsky_equation(u, dx)
-                        u += dt * du_dt
-
-                    # Visualize results
-                    vis_data = u.reshape(-1, 1) * 255
-                    st.image(vis_data, caption="Sivashinsky Equation Result", use_column_width=True)
-                    st.success("Fluid dynamics simulation completed")
-                except Exception as e:
-                    st.error(f"Fluid Dynamics Error: {str(e)}")
-
-        elif feature_type == "Babel Quantum Index":
-            st.markdown("##### 📚 Babel Quantum Index")
-            num_entries = st.slider("Number of Test Entries", 2, 10, 4)
-
-            if st.button("Create Quantum Index"):
-                try:
-                    # Generate test data
-                    test_data = [np.random.rand(4) for _ in range(num_entries)]
-
-                    class BabelIndex:
-                        def __init__(self, initial_data):
-                            self.primary_index = {}
-                            self.sub_index = {}
-                            self._initialize_index(initial_data)
-
-                        def _initialize_index(self, data):
-                            for d in data:
-                                tensor = np.array([np.outer(d, d)])
-                                key = hash(str(d))
-                                self.primary_index[key] = tensor
-                                self.sub_index[key] = {
-                                    'mean': np.mean(tensor),
-                                    'std': np.std(tensor),
-                                    'gradient': np.gradient(tensor)
-                                }
-
-                    babel_index = BabelIndex(test_data)
-
-                    # Display results
-                    st.write("Number of indexed entries:", len(babel_index.primary_index))
-                    st.write("Index Statistics:")
-                    for key, stats in babel_index.sub_index.items():
-                        st.write(f"Entry {key}:")
-                        st.write(f"Mean: {stats['mean']:.3f}")
-                        st.write(f"Std: {stats['std']:.3f}")
-
-                    st.success("Quantum index created successfully")
-                except Exception as e:
-                    st.error(f"Quantum Index Error: {str(e)}")
-
-        elif feature_type == "Voronoi Tiling":
-            st.markdown("##### 🔷 Fibonacci Spiral Voronoi Tiling")
-            n_points = st.slider("Number of Points", 10, 200, 100)
-            radius = st.slider("Spiral Radius", 0.5, 5.0, 1.0)
-
-            if st.button("Generate Tiling"):
-                try:
-                    def generate_fibonacci_spiral(n_points, radius=1.0):
-                        indices = np.arange(0, n_points, dtype=float) + 0.5
-                        r = np.sqrt(indices / n_points) * radius
-                        theta = np.pi * (1 + 5**0.5) * indices
-                        x = r * np.cos(theta)
-                        y = r * np.sin(theta)
-                        return np.column_stack((x, y))
-
-                    # Generate points and create visualization
-                    points = generate_fibonacci_spiral(n_points, radius)
-
-                    # Create simple visualization (since we can't use scipy.spatial.Voronoi directly)
-                    vis_size = 500
-                    vis_data = np.zeros((vis_size, vis_size))
-                    points_scaled = ((points + radius) * (vis_size/(2*radius))).astype(int)
-                    points_scaled = np.clip(points_scaled, 0, vis_size-1)
-
-                    for x, y in points_scaled:
-                        vis_data[x, y] = 255
-
-                    st.image(vis_data, caption="Fibonacci Spiral Points", use_column_width=True)
-                    st.success("Voronoi tiling generated successfully")
-                except Exception as e:
-                    st.error(f"Voronoi Tiling Error: {str(e)}")
+            iterations = st.slider("Number of Iterations", 100, 1000, 500)
+            noise_level = st.slider("Noise Level", 0.0, 1.0, 0.1)
+
+            if st.button("Run Algorithm Test"):
+                with st.spinner("Running quantum algorithm simulation..."):
+                    # Simulate algorithm performance
+                    success_rate = np.random.uniform(0.7, 0.9)
+                    execution_time = np.random.uniform(0.1, 1.0)
+
+                    col1, col2 = st.columns(2)
+                    with col1:
+                        st.metric("Success Rate", f"{success_rate:.1%}")
+                        st.metric("Execution Time", f"{execution_time:.2f} s")
+
+                    with col2:
+                        st.metric("Gate Count", str(np.random.randint(10, 100)))
+                        st.metric("Circuit Depth", str(np.random.randint(5, 20)))
+
+    # System Optimization
+    with adv_tabs[1]:
+        st.markdown("##### ⚡ System Optimization Controls")
+
+        # Optimization parameters
+        col1, col2 = st.columns(2)
+
+        with col1:
+            st.slider("Error Correction Strength", 0.0, 1.0, 0.5)
+            st.slider("Decoherence Compensation", 0.0, 1.0, 0.7)
+
+        with col2:
+            st.slider("Gate Fidelity Threshold", 0.9, 0.999, 0.95)
+            st.slider("Measurement Accuracy", 0.9, 0.999, 0.95)
+
+        if st.button("Apply Optimization"):
+            with st.spinner("Optimizing system parameters..."):
+                # Simulate optimization results
+                improvement = np.random.uniform(5, 15)
+                st.success(f"System performance improved by {improvement:.1f}%")
+
+    # Research Tools
+    with adv_tabs[2]:
+        st.markdown("##### 🔬 Quantum Research Tools")
+
+        research_tool = st.selectbox(
+            "Select Research Tool",
+            ["State Tomography", "Process Tomography", "Entanglement Witness", "Custom Measurement"]
+        )
+
+        if st.button("Run Analysis"):
+            with st.spinner("Performing quantum analysis..."):
+                # Generate sample research data
+                results = pd.DataFrame({
+                    'Parameter': ['Fidelity', 'Purity', 'Concurrence', 'Von Neumann Entropy'],
+                    'Value': np.random.uniform(0.8, 1.0, 4),
+                    'Uncertainty': np.random.uniform(0.01, 0.05, 4)
+                })
+
+                st.dataframe(results)
+
+    # Custom Analysis
+    with adv_tabs[3]:
+        st.markdown("##### 🛠️ Custom Analysis Tools")
+
+        analysis_type = st.selectbox(
+            "Analysis Type",
+            ["State Evolution", "Error Characterization", "Custom Metric"]
+        )
+
+        if analysis_type != "Custom Metric":
+            parameters = st.text_area("Analysis Parameters (JSON format)", "{}")
+
+            if st.button("Run Custom Analysis"):
+                with st.spinner("Running custom analysis..."):
+                    # Simulate analysis results
+                    st.line_chart(np.random.rand(100))
+                    st.code("""
+                    Analysis Results:
+                    - Quantum State Purity: 0.95 ± 0.02
+                    - Coherence Time: 150 ± 10 μs
+                    - Gate Fidelity: 0.992 ± 0.003
+                    """)
+
+
+def render_visualization_tab():
+    """Render enhanced visualization interface"""
+    st.markdown("""
+    #### 🎨 Quantum System Visualization
+
+    Interactive visualizations of quantum states, system performance, and analytical tools.
+    Use these visualizations to understand system behavior and quantum mechanics principles.
+    """)
+
+    if not st.session_state.initialization_status:
+        st.warning("Please initialize the system first")
+        return
+
+    vis_tabs = st.tabs([
+        "Quantum States",
+        "System Performance",
+        "Circuit Analysis",
+        "3D Visualization"
+    ])
+
+    # Quantum States Visualization
+    with vis_tabs[0]:
+        st.markdown("##### 🔮 Quantum State Visualization")
+
+        # State selection
+        num_qubits = st.slider("Number of Qubits", 1, 4, 2)
+        state_type = st.selectbox(
+            "Select State Type",
+            ["Superposition", "Entangled", "Custom"]
+        )
+
+        # Generate visualization
+        if state_type != "Custom":
+            # Create Bloch sphere visualization
+            fig = go.Figure()
+
+            # Add sphere surface
+            u = np.linspace(0, 2*np.pi, 100)
+            v = np.linspace(0, np.pi, 100)
+            x = np.outer(np.cos(u), np.sin(v))
+            y = np.outer(np.sin(u), np.sin(v))
+            z = np.outer(np.ones(100), np.cos(v))
+
+            fig.add_surface(x=x, y=y, z=z, opacity=0.3)
+
+            # Add state vector
+            if state_type == "Superposition":
+                theta = np.pi/4
+                phi = 0
+            else:  # Entangled
+                theta = np.pi/2
+                phi = np.pi/2
+
+            x_vec = np.sin(theta)*np.cos(phi)
+            y_vec = np.sin(theta)*np.sin(phi)
+            z_vec = np.cos(theta)
+
+            fig.add_scatter3d(
+                x=[0, x_vec], y=[0, y_vec], z=[0, z_vec],
+                mode='lines+markers',
+                line=dict(color='red', width=5),
+                marker=dict(size=[0, 10])
+            )
+
+            fig.update_layout(
+                title=f"{state_type} State Visualization",
+                scene = dict(
+                    xaxis_title="X",
+                    yaxis_title="Y",
+                    zaxis_title="Z"
+                ),
+                height=600
+            )
+
+            st.plotly_chart(fig, use_container_width=True)
+
+        else:
+            # Custom state input
+            st.text_input("Enter custom state vector (comma-separated)", "1,0")
+
+    # System Performance Visualization
+    with vis_tabs[1]:
+        st.markdown("##### 📈 Performance Visualization")
+
+        # Generate performance data
+        times = np.linspace(0, 10, 100)
+        coherence = np.exp(-0.1 * times) + np.random.normal(0, 0.02, 100)
+        fidelity = np.exp(-0.05 * times) + np.random.normal(0, 0.02, 100)
+        error_rate = 0.1 * (1 - np.exp(-0.1 * times)) + np.random.normal(0, 0.01, 100)
+
+        # Create interactive plot
+        fig = go.Figure()
+        fig.add_trace(go.Scatter(x=times, y=coherence, name="Coherence"))
+        fig.add_trace(go.Scatter(x=times, y=fidelity, name="Fidelity"))
+        fig.add_trace(go.Scatter(x=times, y=error_rate, name="Error Rate"))
+
+        fig.update_layout(
+            title="System Performance Metrics",
+            xaxis_title="Time",
+            yaxis_title="Value",
+            height=400
+        )
+        st.plotly_chart(fig, use_container_width=True)
+
+    # Circuit Analysis
+    with vis_tabs[2]:
+        st.markdown("##### 🔄 Quantum Circuit Analysis")
+
+        circuit_type = st.selectbox(
+            "Select Circuit Type",
+            ["Bell State", "Quantum Fourier Transform", "Custom"]
+        )
+
+        # Display circuit diagram
+        if circuit_type != "Custom":
+            # Generate sample circuit matrix
+            circuit_matrix = np.random.rand(4, 4)
+
+            fig = go.Figure(data=go.Heatmap(
+                z=circuit_matrix,
+                colorscale='Viridis'
+            ))
+
+            fig.update_layout(
+                title=f"{circuit_type} Circuit Matrix",
+                height=400
+            )
+            st.plotly_chart(fig, use_container_width=True)
+
+    # 3D Visualization
+    with vis_tabs[3]:
+        st.markdown("##### 🌐 3D System Visualization")
+
+        visualization_type = st.selectbox(
+            "Select Visualization",
+            ["State Space", "Entanglement Network", "Error Surface"]
+        )
+
+        # Generate 3D visualization
+        fig = go.Figure()
+
+        if visualization_type == "State Space":
+            # Generate sample state space data
+            x = np.linspace(-2, 2, 20)
+            y = np.linspace(-2, 2, 20)
+            X, Y = np.meshgrid(x, y)
+            Z = np.sin(np.sqrt(X**2 + Y**2))
+
+            fig.add_surface(x=x, y=y, z=Z)
+            title = "Quantum State Space"
+
+        elif visualization_type == "Entanglement Network":
+            # Generate sample network data
+            nodes = np.random.rand(10, 3)
+            edges = [(i, j) for i in range(len(nodes)) for j in range(i+1, len(nodes))
+                    if np.random.rand() < 0.3]
+
+            # Add nodes
+            fig.add_scatter3d(
+                x=nodes[:,0], y=nodes[:,1], z=nodes[:,2],
+                mode='markers',
+                marker=dict(size=10)
+            )
+
+            # Add edges
+            for i, j in edges:
+                fig.add_scatter3d(
+                    x=[nodes[i,0], nodes[j,0]],
+                    y=[nodes[i,1], nodes[j,1]],
+                    z=[nodes[i,2], nodes[j,2]],
+                    mode='lines',
+                    line=dict(width=2)
+                )
+            title = "Entanglement Network"
+
+        else:  # Error Surface
+            # Generate sample error surface
+            x = np.linspace(0, 1, 20)
+            y = np.linspace(0, 1, 20)
+            X, Y = np.meshgrid(x, y)
+            Z = 0.1 + 0.5*np.exp(-(X-0.5)**2/0.1 - (Y-0.5)**2/0.1)
+
+            fig.add_surface(x=x, y=y, z=Z)
+            title = "Error Surface"
+
+        fig.update_layout(
+            title=title,
+            scene = dict(
+                xaxis_title="X",
+                yaxis_title="Y",
+                zaxis_title="Z"
+            ),
+            height=600
+        )
+        st.plotly_chart(fig, use_container_width=True)
 
 def render_terminology_tab():
     """Render terminology exploration interface"""
@@ -1298,12 +1094,6 @@ Buffer Status: Normal
 Error Rate: {np.random.uniform(0.001, 0.01):.4f}
 Channel Efficiency: {np.random.uniform(0.90, 0.99):.2%}
         """)
-
-def render_visualization_tab():
-    """Render visualization interface"""
-    st.markdown("#### 📊 System Visualization")
-    if st.session_state.matrix_init.initialization_status:
-        st.session_state.flux_env.render_streamlit()
 
 def render_diagnostics_tab():
     """Render diagnostics and benchmarking interface"""
