@@ -22,15 +22,18 @@ class ContentMapper:
         try:
             # Check staging space first
             if temporal_key in self.staging_space:
+                logger.info(f"Retrieved content from staging: {temporal_key}")
                 return self.staging_space[temporal_key]
 
             # Check cache
             if temporal_key in self.retrieval_cache:
+                logger.info(f"Retrieved content from cache: {temporal_key}")
                 return self.retrieval_cache[temporal_key]
 
             # Try retrieving from temporal index
             content = self.temporal_index.get_calculation(temporal_key)
             if content:
+                logger.info(f"Retrieved content from temporal index: {temporal_key}")
                 self.retrieval_cache[temporal_key] = content
                 return content
 
@@ -38,6 +41,7 @@ class ContentMapper:
             backup_key = f"{temporal_key.split('_')[0]}_backup_{temporal_key.split('_')[-1]}"
             backup_content = self.temporal_index.get_calculation(backup_key)
             if backup_content:
+                logger.info(f"Retrieved content from backup: {backup_key}")
                 self.retrieval_cache[temporal_key] = backup_content
                 return backup_content
 
@@ -204,7 +208,8 @@ class ContentMapper:
             stored_content = {
                 'content': content,
                 'coordinates': primary_coords,
-                'section': section_name
+                'section': section_name,
+                'metadata': metadata or {}
             }
 
             # Store primary copy
@@ -221,13 +226,16 @@ class ContentMapper:
             )
 
             # Store backup copy with same structure
+            backup_content = {
+                'content': content,
+                'coordinates': backup_coords,
+                'section': section_name,
+                'metadata': metadata or {}
+            }
+
             self.temporal_index.store_calculation(
                 backup_key,
-                {
-                    'content': content,
-                    'coordinates': backup_coords,
-                    'section': section_name
-                },
+                backup_content,
                 metadata={
                     'timestamp': datetime.now().isoformat(),
                     'coordinate_system': 'holographic_temporal',
@@ -247,6 +255,7 @@ class ContentMapper:
             self.retrieval_cache[primary_key] = stored_content
 
             logger.info(f"Content stored with redundancy: {primary_key}")
+
         except Exception as e:
             logger.error(f"Error storing content with redundancy: {str(e)}")
             raise
