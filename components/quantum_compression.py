@@ -145,18 +145,66 @@ def calculate_compression_metrics(input_size, input_tb=None):
     if input_tb is not None:
         compressed_mb = (input_bytes / (1024 * 1024)) / quantum_advantage  # Convert to MB
         compression_ratio = input_bytes / (compressed_mb * 1024 * 1024)
+
+        # Calculate theoretical throughput (TBPS)
+        processing_time = 0.001  # 1 millisecond theoretical processing time
+        tbps = input_tb / processing_time  # Terabytes per second
     else:
         tb_size = 1_000_000 * 1_000_000  # 1 TB in MB
         compressed_mb = tb_size / quantum_advantage
         compression_ratio = quantum_advantage
+        tbps = 1000  # Default theoretical throughput for small inputs
 
     return {
         "classical_bits": classical_bits,
         "quantum_qubits": compressed_qubits,
         "compression_ratio": compression_ratio,
         "tb_to_mb": compressed_mb,
-        "input_tb": input_tb
+        "input_tb": input_tb,
+        "tbps": tbps
     }
+
+def render_theoretical_compression_section():
+    """Render the theoretical compression calculator section"""
+    st.markdown("""
+    ### 💫 Theoretical Compression Calculator
+    Calculate compression metrics for large-scale data using our quantum-neural architecture:
+    """)
+
+    theoretical_tb = st.number_input(
+        "Enter data size in Terabytes (TB):",
+        min_value=1,
+        max_value=1000000,
+        value=50,
+        help="Calculate theoretical compression for large-scale data"
+    )
+
+    if st.button("🔄 Calculate Theoretical Compression"):
+        with st.spinner("Calculating quantum compression metrics..."):
+            # Calculate theoretical metrics
+            theoretical_metrics = calculate_compression_metrics(0, input_tb=theoretical_tb)
+
+            # Display theoretical compression results
+            st.markdown(f"""
+            <div style='background-color: rgba(0, 255, 255, 0.1); 
+                      padding: 20px; border-radius: 10px; margin: 15px 0;'>
+                <h4 style='color: #00cccc; margin: 0;'>Theoretical Compression Results</h4>
+                <div style='background: rgba(0, 0, 0, 0.05); padding: 15px; 
+                         border-radius: 5px; margin-top: 10px;'>
+                    <p><strong>Input Size:</strong> {theoretical_tb:,} TB</p>
+                    <p><strong>Compressed Size:</strong> {theoretical_metrics['tb_to_mb']:,.2f} MB</p>
+                    <p><strong>Compression Ratio:</strong> {theoretical_metrics['compression_ratio']:,.2f}:1</p>
+                    <p><strong>Quantum States:</strong> {theoretical_metrics['quantum_qubits']:,} qubits</p>
+                    <p><strong>Processing Speed:</strong> {theoretical_metrics['tbps']:,.2f} TB/s</p>
+                </div>
+                <p style='margin-top: 10px; font-style: italic; color: #666;'>
+                    Our quantum-neural architecture enables unprecedented compression through:
+                    - Multi-dimensional state mapping
+                    - Temporal coherence preservation
+                    - Parallel quantum channels
+                </p>
+            </div>
+            """, unsafe_allow_html=True)
 
 def render_compression_demo():
     """Render the quantum compression demonstration"""
@@ -188,6 +236,7 @@ def render_compression_demo():
         - Phase relationships enable parallel state processing
         """)
 
+        # Add system architecture and capabilities section
         st.markdown("""
         ### 💫 System Architecture & Capabilities
 
@@ -216,60 +265,10 @@ def render_compression_demo():
           - Adaptive unpacking sequences
           - Pattern recognition evasion
           - Real-time state adjustment
-
-        #### 🌟 Performance Characteristics
-        The system operates with exceptional efficiency:
-
-        - **Processing Requirements**:
-          - Microsecond response time
-          - Parallel processing capability
-          - Real-time state management
-
-        - **Memory Operations**:
-          - Zero-disk footprint
-          - Memory-resident execution
-          - State preservation systems
         """)
 
         # Add theoretical compression calculator
-        st.markdown("""
-        ### 💫 Theoretical Compression Calculator
-        Calculate compression metrics for large-scale data using our quantum-neural architecture:
-        """)
-
-        theoretical_tb = st.number_input(
-            "Enter data size in Terabytes (TB):",
-            min_value=1,
-            max_value=1000000,
-            value=50,
-            help="Calculate theoretical compression for large-scale data"
-        )
-
-        if st.button("🔄 Calculate Theoretical Compression"):
-            with st.spinner("Calculating quantum compression metrics..."):
-                # Calculate theoretical metrics
-                theoretical_metrics = calculate_compression_metrics(0, input_tb=theoretical_tb)
-
-                # Display theoretical compression results
-                st.markdown(f"""
-                <div style='background-color: rgba(0, 255, 255, 0.1); 
-                          padding: 20px; border-radius: 10px; margin: 15px 0;'>
-                    <h4 style='color: #00cccc; margin: 0;'>Theoretical Compression Results</h4>
-                    <div style='background: rgba(0, 0, 0, 0.05); padding: 15px; 
-                             border-radius: 5px; margin-top: 10px;'>
-                        <p><strong>Input Size:</strong> {theoretical_tb:,} TB</p>
-                        <p><strong>Compressed Size:</strong> {theoretical_metrics['tb_to_mb']:,.2f} MB</p>
-                        <p><strong>Compression Ratio:</strong> {theoretical_metrics['compression_ratio']:,.2f}:1</p>
-                        <p><strong>Quantum States:</strong> {theoretical_metrics['quantum_qubits']:,} qubits</p>
-                    </div>
-                    <p style='margin-top: 10px; font-style: italic; color: #666;'>
-                        Our quantum-neural architecture enables unprecedented compression through:
-                        - Multi-dimensional state mapping
-                        - Temporal coherence preservation
-                        - Parallel quantum channels
-                    </p>
-                </div>
-                """, unsafe_allow_html=True)
+        render_theoretical_compression_section()
 
         st.markdown("### 🎵 Interactive Audio Compression Demo")
 
@@ -319,9 +318,9 @@ def render_compression_demo():
                     )
 
                     st.metric(
-                        "TB → MB Conversion",
-                        f"1 TB → {metrics['tb_to_mb']:.2f} MB",
-                        help="Theoretical large-scale compression capability"
+                        "Processing Speed",
+                        f"{metrics['tbps']:,.2f} TB/s",
+                        help="Theoretical processing throughput"
                     )
 
                 # Display audio player
@@ -366,6 +365,9 @@ def render_compression_demo():
            - State relationship mapping
            - Parallel channel visualization
         """)
+
+        # Add theoretical compression calculator for visual encoding
+        render_theoretical_compression_section()
 
         # Enhanced input interface
         st.markdown("""
@@ -414,9 +416,9 @@ def render_compression_demo():
                         help="Quantum compression advantage"
                     )
                     st.metric(
-                        "Coherence Level",
-                        "99.99%",
-                        help="Quantum state coherence preservation"
+                        "Processing Speed",
+                        f"{metrics['tbps']:,.2f} TB/s",
+                        help="Theoretical processing throughput"
                     )
 
                 st.markdown("""
