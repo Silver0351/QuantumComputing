@@ -53,7 +53,8 @@ def scan_package_with_opswat(package_data: bytes, package_name: str) -> dict:
             'scanned': True,
             'clean': True,
             'scan_time': time.time(),
-            'threats_found': 0
+            'threats_found': 0,
+            'package_data': package_data  # Store the package data with scan results
         }
     except Exception as e:
         logger.error(f"OPSWAT scan failed: {e}")
@@ -83,23 +84,7 @@ def create_downloadable_package():
                     logger.error(f"Error adding {src_path}: {str(e)}")
                     continue
 
-        package_data = zip_buffer.getvalue()
-
-        # Scan package with OPSWAT
-        scan_results = scan_package_with_opswat(package_data, "standard_package")
-        if not scan_results.get('scanned'):
-            st.error("Security scan failed. Package not available for download.")
-            return None
-        if not scan_results.get('clean'):
-            st.error("Security scan detected issues. Package not available for download.")
-            return None
-
-        # Store scan results in session state
-        if 'scan_results' not in st.session_state:
-            st.session_state.scan_results = {}
-        st.session_state.scan_results['standard_package'] = scan_results
-
-        return package_data
+        return zip_buffer.getvalue()
     except Exception as e:
         logger.error(f"Error creating package: {e}")
         return None
@@ -113,23 +98,7 @@ def create_bootable_package():
             zf.writestr('README.md', 'Bootable Quantum Environment')
             # Add other bootable package files here
 
-        package_data = zip_buffer.getvalue()
-
-        # Scan package with OPSWAT
-        scan_results = scan_package_with_opswat(package_data, "bootable_package")
-        if not scan_results.get('scanned'):
-            st.error("Security scan failed. Package not available for download.")
-            return None
-        if not scan_results.get('clean'):
-            st.error("Security scan detected issues. Package not available for download.")
-            return None
-
-        # Store scan results in session state
-        if 'scan_results' not in st.session_state:
-            st.session_state.scan_results = {}
-        st.session_state.scan_results['bootable_package'] = scan_results
-
-        return package_data
+        return zip_buffer.getvalue()
     except Exception as e:
         logger.error(f"Error creating bootable package: {e}")
         return None
@@ -972,9 +941,8 @@ def render_quantum_states_section():
     with concept_tabs[4]:
         st.markdown("""
         ### 📊 System Performance Benchmarks
-
         Our quantum-neural architecture demonstrates unprecedented performance across key metrics, 
-        validated through rigorous testing and real-world implementation.
+        validated through rigorous testing andreal-world implementation.
 
         #### 💾 Storage Optimization Metrics
         """)
@@ -1071,7 +1039,6 @@ def render_quantum_states_section():
         - Advanced debugging capabilities
         - Customizable quantum systems
         """)
-
 
 
 def create_downloadable_package():
@@ -1193,23 +1160,37 @@ def main():
     st.sidebar.markdown("### 📥 Downloads")
 
     # OPSWAT Integration
-    st.sidebar.markdown("### 🛡️ Security Verification")
-    if st.sidebar.button("Run Security Scan"):
+    st.sidebar.markdown("""
+    ### 🛡️ OPSWAT Security Verification
+    Advanced malware detection and file security scanning powered by OPSWAT MetaDefender
+    """)
+    if st.sidebar.button("Run OPSWAT Security Scan"):
         st.session_state.scanning_in_progress = True
         st.session_state.scan_results = {}  # Clear previous results
 
-    # Show scanning status
+    # Show scanning status and perform scans
     if st.session_state.scanning_in_progress:
         with st.sidebar:
-            with st.spinner("Running OPSWAT security scan..."):
-                # Run scans for both packages
-                standard_package = create_downloadable_package()
-                bootable_package = create_bootable_package()
-                st.session_state.scanning_in_progress = False
-                if standard_package and bootable_package:
-                    st.success("✅ Security scan completed successfully!")
+            with st.spinner("Running OPSWAT MetaDefender scan..."):
+                # Create and scan packages
+                standard_data = create_downloadable_package()
+                bootable_data = create_bootable_package()
 
-    # Standard package download
+                if standard_data:
+                    st.session_state.scan_results['standard_package'] = scan_package_with_opswat(
+                        standard_data, "standard_package"
+                    )
+
+                if bootable_data:
+                    st.session_state.scan_results['bootable_package'] = scan_package_with_opswat(
+                        bootable_data, "bootable_package"
+                    )
+
+                st.session_state.scanning_in_progress = False
+                if standard_data and bootable_data:
+                    st.success("✅ OPSWAT security scan completed successfully!")
+
+    # Standard package download section
     st.sidebar.markdown("""
     #### Standard Installation
     Complete quantum simulation environment with web interface.
@@ -1217,27 +1198,24 @@ def main():
     - 4GB RAM minimum
     """)
 
-    standard_package = None
-    if not st.session_state.scanning_in_progress and 'standard_package' in st.session_state.scan_results:
-        standard_package = create_downloadable_package()
-        scan_info = st.session_state.scan_results['standard_package']
-        if scan_info.get('clean'):
-            st.sidebar.success(f"✅ Security scan passed at {time.ctime(scan_info['scan_time'])}")
-        else:
-            st.sidebar.error("❌ Security scan failed - Package unavailable")
-    elif not st.session_state.scanning_in_progress:
-        st.sidebar.warning("⚠️ Please run security scan before downloading")
+    standard_scan = st.session_state.scan_results.get('standard_package', {})
+    if not st.session_state.scanning_in_progress:
+        if standard_scan.get('clean'):
+            st.sidebar.success(f"✅ Security scan passed at {time.ctime(standard_scan['scan_time'])}")
+            # Use the scanned package data for download
+            st.sidebar.download_button(
+                "Download Standard Package",
+                data=standard_scan['package_data'],
+                file_name="quantum_environment.zip",
+                mime="application/zip",
+                help="Download the standard installation package"
+            )
+        elif 'error' in standard_scan:
+            st.sidebar.error(f"❌ Security scan failed: {standard_scan['error']}")
+        elif not standard_scan:
+            st.sidebar.warning("⚠️ Please run security scan before downloading")
 
-    if standard_package and st.session_state.scan_results.get('standard_package', {}).get('clean'):
-        st.sidebar.download_button(
-            "Download Standard Package",
-            data=standard_package,
-            file_name="quantum_environment.zip",
-            mime="application/zip",
-            help="Download the standard installation package"
-        )
-
-    # Bootable package download
+    # Bootable package download section
     st.sidebar.markdown("""
     #### Bootable ISO
     Isolated testing environment with benchmarking.
@@ -1245,25 +1223,22 @@ def main():
     - x86_64 processor
     """)
 
-    bootable_package = None
-    if not st.session_state.scanning_in_progress and 'bootable_package' in st.session_state.scan_results:
-        bootable_package = create_bootable_package()
-        scan_info = st.session_state.scan_results['bootable_package']
-        if scan_info.get('clean'):
-            st.sidebar.success(f"✅ Security scan passed at {time.ctime(scan_info['scan_time'])}")
-        else:
-            st.sidebar.error("❌ Security scan failed - Package unavailable")
-    elif not st.session_state.scanning_in_progress:
-        st.sidebar.warning("⚠️ Please run security scan before downloading")
-
-    if bootable_package and st.session_state.scan_results.get('bootable_package', {}).get('clean'):
-        st.sidebar.download_button(
-            "Download Bootable ISO",
-            data=bootable_package,
-            file_name="quantum_environment_bootable.zip",
-            mime="application/zip",
-            help="Download the bootable ISO package"
-        )
+    bootable_scan = st.session_state.scan_results.get('bootable_package', {})
+    if not st.session_state.scanning_in_progress:
+        if bootable_scan.get('clean'):
+            st.sidebar.success(f"✅ Security scan passed at {time.ctime(bootable_scan['scan_time'])}")
+            # Use the scanned package data for download
+            st.sidebar.download_button(
+                "Download Bootable ISO",
+                data=bootable_scan['package_data'],
+                file_name="quantum_environment_bootable.zip",
+                mime="application/zip",
+                help="Download the bootable ISO package"
+            )
+        elif 'error' in bootable_scan:
+            st.sidebar.error(f"❌ Security scan failed: {bootable_scan['error']}")
+        elif not bootable_scan:
+            st.sidebar.warning("⚠️ Please run security scan before downloading")
 
     # Render selected page
     if st.session_state.current_page == 'home':
