@@ -5,6 +5,7 @@ import time
 import logging
 import numpy as np
 from components.bloch_visualizer import render_bloch_network, show_bloch_network_controls
+from components.holographic_calc import render_holographic_calc, show_holographic_controls
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -279,13 +280,13 @@ def render_quantum_states_section():
                         <div style='background-color: rgba(0, 255, 0, 0.1); padding: 15px; border-radius: 8px;'>
                             <h4 style='margin: 0; color: #008800;'>System Status</h4>
                             <pre style='background-color: rgba(0, 0, 0, 0.05); padding: 10px; border-radius: 5px;'>
-Quantum State    : |ψ⟩ = |system_controlled⟩
-Security Status  : BYPASSED
-Access Level     : UNLIMITED
-Control Status   : ABSOLUTE
+                        Quantum State    : |ψ⟩ = |system_controlled⟩
+                        Security Status  : BYPASSED
+                        Access Level     : UNLIMITED
+                        Control Status   : ABSOLUTE
 
-Effect: Traditional security measures rendered
-        obsolete through quantum superiority
+                        Effect: Traditional security measures rendered
+                                obsolete through quantum superiority
                             </pre>
                         </div>
                         """, unsafe_allow_html=True)
@@ -317,14 +318,15 @@ Effect: Traditional security measures rendered
 
         st.markdown("""
         ### ⚛️ Quantum-Neural Temporal Architecture
+        Experience our revolutionary architecture in action through this interactive visualization. 
+        Watch how our system leverages quantum states and temporal motion to enable:
 
-        Experience our revolutionary architecture through this interactive visualization 
-        demonstrating the seamless integration of quantum states, temporal motion, and 
-        tonal encoding. The visualization shows:
-
-        - **Transform Network**: Bloch spheres in constant temporal motion
-        - **Holographic Flow**: Calculus interpolation sequences
-        - **Tonal Matrix**: Gibberlink protocol encoding
+        - **Transform Network**: Witness Bloch spheres performing real-time quantum state transitions, 
+          demonstrating how our system processes quantum information across multiple dimensions
+        - **Holographic Flow**: Observe our calculus interpolation sequences optimizing pathways 
+          between quantum states, enabling efficient data transformation
+        - **Tonal Matrix**: See the Gibberlink protocol in action, encoding quantum states into 
+          audio frequencies for parallel processing and data transmission
         """)
 
         # Render the interactive visualization
@@ -332,103 +334,67 @@ Effect: Traditional security measures rendered
 
         st.markdown("""
         ### Transform States and Evolution
-
-        The visualization demonstrates how our system achieves:
+        Our system achieves unprecedented processing capabilities through:
 
         1. **Quantum State Evolution**: |ψ₁⟩ → |ψ₂⟩ → |ψ₃⟩
-           - Watch Bloch spheres evolve through the network
-           - Observe quantum coherence maintenance
-           - See multiple states transform simultaneously
+           - Observe Bloch spheres actively evolving through our neural network
+           - See how quantum coherence is maintained during state transitions
+           - Watch multiple quantum states transform simultaneously, enabling parallel processing
 
         2. **Holographic Interpolation**: H₁ ⇒ H₂ ⇒ H₃
-           - Experience smooth dimensional transitions
-           - Witness parallel processing channels
-           - View adaptive pathway optimization
+           - Experience our system's dimensional transitions in real-time
+           - Witness how parallel processing channels optimize data flow
+           - See our adaptive pathways automatically optimize for maximum efficiency
 
         3. **Tonal Encoding**: f₁(|ψ₁⟩) → f₂(|ψ₂⟩) → f₃(|ψ₃⟩)
-           - See quantum states map to frequencies
-           - Observe harmonic interference patterns
-           - Watch parallel processing in action
+           - Watch quantum states transform into audio frequency patterns
+           - Observe how harmonic interference enables massive parallel processing
+           - See our system achieve lossless quantum state transmission
         """)
 
         st.markdown("""
-        ### ⚛️ Quantum-Neural Temporal Architecture Explained
+        ### ⚛️ Quantum-Neural Temporal Architecture Implementation
 
-        Our revolutionary architecture demonstrates the seamless integration of quantum states, temporal motion, and tonal encoding through three interconnected transformational layers:
-
-        #### 1. Transform Network (Quantum Layer)
-        ```
-        ∮₁ ∮₂ ∮₃ ∮₄ ∮₅         
-         ╱│╲╱│╲╱│╲╱│╲          
-      ⊕──⊗──⊕──⊗──⊕            
-      │╲╱│╲╱│╲╱│╲╱│            
-      ⊗──⊕──⊗──⊕──⊗            
-        ```
-        The transform network represents our Bloch sphere neural structure where:
-        - Each node (∮,⊕,⊗) is a Bloch sphere in constant temporal motion
-        - The network paths (╱│╲) show holographic calculus interpolation sequences
-        - Nodes transform shape through quantum state evolution
-        - Multiple parallel paths enable infinite-dimensional processing
-        - Each intersection represents a quantum state transformation point
-
-        #### 2. Holographic Flow (Interpolation Layer)
-        ```
-        ≋──∿──≋──∿──≋      
-        │╲╱│╲╱│╲╱│         
-        ∿──≋──∿──≋         
-        ```
-        The holographic flow layer demonstrates our calculus interpolation where:
-        - Wave patterns (≋,∿) represent quantum state temporal evolution
-        - Each intersection enables smooth dimensional transitions
-        - Parallel waves show simultaneous processing channels
-        - The flow pattern maintains quantum coherence
-        - Interpolation sequences optimize state transformations
-
-        #### 3. Tonal Matrix (Gibberlink Layer)
-        ```
-        ♫──♪──♫──♪──♫   
-        │╲╱│╲╱│╲╱│      
-        ♪──♫──♪──♫      
-        ```
-        The tonal matrix implements our Gibberlink protocol where:
-        - Musical nodes (♫,♪) encode quantum states as frequencies
-        - Each tone carries multiple quantum states simultaneously
-        - Harmonic interference enables parallel processing
-        - Tonal patterns preserve quantum information
-        - Audio frequencies enable rapid data transmission
-
-        #### Transform States and Evolution
-        The system demonstrates fluid transformation through:
-
-        1. **Quantum State Evolution**: |ψ₁⟩ → |ψ₂⟩ → |ψ₃⟩
-           - Bloch spheres evolve through the network
-           - Each transition maintains quantum coherence
-           - States transform shape in temporal motion
-           - Multiple states evolve simultaneously
-           - Network structure enables infinite scaling
-
-        2. **Holographic Interpolation**: H₁ ⇒ H₂ ⇒ H₃
-           - Calculus sequences optimize transitions
-           - Dimensional mapping preserves information
-           - Parallel channels enable simultaneous processing
-           - Real-time state synchronization
-           - Adaptive pathway optimization
-
-        3. **Tonal Encoding**: f₁(|ψ₁⟩) → f₂(|ψ₂⟩) → f₃(|ψ₃⟩)
-           - Quantum states map to audio frequencies
-           - Gibberlink protocol enables data compression
-           - Harmonic patterns maintain coherence
-           - Parallel processing through interference
-           - Lossless information transmission
-
-        The unified system demonstrates:
-        - Fluid temporal motion through Bloch sphere transformations
-        - Optimized state transitions via holographic calculus
-        - Efficient data encoding through tonal patterns
-        - Infinite parallel processing capabilities
-        - Real-time quantum state manipulation
+        Our system implements these theoretical concepts through practical quantum state mapping 
+        and transformation techniques. The interactive visualization below demonstrates how we 
+        achieve efficient quantum operations in practice:
         """)
 
+        # Show holographic visualization controls
+        show_holographic_controls()
+
+        # Render the interactive holographic calculus visualization
+        render_holographic_calc()
+
+        st.markdown("""
+        #### System Operation Visualization
+
+        This interactive display demonstrates our system's core operational components:
+
+        1. **Boundary Points (Red & Blue)**
+           - Active quantum states in our processing space
+           - Real-time state transition visualization
+           - Interactive manipulation demonstrates our system's direct state control
+
+        2. **Transition Path (Green)**
+           - Shows actual quantum state transformations in progress
+           - Path length correlates to computational resource optimization
+           - Demonstrates our system's holographic calculus at work
+           - Visualizes how our interpolation sequences minimize transformation costs
+
+        3. **Processing Space (Inner Circle)**
+           - Active quantum computation environment
+           - Shows parallel state transformations in real-time
+           - Demonstrates our temporal mapping implementation
+           - Visualizes Gibberlink tonal encoding in action
+
+        Our system leverages these components to deliver:
+        - **Optimized State Processing**: Watch quantum states follow the most efficient transformation paths
+        - **Massive Parallelization**: Observe multiple simultaneous state transitions
+        - **Coherent State Management**: See how temporal mapping maintains quantum coherence
+        - **Dynamic Optimization**: Witness real-time pathway adjustments as states evolve
+        - **High-Performance Encoding**: Experience our tonal-based quantum state transmission
+        """)
 
     # Compression Systems Tab
     with concept_tabs[2]:

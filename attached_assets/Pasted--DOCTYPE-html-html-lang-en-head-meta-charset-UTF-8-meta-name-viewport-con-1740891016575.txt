@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holographic Calculus Visualization</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            text-align: center;
+            padding: 20px;
+        }
+        #holographyCanvas {
+            border: 1px solid black;
+            background-color: white;
+            margin: 0 auto;
+            display: block;
+        }
+        #info {
+            margin-top: 20px;
+            font-size: 16px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+        }
+        h1 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Holographic Calculus: Bulk-Boundary Correspondence</h1>
+    <canvas id="holographyCanvas" width="500" height="500"></canvas>
+    <div id="info">
+        <p>Drag the <span style="color: red;">red</span> and <span style="color: blue;">blue</span> points on the boundary to see the corresponding minimal surface (geodesic) in the bulk.</p>
+        <p><strong>Length of the geodesic:</strong> <span id="lengthDisplay">0</span> units</p>
+        <p>In this simplified visualization, the disk represents the bulk space, and the circle is its boundary. The <span style="color: green;">green line</span> is the minimal surface (geodesic) corresponding to the boundary interval between the two points. In holographic calculus, this length relates to the entanglement entropy of the boundary region via the formula \( S = \frac{\text{Area}}{4 G_N} \), where the area here is the length of the line. This uses a flat space approximation for simplicity; in true holographic settings, the bulk has hyperbolic geometry.</p>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('holographyCanvas');
+        const ctx = canvas.getContext('2d');
+        const lengthDisplay = document.getElementById('lengthDisplay');
+
+        const width = canvas.width;
+        const height = canvas.height;
+        const centerX = width / 2;
+        const centerY = height / 2;
+        const radius = 200;
+
+        let theta1 = 0;          // Angle for the red point
+        let theta2 = Math.PI / 2; // Angle for the blue point
+        let dragging = null;      // Tracks which point is being dragged: null, 1 (red), or 2 (blue)
+
+        function draw() {
+            // Clear the canvas
+            ctx.clearRect(0, 0, width, height);
+
+            // Draw the boundary circle
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+            ctx.strokeStyle = 'black';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Calculate positions of the points
+            const p1X = centerX + radius * Math.cos(theta1);
+            const p1Y = centerY + radius * Math.sin(theta1);
+            const p2X = centerX + radius * Math.cos(theta2);
+            const p2Y = centerY + radius * Math.sin(theta2);
+
+            // Draw the red point
+            ctx.beginPath();
+            ctx.arc(p1X, p1Y, 5, 0, 2 * Math.PI);
+            ctx.fillStyle = 'red';
+            ctx.fill();
+
+            // Draw the blue point
+            ctx.beginPath();
+            ctx.arc(p2X, p2Y, 5, 0, 2 * Math.PI);
+            ctx.fillStyle = 'blue';
+            ctx.fill();
+
+            // Draw the geodesic (line)
+            ctx.beginPath();
+            ctx.moveTo(p1X, p1Y);
+            ctx.lineTo(p2X, p2Y);
+            ctx.strokeStyle = 'green';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // Calculate and display the length
+            const deltaTheta = Math.abs(theta2 - theta1);
+            const length = 2 * radius * Math.sin(deltaTheta / 2); // Chord length formula
+            lengthDisplay.textContent = length.toFixed(2);
+        }
+
+        // Initial draw
+        draw();
+
+        // Event listener for starting drag
+        canvas.addEventListener('mousedown', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            // Check proximity to red point
+            const dx1 = x - (centerX + radius * Math.cos(theta1));
+            const dy1 = y - (centerY + radius * Math.sin(theta1));
+            // Check proximity to blue point
+            const dx2 = x - (centerX + radius * Math.cos(theta2));
+            const dy2 = y - (centerY + radius * Math.sin(theta2));
+
+            // If within 10 pixels (100 = 10^2) of a point, start dragging it
+            if (dx1 * dx1 + dy1 * dy1 < 100) {
+                dragging = 1;
+            } else if (dx2 * dx2 + dy2 * dy2 < 100) {
+                dragging = 2;
+            }
+        });
+
+        // Event listener for dragging
+        canvas.addEventListener('mousemove', (e) => {
+            if (dragging) {
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const angle = Math.atan2(y - centerY, x - centerX);
+
+                // Update the angle of the dragged point
+                if (dragging === 1) {
+                    theta1 = angle;
+                } else if (dragging === 2) {
+                    theta2 = angle;
+                }
+                draw(); // Redraw with updated positions
+            }
+        });
+
+        // Event listener for stopping drag
+        canvas.addEventListener('mouseup', () => {
+            dragging = null;
+        });
+
+        // Optional: Stop dragging if mouse leaves canvas
+        canvas.addEventListener('mouseleave', () => {
+            dragging = null;
+        });
+    </script>
+</body>
+</html>

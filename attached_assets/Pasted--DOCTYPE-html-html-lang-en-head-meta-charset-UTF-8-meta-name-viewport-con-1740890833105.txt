@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Transform Network Visualization</title>
+    <style>
+        body { margin: 0; overflow: hidden; }
+        #scene { width: 100vw; height: 100vh; }
+        .controls {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px;
+            border-radius: 5px;
+        }
+        button {
+            margin: 5px;
+            padding: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        select {
+            margin: 5px;
+            padding: 8px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div id="scene"></div>
+    <div class="controls">
+        <label for="sphereSelect">Select Sphere:</label>
+        <select id="sphereSelect">
+            <option value="0">Sphere 1</option>
+            <option value="1">Sphere 2</option>
+            <option value="2">Sphere 3</option>
+        </select><br>
+        <button onclick="setState(0, 0)">Set to |0⟩</button>
+        <button onclick="setState(Math.PI, 0)">Set to |1⟩</button>
+        <button onclick="setState(Math.PI/2, 0)">Set to |+⟩</button>
+        <button onclick="setState(Math.PI/2, Math.PI)">Set to |-⟩</button><br>
+        <button onclick="toggleTimeEvolution()">Toggle Time Evolution</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"></script>
+    <script>
+        // Scene setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('scene').appendChild(renderer.domElement);
+
+        // Orbit controls
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        camera.position.set(0, 2, 5);
+        controls.update();
+
+        // Bloch sphere properties
+        const radius = 0.5;
+        const sphereMaterial = new THREE.MeshBasicMaterial({ color: 0x00ffff, wireframe: true });
+        const vectorMaterial = new THREE.LineBasicMaterial({ color: 0xff0000 });
+        const connectionMaterial = new THREE.LineBasicMaterial({ color: 0xaaaaaa });
+
+        // Array to hold sphere data
+        const spheres = [
+            { position: [-2, 0, 0], theta: 0, phi: 0 },
+            { position: [0, 0, 0], theta: Math.PI/2, phi: 0 },
+            { position: [2, 0, 0], theta: Math.PI, phi: 0 }
+        ];
+        const sphereObjects = [];
+        const vectorObjects = [];
+
+        // Create Bloch spheres and state vectors
+        spheres.forEach((sphereData, index) => {
+            // Sphere
+            const geometry = new THREE.SphereGeometry(radius, 32, 32);
+            const sphere = new THREE.Mesh(geometry, sphereMaterial);
+            sphere.position.set(...sphereData.position);
+            scene.add(sphere);
+            sphereObjects.push(sphere);
+
+            // State vector
+            const lineGeometry = new THREE.BufferGeometry().setFromPoints([
+                new THREE.Vector3(0, 0, 0),
+                new THREE.Vector3(0, 0, radius)
+            ]);
+            const vector = new THREE.Line(lineGeometry, vectorMaterial);
+            vector.position.set(...sphereData.position);
+            scene.add(vector);
+            vectorObjects.push(vector);
+        });
+
+        // Add connections between spheres
+        const connections = [
+            { from: 0, to: 1 },
+            { from: 1, to: 2 }
+        ];
+        connections.forEach(conn => {
+            const geometry = new THREE.BufferGeometry().setFromPoints([
+                new THREE.Vector3(...spheres[conn.from].position),
+                new THREE.Vector3(...spheres[conn.to].position)
+            ]);
+            const line = new THREE.Line(geometry, connectionMaterial);
+            scene.add(line);
+        });
+
+        // Animation and state variables
+        let timeEvolution = true;
+
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+            if (timeEvolution) {
+                spheres.forEach((sphere, index) => {
+                    sphere.phi += 0.01;
+                    if (sphere.phi > 2 * Math.PI) sphere.phi -= 2 * Math.PI;
+                    updateVector(index);
+                });
+            }
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Update state vector position
+        function updateVector(index) {
+            const sphere = spheres[index];
+            const x = radius * Math.sin(sphere.theta) * Math.cos(sphere.phi);
+            const y = radius * Math.sin(sphere.theta) * Math.sin(sphere.phi);
+            const z = radius * Math.cos(sphere.theta);
+            const vector = vectorObjects[index];
+            vector.geometry.attributes.position.array[3] = x;
+            vector.geometry.attributes.position.array[4] = y;
+            vector.geometry.attributes.position.array[5] = z;
+            vector.geometry.attributes.position.needsUpdate = true;
+        }
+
+        // Set quantum state for selected sphere
+        function setState(newTheta, newPhi) {
+            const selectedIndex = parseInt(document.getElementById('sphereSelect').value);
+            spheres[selectedIndex].theta = newTheta;
+            spheres[selectedIndex].phi = newPhi;
+            updateVector(selectedIndex);
+            timeEvolution = false;
+        }
+
+        // Toggle time evolution
+        function toggleTimeEvolution() {
+            timeEvolution = !timeEvolution;
+        }
+    </script>
+</body>
+</html>

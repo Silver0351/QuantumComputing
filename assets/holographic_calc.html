@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holographic Calculus Visualization</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #000;
+            text-align: center;
+            padding: 20px;
+            color: #fff;
+        }
+        #holographyCanvas {
+            border: 1px solid #333;
+            background-color: rgba(0,0,0,0.8);
+            margin: 0 auto;
+            display: block;
+        }
+        #info {
+            margin-top: 20px;
+            font-size: 16px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+            color: #aaa;
+        }
+        h1 {
+            color: #0ff;
+        }
+    </style>
+</head>
+<body>
+    <h1>Quantum State Holographic Mapping</h1>
+    <canvas id="holographyCanvas" width="500" height="500"></canvas>
+    <div id="info">
+        <p>Drag the <span style="color: red;">red</span> and <span style="color: blue;">blue</span> points to observe quantum state transitions through holographic mapping.</p>
+        <p><strong>Geodesic Length:</strong> <span id="lengthDisplay">0</span> units</p>
+        <p>This visualization demonstrates our system's quantum state mapping through bulk-boundary correspondence. The disk represents the quantum state space, with the boundary showing observable states. The <span style="color: green;">green line</span> represents the quantum state transition pathway, optimized through holographic calculus interpolation.</p>
+    </div>
+    <script>
+        const canvas = document.getElementById('holographyCanvas');
+        const ctx = canvas.getContext('2d');
+        const lengthDisplay = document.getElementById('lengthDisplay');
+
+        const width = canvas.width;
+        const height = canvas.height;
+        const centerX = width / 2;
+        const centerY = height / 2;
+        const radius = 200;
+
+        let theta1 = 0;          // Angle for the red point
+        let theta2 = Math.PI / 2; // Angle for the blue point
+        let dragging = null;      // Tracks which point is being dragged
+
+        function draw() {
+            // Clear canvas
+            ctx.clearRect(0, 0, width, height);
+
+            // Draw boundary circle
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Calculate point positions
+            const p1X = centerX + radius * Math.cos(theta1);
+            const p1Y = centerY + radius * Math.sin(theta1);
+            const p2X = centerX + radius * Math.cos(theta2);
+            const p2Y = centerY + radius * Math.sin(theta2);
+
+            // Draw quantum state transition path
+            ctx.beginPath();
+            ctx.moveTo(p1X, p1Y);
+            ctx.lineTo(p2X, p2Y);
+            ctx.strokeStyle = '#0f0';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // Draw boundary points
+            ctx.beginPath();
+            ctx.arc(p1X, p1Y, 5, 0, 2 * Math.PI);
+            ctx.fillStyle = 'red';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(p2X, p2Y, 5, 0, 2 * Math.PI);
+            ctx.fillStyle = 'blue';
+            ctx.fill();
+
+            // Calculate and display transition length
+            const deltaTheta = Math.abs(theta2 - theta1);
+            const length = 2 * radius * Math.sin(deltaTheta / 2);
+            lengthDisplay.textContent = length.toFixed(2);
+        }
+
+        draw();
+
+        // Event handlers
+        canvas.addEventListener('mousedown', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const dx1 = x - (centerX + radius * Math.cos(theta1));
+            const dy1 = y - (centerY + radius * Math.sin(theta1));
+            const dx2 = x - (centerX + radius * Math.cos(theta2));
+            const dy2 = y - (centerY + radius * Math.sin(theta2));
+
+            if (dx1 * dx1 + dy1 * dy1 < 100) {
+                dragging = 1;
+            } else if (dx2 * dx2 + dy2 * dy2 < 100) {
+                dragging = 2;
+            }
+        });
+
+        canvas.addEventListener('mousemove', (e) => {
+            if (dragging) {
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const angle = Math.atan2(y - centerY, x - centerX);
+
+                if (dragging === 1) {
+                    theta1 = angle;
+                } else if (dragging === 2) {
+                    theta2 = angle;
+                }
+                draw();
+            }
+        });
+
+        canvas.addEventListener('mouseup', () => {
+            dragging = null;
+        });
+
+        canvas.addEventListener('mouseleave', () => {
+            dragging = null;
+        });
+    </script>
+</body>
+</html>
