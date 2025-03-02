@@ -1,0 +1,94 @@
+import streamlit as st
+import yfinance as yf
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Streamlit interface setup
+st.title("Bollinger Bands Trading Strategy Simulator")
+
+# User inputs
+symbol = st.text_input("Enter stock ticker", "AAPL")
+start_date = st.date_input("Start date", value=pd.to_datetime("2010-01-01"))
+end_date = st.date_input("End date", value=pd.to_datetime("2020-12-31"))
+window = st.slider("Moving average window", min_value=5, max_value=50, value=20)
+std_dev = st.slider("Number of standard deviations", min_value=1.0, max_value=3.0, value=1.0)
+initial_capital = st.number_input("Initial capital", value=10000.0)
+
+# Fetch historical data using yfinance
+try:
+    data = yf.download(symbol, start=start_date, end=end_date)
+    if data.empty:
+        st.error("No data found for the given ticker and date range.")
+        st.stop()
+except Exception as e:
+    st.error(f"Error downloading data: {e}")
+    st.stop()
+
+# Check if there's enough data for the moving average window
+if len(data) < window:
+    st.error("Not enough data for the selected window size.")
+    st.stop()
+
+# Calculate Bollinger Bands and signals (adapted from your code)
+data['MA'] = data['Close'].rolling(window=window).mean()
+data['STD'] = data['Close'].rolling(window=window).std()
+data['UpperBand'] = data['MA'] + (data['STD'] * std_dev)
+data['LowerBand'] = data['MA'] - (data['STD'] * std_dev)
+data['Signal'] = np.where(data['Close'] < data['LowerBand'], 1,
+                          np.where(data['Close'] > data['UpperBand'], -1, 0))
+
+# Simulate trading
+positions = pd.DataFrame(index=data.index).fillna(0.0)
+positions[symbol] = 0
+portfolio = pd.DataFrame(index=data.index).fillna(0.0)
+portfolio['cash'] = initial_capital
+portfolio['holdings'] = 0.0
+portfolio['total'] = initial_capital
+
+current_position = 0  # 0: no position, 1: holding
+
+for i in range(1, len(data)):
+    if data['Signal'].iloc[i] == 1 and current_position == 0:
+        # Buy with all available cash when signal changes to 1
+        shares = portfolio['cash'].iloc[i-1] // data['Close'].iloc[i]
+        positions[symbol].iloc[i:] = shares
+        portfolio['cash'].iloc[i:] = portfolio['cash'].iloc[i-1] - shares * data['Close'].iloc[i]
+        current_position = 1
+    elif data['Signal'].iloc[i] == -1 and current_position == 1:
+        # Sell all holdings when signal changes to -1
+        portfolio['cash'].iloc[i:] = portfolio['cash'].iloc[i-1] + positions[symbol].iloc[i-1] * data['Close'].iloc[i]
+        positions[symbol].iloc[i:] = 0
+        current_position = 0
+
+    portfolio['holdings'].iloc[i] = positions[symbol].iloc[i] * data['Close'].iloc[i]
+    portfolio['total'].iloc[i] = portfolio['cash'].iloc[i] + portfolio['holdings'].iloc[i]
+
+# Calculate performance metrics
+total_return = (portfolio['total'].iloc[-1] - initial_capital) / initial_capital
+years = (data.index[-1] - data.index[0]).days / 365.25
+annualized_return = (1 + total_return) ** (1 / years) - 1
+portfolio['daily_return'] = portfolio['total'].pct_change()
+average_daily_return = portfolio['daily_return'].mean()
+std_daily_return = portfolio['daily_return'].std()
+sharpe_ratio = (average_daily_return * 252) / (std_daily_return * np.sqrt(252)) if std_daily_return != 0 else 0
+portfolio['running_max'] = portfolio['total'].cummax()
+portfolio['drawdown'] = portfolio['total'] / portfolio['running_max'] - 1
+max_drawdown = portfolio['drawdown'].min()
+
+# Display results
+st.subheader("Performance Metrics")
+st.write(f"**Total Return**: {total_return:.2%}")
+st.write(f"**Annualized Return**: {annualized_return:.2%}")
+st.write(f"**Sharpe Ratio**: {sharpe_ratio:.2f}")
+st.write(f"**Maximum Drawdown**: {max_drawdown:.2%}")
+
+# Plot portfolio value over time
+st.subheader("Portfolio Value Over Time")
+fig, ax = plt.subplots(figsize=(12, 6))
+ax.plot(portfolio['total'], label='Portfolio Value')
+ax.set_title(f"{symbol} Portfolio Value")
+ax.set_xlabel("Date")
+ax.set_ylabel("Value ($)")
+ax.legend()
+st.pyplot(fig)

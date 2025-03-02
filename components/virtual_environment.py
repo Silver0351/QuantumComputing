@@ -1,16 +1,17 @@
-"""Virtual environment simulator for quantum system diagnostics and benchmarking"""
+"""Virtual environment simulator for quantum computing and trading simulation"""
 import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
 import time
+import yfinance as yf
+import pandas as pd
+import matplotlib.pyplot as plt
 from typing import Dict, List
 import logging
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Tuple
 import networkx as nx
 import threading
 import queue
-import pandas as pd
 
 from components.quantum_simulator.fractal_flux import FractalFluxEnvironment
 from components.quantum_simulator.matrix_initializer import MatrixInitializer, SystemMetrics
@@ -95,6 +96,7 @@ def render_virtual_environment():
     - Monitor performance metrics
     - Verify quantum state coherence
     - Benchmark processing capabilities
+    - Simulate trading strategies
     """)
 
     # Initialize virtual environment components
@@ -128,6 +130,7 @@ def render_virtual_environment():
         "Diagnostics",
         "System Monitor",
         "Advanced Features",
+        "Trading Simulation 💰",
         "Terminology"
     ])
 
@@ -159,9 +162,119 @@ def render_virtual_environment():
     with tabs[6]:
         render_advanced_features_tab()
 
-    # Terminology Tab
+    # Trading Simulation Tab
     with tabs[7]:
+        render_trading_simulation_tab()
+
+    # Terminology Tab
+    with tabs[8]:
         render_terminology_tab()
+
+def render_trading_simulation_tab():
+    """Render trading simulation interface"""
+    st.markdown("#### 💰 Bollinger Bands Trading Strategy Simulator")
+
+    # User inputs
+    symbol = st.text_input("Enter stock ticker", "AAPL")
+
+    col1, col2 = st.columns(2)
+    with col1:
+        start_date = st.date_input("Start date", value=pd.to_datetime("2023-01-01"))
+    with col2:
+        end_date = st.date_input("End date", value=pd.to_datetime("2024-01-01"))
+
+    col3, col4 = st.columns(2)
+    with col3:
+        window = st.slider("Moving average window", min_value=5, max_value=50, value=20)
+    with col4:
+        std_dev = st.slider("Number of standard deviations", min_value=1.0, max_value=3.0, value=2.0)
+
+    initial_capital = st.number_input("Initial capital", value=10000.0)
+
+    if st.button("Run Simulation"):
+        with st.spinner("Running trading simulation..."):
+            try:
+                # Fetch historical data
+                data = yf.download(symbol, start=start_date, end=end_date)
+                if data.empty:
+                    st.error("No data found for the given ticker and date range.")
+                    return
+
+                # Calculate Bollinger Bands
+                data['MA'] = data['Close'].rolling(window=window).mean()
+                data['STD'] = data['Close'].rolling(window=window).std()
+                data['UpperBand'] = data['MA'] + (data['STD'] * std_dev)
+                data['LowerBand'] = data['MA'] - (data['STD'] * std_dev)
+                data['Signal'] = np.where(data['Close'] < data['LowerBand'], 1,
+                                        np.where(data['Close'] > data['UpperBand'], -1, 0))
+
+                # Simulate trading
+                positions = pd.DataFrame(index=data.index).fillna(0.0)
+                positions[symbol] = 0
+                portfolio = pd.DataFrame(index=data.index).fillna(0.0)
+                portfolio['cash'] = initial_capital
+                portfolio['holdings'] = 0.0
+                portfolio['total'] = initial_capital
+
+                current_position = 0
+                for i in range(1, len(data)):
+                    if data['Signal'].iloc[i] == 1 and current_position == 0:
+                        shares = portfolio['cash'].iloc[i-1] // data['Close'].iloc[i]
+                        positions[symbol].iloc[i:] = shares
+                        portfolio['cash'].iloc[i:] = portfolio['cash'].iloc[i-1] - shares * data['Close'].iloc[i]
+                        current_position = 1
+                    elif data['Signal'].iloc[i] == -1 and current_position == 1:
+                        portfolio['cash'].iloc[i:] = portfolio['cash'].iloc[i-1] + positions[symbol].iloc[i-1] * data['Close'].iloc[i]
+                        positions[symbol].iloc[i:] = 0
+                        current_position = 0
+
+                    portfolio['holdings'].iloc[i] = positions[symbol].iloc[i] * data['Close'].iloc[i]
+                    portfolio['total'].iloc[i] = portfolio['cash'].iloc[i] + portfolio['holdings'].iloc[i]
+
+                # Calculate performance metrics
+                total_return = (portfolio['total'].iloc[-1] - initial_capital) / initial_capital
+                years = (data.index[-1] - data.index[0]).days / 365.25
+                annualized_return = (1 + total_return) ** (1 / years) - 1
+                portfolio['daily_return'] = portfolio['total'].pct_change()
+                sharpe_ratio = portfolio['daily_return'].mean() / portfolio['daily_return'].std() * np.sqrt(252)
+                portfolio['drawdown'] = portfolio['total'] / portfolio['total'].cummax() - 1
+                max_drawdown = portfolio['drawdown'].min()
+
+                # Display results
+                st.subheader("Performance Metrics")
+                col1, col2 = st.columns(2)
+                with col1:
+                    st.metric("Total Return", f"{total_return:.2%}")
+                    st.metric("Annualized Return", f"{annualized_return:.2%}")
+                with col2:
+                    st.metric("Sharpe Ratio", f"{sharpe_ratio:.2f}")
+                    st.metric("Maximum Drawdown", f"{max_drawdown:.2%}")
+
+                # Plot portfolio value over time
+                st.subheader("Portfolio Value Over Time")
+                fig, ax = plt.subplots(figsize=(12, 6))
+                ax.plot(portfolio['total'], label='Portfolio Value')
+                ax.set_title(f"{symbol} Portfolio Value")
+                ax.set_xlabel("Date")
+                ax.set_ylabel("Value ($)")
+                ax.legend()
+                st.pyplot(fig)
+
+                # Plot Bollinger Bands
+                st.subheader("Bollinger Bands Strategy")
+                fig = go.Figure()
+                fig.add_trace(go.Scatter(x=data.index, y=data['Close'], name='Close Price'))
+                fig.add_trace(go.Scatter(x=data.index, y=data['MA'], name='Moving Average'))
+                fig.add_trace(go.Scatter(x=data.index, y=data['UpperBand'], name='Upper Band'))
+                fig.add_trace(go.Scatter(x=data.index, y=data['LowerBand'], name='Lower Band'))
+                fig.update_layout(title=f"{symbol} Price and Bollinger Bands",
+                                xaxis_title="Date",
+                                yaxis_title="Price ($)")
+                st.plotly_chart(fig)
+
+            except Exception as e:
+                st.error(f"Error during simulation: {str(e)}")
+
 
 def render_initialization_tab():
     """Render system initialization interface"""
