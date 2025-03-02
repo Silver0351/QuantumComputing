@@ -164,7 +164,7 @@ def calculate_compression_metrics(input_size, input_tb=None):
         "tbps": tbps
     }
 
-def render_theoretical_compression_section():
+def render_theoretical_compression_section(key_suffix):
     """Render the theoretical compression calculator section"""
     st.markdown("""
     ### 💫 Theoretical Compression Calculator
@@ -176,10 +176,11 @@ def render_theoretical_compression_section():
         min_value=1,
         max_value=1000000,
         value=50,
-        help="Calculate theoretical compression for large-scale data"
+        help="Calculate theoretical compression for large-scale data",
+        key=f"tb_input_{key_suffix}"  # Add unique key based on section
     )
 
-    if st.button("🔄 Calculate Theoretical Compression"):
+    if st.button("🔄 Calculate Theoretical Compression", key=f"calc_btn_{key_suffix}"):
         with st.spinner("Calculating quantum compression metrics..."):
             # Calculate theoretical metrics
             theoretical_metrics = calculate_compression_metrics(0, input_tb=theoretical_tb)
@@ -267,8 +268,8 @@ def render_compression_demo():
           - Real-time state adjustment
         """)
 
-        # Add theoretical compression calculator
-        render_theoretical_compression_section()
+        # Add theoretical compression calculator for audio encoding
+        render_theoretical_compression_section("audio")
 
         st.markdown("### 🎵 Interactive Audio Compression Demo")
 
@@ -276,10 +277,11 @@ def render_compression_demo():
         input_text = st.text_input(
             "Enter text to compress:",
             "Hello Quantum World!",
-            help="Enter any text to see quantum audio compression in action"
+            help="Enter any text to see quantum audio compression in action",
+            key="audio_input"
         )
 
-        if st.button("🎵 Generate Quantum Audio"):
+        if st.button("🎵 Generate Quantum Audio", key="audio_btn"):
             with st.spinner("Initializing quantum states..."):
                 # Convert to quantum states
                 quantum_states = convert_to_quantum_states(input_text)
@@ -367,7 +369,7 @@ def render_compression_demo():
         """)
 
         # Add theoretical compression calculator for visual encoding
-        render_theoretical_compression_section()
+        render_theoretical_compression_section("visual")
 
         # Enhanced input interface
         st.markdown("""
@@ -378,10 +380,11 @@ def render_compression_demo():
         visual_text = st.text_input(
             "Input for quantum encoding:",
             "Quantum",
-            help="Enter text to visualize its quantum state representation"
+            help="Enter text to visualize its quantum state representation",
+            key="visual_input"
         )
 
-        if st.button("🎨 Generate Quantum Matrix"):
+        if st.button("🎨 Generate Quantum Matrix", key="visual_btn"):
             with st.spinner("Initializing quantum states..."):
                 # Generate and display visual encoding
                 visual_html = generate_visual_encoding(visual_text)
@@ -435,3 +438,9 @@ def render_compression_demo():
                 quantum states through multi-dimensional encoding, enabling massive parallel 
                 processing and extraordinary compression ratios.
                 """)
+
+def main():
+    render_compression_demo()
+
+if __name__ == "__main__":
+    main()
