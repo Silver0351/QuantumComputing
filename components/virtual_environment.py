@@ -237,49 +237,61 @@ def run_comprehensive_benchmark():
 
 def get_optimization_recommendations(benchmark_results):
     """Generate optimization recommendations based on benchmark results"""
-    if not benchmark_results or 'raw_metrics' not in benchmark_results:
+    if not benchmark_results:
+        return []
+
+    # Initialize default metrics if raw_metrics is not present
+    if 'raw_metrics' not in benchmark_results:
         return []
 
     recommendations = []
     metrics = benchmark_results.get('raw_metrics')
+    
+    try:
+        # CPU Usage Check
+        if hasattr(metrics, 'cpu_usage') and metrics.cpu_usage > 70:
+            recommendations.append({
+                'type': 'CPU',
+                'issue': 'High CPU utilization detected',
+                'recommendation': 'Enable quantum-inspired parallel processing optimization',
+                'expected_improvement': '15-25% reduction in CPU usage',
+                'action': 'enable_parallel_optimization'
+            })
 
-    if metrics.cpu_usage > 70:
-        recommendations.append({
-            'type': 'CPU',
-            'issue': 'High CPU utilization detected',
-            'recommendation': 'Enable quantum-inspired parallel processing optimization',
-            'expected_improvement': '15-25% reduction in CPU usage',
-            'action': 'enable_parallel_optimization'
-        })
+        # Memory Usage Check 
+        if hasattr(metrics, 'memory_usage') and metrics.memory_usage > 60:
+            recommendations.append({
+                'type': 'Memory',
+                'issue': 'Suboptimal memory usage patterns detected',
+                'recommendation': 'Implement quantum state compression',
+                'expected_improvement': '30-40% reduction in memory usage',
+                'action': 'enable_state_compression'
+            })
 
-    if metrics.memory_usage > 60:
-        recommendations.append({
-            'type': 'Memory',
-            'issue': 'Suboptimal memory usage patterns detected',
-            'recommendation': 'Implement quantum state compression',
-            'expected_improvement': '30-40% reduction in memory usage',
-            'action': 'enable_state_compression'
-        })
+        # Parallel Efficiency Check
+        if hasattr(metrics, 'parallel_efficiency') and metrics.parallel_efficiency < 0.7:
+            recommendations.append({
+                'type': 'Parallelization',
+                'issue': 'Suboptimal parallel processing efficiency',
+                'recommendation': 'Optimize quantum circuit parallelization',
+                'expected_improvement': '20-30% improvement in parallel efficiency',
+                'action': 'optimize_circuit_parallel'
+            })
 
-    if metrics.parallel_efficiency < 0.7:
-        recommendations.append({
-            'type': 'Parallelization',
-            'issue': 'Suboptimal parallel processing efficiency',
-            'recommendation': 'Optimize quantum circuit parallelization',
-            'expected_improvement': '20-30% improvement in parallel efficiency',
-            'action': 'optimize_circuit_parallel'
-        })
+        # I/O Performance Check
+        if hasattr(metrics, 'io_performance') and metrics.io_performance < 50:
+            recommendations.append({
+                'type': 'I/O',
+                'issue': 'I/O bottleneck detected',
+                'recommendation': 'Enable quantum-inspired data streaming optimization',
+                'expected_improvement': '40-50% improvement in I/O performance',
+                'action': 'enable_streaming_optimization'
+            })
 
-    if metrics.io_performance < 50:
-        recommendations.append({
-            'type': 'I/O',
-            'issue': 'I/O bottleneck detected',
-            'recommendation': 'Enable quantum-inspired data streaming optimization',
-            'expected_improvement': '40-50% improvement in I/O performance',
-            'action': 'enable_streaming_optimization'
-        })
-
-    return recommendations
+        return recommendations
+    except Exception as e:
+        logger.error(f"Error generating optimization recommendations: {str(e)}")
+        return []
 
 def apply_optimization(optimization_action):
     """Apply selected optimization to the system"""
@@ -667,38 +679,38 @@ def render_advanced_features_tab():
     with adv_tabs[1]:
         st.markdown("##### ⚡ System Optimization Controls")
 
-        # Optimization parameters
-        col1, col2 = st.columns(2)
-
-        with col1:
-            st.slider("Error Correction Strength", 0.0, 1.0, 0.5)
-            st.slider("Decoherence Compensation", 0.0, 1.0, 0.7)
-
-        with col2:
-            st.slider("Gate Fidelity Threshold", 0.9, 0.999, 0.95)
-            st.slider("Measurement Accuracy", 0.9, 0.999, 0.95)
-
-        if st.button("Apply Optimization"):
-            with st.spinner("Running system benchmarks..."):
-                # Get actual metrics from initialized environment
-                current_metrics = run_system_benchmarks()
-
-                # Generate recommendations based on real data
-                recommendations = get_optimization_recommendations(current_metrics)
-
-                # Create and display the report
-                optimization_report = render_optimization_report(current_metrics, recommendations)
-                st.code(optimization_report)
-
-                # Calculate actual system efficiency
-                efficiency = (
-                    (1 - current_metrics['Error Rate']) * 100 +
-                    current_metrics['Quantum Coherence'] * 100 +
-                    (current_metrics['Processing Speed'] / 800) * 100
-                ) / 3
-
-                st.success(f"System optimization analysis complete. Current system efficiency: {efficiency:.1f}%")
-
+        # Run benchmarks and get metrics
+        if st.button("Run System Analysis", key="run_system_analysis"):
+            with st.spinner("Running system analysis..."):
+                try:
+                    current_metrics = run_system_benchmarks()
+                    if current_metrics:
+                        recommendations = get_optimization_recommendations(current_metrics)
+                        
+                        if recommendations:
+                            st.success("Analysis complete! Found optimization opportunities.")
+                            
+                            # Display recommendations
+                            for rec in recommendations:
+                                with st.expander(f"📌 {rec['type']}: {rec['issue']}", expanded=True):
+                                    st.markdown(f"""
+                                    **Recommendation:** {rec['recommendation']}  
+                                    **Expected Improvement:** {rec['expected_improvement']}
+                                    """)
+                                    
+                                    if st.button(f"Apply {rec['type']} Optimization", key=rec['action']):
+                                        result = apply_optimization(rec['action'])
+                                        if result['success']:
+                                            st.success(f"✅ {result['message']}")
+                                        else:
+                                            st.error(f"❌ {result['message']}")
+                        else:
+                            st.info("No optimization recommendations found. System is performing optimally!")
+                    else:
+                        st.warning("Unable to collect system metrics. Please try again.")
+                except Exception as e:
+                    st.error(f"Analysis failed: {str(e)}")
+                    logger.error(f"System optimization error: {str(e)}")
 
     # Research Tools
     with adv_tabs[2]:
