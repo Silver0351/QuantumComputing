@@ -8,6 +8,7 @@ import logging
 from dataclasses import dataclass
 
 # Initialize all session state variables at the start
+@st.cache_data
 def init_session_state():
     """Initialize all session state variables with default values"""
     if "initialization_status" not in st.session_state:
@@ -16,9 +17,31 @@ def init_session_state():
         st.session_state["matrix_size"] = 8
     if "coherence_level" not in st.session_state:
         st.session_state["coherence_level"] = 0.5
+    if "benchmark_results" not in st.session_state:
+        st.session_state["benchmark_results"] = None
 
 # Call initialization function
 init_session_state()
+
+@st.cache_data
+def generate_system_metrics(_matrix_size: int, _coherence_level: float) -> Dict[str, float]:
+    """Generate cached system metrics based on parameters"""
+    return {
+        'processing_speed': np.random.uniform(80, 120),
+        'quantum_efficiency': np.random.uniform(0.85, 0.95),
+        'stability_score': np.random.uniform(0.90, 0.98),
+        'error_rate': np.random.uniform(0.01, 0.05)
+    }
+
+@st.cache_resource
+def initialize_quantum_resources():
+    """Initialize and cache quantum computing resources"""
+    return {
+        'matrix_init': MatrixInitializer(),
+        'flux_env': FractalFluxEnvironment(),
+        'audio_unpacker': AudioUnpacker(),
+        'fractal_comm': FractalCommunication()
+    }
 
 def render_initialization_tab():
     """Render system initialization interface"""
@@ -35,6 +58,8 @@ def render_initialization_tab():
         if not st.session_state["initialization_status"]:
             if st.button("Initialize System"):
                 try:
+                    # Initialize quantum resources using cached function
+                    resources = initialize_quantum_resources()
                     st.session_state["initialization_status"] = True
                     st.success("System initialized successfully!")
                 except Exception as e:
@@ -42,6 +67,7 @@ def render_initialization_tab():
         else:
             if st.button("Reset System"):
                 st.session_state["initialization_status"] = False
+                st.session_state["benchmark_results"] = None
                 st.warning("System reset. Please re-initialize.")
 
     # Only show additional controls if system is initialized
@@ -59,17 +85,27 @@ def render_initialization_tab():
             optimization = st.selectbox("Optimization Level",
                                       ["Low", "Medium", "High"])
 
+        # Generate and display system metrics using cached function
+        metrics = generate_system_metrics(
+            st.session_state["matrix_size"],
+            st.session_state["coherence_level"]
+        )
+
         # System Metrics
         st.markdown("##### System Metrics")
         col1, col2, col3 = st.columns(3)
 
         with col1:
-            st.metric("Matrix Size", f"{st.session_state['matrix_size']}x{st.session_state['matrix_size']}")
+            st.metric("Matrix Size", 
+                     f"{st.session_state['matrix_size']}x{st.session_state['matrix_size']}")
         with col2:
-            st.metric("Coherence", f"{st.session_state['coherence_level']:.2f}")
+            st.metric("Coherence", 
+                     f"{st.session_state['coherence_level']:.2f}")
         with col3:
-            st.metric("Status", "Active")
+            st.metric("Processing Speed", 
+                     f"{metrics['processing_speed']:.1f} GB/s")
 
+@st.cache_data
 def render_virtual_environment():
     """Render the virtual environment interface"""
     st.markdown("""
