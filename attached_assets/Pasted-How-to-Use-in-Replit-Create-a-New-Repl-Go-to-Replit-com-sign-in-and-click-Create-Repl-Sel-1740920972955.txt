@@ -1,61 +1,0 @@
-How to Use in Replit
-Create a New Repl:
-Go to Replit.com, sign in, and click "Create Repl."
-
-Select "Python" as the language and give your project a name.
-Install Plotly:
-Open the "Shell" tab in Replit (next to the console).
-
-Type pip install plotly and press Enter. Wait for the installation to complete.
-Copy and Paste the Code:
-Open the main.py file in your Repl.
-
-Replace its contents with the code above.
-Run the Code:
-Click the green "Run" button at the top.
-
-After execution, a webview pane will open displaying the interactive 3D plot. You may need to click the "Open in New Tab" option in the webview to interact with it fully.
-Explanation of the Visualization
-Bloch Sphere Wireframe:
-The sphere is created using parametric equations: x=sin⁡θcos⁡ϕx = \sin\theta \cos\phix = \sin\theta \cos\phi
-, y=sin⁡θsin⁡ϕy = \sin\theta \sin\phiy = \sin\theta \sin\phi
-, z=cos⁡θz = \cos\thetaz = \cos\theta
-.
-
-Gray lines form a grid of latitude and longitude, making the sphere transparent as described.
-Green Spiral Trajectory:
-Represents the "temporal evolution" driven by "holographic calculus."
-
-Spirals from ∣1⟩|1\rangle|1\rangle
- (bottom) to ∣0⟩|0\rangle|0\rangle
- (top) with 10 turns, plotted as a thick green line.
-Red Path:
-Represents "parallel capabilities" or an alternative evolution.
-
-A secondary spiral with 5 turns, plotted with red lines and markers, intersecting the green spiral.
-Blue Points:
-10 blue markers along the green spiral, indicating specific quantum states or measurement outcomes.
-Yellow Points:
-5 yellow markers along the red path, highlighting key states or control points.
-Axes Labels:
-Labeled with ∣0⟩|0\rangle|0\rangle
-, ∣1⟩|1\rangle|1\rangle
-, ∣x⟩|x\rangle|x\rangle
-, and ∣y⟩|y\rangle|y\rangle
- in quantum notation, positioned at the poles and equatorial plane.
-Interactivity:
-Plotly enables rotation, zooming, and panning, allowing you to explore the 3D structure from all angles.
-Matching the Image Description
-The wireframe grid and labeled axes match the Bloch sphere’s geometric appearance and quantum state basis.
-
-The green spiral mirrors the continuous trajectory from ∣1⟩|1\rangle|1\rangle
- to ∣0⟩|0\rangle|0\rangle
-.
-
-The red points and lines align with the secondary path intersecting the main trajectory.
-
-The blue and yellow points correspond to scattered markers for states and key junctures.
-
-The overall structure suggests a "library and index matrix function" through organized, color-coded paths and points, with "parallel capabilities" shown via multiple simultaneous trajectories.
-This visualization captures the essence of the "holographic calculus driven temporal Bloch sphere library and index matrix function" as a dynamic, interactive 3D plot, closely resembling the provided image description. Run it in Replit to explore the result!
-

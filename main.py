@@ -5,7 +5,6 @@ from components.bloch_visualizer import render_bloch_network, render_quantum_blo
 from components.holographic_calc import render_holographic_calc
 from components.quantum_compression import render_compression_demo
 from components.virtual_environment import render_virtual_environment
-from components.temporal_visualizer import render_temporal_architecture
 
 # Set page configuration
 st.set_page_config(
@@ -228,7 +227,7 @@ def render_quantum_states_section():
         "Compression Systems",
         "Security Applications",
         "Benchmarking",
-        "Virtual Environment"  
+        "Virtual Environment"  # New tab added
     ])
 
     # Quantum Foundations Tab
@@ -943,7 +942,7 @@ def render_quantum_states_section():
         Our tonal communication system demonstrates:
 
         1. **Signal Composition**
-           - **Wave Structure**: S(t) = ∑Ak sin(2πfkt +φk)⋅M(t)
+           - **Wave Structure**: S(t) = ∑Ak sin(2πfkt + φk)⋅M(t)
              * Ak: Amplitude coefficients for quantum states
              * fk: Frequency components (20 Hz - 440 Hz range)
              * φk: Phase relationships for data encoding
@@ -1021,90 +1020,34 @@ def render_secret_app():
     st.title("Secret Application")
     render_quantum_states_section()
 
-def render_temporal_library():
-    """Render the temporal library architecture section"""
-    st.title("🌌 Temporal Library Architecture")
-
-    # Add explanation of the temporal holographic system
-    st.markdown("""
-    ### Temporal Holographic System Overview
-
-    Our temporal holographic system represents a breakthrough in quantum computing architecture,
-    combining temporal indexing with holographic calculus to achieve unprecedented processing capabilities:
-
-    - **Temporal Evolution**: Represented by the green spiral trajectory
-    - **Parallel Processing**: Shown through red interconnected paths
-    - **Quantum States**: Marked by blue checkpoint indicators
-    - **Critical Junctions**: Highlighted by yellow markers
-    """)
-
-    # Render the temporal architecture visualization
-    render_temporal_architecture()
-
-    # Add detailed technical explanation
-    with st.expander("🔬 Technical Details"):
-        st.markdown("""
-        ### System Components
-
-        1. **Temporal Evolution Path**
-           - Continuous quantum state transitions
-           - Holographic calculus driven transformations
-           - Real-time coherence maintenance
-
-        2. **Parallel Processing Channels**
-           - Multiple simultaneous quantum operations
-           - Cross-channel synchronization
-           - Dynamic resource allocation
-
-        3. **State Checkpoints**
-           - Quantum state verification points
-           - Coherence monitoring stations
-           - Error correction triggers
-
-        4. **Temporal Intersections**
-           - Cross-channel data exchange
-           - State synchronization points
-           - Resource optimization nodes
-        """)
-
 def main():
     """Main application entry point"""
-    # Configure logging
-    import logging
-    logging.basicConfig(level=logging.INFO)
-    logger = logging.getLogger(__name__)
-
-    # Initialize state manager
-    state_manager = StateIndexManager()
-
-    # Update navigation options
-    nav_options = {
-        'home': '🏠 Home',
-        'temporal': '🌌 Temporal Library',
-        'quantum': '⚛️ Quantum Concepts',
-        'virtual': '🎮 Virtual Environment',
-        'benchmark': '📊 Benchmarks'
-    }
+    # Initialize navigation state
+    if 'current_page' not in st.session_state:
+        st.session_state.current_page = 'home'
 
     # Sidebar navigation
     st.sidebar.title("Navigation")
-    selected_page = st.sidebar.radio("Go to", list(nav_options.values()))
 
-    # Map selection to page state
-    st.session_state.current_page = [k for k, v in nav_options.items() if v == selected_page][0]
+    # Regular navigation
+    if st.sidebar.button("Home"):
+        st.session_state.current_page = 'home'
+
+    # Advanced access section
+    st.sidebar.markdown("### 🤫 Advanced Access")
+    if st.sidebar.button("Secret Application"):
+        st.session_state.current_page = 'secret'
+    if st.sidebar.button("Temporal Library Architecture"):
+        st.session_state.current_page = 'temporal'
 
     # Render selected page
     if st.session_state.current_page == 'home':
         render_home_screen()
+    elif st.session_state.current_page == 'secret':
+        render_secret_app()
     elif st.session_state.current_page == 'temporal':
-        render_temporal_library()
-    elif st.session_state.current_page == 'quantum':
-        render_quantum_states_section()
-    elif st.session_state.current_page == 'virtual':
-        render_virtual_environment()
-    elif st.session_state.current_page == 'benchmark':
-        render_quantum_states_section()
-
+        st.title("Temporal Library Architecture")
+        st.write("Coming soon...")
 
 if __name__ == "__main__":
     main()
