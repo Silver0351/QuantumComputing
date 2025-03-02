@@ -1,0 +1,4 @@
+from typing import List
+
+def frequency_score(terms: List[str]) -> int:
+    return sum(len(term) for term in terms)

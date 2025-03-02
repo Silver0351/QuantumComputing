@@ -1,0 +1,29 @@
+import networkx as nx
+from multiprocessing import Pool
+
+def generate_spanning_tree(G, probability_sequence):
+    if len(probability_sequence) != G.number_of_edges():
+        raise ValueError("Probability sequence length must match the number of edges.")
+    for i, (u, v) in enumerate(G.edges()):
+        G[u][v]['weight'] = probability_sequence[i]
+    tree = nx.minimum_spanning_tree(G)
+    return tree
+
+def parallel_trees(graph_sequence_pairs):
+    with Pool() as p:
+        trees = p.starmap(generate_spanning_tree, graph_sequence_pairs)
+    return trees
+
+if __name__ == "__main__":
+    G = nx.Graph()
+    G.add_edges_from([(0, 1), (1, 2), (2, 3), (0, 3)])
+    seq = [0.1, 0.2, 0.3, 0.4]
+    tree = generate_spanning_tree(G, seq)
+    print("Edges in the spanning tree:", list(tree.edges()))
+    graphs = [G, G]
+    sequences = [seq, [0.4, 0.3, 0.2, 0.1]]
+    pairs = list(zip(graphs, sequences))
+    trees = parallel_trees(pairs)
+    for i, t in enumerate(trees):
+        print(f"Tree {i} edges:", list(t.edges()))
+    print("Spanning tree generation completed.")

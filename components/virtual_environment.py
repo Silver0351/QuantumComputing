@@ -24,6 +24,8 @@ from components.quantum_simulator.communication.data_serializer import serialize
 from components.quantum_simulator.data_processors.fractal_encoder import FractalPatternEncoder
 from components.quantum_simulator.utils.term_explorer import TermExplorer
 from components.quantum_simulator.data_processors.tone_analyzer import ToneAnalyzer
+from components.quantum_simulator.data_processors.tensor_processor import TensorProcessor
+from components.quantum_simulator.data_processors.video_processor import VideoProcessingService
 
 logger = logging.getLogger(__name__)
 
@@ -55,7 +57,10 @@ def render_virtual_environment():
         st.session_state.fractal_encoder = FractalPatternEncoder()
         st.session_state.term_explorer = TermExplorer({})
         st.session_state.tone_analyzer = ToneAnalyzer()
+        st.session_state.tensor_processor = TensorProcessor()
+        st.session_state.video_processor = VideoProcessingService()
         st.session_state.daemon.start()
+        st.session_state.video_processor.start()
 
     # Create tabs for different components
     tabs = st.tabs([
@@ -132,7 +137,7 @@ def render_advanced_features_tab():
     if st.session_state.matrix_init.initialization_status:
         feature_type = st.selectbox(
             "Select Feature",
-            ["Fractal Code Execution", "Data Transformation", "Pattern Analysis"]
+            ["Fractal Code Execution", "Data Transformation", "Pattern Analysis", "Tensor Analysis"]
         )
 
         if feature_type == "Fractal Code Execution":
@@ -176,6 +181,20 @@ def render_advanced_features_tab():
                 except Exception as e:
                     st.error(f"Pattern Analysis Error: {str(e)}")
 
+        elif feature_type == "Tensor Analysis":
+            st.markdown("##### 🔢 Tensor Analysis")
+            test_tensor = np.array([[[1, 2], [3, 4]], [[5, 6], [7, 8]]])
+            rank = st.slider("Decomposition Rank", 1, 4, 2)
+
+            if st.button("Analyze Tensor"):
+                try:
+                    processor = st.session_state.tensor_processor
+                    factors = processor.decompose_tensor(test_tensor, rank)
+                    st.success("Tensor decomposition completed")
+                    for i, factor in enumerate(factors):
+                        st.write(f"Factor matrix {i}:", factor)
+                except Exception as e:
+                    st.error(f"Tensor Analysis Error: {str(e)}")
 
 def render_initialization_tab():
     """Render system initialization interface"""

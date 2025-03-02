@@ -1,0 +1,15 @@
+from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+@app.route('/addons/list.json')
+def addons_list():
+    addons = [
+        {"name": "Addon 1", "description": "Data Compression", "url": "http://example.com/addons/addon1.json"},
+        {"name": "Addon 2", "description": "Enhanced Visualization", "url": "http://example.com/addons/addon2.json"},
+        {"name": "Addon 3", "description": "Security Features", "url": "http://example.com/addons/addon3.json"}
+    ]
+    return jsonify(addons)
+
+if __name__ == "__main__":
+    app.run(host='0.0.0.0', port=5000)
