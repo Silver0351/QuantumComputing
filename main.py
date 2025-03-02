@@ -27,8 +27,6 @@ def test_overview_content():
         Welcome to the future of quantum education, where cutting-edge visualization meets 
         intuitive learning. Our revolutionary platform transforms complex quantum concepts 
         into accessible knowledge through our groundbreaking holographic temporal indexing system.
-        Experience quantum computing like never before with real-time interaction, adaptive 
-        learning paths, and state-of-the-art visualization technology.
         """
     }
     header_key = content_mapper.map_content_section('header', header_content, staging=True)
