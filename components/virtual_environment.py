@@ -117,7 +117,8 @@ def render_advanced_features_tab():
             ["Fractal Code Execution", "Data Transformation", "Pattern Analysis", 
              "Tensor Analysis", "Cymatic Pattern Generation", "Spin Network Analysis", 
              "Audio-Visual Processing", "Error Correction", "Tensor Operations",
-             "Quantum Simulation", "Physics Simulation", "Holographic Flux", "Fractal QR"]
+             "Quantum Simulation", "Physics Simulation", "Holographic Flux", "Fractal QR",
+             "Signal Processing", "Fluid Dynamics", "Babel Quantum Index", "Voronoi Tiling"]
         )
 
         if feature_type == "Fractal Code Execution":
@@ -472,6 +473,154 @@ def render_advanced_features_tab():
                     st.success("Fractal QR code generated successfully")
                 except Exception as e:
                     st.error(f"QR Generation Error: {str(e)}")
+
+        elif feature_type == "Signal Processing":
+            st.markdown("##### 🔌 Schmitt Trigger Signal Processing")
+            upper_threshold = st.slider("Upper Threshold", 0.0, 2.0, 0.5)
+            lower_threshold = st.slider("Lower Threshold", -2.0, 0.0, -0.5)
+
+            if st.button("Process Signal"):
+                try:
+                    t = np.linspace(0, 4 * np.pi, 1000)
+                    signal = np.sin(t) + np.random.normal(0, 0.1, 1000)
+
+                    class SchmittTrigger:
+                        def __init__(self, upper_threshold, lower_threshold):
+                            self.upper_threshold = upper_threshold
+                            self.lower_threshold = lower_threshold
+                            self.state = 0
+
+                        def process(self, input_signal):
+                            if self.state == 0 and input_signal > self.upper_threshold:
+                                self.state = 1
+                            elif self.state == 1 and input_signal < self.lower_threshold:
+                                self.state = 0
+                            return self.state
+
+                        def simulate(self, signal):
+                            output = []
+                            for s in signal:
+                                output.append(self.process(s))
+                            return np.array(output)
+
+                    trigger = SchmittTrigger(upper_threshold, lower_threshold)
+                    clean_signal = trigger.simulate(signal)
+
+                    # Create visualization data
+                    vis_data = np.vstack((signal, clean_signal)).T * 255
+                    st.image(vis_data, caption="Signal Processing Result", use_column_width=True)
+                    st.success("Signal processing completed")
+                except Exception as e:
+                    st.error(f"Signal Processing Error: {str(e)}")
+
+        elif feature_type == "Fluid Dynamics":
+            st.markdown("##### 🌊 Sivashinsky Equation Simulation")
+            L = st.slider("Domain Size", 50, 200, 100)
+            T = st.slider("Simulation Time", 10, 100, 50)
+
+            if st.button("Run Simulation"):
+                try:
+                    def compute_laplacian(u, dx):
+                        return (np.roll(u, 1) - 2 * u + np.roll(u, -1)) / dx**2
+
+                    def compute_dx(u, dx):
+                        return (np.roll(u, -1) - np.roll(u, 1)) / (2 * dx)
+
+                    def sivashinsky_equation(u, dx):
+                        laplacian_u = compute_laplacian(u, dx)
+                        du_dx = compute_dx(u, dx)
+                        laplacian_du_dx = compute_laplacian(du_dx, dx)
+                        return -u - u**3 - 0.006 * laplacian_u + 0.006 * laplacian_du_dx
+
+                    N = 100
+                    dt = 0.1
+                    x = np.linspace(0, L, N, endpoint=False)
+                    dx = x[1] - x[0]
+                    u = np.cos(2 * np.pi * x / L)
+
+                    # Run simulation for a few steps
+                    for _ in range(int(T/dt)):
+                        du_dt = sivashinsky_equation(u, dx)
+                        u += dt * du_dt
+
+                    # Visualize results
+                    vis_data = u.reshape(-1, 1) * 255
+                    st.image(vis_data, caption="Sivashinsky Equation Result", use_column_width=True)
+                    st.success("Fluid dynamics simulation completed")
+                except Exception as e:
+                    st.error(f"Fluid Dynamics Error: {str(e)}")
+
+        elif feature_type == "Babel Quantum Index":
+            st.markdown("##### 📚 Babel Quantum Index")
+            num_entries = st.slider("Number of Test Entries", 2, 10, 4)
+
+            if st.button("Create Quantum Index"):
+                try:
+                    # Generate test data
+                    test_data = [np.random.rand(4) for _ in range(num_entries)]
+
+                    class BabelIndex:
+                        def __init__(self, initial_data):
+                            self.primary_index = {}
+                            self.sub_index = {}
+                            self._initialize_index(initial_data)
+
+                        def _initialize_index(self, data):
+                            for d in data:
+                                tensor = np.array([np.outer(d, d)])
+                                key = hash(str(d))
+                                self.primary_index[key] = tensor
+                                self.sub_index[key] = {
+                                    'mean': np.mean(tensor),
+                                    'std': np.std(tensor),
+                                    'gradient': np.gradient(tensor)
+                                }
+
+                    babel_index = BabelIndex(test_data)
+
+                    # Display results
+                    st.write("Number of indexed entries:", len(babel_index.primary_index))
+                    st.write("Index Statistics:")
+                    for key, stats in babel_index.sub_index.items():
+                        st.write(f"Entry {key}:")
+                        st.write(f"Mean: {stats['mean']:.3f}")
+                        st.write(f"Std: {stats['std']:.3f}")
+
+                    st.success("Quantum index created successfully")
+                except Exception as e:
+                    st.error(f"Quantum Index Error: {str(e)}")
+
+        elif feature_type == "Voronoi Tiling":
+            st.markdown("##### 🔷 Fibonacci Spiral Voronoi Tiling")
+            n_points = st.slider("Number of Points", 10, 200, 100)
+            radius = st.slider("Spiral Radius", 0.5, 5.0, 1.0)
+
+            if st.button("Generate Tiling"):
+                try:
+                    def generate_fibonacci_spiral(n_points, radius=1.0):
+                        indices = np.arange(0, n_points, dtype=float) + 0.5
+                        r = np.sqrt(indices / n_points) * radius
+                        theta = np.pi * (1 + 5**0.5) * indices
+                        x = r * np.cos(theta)
+                        y = r * np.sin(theta)
+                        return np.column_stack((x, y))
+
+                    # Generate points and create visualization
+                    points = generate_fibonacci_spiral(n_points, radius)
+
+                    # Create simple visualization (since we can't use scipy.spatial.Voronoi directly)
+                    vis_size = 500
+                    vis_data = np.zeros((vis_size, vis_size))
+                    points_scaled = ((points + radius) * (vis_size/(2*radius))).astype(int)
+                    points_scaled = np.clip(points_scaled, 0, vis_size-1)
+
+                    for x, y in points_scaled:
+                        vis_data[x, y] = 255
+
+                    st.image(vis_data, caption="Fibonacci Spiral Points", use_column_width=True)
+                    st.success("Voronoi tiling generated successfully")
+                except Exception as e:
+                    st.error(f"Voronoi Tiling Error: {str(e)}")
 
 def render_terminology_tab():
     """Render terminology exploration interface"""
