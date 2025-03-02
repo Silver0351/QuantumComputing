@@ -3,6 +3,7 @@ import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
 import time
+from typing import Dict, List
 import logging
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Tuple
@@ -98,10 +99,10 @@ def render_virtual_environment():
         st.session_state.tone_analyzer = ToneAnalyzer()
         st.session_state.tensor_processor = TensorProcessor()
         st.session_state.video_processor = VideoProcessingService()
-        st.session_state.background_task_manager = BackgroundTaskManager() # Added line
+        st.session_state.background_task_manager = BackgroundTaskManager()
         st.session_state.daemon.start()
         st.session_state.video_processor.start()
-        st.session_state.background_task_manager.start() # Added line
+        st.session_state.background_task_manager.start()
 
     # Create tabs for different components
     tabs = st.tabs([
@@ -667,6 +668,20 @@ def render_terminology_tab():
     st.markdown("#### 📚 Quantum Terminology Explorer")
 
     if st.session_state.matrix_init.initialization_status:
+        # Add term frequency analysis
+        term_frequencies = {
+            "quantum state": 10,
+            "superposition": 8,
+            "entanglement": 7,
+            "qubit": 9,
+            "interference": 6,
+            "decoherence": 5,
+            "measurement": 8,
+            "coherence": 6,
+            "quantum gate": 7,
+            "quantum circuit": 6
+        }
+
         # Add some sample terms
         initial_terms = st.text_input(
             "Enter initial terms (comma-separated):",
@@ -682,9 +697,36 @@ def render_terminology_tab():
                 st.markdown("##### Term Relationships")
                 for perm, related in results[:5]:  # Show top 5 relationships
                     st.write(f"**Terms:** {' → '.join(perm)}")
+                    freq_score = sum(term_frequencies.get(term.lower(), 0) for term in perm)
+                    st.write(f"Frequency Score: {freq_score}")
                     st.write(f"Related concepts: {', '.join(related)}")
+
+                # Show frequency distribution
+                st.markdown("##### Term Frequency Distribution")
+                terms = list(term_frequencies.keys())
+                freqs = list(term_frequencies.values())
+                st.bar_chart({"Terms": freqs}, use_container_width=True)
+
             except Exception as e:
                 st.error(f"Terminology exploration error: {str(e)}")
+
+        # Add timing analysis
+        if st.checkbox("Show Performance Metrics"):
+            current_time = time.time()
+            if 'last_update_time' not in st.session_state:
+                st.session_state.last_update_time = current_time
+
+            time_diff = current_time - st.session_state.last_update_time
+            st.write(f"Time since last update: {time_diff:.2f} seconds")
+            st.session_state.last_update_time = current_time
+
+            # Display system metrics
+            metrics = SystemMetrics(
+                processing_time=time_diff,
+                memory_usage=len(term_frequencies),
+                active_connections=len(initial_terms)
+            )
+            st.write("System Metrics:", metrics)
 
 def render_initialization_tab():
     """Render system initialization interface"""
@@ -844,7 +886,7 @@ def render_system_monitor_tab():
 
     if st.session_state.matrix_init.initialization_status:
         daemon = st.session_state.daemon
-        background_task_manager = st.session_state.background_task_manager # Added line
+        background_task_manager = st.session_state.background_task_manager
 
         # System parameter control
         st.markdown("##### System Parameters")
@@ -852,11 +894,11 @@ def render_system_monitor_tab():
         param_value = st.text_input("Parameter Value")
 
         if st.button("Set Parameter"):
-            background_task_manager.add_task(daemon.add_instruction, f"SET {param_name} {param_value}", None) # Modified line
+            background_task_manager.add_task(daemon.add_instruction, f"SET {param_name} {param_value}", None)
             st.success(f"Parameter {param_name} set to {param_value}")
 
         # Task execution
         st.markdown("##### Task Execution")
         if st.button("Run Backup Task"):
-            background_task_manager.add_task(daemon.add_instruction, "RUN backup", "Backup test data") # Modified line
+            background_task_manager.add_task(daemon.add_instruction, "RUN backup", "Backup test data")
             st.success("Backup task initiated")
