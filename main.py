@@ -94,7 +94,7 @@ def render_secret_app():
             if promotion_success:
                 st.success("Content successfully promoted to production!")
                 # Force refresh after successful promotion
-                st.experimental_rerun()
+                st.rerun()
             else:
                 st.error("Error promoting content to production")
         except Exception as e:
