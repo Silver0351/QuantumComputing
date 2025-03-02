@@ -151,6 +151,65 @@ def render_quantum_states_section():
                         help="Controls phase-shift attack angle - Modifies quantum interference pattern"
                     )
 
+                # Interactive state controls
+                st.markdown("""
+                ### 🎮 Quantum State Controls
+                Adjust these parameters to observe state evolution and transitions:
+                """)
+
+                control_cols = st.columns(3)
+
+                with control_cols[0]:
+                    evolution_rate = st.slider(
+                        "Evolution Rate",
+                        0.0, 1.0, 0.5,
+                        help="Controls the speed of state transitions"
+                    )
+
+                with control_cols[1]:
+                    energy_level = st.slider(
+                        "System Energy",
+                        0.0, 1.0, 0.3,
+                        help="Affects state stability and transition paths"
+                    )
+
+                with control_cols[2]:
+                    coupling_strength = st.slider(
+                        "Neural Coupling",
+                        0.0, 1.0, 0.7,
+                        help="Controls strength of neural connections"
+                    )
+
+                # State evolution simulation button
+                if st.button("▶️ Simulate State Evolution", key="sim_evolution"):
+                    with st.spinner("Calculating quantum state evolution..."):
+                        time.sleep(1)
+                        st.success("State evolution complete!")
+
+                        # Show evolution results
+                        st.markdown(f"""
+                        <div style='background-color: rgba(25, 25, 112, 0.2);
+                                  padding: 20px; border-radius: 10px; margin: 15px 0;
+                                  border: 2px solid rgba(25, 25, 112, 0.3);'>
+                            <h4 style='color: #1e3c72; margin: 0 0 15px 0;'>Evolution Results</h4>
+                            <pre style='background-color: rgba(255,255,255,0.9);
+                                      padding: 15px; border-radius: 5px; font-family: monospace;'>
+    State Transitions:
+    |ψ₀⟩ → |ψ₁⟩ → |ψ₂⟩ → |ψ₃⟩
+    t₀   t₁   t₂   t₃
+
+    Evolution Rate : {evolution_rate:.2f}
+    Energy Level  : {energy_level:.2f}
+    Coupling      : {coupling_strength:.2f}
+    Final State   : |ψ_{int(evolution_rate * 10)}⟩
+
+    System Status : {'Stable' if energy_level < 0.3 else 'Dynamic'}
+    Coherence     : {(1 - energy_level) * 100:.1f}%
+                            </pre>
+                        </div>
+                        """, unsafe_allow_html=True)
+
+
                 # Calculate quantum state properties
                 infiltration_prob = np.cos(theta/2)**2
                 phase_shift = phi
@@ -231,6 +290,7 @@ def render_quantum_states_section():
                     </div>
                 </div>
                 """, unsafe_allow_html=True)
+
 
 
         with main_col2:
@@ -608,80 +668,70 @@ Effect: Unlimited data storage achieved
                 <h4 style='color: #1e3c72; margin: 0 0 15px 0;'>Bloch Sphere Neural Network</h4>
                 <pre style='background-color: rgba(255,255,255,0.9);
                           padding: 15px; border-radius: 5px; font-family: monospace;'>
-    ┌──────────────────────┐
-    │    Quantum Layer     │      ↑
-    │   ⊗ ──⊛── ⊗ ──⊛     │    Bloch
-    │   ╱  ╲╱  ╱  ╲╱      │   Sphere
-    │  ⊛ ── ⊗ ── ⊛        │    Layer
-    └──────────────────────┘      ↓
-           ↑    ↑    ↑
-    ┌──────────────────────┐
-    │    Neural Layer      │      ↑
-    │   □ ──■── □ ──■     │   Neural
-    │   ╱  ╲╱  ╱  ╲╱      │  Pattern
-    │  ■ ── □ ── ■        │   Layer
-    └──────────────────────┘      ↓
-           ↑    ↑    ↑
-    ┌──────────────────────┐
-    │   Temporal Layer     │      ↑
-    │   ◇ ──◆── ◇ ──◆     │  Time
-    │   ╱  ╲╱  ╱  ╲╱      │  State
-    │  ◆ ── ◇ ── ◆        │  Layer
-    └──────────────────────┘      ↓
+Quantum State Evolution
+═══════════════════════
+    z↑        z↑        z↑    
+     │         │         │     
+  ┌──┼──┐  ┌──┼──┐  ┌──┼──┐  
+  │  │  │  │  │  │  │  │  │  
+y ├──●──┤  ├──●──┤  ├──●──┤ x
+  │ ╱│╲ │  │ ╱│╲ │  │ ╱│╲ │  
+  └─┼─┘  └─┼─┘  └─┼─┘  
+     │         │         │     
+  Transient  Hybrid    Steady  
+    State    State     State   
 
-⊗,⊛ : Bloch Sphere States (|ψ⟩)
-□,■ : Neural Processing Nodes
-◇,◆ : Temporal State Vectors
-
-Active States: {int(neural_density * 10)}
-Neural Paths: {int(neural_density * coherence_factor * 100)}
+State Transitions: {"|ψ₁⟩"} → {"|ψ₂⟩"} → {"|ψ₃⟩"}
+Active Qubits: {int(neural_density * 10)}
 Coherence: {quantum_stability:.2f}
+
+Neural Layer Coupling
+════════════════════
+     ⊗───────⊗───────⊗    ↑
+     │\     /│\     /│    │
+     │ ⊛───⊛ │ ⊛───⊛ │  Bloch
+     │/│\ /│\│/│\ /│\│ Spheres
+     ⊗ │ ⊗ │ ⊗ │ ⊗ │ ⊗   │
+     │\│/⊛\│/│\│/⊛\│/│   ↓
+     ⊗───────⊗───────⊗
+
+⊗: Quantum State
+⊛: Neural Node
                 </pre>
                 <div style='font-size: 0.9em; color: #666; margin-top: 10px;'>
-                Multi-layer quantum-neural architecture:
-                - Quantum Layer: Bloch sphere quantum states in superposition
-                - Neural Layer: Adaptive neural pathways for pattern processing
-                - Temporal Layer: Time-state management and synchronization
+                Multi-layer quantum-neural architecture showing:
+                - Quantum states in Bloch sphere representation
+                - Neural pathway connections between states
+                - State evolution through three phases
+                - Dynamic coupling strength: {pathway_efficiency:.2f}
                 </div>
             </div>
-            """, unsafe_allow_html=True)
 
-            # Enhanced Audio-Tonal System Visualization
-            st.markdown(f"""
-            <div style='background-color: rgba(25, 25, 112, 0.2);
+            <div style='background-color: rgba(25, 25, 112, 0.15);
                       padding: 20px; border-radius: 10px; margin: 15px 0;
-                      border: 2px solid rgba(25, 25, 112, 0.3);'>
-                <h4 style='color: #1e3c72; margin: 0 0 15px 0;'>Quantum-Tonal Compression System</h4>
+                      box-shadow: 0 4px 8px rgba(0,0,0,0.1);'>
+                <h4 style='color: #1e3c72; margin: 0 0 15px 0;'>State Evolution Parameters</h4>
                 <pre style='background-color: rgba(255,255,255,0.9);
                           padding: 15px; border-radius: 5px; font-family: monospace;'>
-Data ─→ [QTG] ═══════ [NHP] ═══════ [TCE]
-     ┌────┴────┐   ┌────┴────┐   ┌────┴────┐
-     │  Quantum │   │  Neural │   │ Temporal│
-     │   Tones  │   │Harmonics│   │  States │
-     └────┬────┘   └────┬────┘   └────┬────┘
-          ↓             ↓             ↓
-    Frequencies    Patterns     Compression
-    ═════════     ════════     ═════════
-    f₁: |ψ₁⟩      P₁: |ϕ₁⟩     C₁: |χ₁⟩
-    f₂: |ψ₂⟩  →   P₂: |ϕ₂⟩  →  C₂: |χ₂⟩
-    f₃: |ψ₃⟩      P₃: |ϕ₃⟩     C₃: |χ₃⟩
-    f₄: |ψ₄⟩      P₄: |ϕ₄⟩     C₄: |χ₄⟩
-    ...           ...          ...
+Transient State:
+- Multiple trajectories
+- High energy state
+- Rapid transitions
 
-Active Frequencies : {neural_density * 100}
-Harmonic Patterns : {int(neural_density * coherence_factor * 1000)}
-Processing Speed  : {int(1000000 * quantum_advantage):,}x
-Compression Ratio : {compression_ratio}:1
-Quantum Stability : {quantum_stability:.2f}
+Hybrid State:
+- Controlled evolution
+- Energy optimization
+- Path convergence
 
-State Flow: |Data⟩ → |Tone⟩ → |Pattern⟩ → |Compressed⟩
+Steady State:
+- Stable configuration
+- Minimal energy
+- Maximum coherence
+
+Current Phase: {'Steady' if quantum_stability > 0.8 else 'Hybrid' if quantum_stability > 0.5 else 'Transient'}
+System Energy: {(1 - quantum_stability) * 100:.1f}%
+State Fidelity: {quantum_stability * 100:.1f}%
                 </pre>
-                <div style='font-size: 0.9em; color: #666; margin-top: 10px;'>
-                System Components:
-                [QTG]: Quantum Tone Generator - Converts data to quantum-harmonic frequencies
-                [NHP]: Neural Harmonic Processor - Optimizes tonal patterns
-                [TCE]: Temporal Compression Engine - Manages quantum state compression
-                </div>
             </div>
             """, unsafe_allow_html=True)
 
@@ -701,8 +751,7 @@ Quantum States    : {int(storage_capacity/1000)} active nodes
 Neural Pathways   : {neural_density * 100} connections
 Temporal Depth    : {temporal_depth * 100:.1f}% penetration
 Coherence Level   : {coherence_factor * 100:.1f}% maintained
-Network Efficiency: {pathway_efficiency:.2f}
-Processing Speed  : {int(1000000 * quantum_advantage):,}x classical
+Network Efficiency: {pathway_efficiency:.2f}Processing Speed  : {int(1000000 * quantum_advantage):,}x classical
 Active Harmonics  : {int(neural_density * coherence_factor * 1000)}
 
 Status: Quantum-neural hybrid network operational
@@ -781,8 +830,7 @@ Effect: Infinite dimensional data storage enabled
 
     # Benchmarking Tab
     with concept_tabs[4]:
-        st.markdown("""
-        ### 📊 Quantum Superiority Metrics
+        st.markdown("""        ### 📊 Quantum Superiority Metrics
         Demonstrating absolute performance dominance:
         """)
 
