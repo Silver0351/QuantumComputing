@@ -871,245 +871,99 @@ def render_data_processing_tab():
         st.line_chart(resource_data)
 
 def render_communication_tab():
-    """Render communication interface with enhanced metrics, benchmarks, and explanations"""
+    """Render communication interface"""
     st.markdown("""
     #### 📡 Quantum Communication Systems
 
     This interface provides real-time monitoring and analysis of our quantum communication system,
-    focusing on Gibberlink performance, data processing capabilities, and system efficiency metrics.
-    Each visualization helps understand different aspects of the system's operation.
+    focusing on Gibberlink performance and system efficiency metrics.
     """)
 
     if not st.session_state.initialization_status:
         st.warning("Please initialize the system first")
         return
 
-    # Create tabs for different communication aspects
     comm_tabs = st.tabs([
-        "Gibberlink Status",
-        "Data Processing Metrics",
-        "Channel Analysis",
-        "Transfer Visualization"
+        "System Status",
+        "Performance Metrics",
+        "Network Analysis"
     ])
 
-    # Gibberlink Status Tab
+    # System Status Tab
     with comm_tabs[0]:
-        st.markdown("""
-        ##### 🔗 Gibberlink Performance Metrics
-
-        The Gibberlink system maintains quantum state coherence while facilitating high-speed data transfer.
-        Below are key performance indicators that show the system's current operational status:
-
-        - **Link Stability**: Measures the reliability of quantum state maintenance
-        - **Quantum Coherence**: Indicates the quality of quantum information preservation
-        - **Signal Strength**: Shows the robustness of the communication channel
-        """)
-
-        # Gibberlink status indicators
-        col1, col2 = st.columns(2)
-
-        with col1:
-            st.metric("Link Stability", f"{np.random.uniform(0.95, 1.0):.3f}",
-                     help="Higher values indicate more stable quantum state preservation")
-            st.metric("Quantum Coherence", f"{np.random.uniform(0.90, 1.0):.3f}",
-                     help="Measure of quantum information quality")
-            st.metric("Entanglement Rate", f"{np.random.uniform(0.85, 0.95):.3f}",
-                     help="Rate of successful quantum entanglement generation")
-
-        with col2:
-            st.metric("Signal Strength", f"{np.random.uniform(0.90, 1.0):.3f}",
-                     help="Overall channel signal quality")
-            st.metric("Error Rate", f"{np.random.uniform(0.001, 0.01):.4f}",
-                     help="Percentage of communication errors")
-            st.metric("Link Latency", f"{np.random.uniform(1, 5):.1f} ms",
-                     help="Time delay in communication channel")
-
-        # Data Processing Benchmark
-        st.markdown("""
-        ##### 💫 Data Processing Capabilities
-
-        Our Gibberlink method enables high-throughput data processing with quantum-enhanced capabilities.
-        The metrics below show real-world performance compared to theoretical limits:
-
-        - **Processing Speed**: Raw data throughput in gigabytes per second
-        - **Total Data Processed**: Cumulative volume of processed information
-        - **Permutations/sec**: Number of quantum state permutations processed per second
-        """)
-
-        # Simulate data processing metrics
-        processing_speed = np.random.uniform(800, 1200)  # GB/s
-        total_processed = np.random.uniform(50, 100)     # TB
-        permutations_per_sec = np.random.uniform(1e6, 1e7)
+        st.markdown("##### 🔄 Communication System Status")
 
         col1, col2 = st.columns(2)
         with col1:
-            st.metric("Processing Speed", f"{processing_speed:.1f} GB/s",
-                     help="Current data processing rate")
-            st.metric("Total Data Processed", f"{total_processed:.1f} TB",
-                     help="Total volume of data processed since initialization")
-            st.metric("Permutations/sec", f"{permutations_per_sec:.1e}",
-                     help="Quantum state permutations processed per second")
+            st.metric("Connection Status", "Active")
+            st.metric("Latency", f"{np.random.uniform(10, 50):.1f} ms")
 
         with col2:
-            # Calculate theoretical maximums
-            theoretical_speed = 1500  # GB/s
-            theoretical_total = 150   # TB
-            theoretical_perms = 1e8
+            st.metric("Bandwidth", f"{np.random.uniform(800, 1200):.0f} MB/s")
+            st.metric("Packet Loss", f"{np.random.uniform(0, 0.5):.2f}%")
 
-            st.metric("Speed vs Theoretical", f"{processing_speed/theoretical_speed:.1%}",
-                     help="Current speed compared to theoretical maximum")
-            st.metric("Volume vs Theoretical", f"{total_processed/theoretical_total:.1%}",
-                     help="Processed volume compared to theoretical capacity")
-            st.metric("Permutation Efficiency", f"{permutations_per_sec/theoretical_perms:.1%}",
-                     help="Current permutation rate vs theoretical maximum")
+    # Performance Metrics Tab
+    with comm_tabs[1]:
+        st.markdown("##### 📊 Performance Analysis")
 
-        # Permutation Analysis Chart
-        st.markdown("""
-        ##### 📊 Permutation Performance Analysis
-
-        The graph below shows real-time permutation processing performance:
-        - **Blue Line**: Current processing rate
-        - **Red Dashed Line**: Theoretical maximum capacity
-        - **Gap Analysis**: The space between lines represents optimization potential
-
-        Wider gaps indicate more room for performance optimization, while narrow gaps
-        show near-optimal performance.
-        """)
-
-        # Generate sample permutation data
+        # Generate performance data
         times = np.linspace(0, 10, 100)
-        perm_rate = 1e7 * (0.8 + 0.2 * np.sin(times)) + np.random.normal(0, 1e5, 100)
-        theoretical_rate = 1e8 * np.ones_like(times)
+        bandwidth = 1000 + 100 * np.sin(times) + np.random.normal(0, 20, 100)
+        latency = 30 + 10 * np.cos(times) + np.random.normal(0, 2, 100)
 
+        # Create visualization
         fig = go.Figure()
-        fig.add_trace(go.Scatter(
-            x=times, 
-            y=perm_rate,
-            name="Current Rate",
-            line=dict(color='blue')
-        ))
-        fig.add_trace(go.Scatter(
-            x=times,
-            y=theoretical_rate,
-            name="Theoretical Maximum",
-            line=dict(color='red', dash='dash')
-        ))
+        fig.add_trace(go.Scatter(x=times, y=bandwidth, name="Bandwidth (MB/s)"))
+        fig.add_trace(go.Scatter(x=times, y=latency, name="Latency (ms)"))
 
         fig.update_layout(
-            title="Real-time Permutation Processing Performance",
-            xaxis_title="Time (seconds)",
-            yaxis_title="Permutations per Second",
-            height=400,
-            hovermode='x unified'
-        )
-        st.plotly_chart(fig, use_container_width=True)
-
-        # Data Processing Statistics
-        st.markdown("""
-        ##### 📈 Detailed Processing Analysis
-
-        Below are the key statistics of our quantum processing system:
-        - Throughput metrics show raw data processing capabilities
-        - Thread count indicates parallel processing capacity
-        - Memory utilization helps monitor system resource usage
-        """)
-
-        stats = f"""
-        Processing Statistics:
-        - Current throughput: {processing_speed:.1f} GB/s (Raw data processing speed)
-        - Peak throughput: {processing_speed * 1.2:.1f} GB/s (Maximum observed rate)
-        - Total data processed: {total_processed:.1f} TB (Cumulative since start)
-        - Active permutation threads: {np.random.randint(4, 12)} (Parallel processing units)
-        - Average permutation size: {np.random.randint(1000, 5000)} elements (Per operation)
-        - Memory utilization: {np.random.uniform(60, 80):.1f}% (System resource usage)
-
-        Performance Analysis:
-        - System operating at {processing_speed/theoretical_speed:.1%} of theoretical maximum
-        - Current efficiency suggests {(1 - processing_speed/theoretical_speed)*100:.1f}% optimization potential
-        - Memory usage indicates stable operation with headroom for increased load
-        """
-        st.code(stats)
-
-        # System Recommendations
-        st.markdown("""
-        ##### 💡 Performance Insights
-
-        Understanding the metrics:
-        1. **Processing Speed**: Higher is better, compare against theoretical maximum
-        2. **Permutation Rate**: Indicates quantum processing efficiency
-        3. **Memory Usage**: Should stay below 80% for optimal performance
-        """)
-
-    # Channel Analysis Tab
-    with comm_tabs[2]:
-        st.markdown("##### 📊 Channel Diagnostics")
-
-        # Channel metrics
-        col1, col2 = st.columns(2)
-
-        with col1:
-            st.metric("Channel Capacity", f"{np.random.uniform(900, 1000):.0f} qubits/s")
-            st.metric("Noise Level", f"{np.random.uniform(0.001, 0.01):.4f}")
-            st.metric("Signal-to-Noise Ratio", f"{np.random.uniform(20, 30):.1f} dB")
-
-        with col2:
-            st.metric("Channel Stability", f"{np.random.uniform(0.95, 1.0):.3f}")
-            st.metric("Error Correction Rate", f"{np.random.uniform(0.99, 1.0):.4f}")
-            st.metric("Channel Utilization", f"{np.random.uniform(0.70, 0.90):.2%}")
-
-        # Channel quality heatmap
-        st.markdown("##### Channel Quality Map")
-
-        # Generate sample channel quality data
-        quality_data = np.random.rand(10, 10)
-        fig = go.Figure(data=go.Heatmap(z=quality_data))
-        fig.update_layout(
-            title="Channel Quality Distribution",
+            title="Real-time Performance Metrics",
+            xaxis_title="Time (s)",
+            yaxis_title="Value",
             height=400
         )
         st.plotly_chart(fig, use_container_width=True)
 
-    # Transfer Visualization Tab
-    with comm_tabs[3]:
-        st.markdown("##### 🔄 Data Transfer Visualization")
+    # Network Analysis Tab
+    with comm_tabs[2]:
+        st.markdown("##### 🌐 Network Analysis")
 
-        # Real-time transfer simulation
-        col1, col2 = st.columns(2)
+        # Network topology visualization
+        st.markdown("Network Topology")
 
-        with col1:
-            st.metric("Transfer Rate", f"{np.random.uniform(800, 1000):.0f} qubits/s")
-            st.metric("Buffer Usage", f"{np.random.uniform(20, 80):.1f}%")
-            st.metric("Active Channels", str(np.random.randint(3, 8)))
+        # Create sample network data
+        nodes = np.random.rand(5, 2)
+        edges = [(i, j) for i in range(len(nodes)) for j in range(i+1, len(nodes)) 
+                if np.random.rand() < 0.6]
 
-        with col2:
-            st.metric("Packet Loss", f"{np.random.uniform(0.001, 0.01):.4f}%")
-            st.metric("Retransmission Rate", f"{np.random.uniform(0.001, 0.01):.4f}")
-            st.metric("Queue Length", str(np.random.randint(0, 10)))
+        # Create network visualization
+        fig = go.Figure()
 
-        # Transfer visualization
-        st.markdown("##### Data Flow Visualization")
+        # Add nodes
+        fig.add_trace(go.Scatter(
+            x=nodes[:,0], y=nodes[:,1],
+            mode='markers+text',
+            marker=dict(size=20),
+            text=[f'Node {i+1}' for i in range(len(nodes))],
+            name='Nodes'
+        ))
 
-        # Generate sample flow data
-        flow_times = np.linspace(0, 10, 100)
-        incoming_flow = 900 + 50 * np.sin(flow_times) + np.random.normal(0, 10, 100)
-        outgoing_flow = 850 + 50 * np.sin(flow_times + 1) + np.random.normal(0, 10, 100)
+        # Add edges
+        for i, j in edges:
+            fig.add_trace(go.Scatter(
+                x=[nodes[i,0], nodes[j,0]],
+                y=[nodes[i,1], nodes[j,1]],
+                mode='lines',
+                line=dict(width=1),
+                showlegend=False
+            ))
 
-        flow_data = pd.DataFrame({
-            "Incoming Rate": incoming_flow,
-            "Outgoing Rate": outgoing_flow
-        })
-        st.line_chart(flow_data)
-
-        # System status
-        st.markdown("##### System Status")
-        st.code(f"""
-Channel Status: Active
-Current Transfer Mode: Quantum Multiplexed
-Active Protocols: Gibberlink, Error Correction, Compression
-Buffer Status: Normal
-Error Rate: {np.random.uniform(0.001, 0.01):.4f}
-Channel Efficiency: {np.random.uniform(0.90, 0.99):.2%}
-        """)
+        fig.update_layout(
+            title="Network Topology",
+            showlegend=False,
+            height=400
+        )
+        st.plotly_chart(fig, use_container_width=True)
 
 def render_diagnostics_tab():
     """Render diagnostics interface"""
