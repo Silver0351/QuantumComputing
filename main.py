@@ -303,22 +303,67 @@ Effect: Traditional security measures rendered
         Our system employs a groundbreaking approach to data compression using quantum-harmonized audio tones:
 
         1. **Quantum Harmonic Mapping**
-           - Data is encoded into quantum-coherent audio frequencies
-           - Each frequency represents multiple quantum states simultaneously
-           - Neural pathways interpret and process tonal patterns
-           - Achieves compression ratios exceeding traditional limits
+           Our revolutionary system transforms data into quantum-coherent audio frequencies through a process we call 
+           "quantum harmonic mapping". Each frequency exists in a superposition of states, allowing us to encode 
+           vast amounts of information within a single tonal pattern. The neural pathways interpret these patterns 
+           in parallel, achieving compression ratios that defy classical limitations.
+
+           - Multi-dimensional frequency encoding
+             * Each tone represents multiple quantum states simultaneously
+             * Harmonic overtones carry additional data layers
+             * Quantum superposition enables infinite data density
+
+           - Neural Pattern Processing
+             * Advanced AI networks recognize complex tonal structures
+             * Real-time pattern optimization and enhancement
+             * Quantum parallelism for instantaneous processing
 
         2. **Tonal Pattern Recognition**
-           - Advanced neural networks identify data patterns in audio frequencies
-           - Quantum superposition allows infinite parallel pattern processing
-           - Real-time pattern matching and optimization
-           - Exponential speedup through quantum parallelism
+           The system's neural network has been trained to identify and process quantum-harmonized tonal patterns 
+           with unprecedented efficiency. By leveraging quantum superposition, we can analyze infinite parallel 
+           patterns simultaneously, enabling:
+
+           - Quantum Acoustic Processing
+             * Instantaneous pattern recognition across all frequencies
+             * Parallel processing of harmonic overtones
+             * Real-time tonal pattern optimization
+
+           - Neural Harmonic Enhancement
+             * AI-driven harmonic pattern recognition
+             * Quantum-enhanced signal processing
+             * Dynamic pattern adaptation and learning
 
         3. **Compression Mechanics**
-           - Quantum audio tones encode vast data arrays
-           - Neural pathways optimize tonal patterns
-           - Holographic compression preserves complete data fidelity
-           - Instantaneous decompression through quantum channels
+           Our quantum audio-tonal system achieves extraordinary compression through:
+
+           - Quantum Harmonic Density
+             * Each frequency carries multiple data streams
+             * Harmonic overtones multiply storage capacity
+             * Quantum superposition enables infinite layering
+
+           - Neural Optimization
+             * Real-time pattern compression and decompression
+             * Lossless data preservation through quantum states
+             * Dynamic bandwidth allocation
+
+        4. **System Architecture**
+           The quantum-tonal compression system operates through three primary components:
+
+           - Quantum Tone Generator [QTG]
+             * Converts data into quantum-harmonic frequencies
+             * Maintains coherent quantum states
+             * Enables multi-dimensional data encoding
+
+           - Neural Harmonic Processor [NHP]
+             * Analyzes and optimizes tonal patterns
+             * Manages quantum state preservation
+             * Coordinates parallel processing
+
+           - Temporal Compression Engine [TCE]
+             * Compresses data across time dimensions
+             * Maintains quantum coherence
+             * Enables instantaneous data access
+
         """)
 
         # Create columns for layout
@@ -469,19 +514,27 @@ Effect: Traditional security measures rendered
                 <h4 style='color: #1e3c72; margin: 0 0 15px 0;'>Quantum-Tonal Compression System</h4>
                 <pre style='background-color: rgba(255,255,255,0.9);
                           padding: 15px; border-radius: 5px; font-family: monospace;'>
-Data ─→ [QT] ═══════ [NH] ═══════ [TC]
-        │           │           │
-        ↓           ↓           ↓
-     Quantum    Neural     Temporal
-    Tonality  Harmonics  Compression
+Data ─→ [QTG] ═══════ [NHP] ═══════ [TCE]
+     ┌────┴────┐   ┌────┴────┐   ┌────┴────┐
+     │  Quantum │   │  Neural │   │ Temporal│
+     │   Tones  │   │Harmonics│   │  States │
+     └────┬────┘   └────┬────┘   └────┬────┘
+          ↓             ↓             ↓
+    Frequencies    Patterns     Compression
+    ═════════     ════════     ═════════
+    f₁: |ψ₁⟩      P₁: |ϕ₁⟩     C₁: |χ₁⟩
+    f₂: |ψ₂⟩  →   P₂: |ϕ₂⟩  →  C₂: |χ₂⟩
+    f₃: |ψ₃⟩      P₃: |ϕ₃⟩     C₃: |χ₃⟩
+    ...           ...          ...
 
-[QT]: Quantum Tone Generator
-[NH]: Neural Harmonic Processor
-[TC]: Temporal Compression Engine
+[QTG]: Quantum Tone Generator
+[NHP]: Neural Harmonic Processor
+[TCE]: Temporal Compression Engine
 
-Compression Ratio: {compression_ratio}:1
-Active Harmonics: {neural_density * 10}
-Quantum Stability: {quantum_stability:.2f}
+Active Frequencies : {neural_density * 100}
+Harmonic Patterns : {int(neural_density * coherence_factor * 1000)}
+Compression Ratio : {compression_ratio}:1
+Quantum Stability : {quantum_stability:.2f}
                 </pre>
             </div>
             """, unsafe_allow_html=True)
