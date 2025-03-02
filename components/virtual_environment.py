@@ -994,34 +994,34 @@ def render_data_processing_tab():
         """)
 
         # Generate performance data
-        perf_data = {
+        perf_metrics = {
             "Data Throughput": {
-                "Current": processing_speed,
-                "Peak": processing_speed * 1.2,
-                "Unit": "GB/s"
+                "current": processing_speed,
+                "target": theoretical_speed,
+                "unit": "GB/s"
             },
             "Processing Efficiency": {
-                "Current": permutations_per_sec/theoretical_perms * 100,
-                "Target": 95,
-                "Unit": "%"
+                "current": permutations_per_sec/theoretical_perms * 100,
+                "target": 95.0,
+                "unit": "%"
             },
             "Resource Utilization": {
-                "Current": np.random.uniform(60, 80),
-                "Target": 85,
-                "Unit": "%"
+                "current": np.random.uniform(60, 80),
+                "target": 85.0,
+                "unit": "%"
             }
         }
 
         # Display performance metrics
-        for metric, values in perf_data.items():
+        for metric, values in perf_metrics.items():
             col1, col2, col3 = st.columns(3)
             with col1:
-                st.metric(f"{metric}", f"{values['Current']:.1f} {values['Unit']}")
+                st.metric(f"{metric}", f"{values['current']:.1f} {values['unit']}")
             with col2:
-                st.metric(f"Target", f"{values['Target']} {values['Unit']}")
+                st.metric(f"Target", f"{values['target']:.1f} {values['unit']}")
             with col3:
-                delta = values['Current'] - values['Target']
-                st.metric(f"Delta", f"{delta:+.1f} {values['Unit']}")
+                delta = values['current'] - values['target']
+                st.metric(f"Delta", f"{delta:+.1f} {values['unit']}")
 
     # Resource Monitor Tab
     with processing_tabs[3]:
