@@ -168,6 +168,133 @@ def create_library_structure_diagram() -> go.Figure:
 
     return fig
 
+def create_unified_visualization() -> go.Figure:
+    """Create a unified visualization combining all quantum concepts"""
+    fig = go.Figure()
+
+    # Base node coordinates with Bloch sphere positions
+    base_nodes = {
+        'core': {'x': 0, 'y': 0, 'z': 0, 'name': 'Core Quantum State'},
+        'compression': {'x': 2, 'y': 2, 'z': 0, 'name': 'Compression Engine'},
+        'temporal': {'x': -2, 'y': 2, 'z': 0, 'name': 'Temporal Index'},
+        'quantum': {'x': -2, 'y': -2, 'z': 0, 'name': 'Quantum States'},
+        'optimization': {'x': 2, 'y': -2, 'z': 0, 'name': 'Optimization Layer'}
+    }
+
+    # Create Bloch sphere points
+    theta = np.linspace(0, 2*np.pi, 20)
+    phi = np.linspace(0, np.pi, 20)
+    theta_grid, phi_grid = np.meshgrid(theta, phi)
+
+    # Function to create Bloch sphere at given coordinates
+    def add_bloch_sphere(x_center, y_center, z_center, scale=0.5):
+        r = scale
+        x = r * np.sin(phi_grid) * np.cos(theta_grid) + x_center
+        y = r * np.sin(phi_grid) * np.sin(theta_grid) + y_center
+        z = r * np.cos(phi_grid) + z_center
+
+        # Add sphere surface
+        fig.add_trace(go.Surface(
+            x=x, y=y, z=z,
+            opacity=0.3,
+            showscale=False,
+            colorscale=[[0, 'rgb(0,255,0)'], [1, 'rgb(0,255,0)']],
+        ))
+
+        # Add state vector
+        fig.add_trace(go.Scatter3d(
+            x=[x_center, x_center + scale*0.8],
+            y=[y_center, y_center],
+            z=[z_center, z_center + scale*0.8],
+            mode='lines',
+            line=dict(color='red', width=4),
+            showlegend=False
+        ))
+
+    # Add Bloch spheres at each node
+    for node in base_nodes.values():
+        add_bloch_sphere(node['x'], node['y'], node['z'])
+
+    # Add quantum state trajectory (similar to uploaded image)
+    t = np.linspace(0, 2*np.pi, 30)
+    quantum_path_x = 0.3 * np.cos(t)
+    quantum_path_y = 0.3 * np.sin(t)
+    quantum_path_z = 0.3 * np.sin(2*t)
+
+    # Add state evolution path
+    fig.add_trace(go.Scatter3d(
+        x=quantum_path_x,
+        y=quantum_path_y,
+        z=quantum_path_z,
+        mode='lines',
+        line=dict(color='lime', width=3),
+        showlegend=False
+    ))
+
+    # Add state points along the path
+    fig.add_trace(go.Scatter3d(
+        x=quantum_path_x[::3],
+        y=quantum_path_y[::3],
+        z=quantum_path_z[::3],
+        mode='markers',
+        marker=dict(
+            size=4,
+            color='green',
+        ),
+        showlegend=False
+    ))
+
+    # Add node connections with glowing effect
+    for node_name, node in base_nodes.items():
+        if node_name != 'core':
+            # Main connection
+            fig.add_trace(go.Scatter3d(
+                x=[0, node['x']],
+                y=[0, node['y']],
+                z=[0, node['z']],
+                mode='lines',
+                line=dict(
+                    color='rgba(0, 255, 0, 0.8)',
+                    width=2
+                ),
+                showlegend=False
+            ))
+
+            # Glow effect
+            fig.add_trace(go.Scatter3d(
+                x=[0, node['x']],
+                y=[0, node['y']],
+                z=[0, node['z']],
+                mode='lines',
+                line=dict(
+                    color='rgba(0, 255, 0, 0.3)',
+                    width=6
+                ),
+                showlegend=False
+            ))
+
+    # Update layout
+    fig.update_layout(
+        title="Unified Quantum Architecture Visualization",
+        showlegend=False,
+        scene=dict(
+            xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
+            yaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
+            zaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
+            camera=dict(
+                up=dict(x=0, y=0, z=1),
+                center=dict(x=0, y=0, z=0),
+                eye=dict(x=1.5, y=1.5, z=2)
+            ),
+            aspectmode='cube'
+        ),
+        width=800,
+        height=600,
+        margin=dict(l=0, r=0, t=30, b=0)
+    )
+
+    return fig
+
 def render_library_architecture():
     """Render the Library Architecture section with integrated visualizations"""
     st.title("Temporal Library Architecture")
@@ -180,14 +307,39 @@ def render_library_architecture():
 
     # Create tabs for different visualizations
     vis_tabs = st.tabs([
+        "Unified Visualization",
         "Temporal Star Structure", 
         "Quantum Neural Network", 
         "Holographic Mapping",
-        "Combined Visualization",
         "System Architecture"
     ])
 
     with vis_tabs[0]:
+        st.subheader("Unified Quantum Architecture")
+        fig = create_unified_visualization()
+        st.plotly_chart(fig, use_container_width=True, key="unified_visualization")
+
+        st.markdown("""
+        ### 🌌 Integrated Quantum Concepts
+        This comprehensive visualization demonstrates the integration of our key quantum computing concepts:
+
+        1. **Bloch Sphere States**
+           - Quantum state vectors shown as red arrows
+           - Green spherical surfaces representing state space
+           - State evolution paths shown in bright green
+
+        2. **Temporal Architecture**
+           - Star-pattern node arrangement
+           - Glowing interconnections showing quantum channels
+           - Central core state coordination
+
+        3. **Holographic Elements**
+           - State trajectory paths between nodes
+           - Multi-dimensional state mapping
+           - Coherent state preservation visualization
+        """)
+
+    with vis_tabs[1]:
         st.subheader("Temporal Library Structure")
         fig = create_library_structure_diagram()
         st.plotly_chart(fig, use_container_width=True, key="temporal_structure")
@@ -201,7 +353,7 @@ def render_library_architecture():
         - Hover over nodes to see component details
         """)
 
-    with vis_tabs[1]:
+    with vis_tabs[2]:
         st.subheader("Quantum Neural Network")
         render_bloch_network()
 
@@ -213,7 +365,7 @@ def render_library_architecture():
         - Watch multiple quantum states transform simultaneously
         """)
 
-    with vis_tabs[2]:
+    with vis_tabs[3]:
         st.subheader("Holographic State Mapping")
         render_holographic_calc()
 
@@ -225,52 +377,8 @@ def render_library_architecture():
         - See quantum information preserved across dimensions
         """)
 
-    with vis_tabs[3]:
-        st.subheader("Combined Quantum Architecture Visualization")
-
-        # Create columns for combined view
-        col1, col2 = st.columns([2, 1])
-
-        with col1:
-            # Main temporal structure with unique key
-            fig = create_library_structure_diagram()
-            st.plotly_chart(fig, use_container_width=True, key="combined_temporal_structure")
-
-        with col2:
-            # Show holographic mapping
-            render_holographic_calc()
-
-        # Full width Bloch network
-        render_bloch_network()
-
-        st.markdown("""
-        ### 🌌 Unified Quantum Architecture
-        This combined visualization demonstrates how our system integrates multiple quantum concepts:
-
-        1. **Temporal Evolution** (Top Left)
-           - Multiple time dimensions shown in star structure
-           - Component relationships across temporal layers
-           - Real-time state propagation pathways
-
-        2. **Holographic Mapping** (Top Right)
-           - State transformations in holographic space
-           - Quantum geodesic optimization
-           - Real-time boundary state manipulation
-
-        3. **Quantum Neural Network** (Bottom)
-           - Active Bloch sphere evolution
-           - Quantum state coherence visualization
-           - Multi-state parallel processing
-
-        Together, these visualizations show how quantum states are:
-        - Mapped across temporal dimensions
-        - Transformed through holographic space
-        - Processed in parallel neural networks
-        - Preserved with perfect fidelity
-        """)
-
     with vis_tabs[4]:
-        # Core Components
+        # Core Components section remains unchanged
         with st.expander("🌟 Core Components", expanded=True):
             st.write("""
             ### Star of Bethlehem Architecture
@@ -282,18 +390,7 @@ def render_library_architecture():
             - **Optimization Layer**: Handles QR-based optimization and performance tuning
             """)
 
-        # Compression Methods
-        with st.expander("🔄 Compression Techniques", expanded=True):
-            st.write("""
-            ### Advanced Data Compression
-            Our system employs sophisticated compression methods:
-            - **Tone Matrix Encoding**: Converts quantum states into compressed audio-like patterns
-            - **QR Optimization**: Uses QR decomposition for efficient data storage
-            - **Temporal Babel Function**: Enables infinite-dimensional data traversal
-            - **Gibbertalk Processing**: Optimizes data retrieval across dimensions
-            """)
-
-        # Performance Metrics
+        # Performance Metrics section remains unchanged
         st.subheader("System Performance")
         col1, col2, col3 = st.columns(3)
 
