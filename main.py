@@ -952,8 +952,7 @@ def render_quantum_states_section():
         1. **Signal Composition**
            - **Wave Structure**: S(t) = ∑Ak sin(2πfkt + φk)⋅M(t)
              * Ak: Amplitude coefficients for quantum states
-             * fk: Frequency components (20 Hz<pre style='background-color: rgba(0, 0, 0, 0.05); padding: 10px; border-radius: 5px;'>
-            - 440 Hz)
+             * fk: Frequency components (20 Hz<pre style='background-color: rgba(0, 0, 0, 0.05); padding: 10px; border-radius: 5px;'>            - 440 Hz)
              * φk: Phase relationships for data encoding
              * M(t): Masking function for stealth
                       - **Performance Metrics**:
@@ -1087,185 +1086,32 @@ def render_hacking_implications():
         )
 
 
-def create_bootable_package():
-    """Create a bootable package of the quantum environment"""
-    import io
-    import zipfile
+def create_package_files():
+    """Create the base package files shared between standard and bootable versions"""
+    files_to_include = {
+        # Main application files
+        'main.py': 'main.py',
+        'setup.py': 'setup.py',
 
-    zip_buffer = io.BytesIO()
+        # Quantum simulator components
+        'components/quantum_simulator/state_manager.py': 'components/quantum_simulator/state_manager.py',
+        'components/quantum_simulator/temporal_engine.py': 'components/quantum_simulator/temporal_engine.py',
+        'components/quantum_simulator/compression_core.py': 'components/quantum_simulator/compression_core.py',
 
-    with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
-        # Add bootable ISO structure
-        zf.writestr('boot/grub/grub.cfg', """
-set timeout=10
-set default=0
-
-menuentry "Quantum Computing Environment" {
-    linux /boot/vmlinuz boot=live quiet splash
-    initrd /boot/initrd.img
-}
-""")
-
-        # Add startup automation
-        zf.writestr('etc/systemd/system/quantum-environment.service', """
-[Unit]
-Description=Quantum Computing Environment
-After=network.target
-
-[Service]
-Type=simple
-ExecStart=/opt/quantum/startup.sh
-User=quantum
-WorkingDirectory=/opt/quantum
-
-[Install]
-WantedBy=multi-user.target
-""")
-
-        # Add hardware benchmark and initialization script
-        zf.writestr('opt/quantum/startup.sh', """#!/bin/bash
-echo "Initializing Quantum Computing Environment..."
-
-# Run hardware benchmark
-python3 /opt/quantum/benchmark.py > /opt/quantum/benchmark_results.txt
-
-# Start quantum environment
-cd /opt/quantum
-python3 auto_installer.py
-""")
-
-        # Add benchmark script with enhanced capabilities
-        zf.writestr('opt/quantum/benchmark.py', """
-import platform
-import psutil
-import numpy as np
-import time
-from components.quantum_simulator.state_manager import StateManager
-from components.quantum_simulator.temporal_engine import TemporalEngine
-from components.quantum_simulator.compression_core import CompressionCore
-
-def run_comprehensive_benchmark():
-    print("=== Quantum Environment System Benchmark ===\\n")
-    results = {}
-
-    # System Information
-    results['system'] = {
-        'processor': platform.processor(),
-        'architecture': platform.machine(),
-        'cpu_cores': psutil.cpu_count(),
-        'memory_total': psutil.virtual_memory().total / (1024**3)
+        # Utility files
+        'utils/matrix_initializer.py': 'utils/matrix_initializer.py',
+        'utils/coherence_monitor.py': 'utils/coherence_monitor.py',
     }
 
-    # Performance Tests
-    state_manager = StateManager()
-    temporal_engine = TemporalEngine()
-    compression_core = CompressionCore()
+    return files_to_include
 
-    # Quantum State Evolution Test
-    start_time = time.time()
-    for i in range(1000):
-        state = np.random.rand(2) + 1j * np.random.rand(2)
-        state = state / np.linalg.norm(state)
-        temporal_engine.initialize_state(f"test_{i}", state)
-        temporal_engine.evolve_state(f"test_{i}", 0.1)
-
-    results['quantum_performance'] = {
-        'evolution_speed': 1000 / (time.time() - start_time),
-        'coherence_maintained': True,
-        'states_processed': 1000
-    }
-
-    # Compression Test
-    test_data = np.random.rand(1000, 2)
-    start_time = time.time()
-    compressed, _ = compression_core.compress_quantum_state(test_data)
-    results['compression'] = {
-        'compression_ratio': len(test_data.tobytes()) / len(compressed),
-        'compression_time': time.time() - start_time
-    }
-
-    return results
-
-if __name__ == "__main__":
-    results = run_comprehensive_benchmark()
-    print("\\nBenchmark Results:")
-    for category, metrics in results.items():
-        print(f"\\n{category.upper()}:")
-        for key, value in metrics.items():
-            print(f"  {key}: {value}")
-""")
-
-        # Add ISO creation instructions
-        zf.writestr('README_ISO.md', """
-# Quantum Computing Environment - Bootable ISO
-
-## Overview
-This package contains a bootable version of the Quantum Computing Environment,
-designed for isolated testing and benchmarking.
-
-## Creating Bootable USB
-1. Download Rufus or Etcher
-2. Select quantum_environment.iso
-3. Choose your USB drive (minimum 8GB)
-4. Create bootable media
-
-## System Requirements
-- CPU: x86_64 processor
-- RAM: 8GB minimum
-- Storage: 8GB minimum
-- USB Drive: 8GB minimum
-
-## First Boot Process
-1. System boots directly into quantum environment
-2. Automatic hardware benchmark runs
-3. Results saved to /opt/quantum/benchmark_results.txt
-4. Quantum environment interface starts automatically
-
-## Accessing Results
-- Benchmark results: /opt/quantum/benchmark_results.txt
-- System logs: /var/log/quantum-environment.log
-
-## Usage Notes
-- Environment runs in memory for optimal performance
-- All changes reset on reboot (pristine testing environment)
-- Access web interface at http://localhost:5000
-""")
-
-        # Include main quantum environment files
-        boot_files = create_downloadable_package()
-        zf.writestr('opt/quantum/environment.zip', boot_files)
-
-    return zip_buffer.getvalue()
-
-
-# Update downloadable package creation
 def create_downloadable_package():
-    """Create a downloadable zip file containing the complete virtual environment"""
+    """Create a downloadable zip file containing the standard virtual environment"""
     zip_buffer = io.BytesIO()
 
     with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
-        # Add all essential components 
-        files_to_include = {
-            # Main application files
-            'main.py': 'main.py',
-            'components/library_architecture.py': 'components/library_architecture.py',
-            'components/bloch_visualizer.py': 'components/bloch_visualizer.py',
-            'components/holographic_calc.py': 'components/holographic_calc.py',
-            'components/quantum_compression.py': 'components/quantum_compression.py',
-            'components/state_indexer.py': 'components/state_indexer.py',
-            'components/virtual_environment.py': 'components/virtual_environment.py',
-
-            # Quantum simulator components
-            'components/quantum_simulator/temporal_engine.py': 'components/quantum_simulator/temporal_engine.py',
-            'components/quantum_simulator/state_manager.py': 'components/quantum_simulator/state_manager.py',
-            'components/quantum_simulator/compression_core.py': 'components/quantum_simulator/compression_core.py',
-
-            # Utility components
-            'utils/temporal_math_index.py': 'utils/temporal_math_index.py',
-            'utils/matrix_initializer.py': 'utils/matrix_initializer.py',
-            'utils/coherence_monitor.py': 'utils/coherence_monitor.py',
-        }
-
+        # Add all essential components
+        files_to_include = create_package_files()
         for src_path, dest_path in files_to_include.items():
             try:
                 with open(src_path, 'r') as f:
@@ -1281,7 +1127,6 @@ import sys
 import subprocess
 import webbrowser
 import time
-from pathlib import Path
 
 def install_requirements():
     print("Installing required packages...")
@@ -1332,33 +1177,21 @@ if __name__ == "__main__":
 """
         zf.writestr('auto_installer.py', auto_installer)
 
-        # Add Windows launcher batch file
-        launcher_script = """
-@echo off
-echo Starting Quantum Computing Platform...
-python auto_installer.py
-"""
-        zf.writestr('Launch Quantum Platform.bat', launcher_script)
-
-        # Add requirements file with complete dependencies
+        # Add requirements file
         requirements = """
 streamlit==1.24.0
 numpy==1.24.3
-plotly==5.15.0
+qutip==4.7.1
 scipy==1.10.1
-networkx==3.1
-qutip==4.7.0
-qiskit==0.39.2
 matplotlib==3.7.1
-torch==2.0.0
 sympy==1.11.1
 soundfile==0.12.1
 sounddevice==0.4.6
-psutil
+psutil==5.9.5
 """
         zf.writestr('requirements.txt', requirements)
 
-        # Add simplified README
+        # Add README
         readme = """
 # Quantum Computing Virtual Environment
 
@@ -1367,78 +1200,131 @@ psutil
 2. Wait for installation to complete
 3. The application will open automatically in your web browser
 
-## Bootable USB Creation
-1. Extract bootable_package.zip
-2. Follow instructions in README_ISO.md to create bootable USB
-3. Boot system from USB for isolated quantum environment
-
-Note: Requires Python 3.8 or higher for standard installation
-      Requires 8GB+ USB drive for bootable version
+Note: Requires Python 3.8 or higher
 """
         zf.writestr('README.md', readme)
 
-        # Add bootable ISO package
-        bootable_package = create_bootable_package()
-        zf.writestr('bootable_package.zip', bootable_package)
-
+        # Add Windows launcher
+        launcher = """
+@echo off
+echo Starting Quantum Computing Platform...
+python auto_installer.py
+"""
+        zf.writestr('Launch Quantum Platform.bat', launcher)
 
     return zip_buffer.getvalue()
 
-# Update the main navigation and routing
-def main():
-    # Initialize session state
-    if 'current_page' not in st.session_state:
-        st.session_state.current_page = 'home'
+def create_bootable_package():
+    """Create a bootable ISO package"""
+    zip_buffer = io.BytesIO()
 
-    # Sidebar navigation
-    st.sidebar.title("Navigation")
+    with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
+        # Add ISO boot configuration
+        zf.writestr('boot/grub/grub.cfg', """
+set timeout=10
+set default=0
 
-    # Regular navigation buttons
-    if st.sidebar.button("Home"):
-        st.session_state.current_page = 'home'
-    if st.sidebar.button("Secret State Analysis"):
-        st.session_state.current_page = 'secret'
-    if st.sidebar.button("Temporal Library Architecture"):
-        st.session_state.current_page = 'library'
-    if st.sidebar.button("Hacking Implications"):
-        st.session_state.current_page = 'hacking'
-    if st.sidebar.button("Download"):
-        st.session_state.current_page = 'download'
+menuentry "Quantum Computing Environment" {
+    linux /boot/vmlinuz boot=live quiet splash
+    initrd /boot/initrd.img
+}
+""")
 
-    # Render selected page
-    if st.session_state.current_page == 'home':
-        render_home_screen()
-    elif st.session_state.current_page == 'secret':
-        render_secret_app()
-    elif st.session_state.current_page == 'library':
-        from components.library_architecture import render_library_architecture
-        render_library_architecture()
-    elif st.session_state.current_page == 'hacking':
-        render_hacking_implications()
-        render_download_section()
-    elif st.session_state.current_page == 'download':
-        render_download_section()
+        # Add benchmark script
+        benchmark_script = """
+import platform
+import psutil
+import numpy as np
+import time
+from components.quantum_simulator.state_manager import StateManager
 
+def run_system_benchmark():
+    print("Running Quantum Environment Hardware Benchmark")
 
-# Add initialization verification to main.py
-def verify_installation():
-    """Verify that all components are properly initialized"""
-    try:
-        # Import and test key components
-        from components.quantum_simulator.state_manager import StateManager
-        from components.quantum_simulator.temporal_engine import TemporalEngine
-        from components.quantum_simulator.compression_core import CompressionCore
+    results = {
+        'system': {
+            'processor': platform.processor(),
+            'cores': psutil.cpu_count(),
+            'memory_total': psutil.virtual_memory().total / (1024**3)
+        }
+    }
 
-        # Initialize core components
-        state_manager = StateManager()
-        temporal_engine = TemporalEngine()
-        compression_core = CompressionCore()
+    # Test quantum simulation speed
+    state_manager = StateManager()
+    start_time = time.time()
+    for _ in range(1000):
+        state_manager.create_quantum_state(f"test_{_}", np.random.rand(2))
+        state_manager.evolve_state(f"test_{_}", 10)
 
-        print("✅ All quantum components initialized successfully")
-        return True
-    except Exception as e:
-        print(f"❌ Initialization error: {str(e)}")
-        return False
+    results['performance'] = {
+        'evolution_time': time.time() - start_time,
+        'states_per_second': 1000 / (time.time() - start_time)
+    }
+
+    return results
+
+if __name__ == "__main__":
+    results = run_system_benchmark()
+    print("\\nBenchmark Results:")
+    for category, metrics in results.items():
+        print(f"\\n{category.upper()}:")
+        for key, value in metrics.items():
+            print(f"  {key}: {value}")
+"""
+        zf.writestr('opt/quantum/benchmark.py', benchmark_script)
+
+        # Add startup script
+        startup_script = """#!/bin/bash
+echo "Initializing Quantum Computing Environment..."
+
+# Run hardware benchmark
+python3 /opt/quantum/benchmark.py > /opt/quantum/benchmark_results.txt
+
+# Start quantum environment
+cd /opt/quantum
+python3 auto_installer.py
+"""
+        zf.writestr('opt/quantum/startup.sh', startup_script)
+
+        # Add ISO creation guide
+        iso_guide = """
+# Creating Bootable Quantum Environment USB
+
+## Requirements
+- 8GB+ USB drive
+- ISO creation tool (Rufus or Etcher)
+
+## Steps
+1. Format USB drive (FAT32)
+2. Use ISO creation tool:
+   - Select quantum_environment.iso
+   - Choose your USB drive
+   - Create bootable media
+
+## Hardware Requirements
+- CPU: x86_64 processor
+- RAM: 8GB minimum
+- Storage: 8GB minimum
+
+## First Boot
+- System will automatically:
+  1. Run hardware benchmark
+  2. Initialize quantum environment
+  3. Start web interface
+"""
+        zf.writestr('README_ISO.md', iso_guide)
+
+        # Include main quantum environment files
+        files_to_include = create_package_files()
+        for src_path, dest_path in files_to_include.items():
+            try:
+                with open(src_path, 'r') as f:
+                    zf.writestr(dest_path, f.read())
+            except Exception as e:
+                st.error(f"Error adding {src_path}: {str(e)}")
+                continue
+
+    return zip_buffer.getvalue()
 
 def render_download_section():
     """Render the download options section"""
@@ -1459,14 +1345,15 @@ def render_download_section():
         - 4GB RAM minimum
         """)
 
-        if st.download_button(
-            "Download Standard Package",
-            data=create_downloadable_package(),
-            file_name="quantum_environment.zip",
-            mime="application/zip",
-            help="Download the standard installation package"
-        ):
-            st.success("Download started! Follow README.md for installation instructions.")
+        standard_package = create_downloadable_package()
+        if standard_package:
+            st.download_button(
+                "Download Standard Package",
+                data=standard_package,
+                file_name="quantum_environment.zip",
+                mime="application/zip",
+                help="Download the standard installation package"
+            )
 
     with tab2:
         st.markdown("""
@@ -1483,14 +1370,15 @@ def render_download_section():
         - 8GB RAM recommended
         """)
 
-        if st.download_button(
-            "Download Bootable Package",
-            data=create_bootable_package(),
-            file_name="quantum_environment_bootable.zip",
-            mime="application/zip",
-            help="Download the bootable ISO package"
-        ):
-            st.success("Download started! Follow README_ISO.md for bootable USB creation instructions.")
+        bootable_package = create_bootable_package()
+        if bootable_package:
+            st.download_button(
+                "Download Bootable Package",
+                data=bootable_package,
+                file_name="quantum_environment_bootable.zip",
+                mime="application/zip",
+                help="Download the bootable ISO package"
+            )
 
 if __name__ == "__main__":
     if verify_installation():

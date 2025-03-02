@@ -1,0 +1,2970 @@
+RecursionError: maximum recursion depth exceeded in comparison
+Traceback:
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/streamlit/runtime/scriptrunner/exec_code.py", line 121, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/streamlit/runtime/scriptrunner/script_runner.py", line 591, in code_to_exec
+    exec(code, module.__dict__)
+File "/home/runner/workspace/main.py", line 1497, in <module>
+    main()
+File "/home/runner/workspace/main.py", line 1418, in main
+    render_download_section()
+File "/home/runner/workspace/main.py", line 1464, in render_download_section
+    data=create_downloadable_package(),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1235, in create_bootable_package
+    boot_files = create_downloadable_package()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1381, in create_downloadable_package
+    bootable_package = create_bootable_package()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/main.py", line 1097, in create_bootable_package
+    with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/nix/store/clx0mcir7qw8zk36zbr4jra789g3knf6-python3-3.11.10/lib/python3.11/zipfile.py", line 1284, in __init__
+    if isinstance(file, os.PathLike):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "<frozen abc>", line 119, in __instancecheck__
