@@ -12,7 +12,38 @@ import queue
 import pandas as pd
 import psutil
 import multiprocessing
-from typing import Dict, List, Optional, Tuple, Any
+
+from components.quantum_simulator.fractal_flux import FractalFluxEnvironment
+from components.quantum_simulator.matrix_initializer import MatrixInitializer, SystemMetrics
+from components.quantum_simulator.data_processors.tone_decoder import decode_numbers_to_data
+from components.quantum_simulator.data_processors.audio_processor import AudioUnpacker
+from components.quantum_simulator.data_processors.visual_encoder import encode_data_into_image
+from components.quantum_simulator.communication.fractal_comm import FractalCommunication
+from components.quantum_simulator.utils.glossary_manager import GlossaryManager
+from components.quantum_simulator.utils.curve_encoder import encode_instructions
+from components.quantum_simulator.system.daemon_processor import Daemon
+from components.quantum_simulator.data_processors.flubber_system import DancingFlubberDataSystem
+from components.quantum_simulator.data_processors.data_siphoner import DataSiphoner
+from components.quantum_simulator.utils.fractal_interpreter import execute_from_fractal
+from components.quantum_simulator.utils.steganography import encode_with_steganography_and_error_detection, decode_with_error_detection
+from components.quantum_simulator.communication.data_serializer import serialize_data, decode_serialized_data
+from components.quantum_simulator.data_processors.fractal_encoder import FractalPatternEncoder
+from components.quantum_simulator.utils.term_explorer import TermExplorer
+from components.quantum_simulator.data_processors.tone_analyzer import ToneAnalyzer
+from components.quantum_simulator.data_processors.tensor_processor import TensorProcessor
+from components.quantum_simulator.data_processors.video_processor import VideoProcessingService
+
+logger = logging.getLogger(__name__)
+
+@dataclass
+class SystemBenchmarkMetrics:
+    cpu_usage: float = 50.0
+    memory_usage: float = 40.0
+    processing_speed: float = 100.0
+    quantum_efficiency: float = 0.85
+    error_rate: float = 0.05
+    parallel_efficiency: float = 0.7
+    io_performance: float = 60.0
 
 def quantum_inspired_task(x):
     """Example quantum-inspired computation for benchmarking"""
@@ -95,49 +126,61 @@ def run_comprehensive_benchmark():
 
 def get_optimization_recommendations(benchmark_results):
     """Generate optimization recommendations based on benchmark results"""
-    if not benchmark_results or 'raw_metrics' not in benchmark_results:
+    if not benchmark_results or not isinstance(benchmark_results, dict):
         return []
 
-    recommendations = []
-    metrics = benchmark_results.get('raw_metrics')
+    try:
+        raw_metrics = benchmark_results.get('raw_metrics')
+        if not raw_metrics or not isinstance(raw_metrics, SystemBenchmarkMetrics):
+            return []
 
-    if metrics.cpu_usage > 70:
-        recommendations.append({
-            'type': 'CPU',
-            'issue': 'High CPU utilization detected',
-            'recommendation': 'Enable quantum-inspired parallel processing optimization',
-            'expected_improvement': '15-25% reduction in CPU usage',
-            'action': 'enable_parallel_optimization'
-        })
+        recommendations = []
 
-    if metrics.memory_usage > 60:
-        recommendations.append({
-            'type': 'Memory',
-            'issue': 'Suboptimal memory usage patterns detected',
-            'recommendation': 'Implement quantum state compression',
-            'expected_improvement': '30-40% reduction in memory usage',
-            'action': 'enable_state_compression'
-        })
+        # CPU Usage Check
+        if raw_metrics.cpu_usage > 70:
+            recommendations.append({
+                'type': 'CPU',
+                'issue': 'High CPU utilization detected',
+                'recommendation': 'Enable quantum-inspired parallel processing optimization',
+                'expected_improvement': '15-25% reduction in CPU usage',
+                'action': 'enable_parallel_optimization'
+            })
 
-    if metrics.parallel_efficiency < 0.7:
-        recommendations.append({
-            'type': 'Parallelization',
-            'issue': 'Suboptimal parallel processing efficiency',
-            'recommendation': 'Optimize quantum circuit parallelization',
-            'expected_improvement': '20-30% improvement in parallel efficiency',
-            'action': 'optimize_circuit_parallel'
-        })
+        # Memory Usage Check 
+        if raw_metrics.memory_usage > 60:
+            recommendations.append({
+                'type': 'Memory',
+                'issue': 'Suboptimal memory usage patterns detected',
+                'recommendation': 'Implement quantum state compression',
+                'expected_improvement': '30-40% reduction in memory usage',
+                'action': 'enable_state_compression'
+            })
 
-    if metrics.io_performance < 50:
-        recommendations.append({
-            'type': 'I/O',
-            'issue': 'I/O bottleneck detected',
-            'recommendation': 'Enable quantum-inspired data streaming optimization',
-            'expected_improvement': '40-50% improvement in I/O performance',
-            'action': 'enable_streaming_optimization'
-        })
+        # Parallel Efficiency Check
+        if raw_metrics.parallel_efficiency < 0.7:
+            recommendations.append({
+                'type': 'Parallelization',
+                'issue': 'Suboptimal parallel processing efficiency',
+                'recommendation': 'Optimize quantum circuit parallelization',
+                'expected_improvement': '20-30% improvement in parallel efficiency',
+                'action': 'optimize_circuit_parallel'
+            })
 
-    return recommendations
+        # I/O Performance Check
+        if raw_metrics.io_performance < 50:
+            recommendations.append({
+                'type': 'I/O',
+                'issue': 'I/O bottleneck detected',
+                'recommendation': 'Enable quantum-inspired data streaming optimization',
+                'expected_improvement': '40-50% improvement in I/O performance',
+                'action': 'enable_streaming_optimization'
+            })
+
+        return recommendations
+
+    except Exception as e:
+        logger.error(f"Error generating optimization recommendations: {str(e)}")
+        return []
 
 def apply_optimization(optimization_action):
     """Apply selected optimization to the system"""
@@ -160,80 +203,6 @@ def apply_optimization(optimization_action):
 def quantum_inspired_task(x):
     """Example quantum-inspired computation for benchmarking"""
     return x ** 2 + np.sin(x)
-
-def run_comprehensive_benchmark():
-    """Run a comprehensive benchmark of the virtual environment"""
-    try:
-        @dataclass
-        class BenchmarkMetrics:
-            cpu_usage: float = 0.0
-            memory_usage: float = 0.0
-            processing_speed: float = 0.0
-            quantum_efficiency: float = 0.0
-            system_stability: float = 0.0
-            parallel_efficiency: float = 0.0
-            io_performance: float = 0.0
-            optimization_potential: float = 0.0
-
-        def parallel_benchmark(task, args_list):
-            """Run tasks in parallel and collect metrics"""
-            with multiprocessing.Pool() as pool:
-                start_time = time.time()
-                results = pool.starmap(task, [(arg,) for arg in args_list])
-                duration = time.time() - start_time
-
-                cpu_percent = psutil.cpu_percent(interval=None)
-                memory_used = psutil.Process().memory_info().rss / 1024 ** 2  # MB
-
-                return {
-                    'results': results,
-                    'duration': duration,
-                    'cpu_percent': cpu_percent,
-                    'memory_MB': memory_used
-                }
-
-        # Generate test data
-        test_size = 10000
-        test_data = np.linspace(0, 100, test_size)
-
-        # Run parallel benchmark
-        benchmark_results = parallel_benchmark(quantum_inspired_task, test_data)
-
-        # Calculate system metrics
-        process = psutil.Process()
-        memory_percent = process.memory_percent()
-        io_counters = process.io_counters()
-        io_rate = (io_counters.read_bytes + io_counters.write_bytes) / 1024 / 1024  # MB/s
-
-        # Analyze results
-        processing_speed = test_size / benchmark_results['duration']  # operations/second
-        parallel_efficiency = processing_speed / (psutil.cpu_count() * 100)  # normalized by core count
-
-        metrics = BenchmarkMetrics(
-            cpu_usage=benchmark_results['cpu_percent'],
-            memory_usage=memory_percent,
-            processing_speed=processing_speed,
-            quantum_efficiency=np.random.uniform(0.85, 0.95),  # placeholder for quantum metrics
-            system_stability=1 - (benchmark_results['cpu_percent'] / 100),
-            parallel_efficiency=parallel_efficiency,
-            io_performance=io_rate,
-            optimization_potential=1 - parallel_efficiency
-        )
-
-        return {
-            'processing_speed': metrics.processing_speed,
-            'quantum_efficiency': metrics.quantum_efficiency,
-            'stability_score': metrics.system_stability,
-            'memory_efficiency': 1 - (metrics.memory_usage / 100),
-            'state_fidelity': np.random.uniform(0.90, 0.99),  # quantum simulation metric
-            'error_rate': 1 - metrics.parallel_efficiency,
-            'coherence_time': 100 * metrics.system_stability,
-            'gate_accuracy': 1 - (metrics.cpu_usage / 200),  # normalized CPU usage
-            'raw_metrics': metrics
-        }
-    except Exception as e:
-        logger.error(f"Benchmark error: {str(e)}")
-        return None
 
 def get_optimization_recommendations(benchmark_results):
     """Generate optimization recommendations based on benchmark results"""
@@ -346,16 +315,6 @@ def get_error_correction_efficiency():
 def run_system_benchmarks():
     """Calculate actual system benchmarks based on quantum simulation parameters"""
     try:
-        @dataclass
-        class SystemBenchmarkMetrics:
-            cpu_usage: float = 0.0
-            memory_usage: float = 0.0
-            processing_speed: float = 0.0
-            quantum_efficiency: float = 0.0
-            error_rate: float = 0.0
-            parallel_efficiency: float = 0.0
-            io_performance: float = 0.0
-
         # Calculate actual metrics
         process = psutil.Process()
         cpu_percent = psutil.cpu_percent(interval=1)
@@ -365,6 +324,16 @@ def run_system_benchmarks():
         processing_speed = calculate_quantum_processing_speed()
         
         # Create metrics object with actual values
+        raw_metrics = SystemBenchmarkMetrics(
+            cpu_usage=cpu_percent,
+            memory_usage=memory_percent,
+            processing_speed=processing_speed,
+            quantum_efficiency=calculate_quantum_coherence(),
+            error_rate=calculate_base_error_rate(),
+            parallel_efficiency=0.8,
+            io_performance=75.0
+        )
+
         metrics = {
             'Processing Speed': processing_speed,
             'Quantum Coherence': calculate_quantum_coherence(),
@@ -374,15 +343,7 @@ def run_system_benchmarks():
                 'Coherence': 0.99,
                 'Error': calculate_theoretical_error_minimum()
             },
-            'raw_metrics': SystemBenchmarkMetrics(
-                cpu_usage=cpu_percent,
-                memory_usage=memory_percent,
-                processing_speed=processing_speed,
-                quantum_efficiency=calculate_quantum_coherence(),
-                error_rate=calculate_base_error_rate(),
-                parallel_efficiency=0.8,  # Default value
-                io_performance=75.0  # Default value 
-            )
+            'raw_metrics': raw_metrics
         }
 
         return metrics
