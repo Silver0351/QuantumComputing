@@ -19,54 +19,68 @@ def test_overview_content():
         'title': '🌟 Quantum Computing Platform',
         'subtitle': 'Advanced Learning Through Holographic Temporal Indexing',
         'intro_text': """
-        Step into the future of quantum education, where advanced visualization 
-        meets intuitive learning. Our platform bridges the gap between complex 
-        quantum concepts and practical understanding through revolutionary 
-        holographic temporal indexing.
+        Welcome to the future of quantum education, where cutting-edge visualization meets 
+        intuitive learning. Our revolutionary platform transforms complex quantum concepts 
+        into accessible knowledge through our groundbreaking holographic temporal indexing system.
+        Experience quantum computing like never before with real-time interaction, adaptive 
+        learning paths, and state-of-the-art visualization technology.
         """
     }
     header_key = content_mapper.map_content_section('header', header_content, staging=True)
 
-    # Test overview content with richer details
+    # Test overview content with enhanced details
     overview = {
         'title': 'Journey Into Quantum Computing',
         'narrative_intro': """
-        Welcome to a revolutionary approach to quantum computing education. 
-        Our platform represents the convergence of cutting-edge visualization 
-        technology and advanced learning methodologies.
+        Step into a revolutionary approach to quantum computing education. Our platform 
+        represents the perfect convergence of cutting-edge visualization technology and 
+        advanced learning methodologies. Through our unique holographic temporal mapping 
+        system, complex quantum concepts become intuitive and accessible.
+
+        Experience the power of quantum computing through our interactive platform, where 
+        theory meets practice in an immersive learning environment. Whether you're a 
+        beginner or an advanced practitioner, our adaptive system evolves with your 
+        understanding, providing personalized learning pathways.
         """,
         'key_capabilities': [
             {
                 'title': '🎯 Interactive Exploration',
-                'description': 'Experience quantum computing through our advanced visualization system, offering hands-on interaction with quantum states and circuits.'
+                'description': 'Dive deep into quantum computing through our advanced visualization system. Experience hands-on interaction with quantum states, circuits, and algorithms in real-time. Our platform provides immediate feedback and intuitive controls for experimenting with quantum concepts.'
             },
             {
                 'title': '🌌 Holographic Learning',
-                'description': 'Our unique holographic temporal mapping system transforms complex quantum concepts into intuitive visual representations.'
+                'description': 'Our revolutionary holographic temporal mapping system transforms abstract quantum concepts into intuitive visual representations. Witness quantum states evolve, understand complex algorithms through dynamic visualization, and grasp advanced concepts through our unique spatial-temporal interface.'
             },
             {
                 'title': '🔄 Dynamic Adaptation',
-                'description': 'Personalized learning experience that adapts to your understanding and progress through quantum computing concepts.'
+                'description': 'Experience a truly personalized learning journey that evolves with your progress. Our AI-driven system adapts to your understanding, adjusting content complexity and presentation to optimize your learning path. Receive tailored challenges and insights based on your interaction patterns.'
             },
             {
                 'title': '🧪 Quantum Experimentation',
-                'description': 'Real-time quantum circuit simulation and state visualization for practical understanding.'
+                'description': 'Access a comprehensive suite of quantum simulation tools. Design and test quantum circuits in real-time, visualize state transformations, and experiment with various quantum algorithms. Our platform provides instant visualization of results and detailed analysis of quantum operations.'
             },
             {
                 'title': '📚 Comprehensive Curriculum',
-                'description': 'Structured learning path from fundamental principles to advanced quantum algorithms.'
+                'description': 'Follow a carefully structured learning path from fundamental principles to advanced quantum algorithms. Our curriculum integrates theoretical knowledge with practical applications, ensuring a deep understanding of quantum computing concepts through hands-on experience.'
             }
         ],
         'learning_journey': {
             'title': '📚 Your Learning Journey',
-            'description': 'Begin your quantum computing journey with carefully curated content designed to build strong foundations and practical skills.',
+            'description': """
+            Begin your quantum computing journey with our meticulously curated content, 
+            designed to build strong foundations while developing practical skills. Our 
+            platform guides you through progressively challenging concepts, ensuring mastery 
+            at each level before advancing to more complex topics.
+            """,
             'benefits': [
-                'Master foundational quantum mechanics principles through interactive visualizations',
-                'Gain hands-on experience with quantum circuit design and implementation',
-                'Develop advanced quantum algorithm development skills',
-                'Explore real-world quantum computing applications and use cases',
-                'Understand quantum error correction and fault tolerance',
-                'Learn about quantum cryptography and security protocols'
+                'Master quantum mechanics principles through interactive visual demonstrations and hands-on experiments',
+                'Develop practical skills in quantum circuit design with our real-time simulation environment',
+                'Learn advanced quantum algorithm development through guided, project-based exercises',
+                'Explore real-world quantum computing applications with industry-relevant case studies',
+                'Understand quantum error correction and fault tolerance through interactive simulations',
+                'Master quantum cryptography and security protocols with practical implementations',
+                'Access cutting-edge research and stay updated with the latest quantum computing developments',
+                'Join a community of quantum computing enthusiasts and experts'
             ]
         }
     }
