@@ -1,0 +1,20 @@
+import numpy as np
+import tensorly as tl
+from tensorly.decomposition import parafac
+
+def decompose_tensor(tensor, rank):
+    """Decompose a tensor into a specified rank using PARAFAC decomposition."""
+    if not isinstance(tensor, np.ndarray):
+        raise ValueError("Input tensor must be a NumPy array.")
+    if rank < 1 or not isinstance(rank, int):
+        raise ValueError("Rank must be a positive integer.")
+    factors = parafac(tensor, rank=rank)
+    factor_matrices = [factors.factors[i] for i in range(len(factors.factors))]
+    return factor_matrices
+
+if __name__ == "__main__":
+    tensor = np.array([[[1, 2], [3, 4]], [[5, 6], [7, 8]]])
+    rank = 2
+    factors = decompose_tensor(tensor, rank)
+    for i, factor in enumerate(factors):
+        print(f"Factor matrix {i}:\n{factor}\n")

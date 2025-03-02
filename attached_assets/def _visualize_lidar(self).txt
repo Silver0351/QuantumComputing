@@ -1,0 +1,11 @@
+def _visualize_lidar(self):
+    fig = plt.figure()
+    ax = fig.add_subplot(111, projection='3d')
+    ax.scatter(self.lidar_map[:, 0], self.lidar_map[:, 1], self.lidar_map[:, 2])
+    ax.set_title("LIDAR Scan of USB Stick")
+    ax.set_xlabel("X")
+    ax.set_ylabel("Y")
+    ax.set_zlabel("Z")
+    plt.savefig("lidar_plot.png")  # Save instead of showing
+    print("LIDAR plot saved as 'lidar_plot.png'.")
+    plt.close()  # Close to free memory

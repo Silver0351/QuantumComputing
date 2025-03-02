@@ -1,0 +1,22 @@
+def chunk_data(data, chunk_size=100):
+    if isinstance(data, str):
+        data = list(data)
+    return [data[i:i + chunk_size] for i in range(0, len(data), chunk_size)]
+
+def encode_data_to_numbers(data, chunk_size=100):
+    numbers = []
+    for chunk in chunk_data(data, chunk_size):
+        freq_ratio = len(chunk) / 1000.0
+        phase = sum(ord(c) for c in chunk) % 360
+        amplitude = max(0.1, min(10.0, len(chunk)))
+        numbers.extend([freq_ratio, phase, amplitude])
+    return numbers
+
+def main():
+    data = "example data" * 10
+    encoded_numbers = encode_data_to_numbers(data)
+    print("Encoded numbers sample:", encoded_numbers[:9])
+    print("Data encoding completed.")
+
+if __name__ == "__main__":
+    main()

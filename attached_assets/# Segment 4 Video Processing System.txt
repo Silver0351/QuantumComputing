@@ -1,0 +1,88 @@
+# Segment 4: Video Processing System
+# Description: Simulates video frame processing with QR code extraction and daemon task execution.
+
+import time
+from threading import Thread
+from queue import Queue
+from typing import Dict, Optional
+
+VIDEO_FRAMES = [
+    {"frame": 0, "qr": "Hello", "instruction": "SET MODE ON"},
+    {"frame": 1, "qr": "World", "instruction": "RUN DISPLAY"},
+]
+
+class VideoProcessor:
+    def __init__(self, frames: list, output_queue: Queue):
+        self.frames = frames
+        self.output_queue = output_queue
+
+    def process_frames(self):
+        print(f"Processing video with {len(self.frames)} frames")
+        for frame_data in self.frames:
+            frame_num = frame_data["frame"]
+            qr_data = frame_data["qr"]
+            instruction = frame_data["instruction"]
+            print(f"Frame {frame_num}: QR={qr_data}, Instruction={instruction}")
+            self.output_queue.put((qr_data, instruction))
+        self.output_queue.put(None)
+
+class InstructionParser:
+    @staticmethod
+    def parse_instruction(instruction: str) -> tuple[str, Optional[str]]:
+        parts = instruction.split(maxsplit=2)
+        command = parts[0] + " " + parts[1]
+        param = parts[2] if len(parts) > 2 else None
+        return command, param
+
+class TaskExecutor:
+    def __init__(self):
+        self.parameters: Dict[str, str] = {}
+
+    def set_parameter(self, param_name: str, value: str, qr_data: str):
+        print(f"Executing: SET {param_name} with data: {qr_data}")
+        self.parameters[param_name] = value
+        print(f"Set parameter {param_name} = {value}")
+
+    def run_display(self, qr_data: str):
+        print(f"Executing: RUN DISPLAY with data: {qr_data}")
+        print(f"Running task DISPLAY with data {qr_data}")
+
+    def execute(self, command: str, param: Optional[str], qr_data: str):
+        if command == "SET MODE":
+            self.set_parameter("MODE", param or "ON", qr_data)
+        elif command == "RUN DISPLAY":
+            self.run_display(qr_data)
+
+class DaemonService:
+    def __init__(self, input_queue: Queue):
+        self.input_queue = input_queue
+        self.executor = TaskExecutor()
+        self.running = False
+
+    def start(self):
+        self.running = True
+        print("Daemon started")
+        Thread(target=self.run, daemon=True).start()
+
+    def run(self):
+        while self.running:
+            data = self.input_queue.get()
+            if data is None:
+                self.running = False
+                break
+            qr_data, instruction = data
+            command, param = InstructionParser.parse_instruction(instruction)
+            self.executor.execute(command, param, qr_data)
+            self.input_queue.task_done()
+            time.sleep(0.1)
+
+def main():
+    instruction_queue = Queue()
+    video_processor = VideoProcessor(VIDEO_FRAMES, instruction_queue)
+    daemon = DaemonService(instruction_queue)
+    daemon.start()
+    video_processor.process_frames()
+    instruction_queue.join()
+
+if __name__ == "__main__":
+    main()
