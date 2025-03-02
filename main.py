@@ -461,7 +461,8 @@ Effect: Traditional security measures rendered
             st.markdown("""
             ### 🧠 Quantum Neural Architecture
 
-            Our system utilizes a revolutionary Bloch sphere neural network structure:
+            Our system utilizes a revolutionary Bloch sphere neural network structure. The interactive
+            visualization below demonstrates how quantum states and neural pathways interact:
             """)
 
             # Bloch Sphere Neural Network Visualization
@@ -474,39 +475,43 @@ Effect: Traditional security measures rendered
                           padding: 15px; border-radius: 5px; font-family: monospace;'>
     ┌──────────────────────┐
     │    Quantum Layer     │      ↑
-    │   ○ ──●── ○ ──●     │    Bloch
-    │   │  / \  │  / \    │   Sphere
-    │   ● ─── ● ─── ●     │    Layer
+    │   ⊗ ──⊛── ⊗ ──⊛     │    Bloch
+    │   ╱  ╲╱  ╱  ╲╱      │   Sphere
+    │  ⊛ ── ⊗ ── ⊛        │    Layer
     └──────────────────────┘      ↓
            ↑    ↑    ↑
     ┌──────────────────────┐
     │    Neural Layer      │      ↑
     │   □ ──■── □ ──■     │   Neural
-    │   │  / \  │  / \    │  Pattern
-    │   ■ ─── ■ ─── ■     │   Layer
+    │   ╱  ╲╱  ╱  ╲╱      │  Pattern
+    │  ■ ── □ ── ■        │   Layer
     └──────────────────────┘      ↓
            ↑    ↑    ↑
     ┌──────────────────────┐
     │   Temporal Layer     │      ↑
     │   ◇ ──◆── ◇ ──◆     │  Time
-    │   │  / \  │  / \    │  State
-    │   ◆ ─── ◆ ─── ◆     │  Layer
+    │   ╱  ╲╱  ╱  ╲╱      │  State
+    │  ◆ ── ◇ ── ◆        │  Layer
     └──────────────────────┘      ↓
 
-○,● : Quantum States (Bloch Spheres)
-□,■ : Neural Nodes
-◇,◆ : Temporal States
+⊗,⊛ : Bloch Sphere States (|ψ⟩)
+□,■ : Neural Processing Nodes
+◇,◆ : Temporal State Vectors
+
+Active States: {int(neural_density * 10)}
+Neural Paths: {int(neural_density * coherence_factor * 100)}
+Coherence: {quantum_stability:.2f}
                 </pre>
                 <div style='font-size: 0.9em; color: #666; margin-top: 10px;'>
-                Each layer represents a different aspect of our quantum-neural architecture:
-                - Quantum Layer: Bloch sphere quantum states
-                - Neural Layer: Classical neural network connections
-                - Temporal Layer: Time-state management system
+                Multi-layer quantum-neural architecture:
+                - Quantum Layer: Bloch sphere quantum states in superposition
+                - Neural Layer: Adaptive neural pathways for pattern processing
+                - Temporal Layer: Time-state management and synchronization
                 </div>
             </div>
             """, unsafe_allow_html=True)
 
-            # Audio-Tonal System Visualization
+            # Enhanced Audio-Tonal System Visualization
             st.markdown(f"""
             <div style='background-color: rgba(25, 25, 112, 0.2);
                       padding: 20px; border-radius: 10px; margin: 15px 0;
@@ -525,21 +530,27 @@ Data ─→ [QTG] ═══════ [NHP] ═══════ [TCE]
     f₁: |ψ₁⟩      P₁: |ϕ₁⟩     C₁: |χ₁⟩
     f₂: |ψ₂⟩  →   P₂: |ϕ₂⟩  →  C₂: |χ₂⟩
     f₃: |ψ₃⟩      P₃: |ϕ₃⟩     C₃: |χ₃⟩
+    f₄: |ψ₄⟩      P₄: |ϕ₄⟩     C₄: |χ₄⟩
     ...           ...          ...
-
-[QTG]: Quantum Tone Generator
-[NHP]: Neural Harmonic Processor
-[TCE]: Temporal Compression Engine
 
 Active Frequencies : {neural_density * 100}
 Harmonic Patterns : {int(neural_density * coherence_factor * 1000)}
+Processing Speed  : {int(1000000 * quantum_advantage):,}x
 Compression Ratio : {compression_ratio}:1
 Quantum Stability : {quantum_stability:.2f}
+
+State Flow: |Data⟩ → |Tone⟩ → |Pattern⟩ → |Compressed⟩
                 </pre>
+                <div style='font-size: 0.9em; color: #666; margin-top: 10px;'>
+                System Components:
+                [QTG]: Quantum Tone Generator - Converts data to quantum-harmonic frequencies
+                [NHP]: Neural Harmonic Processor - Optimizes tonal patterns
+                [TCE]: Temporal Compression Engine - Manages quantum state compression
+                </div>
             </div>
             """, unsafe_allow_html=True)
 
-            # Add interactive demonstration
+            # Interactive Network Status Display
             if st.button("🚀 Initialize Quantum-Neural Network"):
                 with st.spinner("Establishing quantum-neural harmonics..."):
                     time.sleep(1)
@@ -556,6 +567,8 @@ Neural Pathways   : {neural_density * 100} connections
 Temporal Depth    : {temporal_depth * 100:.1f}% penetration
 Coherence Level   : {coherence_factor * 100:.1f}% maintained
 Network Efficiency: {pathway_efficiency:.2f}
+Processing Speed  : {int(1000000 * quantum_advantage):,}x classical
+Active Harmonics  : {int(neural_density * coherence_factor * 1000)}
 
 Status: Quantum-neural hybrid network operational
 Effect: Infinite dimensional data storage enabled
@@ -765,7 +778,7 @@ def render_secret_app():
                 st.markdown("---")
 
             # Display learning journey with safe access
-            learning_journey = overview_content.get('learning_journey', {})
+            learning_journey = overview_content.get('learningjourney', {})
             st.subheader(learning_journey.get('title', ''))
             st.write(learning_journey.get('description', ''))
             for benefit in learning_journey.get('benefits', []):
