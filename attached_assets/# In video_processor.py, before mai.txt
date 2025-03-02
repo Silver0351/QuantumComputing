@@ -1,0 +1,2 @@
+# In video_processor.py, before main():
+# Note: Replace "sample_video.mp4" with your video file path after uploading to Replit.

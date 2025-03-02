@@ -1,0 +1,88 @@
+# Segment 2: Data Encoding into Image
+import numpy as np
+from PIL import Image
+
+# Define character set and color palette
+python_symbols = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"
+english_letters = "abcdefghijklmnopqrstuvwxyz"
+digits = "0123456789"
+character_set = list(python_symbols + english_letters + digits)
+assert len(character_set) == 78, "Character set must have 78 unique characters"
+
+color_palette = {}
+for idx, char in enumerate(character_set):
+    hue = (idx * 360 / 78) % 360
+    r = int(255 * abs(np.cos(np.radians(hue))))
+    g = int(255 * abs(np.cos(np.radians(hue + 120))))
+    b = int(255 * abs(np.cos(np.radians(hue + 240))))
+    color_palette[char] = (r, g, b)
+
+def generate_fractal(width, height, max_iter=100):
+    """
+    Generate a Mandelbrot fractal as a 2D array of iteration counts (for reference).
+    
+    Args:
+        width (int): Width of the fractal image.
+        height (int): Height of the fractal image.
+        max_iter (int): Maximum iterations.
+    
+    Returns:
+        np.ndarray: 2D array of iteration counts.
+    """
+    fractal = np.zeros((height, width), dtype=int)
+    for i in range(height):
+        for j in range(width):
+            x = (j / width) * 4 - 2
+            y = (i / height) * 4 - 2
+            c = complex(x, y)
+            z = 0
+            for n in range(max_iter):
+                if abs(z) > 2:
+                    fractal[i, j] = n
+                    break
+                z = z**2 + c
+            else:
+                fractal[i, j] = max_iter
+    return fractal
+
+def encode_data_into_image(data, width, height, subdivision=1):
+    """
+    Encode data into an image using color coding.
+    
+    Args:
+        data (str): Data string to encode.
+        width (int): Base width of the image.
+        height (int): Base height of the image.
+        subdivision (int): Number of subpixels per pixel.
+    
+    Returns:
+        Image: PIL Image with encoded data.
+    """
+    total_width = width * subdivision
+    total_height = height * subdivision
+    total_pixels = total_width * total_height
+    if len(data) > total_pixels:
+        raise ValueError(f"Data length ({len(data)}) exceeds image capacity ({total_pixels})")
+    
+    img = Image.new('RGB', (total_width, total_height))
+    pixels = img.load()
+    data_idx = 0
+    for i in range(height):
+        for j in range(width):
+            for si in range(subdivision):
+                for sj in range(subdivision):
+                    if data_idx < len(data):
+                        char = data[data_idx]
+                        pixels[j * subdivision + sj, i * subdivision + si] = color_palette[char]
+                        data_idx += 1
+                    else:
+                        pixels[j * subdivision + sj, i * subdivision + si] = (0, 0, 0)
+    return img
+
+if __name__ == "__main__":
+    base_width, base_height = 100, 100  # Reduced for Replit compatibility
+    subdivision = 2
+    sample_data = "Hello, World!" * int((base_width * base_height * subdivision**2) / len("Hello, World!"))
+    encoded_frame = encode_data_into_image(sample_data, base_width, base_height, subdivision)
+    encoded_frame.save('encoded_frame.png')
+    print(f"Image saved with {base_width * subdivision} x {base_height * subdivision} pixels.")
