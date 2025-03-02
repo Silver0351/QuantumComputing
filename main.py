@@ -38,25 +38,35 @@ def test_overview_content():
         'key_capabilities': [
             {
                 'title': '🎯 Interactive Exploration',
-                'description': 'Experience quantum computing through our advanced visualization system'
+                'description': 'Experience quantum computing through our advanced visualization system, offering hands-on interaction with quantum states and circuits.'
             },
             {
                 'title': '🌌 Holographic Learning',
-                'description': 'Our unique holographic temporal mapping system'
+                'description': 'Our unique holographic temporal mapping system transforms complex quantum concepts into intuitive visual representations.'
             },
             {
                 'title': '🔄 Dynamic Adaptation',
-                'description': 'Personalized learning experience'
+                'description': 'Personalized learning experience that adapts to your understanding and progress through quantum computing concepts.'
+            },
+            {
+                'title': '🧪 Quantum Experimentation',
+                'description': 'Real-time quantum circuit simulation and state visualization for practical understanding.'
+            },
+            {
+                'title': '📚 Comprehensive Curriculum',
+                'description': 'Structured learning path from fundamental principles to advanced quantum algorithms.'
             }
         ],
         'learning_journey': {
             'title': '📚 Your Learning Journey',
-            'description': 'Begin your quantum computing journey with carefully curated content',
+            'description': 'Begin your quantum computing journey with carefully curated content designed to build strong foundations and practical skills.',
             'benefits': [
-                'Foundational quantum mechanics principles',
-                'Hands-on quantum circuit design',
-                'Advanced algorithm implementation',
-                'Real-world application exploration'
+                'Master foundational quantum mechanics principles through interactive visualizations',
+                'Gain hands-on experience with quantum circuit design and implementation',
+                'Develop advanced quantum algorithm development skills',
+                'Explore real-world quantum computing applications and use cases',
+                'Understand quantum error correction and fault tolerance',
+                'Learn about quantum cryptography and security protocols'
             ]
         }
     }
