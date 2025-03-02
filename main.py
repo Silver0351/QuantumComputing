@@ -47,7 +47,7 @@ def render_quantum_states_section():
     # Create tabs for different concepts
     concept_tabs = st.tabs([
         "Quantum Foundations",
-        "Temporal Storage",
+        "Temporal Storage", 
         "Compression Systems",
         "Security Applications",
         "Benchmarking"
@@ -57,58 +57,166 @@ def render_quantum_states_section():
     with concept_tabs[0]:
         st.markdown("""
         ### 🌌 Advanced Quantum State Manipulation
+
         Our revolutionary system transcends traditional computing limitations by exploiting quantum 
-        mechanical principles in ways previously thought impossible.
+        mechanical principles in ways previously thought impossible. Through our advanced quantum 
+        state manipulation engine, we achieve unprecedented computational capabilities.
 
         #### 💫 Core Technology Overview
-        Our quantum state manipulation engine operates on multiple parallel realities simultaneously,
-        allowing us to:
 
-        1. **Quantum State Processing**
-           - Process information across infinite quantum dimensions
-           - Manipulate system states without detection
-           - Achieve exponential speedup over classical methods
+        Our quantum computing platform harnesses three fundamental principles:
 
-        2. **State Evolution Mechanics**
-           - Real-time quantum state transitions
-           - Multi-dimensional state preservation
-           - Coherent state manipulation across time
+        1. **Quantum Superposition**
+           - States exist in multiple configurations simultaneously
+           - Enables parallel processing across quantum dimensions
+           - Achieves exponential speedup over classical methods
 
-        3. **Parallel Reality Processing**
-           - Simultaneous multi-state computation
-           - Quantum tunneling operations
-           - Time-independent state access
+        2. **Quantum Entanglement**
+           - Creates correlated quantum states
+           - Enables instant information transfer
+           - Supports secure communication channels
 
-        #### 🎮 Interactive Controls
-        Observe and manipulate quantum states through our advanced interface:
+        3. **Quantum Coherence**
+           - Maintains quantum state stability
+           - Enables long-term quantum memory
+           - Supports complex quantum operations
+
+        #### 🎯 Quantum State Visualization
+
+        Observe how quantum states evolve through our interactive Bloch sphere representation:
         """)
 
-        # Create interactive controls
-        col1, col2 = st.columns(2)
-        with col1:
+        # Create two columns for controls and visualization
+        vis_col1, vis_col2 = st.columns([2, 3])
+
+        with vis_col1:
+            st.markdown("""
+            #### 🎮 State Controls
+            Adjust these parameters to manipulate quantum states:
+            """)
+
+            # Interactive controls with better descriptions
             theta = st.slider(
                 "θ (Theta) - State Angle",
                 0.0, np.pi, np.pi/2, 0.1,
-                help="Controls quantum state angle"
+                help="Controls the superposition between |0⟩ and |1⟩ states"
             )
-        with col2:
             phi = st.slider(
                 "φ (Phi) - Phase Angle",
                 0.0, 2*np.pi, 0.0, 0.1,
-                help="Controls quantum phase"
+                help="Controls the quantum phase relationship"
             )
 
-        # Display quantum state
-        st.markdown(f"""
-        #### 📊 Current Quantum State
-        ```
-        |ψ⟩ = {np.cos(theta/2):.3f}|0⟩ + {np.sin(theta/2):.3f}e^({phi:.2f}i)|1⟩
-        ```
+            # Add amplitude control
+            amplitude = st.slider(
+                "Amplitude Scaling",
+                0.0, 1.0, 0.5, 0.1,
+                help="Controls the overall state amplitude"
+            )
 
-        #### 🔬 State Analysis
-        - Probability amplitude: {np.cos(theta/2)**2:.3f}
-        - Phase shift: {phi:.2f} radians
-        - Quantum parallelism: {2**int(theta*10):,} states
+        with vis_col2:
+            st.markdown("""
+            #### 📊 Quantum State Analysis
+            Current quantum state configuration and metrics:
+            """)
+
+            # Calculate quantum state properties
+            prob_0 = np.cos(theta/2)**2
+            prob_1 = np.sin(theta/2)**2
+            phase = phi
+            coherence = amplitude * np.sin(theta)
+
+            # Display quantum state in mathematical notation
+            st.markdown(f"""
+            ```
+            |ψ⟩ = {amplitude * np.cos(theta/2):.3f}|0⟩ + {amplitude * np.sin(theta/2):.3f}e^({phi:.2f}i)|1⟩
+            ```
+            """)
+
+            # Create metrics columns
+            met_col1, met_col2 = st.columns(2)
+
+            with met_col1:
+                st.metric(
+                    "|0⟩ Probability",
+                    f"{prob_0:.3f}",
+                    help="Probability of measuring the |0⟩ state"
+                )
+                st.metric(
+                    "Phase Angle",
+                    f"{phase:.2f}π",
+                    help="Relative phase between states"
+                )
+
+            with met_col2:
+                st.metric(
+                    "|1⟩ Probability",
+                    f"{prob_1:.3f}",
+                    help="Probability of measuring the |1⟩ state"
+                )
+                st.metric(
+                    "Coherence",
+                    f"{coherence:.3f}",
+                    help="Quantum state coherence measure"
+                )
+
+        # Advanced quantum concepts section
+        st.markdown("""
+        #### 🔬 Advanced Quantum Properties
+
+        Our system leverages sophisticated quantum mechanical properties:
+
+        1. **State Evolution**
+           - **Unitary Transformations**: 
+             * Preserves quantum information
+             * Enables reversible computations
+             * Maintains quantum coherence
+
+           - **Quantum Gates**: 
+             * Implements precise state control
+             * Enables complex quantum algorithms
+             * Achieves quantum speedup
+
+        2. **Measurement Effects**
+           - **Quantum Collapse**: 
+             * State projection upon measurement
+             * Probabilistic outcomes
+             * Information extraction
+
+           - **Weak Measurements**: 
+             * Partial state information
+             * Minimal disturbance
+             * Continuous monitoring
+
+        3. **Quantum Advantages**
+           - **Parallel Processing**:
+             * Simultaneous state evaluation
+             * Quantum parallelism
+             * Exponential speedup
+
+           - **Secure Communications**:
+             * Quantum encryption
+             * Tamper detection
+             * Perfect security
+
+        #### 💫 Applications & Impact
+
+        Our quantum state manipulation capabilities enable:
+
+        1. **Computational Superiority**
+           - Solve complex problems instantly
+           - Break traditional encryption
+           - Enable new algorithmic paradigms
+
+        2. **Secure Communications**
+           - Unbreakable encryption
+           - Instant information transfer
+           - Quantum key distribution
+
+        3. **Advanced Simulation**
+           - Model quantum systems
+           - Predict molecular behavior
+           - Design new materials
         """)
 
     # Temporal Storage Tab
