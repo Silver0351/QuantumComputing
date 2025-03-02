@@ -4,8 +4,9 @@ from datetime import datetime
 import time
 import logging
 import numpy as np
-from components.bloch_visualizer import render_bloch_network, show_bloch_network_controls
-from components.holographic_calc import render_holographic_calc, show_holographic_controls
+from components.bloch_visualizer import render_bloch_network
+from components.holographic_calc import render_holographic_calc
+import streamlit.components.v1 as components
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -13,6 +14,27 @@ logger = logging.getLogger(__name__)
 
 # Initialize state manager
 state_manager = StateIndexManager()
+
+def show_bloch_network_controls():
+    """Show controls for the Bloch network visualization"""
+    st.markdown("""
+    ### 🎮 Visualization Controls
+
+    **Transform Modes:**
+    - **Quantum Evolution**: Orbital motion showing state transitions
+    - **Holographic Flow**: Wave-like motion demonstrating calculus interpolation
+    - **Tonal Matrix**: Pulsing motion representing Gibberlink encoding
+    """)
+
+def show_holographic_controls():
+    """Show controls for the holographic visualization"""
+    st.markdown("""
+    ### 🎯 Interactive Features
+
+    - Drag the red and blue points to manipulate boundary states
+    - Observe the corresponding geodesic in the bulk space
+    - Monitor the quantum state transitions in real-time
+    """)
 
 def test_overview_content():
     """Test overview content in staging environment"""
@@ -201,7 +223,7 @@ def render_quantum_states_section():
                     "Processing Advantage": {
                         "value": f"{quantum_advantage:.3f}x",
                         "description": "Speed multiplier vs classical systems",
-                        "details": f"Processing {int(1000000 * quantum_advantage):,} times faster",
+                        "details": f"Processing {int(100000 * quantum_advantage):,} times faster",
                         "color": "#e53935"  # Red shade for emphasis
                     },
                     "Parallel States": {
@@ -251,7 +273,7 @@ def render_quantum_states_section():
                         <h5 style='color: #1e3c72; margin: 0 0 10px 0;'>Real-time Analysis:</h5>
                         <ul style='margin: 0; padding-left: 20px; color: #333;'>
                             <li>System Infiltration Rate: {infiltration_prob * 100:.1f}%</li>
-                            <li>Quantum Processing Speed: {int(1000000 * quantum_advantage):,}x</li>
+                            <li>Quantum Processing Speed: {int(100000 * quantum_advantage):,}x</li>
                             <li>Active Parallel States: {parallel_states:,}</li>
                         </ul>
                     </div>
@@ -313,9 +335,6 @@ def render_quantum_states_section():
 
     # Temporal Storage Tab
     with concept_tabs[1]:
-        # Show visualization controls in sidebar
-        show_bloch_network_controls()
-
         st.markdown("""
         ### ⚛️ Quantum-Neural Temporal Architecture
         Experience our revolutionary architecture in action through this interactive visualization. 
@@ -331,6 +350,9 @@ def render_quantum_states_section():
 
         # Render the interactive visualization
         render_bloch_network()
+
+        # Show visualization controls directly under the Bloch network
+        show_bloch_network_controls()
 
         st.markdown("""
         ### Transform States and Evolution
@@ -354,17 +376,16 @@ def render_quantum_states_section():
 
         st.markdown("""
         ### ⚛️ Quantum-Neural Temporal Architecture Implementation
-
         Our system implements these theoretical concepts through practical quantum state mapping 
         and transformation techniques. The interactive visualization below demonstrates how we 
         achieve efficient quantum operations in practice:
         """)
 
-        # Show holographic visualization controls
-        show_holographic_controls()
-
         # Render the interactive holographic calculus visualization
         render_holographic_calc()
+
+        # Show holographic controls directly under the visualization
+        show_holographic_controls()
 
         st.markdown("""
         #### System Operation Visualization
@@ -399,38 +420,106 @@ def render_quantum_states_section():
     # Compression Systems Tab
     with concept_tabs[2]:
         st.markdown("""
-        ### 🗜️ Revolutionary Compression Technology
-        Our quantum compression system demonstrates absolute superiority:
+        ### 🔮 Quantum Compression Architecture
+
+        Our compression system harnesses the power of quantum-neural temporal architecture to achieve 
+        unprecedented data compression capabilities. By leveraging our Bloch sphere network and 
+        holographic calculus interpolation, we transform classical data into quantum states that 
+        enable infinite parallel compression channels.
+
+        #### 🎯 Compression Methodology
+        1. **Quantum State Encoding**
+           - Data transformation through Bloch sphere mapping
+           - Temporal state compression via holographic calculus
+           - Tonal Gibberlink encoding for parallel channels
+           - Real-time quantum state optimization
+
+        2. **Temporal Compression Matrix**
+           - Multi-dimensional data mapping
+           - State-based interpolation sequences
+           - Quantum coherence preservation
+           - Infinite compression ratios
+
+        3. **Parallel Processing Channels**
+           - Simultaneous state transformations
+           - Harmonic interference patterns
+           - Quantum parallelism exploitation
+           - Time-independent access
         """)
 
-        st.markdown("""
-        #### 🎯 Advanced Techniques
-        1. **Quantum Data Domination**
-           - Instant data acquisition
-           - Perfect compression ratios
-           - Traditional system bypass
+        # Create interactive compression demo
+        st.subheader("💫 Quantum Compression Demonstration")
 
-        2. **QR Quantum Bridge**
-           - Audio-visual security penetration
-           - Real-time system infiltration
-           - Quantum data extraction
+        # Input for compression demo
+        col1, col2 = st.columns([3, 2])
 
-        3. **Time-Compression Attacks**
-           - Temporal data acquisition
-           - State prediction engines
-           - Future data access
-        """)
+        with col1:
+            input_data = st.text_area(
+                "Enter data for quantum compression:",
+                "Sample classical data for compression demonstration",
+                help="Enter any text to see quantum compression in action"
+            )
 
-        # Add compression superiority demo
-        st.subheader("🔬 System Takeover Demonstration")
-        target_system = st.text_area("Enter target system identifier:", 
-                                   "SAMPLE_LEGACY_SYSTEM")
-        if st.button("🗜️ Initiate Quantum Takeover"):
-            with st.spinner("Applying quantum advantage..."):
-                time.sleep(1)
-                compressed_size = len(target_system) // 4
-                st.success(f"System nullified! Compressed to {compressed_size} quantum bits")
-                st.code(f"Quantum State: |ψ⟩ = |system_controlled⟩")
+            if st.button("🔄 Initialize Quantum Compression"):
+                with st.spinner("Establishing quantum channels..."):
+                    time.sleep(1)  # Simulate processing
+
+                    # Calculate compression metrics
+                    classical_size = len(input_data)
+                    quantum_ratio = 1000  # Theoretical quantum advantage
+                    compressed_size = max(1, classical_size // quantum_ratio)
+
+                    # Display results with quantum state notation
+                    st.success("Quantum compression initialized!")
+
+                    st.markdown(f"""
+                    <div style='background-color: rgba(0, 255, 255, 0.1); 
+                              padding: 15px; border-radius: 8px; margin-top: 10px;'>
+                        <h4 style='color: #00cccc; margin: 0;'>Compression Results</h4>
+                        <pre style='background-color: rgba(0, 0, 0, 0.05); 
+                                  padding: 10px; border-radius: 5px; margin-top: 10px;'>
+Classical Size    : {classical_size} bytes
+Quantum States    : {compressed_size} qubits
+Compression Ratio : {quantum_ratio}:1
+State Vector     : |ψ⟩ = |compressed⟩
+
+Effect: Data encoded into quantum states through
+        holographic temporal mapping
+                        </pre>
+                    </div>
+                    """, unsafe_allow_html=True)
+
+        with col2:
+            st.markdown("""
+            ### 📊 Compression Features
+
+            Our quantum compression leverages:
+            - Bloch sphere state mapping
+            - Holographic interpolation
+            - Temporal coherence
+            - Gibberlink encoding
+
+            Each classical bit transforms into
+            a quantum state that enables infinite
+            parallel processing channels through
+            our temporal architecture.
+            """)
+
+            # Add metrics display
+            metrics = {
+                "Quantum Channels": f"{compressed_size * 10:,}",
+                "State Coherence": "99.99%",
+                "Temporal Depth": "∞",
+                "Processing Speed": "1M x Classical"
+            }
+
+            for key, value in metrics.items():
+                st.markdown(f"""
+                <div style='background-color: rgba(0, 255, 255, 0.05); 
+                          padding: 10px; border-radius: 5px; margin: 5px 0;'>
+                    <strong>{key}:</strong> {value}
+                </div>
+                """, unsafe_allow_html=True)
 
     # Security Applications Tab
     with concept_tabs[3]:
