@@ -1,5 +1,6 @@
 {pkgs}: {
   deps = [
+    pkgs.libsndfile
     pkgs.postgresql
     pkgs.glibcLocales
     pkgs.xsimd

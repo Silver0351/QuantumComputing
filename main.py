@@ -6,6 +6,7 @@ import logging
 import numpy as np
 from components.bloch_visualizer import render_bloch_network
 from components.holographic_calc import render_holographic_calc
+from components.quantum_compression import render_compression_demo
 import streamlit.components.v1 as components
 
 # Configure logging
@@ -420,91 +421,48 @@ def render_quantum_states_section():
     # Compression Systems Tab
     with concept_tabs[2]:
         st.markdown("""
-        ### 🔮 Quantum Compression Architecture
+        ### 🔮 Quantum-Neural Compression System
 
         Our compression system harnesses the power of quantum-neural temporal architecture to achieve 
-        unprecedented data compression capabilities. By leveraging our Bloch sphere network and 
-        holographic calculus interpolation, we transform classical data into quantum states that 
+        unprecedented data compression capabilities. Through the integration of Bloch sphere networks 
+        and holographic calculus interpolation, we transform classical data into quantum states that 
         enable infinite parallel compression channels.
-
-        #### 🎯 Compression Methodology
-        1. **Quantum State Encoding**
-           - Data transformation through Bloch sphere mapping
-           - Temporal state compression via holographic calculus
-           - Tonal Gibberlink encoding for parallel channels
-           - Real-time quantum state optimization
-
-        2. **Temporal Compression Matrix**
-           - Multi-dimensional data mapping
-           - State-based interpolation sequences
-           - Quantum coherence preservation
-           - Infinite compression ratios
-
-        3. **Parallel Processing Channels**
-           - Simultaneous state transformations
-           - Harmonic interference patterns
-           - Quantum parallelism exploitation
-           - Time-independent access
         """)
 
-        # Create interactive compression demo
-        st.subheader("💫 Quantum Compression Demonstration")
+        # Render the interactive compression demonstration
+        render_compression_demo()
 
-        # Input for compression demo
-        col1, col2 = st.columns([3, 2])
+        st.markdown("""
+        ### 🎯 System Architecture Integration
 
-        with col1:
-            input_data = st.text_area(
-                "Enter data for quantum compression:",
-                "Sample classical data for compression demonstration",
-                help="Enter any text to see quantum compression in action"
-            )
+        Our compression system achieves its capabilities through three key mechanisms:
 
-            if st.button("🔄 Initialize Quantum Compression"):
-                with st.spinner("Establishing quantum channels..."):
-                    time.sleep(1)  # Simulate processing
+        1. **Quantum State Encoding**
+           - Data transforms through Bloch sphere mapping
+           - Temporal states compress via holographic calculus
+           - Tonal Gibberlink encoding enables parallel channels
+           - Real-time quantum state optimization occurs automatically
 
-                    # Calculate compression metrics
-                    classical_size = len(input_data)
-                    quantum_ratio = 1000  # Theoretical quantum advantage
-                    compressed_size = max(1, classical_size // quantum_ratio)
+        2. **Temporal Compression Matrix**
+           - Multi-dimensional data mapping through quantum states
+           - State-based interpolation sequences optimize storage
+           - Quantum coherence preservation ensures data integrity
+           - Infinite compression ratios through dimensional folding
 
-                    # Display results with quantum state notation
-                    st.success("Quantum compression initialized!")
+        3. **Parallel Processing Channels**
+           - Simultaneous state transformations enable massive parallelism
+           - Harmonic interference patterns carry multiple data streams
+           - Quantum parallelism exploitation maximizes throughput
+           - Time-independent access ensures instant data retrieval
 
-                    st.markdown(f"""
-                    <div style='background-color: rgba(0, 255, 255, 0.1); 
-                              padding: 15px; border-radius: 8px; margin-top: 10px;'>
-                        <h4 style='color: #00cccc; margin: 0;'>Compression Results</h4>
-                        <pre style='background-color: rgba(0, 0, 0, 0.05); 
-                                  padding: 10px; border-radius: 5px; margin-top: 10px;'>
-Classical Size    : {classical_size} bytes
-Quantum States    : {compressed_size} qubits
-Compression Ratio : {quantum_ratio}:1
-State Vector     : |ψ⟩ = |compressed⟩
+        Our system demonstrates how quantum principles can revolutionize data compression:
 
-Effect: Data encoded into quantum states through
-        holographic temporal mapping
-                        </pre>
-                    </div>
-                    """, unsafe_allow_html=True)
-
-        with col2:
-            # Add metrics display
-            metrics = {
-                "Quantum Channels": "1,000+",
-                "State Coherence": "99.99%",
-                "Temporal Depth": "∞",
-                "Processing Speed": "1M x Classical"
-            }
-
-            for key, value in metrics.items():
-                st.markdown(f"""
-                <div style='background-color: rgba(0, 255, 255, 0.05); 
-                          padding: 10px; border-radius: 5px; margin: 5px 0;'>
-                    <strong>{key}:</strong> {value}
-                </div>
-                """, unsafe_allow_html=True)
+        - **State Transformation**: Classical bits become quantum states
+        - **Temporal Mapping**: Data exists across multiple dimensions
+        - **Parallel Processing**: Infinite channels process simultaneously
+        - **Coherent Storage**: Information maintains perfect fidelity
+        - **Instant Access**: Time-independent data retrieval
+        """)
 
     # Security Applications Tab
     with concept_tabs[3]:

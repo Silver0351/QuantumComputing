@@ -23,6 +23,7 @@ dependencies = [
     "anthropic>=0.48.0",
     "google-generativeai>=0.8.4",
     "psycopg2-binary>=2.9.10",
+    "soundfile>=0.13.1",
 ]
 
 [[tool.uv.index]]
