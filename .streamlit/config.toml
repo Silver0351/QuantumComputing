@@ -6,18 +6,15 @@ enableCORS = true
 enableXsrfProtection = true
 
 [theme]
-primaryColor = "#0466C8"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F0F2F6"
-textColor = "#262730"
+primaryColor = "#1f77b4"
+backgroundColor = "#0e1117"
+secondaryBackgroundColor = "#31333F"
+textColor = "#fafafa"
 font = "sans serif"
 
 [logger]
 level = "error"
 messageFormat = "%(asctime)s %(levelname)s %(message)s"
 
-[ui]
-hideTopBar = false
-hideSidebarNav = false
-sidebarAlwaysVisible = true
-sidebarCollapsedWidth = "3rem"
+[browser]
+gatherUsageStats = false
