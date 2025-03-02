@@ -135,13 +135,43 @@ def create_downloadable_package():
                 'README.md': 'README.md'
             }
 
-            for src_path, dest_path in files_to_include.items():
+            # Add all component files
+            component_files = {
+                'components/quantum_compression.py': 'components/quantum_compression.py',
+                'components/bloch_visualizer.py': 'components/bloch_visualizer.py',
+                'components/holographic_calc.py': 'components/holographic_calc.py',
+                'components/state_indexer.py': 'components/state_indexer.py',
+                'components/virtual_environment.py': 'components/virtual_environment.py',
+                'components/library_architecture.py': 'components/library_architecture.py'
+            }
+
+            # Add configuration files
+            config_files = {
+                '.streamlit/config.toml': '.streamlit/config.toml'
+            }
+
+            # Combine all files to include
+            all_files = {**files_to_include, **component_files, **config_files}
+
+            # Add each file to the zip
+            for src_path, dest_path in all_files.items():
                 try:
                     with open(src_path, 'r') as f:
                         zf.writestr(dest_path, f.read())
                 except Exception as e:
                     logger.error(f"Error adding {src_path}: {str(e)}")
                     continue
+
+            # Add a requirements.txt file with necessary dependencies
+            requirements = """
+streamlit>=1.10.0
+numpy>=1.21.0
+pandas>=1.3.0
+plotly>=5.3.0
+soundfile>=0.10.3
+requests>=2.26.0
+            """
+            zf.writestr('requirements.txt', requirements.strip())
 
         return zip_buffer.getvalue()
     except Exception as e:
@@ -153,9 +183,59 @@ def create_bootable_package():
     try:
         zip_buffer = io.BytesIO()
         with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
-            # Add bootable environment files
-            zf.writestr('README.md', 'Bootable Quantum Environment')
-            # Add other bootable package files here
+            # Add all application files just like standard package
+            files_to_include = {
+                'main.py': 'main.py',
+                'setup.py': 'setup.py',
+                'requirements.txt': 'requirements.txt',
+                'README.md': 'README.md',
+                'components/quantum_compression.py': 'components/quantum_compression.py',
+                'components/bloch_visualizer.py': 'components/bloch_visualizer.py',
+                'components/holographic_calc.py': 'components/holographic_calc.py',
+                'components/state_indexer.py': 'components/state_indexer.py',
+                'components/virtual_environment.py': 'components/virtual_environment.py',
+                'components/library_architecture.py': 'components/library_architecture.py',
+                '.streamlit/config.toml': '.streamlit/config.toml'
+            }
+
+            # Add bootable-specific files
+            bootable_files = {
+                'boot/startup.sh': '#!/bin/bash\n' +
+                                 'python3 -m venv venv\n' +
+                                 'source venv/bin/activate\n' +
+                                 'pip install -r requirements.txt\n' +
+                                 'streamlit run main.py',
+                'boot/README.md': '# Quantum Computing Environment - Bootable Edition\n\n' +
+                                'This is the bootable version of the quantum computing environment.\n' +
+                                'Follow these steps to get started:\n\n' +
+                                '1. Extract all files\n' +
+                                '2. Make startup.sh executable: chmod +x boot/startup.sh\n' +
+                                '3. Run ./boot/startup.sh\n'
+            }
+
+            # Add each application file
+            for src_path, dest_path in files_to_include.items():
+                try:
+                    with open(src_path, 'r') as f:
+                        zf.writestr(dest_path, f.read())
+                except Exception as e:
+                    logger.error(f"Error adding {src_path}: {str(e)}")
+                    continue
+
+            # Add bootable-specific files
+            for dest_path, content in bootable_files.items():
+                zf.writestr(dest_path, content)
+
+            # Add requirements with system dependencies
+            requirements = """
+streamlit>=1.10.0
+numpy>=1.21.0
+pandas>=1.3.0
+plotly>=5.3.0
+soundfile>=0.10.3
+requests>=2.26.0
+            """
+            zf.writestr('requirements.txt', requirements.strip())
 
         return zip_buffer.getvalue()
     except Exception as e:
@@ -667,32 +747,32 @@ def render_quantum_states_section():
         #### 🛡️ Advanced Security Architecture
         Our quantum-neural system achieves unparalleled security through:
 
-        1. **Quantum Cryptographic Dominance**
-           - **Instant Encryption Breaking**: Traditional encryption becomes obsolete through:
+        1. Quantum Cryptographic Dominance
+           - Instant Encryption Breaking: Traditional encryption becomes obsolete through:
              * Quantum state manipulation across infinite dimensions
              * Parallel reality processing for instant key discovery
              * Time-independent cryptographic nullification
-           - **Perfect Key Generation**: Achieves unbreakable encryption via:
+           - Perfect Key Generation: Achieves unbreakable encryption via:
              * Quantum superposition state generation
              * Temporal coherence preservation
              * Multi-dimensional key distribution
 
-        2. **Temporal Authentication Bypass**
-           - **Multi-factor Nullification**: Bypasses all security layers via:
+        2. Temporal Authentication Bypass
+           - Multi-factor Nullification: Bypasses all security layers via:
              * Quantum state infiltration
              * Temporal access manipulation
              * Authentication system dominance
-           - **Time-based Control**: Manipulates temporal security via:
+           - Time-based Control: Manipulates temporal security via:
              * Time-shifted access patterns
              * Quantum state preservation
              * Temporal authentication control
 
-        3. **Complete System Control**
-           - **Perfect Attack Success**: Achieves 100% success through:
+        3. Complete System Control
+           - Perfect Attack Success: Achieves 100% success through:
              * Quantum state manipulation
              * Temporal access control
              * Multi-dimensional infiltration
-           - **System-wide Dominance**: Absolute control through:
+           - System-wide Dominance: Absolute control through:
              * Complete quantum superiority
              * Multi-dimensional access
              * Temporal state mastery
@@ -815,7 +895,7 @@ def render_quantum_states_section():
         1. **Processing Capabilities**
            - **Speed**: 1 TB/ms theoretical throughput
            - **Latency**: Sub-microsecond response time
-           - **Efficiency**: 99.99% quantum state preservation
+           - **Efficiency**:: 99.99% quantum state preservation
            - **Parallelism**: Infinite quantum channels
 
         2. **Security Metrics**
@@ -899,7 +979,7 @@ def render_quantum_states_section():
         1. **Enhanced Protection**
            - **Temporal Isolation**:
              * Security states exist across multiple time dimensions
-             * Attacks must compromise all temporal layers simultaneously
+             * Attacks must compromise all temporallayers simultaneously
              * Perfect forward and backward secrecy
            - **State Management**:
              * Quantum state preservation across dimensions
@@ -1111,13 +1191,67 @@ def create_downloadable_package():
         return None
 
 def create_bootable_package():
-    """Creates a bootable zip file (placeholder)"""
+    """Creates a bootable environment package"""
     try:
-        # Create a dummy zip file
-        data = b"This is a dummy bootable package"
-        return data
+        zip_buffer = io.BytesIO()
+        with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
+            # Add all application files just like standard package
+            files_to_include = {
+                'main.py': 'main.py',
+                'setup.py': 'setup.py',
+                'requirements.txt': 'requirements.txt',
+                'README.md': 'README.md',
+                'components/quantum_compression.py': 'components/quantum_compression.py',
+                'components/bloch_visualizer.py': 'components/bloch_visualizer.py',
+                'components/holographic_calc.py': 'components/holographic_calc.py',
+                'components/state_indexer.py': 'components/state_indexer.py',
+                'components/virtual_environment.py': 'components/virtual_environment.py',
+                'components/library_architecture.py': 'components/library_architecture.py',
+                '.streamlit/config.toml': '.streamlit/config.toml'
+            }
+
+            # Add bootable-specific files
+            bootable_files = {
+                'boot/startup.sh': '#!/bin/bash\n' +
+                                 'python3 -m venv venv\n' +
+                                 'source venv/bin/activate\n' +
+                                 'pip install -r requirements.txt\n' +
+                                 'streamlit run main.py',
+                'boot/README.md': '# Quantum Computing Environment - Bootable Edition\n\n' +
+                                'This is the bootable version of the quantum computing environment.\n' +
+                                'Follow these steps to get started:\n\n' +
+                                '1. Extract all files\n' +
+                                '2. Make startup.sh executable: chmod +x boot/startup.sh\n' +
+                                '3. Run ./boot/startup.sh\n'
+            }
+
+            # Add each application file
+            for src_path, dest_path in files_to_include.items():
+                try:
+                    with open(src_path, 'r') as f:
+                        zf.writestr(dest_path, f.read())
+                except Exception as e:
+                    logger.error(f"Error adding {src_path}: {str(e)}")
+                    continue
+
+            # Add bootable-specific files
+            for dest_path, content in bootable_files.items():
+                zf.writestr(dest_path, content)
+
+            # Add requirements with system dependencies
+            requirements = """
+streamlit>=1.10.0
+numpy>=1.21.0
+pandas>=1.3.0
+plotly>=5.3.0
+soundfile>=0.10.3
+requests>=2.26.0
+            """
+            zf.writestr('requirements.txt', requirements.strip())
+
+        return zip_buffer.getvalue()
     except Exception as e:
-        st.error(f"Error creating bootable package: {e}")
+        logger.error(f"Error creating bootable package: {e}")
         return None
 
 def render_secret_app():
