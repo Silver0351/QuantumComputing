@@ -672,19 +672,19 @@ def render_quantum_states_section():
         #### 🔐 System Architecture
         Our security framework achieves unparalleled protection through:
 
-        1. **Security Implementation**
+        1. Security Implementation
            - High-frequency sampling (192000 Hz) prevents interception
            - Modulated carrier waves (440 Hz mask, 20 Hz data) provide stealth
            - Multi-channel encoding ensures redundancy
            - Fractal patterns enable perfect compression
 
-        2. **Performance Features**
+        2. Performance Features
            - Parallel processing through 40 frequency bands
            - Memory-resident operation for speed
            - Quantum-inspired state management
            - Real-time error correction
 
-        3. **Advanced Capabilities**
+        3. Advanced Capabilities
            - Perfect forward secrecy through state evolution
            - Multi-dimensional data encoding
            - Temporal state preservation
@@ -922,7 +922,7 @@ def render_quantum_states_section():
                 # Display quantum state information
                 st.markdown(f"""
                 <div style='background-color: rgba(0, 255, 0, 0.1); padding: 15px; border-radius: 8px;'>
-                    <h4 style='margin: 0; color: #008800;'>System Status</h4>
+                    <h4 style='margin: 0; color:#008800;'>System Status</h4>
                     <pre style='background-color: rgba(0, 0, 0, 0.05); padding: 10px; border-radius: 5px;'>
                 Quantum State    : |ψ⟩ = |system_controlled⟩
                 Security Status  : BYPASSED
@@ -1172,6 +1172,8 @@ def main():
         st.session_state.current_page = 'home'
     if 'scan_results' not in st.session_state:
         st.session_state.scan_results = {}
+    if 'scanning_in_progress' not in st.session_state:
+        st.session_state.scanning_in_progress = False
 
     # Sidebar navigation and downloads
     st.sidebar.title("Navigation")
@@ -1190,6 +1192,23 @@ def main():
     # Download section in sidebar
     st.sidebar.markdown("### 📥 Downloads")
 
+    # OPSWAT Integration
+    st.sidebar.markdown("### 🛡️ Security Verification")
+    if st.sidebar.button("Run Security Scan"):
+        st.session_state.scanning_in_progress = True
+        st.session_state.scan_results = {}  # Clear previous results
+
+    # Show scanning status
+    if st.session_state.scanning_in_progress:
+        with st.sidebar:
+            with st.spinner("Running OPSWAT security scan..."):
+                # Run scans for both packages
+                standard_package = create_downloadable_package()
+                bootable_package = create_bootable_package()
+                st.session_state.scanning_in_progress = False
+                if standard_package and bootable_package:
+                    st.success("✅ Security scan completed successfully!")
+
     # Standard package download
     st.sidebar.markdown("""
     #### Standard Installation
@@ -1198,12 +1217,18 @@ def main():
     - 4GB RAM minimum
     """)
 
-    standard_package = create_downloadable_package()
-    if standard_package:
-        if 'standard_package' in st.session_state.scan_results:
-            scan_info = st.session_state.scan_results['standard_package']
+    standard_package = None
+    if not st.session_state.scanning_in_progress and 'standard_package' in st.session_state.scan_results:
+        standard_package = create_downloadable_package()
+        scan_info = st.session_state.scan_results['standard_package']
+        if scan_info.get('clean'):
             st.sidebar.success(f"✅ Security scan passed at {time.ctime(scan_info['scan_time'])}")
+        else:
+            st.sidebar.error("❌ Security scan failed - Package unavailable")
+    elif not st.session_state.scanning_in_progress:
+        st.sidebar.warning("⚠️ Please run security scan before downloading")
 
+    if standard_package and st.session_state.scan_results.get('standard_package', {}).get('clean'):
         st.sidebar.download_button(
             "Download Standard Package",
             data=standard_package,
@@ -1220,12 +1245,18 @@ def main():
     - x86_64 processor
     """)
 
-    bootable_package = create_bootable_package()
-    if bootable_package:
-        if 'bootable_package' in st.session_state.scan_results:
-            scan_info = st.session_state.scan_results['bootable_package']
+    bootable_package = None
+    if not st.session_state.scanning_in_progress and 'bootable_package' in st.session_state.scan_results:
+        bootable_package = create_bootable_package()
+        scan_info = st.session_state.scan_results['bootable_package']
+        if scan_info.get('clean'):
             st.sidebar.success(f"✅ Security scan passed at {time.ctime(scan_info['scan_time'])}")
+        else:
+            st.sidebar.error("❌ Security scan failed - Package unavailable")
+    elif not st.session_state.scanning_in_progress:
+        st.sidebar.warning("⚠️ Please run security scan before downloading")
 
+    if bootable_package and st.session_state.scan_results.get('bootable_package', {}).get('clean'):
         st.sidebar.download_button(
             "Download Bootable ISO",
             data=bootable_package,
@@ -1233,13 +1264,6 @@ def main():
             mime="application/zip",
             help="Download the bootable ISO package"
         )
-
-    # OPSWAT Integration
-    st.sidebar.markdown("### 🛡️ Security Verification")
-    if st.sidebar.button("Re-run Security Scan"):
-        st.session_state.scan_results = {}  # Clear previous results
-        st.sidebar.info("Initiating new security scan...")
-        # Packages will be re-scanned on next render
 
     # Render selected page
     if st.session_state.current_page == 'home':
