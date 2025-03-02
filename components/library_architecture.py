@@ -193,12 +193,12 @@ def create_unified_visualization() -> go.Figure:
         y = r * np.sin(phi_grid) * np.sin(theta_grid) + y_center
         z = r * np.cos(phi_grid) + z_center
 
-        # Add sphere surface
+        # Add sphere wireframe
         fig.add_trace(go.Surface(
             x=x, y=y, z=z,
-            opacity=0.3,
+            opacity=0.1,
             showscale=False,
-            colorscale=[[0, 'rgb(0,255,0)'], [1, 'rgb(0,255,0)']],
+            colorscale=[[0, 'rgb(240,240,240)'], [1, 'rgb(240,240,240)']],
         ))
 
         # Add state vector
@@ -207,7 +207,7 @@ def create_unified_visualization() -> go.Figure:
             y=[y_center, y_center],
             z=[z_center, z_center + scale*0.8],
             mode='lines',
-            line=dict(color='red', width=4),
+            line=dict(color='rgba(30, 136, 229, 0.8)', width=2),
             showlegend=False
         ))
 
@@ -215,7 +215,7 @@ def create_unified_visualization() -> go.Figure:
     for node in base_nodes.values():
         add_bloch_sphere(node['x'], node['y'], node['z'])
 
-    # Add quantum state trajectory (similar to uploaded image)
+    # Add quantum state trajectory (matching uploaded image style)
     t = np.linspace(0, 2*np.pi, 30)
     quantum_path_x = 0.3 * np.cos(t)
     quantum_path_y = 0.3 * np.sin(t)
@@ -227,7 +227,7 @@ def create_unified_visualization() -> go.Figure:
         y=quantum_path_y,
         z=quantum_path_z,
         mode='lines',
-        line=dict(color='lime', width=3),
+        line=dict(color='rgba(30, 136, 229, 0.5)', width=1),
         showlegend=False
     ))
 
@@ -239,12 +239,13 @@ def create_unified_visualization() -> go.Figure:
         mode='markers',
         marker=dict(
             size=4,
-            color='green',
+            color='rgb(30, 136, 229)',
+            symbol='circle'
         ),
         showlegend=False
     ))
 
-    # Add node connections with glowing effect
+    # Add node connections with subtle effect
     for node_name, node in base_nodes.items():
         if node_name != 'core':
             # Main connection
@@ -254,8 +255,8 @@ def create_unified_visualization() -> go.Figure:
                 z=[0, node['z']],
                 mode='lines',
                 line=dict(
-                    color='rgba(0, 255, 0, 0.8)',
-                    width=2
+                    color='rgba(30, 136, 229, 0.6)',
+                    width=1
                 ),
                 showlegend=False
             ))
@@ -267,8 +268,8 @@ def create_unified_visualization() -> go.Figure:
                 z=[0, node['z']],
                 mode='lines',
                 line=dict(
-                    color='rgba(0, 255, 0, 0.3)',
-                    width=6
+                    color='rgba(30, 136, 229, 0.2)',
+                    width=3
                 ),
                 showlegend=False
             ))
@@ -286,11 +287,13 @@ def create_unified_visualization() -> go.Figure:
                 center=dict(x=0, y=0, z=0),
                 eye=dict(x=1.5, y=1.5, z=2)
             ),
-            aspectmode='cube'
+            aspectmode='cube',
+            bgcolor='white'
         ),
         width=800,
         height=600,
-        margin=dict(l=0, r=0, t=30, b=0)
+        margin=dict(l=0, r=0, t=30, b=0),
+        paper_bgcolor='white'
     )
 
     return fig
