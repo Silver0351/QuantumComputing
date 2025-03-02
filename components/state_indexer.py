@@ -15,11 +15,13 @@ class ContentMapper:
         self.temporal_index = temporal_math_index
         self.retrieval_cache = {}
         self.parallel_routes = {}
+        self.staging_space = {}
 
     def map_content_section(self, 
                           section_name: str,
                           content: Dict[str, str],
-                          metadata: Optional[Dict] = None) -> str:
+                          metadata: Optional[Dict] = None,
+                          staging: bool = False) -> str:
         """Map a content section to temporal-spatial coordinates with fault tolerance"""
         try:
             # Generate temporal key with redundancy
@@ -27,13 +29,24 @@ class ContentMapper:
             temporal_key = f"{section_name}_{timestamp}"
             backup_key = f"{section_name}_backup_{timestamp}"
 
-            # Calculate primary and secondary coordinates
-            primary_coords = self._calculate_section_coordinates(section_name)
-            secondary_coords = self._calculate_backup_coordinates(section_name)
+            # Calculate coordinates based on environment
+            primary_coords = self._calculate_section_coordinates(section_name, staging)
+            secondary_coords = self._calculate_backup_coordinates(section_name, staging)
 
             # Create parallel coordinate indices
             primary_index = self._create_coordinate_index(timestamp, primary_coords, section_name)
             secondary_index = self._create_coordinate_index(timestamp, secondary_coords, section_name)
+
+            if staging:
+                # Store in staging space
+                self.staging_space[temporal_key] = {
+                    'content': content,
+                    'primary_coords': primary_coords,
+                    'secondary_coords': secondary_coords,
+                    'metadata': metadata
+                }
+                logger.info(f"Content staged at {temporal_key}")
+                return temporal_key
 
             # Store in temporal index with parallel routing
             self._store_with_redundancy(
@@ -59,37 +72,37 @@ class ContentMapper:
             logger.error(f"Error mapping content section: {str(e)}")
             return None
 
-    def retrieve_content(self, temporal_key: str) -> Optional[Dict]:
-        """Retrieve content using parallel holographic routes"""
+    def promote_from_staging(self, temporal_key: str) -> bool:
+        """Promote content from staging to production"""
         try:
-            if temporal_key in self.retrieval_cache:
-                return self.retrieval_cache[temporal_key]
+            if temporal_key not in self.staging_space:
+                logger.error(f"Content {temporal_key} not found in staging")
+                return False
 
-            if temporal_key in self.parallel_routes:
-                routes = self.parallel_routes[temporal_key]
+            staged_content = self.staging_space[temporal_key]
+            production_key = self.map_content_section(
+                temporal_key.split('_')[0],
+                staged_content['content'],
+                staged_content['metadata'],
+                staging=False
+            )
 
-                # Try primary route first
-                primary_content = self.temporal_index.get_calculation(temporal_key)
-                if primary_content:
-                    self.retrieval_cache[temporal_key] = primary_content
-                    return primary_content
+            if production_key:
+                del self.staging_space[temporal_key]
+                logger.info(f"Content promoted from staging: {temporal_key} -> {production_key}")
+                return True
 
-                # Fallback to secondary route
-                backup_key = f"{temporal_key.split('_')[0]}_backup_{temporal_key.split('_')[-1]}"
-                secondary_content = self.temporal_index.get_calculation(backup_key)
-                if secondary_content:
-                    self.retrieval_cache[temporal_key] = secondary_content
-                    return secondary_content
-
-            return None
+            return False
 
         except Exception as e:
-            logger.error(f"Error retrieving content: {str(e)}")
-            return None
+            logger.error(f"Error promoting content: {str(e)}")
+            return False
 
-    def _calculate_section_coordinates(self, section_name: str) -> Tuple[float, float, float]:
-        """Calculate primary spatial coordinates using holographic calculus"""
-        coordinate_map = {
+    def _calculate_section_coordinates(self, 
+                                    section_name: str, 
+                                    staging: bool = False) -> Tuple[float, float, float]:
+        """Calculate spatial coordinates using holographic calculus"""
+        base_coords = {
             'quantum_concepts': (0.0, 0.0, 1.0),  # North pole
             'system_architecture': (0.0, 0.0, -1.0),  # South pole
             'applications': (1.0, 0.0, 0.0),  # +X axis
@@ -97,11 +110,20 @@ class ContentMapper:
             'education': (0.0, 1.0, 0.0),  # +Y axis
             'metrics': (0.0, -1.0, 0.0)  # -Y axis
         }
-        return coordinate_map.get(section_name, (0.0, 0.0, 0.0))
 
-    def _calculate_backup_coordinates(self, section_name: str) -> Tuple[float, float, float]:
+        coords = base_coords.get(section_name, (0.0, 0.0, 0.0))
+
+        if staging:
+            # Offset staging coordinates to a parallel dimension
+            return (coords[0], coords[1], coords[2] + 2.0)
+
+        return coords
+
+    def _calculate_backup_coordinates(self, 
+                                   section_name: str,
+                                   staging: bool = False) -> Tuple[float, float, float]:
         """Calculate backup coordinates for fault tolerance"""
-        primary = self._calculate_section_coordinates(section_name)
+        primary = self._calculate_section_coordinates(section_name, staging)
         # Create orthogonal backup coordinates
         return (-primary[1], primary[0], primary[2])
 
@@ -178,7 +200,7 @@ class ContentMapper:
 # Global instance
 content_mapper = ContentMapper()
 
-
+#rest of the file
 """Manages automatic updates of state indexes and routing chains"""
 import numpy as np
 from datetime import datetime
