@@ -1,85 +1,0 @@
-Explanation
-Key Modifications from Your Code
-Data Source: Replaced Alpaca API’s get_barset (deprecated) with yfinance to fetch historical daily data, eliminating the need for API keys and making it Replit-friendly.
-
-Timeframe: Shifted from minute-level data (200 bars) to daily data over a user-defined range (e.g., 2010–2020) for a more robust simulation.
-
-Trade Execution: Removed real trade execution (execute_trade) and implemented a simulation that tracks cash and shares, buying with all available cash and selling all holdings based on signals.
-
-Theoretical Yield: Added portfolio tracking to calculate theoretical gains/losses over time.
-
-Metrics: Included performance metrics like total return, annualized return, Sharpe ratio, and maximum drawdown.
-How It Works
-User Inputs:
-Stock ticker (e.g., "AAPL")
-
-Start and end dates
-
-Bollinger Bands parameters (window size and standard deviations)
-
-Initial capital
-Data Fetching:
-Downloads historical stock data using yfinance.
-Bollinger Bands:
-Calculates the moving average (MA), standard deviation (STD), and upper/lower bands as in your code.
-
-Generates signals: 1 (buy) when the price is below the lower band, -1 (sell) when above the upper band, 0 otherwise.
-Trading Simulation:
-Starts with initial_capital in cash and zero shares.
-
-Buys when signal changes to 1, using all available cash to purchase shares at the closing price.
-
-Sells all shares when signal changes to -1.
-
-Tracks cash, holdings, and total portfolio value daily.
-Performance Metrics:
-Total Return: Percentage change in portfolio value.
-
-Annualized Return: Average yearly return adjusted for the time period.
-
-Sharpe Ratio: Risk-adjusted return (assuming 252 trading days/year).
-
-Maximum Drawdown: Largest peak-to-trough decline.
-Visualization:
-Plots the portfolio value over time using Matplotlib.
-Running on Replit
-Steps
-Create a Replit Project:
-Visit Replit and create a new repl. Choose the "Streamlit" template (or "Python" if Streamlit isn’t available).
-Copy the Code:
-Paste the code above into the main file (e.g., app.py).
-Install Dependencies:
-Use Replit’s package manager to add:
-streamlit
-
-yfinance
-
-pandas
-
-numpy
-
-matplotlib
-Alternatively, open the shell and run:
-bash
-pip install streamlit yfinance pandas numpy matplotlib
-Run the Program:
-Click "Run". Replit will launch the Streamlit app and provide a URL (e.g., https://your-repl-name.your-username.repl.co).
-Interact:
-Open the URL in a browser, input your parameters, and view the simulation results and plot.
-Notes
-Ensure your Replit project is public or you’re logged in to access the app.
-
-If you encounter memory or timeout issues with large date ranges, reduce the range (e.g., 1–2 years).
-Output Example
-For ticker "AAPL" from 2010-01-01 to 2020-12-31 with default settings:
-Total Return: Varies (e.g., 150.23%)
-
-Annualized Return: Varies (e.g., 9.65%)
-
-Sharpe Ratio: Varies (e.g., 0.85)
-
-Maximum Drawdown: Varies (e.g., -32.45%)
-
-A plot showing portfolio value growth over time.
-This program fulfills your request by running on Replit, simulating theoretical yield, and providing performance metrics, all while adapting your Bollinger Bands strategy into an accessible, interactive tool.
-

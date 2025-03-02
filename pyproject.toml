@@ -33,7 +33,6 @@ dependencies = [
     "qrcode[pil]>=8.0",
     "scikit-image>=0.25.2",
     "flask>=3.1.0",
-    "yfinance>=0.2.54",
 ]
 
 [[tool.uv.index]]
