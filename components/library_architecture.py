@@ -3,6 +3,7 @@ import plotly.graph_objects as go
 import numpy as np
 from typing import Dict, List, Tuple
 from components.bloch_visualizer import render_bloch_network
+from components.holographic_calc import render_holographic_calc
 
 def create_temporal_nodes(base_coords: Dict[str, Dict[str, float]], time_steps: int = 3) -> List[Dict]:
     """Create temporal nodes with multiple time dimensions"""
@@ -168,7 +169,7 @@ def create_library_structure_diagram() -> go.Figure:
     return fig
 
 def render_library_architecture():
-    """Render the Library Architecture section with integrated Bloch network"""
+    """Render the Library Architecture section with integrated visualizations"""
     st.title("Quantum Library Architecture")
 
     st.write("""
@@ -178,7 +179,13 @@ def render_library_architecture():
     """)
 
     # Create tabs for different visualizations
-    vis_tabs = st.tabs(["Temporal Star Structure", "Quantum Neural Network", "System Architecture"])
+    vis_tabs = st.tabs([
+        "Temporal Star Structure", 
+        "Quantum Neural Network", 
+        "Holographic Mapping",
+        "Combined Visualization",
+        "System Architecture"
+    ])
 
     with vis_tabs[0]:
         st.subheader("Temporal Library Structure")
@@ -207,6 +214,62 @@ def render_library_architecture():
         """)
 
     with vis_tabs[2]:
+        st.subheader("Holographic State Mapping")
+        render_holographic_calc()
+
+        st.markdown("""
+        ### 🎯 Holographic Controls
+        Observe quantum state transformations in holographic space:
+        - Drag points to manipulate quantum states
+        - Watch geodesic paths form in bulk space
+        - See quantum information preserved across dimensions
+        """)
+
+    with vis_tabs[3]:
+        st.subheader("Combined Quantum Architecture Visualization")
+
+        # Create columns for combined view
+        col1, col2 = st.columns([2, 1])
+
+        with col1:
+            # Main temporal structure
+            fig = create_library_structure_diagram()
+            st.plotly_chart(fig, use_container_width=True)
+
+        with col2:
+            # Show holographic mapping
+            render_holographic_calc()
+
+        # Full width Bloch network
+        render_bloch_network()
+
+        st.markdown("""
+        ### 🌌 Unified Quantum Architecture
+        This combined visualization demonstrates how our system integrates multiple quantum concepts:
+
+        1. **Temporal Evolution** (Top Left)
+           - Multiple time dimensions shown in star structure
+           - Component relationships across temporal layers
+           - Real-time state propagation pathways
+
+        2. **Holographic Mapping** (Top Right)
+           - State transformations in holographic space
+           - Quantum geodesic optimization
+           - Real-time boundary state manipulation
+
+        3. **Quantum Neural Network** (Bottom)
+           - Active Bloch sphere evolution
+           - Quantum state coherence visualization
+           - Multi-state parallel processing
+
+        Together, these visualizations show how quantum states are:
+        - Mapped across temporal dimensions
+        - Transformed through holographic space
+        - Processed in parallel neural networks
+        - Preserved with perfect fidelity
+        """)
+
+    with vis_tabs[4]:
         # Core Components
         with st.expander("🌟 Core Components", expanded=True):
             st.write("""
