@@ -4,7 +4,7 @@ import plotly.graph_objects as go
 from typing import Dict, Any
 
 def create_bloch_sphere_plot():
-    """Create an interactive Bloch sphere visualization"""
+    """Create an interactive Bloch sphere visualization with tab state mapping"""
     # Generate sphere coordinates
     u = np.linspace(0, 2*np.pi, 100)
     v = np.linspace(0, np.pi, 100)
@@ -24,30 +24,39 @@ def create_bloch_sphere_plot():
         )
     ])
 
-    # Add coordinate axes
+    # Add coordinate axes with improved labels
     axis_length = 1.5
     axes = [
-        # X-axis
+        # X-axis (Real)
         go.Scatter3d(x=[-axis_length, axis_length], y=[0, 0], z=[0, 0],
-                     mode='lines', line=dict(color='red', width=3), name='X-axis'),
-        # Y-axis
+                     mode='lines+text',
+                     line=dict(color='red', width=3),
+                     text=['', 'Real'],
+                     name='Real-axis'),
+        # Y-axis (Imaginary)
         go.Scatter3d(x=[0, 0], y=[-axis_length, axis_length], z=[0, 0],
-                     mode='lines', line=dict(color='green', width=3), name='Y-axis'),
-        # Z-axis
+                     mode='lines+text',
+                     line=dict(color='green', width=3),
+                     text=['', 'Imaginary'],
+                     name='Imaginary-axis'),
+        # Z-axis (Phase)
         go.Scatter3d(x=[0, 0], y=[0, 0], z=[-axis_length, axis_length],
-                     mode='lines', line=dict(color='blue', width=3), name='Z-axis')
+                     mode='lines+text',
+                     line=dict(color='blue', width=3),
+                     text=['', 'Phase'],
+                     name='Phase-axis')
     ]
     for axis in axes:
         fig.add_trace(axis)
 
-    # Add state vector
-    theta = np.pi/4  # Example quantum state
-    phi = np.pi/3
+    # Add tab state vector with audio encoding parameters
+    theta = np.pi/4  # Tab state phase
+    phi = np.pi/3    # Tab state amplitude
     x_arrow = np.sin(theta)*np.cos(phi)
     y_arrow = np.sin(theta)*np.sin(phi)
     z_arrow = np.cos(theta)
 
-    # Add arrow for state vector with enhanced appearance
+    # Add arrow for tab state vector with enhanced appearance and info
     fig.add_trace(go.Scatter3d(
         x=[0, x_arrow],
         y=[0, y_arrow],
@@ -58,22 +67,24 @@ def create_bloch_sphere_plot():
             size=[0, 8],
             color=['purple', 'purple']
         ),
-        name='Quantum State',
+        name='Tab State Vector',
         hovertext=[
             'Origin',
-            f'State (θ={theta:.2f}, φ={phi:.2f})'
+            f'Tab State (θ={theta:.2f}, φ={phi:.2f})\n' +
+            f'Audio Phase: {phi/(2*np.pi):.3f} cycles\n' +
+            f'State Amplitude: {np.sin(theta):.3f}'
         ],
         hoverinfo='text'
     ))
 
-    # Add reference points
+    # Add reference points for tab states
     reference_points = [
-        (0, 0, 1, '|0⟩'),    # |0⟩ state
-        (0, 0, -1, '|1⟩'),   # |1⟩ state
-        (1, 0, 0, '|+⟩'),    # |+⟩ state
-        (-1, 0, 0, '|-⟩'),   # |-⟩ state
-        (0, 1, 0, '|i⟩'),    # |i⟩ state
-        (0, -1, 0, '|-i⟩')   # |-i⟩ state
+        (0, 0, 1, '|0⟩ (Base)'),      # Base tab state
+        (0, 0, -1, '|1⟩ (Modified)'),  # Modified tab state
+        (1, 0, 0, '|+⟩ (Superposition)'), # Tab superposition
+        (-1, 0, 0, '|-⟩ (Inverse)'),   # Inverse state
+        (0, 1, 0, '|i⟩ (Phase +90°)'), # Phase shifted +90°
+        (0, -1, 0, '|-i⟩ (Phase -90°)') # Phase shifted -90°
     ]
 
     for x, y, z, label in reference_points:
@@ -82,22 +93,24 @@ def create_bloch_sphere_plot():
             mode='markers+text',
             marker=dict(size=5, color='gold'),
             text=[label],
-            textposition='middle center',
+            textposition='top center',
             name=label,
-            showlegend=False
+            showlegend=False,
+            hovertext=[f'Tab State: {label}\nCoordinates: ({x:.1f}, {y:.1f}, {z:.1f})'],
+            hoverinfo='text'
         ))
 
     # Update layout with improved camera and styling
     fig.update_layout(
         title=dict(
-            text="Quantum State Visualization",
+            text="Tab State Quantum Representation",
             x=0.5,
             y=0.95
         ),
         scene=dict(
-            xaxis_title="X",
-            yaxis_title="Y",
-            zaxis_title="Z",
+            xaxis_title="Real Component",
+            yaxis_title="Imaginary Component",
+            zaxis_title="Phase Component",
             aspectmode='cube',
             camera=dict(
                 up=dict(x=0, y=0, z=1),
@@ -108,13 +121,13 @@ def create_bloch_sphere_plot():
                 dict(
                     showarrow=False,
                     x=0, y=0, z=1.7,
-                    text="|0⟩",
+                    text="Base State",
                     font=dict(size=12)
                 ),
                 dict(
                     showarrow=False,
                     x=0, y=0, z=-1.7,
-                    text="|1⟩",
+                    text="Modified State",
                     font=dict(size=12)
                 )
             ]
@@ -190,55 +203,66 @@ def render_coherence_superiority_tab():
     # Theoretical Framework
     with st.expander("📚 Theoretical Framework", expanded=False):
         theory_tabs = st.tabs([
-            "State Representation",
-            "Coherence Metrics",
-            "Error Correction"
+            "Tab State Representation",
+            "Audio Signal Encoding",
+            "State Transitions"
         ])
 
         with theory_tabs[0]:
             st.markdown("""
-            #### Quantum State Representation
-            Each quantum state is represented on a Bloch sphere:
+            #### Tab State Quantum Representation
+            Each tab in our database is represented as a quantum state on a Bloch sphere:
             ```
-            |ψ⟩ = cos(θ/2)|0⟩ + e^(iφ)sin(θ/2)|1⟩
+            |ψ_tab⟩ = cos(θ/2)|0⟩ + e^(iφ)sin(θ/2)|1⟩
             ```
-            where θ and φ define the state's position on the sphere.
+            where:
+            - θ (theta) defines the tab's content state
+            - φ (phi) encodes the tab's phase information
+            - |0⟩ represents the base tab state
+            - |1⟩ represents the modified tab state
             """)
+
+            # Display the enhanced Bloch sphere visualization
+            st.plotly_chart(create_bloch_sphere_plot(), use_container_width=True)
 
         with theory_tabs[1]:
             st.markdown("""
-            #### Coherence Metrics
-            System coherence is measured through:
+            #### Audio Signal Encoding
+            Tab states are encoded into audio signals for efficient storage:
 
-            1. **State Fidelity**
-               - F = |⟨ψ_ideal|ψ_actual⟩|²
-               - Measures quantum state preservation accuracy
+            1. **Amplitude Modulation**
+               - A(t) = amplitude × cos(ωt + φ)
+               - φ represents the tab's quantum phase
+               - amplitude correlates with state probability
 
-            2. **Coherence Time**
-               - τ = ℏ/kT where k is Boltzmann's constant
-               - Determines state maintenance duration
+            2. **Phase Encoding**
+               - Each tab state maps to a unique phase angle
+               - Enables parallel state processing
+               - Provides error correction through phase coherence
 
-            3. **System Stability**
-               - S(n) = n × exp(-n/n_coh)
-               - Quantifies multi-state coherence
+            3. **Frequency Domain**
+               - Multiple tabs encoded in different frequency bands
+               - Allows simultaneous tab state manipulation
+               - Frequency separation ensures state isolation
             """)
 
         with theory_tabs[2]:
             st.markdown("""
-            #### Error Correction Mechanisms
+            #### State Transitions
+            Tab state changes are handled through unitary transformations:
 
-            1. **Quantum Error Detection**
-               - Continuous monitoring of state vectors
-               - Error threshold: 10⁻⁶
-               - Response time: < 0.2ms
+            1. **Navigation Transitions**
+               - R(tab₁→tab₂) = ⟨ψ_tab₂|U|ψ_tab₁⟩
+               - Preserves quantum coherence during navigation
+               - Maintains tab state fidelity
 
-            2. **State Recovery**
-               - Distributed cache system
-               - Redundant state encoding
-               - Recovery fidelity: 99.8%
+            2. **Content Updates**
+               - |ψ_new⟩ = U(update)|ψ_old⟩
+               - Coherent transformation of tab content
+               - Checkpointing through state projection
 
-            3. **Coherence Preservation**
-               - Dynamic phase adjustment
-               - Environmental noise suppression
-               - Stability maintenance: 99.5%
+            3. **Layout Modifications**
+               - |Ψ_layout⟩ = ∑ᵢ cᵢ|ψ_tabᵢ⟩
+               - Superposition of all tab states
+               - Enables drag-and-drop restructuring
             """)
