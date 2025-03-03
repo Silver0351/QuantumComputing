@@ -38,14 +38,41 @@ class CoherenceMonitor:
                 }
             else:
                 current = self.thresholds[node_id]
+                # Update thresholds with noise mitigation
+                if abs(coherence - current['avg']) > 0.5:  # Large deviation check
+                    # Potential erratic path, use interpolated value instead
+                    coherence = self.interpolate_coherence(node_id, coherence)
+
                 current['low'] = min(current['low'], coherence)
                 current['high'] = max(current['high'], coherence)
-                current['avg'] = np.mean(self.coherence_history[node_id][-10:])  # Moving average
+                # Use moving average for more stable avg calculation
+                current['avg'] = np.mean(self.coherence_history[node_id][-10:])
 
             return coherence
         except Exception as e:
             logger.warning(f"Non-critical coherence measurement error: {e}")
             return 1.0  # Return maximum coherence on error to avoid disruption
+
+    def interpolate_coherence(self, node_id: str, point: float) -> float:
+        """Perform linear interpolation between threshold points"""
+        try:
+            if node_id not in self.thresholds:
+                return point
+
+            t = self.thresholds[node_id]
+
+            # Linear interpolation between low-avg or avg-high
+            if point <= t['avg']:
+                # Interpolate between low and avg
+                alpha = (point - t['low']) / (t['avg'] - t['low']) if t['avg'] != t['low'] else 0.5
+                return t['low'] + alpha * (t['avg'] - t['low'])
+            else:
+                # Interpolate between avg and high
+                alpha = (point - t['avg']) / (t['high'] - t['avg']) if t['high'] != t['avg'] else 0.5
+                return t['avg'] + alpha * (t['high'] - t['avg'])
+        except Exception as e:
+            logger.warning(f"Interpolation error: {e}")
+            return point
 
     def create_checkpoint(self) -> bool:
         """Create a coherence checkpoint if enough time has passed"""
@@ -67,33 +94,28 @@ class CoherenceMonitor:
                         'current': history[-1],
                         'average': threshold['avg'],
                         'low_threshold': threshold['low'],
-                        'high_threshold': threshold['high']
+                        'high_threshold': threshold['high'],
+                        'stability': self._calculate_stability(history[-10:])
                     }
             return stats
         except Exception as e:
             logger.warning(f"Non-critical stats error: {e}")
             return {}
 
-    def interpolate_coherence(self, node_id: str, point: float) -> float:
-        """Perform linear interpolation between threshold points"""
+    def _calculate_stability(self, recent_history: List[float]) -> float:
+        """Calculate stability metric using linear approximation"""
         try:
-            if node_id not in self.thresholds:
-                return point
+            if len(recent_history) < 2:
+                return 1.0
 
-            t = self.thresholds[node_id]
-
-            # Linear interpolation between low-avg or avg-high
-            if point <= t['avg']:
-                # Interpolate between low and avg
-                alpha = (point - t['low']) / (t['avg'] - t['low'])
-                return t['low'] + alpha * (t['avg'] - t['low'])
-            else:
-                # Interpolate between avg and high
-                alpha = (point - t['avg']) / (t['high'] - t['avg'])
-                return t['avg'] + alpha * (t['high'] - t['avg'])
+            # Calculate stability using linear trend
+            diffs = np.diff(recent_history)
+            stability = 1.0 / (1.0 + np.std(diffs))
+            return min(1.0, stability)
         except Exception as e:
-            logger.warning(f"Interpolation error: {e}")
-            return point
+            logger.warning(f"Stability calculation error: {e}")
+            return 1.0
+
 
 # Create global monitor instance
 coherence_monitor = CoherenceMonitor()
