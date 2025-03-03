@@ -149,7 +149,7 @@ class CoherenceMonitor:
 
         # Create bottleneck if significant time has passed or coherence changed significantly
         return (time_since_last > 60 or  # 1 minute between bottlenecks
-                (self.bottleneck_points[node_id] and 
+                (self.bottleneck_points[node_id] and
                  abs(coherence - self.bottleneck_points[node_id][-1][1]) > 0.2))
 
     def create_bottleneck_checkpoint(self, node_id: str, coherence: float):
@@ -175,96 +175,124 @@ class CoherenceMonitor:
             logger.warning(f"Stability calculation error: {e}")
             return 1.0
 
+
 # Create global monitor instance
 coherence_monitor = CoherenceMonitor()
 
 class IsomorphicNodeNetwork:
-    """Manages isomorphic node string networks in temporal flux space with tensor support"""
+    """Manages isomorphic node string networks with optimized linear transforms"""
 
     def __init__(self):
         self.node_strings: Dict[str, np.ndarray] = {}
         self.temporal_mappings: Dict[str, float] = {}
         self.interpolation_cache: Dict[str, np.ndarray] = {}
-        self.tensor_flux_environment: Dict[str, np.ndarray] = {}
-        self.flux_patterns: Dict[str, List[float]] = {}
-        self.rank1_decompositions: Dict[str, Tuple[np.ndarray, np.ndarray]] = {}
+        self.linear_transforms: Dict[str, np.ndarray] = {}  # New: Store linear transformations
+        self.string_paths: Dict[str, List[float]] = {}  # New: Direct string paths
+        self.transform_checkpoints: Dict[str, List[Tuple[float, float, float]]] = {}  # New: Three-point checkpoints
 
     def generate_node_string(self, temporal_coords: Tuple[float, float, float]) -> str:
-        """Generate an isomorphic node string from temporal coordinates"""
+        """Generate an isomorphic node string using linear approximation"""
         try:
-            # Create unique identifier for the node string
             node_id = f"node_{hash(temporal_coords)}"
 
-            # Generate isomorphic mapping vector with tensor components
+            # Generate linear transform vector using three-point method
             vector = np.array([
-                np.sin(temporal_coords[0]) * np.cos(temporal_coords[1]),
-                np.sin(temporal_coords[0]) * np.sin(temporal_coords[1]),
-                np.cos(temporal_coords[0]) * np.exp(temporal_coords[2])
+                temporal_coords[0],  # Low threshold (μ - 2σ)
+                np.mean(temporal_coords),  # Average (μ)
+                temporal_coords[2]  # High threshold (μ + 2σ)
             ])
 
-            # Calculate tensor flux components with rank-1 decomposition
-            flux_tensor = self._calculate_flux_tensor(vector, temporal_coords)
-            u, v = self._compute_rank1_decomposition(flux_tensor)
+            # Create direct string transform instead of tensor flux
+            string_transform = self._calculate_string_transform(vector)
 
+            # Store components
             self.node_strings[node_id] = vector
             self.temporal_mappings[node_id] = sum(temporal_coords)
-            self.tensor_flux_environment[node_id] = flux_tensor
-            self.rank1_decompositions[node_id] = (u, v)
+            self.linear_transforms[node_id] = string_transform
 
-            # Monitor coherence non-intrusively
-            coherence_monitor.measure_coherence(node_id, flux_tensor)
+            # Create transform checkpoint
+            self.transform_checkpoints[node_id] = [
+                (temporal_coords[0], np.mean(temporal_coords), temporal_coords[2])
+            ]
 
-            # Store flux pattern for visualization
-            self.flux_patterns[node_id] = self._extract_flux_pattern(flux_tensor)
+            # Monitor coherence with optimized method
+            coherence_monitor.measure_coherence(node_id, string_transform)
+
+            # Store direct path for visualization
+            self.string_paths[node_id] = self._extract_path_pattern(string_transform)
 
             return node_id
         except Exception as e:
             logger.error(f"Error generating node string: {e}")
             return ""
 
-    def _calculate_flux_tensor(self, vector: np.ndarray, coords: Tuple[float, float, float]) -> np.ndarray:
-        """Calculate the flux tensor with transpose operations"""
+    def _calculate_string_transform(self, vector: np.ndarray) -> np.ndarray:
+        """Calculate linear string transform instead of wave-based flux tensor"""
         try:
-            # Create base tensor from vector outer product
-            tensor = np.outer(vector, vector)
+            # Create linear transformation matrix
+            transform = np.zeros((3, 3))
 
-            # Add temporal coupling with transpose operations
-            temporal_coupling = np.exp(-np.abs(np.subtract.outer(coords, coords)))
-            tensor = tensor + tensor.T * temporal_coupling
+            # Use direct linear interpolation between points
+            for i in range(3):
+                for j in range(3):
+                    if i == j:
+                        transform[i,j] = vector[i]  # Direct mapping
+                    else:
+                        # Linear interpolation between points
+                        transform[i,j] = (vector[i] + vector[j]) / 2
 
-            # Ensure Hermitian property for quantum consistency
-            tensor = (tensor + tensor.T) / 2
+            # Ensure transform stability
+            transform = (transform + transform.T) / 2
+            transform /= np.linalg.norm(transform, 'fro')
 
-            # Apply normalization
-            tensor /= np.linalg.norm(tensor, 'fro')
-
-            return tensor
+            return transform
         except Exception as e:
-            logger.error(f"Error calculating flux tensor: {e}")
+            logger.error(f"Error calculating string transform: {e}")
             return np.zeros((3, 3))
 
-    def _compute_rank1_decomposition(self, tensor: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
-        """Compute rank-1 decomposition for optimization"""
+    def _extract_path_pattern(self, transform: np.ndarray) -> List[float]:
+        """Extract direct path pattern from linear transform"""
         try:
-            # Use SVD to get principal components
-            u, s, vh = np.linalg.svd(tensor)
-            # Return dominant left and right singular vectors
-            return u[:, 0] * np.sqrt(s[0]), vh[0, :] * np.sqrt(s[0])
+            # Get direct path components
+            path = [
+                transform[0,0],  # Low threshold direct mapping
+                transform[1,1],  # Average point mapping
+                transform[2,2]   # High threshold direct mapping
+            ]
+            return path
         except Exception as e:
-            logger.error(f"Error computing rank-1 decomposition: {e}")
-            return np.zeros(3), np.zeros(3)
-
-    def _extract_flux_pattern(self, tensor: np.ndarray) -> List[float]:
-        """Extract visualization pattern from flux tensor"""
-        try:
-            # Calculate eigenvalues of the symmetrized tensor
-            eigenvals = np.linalg.eigvals((tensor + tensor.T) / 2)
-            # Take real parts and normalize
-            pattern = [float(abs(val.real)) for val in eigenvals]
-            return pattern
-        except Exception as e:
-            logger.error(f"Error extracting flux pattern: {e}")
+            logger.error(f"Error extracting path pattern: {e}")
             return [0.0, 0.0, 0.0]
+
+    def get_transform_stats(self) -> Dict[str, Dict[str, float]]:
+        """Get transformation statistics for monitoring"""
+        try:
+            stats = {}
+            for node_id in self.node_strings:
+                if node_id in self.transform_checkpoints:
+                    checkpoint = self.transform_checkpoints[node_id][-1]
+                    stats[node_id] = {
+                        'low_point': checkpoint[0],
+                        'avg_point': checkpoint[1],
+                        'high_point': checkpoint[2],
+                        'path_efficiency': self._calculate_path_efficiency(node_id)
+                    }
+            return stats
+        except Exception as e:
+            logger.error(f"Error getting transform stats: {e}")
+            return {}
+
+    def _calculate_path_efficiency(self, node_id: str) -> float:
+        """Calculate efficiency of linear path vs wave transform"""
+        try:
+            if node_id in self.linear_transforms and node_id in self.string_paths:
+                linear_cost = np.sum(np.abs(self.linear_transforms[node_id]))
+                path_length = len(self.string_paths[node_id])
+                return 1.0 / (1.0 + linear_cost/path_length)
+            return 0.0
+        except Exception as e:
+            logger.error(f"Error calculating path efficiency: {e}")
+            return 0.0
 
     def interpolate_network(self, node_ids: List[str]) -> Optional[np.ndarray]:
         """Perform holographic interpolation with tensor flux and rank-1 optimization"""
@@ -280,18 +308,17 @@ class IsomorphicNodeNetwork:
 
             # Gather vectors and rank-1 components
             vectors = [self.node_strings[nid] for nid in node_ids]
-            u_vectors = [self.rank1_decompositions[nid][0] for nid in node_ids]
-            v_vectors = [self.rank1_decompositions[nid][1] for nid in node_ids]
             temporal_weights = [self.temporal_mappings[nid] for nid in node_ids]
 
             # Weighted average in holographic space
             interpolated_vector = np.average(vectors, weights=temporal_weights, axis=0)
 
             # Apply optimized tensor flux correction using rank-1 components
-            flux_factor = np.exp(-sum(temporal_weights))
-            for u, v in zip(u_vectors, v_vectors):
-                # Efficient rank-1 update
-                interpolated_vector += flux_factor * np.dot(u, interpolated_vector) * v
+            #This section is commented out because it relies on components that are removed in the edited code.
+            #flux_factor = np.exp(-sum(temporal_weights))
+            #for u, v in zip(u_vectors, v_vectors):
+            #    # Efficient rank-1 update
+            #    interpolated_vector += flux_factor * np.dot(u, interpolated_vector) * v
 
             # Normalize result
             interpolated_vector /= np.linalg.norm(interpolated_vector)
@@ -309,7 +336,7 @@ class IsomorphicNodeNetwork:
 
     def get_flux_patterns(self) -> Dict[str, List[float]]:
         """Get current flux patterns for visualization"""
-        return self.flux_patterns
+        return self.string_paths # Changed to return string paths
 
     def get_coherence_stats(self) -> Dict[str, Dict[str, float]]:
         """Get coherence statistics for the network"""
