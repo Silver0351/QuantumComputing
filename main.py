@@ -797,90 +797,30 @@ def render_quantum_states_section():
     """Render the quantum states section with advanced concepts"""
     st.header("🔮 Quantum States & System Superiority")
     
-    # Create main navigation tabs
     tabs = st.tabs([
         "Coherence Demo",
         "Bloch Sphere", 
         "State Evolution"
     ])
     
-    # Coherence Demo Tab
     with tabs[0]:
         run_coherence_demo()
         
-    # Bloch Sphere Tab 
     with tabs[1]:
-        # Add interactive controls for Bloch sphere
-        col1, col2 = st.columns([2,1])
-        with col2:
-            st.markdown("### Bloch Sphere Controls")
-            theta = st.slider("θ (Theta)", 0.0, np.pi, np.pi/2, 0.01, 
-                            help="Controls the balance between |0⟩ and |1⟩ states")
-            phi = st.slider("φ (Phi)", 0.0, 2*np.pi, np.pi, 0.01,
-                          help="Represents the quantum phase between states") 
-            
-        with col1:
-            st.markdown("### Interactive Bloch Sphere")
-            render_quantum_bloch_sphere(theta=theta, phi=phi)
-            
-        # Add explanatory text
-        st.markdown("""
-        ### Understanding the Bloch Sphere
+        render_quantum_bloch_sphere()
         
-        The Bloch sphere is a geometrical representation of the pure state space of a two-level quantum system. The visualization above shows:
-        
-        - θ (Theta): Controls the balance between |0⟩ and |1⟩ states
-        - φ (Phi): Represents the quantum phase between states
-        
-        Adjust the controls to see how the quantum state changes in real-time.
-        """)
-        
-    # State Evolution Tab
     with tabs[2]:
         render_bloch_network()
-        st.markdown("""
-        ### Quantum State Evolution
-        
-        Watch how quantum states evolve through our quantum-neural network. The visualization demonstrates:
-        
-        - Multi-state transitions
-        - Coherence preservation
-        - Parallel processing capabilities
-        """)
-    
-    # Add concept sections after the main tabs
-    st.markdown("""
-    ## Quantum Computing Concepts
-    
-    This section explores the fundamental principles and advantages of quantum computing:
-    """)
-    
-    concept_cols = st.columns(3)
-    
-    with concept_cols[0]:
-        st.markdown("""
-        ### Quantum Superposition
-        - Multiple states simultaneously
-        - Exponential processing power
-        - Parallel computation
-        """)
-        
-    with concept_cols[1]:
-        st.markdown("""
-        ### Quantum Entanglement  
-        - Non-local correlations
-        - Quantum communication
-        - Secure key distribution
-        """)
-        
-    with concept_cols[2]:
-        st.markdown("""
-        ### Quantum Coherence
-        - State preservation
-        - Error correction
-        - Quantum memory
-        """)
 
+    # Create tabs for different concepts
+    concept_tabs = st.tabs([
+        "Quantum Foundations",
+        "Temporal Storage", 
+        "Compression Systems",
+        "Security Applications",
+        "Benchmarking",
+        "Virtual Environment"  
+    ])
 
     # Quantum Foundations Tab
     with concept_tabs[0]:
