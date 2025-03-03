@@ -172,27 +172,69 @@ def render_home():
     
     with col1:
         st.markdown("#### 🔬 System Capabilities")
-        metrics_data = [
+        st.markdown("""
+        Below are the current capabilities of our quantum computing platform 
+        compared to theoretical limits:
+        """)
+        
+        # Display metrics in a table format instead of nested columns
+        metrics_data = pd.DataFrame([
             ["Storage Density", "5.0 PB/cm²", "15.0 PB/cm²"],
             ["Cache Processing", "4,000 TB/s", "250,000 TB/s"],
             ["Active Nodes", "1024", "∞"],
             ["Update Rate", "0.1ms", "instant"]
-        ]
+        ], columns=["Metric", "Current", "Theoretical"])
         
-        for metric in metrics_data:
-            cols = st.columns(3)
-            cols[0].markdown(f"**{metric[0]}**")
-            cols[1].metric("Current", metric[1])
-            cols[2].metric("Theoretical", metric[2])
+        st.table(metrics_data)
             
     with col2:
         st.markdown("#### 💫 Performance Analysis")
-        metrics = {'current_metrics': {'tensor_load': 85.5}}  # Simplified metrics
-        if metrics['current_metrics']:
+        metrics = get_performance_metrics()
+        if metrics and metrics.get('current_metrics'):
             st.metric(
                 "System Performance",
                 f"{metrics['current_metrics']['tensor_load']:.1f}%",
                 delta="+20.5%"
+            )
+            st.metric(
+                "Cache Efficiency",
+                metrics['current_metrics']['cache_hits'],
+                help="Current cache hit rate"
+            )
+            st.metric(
+                "Network Stability",
+                metrics['current_metrics']['network_stability'],
+                help="Quantum network coherence"
+            )
+            
+    # Add system status section
+    st.markdown("### 📊 System Status")
+    status_cols = st.columns(4)
+    
+    if metrics and metrics.get('current_metrics'):
+        with status_cols[0]:
+            st.metric(
+                "CPU Usage",
+                f"{metrics['current_metrics']['cpu_percent']}%",
+                help="Current CPU utilization"
+            )
+        with status_cols[1]:
+            st.metric(
+                "Memory",
+                f"{metrics['current_metrics']['memory_percent']}%",
+                help="Current memory usage"
+            )
+        with status_cols[2]:
+            st.metric(
+                "Node Density",
+                metrics['system_resources']['node_density'],
+                help="Active quantum nodes"
+            )
+        with status_cols[3]:
+            st.metric(
+                "Tensor Coherence",
+                metrics['system_resources']['tensor_coherence'],
+                help="Quantum state coherence"
             )
 
 def render_page_content():
