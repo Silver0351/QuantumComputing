@@ -8,7 +8,7 @@ import time
 logger = logging.getLogger(__name__)
 
 class CoherenceMonitor:
-    """Monitors quantum coherence without disrupting the main application flow"""
+    """Monitors quantum coherence with optimized bottleneck management"""
 
     def __init__(self):
         self.coherence_history: Dict[str, List[float]] = {}
@@ -16,9 +16,13 @@ class CoherenceMonitor:
         self.last_checkpoint = time.time()
         # Store threshold values for linear approximation
         self.thresholds: Dict[str, Dict[str, float]] = {}
+        # Track terminated chains
+        self.terminated_chains: Dict[str, List[str]] = {}
+        # Bottleneck checkpoints
+        self.bottleneck_points: Dict[str, List[Tuple[float, float]]] = {}
 
     def measure_coherence(self, node_id: str, tensor: np.ndarray) -> float:
-        """Measure coherence of a quantum state non-intrusively"""
+        """Measure coherence with bottleneck optimization"""
         try:
             # Calculate coherence using tensor eigenvalues
             eigenvals = np.abs(np.linalg.eigvals(tensor))
@@ -38,20 +42,53 @@ class CoherenceMonitor:
                 }
             else:
                 current = self.thresholds[node_id]
-                # Update thresholds with noise mitigation
+                # Check for erratic behavior
                 if abs(coherence - current['avg']) > 0.5:  # Large deviation check
-                    # Potential erratic path, use interpolated value instead
+                    # Log potential chain termination
+                    if node_id not in self.terminated_chains:
+                        self.terminated_chains[node_id] = []
+                    self.terminated_chains[node_id].append(
+                        f"Chain terminated at t={time.time()}: deviation {abs(coherence - current['avg']):.3f}"
+                    )
+                    # Use interpolated value instead
                     coherence = self.interpolate_coherence(node_id, coherence)
+                    logger.info(f"Chain terminated for node {node_id}, using interpolated value")
 
+                # Create bottleneck checkpoint if needed
+                if self.should_create_bottleneck(node_id, coherence):
+                    self.create_bottleneck_checkpoint(node_id, coherence)
+
+                # Update thresholds with noise mitigation
                 current['low'] = min(current['low'], coherence)
                 current['high'] = max(current['high'], coherence)
-                # Use moving average for more stable avg calculation
                 current['avg'] = np.mean(self.coherence_history[node_id][-10:])
 
             return coherence
         except Exception as e:
             logger.warning(f"Non-critical coherence measurement error: {e}")
             return 1.0  # Return maximum coherence on error to avoid disruption
+
+    def should_create_bottleneck(self, node_id: str, coherence: float) -> bool:
+        """Determine if we need to create a bottleneck checkpoint"""
+        if node_id not in self.bottleneck_points:
+            return True
+
+        last_bottleneck = self.bottleneck_points[node_id][-1][0] if self.bottleneck_points[node_id] else 0
+        time_since_last = time.time() - last_bottleneck
+
+        # Create bottleneck if significant time has passed or coherence changed significantly
+        return (time_since_last > 60 or  # 1 minute between bottlenecks
+                (self.bottleneck_points[node_id] and 
+                 abs(coherence - self.bottleneck_points[node_id][-1][1]) > 0.2))
+
+    def create_bottleneck_checkpoint(self, node_id: str, coherence: float):
+        """Create a bottleneck checkpoint for coherence optimization"""
+        if node_id not in self.bottleneck_points:
+            self.bottleneck_points[node_id] = []
+
+        # Store timestamp and coherence value
+        self.bottleneck_points[node_id].append((time.time(), coherence))
+        logger.info(f"Created bottleneck checkpoint for node {node_id} at coherence {coherence:.3f}")
 
     def interpolate_coherence(self, node_id: str, point: float) -> float:
         """Perform linear interpolation between threshold points"""
@@ -74,17 +111,8 @@ class CoherenceMonitor:
             logger.warning(f"Interpolation error: {e}")
             return point
 
-    def create_checkpoint(self) -> bool:
-        """Create a coherence checkpoint if enough time has passed"""
-        current_time = time.time()
-        if current_time - self.last_checkpoint >= 60:  # Checkpoint every minute
-            self.checkpoint_times.append(current_time)
-            self.last_checkpoint = current_time
-            return True
-        return False
-
     def get_coherence_stats(self) -> Dict[str, Dict[str, float]]:
-        """Get coherence statistics for monitoring"""
+        """Get comprehensive coherence statistics"""
         try:
             stats = {}
             for node_id, history in self.coherence_history.items():
@@ -95,7 +123,9 @@ class CoherenceMonitor:
                         'average': threshold['avg'],
                         'low_threshold': threshold['low'],
                         'high_threshold': threshold['high'],
-                        'stability': self._calculate_stability(history[-10:])
+                        'stability': self._calculate_stability(history[-10:]),
+                        'terminated_chains': len(self.terminated_chains.get(node_id, [])),
+                        'bottleneck_points': len(self.bottleneck_points.get(node_id, []))
                     }
             return stats
         except Exception as e:
@@ -115,7 +145,6 @@ class CoherenceMonitor:
         except Exception as e:
             logger.warning(f"Stability calculation error: {e}")
             return 1.0
-
 
 # Create global monitor instance
 coherence_monitor = CoherenceMonitor()

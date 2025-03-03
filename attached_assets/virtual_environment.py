@@ -872,19 +872,19 @@ def render_data_processing_tab():
                 col1, col2 = st.columns(2)
                 with col1:
                     st.metric("GPU Count", str(gpu_count),
-                            help="Number of available GPU devices")
+                                                        help="Number of available GPU devices")
                     st.metric("CUDA Utilization", f"{np.random.uniform(60, 90):.1f}%",
-                            help="Percentage of GPU processingpower used")
+                                                           help="Percentage of GPU processingpower used")
                     st.metric("Memory Bandwidth", f"{np.random.uniform(800, 1000):.0f} GB/s",
-                            help="GPU memory transfer speed")
+                                                           help="GPU memory transfer speed")
 
                 with col2:
                     st.metric("Parallel Tasks", str(np.random.randint(100, 500)),
-                            help="Number of concurrent GPU tasks")
+                                                           help="Number of concurrent GPU tasks")
                     st.metric("Memory Usage", f"{np.random.uniform(60, 85):.1f}%",
-                            help="GPU memory utilization")
+                                                           help="GPU memory utilization")
                     st.metric("Temperature", f"{np.random.uniform(65, 85):.1f}°C",
-                            help="GPU temperature")
+                                                           help="GPU temperature")
 
                 # GPU Performance Chart
                 st.markdown("##### GPU Performance Trend")
@@ -1087,196 +1087,149 @@ def render_communication_tab():
         st.plotly_chart(fig, use_container_width=True)
 
 def render_diagnostics_tab():
-    """Render diagnostics interface"""
+    """Render diagnostics interface with enhanced coherence monitoring"""
     st.markdown("""
-    #### 🔍 System Diagnostics & Analysis Tools
+    #### 🔍 System Diagnostics & Coherence Monitoring
 
-    This interface provides tools for:
-    - System health monitoring
-    - Performance analysis
-    - Automated stock trading
-    - Quantum state verification
+    Monitor system performance and quantum state coherence in real-time using
+    our optimized three-point linear approximation system with bottleneck management.
     """)
 
     diag_tabs = st.tabs([
+        "Coherence Monitor",
         "System Health",
         "Performance Metrics",
-        "Stock Trading 💰",
-        "Quantum States"
+        "Error Analysis"
     ])
 
-    # System Health Tab
+    # Coherence Monitor Tab
     with diag_tabs[0]:
-        st.markdown("##### 🏥 System Health Status")
-        col1, col2 = st.columns(2)
+        st.markdown("##### 📊 Quantum Coherence Monitor")
 
-        with col1:
-            st.metric("System Uptime", f"{np.random.randint(1, 24)} hours")
-            st.metric("Error Rate", f"{np.random.uniform(0.001, 0.01):.3f}")
+        # Get coherence stats from the network
+        coherence_stats = node_network.get_coherence_stats()
 
-        with col2:
-            st.metric("Active Connections", str(np.random.randint(5, 15)))
-            st.metric("Queue Length", str(np.random.randint(0, 10)))
+        if coherence_stats:
+            # Create three columns for our three-point system
+            col1, col2, col3 = st.columns(3)
 
-    # Performance Metrics Tab
-    with diag_tabs[1]:
-        st.markdown("##### 📊 Performance Analysis")
+            with col1:
+                st.metric(
+                    "Low Threshold",
+                    f"{min(stats['low_threshold'] for stats in coherence_stats.values()):.3f}",
+                    help="Minimum acceptable coherence level"
+                )
 
-        metrics = {
-            "Processing Time": f"{np.random.uniform(10, 50):.1f} ms",
-            "Memory Usage": f"{np.random.uniform(20, 60):.1f}%",
-            "Cache Hit Rate": f"{np.random.uniform(80, 99):.1f}%"
-        }
+            with col2:
+                st.metric(
+                    "Average",
+                    f"{np.mean([stats['average'] for stats in coherence_stats.values()]):.3f}",
+                    help="Current running average coherence"
+                )
 
-        for name, value in metrics.items():
-            st.metric(name, value)
+            with col3:
+                st.metric(
+                    "High Threshold",
+                    f"{max(stats['high_threshold'] for stats in coherence_stats.values()):.3f}",
+                    help="Maximum observed coherence level"
+                )
 
-    # Stock Trading Tab
-    with diag_tabs[2]:
-        st.markdown("##### 💰 Automated Stock Trading System")
+            # Display bottleneck and chain termination information
+            st.markdown("##### 🔍 Coherence Management Metrics")
+            for node_id, stats in coherence_stats.items():
+                with st.expander(f"Node {node_id} Details"):
+                    # Show stability and management metrics
+                    col1, col2, col3 = st.columns(3)
+                    with col1:
+                        st.metric(
+                            "Stability",
+                            f"{stats['stability']:.2%}",
+                            help="Measure of quantum state stability"
+                        )
+                    with col2:
+                        st.metric(
+                            "Terminated Chains",
+                            stats['terminated_chains'],
+                            help="Number of erratic paths terminated"
+                        )
+                    with col3:
+                        st.metric(
+                            "Bottleneck Points",
+                            stats['bottleneck_points'],
+                            help="Number of coherence optimization checkpoints"
+                        )
 
-        st.markdown("""
-        This automated trading system implements a conservative micro-trading strategy 
-        with recursive deviation limits and risk management controls.
+            # Display linear approximation visualization
+            st.markdown("##### Linear Approximation Performance")
 
-        Features:
-        - Real-time market data analysis
-        - Automated trade execution
-        - Risk management safeguards
-        - Performance tracking
-        """)
+            # Create visualization of three-point system
+            fig = go.Figure()
 
-        # Trading Configuration Section
-        st.subheader("Trading Configuration")
+            for node_id, stats in coherence_stats.items():
+                # Add three points and connecting lines
+                x = ['Low', 'Average', 'High']
+                y = [stats['low_threshold'], stats['average'], stats['high_threshold']]
 
-        col1, col2 = st.columns(2)
-        with col1:
-            symbol = st.text_input("Stock Symbol", "AAPL")
-            initial_investment = st.number_input("Initial Investment ($)", 
-                min_value=1000, value=10000, step=1000)
+                fig.add_trace(go.Scatter(
+                    x=x,
+                    y=y,
+                    mode='lines+markers',
+                    name=f'Node {node_id}',
+                    line=dict(shape='linear')  # Enforce linear interpolation
+                ))
 
-        with col2:
-            risk_tolerance = st.slider("Risk Tolerance (%)", 1, 10, 5)
-            trade_frequency = st.select_slider(
-                "Trade Frequency",
-                options=["Very Low", "Low", "Medium", "High", "Very High"],
-                value="Medium"
+            fig.update_layout(
+                title="Three-Point Coherence Distribution",
+                xaxis_title="Threshold Points",
+                yaxis_title="Coherence Value",
+                height=400
             )
 
-        # Advanced Parameters
-        with st.expander("Advanced Trading Parameters"):
-            col3, col4 = st.columns(2)
-            with col3:
-                deviation_threshold = st.slider(
-                    "Deviation Threshold (σ)", 
-                    0.5, 3.0, 1.0, 0.1,
-                    help="Number of standard deviations for trade triggers"
-                )
-                position_size = st.slider(
-                    "Position Size (%)", 
-                    1, 20, 5,
-                    help="Percentage of portfolio per trade"
-                )
+            st.plotly_chart(fig, use_container_width=True)
 
-            with col4:
-                stop_loss = st.slider(
-                    "Stop Loss (%)", 
-                    1, 10, 3,
-                    help="Automatic sell trigger on loss"
-                )
-                take_profit = st.slider(
-                    "Take Profit (%)", 
-                    1, 20, 5,
-                    help="Automatic sell trigger on gain"
-                )
+        else:
+            st.info("Initialize the system and perform operations to see coherence metrics")
 
-        # Trading Simulation
-        if st.button("Start Trading Simulation 💰"):
-            with st.spinner("Initializing trading simulation..."):
-                try:
-                    # Simulate trading session
-                    st.success("Trading simulation started successfully")
+    # System Health Tab
+    with diag_tabs[1]:
+        render_system_health()
 
-                    # Portfolio Performance
-                    st.subheader("Portfolio Performance")
+    # Performance Metrics Tab
+    with diag_tabs[2]:
+        render_performance_metrics()
 
-                    # Generate sample performance data
-                    dates = pd.date_range(start='2024-01-01', periods=30, freq='D')
-                    portfolio_value = 10000 * (1 + np.random.normal(0, 0.02, 30).cumsum())
-
-                    # Create performance chart
-                    fig = go.Figure()
-                    fig.add_trace(go.Scatter(
-                        x=dates,
-                        y=portfolio_value,
-                        mode='lines',
-                        name='Portfolio Value'
-                    ))
-
-                    fig.update_layout(
-                        title="Portfolio Value Over Time",
-                        xaxis_title="Date",
-                        yaxis_title="Value ($)",
-                        height=400
-                    )
-                    st.plotly_chart(fig, use_container_width=True)
-
-                    # Trading Statistics
-                    col5, col6, col7 = st.columns(3)
-                    with col5:
-                        st.metric(
-                            "Total Return", 
-                            f"{((portfolio_value[-1]/portfolio_value[0])-1)*100:.1f}%",
-                            f"{((portfolio_value[-1]/portfolio_value[-2])-1)*100:+.1f}%"
-                        )
-                    with col6:
-                        st.metric(
-                            "Win Rate",
-                            f"{np.random.uniform(50, 70):.1f}%"
-                        )
-                    with col7:
-                        st.metric(
-                            "Risk/Reward Ratio",
-                            f"{np.random.uniform(1.5, 2.5):.2f}"
-                        )
-
-                    # Recent Trades
-                    st.subheader("Recent Trades")
-                    trades_df = pd.DataFrame({
-                        'Time': pd.date_range(end=pd.Timestamp.now(), periods=5, freq='15T'),
-                        'Type': ['BUY', 'SELL', 'BUY', 'SELL', 'BUY'],
-                        'Price': np.random.uniform(150, 160, 5),
-                        'Quantity': np.random.randint(10, 100, 5),
-                        'P/L': np.random.uniform(-100, 100, 5)
-                    })
-                    st.dataframe(trades_df.style.format({
-                        'Price': '${:.2f}',
-                        'P/L': '${:.2f}'
-                    }))
-
-                except Exception as e:
-                    st.error(f"Simulation error: {str(e)}")
-
-    # Quantum States Tab
+    # Error Analysis Tab
     with diag_tabs[3]:
-        st.markdown("##### 🌌 Quantum State Analysis")
+        render_error_analysis()
 
-        # Quantum state verification
-        if st.button("Verify Quantum States"):
-            with st.spinner("Verifying quantum states..."):
-                # Generate sample quantum state data
-                times = np.linspace(0, 10, 100)
-                states = np.exp(-0.1 * times) + np.random.normal(0, 0.05, 100)
+def render_system_health():
+    st.markdown("##### 🏥 System Health Status")
+    col1, col2 = st.columns(2)
 
-                fig = go.Figure()
-                fig.add_trace(go.Scatter(x=times, y=states, name="Quantum State"))
-                fig.update_layout(
-                    title="Quantum State Evolution",
-                    xaxis_title="Time",
-                    yaxis_title="State Amplitude",
-                    height=400
-                )
-                st.plotly_chart(fig, use_container_width=True)
+    with col1:
+        st.metric("System Uptime", f"{np.random.randint(1, 24)} hours")
+        st.metric("Error Rate", f"{np.random.uniform(0.001, 0.01):.3f}")
+
+    with col2:
+        st.metric("Active Connections", str(np.random.randint(5, 15)))
+        st.metric("Queue Length", str(np.random.randint(0, 10)))
+
+def render_performance_metrics():
+    st.markdown("##### 📊 Performance Analysis")
+
+    metrics = {
+        "Processing Time": f"{np.random.uniform(10, 50):.1f} ms",
+        "Memory Usage": f"{np.random.uniform(20, 60):.1f}%",
+        "Cache Hit Rate": f"{np.random.uniform(80, 99):.1f}%"
+    }
+
+    for name, value in metrics.items():
+        st.metric(name, value)
+
+def render_error_analysis():
+    st.markdown("##### 🐞 Error Analysis")
+    st.info("This section is under development.")
+
 
 def get_optimization_recommendations(metrics):
     """Generate optimization recommendations based on gap between simulated real and theoretical performance"""
@@ -1729,3 +1682,5 @@ def calculate_memory_usage():
 def calculate_qubit_utilization():
     """Calculate quantum resource utilization"""
     return np.random.uniform(70, 90)
+# Placeholder for node_network object -  This needs to be properly initialized based on your system architecture
+node_network = None #  REPLACE THIS with your actual network object
