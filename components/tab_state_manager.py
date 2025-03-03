@@ -29,7 +29,7 @@ class TabStateManager:
         """Get quantum state representation of a tab"""
         try:
             self.cursor.execute("""
-                SELECT theta, phi, amplitude, phase, audio_frequency 
+                SELECT theta, phi, amplitude, phase, audio_frequency, content_hash
                 FROM tab_quantum_states 
                 WHERE tab_name = %s
             """, (tab_name,))
@@ -43,6 +43,7 @@ class TabStateManager:
                     'amplitude': result[2],
                     'phase': result[3],
                     'audio_frequency': result[4],
+                    'content_hash': result[5],
                     'state_vector': state_vector,
                     'bloch_coordinates': self._calculate_bloch_coordinates(state_vector)
                 }
@@ -50,6 +51,28 @@ class TabStateManager:
         except Exception as e:
             logger.error(f"Error getting tab state: {str(e)}")
             return None
+
+    def get_tab_navigation(self, tab_name: str) -> List[Dict]:
+        """Get navigation links for a tab"""
+        try:
+            self.cursor.execute("""
+                SELECT target_tab, button_label, theta_transition, phi_transition 
+                FROM tab_navigation
+                WHERE source_tab = %s
+            """, (tab_name,))
+            results = self.cursor.fetchall()
+
+            return [{
+                'target_tab': row[0],
+                'button_label': row[1],
+                'transition_coords': {
+                    'theta': row[2],
+                    'phi': row[3]
+                }
+            } for row in results]
+        except Exception as e:
+            logger.error(f"Error getting tab navigation: {str(e)}")
+            return []
 
     def _calculate_state_vector(self, theta: float, phi: float) -> Tuple[complex, complex]:
         """Calculate quantum state vector from Bloch sphere coordinates"""
@@ -67,10 +90,10 @@ class TabStateManager:
         return {'x': x, 'y': y, 'z': z}
 
     def get_all_tab_states(self) -> List[Dict]:
-        """Get all tab states for layout management"""
+        """Get all tab states for navigation structure"""
         try:
             self.cursor.execute("""
-                SELECT tab_name, theta, phi, amplitude, phase, audio_frequency
+                SELECT tab_name, theta, phi, amplitude, phase, audio_frequency, content_hash
                 FROM tab_quantum_states
                 ORDER BY tab_name
             """)
@@ -83,48 +106,32 @@ class TabStateManager:
                 'amplitude': row[3],
                 'phase': row[4],
                 'audio_frequency': row[5],
+                'content_hash': row[6],
                 'state_vector': self._calculate_state_vector(row[1], row[2])
             } for row in results]
         except Exception as e:
             logger.error(f"Error getting all tab states: {str(e)}")
             return []
 
-    def create_checkpoint(self, tab_name: str) -> bool:
-        """Create a checkpoint for tab state"""
+    def get_tab_content(self, tab_name: str) -> Optional[Dict]:
+        """Get tab content and layout information"""
         try:
-            # Get current tab state
-            state = self.get_tab_state(tab_name)
-            if not state:
-                return False
-
-            # Create checkpoint entry
             self.cursor.execute("""
-                INSERT INTO tab_checkpoints (
-                    tab_name,
-                    state_vector,
-                    static_component,
-                    dynamic_component,
-                    checkpoint_hash
-                )
-                VALUES (%s, %s, %s, %s, %s)
-            """, (
-                tab_name,
-                json.dumps([complex(x) for x in state['state_vector']]),
-                json.dumps({'theta': state['theta'], 'phi': state['phi']}),
-                json.dumps({'amplitude': state['amplitude'], 'phase': state['phase']}),
-                self._generate_checkpoint_hash(state)
-            ))
-            self.conn.commit()
-            return True
-        except Exception as e:
-            logger.error(f"Error creating checkpoint: {str(e)}")
-            self.conn.rollback()
-            return False
+                SELECT layout_template, content_data
+                FROM tab_content
+                WHERE tab_name = %s
+            """, (tab_name,))
+            result = self.cursor.fetchone()
 
-    def _generate_checkpoint_hash(self, state: Dict) -> str:
-        """Generate unique hash for checkpoint state"""
-        state_str = f"{state['theta']}{state['phi']}{state['amplitude']}{state['phase']}"
-        return hashlib.sha256(state_str.encode()).hexdigest()
+            if result:
+                return {
+                    'layout': json.loads(result[0]),
+                    'content': json.loads(result[1])
+                }
+            return None
+        except Exception as e:
+            logger.error(f"Error getting tab content: {str(e)}")
+            return None
 
     def get_audio_encoding(self, tab_name: str) -> Optional[Dict]:
         """Get audio encoding parameters for tab state"""
