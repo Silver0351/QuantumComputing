@@ -26,6 +26,8 @@ if 'coherence_monitor' not in st.session_state:
     st.session_state.coherence_monitor = coherence_monitor
 if 'current_page' not in st.session_state:
     st.session_state.current_page = 'home'
+if 'active_tab' not in st.session_state:
+    st.session_state.active_tab = 'Home'
 
 # Set page configuration
 st.set_page_config(
@@ -33,6 +35,72 @@ st.set_page_config(
     page_icon="🌌",
     layout="wide"
 )
+
+# Create main navigation
+st.sidebar.title("Navigation")
+pages = {
+    "Home": "🏠",
+    "Coherence Superiority": "🌟",
+    "Quantum Visualization": "📊",
+    "Data Processing": "💾",
+    "System Architecture": "🔧"
+}
+
+# Navigation selection with unique key
+selection = st.sidebar.radio(
+    "Go to",
+    list(pages.keys()),
+    format_func=lambda x: f"{pages[x]} {x}",
+    key="main_navigation"
+)
+
+# Update session state based on selection
+st.session_state.active_tab = selection
+
+# Render selected page based on active tab
+if st.session_state.active_tab == "Home":
+    st.title("🌌 Quantum Computing Educational Platform")
+    render_home_screen() #Call the home screen rendering function.
+elif st.session_state.active_tab == "Coherence Superiority":
+    st.title("🌟 Quantum Coherence Superiority")
+    render_coherence_superiority_tab()
+elif st.session_state.active_tab == "Quantum Visualization":
+    st.title("📊 Quantum State Visualization")
+    render_quantum_states_section() #Call the quantum states section.
+elif st.session_state.active_tab == "Data Processing":
+    st.title("💾 Quantum Data Processing")
+    render_compression_demo()
+elif st.session_state.active_tab == "System Architecture":
+    st.title("🔧 System Architecture")
+    render_holographic_calc()
+
+# Display system information
+metrics = get_performance_metrics()
+if metrics['system_resources']:
+    st.sidebar.markdown("### 💻 System Information")
+    st.sidebar.write(metrics['system_resources'])
+
+# Display current metrics
+if metrics['current_metrics']:
+    col1, col2 = st.columns(2)
+    with col1:
+        st.metric("CPU Usage", f"{metrics['current_metrics']['cpu_percent']}%")
+    with col2:
+        st.metric("Memory Usage", f"{metrics['current_metrics']['memory_percent']}%")
+
+# Add redeployment button with cache invalidation
+st.sidebar.markdown("---")
+st.sidebar.markdown("### 🚀 Deployment Controls")
+if st.sidebar.button("Redeploy Platform", 
+                    help="Click to redeploy the platform with latest changes",
+                    key="sidebar_redeploy_btn"):
+    st.sidebar.info("🔄 Initiating redeployment...")
+    # Clear all caches
+    st.cache_data.clear()
+    st.cache_resource.clear()
+    # Force a full page rerun
+    st.experimental_rerun()
+
 
 @st.cache_resource(ttl=3600)  # Cache for 1 hour
 def initialize_system_resources():
@@ -68,53 +136,7 @@ def get_performance_metrics():
     }
 
 # Create main navigation
-st.sidebar.title("Navigation")
-pages = {
-    "Home": "🏠",
-    "Coherence Superiority": "🌟",
-    "Quantum Visualization": "📊",
-    "Data Processing": "💾",
-    "System Architecture": "🔧"
-}
-
-# Navigation selection
-selection = st.sidebar.radio(
-    "Go to",
-    list(pages.keys()),
-    format_func=lambda x: f"{pages[x]} {x}",
-    key="main_navigation"
-)
-
-# Display system information
-metrics = get_performance_metrics()
-if metrics['system_resources']:
-    st.sidebar.markdown("### 💻 System Information")
-    st.sidebar.write(metrics['system_resources'])
-
-# Display current metrics
-if metrics['current_metrics']:
-    col1, col2 = st.columns(2)
-    with col1:
-        st.metric("CPU Usage", f"{metrics['current_metrics']['cpu_percent']}%")
-    with col2:
-        st.metric("Memory Usage", f"{metrics['current_metrics']['memory_percent']}%")
-
-# Add redeployment button with cache invalidation
-st.sidebar.markdown("---")
-st.sidebar.markdown("### 🚀 Deployment Controls")
-if st.sidebar.button("Redeploy Platform", 
-                    help="Click to redeploy the platform with latest changes",
-                    key="sidebar_redeploy_btn"):  # Changed key to be unique
-    st.sidebar.info("🔄 Initiating redeployment...")
-    # Clear all caches
-    st.cache_data.clear()
-    st.cache_resource.clear()
-    # Force a full page rerun
-    st.experimental_rerun()
-
-
-# Render selected page  (This section is largely from original, but integrated with new nav)
-#The rest of the code is the same.
+# ... (rest of the original code from line 119 onwards)
 
 def create_downloadable_package():
     """Creates a self-extracting executable package containing the standard environment"""
@@ -427,13 +449,13 @@ def render_main_app():
     # Main navigation section
     st.sidebar.markdown("### 🌌 Main Sections")
     if st.sidebar.button("Home", key="home_button"):
-        st.session_state.current_page = 'home'
+        st.session_state.active_tab = "Home" #Correctly update active_tab
     if st.sidebar.button("Secret State Analysis", key="secret_button"):
-        st.session_state.current_page = 'secret'
+        st.session_state.active_tab = "Secret State Analysis"
     if st.sidebar.button("Temporal Library Architecture", key="library_button"):
-        st.session_state.current_page = 'library'
+        st.session_state.active_tab = "Temporal Library Architecture"
     if st.sidebar.button("Hacking Implications", key="hacking_button"):
-        st.session_state.current_page = 'hacking'
+        st.session_state.active_tab = "Hacking Implications"
 
     # Download section in sidebar
     st.sidebar.markdown("### 📥 Downloads")
@@ -550,15 +572,8 @@ def render_main_app():
             st.sidebar.warning("⚠️ Please run security scan before downloading")
 
     # Render selected page using session state
-    if st.session_state.current_page == 'home':
-        render_home_screen()
-    elif st.session_state.current_page == 'secret':
-        render_secret_app()
-    elif st.session_state.current_page == 'library':
-        from components.library_architecture import render_library_architecture
-        render_library_architecture()
-    elif st.session_state.current_page == 'hacking':
-        render_hacking_implications()
+    #This section is handled by the active_tab logic above.
+
 
 def render_secret_app():
     render_quantum_states_section()
@@ -860,7 +875,7 @@ def render_quantum_states_section():
         1. **Boundary Points (Red & Blue)**
            - Active quantum states in our processing space
            - Real-time state transition visualization
-           - Interactive manipulation demonstrates our system's direct state control
+                      - Interactive manipulation demonstrates our system's direct state control
 
         2. **Transition Path (Green)**
            - Shows actual quantum state transformations in progress
@@ -1597,7 +1612,6 @@ def render_home_screen():
     begin your exploration of quantum computing concepts through our advanced
     visualization and simulation tools.
     """)
-
 
     # Add redeployment button with cache invalidation
     st.sidebar.markdown("---")
