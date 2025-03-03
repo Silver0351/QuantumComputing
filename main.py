@@ -252,16 +252,16 @@ def create_bootable_package():
             # Add bootable-specific files
             bootable_files = {
                 'boot/startup.sh': '#!/bin/bash\n' +
-                                 'python3 -m venv venv\n' +
-                                 'source venv/bin/activate\n' +
-                                 'pip install -r requirements.txt\n' +
-                                 'streamlit run main.py',
+                                  'python3 -m venv venv\n' +
+                                  'source venv/bin/activate\n' +
+                                  'pip install -r requirements.txt\n' +
+                                  'streamlit run main.py',
                 'boot/README.md': '# Quantum Computing Environment - Bootable Edition\n\n' +
-                                'This is the bootable version of the quantum computing environment.\n' +
-                                'Follow these steps to get started:\n\n' +
-                                '1. Extract all files\n' +
-                                '2. Make startup.sh executable: chmod +x boot/startup.sh\n' +
-                                '3. Run ./boot/startup.sh\n'
+                                 'This is the bootable version of the quantum computing environment.\n' +
+                                 'Follow these steps to get started:\n\n' +
+                                 '1. Extract all files\n' +
+                                 '2. Make startup.sh executable: chmod +x boot/startup.sh\n' +
+                                 '3. Run ./boot/startup.sh\n'
             }
 
             # Create necessary directories
@@ -340,7 +340,7 @@ echo.
 echo Installation complete!
 echo To start the application, run: streamlit run main.py
 pause
-            """
+"""
             zf.writestr('setup.bat', setup_script)
 
             # Add Linux/Mac setup script
@@ -353,7 +353,7 @@ echo
 echo "Installation complete!"
 echo "To start the application, run: streamlit run main.py"
 read -p "Press any key to continue..."
-            """
+"""
             zf.writestr('setup.sh', setup_sh)
 
             # Add requirements.txt
@@ -543,6 +543,16 @@ def render_home_screen():
     begin your exploration of quantum computing concepts through our advanced
     visualization and simulation tools.
     """)
+
+    # Add redeployment button
+    st.sidebar.markdown("---")
+    st.sidebar.markdown("### 🚀 Deployment Controls")
+    if st.sidebar.button("Redeploy Platform", 
+                        help="Click to redeploy the platform with latest changes",
+                        key="redeploy_btn"):
+        st.sidebar.info("🔄 Initiating redeployment...")
+        # Force a full page rerun to reload all components
+        st.experimental_rerun()
 
 
 
@@ -856,16 +866,18 @@ def render_quantum_states_section():
            - Simultaneous state transformations enable massive parallelism
            - Harmonic interference patterns carry multiple data streams
            - Quantum parallelism exploitation maximizes throughput
-           - Time-independent access ensures instant data retrieval
+           -Time-independent access ensures instant data retrieval
 
         Our system demonstrates how quantum principles can revolutionize data compression:
 
         - **State Transformation**: Classical bits become quantum states
         - **Temporal Mapping**: Data exists across multiple time dimensions
+```python
         - **Parallel Processing**: Infinite channels process simultaneously
         - **Coherent Storage**: Information maintains perfect fidelity
         - **Instant Access**: Time-independent data retrieval
         """)
+
 
     # Security Applications Tab
     with concept_tabs[3]:
@@ -1440,16 +1452,16 @@ def create_bootable_package():
             # Add bootable-specific files
             bootable_files = {
                 'boot/startup.sh': '#!/bin/bash\n' +
-                                 'python3 -m venv venv\n' +
-                                 'source venv/bin/activate\n' +
-                                 'pip install -r requirements.txt\n' +
-                                 'streamlit run main.py',
+                                  'python3 -m venv venv\n' +
+                                  'source venv/bin/activate\n' +
+                                  'pip install -r requirements.txt\n' +
+                                  'streamlit run main.py',
                 'boot/README.md': '# Quantum Computing Environment - Bootable Edition\n\n' +
-                                'This is the bootable version of the quantum computing environment.\n' +
-                                'Follow these steps to get started:\n\n' +
-                                '1. Extract all files\n' +
-                                '2. Make startup.sh executable: chmod +x boot/startup.sh\n' +
-                                '3. Run ./boot/startup.sh\n'
+                                 'This is the bootable version of the quantum computing environment.\n' +
+                                 'Follow these steps to get started:\n\n' +
+                                 '1. Extract all files\n' +
+                                 '2. Make startup.sh executable: chmod +x boot/startup.sh\n' +
+                                 '3. Run ./boot/startup.sh\n'
             }
 
             # Create necessary directories
@@ -1528,7 +1540,7 @@ echo.
 echo Installation complete!
 echo To start the application, run: streamlit run main.py
 pause
-            """
+"""
             zf.writestr('setup.bat', setup_script)
 
             # Add Linux/Mac setup script
@@ -1541,7 +1553,7 @@ echo
 echo "Installation complete!"
 echo "To start the application, run: streamlit run main.py"
 read -p "Press any key to continue..."
-            """
+"""
             zf.writestr('setup.sh', setup_sh)
 
             # Add requirements.txt
