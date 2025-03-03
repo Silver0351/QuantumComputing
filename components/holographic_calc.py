@@ -3,8 +3,62 @@ import streamlit.components.v1 as components
 import numpy as np
 from typing import Dict, List, Tuple, Optional
 import logging
+import time
 
 logger = logging.getLogger(__name__)
+
+class CoherenceMonitor:
+    """Monitors quantum coherence without disrupting the main application flow"""
+
+    def __init__(self):
+        self.coherence_history: Dict[str, List[float]] = {}
+        self.checkpoint_times: List[float] = []
+        self.last_checkpoint = time.time()
+
+    def measure_coherence(self, node_id: str, tensor: np.ndarray) -> float:
+        """Measure coherence of a quantum state non-intrusively"""
+        try:
+            # Calculate coherence using tensor eigenvalues
+            eigenvals = np.abs(np.linalg.eigvals(tensor))
+            coherence = np.sum(eigenvals) / np.max(eigenvals)
+
+            # Store in history
+            if node_id not in self.coherence_history:
+                self.coherence_history[node_id] = []
+            self.coherence_history[node_id].append(coherence)
+
+            return coherence
+        except Exception as e:
+            logger.warning(f"Non-critical coherence measurement error: {e}")
+            return 1.0  # Return maximum coherence on error to avoid disruption
+
+    def create_checkpoint(self) -> bool:
+        """Create a coherence checkpoint if enough time has passed"""
+        current_time = time.time()
+        if current_time - self.last_checkpoint >= 60:  # Checkpoint every minute
+            self.checkpoint_times.append(current_time)
+            self.last_checkpoint = current_time
+            return True
+        return False
+
+    def get_coherence_stats(self) -> Dict[str, float]:
+        """Get coherence statistics for monitoring"""
+        try:
+            stats = {}
+            for node_id, history in self.coherence_history.items():
+                if history:
+                    stats[node_id] = {
+                        'current': history[-1],
+                        'average': np.mean(history),
+                        'min': np.min(history)
+                    }
+            return stats
+        except Exception as e:
+            logger.warning(f"Non-critical stats error: {e}")
+            return {}
+
+# Create global monitor instance
+coherence_monitor = CoherenceMonitor()
 
 class IsomorphicNodeNetwork:
     """Manages isomorphic node string networks in temporal flux space with tensor support"""
@@ -38,6 +92,9 @@ class IsomorphicNodeNetwork:
             self.temporal_mappings[node_id] = sum(temporal_coords)
             self.tensor_flux_environment[node_id] = flux_tensor
             self.rank1_decompositions[node_id] = (u, v)
+
+            # Monitor coherence non-intrusively
+            coherence_monitor.measure_coherence(node_id, flux_tensor)
 
             # Store flux pattern for visualization
             self.flux_patterns[node_id] = self._extract_flux_pattern(flux_tensor)
@@ -121,6 +178,10 @@ class IsomorphicNodeNetwork:
             # Normalize result
             interpolated_vector /= np.linalg.norm(interpolated_vector)
 
+            # Create checkpoint if needed
+            if coherence_monitor.create_checkpoint():
+                logger.info("Created coherence checkpoint")
+
             self.interpolation_cache[cache_key] = interpolated_vector
             return interpolated_vector
 
@@ -131,6 +192,10 @@ class IsomorphicNodeNetwork:
     def get_flux_patterns(self) -> Dict[str, List[float]]:
         """Get current flux patterns for visualization"""
         return self.flux_patterns
+
+    def get_coherence_stats(self) -> Dict[str, Dict[str, float]]:
+        """Get coherence statistics for the network"""
+        return coherence_monitor.get_coherence_stats()
 
 # Global instance
 node_network = IsomorphicNodeNetwork()
