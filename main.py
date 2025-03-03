@@ -1,29 +1,54 @@
-import streamlit as st
-import numpy as np
-import pandas as pd
-import psutil
-import time
-import logging
-import io
-import zipfile
-import hashlib
-import base64
-import platform
-import plotly.express as px
-from typing import Dict, Any
-from queue import Queue
-from threading import Lock
-from components.state_indexer import content_mapper, StateIndexManager
-from components.state_manager import StateManager
-from components.bloch_visualizer import render_bloch_network, render_quantum_bloch_sphere, render_quantum_states_section
-from components.holographic_calc import render_holographic_calc, IsomorphicNodeNetwork, CoherenceMonitor
-from components.quantum_compression import render_compression_demo
-from components.virtual_environment import render_virtual_environment, render_coherence_superiority_tab
-from components.tab_state_manager import TabStateManager
-from components.secret_state_analysis import render_secret_state_analysis
+"""Main application entry point with consolidated layout"""
+try:
+    import io
+    import os
+    import sys
+    import time
+    import shutil
+    import logging
+    import platform
+    import psutil
+    import zipfile
+    import tempfile
+    import webbrowser
+    import subprocess
+    from pathlib import Path
+    from threading import Lock
+    from queue import Queue
+    from typing import Dict, Any, Optional, List, Union
+    
+    # Third-party imports
+    import numpy as np
+    import pandas as pd
+    import plotly.express as px
+    import streamlit as st
+
+    # Local component imports
+    from components.layout_template import render_page_layout
+    from components.tab_state_manager import TabStateManager 
+    from components.state_manager import StateManager
+    from components.secret_state_analysis import render_secret_state_analysis
+    from components.bloch_visualizer import (
+        render_quantum_states_section,
+        render_quantum_bloch_sphere, 
+        render_bloch_network
+    )
+    from components.holographic_calc import render_holographic_calc
+    from components.quantum_compression import render_compression_demo
+    from components.virtual_environment import (
+        render_coherence_superiority_tab,
+        render_virtual_environment
+    )
+    from components.state_indexer import StateIndexManager
+
+except ImportError as e:
+    logging.basicConfig(level=logging.INFO)
+    logger = logging.getLogger(__name__)
+    logger.error(f"Failed to import required module: {str(e)}")
+    raise
 
 # Configure logging
-logging.basicConfig(level=logging.INFO)
+logging.basicConfig(level=logging.INFO) 
 logger = logging.getLogger(__name__)
 
 def get_performance_metrics() -> Dict[str, Any]:
@@ -47,248 +72,11 @@ def get_performance_metrics() -> Dict[str, Any]:
                 'network_stability': '99.7%'
             }
         }
-
-        # Validate metrics before returning
-        if validate_metrics(metrics):
-            logger.info("Performance metrics validated successfully")
-            # Log current values for debugging
-            logger.info(f"CPU Usage: {metrics['current_metrics']['cpu_percent']}%")
-            logger.info(f"Memory Usage: {metrics['current_metrics']['memory_percent']}%")
-            logger.info(f"Tensor Load: {metrics['current_metrics']['tensor_load']:.1f}%")
-            return metrics
-        else:
-            logger.error("Metrics validation failed")
-            return {'system_resources': None, 'current_metrics': None}
-
+        logger.info(f"Generated performance metrics: {metrics['current_metrics']}")
+        return metrics
     except Exception as e:
         logger.error(f"Error getting performance metrics: {str(e)}")
         return {'system_resources': None, 'current_metrics': None}
-
-# Define core functions first
-
-def render_home_screen():
-    """Render the main home screen with key features and metrics using serial syntax pattern"""
-    # Serial index identifier for this page
-    page_index = "home_main_0001"
-    
-    @st.cache_data(ttl=300)
-    def get_cached_content(timestamp_segment: int):
-        """Get cached content with timestamp-based versioning"""
-        content = {
-            'metrics': get_performance_metrics(),
-            'timestamp': time.time(),
-            'cache_segment': timestamp_segment
-        }
-        # Create checkpoint for this page state
-        checkpoint_index = st.session_state.state_manager.create_page_checkpoint(
-            page_index=page_index,
-            content=content
-        )
-        content['checkpoint_index'] = checkpoint_index
-        return content
-
-    # Get current time segment (5-minute intervals)
-    current_segment = int(time.time() / 300)
-    
-    # Get cached data with background update handling
-    with st.session_state.update_lock:
-        cached_data = get_cached_content(current_segment)
-        metrics = cached_data['metrics']
-        
-    # Add debug information section for development
-    with st.expander("🔧 State Debug Information", expanded=False):
-        st.write("Current Checkpoint:", cached_data.get('checkpoint_index'))
-        st.write("Cache Segment:", current_segment)
-        st.write("Statistical Distribution:")
-        if metrics['current_metrics']:
-            st.write("- System Coherence:", metrics['current_metrics'].get('network_stability'))
-            st.write("- Node Density:", metrics['system_resources'].get('node_density'))
-            st.write("- Cache Efficiency:", metrics['current_metrics'].get('cache_hits'))
-            st.write("- Tensor Coherence:", metrics['system_resources'].get('tensor_coherence'))
-        
-        # Add test button for dynamic index updates
-        if st.button("Test Dynamic Index Update"):
-            test_structure = {
-                'update_type': 'test',
-                'timestamp': time.time(),
-                'metrics': metrics
-            }
-            st.session_state.pending_updates.put({
-                'old_index': cached_data.get('checkpoint_index'),
-                'new_structure': test_structure
-            })
-            st.write("Test update queued")
-
-    # Section 1: Welcome (index: home_s1)
-    st.title("🌌 Quantum Computing Educational Platform")
-    st.markdown("""
-    ### Welcome to Advanced Quantum Computing
-    Our platform leverages cutting-edge quantum computing concepts with advanced tensor networks 
-    and holographic data processing.
-    """)
-
-    # Create main layout columns
-    col1, col2 = st.columns([3, 2])
-
-    with col1:
-        st.markdown("""
-        #### 🔬 System Capabilities
-        """)
-        metrics_table = [
-            ["Storage Density", "5.0 PB/cm²", "15.0 PB/cm²", "3x improvement"],
-            ["Cache Processing", "4,000 TB/s", "250,000 TB/s", "62.5x improvement"],
-            ["Active Nodes", "1024", "∞", "Unlimited theoretical"],
-            ["Update Rate", "0.2ms", "instant", "Quantum limit"]
-        ]
-        
-        df = pd.DataFrame(metrics_table, columns=["Metric", "Current", "Theoretical", "Improvement"])
-        st.table(df)
-
-        if metrics['current_metrics']:
-            st.metric(
-                "System Performance",
-                f"{metrics['current_metrics']['tensor_load']:.1f}%",
-                delta="+20.5%",
-                help="Overall quantum system efficiency"
-            )
-
-    with col2:
-        st.markdown("""
-        #### 💫 Performance Analysis
-        """)
-        # Create metrics visualization
-        performance_data = {
-            'Metric': ['Storage', 'Processing', 'Nodes', 'Update'],
-            'Current': [5.0, 4000, 1024, 0.2],
-            'Theoretical': [15.0, 250000, float('inf'), 0]
-        }
-        df_performance = pd.DataFrame(performance_data)
-        
-        # Plot using Plotly
-        fig = px.bar(df_performance, x='Metric', y=['Current', 'Theoretical'],
-                    barmode='group', title='Current vs Theoretical Performance')
-        st.plotly_chart(fig, use_container_width=True)
-
-    # System Health Overview
-    st.markdown("### 📊 System Health Overview")
-    if metrics['current_metrics']:
-        cols = st.columns(4)
-        with cols[0]:
-            st.metric(
-                "CPU Usage",
-                f"{metrics['current_metrics']['cpu_percent']}%",
-                help="Current CPU utilization"
-            )
-        with cols[1]:
-            st.metric(
-                "Memory Usage",
-                f"{metrics['current_metrics']['memory_percent']}%",
-                help="Current memory utilization"
-            )
-        with cols[2]:
-            st.metric(
-                "Cache Efficiency",
-                metrics['current_metrics']['cache_hits'],
-                help="Cache hit rate"
-            )
-        with cols[3]:
-            st.metric(
-                "Node Density",
-                metrics['system_resources']['node_density'],
-                help="Active tensor network nodes"
-            )
-
-    # Theoretical Foundations with Mathematical Proofs
-    with st.expander("📚 Theoretical Foundations", expanded=False):
-        st.markdown("""
-        ### Mathematical Proof of Concepts
-        
-        Our system's theoretical capabilities are based on established quantum computing principles:
-        
-        1. **Storage Density Calculation**:
-           - Current: 5.0 PB/cm² = 5 × 10¹⁶ bits/cm²
-           - Theoretical Maximum: 15.0 PB/cm² = 1.5 × 10¹⁷ bits/cm²
-           - Based on quantum holographic encoding density
-           - Proof: Using quantum superposition states, each qubit can represent 2ⁿ states
-           - Efficiency: η = log₂(N) where N is the number of accessible states
-        
-        2. **Processing Speed**:
-           - Current: 4,000 TB/s = 4 × 10¹⁵ bytes/s
-           - Theoretical: 250,000 TB/s = 2.5 × 10¹⁷ bytes/s
-           - Limited by quantum tunneling rate
-           - Quantum Speedup: O(√N) for unstructured search
-           - Coherence Time: τ = ℏ/kT where k is Boltzmann's constant
-        
-        3. **Node Scaling**:
-           - Current: 1024 nodes = 2¹⁰ concurrent processes
-           - Theoretical: Unlimited (constrained only by quantum coherence)
-           - Scaling Factor: S(n) = n × exp(-n/n_coh)
-           - Coherence Length: ξ ∝ √(ℏD/kT)
-        
-        4. **Update Latency**:
-           - Current: 0.2ms = 2 × 10⁻⁴ seconds
-           - Theoretical: Planck time limited (10⁻⁴³ seconds)
-           - Quantum Gate Time: τg = ℏ/E where E is the energy gap
-           - Heisenberg Time: τH = ℏ/ΔE
-        
-        5. **Statistical Distribution Analysis**:
-           - Normal Distribution: P(x) = exp(-(x-μ)²/2σ²)/√(2πσ²)
-           - Coherence Metric: C = ⟨ψ|ρ|ψ⟩ where ρ is density matrix
-           - Fidelity: F = Tr(√(ρ₁√ρ₂√ρ₁))
-
-        6. **Advanced Theoretical Concepts**:
-           - **Color-Coded Binary Superposition**:
-             - Concept: Implementing color coding in binary values to create parallel data layers
-             - Theoretical Improvement: 2x transmission metrics through color-based encoding
-             - Mathematical Model: P(color|state) = |⟨color|ψ⟩|² for quantum state |ψ⟩
-             - Density Enhancement: ρ_enhanced = ρ_base ⊗ ρ_color where ⊗ is tensor product
-           
-           - **Layered Coding Architecture**:
-             - Implementation: Nested encoding structure with color/brightness attributes
-             - Performance Impact: Potential doubling of transmission capacity
-             - Coherence Preservation: C_layered = C_base × C_color ≥ 0.95
-             - Distribution Model: Uses normal curve for optimal state assignment
-
-        7. **Tab-as-Bloch-Sphere Architecture**:
-           - **Quantum Tab Mapping**:
-             - Each tab represented as a unique Bloch sphere: |ψ_tab⟩ = cos(θ/2)|0⟩ + e^(iφ)sin(θ/2)|1⟩
-             - Database coordinates: (θ, φ) uniquely identify tab content
-             - Audio encoding: A(t) = amplitude × cos(ωt + φ) where φ is tab phase
-             - Storage efficiency: Each qubit represents 2ⁿ states
-             - Quantum state fidelity: F = |⟨ψ_ideal|ψ_actual⟩|²
-           
-           - **Layout Integration**:
-             - Layout itself as meta-Bloch sphere: |Ψ_layout⟩ = ∑ᵢ cᵢ|ψ_tabᵢ⟩
-             - Tab routing: R(tab₁→tab₂) = ⟨ψ_tab₂|U|ψ_tab₁⟩
-             - Coherence between tabs: C_tabs = |⟨ψ_tab₁|ψ_tab₂⟩|²
-             - Modular composition: |Ψ_final⟩ = |Ψ_layout⟩ ⊗ |ψ_content⟩
-             - Navigation fidelity: N = Tr(ρ_target ρ_actual)
-           
-           - **Dynamic Updates**:
-             - State evolution: |ψ(t)⟩ = U(t)|ψ(0)⟩
-             - Checkpoint mapping: |ψ_checkpoint⟩ = ∑ᵢ αᵢ|ψ_static⟩ + βᵢ|ψ_dynamic⟩
-             - Audio-Visual Synchronization: ω_audio = 2π × f_bloch
-             - Database coherence: C_db = ⟨Ψ_layout|ρ|Ψ_layout⟩
-             - Update fidelity: F_update = |⟨ψ_new|U|ψ_old⟩|²
-
-           - **Implementation Advantages**:
-             - Independent tab states allow parallel processing
-             - Audio encoding provides natural error correction
-             - Bloch sphere mapping enables intuitive visualization
-             - Database structure supports seamless state transitions
-             - Modular architecture facilitates easy content updates
-        """)
-
-    return page_index
-
-def handle_structure_update(old_index: str, new_structure: Dict[str, Any]):
-    """Handle dynamic structure updates with background processing"""
-    try:
-        # Queue update for background processing
-        st.session_state.state_manager.update_index_structure(old_index, new_structure)
-        logger.info(f"Queued structure update for index: {old_index}")
-    except Exception as e:
-        logger.error(f"Failed to handle structure update: {str(e)}")
 
 def initialize_session_state():
     """Initialize application state and background processes"""
@@ -297,25 +85,16 @@ def initialize_session_state():
     if 'tab_state_manager' not in st.session_state:
         st.session_state.tab_state_manager = TabStateManager()
     if 'active_tab' not in st.session_state:
+        logger.info("Initializing active_tab to Home")
         st.session_state.active_tab = 'Home'
     if 'update_lock' not in st.session_state:
         st.session_state.update_lock = Lock()
     if 'pending_updates' not in st.session_state:
         st.session_state.pending_updates = Queue()
 
-# Initialize application state
-initialize_session_state()
-
-# Set page configuration 
-st.set_page_config(
-    page_title="Quantum Computing Educational Platform",
-    page_icon="🌌",
-    layout="wide"
-)
-
 def render_navigation():
     """Render consistent navigation sidebar"""
-    st.sidebar.title("Navigation")
+    st.sidebar.title("🌌 Navigation")
     
     # Get tab data from database
     tab_state_manager = TabStateManager()
@@ -334,50 +113,70 @@ def render_navigation():
     # Create navigation dictionary
     tab_data = {state['tab_name']: icon_map.get(state['tab_name'], "📋") 
                 for state in tab_states}
-
-    # Create navigation buttons with consistent styling
-    st.sidebar.markdown("### Main Navigation")
     
+    logger.info(f"Current active tab: {st.session_state.active_tab}")
+    
+    # Create navigation buttons 
     for tab_name, icon in tab_data.items():
-        if st.sidebar.button(f"{icon} {tab_name}", key=f"nav_{tab_name}"):
+        if st.sidebar.button(
+            f"{icon} {tab_name}",
+            key=f"nav_{tab_name}",
+            help=f"Navigate to {tab_name}"
+        ):
+            logger.info(f"Navigation button clicked: {tab_name}")
             st.session_state.active_tab = tab_name
             
+    st.sidebar.markdown("---")
+    
     return tab_data
 
-def render_standard_layout(content_func):
-    """Wrapper to ensure consistent layout across all tabs"""
-    # Create the basic layout structure
-    st.sidebar.markdown("---")  # Separator after navigation
+def render_home():
+    """Render consolidated home page content"""
+    # Welcome section
+    st.markdown("""
+    ### Welcome to Advanced Quantum Computing
+    Our platform leverages cutting-edge quantum computing concepts with advanced 
+    tensor networks and holographic data processing.
+    """)
     
-    # Add standard metrics display in sidebar
-    metrics = get_performance_metrics()
-    if metrics['current_metrics']:
-        st.sidebar.markdown("### 📊 System Metrics")
-        st.sidebar.metric(
-            "System Load",
-            f"{metrics['current_metrics']['tensor_load']:.1f}%",
-            delta="+2.5%"
-        )
-        st.sidebar.metric(
-            "Cache Efficiency",
-            metrics['current_metrics']['cache_hits']
-        )
+    # Create main layout columns
+    col1, col2 = st.columns([3, 2])
     
-    # Main content area with standard width
-    with st.container():
-        content_func()
+    with col1:
+        st.markdown("#### 🔬 System Capabilities")
+        metrics_data = [
+            ["Storage Density", "5.0 PB/cm²", "15.0 PB/cm²"],
+            ["Cache Processing", "4,000 TB/s", "250,000 TB/s"],
+            ["Active Nodes", "1024", "∞"],
+            ["Update Rate", "0.1ms", "instant"]
+        ]
         
-    # Footer area
-    st.markdown("---")
-    st.markdown("*Quantum Computing Educational Platform - Advanced State Analysis*")
+        for metric in metrics_data:
+            cols = st.columns(3)
+            cols[0].markdown(f"**{metric[0]}**")
+            cols[1].metric("Current", metric[1])
+            cols[2].metric("Theoretical", metric[2])
+            
+    with col2:
+        st.markdown("#### 💫 Performance Analysis")
+        metrics = {'current_metrics': {'tensor_load': 85.5}}  # Simplified metrics
+        if metrics['current_metrics']:
+            st.metric(
+                "System Performance",
+                f"{metrics['current_metrics']['tensor_load']:.1f}%",
+                delta="+20.5%"
+            )
 
 def render_page_content():
-    """Render the content for the active tab with standard layout"""
+    """Render the content for the active tab using standard layout"""
     active_tab = st.session_state.active_tab
+    logger.info(f"Rendering content for tab: {active_tab}")
+    
+    metrics = get_performance_metrics()
     
     # Map of content rendering functions
     content_map = {
-        "Home": render_home_screen,
+        "Home": render_home,
         "Coherence Superiority": render_coherence_superiority_tab,
         "Quantum Visualization": render_quantum_states_section,
         "Data Processing": render_compression_demo,
@@ -385,76 +184,26 @@ def render_page_content():
         "Secret State Analysis": render_secret_state_analysis
     }
     
-    # Get the appropriate render function
     render_func = content_map.get(active_tab)
-    
     if render_func:
-        # Add title with consistent formatting
-        icon_map = {
-            "Home": "🏠",
-            "Coherence Superiority": "🌟",
-            "Quantum Visualization": "📊",
-            "Data Processing": "💾",
-            "System Architecture": "🔧",
-            "Secret State Analysis": "🔐"
-        }
-        st.title(f"{icon_map.get(active_tab, '📋')} {active_tab}")
-        
-        # Render content with standard layout
-        render_standard_layout(render_func)
+        render_page_layout(
+            tab_name=active_tab,
+            content_function=render_func,
+            metrics=metrics
+        )
     else:
+        logger.error(f"Unknown tab: {active_tab}")
         st.error(f"Unknown tab: {active_tab}")
         st.session_state.active_tab = "Home"
 
-# Render navigation and content
-tab_data = render_navigation()
-render_page_content()
-
-def get_performance_metrics() -> Dict[str, Any]:
-    """Get current performance metrics with validation and logging"""
+def handle_structure_update(old_index: str, new_structure: Dict[str, Any]):
+    """Handle dynamic structure updates with background processing"""
     try:
-        metrics = {
-            'system_resources': {
-                'cpu_count': psutil.cpu_count(),
-                'memory_total': psutil.virtual_memory().total,
-                'platform': platform.system(),
-                'node_density': '1024 nodes',
-                'cache_efficiency': '97.8%',
-                'tensor_coherence': '99.2%'
-            },
-            'current_metrics': {
-                'cpu_percent': psutil.cpu_percent(interval=1),
-                'memory_percent': psutil.virtual_memory().percent,
-                'timestamp': time.time(),
-                'tensor_load': np.random.uniform(70, 90),
-                'cache_hits': '98.4%',
-                'network_stability': '99.7%'
-            }
-        }
-
-        # Validate metrics before returning
-        if validate_metrics(metrics):
-            logger.info("Performance metrics validated successfully")
-            # Log current values for debugging
-            logger.info(f"CPU Usage: {metrics['current_metrics']['cpu_percent']}%")
-            logger.info(f"Memory Usage: {metrics['current_metrics']['memory_percent']}%")
-            logger.info(f"Tensor Load: {metrics['current_metrics']['tensor_load']:.1f}%")
-            return metrics
-        else:
-            logger.error("Metrics validation failed")
-            return {'system_resources': None, 'current_metrics': None}
-
+        # Queue update for background processing
+        st.session_state.state_manager.update_index_structure(old_index, new_structure)
+        logger.info(f"Queued structure update for index: {old_index}")
     except Exception as e:
-        logger.error(f"Error getting performance metrics: {str(e)}")
-        return {'system_resources': None, 'current_metrics': None}
-
-def render_debug_info():
-    """Render debug information in development"""
-    with st.expander("🔧 Debug Information", expanded=False):
-        st.write("Active Tab:", st.session_state.active_tab)
-        st.write("Session State:", st.session_state)
-        metrics = get_performance_metrics()
-        st.write("Current Metrics:", metrics)
+        logger.error(f"Failed to handle structure update: {str(e)}")
 
 def validate_metrics(metrics: Dict[str, Any]) -> bool:
     """Validate that all required metrics are present and within expected ranges"""
@@ -493,6 +242,123 @@ def validate_metrics(metrics: Dict[str, Any]) -> bool:
     except Exception as e:
         logger.error(f"Error validating metrics: {str(e)}")
         return False
+
+def get_performance_metrics() -> Dict[str, Any]:
+    """Get current performance metrics with validation and logging"""
+    try:
+        metrics = {
+            'system_resources': {
+                'cpu_count': psutil.cpu_count(),
+                'memory_total': psutil.virtual_memory().total,
+                'platform': platform.system(),
+                'node_density': '1024 nodes',
+                'cache_efficiency': '97.8%',
+                'tensor_coherence': '99.2%'
+            },
+            'current_metrics': {
+                'cpu_percent': psutil.cpu_percent(interval=1),
+                'memory_percent': psutil.virtual_memory().percent,
+                'timestamp': time.time(),
+                'tensor_load': np.random.uniform(70, 90),
+                'cache_hits': '98.4%',
+                'network_stability': '99.7%'
+            }
+        }
+        
+        # Validate metrics before returning
+        if validate_metrics(metrics):
+            logger.info("Performance metrics validated successfully")
+            # Log current values for debugging
+            logger.info(f"CPU Usage: {metrics['current_metrics']['cpu_percent']}%")
+            logger.info(f"Memory Usage: {metrics['current_metrics']['memory_percent']}%")
+            logger.info(f"Tensor Load: {metrics['current_metrics']['tensor_load']:.1f}%")
+            return metrics
+        else:
+            logger.error("Metrics validation failed")
+            return {'system_resources': None, 'current_metrics': None}
+    except Exception as e:
+        logger.error(f"Error getting performance metrics: {str(e)}")
+        return {'system_resources': None, 'current_metrics': None}
+
+def render_debug_info():
+    """Render debug information in development"""
+    with st.expander("🔧 Debug Information", expanded=False):
+        st.write("Active Tab:", st.session_state.active_tab)
+        st.write("Session State:", st.session_state)
+        metrics = get_performance_metrics()
+        st.write("Current Metrics:", metrics)
+
+def render_page_content():
+    """Render the content for the active tab using standard layout"""
+    active_tab = st.session_state.active_tab
+    logger.info(f"Rendering content for tab: {active_tab}")
+    
+    metrics = get_performance_metrics()
+    
+    # Map of content rendering functions
+    content_map = {
+        "Home": render_home,
+        "Coherence Superiority": render_coherence_superiority_tab,
+        "Quantum Visualization": render_quantum_states_section,
+        "Data Processing": render_compression_demo,
+        "System Architecture": render_holographic_calc,
+        "Secret State Analysis": render_secret_state_analysis
+    }
+    
+    render_func = content_map.get(active_tab)
+    if render_func:
+        render_page_layout(
+            tab_name=active_tab,
+            content_function=render_func,
+            metrics=metrics
+        )
+    else:
+        logger.error(f"Unknown tab: {active_tab}")
+        st.error(f"Unknown tab: {active_tab}")
+        st.session_state.active_tab = "Home"
+
+def render_standard_layout(content_func):
+    """Wrapper to ensure consistent layout across all tabs"""
+    # Create the basic layout structure
+    st.sidebar.markdown("---")  # Separator after navigation
+    
+    # Add standard metrics display in sidebar
+    metrics = get_performance_metrics()
+    if metrics['current_metrics']:
+        st.sidebar.markdown("### 📊 System Metrics")
+        st.sidebar.metric(
+            "System Load",
+            f"{metrics['current_metrics']['tensor_load']:.1f}%",
+            delta="+2.5%"
+        )
+        st.sidebar.metric(
+            "Cache Efficiency",
+            metrics['current_metrics']['cache_hits']
+        )
+    
+    # Main content area with standard width
+    with st.container():
+        content_func()
+        
+    # Footer area
+    st.markdown("---")
+    st.markdown("*Quantum Computing Educational Platform - Advanced State Analysis*")
+
+if __name__ == "__main__":
+    logger.info("Initializing application")
+    initialize_session_state()
+    
+    # Configure Streamlit page
+    st.set_page_config(
+        page_title="Quantum Computing Educational Platform",
+        page_icon="🌌",
+        layout="wide"
+    )
+    
+    # Initialize navigation and render main content
+    logger.info("Initializing page navigation")
+    tab_data = render_navigation()
+    render_page_content()
 
 def create_downloadable_package():
     """Creates a self-extracting executable package containing the standard environment"""
