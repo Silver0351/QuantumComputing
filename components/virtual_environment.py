@@ -733,6 +733,119 @@ def render_terminology_tab():
             )
             st.write("System Metrics:", metrics)
 
+def render_tensor_network_visualization():
+    """Render 3D visualization of tensor network and cache structure"""
+    st.markdown("""
+    #### 🌐 Tensor Network Visualization
+    
+    Interactive 3D visualization of the tensor cache network showing:
+    - Node density centers
+    - Fractal pattern distribution
+    - Cache interconnections
+    """)
+
+    # Generate balanced tree structure
+    def generate_tree_positions(depth=3, spread=1.0):
+        positions = {}
+        def place_node(node_id, level, angle, parent_pos=None):
+            if parent_pos is None:
+                positions[node_id] = (0, 0, 0)
+            else:
+                dx = spread * (2 ** (-level)) * np.cos(angle)
+                dy = spread * (2 ** (-level)) * np.sin(angle)
+                dz = -level
+                positions[node_id] = (
+                    parent_pos[0] + dx,
+                    parent_pos[1] + dy,
+                    parent_pos[2] + dz
+                )
+            children = [2*node_id + i for i in range(1, 3)]
+            if level < depth:
+                for i, child in enumerate(children):
+                    new_angle = angle + i * np.pi / len(children)
+                    place_node(child, level + 1, new_angle, positions[node_id])
+        
+        place_node(0, 0, 0)
+        return positions
+
+    # Generate node positions
+    positions = generate_tree_positions()
+    nodes = list(positions.keys())
+    node_positions = np.array([positions[n] for n in nodes])
+
+    # Generate tensor values using normal distribution
+    mu, sigma = 0, 1
+    tensor_values = np.random.normal(mu, sigma, len(nodes))
+
+    # Create triangle wave modulation
+    def triangle_wave(t, period=2*np.pi):
+        t = t % period
+        return 2 * abs(t/period - np.floor(t/period + 0.5))
+
+    # Create 3D visualization
+    fig = go.Figure()
+
+    # Add nodes
+    node_sizes = 50 * (tensor_values - tensor_values.min()) / (tensor_values.max() - tensor_values.min() + 1e-6) + 20
+    fig.add_trace(go.Scatter3d(
+        x=node_positions[:, 0],
+        y=node_positions[:, 1],
+        z=node_positions[:, 2],
+        mode='markers',
+        marker=dict(
+            size=node_sizes,
+            color=tensor_values,
+            colorscale='Viridis',
+            opacity=0.8
+        ),
+        name='Tensor Nodes'
+    ))
+
+    # Add edges
+    for i, pos in positions.items():
+        children = [2*i + j for j in range(1, 3)]
+        for child in children:
+            if child in positions:
+                fig.add_trace(go.Scatter3d(
+                    x=[pos[0], positions[child][0]],
+                    y=[pos[1], positions[child][1]],
+                    z=[pos[2], positions[child][2]],
+                    mode='lines',
+                    line=dict(color='gray', width=2),
+                    opacity=0.5,
+                    name='Connections'
+                ))
+
+    # Update layout
+    fig.update_layout(
+        title="Holographic Cache Network",
+        scene=dict(
+            xaxis_title="X",
+            yaxis_title="Y",
+            zaxis_title="Z",
+            camera=dict(
+                up=dict(x=0, y=0, z=1),
+                center=dict(x=0, y=0, z=0),
+                eye=dict(x=1.5, y=1.5, z=1.5)
+            )
+        ),
+        height=700,
+        showlegend=False
+    )
+
+    # Display visualization
+    st.plotly_chart(fig, use_container_width=True)
+
+    # Add interaction controls
+    st.markdown("##### Network Parameters")
+    cols = st.columns(3)
+    with cols[0]:
+        st.slider("Node Density", 0.1, 2.0, 1.0, key="node_density")
+    with cols[1]:
+        st.slider("Connection Strength", 0.1, 1.0, 0.5, key="connection_strength")
+    with cols[2]:
+        st.slider("Animation Speed", 0.1, 2.0, 1.0, key="animation_speed")
+
 def render_storage_comparison_tab():
     """Render comparison of storage methods with tensor network integration"""
     st.markdown("""
@@ -741,6 +854,9 @@ def render_storage_comparison_tab():
     Quantum-inspired solid-state environment with tensor network and cache optimization,
     utilizing parallel node density centers and fractal reuse patterns.
     """)
+
+    # Add tensor network visualization
+    render_tensor_network_visualization()
 
     # Add debug logging
     st.write("Debug: Rendering storage comparison tab")

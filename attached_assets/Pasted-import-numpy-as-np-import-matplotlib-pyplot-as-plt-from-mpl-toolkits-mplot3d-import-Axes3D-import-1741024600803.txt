@@ -1,0 +1,81 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d import Axes3D
+import networkx as nx
+from matplotlib.animation import FuncAnimation
+
+# 1. Generate a fractal-like tree structure for the tensor cache
+G = nx.balanced_tree(2, 3)  # Binary tree with depth 3, ~15 nodes
+
+# 2. Assign 3D positions recursively for a fractal layout
+pos = {}
+def place_node(node, level, angle, pos_dict, parent_pos=None):
+    if parent_pos is None:
+        pos_dict[node] = (0, 0, 0)
+    else:
+        dx = 2 ** (-level) * np.cos(angle)
+        dy = 2 ** (-level) * np.sin(angle)
+        dz = -level
+        pos_dict[node] = (parent_pos[0] + dx, parent_pos[1] + dy, parent_pos[2] + dz)
+    children = list(G.neighbors(node))
+    if len(children) > 0:
+        for i, child in enumerate(children):
+            if child not in pos_dict:
+                new_angle = angle + i * np.pi / len(children)
+                place_node(child, level + 1, new_angle, pos_dict, pos_dict[node])
+
+place_node(0, 0, 0, pos)
+
+# 3. Assign initial tensor values using a normal distribution
+mu, sigma = 0, 1  # Mean and standard deviation
+tensor_values = {node: np.random.normal(mu, sigma) for node in G.nodes}
+
+# 4. Define a transformation with a triangle wave and matrix
+def triangle_wave(t, period=2*np.pi):
+    # Triangle wave: linear rise and fall
+    t = t % period
+    if t < period / 2:
+        return 2 * t / period  # Rise from 0 to 1
+    else:
+        return 2 - 2 * t / period  # Fall from 1 to 0
+
+# Simple transformation matrix effect (scaling + rotation-like modulation)
+def transform(values, t):
+    scale = triangle_wave(t)  # Temporal flux via triangle wave
+    transformed = {}
+    for node in values:
+        # Simulate matrix effect: scale by triangle wave and add node interaction
+        neighbor_influence = np.mean([values[n] for n in G.neighbors(node)] 
+                                    if list(G.neighbors(node)) else [values[node]])
+        transformed[node] = scale * values[node] + 0.1 * neighbor_influence
+    return transformed
+
+# 5. Set up 3D plot and animation
+fig = plt.figure(figsize=(10, 7))
+ax = fig.add_subplot(111, projection='3d')
+node_coords = np.array([pos[node] for node in G.nodes])
+
+def update(t):
+    ax.clear()
+    current_values = transform(tensor_values, t)
+    # Normalize values for visualization
+    vals = np.array([current_values[node] for node in G.nodes])
+    sizes = 50 * (vals - vals.min()) / (vals.max() - vals.min() + 1e-6) + 20
+    colors = vals
+    # Plot nodes
+    scatter = ax.scatter(node_coords[:, 0], node_coords[:, 1], node_coords[:, 2], 
+                         c=colors, s=sizes, cmap='viridis', alpha=0.8)
+    # Plot edges
+    for edge in G.edges:
+        line = np.array([pos[edge[0]], pos[edge[1]]])
+        ax.plot(line[:, 0], line[:, 1], line[:, 2], 'gray', alpha=0.5)
+    # Labels and limits
+    ax.set_title(f'Tensor Cache Evolution (t={t:.2f})')
+    ax.set_xlabel('X')
+    ax.set_ylabel('Y')
+    ax.set_zlabel('Z')
+    plt.colorbar(scatter, ax=ax, label='Tensor Value')
+
+# Create animation
+ani = FuncAnimation(fig, update, frames=np.linspace(0, 2*np.pi, 100), interval=50)
+plt.show()
