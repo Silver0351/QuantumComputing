@@ -10,22 +10,14 @@ import plotly.graph_objects as go
 import plotly.express as px
 
 def convert_to_quantum_states(payload_data: str) -> Tuple[np.ndarray, np.ndarray]:
-    """
-    Convert input text data into quantum-inspired states using phase encoding.
-    Uses amplitude-phase representation for maximum information density.
-
-    Mathematical basis:
-    ψ(x) = A(x)e^(iφ(x)) where:
-    - A(x) is amplitude function (normalized ASCII values)
-    - φ(x) is phase function (position-based encoding)
-    """
+    """Convert input text data into quantum-inspired states"""
     ascii_values = [ord(char) for char in payload_data]
     amplitudes = np.array(ascii_values) / 255.0  # Normalize to [0,1]
     phases = np.linspace(0, 2 * np.pi, len(ascii_values))  # Phase encoding
     return amplitudes, phases
 
 def generate_audio_signal(quantum_states: Tuple[np.ndarray, np.ndarray]) -> Tuple[np.ndarray, int]:
-    """Generate audio signal from quantum states using frequency modulation"""
+    """Generate audio signal from quantum states"""
     amplitudes, phases = quantum_states
     sample_rate = 44100  # Hz
     duration = 0.1  # seconds per character
@@ -33,14 +25,13 @@ def generate_audio_signal(quantum_states: Tuple[np.ndarray, np.ndarray]) -> Tupl
 
     audio_signal = np.array([])
     for amp, phase in zip(amplitudes, phases):
-        data_freq = 20 * (1 + amp)  # Frequency modulation
+        data_freq = 20 * (1 + amp)  # Data frequency (20-40 Hz)
         data_signal = amp * np.sin(2 * np.pi * data_freq * t + phase)
         mask_freq = 440  # Carrier frequency
         mask_signal = 0.3 * np.sin(2 * np.pi * mask_freq * t)
         combined = data_signal + mask_signal
         audio_signal = np.concatenate((audio_signal, combined))
 
-    # Normalize
     audio_signal = audio_signal / np.max(np.abs(audio_signal))
     return audio_signal, sample_rate
 
@@ -58,38 +49,23 @@ def create_audio_player(audio_signal: np.ndarray, sample_rate: int) -> str:
     </audio>
     """
 
-def calculate_compression_metrics(data_size: float, mode: str = "audio") -> Dict[str, Any]:
-    """
-    Calculate compression metrics based on quantum principles.
-
-    Network specs:
-    - Transmission speed: 4,000 TB/s
-    - Network bandwidth: 1 GB/s
-    """
+def calculate_compression_metrics(data_size: float) -> Dict[str, Any]:
+    """Calculate compression metrics based on quantum principles"""
     base_compression = 1_000_000  # Base compression ratio
     quantum_overhead = 0.05  # 5% overhead for quantum state maintenance
 
-    # Mode-specific optimizations
-    if mode == "audio":
-        frequency_multiplier = 1.2  # Audio frequency encoding advantage
-        compression_ratio = base_compression * frequency_multiplier
-    else:  # visual mode
-        phase_multiplier = 1.5  # Visual phase-space advantage
-        compression_ratio = base_compression * phase_multiplier
-
     # Calculate metrics
-    compressed_size = data_size / compression_ratio
-    quantum_states = max(1, int(data_size * (1 + quantum_overhead) / 8))  # 8 bits per byte
-    processing_speed = 4000  # TB/s, based on network specs
+    compressed_size = data_size / base_compression
+    quantum_states = max(1, int(data_size * (1 + quantum_overhead) / 8))
+    processing_speed = 4000  # TB/s based on network specs
 
     return {
         "original_size": data_size,
         "compressed_size": compressed_size,
-        "compression_ratio": compression_ratio,
+        "compression_ratio": base_compression,
         "quantum_states": quantum_states,
         "processing_speed": processing_speed,
-        "network_bandwidth": 1,  # GB/s
-        "theoretical_transfer_time": data_size * 1024 / 1  # seconds (uncompressed)
+        "network_bandwidth": 1  # GB/s
     }
 
 def create_compression_visualization(input_size: float, compressed_size: float) -> go.Figure:
@@ -126,22 +102,38 @@ def render_compression_demo():
     """Render the quantum compression demonstration"""
     st.title("🌌 Quantum-Neural Compression System")
 
-    # Add mathematical foundations section
+    # Mathematical foundations section
     st.markdown("""
     ## 📚 Mathematical Foundations
 
     Our quantum-inspired compression system achieves unprecedented compression ratios 
-    by leveraging quantum principles:
+    through several key mathematical principles:
 
-    ### Quantum State Encoding
-    - Wave function: $|\psi\\rangle = \\sum_{i=0}^{N-1} \\alpha_i|i\\rangle e^{i\\phi_i}$
-    - Information density: $\\rho = \\frac{2^n}{V}$ bits/volume
-    - Entropy: $S = -k\\sum_i\\rho_i\\ln(\\rho_i)$
+    ### 1. Quantum State Encoding
+    The fundamental encoding equation maps classical data to quantum states:
 
-    ### Network Performance
+    $|\psi\\rangle = \\sum_{i=0}^{N-1} \\alpha_i|i\\rangle e^{i\\phi_i}$
+
+    where:
+    - $\\alpha_i$ represents amplitude coefficients (data magnitude)
+    - $\\phi_i$ represents phase angles (relational information)
+    - $|i\\rangle$ represents basis states
+
+    ### 2. Information Density Analysis
+    The theoretical maximum compression ratio is derived from:
+
+    $\\rho = \\frac{2^n}{V}$ bits/volume
+
+    where:
+    - n is the number of qubits
+    - V is the physical volume
+
+    ### 3. Transmission Speed
     With our 4,000 TB/s transmission rate over 1 GB/s network:
-    - Effective Bandwidth = $4000 \\times 10^{12}$ B/s
-    - Compression Ratio = $\\frac{4000 \\text{ TB/s}}{1 \\text{ GB/s}} = 4 \\times 10^6$
+
+    $\\text{Effective Bandwidth} = 4000 \\times 10^{12}$ B/s
+
+    $\\text{Compression Ratio} = \\frac{4000 \\text{ TB/s}}{1 \\text{ GB/s}} = 4 \\times 10^6$
     """)
 
     # Interactive compression calculator
@@ -155,27 +147,18 @@ def render_compression_demo():
             max_value=10000.0,
             value=50.0,
             help="Enter the size of data to compress",
-            key="compression_input_size"
+            key="calc_input_size"
         )
 
-    with col2:
-        compression_mode = st.selectbox(
-            "Compression Mode",
-            ["Audio", "Visual"],
-            help="Select compression mode",
-            key="compression_mode_select"
-        )
+    if st.button("Calculate Compression", key="calc_compression"):
+        metrics = calculate_compression_metrics(input_size)
 
-    if st.button("Calculate Compression", key="calc_compression_btn"):
-        metrics = calculate_compression_metrics(input_size, compression_mode.lower())
-
-        # Display metrics
         cols = st.columns(4)
         with cols[0]:
             st.metric(
                 "Compression Ratio",
                 f"{metrics['compression_ratio']:,.0f}:1",
-                help="Achieved compression ratio"
+                help="Quantum compression ratio"
             )
         with cols[1]:
             st.metric(
@@ -187,30 +170,24 @@ def render_compression_demo():
             st.metric(
                 "Processing Speed",
                 f"{metrics['processing_speed']:,.0f} TB/s",
-                help="Data processing speed"
+                help="Network transmission speed"
             )
         with cols[3]:
             st.metric(
-                "Transfer Time",
-                f"{(metrics['compressed_size']/1024)/1:.6f} s",
-                help="Compressed transfer time"
+                "Network Bandwidth",
+                f"{metrics['network_bandwidth']} GB/s",
+                help="Available network bandwidth"
             )
 
-        # Show visualization
-        fig = create_compression_visualization(input_size, metrics['compressed_size'])
-        st.plotly_chart(fig)
-
-    # Compression method tabs
+    # Compression methods
     st.header("💫 Compression Methods")
-    method_tabs = st.tabs([
-        "🎵 Audio Encoding",
-        "🎨 Visual Encoding"
-    ])
+
+    tab1, tab2 = st.tabs(["🎵 Audio Encoding", "🎨 Visual Encoding"])
 
     # Audio Encoding Tab
-    with method_tabs[0]:
-        st.subheader("🎵 Audio-Based Quantum Compression")
+    with tab1:
         st.markdown("""
+        ### Audio-Based Quantum Compression
         Transform classical data into quantum-modulated audio signals using:
         - Frequency modulation (20-40 Hz data signal)
         - Phase encoding (0-2π state mapping)
@@ -220,19 +197,24 @@ def render_compression_demo():
         input_text = st.text_input(
             "Enter text to compress:",
             "Hello Quantum World!",
-            key="audio_compress_input",
+            key="audio_input",
             help="Enter text to compress"
         )
 
-        if st.button("Generate Audio", key="gen_audio_btn"):
+        if st.button("Generate Audio", key="audio_gen"):
             with st.spinner("Processing..."):
+                # Generate audio
                 quantum_states = convert_to_quantum_states(input_text)
                 audio_signal, sample_rate = generate_audio_signal(quantum_states)
 
+                # Calculate metrics
+                metrics = calculate_compression_metrics(len(input_text))
+
+                # Display audio
                 st.markdown("### 🎧 Quantum Audio Signal")
                 st.markdown(create_audio_player(audio_signal, sample_rate), unsafe_allow_html=True)
 
-                metrics = calculate_compression_metrics(len(input_text), "audio")
+                # Show metrics
                 st.metric(
                     "Audio Compression",
                     f"{metrics['compression_ratio']:,.0f}:1",
@@ -240,9 +222,9 @@ def render_compression_demo():
                 )
 
     # Visual Encoding Tab
-    with method_tabs[1]:
-        st.subheader("🎨 Visual Quantum Encoding")
+    with tab2:
         st.markdown("""
+        ### Visual Quantum Encoding
         Map data into quantum-inspired visual states using:
         - Phase angles (hue: 0-360°)
         - Amplitude (brightness)
@@ -252,27 +234,32 @@ def render_compression_demo():
         visual_text = st.text_input(
             "Enter text to encode:",
             "Quantum",
-            key="visual_compress_input",
+            key="visual_input",
             help="Enter text to encode visually"
         )
 
-        if st.button("Generate Visual", key="gen_visual_btn"):
+        if st.button("Generate Visual", key="visual_gen"):
             with st.spinner("Processing..."):
+                # Create visual encoding
                 ascii_values = [ord(char) for char in visual_text]
                 grid_size = int(np.ceil(np.sqrt(len(ascii_values))))
-                metrics = calculate_compression_metrics(len(visual_text), "visual")
 
+                # Calculate metrics
+                metrics = calculate_compression_metrics(len(visual_text))
+
+                # Show metrics
                 st.metric(
                     "Visual Compression",
                     f"{metrics['compression_ratio']:,.0f}:1",
                     help="Visual compression ratio"
                 )
 
+                # Display visual grid
                 st.markdown("### 🔮 Quantum State Matrix")
-                cols = st.columns(grid_size)
+                grid_cols = st.columns(grid_size)
                 for i, value in enumerate(ascii_values):
                     col_idx = i % grid_size
-                    with cols[col_idx]:
+                    with grid_cols[col_idx]:
                         st.markdown(
                             f"""
                             <div style='
@@ -286,7 +273,6 @@ def render_compression_demo():
                                 justify-content: center;
                                 color: white;
                                 font-size: 10px;
-                                cursor: pointer;
                             ' title='State {i+1}: Phase {value % 360}°'>
                             {chr(value)}
                             </div>

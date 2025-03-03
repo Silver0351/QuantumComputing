@@ -1,0 +1,138 @@
+Quantum Computing Educational Platform - Advanced State Analysis
+
+💾 Quantum Data Processing
+🌌 Quantum-Neural Compression System
+📚 Mathematical Foundations
+Our quantum-inspired compression system achieves unprecedented compression ratios by leveraging quantum principles:
+
+Quantum State Encoding
+Wave function: 
+∣
+ψ
+⟩
+=
+∑
+i
+=
+0
+N
+−
+1
+α
+i
+∣
+i
+⟩
+e
+i
+ϕ
+i
+∣ψ⟩=∑ 
+i=0
+N−1
+​
+ α 
+i
+​
+ ∣i⟩e 
+iϕ 
+i
+​
+ 
+ 
+Information density: 
+ρ
+=
+2
+n
+V
+ρ= 
+V
+2 
+n
+ 
+​
+  bits/volume
+Entropy: 
+S
+=
+−
+k
+∑
+i
+ρ
+i
+ln
+⁡
+(
+ρ
+i
+)
+S=−k∑ 
+i
+​
+ ρ 
+i
+​
+ ln(ρ 
+i
+​
+ )
+Network Performance
+With our 4,000 TB/s transmission rate over 1 GB/s network:
+
+Effective Bandwidth = 
+4000
+×
+10
+12
+4000×10 
+12
+  B/s
+Compression Ratio = 
+4000
+ TB/s
+1
+ GB/s
+=
+4
+×
+10
+6
+1 GB/s
+4000 TB/s
+​
+ =4×10 
+6
+ 
+🔢 Compression Calculator
+streamlit.errors.StreamlitDuplicateElementKey: There are multiple elements with the same key='compression_input_size'. To fix this, please make sure that the key argument is unique for each element you create.
+
+Traceback:
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/streamlit/runtime/scriptrunner/exec_code.py", line 121, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/streamlit/runtime/scriptrunner/script_runner.py", line 591, in code_to_exec
+    exec(code, module.__dict__)
+File "/home/runner/workspace/main.py", line 2510, in <module>
+    main()
+File "/home/runner/workspace/main.py", line 2505, in main
+    render_main_app()
+File "/home/runner/workspace/main.py", line 1383, in render_main_app
+    render_compression_demo()
+File "/home/runner/workspace/components/quantum_compression.py", line 152, in render_compression_demo
+    input_size = st.number_input(
+                 ^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/streamlit/runtime/metrics_util.py", line 410, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/streamlit/elements/widgets/number_input.py", line 318, in number_input
+    return self._number_input(
+           ^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/streamlit/elements/widgets/number_input.py", line 365, in _number_input
+    element_id = compute_and_register_element_id(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/streamlit/elements/lib/utils.py", line 225, in compute_and_register_element_id
+    _register_element_id(ctx, element_type, element_id)
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/streamlit/elements/lib/utils.py", line 126, in _register_element_id
+    raise StreamlitDuplicateElementKey(user_key)
