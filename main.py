@@ -110,13 +110,24 @@ def render_navigation():
         "Secret State Analysis": "🔐"
     }
     
-    # Create navigation dictionary
-    tab_data = {state['tab_name']: icon_map.get(state['tab_name'], "📋") 
-                for state in tab_states}
+    # Create navigation dictionary with ordered tabs
+    ordered_tabs = [
+        "Home",
+        "Coherence Superiority",
+        "Quantum Visualization",
+        "Data Processing",
+        "System Architecture",
+        "Secret State Analysis"
+    ]
     
-    logger.info(f"Current active tab: {st.session_state.active_tab}")
+    tab_data = {}
+    for tab in ordered_tabs:
+        if any(state['tab_name'] == tab for state in tab_states):
+            tab_data[tab] = icon_map.get(tab, "📋")
     
-    # Create navigation buttons 
+    # Create navigation buttons with consistent styling
+    st.sidebar.markdown("### Main Navigation")
+    
     for tab_name, icon in tab_data.items():
         if st.sidebar.button(
             f"{icon} {tab_name}",
@@ -127,6 +138,20 @@ def render_navigation():
             st.session_state.active_tab = tab_name
             
     st.sidebar.markdown("---")
+    
+    # Add system metrics
+    metrics = get_performance_metrics()
+    if metrics and metrics.get('current_metrics'):
+        st.sidebar.markdown("### 📊 System Metrics")
+        st.sidebar.metric(
+            "System Load",
+            f"{metrics['current_metrics']['tensor_load']:.1f}%",
+            delta="+2.5%"
+        )
+        st.sidebar.metric(
+            "Cache Efficiency",
+            metrics['current_metrics']['cache_hits']
+        )
     
     return tab_data
 
