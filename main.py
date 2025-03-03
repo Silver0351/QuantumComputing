@@ -5,7 +5,6 @@ from components.bloch_visualizer import render_bloch_network, render_quantum_blo
 from components.holographic_calc import render_holographic_calc
 from components.quantum_compression import render_compression_demo
 from components.virtual_environment import render_virtual_environment
-from components.quantum_simulator.coherence_demo import run_coherence_demo
 import logging
 import base64
 import zipfile
@@ -796,21 +795,6 @@ def show_holographic_controls():
 def render_quantum_states_section():
     """Render the quantum states section with advanced concepts"""
     st.header("🔮 Quantum States & System Superiority")
-    
-    tabs = st.tabs([
-        "Coherence Demo",
-        "Bloch Sphere", 
-        "State Evolution"
-    ])
-    
-    with tabs[0]:
-        run_coherence_demo()
-        
-    with tabs[1]:
-        render_quantum_bloch_sphere()
-        
-    with tabs[2]:
-        render_bloch_network()
 
     # Create tabs for different concepts
     concept_tabs = st.tabs([
