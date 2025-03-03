@@ -123,55 +123,38 @@ def scan_package_with_opswat(package_data: bytes, package_name: str) -> dict:
         }
 
 def create_downloadable_package():
-    """Creates a zip file containing the standard environment"""
+    """Creates a self-extracting executable package containing the standard environment"""
     try:
         zip_buffer = io.BytesIO()
-        with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED, False) as zf:  # False for allowZip64
-            # Create necessary directories first
-            directories = [
-                'components/',
-                '.streamlit/',
-            ]
-
+        with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED, False) as zf:
+            # Create directories
+            directories = ['components/', '.streamlit/']
             for directory in directories:
-                zf.writestr(directory, '')  # Create empty directory entries
+                zf.writestr(directory, '')
 
-            # Add main application files
+            # Add files
             files_to_include = {
                 'main.py': 'main.py',
                 'setup.py': 'setup.py',
-                'README.md': 'README.md'
-            }
-
-            # Add all component files
-            component_files = {
                 'components/quantum_compression.py': 'components/quantum_compression.py',
                 'components/bloch_visualizer.py': 'components/bloch_visualizer.py',
                 'components/holographic_calc.py': 'components/holographic_calc.py',
                 'components/state_indexer.py': 'components/state_indexer.py',
                 'components/virtual_environment.py': 'components/virtual_environment.py',
-                'components/library_architecture.py': 'components/library_architecture.py'
-            }
-
-            # Add configuration files
-            config_files = {
+                'components/library_architecture.py': 'components/library_architecture.py',
                 '.streamlit/config.toml': '.streamlit/config.toml'
             }
 
-            # Combine all files to include
-            all_files = {**files_to_include, **component_files, **config_files}
-
-            # Add each file to the zip
-            for src_path, dest_path in all_files.items():
+            # Add each file
+            for src_path, dest_path in files_to_include.items():
                 try:
                     with open(src_path, 'r', encoding='utf-8') as f:
-                        content = f.read()
-                        zf.writestr(dest_path, content)
+                        zf.writestr(dest_path, f.read())
                 except Exception as e:
                     logger.error(f"Error adding {src_path}: {str(e)}")
                     continue
 
-            # Add requirements.txt with dependencies
+            # Add requirements.txt
             requirements = """
 streamlit>=1.10.0
 numpy>=1.21.0
@@ -182,39 +165,63 @@ requests>=2.26.0
 """
             zf.writestr('requirements.txt', requirements.strip())
 
-            # Add installation instructions
-            readme_content = """
-# Quantum Computing Environment - Standard Installation
+            # Add installation script
+            install_script = """
+#!/usr/bin/env python3
+import os
+import sys
+import zipfile
+import subprocess
+import tempfile
+import shutil
 
-This package contains the standard installation of the Quantum Computing Educational Platform.
+def install():
+    # Create temporary directory
+    with tempfile.TemporaryDirectory() as temp_dir:
+        # Extract zip file contents
+        with zipfile.ZipFile(sys.argv[0], 'r') as zf:
+            zf.extractall(temp_dir)
 
-## Installation Instructions
+        # Install Python if not present
+        try:
+            subprocess.check_call([sys.executable, "-m", "pip", "--version"])
+        except:
+            print("Please install Python 3.8 or higher")
+            sys.exit(1)
 
-1. Extract all files maintaining the directory structure
-2. Install Python 3.8 or higher if not already installed
-3. Install dependencies:
-   ```
-   pip install -r requirements.txt
-   ```
-4. Run the application:
-   ```
-   streamlit run main.py
-   ```
+        # Install requirements
+        print("Installing dependencies...")
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", 
+                             os.path.join(temp_dir, "requirements.txt")])
 
-## System Requirements
-- Python 3.8+
-- 4GB RAM minimum
-- Modern web browser
+        # Copy files to installation directory
+        install_dir = os.path.join(os.path.expanduser("~"), "quantum_environment")
+        if not os.path.exists(install_dir):
+            os.makedirs(install_dir)
 
-## Directory Structure
-- main.py: Main application file
-- components/: Quantum computing components
-- .streamlit/: Streamlit configuration
-- requirements.txt: Python dependencies
+        # Copy all files
+        for item in os.listdir(temp_dir):
+            s = os.path.join(temp_dir, item)
+            d = os.path.join(install_dir, item)
+            if os.path.isdir(s):
+                shutil.copytree(s, d, dirs_exist_ok=True)
+            else:
+                shutil.copy2(s, d)
+
+        print(f"\\nInstallation complete! To run the application:\\n")
+        print(f"1. Navigate to: {install_dir}")
+        print(f"2. Run: streamlit run main.py")
+
+if __name__ == '__main__':
+    install()
 """
-            zf.writestr('README.md', readme_content)
+            zf.writestr('__main__.py', install_script)
 
-        package_data = zip_buffer.getvalue()
+            # Add header to make it executable
+            exe_header = b'#!/usr/bin/env python3\n'
+
+        # Create final executable
+        package_data = exe_header + zip_buffer.getvalue()
 
         # Scan package with OPSWAT
         scan_results = scan_package_with_opswat(package_data, "standard_package")
@@ -225,12 +232,13 @@ This package contains the standard installation of the Quantum Computing Educati
             st.error("Security scan detected issues. Package not available for download.")
             return None
 
-        # Store scan results in session state
+        # Store scan results
         if 'scan_results' not in st.session_state:
             st.session_state.scan_results = {}
         st.session_state.scan_results['standard_package'] = scan_results
 
         return package_data
+
     except Exception as e:
         logger.error(f"Error creating package: {e}")
         return None
@@ -900,7 +908,7 @@ def render_quantum_states_section():
         Our revolutionary audio steganography and quantum-inspired data compression system represents 
         a breakthrough in secure communication technology. By leveraging quantum principles and 
         advanced audio processing techniques, we've created an unprecedented method ofdata 
-transmission that is both undetectableand unbreakable.
+        transmission that is both undetectableand unbreakable.
 
         #### 🔬 Technical Implementation
 
@@ -1243,13 +1251,124 @@ transmission that is both undetectableand unbreakable.
 
 
 def create_downloadable_package():
-    """Creates a zip file for download (placeholder)"""
+    """Creates a self-extracting executable package containing the standard environment"""
     try:
-        # Create a dummy zip file
-        data = b"This is a dummy package"
-        return data
+        zip_buffer = io.BytesIO()
+        with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED, False) as zf:
+            # Create directories
+            directories = ['components/', '.streamlit/']
+            for directory in directories:
+                zf.writestr(directory, '')
+
+            # Add files
+            files_to_include = {
+                'main.py': 'main.py',
+                'setup.py': 'setup.py',
+                'components/quantum_compression.py': 'components/quantum_compression.py',
+                'components/bloch_visualizer.py': 'components/bloch_visualizer.py',
+                'components/holographic_calc.py': 'components/holographic_calc.py',
+                'components/state_indexer.py': 'components/state_indexer.py',
+                'components/virtual_environment.py': 'components/virtual_environment.py',
+                'components/library_architecture.py': 'components/library_architecture.py',
+                '.streamlit/config.toml': '.streamlit/config.toml'
+            }
+
+            # Add each file
+            for src_path, dest_path in files_to_include.items():
+                try:
+                    with open(src_path, 'r', encoding='utf-8') as f:
+                        zf.writestr(dest_path, f.read())
+                except Exception as e:
+                    logger.error(f"Error adding {src_path}: {str(e)}")
+                    continue
+
+            # Add requirements.txt
+            requirements = """
+streamlit>=1.10.0
+numpy>=1.21.0
+pandas>=1.3.0
+plotly>=5.3.0
+soundfile>=0.10.3
+requests>=2.26.0
+"""
+            zf.writestr('requirements.txt', requirements.strip())
+
+            # Add installation script
+            install_script = """
+#!/usr/bin/env python3
+import os
+import sys
+import zipfile
+import subprocess
+import tempfile
+import shutil
+
+def install():
+    # Create temporary directory
+    with tempfile.TemporaryDirectory() as temp_dir:
+        # Extract zip file contents
+        with zipfile.ZipFile(sys.argv[0], 'r') as zf:
+            zf.extractall(temp_dir)
+
+        # Install Python if not present
+        try:
+            subprocess.check_call([sys.executable, "-m", "pip", "--version"])
+        except:
+            print("Please install Python 3.8 or higher")
+            sys.exit(1)
+
+        # Install requirements
+        print("Installing dependencies...")
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", 
+                             os.path.join(temp_dir, "requirements.txt")])
+
+        # Copy files to installation directory
+        install_dir = os.path.join(os.path.expanduser("~"), "quantum_environment")
+        if not os.path.exists(install_dir):
+            os.makedirs(install_dir)
+
+        # Copy all files
+        for item in os.listdir(temp_dir):
+            s = os.path.join(temp_dir, item)
+            d = os.path.join(install_dir, item)
+            if os.path.isdir(s):
+                shutil.copytree(s, d, dirs_exist_ok=True)
+            else:
+                shutil.copy2(s, d)
+
+        print(f"\\nInstallation complete! To run the application:\\n")
+        print(f"1. Navigate to: {install_dir}")
+        print(f"2. Run: streamlit run main.py")
+
+if __name__ == '__main__':
+    install()
+"""
+            zf.writestr('__main__.py', install_script)
+
+            # Add header to make it executable
+            exe_header = b'#!/usr/bin/env python3\n'
+
+        # Create final executable
+        package_data = exe_header + zip_buffer.getvalue()
+
+        # Scan package with OPSWAT
+        scan_results = scan_package_with_opswat(package_data, "standard_package")
+        if not scan_results.get('scanned'):
+            st.error("Security scan failed. Package not available for download.")
+            return None
+        if not scan_results.get('clean'):
+            st.error("Security scan detected issues. Package not available for download.")
+            return None
+
+        # Store scan results
+        if 'scan_results' not in st.session_state:
+            st.session_state.scan_results = {}
+        st.session_state.scan_results['standard_package'] = scan_results
+
+        return package_data
+
     except Exception as e:
-        st.error(f"Error creating package: {e}")
+        logger.error(f"Error creating package: {e}")
         return None
 
 def create_bootable_package():
@@ -1454,6 +1573,7 @@ def main():
     st.sidebar.markdown("""
     #### Standard Installation
     Complete quantum simulation environment with web interface.
+    Requirements:
     - Python 3.8+
     - 4GB RAM minimum
     """)
@@ -1461,14 +1581,14 @@ def main():
     standard_scan = st.session_state.scan_results.get('standard_package', {})
     if not st.session_state.scanning_in_progress:
         if standard_scan.get('clean'):
-            st.sidebar.success(f"✅ Security scan passed at {time.ctime(standard_scan['scan_time'])}")
+            st.sidebar.success(f"✅ OPSWAT security scan passed at {time.ctime(standard_scan['scan_time'])}")
             # Use the scanned package data for download
             st.sidebar.download_button(
                 "Download Standard Package",
                 data=standard_scan['package_data'],
-                file_name="quantum_environment.zip",
-                mime="application/zip",
-                help="Download the standard installation package"
+                file_name="quantum_environment.py",
+                mime="application/x-python",
+                help="Download the self-extracting installation package. Run with Python to install."
             )
         elif 'error' in standard_scan:
             st.sidebar.error(f"❌ Security scan failed: {standard_scan['error']}")
