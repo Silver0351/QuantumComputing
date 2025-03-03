@@ -308,6 +308,19 @@ def render_home_screen():
            - Normal Distribution: P(x) = exp(-(x-μ)²/2σ²)/√(2πσ²)
            - Coherence Metric: C = ⟨ψ|ρ|ψ⟩ where ρ is density matrix
            - Fidelity: F = Tr(√(ρ₁√ρ₂√ρ₁))
+
+        6. **Advanced Theoretical Concepts**:
+           - **Color-Coded Binary Superposition**:
+             - Concept: Implementing color coding in binary values to create parallel data layers
+             - Theoretical Improvement: 2x transmission metrics through color-based encoding
+             - Mathematical Model: P(color|state) = |⟨color|ψ⟩|² for quantum state |ψ⟩
+             - Density Enhancement: ρ_enhanced = ρ_base ⊗ ρ_color where ⊗ is tensor product
+           
+           - **Layered Coding Architecture**:
+             - Implementation: Nested encoding structure with color/brightness attributes
+             - Performance Impact: Potential doubling of transmission capacity
+             - Coherence Preservation: C_layered = C_base × C_color ≥ 0.95
+             - Distribution Model: Uses normal curve for optimal state assignment
         """)
 
     return page_index
