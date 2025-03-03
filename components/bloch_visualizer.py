@@ -84,6 +84,54 @@ def render_quantum_bloch_sphere(theta: float, phi: float, amplitude: float = 1.0
 
     return st.plotly_chart(fig, use_container_width=True)
 
+def render_quantum_states_section():
+    """Render the quantum states visualization section"""
+    st.markdown("""
+    ### 🎯 Quantum State Visualization
+
+    Explore quantum states through interactive visualizations:
+    1. Single qubit states on the Bloch sphere
+    2. Multi-qubit entanglement networks
+    3. Temporal evolution patterns
+    """)
+
+    # Add controls for quantum state parameters
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        theta = st.slider("θ (Theta)", 0.0, np.pi, np.pi/2, 0.01)
+    with col2:
+        phi = st.slider("φ (Phi)", 0.0, 2*np.pi, 0.0, 0.01)
+    with col3:
+        amplitude = st.slider("Amplitude", 0.0, 1.0, 1.0, 0.01)
+
+    # Render Bloch sphere
+    render_quantum_bloch_sphere(theta, phi, amplitude)
+
+    # Display state information
+    st.markdown("#### 📊 Current State Parameters")
+
+    # Calculate state vector components
+    alpha = np.cos(theta/2)
+    beta = np.exp(1j*phi) * np.sin(theta/2)
+
+    st.markdown(f"""
+    State vector: |ψ⟩ = {alpha:.3f}|0⟩ + {beta:.3f}|1⟩
+
+    Properties:
+    - Probability |0⟩: {abs(alpha)**2:.3f}
+    - Probability |1⟩: {abs(beta)**2:.3f}
+    - Phase angle: {phi*180/np.pi:.1f}°
+    - Amplitude: {amplitude:.3f}
+    """)
+
+    # Add network visualization
+    st.markdown("### 🌐 Quantum Network Visualization")
+    render_bloch_network()
+
+    # Add visualization controls
+    show_bloch_network_controls()
+
 def show_bloch_network_controls():
     """Show controls for the Bloch network visualization"""
     st.markdown("""

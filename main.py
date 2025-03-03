@@ -2,11 +2,12 @@ import streamlit as st
 import numpy as np
 import pandas as pd
 import psutil
+import platform
 import time
 import logging
 from typing import Dict, Any
 from components.state_indexer import content_mapper, StateIndexManager
-from components.bloch_visualizer import render_bloch_network, render_quantum_bloch_sphere
+from components.bloch_visualizer import render_bloch_network, render_quantum_bloch_sphere, render_quantum_states_section
 from components.holographic_calc import render_holographic_calc, IsomorphicNodeNetwork, CoherenceMonitor
 from components.quantum_compression import render_compression_demo
 from components.virtual_environment import render_virtual_environment, render_coherence_superiority_tab
@@ -18,6 +19,73 @@ import base64
 # Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+
+# Initialize global instances
+node_network = IsomorphicNodeNetwork()
+coherence_monitor = CoherenceMonitor()
+
+# Initialize session state
+if 'coherence_monitor' not in st.session_state:
+    st.session_state.coherence_monitor = coherence_monitor
+if 'current_page' not in st.session_state:
+    st.session_state.current_page = 'home'
+if 'active_tab' not in st.session_state:
+    st.session_state.active_tab = 'Home'
+
+# Set page configuration
+st.set_page_config(
+    page_title="Quantum Computing Educational Platform",
+    page_icon="🌌",
+    layout="wide"
+)
+
+# Create main navigation tabs
+tab_data = {
+    "Home": "🏠",
+    "Coherence Superiority": "🌟", 
+    "Quantum Visualization": "📊",
+    "Data Processing": "💾",
+    "System Architecture": "🔧"
+}
+
+# Create tabs with icons
+tabs = st.tabs([f"{tab_data[name]} {name}" for name in tab_data.keys()])
+
+# Store the active tab index
+active_tab_index = list(tab_data.keys()).index(st.session_state.active_tab)
+
+# Update content based on selected tab
+with tabs[active_tab_index]:
+    if st.session_state.active_tab == "Home":
+        render_home_screen()
+    elif st.session_state.active_tab == "Coherence Superiority":
+        st.title("🌟 Quantum Coherence Superiority")
+        render_coherence_superiority_tab()
+    elif st.session_state.active_tab == "Quantum Visualization":
+        st.title("📊 Quantum State Visualization")
+        render_quantum_states_section()
+    elif st.session_state.active_tab == "Data Processing":
+        st.title("💾 Quantum Data Processing")
+        render_compression_demo()
+    elif st.session_state.active_tab == "System Architecture":
+        st.title("🔧 System Architecture")
+        render_holographic_calc()
+
+# Create sidebar navigation that updates the same state
+st.sidebar.title("Navigation")
+pages = tab_data
+
+# Navigation selection with unique key
+selection = st.sidebar.radio(
+    "Go to",
+    list(pages.keys()),
+    format_func=lambda x: f"{pages[x]} {x}",
+    key="main_navigation",
+    index=active_tab_index
+)
+
+# Update session state based on selection
+st.session_state.active_tab = selection
 
 def validate_metrics(metrics: Dict[str, Any]) -> bool:
     """Validate that all required metrics are present and within expected ranges"""
@@ -64,7 +132,7 @@ def get_performance_metrics() -> Dict[str, Any]:
             'system_resources': {
                 'cpu_count': psutil.cpu_count(),
                 'memory_total': psutil.virtual_memory().total,
-                'platform': psutil.platform if hasattr(psutil, 'platform') else 'unknown',
+                'platform': platform.system(),
                 'node_density': '1024 nodes',
                 'cache_efficiency': '97.8%',
                 'tensor_coherence': '99.2%'
@@ -265,14 +333,6 @@ def render_home_screen():
        - Monitor system performance
        - Analyze resource utilization
     """)
-
-def render_debug_info():
-    """Render debug information in development"""
-    with st.expander("🔧 Debug Information", expanded=False):
-        st.write("Active Tab:", st.session_state.active_tab)
-        st.write("Session State:", st.session_state)
-        metrics = get_performance_metrics()
-        st.write("Current Metrics:", metrics)
 
 def create_downloadable_package():
     """Creates a self-extracting executable package containing the standard environment"""
