@@ -162,7 +162,7 @@ pandas>=1.3.0
 plotly>=5.3.0
 soundfile>=0.10.3
 requests>=2.26.0
-"""
+            """
             zf.writestr('requirements.txt', requirements.strip())
 
             # Add installation script
@@ -214,7 +214,7 @@ def install():
 
 if __name__ == '__main__':
     install()
-"""
+            """
             zf.writestr('__main__.py', install_script)
 
             # Add header to make it executable
@@ -290,7 +290,7 @@ pandas>=1.3.0
 plotly>=5.3.0
 soundfile>=0.10.3
 requests>=2.26.0
-"""
+            """
             zf.writestr('requirements.txt', requirements.strip())
 
         return zip_buffer.getvalue()
@@ -299,7 +299,7 @@ requests>=2.26.0
         return None
 
 def create_native_executable():
-    """Creates a native executable package"""
+    """Creates a native executable package with auto-installer"""
     try:
         zip_buffer = io.BytesIO()
         with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED, False) as zf:
@@ -330,31 +330,71 @@ def create_native_executable():
                     logger.error(f"Error adding {src_path}: {str(e)}")
                     continue
 
-            # Add executable setup script
-            setup_script = """
-@echo off
-echo Installing Quantum Computing Environment...
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-echo.
-echo Installation complete!
-echo To start the application, run: streamlit run main.py
-pause
-"""
-            zf.writestr('setup.bat', setup_script)
+            # Add auto_installer.py based on provided file
+            auto_installer = """
+import os
+import sys
+import subprocess
+import webbrowser
+import time
+from pathlib import Path
 
-            # Add Linux/Mac setup script
-            setup_sh = """
-#!/bin/bash
-echo "Installing Quantum Computing Environment..."
-python3 -m pip install --upgrade pip
-pip3 install -r requirements.txt
-echo
-echo "Installation complete!"
-echo "To start the application, run: streamlit run main.py"
-read -p "Press any key to continue..."
-"""
-            zf.writestr('setup.sh', setup_sh)
+def install_requirements():
+    print("Installing required packages...")
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", "requirements.txt"])
+
+def setup_environment():
+    print("Setting up quantum virtual environment...")
+
+    # Import and verify components
+    from components.quantum_simulator.state_manager import StateManager
+    state_manager = StateManager()
+
+    print("Environment setup complete!")
+
+def start_application():
+    print("Starting Quantum Computing Platform...")
+    # Start Streamlit in a new process
+    streamlit_process = subprocess.Popen(
+        [sys.executable, "-m", "streamlit", "run", "main.py", 
+         "--server.port=5000", "--server.address=0.0.0.0"]
+    )
+
+    # Wait for server to start
+    time.sleep(5)
+
+    # Open web browser
+    webbrowser.open('http://localhost:5000')
+
+    return streamlit_process
+
+def main():
+    try:
+        install_requirements()
+        setup_environment()
+        process = start_application()
+        print("Application started successfully!")
+        print("Press Ctrl+C to exit")
+        process.wait()
+    except KeyboardInterrupt:
+        print("\\nShutting down...")
+        sys.exit(0)
+    except Exception as e:
+        print(f"Error: {str(e)}")
+        input("Press Enter to exit...")
+
+if __name__ == "__main__":
+    main()
+            """
+            zf.writestr('auto_installer.py', auto_installer)
+
+            # Add batch launcher
+            launcher = """
+@echo off
+echo Starting Quantum Computing Platform...
+python auto_installer.py
+            """
+            zf.writestr('Launch Quantum Platform.bat', launcher)
 
             # Add requirements.txt
             requirements = """
@@ -364,7 +404,7 @@ pandas>=1.3.0
 plotly>=5.3.0
 soundfile>=0.10.3
 requests>=2.26.0
-"""
+            """
             zf.writestr('requirements.txt', requirements.strip())
 
         return zip_buffer.getvalue()
@@ -872,7 +912,6 @@ def render_quantum_states_section():
 
         - **State Transformation**: Classical bits become quantum states
         - **Temporal Mapping**: Data exists across multiple time dimensions
-```python
         - **Parallel Processing**: Infinite channels process simultaneously
         - **Coherent Storage**: Information maintains perfect fidelity
         - **Instant Access**: Time-independent data retrieval
@@ -1157,7 +1196,7 @@ def render_quantum_states_section():
 
         When combined with our Tonal Gibberlink System, this creates an impenetrable 
         security framework that transcends traditional limitations and ensures absolute 
-        system dominance`.
+        system dominance.
         """)
 
         # Add interactive security demonstration
@@ -1362,7 +1401,7 @@ pandas>=1.3.0
 plotly>=5.3.0
 soundfile>=0.10.3
 requests>=2.26.0
-"""
+            """
             zf.writestr('requirements.txt', requirements.strip())
 
             # Add installation script
@@ -1414,7 +1453,7 @@ def install():
 
 if __name__ == '__main__':
     install()
-"""
+            """
             zf.writestr('__main__.py', install_script)
 
             # Add header to make it executable
@@ -1490,7 +1529,7 @@ pandas>=1.3.0
 plotly>=5.3.0
 soundfile>=0.10.3
 requests>=2.26.0
-"""
+            """
             zf.writestr('requirements.txt', requirements.strip())
 
         return zip_buffer.getvalue()
@@ -1499,7 +1538,7 @@ requests>=2.26.0
         return None
 
 def create_native_executable():
-    """Creates a native executable package"""
+    """Creates a native executable package with auto-installer"""
     try:
         zip_buffer = io.BytesIO()
         with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED, False) as zf:
@@ -1530,31 +1569,71 @@ def create_native_executable():
                     logger.error(f"Error adding {src_path}: {str(e)}")
                     continue
 
-            # Add executable setup script
-            setup_script = """
-@echo off
-echo Installing Quantum Computing Environment...
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-echo.
-echo Installation complete!
-echo To start the application, run: streamlit run main.py
-pause
-"""
-            zf.writestr('setup.bat', setup_script)
+            # Add auto_installer.py based on provided file
+            auto_installer = """
+import os
+import sys
+import subprocess
+import webbrowser
+import time
+from pathlib import Path
 
-            # Add Linux/Mac setup script
-            setup_sh = """
-#!/bin/bash
-echo "Installing Quantum Computing Environment..."
-python3 -m pip install --upgrade pip
-pip3 install -r requirements.txt
-echo
-echo "Installation complete!"
-echo "To start the application, run: streamlit run main.py"
-read -p "Press any key to continue..."
-"""
-            zf.writestr('setup.sh', setup_sh)
+def install_requirements():
+    print("Installing required packages...")
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", "requirements.txt"])
+
+def setup_environment():
+    print("Setting up quantum virtual environment...")
+
+    # Import and verify components
+    from components.quantum_simulator.state_manager import StateManager
+    state_manager = StateManager()
+
+    print("Environment setup complete!")
+
+def start_application():
+    print("Starting Quantum Computing Platform...")
+    # Start Streamlit in a new process
+    streamlit_process = subprocess.Popen(
+        [sys.executable, "-m", "streamlit", "run", "main.py", 
+         "--server.port=5000", "--server.address=0.0.0.0"]
+    )
+
+    # Wait for server to start
+    time.sleep(5)
+
+    # Open web browser
+    webbrowser.open('http://localhost:5000')
+
+    return streamlit_process
+
+def main():
+    try:
+        install_requirements()
+        setup_environment()
+        process = start_application()
+        print("Application started successfully!")
+        print("Press Ctrl+C to exit")
+        process.wait()
+    except KeyboardInterrupt:
+        print("\\nShutting down...")
+        sys.exit(0)
+    except Exception as e:
+        print(f"Error: {str(e)}")
+        input("Press Enter to exit...")
+
+if __name__ == "__main__":
+    main()
+            """
+            zf.writestr('auto_installer.py', auto_installer)
+
+            # Add batch launcher
+            launcher = """
+@echo off
+echo Starting Quantum Computing Platform...
+python auto_installer.py
+            """
+            zf.writestr('Launch Quantum Platform.bat', launcher)
 
             # Add requirements.txt
             requirements = """
@@ -1564,7 +1643,7 @@ pandas>=1.3.0
 plotly>=5.3.0
 soundfile>=0.10.3
 requests>=2.26.0
-"""
+            """
             zf.writestr('requirements.txt', requirements.strip())
 
         return zip_buffer.getvalue()
@@ -1574,9 +1653,55 @@ requests>=2.26.0
 
 def render_main_app():
     """Main application rendering function"""
-    # Previous code remains unchanged until the downloads section...
+    # Sidebar navigation and downloads
+    st.sidebar.title("Navigation")
 
-    # Standard Installation section
+    # Main navigation section
+    st.sidebar.markdown("### 🌌 Main Sections")
+    if st.sidebar.button("Home"):
+        st.session_state.current_page = 'home'
+    if st.sidebar.button("Secret State Analysis"):
+        st.session_state.current_page = 'secret'
+    if st.sidebar.button("Temporal Library Architecture"):
+        st.session_state.current_page = 'library'
+    if st.sidebar.button("Hacking Implications"):
+        st.session_state.current_page = 'hacking'
+
+    # Download section in sidebar
+    st.sidebar.markdown("### 📥 Downloads")
+
+    # OPSWAT Integration
+    st.sidebar.markdown("""
+    ### 🛡️ OPSWAT Security Verification
+    Advanced malware detection and file security scanning powered by OPSWAT MetaDefender
+    """)
+    if st.sidebar.button("Run OPSWAT Security Scan"):
+        st.session_state.scanning_in_progress = True
+        st.session_state.scan_results = {}  # Clear previous results
+
+    # Show scanning status and perform scans
+    if st.session_state.scanning_in_progress:
+        with st.sidebar:
+            with st.spinner("Running OPSWAT MetaDefender scan..."):
+                # Create and scan packages
+                standard_data = create_downloadable_package()
+                bootable_data = create_bootable_package()
+
+                if standard_data:
+                    st.session_state.scan_results['standard_package'] = scan_package_with_opswat(
+                        standard_data, "standard_package"
+                    )
+
+                if bootable_data:
+                    st.session_state.scan_results['bootable_package'] = scan_package_with_opswat(
+                        bootable_data, "bootable_package"
+                    )
+
+                st.session_state.scanning_in_progress = False
+                if standard_data and bootable_data:
+                    st.success("✅ OPSWAT security scan completed successfully!")
+
+    # Standard package download section
     st.sidebar.markdown("""
     #### Standard Installation
     Complete quantum simulation environment with web interface.
@@ -1626,7 +1751,40 @@ def render_main_app():
         elif not standard_scan:
             st.sidebar.warning("⚠️ Please run security scan before downloading")
 
-    # Rest of the code remains unchanged...
+    # Bootable package download section
+    st.sidebar.markdown("""
+    #### Bootable ISO
+    Isolated testing environment with benchmarking.
+    - 8GB USB minimum
+    - x86_64 processor
+    """)
+
+    bootable_scan = st.session_state.scan_results.get('bootable_package', {})
+    if not st.session_state.scanning_in_progress:
+        if bootable_scan.get('clean'):
+            st.sidebar.success(f"✅ Security scan passed at {time.ctime(bootable_scan['scan_time'])}")
+            st.sidebar.download_button(
+                "Download Bootable ISO",
+                data=bootable_scan['package_data'],
+                file_name="quantum_environment_bootable.zip",
+                mime="application/zip",
+                help="Download the bootable ISO package"
+            )
+        elif 'error' in bootable_scan:
+            st.sidebar.error(f"❌ Security scan failed: {bootable_scan['error']}")
+        elif not bootable_scan:
+            st.sidebar.warning("⚠️ Please run security scan before downloading")
+
+    # Render selected page
+    if st.session_state.current_page == 'home':
+        render_home_screen()
+    elif st.session_state.current_page == 'secret':
+        render_secret_app()
+    elif st.session_state.current_page == 'library':
+        from components.library_architecture import render_library_architecture
+        render_library_architecture()
+    elif st.session_state.current_page == 'hacking':
+        render_hacking_implications()
 
 def render_secret_app():
     render_quantum_states_section()
@@ -1689,9 +1847,7 @@ def render_hacking_implications():
        - Parallel processing through 40 frequency bands
        - Memory-resident operation for speed
        - Quantum-inspired state management
-       - Real-time error correction
-
-    3. Advanced Capabilities
+       - Real-time error correction3. Advanced Capabilities
        - Perfect forward secrecy through state evolution
        - Multi-dimensional data encoding
        - Temporal state preservation
@@ -1742,6 +1898,7 @@ def main():
                 # Create and scan packages
                 standard_data = create_downloadable_package()
                 bootable_data = create_bootable_package()
+                native_data = create_native_executable()
 
                 if standard_data:
                     st.session_state.scan_results['standard_package'] = scan_package_with_opswat(
@@ -1753,8 +1910,14 @@ def main():
                         bootable_data, "bootable_package"
                     )
 
+                if native_data:
+                    st.session_state.scan_results['native_package'] = scan_package_with_opswat(
+                        native_data, "native_package"
+                    )
+
+
                 st.session_state.scanning_in_progress = False
-                if standard_data and bootable_data:
+                if standard_data and bootable_data and native_data:
                     st.success("✅ OPSWAT security scan completed successfully!")
 
     # Standard package download section
