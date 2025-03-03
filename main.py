@@ -252,16 +252,29 @@ def render_home_screen():
              - Each tab represented as a unique Bloch sphere: |ψ_tab⟩ = cos(θ/2)|0⟩ + e^(iφ)sin(θ/2)|1⟩
              - Database coordinates: (θ, φ) uniquely identify tab content
              - Audio encoding: A(t) = amplitude × cos(ωt + φ) where φ is tab phase
+             - Storage efficiency: Each qubit represents 2ⁿ states
+             - Quantum state fidelity: F = |⟨ψ_ideal|ψ_actual⟩|²
            
            - **Layout Integration**:
              - Layout itself as meta-Bloch sphere: |Ψ_layout⟩ = ∑ᵢ cᵢ|ψ_tabᵢ⟩
              - Tab routing: R(tab₁→tab₂) = ⟨ψ_tab₂|U|ψ_tab₁⟩
              - Coherence between tabs: C_tabs = |⟨ψ_tab₁|ψ_tab₂⟩|²
+             - Modular composition: |Ψ_final⟩ = |Ψ_layout⟩ ⊗ |ψ_content⟩
+             - Navigation fidelity: N = Tr(ρ_target ρ_actual)
            
            - **Dynamic Updates**:
              - State evolution: |ψ(t)⟩ = U(t)|ψ(0)⟩
              - Checkpoint mapping: |ψ_checkpoint⟩ = ∑ᵢ αᵢ|ψ_static⟩ + βᵢ|ψ_dynamic⟩
              - Audio-Visual Synchronization: ω_audio = 2π × f_bloch
+             - Database coherence: C_db = ⟨Ψ_layout|ρ|Ψ_layout⟩
+             - Update fidelity: F_update = |⟨ψ_new|U|ψ_old⟩|²
+
+           - **Implementation Advantages**:
+             - Independent tab states allow parallel processing
+             - Audio encoding provides natural error correction
+             - Bloch sphere mapping enables intuitive visualization
+             - Database structure supports seamless state transitions
+             - Modular architecture facilitates easy content updates
         """)
 
     return page_index
