@@ -201,7 +201,8 @@ def render_downloads_section():
                     data=standard_scan['package_data'],
                     file_name="quantum_environment.py",
                     mime="application/x-python",
-                    help="Self-extracting Python package. Run with Python to install."
+                    help="Self-extracting Python package. Run with Python to install.",
+                    key="download_python_package"
                 )
 
             # Native executable package
@@ -212,7 +213,8 @@ def render_downloads_section():
                         data=standard_scan['package_data'],
                         file_name="quantum_environment.exe",
                         mime="application/x-msdownload",
-                        help="Native executable package with setup scripts."
+                        help="Native executable package with setup scripts.",
+                        key="download_executable_package"
                     )
 
             st.info("""
@@ -244,7 +246,8 @@ def render_downloads_section():
                 data=bootable_scan['package_data'],
                 file_name="quantum_environment_bootable.zip",
                 mime="application/zip",
-                help="Download the bootable environment package"
+                help="Download the bootable environment package",
+                key="download_bootable_package"
             )
         elif 'error' in bootable_scan:
             st.error(f"❌ Security scan failed: {bootable_scan['error']}")
