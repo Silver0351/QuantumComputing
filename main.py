@@ -19,6 +19,8 @@ from components.bloch_visualizer import render_bloch_network, render_quantum_blo
 from components.holographic_calc import render_holographic_calc, IsomorphicNodeNetwork, CoherenceMonitor
 from components.quantum_compression import render_compression_demo
 from components.virtual_environment import render_virtual_environment, render_coherence_superiority_tab
+from components.tab_state_manager import TabStateManager
+from components.secret_state_analysis import render_secret_state_analysis
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -322,17 +324,40 @@ st.set_page_config(
 # Create sidebar navigation
 st.sidebar.title("Navigation")
 
-# Navigation data
-tab_data = {
-    "Home": "🏠",
-    "Coherence Superiority": "🌟", 
-    "Quantum Visualization": "📊",
-    "Data Processing": "💾",
-    "System Architecture": "🔧"
-}
+def get_tab_data_from_db():
+    """Get tab data from database and return as dictionary"""
+    tab_state_manager = TabStateManager()
+    tab_states = tab_state_manager.get_all_tab_states()
+    
+    # Default icons for tabs
+    icon_map = {
+        "Home": "🏠",
+        "Coherence Superiority": "🌟",
+        "Quantum Visualization": "📊",
+        "Data Processing": "💾", 
+        "System Architecture": "🔧",
+        "Secret State Analysis": "🔐"
+    }
+    
+    return {state['tab_name']: icon_map.get(state['tab_name'], "📋") 
+            for state in tab_states}
 
-# Calculate active tab index
-active_tab_index = list(tab_data.keys()).index(st.session_state.active_tab)
+# Navigation data from database
+tab_data = get_tab_data_from_db()
+
+# Update active tab handling with error checking
+if 'active_tab' not in st.session_state:
+    st.session_state.active_tab = 'Home'
+elif st.session_state.active_tab not in tab_data:
+    st.warning(f"Invalid tab '{st.session_state.active_tab}', redirecting to Home")
+    st.session_state.active_tab = 'Home'
+
+# Calculate active tab index with safety check
+try:
+    active_tab_index = list(tab_data.keys()).index(st.session_state.active_tab)
+except ValueError:
+    active_tab_index = 0  # Default to first tab
+    st.session_state.active_tab = 'Home'
 
 # Navigation selection with unique key
 selection = st.sidebar.radio(
@@ -343,7 +368,7 @@ selection = st.sidebar.radio(
     index=active_tab_index
 )
 
-# Update session state based on selection 
+# Update session state based on selection
 st.session_state.active_tab = selection
 
 # Update content based on selection
@@ -361,6 +386,9 @@ elif st.session_state.active_tab == "Data Processing":
 elif st.session_state.active_tab == "System Architecture":
     st.title("🔧 System Architecture")
     render_holographic_calc()
+elif st.session_state.active_tab == "Secret State Analysis":
+    st.title("🔐 Secret State Analysis")
+    render_secret_state_analysis()  # You'll need to implement this function
 
 def get_performance_metrics() -> Dict[str, Any]:
     """Get current performance metrics with validation and logging"""
