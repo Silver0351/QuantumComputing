@@ -169,6 +169,19 @@ elif selection == "System Architecture":
         with col2:
             st.metric("Memory Usage", f"{metrics['current_metrics']['memory_percent']}%")
 
+    # Add redeployment button with cache invalidation
+    st.sidebar.markdown("---")
+    st.sidebar.markdown("### 🚀 Deployment Controls")
+    if st.sidebar.button("Redeploy Platform", 
+                        help="Click to redeploy the platform with latest changes",
+                        key="redeploy_btn"):
+        st.sidebar.info("🔄 Initiating redeployment...")
+        # Clear all caches
+        st.cache_data.clear()
+        st.cache_resource.clear()
+        # Force a full page rerun
+        st.experimental_rerun()
+
     st.markdown("""
     ## Welcome to the Future of Quantum Computing Education
 
@@ -744,9 +757,7 @@ def render_quantum_states_section():
            - Parallel processing through 40 frequency bands
            - Memory-resident operation for speed
            - Quantum-inspired state management
-           - Real-time error correction
-
-        3. Advanced Capabilities
+           - Real-time error correction3. Advanced Capabilities
            - Perfect forward secrecy through state evolution
            - Multi-dimensional data encoding
            - Temporal state preservation
@@ -880,7 +891,7 @@ def render_quantum_states_section():
            - **Data Security**:
              * Perfect forward secrecy
              * Zero-knowledge protocols
-             * Quantum state preservation
+             * Quantumstate preservation
 
         This revolutionary system represents a quantum leap in secure communication, 
         combining advanced physics principles with cutting-edge computer science to 
@@ -1236,7 +1247,6 @@ if __name__ == '__main__':
         package_data = exe_header + zip_buffer.getvalue()
 
         return package_data
-
     except Exception as e:
         logger.error(f"Error creating package: {e}")
         return None
