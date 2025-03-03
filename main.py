@@ -457,6 +457,23 @@ def render_home_screen():
         st.sidebar.markdown("### 💻 System Information")
         st.sidebar.write(metrics['system_resources'])
     
+    # Add download section in sidebar
+    st.sidebar.markdown("### 📥 Download Application")
+    if st.sidebar.button("Download Executable", help="Download the application for local installation"):
+        try:
+            # Create the package
+            package_data = create_native_executable()
+            if package_data:
+                # Convert to base64 for download
+                b64 = base64.b64encode(package_data).decode()
+                href = f'<a href="data:application/octet-stream;base64,{b64}" download="QuantumPlatform.exe">Click here to download if it doesn\'t start automatically</a>'
+                st.sidebar.markdown(href, unsafe_allow_html=True)
+                st.sidebar.success("✅ Download started! Run the executable to install.")
+            else:
+                st.sidebar.error("❌ Failed to create executable package")
+        except Exception as e:
+            st.sidebar.error(f"❌ Error preparing download: {str(e)}")
+    
     # Display current metrics
     if metrics['current_metrics']:
         col1, col2 = st.columns(2)
