@@ -11,6 +11,7 @@ import hashlib
 import base64
 from typing import Dict, Any
 from components.state_indexer import content_mapper, StateIndexManager
+from components.state_manager import StateManager
 from components.bloch_visualizer import render_bloch_network, render_quantum_bloch_sphere, render_quantum_states_section
 from components.holographic_calc import render_holographic_calc, IsomorphicNodeNetwork, CoherenceMonitor
 from components.quantum_compression import render_compression_demo
@@ -146,14 +147,32 @@ def render_home_screen():
     
     @st.cache_data(ttl=300, key=cache_key)
     def get_cached_content():
-        return {
+        content = {
             'metrics': get_performance_metrics(),
             'timestamp': time.time()
         }
+        # Create checkpoint for this page state
+        checkpoint_index = st.session_state.state_manager.create_page_checkpoint(
+            page_index=page_index,
+            content=content
+        )
+        content['checkpoint_index'] = checkpoint_index
+        return content
 
     # Get cached data
     cached_data = get_cached_content()
     metrics = cached_data['metrics']
+    
+    # Verify checkpoint coherence
+    checkpoint_valid = st.session_state.state_manager.verify_checkpoint_coherence(
+        cached_data.get('checkpoint_index', '')
+    )
+    if not checkpoint_valid:
+        logger.warning(f"Checkpoint validation failed for {page_index}")
+        # Force cache refresh
+        st.cache_data.clear()
+        cached_data = get_cached_content()
+        metrics = cached_data['metrics']
 
     # Serial page structure 
     st.title("🌌 Quantum Computing Educational Platform")
@@ -406,6 +425,10 @@ def initialize_session_state():
     coherence_monitor = CoherenceMonitor()
 
     # Initialize session state
+    # Create StateManager instance
+    state_manager = StateManager()
+    if 'state_manager' not in st.session_state:
+        st.session_state.state_manager = state_manager
     if 'coherence_monitor' not in st.session_state:
         st.session_state.coherence_monitor = coherence_monitor
     if 'current_page' not in st.session_state:
