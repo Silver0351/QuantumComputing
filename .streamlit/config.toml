@@ -13,7 +13,7 @@ textColor = "#fafafa"
 font = "sans serif"
 
 [logger]
-level = "error"
+level = "info"
 messageFormat = "%(asctime)s %(levelname)s %(message)s"
 
 [browser]
