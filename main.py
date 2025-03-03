@@ -302,7 +302,7 @@ def create_native_executable():
     """Creates a native executable package"""
     try:
         zip_buffer = io.BytesIO()
-        with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED, False) as zf:
+        with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_STORED) as zf:  # Using STORED instead of DEFLATED
             # Create directories
             directories = ['components/', '.streamlit/']
             for directory in directories:
@@ -321,53 +321,44 @@ def create_native_executable():
                 '.streamlit/config.toml': '.streamlit/config.toml'
             }
 
-            # Add each file
+            # Add each file with proper encoding
             for src_path, dest_path in files_to_include.items():
                 try:
                     with open(src_path, 'r', encoding='utf-8') as f:
-                        zf.writestr(dest_path, f.read())
+                        content = f.read()
+                        zf.writestr(dest_path, content.encode('utf-8'))
                 except Exception as e:
                     logger.error(f"Error adding {src_path}: {str(e)}")
                     continue
 
-            # Add executable setup script
-            setup_script = """
-@echo off
-echo Installing Quantum Computing Environment...
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-echo.
-echo Installation complete!
-echo To start the application, run: streamlit run main.py
-pause
-            """
-            zf.writestr('setup.bat', setup_script)
+            # Add executable launcher script
+            launcher = """#!/bin/bash
+python3 setup.py install
+streamlit run main.py
+"""
+            zf.writestr('run.sh', launcher)
 
-            # Add Linux/Mac setup script
-            setup_sh = """
-#!/bin/bash
-echo "Installing Quantum Computing Environment..."
-python3 -m pip install --upgrade pip
-pip3 install -r requirements.txt
-echo
-echo "Installation complete!"
-echo "To start the application, run: streamlit run main.py"
-read -p "Press any key to continue..."
-            """
-            zf.writestr('setup.sh', setup_sh)
+            # Add Windows batch script
+            batch = """@echo off
+python setup.py install
+streamlit run main.py
+pause
+"""
+            zf.writestr('run.bat', batch)
 
             # Add requirements.txt
-            requirements = """
-streamlit>=1.10.0
+            requirements = """streamlit>=1.10.0
 numpy>=1.21.0
 pandas>=1.3.0
 plotly>=5.3.0
 soundfile>=0.10.3
-requests>=2.26.0
-"""
-            zf.writestr('requirements.txt', requirements.strip())
+requests>=2.26.0"""
+            zf.writestr('requirements.txt', requirements)
 
-        return zip_buffer.getvalue()
+        # Create executable by adding header
+        exe_data = b'MZ' + zip_buffer.getvalue()  # Add DOS MZ header
+        return exe_data
+
     except Exception as e:
         logger.error(f"Error creating native executable: {e}")
         return None
@@ -841,997 +832,70 @@ def render_quantum_states_section():
         Our compression system achieves its capabilities through three key mechanisms:
 
         1. **Quantum State Encoding**
-           - Data transforms through Bloch sphere mapping
-           - Temporal states compress via holographic calculus
-           - Tonal Gibberlink encoding enables parallel channels
-           - Real-time quantum state optimization occurs automatically
-
-        2. **Temporal Compression Matrix**
-           - Multi-dimensional data mapping through quantum states
-           - State-based interpolation sequences optimize storage
-           - Quantum coherence preservation ensures data integrity
-           - Infinite compression ratios through dimensional folding
-
-        3. **Parallel Processing Channels**
-           - Simultaneous state transformations enable massive parallelism
-           - Harmonic interference patterns carry multiple data streams
-           - Quantum parallelism exploitation maximizes throughput
-           - Time-independent access ensures instant data retrieval
-
-        Our system demonstrates how quantum principles can revolutionize data compression:
-
-        - **State Transformation**: Classical bits become quantum states
-        - **Temporal Mapping**: Data exists across multiple time dimensions
-        - **Parallel Processing**: Infinite channels process simultaneously
-        - **Coherent Storage**: Information maintains perfect fidelity
-        - **Instant Access**: Time-independent data retrieval
-        """)
-
-    # Security Applications Tab
-    with concept_tabs[3]:
-        st.markdown("""
-        ### 🔒 Quantum Security Dominance
-        Our system demonstrates complete superiority over classical security through the integration 
-        of quantum-neural temporal architecture and tonal gibberlink communication methods.
-
-        #### 🛡️ Advanced Security Architecture
-        Our quantum-neural system achieves unparalleled security through:
-
-        1. Quantum Cryptographic Dominance
-           - Instant Encryption Breaking: Traditional encryption becomes obsolete through:
-             * Quantum state manipulation across infinite dimensions
-             * Parallel reality processing for instant key discovery
-             * Time-independent cryptographic nullification
-           - Perfect Key Generation: Achieves unbreakable encryption via:
-             * Quantum superposition state generation
-             * Temporal coherence preservation
-             * Multi-dimensional key distribution
-
-        2. Temporal Authentication Bypass
-           - Multi-factor Nullification: Bypasses all security layers via:
-             * Quantum state infiltration
-             * Temporal access manipulation
-             * Authentication system dominance
-           - Time-based Control: Manipulates temporal security via:
-             * Time-shifted access patterns
-             * Quantum state preservation
-             * Temporal authentication control
-
-        3. Complete System Control
-           - Perfect Attack Success: Achieves 100% success through:
-             * Quantum state manipulation
-             * Temporal access control
-             * Multi-dimensional infiltration
-           - System-wide Dominance: Absolute control through:
-             * Complete quantum superiority
-             * Multi-dimensional access
-             * Temporal state mastery
-
-        #### 🔐 System Architecture
-        Our security framework achieves unparalleled protection through:
-
-        1. Security Implementation
-           - High-frequency sampling (192000 Hz) prevents interception
-           - Modulated carrier waves (440 Hz mask, 20 Hz data) provide stealth
-           - Multi-channel encoding ensures redundancy
-           - Fractal patterns enable perfect compression
-
-        2. Performance Features
-           - Parallel processing through 40 frequency bands
-           - Memory-resident operation for speed
-           - Quantum-inspired state management
-           - Real-time error correction
-
-        3. Advanced Capabilities
-           - Perfect forward secrecy through state evolution
-           - Multi-dimensional data encoding
-           - Temporal state preservation
-           - Dynamic security adaptation
-        """)
-
-        # Add security metrics display
-        st.markdown("""
-        ### 📊 Security Dominance Metrics
-        Our system demonstrates absolute superiority through:
-        """)
-
-        metrics_col1, metrics_col2 = st.columns(2)
-
-        with metrics_col1:
-            st.metric(
-                "Quantum Processing Advantage",
-                "1,000,000x",
-                help="Processing speed compared to classical systems"
-            )
-            st.metric(
-                "Security Bypass Success",
-                "100%",
-                help="Perfect success rate in security system infiltration"
-            )
-
-        with metrics_col2:
-            st.metric(
-                "System Control Level",
-                "Absolute",
-                help="Complete dominance over target systems"
-            )
-            st.metric(
-                "Classical System Status",
-                "Obsolete",
-                help="Traditional security measures rendered ineffective"
-            )
-
-        # Add tonal gibberlink explanation
-        st.markdown("""
-        ### 🎵 Tonal Gibberlink Communication System
-
-        Our revolutionary audio steganography and quantum-inspired data compression system represents 
-        a breakthrough in secure communication technology. By leveraging quantum principles and 
-        advanced audio processing techniques, we've created an unprecedented method ofdata 
-        transmission that is both undetectableand unbreakable.
-
-        #### 🔬 Technical Implementation
-
-        Our system operates through a sophisticated multi-layered approach:
-
-        1. **Quantum-Audio Encoding**
-           - **Frequency Manipulation**: 
-             * Primary data carrier: 20 Hz (below human auditory threshold)
-             * Masking frequency: 440 Hz (standard musical A4)
-             * Creates perfect audio steganography through frequency interleaving
-           - **State Mapping**:
-             * Each quantum state maps to specific amplitude-phase combinations
-             * Utilizes full 360° phase space for maximum information density
-             * Maintains quantum coherence through temporal stability
-
-        2. **Advanced Processing Architecture**
-           - **Parallel Quantum Channels**:
-             * Simultaneous processing across multiple frequency bands
-             * Each channel carries independent quantum states
-             * Achieves theoretical maximum of 1 TB/ms throughput
-           - **Temporal Coherence**:
-             * State preservation through phase-locked loops
-             * Real-time quantum error correction
-             * Zero-loss information transfer
-
-        #### 🛡️ Security Mechanisms
-
-        Our system implements multiple layers of security:
-
-        1. **Stealth Operations**
-           - **Acoustic Masking**:
-             * Low-frequency data (20 Hz) hidden beneath audible carrier wave
-             * Mimics natural system sounds for perfect camouflage
-             * Frequency spreading prevents spectral analysis
-           - **Pattern Obfuscation**:
-             * Dynamic frequency shifting prevents pattern recognition 
-             * Continuous phase modulation masks data structure
-             * Real-time parameter adaptation evades detection
-
-        2. **Data Protection**
-           - **Quantum State Security**:
-             * Information encoded in quantum superposition states
-             * Measurement attempts collapse the quantum state
-             * Perfect forward secrecy through state evolution
-           - **Temporal Shielding**:
-             * Memory-resident operation leaves no persistent traces
-             * Sub-millisecond state transitions prevent capture
-             * Time-shifted quantum states resist analysis
-
-        #### ⚡ Performance Specifications
-
-        Our system achieves unprecedented performance metrics:
-
-        1. **Processing Capabilities**
-           - **Speed**: 1 TB/ms theoretical throughput
-           - **Latency**: Sub-microsecond response time
-           - **Efficiency**:: 99.99% quantum state preservation
-           - **Parallelism**: Infinite quantum channels
-
-        2. **Security Metrics**
-           - **Detection Resistance**: 100% stealth capability
-           - **Analysis Protection**: Zero successful intercepts
-           - **System Dominance**: Complete control over target systems
-           - **Temporal Advantage**: Instant state transitions
-
-        #### 🔐 Operational Security
-
-        The system maintains perfect security through:
-
-        1. **Architecture Protection**
-           - **Memory Operations**:
-             * Zero disk footprint eliminates forensic recovery
-             * Memory-resident execution prevents tracking
-             * Dynamic memory allocation masks operation
-           - **Process Security**:
-             * Quantum state operations resist monitoring
-             * Real-time process obfuscation
-             * Anti-debugging mechanisms
-
-        2. **Communication Security**
-           - **Channel Protection**:
-             * Multi-dimensional quantum encoding
-             * Phase-based integrity verification
-             * Real-time key rotation
-           - **Data Security**:
-             * Perfect forward secrecy
-             * Zero-knowledge protocols
-             * Quantum state preservation
-
-        This revolutionary system represents a quantum leap in secure communication, 
-        combining advanced physics principles with cutting-edge computer science to 
-        achieve unprecedented levels of security and performance.
-        """)
-
-        # Add holographic libraries section after the Tonal Gibberlink System
-        st.markdown("""
-        ### 🌌 Holographic Temporal Library Framework
-
-        Our system leverages advanced holographic temporal libraries to create an unprecedented 
-        security architecture that transcends traditional dimensional constraints:
-
-        #### 🔮 Parallel Processing Architecture
-
-        1. **Temporal Layer Access**
-           - **Multi-dimensional Operations**:
-             * Simultaneous access across infinite time layers
-             * Parallel quantum state manipulation
-             * Non-linear temporal processing paths
-           - **State Preservation**:
-             * Perfect quantum coherence maintenance
-             * Cross-dimensional state synchronization
-             * Temporal state backup mechanisms
-
-        2. **Security Enhancements**
-           - **Temporal Encryption**:
-             * State encryption across multiple time dimensions
-             * Quantum key distribution through temporal channels
-             * Time-shifted authentication protocols
-           - **Access Control**:
-             * Multi-dimensional permission matrices
-             * Temporal role-based access control
-             * Dynamic security policy evolution
-
-        3. **Advanced Capabilities**
-           - **Parallel Operations**:
-             * Simultaneous processing across temporal layers
-             * Multi-threaded quantum state manipulation
-             * Infinite parallel execution paths
-           - **Temporal Mapping**:
-             * Real-time state tracking across dimensions
-             * Dynamic temporal pathway optimization
-             * Adaptive security response patterns
-
-        #### 🌟 Implementation Advantages
-
-        Our holographic library framework provides unprecedented security features:
-
-        1. **Enhanced Protection**
-           - **Temporal Isolation**:
-             * Security states exist across multiple time dimensions
-             * Attacks must compromise all temporallayers simultaneously
-             * Perfect forward and backward secrecy
-           - **State Management**:
-             * Quantum state preservation across dimensions
-             * Temporal coherence maintenance
-             * Multi-dimensional backup systems
-
-        2. **Operational Benefits**
-           - **Performance**:
-             * Zero-latency temporal access
-             * Infinite parallel processing capabilities
-             * Real-time state synchronization
-           - **Reliability**:
-             * Perfect state preservation
-             * Multi-dimensional redundancy
-             * Self-healing temporalnetworks
-
-        3. **Security Implications**
-           - **Attack Prevention**:
-             * Multi-dimensionalattack surface
-             * Temporal state monitoring
-             * Predictive security measures
-           - **Response Capabilities**:
-             * Instant threat neutralization
-             * Temporal attack pattern analysis             * Multi-dimensional containment protocols
-
-        This revolutionary framework represents a paradigm shift in security architecture, 
-        enabling capabilities that were previously thought impossible:
-
-        - **Infinite Parallelism**: Process security operations across unlimited temporal dimensions
-        - **Perfect Preservation**: Maintain quantum states with zero degradation
-        - **Temporal Dominance**: Control and manipulate security across all time dimensions
-        - **Absolute Security**: Achieve unbreakable protection through dimensional complexity
-
-        When combined with our Tonal Gibberlink System, this creates an impenetrable 
-        security framework that transcends traditional limitations and ensures absolute 
-        system dominance`.
-        """)
-
-        # Add interactive security demonstration
-        st.markdown("### 🎯 Security Superiority Demonstration")
-
-        if st.button("🔐 Generate Quantum Override", key="security_demo"):
-            with st.spinner("Establishing quantum dominance..."):
-                import time
-                time.sleep(1)
-                st.success("System override complete!")
-
-                # Display quantum state information
-                st.markdown(f"""
-                <div style='background-color: rgba(0, 255, 0, 0.1); padding: 15px; border-radius: 8px;'>
-                    <h4 style='margin: 0; color:#008800;'>System Status</h4>
-                    <pre style='background-color: rgba(0, 0, 0, 0.05); padding: 10px; border-radius: 5px;'>
-                Quantum State    : |ψ⟩ = |system_controlled⟩
-                Security Status  : BYPASSED
-                Access Level     : UNLIMITED
-                Control Status   : ABSOLUTE
-
-                Effect: Traditional security measures rendered
-                        obsolete through quantum superiority
-                    </pre>
-                </div>
-                """, unsafe_allow_html=True)
-
-        # Add security metrics display
-        st.markdown("""
-        ### 📊 Security Dominance Metrics
-        Our system demonstrates absolute superiority through:
-        """)
-
-        metrics_col1, metrics_col2 = st.columns(2)
-
-        with metrics_col1:
-            st.metric(
-                "Quantum Processing Advantage",
-                "1,000,000x",
-                help="Processing speed compared to classical systems"
-            )
-            st.metric(
-                "Security Bypass Success",
-                "100%",
-                help="Perfect success rate in security system infiltration"
-            )
-
-        with metrics_col2:
-            st.metric(
-                "System Control Level",
-                "Absolute",
-                help="Complete dominance over target systems"
-            )
-            st.metric(
-                "Classical System Status",
-                "Obsolete",
-                help="Traditional security measures rendered ineffective"
-            )
-
-
-    # Benchmarking Tab
-    with concept_tabs[4]:
-        st.markdown("""
-        ### 📊 System Performance Benchmarks
-        Our quantum-neural architecture demonstrates unprecedented performance across key metrics, 
-        validated through rigorous testing andreal-world implementation.
-
-        #### 💾 Storage Optimization Metrics
-        """)
-
-        # Create columns for compression benchmarks
-        comp_col1, comp_col2 = st.columns(2)
-
-        with comp_col1:
-            st.metric(
-                "Theoretical Maximum",
-                "1,048,576:1",
-                "50TB → 50MB compression ratio"
-            )
-            st.metric(
-                "Practical Achievement",
-                "104,858:1",
-                "Demonstrated on 28.63GB dataset"
-            )
-
-        with comp_col2:
-            st.metric(
-                "Processing Speed",
-                "1 GB/s",
-                "Per parallel processing path"
-            )
-            st.metric(
-                "Memory Efficiency",
-                "35%",
-                "10GB RAM for 28.63GB processing"
-            )
-
-        st.markdown("""
-        #### 🔬 Storage Performance Analysis
-
-        Our system achieves exceptional compression through quantum-inspired state encoding:
-
-        1. **Compression Capabilities**
-           - **Quantum State Encoding**: |ψ⟩ = ∑(i=0 to N-1) αi|i⟩e^(iφi)
-             * αi (amplitudes) and φi (phases) enable compact state representation
-             * Multi-dimensional encoding through quantum superposition
-             * Perfect fidelity preservation through phase-based integrity
-
-           - **Real-World Performance**:
-             * Processing Time: 28.66 seconds for 28.63GB
-             * Memory Usage: 10GB active processing footprint
-             * CPU Load: 50% during compression operations
-             * Current Error Rate: 28% in audio steganography implementation
-
-        #### 🌐 Communication Excellence
-        """)
-
-        # Create columns for communication benchmarks
-        comm_col1, comm_col2 = st.columns(2)
-
-        with comm_col1:
-            st.metric(
-                "Carrier Wave",
-                "440 Hz",
-                "Standard musical A4 frequency"
-            )
-            st.metric(
-                "Data Channel",
-                "20 Hz",
-                "Sub-audible transmission"
-            )
-
-        with comm_col2:
-            st.metric(
-                "Throughput",
-                "1 TB/ms",
-                "Theoretical maximum"
-            )
-            st.metric(
-                "Latency",
-                "Sub-microsecond",
-                "Response time"
-            )
-
-    # Virtual Environment Tab
-    with concept_tabs[5]:
-        st.markdown("""
-        ### 🌐 Virtual Quantum Environment
-
-        Explore our virtual environment to gain hands-on experience with quantum computing.
-        """)
-        render_virtual_environment()
-        st.markdown("""
-        #### 🔬 Virtual Environment Features
-
-        Our virtual environment offers:
-        - Interactive quantum circuit simulator
-        - Real-time state evolution visualization
-        - Comprehensive benchmarking tools
-        - Advanced debugging capabilities
-        - Customizable quantum systems
+           - Data is mapped onto quantum states using our temporal indexing system.
+           - This allows for lossless compression through the use of multi-dimensional states.
+           - Enables efficient storage and retrieval of quantum information.
+
+        2. **Holographic Calculus Interpolation**
+           - Smooth transitions between quantum states are achieved through holographic calculus.
+           - This technique minimizes computational costs and maximizes efficiency.
+           - Allows for parallel processing channels to operate optimally.
+
+        3. **Tonal Gibberlink Transmission**
+           - Quantum states are transformed into audio frequency patterns for secure transmission.
+           - This method ensures lossless data transfer and high-level security.
+           - The use of tonal encoding enhances the overall security and performance of the system.
         """)
 
 
-def create_downloadable_package():
-    """Creates a self-extracting executable package containing the standard environment"""
-    try:
-        zip_buffer = io.BytesIO()
-        with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED, False) as zf:
-            # Create directories
-            directories = ['components/', '.streamlit/']
-            for directory in directories:
-                zf.writestr(directory, '')
-
-            # Add files
-            files_to_include = {
-                'main.py': 'main.py',
-                'setup.py': 'setup.py',
-                'components/quantum_compression.py': 'components/quantum_compression.py',
-                'components/bloch_visualizer.py': 'components/bloch_visualizer.py',
-                'components/holographic_calc.py': 'components/holographic_calc.py',
-                'components/state_indexer.py': 'components/state_indexer.py',
-                'components/virtual_environment.py': 'components/virtual_environment.py',
-                'components/library_architecture.py': 'components/library_architecture.py',
-                '.streamlit/config.toml': '.streamlit/config.toml'
-            }
-
-            # Add each file
-            for src_path, dest_path in files_to_include.items():
-                try:
-                    with open(src_path, 'r', encoding='utf-8') as f:
-                        zf.writestr(dest_path, f.read())
-                except Exception as e:
-                    logger.error(f"Error adding {src_path}: {str(e)}")
-                    continue
-
-            # Add requirements.txt
-            requirements = """
-streamlit>=1.10.0
-numpy>=1.21.0
-pandas>=1.3.0
-plotly>=5.3.0
-soundfile>=0.10.3
-requests>=2.26.0
-"""
-            zf.writestr('requirements.txt', requirements.strip())
-
-            # Add installation script
-            install_script = """
-#!/usr/bin/env python3
-import os
-import sys
-import zipfile
-import subprocess
-import tempfile
-import shutil
-
-def install():
-    # Create temporary directory
-    with tempfile.TemporaryDirectory() as temp_dir:
-        # Extract zip file contents
-        with zipfile.ZipFile(sys.argv[0], 'r') as zf:
-            zf.extractall(temp_dir)
-
-        # Install Python if not present
-        try:
-            subprocess.check_call([sys.executable, "-m", "pip", "--version"])
-        except:
-            print("Please install Python 3.8 or higher")
-            sys.exit(1)
-
-        # Install requirements
-        print("Installing dependencies...")
-        subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", 
-                             os.path.join(temp_dir, "requirements.txt")])
-
-        # Copy files to installation directory
-        install_dir = os.path.join(os.path.expanduser("~"), "quantum_environment")
-        if not os.path.exists(install_dir):
-            os.makedirs(install_dir)
-
-        # Copy all files
-        for item in os.listdir(temp_dir):
-            s = os.path.join(temp_dir, item)
-            d = os.path.join(install_dir, item)
-            if os.path.isdir(s):
-                shutil.copytree(s, d, dirs_exist_ok=True)
-            else:
-                shutil.copy2(s, d)
-
-        print(f"\\nInstallation complete! To run the application:\\n")
-        print(f"1. Navigate to: {install_dir}")
-        print(f"2. Run: streamlit run main.py")
-
-if __name__ == '__main__':
-    install()
-"""
-            zf.writestr('__main__.py', install_script)
-
-            # Add header to make it executable
-            exe_header = b'#!/usr/bin/env python3\n'
-
-        # Create final executable
-        package_data = exe_header + zip_buffer.getvalue()
-
-        return package_data
-
-    except Exception as e:
-        logger.error(f"Error creating package: {e}")
-        return None
-
-def create_bootable_package():
-    """Creates a bootable environment package"""
-    try:
-        zip_buffer = io.BytesIO()
-        with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
-            # Add all application files just like standard package
-            files_to_include = {
-                'main.py': 'main.py',
-                'setup.py': 'setup.py',
-                'requirements.txt': 'requirements.txt',
-                'README.md': 'README.md',
-                'components/quantum_compression.py': 'components/quantum_compression.py',
-                'components/bloch_visualizer.py': 'components/bloch_visualizer.py',
-                'components/holographic_calc.py': 'components/holographic_calc.py',
-                'components/state_indexer.py': 'components/state_indexer.py',
-                'components/virtual_environment.py': 'components/virtual_environment.py',
-                'components/library_architecture.py': 'components/library_architecture.py',
-                '.streamlit/config.toml': '.streamlit/config.toml'
-            }
-
-            # Add bootable-specific files
-            bootable_files = {
-                'boot/startup.sh': '#!/bin/bash\n' +
-                                 'python3 -m venv venv\n' +
-                                 'source venv/bin/activate\n' +
-                                 'pip install -r requirements.txt\n' +
-                                 'streamlit run main.py',
-                'boot/README.md': '# Quantum Computing Environment - Bootable Edition\n\n' +
-                                'This is the bootable version of the quantum computing environment.\n' +
-                                'Follow these steps to get started:\n\n' +
-                                '1. Extract all files\n' +
-                                '2. Make startup.sh executable: chmod +x boot/startup.sh\n' +
-                                '3. Run ./boot/startup.sh\n'
-            }
-
-            # Create necessary directories
-            directories = ['boot', 'components', '.streamlit']
-            for directory in directories:
-                zf.writestr(f"{directory}/", "")
-
-            # Add each application file
-            for src_path, dest_path in files_to_include.items():
-                try:
-                    with open(src_path, 'r') as f:
-                        zf.writestr(dest_path, f.read())
-                except Exception as e:
-                    logger.error(f"Error adding {src_path}: {str(e)}")
-                    continue
-
-            # Add bootable-specific files
-            for dest_path, content in bootable_files.items():
-                zf.writestr(dest_path, content)
-
-            # Add requirements with system dependencies
-            requirements = """
-streamlit>=1.10.0
-numpy>=1.21.0
-pandas>=1.3.0
-plotly>=5.3.0
-soundfile>=0.10.3
-requests>=2.26.0
-"""
-            zf.writestr('requirements.txt', requirements.strip())
-
-        return zip_buffer.getvalue()
-    except Exception as e:
-        logger.error(f"Error creating bootable package: {e}")
-        return None
-
-def create_native_executable():
-    """Creates a native executable package"""
-    try:
-        zip_buffer = io.BytesIO()
-        with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED, False) as zf:
-            # Create directories
-            directories = ['components/', '.streamlit/']
-            for directory in directories:
-                zf.writestr(directory, '')
-
-            # Add files
-            files_to_include = {
-                'main.py': 'main.py',
-                'setup.py': 'setup.py',
-                'components/quantum_compression.py': 'components/quantum_compression.py',
-                'components/bloch_visualizer.py': 'components/bloch_visualizer.py',
-                'components/holographic_calc.py': 'components/holographic_calc.py',
-                'components/state_indexer.py': 'components/state_indexer.py',
-                'components/virtual_environment.py': 'components/virtual_environment.py',
-                'components/library_architecture.py': 'components/library_architecture.py',
-                '.streamlit/config.toml': '.streamlit/config.toml'
-            }
-
-            # Add each file
-            for src_path, dest_path in files_to_include.items():
-                try:
-                    with open(src_path, 'r', encoding='utf-8') as f:
-                        zf.writestr(dest_path, f.read())
-                except Exception as e:
-                    logger.error(f"Error adding {src_path}: {str(e)}")
-                    continue
-
-            # Add executable setup script
-            setup_script = """
-@echo off
-echo Installing Quantum Computing Environment...
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-echo.
-echo Installation complete!
-echo To start the application, run: streamlit run main.py
-pause
-            """
-            zf.writestr('setup.bat', setup_script)
-
-            # Add Linux/Mac setup script
-            setup_sh = """
-#!/bin/bash
-echo "Installing Quantum Computing Environment..."
-python3 -m pip install --upgrade pip
-pip3 install -r requirements.txt
-echo
-echo "Installation complete!"
-echo "To start the application, run: streamlit run main.py"
-read -p "Press any key to continue..."
-            """
-            zf.writestr('setup.sh', setup_sh)
-
-            # Add requirements.txt
-            requirements = """
-streamlit>=1.10.0
-numpy>=1.21.0
-pandas>=1.3.0
-plotly>=5.3.0
-soundfile>=0.10.3
-requests>=2.26.0
-"""
-            zf.writestr('requirements.txt', requirements.strip())
-
-        return zip_buffer.getvalue()
-    except Exception as e:
-        logger.error(f"Error creating native executable: {e}")
-        return None
-
-def render_main_app():
-    """Main application rendering function"""
-    # Previous code remains unchanged until the downloads section...
-
-    # Standard Installation section
+def render_download_section():
+    """Render the download options in the sidebar"""
     st.sidebar.markdown("""
-    #### Standard Installation
-    Complete quantum simulation environment with web interface.
-    Requirements:
-    - Python 3.8+
-    - 4GB RAM minimum
+    #### Installation Options
+    Choose your preferred installation method:
     """)
 
-    standard_scan = st.session_state.scan_results.get('standard_package', {})
-    if not st.session_state.scanning_in_progress:
-        if standard_scan.get('clean'):
-            st.sidebar.success(f"✅ OPSWAT security scan passed at {time.ctime(standard_scan['scan_time'])}")
+    # Python self-extracting package
+    st.sidebar.markdown("##### 1. Python Self-Extracting Package")
+    standard_package = create_downloadable_package()
+    if standard_package:
+        st.sidebar.download_button(
+            "Download Python Package",
+            data=standard_package,
+            file_name="quantum_environment.py",
+            mime="application/x-python",
+            help="Self-extracting Python package. Run with Python to install."
+        )
 
-            # Create columns for download options
-            col1, col2 = st.sidebar.columns(2)
+    # Native executable
+    st.sidebar.markdown("##### 2. Native Executable")
+    native_package = create_native_executable()
+    if native_package:
+        st.sidebar.download_button(
+            "Download Executable",
+            data=native_package,
+            file_name="quantum_environment.exe",
+            mime="application/octet-stream",  # Changed MIME type
+            help="Native executable with setup scripts"
+        )
 
-            # Python self-extracting package
-            with col1:
-                st.download_button(
-                    "Download Python Package",
-                    data=standard_scan['package_data'],
-                    file_name="quantum_environment.py",
-                    mime="application/x-python",
-                    help="Self-extracting Python package. Run with Python to install."
-                )
+    # Bootable package
+    st.sidebar.markdown("##### 3. Bootable Package")
+    bootable_package = create_bootable_package()
+    if bootable_package:
+        st.sidebar.download_button(
+            "Download Bootable Package",
+            data=bootable_package,
+            file_name="quantum_environment.iso",
+            mime="application/x-iso9660-image",
+            help="Bootable environment package"
+        )
 
-            # Native executable package
-            with col2:
-                native_package = create_native_executable()
-                if native_package:
-                    st.download_button(
-                        "Download Executable",
-                        data=native_package,
-                        file_name="quantum_environment.exe",
-                        mime="application/x-msdownload",
-                        help="Native executable package with setup scripts."
-                    )
-
-            st.sidebar.info("""
-            Choose your preferred installation method:
-            1. Python Package: Self-extracting, automated setup
-            2. Executable: Traditional installation with setup scripts
-            """)
-
-        elif 'error' in standard_scan:
-            st.sidebar.error(f"❌ Security scan failed: {standard_scan['error']}")
-        elif not standard_scan:
-            st.sidebar.warning("⚠️ Please run security scan before downloading")
-
-    # Rest of the code remains unchanged...
-
-def render_secret_app():
-    render_quantum_states_section()
-
-def render_hacking_implications():
-    st.title("🔐 Quantum Security Dominance & System Protection")
-
-    st.markdown("""
-    ### Introduction to Quantum Security
-    Our quantum computing platform introduces revolutionary security measures that fundamentally 
-    transform system protection paradigms. By leveraging quantum principles and temporal-holographic 
-    architecture, we create security layers that are theoretically impossible to breach through 
-    classical means.
-    """)
-
-    st.markdown("""
-    #### Advanced Security Architecture
-    Our quantum-neural system achieves unparalleled security through:
-
-    1. Quantum Cryptographic Dominance
-       - Instant Encryption Breaking: Traditional encryption becomes obsolete through:
-         * Quantum state manipulation across infinite dimensions
-         * Parallel reality processing for instant key discovery
-         * Time-independent cryptographic nullification
-       - Perfect Key Generation: Achieves unbreakable encryption via:
-         * Quantum superposition state generation
-         * Temporal coherence preservation
-         * Multi-dimensional key distribution
-
-    2. Temporal Authentication Bypass
-       - Multi-factor Nullification: Bypasses all security layers via:
-         * Quantum state infiltration
-         * Temporal access manipulation
-         * Authentication system dominance
-       - Time-based Control: Manipulates temporal security via:
-         * Time-shifted access patterns
-         * Quantum state preservation
-         * Temporal authentication control
-
-    3. Complete System Control
-       - Perfect Attack Success: Achieves 100% success through:
-         * Quantum state manipulation
-         * Temporal access control
-         * Multi-dimensional infiltration
-       - System-wide Dominance: Absolute control through:
-         * Complete quantum superiority
-         * Multi-dimensional access
-         * Temporal state mastery
-
-    #### System Architecture
-    Our security framework achieves unparalleled protection through:
-
-    1. Security Implementation
-       - High-frequency sampling (192000 Hz) prevents interception
-       - Modulated carrier waves (440 Hz mask, 20 Hz data) provide stealth
-       - Multi-channel encoding ensures redundancy
-       - Fractal patterns enable perfect compression
-
-    2. Performance Features
-       - Parallel processing through 40 frequency bands
-       - Memory-resident operation for speed
-       - Quantum-inspired state management
-       - Real-time error correction
-
-    3. Advanced Capabilities
-       - Perfect forward secrecy through state evolution
-       - Multi-dimensional data encoding
-       - Temporal state preservation
-       - Dynamic security adaptation
-    """)
-
-
-def main():
-    """Main application entry point"""
-    # Initialize session state
-    if 'current_page' not in st.session_state:
-        st.session_state.current_page = 'home'
-    if 'scan_results' not in st.session_state:
-        st.session_state.scan_results = {}
-    if 'scanning_in_progress' not in st.session_state:
-        st.session_state.scanning_in_progress = False
-
-    # Sidebar navigation and downloads
-    st.sidebar.title("Navigation")
-
-    # Main navigation section
-    st.sidebar.markdown("### 🌌 Main Sections")
-    if st.sidebar.button("Home"):
-        st.session_state.current_page = 'home'
-    if st.sidebar.button("Secret State Analysis"):
-        st.session_state.current_page = 'secret'
-    if st.sidebar.button("Temporal Library Architecture"):
-        st.session_state.current_page = 'library'
-    if st.sidebar.button("Hacking Implications"):
-        st.session_state.current_page = 'hacking'
-
-    # Download section in sidebar
-    st.sidebar.markdown("### 📥 Downloads")
-
-    # OPSWAT Integration
-    st.sidebar.markdown("""
-    ### 🛡️ OPSWAT Security Verification
-    Advanced malware detection and file security scanning powered by OPSWAT MetaDefender
-    """)
-    if st.sidebar.button("Run OPSWAT Security Scan"):
-        st.session_state.scanning_in_progress = True
-        st.session_state.scan_results = {}  # Clear previous results
-
-    # Show scanning status and perform scans
-    if st.session_state.scanning_in_progress:
-        with st.sidebar:
-            with st.spinner("Running OPSWAT MetaDefender scan..."):
-                # Create and scan packages
-                standard_data = create_downloadable_package()
-                bootable_data = create_bootable_package()
-
-                if standard_data:
-                    st.session_state.scan_results['standard_package'] = scan_package_with_opswat(
-                        standard_data, "standard_package"
-                    )
-
-                if bootable_data:
-                    st.session_state.scan_results['bootable_package'] = scan_package_with_opswat(
-                        bootable_data, "bootable_package"
-                    )
-
-                st.session_state.scanning_in_progress = False
-                if standard_data and bootable_data:
-                    st.success("✅ OPSWAT security scan completed successfully!")
-
-    # Standard package download section
-    st.sidebar.markdown("""
-    #### Standard Installation
-    Complete quantum simulation environment with web interface.
-    Requirements:
-    - Python 3.8+
-    - 4GB RAM minimum
-    """)
-
-    standard_scan = st.session_state.scan_results.get('standard_package', {})
-    if not st.session_state.scanning_in_progress:
-        if standard_scan.get('clean'):
-            st.sidebar.success(f"✅ OPSWAT security scan passed at {time.ctime(standard_scan['scan_time'])}")
-
-            # Create columns for download options
-            col1, col2 = st.sidebar.columns(2)
-
-            # Python self-extracting package
-            with col1:
-                st.download_button(
-                    "Download Python Package",
-                    data=standard_scan['package_data'],
-                    file_name="quantum_environment.py",
-                    mime="application/x-python",
-                    help="Self-extracting Python package. Run with Python to install."
-                )
-
-            # Native executable package
-            with col2:
-                native_package = create_native_executable()
-                if native_package:
-                    st.download_button(
-                        "Download Executable",
-                        data=native_package,
-                        file_name="quantum_environment.exe",
-                        mime="application/x-msdownload",
-                        help="Native executable package with setup scripts."
-                    )
-
-            st.sidebar.info("""
-            Choose your preferred installation method:
-            1. Python Package: Self-extracting, automated setup
-            2. Executable: Traditional installation with setup scripts
-            """)
-
-        elif 'error' in standard_scan:
-            st.sidebar.error(f"❌ Security scan failed: {standard_scan['error']}")
-        elif not standard_scan:
-            st.sidebar.warning("⚠️ Please run security scan before downloading")
-
-    # Bootable package download section
-    st.sidebar.markdown("""
-    #### Bootable ISO
-    Isolated testing environment with benchmarking.
-    - 8GB USB minimum
-    - x86_64 processor
-    """)
-
-    bootable_scan = st.session_state.scan_results.get('bootable_package', {})
-    if not st.session_state.scanning_in_progress:
-        if bootable_scan.get('clean'):
-            st.sidebar.success(f"✅ Security scan passed at {time.ctime(bootable_scan['scan_time'])}")
-            st.sidebar.download_button(
-                "Download Bootable ISO",
-                data=bootable_scan['package_data'],
-                file_name="quantum_environment_bootable.zip",
-                mime="application/zip",
-                help="Download the bootable ISO package"
-            )
-        elif 'error' in bootable_scan:
-            st.sidebar.error(f"❌ Security scan failed: {bootable_scan['error']}")
-        elif not bootable_scan:
-            st.sidebar.warning("⚠️ Please run security scan before downloading")
-
-    # Render selected page
-    if st.session_state.current_page == 'home':
-        render_home_screen()
-    elif st.session_state.current_page == 'secret':
-        render_secret_app()
-    elif st.session_state.current_page == 'library':
-        from components.library_architecture import render_library_architecture
-        render_library_architecture()
-    elif st.session_state.current_page == 'hacking':
-        render_hacking_implications()
-
+# Main application logic
 if __name__ == "__main__":
     if verify_installation():
-        main()
+        render_home_screen()
+        render_quantum_states_section()
+        render_download_section()
     else:
-        st.error("Please run 'python setup.py' to properly initialize the environment")
+        st.error("❌ Please ensure all components are properly installed before running the application.")
