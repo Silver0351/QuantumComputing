@@ -4,7 +4,7 @@ from components.state_indexer import content_mapper, StateIndexManager
 from components.bloch_visualizer import render_bloch_network, render_quantum_bloch_sphere
 from components.holographic_calc import render_holographic_calc, IsomorphicNodeNetwork, CoherenceMonitor
 from components.quantum_compression import render_compression_demo
-from components.virtual_environment import render_virtual_environment
+from components.virtual_environment import render_virtual_environment, render_coherence_superiority_tab
 import logging
 
 # Initialize global instances
@@ -452,6 +452,40 @@ def get_performance_metrics():
         'system_resources': initialize_system_resources(),
         'current_metrics': load_system_metrics()
     }
+
+# Create main navigation
+st.sidebar.title("Navigation")
+pages = {
+    "Home": "🏠",
+    "Coherence Superiority": "🌟",
+    "Quantum Visualization": "📊",
+    "Data Processing": "💾",
+    "System Architecture": "🔧"
+}
+
+# Navigation selection
+selection = st.sidebar.radio(
+    "Go to",
+    list(pages.keys()),
+    format_func=lambda x: f"{pages[x]} {x}"
+)
+
+# Render selected page
+if selection == "Home":
+    st.title("🌌 Quantum Computing Educational Platform")
+    render_virtual_environment()
+elif selection == "Coherence Superiority":
+    st.title("🌟 Quantum Coherence Superiority")
+    render_coherence_superiority_tab()
+elif selection == "Quantum Visualization":
+    st.title("📊 Quantum State Visualization")
+    render_bloch_network()
+elif selection == "Data Processing":
+    st.title("💾 Quantum Data Processing")
+    render_compression_demo()
+elif selection == "System Architecture":
+    st.title("🔧 System Architecture")
+    render_holographic_calc()
 
 def scan_package_with_opswat(package_data: bytes, package_name: str) -> dict:
     """Scan package with OPSWAT before allowing download"""
