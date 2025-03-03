@@ -445,6 +445,85 @@ def get_performance_metrics():
         'current_metrics': load_system_metrics()
     }
 
+def scan_package_with_opswat(package_data: bytes, package_name: str) -> dict:
+    """Scan package with OPSWAT before allowing download"""
+    try:
+        logger.info(f"Scanning package {package_name} with OPSWAT MetaDefender")
+
+        # Import required libraries
+        import requests
+        import hashlib
+        import os
+
+        # Get OPSWAT API key from environment
+        api_key = os.getenv('OPSWAT_API_KEY')
+        if not api_key:
+            raise ValueError("OPSWAT API key not found in environment")
+
+        # Calculate file hash
+        file_hash = hashlib.sha256(package_data).hexdigest()
+
+        # OPSWAT API endpoints
+        base_url = "https://api.metadefender.com/v4"
+        headers = {
+            "apikey": api_key,
+            "Content-Type": "application/octet-stream"
+        }
+
+        # First check if file was already scanned
+        hash_lookup_url = f"{base_url}/hash/{file_hash}"
+        response = requests.get(hash_lookup_url, headers=headers)
+
+        if response.status_code == 404:  # File not previously scanned
+            # Upload file for scanning
+            scan_url = f"{base_url}/file"
+            response = requests.post(
+                scan_url,
+                headers=headers,
+                data=package_data
+            )
+
+            if response.status_code != 200:
+                raise Exception(f"Failed to initiate scan: {response.text}")
+
+            data_id = response.json().get("data_id")
+
+            # Poll for results (wait up to 30 seconds)
+            for _ in range(30):
+                result_url = f"{base_url}/file/{data_id}"
+                result = requests.get(result_url, headers=headers)
+
+                if result.status_code == 200:
+                    scan_result = result.json()
+                    if scan_result.get("scan_results", {}).get("progress_percentage") == 100:
+                        break
+
+                time.sleep(1)
+
+            scan_data = result.json()
+        else:  # File was previously scanned
+            scan_data = response.json()
+
+        # Process scan results
+        scan_results = scan_data.get("scan_results", {})
+        total_avs = scan_results.get("total_avs", 0)
+        total_detected = scan_results.get("total_detected", 0)
+
+        return {
+            'scanned': True,
+            'clean': total_detected == 0,
+            'scan_time': time.time(),
+            'threats_found': total_detected,
+            'engines_used': total_avs,
+            'package_data': package_data  # Store the package data with scan results
+        }
+    except Exception as e:
+        logger.error(f"OPSWAT scan failed: {e}")
+        return {
+            'scanned': False,
+            'error': str(e)
+        }
+
 def render_home_screen():
     """Render the home screen with cached metrics"""
     st.title("🌌 Quantum Computing Educational Platform")
@@ -464,11 +543,35 @@ def render_home_screen():
             # Create the package
             package_data = create_native_executable()
             if package_data:
-                # Convert to base64 for download
-                b64 = base64.b64encode(package_data).decode()
-                href = f'<a href="data:application/octet-stream;base64,{b64}" download="QuantumPlatform.exe">Click here to download if it doesn\'t start automatically</a>'
-                st.sidebar.markdown(href, unsafe_allow_html=True)
-                st.sidebar.success("✅ Download started! Run the executable to install.")
+                # Scan package before allowing download
+                scan_results = scan_package_with_opswat(package_data, "QuantumPlatform.exe")
+                
+                if scan_results['scanned'] and scan_results['clean']:
+                    # Calculate hash for verification
+                    file_hash = hashlib.sha256(package_data).hexdigest()
+                    
+                    # Convert to base64 for download
+                    b64 = base64.b64encode(package_data).decode()
+                    href = f'<a href="data:application/octet-stream;base64,{b64}" download="QuantumPlatform.exe">Click here to download if it doesn\'t start automatically</a>'
+                    
+                    st.sidebar.markdown(href, unsafe_allow_html=True)
+                    st.sidebar.success("✅ Download started! Run the executable to install.")
+                    
+                    # Show hash and handling instructions
+                    st.sidebar.info(f"""
+                    File Hash (SHA-256): {file_hash[:16]}...
+                    
+                    If you see an "untrusted source" warning:
+                    - Windows: Right-click > Properties > Check 'Unblock' > Apply
+                    - Mac: Run 'xattr -d com.apple.quarantine QuantumPlatform.exe' in Terminal
+                    
+                    The file has been verified clean by {scan_results['engines_used']} security engines.
+                    """)
+                else:
+                    if not scan_results['scanned']:
+                        st.sidebar.error(f"❌ Security scan failed: {scan_results.get('error', 'Unknown error')}")
+                    else:
+                        st.sidebar.error(f"❌ Security scan detected {scan_results['threats_found']} potential issues")
             else:
                 st.sidebar.error("❌ Failed to create executable package")
         except Exception as e:
