@@ -24,6 +24,31 @@ st.set_page_config(
     layout="wide"
 )
 
+@st.cache_resource(ttl=3600)  # Cache for 1 hour
+def initialize_system_resources():
+    """Initialize system-level resources with caching"""
+    logger.info("Initializing system resources...")
+    try:
+        return {
+            'system_info': {
+                'cpu_count': psutil.cpu_count(),
+                'memory_total': psutil.virtual_memory().total,
+                'platform': psutil.platform()
+            }
+        }
+    except Exception as e:
+        logger.error(f"Failed to initialize system resources: {e}")
+        return None
+
+@st.cache_data(ttl=300)  # Cache for 5 minutes
+def load_system_metrics():
+    """Load current system metrics with caching"""
+    return {
+        'cpu_percent': psutil.cpu_percent(interval=1),
+        'memory_percent': psutil.virtual_memory().percent,
+        'timestamp': time.time()
+    }
+
 def verify_installation():
     """Verify that all components are properly initialized"""
     try:
@@ -412,9 +437,33 @@ requests>=2.26.0
         logger.error(f"Error creating native executable: {e}")
         return None
 
+@st.cache_data(ttl=60)  # Cache for 1 minute
+def get_performance_metrics():
+    """Get current performance metrics with caching"""
+    return {
+        'system_resources': initialize_system_resources(),
+        'current_metrics': load_system_metrics()
+    }
+
 def render_home_screen():
-    """Render the home screen with platform overview"""
+    """Render the home screen with cached metrics"""
     st.title("🌌 Quantum Computing Educational Platform")
+    
+    # Get cached metrics
+    metrics = get_performance_metrics()
+    
+    # Display system information
+    if metrics['system_resources']:
+        st.sidebar.markdown("### 💻 System Information")
+        st.sidebar.write(metrics['system_resources'])
+    
+    # Display current metrics
+    if metrics['current_metrics']:
+        col1, col2 = st.columns(2)
+        with col1:
+            st.metric("CPU Usage", f"{metrics['current_metrics']['cpu_percent']}%")
+        with col2:
+            st.metric("Memory Usage", f"{metrics['current_metrics']['memory_percent']}%")
 
     st.markdown("""
     ## Welcome to the Future of Quantum Computing Education
@@ -584,14 +633,17 @@ def render_home_screen():
     visualization and simulation tools.
     """)
 
-    # Add redeployment button
+    # Add redeployment button with cache invalidation
     st.sidebar.markdown("---")
     st.sidebar.markdown("### 🚀 Deployment Controls")
     if st.sidebar.button("Redeploy Platform", 
                         help="Click to redeploy the platform with latest changes",
                         key="redeploy_btn"):
         st.sidebar.info("🔄 Initiating redeployment...")
-        # Force a full page rerun to reload all components
+        # Clear all caches
+        st.cache_data.clear()
+        st.cache_resource.clear()
+        # Force a full page rerun
         st.experimental_rerun()
 
 
