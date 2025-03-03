@@ -27,6 +27,10 @@
             line-height: 1.5;
             color: #aaa;
         }
+        .node-string {
+            color: #0f0;
+            font-family: monospace;
+        }
         h1 {
             color: #0ff;
         }
@@ -36,14 +40,17 @@
     <h1>Quantum State Holographic Mapping</h1>
     <canvas id="holographyCanvas" width="500" height="500"></canvas>
     <div id="info">
-        <p>Drag the <span style="color: red;">red</span> and <span style="color: blue;">blue</span> points to observe quantum state transitions through holographic mapping.</p>
-        <p><strong>Geodesic Length:</strong> <span id="lengthDisplay">0</span> units</p>
-        <p>This visualization demonstrates our system's quantum state mapping through bulk-boundary correspondence. The disk represents the quantum state space, with the boundary showing observable states. The <span style="color: green;">green line</span> represents the quantum state transition pathway, optimized through holographic calculus interpolation.</p>
+        <p>Manipulate quantum states through isomorphic node string networks:</p>
+        <p><strong>Active Node Strings:</strong> <span id="nodeStrings" class="node-string">Initializing...</span></p>
+        <p><strong>Temporal Flux:</strong> <span id="fluxValue">0.00</span> units</p>
+        <p><strong>Network Coherence:</strong> <span id="coherenceValue">100%</span></p>
     </div>
     <script>
         const canvas = document.getElementById('holographyCanvas');
         const ctx = canvas.getContext('2d');
-        const lengthDisplay = document.getElementById('lengthDisplay');
+        const nodeStrings = document.getElementById('nodeStrings');
+        const fluxValue = document.getElementById('fluxValue');
+        const coherenceValue = document.getElementById('coherenceValue');
 
         const width = canvas.width;
         const height = canvas.height;
@@ -51,9 +58,25 @@
         const centerY = height / 2;
         const radius = 200;
 
-        let theta1 = 0;          // Angle for the red point
-        let theta2 = Math.PI / 2; // Angle for the blue point
-        let dragging = null;      // Tracks which point is being dragged
+        let theta1 = 0;
+        let theta2 = Math.PI / 2;
+        let dragging = null;
+        let nodes = new Set();
+
+        function generateNodeId() {
+            return Math.random().toString(36).substr(2, 9);
+        }
+
+        function updateNodeStrings() {
+            const nodeList = Array.from(nodes).join(', ');
+            nodeStrings.textContent = nodeList || 'No active nodes';
+        }
+
+        function calculateFlux(x1, y1, x2, y2) {
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            return Math.sqrt(dx * dx + dy * dy) / radius;
+        }
 
         function draw() {
             // Clear canvas
@@ -72,15 +95,28 @@
             const p2X = centerX + radius * Math.cos(theta2);
             const p2Y = centerY + radius * Math.sin(theta2);
 
-            // Draw quantum state transition path
+            // Draw isomorphic node string paths
             ctx.beginPath();
             ctx.moveTo(p1X, p1Y);
-            ctx.lineTo(p2X, p2Y);
+
+            // Create curved path for node string visualization
+            const cp1x = (p1X + p2X) / 2 - (p2Y - p1Y) * 0.2;
+            const cp1y = (p1Y + p2Y) / 2 + (p2X - p1X) * 0.2;
+
+            ctx.quadraticCurveTo(cp1x, cp1y, p2X, p2Y);
             ctx.strokeStyle = '#0f0';
-            ctx.lineWidth = 3;
+            ctx.lineWidth = 2;
             ctx.stroke();
 
-            // Draw boundary points
+            // Draw glowing effect for quantum coherence
+            ctx.beginPath();
+            ctx.moveTo(p1X, p1Y);
+            ctx.quadraticCurveTo(cp1x, cp1y, p2X, p2Y);
+            ctx.strokeStyle = 'rgba(0, 255, 0, 0.2)';
+            ctx.lineWidth = 6;
+            ctx.stroke();
+
+            // Draw quantum state points
             ctx.beginPath();
             ctx.arc(p1X, p1Y, 5, 0, 2 * Math.PI);
             ctx.fillStyle = 'red';
@@ -91,13 +127,23 @@
             ctx.fillStyle = 'blue';
             ctx.fill();
 
-            // Calculate and display transition length
-            const deltaTheta = Math.abs(theta2 - theta1);
-            const length = 2 * radius * Math.sin(deltaTheta / 2);
-            lengthDisplay.textContent = length.toFixed(2);
+            // Update metrics
+            const flux = calculateFlux(p1X, p1Y, p2X, p2Y);
+            fluxValue.textContent = flux.toFixed(2);
+
+            const coherence = Math.max(0, 100 - (flux * 50));
+            coherenceValue.textContent = coherence.toFixed(1) + '%';
+
+            // Generate new node if needed
+            if (Math.random() < 0.05 && nodes.size < 5) {
+                nodes.add(generateNodeId());
+                updateNodeStrings();
+            }
         }
 
+        // Initialize visualization
         draw();
+        setInterval(draw, 50); // Update at 20fps for smooth animation
 
         // Event handlers
         canvas.addEventListener('mousedown', (e) => {
@@ -128,6 +174,12 @@
                     theta1 = angle;
                 } else if (dragging === 2) {
                     theta2 = angle;
+                }
+
+                // Generate new node on significant movement
+                if (Math.random() < 0.1 && nodes.size < 5) {
+                    nodes.add(generateNodeId());
+                    updateNodeStrings();
                 }
                 draw();
             }

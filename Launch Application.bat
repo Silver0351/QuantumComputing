@@ -1,0 +1,3 @@
+@echo off
+echo Starting Application...
+python auto_installer.py
