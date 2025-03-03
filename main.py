@@ -142,14 +142,13 @@ def render_home_screen():
     # Serial index identifier for this page
     page_index = "home_main_0001"
     
-    # Cache key construction using serial syntax
-    cache_key = f"page_{page_index}_{int(time.time() / 300)}"  # 5-minute cache segments
-    
-    @st.cache_data(ttl=300, key=cache_key)
-    def get_cached_content():
+    @st.cache_data(ttl=300)
+    def get_cached_content(timestamp_segment: int):
+        """Get cached content with timestamp-based versioning"""
         content = {
             'metrics': get_performance_metrics(),
-            'timestamp': time.time()
+            'timestamp': time.time(),
+            'cache_segment': timestamp_segment
         }
         # Create checkpoint for this page state
         checkpoint_index = st.session_state.state_manager.create_page_checkpoint(
@@ -159,8 +158,11 @@ def render_home_screen():
         content['checkpoint_index'] = checkpoint_index
         return content
 
+    # Get current time segment (5-minute intervals)
+    current_segment = int(time.time() / 300)
+    
     # Get cached data
-    cached_data = get_cached_content()
+    cached_data = get_cached_content(current_segment)
     metrics = cached_data['metrics']
     
     # Verify checkpoint coherence
@@ -171,8 +173,12 @@ def render_home_screen():
         logger.warning(f"Checkpoint validation failed for {page_index}")
         # Force cache refresh
         st.cache_data.clear()
-        cached_data = get_cached_content()
+        cached_data = get_cached_content(current_segment)
         metrics = cached_data['metrics']
+        
+    # Log state for debugging
+    logger.info(f"Rendering home screen with checkpoint: {cached_data.get('checkpoint_index')}")
+    logger.info(f"Cache segment: {current_segment}")
 
     # Serial page structure 
     st.title("🌌 Quantum Computing Educational Platform")
