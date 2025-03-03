@@ -126,12 +126,20 @@ def create_downloadable_package():
     """Creates a zip file containing the standard environment"""
     try:
         zip_buffer = io.BytesIO()
-        with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
+        with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED, False) as zf:  # False for allowZip64
+            # Create necessary directories first
+            directories = [
+                'components/',
+                '.streamlit/',
+            ]
+
+            for directory in directories:
+                zf.writestr(directory, '')  # Create empty directory entries
+
             # Add main application files
             files_to_include = {
                 'main.py': 'main.py',
                 'setup.py': 'setup.py',
-                'requirements.txt': 'requirements.txt',
                 'README.md': 'README.md'
             }
 
@@ -156,13 +164,14 @@ def create_downloadable_package():
             # Add each file to the zip
             for src_path, dest_path in all_files.items():
                 try:
-                    with open(src_path, 'r') as f:
-                        zf.writestr(dest_path, f.read())
+                    with open(src_path, 'r', encoding='utf-8') as f:
+                        content = f.read()
+                        zf.writestr(dest_path, content)
                 except Exception as e:
                     logger.error(f"Error adding {src_path}: {str(e)}")
                     continue
 
-            # Add a requirements.txt file with necessary dependencies
+            # Add requirements.txt with dependencies
             requirements = """
 streamlit>=1.10.0
 numpy>=1.21.0
@@ -170,10 +179,58 @@ pandas>=1.3.0
 plotly>=5.3.0
 soundfile>=0.10.3
 requests>=2.26.0
-            """
+"""
             zf.writestr('requirements.txt', requirements.strip())
 
-        return zip_buffer.getvalue()
+            # Add installation instructions
+            readme_content = """
+# Quantum Computing Environment - Standard Installation
+
+This package contains the standard installation of the Quantum Computing Educational Platform.
+
+## Installation Instructions
+
+1. Extract all files maintaining the directory structure
+2. Install Python 3.8 or higher if not already installed
+3. Install dependencies:
+   ```
+   pip install -r requirements.txt
+   ```
+4. Run the application:
+   ```
+   streamlit run main.py
+   ```
+
+## System Requirements
+- Python 3.8+
+- 4GB RAM minimum
+- Modern web browser
+
+## Directory Structure
+- main.py: Main application file
+- components/: Quantum computing components
+- .streamlit/: Streamlit configuration
+- requirements.txt: Python dependencies
+"""
+            zf.writestr('README.md', readme_content)
+
+        package_data = zip_buffer.getvalue()
+
+        # Scan package with OPSWAT
+        scan_results = scan_package_with_opswat(package_data, "standard_package")
+        if not scan_results.get('scanned'):
+            st.error("Security scan failed. Package not available for download.")
+            return None
+        if not scan_results.get('clean'):
+            st.error("Security scan detected issues. Package not available for download.")
+            return None
+
+        # Store scan results in session state
+        if 'scan_results' not in st.session_state:
+            st.session_state.scan_results = {}
+        st.session_state.scan_results['standard_package'] = scan_results
+
+        return package_data
     except Exception as e:
         logger.error(f"Error creating package: {e}")
         return None
@@ -213,6 +270,11 @@ def create_bootable_package():
                                 '3. Run ./boot/startup.sh\n'
             }
 
+            # Create necessary directories
+            directories = ['boot', 'components', '.streamlit']
+            for directory in directories:
+                zf.writestr(f"{directory}/", "")
+
             # Add each application file
             for src_path, dest_path in files_to_include.items():
                 try:
@@ -234,7 +296,7 @@ pandas>=1.3.0
 plotly>=5.3.0
 soundfile>=0.10.3
 requests>=2.26.0
-            """
+"""
             zf.writestr('requirements.txt', requirements.strip())
 
         return zip_buffer.getvalue()
@@ -837,8 +899,8 @@ def render_quantum_states_section():
 
         Our revolutionary audio steganography and quantum-inspired data compression system represents 
         a breakthrough in secure communication technology. By leveraging quantum principles and 
-        advanced audio processing techniques, we've created an unprecedented method of data 
-        transmission that is both undetectable and unbreakable.
+        advanced audio processing techniques, we've created an unprecedented method ofdata 
+transmission that is both undetectableand unbreakable.
 
         #### 🔬 Technical Implementation
 
@@ -1225,6 +1287,11 @@ def create_bootable_package():
                                 '3. Run ./boot/startup.sh\n'
             }
 
+            # Create necessary directories
+            directories = ['boot', 'components', '.streamlit']
+            for directory in directories:
+                zf.writestr(f"{directory}/", "")
+
             # Add each application file
             for src_path, dest_path in files_to_include.items():
                 try:
@@ -1246,7 +1313,7 @@ pandas>=1.3.0
 plotly>=5.3.0
 soundfile>=0.10.3
 requests>=2.26.0
-            """
+"""
             zf.writestr('requirements.txt', requirements.strip())
 
         return zip_buffer.getvalue()
