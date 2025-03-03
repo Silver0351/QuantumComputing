@@ -2,10 +2,18 @@ import streamlit as st
 import numpy as np
 from components.state_indexer import content_mapper, StateIndexManager
 from components.bloch_visualizer import render_bloch_network, render_quantum_bloch_sphere
-from components.holographic_calc import render_holographic_calc
+from components.holographic_calc import render_holographic_calc, IsomorphicNodeNetwork, CoherenceMonitor
 from components.quantum_compression import render_compression_demo
 from components.virtual_environment import render_virtual_environment
 import logging
+
+# Initialize global instances
+node_network = IsomorphicNodeNetwork()
+coherence_monitor = CoherenceMonitor()
+
+# Initialize session state
+if 'coherence_monitor' not in st.session_state:
+    st.session_state.coherence_monitor = coherence_monitor
 import base64
 import zipfile
 import io
