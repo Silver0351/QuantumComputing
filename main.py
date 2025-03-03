@@ -10,6 +10,8 @@ import zipfile
 import hashlib
 import base64
 from typing import Dict, Any
+from queue import Queue
+from threading import Lock
 from components.state_indexer import content_mapper, StateIndexManager
 from components.state_manager import StateManager
 from components.bloch_visualizer import render_bloch_network, render_quantum_bloch_sphere, render_quantum_states_section
@@ -161,9 +163,18 @@ def render_home_screen():
     # Get current time segment (5-minute intervals)
     current_segment = int(time.time() / 300)
     
-    # Get cached data
-    cached_data = get_cached_content(current_segment)
-    metrics = cached_data['metrics']
+    # Get cached data with background update handling
+    with st.session_state.update_lock:
+        cached_data = get_cached_content(current_segment)
+        metrics = cached_data['metrics']
+        
+        # Check for pending structure updates
+        if not st.session_state.pending_updates.empty():
+            update = st.session_state.pending_updates.get()
+            handle_structure_update(
+                update['old_index'],
+                update['new_structure']
+            )
     
     # Verify checkpoint coherence
     checkpoint_valid = st.session_state.state_manager.verify_checkpoint_coherence(
@@ -182,6 +193,24 @@ def render_home_screen():
 
     # Serial page structure 
     st.title("🌌 Quantum Computing Educational Platform")
+
+    # Add debug information section for development
+    with st.expander("🔧 State Debug Information", expanded=False):
+        st.write("Current Checkpoint:", cached_data.get('checkpoint_index'))
+        st.write("Cache Segment:", current_segment)
+        st.write("Coherence Valid:", checkpoint_valid)
+        st.write("Statistical Distribution:")
+        if metrics['current_metrics']:
+            st.write("- System Coherence:", metrics['current_metrics'].get('network_stability'))
+            st.write("- Node Density:", metrics['system_resources'].get('node_density'))
+            st.write("- Cache Efficiency:", metrics['current_metrics'].get('cache_hits'))
+            st.write("- Tensor Coherence:", metrics['system_resources'].get('tensor_coherence'))
+        
+        # Display dynamic index information if available
+        if hasattr(st.session_state.state_manager, 'dynamic_indices'):
+            st.write("Dynamic Indices:", len(st.session_state.state_manager.dynamic_indices))
+            if st.session_state.pending_updates and not st.session_state.pending_updates.empty():
+                st.write("Pending Updates: Yes")
 
     # Section 1: Welcome (index: home_s1)
     st.markdown("""
@@ -424,15 +453,23 @@ def get_performance_metrics() -> Dict[str, Any]:
         logger.error(f"Error getting performance metrics: {str(e)}")
         return {'system_resources': None, 'current_metrics': None}
 
-# Initialize session state
+def handle_structure_update(old_index: str, new_structure: Dict[str, Any]):
+    """Handle dynamic structure updates with background processing"""
+    try:
+        # Queue update for background processing
+        st.session_state.state_manager.update_index_structure(old_index, new_structure)
+        logger.info(f"Queued structure update for index: {old_index}")
+    except Exception as e:
+        logger.error(f"Failed to handle structure update: {str(e)}")
+
 def initialize_session_state():
+    """Initialize application state and background processes"""
     # Create global instances
     node_network = IsomorphicNodeNetwork()
     coherence_monitor = CoherenceMonitor()
+    state_manager = StateManager()
 
     # Initialize session state
-    # Create StateManager instance
-    state_manager = StateManager()
     if 'state_manager' not in st.session_state:
         st.session_state.state_manager = state_manager
     if 'coherence_monitor' not in st.session_state:
@@ -441,6 +478,10 @@ def initialize_session_state():
         st.session_state.current_page = 'home'
     if 'active_tab' not in st.session_state:
         st.session_state.active_tab = 'Home'
+    if 'update_lock' not in st.session_state:
+        st.session_state.update_lock = Lock()
+    if 'pending_updates' not in st.session_state:
+        st.session_state.pending_updates = Queue()
 
 # Initialize application state
 initialize_session_state()
