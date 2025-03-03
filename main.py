@@ -5,87 +5,58 @@ import psutil
 import platform
 import time
 import logging
+import io
+import zipfile
+import hashlib
+import base64
 from typing import Dict, Any
 from components.state_indexer import content_mapper, StateIndexManager
 from components.bloch_visualizer import render_bloch_network, render_quantum_bloch_sphere, render_quantum_states_section
 from components.holographic_calc import render_holographic_calc, IsomorphicNodeNetwork, CoherenceMonitor
 from components.quantum_compression import render_compression_demo
 from components.virtual_environment import render_virtual_environment, render_coherence_superiority_tab
-import io
-import zipfile
-import hashlib
-import base64
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Initialize global instances
-node_network = IsomorphicNodeNetwork()
-coherence_monitor = CoherenceMonitor()
+def get_performance_metrics() -> Dict[str, Any]:
+    """Get current performance metrics with validation and logging"""
+    try:
+        metrics = {
+            'system_resources': {
+                'cpu_count': psutil.cpu_count(),
+                'memory_total': psutil.virtual_memory().total,
+                'platform': platform.system(),
+                'node_density': '1024 nodes',
+                'cache_efficiency': '97.8%',
+                'tensor_coherence': '99.2%'
+            },
+            'current_metrics': {
+                'cpu_percent': psutil.cpu_percent(interval=1),
+                'memory_percent': psutil.virtual_memory().percent,
+                'timestamp': time.time(),
+                'tensor_load': np.random.uniform(70, 90),
+                'cache_hits': '98.4%',
+                'network_stability': '99.7%'
+            }
+        }
 
-# Initialize session state
-if 'coherence_monitor' not in st.session_state:
-    st.session_state.coherence_monitor = coherence_monitor
-if 'current_page' not in st.session_state:
-    st.session_state.current_page = 'home'
-if 'active_tab' not in st.session_state:
-    st.session_state.active_tab = 'Home'
+        # Validate metrics before returning
+        if validate_metrics(metrics):
+            logger.info("Performance metrics validated successfully")
+            # Log current values for debugging
+            logger.info(f"CPU Usage: {metrics['current_metrics']['cpu_percent']}%")
+            logger.info(f"Memory Usage: {metrics['current_metrics']['memory_percent']}%")
+            logger.info(f"Tensor Load: {metrics['current_metrics']['tensor_load']:.1f}%")
+            return metrics
+        else:
+            logger.error("Metrics validation failed")
+            return {'system_resources': None, 'current_metrics': None}
 
-# Set page configuration
-st.set_page_config(
-    page_title="Quantum Computing Educational Platform",
-    page_icon="🌌",
-    layout="wide"
-)
-
-# Create main navigation tabs
-tab_data = {
-    "Home": "🏠",
-    "Coherence Superiority": "🌟", 
-    "Quantum Visualization": "📊",
-    "Data Processing": "💾",
-    "System Architecture": "🔧"
-}
-
-# Create tabs with icons
-tabs = st.tabs([f"{tab_data[name]} {name}" for name in tab_data.keys()])
-
-# Store the active tab index
-active_tab_index = list(tab_data.keys()).index(st.session_state.active_tab)
-
-# Update content based on selected tab
-with tabs[active_tab_index]:
-    if st.session_state.active_tab == "Home":
-        render_home_screen()
-    elif st.session_state.active_tab == "Coherence Superiority":
-        st.title("🌟 Quantum Coherence Superiority")
-        render_coherence_superiority_tab()
-    elif st.session_state.active_tab == "Quantum Visualization":
-        st.title("📊 Quantum State Visualization")
-        render_quantum_states_section()
-    elif st.session_state.active_tab == "Data Processing":
-        st.title("💾 Quantum Data Processing")
-        render_compression_demo()
-    elif st.session_state.active_tab == "System Architecture":
-        st.title("🔧 System Architecture")
-        render_holographic_calc()
-
-# Create sidebar navigation that updates the same state
-st.sidebar.title("Navigation")
-pages = tab_data
-
-# Navigation selection with unique key
-selection = st.sidebar.radio(
-    "Go to",
-    list(pages.keys()),
-    format_func=lambda x: f"{pages[x]} {x}",
-    key="main_navigation",
-    index=active_tab_index
-)
-
-# Update session state based on selection
-st.session_state.active_tab = selection
+    except Exception as e:
+        logger.error(f"Error getting performance metrics: {str(e)}")
+        return {'system_resources': None, 'current_metrics': None}
 
 def validate_metrics(metrics: Dict[str, Any]) -> bool:
     """Validate that all required metrics are present and within expected ranges"""
@@ -163,18 +134,31 @@ def get_performance_metrics() -> Dict[str, Any]:
         logger.error(f"Error getting performance metrics: {str(e)}")
         return {'system_resources': None, 'current_metrics': None}
 
-def render_debug_info():
-    """Render debug information in development"""
-    with st.expander("🔧 Debug Information", expanded=False):
-        st.write("Active Tab:", st.session_state.active_tab)
-        st.write("Session State:", st.session_state)
-        metrics = get_performance_metrics()
-        st.write("Current Metrics:", metrics)
+# Define core functions first
 
 def render_home_screen():
-    """Render the main home screen with key features and metrics"""
+    """Render the main home screen with key features and metrics using serial syntax pattern"""
+    # Serial index identifier for this page
+    page_index = "home_main_0001"
+    
+    # Cache key construction using serial syntax
+    cache_key = f"page_{page_index}_{int(time.time() / 300)}"  # 5-minute cache segments
+    
+    @st.cache_data(ttl=300, key=cache_key)
+    def get_cached_content():
+        return {
+            'metrics': get_performance_metrics(),
+            'timestamp': time.time()
+        }
+
+    # Get cached data
+    cached_data = get_cached_content()
+    metrics = cached_data['metrics']
+
+    # Serial page structure 
     st.title("🌌 Quantum Computing Educational Platform")
 
+    # Section 1: Welcome (index: home_s1)
     st.markdown("""
     ### Welcome to Advanced Quantum Computing
 
@@ -184,13 +168,12 @@ def render_home_screen():
     #### 🎯 Core Technologies
     - **Quantum-Neural Temporal Architecture**
     - **Holographic Data Processing**
-    - **Tensor Network Optimization**
+    - **Tensor Network Optimization** 
     - **Advanced Cache Systems**
     """)
 
-    # Create feature columns
+    # Section 2: System Capabilities (index: home_s2)
     col1, col2 = st.columns(2)
-
     with col1:
         st.markdown("""
         #### 🔬 System Capabilities
@@ -208,7 +191,6 @@ def render_home_screen():
           - *(Theoretical: instant)*
         """)
 
-        metrics = get_performance_metrics()
         if metrics['current_metrics']:
             st.metric(
                 "System Performance",
@@ -217,6 +199,7 @@ def render_home_screen():
                 help="Overall quantum system efficiency"
             )
 
+    # Section 3: Advanced Features (index: home_s3)
     with col2:
         st.markdown("""
         #### 💫 Advanced Features
@@ -242,9 +225,8 @@ def render_home_screen():
                 help="Tensor network coherence"
             )
 
-    # System health overview
+    # Section 4: System Health (index: home_s4)
     st.markdown("### 📊 System Health Overview")
-
     if metrics['current_metrics']:
         cols = st.columns(4)
         with cols[0]:
@@ -256,7 +238,7 @@ def render_home_screen():
             st.markdown("*(Theoretical: N/A)*")
         with cols[1]:
             st.metric(
-                "Memory Usage",
+                "Memory Usage", 
                 f"{metrics['current_metrics']['memory_percent']}%",
                 help="Current memory utilization"
             )
@@ -276,7 +258,7 @@ def render_home_screen():
             )
             st.markdown("*(Theoretical: ∞)*")
 
-    # Technical Overview
+    # Section 5: Technical Details (index: home_s5)
     with st.expander("🔬 Technical Details", expanded=False):
         st.markdown("""
         #### Advanced Implementation Details
@@ -308,7 +290,7 @@ def render_home_screen():
            - Dynamic resource allocation
         """)
 
-    # Quick Navigation Links
+    # Section 6: Navigation (index: home_s6)
     st.markdown("""
     ### 🚀 Quick Navigation
 
@@ -333,6 +315,245 @@ def render_home_screen():
        - Monitor system performance
        - Analyze resource utilization
     """)
+
+    # Log page render for debugging
+    logger.info(f"Home page rendered with cache key: {cache_key}")
+    logger.info(f"Sections loaded: home_s1 through home_s6")
+    logger.info(f"Cache timestamp: {cached_data['timestamp']}")
+
+    return page_index  # Return index for cache tracking
+
+def validate_metrics(metrics: Dict[str, Any]) -> bool:
+    """Validate that all required metrics are present and within expected ranges"""
+    try:
+        # Validate system resources
+        if not metrics.get('system_resources'):
+            logger.error("Missing system_resources in metrics")
+            return False
+
+        sys_res = metrics['system_resources']
+        required_sys_keys = ['cpu_count', 'memory_total', 'node_density', 'cache_efficiency']
+        if not all(key in sys_res for key in required_sys_keys):
+            logger.error(f"Missing required system resource keys: {required_sys_keys}")
+            return False
+
+        # Validate current metrics
+        if not metrics.get('current_metrics'):
+            logger.error("Missing current_metrics in metrics")
+            return False
+
+        curr_metrics = metrics['current_metrics']
+        required_curr_keys = ['cpu_percent', 'memory_percent', 'tensor_load', 'cache_hits']
+        if not all(key in curr_metrics for key in required_curr_keys):
+            logger.error(f"Missing required current metric keys: {required_curr_keys}")
+            return False
+
+        # Validate ranges
+        if not (0 <= curr_metrics['cpu_percent'] <= 100):
+            logger.error(f"CPU percent out of range: {curr_metrics['cpu_percent']}")
+            return False
+        if not (0 <= curr_metrics['memory_percent'] <= 100):
+            logger.error(f"Memory percent out of range: {curr_metrics['memory_percent']}")
+            return False
+
+        return True
+    except Exception as e:
+        logger.error(f"Error validating metrics: {str(e)}")
+        return False
+
+def get_performance_metrics() -> Dict[str, Any]:
+    """Get current performance metrics with validation and logging"""
+    try:
+        metrics = {
+            'system_resources': {
+                'cpu_count': psutil.cpu_count(),
+                'memory_total': psutil.virtual_memory().total,
+                'platform': platform.system(),
+                'node_density': '1024 nodes',
+                'cache_efficiency': '97.8%',
+                'tensor_coherence': '99.2%'
+            },
+            'current_metrics': {
+                'cpu_percent': psutil.cpu_percent(interval=1),
+                'memory_percent': psutil.virtual_memory().percent,
+                'timestamp': time.time(),
+                'tensor_load': np.random.uniform(70, 90),
+                'cache_hits': '98.4%',
+                'network_stability': '99.7%'
+            }
+        }
+
+        # Validate metrics before returning
+        if validate_metrics(metrics):
+            logger.info("Performance metrics validated successfully")
+            # Log current values for debugging
+            logger.info(f"CPU Usage: {metrics['current_metrics']['cpu_percent']}%")
+            logger.info(f"Memory Usage: {metrics['current_metrics']['memory_percent']}%")
+            logger.info(f"Tensor Load: {metrics['current_metrics']['tensor_load']:.1f}%")
+            return metrics
+        else:
+            logger.error("Metrics validation failed")
+            return {'system_resources': None, 'current_metrics': None}
+
+    except Exception as e:
+        logger.error(f"Error getting performance metrics: {str(e)}")
+        return {'system_resources': None, 'current_metrics': None}
+
+# Initialize session state
+def initialize_session_state():
+    # Create global instances
+    node_network = IsomorphicNodeNetwork()
+    coherence_monitor = CoherenceMonitor()
+
+    # Initialize session state
+    if 'coherence_monitor' not in st.session_state:
+        st.session_state.coherence_monitor = coherence_monitor
+    if 'current_page' not in st.session_state:
+        st.session_state.current_page = 'home'
+    if 'active_tab' not in st.session_state:
+        st.session_state.active_tab = 'Home'
+
+# Initialize application state
+initialize_session_state()
+
+# Set page configuration 
+st.set_page_config(
+    page_title="Quantum Computing Educational Platform",
+    page_icon="🌌",
+    layout="wide"
+)
+
+# Create main navigation tabs
+tab_data = {
+    "Home": "🏠",
+    "Coherence Superiority": "🌟", 
+    "Quantum Visualization": "📊",
+    "Data Processing": "💾",
+    "System Architecture": "🔧"
+}
+
+# Create tabs with icons
+tabs = st.tabs([f"{tab_data[name]} {name}" for name in tab_data.keys()])
+
+# Store the active tab index
+active_tab_index = list(tab_data.keys()).index(st.session_state.active_tab)
+
+# Update content based on selected tab
+with tabs[active_tab_index]:
+    if st.session_state.active_tab == "Home":
+        render_home_screen()
+    elif st.session_state.active_tab == "Coherence Superiority":
+        st.title("🌟 Quantum Coherence Superiority")
+        render_coherence_superiority_tab()
+    elif st.session_state.active_tab == "Quantum Visualization":
+        st.title("📊 Quantum State Visualization")
+        render_quantum_states_section()
+    elif st.session_state.active_tab == "Data Processing":
+        st.title("💾 Quantum Data Processing")
+        render_compression_demo()
+    elif st.session_state.active_tab == "System Architecture":
+        st.title("🔧 System Architecture")
+        render_holographic_calc()
+
+# Create sidebar navigation that updates the same state
+st.sidebar.title("Navigation")
+pages = tab_data
+
+# Navigation selection with unique key
+selection = st.sidebar.radio(
+    "Go to",
+    list(pages.keys()),
+    format_func=lambda x: f"{pages[x]} {x}",
+    key="main_navigation",
+    index=active_tab_index
+)
+
+# Update session state based on selection
+st.session_state.active_tab = selection
+
+def get_performance_metrics() -> Dict[str, Any]:
+    """Get current performance metrics with validation and logging"""
+    try:
+        metrics = {
+            'system_resources': {
+                'cpu_count': psutil.cpu_count(),
+                'memory_total': psutil.virtual_memory().total,
+                'platform': platform.system(),
+                'node_density': '1024 nodes',
+                'cache_efficiency': '97.8%',
+                'tensor_coherence': '99.2%'
+            },
+            'current_metrics': {
+                'cpu_percent': psutil.cpu_percent(interval=1),
+                'memory_percent': psutil.virtual_memory().percent,
+                'timestamp': time.time(),
+                'tensor_load': np.random.uniform(70, 90),
+                'cache_hits': '98.4%',
+                'network_stability': '99.7%'
+            }
+        }
+
+        # Validate metrics before returning
+        if validate_metrics(metrics):
+            logger.info("Performance metrics validated successfully")
+            # Log current values for debugging
+            logger.info(f"CPU Usage: {metrics['current_metrics']['cpu_percent']}%")
+            logger.info(f"Memory Usage: {metrics['current_metrics']['memory_percent']}%")
+            logger.info(f"Tensor Load: {metrics['current_metrics']['tensor_load']:.1f}%")
+            return metrics
+        else:
+            logger.error("Metrics validation failed")
+            return {'system_resources': None, 'current_metrics': None}
+
+    except Exception as e:
+        logger.error(f"Error getting performance metrics: {str(e)}")
+        return {'system_resources': None, 'current_metrics': None}
+
+def render_debug_info():
+    """Render debug information in development"""
+    with st.expander("🔧 Debug Information", expanded=False):
+        st.write("Active Tab:", st.session_state.active_tab)
+        st.write("Session State:", st.session_state)
+        metrics = get_performance_metrics()
+        st.write("Current Metrics:", metrics)
+
+def validate_metrics(metrics: Dict[str, Any]) -> bool:
+    """Validate that all required metrics are present and within expected ranges"""
+    try:
+        # Validate system resources
+        if not metrics.get('system_resources'):
+            logger.error("Missing system_resources in metrics")
+            return False
+
+        sys_res = metrics['system_resources']
+        required_sys_keys = ['cpu_count', 'memory_total', 'node_density', 'cache_efficiency']
+        if not all(key in sys_res for key in required_sys_keys):
+            logger.error(f"Missing required system resource keys: {required_sys_keys}")
+            return False
+
+        # Validate current metrics
+        if not metrics.get('current_metrics'):
+            logger.error("Missing current_metrics in metrics")
+            return False
+
+        curr_metrics = metrics['current_metrics']
+        required_curr_keys = ['cpu_percent', 'memory_percent', 'tensor_load', 'cache_hits']
+        if not all(key in curr_metrics for key in required_curr_keys):
+            logger.error(f"Missing required current metric keys: {required_curr_keys}")
+            return False
+
+        # Validate ranges
+        if not (0 <= curr_metrics['cpu_percent'] <= 100):
+            logger.error(f"CPU percent out of range: {curr_metrics['cpu_percent']}")
+            return False
+        if not (0 <= curr_metrics['memory_percent'] <= 100):
+            logger.error(f"Memory percent out of range: {curr_metrics['memory_percent']}")
+            return False
+
+        return True
+    except Exception as e:
+        logger.error(f"Error validating metrics: {str(e)}")
+        return False
 
 def create_downloadable_package():
     """Creates a self-extracting executable package containing the standard environment"""
