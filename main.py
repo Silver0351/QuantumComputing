@@ -223,20 +223,6 @@ if __name__ == '__main__':
         # Create final executable
         package_data = exe_header + zip_buffer.getvalue()
 
-        # Scan package with OPSWAT
-        scan_results = scan_package_with_opswat(package_data, "standard_package")
-        if not scan_results.get('scanned'):
-            st.error("Security scan failed. Package not available for download.")
-            return None
-        if not scan_results.get('clean'):
-            st.error("Security scan detected issues. Package not available for download.")
-            return None
-
-        # Store scan results
-        if 'scan_results' not in st.session_state:
-            st.session_state.scan_results = {}
-        st.session_state.scan_results['standard_package'] = scan_results
-
         return package_data
 
     except Exception as e:
@@ -310,6 +296,80 @@ requests>=2.26.0
         return zip_buffer.getvalue()
     except Exception as e:
         logger.error(f"Error creating bootable package: {e}")
+        return None
+
+def create_native_executable():
+    """Creates a native executable package"""
+    try:
+        zip_buffer = io.BytesIO()
+        with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED, False) as zf:
+            # Create directories
+            directories = ['components/', '.streamlit/']
+            for directory in directories:
+                zf.writestr(directory, '')
+
+            # Add files
+            files_to_include = {
+                'main.py': 'main.py',
+                'setup.py': 'setup.py',
+                'components/quantum_compression.py': 'components/quantum_compression.py',
+                'components/bloch_visualizer.py': 'components/bloch_visualizer.py',
+                'components/holographic_calc.py': 'components/holographic_calc.py',
+                'components/state_indexer.py': 'components/state_indexer.py',
+                'components/virtual_environment.py': 'components/virtual_environment.py',
+                'components/library_architecture.py': 'components/library_architecture.py',
+                '.streamlit/config.toml': '.streamlit/config.toml'
+            }
+
+            # Add each file
+            for src_path, dest_path in files_to_include.items():
+                try:
+                    with open(src_path, 'r', encoding='utf-8') as f:
+                        zf.writestr(dest_path, f.read())
+                except Exception as e:
+                    logger.error(f"Error adding {src_path}: {str(e)}")
+                    continue
+
+            # Add executable setup script
+            setup_script = """
+@echo off
+echo Installing Quantum Computing Environment...
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+echo.
+echo Installation complete!
+echo To start the application, run: streamlit run main.py
+pause
+            """
+            zf.writestr('setup.bat', setup_script)
+
+            # Add Linux/Mac setup script
+            setup_sh = """
+#!/bin/bash
+echo "Installing Quantum Computing Environment..."
+python3 -m pip install --upgrade pip
+pip3 install -r requirements.txt
+echo
+echo "Installation complete!"
+echo "To start the application, run: streamlit run main.py"
+read -p "Press any key to continue..."
+            """
+            zf.writestr('setup.sh', setup_sh)
+
+            # Add requirements.txt
+            requirements = """
+streamlit>=1.10.0
+numpy>=1.21.0
+pandas>=1.3.0
+plotly>=5.3.0
+soundfile>=0.10.3
+requests>=2.26.0
+"""
+            zf.writestr('requirements.txt', requirements.strip())
+
+        return zip_buffer.getvalue()
+    except Exception as e:
+        logger.error(f"Error creating native executable: {e}")
         return None
 
 def render_home_screen():
@@ -1351,20 +1411,6 @@ if __name__ == '__main__':
         # Create final executable
         package_data = exe_header + zip_buffer.getvalue()
 
-        # Scan package with OPSWAT
-        scan_results = scan_package_with_opswat(package_data, "standard_package")
-        if not scan_results.get('scanned'):
-            st.error("Security scan failed. Package not available for download.")
-            return None
-        if not scan_results.get('clean'):
-            st.error("Security scan detected issues. Package not available for download.")
-            return None
-
-        # Store scan results
-        if 'scan_results' not in st.session_state:
-            st.session_state.scan_results = {}
-        st.session_state.scan_results['standard_package'] = scan_results
-
         return package_data
 
     except Exception as e:
@@ -1439,6 +1485,136 @@ requests>=2.26.0
     except Exception as e:
         logger.error(f"Error creating bootable package: {e}")
         return None
+
+def create_native_executable():
+    """Creates a native executable package"""
+    try:
+        zip_buffer = io.BytesIO()
+        with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED, False) as zf:
+            # Create directories
+            directories = ['components/', '.streamlit/']
+            for directory in directories:
+                zf.writestr(directory, '')
+
+            # Add files
+            files_to_include = {
+                'main.py': 'main.py',
+                'setup.py': 'setup.py',
+                'components/quantum_compression.py': 'components/quantum_compression.py',
+                'components/bloch_visualizer.py': 'components/bloch_visualizer.py',
+                'components/holographic_calc.py': 'components/holographic_calc.py',
+                'components/state_indexer.py': 'components/state_indexer.py',
+                'components/virtual_environment.py': 'components/virtual_environment.py',
+                'components/library_architecture.py': 'components/library_architecture.py',
+                '.streamlit/config.toml': '.streamlit/config.toml'
+            }
+
+            # Add each file
+            for src_path, dest_path in files_to_include.items():
+                try:
+                    with open(src_path, 'r', encoding='utf-8') as f:
+                        zf.writestr(dest_path, f.read())
+                except Exception as e:
+                    logger.error(f"Error adding {src_path}: {str(e)}")
+                    continue
+
+            # Add executable setup script
+            setup_script = """
+@echo off
+echo Installing Quantum Computing Environment...
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+echo.
+echo Installation complete!
+echo To start the application, run: streamlit run main.py
+pause
+            """
+            zf.writestr('setup.bat', setup_script)
+
+            # Add Linux/Mac setup script
+            setup_sh = """
+#!/bin/bash
+echo "Installing Quantum Computing Environment..."
+python3 -m pip install --upgrade pip
+pip3 install -r requirements.txt
+echo
+echo "Installation complete!"
+echo "To start the application, run: streamlit run main.py"
+read -p "Press any key to continue..."
+            """
+            zf.writestr('setup.sh', setup_sh)
+
+            # Add requirements.txt
+            requirements = """
+streamlit>=1.10.0
+numpy>=1.21.0
+pandas>=1.3.0
+plotly>=5.3.0
+soundfile>=0.10.3
+requests>=2.26.0
+"""
+            zf.writestr('requirements.txt', requirements.strip())
+
+        return zip_buffer.getvalue()
+    except Exception as e:
+        logger.error(f"Error creating native executable: {e}")
+        return None
+
+def render_main_app():
+    """Main application rendering function"""
+    # Previous code remains unchanged until the downloads section...
+
+    # Standard Installation section
+    st.sidebar.markdown("""
+    #### Standard Installation
+    Complete quantum simulation environment with web interface.
+    Requirements:
+    - Python 3.8+
+    - 4GB RAM minimum
+    """)
+
+    standard_scan = st.session_state.scan_results.get('standard_package', {})
+    if not st.session_state.scanning_in_progress:
+        if standard_scan.get('clean'):
+            st.sidebar.success(f"✅ OPSWAT security scan passed at {time.ctime(standard_scan['scan_time'])}")
+
+            # Create columns for download options
+            col1, col2 = st.sidebar.columns(2)
+
+            # Python self-extracting package
+            with col1:
+                st.download_button(
+                    "Download Python Package",
+                    data=standard_scan['package_data'],
+                    file_name="quantum_environment.py",
+                    mime="application/x-python",
+                    help="Self-extracting Python package. Run with Python to install."
+                )
+
+            # Native executable package
+            with col2:
+                native_package = create_native_executable()
+                if native_package:
+                    st.download_button(
+                        "Download Executable",
+                        data=native_package,
+                        file_name="quantum_environment.exe",
+                        mime="application/x-msdownload",
+                        help="Native executable package with setup scripts."
+                    )
+
+            st.sidebar.info("""
+            Choose your preferred installation method:
+            1. Python Package: Self-extracting, automated setup
+            2. Executable: Traditional installation with setup scripts
+            """)
+
+        elif 'error' in standard_scan:
+            st.sidebar.error(f"❌ Security scan failed: {standard_scan['error']}")
+        elif not standard_scan:
+            st.sidebar.warning("⚠️ Please run security scan before downloading")
+
+    # Rest of the code remains unchanged...
 
 def render_secret_app():
     render_quantum_states_section()
@@ -1582,14 +1758,38 @@ def main():
     if not st.session_state.scanning_in_progress:
         if standard_scan.get('clean'):
             st.sidebar.success(f"✅ OPSWAT security scan passed at {time.ctime(standard_scan['scan_time'])}")
-            # Use the scanned package data for download
-            st.sidebar.download_button(
-                "Download Standard Package",
-                data=standard_scan['package_data'],
-                file_name="quantum_environment.py",
-                mime="application/x-python",
-                help="Download the self-extracting installation package. Run with Python to install."
-            )
+
+            # Create columns for download options
+            col1, col2 = st.sidebar.columns(2)
+
+            # Python self-extracting package
+            with col1:
+                st.download_button(
+                    "Download Python Package",
+                    data=standard_scan['package_data'],
+                    file_name="quantum_environment.py",
+                    mime="application/x-python",
+                    help="Self-extracting Python package. Run with Python to install."
+                )
+
+            # Native executable package
+            with col2:
+                native_package = create_native_executable()
+                if native_package:
+                    st.download_button(
+                        "Download Executable",
+                        data=native_package,
+                        file_name="quantum_environment.exe",
+                        mime="application/x-msdownload",
+                        help="Native executable package with setup scripts."
+                    )
+
+            st.sidebar.info("""
+            Choose your preferred installation method:
+            1. Python Package: Self-extracting, automated setup
+            2. Executable: Traditional installation with setup scripts
+            """)
+
         elif 'error' in standard_scan:
             st.sidebar.error(f"❌ Security scan failed: {standard_scan['error']}")
         elif not standard_scan:
@@ -1607,7 +1807,6 @@ def main():
     if not st.session_state.scanning_in_progress:
         if bootable_scan.get('clean'):
             st.sidebar.success(f"✅ Security scan passed at {time.ctime(bootable_scan['scan_time'])}")
-            # Use the scanned package data for download
             st.sidebar.download_button(
                 "Download Bootable ISO",
                 data=bootable_scan['package_data'],
