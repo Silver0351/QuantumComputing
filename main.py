@@ -28,6 +28,7 @@ try:
     from components.tab_state_manager import TabStateManager 
     from components.state_manager import StateManager
     from components.secret_state_analysis import render_secret_state_analysis
+    from components.downloads_manager import render_downloads_section
     from components.bloch_visualizer import (
         render_quantum_states_section,
         render_quantum_bloch_sphere, 
