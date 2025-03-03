@@ -8,6 +8,7 @@ import io
 import zipfile
 import hashlib
 import base64
+import platform
 import plotly.express as px
 from typing import Dict, Any
 from queue import Queue
@@ -22,82 +23,6 @@ from components.virtual_environment import render_virtual_environment, render_co
 # Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
-
-def get_performance_metrics() -> Dict[str, Any]:
-    """Get current performance metrics with validation and logging"""
-    try:
-        metrics = {
-            'system_resources': {
-                'cpu_count': psutil.cpu_count(),
-                'memory_total': psutil.virtual_memory().total,
-                'platform': platform.system(),
-                'node_density': '1024 nodes',
-                'cache_efficiency': '97.8%',
-                'tensor_coherence': '99.2%'
-            },
-            'current_metrics': {
-                'cpu_percent': psutil.cpu_percent(interval=1),
-                'memory_percent': psutil.virtual_memory().percent,
-                'timestamp': time.time(),
-                'tensor_load': np.random.uniform(70, 90),
-                'cache_hits': '98.4%',
-                'network_stability': '99.7%'
-            }
-        }
-
-        # Validate metrics before returning
-        if validate_metrics(metrics):
-            logger.info("Performance metrics validated successfully")
-            # Log current values for debugging
-            logger.info(f"CPU Usage: {metrics['current_metrics']['cpu_percent']}%")
-            logger.info(f"Memory Usage: {metrics['current_metrics']['memory_percent']}%")
-            logger.info(f"Tensor Load: {metrics['current_metrics']['tensor_load']:.1f}%")
-            return metrics
-        else:
-            logger.error("Metrics validation failed")
-            return {'system_resources': None, 'current_metrics': None}
-
-    except Exception as e:
-        logger.error(f"Error getting performance metrics: {str(e)}")
-        return {'system_resources': None, 'current_metrics': None}
-
-def validate_metrics(metrics: Dict[str, Any]) -> bool:
-    """Validate that all required metrics are present and within expected ranges"""
-    try:
-        # Validate system resources
-        if not metrics.get('system_resources'):
-            logger.error("Missing system_resources in metrics")
-            return False
-
-        sys_res = metrics['system_resources']
-        required_sys_keys = ['cpu_count', 'memory_total', 'node_density', 'cache_efficiency']
-        if not all(key in sys_res for key in required_sys_keys):
-            logger.error(f"Missing required system resource keys: {required_sys_keys}")
-            return False
-
-        # Validate current metrics
-        if not metrics.get('current_metrics'):
-            logger.error("Missing current_metrics in metrics")
-            return False
-
-        curr_metrics = metrics['current_metrics']
-        required_curr_keys = ['cpu_percent', 'memory_percent', 'tensor_load', 'cache_hits']
-        if not all(key in curr_metrics for key in required_curr_keys):
-            logger.error(f"Missing required current metric keys: {required_curr_keys}")
-            return False
-
-        # Validate ranges
-        if not (0 <= curr_metrics['cpu_percent'] <= 100):
-            logger.error(f"CPU percent out of range: {curr_metrics['cpu_percent']}")
-            return False
-        if not (0 <= curr_metrics['memory_percent'] <= 100):
-            logger.error(f"Memory percent out of range: {curr_metrics['memory_percent']}")
-            return False
-
-        return True
-    except Exception as e:
-        logger.error(f"Error validating metrics: {str(e)}")
-        return False
 
 def get_performance_metrics() -> Dict[str, Any]:
     """Get current performance metrics with validation and logging"""
@@ -365,7 +290,10 @@ st.set_page_config(
     layout="wide"
 )
 
-# Create main navigation tabs
+# Create sidebar navigation
+st.sidebar.title("Navigation")
+
+# Navigation data
 tab_data = {
     "Home": "🏠",
     "Coherence Superiority": "🌟", 
@@ -374,44 +302,36 @@ tab_data = {
     "System Architecture": "🔧"
 }
 
-# Create tabs with icons
-tabs = st.tabs([f"{tab_data[name]} {name}" for name in tab_data.keys()])
-
-# Store the active tab index
+# Calculate active tab index
 active_tab_index = list(tab_data.keys()).index(st.session_state.active_tab)
-
-# Update content based on selected tab
-with tabs[active_tab_index]:
-    if st.session_state.active_tab == "Home":
-        render_home_screen()
-    elif st.session_state.active_tab == "Coherence Superiority":
-        st.title("🌟 Quantum Coherence Superiority")
-        render_coherence_superiority_tab()
-    elif st.session_state.active_tab == "Quantum Visualization":
-        st.title("📊 Quantum State Visualization")
-        render_quantum_states_section()
-    elif st.session_state.active_tab == "Data Processing":
-        st.title("💾 Quantum Data Processing")
-        render_compression_demo()
-    elif st.session_state.active_tab == "System Architecture":
-        st.title("🔧 System Architecture")
-        render_holographic_calc()
-
-# Create sidebar navigation that updates the same state
-st.sidebar.title("Navigation") 
-pages = tab_data
 
 # Navigation selection with unique key
 selection = st.sidebar.radio(
     "Go to",
-    list(pages.keys()),
-    format_func=lambda x: f"{pages[x]} {x}",
+    list(tab_data.keys()),
+    format_func=lambda x: f"{tab_data[x]} {x}",
     key="main_navigation",
     index=active_tab_index
 )
 
-# Update session state based on selection
+# Update session state based on selection 
 st.session_state.active_tab = selection
+
+# Update content based on selection
+if st.session_state.active_tab == "Home":
+    render_home_screen()
+elif st.session_state.active_tab == "Coherence Superiority":
+    st.title("🌟 Quantum Coherence Superiority")
+    render_coherence_superiority_tab()
+elif st.session_state.active_tab == "Quantum Visualization":
+    st.title("📊 Quantum State Visualization")
+    render_quantum_states_section()
+elif st.session_state.active_tab == "Data Processing":
+    st.title("💾 Quantum Data Processing")
+    render_compression_demo()
+elif st.session_state.active_tab == "System Architecture":
+    st.title("🔧 System Architecture")
+    render_holographic_calc()
 
 def get_performance_metrics() -> Dict[str, Any]:
     """Get current performance metrics with validation and logging"""
