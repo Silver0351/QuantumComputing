@@ -107,7 +107,8 @@ def render_navigation():
         "Quantum Visualization": "📊",
         "Data Processing": "💾", 
         "System Architecture": "🔧",
-        "Secret State Analysis": "🔐"
+        "Secret State Analysis": "🔐",
+        "Downloads": "📥"
     }
     
     # Create navigation dictionary with ordered tabs
@@ -117,12 +118,13 @@ def render_navigation():
         "Quantum Visualization",
         "Data Processing",
         "System Architecture",
-        "Secret State Analysis"
+        "Secret State Analysis",
+        "Downloads"
     ]
     
     tab_data = {}
     for tab in ordered_tabs:
-        if any(state['tab_name'] == tab for state in tab_states):
+        if tab == "Downloads" or any(state['tab_name'] == tab for state in tab_states):
             tab_data[tab] = icon_map.get(tab, "📋")
     
     # Create navigation buttons with consistent styling
@@ -327,7 +329,8 @@ def render_page_content():
         "Quantum Visualization": render_quantum_states_section,
         "Data Processing": render_compression_demo,
         "System Architecture": render_holographic_calc,
-        "Secret State Analysis": render_secret_state_analysis
+        "Secret State Analysis": render_secret_state_analysis,
+        "Downloads": render_downloads_section
     }
     
     render_func = content_map.get(active_tab)
