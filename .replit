@@ -17,10 +17,10 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "Production Server"
+args = "Streamlit App"
 
 [[workflows.workflow]]
-name = "Production Server"
+name = "Streamlit App"
 author = "agent"
 
 [workflows.workflow.metadata]
