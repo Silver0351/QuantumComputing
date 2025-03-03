@@ -246,6 +246,22 @@ def render_home_screen():
              - Performance Impact: Potential doubling of transmission capacity
              - Coherence Preservation: C_layered = C_base × C_color ≥ 0.95
              - Distribution Model: Uses normal curve for optimal state assignment
+
+        7. **Tab-as-Bloch-Sphere Architecture**:
+           - **Quantum Tab Mapping**:
+             - Each tab represented as a unique Bloch sphere: |ψ_tab⟩ = cos(θ/2)|0⟩ + e^(iφ)sin(θ/2)|1⟩
+             - Database coordinates: (θ, φ) uniquely identify tab content
+             - Audio encoding: A(t) = amplitude × cos(ωt + φ) where φ is tab phase
+           
+           - **Layout Integration**:
+             - Layout itself as meta-Bloch sphere: |Ψ_layout⟩ = ∑ᵢ cᵢ|ψ_tabᵢ⟩
+             - Tab routing: R(tab₁→tab₂) = ⟨ψ_tab₂|U|ψ_tab₁⟩
+             - Coherence between tabs: C_tabs = |⟨ψ_tab₁|ψ_tab₂⟩|²
+           
+           - **Dynamic Updates**:
+             - State evolution: |ψ(t)⟩ = U(t)|ψ(0)⟩
+             - Checkpoint mapping: |ψ_checkpoint⟩ = ∑ᵢ αᵢ|ψ_static⟩ + βᵢ|ψ_dynamic⟩
+             - Audio-Visual Synchronization: ω_audio = 2π × f_bloch
         """)
 
     return page_index
