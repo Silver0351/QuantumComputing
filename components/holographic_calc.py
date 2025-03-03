@@ -14,6 +14,8 @@ class CoherenceMonitor:
         self.coherence_history: Dict[str, List[float]] = {}
         self.checkpoint_times: List[float] = []
         self.last_checkpoint = time.time()
+        # Store threshold values for linear approximation
+        self.thresholds: Dict[str, Dict[str, float]] = {}
 
     def measure_coherence(self, node_id: str, tensor: np.ndarray) -> float:
         """Measure coherence of a quantum state non-intrusively"""
@@ -26,6 +28,19 @@ class CoherenceMonitor:
             if node_id not in self.coherence_history:
                 self.coherence_history[node_id] = []
             self.coherence_history[node_id].append(coherence)
+
+            # Update three-point thresholds for linear approximation
+            if node_id not in self.thresholds:
+                self.thresholds[node_id] = {
+                    'low': coherence,
+                    'avg': coherence,
+                    'high': coherence
+                }
+            else:
+                current = self.thresholds[node_id]
+                current['low'] = min(current['low'], coherence)
+                current['high'] = max(current['high'], coherence)
+                current['avg'] = np.mean(self.coherence_history[node_id][-10:])  # Moving average
 
             return coherence
         except Exception as e:
@@ -41,21 +56,44 @@ class CoherenceMonitor:
             return True
         return False
 
-    def get_coherence_stats(self) -> Dict[str, float]:
+    def get_coherence_stats(self) -> Dict[str, Dict[str, float]]:
         """Get coherence statistics for monitoring"""
         try:
             stats = {}
             for node_id, history in self.coherence_history.items():
                 if history:
+                    threshold = self.thresholds[node_id]
                     stats[node_id] = {
                         'current': history[-1],
-                        'average': np.mean(history),
-                        'min': np.min(history)
+                        'average': threshold['avg'],
+                        'low_threshold': threshold['low'],
+                        'high_threshold': threshold['high']
                     }
             return stats
         except Exception as e:
             logger.warning(f"Non-critical stats error: {e}")
             return {}
+
+    def interpolate_coherence(self, node_id: str, point: float) -> float:
+        """Perform linear interpolation between threshold points"""
+        try:
+            if node_id not in self.thresholds:
+                return point
+
+            t = self.thresholds[node_id]
+
+            # Linear interpolation between low-avg or avg-high
+            if point <= t['avg']:
+                # Interpolate between low and avg
+                alpha = (point - t['low']) / (t['avg'] - t['low'])
+                return t['low'] + alpha * (t['avg'] - t['low'])
+            else:
+                # Interpolate between avg and high
+                alpha = (point - t['avg']) / (t['high'] - t['avg'])
+                return t['avg'] + alpha * (t['high'] - t['avg'])
+        except Exception as e:
+            logger.warning(f"Interpolation error: {e}")
+            return point
 
 # Create global monitor instance
 coherence_monitor = CoherenceMonitor()
