@@ -292,18 +292,10 @@ def handle_structure_update(old_index: str, new_structure: Dict[str, Any]):
 
 def initialize_session_state():
     """Initialize application state and background processes"""
-    # Create global instances
-    node_network = IsomorphicNodeNetwork()
-    coherence_monitor = CoherenceMonitor()
-    state_manager = StateManager()
-
-    # Initialize session state
     if 'state_manager' not in st.session_state:
-        st.session_state.state_manager = state_manager
-    if 'coherence_monitor' not in st.session_state:
-        st.session_state.coherence_monitor = coherence_monitor
-    if 'current_page' not in st.session_state:
-        st.session_state.current_page = 'home'
+        st.session_state.state_manager = StateManager()
+    if 'tab_state_manager' not in st.session_state:
+        st.session_state.tab_state_manager = TabStateManager()
     if 'active_tab' not in st.session_state:
         st.session_state.active_tab = 'Home'
     if 'update_lock' not in st.session_state:
@@ -321,11 +313,11 @@ st.set_page_config(
     layout="wide"
 )
 
-# Create sidebar navigation
-st.sidebar.title("Navigation")
-
-def get_tab_data_from_db():
-    """Get tab data from database and return as dictionary"""
+def render_navigation():
+    """Render consistent navigation sidebar"""
+    st.sidebar.title("Navigation")
+    
+    # Get tab data from database
     tab_state_manager = TabStateManager()
     tab_states = tab_state_manager.get_all_tab_states()
     
@@ -339,56 +331,84 @@ def get_tab_data_from_db():
         "Secret State Analysis": "🔐"
     }
     
-    return {state['tab_name']: icon_map.get(state['tab_name'], "📋") 
-            for state in tab_states}
+    # Create navigation dictionary
+    tab_data = {state['tab_name']: icon_map.get(state['tab_name'], "📋") 
+                for state in tab_states}
 
-# Navigation data from database
-tab_data = get_tab_data_from_db()
+    # Create navigation buttons with consistent styling
+    st.sidebar.markdown("### Main Navigation")
+    
+    for tab_name, icon in tab_data.items():
+        if st.sidebar.button(f"{icon} {tab_name}", key=f"nav_{tab_name}"):
+            st.session_state.active_tab = tab_name
+            
+    return tab_data
 
-# Update active tab handling with error checking
-if 'active_tab' not in st.session_state:
-    st.session_state.active_tab = 'Home'
-elif st.session_state.active_tab not in tab_data:
-    st.warning(f"Invalid tab '{st.session_state.active_tab}', redirecting to Home")
-    st.session_state.active_tab = 'Home'
+def render_standard_layout(content_func):
+    """Wrapper to ensure consistent layout across all tabs"""
+    # Create the basic layout structure
+    st.sidebar.markdown("---")  # Separator after navigation
+    
+    # Add standard metrics display in sidebar
+    metrics = get_performance_metrics()
+    if metrics['current_metrics']:
+        st.sidebar.markdown("### 📊 System Metrics")
+        st.sidebar.metric(
+            "System Load",
+            f"{metrics['current_metrics']['tensor_load']:.1f}%",
+            delta="+2.5%"
+        )
+        st.sidebar.metric(
+            "Cache Efficiency",
+            metrics['current_metrics']['cache_hits']
+        )
+    
+    # Main content area with standard width
+    with st.container():
+        content_func()
+        
+    # Footer area
+    st.markdown("---")
+    st.markdown("*Quantum Computing Educational Platform - Advanced State Analysis*")
 
-# Calculate active tab index with safety check
-try:
-    active_tab_index = list(tab_data.keys()).index(st.session_state.active_tab)
-except ValueError:
-    active_tab_index = 0  # Default to first tab
-    st.session_state.active_tab = 'Home'
+def render_page_content():
+    """Render the content for the active tab with standard layout"""
+    active_tab = st.session_state.active_tab
+    
+    # Map of content rendering functions
+    content_map = {
+        "Home": render_home_screen,
+        "Coherence Superiority": render_coherence_superiority_tab,
+        "Quantum Visualization": render_quantum_states_section,
+        "Data Processing": render_compression_demo,
+        "System Architecture": render_holographic_calc,
+        "Secret State Analysis": render_secret_state_analysis
+    }
+    
+    # Get the appropriate render function
+    render_func = content_map.get(active_tab)
+    
+    if render_func:
+        # Add title with consistent formatting
+        icon_map = {
+            "Home": "🏠",
+            "Coherence Superiority": "🌟",
+            "Quantum Visualization": "📊",
+            "Data Processing": "💾",
+            "System Architecture": "🔧",
+            "Secret State Analysis": "🔐"
+        }
+        st.title(f"{icon_map.get(active_tab, '📋')} {active_tab}")
+        
+        # Render content with standard layout
+        render_standard_layout(render_func)
+    else:
+        st.error(f"Unknown tab: {active_tab}")
+        st.session_state.active_tab = "Home"
 
-# Navigation selection with unique key
-selection = st.sidebar.radio(
-    "Go to",
-    list(tab_data.keys()),
-    format_func=lambda x: f"{tab_data[x]} {x}",
-    key="main_navigation",
-    index=active_tab_index
-)
-
-# Update session state based on selection
-st.session_state.active_tab = selection
-
-# Update content based on selection
-if st.session_state.active_tab == "Home":
-    render_home_screen()
-elif st.session_state.active_tab == "Coherence Superiority":
-    st.title("🌟 Quantum Coherence Superiority")
-    render_coherence_superiority_tab()
-elif st.session_state.active_tab == "Quantum Visualization":
-    st.title("📊 Quantum State Visualization")
-    render_quantum_states_section()
-elif st.session_state.active_tab == "Data Processing":
-    st.title("💾 Quantum Data Processing")
-    render_compression_demo()
-elif st.session_state.active_tab == "System Architecture":
-    st.title("🔧 System Architecture")
-    render_holographic_calc()
-elif st.session_state.active_tab == "Secret State Analysis":
-    st.title("🔐 Secret State Analysis")
-    render_secret_state_analysis()  # You'll need to implement this function
+# Render navigation and content
+tab_data = render_navigation()
+render_page_content()
 
 def get_performance_metrics() -> Dict[str, Any]:
     """Get current performance metrics with validation and logging"""
