@@ -1,4 +1,4 @@
-"""System benchmarking and performance monitoring with screenshot capabilities"""
+"""System benchmarking and performance monitoring with Parquet optimization"""
 import streamlit as st
 import psutil
 import numpy as np
@@ -83,19 +83,19 @@ def render_benchmarks():
     st.markdown("""
     ### Real-time System Performance Analysis
 
-    Monitor and analyze system performance through sophisticated benchmarking:
+    Our quantum virtual machine utilizes advanced data optimization techniques:
 
-    1. **System Metrics**
-       - CPU utilization tracking
-       - Memory usage patterns
-       - I/O performance analysis
-       - Network throughput monitoring
+    1. **Parquet Integration**
+       - Columnar storage format for quantum states
+       - Efficient compression and encoding
+       - Fast data retrieval and analysis
+       - Optimized memory usage
 
-    2. **Quantum Simulation Metrics**
-       - Operation throughput
-       - State fidelity
-       - Cache efficiency
-       - Error correction rates
+    2. **Performance Metrics**
+       - Real-time resource monitoring
+       - Quantum operation throughput
+       - Data compression ratios
+       - Cache efficiency tracking
     """)
 
     # Initialize benchmarker if not exists
@@ -120,15 +120,30 @@ def render_benchmarks():
         if st.button("🚀 Run Simulation Benchmark", key="run_sim_benchmark"):
             if 'quantum_simulator' in st.session_state:
                 with st.spinner("Running quantum simulation benchmark..."):
+                    # Capture pre-simulation snapshot
+                    st.session_state.benchmarker.capture_glances_output()
+
+                    # Run simulation
                     result = st.session_state.quantum_simulator.run_simulation(n_qubits=5, n_steps=100)
+
+                    # Capture post-simulation snapshot
+                    st.session_state.benchmarker.capture_glances_output()
                     st.success("Simulation benchmark completed!")
 
-    # Display Glances snapshots
+    # Display Glances snapshots with explanations
     if st.session_state.benchmarker.screenshots:
         st.subheader("System Snapshots")
+        st.markdown("""
+        Each snapshot captures system metrics during simulation:
+        - CPU and memory utilization
+        - I/O operations and network activity
+        - Process statistics and resource usage
+        """)
+
         for idx, screenshot in enumerate(reversed(st.session_state.benchmarker.screenshots)):
             with st.expander(f"Snapshot {idx + 1} - {screenshot['timestamp'].strftime('%Y-%m-%d %H:%M:%S')}"):
                 st.code(screenshot['data'])
+                st.info("This snapshot shows real-time system metrics during quantum simulation.")
 
     # Display system metrics
     history = st.session_state.benchmarker.stats_history
@@ -195,6 +210,29 @@ def render_benchmarks():
 
         if metrics:
             st.subheader("Quantum Simulation Metrics")
+
+            # Add detailed metrics explanation
+            st.markdown("""
+            ### 📊 Performance Indicators
+
+            Our system tracks several key performance metrics:
+
+            1. **Data Processing**
+               - Total data processed in terabytes
+               - Real-time throughput in TB/s
+               - Parquet compression efficiency
+
+            2. **System Efficiency**
+               - Cache hit rate for quantum states
+               - Memory utilization patterns
+               - Operation throughput
+
+            3. **Quality Metrics**
+               - Quantum state fidelity
+               - Error correction rates
+               - System coherence time
+            """)
+
             sim_cols = st.columns(3)
 
             with sim_cols[0]:
@@ -211,9 +249,9 @@ def render_benchmarks():
 
             with sim_cols[1]:
                 st.metric(
-                    "Compression Ratio",
-                    f"{metrics['Compression Ratio']:.1f}x",
-                    help="Data compression efficiency"
+                    "Parquet Compression",
+                    f"{metrics.get('Parquet Compression', 0):.1f}x",
+                    help="Parquet file compression ratio"
                 )
                 st.metric(
                     "Throughput",

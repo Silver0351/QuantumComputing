@@ -37,6 +37,8 @@ dependencies = [
     "glances>=4.3.0.8",
     "requests>=2.32.3",
     "pandas>=2.2.3",
+    "pyarrow>=19.0.1",
+    "fastparquet>=2024.11.0",
 ]
 
 [[tool.uv.index]]
