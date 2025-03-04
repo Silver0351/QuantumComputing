@@ -1,5 +1,5 @@
 """
-Coherence Superiority System Component with Real Metrics
+Coherence Superiority System Component with Enhanced Real-Time Metrics
 """
 import streamlit as st
 import numpy as np
@@ -26,11 +26,57 @@ class SystemState:
     disk_usage: float
     network_io: Dict[str, float]
     last_update: datetime
+    # Enhanced metrics
+    cpu_temp: float
+    cpu_freq: float
+    swap_usage: float
+    io_counters: Dict[str, int]
+    process_count: int
 
 class SystemMonitor:
     def __init__(self):
         self.metrics_history = []
         self.update_metrics()
+
+    def get_enhanced_metrics(self) -> Dict:
+        """Get detailed system metrics using glances"""
+        try:
+            # CPU metrics
+            cpu_temp = psutil.sensors_temperatures().get('coretemp', [{}])[0].current
+            cpu_freq = psutil.cpu_freq().current if psutil.cpu_freq() else 0.0
+
+            # Memory and swap
+            swap = psutil.swap_memory()
+            swap_usage = swap.percent
+
+            # IO counters
+            io = psutil.disk_io_counters()
+            io_counters = {
+                'read_bytes': io.read_bytes,
+                'write_bytes': io.write_bytes,
+                'read_count': io.read_count,
+                'write_count': io.write_count
+            }
+
+            # Process count
+            process_count = len(psutil.pids())
+
+            return {
+                'cpu_temp': cpu_temp,
+                'cpu_freq': cpu_freq,
+                'swap_usage': swap_usage,
+                'io_counters': io_counters,
+                'process_count': process_count
+            }
+        except Exception as e:
+            logger.error(f"Error getting enhanced metrics: {str(e)}")
+            return {
+                'cpu_temp': 0.0,
+                'cpu_freq': 0.0,
+                'swap_usage': 0.0,
+                'io_counters': {'read_bytes': 0, 'write_bytes': 0, 'read_count': 0, 'write_count': 0},
+                'process_count': 0
+            }
 
     def validate_metrics(self, metrics: Dict) -> bool:
         """Validate system metrics are within expected ranges"""
@@ -80,6 +126,9 @@ class SystemMonitor:
                 'bytes_recv': float(network.bytes_recv)
             }
 
+            # Get enhanced metrics
+            enhanced = self.get_enhanced_metrics()
+
             # Prepare metrics for validation
             current_metrics = {
                 'cpu_percent': cpu_percent,
@@ -107,13 +156,18 @@ class SystemMonitor:
                 memory_percent=memory.percent,
                 disk_usage=disk.percent,
                 network_io=network_usage,
-                last_update=datetime.now()
+                last_update=datetime.now(),
+                cpu_temp=enhanced['cpu_temp'],
+                cpu_freq=enhanced['cpu_freq'],
+                swap_usage=enhanced['swap_usage'],
+                io_counters=enhanced['io_counters'],
+                process_count=enhanced['process_count']
             )
 
             # Store metrics history
             self.metrics_history.append({
                 'timestamp': datetime.now(),
-                'metrics': current_metrics
+                'metrics': {**current_metrics, **enhanced}
             })
 
         except Exception as e:
@@ -129,7 +183,12 @@ class SystemMonitor:
                 memory_percent=0.0,
                 disk_usage=0.0,
                 network_io={'bytes_sent': 0.0, 'bytes_recv': 0.0},
-                last_update=datetime.now()
+                last_update=datetime.now(),
+                cpu_temp=0.0,
+                cpu_freq=0.0,
+                swap_usage=0.0,
+                io_counters={'read_bytes': 0, 'write_bytes': 0, 'read_count': 0, 'write_count': 0},
+                process_count=0
             )
 
     def get_state(self) -> SystemState:
@@ -269,29 +328,15 @@ def render_coherence_superiority_content(section: str):
             - αᵢ are probability amplitudes with Σ|αᵢ|² = 1
             """)
 
-            st.latex(r"""
-            \text{Efficiency Gain} = \frac{\text{Classical Operations}}{\text{Our Method}} = \frac{n^2}{3}
-            """)
-
             wave_viz = create_wave_function_plot()
             if wave_viz:
                 st.plotly_chart(wave_viz, use_container_width=True)
-
-            st.markdown("Evolution in logarithmic space:")
-            st.latex(r"""
-            S(x) = \log(|\psi(x)|^2)
-            """)
-
-            st.markdown("Error bound:")
-            st.latex(r"""
-            \Delta S = \frac{\Delta\psi}{\psi} \leq \frac{\sigma^2}{2}
-            """)
 
         elif section == "performance":
             # Get fresh state with real metrics
             current_state = monitor.get_state()
 
-            st.markdown("### System Metrics")
+            st.markdown("### Real-Time System Metrics")
             st.markdown(f"Last Updated: {current_state.last_update.strftime('%H:%M:%S')}")
 
             # Display metrics in columns
@@ -305,53 +350,61 @@ def render_coherence_superiority_content(section: str):
                     help="Cache hit rate"
                 )
                 st.metric(
-                    "Processing Speed",
-                    "4,000 TB/s",
-                    help="Data throughput"
-                )
-                st.metric(
                     "CPU Usage",
                     f"{current_state.cpu_percent:.1f}%",
                     help="Real CPU utilization"
                 )
+                st.metric(
+                    "CPU Temperature",
+                    f"{current_state.cpu_temp:.1f}°C",
+                    help="Current CPU temperature"
+                )
+                st.metric(
+                    "CPU Frequency",
+                    f"{current_state.cpu_freq/1000:.1f} GHz",
+                    help="Current CPU frequency"
+                )
 
             with cols[1]:
-                st.metric(
-                    "Network Utilization",
-                    f"{current_state.network_utilization*100:.1f}%",
-                    delta="+0.1%",
-                    help="Network efficiency"
-                )
-                st.metric(
-                    "State Coherence",
-                    f"{current_state.coherence*100:.1f}%",
-                    help="State integrity"
-                )
                 st.metric(
                     "Memory Usage",
                     f"{current_state.memory_percent:.1f}%",
                     help="Real memory utilization"
                 )
+                st.metric(
+                    "Swap Usage",
+                    f"{current_state.swap_usage:.1f}%",
+                    help="Swap memory usage"
+                )
+                st.metric(
+                    "Active Processes",
+                    current_state.process_count,
+                    help="Number of running processes"
+                )
+                st.metric(
+                    "Network Stability",
+                    f"{current_state.network_utilization*100:.1f}%",
+                    help="Network coherence"
+                )
 
             with cols[2]:
-                st.metric(
-                    "Compression Ratio",
-                    "4,000,000:1",
-                    help="Compression factor"
-                )
-                st.metric(
-                    "Cache Size",
-                    "384 GB",
-                    delta="+256 GB",
-                    help="Active memory"
-                )
                 st.metric(
                     "Disk Usage",
                     f"{current_state.disk_usage:.1f}%",
                     help="Real disk utilization"
                 )
+                st.metric(
+                    "I/O Read Rate",
+                    f"{current_state.io_counters['read_bytes']/1024/1024:.1f} MB/s",
+                    help="Disk read rate"
+                )
+                st.metric(
+                    "I/O Write Rate",
+                    f"{current_state.io_counters['write_bytes']/1024/1024:.1f} MB/s",
+                    help="Disk write rate"
+                )
 
-            # Network I/O metrics
+            # Network Activity
             st.markdown("### Network Activity")
             net_cols = st.columns(2)
             with net_cols[0]:
@@ -367,19 +420,49 @@ def render_coherence_superiority_content(section: str):
                     help="Total bytes received"
                 )
 
-            # Metrics history
+            # Metrics History
             if monitor.metrics_history:
-                st.markdown("### Metrics History")
+                st.markdown("### System Performance History")
                 history_df = pd.DataFrame([
                     {
                         'Time': entry['timestamp'].strftime('%H:%M:%S'),
                         'CPU %': entry['metrics']['cpu_percent'],
                         'Memory %': entry['metrics']['memory_percent'],
-                        'Disk %': entry['metrics']['disk_usage']
+                        'Disk %': entry['metrics']['disk_usage'],
+                        'CPU Temp': entry['metrics'].get('cpu_temp', 0),
+                        'Processes': entry['metrics'].get('process_count', 0)
                     }
                     for entry in monitor.metrics_history[-10:]  # Show last 10 entries
                 ])
                 st.dataframe(history_df)
+
+                # Add visualization for history
+                fig = go.Figure()
+
+                # Add CPU usage line
+                fig.add_trace(go.Scatter(
+                    x=history_df['Time'],
+                    y=history_df['CPU %'],
+                    name='CPU Usage',
+                    line=dict(color='red')
+                ))
+
+                # Add Memory usage line
+                fig.add_trace(go.Scatter(
+                    x=history_df['Time'],
+                    y=history_df['Memory %'],
+                    name='Memory Usage',
+                    line=dict(color='blue')
+                ))
+
+                fig.update_layout(
+                    title='System Resource Usage Over Time',
+                    xaxis_title='Time',
+                    yaxis_title='Usage %',
+                    height=400
+                )
+
+                st.plotly_chart(fig, use_container_width=True)
 
     except Exception as e:
         logger.error(f"Error rendering coherence superiority content: {str(e)}")
