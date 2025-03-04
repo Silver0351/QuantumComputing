@@ -3,44 +3,36 @@ import streamlit.components.v1 as components
 import numpy as np
 import plotly.graph_objects as go
 
-def render_bloch_network():
-    """Render the interactive Bloch sphere network visualization"""
-    st.markdown("""
-    ### 🌐 Quantum Network Visualization
-
-    Our advanced quantum network visualization system demonstrates the complex interactions
-    between multiple quantum states in real-time. This visualization shows:
-
-    1. **State Evolution**
-       - Real-time quantum state transitions tracked through advanced coherence metrics
-       - Preservation monitoring with 99.9% accuracy
-       - Entanglement dynamics visualization using holographic encoding
-       - Multi-qubit interaction patterns with real-time feedback
-
-    2. **Network Dynamics**
-       - Quantum state coupling strength measurements with -120dB isolation
-       - Coherent information transfer with 99.8% fidelity
-       - Error correction pathways with predictive detection
-       - State synchronization metrics updated at 100MHz
-    """)
-
-    # Load the HTML file
-    try:
-        with open('assets/bloch_network.html', 'r') as f:
-            html_content = f.read()
-        components.html(html_content, height=600)
-    except FileNotFoundError:
-        st.warning("""
-        Network visualization template is being generated. 
-        Please refresh the page in a few moments.
-        """)
-        # Create placeholder visualization
-        st.markdown("#### Network Placeholder")
-        st.info("Quantum network visualization loading...")
-
 def render_quantum_states_section():
     """Render the enhanced quantum states visualization section"""
     st.title("🎯 Quantum State Visualization")
+
+    # Introduction Section
+    st.markdown("""
+    Welcome to our advanced quantum state visualization system. This interactive platform 
+    allows you to explore and understand quantum states through sophisticated visual 
+    representations:
+
+    ### Key Features
+
+    1. **Single Qubit Visualization**
+       - Real-time Bloch sphere representation
+       - Interactive state manipulation
+       - Quantum phase visualization
+       - Amplitude control and monitoring
+
+    2. **Multi-Qubit Entanglement**
+       - Network-based state visualization
+       - Entanglement strength monitoring
+       - Coherence tracking
+       - State evolution patterns
+
+    3. **Temporal Evolution**
+       - Dynamic state changes
+       - Decoherence monitoring
+       - Gate operation effects
+       - Error correction visualization
+    """)
 
     # Create tabs for different visualization modes
     vis_tabs = st.tabs([
@@ -50,10 +42,10 @@ def render_quantum_states_section():
     ])
 
     with vis_tabs[0]:
+        st.markdown("### Single Qubit Visualization")
         st.markdown("""
-        ### Single Qubit Visualization
-
-        Explore quantum states through our interactive Bloch sphere representation:
+        Explore quantum states through our interactive Bloch sphere representation.
+        Use the controls below to manipulate the quantum state and observe its behavior.
         """)
 
         # Create organized control layout
@@ -196,6 +188,63 @@ def render_quantum_states_section():
                     help="Quantum state purity"
                 )
 
+        st.markdown("""
+        ### Advanced Features
+
+        1. **Real-time State Tracking**
+           - Monitor quantum state evolution
+           - Track coherence degradation
+           - Analyze gate operations
+           - Measure quantum fidelity
+
+        2. **Performance Analysis**
+           - Gate operation timing
+           - Error rate monitoring
+           - System optimization metrics
+           - Quantum advantage calculations
+
+        3. **Interactive Learning**
+           - Step-by-step tutorials
+           - Interactive experiments
+           - Visualization tools
+           - Real-time feedback
+        """)
+
+def render_bloch_network():
+    """Render the interactive Bloch sphere network visualization"""
+    st.markdown("""
+    ### 🌐 Quantum Network Visualization
+
+    Our advanced quantum network visualization system demonstrates the complex interactions
+    between multiple quantum states in real-time. This visualization shows:
+
+    1. **State Evolution**
+       - Real-time quantum state transitions tracked through advanced coherence metrics
+       - Preservation monitoring with 99.9% accuracy
+       - Entanglement dynamics visualization using holographic encoding
+       - Multi-qubit interaction patterns with real-time feedback
+
+    2. **Network Dynamics**
+       - Quantum state coupling strength measurements with -120dB isolation
+       - Coherent information transfer with 99.8% fidelity
+       - Error correction pathways with predictive detection
+       - State synchronization metrics updated at 100MHz
+    """)
+
+    # Load the HTML file
+    try:
+        with open('assets/bloch_network.html', 'r') as f:
+            html_content = f.read()
+            components.html(html_content, height=600)
+    except FileNotFoundError:
+        st.warning("""
+        Network visualization template is being generated. 
+        Please refresh the page in a few moments.
+        """)
+        # Create placeholder visualization
+        st.markdown("#### Network Placeholder")
+        st.info("Quantum network visualization loading...")
+
 def render_quantum_bloch_sphere(theta: float, phi: float, amplitude: float = 1.0):
     """Render an enhanced Bloch sphere visualization"""
     # Calculate the point on the Bloch sphere
@@ -241,6 +290,19 @@ def render_quantum_bloch_sphere(theta: float, phi: float, amplitude: float = 1.0
         )
     ))
 
+    # Add coordinate axes
+    axis_length = 1.5
+    for axis in ['x', 'y', 'z']:
+        coords = {'x': [0, 0], 'y': [0, 0], 'z': [0, 0]}
+        coords[axis] = [-axis_length, axis_length]
+        fig.add_trace(go.Scatter3d(
+            x=coords['x'], y=coords['y'], z=coords['z'],
+            mode='lines',
+            line=dict(color='gray', width=2),
+            name=f'{axis.upper()}-axis',
+            showlegend=False
+        ))
+
     # Add basis state labels
     fig.add_trace(go.Scatter3d(
         x=[0], y=[0], z=[1.2],
@@ -258,19 +320,6 @@ def render_quantum_bloch_sphere(theta: float, phi: float, amplitude: float = 1.0
         showlegend=False,
         hoverinfo='skip'
     ))
-
-    # Add coordinate axes
-    axis_length = 1.5
-    for axis in ['x', 'y', 'z']:
-        coords = {'x': [0, 0], 'y': [0, 0], 'z': [0, 0]}
-        coords[axis] = [-axis_length, axis_length]
-        fig.add_trace(go.Scatter3d(
-            x=coords['x'], y=coords['y'], z=coords['z'],
-            mode='lines',
-            line=dict(color='gray', width=2),
-            name=f'{axis.upper()}-axis',
-            showlegend=False
-        ))
 
     # Update layout
     fig.update_layout(
