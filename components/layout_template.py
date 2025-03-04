@@ -11,7 +11,8 @@ logger = logging.getLogger(__name__)
 def render_page_layout(
     tab_name: str,
     content_function: Callable,
-    metrics: Optional[Dict[str, Any]] = None
+    metrics: Optional[Dict[str, Any]] = None,
+    show_header: bool = True  # Add control for header visibility
 ):
     """
     Render a page with standardized layout
@@ -20,25 +21,27 @@ def render_page_layout(
         tab_name: Name of the current tab
         content_function: Function that renders the main content
         metrics: Optional performance metrics to display
+        show_header: Whether to show the header (title and metrics)
     """
     logger.info(f"Rendering layout for tab: {tab_name}")
 
     # Get tab state for quantum parameters
     tab_state = tab_state_manager.get_tab_state(tab_name)
 
-    # Standard header with quantum parameters if available
-    if tab_state:
-        cols = st.columns([2, 1])
-        with cols[0]:
+    # Standard header with quantum parameters if available and header is enabled
+    if show_header:
+        if tab_state:
+            cols = st.columns([2, 1])
+            with cols[0]:
+                st.title(f"{get_tab_icon(tab_name)} {tab_name}")
+            with cols[1]:
+                st.metric(
+                    "Quantum Coherence", 
+                    f"{tab_state.get('amplitude', 0.95):.2%}",
+                    help="Current quantum state coherence"
+                )
+        else:
             st.title(f"{get_tab_icon(tab_name)} {tab_name}")
-        with cols[1]:
-            st.metric(
-                "Quantum Coherence", 
-                f"{tab_state.get('amplitude', 0.95):.2%}",
-                help="Current quantum state coherence"
-            )
-    else:
-        st.title(f"{get_tab_icon(tab_name)} {tab_name}")
 
     # Create main layout with sidebar metrics
     left_col, main_col = st.columns([1, 3])
@@ -71,7 +74,11 @@ def render_page_layout(
 
     with main_col:
         # Main content area
-        content_function()
+        try:
+            content_function()
+        except Exception as e:
+            logger.error(f"Error rendering content for {tab_name}: {str(e)}")
+            st.error("An error occurred while rendering the content. Please try reloading the page.")
 
     # Standard footer
     st.markdown("---")

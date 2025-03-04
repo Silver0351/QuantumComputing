@@ -29,14 +29,10 @@ try:
     from components.state_manager import StateManager
     from components.secret_state_analysis import render_secret_state_analysis
     from components.downloads_manager import render_downloads_section
-    from components.bloch_visualizer import (
-        render_quantum_states_section,
-        render_quantum_bloch_sphere, 
-        render_bloch_network
-    )
+    from components.bloch_visualizer import render_quantum_states_section
     from components.holographic_calc import render_holographic_calc
     from components.quantum_compression import render_compression_demo
-    from components.virtual_environment import render_coherence_superiority_section
+    from components.coherence_superiority import render_coherence_superiority_content
     from components.state_indexer import StateIndexManager
 
 except ImportError as e:
@@ -244,7 +240,7 @@ def render_page_content():
     # Map of content rendering functions
     content_map = {
         "Home": render_home,
-        "Coherence Superiority": render_coherence_superiority_section,  # Updated function name
+        "Coherence Superiority": lambda: render_coherence_superiority_content("performance"),  # Default to performance view
         "Quantum Visualization": render_quantum_states_section,
         "Data Processing": render_compression_demo,
         "System Architecture": render_holographic_calc,
@@ -254,10 +250,12 @@ def render_page_content():
     
     render_func = content_map.get(active_tab)
     if render_func:
+        show_header = active_tab != "Coherence Superiority"  # Hide header for coherence section
         render_page_layout(
             tab_name=active_tab,
             content_function=render_func,
-            metrics=metrics
+            metrics=metrics,
+            show_header=show_header
         )
     else:
         logger.error(f"Unknown tab: {active_tab}")
@@ -355,36 +353,6 @@ def render_debug_info():
         st.write("Session State:", st.session_state)
         metrics = get_performance_metrics()
         st.write("Current Metrics:", metrics)
-
-def render_page_content():
-    """Render the content for the active tab using standard layout"""
-    active_tab = st.session_state.active_tab
-    logger.info(f"Rendering content for tab: {active_tab}")
-    
-    metrics = get_performance_metrics()
-    
-    # Map of content rendering functions
-    content_map = {
-        "Home": render_home,
-        "Coherence Superiority": render_coherence_superiority_section,  # Updated function name
-        "Quantum Visualization": render_quantum_states_section,
-        "Data Processing": render_compression_demo,
-        "System Architecture": render_holographic_calc,
-        "Secret State Analysis": render_secret_state_analysis,
-        "Downloads": render_downloads_section
-    }
-    
-    render_func = content_map.get(active_tab)
-    if render_func:
-        render_page_layout(
-            tab_name=active_tab,
-            content_function=render_func,
-            metrics=metrics
-        )
-    else:
-        logger.error(f"Unknown tab: {active_tab}")
-        st.error(f"Unknown tab: {active_tab}")
-        st.session_state.active_tab = "Home"
 
 def render_standard_layout(content_func):
     """Wrapper to ensure consistent layout across all tabs"""

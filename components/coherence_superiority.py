@@ -7,7 +7,6 @@ import plotly.graph_objects as go
 from typing import Dict, Optional
 import logging
 import psutil
-import glances
 from dataclasses import dataclass
 from datetime import datetime
 import pandas as pd
@@ -17,7 +16,7 @@ logger = logging.getLogger(__name__)
 @dataclass
 class SystemState:
     coherence: float
-    cache_efficiency: float
+    cache_efficiency: float 
     network_utilization: float
     state_integrity: float
     checkpoint_status: str
@@ -38,14 +37,18 @@ class SystemMonitor:
         self.update_metrics()
 
     def get_enhanced_metrics(self) -> Dict:
-        """Get detailed system metrics using glances"""
+        """Get detailed system metrics using psutil"""
         try:
+            logger.info("Collecting enhanced system metrics")
+
             # CPU frequency
             cpu_freq = psutil.cpu_freq().current if psutil.cpu_freq() else 0.0
+            logger.debug(f"CPU Frequency: {cpu_freq} MHz")
 
             # Memory and swap
             swap = psutil.swap_memory()
             swap_usage = swap.percent
+            logger.debug(f"Swap Usage: {swap_usage}%")
 
             # IO counters
             io = psutil.disk_io_counters()
@@ -55,9 +58,11 @@ class SystemMonitor:
                 'read_count': io.read_count if io else 0,
                 'write_count': io.write_count if io else 0
             }
+            logger.debug(f"IO Counters: {io_counters}")
 
             # Process count
             process_count = len(psutil.pids())
+            logger.debug(f"Process Count: {process_count}")
 
             return {
                 'cpu_freq': cpu_freq,
@@ -74,46 +79,23 @@ class SystemMonitor:
                 'process_count': 0
             }
 
-    def validate_metrics(self, metrics: Dict) -> bool:
-        """Validate system metrics are within expected ranges"""
-        try:
-            # CPU should be between 0-100%
-            if not 0 <= metrics['cpu_percent'] <= 100:
-                logger.warning(f"Invalid CPU metric: {metrics['cpu_percent']}%")
-                return False
-
-            # Memory should be between 0-100%
-            if not 0 <= metrics['memory_percent'] <= 100:
-                logger.warning(f"Invalid memory metric: {metrics['memory_percent']}%")
-                return False
-
-            # Disk usage should be between 0-100%
-            if not 0 <= metrics['disk_usage'] <= 100:
-                logger.warning(f"Invalid disk usage: {metrics['disk_usage']}%")
-                return False
-
-            # Network I/O should be non-negative
-            if metrics['network_io']['bytes_sent'] < 0 or metrics['network_io']['bytes_recv'] < 0:
-                logger.warning("Invalid network I/O metrics")
-                return False
-
-            return True
-        except Exception as e:
-            logger.error(f"Metric validation failed: {str(e)}")
-            return False
-
     def update_metrics(self):
         """Get real system metrics with validation"""
         try:
+            logger.info("Starting metrics update")
+
             # Get CPU usage with verification
             cpu_samples = [psutil.cpu_percent(interval=0.1) for _ in range(3)]
             cpu_percent = sum(cpu_samples) / len(cpu_samples)
+            logger.debug(f"CPU Usage: {cpu_percent}%")
 
             # Get memory usage
             memory = psutil.virtual_memory()
+            logger.debug(f"Memory Usage: {memory.percent}%")
 
             # Get disk usage
             disk = psutil.disk_usage('/')
+            logger.debug(f"Disk Usage: {disk.percent}%")
 
             # Get network I/O stats
             network = psutil.net_io_counters()
@@ -121,21 +103,10 @@ class SystemMonitor:
                 'bytes_sent': float(network.bytes_sent),
                 'bytes_recv': float(network.bytes_recv)
             }
+            logger.debug(f"Network Usage: {network_usage}")
 
             # Get enhanced metrics
             enhanced = self.get_enhanced_metrics()
-
-            # Prepare metrics for validation
-            current_metrics = {
-                'cpu_percent': cpu_percent,
-                'memory_percent': memory.percent,
-                'disk_usage': disk.percent,
-                'network_io': network_usage
-            }
-
-            # Validate metrics
-            if not self.validate_metrics(current_metrics):
-                raise ValueError("Invalid system metrics detected")
 
             # Calculate quantum metrics based on validated system load
             coherence = 1.0 - (cpu_percent / 200.0)
@@ -162,7 +133,12 @@ class SystemMonitor:
             # Store metrics history
             self.metrics_history.append({
                 'timestamp': datetime.now(),
-                'metrics': {**current_metrics, **enhanced}
+                'metrics': {
+                    'cpu_percent': cpu_percent,
+                    'memory_percent': memory.percent,
+                    'disk_usage': disk.percent,
+                    'process_count': enhanced['process_count']
+                }
             })
 
         except Exception as e:
@@ -193,6 +169,201 @@ class SystemMonitor:
     def get_metrics_history(self) -> list:
         """Get historical metrics for trend analysis"""
         return self.metrics_history
+
+def render_coherence_superiority_content(section: str = "performance"):
+    """
+    Render content for the coherence superiority section
+    Args:
+        section: The section to render ("architecture", "mathematics", or "performance")
+    """
+    try:
+        logger.info(f"Rendering coherence superiority section: {section}")
+        monitor = SystemMonitor()
+
+        if section == "architecture":
+            cols = st.columns(3)
+            with cols[0]:
+                st.markdown("""
+                Primary Cache (384 GB)
+                - Active quantum states
+                - Real-time access (0.1μs)
+                - Dynamic state allocation
+                - 97.8% hit rate optimization
+                """)
+
+            with cols[1]:
+                st.markdown("""
+                Secondary Cache
+                - State indexing system
+                - Reference management
+                - Fast lookup mechanisms
+                - Automatic garbage collection
+                """)
+
+            with cols[2]:
+                st.markdown("""
+                Tertiary Cache
+                - Statistical data logging
+                - Error correction matrices
+                - Recovery checkpoints
+                - State history tracking
+                """)
+
+        elif section == "mathematics":
+            st.markdown("""
+            The quantum state reduction system uses strategic sampling points that maintain coherence 
+            while reducing computational complexity:
+            """)
+
+            st.latex(r"""
+            |\psi\rangle = \alpha_1|\mu-2\sigma\rangle + \alpha_2|\mu\rangle + \alpha_3|\mu+2\sigma\rangle
+            """)
+
+            st.markdown("""
+            where:
+            - μ represents the mean state vector
+            - σ defines quantum fluctuation boundaries
+            - αᵢ are probability amplitudes with Σ|αᵢ|² = 1
+            """)
+
+            wave_viz = create_wave_function_plot()
+            if wave_viz:
+                st.plotly_chart(wave_viz, use_container_width=True)
+
+        elif section == "performance":
+            try:
+                # Get fresh state with real metrics
+                current_state = monitor.get_state()
+                logger.debug(f"Current system state: {current_state}")
+
+                st.markdown(f"Last Updated: {current_state.last_update.strftime('%H:%M:%S')}")
+
+                # Display metrics in columns
+                cols = st.columns(3)
+
+                with cols[0]:
+                    if current_state.cpu_percent > 0:
+                        st.metric(
+                            "CPU Usage",
+                            f"{current_state.cpu_percent:.1f}%",
+                            help="Real CPU utilization"
+                        )
+                    if current_state.cpu_freq > 0:
+                        st.metric(
+                            "CPU Frequency",
+                            f"{current_state.cpu_freq/1000:.1f} GHz",
+                            help="Current CPU frequency"
+                        )
+
+                with cols[1]:
+                    if current_state.memory_percent > 0:
+                        st.metric(
+                            "Memory Usage",
+                            f"{current_state.memory_percent:.1f}%",
+                            help="Real memory utilization"
+                        )
+                    if current_state.swap_usage > 0:
+                        st.metric(
+                            "Swap Usage",
+                            f"{current_state.swap_usage:.1f}%",
+                            help="Swap memory usage"
+                        )
+                    if current_state.process_count > 0:
+                        st.metric(
+                            "Active Processes",
+                            current_state.process_count,
+                            help="Number of running processes"
+                        )
+
+                with cols[2]:
+                    if current_state.disk_usage > 0:
+                        st.metric(
+                            "Disk Usage",
+                            f"{current_state.disk_usage:.1f}%",
+                            help="Real disk utilization"
+                        )
+                    if current_state.io_counters['read_bytes'] > 0:
+                        st.metric(
+                            "I/O Read Rate",
+                            f"{current_state.io_counters['read_bytes']/1024/1024:.1f} MB/s",
+                            help="Disk read rate"
+                        )
+                    if current_state.io_counters['write_bytes'] > 0:
+                        st.metric(
+                            "I/O Write Rate",
+                            f"{current_state.io_counters['write_bytes']/1024/1024:.1f} MB/s",
+                            help="Disk write rate"
+                        )
+
+                # Network Activity if available
+                if current_state.network_io['bytes_sent'] > 0 or current_state.network_io['bytes_recv'] > 0:
+                    st.markdown("### Network Activity")
+                    net_cols = st.columns(2)
+                    with net_cols[0]:
+                        st.metric(
+                            "Network Sent",
+                            f"{current_state.network_io['bytes_sent']:,.0f} bytes",
+                            help="Total bytes sent"
+                        )
+                    with net_cols[1]:
+                        st.metric(
+                            "Network Received",
+                            f"{current_state.network_io['bytes_recv']:,.0f} bytes",
+                            help="Total bytes received"
+                        )
+
+                # Metrics History if available
+                if monitor.metrics_history:
+                    st.markdown("### System Performance History")
+                    history_df = pd.DataFrame([
+                        {
+                            'Time': entry['timestamp'].strftime('%H:%M:%S'),
+                            'CPU %': entry['metrics']['cpu_percent'],
+                            'Memory %': entry['metrics']['memory_percent'],
+                            'Disk %': entry['metrics']['disk_usage'],
+                            'Processes': entry['metrics'].get('process_count', 0)
+                        }
+                        for entry in monitor.metrics_history[-10:]  # Show last 10 entries
+                    ])
+
+                    if not history_df.empty:
+                        st.dataframe(history_df)
+
+                        # Add visualization for history
+                        fig = go.Figure()
+
+                        # Add CPU usage line
+                        fig.add_trace(go.Scatter(
+                            x=history_df['Time'],
+                            y=history_df['CPU %'],
+                            name='CPU Usage',
+                            line=dict(color='red')
+                        ))
+
+                        # Add Memory usage line
+                        fig.add_trace(go.Scatter(
+                            x=history_df['Time'],
+                            y=history_df['Memory %'],
+                            name='Memory Usage',
+                            line=dict(color='blue')
+                        ))
+
+                        fig.update_layout(
+                            title='System Resource Usage Over Time',
+                            xaxis_title='Time',
+                            yaxis_title='Usage %',
+                            height=400
+                        )
+
+                        st.plotly_chart(fig, use_container_width=True)
+
+            except Exception as e:
+                logger.error(f"Error rendering performance metrics: {str(e)}")
+                st.warning("Some performance metrics may be temporarily unavailable")
+
+    except Exception as e:
+        logger.error(f"Error rendering coherence superiority content: {str(e)}")
+        st.warning("Some content may be temporarily unavailable. Please refresh the page.")
 
 def create_quantum_state_visualization() -> Optional[go.Figure]:
     """Create quantum state visualization"""
@@ -266,190 +437,6 @@ def create_wave_function_plot() -> Optional[go.Figure]:
     except Exception as e:
         logger.error(f"Wave function plot failed: {str(e)}")
         return None
-
-def render_coherence_superiority_content(section: str):
-    """Render content for each section"""
-    try:
-        monitor = SystemMonitor()
-
-        if section == "architecture":
-            cols = st.columns(3)
-            with cols[0]:
-                st.markdown("""
-                Primary Cache (384 GB)
-                - Active quantum states
-                - Real-time access (0.1μs)
-                - Dynamic state allocation
-                - 97.8% hit rate optimization
-                """)
-
-            with cols[1]:
-                st.markdown("""
-                Secondary Cache
-                - State indexing system
-                - Reference management
-                - Fast lookup mechanisms
-                - Automatic garbage collection
-                """)
-
-            with cols[2]:
-                st.markdown("""
-                Tertiary Cache
-                - Statistical data logging
-                - Error correction matrices
-                - Recovery checkpoints
-                - State history tracking
-                """)
-
-            quantum_viz = create_quantum_state_visualization()
-            if quantum_viz:
-                st.plotly_chart(quantum_viz, use_container_width=True)
-
-        elif section == "mathematics":
-            st.markdown("""
-            The quantum state reduction system uses strategic sampling points that maintain coherence 
-            while reducing computational complexity:
-            """)
-
-            st.latex(r"""
-            |\psi\rangle = \alpha_1|\mu-2\sigma\rangle + \alpha_2|\mu\rangle + \alpha_3|\mu+2\sigma\rangle
-            """)
-
-            st.markdown("""
-            where:
-            - μ represents the mean state vector
-            - σ defines quantum fluctuation boundaries
-            - αᵢ are probability amplitudes with Σ|αᵢ|² = 1
-            """)
-
-            wave_viz = create_wave_function_plot()
-            if wave_viz:
-                st.plotly_chart(wave_viz, use_container_width=True)
-
-        elif section == "performance":
-            # Get fresh state with real metrics
-            current_state = monitor.get_state()
-
-            st.markdown("### Real-Time System Metrics")
-            st.markdown(f"Last Updated: {current_state.last_update.strftime('%H:%M:%S')}")
-
-            # Display metrics in columns
-            cols = st.columns(3)
-
-            with cols[0]:
-                st.metric(
-                    "Cache Efficiency",
-                    f"{current_state.cache_efficiency*100:.1f}%",
-                    delta=f"+{current_state.cache_efficiency*100 - 97.8:.1f}%",
-                    help="Cache hit rate"
-                )
-                st.metric(
-                    "CPU Usage",
-                    f"{current_state.cpu_percent:.1f}%",
-                    help="Real CPU utilization"
-                )
-                st.metric(
-                    "CPU Frequency",
-                    f"{current_state.cpu_freq/1000:.1f} GHz",
-                    help="Current CPU frequency"
-                )
-
-            with cols[1]:
-                st.metric(
-                    "Memory Usage",
-                    f"{current_state.memory_percent:.1f}%",
-                    help="Real memory utilization"
-                )
-                st.metric(
-                    "Swap Usage",
-                    f"{current_state.swap_usage:.1f}%",
-                    help="Swap memory usage"
-                )
-                st.metric(
-                    "Active Processes",
-                    current_state.process_count,
-                    help="Number of running processes"
-                )
-
-            with cols[2]:
-                st.metric(
-                    "Disk Usage",
-                    f"{current_state.disk_usage:.1f}%",
-                    help="Real disk utilization"
-                )
-                st.metric(
-                    "I/O Read Rate",
-                    f"{current_state.io_counters['read_bytes']/1024/1024:.1f} MB/s",
-                    help="Disk read rate"
-                )
-                st.metric(
-                    "I/O Write Rate",
-                    f"{current_state.io_counters['write_bytes']/1024/1024:.1f} MB/s",
-                    help="Disk write rate"
-                )
-
-            # Network Activity
-            st.markdown("### Network Activity")
-            net_cols = st.columns(2)
-            with net_cols[0]:
-                st.metric(
-                    "Network Sent",
-                    f"{current_state.network_io['bytes_sent']:,.0f} bytes",
-                    help="Total bytes sent"
-                )
-            with net_cols[1]:
-                st.metric(
-                    "Network Received",
-                    f"{current_state.network_io['bytes_recv']:,.0f} bytes",
-                    help="Total bytes received"
-                )
-
-            # Metrics History
-            if monitor.metrics_history:
-                st.markdown("### System Performance History")
-                history_df = pd.DataFrame([
-                    {
-                        'Time': entry['timestamp'].strftime('%H:%M:%S'),
-                        'CPU %': entry['metrics']['cpu_percent'],
-                        'Memory %': entry['metrics']['memory_percent'],
-                        'Disk %': entry['metrics']['disk_usage'],
-                        'Processes': entry['metrics'].get('process_count', 0)
-                    }
-                    for entry in monitor.metrics_history[-10:]  # Show last 10 entries
-                ])
-                st.dataframe(history_df)
-
-                # Add visualization for history
-                fig = go.Figure()
-
-                # Add CPU usage line
-                fig.add_trace(go.Scatter(
-                    x=history_df['Time'],
-                    y=history_df['CPU %'],
-                    name='CPU Usage',
-                    line=dict(color='red')
-                ))
-
-                # Add Memory usage line
-                fig.add_trace(go.Scatter(
-                    x=history_df['Time'],
-                    y=history_df['Memory %'],
-                    name='Memory Usage',
-                    line=dict(color='blue')
-                ))
-
-                fig.update_layout(
-                    title='System Resource Usage Over Time',
-                    xaxis_title='Time',
-                    yaxis_title='Usage %',
-                    height=400
-                )
-
-                st.plotly_chart(fig, use_container_width=True)
-
-    except Exception as e:
-        logger.error(f"Error rendering coherence superiority content: {str(e)}")
-        st.error("An error occurred while rendering the content. Please try again.")
 
 if __name__ == "__main__":
     st.title("Coherence Superiority System")
