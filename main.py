@@ -251,7 +251,8 @@ def render_page_content():
         "Quantum Visualization": render_quantum_states_section,
         "Data Processing": render_compression_demo,
         "System Architecture": render_holographic_calc,
-        "Secret State Analysis": render_secret_state_analysis
+        "Secret State Analysis": render_secret_state_analysis,
+        "Downloads": render_downloads_section
     }
     
     render_func = content_map.get(active_tab)

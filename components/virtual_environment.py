@@ -857,7 +857,7 @@ def render_coherence_superiority_tab():
         # Create section tabs
         tabs = st.tabs([
             "Architecture",
-            "Mathematics",
+            "Mathematics", 
             "Performance"
         ])
 
