@@ -5,6 +5,7 @@ from components.coherence_superiority import render_coherence_superiority_conten
 from components.quantum_compression import render_compression_demo
 from components.holographic_calc import render_holographic_calc
 from components.secret_state_analysis import render_secret_state_analysis
+from components.network_architecture import render_network_architecture
 from components.metrics_manager import MetricsManager
 
 # Configure Streamlit page - this must be the first Streamlit command
@@ -95,6 +96,8 @@ def main():
             st.session_state.active_tab = "System Architecture"
         if st.sidebar.button("🔐 Secret State Analysis", key="nav_secret"):
             st.session_state.active_tab = "Secret State Analysis"
+        if st.sidebar.button("🌐 Network Architecture", key="nav_network"):
+            st.session_state.active_tab = "Network Architecture"
 
         # Downloads section
         st.sidebar.markdown("### 📥 Downloads")
@@ -143,9 +146,10 @@ def main():
             render_holographic_calc()
         elif st.session_state.active_tab == "Secret State Analysis":
             render_secret_state_analysis()
+        elif st.session_state.active_tab == "Network Architecture":
+            render_network_architecture()
         elif st.session_state.active_tab == "Downloads":
             st.title("Downloads") # Placeholder for download content
-
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
