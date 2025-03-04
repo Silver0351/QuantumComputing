@@ -26,12 +26,10 @@ def render_virtual_machine():
             if st.button("▶️ Start VM", key="start_vm"):
                 st.session_state.vm_running = True
                 st.success("Virtual Machine started successfully!")
-                st.experimental_rerun()
         else:
             if st.button("⏹️ Stop VM", key="stop_vm"):
                 st.session_state.vm_running = False
                 st.warning("Virtual Machine stopped.")
-                st.experimental_rerun()
 
     with vm_col2:
         st.metric(
