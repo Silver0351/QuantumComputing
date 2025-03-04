@@ -1,4 +1,4 @@
-"""System benchmarking and performance monitoring with Parquet optimization"""
+"""System benchmarking and performance monitoring with transcription timing"""
 import streamlit as st
 import psutil
 import numpy as np
@@ -19,18 +19,10 @@ class SystemBenchmarker:
         }
         self.metrics_history: List[Dict[str, Any]] = []
         self.last_update = datetime.now()
+        self.simulation_metrics = None
 
-    def collect_metrics(self) -> Dict[str, float]:
-        """Collect current system metrics"""
-        return {
-            'cpu': psutil.cpu_percent(),
-            'memory': psutil.virtual_memory().percent,
-            'disk_io': sum(disk.read_bytes + disk.write_bytes for disk in psutil.disk_io_counters(perdisk=True).values()),
-            'network': sum(nic.bytes_sent + nic.bytes_recv for nic in psutil.net_io_counters(pernic=True).values())
-        }
-
-    def capture_glances_metrics(self) -> Dict[str, Any]:
-        """Capture and transcribe Glances metrics"""
+    def capture_glances_metrics(self, phase: str = None) -> Dict[str, Any]:
+        """Capture and transcribe Glances metrics with phase tracking"""
         try:
             # Run glances in CSV output mode for one iteration
             process = subprocess.Popen(
@@ -50,10 +42,11 @@ class SystemBenchmarker:
             values = lines[1].split(',')
             metrics = dict(zip(headers, values))
 
-            # Store processed metrics
+            # Store processed metrics with phase information
             timestamp = datetime.now()
             processed_metrics = {
                 'timestamp': timestamp,
+                'phase': phase,
                 'cpu_percent': float(metrics.get('cpu.user', 0)),
                 'memory_percent': float(metrics.get('mem.percent', 0)),
                 'disk_read': float(metrics.get('diskio.read_bytes', 0)),
@@ -73,22 +66,19 @@ class SystemBenchmarker:
             st.error(f"Failed to capture Glances metrics: {str(e)}")
             return {}
 
-    def update_history(self):
-        """Update metrics history and capture Glances metrics"""
-        # Update regular metrics
-        current_metrics = self.collect_metrics()
-        self.stats_history['timestamps'].append(datetime.now())
-        for key in current_metrics:
-            self.stats_history[key].append(current_metrics[key])
+    def track_simulation_metrics(self, pre_metrics: Dict[str, Any], post_metrics: Dict[str, Any]):
+        """Track simulation-specific metrics"""
+        self.simulation_metrics = {
+            'cpu_delta': post_metrics['cpu_percent'] - pre_metrics['cpu_percent'],
+            'memory_delta': post_metrics['memory_percent'] - pre_metrics['memory_percent'],
+            'disk_io_delta': (post_metrics['disk_write'] - pre_metrics['disk_write']) + 
+                           (post_metrics['disk_read'] - pre_metrics['disk_read']),
+            'duration': (post_metrics['timestamp'] - pre_metrics['timestamp']).total_seconds()
+        }
 
-        # Capture Glances metrics
-        self.capture_glances_metrics()
-
-        # Keep last 100 data points
-        max_points = 100
-        for key in self.stats_history:
-            if len(self.stats_history[key]) > max_points:
-                self.stats_history[key] = self.stats_history[key][-max_points:]
+    def get_simulation_impact(self) -> Dict[str, float]:
+        """Get the impact of last simulation run"""
+        return self.simulation_metrics if self.simulation_metrics else {}
 
 def render_benchmarks():
     """Render system benchmarking visualization"""
@@ -99,17 +89,17 @@ def render_benchmarks():
 
     Our quantum virtual machine utilizes advanced data optimization techniques:
 
-    1. **Parquet Integration**
-       - Columnar storage format for quantum states
-       - Efficient compression and encoding
-       - Fast data retrieval and analysis
-       - Optimized memory usage
+    1. **Performance Monitoring**
+       - Real-time metric transcription
+       - Phase-aware resource tracking
+       - Simulation impact analysis
+       - System load monitoring
 
-    2. **Performance Metrics**
-       - Real-time resource monitoring
-       - Quantum operation throughput
-       - Data compression ratios
-       - Cache efficiency tracking
+    2. **Simulation Metrics**
+       - Pre/Post execution comparison
+       - Resource utilization deltas
+       - Execution duration tracking
+       - Performance optimization insights
     """)
 
     # Initialize benchmarker if not exists
@@ -122,12 +112,12 @@ def render_benchmarks():
 
     with control_cols[0]:
         if st.button("📊 Update System Metrics", key="update_metrics"):
-            st.session_state.benchmarker.update_history()
+            st.session_state.benchmarker.capture_glances_metrics(phase="manual_update")
             st.success("System metrics updated!")
 
     with control_cols[1]:
         if st.button("📊 Capture Current Metrics", key="capture_metrics"):
-            metrics = st.session_state.benchmarker.capture_glances_metrics()
+            metrics = st.session_state.benchmarker.capture_glances_metrics(phase="snapshot")
             if metrics:
                 st.success("System metrics captured!")
                 with st.expander("View Latest Metrics"):
@@ -138,59 +128,74 @@ def render_benchmarks():
             if 'quantum_simulator' in st.session_state:
                 with st.spinner("Running quantum simulation benchmark..."):
                     # Capture pre-simulation metrics
-                    pre_metrics = st.session_state.benchmarker.capture_glances_metrics()
+                    pre_metrics = st.session_state.benchmarker.capture_glances_metrics(phase="pre_simulation")
 
                     # Run simulation
                     result = st.session_state.quantum_simulator.run_simulation(n_qubits=5, n_steps=100)
 
                     # Capture post-simulation metrics
-                    post_metrics = st.session_state.benchmarker.capture_glances_metrics()
+                    post_metrics = st.session_state.benchmarker.capture_glances_metrics(phase="post_simulation")
+
+                    # Track simulation impact
+                    st.session_state.benchmarker.track_simulation_metrics(pre_metrics, post_metrics)
 
                     st.success("Simulation benchmark completed!")
 
-                    # Show metrics comparison
-                    with st.expander("View Simulation Impact"):
-                        col1, col2 = st.columns(2)
-                        with col1:
-                            st.markdown("#### Pre-Simulation")
-                            st.json(pre_metrics)
-                        with col2:
-                            st.markdown("#### Post-Simulation")
-                            st.json(post_metrics)
+                    # Show simulation impact
+                    impact = st.session_state.benchmarker.get_simulation_impact()
+                    if impact:
+                        with st.expander("View Simulation Impact"):
+                            impact_cols = st.columns(4)
+                            with impact_cols[0]:
+                                st.metric("CPU Impact", f"{impact['cpu_delta']:.1f}%")
+                            with impact_cols[1]:
+                                st.metric("Memory Impact", f"{impact['memory_delta']:.1f}%")
+                            with impact_cols[2]:
+                                st.metric("I/O Impact", f"{impact['disk_io_delta']/1024/1024:.1f} MB")
+                            with impact_cols[3]:
+                                st.metric("Duration", f"{impact['duration']:.2f}s")
 
-    # Display metrics history
+    # Display metrics history with phase information
     if st.session_state.benchmarker.metrics_history:
         st.subheader("System Metrics History")
 
-        # Create temporal plot
-        times = [m['timestamp'] for m in st.session_state.benchmarker.metrics_history]
-        cpu_values = [m['cpu_percent'] for m in st.session_state.benchmarker.metrics_history]
-        memory_values = [m['memory_percent'] for m in st.session_state.benchmarker.metrics_history]
+        # Filter metrics by phase
+        phases = list(set(m['phase'] for m in st.session_state.benchmarker.metrics_history if m.get('phase')))
 
-        fig = go.Figure()
+        # Create phase-specific plots
+        for phase in phases:
+            phase_metrics = [m for m in st.session_state.benchmarker.metrics_history if m.get('phase') == phase]
+            if phase_metrics:
+                st.markdown(f"#### {phase.replace('_', ' ').title()} Phase")
 
-        fig.add_trace(go.Scatter(
-            x=times,
-            y=cpu_values,
-            name='CPU Usage',
-            line=dict(color='red', width=2)
-        ))
+                fig = go.Figure()
 
-        fig.add_trace(go.Scatter(
-            x=times,
-            y=memory_values,
-            name='Memory Usage',
-            line=dict(color='blue', width=2)
-        ))
+                times = [m['timestamp'] for m in phase_metrics]
+                cpu_values = [m['cpu_percent'] for m in phase_metrics]
+                memory_values = [m['memory_percent'] for m in phase_metrics]
 
-        fig.update_layout(
-            title="System Resource Utilization Over Time",
-            xaxis_title="Time",
-            yaxis_title="Usage (%)",
-            height=400
-        )
+                fig.add_trace(go.Scatter(
+                    x=times,
+                    y=cpu_values,
+                    name='CPU Usage',
+                    line=dict(color='red', width=2)
+                ))
 
-        st.plotly_chart(fig, use_container_width=True)
+                fig.add_trace(go.Scatter(
+                    x=times,
+                    y=memory_values,
+                    name='Memory Usage',
+                    line=dict(color='blue', width=2)
+                ))
+
+                fig.update_layout(
+                    title=f"Resource Utilization - {phase.replace('_', ' ').title()} Phase",
+                    xaxis_title="Time",
+                    yaxis_title="Usage (%)",
+                    height=300
+                )
+
+                st.plotly_chart(fig, use_container_width=True)
 
     # Display simulation metrics if available
     if 'quantum_simulator' in st.session_state:
