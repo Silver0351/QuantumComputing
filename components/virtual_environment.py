@@ -849,7 +849,7 @@ def render_tensor_network_visualization():
 def render_coherence_superiority_tab():
     """Handle coherence superiority navigation and content"""
     try:
-        # Import content renderer
+        # Import content renderer with correct function name
         from components.coherence_superiority import render_coherence_superiority_content
         
         logger.debug("Rendering coherence superiority tab")
