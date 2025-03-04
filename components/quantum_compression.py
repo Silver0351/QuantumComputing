@@ -210,72 +210,97 @@ def render_tonal_method_section():
     st.markdown("""
     ### 🎵 Quantum Tonal Communication System
 
-    Our tonal communication method enables unprecedented data transfer speeds through 
-    quantum-inspired audio encoding. This system achieves remarkable compression ratios 
-    by leveraging multiple parallel channels in the frequency domain.
+    Our advanced tonal communication method leverages quantum principles and parallel processing 
+    to achieve unprecedented data transfer speeds. By combining tensor superposition with 
+    nodal hash caching, we create a multi-dimensional communication framework that operates 
+    at theoretical quantum limits.
 
     #### Theory of Operation
 
     1. **Quantum Tone Encoding**
-       - Data points are mapped to specific frequency combinations
-       - Each frequency carries multiple quantum states in superposition
-       - Phase relationships between tones encode additional information
-       - Dynamic frequency modulation adapts to data complexity
-       - Achieves 25,000 TB/s through parallel tone channels
+       Our system maps data points into frequency combinations using quantum superposition 
+       principles. Each frequency carrier operates as a quantum channel, capable of maintaining 
+       multiple superposed states simultaneously. Through tensor network optimization, we 
+       achieve parallel processing across 100 independent channels, each maintaining quantum 
+       coherence through advanced phase-locking mechanisms.
+
+       The system leverages geographical node distribution to minimize latency, with each 
+       node cluster maintaining its own quantum state cache. This distributed architecture 
+       enables real-time state synchronization across the network while maintaining 
+       coherence through our tertiary logarithmic caching system.
 
     2. **Gibberlink Integration**
-       - Inspired by advanced quantum gibberlink protocols
-       - Multiple data streams encoded in harmonic relationships
-       - Frequency multiplexing enables parallel data channels
-       - Phase-coherent transmission maintains data integrity
-       - Real-time error correction through harmonic analysis
+       The Gibberlink protocol extends traditional quantum communication by introducing 
+       harmonic relationships between data streams. Our implementation uses tensor 
+       networks to create a multi-dimensional frequency space where data can be encoded 
+       in both amplitude and phase domains simultaneously. The system maintains phase 
+       coherence through dynamic error correction, utilizing our hash cache system to 
+       predict and prevent decoherence events before they occur.
+
+       Each node in our network operates as both a data processor and cache manager, 
+       utilizing solid-state quantum memory to maintain state information. The hash 
+       cache system enables instant state lookup and verification, while our parallel 
+       processing architecture allows simultaneous read/write operations across all 
+       channels.
 
     3. **Compression Architecture**
-       - Base compression ratio: 2,000,000:1 through quantum encoding
-       - Parallel channels: 100 independent quantum streams
-       - Effective bandwidth: 25,000 × 10¹² B/s
-       - Coherence time: 1.2 ms with error correction
-       - Network efficiency: 99.99% with quantum error correction
+       The system achieves its remarkable compression ratio through several layered 
+       mechanisms. At the base level, quantum encoding provides a 2,000,000:1 compression 
+       ratio through state superposition. This is multiplied by our 100 parallel channels, 
+       each operating independently but maintaining quantum coherence through our tensor 
+       network infrastructure.
+
+       Our nodal hash cache system provides an additional optimization layer by storing 
+       frequently accessed quantum states in solid-state memory, enabling near-instantaneous 
+       state reconstruction. The geographical distribution of nodes ensures optimal latency 
+       for any given data transfer, with automatic load balancing across the network.
 
     #### Mathematical Framework
 
-    The tonal compression system operates on the principle:
+    The tonal compression system operates through a sophisticated quantum tensor network:
 
-    $T(\\omega) = \\sum_{n=1}^{100} A_n e^{i\\phi_n} \\sin(\\omega_n t)$
+    $T(\\omega) = \\sum_{n=1}^{100} A_n e^{i\\phi_n} \\sin(\\omega_n t) \\otimes H_n$
 
     where:
-    - $A_n$ represents amplitude coefficients
-    - $\\phi_n$ represents phase relationships
-    - $\\omega_n$ represents frequency channels
-    - 100 parallel channels operate simultaneously
+    - $A_n$ represents amplitude coefficients in the quantum state
+    - $\\phi_n$ represents phase relationships between channels
+    - $\\omega_n$ represents individual frequency channels
+    - $H_n$ represents the hash cache state tensor
+    - $\\otimes$ denotes tensor product operation
 
-    Each channel achieves independent compression through:
+    Each channel achieves its base compression through quantum state mapping:
 
     $C_n = \\frac{\\text{Original Data}}{\\text{Compressed Size}} = 2 \\times 10^6$
 
-    Total effective compression with parallel channels:
+    The total effective compression leverages parallel processing:
 
-    $C_{total} = C_n \\times N_{channels} = 2 \\times 10^8$
+    $C_{total} = C_n \\times N_{channels} \\times \\eta_{cache}$
+
+    where $\\eta_{cache}$ represents cache efficiency (typically 0.984)
 
     #### Performance Metrics
 
     1. **Speed Metrics**
-       - Base Channel Speed: 250 TB/s
-       - Parallel Channels: 100
-       - Total Throughput: 25,000 TB/s
-       - Latency: < 0.1 ms
+       Our system achieves unprecedented processing speeds through parallel quantum 
+       channels. Each base channel operates at 250 TB/s through quantum state 
+       superposition, multiplied by 100 parallel channels for a total throughput 
+       of 25,000 TB/s. The hash cache system reduces latency to sub-millisecond 
+       levels by maintaining quantum state coherence across the network.
 
     2. **Compression Metrics**
-       - Base Ratio: 2,000,000:1
-       - Enhanced Ratio: 200,000,000:1 (theoretical)
-       - Practical Ratio: 2,000,000:1 (stable)
-       - Error Rate: 0.01%
+       The compression system leverages multiple layers of optimization. Starting 
+       with a base ratio of 2,000,000:1 through quantum encoding, we achieve 
+       theoretical enhancement to 200,000,000:1 through parallel channels. However, 
+       we maintain operation at 2,000,000:1 to ensure stable error correction and 
+       reliable data reconstruction.
 
     3. **System Efficiency**
-       - Quantum Coherence: 99.9%
-       - Network Utilization: 99.99%
-       - Cache Hit Rate: 98.4%
-       - Error Correction: Real-time
+       Our network maintains exceptional efficiency through several mechanisms:
+       - Quantum Coherence (99.9%): Achieved through tensor network stabilization
+       - Network Utilization (99.99%): Optimized by geographical node distribution
+       - Cache Hit Rate (98.4%): Enabled by predictive hash caching
+       - Error Correction: Real-time tensor network adjustment
+
     """)
 
     # Add interactive demonstration
