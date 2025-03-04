@@ -7,10 +7,10 @@ import plotly.graph_objects as go
 from typing import Dict, Optional
 import logging
 import psutil
-import glances # Added import for glances
+import glances
 from dataclasses import dataclass
 from datetime import datetime
-import pandas as pd # Added import for pandas
+import pandas as pd
 
 logger = logging.getLogger(__name__)
 
@@ -76,7 +76,7 @@ class SystemMonitor:
             # Get network I/O stats
             network = psutil.net_io_counters()
             network_usage = {
-                'bytes_sent': float(network.bytes_sent),  # Convert to float for validation
+                'bytes_sent': float(network.bytes_sent),
                 'bytes_recv': float(network.bytes_recv)
             }
 
@@ -93,8 +93,8 @@ class SystemMonitor:
                 raise ValueError("Invalid system metrics detected")
 
             # Calculate quantum metrics based on validated system load
-            coherence = 1.0 - (cpu_percent / 200.0)  # Higher CPU = lower coherence
-            cache_efficiency = 1.0 - (memory.percent / 200.0)  # Higher memory = lower cache efficiency
+            coherence = 1.0 - (cpu_percent / 200.0)
+            cache_efficiency = 1.0 - (memory.percent / 200.0)
 
             # Update state with validated metrics
             self.current_state = SystemState(
@@ -108,16 +108,6 @@ class SystemMonitor:
                 disk_usage=disk.percent,
                 network_io=network_usage,
                 last_update=datetime.now()
-            )
-
-            # Log successful update with real metrics
-            logger.info(
-                f"System metrics updated with real data:\n"
-                f"CPU: {cpu_percent:.1f}%\n"
-                f"Memory: {memory.percent:.1f}%\n"
-                f"Disk: {disk.percent:.1f}%\n"
-                f"Network sent: {network_usage['bytes_sent']} bytes\n"
-                f"Network received: {network_usage['bytes_recv']} bytes"
             )
 
             # Store metrics history
@@ -205,7 +195,7 @@ def create_wave_function_plot() -> Optional[go.Figure]:
     """Create wave function visualization"""
     try:
         x = np.linspace(-5, 5, 200)
-        psi = np.exp(-x**2/2) / np.sqrt(2*np.pi)  # Ground state wave function
+        psi = np.exp(-x**2/2) / np.sqrt(2*np.pi)
 
         fig = go.Figure()
         fig.add_trace(go.Scatter(
@@ -227,11 +217,9 @@ def create_wave_function_plot() -> Optional[go.Figure]:
 def render_coherence_superiority_content(section: str):
     """Render content for each section"""
     try:
-        # Initialize monitor
         monitor = SystemMonitor()
 
         if section == "architecture":
-            # Architecture section
             cols = st.columns(3)
             with cols[0]:
                 st.markdown("""
@@ -265,7 +253,6 @@ def render_coherence_superiority_content(section: str):
                 st.plotly_chart(quantum_viz, use_container_width=True)
 
         elif section == "mathematics":
-            # Mathematics section
             st.markdown("""
             The quantum state reduction system uses strategic sampling points that maintain coherence 
             while reducing computational complexity:
