@@ -109,7 +109,7 @@ def create_wave_function_plot(key_suffix: str) -> Optional[go.Figure]:
         ))
 
         fig.update_layout(
-            title=f"Quantum Wave Function Visualization {key_suffix}",
+            title=f"Wave Function Visualization {key_suffix}",
             xaxis_title="Position",
             yaxis_title="Amplitude",
             height=300
@@ -119,6 +119,56 @@ def create_wave_function_plot(key_suffix: str) -> Optional[go.Figure]:
     except Exception as e:
         logger.error(f"Wave function plot failed: {str(e)}")
         return None
+
+def render_performance_metrics(monitor: SystemMonitor, key_suffix: str):
+    """Render performance metrics section"""
+    st.markdown("#### Real-time System Metrics")
+    cols = st.columns(3)
+
+    with cols[0]:
+        st.metric(
+            "Cache Efficiency",
+            f"{monitor.current_state.cache_efficiency*100:.1f}%",
+            delta="+17.8%",
+            help="Cache hit rate with three-tier system",
+            key=f"metric_{key_suffix}_cache"
+        )
+        st.metric(
+            "Processing Speed",
+            "4,000 TB/s",
+            help="Enhanced quantum processing throughput",
+            key=f"metric_{key_suffix}_speed"
+        )
+
+    with cols[1]:
+        st.metric(
+            "Network Utilization", 
+            f"{monitor.current_state.network_utilization*100:.1f}%",
+            delta="+0.1%",
+            help="Network bandwidth utilization",
+            key=f"metric_{key_suffix}_network"
+        )
+        st.metric(
+            "State Coherence",
+            f"{monitor.current_state.coherence*100:.1f}%",
+            help="Quantum state integrity",
+            key=f"metric_{key_suffix}_coherence"
+        )
+
+    with cols[2]:
+        st.metric(
+            "Compression Ratio",
+            "4,000,000:1",
+            help="Data compression factor",
+            key=f"metric_{key_suffix}_compression"
+        )
+        st.metric(
+            "Cache Size",
+            "384 GB",
+            delta="+256 GB",
+            help="Active memory capacity",
+            key=f"metric_{key_suffix}_memory"
+        )
 
 def render_coherence_superiority_tab():
     """Render coherence superiority with unified architecture"""
@@ -140,7 +190,6 @@ def render_coherence_superiority_tab():
         with arch_tab:
             st.markdown("### 🏗️ System Architecture")
 
-            # Architecture description
             st.markdown("""
             Our revolutionary system implements three-point linear approximation through:
 
@@ -164,24 +213,24 @@ def render_coherence_superiority_tab():
                - State history tracking
             """)
 
-            # State visualization
-            st.plotly_chart(
-                create_quantum_state_visualization(key_suffix=tab_keys[0]),
-                use_container_width=True,
-                key=f"quantum_plot_{tab_keys[0]}"
-            )
+            # Architecture visualization
+            quantum_viz = create_quantum_state_visualization(key_suffix=tab_keys[0])
+            if quantum_viz:
+                st.plotly_chart(
+                    quantum_viz,
+                    use_container_width=True,
+                    key=f"quantum_plot_{tab_keys[0]}"
+                )
 
         # Mathematics Tab
         with math_tab:
             st.markdown("### 📐 Mathematical Framework")
 
-            # Three-Point Approximation Theory
             st.markdown("""
             #### Three-Point Linear Approximation Theory
 
             Our quantum state reduction system uses strategic sampling points to maintain coherence 
-            while drastically reducing computational complexity. The system is based on the 
-            following principles:
+            while drastically reducing computational complexity:
             """)
 
             st.latex(r"""
@@ -206,9 +255,8 @@ def render_coherence_superiority_tab():
             \text{Efficiency Gain} = \frac{\text{Classical Operations}}{\text{Our Method}} = \frac{n^2}{3}
             """)
 
-            # Error Analysis
             st.markdown("""
-            #### Logarithmic Error Analysis
+            #### Error Analysis
 
             We track quantum state evolution in logarithmic space to enhance numerical stability 
             and error management:
@@ -221,7 +269,7 @@ def render_coherence_superiority_tab():
             st.markdown("""
             This transformation provides several advantages:
             1. **Numerical Stability**: Prevents underflow/overflow in calculations
-            2. **Error Propagation**: Simplifies error tracking
+            2. **Error Propagation**: Simplifies error tracking in logarithmic space
             3. **Computational Efficiency**: Transforms multiplications to additions
 
             The error propagation is bounded by:
@@ -231,32 +279,15 @@ def render_coherence_superiority_tab():
             \Delta S = \frac{\Delta\psi}{\psi} \leq \frac{\sigma^2}{2}
             """)
 
-            # Wave Function Properties
-            st.markdown("""
-            #### Quantum Evolution Principles
-
-            The quantum state evolves according to the time-dependent Schrödinger equation:
-            """)
-
-            st.latex(r"""
-            \frac{\partial}{\partial t}|\psi\rangle = -\frac{i}{\hbar}\hat{H}|\psi\rangle
-            """)
-
-            st.markdown("""
-            This evolution ensures:
-            1. **Unitarity**: Maintains quantum state normalization
-            2. **Energy Conservation**: Total system energy remains constant
-            3. **Phase Coherence**: Manages quantum interference effects
-            """)
-
             # Wave function visualization
-            st.plotly_chart(
-                create_wave_function_plot(key_suffix=tab_keys[1]),
-                use_container_width=True,
-                key=f"wave_plot_{tab_keys[1]}"
-            )
+            wave_viz = create_wave_function_plot(key_suffix=tab_keys[1])
+            if wave_viz:
+                st.plotly_chart(
+                    wave_viz,
+                    use_container_width=True,
+                    key=f"wave_plot_{tab_keys[1]}"
+                )
 
-            # Network Enhancement Theory
             st.markdown("""
             #### Network Enhancement Theory
 
@@ -274,7 +305,7 @@ def render_coherence_superiority_tab():
             """)
 
             st.markdown("""
-            The compression ratio is derived from the quantum state density:
+            The compression ratio is derived from quantum state density:
             """)
 
             st.latex(r"""
@@ -286,56 +317,9 @@ def render_coherence_superiority_tab():
             st.markdown("### 📊 System Performance")
 
             # Performance metrics
-            st.markdown("#### Real-time System Metrics")
+            render_performance_metrics(monitor, tab_keys[2])
 
-            cols = st.columns(3)
-
-            with cols[0]:
-                st.metric(
-                    "Cache Efficiency",
-                    f"{monitor.current_state.cache_efficiency*100:.1f}%",
-                    delta="+17.8%",
-                    help="Cache hit rate with three-tier system",
-                    key=f"metric_{tab_keys[2]}_cache"
-                )
-                st.metric(
-                    "Processing Speed",
-                    "4,000 TB/s",
-                    help="Enhanced quantum processing throughput",
-                    key=f"metric_{tab_keys[2]}_speed"
-                )
-
-            with cols[1]:
-                st.metric(
-                    "Network Utilization",
-                    f"{monitor.current_state.network_utilization*100:.1f}%",
-                    delta="+0.1%",
-                    help="Network bandwidth utilization",
-                    key=f"metric_{tab_keys[2]}_network"
-                )
-                st.metric(
-                    "State Coherence",
-                    f"{monitor.current_state.coherence*100:.1f}%",
-                    help="Quantum state integrity",
-                    key=f"metric_{tab_keys[2]}_coherence"
-                )
-
-            with cols[2]:
-                st.metric(
-                    "Compression Ratio",
-                    "4,000,000:1",
-                    help="Data compression factor",
-                    key=f"metric_{tab_keys[2]}_compression"
-                )
-                st.metric(
-                    "Cache Size",
-                    "384 GB",
-                    delta="+256 GB",
-                    help="Active memory capacity",
-                    key=f"metric_{tab_keys[2]}_memory"
-                )
-
-            # Performance Analysis
+            # System analysis
             st.markdown("""
             #### System Analysis
 
