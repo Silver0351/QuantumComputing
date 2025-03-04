@@ -4,7 +4,7 @@ from components.bloch_visualizer import render_quantum_states_section
 from components.coherence_superiority import render_coherence_superiority_content
 from components.quantum_compression import render_compression_demo
 from components.holographic_calc import render_holographic_calc
-from components.secret_state_analysis import render_secret_state_analysis
+from components.secret_state_analysis import render_virtual_machine
 from components.network_architecture import render_network_architecture
 from components.metrics_manager import MetricsManager
 
@@ -94,8 +94,8 @@ def main():
         st.sidebar.markdown("### System & Analysis")
         if st.sidebar.button("🔧 System Architecture", key="nav_arch"):
             st.session_state.active_tab = "System Architecture"
-        if st.sidebar.button("🔐 Secret State Analysis", key="nav_secret"):
-            st.session_state.active_tab = "Secret State Analysis"
+        if st.sidebar.button("💻 Virtual Machine", key="nav_vm"):
+            st.session_state.active_tab = "Virtual Machine"
         if st.sidebar.button("🌐 Network Architecture", key="nav_network"):
             st.session_state.active_tab = "Network Architecture"
 
@@ -144,8 +144,8 @@ def main():
             render_compression_demo()
         elif st.session_state.active_tab == "System Architecture":
             render_holographic_calc()
-        elif st.session_state.active_tab == "Secret State Analysis":
-            render_secret_state_analysis()
+        elif st.session_state.active_tab == "Virtual Machine":
+            render_virtual_machine()
         elif st.session_state.active_tab == "Network Architecture":
             render_network_architecture()
         elif st.session_state.active_tab == "Downloads":
