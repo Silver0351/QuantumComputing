@@ -9,7 +9,7 @@ from dataclasses import dataclass
 # Configure logging
 logger = logging.getLogger(__name__)
 
-@dataclass
+@dataclass 
 class SystemState:
     coherence: float
     cache_efficiency: float
@@ -35,8 +35,8 @@ class SystemMonitor:
         self.current_state = new_state
         logger.info(f"State updated: Coherence={new_state.coherence}, Cache={new_state.cache_efficiency}")
 
-def create_state_visualization(key_suffix: str = ""):
-    """Create quantum state visualization"""
+def create_quantum_state_visualization(key_suffix: str):
+    """Create quantum state visualization with unique key"""
     u = np.linspace(0, 2*np.pi, 100)
     v = np.linspace(0, np.pi, 100)
     x = np.outer(np.cos(u), np.sin(v))
@@ -54,9 +54,9 @@ def create_state_visualization(key_suffix: str = ""):
         hoverinfo='skip'
     )
 
-    # Add state vector
-    theta = np.pi/4  # Phase
-    phi = np.pi/3    # Amplitude
+    # Add quantum state vector
+    theta = np.pi/4
+    phi = np.pi/3
     x_vec = np.sin(theta)*np.cos(phi)
     y_vec = np.sin(theta)*np.sin(phi)
     z_vec = np.cos(theta)
@@ -66,13 +66,13 @@ def create_state_visualization(key_suffix: str = ""):
         mode='lines+markers',
         line=dict(color='purple', width=5),
         marker=dict(size=[0, 8], color='purple'),
-        name='Quantum State',
+        name=f'Quantum State {key_suffix}',
         text=[f'Coherence: 0.999<br>Phase: {phi:.2f}'],
         hoverinfo='text'
     )
 
     fig.update_layout(
-        title="Quantum State Representation",
+        title=f"Quantum State Representation {key_suffix}",
         scene=dict(
             xaxis_title="Real",
             yaxis_title="Imaginary",
@@ -89,31 +89,26 @@ def create_state_visualization(key_suffix: str = ""):
     return fig
 
 def render_coherence_superiority_tab():
-    """Render coherence superiority with unified architecture"""
+    """Render coherence superiority with integrated architecture"""
     st.title("🌟 Quantum Coherence Superiority System")
 
     # Initialize system monitor
     monitor = SystemMonitor()
 
-    # System Overview
-    st.markdown("""
-    Our three-point linear approximation system enables:
-    - 4,000 TB/s transmission over 1 GB/s network
-    - 4,000,000:1 compression ratio through quantum encoding
-    - 99.9% state coherence with error correction
-    """)
-
-    # Main tabs with unique keys
+    # Create tabs with unique keys
+    tab_names = ["Architecture", "Mathematics", "Performance"]
     tab_keys = ["arch", "math", "perf"]
-    arch_tab, math_tab, perf_tab = st.tabs([
-        "Architecture",
-        "Mathematical Foundation",
-        "Performance"
-    ])
+    tabs = st.tabs(tab_names)
 
     # Architecture Tab
-    with arch_tab:
+    with tabs[0]:
         st.markdown("### System Architecture")
+        st.markdown("""
+        Our quantum architecture enables:
+        - 4,000 TB/s transmission over 1 GB/s network
+        - Three-point linear approximation for state reduction
+        - Three-tier cache system for optimal performance
+        """)
 
         # Unified system diagram
         st.mermaid("""
@@ -135,33 +130,10 @@ def render_coherence_superiority_tab():
             end
         """)
 
+    # Mathematics Tab
+    with tabs[1]:
+        st.markdown("### Mathematical Framework")
         st.markdown("""
-        #### Cache System
-        Our three-tier cache architecture maintains high performance:
-
-        1. **Primary Cache (384 GB)**
-           - Active quantum states
-           - Real-time access
-           - 97.8% hit rate
-
-        2. **Secondary Cache**
-           - State index storage
-           - Reference management
-           - Fast lookup
-
-        3. **Tertiary Cache**
-           - Log statistics
-           - Error tracking
-           - Recovery points
-        """)
-
-    # Mathematical Foundation Tab
-    with math_tab:
-        st.markdown("""
-        ### Mathematical Framework
-
-        Our system's superiority is proven through:
-
         #### 1. Three-Point Approximation
         State representation:
         $|\\psi\\rangle = \\alpha_1|\\mu-2\\sigma\\rangle + \\alpha_2|\\mu\\rangle + \\alpha_3|\\mu+2\\sigma\\rangle$
@@ -169,29 +141,29 @@ def render_coherence_superiority_tab():
         This reduces complexity from O(n²) to O(3).
 
         #### 2. Logarithmic Statistics
-        State entropy in log space:
+        State entropy:
         $S(x) = \\log(|\\psi(x)|^2)$
 
-        Error propagation bound:
+        Error bound:
         $\\Delta S = \\frac{\\Delta\\psi}{\\psi} \\leq \\frac{\\sigma^2}{2}$
 
         #### 3. Network Enhancement
-        Transmission over 1 GB/s network:
+        Transmission speed:
         $\\text{Speed} = 4000 \\text{ TB/s} = 4 \\times 10^6 \\text{ GB/s}$
         """)
 
-        # Visualization in math tab only
+        # Visualization only in mathematics tab
         st.plotly_chart(
-            create_state_visualization(),
+            create_quantum_state_visualization(key_suffix=tab_keys[1]),
             use_container_width=True,
             key=f"state_plot_{tab_keys[1]}"
         )
 
-    # Performance Tab
-    with perf_tab:
+    # Performance Tab  
+    with tabs[2]:
         st.markdown("### System Performance")
 
-        # Metrics with unique keys
+        # Performance metrics with unique keys
         cols = st.columns(3)
         metrics = [
             ("Cache Efficiency", f"{monitor.current_state.cache_efficiency*100:.1f}%", "Cache hit rate"),
@@ -215,8 +187,5 @@ def render_coherence_superiority_tab():
                             key=f"metric_{tab_keys[2]}_{idx}"
                         )
 
-def main():
-    render_coherence_superiority_tab()
-
 if __name__ == "__main__":
-    main()
+    render_coherence_superiority_tab()
