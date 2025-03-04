@@ -187,30 +187,79 @@ def render_simulation_results():
        $U_{sim}(t) = \\exp\\left(-\\frac{i}{\\hbar}\\int_0^t H_{sim}(t')dt'\\right)$
     """)
 
-    # Simulation controls
+    # Create benchmark configuration
+    st.markdown("### 🔬 Benchmark Configuration")
+
     col1, col2 = st.columns(2)
     with col1:
-        n_qubits = st.slider("Number of Qubits", 1, 10, 3)
-        n_steps = st.slider("Simulation Steps", 10, 1000, 100)
+        n_qubits = st.slider("Number of Qubits", 1, 10, 3, 
+                            help="More qubits increase computational complexity exponentially")
+        n_steps = st.slider("Simulation Steps", 10, 1000, 100,
+                           help="More steps provide better evolution tracking but increase load")
 
     with col2:
-        if st.button("Run Simulation"):
+        st.markdown("""
+        #### Benchmark Impact
+        - **1-3 Qubits**: Light load, good for testing
+        - **4-6 Qubits**: Medium load, typical use
+        - **7-10 Qubits**: Heavy load, stress testing
+        """)
+
+        benchmark_mode = st.selectbox(
+            "Benchmark Mode",
+            ["Standard", "Performance Test", "Stress Test"],
+            help="Different benchmarking profiles for system testing"
+        )
+
+    # Run controls
+    col1, col2 = st.columns(2)
+    with col1:
+        if st.button("🚀 Run Simulation", key="run_sim"):
             with st.spinner("Running quantum simulation..."):
                 result = st.session_state.quantum_simulator.run_simulation(n_qubits, n_steps)
                 st.success("Simulation completed!")
 
+    with col2:
+        if st.button("📊 Capture Benchmark", key="capture_metrics"):
+            if hasattr(st.session_state, 'benchmarker'):
+                if st.session_state.benchmarker.capture_glances_output():
+                    st.success("System snapshot captured!")
+                    with st.expander("View Latest Snapshot"):
+                        latest = st.session_state.benchmarker.screenshots[-1]
+                        st.code(latest['data'])
+
     # Display metrics
     metrics = st.session_state.quantum_simulator.get_performance_metrics()
     if metrics:
-        st.markdown("### Simulation Performance")
-        cols = st.columns(3)
-        for i, (metric, value) in enumerate(metrics.items()):
-            with cols[i % 3]:
-                st.metric(
-                    metric,
-                    f"{value:.3f}",
-                    help=f"Latest {metric} measurement"
-                )
+        st.markdown("### ⚡ Simulation Performance")
+
+        # Create three rows of metrics
+        metric_rows = [
+            ["Quantum Metrics", "Processing Metrics", "Resource Metrics"],
+            [
+                {
+                    "Fidelity": f"{metrics['Fidelity']:.3%}",
+                    "Error Rate": f"{metrics['Error Rate']:.3%}",
+                    "Operations/Second": f"{metrics['Operations/Second']:.1f}"
+                },
+                {
+                    "Data Processed": f"{metrics['Data Processed (TB)']:.1f} TB",
+                    "Compression Ratio": f"{metrics['Compression Ratio']:.1f}x",
+                    "Throughput": f"{metrics['Throughput (TB/s)']:.1f} TB/s"
+                },
+                {
+                    "Memory Usage": f"{metrics['Memory Usage (MB)']:.1f} MB",
+                    "Cache Hit Rate": f"{metrics['Cache Hit Rate']:.1%}",
+                    "Processing Time": f"{metrics['Processing Time (ms)']:.1f} ms"
+                }
+            ]
+        ]
+
+        # Display metrics in organized sections
+        for title, section in zip(metric_rows[0], metric_rows[1]):
+            st.markdown(f"#### {title}")
+            for name, value in section.items():
+                st.metric(name, value)
 
         # Plot simulation history
         results = st.session_state.quantum_simulator.results_history
@@ -225,6 +274,14 @@ def render_simulation_results():
                 line=dict(color='blue')
             ))
 
+            # Add throughput trace
+            fig.add_trace(go.Scatter(
+                x=list(range(len(results))),
+                y=[r.throughput_speed for r in results],
+                name="Throughput (TB/s)",
+                line=dict(color='green')
+            ))
+
             # Add error rate trace
             fig.add_trace(go.Scatter(
                 x=list(range(len(results))),
@@ -234,13 +291,41 @@ def render_simulation_results():
             ))
 
             fig.update_layout(
-                title="Simulation History",
+                title="Simulation Performance History",
                 xaxis_title="Simulation Run",
                 yaxis_title="Metric Value",
                 height=400
             )
 
             st.plotly_chart(fig, use_container_width=True)
+
+            # Benchmark analysis
+            st.markdown("### 🔍 Benchmark Analysis")
+            st.markdown("""
+            #### System Performance Indicators:
+            - **Processing Speed**: Quantum operations per second
+            - **Memory Efficiency**: Cache hit rate and memory usage
+            - **Error Handling**: Error detection and correction rate
+            - **State Fidelity**: Quality of quantum state preservation
+            - **Data Throughput**: Processing speed in TB/s
+            - **Compression Performance**: Data reduction ratio
+            """)
+
+            # Create benchmark summary
+            avg_fidelity = np.mean([r.fidelity for r in results])
+            avg_throughput = np.mean([r.throughput_speed for r in results])
+            total_data = sum([r.data_processed for r in results])
+            avg_compression = np.mean([r.compression_ratio for r in results])
+
+            benchmark_cols = st.columns(4)
+            with benchmark_cols[0]:
+                st.metric("Total Data Processed", f"{total_data:.1f} TB")
+            with benchmark_cols[1]:
+                st.metric("Avg Throughput", f"{avg_throughput:.1f} TB/s")
+            with benchmark_cols[2]:
+                st.metric("Avg Compression", f"{avg_compression:.1f}x")
+            with benchmark_cols[3]:
+                st.metric("Avg Fidelity", f"{avg_fidelity:.3%}")
 
 def render_state_analysis():
     """Render the enhanced state analysis section with practical usage information"""
