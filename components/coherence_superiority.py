@@ -1,4 +1,6 @@
-"""Enhanced Coherence Superiority System"""
+"""
+Coherence Superiority System Component
+"""
 import streamlit as st
 import numpy as np
 import plotly.graph_objects as go
@@ -109,6 +111,7 @@ def render_coherence_superiority_content(section: str):
 
         if section == "architecture":
             cols = st.columns(3)
+
             with cols[0]:
                 st.markdown("""
                 Primary Cache (384 GB)
