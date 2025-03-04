@@ -35,7 +35,7 @@ class SystemBenchmarker:
             # Parse CSV output
             lines = output.decode('utf-8').strip().split('\n')
             if len(lines) < 2:  # Need header and at least one data row
-                return {}
+                return self._create_default_metrics(phase)
 
             # Convert to dictionary
             headers = lines[0].split(',')
@@ -64,26 +64,43 @@ class SystemBenchmarker:
 
         except Exception as e:
             st.error(f"Failed to capture Glances metrics: {str(e)}")
-            return {
-                'timestamp': datetime.now(),
-                'phase': phase,
-                'cpu_percent': 0.0,
-                'memory_percent': 0.0,
-                'disk_read': 0.0,
-                'disk_write': 0.0,
-                'network_in': 0.0,
-                'network_out': 0.0
-            }
+            return self._create_default_metrics(phase)
+
+    def _create_default_metrics(self, phase: str) -> Dict[str, Any]:
+        """Create default metrics structure"""
+        return {
+            'timestamp': datetime.now(),
+            'phase': phase,
+            'cpu_percent': 0.0,
+            'memory_percent': 0.0,
+            'disk_read': 0.0,
+            'disk_write': 0.0,
+            'network_in': 0.0,
+            'network_out': 0.0
+        }
 
     def track_simulation_metrics(self, pre_metrics: Dict[str, Any], post_metrics: Dict[str, Any]):
         """Track simulation-specific metrics"""
-        self.simulation_metrics = {
-            'cpu_delta': post_metrics.get('cpu_percent', 0) - pre_metrics.get('cpu_percent', 0),
-            'memory_delta': post_metrics.get('memory_percent', 0) - pre_metrics.get('memory_percent', 0),
-            'disk_io_delta': (post_metrics.get('disk_write', 0) - pre_metrics.get('disk_write', 0)) + 
-                           (post_metrics.get('disk_read', 0) - pre_metrics.get('disk_read', 0)),
-            'duration': (post_metrics['timestamp'] - pre_metrics['timestamp']).total_seconds()
-        }
+        try:
+            # Ensure timestamps are datetime objects
+            pre_time = pre_metrics['timestamp'] if isinstance(pre_metrics['timestamp'], datetime) else datetime.now()
+            post_time = post_metrics['timestamp'] if isinstance(post_metrics['timestamp'], datetime) else datetime.now()
+
+            self.simulation_metrics = {
+                'cpu_delta': post_metrics.get('cpu_percent', 0) - pre_metrics.get('cpu_percent', 0),
+                'memory_delta': post_metrics.get('memory_percent', 0) - pre_metrics.get('memory_percent', 0),
+                'disk_io_delta': (post_metrics.get('disk_write', 0) - pre_metrics.get('disk_write', 0)) + 
+                               (post_metrics.get('disk_read', 0) - pre_metrics.get('disk_read', 0)),
+                'duration': (post_time - pre_time).total_seconds()
+            }
+        except Exception as e:
+            st.error(f"Error tracking simulation metrics: {str(e)}")
+            self.simulation_metrics = {
+                'cpu_delta': 0.0,
+                'memory_delta': 0.0,
+                'disk_io_delta': 0.0,
+                'duration': 0.0
+            }
 
     def get_simulation_impact(self) -> Dict[str, float]:
         """Get the impact of last simulation run"""
@@ -120,20 +137,20 @@ def render_benchmarks():
     control_cols = st.columns(3)
 
     with control_cols[0]:
-        if st.button("📊 Update System Metrics", key="update_metrics"):
+        if st.button("📊 Update System Metrics", key="update_system_metrics"):
             st.session_state.benchmarker.capture_glances_metrics(phase="manual_update")
             st.success("System metrics updated!")
 
     with control_cols[1]:
-        if st.button("📊 Capture Current Metrics", key="capture_metrics"):
+        if st.button("📊 Capture Snapshot", key="capture_snapshot"):
             metrics = st.session_state.benchmarker.capture_glances_metrics(phase="snapshot")
             if metrics:
-                st.success("System metrics captured!")
+                st.success("System snapshot captured!")
                 with st.expander("View Latest Metrics"):
                     st.json(metrics)
 
     with control_cols[2]:
-        if st.button("🚀 Run Simulation Benchmark", key="run_sim_benchmark"):
+        if st.button("🚀 Run Benchmark", key="run_benchmark"):
             if 'quantum_simulator' in st.session_state:
                 with st.spinner("Running quantum simulation benchmark..."):
                     # Capture pre-simulation metrics
