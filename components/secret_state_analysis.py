@@ -23,12 +23,14 @@ def render_virtual_machine():
 
     with vm_col1:
         if not st.session_state.vm_running:
-            if st.button("▶️ Start VM"):
+            if st.button("▶️ Start VM", key="start_vm"):
                 st.session_state.vm_running = True
+                st.success("Virtual Machine started successfully!")
                 st.experimental_rerun()
         else:
-            if st.button("⏹️ Stop VM"):
+            if st.button("⏹️ Stop VM", key="stop_vm"):
                 st.session_state.vm_running = False
+                st.warning("Virtual Machine stopped.")
                 st.experimental_rerun()
 
     with vm_col2:
@@ -39,8 +41,16 @@ def render_virtual_machine():
             delta_color="normal" if st.session_state.vm_running else "inverse"
         )
 
+        if st.session_state.vm_running:
+            st.metric(
+                "System Load",
+                f"{st.session_state.quantum_simulator.get_performance_metrics().get('Operations/Second', 0):.1f} ops/s",
+                help="Current quantum operations per second"
+            )
+
     if not st.session_state.vm_running:
         st.warning("Virtual Machine is currently stopped. Please start the VM to access all features.")
+        st.info("Click the '▶️ Start VM' button in the sidebar to initialize the virtual machine.")
         return
 
     st.markdown("""
