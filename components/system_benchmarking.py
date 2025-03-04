@@ -237,6 +237,30 @@ def render_benchmarks():
     """Render system benchmarking visualization"""
     st.title("🔍 System Benchmarking")
 
+    st.markdown("""
+    ### 🎯 Performance Analysis Dashboard
+
+    Our quantum computing platform provides comprehensive performance monitoring through:
+
+    1. **Quantum Processing Pipeline**
+       - State vector operations tracking and optimization
+       - Real-time quantum circuit analysis
+       - Gate fidelity measurements with error correction
+       - Advanced caching system for repeated operations
+
+    2. **Resource Management**
+       - Memory allocation and optimization tracking
+       - Cache utilization patterns and hit rates
+       - I/O bandwidth monitoring for quantum states
+       - Network performance for distributed operations
+
+    3. **Data Pipeline Efficiency**
+       - Parquet compression optimization for quantum states
+       - State serialization and storage metrics
+       - Cache performance and hit rate analysis
+       - Real-time throughput measurements
+    """)
+
     # Initialize benchmarker if not exists
     if 'benchmarker' not in st.session_state:
         st.session_state.benchmarker = SystemBenchmarker()
@@ -275,6 +299,35 @@ def render_benchmarks():
                             n_qubits=8,  # Increased from 5
                             n_steps=500  # Increased from 100
                         )
+
+                        # Display detailed performance metrics
+                        metrics = st.session_state.quantum_simulator.get_performance_metrics()
+                        st.markdown("### 📊 Simulation Performance")
+
+                        metric_cols = st.columns(3)
+                        with metric_cols[0]:
+                            st.metric("Cache Hit Rate", 
+                                    f"{metrics['Cache Hit Rate']:.1%}",
+                                    help=f"Cache hits: {metrics['Cache Hits']}, Total ops: {metrics['Total Operations']}")
+                            st.metric("Operations/Second", 
+                                    f"{metrics['Operations/Second']:.1f}",
+                                    help="Quantum operations processed per second")
+
+                        with metric_cols[1]:
+                            st.metric("Data Processed", 
+                                    f"{metrics['Data Processed (TB)']:.1f} TB",
+                                    help="Total quantum state data processed")
+                            st.metric("Throughput", 
+                                    f"{metrics['Throughput (TB/s)']:.1f} TB/s",
+                                    help="Data processing speed")
+
+                        with metric_cols[2]:
+                            st.metric("State Fidelity", 
+                                    f"{metrics['Fidelity']:.3%}",
+                                    help="Quantum state preservation accuracy")
+                            st.metric("Compression Ratio", 
+                                    f"{metrics['Parquet Compression']:.1f}x",
+                                    help="Parquet compression efficiency")
 
                         # Capture post-simulation metrics
                         post_metrics = st.session_state.benchmarker.capture_glances_metrics(phase="post_simulation")
@@ -382,7 +435,6 @@ def render_benchmarks():
             # Add detailed metrics explanation
             st.markdown("""
             ### 📊 Performance Indicators
-
             Our system tracks several key performance metrics:
 
             1. **Data Processing**
