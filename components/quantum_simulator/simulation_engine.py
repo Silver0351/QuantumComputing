@@ -34,8 +34,11 @@ class QuantumSimulator:
 
     def generate_quantum_state(self, n_qubits: int) -> np.ndarray:
         """Generate a random quantum state vector"""
-        state = np.random.complex128(np.random.randn(2**n_qubits) + 
-                                  1j * np.random.randn(2**n_qubits))
+        # Create complex state vector using real and imaginary parts
+        real_part = np.random.randn(2**n_qubits)
+        imag_part = np.random.randn(2**n_qubits)
+        state = real_part + 1j * imag_part
+        # Normalize the state vector
         return state / np.linalg.norm(state)
 
     def apply_quantum_operation(self, state: np.ndarray) -> np.ndarray:
