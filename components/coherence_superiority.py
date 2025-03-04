@@ -2,13 +2,11 @@
 import streamlit as st
 import numpy as np
 import plotly.graph_objects as go
-from typing import Dict, Any, Optional
+from typing import Dict, Optional
 import logging
 from dataclasses import dataclass
 
-# Configure logging
 logger = logging.getLogger(__name__)
-logger.setLevel(logging.INFO)
 
 @dataclass
 class SystemState:
@@ -19,7 +17,6 @@ class SystemState:
     checkpoint_status: str
 
 class SystemMonitor:
-    """Unified system monitoring"""
     def __init__(self):
         self.current_state = SystemState(
             coherence=0.999,
@@ -28,18 +25,9 @@ class SystemMonitor:
             state_integrity=0.999,
             checkpoint_status="active"
         )
-        self.state_history = []
 
-    def update_state(self, new_state: SystemState) -> bool:
-        """Update system state and log changes"""
-        try:
-            self.state_history.append(self.current_state)
-            self.current_state = new_state
-            logger.info(f"State updated: Coherence={new_state.coherence}, Cache={new_state.cache_efficiency}")
-            return True
-        except Exception as e:
-            logger.error(f"State update failed: {str(e)}")
-            return False
+    def get_state(self) -> SystemState:
+        return self.current_state
 
 def create_quantum_state_visualization() -> Optional[go.Figure]:
     """Create quantum state visualization"""
@@ -48,10 +36,9 @@ def create_quantum_state_visualization() -> Optional[go.Figure]:
         v = np.linspace(0, np.pi, 100)
         x = np.outer(np.cos(u), np.sin(v))
         y = np.outer(np.sin(u), np.sin(v))
-        z = np.outer(np.ones(np.size(u)), np.cos(v))
+        z = np.outer(np.ones(100), np.cos(v))
 
         fig = go.Figure()
-
         fig.add_surface(
             x=x, y=y, z=z,
             opacity=0.3,
@@ -70,7 +57,6 @@ def create_quantum_state_visualization() -> Optional[go.Figure]:
             mode='lines+markers',
             line=dict(color='purple', width=5),
             marker=dict(size=[0, 8], color='purple'),
-            name='Quantum State',
             text=[f'Coherence: 0.999<br>Phase: {phi:.2f}'],
             hoverinfo='text'
         )
@@ -88,7 +74,6 @@ def create_quantum_state_visualization() -> Optional[go.Figure]:
             ),
             height=500
         )
-
         return fig
     except Exception as e:
         logger.error(f"Quantum state visualization failed: {str(e)}")
@@ -103,7 +88,7 @@ def create_wave_function_plot() -> Optional[go.Figure]:
         fig = go.Figure()
         fig.add_trace(go.Scatter(
             x=x, y=psi,
-            name='Wave Function',
+            mode='lines',
             line=dict(color='cyan', width=2)
         ))
 
@@ -112,24 +97,21 @@ def create_wave_function_plot() -> Optional[go.Figure]:
             yaxis_title="Amplitude",
             height=300
         )
-
         return fig
     except Exception as e:
         logger.error(f"Wave function plot failed: {str(e)}")
         return None
 
 def render_coherence_superiority_content(section: str):
-    """Render specific section content without headers"""
+    """Render content for each section without headers"""
     try:
-        # Initialize monitor
         monitor = SystemMonitor()
 
         if section == "architecture":
-            # Architecture content
             cols = st.columns(3)
             with cols[0]:
                 st.markdown("""
-                #### Primary Cache (384 GB)
+                Primary Cache (384 GB)
                 - Active quantum states
                 - Real-time access (0.1μs)
                 - Dynamic state allocation
@@ -138,7 +120,7 @@ def render_coherence_superiority_content(section: str):
 
             with cols[1]:
                 st.markdown("""
-                #### Secondary Cache
+                Secondary Cache
                 - State indexing system
                 - Reference management
                 - Fast lookup mechanisms
@@ -147,22 +129,21 @@ def render_coherence_superiority_content(section: str):
 
             with cols[2]:
                 st.markdown("""
-                #### Tertiary Cache
+                Tertiary Cache
                 - Statistical data logging
                 - Error correction matrices
                 - Recovery checkpoints
                 - State history tracking
                 """)
 
-            # Architecture visualization
             quantum_viz = create_quantum_state_visualization()
             if quantum_viz:
                 st.plotly_chart(quantum_viz, use_container_width=True)
 
         elif section == "mathematics":
             st.markdown("""
-            Our quantum state reduction system uses strategic sampling points to maintain coherence 
-            while drastically reducing computational complexity:
+            The quantum state reduction system uses strategic sampling points that maintain coherence 
+            while reducing computational complexity:
             """)
 
             st.latex(r"""
@@ -180,29 +161,21 @@ def render_coherence_superiority_content(section: str):
             \text{Efficiency Gain} = \frac{\text{Classical Operations}}{\text{Our Method}} = \frac{n^2}{3}
             """)
 
-            # Wave function visualization
             wave_viz = create_wave_function_plot()
             if wave_viz:
                 st.plotly_chart(wave_viz, use_container_width=True)
 
-            st.markdown("""
-            Error propagation in logarithmic space:
-            """)
-
+            st.markdown("Evolution in logarithmic space:")
             st.latex(r"""
             S(x) = \log(|\psi(x)|^2)
             """)
 
-            st.markdown("""
-            Error bound:
-            """)
-
+            st.markdown("Error bound:")
             st.latex(r"""
             \Delta S = \frac{\Delta\psi}{\psi} \leq \frac{\sigma^2}{2}
             """)
 
         elif section == "performance":
-            # Performance metrics
             cols = st.columns(3)
             with cols[0]:
                 st.metric(
@@ -247,11 +220,7 @@ def render_coherence_superiority_content(section: str):
         logger.error(f"Coherence superiority content rendering failed: {str(e)}")
         st.error("An error occurred while rendering the content. Please try again.")
 
-def render_coherence_superiority_tab():
-    """Main entry point for coherence superiority tab"""
-    render_coherence_superiority_content("architecture") #default section
-    render_coherence_superiority_content("mathematics")
-    render_coherence_superiority_content("performance")
-
 if __name__ == "__main__":
-    render_coherence_superiority_tab()
+    st.title("Coherence Superiority System")
+    selected_section = st.radio("Select Section:", ("architecture", "mathematics", "performance"))
+    render_coherence_superiority_content(selected_section)
