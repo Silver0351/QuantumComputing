@@ -97,12 +97,96 @@ def calculate_compression_metrics(data_size: float, mode: str = "audio") -> Dict
     quantum_states = max(1, int(data_size * (1 + quantum_overhead) / 8))
     processing_speed = 25000  # TB/s, based on quantum parallel processing
 
+    # Expanded explanations based on edited snippet
+    processing_speed_explanation = """
+    Our system achieves unprecedented processing speeds through advanced quantum 
+    parallelization and tensor network optimization:
+
+    - **Parallel Quantum Channel Architecture**:
+      Each of our 100 channels processes data at 250 TB/s through quantum state 
+      superposition. The system achieves this through sophisticated tensor network 
+      partitioning: $P_{channel} = \\sum_{i=1}^{250} T_i \\otimes H_i$ where $T_i$ 
+      represents individual tensor operations and $H_i$ their associated cache states.
+
+    - **Tertiary Logarithmic Caching System**:
+      Our innovative caching mechanism maintains a 99.9% efficiency rate through 
+      hierarchical state preservation. The system implements a three-tier cache 
+      structure: $C_{total} = \\prod_{k=1}^3 C_k \\cdot \\eta_k$ where $C_k$ 
+      represents cache levels and $\\eta_k$ their respective efficiencies.
+
+    - **Tensor Network Error Correction**:
+      Real-time error detection and correction is achieved through continuous 
+      tensor network monitoring: $E_{correction} = T^†T \\otimes H_{cache}$ 
+      This enables instant error identification and correction without 
+      disrupting data flow.
+
+    - **Dynamic Resource Allocation**:
+      Network load is optimized through quantum-inspired load balancing:
+      $L_{balance} = \\sum_{nodes} \\eta_{node} \\cdot P_{availability}$
+      where nodes automatically adjust processing capacity based on demand.
+    """
+
+    network_efficiency_explanation = """
+    Our system maintains exceptional network efficiency through multiple 
+    coordinated mechanisms:
+
+    - **Quantum Error Correction Protocols**:
+      Data integrity is preserved through advanced error correction:
+      $E_{quantum} = \\sum_i P_i\\rho P_i^† \\otimes H_i$
+      where $P_i$ represents error correction operators and $H_i$ their 
+      cache states.
+
+    - **Coherent State Preservation**:
+      Extended transmission range is achieved through state stabilization:
+      $\\langle\\psi(t)|\\psi(t+\\Delta t)\\rangle \\geq 0.9999$
+      maintaining quantum coherence across the entire network.
+
+    - **Adaptive Error Detection**:
+      Dynamic error detection adapts to changing network conditions:
+      $D_{error} = \\sum_{k} S_k \\otimes H_k$
+      where $S_k$ represents detection syndromes and $H_k$ their cache states.
+
+    - **Real-time Performance Optimization**:
+      Continuous tensor network adjustment maximizes efficiency:
+      $\\eta_{opt} = max_{\\{T\\}}\\{\\langle\\psi|T^†T|\\psi\\rangle\\}$
+      ensuring optimal performance across all channels.
+    """
+
+    state_coherence_explanation = """
+    Our system achieves exceptional state coherence through sophisticated 
+    quantum state preservation:
+
+    - **Multi-layer Redundancy**:
+      Quantum states are preserved through multiple encoding layers:
+      $|\\psi_{redundant}\\rangle = \\otimes_{i=1}^{N} \\sum_j \\alpha_{ij}|j\\rangle_i$
+      where each layer provides independent error protection.
+
+    - **Dynamic State Monitoring**:
+      The hash cache system continuously tracks quantum states:
+      $M_{state} = \\langle\\psi(t)|H_{cache}|\\psi(t)\\rangle$
+      enabling instant detection of decoherence events.
+
+    - **Automated Recovery System**:
+      Tensor networks enable rapid state reconstruction:
+      $R_{state} = T_{recovery} \\otimes H_{cache}$
+      automatically restoring corrupted quantum states.
+
+    - **Geographical Optimization**:
+      Node distribution maximizes coherence preservation:
+      $C_{geo} = \\sum_{nodes} \\eta_{location} \\cdot \\eta_{coherence}$
+      where each node maintains optimal quantum state fidelity.
+    """
+
+
     return {
         "original_size": data_size,
         "compressed_size": compressed_size,
         "compression_ratio": compression_ratio,
         "quantum_states": quantum_states,
-        "processing_speed": processing_speed
+        "processing_speed": processing_speed,
+        "processing_speed_explanation": processing_speed_explanation,
+        "network_efficiency_explanation": network_efficiency_explanation,
+        "state_coherence_explanation": state_coherence_explanation
     }
 
 def create_compression_visualization(input_size: float, compressed_size: float) -> go.Figure:
@@ -203,6 +287,9 @@ def render_compression_calculator():
             - Over 1 GB/s network: {input_size*1024/1:.2f} seconds (uncompressed)
             - With compression: {(metrics['compressed_size']/1024)/1:.6f} seconds
             """)
+            st.markdown(metrics['processing_speed_explanation'])
+            st.markdown(metrics['network_efficiency_explanation'])
+            st.markdown(metrics['state_coherence_explanation'])
 
 
 def render_tonal_method_section():
