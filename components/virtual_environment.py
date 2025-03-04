@@ -10,8 +10,28 @@ import queue
 import pandas as pd
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Tuple
+from datetime import datetime
+from .tab_state_manager import tab_state_manager
 
 logger = logging.getLogger(__name__)
+
+@dataclass
+class SystemState:
+    coherence: float
+    cache_efficiency: float 
+    network_utilization: float
+    state_integrity: float
+    checkpoint_status: str
+    cpu_percent: float
+    memory_percent: float
+    disk_usage: float
+    network_io: Dict[str, float]
+    last_update: datetime
+    # Metrics we can reliably get from glances
+    cpu_freq: float
+    swap_usage: float
+    io_counters: Dict[str, int]
+    process_count: int
 
 @dataclass
 class SystemCoherence:
@@ -132,10 +152,15 @@ def render_virtual_environment():
     real-time diagnostics and benchmarking.
     """)
 
-    # Create tabs for different components
+    # Initialize tab state if needed
+    if 'virtual_env_tab' not in st.session_state:
+        st.session_state.virtual_env_tab = "System Initialization"
+        tab_state_manager.initialize_tab_state("Virtual Environment")
+
+    # Create tabs for different components 
     tabs = st.tabs([
-        "System Initialization", 
-        "State Analysis",
+        "System Initialization",
+        "State Analysis", 
         "Performance Metrics",
         "Visual Quantum State"
     ])
@@ -151,6 +176,13 @@ def render_virtual_environment():
             st.session_state.coherence_monitor = CoherenceMonitor()
             st.session_state.background_task_manager.start()
             st.session_state.coherence_monitor.start_monitoring()
+            
+            # Update tab state
+            tab_state = tab_state_manager.get_tab_state("Virtual Environment")
+            if tab_state:
+                tab_state['initialized'] = True
+                tab_state['initialization_time'] = time.time()
+            
             st.success("✅ Virtual quantum environment initialized successfully!")
 
         # Show initialization status
@@ -178,6 +210,12 @@ def render_virtual_environment():
     with tabs[1]:
         st.markdown("#### Quantum State Analysis")
         
+        # Check tab state for initialization
+        tab_state = tab_state_manager.get_tab_state("Virtual Environment")
+        if not tab_state or not tab_state.get('initialized', False):
+            st.warning("Please initialize the quantum environment first")
+            return
+            
         # Generate sample state evolution
         t = np.linspace(0, 10, 100)
         state_vector = np.exp(-0.1 * t) * np.cos(t)
