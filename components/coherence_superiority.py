@@ -26,8 +26,7 @@ class SystemState:
     disk_usage: float
     network_io: Dict[str, float]
     last_update: datetime
-    # Enhanced metrics
-    cpu_temp: float
+    # Metrics we can reliably get from glances
     cpu_freq: float
     swap_usage: float
     io_counters: Dict[str, int]
@@ -41,8 +40,7 @@ class SystemMonitor:
     def get_enhanced_metrics(self) -> Dict:
         """Get detailed system metrics using glances"""
         try:
-            # CPU metrics
-            cpu_temp = psutil.sensors_temperatures().get('coretemp', [{}])[0].current
+            # CPU frequency
             cpu_freq = psutil.cpu_freq().current if psutil.cpu_freq() else 0.0
 
             # Memory and swap
@@ -52,17 +50,16 @@ class SystemMonitor:
             # IO counters
             io = psutil.disk_io_counters()
             io_counters = {
-                'read_bytes': io.read_bytes,
-                'write_bytes': io.write_bytes,
-                'read_count': io.read_count,
-                'write_count': io.write_count
+                'read_bytes': io.read_bytes if io else 0,
+                'write_bytes': io.write_bytes if io else 0,
+                'read_count': io.read_count if io else 0,
+                'write_count': io.write_count if io else 0
             }
 
             # Process count
             process_count = len(psutil.pids())
 
             return {
-                'cpu_temp': cpu_temp,
                 'cpu_freq': cpu_freq,
                 'swap_usage': swap_usage,
                 'io_counters': io_counters,
@@ -71,7 +68,6 @@ class SystemMonitor:
         except Exception as e:
             logger.error(f"Error getting enhanced metrics: {str(e)}")
             return {
-                'cpu_temp': 0.0,
                 'cpu_freq': 0.0,
                 'swap_usage': 0.0,
                 'io_counters': {'read_bytes': 0, 'write_bytes': 0, 'read_count': 0, 'write_count': 0},
@@ -157,7 +153,6 @@ class SystemMonitor:
                 disk_usage=disk.percent,
                 network_io=network_usage,
                 last_update=datetime.now(),
-                cpu_temp=enhanced['cpu_temp'],
                 cpu_freq=enhanced['cpu_freq'],
                 swap_usage=enhanced['swap_usage'],
                 io_counters=enhanced['io_counters'],
@@ -184,7 +179,6 @@ class SystemMonitor:
                 disk_usage=0.0,
                 network_io={'bytes_sent': 0.0, 'bytes_recv': 0.0},
                 last_update=datetime.now(),
-                cpu_temp=0.0,
                 cpu_freq=0.0,
                 swap_usage=0.0,
                 io_counters={'read_bytes': 0, 'write_bytes': 0, 'read_count': 0, 'write_count': 0},
@@ -355,11 +349,6 @@ def render_coherence_superiority_content(section: str):
                     help="Real CPU utilization"
                 )
                 st.metric(
-                    "CPU Temperature",
-                    f"{current_state.cpu_temp:.1f}°C",
-                    help="Current CPU temperature"
-                )
-                st.metric(
                     "CPU Frequency",
                     f"{current_state.cpu_freq/1000:.1f} GHz",
                     help="Current CPU frequency"
@@ -380,11 +369,6 @@ def render_coherence_superiority_content(section: str):
                     "Active Processes",
                     current_state.process_count,
                     help="Number of running processes"
-                )
-                st.metric(
-                    "Network Stability",
-                    f"{current_state.network_utilization*100:.1f}%",
-                    help="Network coherence"
                 )
 
             with cols[2]:
@@ -429,7 +413,6 @@ def render_coherence_superiority_content(section: str):
                         'CPU %': entry['metrics']['cpu_percent'],
                         'Memory %': entry['metrics']['memory_percent'],
                         'Disk %': entry['metrics']['disk_usage'],
-                        'CPU Temp': entry['metrics'].get('cpu_temp', 0),
                         'Processes': entry['metrics'].get('process_count', 0)
                     }
                     for entry in monitor.metrics_history[-10:]  # Show last 10 entries
