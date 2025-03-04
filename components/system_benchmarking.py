@@ -10,6 +10,16 @@ import threading
 import time
 import csv
 import io
+import logging
+
+# Configure logger
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.ERROR)  # Adjust logging level as needed
+handler = logging.StreamHandler()
+formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+handler.setFormatter(formatter)
+logger.addHandler(handler)
+
 
 class SystemBenchmarker:
     def __init__(self):
@@ -63,6 +73,9 @@ class SystemBenchmarker:
 
     def _stream_metrics(self):
         """Continuously collect metrics and update Glances output"""
+        retry_count = 0
+        max_retries = 3
+
         while self.streaming:
             try:
                 # Collect metrics
@@ -77,12 +90,24 @@ class SystemBenchmarker:
                     output = self.glances_process.stdout.readline()
                     if output:
                         self.glances_output = output
-                        self.formatted_output = self._format_glances_output(output)
+                        formatted = self._format_glances_output(output)
+                        if formatted:
+                            self.formatted_output = formatted
+                            retry_count = 0  # Reset retry count on successful read
+                    else:
+                        retry_count += 1
+                        if retry_count >= max_retries:
+                            # Restart Glances process
+                            self.stop_streaming()
+                            self.start_streaming()
+                            retry_count = 0
 
                 time.sleep(1)  # Update every second
             except Exception as e:
                 st.error(f"Streaming error: {str(e)}")
-                break
+                retry_count += 1
+                if retry_count >= max_retries:
+                    break
 
     def _format_glances_output(self, output: str) -> Dict[str, Any]:
         """Format Glances CSV output into readable sections"""
@@ -113,7 +138,8 @@ class SystemBenchmarker:
                 }
             }
         except Exception as e:
-            return {'Error': str(e)}
+            logger.error(f"Error formatting Glances output: {str(e)}")
+            return None
 
     def get_glances_output(self) -> Dict[str, Any]:
         """Get formatted Glances output"""
@@ -182,7 +208,7 @@ class SystemBenchmarker:
             self.simulation_metrics = {
                 'cpu_delta': post_metrics.get('cpu_percent', 0) - pre_metrics.get('cpu_percent', 0),
                 'memory_delta': post_metrics.get('memory_percent', 0) - pre_metrics.get('memory_percent', 0),
-                'disk_io_delta': (post_metrics.get('disk_write', 0) - pre_metrics.get('disk_write', 0)) + 
+                'disk_io_delta': (post_metrics.get('disk_write', 0) - pre_metrics.get('disk_write', 0)) +
                                   (post_metrics.get('disk_read', 0) - pre_metrics.get('disk_read', 0)),
                 'duration': (post_time - pre_time).total_seconds()
             }
@@ -199,6 +225,7 @@ class SystemBenchmarker:
         """Get the impact of last simulation run"""
         return self.simulation_metrics if self.simulation_metrics else {}
 
+
 def create_live_metrics_chart(metrics_history: List[Dict[str, Any]]) -> go.Figure:
     """Create a live-updating metrics chart"""
     fig = go.Figure()
@@ -210,6 +237,7 @@ def create_live_metrics_chart(metrics_history: List[Dict[str, Any]]) -> go.Figur
     cpu_values = [m['cpu_percent'] for m in metrics_history]
     memory_values = [m['memory_percent'] for m in metrics_history]
 
+    # Add CPU trace with enhanced visibility
     fig.add_trace(go.Scatter(
         x=times,
         y=cpu_values,
@@ -217,6 +245,7 @@ def create_live_metrics_chart(metrics_history: List[Dict[str, Any]]) -> go.Figur
         line=dict(color='red', width=2)
     ))
 
+    # Add Memory trace
     fig.add_trace(go.Scatter(
         x=times,
         y=memory_values,
@@ -224,14 +253,27 @@ def create_live_metrics_chart(metrics_history: List[Dict[str, Any]]) -> go.Figur
         line=dict(color='blue', width=2)
     ))
 
+    # Update layout with better visibility
     fig.update_layout(
         title="Live System Metrics",
         xaxis_title="Time",
         yaxis_title="Usage (%)",
-        height=300
+        height=300,
+        yaxis=dict(
+            range=[0, 100],  # Fix y-axis range for percentage values
+            tickformat='.1f'  # Show one decimal place
+        ),
+        showlegend=True,
+        legend=dict(
+            yanchor="top",
+            y=0.99,
+            xanchor="left",
+            x=0.01
+        )
     )
 
     return fig
+
 
 def render_benchmarks():
     """Render system benchmarking visualization"""
@@ -306,69 +348,77 @@ def render_benchmarks():
 
                         # Create expandable sections for detailed metrics
                         with st.expander("Performance Metrics Details", expanded=True):
-                            metric_cols = st.columns(3)
+                            metric_cols = st.columns([1.2, 1.2, 1])
                             with metric_cols[0]:
                                 st.metric(
-                                    "Cache Hit Rate", 
-                                    f"{metrics['Cache Hit Rate']:.1%}",
+                                    label="Cache Efficiency",
+                                    value=f"{metrics['Cache Hit Rate']:.1%}",
                                     delta=f"+{metrics['Cache Hits']} hits",
-                                    help=f"Cache hits: {metrics['Cache Hits']}, Total ops: {metrics['Total Operations']}"
+                                    help=f"Cache hits: {metrics['Cache Hits']}\nTotal ops: {metrics['Total Operations']}"
                                 )
                                 st.metric(
-                                    "Operations/Second", 
-                                    f"{metrics['Operations/Second']:.1f}",
-                                    help="Quantum operations processed per second"
+                                    label="Processing Speed",
+                                    value=f"{metrics['Operations/Second']:.1f} ops/s",
+                                    help="Quantum operations per second"
                                 )
 
                             with metric_cols[1]:
                                 st.metric(
-                                    "Data Processed", 
-                                    f"{metrics['Data Processed (TB)']:.1f} TB",
+                                    label="Data Volume",
+                                    value=f"{metrics['Data Processed (TB)']:.1f} TB",
                                     help="Total quantum state data processed"
                                 )
                                 st.metric(
-                                    "Throughput", 
-                                    f"{metrics['Throughput (TB/s)']:.1f} TB/s",
+                                    label="Processing Rate",
+                                    value=f"{metrics['Throughput (TB/s)']:.1f} TB/s",
                                     help="Data processing speed"
                                 )
 
                             with metric_cols[2]:
                                 st.metric(
-                                    "State Fidelity", 
-                                    f"{metrics['Fidelity']:.3%}",
+                                    label="State Quality",
+                                    value=f"{metrics['Fidelity']:.3%}",
                                     help="Quantum state preservation accuracy"
                                 )
                                 st.metric(
-                                    "Compression Ratio", 
-                                    f"{metrics['Parquet Compression']:.1f}x",
-                                    help="Parquet compression efficiency"
+                                    label="Storage Efficiency",
+                                    value=f"{metrics['Parquet Compression']:.1f}x",
+                                    help="Data compression ratio"
                                 )
 
-                        # Add detailed system information
+                        # Add detailed performance analysis
                         st.markdown("""
-                        ### 🎯 Advanced Performance Analysis
+                        ### 🎯 Performance Analysis
 
-                        Our quantum computing platform leverages sophisticated optimization techniques:
+                        Our quantum computing platform demonstrates:
 
-                        1. **Quantum State Processing**
-                           - Cache-optimized state vector operations achieving {metrics['Cache Hit Rate']:.1%} hit rate
-                           - Real-time quantum circuit analysis with {metrics['Operations/Second']:.1f} ops/sec
-                           - Advanced error correction maintaining {metrics['Fidelity']:.3%} fidelity
-                           - State vector compression reaching {metrics['Parquet Compression']:.1f}x ratio
+                        1. **Quantum Processing Efficiency**
+                           - Cache optimization: {cache_rate:.1%} hit rate ({cache_hits:,} hits)
+                           - Processing speed: {ops_per_sec:.1f} operations/second
+                           - State fidelity: {fidelity:.3%} accuracy
+                           - Compression ratio: {compression:.1f}x reduction
 
-                        2. **Resource Optimization**
-                           - Memory-efficient quantum state representation
-                           - High-performance caching system processing {metrics['Total Operations']} operations
-                           - Optimized I/O handling with {metrics['Throughput (TB/s)']:.1f} TB/s throughput
-                           - Real-time performance monitoring and adaptation
+                        2. **Resource Management**
+                           - Operations completed: {total_ops:,}
+                           - Data processed: {data_processed:.1f} TB
+                           - Throughput achieved: {throughput:.1f} TB/s
+                           - Memory utilization optimized
 
-                        3. **Data Pipeline Architecture**
-                           - Efficient Parquet compression for quantum states
-                           - Optimized state serialization processing {metrics['Data Processed (TB)']:.1f} TB
-                           - Advanced cache management with {metrics['Cache Hits']} successful hits
-                           - High-throughput data streaming and analysis
-                        """.format(metrics=metrics))
-
+                        3. **System Performance**
+                           - Real-time state tracking
+                           - Continuous cache optimization
+                           - Adaptive resource allocation
+                           - High-efficiency data handling
+                        """.format(
+                            cache_rate=metrics['Cache Hit Rate'],
+                            cache_hits=metrics['Cache Hits'],
+                            ops_per_sec=metrics['Operations/Second'],
+                            fidelity=metrics['Fidelity'],
+                            compression=metrics['Parquet Compression'],
+                            total_ops=metrics['Total Operations'],
+                            data_processed=metrics['Data Processed (TB)'],
+                            throughput=metrics['Throughput (TB/s)']
+                        ))
 
                         # Capture post-simulation metrics
                         post_metrics = st.session_state.benchmarker.capture_glances_metrics(phase="post_simulation")
