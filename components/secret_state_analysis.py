@@ -11,9 +11,37 @@ def render_virtual_machine():
     """Render the virtual machine visualization with comprehensive details"""
     st.title("💻 Quantum Virtual Machine")
 
-    # Initialize quantum simulator if not exists
+    # Initialize session state for VM control
+    if 'vm_running' not in st.session_state:
+        st.session_state.vm_running = False
     if 'quantum_simulator' not in st.session_state:
         st.session_state.quantum_simulator = QuantumSimulator()
+
+    # VM Control Panel
+    st.sidebar.markdown("### Virtual Machine Control")
+    vm_col1, vm_col2 = st.sidebar.columns(2)
+
+    with vm_col1:
+        if not st.session_state.vm_running:
+            if st.button("▶️ Start VM"):
+                st.session_state.vm_running = True
+                st.experimental_rerun()
+        else:
+            if st.button("⏹️ Stop VM"):
+                st.session_state.vm_running = False
+                st.experimental_rerun()
+
+    with vm_col2:
+        st.metric(
+            "VM Status",
+            "Running" if st.session_state.vm_running else "Stopped",
+            delta="Active" if st.session_state.vm_running else None,
+            delta_color="normal" if st.session_state.vm_running else "inverse"
+        )
+
+    if not st.session_state.vm_running:
+        st.warning("Virtual Machine is currently stopped. Please start the VM to access all features.")
+        return
 
     st.markdown("""
     ### Advanced Quantum Virtual Machine Architecture

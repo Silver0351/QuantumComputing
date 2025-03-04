@@ -1,6 +1,6 @@
 """System benchmarking and performance monitoring for quantum virtual machine"""
 import streamlit as st
-import glances
+import psutil
 import numpy as np
 import plotly.graph_objects as go
 from datetime import datetime
@@ -20,12 +20,11 @@ class SystemBenchmarker:
 
     def collect_metrics(self) -> Dict[str, float]:
         """Collect current system metrics"""
-        stats = glances.get_stats()
         return {
-            'cpu': stats['cpu']['total'],
-            'memory': stats['mem']['percent'],
-            'disk_io': stats['diskio']['read_bytes'] + stats['diskio']['write_bytes'],
-            'network': stats['network'][0]['rx'] + stats['network'][0]['tx']
+            'cpu': psutil.cpu_percent(),
+            'memory': psutil.virtual_memory().percent,
+            'disk_io': sum(disk.read_bytes + disk.write_bytes for disk in psutil.disk_io_counters(perdisk=True).values()),
+            'network': sum(nic.bytes_sent + nic.bytes_recv for nic in psutil.net_io_counters(pernic=True).values())
         }
 
     def update_history(self):
@@ -77,8 +76,11 @@ def render_benchmarks():
     if 'benchmarker' not in st.session_state:
         st.session_state.benchmarker = SystemBenchmarker()
 
-    # Update metrics
-    st.session_state.benchmarker.update_history()
+    # Add control button
+    if st.button("Update Metrics"):
+        st.session_state.benchmarker.update_history()
+
+    # Get history
     history = st.session_state.benchmarker.stats_history
 
     # Create visualization
@@ -116,21 +118,21 @@ def render_benchmarks():
     with col1:
         st.metric(
             "CPU Usage",
-            f"{history['cpu'][-1]:.1f}%",
+            f"{history['cpu'][-1]:.1f}%" if history['cpu'] else "N/A",
             help="Current CPU utilization"
         )
 
     with col2:
         st.metric(
             "Memory Usage",
-            f"{history['memory'][-1]:.1f}%",
+            f"{history['memory'][-1]:.1f}%" if history['memory'] else "N/A",
             help="Current memory utilization"
         )
 
     with col3:
         st.metric(
             "I/O Throughput",
-            f"{history['disk_io'][-1]/1024/1024:.1f} MB/s",
+            f"{history['disk_io'][-1]/1024/1024:.1f} MB/s" if history['disk_io'] else "N/A",
             help="Current disk I/O rate"
         )
 
