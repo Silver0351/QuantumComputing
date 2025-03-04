@@ -6,6 +6,8 @@ import os
 import hashlib
 from typing import Dict, Optional, Tuple, List
 import logging
+import time
+from datetime import datetime
 
 logger = logging.getLogger(__name__)
 
@@ -14,6 +16,9 @@ class TabStateManager:
         """Initialize database connection and state management"""
         self.db_url = os.environ.get('DATABASE_URL')
         self._init_db_connection()
+        self.cache = {}
+        self.last_sync = datetime.now()
+        self.sync_interval = 60  # seconds
 
     def _init_db_connection(self):
         """Initialize database connection with error handling"""
@@ -21,13 +26,117 @@ class TabStateManager:
             self.conn = psycopg2.connect(self.db_url)
             self.cursor = self.conn.cursor()
             logger.info("Database connection established")
+
+            # Create tables if they don't exist
+            self._ensure_tables_exist()
         except Exception as e:
             logger.error(f"Database connection failed: {str(e)}")
             raise
 
-    def get_tab_state(self, tab_name: str) -> Optional[Dict]:
-        """Get quantum state representation of a tab"""
+    def _ensure_tables_exist(self):
+        """Ensure all required tables exist"""
         try:
+            self.cursor.execute("""
+                CREATE TABLE IF NOT EXISTS tab_quantum_states (
+                    tab_name VARCHAR(255) PRIMARY KEY,
+                    theta FLOAT,
+                    phi FLOAT,
+                    amplitude FLOAT,
+                    phase FLOAT,
+                    audio_frequency FLOAT,
+                    content_hash VARCHAR(64),
+                    last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+
+            self.cursor.execute("""
+                CREATE TABLE IF NOT EXISTS tab_checkpoints (
+                    id SERIAL PRIMARY KEY,
+                    tab_name VARCHAR(255),
+                    state_vector JSONB,
+                    static_component JSONB,
+                    dynamic_component JSONB,
+                    checkpoint_hash VARCHAR(64),
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+
+            self.cursor.execute("""
+                CREATE TABLE IF NOT EXISTS tab_cache (
+                    cache_key VARCHAR(255) PRIMARY KEY,
+                    cache_data JSONB,
+                    last_accessed TIMESTAMP,
+                    expiry TIMESTAMP
+                )
+            """)
+
+            self.conn.commit()
+            logger.info("Database tables verified")
+        except Exception as e:
+            logger.error(f"Failed to create tables: {str(e)}")
+            self.conn.rollback()
+            raise
+
+    def initialize_tab_state(self, tab_name: str) -> bool:
+        """Initialize or reset tab state with quantum parameters"""
+        try:
+            # Generate initial quantum state parameters
+            initial_state = {
+                'theta': np.pi/4,
+                'phi': np.pi/3,
+                'amplitude': 0.999,
+                'phase': 0.0,
+                'audio_frequency': 440.0,
+                'content_hash': self._generate_content_hash(tab_name)
+            }
+
+            # Store in database
+            self.cursor.execute("""
+                INSERT INTO tab_quantum_states 
+                (tab_name, theta, phi, amplitude, phase, audio_frequency, content_hash)
+                VALUES (%s, %s, %s, %s, %s, %s, %s)
+                ON CONFLICT (tab_name) DO UPDATE SET
+                theta = EXCLUDED.theta,
+                phi = EXCLUDED.phi,
+                amplitude = EXCLUDED.amplitude,
+                phase = EXCLUDED.phase,
+                audio_frequency = EXCLUDED.audio_frequency,
+                content_hash = EXCLUDED.content_hash,
+                last_updated = CURRENT_TIMESTAMP
+            """, (
+                tab_name,
+                initial_state['theta'],
+                initial_state['phi'],
+                initial_state['amplitude'],
+                initial_state['phase'],
+                initial_state['audio_frequency'],
+                initial_state['content_hash']
+            ))
+
+            # Update cache
+            self.cache[tab_name] = {
+                'state': initial_state,
+                'last_updated': datetime.now()
+            }
+
+            self.conn.commit()
+            logger.info(f"Initialized quantum state for tab: {tab_name}")
+            return True
+        except Exception as e:
+            logger.error(f"Failed to initialize tab state: {str(e)}")
+            self.conn.rollback()
+            return False
+
+    def get_tab_state(self, tab_name: str) -> Optional[Dict]:
+        """Get quantum state representation of a tab with caching"""
+        try:
+            # Check cache first
+            if tab_name in self.cache:
+                cache_entry = self.cache[tab_name]
+                if (datetime.now() - cache_entry['last_updated']).seconds < self.sync_interval:
+                    return cache_entry['state']
+
+            # Query database
             self.cursor.execute("""
                 SELECT theta, phi, amplitude, phase, audio_frequency, content_hash
                 FROM tab_quantum_states 
@@ -37,7 +146,7 @@ class TabStateManager:
 
             if result:
                 state_vector = self._calculate_state_vector(result[0], result[1])
-                return {
+                state = {
                     'theta': result[0],
                     'phi': result[1],
                     'amplitude': result[2],
@@ -47,10 +156,41 @@ class TabStateManager:
                     'state_vector': state_vector,
                     'bloch_coordinates': self._calculate_bloch_coordinates(state_vector)
                 }
+
+                # Update cache
+                self.cache[tab_name] = {
+                    'state': state,
+                    'last_updated': datetime.now()
+                }
+
+                return state
             return None
         except Exception as e:
             logger.error(f"Error getting tab state: {str(e)}")
             return None
+
+    def synchronize_states(self):
+        """Synchronize all tab states and clean up expired cache entries"""
+        try:
+            current_time = datetime.now()
+
+            # Clean up expired cache entries
+            expired_keys = [
+                key for key, entry in self.cache.items()
+                if (current_time - entry['last_updated']).seconds > self.sync_interval
+            ]
+            for key in expired_keys:
+                del self.cache[key]
+
+            # Update last sync time
+            self.last_sync = current_time
+            logger.info("Tab states synchronized successfully")
+        except Exception as e:
+            logger.error(f"Failed to synchronize states: {str(e)}")
+
+    def _generate_content_hash(self, tab_name: str) -> str:
+        """Generate unique hash for tab content"""
+        return hashlib.sha256(f"{tab_name}_{time.time()}".encode()).hexdigest()
 
     def create_checkpoint(self, tab_name: str) -> bool:
         """Create a checkpoint for tab state with serial syntax linking"""
