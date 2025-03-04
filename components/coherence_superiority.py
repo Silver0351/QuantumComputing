@@ -41,7 +41,7 @@ class SystemMonitor:
             logger.error(f"State update failed: {str(e)}")
             return False
 
-def create_quantum_state_visualization(key_suffix: str) -> Optional[go.Figure]:
+def create_quantum_state_visualization() -> Optional[go.Figure]:
     """Create quantum state visualization"""
     try:
         u = np.linspace(0, 2*np.pi, 100)
@@ -52,7 +52,6 @@ def create_quantum_state_visualization(key_suffix: str) -> Optional[go.Figure]:
 
         fig = go.Figure()
 
-        # Add sphere surface
         fig.add_surface(
             x=x, y=y, z=z,
             opacity=0.3,
@@ -60,7 +59,6 @@ def create_quantum_state_visualization(key_suffix: str) -> Optional[go.Figure]:
             showscale=False
         )
 
-        # Add state vector
         theta = np.pi/4
         phi = np.pi/3
         x_vec = np.sin(theta)*np.cos(phi)
@@ -72,13 +70,12 @@ def create_quantum_state_visualization(key_suffix: str) -> Optional[go.Figure]:
             mode='lines+markers',
             line=dict(color='purple', width=5),
             marker=dict(size=[0, 8], color='purple'),
-            name=f'State {key_suffix}',
+            name='Quantum State',
             text=[f'Coherence: 0.999<br>Phase: {phi:.2f}'],
             hoverinfo='text'
         )
 
         fig.update_layout(
-            title=f"Quantum State {key_suffix}",
             scene=dict(
                 xaxis_title="X",
                 yaxis_title="Y",
@@ -97,7 +94,7 @@ def create_quantum_state_visualization(key_suffix: str) -> Optional[go.Figure]:
         logger.error(f"Quantum state visualization failed: {str(e)}")
         return None
 
-def create_wave_function_plot(key_suffix: str) -> Optional[go.Figure]:
+def create_wave_function_plot() -> Optional[go.Figure]:
     """Create wave function visualization"""
     try:
         x = np.linspace(-5, 5, 200)
@@ -111,7 +108,6 @@ def create_wave_function_plot(key_suffix: str) -> Optional[go.Figure]:
         ))
 
         fig.update_layout(
-            title=f"Wave Function {key_suffix}",
             xaxis_title="Position",
             yaxis_title="Amplitude",
             height=300
@@ -122,23 +118,15 @@ def create_wave_function_plot(key_suffix: str) -> Optional[go.Figure]:
         logger.error(f"Wave function plot failed: {str(e)}")
         return None
 
-def render_coherence_superiority_tab():
-    """Render coherence superiority system visualization"""
+def render_coherence_superiority_content(section: str):
+    """Render specific section content without headers"""
     try:
-        # Initialize system monitor
+        # Initialize monitor
         monitor = SystemMonitor()
 
-        # Create main tabs without duplicate headers
-        tabs = st.tabs([
-            "Architecture",
-            "Mathematics",
-            "Performance"
-        ])
-
-        # Architecture Tab
-        with tabs[0]:
+        if section == "architecture":
+            # Architecture content
             cols = st.columns(3)
-
             with cols[0]:
                 st.markdown("""
                 #### Primary Cache (384 GB)
@@ -167,14 +155,11 @@ def render_coherence_superiority_tab():
                 """)
 
             # Architecture visualization
-            quantum_viz = create_quantum_state_visualization("arch")
+            quantum_viz = create_quantum_state_visualization()
             if quantum_viz:
                 st.plotly_chart(quantum_viz, use_container_width=True)
 
-        # Mathematics Tab
-        with tabs[1]:
-            # Three-Point Approximation
-            st.subheader("Three-Point Linear Approximation")
+        elif section == "mathematics":
             st.markdown("""
             Our quantum state reduction system uses strategic sampling points to maintain coherence 
             while drastically reducing computational complexity:
@@ -191,16 +176,14 @@ def render_coherence_superiority_tab():
             - αᵢ are probability amplitudes with Σ|αᵢ|² = 1
             """)
 
-            # Wave function visualization
-            wave_viz = create_wave_function_plot("math")
-            if wave_viz:
-                st.plotly_chart(wave_viz, use_container_width=True)
-
-            # Efficiency and error analysis
-            st.subheader("Efficiency Analysis")
             st.latex(r"""
             \text{Efficiency Gain} = \frac{\text{Classical Operations}}{\text{Our Method}} = \frac{n^2}{3}
             """)
+
+            # Wave function visualization
+            wave_viz = create_wave_function_plot()
+            if wave_viz:
+                st.plotly_chart(wave_viz, use_container_width=True)
 
             st.markdown("""
             Error propagation in logarithmic space:
@@ -211,16 +194,15 @@ def render_coherence_superiority_tab():
             """)
 
             st.markdown("""
-            With bounded error:
+            Error bound:
             """)
 
             st.latex(r"""
             \Delta S = \frac{\Delta\psi}{\psi} \leq \frac{\sigma^2}{2}
             """)
 
-        # Performance Tab
-        with tabs[2]:
-            # System metrics
+        elif section == "performance":
+            # Performance metrics
             cols = st.columns(3)
             with cols[0]:
                 st.metric(
@@ -262,8 +244,14 @@ def render_coherence_superiority_tab():
                 )
 
     except Exception as e:
-        logger.error(f"Coherence superiority tab rendering failed: {str(e)}")
+        logger.error(f"Coherence superiority content rendering failed: {str(e)}")
         st.error("An error occurred while rendering the content. Please try again.")
+
+def render_coherence_superiority_tab():
+    """Main entry point for coherence superiority tab"""
+    render_coherence_superiority_content("architecture") #default section
+    render_coherence_superiority_content("mathematics")
+    render_coherence_superiority_content("performance")
 
 if __name__ == "__main__":
     render_coherence_superiority_tab()
