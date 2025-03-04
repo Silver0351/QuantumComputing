@@ -132,14 +132,6 @@ def render_virtual_environment():
     real-time diagnostics and benchmarking.
     """)
 
-    # Initialize session state if needed
-    if 'initialization_status' not in st.session_state:
-        st.session_state.initialization_status = True
-        st.session_state.background_task_manager = BackgroundTaskManager()
-        st.session_state.coherence_monitor = CoherenceMonitor()
-        st.session_state.background_task_manager.start()
-        st.session_state.coherence_monitor.start_monitoring()
-
     # Create tabs for different components
     tabs = st.tabs([
         "System Initialization", 
@@ -151,18 +143,36 @@ def render_virtual_environment():
     # System Initialization Tab
     with tabs[0]:
         st.markdown("#### System Initialization Status")
-        
-        # Show CPU metrics
-        cpu_percent = psutil.cpu_percent(interval=1)
-        memory = psutil.virtual_memory()
-        
-        cols = st.columns(3)
-        with cols[0]:
-            st.metric("CPU Usage", f"{cpu_percent}%", help="Current CPU utilization")
-        with cols[1]:
-            st.metric("Memory Usage", f"{memory.percent}%", help="Current memory usage")
-        with cols[2]:
-            st.metric("System Status", "Active", help="Current system state")
+
+        # Add initialization button and status
+        if st.button("Initialize Quantum Environment"):
+            st.session_state.initialization_status = True
+            st.session_state.background_task_manager = BackgroundTaskManager()
+            st.session_state.coherence_monitor = CoherenceMonitor()
+            st.session_state.background_task_manager.start()
+            st.session_state.coherence_monitor.start_monitoring()
+            st.success("✅ Virtual quantum environment initialized successfully!")
+
+        # Show initialization status
+        if 'initialization_status' in st.session_state and st.session_state.initialization_status:
+            st.info("System Status: Active and Monitoring")
+
+            # Show CPU metrics
+            cpu_percent = psutil.cpu_percent(interval=1)
+            memory = psutil.virtual_memory()
+
+            cols = st.columns(3)
+            with cols[0]:
+                st.metric("CPU Usage", f"{cpu_percent}%", help="Current CPU utilization")
+            with cols[1]:
+                st.metric("Memory Usage", f"{memory.percent}%", help="Current memory usage")
+            with cols[2]:
+                st.metric("Initialization State", "Ready", 
+                         delta="Online",
+                         help="Virtual environment status")
+        else:
+            st.warning("System Status: Awaiting Initialization")
+            st.info("Click the Initialize button to start the virtual quantum environment")
 
     # State Analysis Tab
     with tabs[1]:
@@ -750,7 +760,6 @@ def render_terminology_tab():
                 state_fidelity=0.95  # High fidelity for terminology
             )
             st.write("System Metrics:", metrics)
-
 
 
 def render_storage_comparison_tab():
@@ -2088,8 +2097,6 @@ def calculate_qubit_utilization():
     """Calculate quantum resource utilization"""
     return np.random.uniform(70, 90)
 
-
-
 def render_storage_comparison_tab():
     """Render comparison of tonal and QR storage methods"""
     st.markdown("""
@@ -2225,3 +2232,22 @@ def render_storage_comparison_tab():
             help="Time to switch storage methods"
         )
         st.markdown("*(Theoretical: 0.02 μs)*")
+
+# Placeholder classes for now
+class MatrixInitializer:
+    def __init__(self):
+        self.matrix_size = 8
+
+    def optimize_circuit_execution(self):
+        pass
+
+    def optimize_error_correction(self):
+        pass
+
+class SystemMetrics:
+    def __init__(self, matrix_size, frequency_response, processing_efficiency, coherence_level, state_fidelity):
+        self.matrix_size = matrix_size
+        self.frequency_response = frequency_response
+        self.processing_efficiency = processing_efficiency
+        self.coherence_level = coherence_level
+        self.state_fidelity = state_fidelity
