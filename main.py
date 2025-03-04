@@ -116,12 +116,9 @@ def render_system_metrics():
             
             st.sidebar.markdown(f"*Last updated: {metrics_summary['last_update']}*")
             
-            # Update metrics history
-            metrics_manager.update_metrics_history()
-            
     except Exception as e:
         logger.error(f"Error rendering system metrics: {str(e)}")
-        st.sidebar.error("Error loading system metrics")
+        # Don't show error to user, just log it
 
 def render_navigation():
     """Render consistent navigation sidebar"""
