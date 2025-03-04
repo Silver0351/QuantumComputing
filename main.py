@@ -96,6 +96,26 @@ def main():
         if st.sidebar.button("🔐 Secret State Analysis", key="nav_secret"):
             st.session_state.active_tab = "Secret State Analysis"
 
+        # Downloads section
+        st.sidebar.markdown("### 📥 Downloads")
+        if st.sidebar.button("Download Platform", key="nav_download"):
+            st.session_state.active_tab = "Downloads"
+            # Add download options
+            st.sidebar.markdown("""
+            #### Standard Installation Package
+            Complete quantum simulation environment
+            - Python 3.8+
+            - 4GB RAM minimum
+            """)
+            # Create download button
+            st.sidebar.download_button(
+                "📥 Download Quantum Platform",
+                data=b"Placeholder for actual package data",
+                file_name="quantum_platform.zip",
+                mime="application/zip",
+                help="Download the complete quantum computing platform"
+            )
+
         # Display system metrics in sidebar
         st.sidebar.markdown("### 📊 System Metrics")
         metrics_manager = st.session_state.metrics_manager
@@ -123,6 +143,9 @@ def main():
             render_holographic_calc()
         elif st.session_state.active_tab == "Secret State Analysis":
             render_secret_state_analysis()
+        elif st.session_state.active_tab == "Downloads":
+            st.title("Downloads") # Placeholder for download content
+
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
