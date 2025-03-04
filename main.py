@@ -36,10 +36,7 @@ try:
     )
     from components.holographic_calc import render_holographic_calc
     from components.quantum_compression import render_compression_demo
-    from components.virtual_environment import (
-        render_coherence_superiority_tab,
-        render_virtual_environment
-    )
+    from components.virtual_environment import render_coherence_superiority_section
     from components.state_indexer import StateIndexManager
 
 except ImportError as e:
@@ -247,7 +244,7 @@ def render_page_content():
     # Map of content rendering functions
     content_map = {
         "Home": render_home,
-        "Coherence Superiority": render_coherence_superiority_tab,
+        "Coherence Superiority": render_coherence_superiority_section,  # Updated function name
         "Quantum Visualization": render_quantum_states_section,
         "Data Processing": render_compression_demo,
         "System Architecture": render_holographic_calc,
@@ -369,7 +366,7 @@ def render_page_content():
     # Map of content rendering functions
     content_map = {
         "Home": render_home,
-        "Coherence Superiority": render_coherence_superiority_tab,
+        "Coherence Superiority": render_coherence_superiority_section,  # Updated function name
         "Quantum Visualization": render_quantum_states_section,
         "Data Processing": render_compression_demo,
         "System Architecture": render_holographic_calc,

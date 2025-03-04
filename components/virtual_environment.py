@@ -230,7 +230,7 @@ def render_virtual_environment():
 
     # Coherence Superiority Tab
     with tabs[8]:
-        render_coherence_superiority_tab()
+        render_coherence_superiority_section()
 
     # Storage Comparison Tab
     with tabs[9]:
@@ -846,13 +846,13 @@ def render_tensor_network_visualization():
     with cols[2]:
         st.slider("Animation Speed", 0.1, 2.0, 1.0, key="animation_speed")
 
-def render_coherence_superiority_tab():
+def render_coherence_superiority_section():
     """Handle coherence superiority navigation and content"""
     try:
         # Import content renderer using correct function name
         from components.coherence_superiority import render_coherence_superiority_content
         
-        logger.debug("Rendering coherence superiority tab")
+        logger.debug("Rendering coherence superiority section")
 
         # Create section tabs
         tabs = st.tabs([
@@ -872,7 +872,7 @@ def render_coherence_superiority_tab():
             render_coherence_superiority_content("performance")
 
     except Exception as e:
-        logger.error(f"Failed to render coherence superiority tab: {str(e)}")
+        logger.error(f"Failed to render coherence superiority section: {str(e)}")
         st.error("An error occurred while rendering the content. Please try again.")
 
 def render_storage_comparison_tab():
