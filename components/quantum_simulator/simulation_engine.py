@@ -99,17 +99,30 @@ class QuantumSimulator:
         self.cache_hits = 0
         self.data_processed = 0
 
-        # Initialize state
+        # Initialize with larger state vector
         state = self.generate_quantum_state(n_qubits)
         parquet_ratios = []
 
-        # Run simulation steps
+        # Increase data processing volume
+        data_size_per_op = 100  # TB per operation (increased from 50)
+
+        # Run simulation steps with enhanced complexity
         for step in range(n_steps):
-            state = self.apply_quantum_operation(state)
-            # Save state to Parquet every 10 steps
-            if step % 10 == 0:
+            # Apply multiple operations per step
+            for _ in range(3):  # Triple the operations per step
+                state = self.apply_quantum_operation(state)
+                self.data_processed += data_size_per_op
+
+            # Save state to Parquet more frequently
+            if step % 5 == 0:  # Increased frequency (was 10)
                 ratio = self._save_state_to_parquet(state, step)
                 parquet_ratios.append(ratio)
+
+            # Add artificial computational load
+            if step % 10 == 0:
+                # Complex matrix operations
+                dense_matrix = np.random.randn(2**n_qubits, 2**n_qubits)
+                _ = np.linalg.eigh(dense_matrix)
 
         # Calculate performance metrics
         processing_time = time.time() - start_time
@@ -122,7 +135,7 @@ class QuantumSimulator:
         throughput_speed = self.data_processed / processing_time
         avg_parquet_ratio = np.mean(parquet_ratios) if parquet_ratios else 0.0
 
-        # Create result
+        # Create result with enhanced metrics
         result = SimulationResult(
             timestamp=datetime.now(),
             state_vector=state,

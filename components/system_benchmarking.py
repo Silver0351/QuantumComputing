@@ -258,7 +258,7 @@ def render_benchmarks():
     with control_cols[1]:
         if st.button("🚀 Run Benchmark", key="run_benchmark"):
             if 'quantum_simulator' in st.session_state:
-                with st.spinner("Running quantum simulation benchmark..."):
+                with st.spinner("Running intensive quantum simulation benchmark..."):
                     # Start metrics streaming
                     st.session_state.benchmarker.start_streaming()
 
@@ -270,8 +270,11 @@ def render_benchmarks():
                     pre_metrics = st.session_state.benchmarker.capture_glances_metrics(phase="pre_simulation")
 
                     try:
-                        # Run simulation
-                        result = st.session_state.quantum_simulator.run_simulation(n_qubits=5, n_steps=100)
+                        # Run simulation with increased complexity
+                        result = st.session_state.quantum_simulator.run_simulation(
+                            n_qubits=8,  # Increased from 5
+                            n_steps=500  # Increased from 100
+                        )
 
                         # Capture post-simulation metrics
                         post_metrics = st.session_state.benchmarker.capture_glances_metrics(phase="post_simulation")
@@ -279,7 +282,7 @@ def render_benchmarks():
                         # Track simulation impact
                         st.session_state.benchmarker.track_simulation_metrics(pre_metrics, post_metrics)
 
-                        st.success("Simulation benchmark completed!")
+                        st.success("Intensive simulation benchmark completed!")
                     finally:
                         # Stop metrics streaming
                         st.session_state.benchmarker.stop_streaming()
