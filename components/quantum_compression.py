@@ -105,25 +105,25 @@ def calculate_compression_metrics(data_size: float, mode: str = "audio") -> Dict
     - **Parallel Quantum Channel Architecture**:
       Each of our 100 channels processes data at 250 TB/s through quantum state 
       superposition. The system achieves this through sophisticated tensor network 
-      partitioning: $P_{channel} = \\sum_{i=1}^{250} T_i \\otimes H_i$ where $T_i$ 
-      represents individual tensor operations and $H_i$ their associated cache states.
+      partitioning: $P_{channel} = \\sum_{i=1}^{250} T_i \\otimes H_i \\otimes A_{audio}$ where $T_i$ 
+      represents individual tensor operations and $H_i$ their associated cache states, and $A_{audio}$ audio-specific quantum states.
 
     - **Tertiary Logarithmic Caching System**:
       Our innovative caching mechanism maintains a 99.9% efficiency rate through 
       hierarchical state preservation. The system implements a three-tier cache 
-      structure: $C_{total} = \\prod_{k=1}^3 C_k \\cdot \\eta_k$ where $C_k$ 
-      represents cache levels and $\\eta_k$ their respective efficiencies.
+      structure: $C_{audio} = \\prod_{k=1}^3 C_k \\cdot \\eta_k \\otimes F_k$ where $C_k$ 
+      represents cache levels, $\\eta_k$ their respective efficiencies, and $F_k$ frequency-domain optimizations.
 
     - **Tensor Network Error Correction**:
       Real-time error detection and correction is achieved through continuous 
-      tensor network monitoring: $E_{correction} = T^†T \\otimes H_{cache}$ 
-      This enables instant error identification and correction without 
+      tensor network monitoring: $E_{audio} = T^†T \\otimes H_{cache} \\otimes F_{correction}$ 
+      where $F_{correction}$ represents frequency-domain error correction. This enables instant error identification and correction without 
       disrupting data flow.
 
     - **Dynamic Resource Allocation**:
       Network load is optimized through quantum-inspired load balancing:
-      $L_{balance} = \\sum_{nodes} \\eta_{node} \\cdot P_{availability}$
-      where nodes automatically adjust processing capacity based on demand.
+      $L_{audio} = \\sum_{nodes} \\eta_{node} \\cdot P_{availability} \\cdot F_{bandwidth}$
+      where nodes automatically adjust processing capacity based on demand and $F_{bandwidth}$ represents frequency channel availability.
     """
 
     network_efficiency_explanation = """
@@ -132,24 +132,24 @@ def calculate_compression_metrics(data_size: float, mode: str = "audio") -> Dict
 
     - **Quantum Error Correction Protocols**:
       Data integrity is preserved through advanced error correction:
-      $E_{quantum} = \\sum_i P_i\\rho P_i^† \\otimes H_i$
-      where $P_i$ represents error correction operators and $H_i$ their 
-      cache states.
+      $E_{quantum} = \\sum_i P_i\\rho P_i^† \\otimes H_i \\otimes F_{audio}$
+      where $P_i$ represents error correction operators, $H_i$ their 
+      cache states, and $F_{audio}$ represents frequency-domain quantum states.
 
     - **Coherent State Preservation**:
       Extended transmission range is achieved through state stabilization:
-      $\\langle\\psi(t)|\\psi(t+\\Delta t)\\rangle \\geq 0.9999$
+      $\\langle\\psi_{audio}(t)|\\psi_{audio}(t+\\Delta t)\\rangle \\geq 0.9999$
       maintaining quantum coherence across the entire network.
 
     - **Adaptive Error Detection**:
       Dynamic error detection adapts to changing network conditions:
-      $D_{error} = \\sum_{k} S_k \\otimes H_k$
-      where $S_k$ represents detection syndromes and $H_k$ their cache states.
+      $D_{audio} = \\sum_{k} S_k \\otimes H_k \\otimes F_k$
+      where $S_k$ represents audio-specific detection syndromes.
 
     - **Real-time Performance Optimization**:
       Continuous tensor network adjustment maximizes efficiency:
-      $\\eta_{opt} = max_{\\{T\\}}\\{\\langle\\psi|T^†T|\\psi\\rangle\\}$
-      ensuring optimal performance across all channels.
+      $\\eta_{audio} = max_{\\{T\\}}\\{\\langle\\psi|T^†T|\\psi\\rangle\\} \\otimes F_{opt}$
+      where $F_{opt}$ represents frequency optimization tensors.  This ensures optimal performance across all channels.
     """
 
     state_coherence_explanation = """
@@ -158,23 +158,23 @@ def calculate_compression_metrics(data_size: float, mode: str = "audio") -> Dict
 
     - **Multi-layer Redundancy**:
       Quantum states are preserved through multiple encoding layers:
-      $|\\psi_{redundant}\\rangle = \\otimes_{i=1}^{N} \\sum_j \\alpha_{ij}|j\\rangle_i$
-      where each layer provides independent error protection.
+      $|\\psi_{audio}\\rangle = \\otimes_{i=1}^{N} \\sum_j \\alpha_{ij}|j\\rangle_i \\otimes F_i$
+      where each layer provides independent frequency-domain protection.
 
     - **Dynamic State Monitoring**:
       The hash cache system continuously tracks quantum states:
-      $M_{state} = \\langle\\psi(t)|H_{cache}|\\psi(t)\\rangle$
+      $M_{audio} = \\langle\\psi(t)|H_{cache}|\\psi(t)\\rangle \\otimes F_{monitor}$
       enabling instant detection of decoherence events.
 
     - **Automated Recovery System**:
       Tensor networks enable rapid state reconstruction:
-      $R_{state} = T_{recovery} \\otimes H_{cache}$
-      automatically restoring corrupted quantum states.
+      $R_{audio} = T_{recovery} \\otimes H_{cache} \\otimes F_{restore}$
+      where $F_{restore}$ represents frequency-specific recovery operations.  This automatically restores corrupted quantum states.
 
     - **Geographical Optimization**:
       Node distribution maximizes coherence preservation:
-      $C_{geo} = \\sum_{nodes} \\eta_{location} \\cdot \\eta_{coherence}$
-      where each node maintains optimal quantum state fidelity.
+      $C_{geo} = \\sum_{nodes} \\eta_{location} \\cdot \\eta_{coherence} \\cdot F_{node}$
+      where each node maintains optimal quantum state fidelity and $F_{node}$ represents node-specific frequency optimization.
     """
 
 
@@ -763,7 +763,7 @@ def render_compression_demo():
              Continuous phase tracking and adjustment maintain optimal encoding 
              efficiency. The system uses quantum weak measurements to monitor phase 
              stability without collapsing quantum states:
-             $M(t) = \\langle\\psi(t)|e^{i\\hat{H}t}|\\psi(0)\\rangle$
+             $M(t) = \\langle\\psi(t)|e^{i\\hat{Ht}|\\psi(0)\\rangle$
 
         3. **Spatial Resolution Enhancement**
            Our 4x subdivision capabilities leverage quantum principles for enhanced 
