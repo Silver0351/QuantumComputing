@@ -47,7 +47,6 @@ def render_virtual_machine():
             )
 
     if not st.session_state.vm_running:
-        st.warning("Virtual Machine is currently stopped. Please start the VM to access all features.")
         st.info("Click the '▶️ Start VM' button in the sidebar to initialize the virtual machine.")
         return
 
@@ -76,17 +75,6 @@ def render_virtual_machine():
     ])
 
     with tabs[0]:
-        st.subheader("Virtual State Analysis")
-        st.markdown("""
-        The Virtual State Analysis module provides real-time visualization and 
-        manipulation of quantum states within our virtual environment. This 
-        interface enables:
-
-        - Interactive state vector manipulation
-        - Real-time Bloch sphere visualization
-        - State vector decomposition analysis
-        - Quantum state fidelity monitoring
-        """)
         render_state_analysis()
 
     with tabs[1]:
@@ -249,98 +237,128 @@ def render_simulation_results():
             st.plotly_chart(fig, use_container_width=True)
 
 def render_state_analysis():
-    """Render the enhanced state analysis section"""
+    """Render the enhanced state analysis section with practical usage information"""
     st.subheader("Virtual State Analysis")
 
     # Get current tab state
     tab_state = tab_state_manager.get_tab_state("Virtual Machine")
     if not tab_state:
-        st.warning("Initializing virtual machine state...")
         tab_state = {'theta': 0.9273, 'phi': 1.2217, 'amplitude': 0.96}
+        tab_state_manager.update_tab_state("Virtual Machine", tab_state)
 
     # Create columns for layout
     col1, col2 = st.columns(2)
 
     with col1:
+        st.markdown("""
+        ### Practical Applications
+
+        The Virtual State Analysis provides powerful capabilities for quantum computation:
+
+        1. **State Preparation & Analysis**
+           - Design and validate quantum circuits
+           - Verify state fidelity before hardware deployment
+           - Test quantum algorithms in a controlled environment
+           - Analyze error rates and correction strategies
+
+        2. **Development Benefits**
+           - Rapid prototyping of quantum algorithms
+           - Zero hardware costs for testing
+           - Real-time visualization of quantum states
+           - Immediate feedback on circuit modifications
+
+        3. **Integration Guide**
+           ```python
+           # Example: Integrate with your quantum system
+           from quantum_vm import StateAnalyzer
+
+           # Initialize analyzer
+           analyzer = StateAnalyzer()
+
+           # Prepare quantum state
+           state = analyzer.prepare_state(theta=0.9273, phi=1.2217)
+
+           # Analyze state properties
+           fidelity = analyzer.measure_fidelity(state)
+           coherence = analyzer.measure_coherence(state)
+           ```
+
+        4. **Performance Features**
+           - Cache-optimized state manipulation
+           - Real-time error detection
+           - Automated error correction
+           - State vector visualization
+        """)
+
         theta = tab_state.get('theta', 0.9273)
         phi = tab_state.get('phi', 1.2217)
         amplitude = tab_state.get('amplitude', 0.96)
 
-        st.markdown("""
-        ### Quantum State Parameters
-
-        Our virtual machine maintains quantum states through sophisticated tensor 
-        network optimization:
-
-        1. **State Vector Representation**
-           The system represents quantum states through our enhanced pipe structure:
-
-           $|\\psi_{vm}\\rangle = \\sum_n c_n|n\\rangle \\otimes H_n$
-
-           where:
-           - $c_n$ are quantum state coefficients
-           - $H_n$ represents the cache tensor
-           - State fidelity exceeds 99.99%
-           - Cache efficiency: 98.4%
-
-        2. **Temporal Evolution**
-           Quantum states evolve according to:
-
-           $U_{vm}(t) = \\exp\\left(-\\frac{i}{\\hbar}\\int_0^t H(t')dt'\\right) \\otimes H_{time}$
-
-           where:
-           - $H(t)$ is the time-dependent Hamiltonian
-           - $H_{time}$ represents temporal cache states
-           - Evolution preserves unitarity
-           - Cache-enabled state tracking
-
-        3. **Error Correction**
-           Real-time error correction follows:
-
-           $E_{correction} = \\sum_k P_k\\rho P_k^\\dagger \\otimes H_k$
-
-           where:
-           - $P_k$ are projection operators
-           - $H_k$ represents correction tensors
-           - Error threshold: 0.01%
-           - Correction rate: 10MHz
-        """)
-
-        # Display state parameters with enhanced context
+        # Display state parameters with practical context
         st.metric(
             "State Vector Amplitude",
             f"{amplitude:.3f}",
-            help="Quantum state amplitude with tensor optimization"
+            help="Current state amplitude - Higher values indicate purer quantum states"
         )
         st.metric(
             "Theta (Polar Angle)",
             f"{theta:.3f}",
-            help="Polar angle with real-time updates"
+            help="Controls superposition between |0⟩ and |1⟩ states"
         )
         st.metric(
             "Phi (Azimuthal Angle)",
             f"{phi:.3f}",
-            help="Phase angle with quantum stabilization"
+            help="Controls phase relationship between basis states"
         )
 
     with col2:
         st.markdown("""
-        ### Virtual State Visualization
+        ### Interactive Visualization
 
-        The visualization demonstrates our quantum virtual machine's state representation 
-        through advanced tensor networks:
+        The Bloch sphere visualization provides real-time feedback on quantum state 
+        manipulations. Use this tool to:
 
-        $V_{state} = T_{network} \\otimes H_{cache} \\otimes Q_{state}$
-
-        where:
-        - $T_{network}$ represents tensor connections
-        - $H_{cache}$ is the cache tensor
-        - $Q_{state}$ represents quantum states
-        - Optimization achieves 99.99% fidelity
+        - Visualize qubit states
+        - Monitor state evolution
+        - Verify quantum operations
+        - Debug quantum circuits
         """)
+
+        # Create interactive controls
+        st.markdown("#### State Control Panel")
+        theta = st.slider(
+            "θ (Theta) - Adjust superposition",
+            0.0, np.pi, theta,
+            help="Control the balance between |0⟩ and |1⟩ states"
+        )
+        phi = st.slider(
+            "φ (Phi) - Adjust phase",
+            0.0, 2*np.pi, phi,
+            help="Control the quantum phase between states"
+        )
+        amplitude = st.slider(
+            "Amplitude - State purity",
+            0.0, 1.0, amplitude,
+            help="Control the purity of the quantum state"
+        )
+
+        # Update tab state
+        tab_state_manager.update_tab_state("Virtual Machine", {
+            'theta': theta,
+            'phi': phi,
+            'amplitude': amplitude
+        })
 
         fig = create_state_visualization(theta, phi, amplitude)
         st.plotly_chart(fig, use_container_width=True)
+
+        st.markdown("""
+        ### Usage Tips
+        1. Adjust θ (Theta) to control the superposition between |0⟩ and |1⟩
+        2. Modify φ (Phi) to adjust the phase relationship
+        3. Use amplitude to simulate decoherence effects
+        4. Monitor the visualization for immediate feedback
+        """)
 
 def render_quantum_environment():
     """Render quantum environment visualization"""

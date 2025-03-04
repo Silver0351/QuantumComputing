@@ -30,13 +30,13 @@ class QuantumSimulator:
     def generate_quantum_state(self, n_qubits: int) -> np.ndarray:
         """Generate a random quantum state vector"""
         state = np.random.complex128(np.random.randn(2**n_qubits) + 
-                                   1j * np.random.randn(2**n_qubits))
+                                  1j * np.random.randn(2**n_qubits))
         return state / np.linalg.norm(state)
 
     def apply_quantum_operation(self, state: np.ndarray) -> np.ndarray:
         """Apply quantum operation with error tracking"""
         self.operations_count += 1
-        
+
         # Check cache
         state_hash = hash(state.tobytes())
         if state_hash in self.cache:
@@ -60,7 +60,7 @@ class QuantumSimulator:
 
         # Initialize quantum state
         state = self.generate_quantum_state(n_qubits)
-        
+
         # Run simulation steps
         for _ in range(n_steps):
             state = self.apply_quantum_operation(state)
@@ -69,7 +69,7 @@ class QuantumSimulator:
         processing_time = time.time() - start_time
         memory_usage = self.get_memory_usage() - initial_memory
         fidelity = self.calculate_fidelity(state)
-        
+
         # Create result
         result = SimulationResult(
             timestamp=datetime.now(),
@@ -82,7 +82,7 @@ class QuantumSimulator:
             cache_hits=self.cache_hits,
             total_operations=self.operations_count
         )
-        
+
         self.results_history.append(result)
         return result
 

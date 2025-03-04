@@ -1,9 +1,13 @@
-"""System benchmarking and performance monitoring for quantum virtual machine"""
+"""System benchmarking and performance monitoring with screenshot capabilities"""
 import streamlit as st
 import psutil
 import numpy as np
 import plotly.graph_objects as go
 from datetime import datetime
+import subprocess
+from PIL import Image
+import io
+import base64
 from typing import Dict, Any
 
 class SystemBenchmarker:
@@ -17,6 +21,7 @@ class SystemBenchmarker:
             'timestamps': []
         }
         self.last_update = datetime.now()
+        self.screenshots = []
 
     def collect_metrics(self) -> Dict[str, float]:
         """Collect current system metrics"""
@@ -27,18 +32,49 @@ class SystemBenchmarker:
             'network': sum(nic.bytes_sent + nic.bytes_recv for nic in psutil.net_io_counters(pernic=True).values())
         }
 
+    def capture_glances_output(self):
+        """Capture Glances output as a screenshot"""
+        try:
+            # Run glances in CSV output mode for one iteration
+            process = subprocess.Popen(
+                ['glances', '--stdout-csv', '-n', '1'],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE
+            )
+            output, _ = process.communicate(timeout=5)
+
+            # Store the output with timestamp
+            timestamp = datetime.now()
+            self.screenshots.append({
+                'timestamp': timestamp,
+                'data': output.decode('utf-8')
+            })
+
+            return True
+        except Exception as e:
+            st.error(f"Failed to capture Glances output: {str(e)}")
+            return False
+
     def update_history(self):
-        """Update metrics history"""
+        """Update metrics history and capture Glances screenshot"""
+        # Update regular metrics
         current_metrics = self.collect_metrics()
         self.stats_history['timestamps'].append(datetime.now())
         for key in current_metrics:
             self.stats_history[key].append(current_metrics[key])
+
+        # Capture Glances output
+        self.capture_glances_output()
 
         # Keep last 100 data points
         max_points = 100
         for key in self.stats_history:
             if len(self.stats_history[key]) > max_points:
                 self.stats_history[key] = self.stats_history[key][-max_points:]
+
+        # Keep last 10 screenshots
+        if len(self.screenshots) > 10:
+            self.screenshots = self.screenshots[-10:]
 
 def render_benchmarks():
     """Render system benchmarking visualization"""
@@ -76,9 +112,23 @@ def render_benchmarks():
     if 'benchmarker' not in st.session_state:
         st.session_state.benchmarker = SystemBenchmarker()
 
-    # Add control button
-    if st.button("Update Metrics"):
-        st.session_state.benchmarker.update_history()
+    # Add control buttons
+    col1, col2 = st.columns(2)
+    with col1:
+        if st.button("Update Metrics"):
+            st.session_state.benchmarker.update_history()
+
+    with col2:
+        if st.button("Capture Glances Snapshot"):
+            if st.session_state.benchmarker.capture_glances_output():
+                st.success("Captured system snapshot")
+
+    # Display Glances snapshots
+    if st.session_state.benchmarker.screenshots:
+        st.subheader("System Snapshots")
+        for idx, screenshot in enumerate(reversed(st.session_state.benchmarker.screenshots)):
+            with st.expander(f"Snapshot {idx + 1} - {screenshot['timestamp'].strftime('%Y-%m-%d %H:%M:%S')}"):
+                st.code(screenshot['data'])
 
     # Get history
     history = st.session_state.benchmarker.stats_history
