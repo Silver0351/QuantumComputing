@@ -183,7 +183,7 @@ class SystemBenchmarker:
                 'cpu_delta': post_metrics.get('cpu_percent', 0) - pre_metrics.get('cpu_percent', 0),
                 'memory_delta': post_metrics.get('memory_percent', 0) - pre_metrics.get('memory_percent', 0),
                 'disk_io_delta': (post_metrics.get('disk_write', 0) - pre_metrics.get('disk_write', 0)) + 
-                                 (post_metrics.get('disk_read', 0) - pre_metrics.get('disk_read', 0)),
+                                  (post_metrics.get('disk_read', 0) - pre_metrics.get('disk_read', 0)),
                 'duration': (post_time - pre_time).total_seconds()
             }
         except Exception as e:
@@ -243,22 +243,9 @@ def render_benchmarks():
 
     # Create control panel
     st.subheader("Benchmark Controls")
-    control_cols = st.columns(4)
+    control_cols = st.columns(2)
 
     with control_cols[0]:
-        if st.button("📊 Update Metrics", key="update_system_metrics"):
-            st.session_state.benchmarker.capture_glances_metrics(phase="manual_update")
-            st.success("System metrics updated!")
-
-    with control_cols[1]:
-        if st.button("📷 Capture Snapshot", key="capture_snapshot"):
-            metrics = st.session_state.benchmarker.capture_glances_metrics(phase="snapshot")
-            if metrics:
-                st.success("System snapshot captured!")
-                with st.expander("View Latest Metrics"):
-                    st.json(metrics)
-
-    with control_cols[2]:
         if not st.session_state.benchmarker.streaming:
             if st.button("▶️ Start Live Stream", key="start_stream"):
                 st.session_state.benchmarker.start_streaming()
@@ -268,7 +255,7 @@ def render_benchmarks():
                 st.session_state.benchmarker.stop_streaming()
                 st.info("Metrics streaming stopped.")
 
-    with control_cols[3]:
+    with control_cols[1]:
         if st.button("🚀 Run Benchmark", key="run_benchmark"):
             if 'quantum_simulator' in st.session_state:
                 with st.spinner("Running quantum simulation benchmark..."):
