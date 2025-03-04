@@ -83,45 +83,45 @@ def render_benchmarks():
     st.markdown("""
     ### Real-time System Performance Analysis
 
-    Our quantum virtual machine's performance is monitored through sophisticated 
-    benchmarking that analyzes real-world system metrics:
+    Monitor and analyze system performance through sophisticated benchmarking:
 
-    1. **Resource Utilization**
-       System resources are tracked through:
+    1. **System Metrics**
+       - CPU utilization tracking
+       - Memory usage patterns
+       - I/O performance analysis
+       - Network throughput monitoring
 
-       $U_{system} = \\sum_{i=1}^N R_i(t) \\otimes H_i$
-
-       where:
-       - $R_i(t)$ represents resource metrics
-       - $H_i$ is the resource-specific cache
-       - Tracking includes CPU, memory, I/O
-       - Update rate: 100Hz
-
-    2. **Performance Correlation**
-       Quantum-classical correlation follows:
-
-       $C_{perf} = \\sum_{metrics} \\int_0^t P(m,t') \\otimes H(t')dt'$
-
-       where:
-       - $P(m,t)$ represents performance metrics
-       - $H(t)$ is the time-dependent cache
-       - Integration captures system behavior
+    2. **Quantum Simulation Metrics**
+       - Operation throughput
+       - State fidelity
+       - Cache efficiency
+       - Error correction rates
     """)
 
-    # Create benchmarking instance
+    # Initialize benchmarker if not exists
     if 'benchmarker' not in st.session_state:
         st.session_state.benchmarker = SystemBenchmarker()
 
-    # Add control buttons
-    col1, col2 = st.columns(2)
-    with col1:
-        if st.button("Update Metrics"):
-            st.session_state.benchmarker.update_history()
+    # Create control panel
+    st.subheader("Benchmark Controls")
+    control_cols = st.columns(3)
 
-    with col2:
-        if st.button("Capture Glances Snapshot"):
+    with control_cols[0]:
+        if st.button("📊 Update System Metrics", key="update_metrics"):
+            st.session_state.benchmarker.update_history()
+            st.success("System metrics updated!")
+
+    with control_cols[1]:
+        if st.button("📷 Capture System Snapshot", key="capture_snapshot"):
             if st.session_state.benchmarker.capture_glances_output():
-                st.success("Captured system snapshot")
+                st.success("System snapshot captured!")
+
+    with control_cols[2]:
+        if st.button("🚀 Run Simulation Benchmark", key="run_sim_benchmark"):
+            if 'quantum_simulator' in st.session_state:
+                with st.spinner("Running quantum simulation benchmark..."):
+                    result = st.session_state.quantum_simulator.run_simulation(n_qubits=5, n_steps=100)
+                    st.success("Simulation benchmark completed!")
 
     # Display Glances snapshots
     if st.session_state.benchmarker.screenshots:
@@ -130,68 +130,105 @@ def render_benchmarks():
             with st.expander(f"Snapshot {idx + 1} - {screenshot['timestamp'].strftime('%Y-%m-%d %H:%M:%S')}"):
                 st.code(screenshot['data'])
 
-    # Get history
+    # Display system metrics
     history = st.session_state.benchmarker.stats_history
+    if history['cpu']:
+        st.subheader("System Resource Utilization")
 
-    # Create visualization
-    fig = go.Figure()
+        # Create visualization
+        fig = go.Figure()
 
-    # Add CPU utilization
-    fig.add_trace(go.Scatter(
-        x=list(range(len(history['cpu']))),
-        y=history['cpu'],
-        name='CPU Usage',
-        line=dict(color='red', width=2)
-    ))
+        # Add CPU utilization
+        fig.add_trace(go.Scatter(
+            x=list(range(len(history['cpu']))),
+            y=history['cpu'],
+            name='CPU Usage',
+            line=dict(color='red', width=2)
+        ))
 
-    # Add memory utilization
-    fig.add_trace(go.Scatter(
-        x=list(range(len(history['memory']))),
-        y=history['memory'],
-        name='Memory Usage',
-        line=dict(color='blue', width=2)
-    ))
+        # Add memory utilization
+        fig.add_trace(go.Scatter(
+            x=list(range(len(history['memory']))),
+            y=history['memory'],
+            name='Memory Usage',
+            line=dict(color='blue', width=2)
+        ))
 
-    # Update layout
-    fig.update_layout(
-        title="System Resource Utilization",
-        xaxis_title="Time (s)",
-        yaxis_title="Utilization (%)",
-        height=400
-    )
-
-    st.plotly_chart(fig, use_container_width=True)
-
-    # Display current metrics
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        st.metric(
-            "CPU Usage",
-            f"{history['cpu'][-1]:.1f}%" if history['cpu'] else "N/A",
-            help="Current CPU utilization"
+        # Update layout
+        fig.update_layout(
+            title="System Resource Utilization",
+            xaxis_title="Time (s)",
+            yaxis_title="Utilization (%)",
+            height=400
         )
 
-    with col2:
-        st.metric(
-            "Memory Usage",
-            f"{history['memory'][-1]:.1f}%" if history['memory'] else "N/A",
-            help="Current memory utilization"
-        )
+        st.plotly_chart(fig, use_container_width=True)
 
-    with col3:
-        st.metric(
-            "I/O Throughput",
-            f"{history['disk_io'][-1]/1024/1024:.1f} MB/s" if history['disk_io'] else "N/A",
-            help="Current disk I/O rate"
-        )
+        # Display current metrics
+        metric_cols = st.columns(3)
 
-    st.markdown("""
-    ### Performance Analysis
+        with metric_cols[0]:
+            st.metric(
+                "CPU Usage",
+                f"{history['cpu'][-1]:.1f}%" if history['cpu'] else "N/A",
+                help="Current CPU utilization"
+            )
 
-    The real-time metrics demonstrate:
-    1. System resource utilization patterns
-    2. Quantum-classical performance correlation
-    3. Resource optimization effectiveness
-    4. Bottleneck identification and mitigation
-    """)
+        with metric_cols[1]:
+            st.metric(
+                "Memory Usage",
+                f"{history['memory'][-1]:.1f}%" if history['memory'] else "N/A",
+                help="Current memory utilization"
+            )
+
+        with metric_cols[2]:
+            st.metric(
+                "I/O Throughput",
+                f"{history['disk_io'][-1]/1024/1024:.1f} MB/s" if history['disk_io'] else "N/A",
+                help="Current disk I/O rate"
+            )
+
+    # Display simulation metrics if available
+    if 'quantum_simulator' in st.session_state:
+        simulator = st.session_state.quantum_simulator
+        metrics = simulator.get_performance_metrics()
+
+        if metrics:
+            st.subheader("Quantum Simulation Metrics")
+            sim_cols = st.columns(3)
+
+            with sim_cols[0]:
+                st.metric(
+                    "Processing Speed",
+                    f"{metrics['Operations/Second']:.1f} ops/s",
+                    help="Quantum operations per second"
+                )
+                st.metric(
+                    "Data Processed",
+                    f"{metrics['Data Processed (TB)']:.1f} TB",
+                    help="Total data processed"
+                )
+
+            with sim_cols[1]:
+                st.metric(
+                    "Compression Ratio",
+                    f"{metrics['Compression Ratio']:.1f}x",
+                    help="Data compression efficiency"
+                )
+                st.metric(
+                    "Throughput",
+                    f"{metrics['Throughput (TB/s)']:.1f} TB/s",
+                    help="Data processing speed"
+                )
+
+            with sim_cols[2]:
+                st.metric(
+                    "Cache Hit Rate",
+                    f"{metrics['Cache Hit Rate']:.1%}",
+                    help="Cache efficiency"
+                )
+                st.metric(
+                    "State Fidelity",
+                    f"{metrics['Fidelity']:.3%}",
+                    help="Quantum state quality"
+                )
