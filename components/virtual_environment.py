@@ -849,7 +849,7 @@ def render_tensor_network_visualization():
 def render_coherence_superiority_tab():
     """Handle coherence superiority navigation and content"""
     try:
-        # Import content renderer
+        # Import content renderer using correct function name
         from components.coherence_superiority import render_coherence_superiority_content
         
         logger.debug("Rendering coherence superiority tab")
@@ -861,7 +861,7 @@ def render_coherence_superiority_tab():
             "Performance"
         ])
 
-        # Render content in each tab
+        # Render content in each tab using the correct function name
         with tabs[0]:
             render_coherence_superiority_content("architecture")
         
