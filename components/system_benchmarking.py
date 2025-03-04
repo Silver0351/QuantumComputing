@@ -40,19 +40,19 @@ class SystemBenchmarker:
             # Convert to dictionary
             headers = lines[0].split(',')
             values = lines[1].split(',')
-            metrics = dict(zip(headers, values))
+            raw_metrics = dict(zip(headers, values))
 
             # Store processed metrics with phase information
             timestamp = datetime.now()
             processed_metrics = {
                 'timestamp': timestamp,
                 'phase': phase,
-                'cpu_percent': float(metrics.get('cpu.user', 0)),
-                'memory_percent': float(metrics.get('mem.percent', 0)),
-                'disk_read': float(metrics.get('diskio.read_bytes', 0)),
-                'disk_write': float(metrics.get('diskio.write_bytes', 0)),
-                'network_in': float(metrics.get('network.rx', 0)),
-                'network_out': float(metrics.get('network.tx', 0))
+                'cpu_percent': float(raw_metrics.get('cpu.user', '0')),
+                'memory_percent': float(raw_metrics.get('mem.percent', '0')),
+                'disk_read': float(raw_metrics.get('diskio.read_bytes', '0')),
+                'disk_write': float(raw_metrics.get('diskio.write_bytes', '0')),
+                'network_in': float(raw_metrics.get('network.rx', '0')),
+                'network_out': float(raw_metrics.get('network.tx', '0'))
             }
 
             self.metrics_history.append(processed_metrics)
@@ -64,15 +64,24 @@ class SystemBenchmarker:
 
         except Exception as e:
             st.error(f"Failed to capture Glances metrics: {str(e)}")
-            return {}
+            return {
+                'timestamp': datetime.now(),
+                'phase': phase,
+                'cpu_percent': 0.0,
+                'memory_percent': 0.0,
+                'disk_read': 0.0,
+                'disk_write': 0.0,
+                'network_in': 0.0,
+                'network_out': 0.0
+            }
 
     def track_simulation_metrics(self, pre_metrics: Dict[str, Any], post_metrics: Dict[str, Any]):
         """Track simulation-specific metrics"""
         self.simulation_metrics = {
-            'cpu_delta': post_metrics['cpu_percent'] - pre_metrics['cpu_percent'],
-            'memory_delta': post_metrics['memory_percent'] - pre_metrics['memory_percent'],
-            'disk_io_delta': (post_metrics['disk_write'] - pre_metrics['disk_write']) + 
-                           (post_metrics['disk_read'] - pre_metrics['disk_read']),
+            'cpu_delta': post_metrics.get('cpu_percent', 0) - pre_metrics.get('cpu_percent', 0),
+            'memory_delta': post_metrics.get('memory_percent', 0) - pre_metrics.get('memory_percent', 0),
+            'disk_io_delta': (post_metrics.get('disk_write', 0) - pre_metrics.get('disk_write', 0)) + 
+                           (post_metrics.get('disk_read', 0) - pre_metrics.get('disk_read', 0)),
             'duration': (post_metrics['timestamp'] - pre_metrics['timestamp']).total_seconds()
         }
 
