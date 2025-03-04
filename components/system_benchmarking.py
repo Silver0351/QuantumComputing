@@ -40,12 +40,13 @@ class SystemBenchmarker:
         # Start Glances process with enhanced output
         try:
             self.glances_process = subprocess.Popen(
-                ['glances', '--stdout-csv', '--disable-bg'],
+                ['glances', '--stdout-csv', '--time', '1', '--disable-bg'],
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 universal_newlines=True,
                 bufsize=1
             )
+            st.success("Glances monitoring started successfully")
         except Exception as e:
             st.error(f"Failed to start Glances: {str(e)}")
 
@@ -59,6 +60,29 @@ class SystemBenchmarker:
         if self.glances_process:
             self.glances_process.terminate()
             self.glances_process = None
+
+    def _stream_metrics(self):
+        """Continuously collect metrics and update Glances output"""
+        while self.streaming:
+            try:
+                # Collect metrics
+                metrics = self.capture_glances_metrics(phase="streaming")
+                if metrics:
+                    self.metrics_history.append(metrics)
+                    if len(self.metrics_history) > 100:
+                        self.metrics_history = self.metrics_history[-100:]
+
+                # Update Glances output
+                if self.glances_process and self.glances_process.stdout:
+                    output = self.glances_process.stdout.readline()
+                    if output:
+                        self.glances_output = output
+                        self.formatted_output = self._format_glances_output(output)
+
+                time.sleep(1)  # Update every second
+            except Exception as e:
+                st.error(f"Streaming error: {str(e)}")
+                break
 
     def _format_glances_output(self, output: str) -> Dict[str, Any]:
         """Format Glances CSV output into readable sections"""
@@ -90,29 +114,6 @@ class SystemBenchmarker:
             }
         except Exception as e:
             return {'Error': str(e)}
-
-    def _stream_metrics(self):
-        """Continuously collect metrics and update Glances output"""
-        while self.streaming:
-            try:
-                # Collect metrics
-                metrics = self.capture_glances_metrics(phase="streaming")
-                if metrics:
-                    self.metrics_history.append(metrics)
-                    if len(self.metrics_history) > 100:
-                        self.metrics_history = self.metrics_history[-100:]
-
-                # Update Glances output
-                if self.glances_process:
-                    output = self.glances_process.stdout.readline()
-                    if output:
-                        self.glances_output = output
-                        self.formatted_output = self._format_glances_output(output)
-
-                time.sleep(1)  # Update every second
-            except Exception as e:
-                st.error(f"Streaming error: {str(e)}")
-                break
 
     def get_glances_output(self) -> Dict[str, Any]:
         """Get formatted Glances output"""
@@ -182,7 +183,7 @@ class SystemBenchmarker:
                 'cpu_delta': post_metrics.get('cpu_percent', 0) - pre_metrics.get('cpu_percent', 0),
                 'memory_delta': post_metrics.get('memory_percent', 0) - pre_metrics.get('memory_percent', 0),
                 'disk_io_delta': (post_metrics.get('disk_write', 0) - pre_metrics.get('disk_write', 0)) + 
-                                (post_metrics.get('disk_read', 0) - pre_metrics.get('disk_read', 0)),
+                                 (post_metrics.get('disk_read', 0) - pre_metrics.get('disk_read', 0)),
                 'duration': (post_time - pre_time).total_seconds()
             }
         except Exception as e:
@@ -274,22 +275,27 @@ def render_benchmarks():
                     # Start metrics streaming
                     st.session_state.benchmarker.start_streaming()
 
+                    # Create containers for live updates
+                    metrics_container = st.empty()
+                    glances_container = st.empty()
+
                     # Capture pre-simulation metrics
                     pre_metrics = st.session_state.benchmarker.capture_glances_metrics(phase="pre_simulation")
 
-                    # Run simulation
-                    result = st.session_state.quantum_simulator.run_simulation(n_qubits=5, n_steps=100)
+                    try:
+                        # Run simulation
+                        result = st.session_state.quantum_simulator.run_simulation(n_qubits=5, n_steps=100)
 
-                    # Capture post-simulation metrics
-                    post_metrics = st.session_state.benchmarker.capture_glances_metrics(phase="post_simulation")
+                        # Capture post-simulation metrics
+                        post_metrics = st.session_state.benchmarker.capture_glances_metrics(phase="post_simulation")
 
-                    # Stop metrics streaming
-                    st.session_state.benchmarker.stop_streaming()
+                        # Track simulation impact
+                        st.session_state.benchmarker.track_simulation_metrics(pre_metrics, post_metrics)
 
-                    # Track simulation impact
-                    st.session_state.benchmarker.track_simulation_metrics(pre_metrics, post_metrics)
-
-                    st.success("Simulation benchmark completed!")
+                        st.success("Simulation benchmark completed!")
+                    finally:
+                        # Stop metrics streaming
+                        st.session_state.benchmarker.stop_streaming()
 
     # Display live Glances output if streaming
     if st.session_state.benchmarker.streaming:
@@ -310,16 +316,21 @@ def render_benchmarks():
             glances_data = st.session_state.benchmarker.get_glances_output()
 
             if glances_data:
-                for section, metrics in glances_data.items():
-                    st.markdown(f"#### {section}")
-                    for metric, value in metrics.items():
-                        st.metric(
-                            label=metric,
-                            value=value,
-                            help=f"Current {metric.lower()} measurement"
-                        )
+                # Create a container for live updates
+                glances_placeholder = st.empty()
+
+                # Update the container with formatted metrics
+                with glances_placeholder.container():
+                    for section, metrics in glances_data.items():
+                        st.markdown(f"#### {section}")
+                        for metric, value in metrics.items():
+                            st.metric(
+                                label=metric,
+                                value=value,
+                                help=f"Current {metric.lower()} measurement"
+                            )
             else:
-                st.info("Waiting for system metrics...")
+                st.info("Initializing system metrics stream...")
 
     # Display metrics history with phase information
     if st.session_state.benchmarker.metrics_history:
