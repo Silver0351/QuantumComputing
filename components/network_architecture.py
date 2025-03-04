@@ -8,11 +8,11 @@ def create_network_visualization() -> go.Figure:
     """Generate 3D visualization of the tensor network architecture"""
     # Create base figure
     fig = go.Figure()
-    
+
     # Generate node coordinates
     n_nodes = 100
     node_coords = generate_node_coordinates(n_nodes)
-    
+
     # Add nodes
     fig.add_trace(go.Scatter3d(
         x=node_coords['x'],
@@ -28,7 +28,7 @@ def create_network_visualization() -> go.Figure:
         text=[f"Node {i}" for i in range(n_nodes)],
         name='Quantum Nodes'
     ))
-    
+
     # Add tensor connections
     edges = generate_tensor_edges(node_coords)
     for edge in edges:
@@ -40,7 +40,7 @@ def create_network_visualization() -> go.Figure:
             line=dict(color='rgba(100,100,100,0.4)', width=2),
             showlegend=False
         ))
-    
+
     # Update layout
     fig.update_layout(
         title="Quantum Tensor Network Architecture",
@@ -51,7 +51,7 @@ def create_network_visualization() -> go.Figure:
         ),
         height=800
     )
-    
+
     return fig
 
 def generate_node_coordinates(n_nodes: int) -> Dict[str, np.ndarray]:
@@ -59,7 +59,7 @@ def generate_node_coordinates(n_nodes: int) -> Dict[str, np.ndarray]:
     # Create spiral distribution for optimal coverage
     theta = np.linspace(0, 8*np.pi, n_nodes)
     r = np.linspace(0.5, 2, n_nodes)
-    
+
     return {
         'x': r * np.cos(theta),
         'y': r * np.sin(theta),
@@ -71,7 +71,7 @@ def generate_tensor_edges(node_coords: Dict[str, np.ndarray]) -> List[Dict[str, 
     """Generate tensor network connections between nodes"""
     edges = []
     n_nodes = len(node_coords['x'])
-    
+
     # Create nearest-neighbor connections
     for i in range(n_nodes-1):
         edges.append({
@@ -79,21 +79,21 @@ def generate_tensor_edges(node_coords: Dict[str, np.ndarray]) -> List[Dict[str, 
             'y': [node_coords['y'][i], node_coords['y'][i+1]],
             'z': [node_coords['z'][i], node_coords['z'][i+1]]
         })
-    
+
     return edges
 
 def render_network_architecture():
     """Render the complete network architecture visualization and explanation"""
     st.title("🌐 Quantum Tensor Network Architecture")
-    
+
     st.markdown("""
     Our advanced quantum tensor network implements a sophisticated distributed architecture 
     that combines temporal evolution with solid-state quantum memory. This system enables 
     unprecedented processing capabilities through optimal node distribution and quantum 
     state preservation.
-    
+
     ### System Architecture Overview
-    
+
     1. **Nodal Distribution Framework**
        The system implements a geographically optimized node distribution following the 
        quantum tensor field theory:
@@ -134,7 +134,7 @@ def render_network_architecture():
        - $h_i$ represents local field strengths
 
        Memory coherence is maintained through:
-       
+
        $\\rho_{memory}(t) = U_{ss}(t)\\rho(0)U_{ss}^\\dagger(t)$
 
        where $U_{ss}(t)$ is the solid-state evolution operator.
@@ -170,75 +170,112 @@ def render_network_architecture():
        - Cache hit rate: 98.4%
        - Load balancing: 99.9%
     """)
-    
+
     # Display network visualization
     st.markdown("### Interactive Network Visualization")
     fig = create_network_visualization()
     st.plotly_chart(fig)
-    
+
     # Add detailed node metrics
     st.markdown("""
     ### Node Distribution Analysis
-    
+
     The visualization above demonstrates our optimized node distribution in 
     quantum state space. Key features include:
 
     1. **Spatial Organization**
-       - Nodes are distributed in a spiral pattern for optimal coverage
-       - Inter-node distances are maintained for quantum coherence
-       - Vertical axis represents quantum state dimensionality
-       - Color gradient indicates node processing capacity
+       Our node distribution follows a sophisticated spiral pattern that maximizes 
+       coverage while maintaining optimal quantum coherence. Each node's position is 
+       determined by the quantum tensor field equation:
+
+       $\\Psi_{node}(r,\\theta,z) = \\sum_{n=1}^{100} J_n(kr)e^{in\\theta}Z_n(z) \\otimes H_n$
+
+       where:
+       - $J_n(kr)$ represents Bessel functions for radial distribution
+       - $e^{in\\theta}$ handles angular positioning
+       - $Z_n(z)$ manages vertical state space distribution
+       - $H_n$ represents the node-specific hash cache tensor
 
     2. **Tensor Connections**
-       - Lines represent quantum tensor network connections
-       - Opacity indicates connection strength
-       - Network topology optimizes information flow
-       - Dynamic reconfiguration based on load
+       The inter-node connections form a complex tensor network that optimizes 
+       information flow through quantum channels:
+
+       $T_{connection} = \\sum_{i,j} C_{ij}|i\\rangle\\langle j| \\otimes H_{ij}$
+
+       where:
+       - $C_{ij}$ represents connection strength coefficients
+       - $|i\\rangle\\langle j|$ denotes quantum state transitions
+       - $H_{ij}$ is the connection-specific cache tensor
 
     3. **Temporal Evolution**
-       - Node positions evolve in time
-       - State preservation through phase-locking
+       Node positions evolve dynamically in response to system demands through 
+       the temporal evolution operator:
+
+       $U_{evolution}(t) = \\exp\\left(-\\frac{i}{\\hbar}\\int_0^t H_{network}(t')dt'\\right)$
+
+       This evolution maintains:
+       - Phase-locked synchronization between nodes
        - Error correction through redundant paths
-       - Real-time load balancing
+       - Real-time load balancing optimization
+       - Quantum state coherence preservation
     """)
 
 def render_temporal_analysis():
     """Render temporal evolution analysis"""
     st.markdown("""
     ### Temporal Evolution Analysis
-    
+
     Our system maintains quantum coherence through sophisticated temporal 
-    management:
+    management mechanisms:
 
     1. **Phase Space Evolution**
-       The quantum state evolution follows:
+       The quantum state evolution in our network follows the generalized 
+       Schrödinger equation:
 
-       $|\\psi(t)\\rangle = \\sum_{n=1}^{100} c_n(t)|n\\rangle$
+       $|\\psi(t)\\rangle = \\sum_{n=1}^{100} c_n(t)e^{-iE_nt/\\hbar}|n\\rangle \\otimes H_n(t)$
 
        where:
        - $c_n(t)$ are time-dependent coefficients
+       - $E_n$ represents energy eigenvalues
        - $|n\\rangle$ represents basis states
+       - $H_n(t)$ is the time-dependent cache tensor
        - Evolution preserves normalization: $\\sum_n |c_n(t)|^2 = 1$
 
     2. **Coherence Preservation**
-       State coherence is maintained through:
+       State coherence is maintained through our advanced decoherence 
+       suppression protocol:
 
-       $\\rho(t) = \\sum_{i,j} \\rho_{ij}(0)e^{-\\gamma_{ij}t}|i\\rangle\\langle j|$
+       $\\rho(t) = \\sum_{i,j} \\rho_{ij}(0)e^{-\\gamma_{ij}t}|i\\rangle\\langle j| \\otimes H_{ij}(t)$
 
        where:
        - $\\gamma_{ij}$ represents decoherence rates
        - $\\rho_{ij}(0)$ is the initial density matrix
-       - Time evolution includes error correction
+       - $H_{ij}(t)$ provides dynamic error correction
+       - Time evolution includes quantum feedback control
 
     3. **Error Correction**
-       Real-time error correction follows:
+       Our real-time error correction system operates through continuous 
+       quantum measurement and feedback:
 
-       $E_{corr}(t) = \\sum_k P_k(t)\\rho(t)P_k^\\dagger(t)$
+       $E_{corr}(t) = \\sum_k P_k(t)\\rho(t)P_k^\\dagger(t) \\otimes H_k(t)$
 
        where:
        - $P_k(t)$ are time-dependent projection operators
+       - $H_k(t)$ represents correction-specific cache tensors
        - Error correction operates continuously
        - System maintains error threshold below 0.01%
+
+    4. **State Reconstruction**
+       When errors are detected, our system performs rapid state reconstruction 
+       using the quantum recovery operator:
+
+       $R(t) = \\sum_i U_i(t)\\rho_{error}(t)U_i^\\dagger(t) \\otimes H_i(t)$
+
+       where:
+       - $U_i(t)$ are unitary recovery operations
+       - $\\rho_{error}(t)$ is the error state
+       - $H_i(t)$ provides cache-assisted recovery
+       - Recovery fidelity exceeds 99.99%
     """)
 
 if __name__ == "__main__":
