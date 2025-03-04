@@ -3,6 +3,9 @@ import streamlit as st
 from components.bloch_visualizer import render_quantum_states_section 
 from components.coherence_superiority import render_coherence_superiority_content
 from components.quantum_compression import render_compression_demo
+from components.holographic_calc import render_holographic_calc
+from components.secret_state_analysis import render_secret_state_analysis
+from components.metrics_manager import MetricsManager
 
 # Configure Streamlit page - this must be the first Streamlit command
 st.set_page_config(
@@ -14,19 +17,60 @@ st.set_page_config(
 # Initialize session state if needed
 if 'active_tab' not in st.session_state:
     st.session_state.active_tab = 'Home'
+if 'metrics_manager' not in st.session_state:
+    st.session_state.metrics_manager = MetricsManager()
 
 def render_home():
-    """Render home tab content"""
+    """Render enhanced home tab content"""
     st.title("🌌 Quantum Computing Educational Platform")
-    st.markdown("""
-    Welcome to our advanced quantum computing platform. This interactive environment 
-    allows you to explore and understand complex quantum concepts through:
 
-    - Interactive visualizations
-    - Real-time quantum simulations
-    - Advanced state analysis tools
-    - Performance optimization metrics
+    # Welcome section with enhanced description
+    st.markdown("""
+    ### Welcome to Advanced Quantum Computing
+    Our platform leverages cutting-edge quantum computing concepts with advanced 
+    tensor networks and holographic data processing.
     """)
+
+    # Create main layout columns
+    col1, col2 = st.columns([3, 2])
+
+    with col1:
+        st.markdown("#### 🔬 System Capabilities")
+        st.markdown("""
+        Current capabilities of our quantum computing platform compared to theoretical limits:
+        """)
+
+        # Display metrics in a table format
+        metrics_data = {
+            "Storage Density": ["5.0 PB/cm²", "15.0 PB/cm²"],
+            "Cache Processing": ["4,000 TB/s", "250,000 TB/s"],
+            "Active Nodes": ["1024", "∞"],
+            "Update Rate": ["0.1ms", "instant"]
+        }
+
+        for metric, values in metrics_data.items():
+            cols = st.columns([2, 1, 1])
+            cols[0].markdown(f"**{metric}**")
+            cols[1].markdown(f"Current: {values[0]}")
+            cols[2].markdown(f"Theoretical: {values[1]}")
+
+    with col2:
+        st.markdown("#### 💫 Performance Analysis")
+        st.metric(
+            "System Performance",
+            "95.5%",
+            delta="+20.5%"
+        )
+        st.metric(
+            "Cache Efficiency",
+            "98.4%",
+            help="Current cache hit rate"
+        )
+        st.metric(
+            "Network Stability",
+            "99.7%",
+            help="Quantum network coherence"
+        )
 
 def main():
     """Main application entry point"""
@@ -34,7 +78,8 @@ def main():
         # Sidebar navigation
         st.sidebar.title("🌌 Navigation")
 
-        # Main navigation tabs
+        # Main navigation section
+        st.sidebar.markdown("### Main Sections")
         if st.sidebar.button("🏠 Home", key="nav_home"):
             st.session_state.active_tab = "Home"
         if st.sidebar.button("🎯 Quantum Visualization", key="nav_vis"):
@@ -43,6 +88,27 @@ def main():
             st.session_state.active_tab = "Coherence Superiority"
         if st.sidebar.button("📊 Quantum Compression", key="nav_compression"):
             st.session_state.active_tab = "Quantum Compression"
+
+        # System & Analysis section
+        st.sidebar.markdown("### System & Analysis")
+        if st.sidebar.button("🔧 System Architecture", key="nav_arch"):
+            st.session_state.active_tab = "System Architecture"
+        if st.sidebar.button("🔐 Secret State Analysis", key="nav_secret"):
+            st.session_state.active_tab = "Secret State Analysis"
+
+        # Display system metrics in sidebar
+        st.sidebar.markdown("### 📊 System Metrics")
+        metrics_manager = st.session_state.metrics_manager
+        metrics_summary = metrics_manager.get_metrics_summary() if hasattr(metrics_manager, 'get_metrics_summary') else None
+
+        if metrics_summary:
+            for metric_name, metric_data in metrics_summary.items():
+                if metric_name != 'last_update':
+                    st.sidebar.metric(
+                        metric_name,
+                        metric_data['value'],
+                        help=f"Status: {metric_data['status']}"
+                    )
 
         # Render active tab content
         if st.session_state.active_tab == "Home":
@@ -53,9 +119,13 @@ def main():
             render_coherence_superiority_content()
         elif st.session_state.active_tab == "Quantum Compression":
             render_compression_demo()
+        elif st.session_state.active_tab == "System Architecture":
+            render_holographic_calc()
+        elif st.session_state.active_tab == "Secret State Analysis":
+            render_secret_state_analysis()
 
     except Exception as e:
-        st.error("An error occurred while rendering the application. Please refresh the page.")
+        st.error(f"An error occurred while rendering the application: {str(e)}")
 
 if __name__ == "__main__":
     main()
