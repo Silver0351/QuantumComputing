@@ -36,6 +36,7 @@ dependencies = [
     "psutil>=7.0.0",
     "glances>=4.3.0.8",
     "requests>=2.32.3",
+    "pandas>=2.2.3",
 ]
 
 [[tool.uv.index]]

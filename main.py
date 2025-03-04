@@ -34,6 +34,7 @@ from components.holographic_calc import render_holographic_calc
 from components.quantum_compression import render_compression_demo
 from components.coherence_superiority import render_coherence_superiority_content
 from components.state_indexer import StateIndexManager
+from components.metrics_manager import MetricsManager
 
 # Configure logging with timestamp format
 logging.basicConfig(
@@ -77,9 +78,10 @@ def initialize_session_state():
             st.session_state.state_manager = StateManager()
         if 'tab_state_manager' not in st.session_state:
             st.session_state.tab_state_manager = TabStateManager()
+        if 'metrics_manager' not in st.session_state:
+            st.session_state.metrics_manager = MetricsManager()
         if 'active_tab' not in st.session_state:
             st.session_state.active_tab = 'Home'
-            logger.info("Initialized active_tab to Home")
         if 'update_lock' not in st.session_state:
             st.session_state.update_lock = Lock()
         if 'pending_updates' not in st.session_state:
@@ -89,6 +91,38 @@ def initialize_session_state():
         logger.error(f"Failed to initialize session state: {str(e)}")
         raise
 
+def render_system_metrics():
+    """Render real-time system metrics using metrics manager"""
+    try:
+        metrics_manager = st.session_state.metrics_manager
+        metrics_summary = metrics_manager.get_metrics_summary()
+        
+        if metrics_summary:
+            st.sidebar.markdown("### 📊 System Metrics")
+            
+            # Display system metrics with appropriate coloring
+            for metric_name, metric_data in metrics_summary.items():
+                if metric_name != 'last_update':
+                    color = (
+                        "green" if metric_data['status'] in ['normal', 'optimal']
+                        else "orange" if metric_data['status'] == 'degraded'
+                        else "red"
+                    )
+                    st.sidebar.markdown(
+                        f"**{metric_name}:** "
+                        f"<span style='color: {color}'>{metric_data['value']}</span>",
+                        unsafe_allow_html=True
+                    )
+            
+            st.sidebar.markdown(f"*Last updated: {metrics_summary['last_update']}*")
+            
+            # Update metrics history
+            metrics_manager.update_metrics_history()
+            
+    except Exception as e:
+        logger.error(f"Error rendering system metrics: {str(e)}")
+        st.sidebar.error("Error loading system metrics")
+
 def render_navigation():
     """Render consistent navigation sidebar"""
     try:
@@ -97,7 +131,6 @@ def render_navigation():
         # Get tab data from database
         tab_state_manager = TabStateManager()
         tab_states = tab_state_manager.get_all_tab_states()
-        logger.info("Retrieved tab states from database")
         
         # Default icons for tabs
         icon_map = {
@@ -126,7 +159,7 @@ def render_navigation():
             if tab == "Downloads" or any(state['tab_name'] == tab for state in tab_states):
                 tab_data[tab] = icon_map.get(tab, "📋")
         
-        # Create navigation buttons with consistent styling
+        # Create navigation buttons
         st.sidebar.markdown("### Main Navigation")
         
         for tab_name, icon in tab_data.items():
@@ -135,28 +168,13 @@ def render_navigation():
                 key=f"nav_{tab_name}",
                 help=f"Navigate to {tab_name}"
             ):
-                logger.info(f"Navigation clicked: {tab_name}")
                 st.session_state.active_tab = tab_name
                 
         st.sidebar.markdown("---")
         
-        # Add system metrics
-        if st.sidebar.markdown("### 📊 System Information"):
-            st.sidebar.metric(
-                "System Load",
-                f"{psutil.cpu_percent()}%",
-                delta="+2.5%"
-            )
-            st.sidebar.metric(
-                "Memory Usage",
-                f"{psutil.virtual_memory().percent}%"
-            )
-            st.sidebar.metric(
-                "Cache Efficiency", 
-                "98.4%"
-            )
+        # Render real-time system metrics
+        render_system_metrics()
         
-        logger.info("Navigation rendered successfully")
         return tab_data
     except Exception as e:
         logger.error(f"Error rendering navigation: {str(e)}")
