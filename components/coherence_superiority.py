@@ -1,4 +1,4 @@
-"""Enhanced Coherence Superiority System with Unified Architecture"""
+"""Enhanced Coherence Superiority System"""
 import streamlit as st
 import numpy as np
 import plotly.graph_objects as go
@@ -109,7 +109,7 @@ def create_wave_function_plot(key_suffix: str) -> Optional[go.Figure]:
         ))
 
         fig.update_layout(
-            title=f"Wave Function Visualization {key_suffix}",
+            title=f"Wave Function {key_suffix}",
             xaxis_title="Position",
             yaxis_title="Amplitude",
             height=300
@@ -120,60 +120,10 @@ def create_wave_function_plot(key_suffix: str) -> Optional[go.Figure]:
         logger.error(f"Wave function plot failed: {str(e)}")
         return None
 
-def render_performance_metrics(monitor: SystemMonitor, key_suffix: str):
-    """Render performance metrics section"""
-    st.markdown("#### Real-time System Metrics")
-    cols = st.columns(3)
-
-    with cols[0]:
-        st.metric(
-            "Cache Efficiency",
-            f"{monitor.current_state.cache_efficiency*100:.1f}%",
-            delta="+17.8%",
-            help="Cache hit rate with three-tier system",
-            key=f"metric_{key_suffix}_cache"
-        )
-        st.metric(
-            "Processing Speed",
-            "4,000 TB/s",
-            help="Enhanced quantum processing throughput",
-            key=f"metric_{key_suffix}_speed"
-        )
-
-    with cols[1]:
-        st.metric(
-            "Network Utilization", 
-            f"{monitor.current_state.network_utilization*100:.1f}%",
-            delta="+0.1%",
-            help="Network bandwidth utilization",
-            key=f"metric_{key_suffix}_network"
-        )
-        st.metric(
-            "State Coherence",
-            f"{monitor.current_state.coherence*100:.1f}%",
-            help="Quantum state integrity",
-            key=f"metric_{key_suffix}_coherence"
-        )
-
-    with cols[2]:
-        st.metric(
-            "Compression Ratio",
-            "4,000,000:1",
-            help="Data compression factor",
-            key=f"metric_{key_suffix}_compression"
-        )
-        st.metric(
-            "Cache Size",
-            "384 GB",
-            delta="+256 GB",
-            help="Active memory capacity",
-            key=f"metric_{key_suffix}_memory"
-        )
-
 def render_coherence_superiority_tab():
-    """Render coherence superiority with unified architecture"""
+    """Render coherence superiority tab"""
     try:
-        st.title("🌟 Quantum Coherence Superiority System")
+        st.title("🌟 Quantum Coherence Superiority")
 
         # Initialize system monitor
         monitor = SystemMonitor()
@@ -188,12 +138,11 @@ def render_coherence_superiority_tab():
 
         # Architecture Tab
         with arch_tab:
-            st.markdown("### 🏗️ System Architecture")
-
             st.markdown("""
-            Our revolutionary system implements three-point linear approximation through:
+            ### System Architecture
 
-            #### Cache Hierarchy
+            Our three-tier cache architecture maintains quantum coherence through:
+
             1. **Primary Cache (384 GB)**
                - Active quantum states
                - Real-time access (0.1μs)
@@ -224,10 +173,8 @@ def render_coherence_superiority_tab():
 
         # Mathematics Tab
         with math_tab:
-            st.markdown("### 📐 Mathematical Framework")
-
             st.markdown("""
-            #### Three-Point Linear Approximation Theory
+            ### Mathematical Framework
 
             Our quantum state reduction system uses strategic sampling points to maintain coherence 
             while drastically reducing computational complexity:
@@ -238,17 +185,12 @@ def render_coherence_superiority_tab():
             """)
 
             st.markdown("""
-            Where:
-            - μ represents the mean state vector (central tendency)
-            - σ defines quantum fluctuation boundaries (standard deviation)
-            - αᵢ are probability amplitudes with the constraint Σ|αᵢ|² = 1
+            where:
+            - μ represents the mean state vector
+            - σ defines quantum fluctuation boundaries
+            - αᵢ are probability amplitudes with Σ|αᵢ|² = 1
 
-            This approach provides:
-            1. **95.4% Confidence Interval**: Capturing majority of quantum states
-            2. **Optimal Sampling**: Three points balance accuracy and efficiency
-            3. **Error Bounds**: Controlled uncertainty within σ²/2
-
-            The efficiency gain is calculated as:
+            This approach reduces complexity from O(n²) to O(3):
             """)
 
             st.latex(r"""
@@ -256,10 +198,7 @@ def render_coherence_superiority_tab():
             """)
 
             st.markdown("""
-            #### Error Analysis
-
-            We track quantum state evolution in logarithmic space to enhance numerical stability 
-            and error management:
+            The error propagation is tracked in logarithmic space:
             """)
 
             st.latex(r"""
@@ -267,12 +206,7 @@ def render_coherence_superiority_tab():
             """)
 
             st.markdown("""
-            This transformation provides several advantages:
-            1. **Numerical Stability**: Prevents underflow/overflow in calculations
-            2. **Error Propagation**: Simplifies error tracking in logarithmic space
-            3. **Computational Efficiency**: Transforms multiplications to additions
-
-            The error propagation is bounded by:
+            With bounded error:
             """)
 
             st.latex(r"""
@@ -289,15 +223,9 @@ def render_coherence_superiority_tab():
                 )
 
             st.markdown("""
-            #### Network Enhancement Theory
+            #### Network Enhancement
 
-            Our system achieves unprecedented transmission speeds through quantum state compression:
-
-            1. **Quantum Superposition**: Each quantum state encodes multiple classical bits
-            2. **Entanglement**: Non-local correlations enable dense information storage
-            3. **Phase Space**: Multi-dimensional encoding increases data density
-
-            The effective transmission speed is:
+            Our system achieves unprecedented transmission speeds:
             """)
 
             st.latex(r"""
@@ -305,44 +233,63 @@ def render_coherence_superiority_tab():
             """)
 
             st.markdown("""
-            The compression ratio is derived from quantum state density:
+            Compression ratio:
             """)
 
             st.latex(r"""
-            C = \frac{4000 \text{ TB/s}}{1 \text{ GB/s}} = 4 \times 10^6 \text{ (compression ratio)}
+            C = \frac{4000 \text{ TB/s}}{1 \text{ GB/s}} = 4 \times 10^6
             """)
 
         # Performance Tab
         with perf_tab:
-            st.markdown("### 📊 System Performance")
+            st.markdown("### System Performance")
 
             # Performance metrics
-            render_performance_metrics(monitor, tab_keys[2])
+            cols = st.columns(3)
+            with cols[0]:
+                st.metric(
+                    "Cache Efficiency",
+                    f"{monitor.current_state.cache_efficiency*100:.1f}%",
+                    delta="+17.8%",
+                    help="Cache hit rate",
+                    key=f"metric_{tab_keys[2]}_cache"
+                )
+                st.metric(
+                    "Processing Speed",
+                    "4,000 TB/s",
+                    help="Data throughput",
+                    key=f"metric_{tab_keys[2]}_speed"
+                )
 
-            # System analysis
-            st.markdown("""
-            #### System Analysis
+            with cols[1]:
+                st.metric(
+                    "Network Utilization",
+                    f"{monitor.current_state.network_utilization*100:.1f}%",
+                    delta="+0.1%",
+                    help="Network efficiency",
+                    key=f"metric_{tab_keys[2]}_network"
+                )
+                st.metric(
+                    "State Coherence",
+                    f"{monitor.current_state.coherence*100:.1f}%",
+                    help="State integrity",
+                    key=f"metric_{tab_keys[2]}_coherence"
+                )
 
-            Our quantum system demonstrates superior performance across three key areas:
-
-            1. **State Management & Error Correction**
-               - Complexity reduction from O(n²) to O(3)
-               - 99.9% state coherence through error correction
-               - Adaptive evolution with real-time monitoring
-               - Quantum feedback control system
-
-            2. **Network & Data Transmission**
-               - 4,000 TB/s throughput using quantum compression
-               - 99.9% bandwidth utilization with parallel channels
-               - Dynamic routing optimization
-               - Real-time state synchronization
-
-            3. **Cache & Memory Optimization**
-               - Three-tier system with 97.8% hit rate
-               - 0.1μs primary cache access latency
-               - Pattern-based state migration
-               - Predictive quantum statistics
-            """)
+            with cols[2]:
+                st.metric(
+                    "Compression Ratio",
+                    "4,000,000:1",
+                    help="Compression factor",
+                    key=f"metric_{tab_keys[2]}_compression"
+                )
+                st.metric(
+                    "Cache Size",
+                    "384 GB",
+                    delta="+256 GB",
+                    help="Active memory",
+                    key=f"metric_{tab_keys[2]}_memory"
+                )
 
     except Exception as e:
         logger.error(f"Coherence superiority tab rendering failed: {str(e)}")
