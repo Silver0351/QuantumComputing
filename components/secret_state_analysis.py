@@ -16,6 +16,12 @@ def render_virtual_machine():
         st.session_state.vm_running = False
     if 'quantum_simulator' not in st.session_state:
         st.session_state.quantum_simulator = QuantumSimulator()
+    if 'vm_state' not in st.session_state:
+        st.session_state.vm_state = {
+            'theta': 0.9273,
+            'phi': 1.2217,
+            'amplitude': 0.96
+        }
 
     # VM Control Panel
     st.sidebar.markdown("### Virtual Machine Control")
@@ -240,11 +246,8 @@ def render_state_analysis():
     """Render the enhanced state analysis section with practical usage information"""
     st.subheader("Virtual State Analysis")
 
-    # Get current tab state
-    tab_state = tab_state_manager.get_tab_state("Virtual Machine")
-    if not tab_state:
-        tab_state = {'theta': 0.9273, 'phi': 1.2217, 'amplitude': 0.96}
-        tab_state_manager.update_tab_state("Virtual Machine", tab_state)
+    # Use session state instead of tab state manager
+    state = st.session_state.vm_state
 
     # Create columns for layout
     col1, col2 = st.columns(2)
@@ -266,48 +269,22 @@ def render_state_analysis():
            - Zero hardware costs for testing
            - Real-time visualization of quantum states
            - Immediate feedback on circuit modifications
-
-        3. **Integration Guide**
-           ```python
-           # Example: Integrate with your quantum system
-           from quantum_vm import StateAnalyzer
-
-           # Initialize analyzer
-           analyzer = StateAnalyzer()
-
-           # Prepare quantum state
-           state = analyzer.prepare_state(theta=0.9273, phi=1.2217)
-
-           # Analyze state properties
-           fidelity = analyzer.measure_fidelity(state)
-           coherence = analyzer.measure_coherence(state)
-           ```
-
-        4. **Performance Features**
-           - Cache-optimized state manipulation
-           - Real-time error detection
-           - Automated error correction
-           - State vector visualization
         """)
-
-        theta = tab_state.get('theta', 0.9273)
-        phi = tab_state.get('phi', 1.2217)
-        amplitude = tab_state.get('amplitude', 0.96)
 
         # Display state parameters with practical context
         st.metric(
             "State Vector Amplitude",
-            f"{amplitude:.3f}",
+            f"{state['amplitude']:.3f}",
             help="Current state amplitude - Higher values indicate purer quantum states"
         )
         st.metric(
             "Theta (Polar Angle)",
-            f"{theta:.3f}",
+            f"{state['theta']:.3f}",
             help="Controls superposition between |0⟩ and |1⟩ states"
         )
         st.metric(
             "Phi (Azimuthal Angle)",
-            f"{phi:.3f}",
+            f"{state['phi']:.3f}",
             help="Controls phase relationship between basis states"
         )
 
@@ -328,22 +305,22 @@ def render_state_analysis():
         st.markdown("#### State Control Panel")
         theta = st.slider(
             "θ (Theta) - Adjust superposition",
-            0.0, np.pi, theta,
+            0.0, np.pi, state['theta'],
             help="Control the balance between |0⟩ and |1⟩ states"
         )
         phi = st.slider(
             "φ (Phi) - Adjust phase",
-            0.0, 2*np.pi, phi,
+            0.0, 2*np.pi, state['phi'],
             help="Control the quantum phase between states"
         )
         amplitude = st.slider(
             "Amplitude - State purity",
-            0.0, 1.0, amplitude,
+            0.0, 1.0, state['amplitude'],
             help="Control the purity of the quantum state"
         )
 
-        # Update tab state
-        tab_state_manager.update_tab_state("Virtual Machine", {
+        # Update session state
+        st.session_state.vm_state.update({
             'theta': theta,
             'phi': phi,
             'amplitude': amplitude
@@ -351,14 +328,6 @@ def render_state_analysis():
 
         fig = create_state_visualization(theta, phi, amplitude)
         st.plotly_chart(fig, use_container_width=True)
-
-        st.markdown("""
-        ### Usage Tips
-        1. Adjust θ (Theta) to control the superposition between |0⟩ and |1⟩
-        2. Modify φ (Phi) to adjust the phase relationship
-        3. Use amplitude to simulate decoherence effects
-        4. Monitor the visualization for immediate feedback
-        """)
 
 def render_quantum_environment():
     """Render quantum environment visualization"""

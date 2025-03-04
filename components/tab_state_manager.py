@@ -77,53 +77,42 @@ class TabStateManager:
             self.conn.rollback()
             raise
 
-    def initialize_tab_state(self, tab_name: str) -> bool:
-        """Initialize or reset tab state with quantum parameters"""
+    def update_tab_state(self, tab_name: str, state: Dict) -> bool:
+        """Update tab state with new quantum parameters"""
         try:
-            # Generate initial quantum state parameters
-            initial_state = {
-                'theta': np.pi/4,
-                'phi': np.pi/3,
-                'amplitude': 0.999,
-                'phase': 0.0,
-                'audio_frequency': 440.0,
-                'content_hash': self._generate_content_hash(tab_name)
-            }
+            # Generate content hash
+            content_hash = self._generate_content_hash(tab_name)
 
-            # Store in database
+            # Update database
             self.cursor.execute("""
                 INSERT INTO tab_quantum_states 
-                (tab_name, theta, phi, amplitude, phase, audio_frequency, content_hash)
-                VALUES (%s, %s, %s, %s, %s, %s, %s)
+                (tab_name, theta, phi, amplitude, content_hash)
+                VALUES (%s, %s, %s, %s, %s)
                 ON CONFLICT (tab_name) DO UPDATE SET
                 theta = EXCLUDED.theta,
                 phi = EXCLUDED.phi,
                 amplitude = EXCLUDED.amplitude,
-                phase = EXCLUDED.phase,
-                audio_frequency = EXCLUDED.audio_frequency,
                 content_hash = EXCLUDED.content_hash,
                 last_updated = CURRENT_TIMESTAMP
             """, (
                 tab_name,
-                initial_state['theta'],
-                initial_state['phi'],
-                initial_state['amplitude'],
-                initial_state['phase'],
-                initial_state['audio_frequency'],
-                initial_state['content_hash']
+                state['theta'],
+                state['phi'],
+                state['amplitude'],
+                content_hash
             ))
 
             # Update cache
             self.cache[tab_name] = {
-                'state': initial_state,
+                'state': {**state, 'content_hash': content_hash},
                 'last_updated': datetime.now()
             }
 
             self.conn.commit()
-            logger.info(f"Initialized quantum state for tab: {tab_name}")
+            logger.info(f"Updated quantum state for tab: {tab_name}")
             return True
         except Exception as e:
-            logger.error(f"Failed to initialize tab state: {str(e)}")
+            logger.error(f"Failed to update tab state: {str(e)}")
             self.conn.rollback()
             return False
 
@@ -138,23 +127,18 @@ class TabStateManager:
 
             # Query database
             self.cursor.execute("""
-                SELECT theta, phi, amplitude, phase, audio_frequency, content_hash
+                SELECT theta, phi, amplitude, content_hash
                 FROM tab_quantum_states 
                 WHERE tab_name = %s
             """, (tab_name,))
             result = self.cursor.fetchone()
 
             if result:
-                state_vector = self._calculate_state_vector(result[0], result[1])
                 state = {
                     'theta': result[0],
                     'phi': result[1],
                     'amplitude': result[2],
-                    'phase': result[3],
-                    'audio_frequency': result[4],
-                    'content_hash': result[5],
-                    'state_vector': state_vector,
-                    'bloch_coordinates': self._calculate_bloch_coordinates(state_vector)
+                    'content_hash': result[3]
                 }
 
                 # Update cache
