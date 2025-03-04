@@ -151,10 +151,16 @@ def render_navigation():
             "Downloads"
         ]
         
+        # Use a set to store unique tabs
+        unique_tabs = set()
         tab_data = {}
+        
+        # Add tabs in order, ensuring no duplicates
         for tab in ordered_tabs:
-            if tab == "Downloads" or any(state['tab_name'] == tab for state in tab_states):
-                tab_data[tab] = icon_map.get(tab, "📋")
+            if tab not in unique_tabs:
+                unique_tabs.add(tab)
+                if tab == "Downloads" or any(state['tab_name'] == tab for state in tab_states):
+                    tab_data[tab] = icon_map.get(tab, "📋")
         
         # Create navigation buttons
         st.sidebar.markdown("### Main Navigation")
@@ -175,7 +181,7 @@ def render_navigation():
         return tab_data
     except Exception as e:
         logger.error(f"Error rendering navigation: {str(e)}")
-        st.sidebar.error("Error loading navigation")
+        st.sidebar.error("Error loading navigation") 
         return {}
 
 def render_home():

@@ -4,7 +4,7 @@ from datetime import datetime
 from typing import Dict, Optional, Tuple, List
 import logging
 from utils.temporal_math_index import temporal_math_index, CoordinateIndex, BlochCoordinate
-from utils.babel_library_cache import babel_library_cache
+from utils.babel_library_cache import holographic_cache
 from utils.compressed_library_cache import compressed_library_cache
 
 logger = logging.getLogger(__name__)
@@ -278,33 +278,19 @@ class ContentMapper:
 # Global instance
 content_mapper = ContentMapper()
 
-#rest of the file
-"""Manages automatic updates of state indexes and routing chains"""
-import numpy as np
-from datetime import datetime
-from typing import Dict, Optional, Tuple
-import logging
-from utils.temporal_math_index import temporal_math_index, CoordinateIndex, BlochCoordinate
-from utils.babel_library_cache import babel_library_cache
-from utils.compressed_library_cache import compressed_library_cache
-
-logger = logging.getLogger(__name__)
-
 class StateIndexManager:
     """Manages automatic updates of state indexes and routing chains"""
 
     def __init__(self):
         self.temporal_index = temporal_math_index
-        self.babel_cache = babel_library_cache
+        self.holographic_cache = holographic_cache
         self.compressed_cache = compressed_library_cache
         self.last_update = None
 
     def store_state(self, 
                    state_params: Dict[str, float],
                    visualization_type: str) -> bool:
-        """
-        Store state with consistent indexing across all caches
-        """
+        """Store state with consistent indexing across all caches"""
         try:
             # Generate timestamp for temporal indexing
             current_time = datetime.now()
@@ -337,11 +323,9 @@ class StateIndexManager:
                 }
             )
 
-            # Store in babel cache with consistent key format
-            self.babel_cache.store_entry(
-                routing_key,
-                temporal_key,
-                coords
+            # Store in holographic cache with consistent key format
+            self.holographic_cache.encode_state(
+                np.array(coords)
             )
 
             # Compress and store unified state data
