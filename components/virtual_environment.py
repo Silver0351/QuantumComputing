@@ -2,36 +2,14 @@
 import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
-import time
-from typing import Dict, List
+import psutil
 import logging
-from dataclasses import dataclass
-from typing import Dict, List, Optional, Tuple
-import networkx as nx
+import time
 import threading
 import queue
 import pandas as pd
-import psutil #added import
-
-from components.quantum_simulator.fractal_flux import FractalFluxEnvironment
-from components.quantum_simulator.matrix_initializer import MatrixInitializer, SystemMetrics
-from components.quantum_simulator.data_processors.tone_decoder import decode_numbers_to_data
-from components.quantum_simulator.data_processors.audio_processor import AudioUnpacker
-from components.quantum_simulator.data_processors.visual_encoder import encode_data_into_image
-from components.quantum_simulator.communication.fractal_comm import FractalCommunication
-from components.quantum_simulator.utils.glossary_manager import GlossaryManager
-from components.quantum_simulator.utils.curve_encoder import encode_instructions
-from components.quantum_simulator.system.daemon_processor import Daemon
-from components.quantum_simulator.data_processors.flubber_system import DancingFlubberDataSystem
-from components.quantum_simulator.data_processors.data_siphoner import DataSiphoner
-from components.quantum_simulator.utils.fractal_interpreter import execute_from_fractal
-from components.quantum_simulator.utils.steganography import encode_with_steganography_and_error_detection, decode_with_error_detection
-from components.quantum_simulator.communication.data_serializer import serialize_data, decode_serialized_data
-from components.quantum_simulator.data_processors.fractal_encoder import FractalPatternEncoder
-from components.quantum_simulator.utils.term_explorer import TermExplorer
-from components.quantum_simulator.data_processors.tone_analyzer import ToneAnalyzer
-from components.quantum_simulator.data_processors.tensor_processor import TensorProcessor
-from components.quantum_simulator.data_processors.video_processor import VideoProcessingService
+from dataclasses import dataclass
+from typing import Dict, List, Optional, Tuple
 
 logger = logging.getLogger(__name__)
 
@@ -151,199 +129,130 @@ def render_virtual_environment():
     ### 🖥️ Quantum System Virtual Environment
 
     This virtual environment simulates our quantum computing system's operations and provides 
-    real-time diagnostics and benchmarking. Use this environment to:
-
-    - Test system initialization and stability
-    - Run comprehensive diagnostics 
-    - Monitor performance metrics
-    - Verify quantum state coherence
-    - Benchmark processing capabilities
+    real-time diagnostics and benchmarking.
     """)
 
-    # Initialize virtual environment components
-    if 'matrix_init' not in st.session_state:
-        st.session_state.matrix_init = MatrixInitializer()
-        st.session_state.flux_env = FractalFluxEnvironment()
-        st.session_state.audio_unpacker = AudioUnpacker()
-        st.session_state.fractal_comm = FractalCommunication()
-        st.session_state.glossary_manager = GlossaryManager()
-        st.session_state.daemon = Daemon()
-        st.session_state.flubber_system = DancingFlubberDataSystem()
-        st.session_state.data_siphoner = DataSiphoner()
-        st.session_state.fractal_encoder = FractalPatternEncoder()
-        st.session_state.term_explorer = TermExplorer({})
-        st.session_state.tone_analyzer = ToneAnalyzer()
-        st.session_state.tensor_processor = TensorProcessor()
-        st.session_state.video_processor = VideoProcessingService()
+    # Initialize session state if needed
+    if 'initialization_status' not in st.session_state:
+        st.session_state.initialization_status = True
         st.session_state.background_task_manager = BackgroundTaskManager()
-        st.session_state.daemon.start()
-        st.session_state.video_processor.start()
-        st.session_state.background_task_manager.start()
         st.session_state.coherence_monitor = CoherenceMonitor()
+        st.session_state.background_task_manager.start()
         st.session_state.coherence_monitor.start_monitoring()
 
     # Create tabs for different components
     tabs = st.tabs([
         "System Initialization", 
-        "Data Processing",
-        "Communication",
-        "Visualization",
-        "Diagnostics",
-        "System Monitor",
-        "Advanced Features",
-        "Terminology",
-        "Coherence Superiority",
-        "Storage Comparison"
+        "State Analysis",
+        "Performance Metrics",
+        "Visual Quantum State"
     ])
 
     # System Initialization Tab
     with tabs[0]:
-        render_initialization_tab()
+        st.markdown("#### System Initialization Status")
+        
+        # Show CPU metrics
+        cpu_percent = psutil.cpu_percent(interval=1)
+        memory = psutil.virtual_memory()
+        
+        cols = st.columns(3)
+        with cols[0]:
+            st.metric("CPU Usage", f"{cpu_percent}%", help="Current CPU utilization")
+        with cols[1]:
+            st.metric("Memory Usage", f"{memory.percent}%", help="Current memory usage")
+        with cols[2]:
+            st.metric("System Status", "Active", help="Current system state")
 
-    # Data Processing Tab
+    # State Analysis Tab
     with tabs[1]:
-        render_data_processing_tab()
+        st.markdown("#### Quantum State Analysis")
+        
+        # Generate sample state evolution
+        t = np.linspace(0, 10, 100)
+        state_vector = np.exp(-0.1 * t) * np.cos(t)
+        
+        fig = go.Figure()
+        fig.add_trace(go.Scatter(x=t, y=state_vector, name="State Vector"))
+        fig.update_layout(
+            title="Quantum State Evolution",
+            xaxis_title="Time",
+            yaxis_title="Amplitude",
+            height=400
+        )
+        st.plotly_chart(fig, use_container_width=True)
 
-    # Communication Tab
+    # Performance Metrics Tab
     with tabs[2]:
-        render_communication_tab()
+        st.markdown("#### System Performance")
+        
+        metrics_cols = st.columns(3)
+        with metrics_cols[0]:
+            st.metric(
+                "Quantum Coherence",
+                "99.9%",
+                delta="+0.1%",
+                help="Quantum state coherence"
+            )
+        with metrics_cols[1]:
+            st.metric(
+                "State Fidelity",
+                "98.5%",
+                delta="-0.3%",
+                help="Quantum state fidelity"
+            )
+        with metrics_cols[2]:
+            st.metric(
+                "Gate Error Rate",
+                "0.1%",
+                delta="-0.02%",
+                help="Quantum gate error rate"
+            )
 
-    # Visualization Tab
+    # Visual Quantum State Tab
     with tabs[3]:
-        render_visualization_tab()
-
-    # Diagnostics Tab
-    with tabs[4]:
-        render_diagnostics_tab()
-
-    # System Monitor Tab
-    with tabs[5]:
-        render_system_monitor_tab()
-
-    # Advanced Features Tab
-    with tabs[6]:
-        render_advanced_features_tab()
-
-    # Terminology Tab
-    with tabs[7]:
-        render_terminology_tab()
-
-    # Coherence Superiority Tab
-    with tabs[8]:
-        st.markdown("### 🌌 Virtual Quantum Environment Analysis")
+        st.markdown("#### Quantum State Visualization")
         
-        analysis_tabs = st.tabs([
-            "State Evolution",
-            "Virtual Metrics",
-            "Quantum Patterns"
-        ])
-        
-        with analysis_tabs[0]:
-            st.markdown("""
-            #### State Evolution Analyzer
-            Visualizing quantum state transitions in virtual space:
-            - Phase space trajectories
-            - Coherence decay patterns
-            - Entanglement dynamics
-            """)
-            
-            # Generate sample evolution data
-            t = np.linspace(0, 10, 100)
-            phase = np.sin(t) * np.exp(-0.1 * t)
-            coherence = np.exp(-0.05 * t)
-            
-            # Create interactive plot
-            fig = go.Figure()
-            fig.add_trace(go.Scatter(x=t, y=phase, name="Phase Evolution"))
-            fig.add_trace(go.Scatter(x=t, y=coherence, name="Coherence"))
-            fig.update_layout(
-                title="Quantum State Evolution",
-                xaxis_title="Time",
-                yaxis_title="Amplitude",
-                height=400
-            )
-            st.plotly_chart(fig, use_container_width=True)
-            
-        with analysis_tabs[1]:
-            st.markdown("""
-            #### Virtual System Metrics
-            Simulated quantum environment parameters:
-            """)
-            
-            cols = st.columns(3)
-            with cols[0]:
-                st.metric(
-                    "Wave Function Stability",
-                    "98.2%",
-                    delta="+0.3%",
-                    help="Virtual state vector stability"
-                )
-                st.metric(
-                    "Quantum Memory",
-                    "256 qubits",
-                    help="Virtual quantum register size"
-                )
-            
-            with cols[1]:
-                st.metric(
-                    "Entanglement Depth",
-                    "12 layers",
-                    delta="+2",
-                    help="Virtual circuit depth"
-                )
-                st.metric(
-                    "Gate Fidelity",
-                    "99.9%",
-                    help="Virtual gate operation accuracy"
-                )
-            
-            with cols[2]:
-                st.metric(
-                    "Decoherence Time",
-                    "120 μs",
-                    help="Virtual coherence maintenance"
-                )
-                st.metric(
-                    "Error Rate",
-                    "0.1%",
-                    delta="-0.02%",
-                    help="Virtual error probability"
-                )
-                
-        with analysis_tabs[2]:
-            st.markdown("""
-            #### Quantum Pattern Recognition
-            Analysis of emergent quantum behaviors:
-            """)
-            
-            # Generate sample pattern data
-            x = np.linspace(-2, 2, 20)
-            y = np.linspace(-2, 2, 20)
-            X, Y = np.meshgrid(x, y)
-            Z = np.sin(np.sqrt(X**2 + Y**2)) * np.exp(-(X**2 + Y**2)/8)
-            
-            # Create heatmap
-            fig = go.Figure(data=go.Heatmap(
-                z=Z,
-                colorscale='Viridis',
-                showscale=True
-            ))
-            fig.update_layout(
-                title="Quantum State Density Pattern",
-                height=400
-            )
-            st.plotly_chart(fig, use_container_width=True)
-            
-            st.markdown("""
-            Pattern Analysis:
-            - Interference fringes indicate wave function overlap
-            - Density variations show quantum state populations
-            - Color intensity represents probability amplitude
-            """)
+        # Generate Bloch sphere coordinates
+        u = np.linspace(0, 2*np.pi, 100)
+        v = np.linspace(0, np.pi, 100)
+        x = np.outer(np.cos(u), np.sin(v))
+        y = np.outer(np.sin(u), np.sin(v))
+        z = np.outer(np.ones(100), np.cos(v))
 
-    # Storage Comparison Tab
-    with tabs[9]:
-        render_storage_comparison_tab()
+        # Create Bloch sphere visualization
+        fig = go.Figure()
+        fig.add_surface(
+            x=x, y=y, z=z,
+            opacity=0.3,
+            colorscale='Viridis',
+            showscale=False
+        )
+
+        # Add state vector
+        theta = np.pi/4
+        phi = np.pi/3
+        x_vec = np.sin(theta)*np.cos(phi)
+        y_vec = np.sin(theta)*np.sin(phi)
+        z_vec = np.cos(theta)
+
+        fig.add_scatter3d(
+            x=[0, x_vec], y=[0, y_vec], z=[0, z_vec],
+            mode='lines+markers',
+            line=dict(color='red', width=5),
+            marker=dict(size=[0, 8], color='red')
+        )
+
+        fig.update_layout(
+            title="Quantum State on Bloch Sphere",
+            scene=dict(
+                xaxis_title="X",
+                yaxis_title="Y",
+                zaxis_title="Z"
+            ),
+            height=600
+        )
+        st.plotly_chart(fig, use_container_width=True)
 
 def render_advanced_features_tab():
     """Render advanced features interface"""
