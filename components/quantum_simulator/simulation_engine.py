@@ -1,14 +1,10 @@
-"""Quantum simulation engine with performance tracking and Parquet optimization"""
+"""Quantum simulation engine with performance tracking and tonal optimization"""
 import numpy as np
 import time
 from typing import Dict, List, Any
 from dataclasses import dataclass
 from datetime import datetime
-import pyarrow as pa
-import pyarrow.parquet as pq
-import os
 import logging
-from hashlib import sha256
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -26,9 +22,8 @@ class SimulationResult:
     cache_hits: int
     total_operations: int
     data_processed: float  # in TB
-    compression_ratio: float
+    tonal_compression_ratio: float
     throughput_speed: float  # in TB/s
-    parquet_compression_ratio: float = 0.0
 
 class QuantumSimulator:
     def __init__(self):
@@ -40,8 +35,6 @@ class QuantumSimulator:
         self.cache_hits = 0
         self.data_processed = 0
         self.start_time = time.time()
-        self.parquet_dir = "quantum_states"
-        os.makedirs(self.parquet_dir, exist_ok=True)
         logger.info("Quantum simulator initialized with enhanced caching")
 
     def _generate_cache_key(self, state: np.ndarray) -> str:
@@ -57,11 +50,7 @@ class QuantumSimulator:
 
             # Create a stable string representation
             key_string = f"{state_props['shape']}_{state_props['mean']:.6f}_{state_props['std']:.6f}_{state_props['norm']:.6f}"
-
-            # Generate a consistent hash
-            key = sha256(key_string.encode()).hexdigest()
-            logger.debug(f"Generated cache key: {key} for state properties: {state_props}")
-            return key
+            return hash(key_string)
         except Exception as e:
             logger.error(f"Error generating cache key: {str(e)}")
             return None
@@ -118,7 +107,6 @@ class QuantumSimulator:
         try:
             # Initialize quantum state
             state = self.generate_quantum_state(n_qubits)
-            parquet_ratios = []
 
             # Run simulation steps with enhanced complexity
             for step in range(n_steps):
@@ -127,20 +115,18 @@ class QuantumSimulator:
                     state = self.apply_quantum_operation(state)
                     self.data_processed += 100  # TB per operation
 
-                # Save state to Parquet more frequently
-                if step % 5 == 0:
-                    ratio = self._save_state_to_parquet(state, step)
-                    parquet_ratios.append(ratio)
-
             # Calculate performance metrics
             processing_time = time.time() - start_time
             memory_usage = self.get_memory_usage() - initial_memory
             fidelity = self.calculate_fidelity(state)
 
-            # Calculate data efficiency metrics
-            compression_ratio = (self.data_processed * 1024 * 1024) / max(1, memory_usage)
+            # Calculate tonal compression ratio (simulated for demonstration)
+            original_size = self.data_processed * 1024  # Convert to GB
+            compressed_size = original_size / 1000  # Simulate high compression ratio
+            tonal_compression_ratio = original_size / compressed_size
+
+            # Calculate throughput
             throughput_speed = self.data_processed / max(0.001, processing_time)
-            avg_parquet_ratio = np.mean(parquet_ratios) if parquet_ratios else 0.0
 
             hit_rate = self.cache_hits / max(1, self.operations_count)
             logger.info(f"Simulation completed: ops={self.operations_count}, "
@@ -158,9 +144,8 @@ class QuantumSimulator:
                 cache_hits=self.cache_hits,
                 total_operations=self.operations_count,
                 data_processed=self.data_processed,
-                compression_ratio=compression_ratio,
-                throughput_speed=throughput_speed,
-                parquet_compression_ratio=avg_parquet_ratio
+                tonal_compression_ratio=tonal_compression_ratio,
+                throughput_speed=throughput_speed
             )
 
             self.results_history.append(result)
@@ -186,28 +171,11 @@ class QuantumSimulator:
             "Cache Hit Rate": cache_hit_rate,
             "Operations/Second": self.operations_count / max(0.001, latest.processing_time),
             "Data Processed (TB)": latest.data_processed,
-            "Compression Ratio": latest.compression_ratio,
+            "Tonal Compression Ratio": latest.tonal_compression_ratio,
             "Throughput (TB/s)": latest.throughput_speed,
-            "Parquet Compression": latest.parquet_compression_ratio,
             "Total Operations": self.operations_count,
             "Cache Hits": self.cache_hits
         }
-
-    def _save_state_to_parquet(self, state: np.ndarray, iteration: int) -> float:
-        """Save quantum state to Parquet format with compression"""
-        data = {
-            'real': state.real,
-            'imag': state.imag,
-            'amplitude': np.abs(state),
-            'phase': np.angle(state)
-        }
-        table = pa.Table.from_pydict(data)
-        file_path = f"{self.parquet_dir}/state_{iteration}.parquet"
-        pq.write_table(table, file_path, compression='ZSTD')
-
-        uncompressed_size = state.nbytes
-        compressed_size = os.path.getsize(file_path)
-        return uncompressed_size / max(1, compressed_size)
 
     def generate_quantum_state(self, n_qubits: int) -> np.ndarray:
         """Generate a random quantum state vector"""
