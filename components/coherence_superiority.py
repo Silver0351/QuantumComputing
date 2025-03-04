@@ -35,6 +35,64 @@ class SystemMonitor:
         self.current_state = new_state
         logger.info(f"State updated: Coherence={new_state.coherence}, Cache={new_state.cache_efficiency}")
 
+def create_architecture_diagram(key_suffix: str):
+    """Create system architecture visualization"""
+    # Create nodes and edges for system components
+    nodes = [
+        ("Input", 0, 3), 
+        ("Serial Syntax", 0, 2),
+        ("Cache System", -1, 1), ("Processing", 0, 1), ("State Management", 1, 1),
+        ("Primary", -1.5, 0), ("Secondary", -1, 0), ("Tertiary", -0.5, 0),
+        ("Output", 0, -1)
+    ]
+
+    edges = [
+        (0,1), (1,2), (1,3), (1,4),  # Main flow
+        (2,5), (2,6), (2,7),  # Cache connections
+        (3,8), (4,8)  # Output connections
+    ]
+
+    # Create figure
+    fig = go.Figure()
+
+    # Add nodes
+    x_coords = [x for _, x, _ in nodes]
+    y_coords = [y for _, _, y in nodes]
+    labels = [name for name, _, _ in nodes]
+
+    fig.add_trace(go.Scatter(
+        x=x_coords,
+        y=y_coords,
+        mode='markers+text',
+        marker=dict(size=30, color='lightblue'),
+        text=labels,
+        textposition="middle center",
+        name='Components'
+    ))
+
+    # Add edges
+    for start, end in edges:
+        fig.add_trace(go.Scatter(
+            x=[x_coords[start], x_coords[end]],
+            y=[y_coords[start], y_coords[end]],
+            mode='lines',
+            line=dict(color='gray', width=2),
+            showlegend=False
+        ))
+
+    fig.update_layout(
+        title="System Architecture",
+        showlegend=False,
+        plot_bgcolor='white',
+        height=400,
+        xaxis_range=[-2, 2],
+        yaxis_range=[-2, 4],
+        xaxis_visible=False,
+        yaxis_visible=False
+    )
+
+    return fig
+
 def create_quantum_state_visualization(key_suffix: str):
     """Create quantum state visualization with unique key"""
     u = np.linspace(0, 2*np.pi, 100)
@@ -133,25 +191,12 @@ def render_coherence_superiority_tab():
     with tabs[0]:
         st.markdown("### 🏗️ System Architecture")
 
-        # Cache hierarchy diagram
-        st.mermaid("""
-        graph TD
-            A[Serial Syntax Layer] --> B[Cache System]
-            B --> C[Three-Point Processing]
-            C --> D[Quantum State Output]
-
-            subgraph Cache Architecture
-            B --> E[Primary: 384GB]
-            B --> F[Secondary: Index]
-            B --> G[Tertiary: Logs]
-            end
-
-            subgraph State Management
-            C --> H[Coherence Monitor]
-            C --> I[Error Tracking]
-            C --> J[Recovery System]
-            end
-        """)
+        # System architecture visualization
+        st.plotly_chart(
+            create_architecture_diagram(key_suffix=tab_keys[0]),
+            use_container_width=True,
+            key=f"arch_diagram_{tab_keys[0]}"
+        )
 
         st.markdown("""
         #### Three-Tier Cache System
@@ -173,7 +218,7 @@ def render_coherence_superiority_tab():
            - Recovery points
         """)
 
-        # Architecture visualization
+        # Architecture state visualization
         st.plotly_chart(
             create_quantum_state_visualization(key_suffix=tab_keys[0]),
             use_container_width=True,
