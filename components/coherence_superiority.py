@@ -42,7 +42,7 @@ class SystemMonitor:
             return False
 
 def create_quantum_state_visualization(key_suffix: str) -> Optional[go.Figure]:
-    """Create quantum state visualization with unique key"""
+    """Create quantum state visualization"""
     try:
         u = np.linspace(0, 2*np.pi, 100)
         v = np.linspace(0, np.pi, 100)
@@ -72,7 +72,7 @@ def create_quantum_state_visualization(key_suffix: str) -> Optional[go.Figure]:
             mode='lines+markers',
             line=dict(color='purple', width=5),
             marker=dict(size=[0, 8], color='purple'),
-            name=f'Quantum State {key_suffix}',
+            name=f'State {key_suffix}',
             text=[f'Coherence: 0.999<br>Phase: {phi:.2f}'],
             hoverinfo='text'
         )
@@ -128,21 +128,15 @@ def render_coherence_superiority_tab():
         # Initialize system monitor
         monitor = SystemMonitor()
 
-        # Create main tabs
+        # Create main tabs without duplicate headers
         tabs = st.tabs([
-            "System Architecture",
-            "Mathematical Foundation",
-            "Performance Analysis"
+            "Architecture",
+            "Mathematics",
+            "Performance"
         ])
 
         # Architecture Tab
         with tabs[0]:
-            st.header("System Architecture")
-            st.markdown("""
-            Our three-tier cache architecture maintains quantum coherence through advanced state management:
-            """)
-
-            # Architecture details
             cols = st.columns(3)
 
             with cols[0]:
@@ -179,8 +173,6 @@ def render_coherence_superiority_tab():
 
         # Mathematics Tab
         with tabs[1]:
-            st.header("Mathematical Foundation")
-
             # Three-Point Approximation
             st.subheader("Three-Point Linear Approximation")
             st.markdown("""
@@ -228,8 +220,6 @@ def render_coherence_superiority_tab():
 
         # Performance Tab
         with tabs[2]:
-            st.header("Performance Analysis")
-
             # System metrics
             cols = st.columns(3)
             with cols[0]:

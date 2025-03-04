@@ -850,7 +850,6 @@ def render_coherence_superiority_tab():
     """Redirect to coherence superiority component"""
     from components.coherence_superiority import render_coherence_superiority_tab
     render_coherence_superiority_tab()
-    return  # Return immediately to prevent any additional content rendering
 
 def render_storage_comparison_tab():
     """Render comparison of storage methods with tensor network integration"""
