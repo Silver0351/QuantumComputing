@@ -121,68 +121,66 @@ def render_system_metrics():
         # Don't show error to user, just log it
 
 def render_navigation():
-    """Render consistent navigation sidebar"""
-    try:
-        st.sidebar.title("🌌 Navigation")
-        
-        # Get tab data from database
-        tab_state_manager = TabStateManager()
-        tab_states = tab_state_manager.get_all_tab_states()
-        
-        # Default icons for tabs
-        icon_map = {
-            "Home": "🏠",
-            "Coherence Superiority": "🌟",
-            "Quantum Visualization": "📊",
-            "Data Processing": "💾", 
-            "System Architecture": "🔧",
-            "Secret State Analysis": "🔐",
-            "Downloads": "📥"
-        }
-        
-        # Create navigation dictionary with ordered tabs
-        ordered_tabs = [
-            "Home",
-            "Coherence Superiority",
-            "Quantum Visualization",
-            "Data Processing",
-            "System Architecture",
-            "Secret State Analysis",
-            "Downloads"
-        ]
-        
-        # Use a set to store unique tabs
-        unique_tabs = set()
-        tab_data = {}
-        
-        # Add tabs in order, ensuring no duplicates
-        for tab in ordered_tabs:
-            if tab not in unique_tabs:
-                unique_tabs.add(tab)
-                if tab == "Downloads" or any(state['tab_name'] == tab for state in tab_states):
-                    tab_data[tab] = icon_map.get(tab, "📋")
-        
-        # Create navigation buttons
-        st.sidebar.markdown("### Main Navigation")
-        
-        for tab_name, icon in tab_data.items():
-            if st.sidebar.button(
-                f"{icon} {tab_name}",
-                key=f"nav_{tab_name}",
-                help=f"Navigate to {tab_name}"
-            ):
-                st.session_state.active_tab = tab_name
-                
-        st.sidebar.markdown("---")
-        
-        # Render real-time system metrics
-        render_system_metrics()
-        
-        return tab_data
-    except Exception as e:
-        logger.error(f"Error rendering navigation: {str(e)}")
-        st.sidebar.error("Error loading navigation") 
-        return {}
+        """Render consistent navigation sidebar"""
+        try:
+            st.sidebar.title("🌌 Navigation")
+            
+            # Get tab data from database
+            tab_state_manager = TabStateManager()
+            tab_states = tab_state_manager.get_all_tab_states()
+            
+            # Default icons for tabs
+            icon_map = {
+                "Home": "🏠",
+                "Coherence Superiority": "🌟",
+                "Quantum Visualization": "📊",
+                "Data Processing": "💾", 
+                "System Architecture": "🔧",
+                "Secret State Analysis": "🔐",
+                "Downloads": "📥"
+            }
+            
+            # Create navigation buttons with proper sections
+            st.sidebar.markdown("### Main Navigation")
+            
+            # Main tabs
+            for tab_name in ["Home", "Coherence Superiority", "Quantum Visualization"]:
+                if st.sidebar.button(
+                    f"{icon_map[tab_name]} {tab_name}",
+                    key=f"nav_{tab_name}",
+                    help=f"Navigate to {tab_name}"
+                ):
+                    st.session_state.active_tab = tab_name
+            
+            # Data & System section
+            st.sidebar.markdown("### Data & System")
+            for tab_name in ["Data Processing", "System Architecture"]:
+                if st.sidebar.button(
+                    f"{icon_map[tab_name]} {tab_name}",
+                    key=f"nav_{tab_name}",
+                    help=f"Navigate to {tab_name}"
+                ):
+                    st.session_state.active_tab = tab_name
+            
+            # Security & Tools section
+            st.sidebar.markdown("### Security & Tools")
+            for tab_name in ["Secret State Analysis", "Downloads"]:
+                if st.sidebar.button(
+                    f"{icon_map[tab_name]} {tab_name}",
+                    key=f"nav_{tab_name}",
+                    help=f"Navigate to {tab_name}"
+                ):
+                    st.session_state.active_tab = tab_name
+                    
+            st.sidebar.markdown("---")
+            
+            # Render real-time system metrics
+            render_system_metrics()
+            
+            return icon_map
+        except Exception as e:
+            logger.error(f"Error rendering navigation: {str(e)}")
+            return {}
 
 def render_home():
     """Render consolidated home page content"""
