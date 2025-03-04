@@ -1,15 +1,15 @@
+"""Quantum state visualization and interpolation utilities"""
 import numpy as np
 import logging
-from utils.temporal_math_index import temporal_math_index
-from utils.compressed_library_cache import compressed_library_cache
+from typing import Dict, Any, Optional, Tuple
 from datetime import datetime
-from typing import Dict, Any
+
+from utils.babel_library_cache import holographic_cache
+from utils.compressed_library_cache import compressed_library_cache
 
 # Configure logging
 logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger(__name__)
-
-# Add validation check before interpolation
 
 def validate_quantum_indices(start_hash: str, end_hash: str) -> bool:
     """Validate index connections for quantum state transition"""
@@ -20,14 +20,12 @@ def validate_quantum_indices(start_hash: str, end_hash: str) -> bool:
             logger.error("Missing state entries in cache")
             return False
 
-        # Get temporal index validation
-        validation = temporal_math_index.validate_temporal_loop()
-        if not validation['loop_complete']:
-            logger.error(
-                "Temporal loop validation failed during quantum state transition:\n" +
-                f"Errors: {validation['index_errors']}\n" +
-                f"Missing: {validation['missing_connections']}"
-            )
+        # Get state validation
+        validation = holographic_cache.calculate_entropy(
+            np.array([start_hash, end_hash])
+        )
+        if not validation or validation < 0:
+            logger.error("State validation failed during quantum transition")
             return False
 
         return True
@@ -36,9 +34,8 @@ def validate_quantum_indices(start_hash: str, end_hash: str) -> bool:
         logger.error(f"Error validating quantum indices: {str(e)}")
         return False
 
-# Update interpolate_quantum_state to use validation
-def interpolate_quantum_state(start_state: np.ndarray, end_state: np.ndarray, steps: int = 60):
-    """Interpolate between quantum states using temporal math index and compressed cache"""
+def interpolate_quantum_state(start_state: np.ndarray, end_state: np.ndarray, steps: int = 60) -> list:
+    """Interpolate between quantum states using holographic encoding"""
     try:
         logger.info("Starting quantum state interpolation")
 
@@ -59,14 +56,10 @@ def interpolate_quantum_state(start_state: np.ndarray, end_state: np.ndarray, st
         if not validate_quantum_indices(start_hash, end_hash):
             raise ValueError("Index validation failed for quantum state transition")
 
-        # Calculate interpolation frames
-        frames = temporal_math_index.get_interpolation_frames('quantum_state')
-        logger.info("Interpolating over %d frames", frames)
-
-        # Store interpolated states
+        # Calculate interpolation states
         interpolated_states = []
-        for i in range(frames):
-            progress = i / (frames - 1)
+        for i in range(steps):
+            progress = i / (steps - 1)
             current_state = start_state * (1 - progress) + end_state * progress
 
             # Store in compressed cache
@@ -78,17 +71,12 @@ def interpolate_quantum_state(start_state: np.ndarray, end_state: np.ndarray, st
                     'dependencies': [start_hash, end_hash]
                 }
             )
-            logger.debug("Stored frame %d with hash: %s", i, state_hash)
+            logger.debug(f"Stored frame {i} with hash: {state_hash}")
 
-            # Store reference in temporal index
-            temporal_math_index.store_calculation(
-                f'quantum_state_frame_{i}',
-                state_hash,
-                dependencies=['quantum_state_start', 'quantum_state_end']
-            )
+            # Encode state holographically
+            holographic_cache.encode_state(current_state)
 
             interpolated_states.append(current_state)
-            temporal_math_index.advance_frame()
 
         logger.info("Completed quantum state interpolation")
         return interpolated_states
@@ -97,27 +85,26 @@ def interpolate_quantum_state(start_state: np.ndarray, end_state: np.ndarray, st
         logger.error(f"Error during quantum state interpolation: {str(e)}")
         raise
 
-def get_quantum_state(frame_index: int) -> np.ndarray:
-    """Retrieve quantum state from compressed cache using temporal index"""
+def get_quantum_state(frame_index: int) -> Optional[np.ndarray]:
+    """Retrieve quantum state from cache"""
     try:
-        logger.debug("Retrieving quantum state for frame %d", frame_index)
-        state_hash = temporal_math_index.get_calculation(f'quantum_state_frame_{frame_index}')
-        if state_hash:
-            logger.debug("Found state hash: %s", state_hash)
-            state = compressed_library_cache.get_entry(state_hash)
-            if state is not None:
-                logger.debug("Successfully retrieved quantum state")
-                return state
-            logger.warning("Failed to retrieve state from compressed cache")
-        else:
-            logger.warning("No state hash found for frame %d", frame_index)
+        logger.debug(f"Retrieving quantum state for frame {frame_index}")
+        state_key = f"quantum_state_frame_{frame_index}"
+
+        # Try getting from compressed cache first
+        state = compressed_library_cache.get_entry(state_key)
+        if state is not None:
+            logger.debug("Successfully retrieved quantum state")
+            return state
+
+        logger.warning(f"No state found for frame {frame_index}")
         return None
     except Exception as e:
-        logger.error("Error retrieving quantum state: %s", str(e))
+        logger.error(f"Error retrieving quantum state: {str(e)}")
         return None
 
 def visualize_error_correction(correction_type: str, error_rate: float) -> Dict[str, Any]:
-    """Visualize error correction with proper index routing"""
+    """Visualize error correction with holographic encoding"""
     try:
         # Create error correction data
         correction_data = {
@@ -126,24 +113,22 @@ def visualize_error_correction(correction_type: str, error_rate: float) -> Dict[
             'timestamp': datetime.now().isoformat()
         }
 
-        # Store with proper indexing
-        key = temporal_math_index.store_error_correction_data(
-            correction_type=correction_type,
-            data=correction_data
-        )
+        # Store with holographic encoding
+        correction_state = np.array([error_rate])
+        encoded_state = holographic_cache.encode_state(correction_state)
 
-        # Validate indices
-        validation_results = temporal_math_index.validate_temporal_loop()
-        if not validation_results['loop_complete']:
-            logger.warning(
-                "Error correction visualization indices incomplete:\n" +
-                f"Errors: {validation_results['index_errors']}\n" +
-                f"Missing: {validation_results['missing_connections']}"
-            )
+        # Store in compressed cache
+        key = compressed_library_cache.store_entry(
+            encoded_state,
+            {
+                'type': 'error_correction',
+                'data': correction_data
+            }
+        )
 
         return {
             'key': key,
-            'validation': validation_results,
+            'encoded_state': encoded_state,
             'routing_path': f'/quantum_concepts/error_correction/{correction_type}'
         }
 
