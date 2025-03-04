@@ -52,20 +52,16 @@ def render_virtual_machine():
         return
 
     st.markdown("""
-    ### Advanced Quantum Virtual Machine Architecture
+    ### Quantum Virtual Machine Overview
 
-    Our quantum virtual machine implements a sophisticated architecture that combines 
-    temporal evolution with solid-state quantum memory. This system achieves unprecedented 
-    processing capabilities through our advanced pipe architecture:
+    Our quantum virtual machine provides a sophisticated environment for quantum 
+    computation simulation and analysis. This system enables:
 
-    $V_{machine} = \\sum_{i=1}^N Q_i \\xrightarrow{\\phi_i} D_i \\otimes H_i$
-
-    where:
-    - $Q_i$ represents quantum state streams
-    - $\\phi_i$ represents virtual machine transformations
-    - $D_i$ represents processing operations
-    - $H_i$ is the virtual machine cache tensor
-    - $\\xrightarrow{\\phi_i}$ denotes pipe-based data flow
+    - Real-time quantum state simulation with up to 10 qubits
+    - Advanced error correction and state preservation
+    - Interactive quantum circuit visualization
+    - Performance monitoring and optimization
+    - System resource management and benchmarking
     """)
 
     # Create tabs for different views
@@ -80,24 +76,95 @@ def render_virtual_machine():
     ])
 
     with tabs[0]:
+        st.subheader("Virtual State Analysis")
+        st.markdown("""
+        The Virtual State Analysis module provides real-time visualization and 
+        manipulation of quantum states within our virtual environment. This 
+        interface enables:
+
+        - Interactive state vector manipulation
+        - Real-time Bloch sphere visualization
+        - State vector decomposition analysis
+        - Quantum state fidelity monitoring
+        """)
         render_state_analysis()
 
     with tabs[1]:
+        st.subheader("Quantum Environment")
+        st.markdown("""
+        The Quantum Environment module simulates the interaction between quantum 
+        states and their environment, providing:
+
+        - Environmental decoherence simulation
+        - Noise channel modeling
+        - Error correction demonstration
+        - State preservation techniques
+        """)
         render_quantum_environment()
 
     with tabs[2]:
+        st.subheader("State Evolution")
+        st.markdown("""
+        The State Evolution module tracks quantum state changes over time, 
+        offering:
+
+        - Time-dependent state evolution
+        - Gate operation effects
+        - Decoherence monitoring
+        - Evolution trajectory analysis
+        """)
         render_state_evolution()
 
     with tabs[3]:
+        st.subheader("Coherence Analysis")
+        st.markdown("""
+        The Coherence Analysis module monitors quantum state stability and 
+        preservation, featuring:
+
+        - Real-time coherence tracking
+        - Error rate monitoring
+        - State fidelity analysis
+        - Recovery operation assessment
+        """)
         render_coherence_analysis()
 
     with tabs[4]:
+        st.subheader("Performance Metrics")
+        st.markdown("""
+        The Performance Metrics module provides detailed system performance 
+        analysis, including:
+
+        - Operation throughput monitoring
+        - Resource utilization tracking
+        - Cache efficiency analysis
+        - Error correction statistics
+        """)
         render_performance_metrics()
 
     with tabs[5]:
+        st.subheader("System Benchmarks")
+        st.markdown("""
+        The System Benchmarks module provides real-time system performance 
+        monitoring, showing:
+
+        - CPU utilization patterns
+        - Memory usage statistics
+        - I/O performance metrics
+        - Network throughput analysis
+        """)
         render_benchmarks()
 
     with tabs[6]:
+        st.subheader("Simulation Results")
+        st.markdown("""
+        The Simulation Results module enables quantum circuit simulation and 
+        analysis, providing:
+
+        - Custom quantum circuit simulation
+        - Multi-qubit state analysis
+        - Performance benchmarking
+        - Result visualization
+        """)
         render_simulation_results()
 
 def render_simulation_results():
