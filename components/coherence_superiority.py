@@ -105,13 +105,14 @@ def create_wave_function_plot() -> Optional[go.Figure]:
         return None
 
 def render_coherence_superiority_content(section: str):
-    """Render content for each section without headers"""
+    """Render content for each section"""
     try:
+        # Initialize monitor
         monitor = SystemMonitor()
 
         if section == "architecture":
+            # Architecture section
             cols = st.columns(3)
-
             with cols[0]:
                 st.markdown("""
                 Primary Cache (384 GB)
@@ -144,6 +145,7 @@ def render_coherence_superiority_content(section: str):
                 st.plotly_chart(quantum_viz, use_container_width=True)
 
         elif section == "mathematics":
+            # Mathematics section
             st.markdown("""
             The quantum state reduction system uses strategic sampling points that maintain coherence 
             while reducing computational complexity:
@@ -179,6 +181,7 @@ def render_coherence_superiority_content(section: str):
             """)
 
         elif section == "performance":
+            # Performance metrics
             cols = st.columns(3)
             with cols[0]:
                 st.metric(
@@ -220,7 +223,7 @@ def render_coherence_superiority_content(section: str):
                 )
 
     except Exception as e:
-        logger.error(f"Coherence superiority content rendering failed: {str(e)}")
+        logger.error(f"Error rendering coherence superiority content: {str(e)}")
         st.error("An error occurred while rendering the content. Please try again.")
 
 if __name__ == "__main__":

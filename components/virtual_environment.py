@@ -847,28 +847,33 @@ def render_tensor_network_visualization():
         st.slider("Animation Speed", 0.1, 2.0, 1.0, key="animation_speed")
 
 def render_coherence_superiority_tab():
-    """Handle coherence superiority content rendering"""
-    # Import content renderer
-    from components.coherence_superiority import render_coherence_superiority_content
-    
-    logger.debug("Rendering coherence superiority tab")
+    """Handle coherence superiority navigation and content"""
+    try:
+        # Import content renderer
+        from components.coherence_superiority import render_coherence_superiority_content
+        
+        logger.debug("Rendering coherence superiority tab")
 
-    # Create simple tabs
-    tabs = st.tabs([
-        "Architecture",
-        "Mathematics",
-        "Performance"
-    ])
+        # Create section tabs
+        tabs = st.tabs([
+            "Architecture",
+            "Mathematics",
+            "Performance"
+        ])
 
-    # Render content in each tab
-    with tabs[0]:
-        render_coherence_superiority_content("architecture")
-    
-    with tabs[1]:
-        render_coherence_superiority_content("mathematics")
-    
-    with tabs[2]:
-        render_coherence_superiority_content("performance")
+        # Render content in each tab
+        with tabs[0]:
+            render_coherence_superiority_content("architecture")
+        
+        with tabs[1]:
+            render_coherence_superiority_content("mathematics")
+        
+        with tabs[2]:
+            render_coherence_superiority_content("performance")
+
+    except Exception as e:
+        logger.error(f"Failed to render coherence superiority tab: {str(e)}")
+        st.error("An error occurred while rendering the content. Please try again.")
 
 def render_storage_comparison_tab():
     """Render comparison of storage methods with tensor network integration"""
