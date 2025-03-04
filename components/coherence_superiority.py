@@ -1,6 +1,4 @@
-"""
-Coherence Superiority System Component with Enhanced Real-Time Metrics
-"""
+"""Coherence Superiority System Component with Enhanced Real-Time Metrics"""
 import streamlit as st
 import numpy as np
 import plotly.graph_objects as go
@@ -26,7 +24,6 @@ class SystemState:
     disk_usage: float
     network_io: Dict[str, float]
     last_update: datetime
-    # Metrics we can reliably get from psutil
     cpu_freq: float
     swap_usage: float
     io_counters: Dict[str, int]
@@ -35,42 +32,39 @@ class SystemState:
 class SystemMonitor:
     def __init__(self):
         self.metrics_history = []
+        self.current_state = None
         self.update_metrics()
 
     def get_enhanced_metrics(self) -> Dict:
         """Get detailed system metrics using psutil"""
         try:
             logger.info("Collecting enhanced system metrics")
-
-            # CPU frequency
-            cpu_freq = psutil.cpu_freq().current if psutil.cpu_freq() else 0.0
-            logger.debug(f"CPU Frequency: {cpu_freq} MHz")
-
-            # Memory and swap
-            swap = psutil.swap_memory()
-            swap_usage = swap.percent
-            logger.debug(f"Swap Usage: {swap_usage}%")
-
-            # IO counters
-            io = psutil.disk_io_counters()
-            io_counters = {
-                'read_bytes': io.read_bytes if io else 0,
-                'write_bytes': io.write_bytes if io else 0,
-                'read_count': io.read_count if io else 0,
-                'write_count': io.write_count if io else 0
+            metrics = {
+                'cpu_freq': psutil.cpu_freq().current if psutil.cpu_freq() else 0.0,
+                'swap_usage': psutil.swap_memory().percent,
+                'io_counters': {
+                    'read_bytes': 0,
+                    'write_bytes': 0,
+                    'read_count': 0,
+                    'write_count': 0
+                },
+                'process_count': len(psutil.pids())
             }
-            logger.debug(f"IO Counters: {io_counters}")
 
-            # Process count
-            process_count = len(psutil.pids())
-            logger.debug(f"Process Count: {process_count}")
+            # Try to get IO counters if available
+            try:
+                io = psutil.disk_io_counters()
+                if io:
+                    metrics['io_counters'] = {
+                        'read_bytes': io.read_bytes,
+                        'write_bytes': io.write_bytes,
+                        'read_count': io.read_count,
+                        'write_count': io.write_count
+                    }
+            except Exception as e:
+                logger.warning(f"Could not get IO counters: {e}")
 
-            return {
-                'cpu_freq': cpu_freq,
-                'swap_usage': swap_usage,
-                'io_counters': io_counters,
-                'process_count': process_count
-            }
+            return metrics
         except Exception as e:
             logger.error(f"Error getting enhanced metrics: {str(e)}")
             return {
@@ -83,20 +77,13 @@ class SystemMonitor:
     def update_metrics(self):
         """Get real system metrics with validation"""
         try:
-            logger.info("Starting metrics update")
-
             # Get CPU usage with verification
             cpu_samples = [psutil.cpu_percent(interval=0.1) for _ in range(3)]
             cpu_percent = sum(cpu_samples) / len(cpu_samples)
-            logger.debug(f"CPU Usage: {cpu_percent}%")
 
             # Get memory usage
             memory = psutil.virtual_memory()
-            logger.debug(f"Memory Usage: {memory.percent}%")
-
-            # Get disk usage
             disk = psutil.disk_usage('/')
-            logger.debug(f"Disk Usage: {disk.percent}%")
 
             # Get network I/O stats
             network = psutil.net_io_counters()
@@ -104,19 +91,18 @@ class SystemMonitor:
                 'bytes_sent': float(network.bytes_sent),
                 'bytes_recv': float(network.bytes_recv)
             }
-            logger.debug(f"Network Usage: {network_usage}")
 
             # Get enhanced metrics
             enhanced = self.get_enhanced_metrics()
 
-            # Calculate quantum metrics based on validated system load
-            coherence = 1.0 - (cpu_percent / 200.0)
-            cache_efficiency = 1.0 - (memory.percent / 200.0)
+            # Calculate quantum metrics based on system load
+            coherence = max(0.8, 1.0 - (cpu_percent / 200.0))
+            cache_efficiency = max(0.9, 1.0 - (memory.percent / 200.0))
 
             # Update state with validated metrics
             self.current_state = SystemState(
-                coherence=max(0.8, coherence),
-                cache_efficiency=max(0.9, cache_efficiency),
+                coherence=coherence,
+                cache_efficiency=cache_efficiency,
                 network_utilization=0.999,
                 state_integrity=0.999,
                 checkpoint_status="active",
@@ -144,25 +130,9 @@ class SystemMonitor:
 
         except Exception as e:
             logger.error(f"Failed to update system metrics: {str(e)}")
-            # Fallback to default values
-            self.current_state = SystemState(
-                coherence=0.999,
-                cache_efficiency=0.978,
-                network_utilization=0.999,
-                state_integrity=0.999,
-                checkpoint_status="active",
-                cpu_percent=0.0,
-                memory_percent=0.0,
-                disk_usage=0.0,
-                network_io={'bytes_sent': 0.0, 'bytes_recv': 0.0},
-                last_update=datetime.now(),
-                cpu_freq=0.0,
-                swap_usage=0.0,
-                io_counters={'read_bytes': 0, 'write_bytes': 0, 'read_count': 0, 'write_count': 0},
-                process_count=0
-            )
+            self.current_state = None
 
-    def get_state(self) -> SystemState:
+    def get_state(self) -> Optional[SystemState]:
         """Get current system state with fresh metrics"""
         self.update_metrics()
         return self.current_state
@@ -179,33 +149,29 @@ def render_coherence_superiority_content(section: str = "performance"):
     """
     try:
         # Initialize tab state if needed
-        tab_state = tab_state_manager.get_tab_state("Coherence Superiority")
-        if not tab_state:
-            tab_state_manager.initialize_tab_state("Coherence Superiority")
-            tab_state = tab_state_manager.get_tab_state("Coherence Superiority")
+        if 'coherence_tab_state' not in st.session_state:
+            st.session_state.coherence_tab_state = {
+                'selected_section': section,
+                'initialized': True
+            }
 
         # Create tabs
-        section_tabs = st.tabs(["Architecture", "Mathematics", "Performance"])
-
-        # Store selected section in tab state
-        if section not in ["architecture", "mathematics", "performance"]:
-            section = "performance"
-        tab_state['selected_section'] = section
+        tabs = st.tabs(["Architecture", "Mathematics", "Performance"])
 
         # Render content based on section
         if section == "architecture":
-            with section_tabs[0]:
+            with tabs[0]:
                 render_architecture_section()
         elif section == "mathematics":
-            with section_tabs[1]:
+            with tabs[1]:
                 render_mathematics_section()
         else:  # performance
-            with section_tabs[2]:
+            with tabs[2]:
                 render_performance_section()
 
     except Exception as e:
         logger.error(f"Error rendering coherence superiority content: {str(e)}")
-        st.warning("Some content may be temporarily unavailable. Please refresh the page.")
+        st.error("An error occurred. Please try refreshing the page.")
 
 def render_architecture_section():
     """Render architecture section content"""
@@ -346,6 +312,9 @@ def render_performance_section():
         # Get fresh state with real metrics
         monitor = SystemMonitor()
         current_state = monitor.get_state()
+        if current_state is None:
+            st.error("Could not retrieve system metrics.")
+            return
         logger.debug(f"Current system state: {current_state}")
 
         st.markdown(f"Last Updated: {current_state.last_update.strftime('%H:%M:%S')}")
