@@ -1,9 +1,10 @@
-"""Advanced quantum virtual machine visualization with narrative explanations"""
+"""Advanced quantum virtual machine visualization with real-time benchmarking"""
 import streamlit as st
 import numpy as np
 import plotly.graph_objects as go
 from typing import Dict, Any
 from .tab_state_manager import tab_state_manager
+from .system_benchmarking import render_benchmarks
 
 def render_virtual_machine():
     """Render the virtual machine visualization with comprehensive details"""
@@ -38,7 +39,8 @@ def render_virtual_machine():
         "Quantum Environment",
         "State Evolution",
         "Coherence Analysis",
-        "Performance Metrics"
+        "Performance Metrics",
+        "System Benchmarks"  
     ])
 
     with tabs[0]:
@@ -55,6 +57,9 @@ def render_virtual_machine():
 
     with tabs[4]:
         render_performance_metrics()
+
+    with tabs[5]:
+        render_benchmarks()
 
 def render_state_analysis():
     """Render the enhanced state analysis section"""
