@@ -44,7 +44,7 @@ def render_coherence_superiority_content(section: str = "performance"):
     try:
         st.title("🌟 Quantum Coherence Superiority System")
 
-        # Enhanced introductory text with narrative style
+        # Enhanced introductory text with narrative style and visual separation
         st.markdown("""
         ### Journey into Quantum Supremacy
 
@@ -53,6 +53,8 @@ def render_coherence_superiority_content(section: str = "performance"):
         states with unprecedented stability and precision. Through advanced tensor networks 
         and holographic data processing, we've achieved coherence times that were once 
         thought impossible.
+
+        ---
 
         #### System Design Philosophy
         Our superiority stems from three key innovations:
@@ -63,17 +65,19 @@ def render_coherence_superiority_content(section: str = "performance"):
         3. **Quantum-Classical Interface Optimization**: Novel approaches to minimize 
            state collapse during measurement and interaction.
 
+        ---
+
         Below, we explore the four pillars of our quantum architecture, each representing 
         a crucial aspect of our system's capabilities and performance.
         """)
 
-        # Create main tabs with enhanced content
+        # Create main tabs with enhanced content and visual separation
         tab1, tab2, tab3, tab4, tab5 = st.tabs([
             "System Architecture 🏗️",
             "Quantum Performance 📊",
             "Mathematical Framework 📐",
             "Research Insights 🔬",
-            "Three-Point Approximation"
+            "Three-Point Approximation 📈"
         ])
 
         with tab1:
@@ -843,7 +847,7 @@ def render_research_section():
     """)
 
 def render_architecture_diagram():
-    """Create interactive architecture visualization"""
+    """Create interactive architecture visualization with enhanced aesthetics"""
     x = np.linspace(0, 10, 100)
     primary = np.sin(x) * np.exp(-0.1 * x)
     secondary = np.cos(x) * np.exp(-0.2 * x)
@@ -851,31 +855,58 @@ def render_architecture_diagram():
 
     fig = go.Figure()
 
+    # Enhanced trace styling
     fig.add_trace(go.Scatter(
         x=x, y=primary,
         name="Primary Cache",
-        line=dict(color='cyan', width=2)
+        line=dict(color='cyan', width=3),
+        mode='lines',
+        hovertemplate="Time: %{x:.2f}μs<br>Amplitude: %{y:.3f}<extra></extra>"
     ))
 
     fig.add_trace(go.Scatter(
         x=x, y=secondary,
         name="Secondary Cache",
-        line=dict(color='magenta', width=2)
+        line=dict(color='magenta', width=3),
+        mode='lines',
+        hovertemplate="Time: %{x:.2f}μs<br>Amplitude: %{y:.3f}<extra></extra>"
     ))
 
     fig.add_trace(go.Scatter(
         x=x, y=tertiary,
         name="Tertiary Cache",
-        line=dict(color='yellow', width=2)
+        line=dict(color='yellow', width=3),
+        mode='lines',
+        hovertemplate="Time: %{x:.2f}μs<br>Amplitude: %{y:.3f}<extra></extra>"
     ))
 
+    # Enhanced layout with better readability
     fig.update_layout(
-        title="Cache Interaction Dynamics",
+        title={
+            'text': "Cache Interaction Dynamics",
+            'y':0.95,
+            'x':0.5,
+            'xanchor': 'center',
+            'yanchor': 'top'
+        },
         xaxis_title="Time (μs)",
         yaxis_title="State Amplitude",
-        height=400,
-        template="plotly_dark"
+        height=500,
+        template="plotly_dark",
+        hovermode='x unified',
+        legend={
+            'yanchor':"top",
+            'y':0.99,
+            'xanchor':"left",
+            'x':0.01,
+            'bgcolor': 'rgba(0,0,0,0.5)'
+        },
+        margin=dict(l=50, r=50, t=50, b=50)
     )
+
+    # Add grid and improve readability
+    fig.update_xaxes(showgrid=True, gridwidth=1, gridcolor='rgba(128, 128, 128, 0.2)')
+    fig.update_yaxes(showgrid=True, gridwidth=1, gridcolor='rgba(128, 128, 128, 0.2)')
 
     st.plotly_chart(fig, use_container_width=True)
 
@@ -888,60 +919,115 @@ def render_performance_history():
 
     fig = go.Figure()
 
+    # Enhanced trace styling
     fig.add_trace(go.Scatter(
         x=dates,
         y=coherence,
         name="Quantum Coherence",
-        line=dict(color='cyan', width=2)
+        line=dict(color='cyan', width=3),
+        mode='lines+markers',
+        marker=dict(size=8),
+        hovertemplate="Date: %{x|%Y-%m-%d}<br>Coherence: %{y:.3f}<extra></extra>"
     ))
 
     fig.add_trace(go.Scatter(
         x=dates,
         y=fidelity,
         name="State Fidelity",
-        line=dict(color='magenta', width=2)
+        line=dict(color='magenta', width=3),
+        mode='lines+markers',
+        marker=dict(size=8),
+        hovertemplate="Date: %{x|%Y-%m-%d}<br>Fidelity: %{y:.3f}<extra></extra>"
     ))
 
+    # Enhanced layout with better readability
     fig.update_layout(
-        title="System Performance History",
+        title={
+            'text': "System Performance History",
+            'y':0.95,
+            'x':0.5,
+            'xanchor': 'center',
+            'yanchor': 'top'
+        },
         xaxis_title="Date",
         yaxis_title="Performance Metrics",
-        height=300,
-        template="plotly_dark"
+        height=400,
+        template="plotly_dark",
+        hovermode='x unified',
+        legend={
+            'yanchor':"top",
+            'y':0.99,
+            'xanchor':"left",
+            'x':0.01,
+            'bgcolor': 'rgba(0,0,0,0.5)'
+        },
+        margin=dict(l=50, r=50, t=50, b=50)
+
     )
+
+    # Add grid and improve readability
+    fig.update_xaxes(showgrid=True, gridwidth=1, gridcolor='rgba(128, 128, 128, 0.2)')
+    fig.update_yaxes(showgrid=True, gridwidth=1, gridcolor='rgba(128, 128, 128, 0.2)')
+
 
     st.plotly_chart(fig, use_container_width=True)
 
 def render_research_metrics():
-    """Create research metrics visualization"""
+    """Create research metrics visualization with enhanced aesthetics"""
     labels = ['State Fidelity', 'Error Rate', 'Gate Time', 'Coherence Time']
     current = [0.9992, 0.0008, 0.95, 0.98]
     previous = [0.9950, 0.0020, 0.85, 0.92]
 
     fig = go.Figure()
 
+    # Enhanced trace styling
     fig.add_trace(go.Bar(
         name='Current',
         x=labels,
         y=current,
-        marker_color='cyan'
+        marker_color='cyan',
+        text= [f"{x*100:.2f}%" for x in current],
+        textposition='auto'
     ))
 
     fig.add_trace(go.Bar(
         name='Previous',
         x=labels,
         y=previous,
-        marker_color='magenta'
+        marker_color='magenta',
+        text= [f"{x*100:.2f}%" for x in previous],
+        textposition='auto'
     ))
 
+    # Enhanced layout with better readability
     fig.update_layout(
         barmode='group',
-        title="Research Progress Metrics",
+        title={
+            'text': "Research Progress Metrics",
+            'y':0.95,
+            'x':0.5,
+            'xanchor': 'center',
+            'yanchor': 'top'
+        },
         xaxis_title="Metrics",
         yaxis_title="Performance",
-        height=300,
-        template="plotly_dark"
+        height=400,
+        template="plotly_dark",
+        hovermode='x unified',
+        legend={
+            'yanchor':"top",
+            'y':0.99,
+            'xanchor':"left",
+            'x':0.01,
+            'bgcolor': 'rgba(0,0,0,0.5)'
+        },
+        margin=dict(l=50, r=50, t=50, b=50)
+
     )
+
+    # Add grid and improve readability
+    fig.update_yaxes(showgrid=True, gridwidth=1, gridcolor='rgba(128, 128, 128, 0.2)')
+
 
     st.plotly_chart(fig, use_container_width=True)
 
@@ -1060,7 +1146,6 @@ def render_three_point_approximation_section():
     enabling high-precision wave reconstruction when needed while preserving the
     performance benefits of linear approximation.
     """)
-
     example_node_id = "node_123"  # Placeholder - replace with actual node ID
 
     if st.button("Reconstruct Quantum Wave"):
