@@ -268,46 +268,42 @@ def render_initialization_tab():
     #### 🖥️ Quantum System Overview
     
     Welcome to our advanced quantum computing and machine learning platform.
+    This interface provides core system metrics and controls.
     """)
     
-    # System Status Overview
-    col1, col2 = st.columns(2)
+    # Core System Metrics
+    st.markdown("#### 📊 System Performance")
+    metric_cols = st.columns(3)
     
-    with col1:
-        st.markdown("##### 📊 Core Metrics")
-        st.metric(
-            "Cache Hit Rate",
-            "98.26%",
-            delta="+0.15%",
-            help="Current system cache efficiency"
-        )
-        st.metric(
-            "Processing Speed",
-            "1,560 MB/s",
-            delta="+312%",
-            help="Data throughput with pipe optimization"
-        )
-
-    with col2:
-        st.markdown("##### 🔄 Compression Performance")
+    with metric_cols[0]:
         st.metric(
             "Hash Compression",
             "3000:1",
             delta="+200%",
             help="Tiered compression system"
         )
+    
+    with metric_cols[1]:
+        st.metric(
+            "Data Throughput",
+            "1,560 MB/s",
+            delta="+312%",
+            help="Optimized pipe streaming"
+        )
+        
+    with metric_cols[2]:
         st.metric(
             "Combined Ratio",
             "4.5M:1",
             delta="2.25x",
-            help="Total compression with all methods"
+            help="Total compression"
         )
 
-    # System Architecture Overview
+    # System Architecture Section
     st.markdown("""
-    ##### 🏗️ System Architecture
+    #### 🏗️ System Architecture
     
-    Our platform implements an advanced multi-tiered architecture:
+    Our platform implements a two-layer architecture:
     
     1. **Quantum Processing Layer**
        - High-speed quantum state management
@@ -317,66 +313,64 @@ def render_initialization_tab():
     2. **Data Compression System**
        - Tiered hash compression (3000:1)
        - Audio-visual encoding methods
-       - Parquet-based storage optimization
+       - Parquet-based optimization
     """)
     
-    # Interactive Visualization
-    st.markdown("##### 📈 System Performance")
+    # Interactive Controls
+    st.markdown("#### 🎮 System Controls")
+    control_cols = st.columns(2)
     
-    # Generate sample performance data
-    perf_data = {
-        'Category': ['Processing', 'Compression', 'Memory', 'Coherence'],
-        'Efficiency': [0.98, 0.95, 0.92, 0.99],
-        'Improvement': [0.15, 0.25, 0.30, 0.10]
+    with control_cols[0]:
+        st.markdown("**Processing Configuration**")
+        st.slider(
+            "Processing Threads",
+            1, 8, 4,
+            help="Configure parallel processing"
+        )
+        
+    with control_cols[1]:
+        st.markdown("**Compression Settings**")
+        st.select_slider(
+            "Compression Level",
+            options=['Low', 'Medium', 'High', 'Ultra'],
+            value='High',
+            help="Set compression intensity"
+        )
+
+    # Performance Visualization
+    st.markdown("#### 📈 Performance Overview")
+    
+    metrics_data = {
+        'Category': ['Processing', 'Compression', 'Memory'],
+        'Current': [0.98, 0.95, 0.92],
+        'Target': [1.0, 1.0, 1.0]
     }
     
-    # Create visualization
     fig = go.Figure()
-    
-    # Add bars for current efficiency
     fig.add_trace(go.Bar(
-        name='Current Efficiency',
-        x=perf_data['Category'],
-        y=perf_data['Efficiency'],
+        name='Current Performance',
+        x=metrics_data['Category'],
+        y=metrics_data['Current'],
         marker_color='blue'
     ))
     
-    # Add bars for improvement
     fig.add_trace(go.Bar(
-        name='Recent Improvement',
-        x=perf_data['Category'],
-        y=perf_data['Improvement'],
-        marker_color='green'
+        name='Target Performance',
+        x=metrics_data['Category'],
+        y=metrics_data['Target'],
+        marker_color='green',
+        opacity=0.5
     ))
     
-    # Update layout
     fig.update_layout(
-        title="System Performance Metrics",
-        xaxis_title="Performance Category",
-        yaxis_title="Efficiency Score",
+        title="System Performance vs Targets",
+        xaxis_title="Component",
+        yaxis_title="Efficiency",
         barmode='group',
         height=400
     )
     
     st.plotly_chart(fig, use_container_width=True)
-    
-    # System Controls
-    st.markdown("##### 🎮 System Controls")
-    
-    control_col1, control_col2 = st.columns(2)
-    
-    with control_col1:
-        st.markdown("**Performance Settings**")
-        st.slider("Processing Threads", 1, 8, 4, help="Configure parallel processing")
-        
-    with control_col2:
-        st.markdown("**Optimization Controls**")
-        st.select_slider(
-            "Compression Level",
-            options=['Low', 'Medium', 'High', 'Ultra'],
-            value='High',
-            help="Set data compression intensity"
-        )
 
 def render_virtual_environment():
     """Render the virtual environment interface"""
