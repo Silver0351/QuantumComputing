@@ -99,26 +99,6 @@ def main():
         if st.sidebar.button("🌐 Network Architecture", key="nav_network"):
             st.session_state.active_tab = "Network Architecture"
 
-        # Downloads section
-        st.sidebar.markdown("### 📥 Downloads")
-        if st.sidebar.button("Download Platform", key="nav_download"):
-            st.session_state.active_tab = "Downloads"
-            # Add download options
-            st.sidebar.markdown("""
-            #### Standard Installation Package
-            Complete quantum simulation environment
-            - Python 3.8+
-            - 4GB RAM minimum
-            """)
-            # Create download button
-            st.sidebar.download_button(
-                "📥 Download Quantum Platform",
-                data=b"Placeholder for actual package data",
-                file_name="quantum_platform.zip",
-                mime="application/zip",
-                help="Download the complete quantum computing platform"
-            )
-
         # Display system metrics in sidebar
         st.sidebar.markdown("### 📊 System Metrics")
         metrics_manager = st.session_state.metrics_manager
@@ -148,10 +128,6 @@ def main():
             render_virtual_machine()
         elif st.session_state.active_tab == "Network Architecture":
             render_network_architecture()
-        elif st.session_state.active_tab == "Downloads":
-            st.title("📥 Downloads")
-            from components.downloads_manager import render_downloads_section
-            render_downloads_section()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
