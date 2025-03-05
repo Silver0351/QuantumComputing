@@ -1,4 +1,4 @@
-"""Hash decomposition theory and visualization component"""
+"""Hash decomposition theory and visualization component with tensor decompression"""
 import streamlit as st
 import plotly.graph_objects as go
 import numpy as np
@@ -10,15 +10,38 @@ def render_hash_decomposition_theory():
     st.markdown("""
     Our revolutionary quantum-inspired hash decomposition method demonstrates exceptional efficiency when handling massive datasets, particularly those exceeding 500 terabytes. Through careful analysis and testing, we've discovered that the method's true potential emerges at this scale, where the initial hash decomposition creates an optimal foundation for subsequent compression stages.
 
-    ### 1. Fundamental Theory & Large-Scale Benefits
+    ### 1. Fundamental Theory & Tensor Integration
     - **Hash State Mapping**: 
-      Our advanced polynomial mapping functions transform massive data chunks into unique quantum-inspired hash states, creating a reversible encoding that preserves critical data relationships. This revolutionary approach reduces dimensionality from O(n) to O(log n), with effectiveness increasing dramatically as dataset size grows beyond 500 TB, where traditional methods typically fail. The larger input size actually benefits our system by providing more patterns for optimization.
+      Our advanced polynomial mapping functions transform massive data chunks into unique quantum-inspired hash states, creating a reversible encoding that preserves critical data relationships. This revolutionary approach reduces dimensionality from O(n) to O(log n), with effectiveness increasing dramatically as dataset size grows beyond 500 TB.
 
-    - **Entropy Optimization**: 
-      When processing datasets of 500 TB or larger, our hash decomposition creates highly optimized intermediate states of approximately 500 MB. This intermediate compression achieves an ideal entropy balance that significantly enhances the effectiveness of subsequent tonal and visual compression methods. The reduced entropy state enables more efficient multiplexing and modulation of the compressed data streams.
+    - **Tensor Key Decompression**: 
+      When hash strings are populated, a tensor string sequence component is attached to the key, enabling mechanical creation of a tensor key for decompression. This approach leverages tensor computing methods similar to our network nodal structure, forming a mechanical superposition through the spider web tensor environment.
 
-    - **Multiplexing Benefits**: 
-      The hash-reduced state allows for superior multiplexing capabilities, enabling simultaneous transmission of multiple data streams. Our testing shows that with 500 TB compressed to 500 MB, we can effectively multiplex 20 simultaneous streams, dramatically increasing effective throughput on standard network infrastructure. This multiplication effect transforms a 1 Gbps connection into an effective 10,000 TB/s throughput channel.
+    - **Spider Web Tensor Environment**:
+      The tensor environment operates like a complex web, where data points are interconnected through multi-dimensional relationships. This structure enables efficient pattern recognition and decompression by following the established tensor pathways.
+    """)
+
+    # Add new tensor decompression section
+    st.markdown("""
+    ### 2. Tensor Decompression Framework
+    Our tensor-based decompression method utilizes a sophisticated Merkle tree structure to reconstruct data:
+
+    1. **Initial Hash Decomposition**:
+       - Data is hashed into a hierarchical Merkle tree structure where each node represents its children
+       - While hashes are typically one-way functions, our tensor string sequence component preserves structural information
+       - The tensor component encodes data relationships, dependencies, and redundancies not captured by traditional hashes
+
+    2. **Tensor Key Operation**:
+       - The tensor key acts as a multi-dimensional map for data reconstruction
+       - When combined with hash codes, it enables reverse-engineering of original data
+       - Tensor decomposition and factorization algorithms guide the decompression process
+       - Pattern recognition in the tensor space aids in data recovery
+
+    3. **Mechanical Superposition**:
+       - The spider web tensor environment enables multiple data states to overlay
+       - Network nodes and edges guide the decompression pathway
+       - Tensor operations navigate the network structure
+       - The process effectively reverses hashing by following encoded relationships
     """)
 
     # Add real-world compression metrics with smaller font size

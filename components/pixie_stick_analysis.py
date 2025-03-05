@@ -20,14 +20,14 @@ def create_voice_analysis_visualization():
     # Create visualization
     fig = go.Figure()
 
-    # Add voice pattern
+    # Add voice pattern with fixed width
     fig.add_trace(go.Scatter(
         x=t,
         y=frequency,
         mode='lines',
         line=dict(
             color=colors[len(colors)//2],
-            width=amplitude * 5
+            width=3  # Fixed width instead of amplitude array
         ),
         name='Voice Pattern'
     ))
