@@ -6,6 +6,7 @@ from components.quantum_compression import render_compression_demo
 from components.holographic_calc import render_holographic_calc
 from components.secret_state_analysis import render_virtual_machine
 from components.network_architecture import render_network_architecture
+from components.downloads_manager import render_downloads_section
 from components.metrics_manager import MetricsManager
 
 # Configure Streamlit page - this must be the first Streamlit command
@@ -98,6 +99,9 @@ def main():
             st.session_state.active_tab = "Virtual Machine"
         if st.sidebar.button("🌐 Network Architecture", key="nav_network"):
             st.session_state.active_tab = "Network Architecture"
+        if st.sidebar.button("⬇️ Downloads", key="nav_downloads"):
+            st.session_state.active_tab = "Downloads"
+
 
         # Display system metrics in sidebar
         st.sidebar.markdown("### 📊 System Metrics")
@@ -128,6 +132,8 @@ def main():
             render_virtual_machine()
         elif st.session_state.active_tab == "Network Architecture":
             render_network_architecture()
+        elif st.session_state.active_tab == "Downloads":
+            render_downloads_section()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
