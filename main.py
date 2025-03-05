@@ -8,6 +8,8 @@ from components.secret_state_analysis import render_virtual_machine
 from components.network_architecture import render_network_architecture
 from components.downloads_manager import render_downloads_section
 from components.metrics_manager import MetricsManager
+from components.hash_decomposition import render_hash_decomposition_theory
+from components.pixie_stick_analysis import render_pixie_stick_analysis
 
 # Configure Streamlit page - this must be the first Streamlit command
 st.set_page_config(
@@ -90,6 +92,8 @@ def main():
             st.session_state.active_tab = "Coherence Superiority"
         if st.sidebar.button("📊 Quantum Compression", key="nav_compression"):
             st.session_state.active_tab = "Quantum Compression"
+        if st.sidebar.button("🔐 Hash Decomposition", key="nav_hash"):
+            st.session_state.active_tab = "Hash Decomposition"
 
         # System & Analysis section
         st.sidebar.markdown("### System & Analysis")
@@ -99,9 +103,10 @@ def main():
             st.session_state.active_tab = "Virtual Machine"
         if st.sidebar.button("🌐 Network Architecture", key="nav_network"):
             st.session_state.active_tab = "Network Architecture"
+        if st.sidebar.button("📈 Pixie Stick Analysis", key="nav_pixie"):
+            st.session_state.active_tab = "Pixie Stick Analysis"
         if st.sidebar.button("⬇️ Downloads", key="nav_downloads"):
             st.session_state.active_tab = "Downloads"
-
 
         # Display system metrics in sidebar
         st.sidebar.markdown("### 📊 System Metrics")
@@ -126,12 +131,16 @@ def main():
             render_coherence_superiority_content()
         elif st.session_state.active_tab == "Quantum Compression":
             render_compression_demo()
+        elif st.session_state.active_tab == "Hash Decomposition":
+            render_hash_decomposition_theory()
         elif st.session_state.active_tab == "System Architecture":
             render_holographic_calc()
         elif st.session_state.active_tab == "Virtual Machine":
             render_virtual_machine()
         elif st.session_state.active_tab == "Network Architecture":
             render_network_architecture()
+        elif st.session_state.active_tab == "Pixie Stick Analysis":
+            render_pixie_stick_analysis()
         elif st.session_state.active_tab == "Downloads":
             render_downloads_section()
 
