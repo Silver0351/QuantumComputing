@@ -3,8 +3,9 @@ import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
 import time
+import pandas as pd  # Added for DataFrame operations
+import logging  # Added for debug logging
 from typing import Dict, List
-import logging
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Tuple
 
@@ -115,6 +116,38 @@ class QuantumStateMetrics:
     coherence_measure: float
     entanglement_entropy: float
     phase_correlation: float
+
+class ContentStreamCache:
+    def __init__(self):
+        self.cache = {}
+        self.stream_log = []
+        logging.info("ContentStreamCache initialized")
+        
+    def log_stream_event(self, event_type, content_id, status):
+        """Log streaming events for debugging"""
+        timestamp = np.datetime64('now')
+        self.stream_log.append({
+            'timestamp': timestamp,
+            'event': event_type,
+            'content_id': content_id,
+            'status': status
+        })
+        
+    def cache_content(self, content_id, content):
+        """Cache content with logging"""
+        self.cache[content_id] = content
+        self.log_stream_event('cache', content_id, 'stored')
+        
+    def get_cached_content(self, content_id):
+        """Retrieve cached content with logging"""
+        content = self.cache.get(content_id)
+        status = 'retrieved' if content else 'miss'
+        self.log_stream_event('retrieve', content_id, status)
+        return content
+        
+    def get_stream_status(self):
+        """Get current stream status"""
+        return pd.DataFrame(self.stream_log)
 
 class SystemOptimizer:
     def __init__(self):
