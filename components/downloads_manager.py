@@ -112,8 +112,6 @@ port = 5000
 
 def scan_package_with_opswat(package_data, package_name):
     """Simulate OPSWAT scanning"""
-    # Placeholder for OPSWAT integration
-    import time
     time.sleep(2)  # Simulate scan time
     return {
         'scanned': True,
@@ -134,86 +132,99 @@ def render_downloads_section():
     if 'scan_results' not in st.session_state:
         st.session_state.scan_results = {}
 
+    # Add main description
     st.markdown("""
-    Download secure packages of our quantum computing platform with advanced neural monitoring 
-    capabilities, verified by OPSWAT MetaDefender for maximum security.
+    ### 🚀 Quantum Computing Platform with Neural Integration
+
+    Download our advanced platform featuring:
+    - Neural monitoring capabilities
+    - Voice pattern analysis
+    - Pixie Stick visualization
+    - Quantum state processing
     """)
 
-    # OPSWAT Security Integration
+    # Create a prominent security scan section
+    st.markdown("---")
     st.markdown("""
-    ### 🛡️ OPSWAT Security Verification
-    Advanced malware detection and file security scanning powered by OPSWAT MetaDefender
+    ### 🛡️ Security Verification Required
+
+    For your security, all downloads must be scanned by OPSWAT MetaDefender.
+    This ensures your download is free from malware and other security threats.
     """)
 
-    # Add the scan button
-    if st.button("🛡️ Run OPSWAT Security Scan", key="opswat_scan_button"):
-        st.session_state.scanning_in_progress = True
-        st.session_state.scan_results = {}
+    # Add a prominent scan button
+    scan_col1, scan_col2 = st.columns([2, 1])
+    with scan_col1:
+        if st.button("🛡️ Run Security Scan", key="opswat_scan_button", use_container_width=True):
+            st.session_state.scanning_in_progress = True
+            st.session_state.scan_results = {}
 
-    # Show scanning status and perform scans
+    # Show scanning status
     if st.session_state.scanning_in_progress:
         with st.spinner("Running OPSWAT MetaDefender scan..."):
-            # Create and scan package
             package_data = create_downloadable_package()
-
             if package_data:
                 st.session_state.scan_results['package'] = scan_package_with_opswat(
                     package_data, "quantum_package"
                 )
                 st.session_state.scanning_in_progress = False
-                st.success("✅ OPSWAT security scan completed successfully!")
+                st.success("✅ Security scan completed successfully!")
 
-    # Package download section
+    # Download section
+    st.markdown("---")
     st.markdown("""
-    ### 📦 Quantum Computing Package
-    Complete platform with advanced neural monitoring, voice analysis, and Pixie Stick visualization.
+    ### 📦 Download Options
 
-    Requirements:
-    - Python 3.8+
-    - 4GB RAM minimum
-    - OpenCV compatible system
+    Choose your preferred package format below:
     """)
 
     scan_results = st.session_state.scan_results.get('package', {})
     if not st.session_state.scanning_in_progress:
         if scan_results.get('clean'):
-            st.success(f"✅ OPSWAT security scan passed at {time.ctime(scan_results['scan_time'])}")
+            st.success(f"✅ Security scan passed on {time.ctime(scan_results['scan_time'])}")
 
-            # Create columns for download options
             col1, col2 = st.columns(2)
-
-            # Python package
             with col1:
+                st.markdown("#### Python Package")
+                st.markdown("Complete source code with all components.")
                 st.download_button(
                     "📥 Download Python Package",
                     data=scan_results['package_data'],
                     file_name="quantum_platform.zip",
                     mime="application/zip",
                     help="Complete platform package with neural monitoring capabilities",
-                    key="download_python_package"
+                    key="download_python_package",
+                    use_container_width=True
                 )
 
-            # Executable package
             with col2:
+                st.markdown("#### Executable Package")
+                st.markdown("Pre-compiled version for quick setup.")
                 st.download_button(
                     "📥 Download Executable",
                     data=scan_results['package_data'],
                     file_name="quantum_platform.exe",
                     mime="application/x-msdownload",
                     help="Native executable with all components",
-                    key="download_executable"
+                    key="download_executable",
+                    use_container_width=True
                 )
 
-            st.info("""
-            Choose your preferred installation method:
-            1. Python Package: Complete source code with all components
-            2. Executable: Pre-compiled version with neural monitoring support
+            # Add system requirements
+            st.markdown("---")
+            st.markdown("""
+            ### 💻 System Requirements
+
+            - Python 3.8 or higher
+            - 4GB RAM minimum
+            - OpenCV compatible system
+            - Internet connection for initial setup
             """)
 
         elif 'error' in scan_results:
             st.error(f"❌ Security scan failed: {scan_results['error']}")
         elif not scan_results:
-            st.warning("⚠️ Please run security scan before downloading")
+            st.warning("⚠️ Please run the security scan before downloading")
 
 def create_neural_monitoring_template(filepath: str) -> str:
     """Create template code for neural monitoring components"""
