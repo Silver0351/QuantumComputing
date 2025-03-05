@@ -128,6 +128,12 @@ def render_downloads_section():
     """Render the downloads page with OPSWAT security integration"""
     st.title("📥 Available Downloads")
 
+    # Initialize session state for scanning
+    if 'scanning_in_progress' not in st.session_state:
+        st.session_state.scanning_in_progress = False
+    if 'scan_results' not in st.session_state:
+        st.session_state.scan_results = {}
+
     st.markdown("""
     Download secure packages of our quantum computing platform with advanced neural monitoring 
     capabilities, verified by OPSWAT MetaDefender for maximum security.
@@ -139,7 +145,8 @@ def render_downloads_section():
     Advanced malware detection and file security scanning powered by OPSWAT MetaDefender
     """)
 
-    if st.button("Run OPSWAT Security Scan", key="opswat_scan_button"):
+    # Add the scan button
+    if st.button("🛡️ Run OPSWAT Security Scan", key="opswat_scan_button"):
         st.session_state.scanning_in_progress = True
         st.session_state.scan_results = {}
 
