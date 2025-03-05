@@ -287,14 +287,14 @@ def render_coherence_superiority_tab():
     st.markdown("""
     Our system maintains detailed logarithmic statistics at each threshold point (μ ± 2σ),
     enabling high-precision wave reconstruction while preserving the performance benefits 
-    of linear approximation. The implementation now leverages optimized pipes for data 
+    of linear approximation. The implementation leverages optimized pipes for data 
     streaming and parquet for efficient state storage.
     """)
 
     try:
         if st.button("Reconstruct Quantum Wave"):
             with st.spinner("Reconstructing quantum wave..."):
-                # Generate sample data
+                # Generate wave data
                 samples = 100
                 x = np.linspace(0, 4*np.pi, samples)
                 base_wave = np.sin(x)
@@ -344,7 +344,6 @@ def render_coherence_superiority_tab():
                 # Display the plot
                 st.plotly_chart(fig, use_container_width=True)
 
-                # Display info text
                 st.info("""
                 The reconstructed wave (blue) shows our actual quantum state reconstruction,
                 compared to the theoretical ideal wave (red dashed line). The small variations
