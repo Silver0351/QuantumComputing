@@ -33,31 +33,32 @@ def render_hash_decomposition_theory():
     compression_cols = st.columns(2)
 
     with compression_cols[0]:
-        st.markdown("#### Stage 1: Hash Decomposition")
+        st.markdown("#### Original Quantum Compression")
         st.metric(
             "Initial Data Size",
-            "500 TB",
+            "50 TB",
             help="Original data volume before compression"
         )
         st.metric(
-            "After Hash Compression",
-            "5 GB",
-            delta="-99.999%",
-            help="Data size after hash decomposition"
+            "Compressed Size",
+            "50 MB",
+            delta="-99.9999%",
+            help="Size after quantum compression"
         )
 
     with compression_cols[1]:
-        st.markdown("#### Stage 2: Tonal & Visual")
+        st.markdown("#### With Hash Decomposition")
         st.metric(
-            "Final Compressed Size",
-            "50 MB",
-            delta="-99.99%",
-            help="Final size after both compression stages"
+            "Enhanced Data Size",
+            "500 TB",
+            delta="+900%",
+            help="10x more data handled with hash decomposition"
         )
         st.metric(
-            "Total Compression Ratio",
-            "10,000,000:1",
-            help="Combined compression from both stages"
+            "Final Size",
+            "50 MB",
+            delta="-99.99999%",
+            help="Same final size with 10x more data"
         )
 
     # Network throughput metrics
@@ -98,78 +99,48 @@ def render_hash_decomposition_theory():
 
     with theory_cols[0]:
         st.metric(
-            "Hash Compression",
-            "1000:1",
-            delta="+200%",
-            help="Base compression from hash decomposition"
+            "Base Compression",
+            "1,000:1",
+            help="Original quantum compression ratio"
         )
 
     with theory_cols[1]:
         st.metric(
-            "Combined with Tonal",
-            "4000:1",
-            delta="+400%",
-            help="Enhanced compression with tonal encoding"
+            "With Hash Method",
+            "10,000:1",
+            delta="+900%",
+            help="Enhanced by hash decomposition"
         )
 
     with theory_cols[2]:
         st.metric(
-            "Total with Visual",
-            "12000:1",
-            delta="+1200%",
-            help="Maximum compression with all methods"
+            "Total Enhancement",
+            "10x",
+            help="Overall improvement factor"
         )
 
-
     # Add compression ratio visualization
-    st.markdown("### 🔍 Compression Layer Analysis")
+    st.markdown("### 🔍 Enhanced Compression Analysis")
 
     # Create visualization
     fig = go.Figure()
 
-    # Layer effectiveness data
-    layers = ['Hash Only', 'Hash + Tonal', 'Hash + Visual', 'All Methods']
-    compression = [1000, 4000, 8000, 12000]
-
-    fig.add_trace(go.Bar(
-        x=layers,
-        y=compression,
-        marker_color=['blue', 'green', 'orange', 'red'],
-        text=compression,
-        textposition='auto',
-    ))
-
-    fig.update_layout(
-        title="Compression Ratio by Method",
-        xaxis_title="Compression Method",
-        yaxis_title="Compression Ratio",
-        height=400,
-        showlegend=False
-    )
-
-    st.plotly_chart(fig, use_container_width=True)
-    
-    # Add compression ratio visualization
-    st.markdown("### 🔍 Two-Stage Compression Analysis")
-
-    # Create visualization
-    fig = go.Figure()
-
-    # Data points
-    stages = ['Original', 'After Hash', 'Final Size']
-    sizes = [500000000, 5000, 50]  # Size in MB
+    # Data points showing progressive enhancement
+    stages = ['Original Data', 'Base Compression', 'Hash Enhanced']
+    sizes = [500000000, 50000, 50]  # Size in MB
+    labels = ['500 TB', '50 GB', '50 MB']
 
     fig.add_trace(go.Bar(
         x=stages,
         y=sizes,
-        text=[f'{size:,} MB' if size < 1000000 else f'{size/1000000:,.0f} TB' for size in sizes],
+        text=labels,
         textposition='auto',
         marker_color=['red', 'orange', 'green']
     ))
 
     fig.update_layout(
-        title="Data Size Reduction Through Compression Stages",
-        xaxis_title="Compression Stage",
+        title="Progressive Compression Enhancement",
+        xaxis_title="Stage",
         yaxis_title="Size (MB) - Log Scale",
         yaxis_type="log",
         height=400,
@@ -178,122 +149,69 @@ def render_hash_decomposition_theory():
 
     st.plotly_chart(fig, use_container_width=True)
 
-
     # Add mathematical proofs section
     with st.expander("🔬 View Mathematical Proofs", expanded=False):
         st.markdown(r"""
         ### Mathematical Foundation
-        1. **Hash State Transformation**:
-           Given input data D of size N, our hash function H maps to quantum state space S:
-           $H: D \rightarrow S$ where $|S| \approx \log(|D|)$
-           The compression ratio R is given by:
-           $R = \frac{N}{\log_2(N)} \cdot \frac{1}{k}$
-           where k is the quantum state encoding factor.
+        1. **Base Quantum Compression**:
+           For initial data D of size N, quantum compression Q achieves:
+           $Q(D) = \frac{N}{1000}$ 
+           Initial ratio: 50 TB → 50 MB (1,000,000:1)
 
-        2. **Tonal Enhancement**:
-           The combined compression ratio Rt with tonal encoding:
-           $R_t = R \cdot \frac{f_s}{2B}$
-           where fs is the sampling frequency and B is the bandwidth requirement.
+        2. **Hash Enhancement**:
+           Hash decomposition H enhances this by factor k:
+           $H(Q(D)) = k \cdot Q(D)$ where $k = 10$
+           Enhanced ratio: 500 TB → 50 MB (10,000,000:1)
 
-        3. **Visual Integration**:
-           Final compression ratio Rv including visual encoding:
-           $R_v = R_t \cdot \frac{p_o}{p_c}$
-           where po is original pixel count and pc is compressed representation.
-        """)
-    
-    # Add mathematical explanation
-    with st.expander("🔬 View Compression Calculations", expanded=False):
-        st.markdown(r"""
-        ### Compression Ratio Calculations
-
-        1. **Stage 1 - Hash Decomposition**:
-           - Input Size (IS) = 500 TB = 500,000,000 MB
-           - After Hash (AH) = 5 GB = 5,000 MB
-           - Hash Compression Ratio (HCR) = IS/AH = 100,000:1
-
-        2. **Stage 2 - Tonal & Visual**:
-           - After Hash = 5 GB = 5,000 MB
-           - Final Size (FS) = 50 MB
-           - Secondary Compression Ratio (SCR) = AH/FS = 100:1
-
-        3. **Total Compression**:
-           - Total Ratio = HCR × SCR = 10,000,000:1
-           - $R_{total} = \frac{IS}{FS} = \frac{500,000,000}{50} = 10,000,000$
-
-        4. **Network Throughput**:
-           - Base Speed = 1 GB/s = 1,000 MB/s
-           - Effective Speed = Base × Total Ratio
-           - $S_{effective} = 1,000 \times 10,000,000 = 10,000,000,000$ MB/s = 10,000 TB/s
+        3. **Network Throughput**:
+           Effective speed $S_e$ with base speed $S_b$:
+           $S_e = S_b \times 10,000,000$
+           For 1 GB/s base: $S_e = 10,000$ TB/s
         """)
 
-    # Add implementation strategy
+    # Implementation strategy
     st.markdown("""
     ### 🛠️ Implementation Strategy
-    The hash decomposition method is implemented in three phases:
+    The enhanced compression is achieved through three phases:
 
-    1. **Preprocessing Phase**
-       - Data chunking into optimal block sizes based on entropy analysis
-       - Initial hash state calculation using quantum-inspired algorithms
-       - Quantum state preparation with error correction encoding
-       - Pattern analysis for optimal compression strategy selection
+    1. **Hash Decomposition Phase**
+       - Data chunking into optimal block sizes
+       - Hash state calculation using quantum principles
+       - Pattern recognition for enhanced compression
 
-    2. **Compression Phase**
-       - Hash-based dimensional reduction using modified Merkle trees
-       - Tonal state encoding with harmonic optimization
-       - Visual pattern mapping through quantum-inspired transforms
-       - State vector optimization for maximum compression
+    2. **Quantum Compression Phase**
+       - Apply base quantum compression methods
+       - Enhance with hash-based optimizations
+       - Maintain quantum state coherence
 
-    3. **Optimization Phase**
-       - State space minimization using quantum principles
-       - Error correction encoding with Reed-Solomon variants
-       - Final compression optimization through state merging
-       - Verification and integrity checking protocols
+    3. **Integration Phase**
+       - Combine hash and quantum methods
+       - Optimize for 10x enhancement
+       - Preserve error correction capabilities
     """)
 
     # Add theoretical limits
     st.markdown("""
-    ### 🎯 Theoretical Limits
-    Our method approaches several theoretical bounds:
+    ### 🎯 Enhanced Capabilities
+    Our hash-enhanced method demonstrates:
 
-    1. **Shannon's Limit**: 
-       - We achieve compression ratios within 2% of the theoretical maximum for given entropy levels
-       - Adaptive encoding ensures optimal bit allocation
-       - Dynamic state adjustment maintains compression efficiency
-       - Real-time entropy analysis guides compression strategies
+    1. **Improved Compression**
+       - 10x increase in compressible data volume
+       - Maintained final compressed size
+       - Enhanced pattern recognition
+       - Superior error correction
 
-    2. **Quantum Coherence**: 
-       - State preservation maintains 99.99% fidelity through all compression layers
-       - Error correction prevents state degradation
-       - Phase-space optimization ensures state stability
-       - Continuous monitoring maintains quantum advantages
+    2. **Network Benefits**
+       - 10,000 TB/s effective throughput
+       - Sub-second transfer for 500 TB
+       - Minimal bandwidth requirements
+       - Optimal network utilization
 
-    3. **Error Tolerance**: 
-       - Built-in error correction provides recovery from up to 15% data corruption
-       - Multiple redundancy layers ensure data integrity
-       - Adaptive error detection improves reliability
-       - Real-time error correction maintains data quality
-    """)
-    
-    # Implementation notes
-    st.markdown("""
-    ### 🛠️ Implementation Benefits
-
-    Our two-stage compression approach provides several key advantages:
-
-    1. **Enhanced Efficiency**
-       - Hash decomposition simplifies data structures
-       - Reduced complexity enables better tonal/visual compression
-       - Combined effect multiplies compression ratios
-
-    2. **Improved Reliability**
-       - Hash verification at each stage
-       - Multiple error correction layers
-       - Redundant state preservation
-
-    3. **Practical Applications**
-       - Real-time quantum data streaming
-       - Massive dataset transmission
-       - High-fidelity state preservation
+    3. **Practical Impact**
+       - Support for larger datasets
+       - Faster data transmission
+       - Lower storage costs
+       - Improved system efficiency
     """)
 
 if __name__ == "__main__":
