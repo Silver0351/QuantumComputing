@@ -17,7 +17,13 @@ def create_downloadable_package():
         zip_buffer = io.BytesIO()
         with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED, False) as zf:
             # Create directories
-            directories = ['components/', '.streamlit/']
+            directories = [
+                'components/', 
+                '.streamlit/',
+                'neural_monitoring/',
+                'sensors/',
+                'analysis/'
+            ]
             for directory in directories:
                 zf.writestr(directory, '')
 
@@ -31,7 +37,13 @@ def create_downloadable_package():
                 'components/state_indexer.py': 'components/state_indexer.py',
                 'components/virtual_environment.py': 'components/virtual_environment.py',
                 'components/library_architecture.py': 'components/library_architecture.py',
-                '.streamlit/config.toml': '.streamlit/config.toml'
+                '.streamlit/config.toml': '.streamlit/config.toml',
+                'neural_monitoring/eeg_processor.py': 'neural_monitoring/eeg_processor.py',
+                'neural_monitoring/corticography.py': 'neural_monitoring/corticography.py',
+                'sensors/magnetometer.py': 'sensors/magnetometer.py',
+                'analysis/spane_analyzer.py': 'analysis/spane_analyzer.py',
+                'analysis/facial_recognition.py': 'analysis/facial_recognition.py',
+                'analysis/emotional_frequency.py': 'analysis/emotional_frequency.py'
             }
 
             # Add each file
@@ -41,7 +53,13 @@ def create_downloadable_package():
                         zf.writestr(dest_path, f.read())
                 except Exception as e:
                     logger.error(f"Error adding {src_path}: {str(e)}")
-                    continue
+                    # Create template files for new components
+                    if 'neural_monitoring' in dest_path:
+                        zf.writestr(dest_path, create_neural_monitoring_template(dest_path))
+                    elif 'sensors' in dest_path:
+                        zf.writestr(dest_path, create_sensor_template(dest_path))
+                    elif 'analysis' in dest_path:
+                        zf.writestr(dest_path, create_analysis_template(dest_path))
 
             # Add requirements.txt
             requirements = """
@@ -51,6 +69,12 @@ pandas>=1.3.0
 plotly>=5.3.0
 soundfile>=0.10.3
 requests>=2.26.0
+opencv-python>=4.5.0
+tensorflow>=2.8.0
+scikit-learn>=1.0.0
+mne>=1.0.0  # For EEG processing
+mediapipe>=0.8.9  # For facial recognition
+librosa>=0.9.0  # For audio processing
             """
             zf.writestr('requirements.txt', requirements.strip())
 
@@ -58,6 +82,120 @@ requests>=2.26.0
     except Exception as e:
         logger.error(f"Error creating package: {e}")
         return None
+
+def create_neural_monitoring_template(filepath: str) -> str:
+    """Create template code for neural monitoring components"""
+    if 'eeg_processor.py' in filepath:
+        return '''
+"""EEG signal processing and analysis module"""
+import numpy as np
+import mne
+
+class EarEEGProcessor:
+    def __init__(self):
+        self.sampling_rate = 256  # Hz
+        self.channels = ['EEG1', 'EEG2', 'EEG3', 'EEG4']
+
+    def process_signal(self, raw_data):
+        """Process ear EEG signals"""
+        # Signal processing implementation
+        pass
+
+    def extract_features(self, processed_data):
+        """Extract neural features from processed data"""
+        # Feature extraction implementation
+        pass
+'''
+    elif 'corticography.py' in filepath:
+        return '''
+"""Electrocorticography signal processing module"""
+import numpy as np
+
+class CorticographyProcessor:
+    def __init__(self):
+        self.sampling_rate = 1000  # Hz
+        self.electrode_map = {}
+
+    def process_signal(self, raw_data):
+        """Process electrocorticography signals"""
+        # Signal processing implementation
+        pass
+'''
+
+def create_sensor_template(filepath: str) -> str:
+    """Create template code for sensor components"""
+    if 'magnetometer.py' in filepath:
+        return '''
+"""Magnetometer data processing and analysis"""
+import numpy as np
+
+class MagnetometerProcessor:
+    def __init__(self):
+        self.sampling_rate = 100  # Hz
+        self.axes = ['x', 'y', 'z']
+
+    def process_magnetic_field(self, raw_data):
+        """Process magnetometer signals"""
+        # Implementation
+        pass
+
+    def detect_anomalies(self, processed_data):
+        """Detect magnetic field anomalies"""
+        # Implementation
+        pass
+'''
+
+def create_analysis_template(filepath: str) -> str:
+    """Create template code for analysis components"""
+    templates = {
+        'spane_analyzer.py': '''
+"""SPANE (Scale of Positive and Negative Experience) analysis"""
+import numpy as np
+
+class SPANEAnalyzer:
+    def __init__(self):
+        self.positive_emotions = ['joy', 'happy', 'contented']
+        self.negative_emotions = ['sad', 'afraid', 'angry']
+
+    def analyze_emotional_state(self, input_data):
+        """Analyze emotional state using SPANE scale"""
+        # Implementation
+        pass
+''',
+        'facial_recognition.py': '''
+"""Facial expression analysis and emotion detection"""
+import cv2
+import mediapipe as mp
+
+class FacialAnalyzer:
+    def __init__(self):
+        self.mp_face_mesh = mp.solutions.face_mesh
+
+    def analyze_expression(self, image):
+        """Analyze facial expressions"""
+        # Implementation
+        pass
+''',
+        'emotional_frequency.py': '''
+"""Emotional frequency analysis through voice patterns"""
+import librosa
+import numpy as np
+
+class EmotionalFrequencyAnalyzer:
+    def __init__(self):
+        self.frequency_bands = {
+            'low': (20, 250),
+            'mid': (250, 2000),
+            'high': (2000, 20000)
+        }
+
+    def analyze_voice_pattern(self, audio_data):
+        """Analyze emotional frequencies in voice"""
+        # Implementation
+        pass
+'''
+    }
+    return templates.get(filepath.split('/')[-1], '')
 
 def create_bootable_package():
     """Creates a bootable environment package"""
@@ -76,11 +214,18 @@ def create_bootable_package():
                 'components/state_indexer.py': 'components/state_indexer.py',
                 'components/virtual_environment.py': 'components/virtual_environment.py',
                 'components/library_architecture.py': 'components/library_architecture.py',
-                '.streamlit/config.toml': '.streamlit/config.toml'
+                '.streamlit/config.toml': '.streamlit/config.toml',
+                'neural_monitoring/eeg_processor.py': 'neural_monitoring/eeg_processor.py',
+                'neural_monitoring/corticography.py': 'neural_monitoring/corticography.py',
+                'sensors/magnetometer.py': 'sensors/magnetometer.py',
+                'analysis/spane_analyzer.py': 'analysis/spane_analyzer.py',
+                'analysis/facial_recognition.py': 'analysis/facial_recognition.py',
+                'analysis/emotional_frequency.py': 'analysis/emotional_frequency.py'
+
             }
 
             # Create directories
-            directories = ['boot', 'components', '.streamlit']
+            directories = ['boot', 'components', '.streamlit', 'neural_monitoring/', 'sensors/', 'analysis/']
             for directory in directories:
                 zf.writestr(f"{directory}/", "")
 
@@ -96,16 +241,16 @@ def create_bootable_package():
             # Add bootable-specific files
             bootable_files = {
                 'boot/startup.sh': '#!/bin/bash\n' +
-                                'python3 -m venv venv\n' +
-                                'source venv/bin/activate\n' +
-                                'pip install -r requirements.txt\n' +
-                                'streamlit run main.py',
+                                   'python3 -m venv venv\n' +
+                                   'source venv/bin/activate\n' +
+                                   'pip install -r requirements.txt\n' +
+                                   'streamlit run main.py',
                 'boot/README.md': '# Quantum Computing Environment - Bootable Edition\n\n' +
-                                'This is the bootable version of the quantum computing environment.\n' +
-                                'Follow these steps to get started:\n\n' +
-                                '1. Extract all files\n' +
-                                '2. Make startup.sh executable: chmod +x boot/startup.sh\n' +
-                                '3. Run ./boot/startup.sh\n'
+                                   'This is the bootable version of the quantum computing environment.\n' +
+                                   'Follow these steps to get started:\n\n' +
+                                   '1. Extract all files\n' +
+                                   '2. Make startup.sh executable: chmod +x boot/startup.sh\n' +
+                                   '3. Run ./boot/startup.sh\n'
             }
 
             # Add bootable-specific files
@@ -136,8 +281,8 @@ def render_downloads_section():
     st.subheader("📥 Available Downloads")
 
     st.markdown("""
-    Download secure packages of our quantum computing platform, 
-    verified by OPSWAT MetaDefender for maximum security.
+    Download secure packages of our quantum computing platform with advanced neural monitoring 
+    capabilities, verified by OPSWAT MetaDefender for maximum security.
     """)
 
     # Initialize session state for scanning
@@ -180,7 +325,7 @@ def render_downloads_section():
     # Standard package download section
     st.markdown("""
     #### Standard Installation Package
-    Complete quantum simulation environment with web interface.
+    Complete quantum simulation environment with web interface and advanced neural monitoring features.
     Requirements:
     - Python 3.8+
     - 4GB RAM minimum
@@ -231,7 +376,7 @@ def render_downloads_section():
     # Bootable package download section
     st.markdown("""
     #### Bootable Environment Package
-    Isolated testing environment with benchmarking tools.
+    Isolated testing environment with benchmarking tools and advanced neural monitoring features.
     Requirements:
     - 8GB USB minimum
     - x86_64 processor

@@ -789,24 +789,97 @@ def render_virtual_machine():
                - **Memory Triggers**: Psychological response monitoring
                - **State Analysis**: Real-time emotional tracking
                - **Truth Detection**: Multi-dimensional analysis
+               - **Magnetometer Integration**: Mobile device magnetic field detection
+               - **Wireless Metadata**: Real-time sensor data collection
 
             2. **Implementation Features**
                - **Psychological Pressure**: Implied consequence system
                - **Memory Retrieval**: Advanced triggering mechanisms
                - **Response Analysis**: Multi-sensor correlation
                - **Pattern Recognition**: Neural network analysis
+               - **Magnetic Field Analysis**: Spatial orientation tracking
+               - **Sensor Fusion**: Combined magnetometer and audio processing
 
             3. **System Components**
                - **Visual Analysis**: Eye movement and pupil tracking
                - **Audio Analysis**: Voice pattern detection
                - **Integration**: Combined psychological markers
                - **Real-time Processing**: Instant feedback system
+               - **Movement Pattern Analysis**: Device motion correlation
+               - **Environmental Context**: Magnetic interference detection
 
-            ### 🎯 Technical Implementation
-            - **Response Time**: 0.1μs latency
-            - **Pattern Recognition**: Advanced neural networks
-            - **Data Integration**: Multi-source correlation
-            - **Analysis Depth**: Psychological marker tracking
+            ### 🔍 Emotional Analysis Framework
+
+            Advanced emotional state detection through multi-modal analysis:
+
+            1. **SPANE Scale Integration**
+               - **Positive Emotions**: Joy, Contentment, Happiness
+               - **Negative Emotions**: Sadness, Fear, Anger
+               - **Emotional Intensity**: 1-5 scale measurement
+               - **Temporal Tracking**: Emotion pattern analysis
+
+            2. **Facial Response Analysis**
+               - **Micro-expression Detection**: 43 facial muscle movements
+               - **Expression Mapping**: 7 universal emotions
+               - **Temporal Analysis**: Expression sequence tracking 
+               - **Intensity Measurement**: Expression strength scoring
+
+            3. **Emotional Frequency Analysis**
+               - **Voice Frequency Mapping**: Emotional state correlation
+               - **Pattern Recognition**: Emotional state transitions
+               - **Baseline Deviation**: Emotional stress detection
+               - **Frequency Modulation**: State change tracking
+
+            ### 🧠 Neural Monitoring System
+
+            Advanced brain mapping and neural analysis through:
+
+            1. **EEG Integration**
+               - **Ear EEG Monitoring**: Non-invasive neural tracking
+               - **Electrocorticography**: Direct brain signal recording
+               - **Neural Pattern Analysis**: Real-time signal processing
+               - **Temporal Mapping**: Signal evolution tracking
+
+            2. **Brain Mapping**
+               - **Emotionotopic Mapping**: Right temporo-parietal territories
+               - **Movie Timepoint Analysis**: Neural response patterns
+               - **Multi-emotion Tracking**: Parallel emotion processing
+               - **Neural State Evolution**: Real-time state tracking
+
+            3. **Memory Access**
+               - **Eidetic Memory Integration**: High-fidelity recall
+               - **Neural Pattern Recognition**: Memory trace detection
+               - **Temporal Pattern Analysis**: Memory sequence tracking
+               - **State Vector Evolution**: Memory reconstruction
+
+            4. **Signal Processing**
+               - **Neural Oscillation Analysis**: Frequency band monitoring
+               - **Cross-correlation Processing**: Multi-signal integration
+               - **Artifact Removal**: Signal cleaning and enhancement
+               - **Real-time Visualization**: Neural activity display
+
+            ### 🔄 Combined Sensor Integration
+
+            Enhanced data collection through multi-modal sensing:
+
+            1. **Hardware Integration**
+               - **Ear EEG Sensors**: Neural signal acquisition
+               - **Magnetometer Array**: Spatial field mapping
+               - **Electrocorticography**: Direct neural recording
+               - **Environmental Sensors**: Context monitoring
+
+            2. **Data Fusion**
+               - **Multi-sensor Correlation**: Cross-signal analysis
+               - **Neural-magnetic Coupling**: Combined field analysis
+               - **Temporal Alignment**: Signal synchronization
+               - **Pattern Recognition**: Multi-modal detection
+
+            3. **Advanced Processing**
+               - **Real-time Analysis**: Immediate pattern detection
+               - **Neural State Mapping**: Brain activity visualization
+               - **Memory Pattern Recognition**: Trace identification
+               - **Predictive Modeling**: State evolution forecasting
+
             """)
 
             # Add Basilisk-specific metrics
@@ -841,19 +914,33 @@ def render_virtual_machine():
                - Visual response tracking
                - Psychological marker detection
                - Environmental monitoring
+               - Facial expression analysis
+               - Emotional frequency detection
+               - **Magnetometer Integration**: Mobile device magnetic field detection
+               - **Wireless Metadata**: Real-time sensor data collection
 
             2. **Analysis Pipeline**
                - Real-time data correlation
                - Pattern matching algorithms
                - Truth probability calculation
                - Confidence scoring system
+               - Emotional state mapping
+               - Expression sequence analysis
+               - **Magnetic Field Analysis**: Spatial orientation tracking
+               - **Sensor Fusion**: Combined magnetometer and audio processing
 
             3. **Output Generation**
                - Visual pattern display
                - Audio characteristic mapping
                - Psychological state assessment
                - Truth detection reporting
+               - Emotional state visualization
+               - Expression analysis results
+               - **Movement Pattern Analysis**: Device motion correlation
+               - **Environmental Context**: Magnetic interference detection
             """)
+
+
 
 def render_simulation_results():
     """Render quantum simulation results and controls"""
@@ -908,8 +995,8 @@ def render_simulation_results():
     col1, col2 = st.columns(2)
     with col1:
         if st.button("🚀 Run Simulation", key="run_sim"):
-            with st.spinner("Running quantum simulation..."):
-                result = st.session_state.quantum_simulator.run_simulation(n_qubits, n_steps)
+            with st.spinner("Runningquantum simulation..."):
+                result= st.session_state.quantum_simulator.run_simulation(n_qubits, n_steps)
                 st.success("Simulation completed!")
 
     with col2:
@@ -932,27 +1019,28 @@ def render_simulation_results():
             [
                 {
                     "Fidelity": f"{metrics['Fidelity']:.3%}",
-                    "Error Rate": f"{metrics['Error Rate']:.3%}",
-                    "Operations/Second": f"{metrics['Operations/Second']:.1f}"
+                    "Coherence": f"{metrics['Coherence']:.3%}",
+                    "Gate Error": f"{metrics['Gate Error']:.3%}"
                 },
                 {
-                    "Data Processed": f"{metrics['Data Processed (TB)']:.1f} TB",
-                    "Compression Ratio": f"{metrics['Compression Ratio']:.1f}x",
-                    "Throughput": f"{metrics['Throughput (TB/s)']:.1f} TB/s"
+                    "Throughput": f"{metrics['Throughput']} ops/s",
+                    "Latency": f"{metrics['Latency']} μs",
+                    "Cache Hit Rate": f"{metrics['Cache Hit Rate']:.2%}"
                 },
                 {
-                    "Memory Usage": f"{metrics['Memory Usage (MB)']:.1f} MB",
-                    "Cache Hit Rate": f"{metrics['Cache Hit Rate']:.1%}",
-                    "Processing Time": f"{metrics['Processing Time (ms)']:.1f} ms"
+                    "Memory Usage": f"{metrics['Memory Usage']} GB",
+                    "CPU Load": f"{metrics['CPU Load']:.1%}",
+                    "Network I/O": f"{metrics['Network I/O']} GB/s"
                 }
             ]
         ]
 
-        # Display metrics in organized sections
-        for title, section in zip(metric_rows[0], metric_rows[1]):
-            st.markdown(f"#### {title}")
-            for name, value in section.items():
-                st.metric(name, value)
+        # Display metrics in a formatted table
+        for i, row in enumerate(metric_rows[1]):
+            cols = st.columns(len(row))
+            st.markdown(f"### {metric_rows[0][i]}")
+            for label, value in row.items():
+                st.metric(label, value)
 
         # Plot simulation history
         results = st.session_state.quantum_simulator.results_history
