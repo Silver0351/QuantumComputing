@@ -13,63 +13,51 @@ def create_voice_analysis_visualization():
     amplitude = np.abs(np.sin(t/2)) * 0.5 + 0.5  # Volume
     emotional_intensity = np.abs(np.sin(t/3)) * 0.8 + 0.2  # Emotional content
 
-    # Create color gradient based on emotional intensity
-    colors = px.colors.sequential.Viridis
-    color_scale = np.floor(emotional_intensity * (len(colors)-1)).astype(int)
-
     # Create visualization
     fig = go.Figure()
 
-    # Add voice pattern with fixed width
-    fig.add_trace(go.Scatter(
-        x=t,
-        y=frequency,
-        mode='lines',
-        line=dict(
-            color=colors[len(colors)//2],
-            width=3
-        ),
-        name='Voice Pattern'
-    ))
+    # Create color gradient
+    colors = px.colors.sequential.Viridis
+    emotions = emotional_intensity * (len(colors)-1)
+    color_indices = np.floor(emotions).astype(int)
 
-    # Add emotional intensity markers
-    fig.add_trace(go.Scatter(
-        x=t,
-        y=frequency + 2,
-        mode='markers',
-        marker=dict(
-            size=emotional_intensity * 10,
-            color=[colors[i] for i in color_scale],
-            symbol='diamond'
-        ),
-        name='Emotional Intensity'
-    ))
+    # Add voice pattern with color gradient
+    for i in range(len(t)-1):
+        fig.add_trace(go.Scatter(
+            x=t[i:i+2],
+            y=frequency[i:i+2],
+            mode='lines',
+            line=dict(
+                color=colors[color_indices[i]],
+                width=2
+            ),
+            showlegend=False
+        ))
 
-    # Add color scale reference
-    colorbar_trace = go.Scatter(
-        x=[None],
-        y=[None],
-        mode='markers',
-        marker=dict(
-            colorscale=colors,
-            showscale=True,
-            colorbar=dict(
-                title="Emotional State",
-                ticktext=["Calm", "Neutral", "Intense"],
-                tickvals=[0, 0.5, 1],
-                tickmode="array"
-            )
-        ),
-        showlegend=False
-    )
-    fig.add_trace(colorbar_trace)
+    # Add sample points for legend
+    for i, label in enumerate(['Calm', 'Neutral', 'Intense']):
+        idx = int(i * (len(colors)-1)/2)
+        fig.add_trace(go.Scatter(
+            x=[t[0]],
+            y=[frequency[0]],
+            mode='markers',
+            marker=dict(color=colors[idx], size=10),
+            name=label,
+            showlegend=True
+        ))
 
     fig.update_layout(
         title="Voice Pattern Analysis with Emotional Color Mapping",
         xaxis_title="Time",
         yaxis_title="Frequency",
         height=400,
-        showlegend=True
+        showlegend=True,
+        legend=dict(
+            yanchor="top",
+            y=0.99,
+            xanchor="left",
+            x=0.01
+        )
     )
 
     return fig

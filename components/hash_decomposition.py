@@ -4,6 +4,42 @@ import plotly.graph_objects as go
 import plotly.express as px
 import numpy as np
 
+def create_tensor_color_visualization():
+    """Create visualization of color-coded tensor mapping"""
+    # Generate sample data for 3D visualization
+    t = np.linspace(0, 4*np.pi, 100)
+    x = np.outer(np.cos(t), np.cos(t))
+    y = np.outer(np.sin(t), np.cos(t))
+    z = np.outer(np.ones_like(t), np.sin(t))
+
+    # Create tensor dimension mappings
+    intensity = np.abs(np.sin(x) * np.cos(y) * np.sin(z))
+
+    # Create 3D visualization
+    fig = go.Figure(data=[go.Surface(
+        x=x, y=y, z=z,
+        surfacecolor=intensity,
+        colorscale='Viridis',
+        colorbar=dict(
+            title="Tensor Dimension",
+            ticktext=["Low", "Medium", "High"],
+            tickvals=[0, 0.5, 1],
+            tickmode="array"
+        )
+    )])
+
+    fig.update_layout(
+        title="Color-Coded Tensor Mapping",
+        scene=dict(
+            xaxis_title="Dimension 1",
+            yaxis_title="Dimension 2",
+            zaxis_title="Dimension 3"
+        ),
+        height=600
+    )
+
+    return fig
+
 def render_hash_decomposition_theory():
     """Render the hash decomposition theory and mathematical proofs"""
     st.title("🔐 Hash Decomposition Theory & Mathematical Proofs")
@@ -150,32 +186,26 @@ def render_hash_decomposition_theory():
     # Add visualization
     st.markdown("### 🔍 Enhanced Compression Analysis")
 
-    # Create visualization
-    fig = go.Figure()
+    # Add tensor visualization after the theory sections
+    st.markdown("### 🎨 Color-Coded Tensor Visualization")
+    st.plotly_chart(create_tensor_color_visualization(), use_container_width=True)
 
-    # Data points showing progressive enhancement
-    stages = ['Original Data', 'Hash Compressed', 'Final Size']
-    sizes = [500000000, 500, 50]  # Size in MB
-    labels = ['500 TB', '500 MB', '50 MB']
+    st.markdown("""
+    The visualization above demonstrates our color-coded tensor mapping system:
 
-    fig.add_trace(go.Bar(
-        x=stages,
-        y=sizes,
-        text=labels,
-        textposition='auto',
-        marker_color=['red', 'orange', 'green']
-    ))
+    1. **Dimensional Mapping**
+       - Each axis represents a primary tensor dimension
+       - Color intensity shows relationship strength
+       - Surface patterns reveal tensor interactions
+       - Gradient flows indicate data pathways
 
-    fig.update_layout(
-        title="Progressive Compression Enhancement",
-        xaxis_title="Stage",
-        yaxis_title="Size (MB) - Log Scale",
-        yaxis_type="log",
-        height=400,
-        showlegend=False
-    )
+    2. **Color Interpretation**
+       - Darker regions show stronger tensor relationships
+       - Brighter areas indicate transition zones
+       - Color patterns reveal structural similarities
+       - Gradient changes mark dimensional boundaries
+    """)
 
-    st.plotly_chart(fig, use_container_width=True)
 
     # Add mathematical proofs section
     with st.expander("🔬 View Mathematical Proofs", expanded=False):
