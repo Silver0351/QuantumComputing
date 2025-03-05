@@ -801,100 +801,20 @@ def verify_content_queue():
 def render_memory_visualization_tab():
     """Render memory visualization interface with enhanced information"""
     
-    # Add verification
-    if not verify_content_queue():
-        st.error("Content queue system not properly initialized")
-        st.stop()
-        return
-
-    stream_cache = st.session_state.content_stream_cache
-    content_manager = st.session_state.content_manager
+    # Basic test display
+    st.markdown("### 🧠 Memory System Test")
     
-    # Log initial state
-    logger.info("Starting memory visualization render")
-    stream_cache.log_stream_event('start', 'memory_visualization', 'initializing')
+    # Simple test metric
+    st.metric(
+        "Test Metric",
+        "98.5%",
+        delta="+0.5%",
+        help="Test metric to verify display functionality"
+    )
     
-    # Add title and description
-    st.markdown("""
-    ##### 🧠 Advanced Memory Processing Visualization
-
-    Our quantum system implements sophisticated memory architectures that enhance data processing capabilities:
-
-    **Memory System Architecture**
-
-    The system utilizes multiple specialized memory types that work in concert:
-    """)
-
-    # Display content with verification
-    display_status = {'success': 0, 'failed': 0}
-    
-    # Display memory types
-    memory_types = ['episodic_memory', 'semantic_memory', 'explicit_memory', 'implicit_memory']
-    for memory_type in memory_types:
-        try:
-            content = content_manager.get_content('memory_visualization', memory_type)
-            if content:
-                stream_cache.log_stream_event('process', f'display_{memory_type}', 'started')
-                
-                st.markdown(f"""
-                **{memory_type.replace('_', ' ').title()}**
-                {content['description']}
-                """)
-                
-                if 'metrics' in content:
-                    metrics = content['metrics']
-                    col1, col2 = st.columns(2)
-                    for i, (metric, value) in enumerate(metrics.items()):
-                        with col1 if i % 2 == 0 else col2:
-                            st.metric(
-                                f"{metric.replace('_', ' ').title()}",
-                                f"{value:.2f}" if isinstance(value, float) else value,
-                                help=f"{memory_type} {metric}"
-                            )
-                display_status['success'] += 1
-                stream_cache.log_stream_event('display', memory_type, 'success')
-            else:
-                display_status['failed'] += 1
-                logger.warning(f"No content found for {memory_type}")
-                stream_cache.log_stream_event('display', memory_type, 'missing')
-        except Exception as e:
-            display_status['failed'] += 1
-            logger.error(f"Error displaying {memory_type}: {str(e)}")
-            stream_cache.log_stream_event('display', memory_type, 'error')
-
-    # Display performance visualization
-    vis_data = content_manager.get_visualization('memory_visualization', 'performance_metrics')
-    if vis_data and vis_data['type'] == 'bar_chart':
-        stream_cache.log_stream_event('process', 'visualization', 'started')
-        
-        try:
-            data = vis_data['data']
-            fig = go.Figure()
-            fig.add_trace(go.Bar(
-                x=data['labels'],
-                y=data['values'],
-                name='Efficiency',
-                marker_color='blue'
-            ))
-
-            fig.update_layout(
-                title="Memory System Performance",
-                xaxis_title="Memory Type",
-                yaxis_title="Efficiency Score",
-                height=400
-            )
-            
-            st.plotly_chart(fig, use_container_width=True)
-            stream_cache.log_stream_event('process', 'visualization', 'completed')
-        except Exception as e:
-            logger.error(f"Error rendering visualization: {str(e)}")
-            stream_cache.log_stream_event('process', 'visualization', 'error')
-
-    # Show debug information if there were failures
-    if display_status['failed'] > 0:
-        if st.checkbox("Show Debug Information"):
-            st.warning(f"Failed to display {display_status['failed']} items")
-            st.dataframe(stream_cache.get_stream_status())
+    # Debug information
+    if st.checkbox("Show Debug Info"):
+        st.write("Session state keys:", list(st.session_state.keys()))
 
     # Advanced features section
     st.markdown("""
