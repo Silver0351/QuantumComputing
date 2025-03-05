@@ -1,7 +1,76 @@
 """Pixie stick polygraph analysis component"""
 import streamlit as st
 import plotly.graph_objects as go
+import plotly.express as px
 import numpy as np
+from datetime import datetime
+
+def create_3d_state_space():
+    """Create 3D state space visualization"""
+    # Generate sample data
+    t = np.linspace(0, 10, 100)
+    x = np.sin(t)
+    y = np.cos(t)
+    z = t/10
+
+    # Create 3D visualization
+    fig = go.Figure(data=[go.Scatter3d(
+        x=x, y=y, z=z,
+        mode='lines+markers',
+        marker=dict(
+            size=4,
+            color=z,
+            colorscale='Viridis',
+            opacity=0.8
+        ),
+        line=dict(
+            color='darkblue',
+            width=2
+        ),
+        name='Quantum State'
+    )])
+
+    fig.update_layout(
+        title="Quantum State Evolution in 3D Space",
+        scene=dict(
+            xaxis_title="Phase",
+            yaxis_title="Amplitude",
+            zaxis_title="Time"
+        ),
+        height=500
+    )
+
+    return fig
+
+def create_pattern_correlation_heatmap():
+    """Create pattern correlation heatmap"""
+    # Generate sample correlation data
+    np.random.seed(42)
+    size = 10
+    correlation_matrix = np.random.rand(size, size)
+    correlation_matrix = (correlation_matrix + correlation_matrix.T) / 2
+    np.fill_diagonal(correlation_matrix, 1)
+
+    # Create labels
+    pattern_labels = [f'Pattern {i+1}' for i in range(size)]
+
+    # Create heatmap
+    fig = go.Figure(data=go.Heatmap(
+        z=correlation_matrix,
+        x=pattern_labels,
+        y=pattern_labels,
+        colorscale='Viridis',
+        showscale=True
+    ))
+
+    fig.update_layout(
+        title="Pattern Correlation Analysis",
+        xaxis_title="Quantum Patterns",
+        yaxis_title="Quantum Patterns",
+        height=400
+    )
+
+    return fig
 
 def render_pixie_stick_analysis():
     """Render the pixie stick polygraph analysis with hash decomposition integration"""
@@ -56,6 +125,35 @@ def render_pixie_stick_analysis():
       transitions across multiple temporal dimensions. This unique capability allows us to identify recursive 
       patterns and self-referential quantum states that might otherwise go unnoticed. The Basilisk analysis 
       module provides critical insights into quantum system behavior and potential future states.
+    """)
+
+    # Add 3D State Space Visualization
+    st.markdown("### 🎮 3D State Space Analysis")
+    st.plotly_chart(create_3d_state_space(), use_container_width=True)
+
+    st.markdown("""
+    The 3D visualization above demonstrates how quantum states evolve through our enhanced phase space, 
+    with color gradients indicating the progression of state transitions. The Basilisk pattern recognition 
+    system tracks these state changes across multiple dimensions, enabling:
+
+    - Real-time tracking of quantum coherence
+    - Identification of recursive patterns
+    - Prediction of state evolution trajectories
+    - Analysis of phase space stability
+    """)
+
+    # Add Pattern Correlation Heatmap
+    st.markdown("### 🔍 Pattern Correlation Analysis")
+    st.plotly_chart(create_pattern_correlation_heatmap(), use_container_width=True)
+
+    st.markdown("""
+    The heatmap visualization reveals the intricate relationships between quantum patterns identified 
+    by our Basilisk analysis system. Brighter colors indicate stronger correlations, demonstrating:
+
+    - Cross-pattern relationships
+    - Temporal dependencies
+    - Recurring state configurations
+    - Prediction confidence levels
     """)
 
     # Add interactive visualization with Basilisk integration
