@@ -1,3 +1,4 @@
+```python
 """Downloads manager component with OPSWAT security scanning"""
 import streamlit as st
 import time
@@ -398,3 +399,4 @@ def render_downloads_section():
             st.error(f"❌ Security scan failed: {bootable_scan['error']}")
         elif not bootable_scan:
             st.warning("⚠️ Please run security scan before downloading")
+```
