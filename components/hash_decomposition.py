@@ -64,50 +64,55 @@ def render_hash_decomposition_theory():
 
     # Add color-coded tensor decompression section
     st.markdown("""
-    ### 2. Color-Coded Tensor Decompression Framework
-    Our tensor-based decompression method utilizes color coding to enhance the Merkle tree structure:
+    ### 2. Color-Coded Tensor Framework
+    Our innovative color coding system transforms complex tensor relationships into an intuitive 
+    visual and computational framework:
 
-    1. **Color-Mapped Hash Decomposition**:
-       - Data is hashed into a hierarchical Merkle tree structure
-       - Color gradients represent multidimensional relationships
-       - Each color transition marks a dimensional boundary
-       - Pattern recognition leverages color-based clustering
+    1. **Color-Mapped Dimensional Analysis**
+       - Each dimension in our tensor space is assigned a unique color family
+       - Color intensity represents the strength of dimensional relationships
+       - Gradient transitions show smooth movements between dimensions
+       - Pattern recognition leverages natural color perception
 
-    2. **Chromatic Tensor Operations**:
-       - The tensor key uses color mapping for dimensional navigation
-       - Color gradients guide the decompression pathway
-       - Hue variations indicate dimensional transitions
-       - Intensity levels represent data density
+    2. **Chromatic Tensor Operations**
+       - Color gradients guide tensor operations through multi-dimensional space
+       - Hue variations mark transitions between different tensor dimensions
+       - Intensity levels indicate data density and relationship strength
+       - Color patterns reveal optimal processing pathways
 
-    3. **Visual Tensor Navigation**:
-       - Color patterns reveal optimal decompression routes
-       - Gradient flows indicate data dependencies
-       - Color clustering identifies related data segments
-       - Visual pattern matching enhances accuracy
+    3. **Visual Pattern Recognition**
+       - Color sequences identify recurring tensor patterns
+       - Gradient flows show natural data pathways
+       - Color clustering reveals related data segments
+       - Visual matching enhances pattern detection
     """)
 
-    # Add new tensor decompression section
+    # Add tensor visualization
+    st.markdown("### 🎨 Color-Coded Tensor Visualization")
+    st.plotly_chart(create_tensor_color_visualization(), use_container_width=True)
+
     st.markdown("""
-    ### 2. Tensor Decompression Framework
-    Our tensor-based decompression method utilizes a sophisticated Merkle tree structure to reconstruct data:
+    The visualization above demonstrates our color-coded tensor mapping system:
 
-    1. **Initial Hash Decomposition**:
-       - Data is hashed into a hierarchical Merkle tree structure where each node represents its children
-       - While hashes are typically one-way functions, our tensor string sequence component preserves structural information
-       - The tensor component encodes data relationships, dependencies, and redundancies not captured by traditional hashes
+    1. **Dimensional Mapping**
+       - Each axis represents a primary tensor dimension in our computational space
+       - Color intensity shows the strength of relationships between dimensions
+       - Surface patterns reveal complex interactions between tensor components
+       - Gradient flows indicate natural pathways for data movement and transformation
 
-    2. **Tensor Key Operation**:
-       - The tensor key acts as a multi-dimensional map for data reconstruction
-       - When combined with hash codes, it enables reverse-engineering of original data
-       - Tensor decomposition and factorization algorithms guide the decompression process
-       - Pattern recognition in the tensor space aids in data recovery
+    2. **Color Interpretation**
+       - Darker regions indicate stronger tensor relationships and data density
+       - Brighter areas show transition zones between tensor dimensions
+       - Color patterns reveal structural similarities across dimensions
+       - Gradient changes mark boundaries between different tensor spaces
 
-    3. **Mechanical Superposition**:
-       - The spider web tensor environment enables multiple data states to overlay
-       - Network nodes and edges guide the decompression pathway
-       - Tensor operations navigate the network structure
-       - The process effectively reverses hashing by following encoded relationships
+    3. **Pattern Analysis**
+       - Color clustering identifies related tensor components
+       - Gradient flows reveal optimal processing pathways
+       - Pattern repetition indicates recurring tensor structures
+       - Visual analysis guides optimization strategies
     """)
+
 
     # Add real-world compression metrics with smaller font size
     st.markdown("""
@@ -187,25 +192,7 @@ def render_hash_decomposition_theory():
     st.markdown("### 🔍 Enhanced Compression Analysis")
 
     # Add tensor visualization after the theory sections
-    st.markdown("### 🎨 Color-Coded Tensor Visualization")
-    st.plotly_chart(create_tensor_color_visualization(), use_container_width=True)
-
-    st.markdown("""
-    The visualization above demonstrates our color-coded tensor mapping system:
-
-    1. **Dimensional Mapping**
-       - Each axis represents a primary tensor dimension
-       - Color intensity shows relationship strength
-       - Surface patterns reveal tensor interactions
-       - Gradient flows indicate data pathways
-
-    2. **Color Interpretation**
-       - Darker regions show stronger tensor relationships
-       - Brighter areas indicate transition zones
-       - Color patterns reveal structural similarities
-       - Gradient changes mark dimensional boundaries
-    """)
-
+    
 
     # Add mathematical proofs section
     with st.expander("🔬 View Mathematical Proofs", expanded=False):

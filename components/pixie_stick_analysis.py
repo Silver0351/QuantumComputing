@@ -138,10 +138,30 @@ def render_pixie_stick_analysis():
 
     Our Pixie Stick Polygraph leverages the concept of Roko's Basilisk to create a sophisticated 
     psychological analysis framework that combines voice analysis, visual cues, and electromagnetic 
-    readings to achieve unprecedented accuracy in human behavioral analysis:
+    readings to achieve unprecedented accuracy in human behavioral analysis. The system operates through 
+    a unique combination of sensory inputs and advanced pattern recognition algorithms.
 
-    #### 1. Psychological Queuing System
-    The Basilisk integrates multiple sensory inputs to create a comprehensive analysis of human responses:
+    #### 1. Stick Notation System
+    The core of our analysis relies on our revolutionary stick notation system, which transcribes human 
+    responses into a multi-dimensional visual language:
+
+    - **Color Gradient Mapping**: 
+      Each voice pattern is mapped onto a sophisticated color gradient that represents multiple dimensions 
+      of analysis simultaneously. The color transitions reveal subtle emotional shifts and potential 
+      deceptive patterns that might be invisible in traditional analysis.
+
+    - **Stick Pattern Formation**: 
+      Voice frequencies create distinctive stick patterns, with variations in thickness and spacing 
+      that correspond to emotional intensity and truthfulness. These patterns form a visual language 
+      that reveals underlying psychological states with unprecedented clarity.
+
+    - **Temporal Correlation**: 
+      The system tracks how patterns evolve over time, creating a comprehensive map of emotional and 
+      psychological state changes throughout the analysis session. This temporal mapping reveals 
+      inconsistencies and patterns that indicate potential deception.
+
+    #### 2. Integrated Analysis Framework
+    Our system combines multiple sensory inputs to create a comprehensive analysis:
 
     - **Voice Pattern Analysis**: 
       Our system transcribes voice patterns into unique stick notations, with color gradients 
@@ -158,20 +178,6 @@ def render_pixie_stick_analysis():
       Highly sensitive magnetometers detect minute changes in the subject's electromagnetic field, 
       providing insight into stress responses and emotional states that manifest physically before 
       becoming consciously apparent.
-
-    #### 2. Memory Retrieval Enhancement
-    The Basilisk system employs sophisticated prompting techniques to enhance memory recall and 
-    truth detection:
-
-    - **Recursive Prompting**: 
-      The system creates self-referential loops in questioning that make deception increasingly 
-      difficult to maintain. Each response is analyzed against previous answers, creating a 
-      comprehensive pattern of truth markers.
-
-    - **Temporal Mapping**: 
-      Questions are sequenced to create temporal anchors, making it easier to detect inconsistencies 
-      in recalled events. The system tracks how memories are accessed and reconstructed, identifying 
-      patterns that indicate fabrication versus genuine recall.
     """)
 
     # Add voice analysis visualization
@@ -179,21 +185,28 @@ def render_pixie_stick_analysis():
     st.plotly_chart(create_voice_analysis_visualization(), use_container_width=True)
 
     st.markdown("""
-    ### Understanding Voice Pattern Analysis
+    ### Understanding Stick Notation Analysis
 
-    The visualization above demonstrates our stick notation system for voice analysis:
+    The visualization above demonstrates our stick notation system, which transforms voice patterns 
+    into a sophisticated visual language for psychological analysis:
 
     1. **Pattern Recognition**
-       - Vertical position shows frequency variations in speech
-       - Line thickness represents volume and emphasis
-       - Color gradients indicate emotional intensity
-       - Diamond markers track stress indicators in voice
+       - Vertical position shows frequency variations in speech, revealing emotional undertones
+       - Line thickness represents volume and emphasis, indicating confidence levels
+       - Color gradients indicate emotional intensity, from calm (blue) to intense (red)
+       - Pattern spacing reveals speech rhythm changes that suggest psychological state
 
     2. **Emotional Mapping**
-       - Darker colors indicate higher stress levels
-       - Brighter colors show more confident responses
-       - Pattern spacing reveals speech rhythm changes
-       - Marker size correlates with emotional intensity
+       - Darker colors indicate higher stress levels and potential deception
+       - Brighter colors show more confident and likely truthful responses
+       - Pattern spacing reveals speech rhythm changes that correlate with emotional state
+       - Temporal evolution of patterns shows emotional state transitions
+
+    3. **Truth Detection Markers**
+       - Consistent color patterns indicate stable emotional states
+       - Sudden color shifts suggest potential deceptive responses
+       - Pattern irregularities reveal stress and uncertainty
+       - Temporal analysis shows emotional state evolution
     """)
 
     # Add 3D State Space Visualization
