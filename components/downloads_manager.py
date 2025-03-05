@@ -20,6 +20,7 @@ def create_python_package():
             add_core_files(zf)
             add_template_files(zf)
             add_config_files(zf)
+            add_asset_files(zf)  # Added for stick notation images
 
             # Add self-initialization script
             zf.writestr("setup.py", """
@@ -37,7 +38,8 @@ setup(
         'tensorflow>=2.8.0',
         'mne>=1.0.0',
         'mediapipe>=0.8.9',
-        'librosa>=0.9.0'
+        'librosa>=0.9.0',
+        'pillow>=9.0.0'  # Added for image processing
     ]
 )
 """)
@@ -55,6 +57,7 @@ def create_windows_package():
             add_core_files(zf)
             add_template_files(zf)
             add_config_files(zf)
+            add_asset_files(zf)  # Added for stick notation images
 
             # Add batch installation script
             zf.writestr("install.bat", """
@@ -63,6 +66,8 @@ echo Installing Quantum Platform...
 python -m venv venv
 call venv\\Scripts\\activate.bat
 pip install -r requirements.txt
+mkdir .streamlit
+copy config.toml .streamlit\\
 echo Installation complete!
 streamlit run main.py
 """)
@@ -80,6 +85,7 @@ def create_iso_package():
             add_core_files(zf)
             add_template_files(zf)
             add_config_files(zf)
+            add_asset_files(zf)  # Added for stick notation images
 
             # Add ISO boot scripts
             zf.writestr("boot/startup.sh", """
@@ -87,6 +93,8 @@ def create_iso_package():
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
+mkdir -p .streamlit
+cp config.toml .streamlit/
 streamlit run main.py
 """)
         return buffer.getvalue()
@@ -105,7 +113,9 @@ def add_core_files(zf):
         'components/secret_state_analysis.py': os.path.join(current_dir, 'secret_state_analysis.py'),
         'components/quantum_compression.py': os.path.join(current_dir, 'quantum_compression.py'),
         'components/bloch_visualizer.py': os.path.join(current_dir, 'bloch_visualizer.py'),
-        'components/holographic_calc.py': os.path.join(current_dir, 'holographic_calc.py')
+        'components/holographic_calc.py': os.path.join(current_dir, 'holographic_calc.py'),
+        'components/pixie_stick_analysis.py': os.path.join(current_dir, 'pixie_stick_analysis.py'),
+        'components/hash_decomposition.py': os.path.join(current_dir, 'hash_decomposition.py')
     }
 
     for dest_path, src_path in core_files.items():
@@ -115,6 +125,20 @@ def add_core_files(zf):
                     zf.writestr(dest_path, f.read())
         except Exception as e:
             logger.error(f"Error adding {src_path}: {str(e)}")
+
+def add_asset_files(zf):
+    """Add asset files including stick notation images"""
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    base_dir = os.path.dirname(current_dir)
+    assets_dir = os.path.join(base_dir, 'attached_assets')
+
+    try:
+        # Add stick notation image
+        image_path = os.path.join(assets_dir, 'image_1741206084083.png')
+        if os.path.exists(image_path):
+            zf.write(image_path, 'attached_assets/image_1741206084083.png')
+    except Exception as e:
+        logger.error(f"Error adding asset files: {str(e)}")
 
 def add_template_files(zf):
     """Add template files for neural monitoring and analysis"""
@@ -142,6 +166,7 @@ tensorflow>=2.8.0
 mne>=1.0.0
 mediapipe>=0.8.9
 librosa>=0.9.0
+pillow>=9.0.0
 """.strip())
 
     zf.writestr('.streamlit/config.toml', """
