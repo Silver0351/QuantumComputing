@@ -1,6 +1,7 @@
 """Hash decomposition theory and visualization component with tensor decompression"""
 import streamlit as st
 import plotly.graph_objects as go
+import plotly.express as px
 import numpy as np
 
 def render_hash_decomposition_theory():
@@ -8,17 +9,45 @@ def render_hash_decomposition_theory():
     st.title("🔐 Hash Decomposition Theory & Mathematical Proofs")
 
     st.markdown("""
-    Our revolutionary quantum-inspired hash decomposition method demonstrates exceptional efficiency when handling massive datasets, particularly those exceeding 500 terabytes. Through careful analysis and testing, we've discovered that the method's true potential emerges at this scale, where the initial hash decomposition creates an optimal foundation for subsequent compression stages.
-
     ### 1. Fundamental Theory & Tensor Integration
+    Our revolutionary quantum-inspired hash decomposition method demonstrates exceptional efficiency when handling massive datasets, particularly those exceeding 500 terabytes. The system leverages advanced color coding in tensor string sequences to create a sophisticated multi-dimensional mapping system.
+
     - **Hash State Mapping**: 
       Our advanced polynomial mapping functions transform massive data chunks into unique quantum-inspired hash states, creating a reversible encoding that preserves critical data relationships. This revolutionary approach reduces dimensionality from O(n) to O(log n), with effectiveness increasing dramatically as dataset size grows beyond 500 TB.
 
-    - **Tensor Key Decompression**: 
-      When hash strings are populated, a tensor string sequence component is attached to the key, enabling mechanical creation of a tensor key for decompression. This approach leverages tensor computing methods similar to our network nodal structure, forming a mechanical superposition through the spider web tensor environment.
+    - **Color-Coded Tensor Integration**: 
+      When hash strings are populated, a color-coded tensor string sequence component is attached to the key. The color gradients denote multidimensional deviations, enabling precise tracking of tensor relationships and data structures. This approach creates a visual and computational framework for understanding complex data relationships.
 
     - **Spider Web Tensor Environment**:
-      The tensor environment operates like a complex web, where data points are interconnected through multi-dimensional relationships. This structure enables efficient pattern recognition and decompression by following the established tensor pathways.
+      The tensor environment operates like a complex web, where data points are interconnected through multi-dimensional relationships. Color coding helps visualize and compute these relationships:
+      - Different hues represent distinct dimensions
+      - Color intensity indicates relationship strength
+      - Gradients show transitions between states
+      - Color patterns reveal recurring structures
+    """)
+
+    # Add color-coded tensor decompression section
+    st.markdown("""
+    ### 2. Color-Coded Tensor Decompression Framework
+    Our tensor-based decompression method utilizes color coding to enhance the Merkle tree structure:
+
+    1. **Color-Mapped Hash Decomposition**:
+       - Data is hashed into a hierarchical Merkle tree structure
+       - Color gradients represent multidimensional relationships
+       - Each color transition marks a dimensional boundary
+       - Pattern recognition leverages color-based clustering
+
+    2. **Chromatic Tensor Operations**:
+       - The tensor key uses color mapping for dimensional navigation
+       - Color gradients guide the decompression pathway
+       - Hue variations indicate dimensional transitions
+       - Intensity levels represent data density
+
+    3. **Visual Tensor Navigation**:
+       - Color patterns reveal optimal decompression routes
+       - Gradient flows indicate data dependencies
+       - Color clustering identifies related data segments
+       - Visual pattern matching enhances accuracy
     """)
 
     # Add new tensor decompression section

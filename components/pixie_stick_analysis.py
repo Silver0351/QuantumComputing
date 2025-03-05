@@ -27,7 +27,7 @@ def create_voice_analysis_visualization():
         mode='lines',
         line=dict(
             color=colors[len(colors)//2],
-            width=3  # Fixed width instead of amplitude array
+            width=3
         ),
         name='Voice Pattern'
     ))
@@ -45,8 +45,27 @@ def create_voice_analysis_visualization():
         name='Emotional Intensity'
     ))
 
+    # Add color scale reference
+    colorbar_trace = go.Scatter(
+        x=[None],
+        y=[None],
+        mode='markers',
+        marker=dict(
+            colorscale=colors,
+            showscale=True,
+            colorbar=dict(
+                title="Emotional State",
+                ticktext=["Calm", "Neutral", "Intense"],
+                tickvals=[0, 0.5, 1],
+                tickmode="array"
+            )
+        ),
+        showlegend=False
+    )
+    fig.add_trace(colorbar_trace)
+
     fig.update_layout(
-        title="Voice Pattern Analysis with Emotional Mapping",
+        title="Voice Pattern Analysis with Emotional Color Mapping",
         xaxis_title="Time",
         yaxis_title="Frequency",
         height=400,
