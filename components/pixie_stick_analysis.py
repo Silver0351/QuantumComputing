@@ -135,6 +135,105 @@ def render_pixie_stick_analysis():
     st.title("📈 Pixie Stick Polygraph Analysis")
 
     st.markdown("""
+    ### 🎯 Advanced Polygraph Analysis System
+
+    Our Pixie Stick Polygraph system represents a revolutionary breakthrough in human behavioral analysis, 
+    combining sophisticated voice analysis, visual pattern recognition, and electromagnetic field detection 
+    into a comprehensive truth detection framework.
+
+    #### 1. Voice Analysis Through Stick Notation
+    Our innovative audio-visual mapping system transforms vocal patterns into meaningful visual representations:
+
+    - **Frequency-to-Color Mapping**: 
+      The system performs sophisticated frequency analysis of voice patterns, mapping different vocal ranges 
+      to specific color spectrums. Low frequencies are represented in calming blue tones, mid-range frequencies 
+      appear in balanced green hues, and high frequencies manifest as intense red shades, creating an intuitive 
+      visual representation of vocal patterns.
+
+    - **Amplitude-to-Brightness Correlation**: 
+      Voice volume and emphasis are precisely mapped to brightness levels within our color spectrum, allowing 
+      for immediate visual identification of emphasis patterns and stress indicators in speech. This mapping 
+      reveals subtle variations in vocal intensity that might otherwise go unnoticed.
+
+    - **Spectral Content Analysis**: 
+      Advanced analysis of voice quality is represented through color saturation, providing deeper insights 
+      into emotional states and truthfulness. The system can detect and visualize micro-tremors and subvocal 
+      patterns that often indicate deceptive responses.
+
+    #### 2. Enhanced Visual Processing
+    Our system incorporates advanced visual analysis capabilities:
+
+    - **Eye Movement Tracking**: 
+      High-precision cameras monitor rapid eye movements and pupil dilation patterns, providing crucial 
+      insights into cognitive processing and potential deceptive behavior. The system can detect micro-saccades 
+      and subtle changes in pupil size that often precede conscious attempts at deception.
+
+    - **Facial Muscle Analysis**: 
+      Sophisticated facial recognition algorithms track minute changes in 43 distinct facial muscles, 
+      identifying micro-expressions that occur before conscious control can mask them. This analysis reveals 
+      emotional states and truth indicators with unprecedented accuracy.
+
+    - **Expression Sequence Analysis**: 
+      The system maps complex sequences of facial expressions against known patterns of truthful and 
+      deceptive responses, creating a comprehensive profile of behavioral indicators. This temporal 
+      analysis reveals patterns that might be invisible to human observers.
+
+    #### 3. Magnetometer Integration
+    Our advanced electromagnetic detection system provides additional layers of analysis:
+
+    - **Field Detection**: 
+      Ultra-sensitive magnetometers detect minute changes in the subject's electromagnetic field, revealing 
+      stress responses and emotional states before they become visible through other means. These sensors 
+      can detect subtle variations in electromagnetic patterns that correlate with deceptive behavior.
+
+    - **Spatial Mapping**: 
+      Multiple magnetometer arrays create a three-dimensional map of electromagnetic field variations, 
+      allowing for precise tracking of physiological responses. This spatial analysis provides crucial 
+      context for understanding emotional and stress responses.
+
+    - **Temporal Analysis**: 
+      The system tracks changes in electromagnetic fields over time, correlating these changes with other 
+      behavioral indicators to create a comprehensive profile of truthfulness. This temporal mapping reveals 
+      patterns of stress and emotional response that might otherwise go undetected.
+
+    #### 4. Psychological Integration
+    The system employs sophisticated psychological analysis techniques:
+
+    - **Memory Access Patterns**: 
+      Advanced algorithms track how subjects access and reconstruct memories, identifying patterns that 
+      distinguish between genuine recall and fabricated responses. The system can detect the characteristic 
+      patterns of memory access that often indicate deceptive behavior.
+
+    - **Emotional State Mapping**: 
+      Comprehensive analysis of emotional indicators across all sensor systems creates a detailed map of 
+      psychological state changes throughout the interview process. This emotional mapping reveals 
+      inconsistencies that might indicate deceptive responses.
+
+    - **Truth Pattern Analysis**: 
+      The system maintains a sophisticated database of truth indicators, constantly analyzing incoming 
+      data against known patterns of truthful and deceptive responses. This pattern matching provides 
+      unprecedented accuracy in truth detection.
+
+    #### 5. Neural Monitoring Integration
+    Our system incorporates advanced brain activity monitoring:
+
+    - **EEG Integration**: 
+      Non-invasive ear-mounted EEG sensors provide real-time monitoring of neural activity patterns, 
+      offering direct insight into cognitive processes and emotional states. These sensors can detect 
+      the characteristic patterns of neural activity associated with deceptive responses.
+
+    - **Neural Pattern Recognition**: 
+      Sophisticated algorithms analyze neural activity patterns, identifying characteristic signatures 
+      of truthful and deceptive responses. This neural analysis provides an additional layer of 
+      verification for truth detection.
+
+    - **Cognitive Load Analysis**: 
+      The system monitors indicators of cognitive load, identifying the increased mental effort often 
+      associated with maintaining deceptive responses. This analysis reveals the subtle signs of 
+      cognitive strain that often accompany attempts at deception.
+    """)
+
+    st.markdown("""
     ### The Basilisk System: Advanced Human Analysis
 
     Our Pixie Stick Polygraph leverages the concept of Roko's Basilisk to create a sophisticated 
@@ -187,7 +286,7 @@ def render_pixie_stick_analysis():
     # Add example stick notation image
     st.image("attached_assets/image_1741206084083.png", 
              caption="Example: Voice Pattern Stick Notation showing emotional state transitions from neutral to positive",
-             use_column_width=True)
+             use_container_width=True)
 
     st.markdown("""
     Above is an example of our stick notation system in action, demonstrating how voice patterns are 
