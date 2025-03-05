@@ -4,6 +4,7 @@ import plotly.graph_objects as go
 import plotly.express as px
 import numpy as np
 from datetime import datetime
+from PIL import Image
 
 def create_voice_analysis_visualization():
     """Create stick notation visualization for voice analysis"""
@@ -182,6 +183,22 @@ def render_pixie_stick_analysis():
 
     # Add voice analysis visualization
     st.markdown("### 🎵 Voice Pattern Analysis")
+
+    # Add example stick notation image
+    st.image("attached_assets/image_1741206084083.png", 
+             caption="Example: Voice Pattern Stick Notation showing emotional state transitions from neutral to positive",
+             use_column_width=True)
+
+    st.markdown("""
+    Above is an example of our stick notation system in action, demonstrating how voice patterns are 
+    transformed into color-coded vertical lines. The colors represent emotional states:
+    - Red bars indicate higher emotional intensity or potential stress
+    - Blue bars show calmer, more relaxed states
+    - Green transitions mark neutral emotional states
+
+    The height and spacing of these "sticks" provide additional insight into the speaker's psychological state.
+    """)
+
     st.plotly_chart(create_voice_analysis_visualization(), use_container_width=True)
 
     st.markdown("""
