@@ -1,11 +1,12 @@
 """Manages automatic updates of state indexes and routing chains with holographic optimization"""
 import numpy as np
 from datetime import datetime
-from typing import Dict, Optional, Tuple, List
+from typing import Dict, Optional, Tuple, List, Any
 import logging
 from utils.temporal_math_index import temporal_math_index, CoordinateIndex, BlochCoordinate
 from utils.babel_library_cache import holographic_cache
 from utils.compressed_library_cache import compressed_library_cache
+from utils.immutable_manager import ImmutableManager
 
 logger = logging.getLogger(__name__)
 
@@ -16,6 +17,39 @@ class ContentMapper:
         self.retrieval_cache = {}
         self.parallel_routes = {}
         self.staging_space = {}
+        self.immutable_manager = ImmutableManager()
+
+    def update_index_structure(self, paths_to_update: List[str], new_structure: Dict[str, Any]) -> bool:
+        """Update index structure with immutability check"""
+        try:
+            # Check and prepare paths for update
+            if not self.immutable_manager.prepare_for_update(paths_to_update):
+                logger.error("Failed to prepare paths for update")
+                return False
+
+            try:
+                # Perform the update
+                self._perform_index_update(new_structure)
+                logger.info("Successfully updated index structure")
+                return True
+            finally:
+                # Restore immutable flags
+                self.immutable_manager.restore_immutable(paths_to_update)
+
+        except Exception as e:
+            logger.error(f"Error updating index structure: {str(e)}")
+            return False
+
+    def _perform_index_update(self, new_structure: Dict[str, Any]):
+        """Internal method to perform the actual index update"""
+        # Update parallel routes
+        self.parallel_routes.update(new_structure.get('routes', {}))
+
+        # Update cache entries
+        self.retrieval_cache.update(new_structure.get('cache', {}))
+
+        # Update staging space
+        self.staging_space.update(new_structure.get('staging', {}))
 
     def retrieve_content(self, temporal_key: str) -> Optional[Dict]:
         """Retrieve content from staging or production using parallel holographic routes"""

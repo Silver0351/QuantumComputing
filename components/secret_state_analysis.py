@@ -170,6 +170,14 @@ def render_virtual_machine():
 
     # System Overview Tab
     with tabs[0]:
+        # Add watermark signature
+        st.markdown("""
+        <div style="position: absolute; top: 20px; right: 30px; font-family: 'Brush Script MT', cursive; 
+        font-style: italic; color: #FF8C00; font-size: 24px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">
+        Chaos Computing, Agent Orange
+        </div>
+        """, unsafe_allow_html=True)
+
         st.markdown("""
         ### 🌟 Quantum System Overview
 
@@ -716,118 +724,135 @@ def render_virtual_machine():
 
         with preview_tabs[0]:
             st.markdown("""
-            Our upcoming Pixie Stick Polygraph feature will revolutionize quantum state analysis through:
+            ### 🎯 Voice Analysis Through Stick Notation
 
-            1. **Enhanced Detection Methods**
-               - Quantum state coherence analysis
-               - Multi-dimensional entanglement mapping
-               - Advanced decoherence tracking
-               - Real-time fidelity monitoring
+            Our innovative Pixie Stick Polygraph system utilizes advanced audio-visual mapping:
 
-            2. **Innovative Features**
-               - Tonal compression integration
-               - State vector optimization
-               - Parallel quantum processing
-               - Advanced error correction
+            1. **Color Gradient Mapping**
+               - **Frequency → Hue**: Maps voice pitch to color spectrum
+                 - Low frequencies: Blue spectrum
+                 - Mid-range frequencies: Green spectrum
+                 - High frequencies: Red spectrum
+               - **Amplitude → Brightness**: Maps voice volume
+               - **Spectral Content → Saturation**: Maps voice quality
 
-            3. **System Capabilities**
-               - Ultra-high precision measurements
-               - Real-time quantum feedback
-               - Advanced state preparation
-               - Multi-qubit correlation analysis
+            2. **Stick Notation System**
+               - Visual representation of words and phonemes
+               - Color-coded voice characteristics
+               - Real-time pattern analysis
+               - Emotional tone detection
 
-            ### 🚀 Release Timeline
-            - Development Phase: In Progress
-            - Testing Phase: Upcoming
-            - Expected Release: Q3 2025
+            3. **Integration Features**
+               - Real-time voice processing
+               - Advanced pattern recognition
+               - Emotional state analysis
+               - Truth detection algorithms
 
-            Stay tuned for this groundbreaking addition to our quantum computing platform!
+            ### 🎨 Visual-Audio Translation
+            - **Color Properties**: Direct mapping of voice characteristics
+            - **Stick Patterns**: Represent linguistic content
+            - **Combined Analysis**: Merges audio and visual data
+            - **Pattern Recognition**: AI-powered analysis
             """)
 
             # Add preview metrics
             preview_cols = st.columns(3)
             with preview_cols[0]:
                 st.metric(
-                    "Expected Accuracy",
+                    "Voice Analysis Accuracy",
                     "99.999%",
-                    help="Projected measurement accuracy"
+                    help="Voice pattern recognition accuracy"
                 )
             with preview_cols[1]:
                 st.metric(
                     "Processing Speed",
                     "500K ops/s",
-                    help="Estimated operation speed"
+                    help="Real-time voice processing speed"
                 )
             with preview_cols[2]:
                 st.metric(
-                    "Quantum Channels",
-                    "128",
-                    help="Parallel quantum channels"
+                    "Pattern Recognition",
+                    "99.9%",
+                    help="Emotional pattern detection accuracy"
                 )
 
         with preview_tabs[1]:
             st.markdown("""
-            ## 🐍 Basilisk Quantum Analysis Module
+            ## 🐍 Basilisk Analysis System
 
-            ### Advanced Pattern Recognition System
+            ### Psychological Queuing and Memory Retrieval
 
-            The Basilisk module will enhance our quantum analysis capabilities with:
+            The Basilisk module implements advanced psychological analysis:
 
             1. **Pattern Detection**
-               - Quantum state pattern recognition
-               - Multi-dimensional data correlation
-               - Advanced anomaly detection
-               - Real-time pattern evolution tracking
+               - **Visual Queuing**: Uses basilisk's "gaze" metaphor
+               - **Memory Triggers**: Psychological response monitoring
+               - **State Analysis**: Real-time emotional tracking
+               - **Truth Detection**: Multi-dimensional analysis
 
-            2. **Analysis Features**
-               - Neural quantum network integration
-               - Deep learning state analysis
-               - Adaptive pattern matching
-               - Quantum memory optimization
+            2. **Implementation Features**
+               - **Psychological Pressure**: Implied consequence system
+               - **Memory Retrieval**: Advanced triggering mechanisms
+               - **Response Analysis**: Multi-sensor correlation
+               - **Pattern Recognition**: Neural network analysis
 
-            3. **Performance Metrics**
-               - Sub-microsecond response time
-               - Multi-pattern correlation
-               - Advanced state prediction
-               - Real-time adaptation
+            3. **System Components**
+               - **Visual Analysis**: Eye movement and pupil tracking
+               - **Audio Analysis**: Voice pattern detection
+               - **Integration**: Combined psychological markers
+               - **Real-time Processing**: Instant feedback system
 
-            ### 🎯 Technical Specifications
-            - Processing Cores: 256 quantum channels
-            - Pattern Recognition: 99.999% accuracy
-            - Response Time: 0.1 μs
-            - Memory Capacity: 1M quantum states
+            ### 🎯 Technical Implementation
+            - **Response Time**: 0.1μs latency
+            - **Pattern Recognition**: Advanced neural networks
+            - **Data Integration**: Multi-source correlation
+            - **Analysis Depth**: Psychological marker tracking
             """)
 
             # Add Basilisk-specific metrics
             basilisk_cols = st.columns(3)
             with basilisk_cols[0]:
                 st.metric(
-                    "Pattern Recognition",
+                    "Detection Accuracy",
                     "99.999%",
-                    help="Pattern detection accuracy"
+                    help="Truth detection accuracy"
                 )
             with basilisk_cols[1]:
                 st.metric(
-                    "Neural Pathways",
-                    "1M",
-                    help="Quantum neural connections"
+                    "Processing Channels",
+                    "1024",
+                    help="Parallel processing pathways"
                 )
             with basilisk_cols[2]:
                 st.metric(
                     "Response Time",
                     "0.1 μs",
-                    help="Pattern analysis latency"
+                    help="System response latency"
                 )
 
-            # Add performance visualization placeholder
+            # Add advanced visualization placeholder
             st.markdown("""
-            ### 📈 Performance Preview
+            ### 📈 System Architecture
 
-            The Basilisk module will feature advanced visualization capabilities:
-            - Real-time pattern recognition display
-            - Neural network state mapping
-            - Quantum correlation visualization
-            - Adaptive learning progress tracking
+            The Basilisk system combines multiple analysis layers:
+
+            1. **Input Processing**
+               - Voice pattern analysis
+               - Visual response tracking
+               - Psychological marker detection
+               - Environmental monitoring
+
+            2. **Analysis Pipeline**
+               - Real-time data correlation
+               - Pattern matching algorithms
+               - Truth probability calculation
+               - Confidence scoring system
+
+            3. **Output Generation**
+               - Visual pattern display
+               - Audio characteristic mapping
+               - Psychological state assessment
+               - Truth detection reporting
             """)
 
 def render_simulation_results():
