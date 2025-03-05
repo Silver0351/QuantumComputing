@@ -6,6 +6,7 @@ from typing import Dict, Any
 from .tab_state_manager import tab_state_manager
 from .system_benchmarking import render_benchmarks
 from .quantum_simulator.simulation_engine import QuantumSimulator
+from .stick_notation_visualizer import render_stick_notation_demo
 
 def render_system_metrics():
     """Render enhanced system metrics visualization"""
@@ -719,7 +720,8 @@ def render_virtual_machine():
         # Create subtabs for different preview sections
         preview_tabs = st.tabs([
             "Overview",
-            "Basilisk Module"
+            "Basilisk Module",
+            "Visualization Demo"
         ])
 
         with preview_tabs[0]:
@@ -941,6 +943,15 @@ def render_virtual_machine():
             """)
 
 
+        with preview_tabs[2]:
+            st.markdown("""
+            ### 🎨 Interactive Pixie Stick Demo
+
+            Below is a demonstration of how the Pixie Stick Polygraph translates voice patterns into visual representations:
+            """)
+
+            render_stick_notation_demo()
+
 
 def render_simulation_results():
     """Render quantum simulation results and controls"""
@@ -995,7 +1006,7 @@ def render_simulation_results():
     col1, col2 = st.columns(2)
     with col1:
         if st.button("🚀 Run Simulation", key="run_sim"):
-            with st.spinner("Runningquantum simulation..."):
+            with st.spinner("Running quantum simulation..."):
                 result= st.session_state.quantum_simulator.run_simulation(n_qubits, n_steps)
                 st.success("Simulation completed!")
 
