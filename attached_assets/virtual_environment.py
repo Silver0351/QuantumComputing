@@ -274,7 +274,7 @@ def render_initialization_tab():
     col1, col2 = st.columns(2)
     
     with col1:
-        st.markdown("##### 📊 System Status")
+        st.markdown("##### 📊 Core Metrics")
         st.metric(
             "Cache Hit Rate",
             "98.26%",
@@ -287,15 +287,9 @@ def render_initialization_tab():
             delta="+312%",
             help="Data throughput with pipe optimization"
         )
-        st.metric(
-            "Memory Efficiency",
-            "45%",
-            delta="-55%",
-            help="Reduced memory usage through optimization"
-        )
 
     with col2:
-        st.markdown("##### 🔄 Compression Metrics")
+        st.markdown("##### 🔄 Compression Performance")
         st.metric(
             "Hash Compression",
             "3000:1",
@@ -307,12 +301,6 @@ def render_initialization_tab():
             "4.5M:1",
             delta="2.25x",
             help="Total compression with all methods"
-        )
-        st.metric(
-            "Data Coherence",
-            "99.99%",
-            delta="+0.79%",
-            help="System data integrity"
         )
 
     # System Architecture Overview
@@ -330,11 +318,6 @@ def render_initialization_tab():
        - Tiered hash compression (3000:1)
        - Audio-visual encoding methods
        - Parquet-based storage optimization
-    
-    3. **Memory Management**
-       - Advanced pipe streaming (1,560 MB/s)
-       - Optimized cache system (98.26% hit rate)
-       - Efficient state reconstruction
     """)
     
     # Interactive Visualization
@@ -384,7 +367,6 @@ def render_initialization_tab():
     
     with control_col1:
         st.markdown("**Performance Settings**")
-        st.slider("Cache Size", 1, 10, 5, help="Adjust system cache allocation")
         st.slider("Processing Threads", 1, 8, 4, help="Configure parallel processing")
         
     with control_col2:
@@ -394,12 +376,6 @@ def render_initialization_tab():
             options=['Low', 'Medium', 'High', 'Ultra'],
             value='High',
             help="Set data compression intensity"
-        )
-        st.select_slider(
-            "Memory Priority",
-            options=['Speed', 'Balanced', 'Efficiency'],
-            value='Balanced',
-            help="Adjust memory management priority"
         )
 
 def render_virtual_environment():
