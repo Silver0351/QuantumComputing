@@ -694,8 +694,9 @@ def render_memory_visualization_tab():
     # Add verification
     if not verify_content_queue():
         st.error("Content queue system not properly initialized")
+        st.stop()
         return
-    
+
     stream_cache = st.session_state.content_stream_cache
     content_manager = st.session_state.content_manager
     
@@ -703,15 +704,7 @@ def render_memory_visualization_tab():
     logger.info("Starting memory visualization render")
     stream_cache.log_stream_event('start', 'memory_visualization', 'initializing')
     
-    # Process content queue with verification
-    mem_content = process_visualization_queue()
-    if mem_content:
-        logger.info(f"Memory content processed: {len(mem_content)} items")
-        stream_cache.log_stream_event('process', 'content_processed', 'success')
-    else:
-        logger.warning("No memory content available")
-        stream_cache.log_stream_event('process', 'content_processed', 'empty')
-
+    # Add title and description
     st.markdown("""
     ##### 🧠 Advanced Memory Processing Visualization
 
@@ -740,12 +733,14 @@ def render_memory_visualization_tab():
                 
                 if 'metrics' in content:
                     metrics = content['metrics']
-                    for metric, value in metrics.items():
-                        st.metric(
-                            f"{metric.replace('_', ' ').title()}",
-                            f"{value:.2f}" if isinstance(value, float) else value,
-                            help=f"{memory_type} {metric}"
-                        )
+                    col1, col2 = st.columns(2)
+                    for i, (metric, value) in enumerate(metrics.items()):
+                        with col1 if i % 2 == 0 else col2:
+                            st.metric(
+                                f"{metric.replace('_', ' ').title()}",
+                                f"{value:.2f}" if isinstance(value, float) else value,
+                                help=f"{memory_type} {metric}"
+                            )
                 display_status['success'] += 1
                 stream_cache.log_stream_event('display', memory_type, 'success')
             else:
@@ -756,10 +751,6 @@ def render_memory_visualization_tab():
             display_status['failed'] += 1
             logger.error(f"Error displaying {memory_type}: {str(e)}")
             stream_cache.log_stream_event('display', memory_type, 'error')
-
-    # Log display results 
-    stream_cache.log_stream_event('display', 'memory_content',
-                                f"Displayed {display_status['success']}/{len(memory_types)} items")
 
     # Display performance visualization
     vis_data = content_manager.get_visualization('memory_visualization', 'performance_metrics')
