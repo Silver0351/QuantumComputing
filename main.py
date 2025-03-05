@@ -149,7 +149,9 @@ def main():
         elif st.session_state.active_tab == "Network Architecture":
             render_network_architecture()
         elif st.session_state.active_tab == "Downloads":
-            st.title("Downloads") # Placeholder for download content
+            st.title("📥 Downloads")
+            from components.downloads_manager import render_downloads_section
+            render_downloads_section()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")

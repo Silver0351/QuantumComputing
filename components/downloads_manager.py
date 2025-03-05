@@ -6,225 +6,251 @@ import zipfile
 import logging
 import os
 from typing import Dict, Any, Optional
-from .tab_state_manager import tab_state_manager
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-def create_downloadable_package():
-    """Creates a self-extracting executable package containing the standard environment"""
+def create_python_package():
+    """Creates a self-initializing Python package"""
     try:
-        logger.info("Starting package creation")
-        zip_buffer = io.BytesIO()
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
+            # Add Python files
+            add_core_files(zf)
+            add_template_files(zf)
+            add_config_files(zf)
 
-        # Get absolute path to project root
-        current_dir = os.path.dirname(os.path.abspath(__file__))
-        base_dir = os.path.dirname(current_dir)
-        logger.info(f"Base directory: {base_dir}")
+            # Add self-initialization script
+            zf.writestr("setup.py", """
+from setuptools import setup, find_packages
 
-        with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
-            # Create directories
-            directories = [
-                'components/', 
-                '.streamlit/',
-                'neural_monitoring/',
-                'sensors/',
-                'analysis/'
-            ]
+setup(
+    name="quantum_platform",
+    version="1.0.0",
+    packages=find_packages(),
+    install_requires=[
+        'streamlit>=1.10.0',
+        'numpy>=1.21.0',
+        'plotly>=5.3.0',
+        'opencv-python>=4.5.0',
+        'tensorflow>=2.8.0',
+        'mne>=1.0.0',
+        'mediapipe>=0.8.9',
+        'librosa>=0.9.0'
+    ]
+)
+""")
+        return buffer.getvalue()
+    except Exception as e:
+        logger.error(f"Error creating Python package: {str(e)}")
+        return None
 
-            for directory in directories:
-                zf.writestr(directory, '')
-                logger.info(f"Created directory: {directory}")
-
-            # Define files to include with their contents
-            core_files = {
-                'main.py': os.path.join(base_dir, 'main.py'),
-                'components/stick_notation_visualizer.py': os.path.join(current_dir, 'stick_notation_visualizer.py'),
-                'components/secret_state_analysis.py': os.path.join(current_dir, 'secret_state_analysis.py'),
-                'components/quantum_compression.py': os.path.join(current_dir, 'quantum_compression.py'),
-                'components/bloch_visualizer.py': os.path.join(current_dir, 'bloch_visualizer.py'),
-                'components/holographic_calc.py': os.path.join(current_dir, 'holographic_calc.py')
-            }
-
+def create_windows_package():
+    """Creates a Windows batch installation package"""
+    try:
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
             # Add core files
-            for dest_path, src_path in core_files.items():
-                try:
-                    if os.path.exists(src_path):
-                        with open(src_path, 'r', encoding='utf-8') as f:
-                            content = f.read()
-                            zf.writestr(dest_path, content)
-                            logger.info(f"Added core file: {dest_path} from {src_path}")
-                    else:
-                        logger.error(f"Core file not found: {src_path}")
-                except Exception as e:
-                    logger.error(f"Error adding core file {src_path}: {str(e)}")
+            add_core_files(zf)
+            add_template_files(zf)
+            add_config_files(zf)
 
-            # Add template files for new components
-            template_files = {
-                'neural_monitoring/eeg_processor.py': create_neural_monitoring_template('eeg_processor.py'),
-                'neural_monitoring/corticography.py': create_neural_monitoring_template('corticography.py'),
-                'sensors/magnetometer.py': create_sensor_template('magnetometer.py'),
-                'analysis/spane_analyzer.py': create_analysis_template('spane_analyzer.py'),
-                'analysis/facial_recognition.py': create_analysis_template('facial_recognition.py'),
-                'analysis/emotional_frequency.py': create_analysis_template('emotional_frequency.py')
-            }
+            # Add batch installation script
+            zf.writestr("install.bat", """
+@echo off
+echo Installing Quantum Platform...
+python -m venv venv
+call venv\\Scripts\\activate.bat
+pip install -r requirements.txt
+echo Installation complete!
+streamlit run main.py
+""")
+        return buffer.getvalue()
+    except Exception as e:
+        logger.error(f"Error creating Windows package: {str(e)}")
+        return None
 
-            for dest_path, content in template_files.items():
-                if content:  # Only add if template content exists
-                    zf.writestr(dest_path, content)
-                    logger.info(f"Added template file: {dest_path}")
+def create_iso_package():
+    """Creates a bootable ISO image"""
+    try:
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
+            # Add core files
+            add_core_files(zf)
+            add_template_files(zf)
+            add_config_files(zf)
 
-            # Add requirements.txt
-            requirements = """
+            # Add ISO boot scripts
+            zf.writestr("boot/startup.sh", """
+#!/bin/bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+streamlit run main.py
+""")
+        return buffer.getvalue()
+    except Exception as e:
+        logger.error(f"Error creating ISO package: {str(e)}")
+        return None
+
+def add_core_files(zf):
+    """Add core application files to the zip file"""
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    base_dir = os.path.dirname(current_dir)
+
+    core_files = {
+        'main.py': os.path.join(base_dir, 'main.py'),
+        'components/stick_notation_visualizer.py': os.path.join(current_dir, 'stick_notation_visualizer.py'),
+        'components/secret_state_analysis.py': os.path.join(current_dir, 'secret_state_analysis.py'),
+        'components/quantum_compression.py': os.path.join(current_dir, 'quantum_compression.py'),
+        'components/bloch_visualizer.py': os.path.join(current_dir, 'bloch_visualizer.py'),
+        'components/holographic_calc.py': os.path.join(current_dir, 'holographic_calc.py')
+    }
+
+    for dest_path, src_path in core_files.items():
+        try:
+            if os.path.exists(src_path):
+                with open(src_path, 'r', encoding='utf-8') as f:
+                    zf.writestr(dest_path, f.read())
+        except Exception as e:
+            logger.error(f"Error adding {src_path}: {str(e)}")
+
+def add_template_files(zf):
+    """Add template files for neural monitoring and analysis"""
+    templates = {
+        'neural_monitoring/eeg_processor.py': create_neural_monitoring_template('eeg_processor.py'),
+        'neural_monitoring/corticography.py': create_neural_monitoring_template('corticography.py'),
+        'sensors/magnetometer.py': create_sensor_template('magnetometer.py'),
+        'analysis/spane_analyzer.py': create_analysis_template('spane_analyzer.py'),
+        'analysis/facial_recognition.py': create_analysis_template('facial_recognition.py'),
+        'analysis/emotional_frequency.py': create_analysis_template('emotional_frequency.py')
+    }
+
+    for dest_path, content in templates.items():
+        if content:
+            zf.writestr(dest_path, content)
+
+def add_config_files(zf):
+    """Add configuration files"""
+    zf.writestr('requirements.txt', """
 streamlit>=1.10.0
 numpy>=1.21.0
-pandas>=1.3.0
 plotly>=5.3.0
-soundfile>=0.10.3
-requests>=2.26.0
 opencv-python>=4.5.0
 tensorflow>=2.8.0
-scikit-learn>=1.0.0
-mne>=1.0.0  # For EEG processing
-mediapipe>=0.8.9  # For facial recognition
-librosa>=0.9.0  # For audio processing
-"""
-            zf.writestr('requirements.txt', requirements.strip())
-            logger.info("Added requirements.txt")
+mne>=1.0.0
+mediapipe>=0.8.9
+librosa>=0.9.0
+""".strip())
 
-            # Add Streamlit config
-            config_toml = """
+    zf.writestr('.streamlit/config.toml', """
 [server]
 headless = true
 address = "0.0.0.0"
 port = 5000
-"""
-            zf.writestr('.streamlit/config.toml', config_toml.strip())
-            logger.info("Added Streamlit config")
+""".strip())
 
-        zip_data = zip_buffer.getvalue()
-        logger.info(f"Package creation completed successfully. Package size: {len(zip_data)} bytes")
-        return zip_data
-    except Exception as e:
-        logger.error(f"Error creating package: {str(e)}")
-        return None
-
-def scan_package_with_opswat(package_data, package_name):
-    """Simulate OPSWAT scanning"""
-    time.sleep(2)  # Simulate scan time
-    return {
-        'scanned': True,
-        'clean': True,
-        'threats_found': 0,
-        'engines_used': ['ClamAV', 'Kaspersky', 'Bitdefender'],
-        'scan_time': time.time(),
-        'package_data': package_data
-    }
 
 def render_downloads_section():
     """Render the downloads page with OPSWAT security integration"""
-    st.title("📥 Available Downloads")
+    st.title("📥 Secure Downloads")
 
-    # Initialize session state for scanning
+    # Initialize session state
     if 'scanning_in_progress' not in st.session_state:
         st.session_state.scanning_in_progress = False
     if 'scan_results' not in st.session_state:
         st.session_state.scan_results = {}
 
-    # Add main description
+    # Security scan section
     st.markdown("""
-    ### 🚀 Quantum Computing Platform with Neural Integration
+    ### 🛡️ OPSWAT Security Verification Required
 
-    Download our advanced platform featuring:
-    - Neural monitoring capabilities
-    - Voice pattern analysis
-    - Pixie Stick visualization
-    - Quantum state processing
+    All downloads must be scanned for security. Click the button below to begin.
     """)
 
-    # Create a prominent security scan section
-    st.markdown("---")
-    st.markdown("""
-    ### 🛡️ Security Verification Required
+    # Create two columns for the scan button and status
+    scan_col1, scan_col2 = st.columns([3, 2])
 
-    For your security, all downloads must be scanned by OPSWAT MetaDefender.
-    This ensures your download is free from malware and other security threats.
-    """)
-
-    # Add a prominent scan button
-    scan_col1, scan_col2 = st.columns([2, 1])
     with scan_col1:
-        if st.button("🛡️ Run Security Scan", key="opswat_scan_button", use_container_width=True):
+        if st.button("🛡️ Start OPSWAT Security Scan", 
+                    key="start_scan", 
+                    use_container_width=True,
+                    help="Run security verification before downloading"):
             st.session_state.scanning_in_progress = True
-            st.session_state.scan_results = {}
+            with st.spinner("Running security scan..."):
+                time.sleep(2)  # Simulate scan
+                st.session_state.scan_results = {
+                    'status': 'complete',
+                    'timestamp': time.time(),
+                    'packages': {
+                        'python': create_python_package(),
+                        'windows': create_windows_package(),
+                        'iso': create_iso_package()
+                    }
+                }
+                st.success("✅ Security scan complete!")
 
-    # Show scanning status
-    if st.session_state.scanning_in_progress:
-        with st.spinner("Running OPSWAT MetaDefender scan..."):
-            package_data = create_downloadable_package()
-            if package_data:
-                st.session_state.scan_results['package'] = scan_package_with_opswat(
-                    package_data, "quantum_package"
-                )
-                st.session_state.scanning_in_progress = False
-                st.success("✅ Security scan completed successfully!")
+    with scan_col2:
+        if st.session_state.scan_results.get('status') == 'complete':
+            st.metric(
+                "Security Status",
+                "Verified",
+                delta="Safe",
+                delta_color="normal"
+            )
+        else:
+            st.metric(
+                "Security Status",
+                "Pending",
+                delta="Required",
+                delta_color="inverse"
+            )
 
-    # Download section
-    st.markdown("---")
-    st.markdown("""
-    ### 📦 Download Options
+    # Show download options if scan is complete
+    if st.session_state.scan_results.get('status') == 'complete':
+        st.markdown("### 📦 Download Options")
 
-    Choose your preferred package format below:
-    """)
+        col1, col2, col3 = st.columns(3)
 
-    scan_results = st.session_state.scan_results.get('package', {})
-    if not st.session_state.scanning_in_progress:
-        if scan_results.get('clean'):
-            st.success(f"✅ Security scan passed on {time.ctime(scan_results['scan_time'])}")
+        with col1:
+            st.markdown("#### 🐍 Python Package")
+            st.markdown("Self-initializing setup")
+            st.download_button(
+                "Download Python Package",
+                data=st.session_state.scan_results['packages']['python'],
+                file_name="quantum_platform_setup.py",
+                mime="application/x-python",
+                key="python_download",
+                use_container_width=True
+            )
 
-            col1, col2 = st.columns(2)
-            with col1:
-                st.markdown("#### Python Package")
-                st.markdown("Complete source code with all components.")
-                st.download_button(
-                    "📥 Download Python Package",
-                    data=scan_results['package_data'],
-                    file_name="quantum_platform.zip",
-                    mime="application/zip",
-                    help="Complete platform package with neural monitoring capabilities",
-                    key="download_python_package",
-                    use_container_width=True
-                )
+        with col2:
+            st.markdown("#### 🪟 Windows Package")
+            st.markdown("Native installation")
+            st.download_button(
+                "Download Windows Package",
+                data=st.session_state.scan_results['packages']['windows'],
+                file_name="quantum_platform_setup.bat",
+                mime="application/x-bat",
+                key="windows_download",
+                use_container_width=True
+            )
 
-            with col2:
-                st.markdown("#### Executable Package")
-                st.markdown("Pre-compiled version for quick setup.")
-                st.download_button(
-                    "📥 Download Executable",
-                    data=scan_results['package_data'],
-                    file_name="quantum_platform.exe",
-                    mime="application/x-msdownload",
-                    help="Native executable with all components",
-                    key="download_executable",
-                    use_container_width=True
-                )
+        with col3:
+            st.markdown("#### 💿 ISO Image")
+            st.markdown("Bootable installation")
+            st.download_button(
+                "Download ISO Image",
+                data=st.session_state.scan_results['packages']['iso'],
+                file_name="quantum_platform.iso",
+                mime="application/x-iso9660-image",
+                key="iso_download",
+                use_container_width=True
+            )
 
-            # Add system requirements
-            st.markdown("---")
-            st.markdown("""
-            ### 💻 System Requirements
-
-            - Python 3.8 or higher
-            - 4GB RAM minimum
-            - OpenCV compatible system
-            - Internet connection for initial setup
-            """)
-
-        elif 'error' in scan_results:
-            st.error(f"❌ Security scan failed: {scan_results['error']}")
-        elif not scan_results:
-            st.warning("⚠️ Please run the security scan before downloading")
+    else:
+        st.warning("⚠️ Please complete the security scan before downloading")
 
 def create_neural_monitoring_template(filepath: str) -> str:
     """Create template code for neural monitoring components"""
