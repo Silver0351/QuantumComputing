@@ -337,36 +337,19 @@ def render_initialization_tab():
             help="Set compression intensity"
         )
 
-    # Performance Visualization
-    st.markdown("#### 📈 Performance Overview")
-    
-    metrics_data = {
-        'Category': ['Processing', 'Compression', 'Memory'],
-        'Current': [0.98, 0.95, 0.92],
-        'Target': [1.0, 1.0, 1.0]
-    }
-    
+    # Basic Performance Chart
     fig = go.Figure()
     fig.add_trace(go.Bar(
         name='Current Performance',
-        x=metrics_data['Category'],
-        y=metrics_data['Current'],
+        x=['Processing', 'Compression', 'Memory'],
+        y=[0.98, 0.95, 0.92],
         marker_color='blue'
     ))
     
-    fig.add_trace(go.Bar(
-        name='Target Performance',
-        x=metrics_data['Category'],
-        y=metrics_data['Target'],
-        marker_color='green',
-        opacity=0.5
-    ))
-    
     fig.update_layout(
-        title="System Performance vs Targets",
+        title="System Performance Overview",
         xaxis_title="Component",
         yaxis_title="Efficiency",
-        barmode='group',
         height=400
     )
     
