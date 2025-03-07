@@ -115,7 +115,8 @@ def add_core_files(zf):
         'components/bloch_visualizer.py': os.path.join(current_dir, 'bloch_visualizer.py'),
         'components/holographic_calc.py': os.path.join(current_dir, 'holographic_calc.py'),
         'components/pixie_stick_analysis.py': os.path.join(current_dir, 'pixie_stick_analysis.py'),
-        'components/hash_decomposition.py': os.path.join(current_dir, 'hash_decomposition.py')
+        'components/hash_decomposition.py': os.path.join(current_dir, 'hash_decomposition.py'),
+        'components/downloads_manager.py': os.path.join(current_dir, 'downloads_manager.py')
     }
 
     for dest_path, src_path in core_files.items():
@@ -390,3 +391,6 @@ class EmotionalFrequencyAnalyzer:
 '''
     }
     return templates.get(filepath.split('/')[-1], '')
+
+if __name__ == "__main__":
+    render_downloads_section()
