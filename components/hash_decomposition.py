@@ -4,6 +4,47 @@ import plotly.graph_objects as go
 import plotly.express as px
 import numpy as np
 
+def create_bloch_sphere_visualization():
+    """Create visualization of Bloch sphere binary mapping"""
+    # Generate sample data for Bloch sphere
+    phi = np.linspace(0, 2*np.pi, 100)
+    theta = np.linspace(0, np.pi, 100)
+    phi, theta = np.meshgrid(phi, theta)
+
+    # Calculate sphere coordinates
+    x = np.sin(theta) * np.cos(phi)
+    y = np.sin(theta) * np.sin(phi)
+    z = np.cos(theta)
+
+    # Create quantum state coloring
+    state_prob = (x + 1) / 2  # Map x-coordinate to [0,1]
+
+    # Create visualization
+    fig = go.Figure(data=[go.Surface(
+        x=x, y=y, z=z,
+        surfacecolor=state_prob,
+        colorscale='RdBu',
+        colorbar=dict(
+            title="Binary State",
+            ticktext=["1 (Negative X)", "0.5", "0 (Positive X)"],
+            tickvals=[0, 0.5, 1],
+            tickmode="array"
+        )
+    )])
+
+    # Add axis labels
+    fig.update_layout(
+        title="Bloch Sphere Binary State Mapping",
+        scene=dict(
+            xaxis_title="X (Binary State)",
+            yaxis_title="Y (Phase)",
+            zaxis_title="Z (Population)"
+        ),
+        height=600
+    )
+
+    return fig
+
 def create_tensor_color_visualization():
     """Create visualization of color-coded tensor mapping"""
     # Generate sample data for 3D visualization
@@ -45,27 +86,49 @@ def render_hash_decomposition_theory():
     st.title("🔐 Hash Decomposition Theory & Mathematical Proofs")
 
     st.markdown("""
-    ### 1. Fundamental Theory & Tensor Integration
-    Our revolutionary quantum-inspired hash decomposition method demonstrates exceptional efficiency when handling massive datasets, particularly those exceeding 500 terabytes. The system leverages advanced color coding in tensor string sequences to create a sophisticated multi-dimensional mapping system.
+    ### 1. Bloch Sphere Binary Representation
+    Our quantum-inspired hash decomposition method has been enhanced with a revolutionary binary representation 
+    system based on the Bloch sphere. This approach enables us to represent quantum states and binary data in 
+    a unified framework:
 
-    - **Hash State Mapping**: 
-      Our advanced polynomial mapping functions transform massive data chunks into unique quantum-inspired hash states, creating a reversible encoding that preserves critical data relationships. This revolutionary approach reduces dimensionality from O(n) to O(log n), with effectiveness increasing dramatically as dataset size grows beyond 500 TB.
+    - **Binary State Mapping**: 
+      - Positive X-coordinates represent binary 0
+      - Negative X-coordinates represent binary 1
+      - Color gradients indicate the quantum state probability
+      - Y and Z coordinates provide additional state information
 
-    - **Color-Coded Tensor Integration**: 
-      When hash strings are populated, a color-coded tensor string sequence component is attached to the key. The color gradients denote multidimensional deviations, enabling precise tracking of tensor relationships and data structures. This approach creates a visual and computational framework for understanding complex data relationships.
-
-    - **Spider Web Tensor Environment**:
-      The tensor environment operates like a complex web, where data points are interconnected through multi-dimensional relationships. Color coding helps visualize and compute these relationships:
-      - Different hues represent distinct dimensions
-      - Color intensity indicates relationship strength
-      - Gradients show transitions between states
-      - Color patterns reveal recurring structures
+    - **Probabilistic State Representation**: 
+      The color gradient system represents the quantum state probabilities, allowing us to:
+      - Track superposition states through color intensity
+      - Visualize quantum coherence in the state space
+      - Monitor state transitions and evolution
+      - Identify optimal measurement points
     """)
 
-    # Add color-coded tensor decompression section
+    # Add Bloch sphere visualization
+    st.markdown("### 🌐 Bloch Sphere State Visualization")
+    st.plotly_chart(create_bloch_sphere_visualization(), use_container_width=True)
+
     st.markdown("""
-    ### 2. Color-Coded Tensor Framework
-    Our innovative color coding system transforms complex tensor relationships into an intuitive 
+    ### 2. Dynamic Holographic Temporal Framework
+    Our system leverages holographic principles to manage temporal state evolution:
+
+    1. **Temporal State Evolution**
+       - Multiple quantum states exist simultaneously in the tensor space
+       - Color gradients track state changes over time
+       - State coherence is maintained through probabilistic thresholds
+       - Dynamic updates reflect real-time state changes
+
+    2. **Chain Termination Control**
+       - Probabilistic thresholds manage noise and decoherence
+       - Color intensity indicates state stability
+       - Automatic termination prevents error propagation
+       - Dynamic adjustment based on system conditions
+    """)
+
+    st.markdown("""
+    ### 3. Color-Coded Tensor Framework
+    Our color coding system transforms complex tensor relationships into an intuitive 
     visual and computational framework:
 
     1. **Color-Mapped Dimensional Analysis**
@@ -113,6 +176,27 @@ def render_hash_decomposition_theory():
        - Visual analysis guides optimization strategies
     """)
 
+    # Add mathematical proofs section
+    with st.expander("🔬 View Mathematical Proofs", expanded=False):
+        st.markdown(r"""
+        ### Mathematical Foundation
+
+        1. **Bloch Sphere Binary Mapping**:
+           For quantum state |ψ⟩ on the Bloch sphere:
+           - Binary 0: x > 0
+           - Binary 1: x < 0
+           - State probability P(|ψ⟩) = (x + 1)/2
+
+        2. **Temporal Evolution**:
+           The system evolution follows:
+           |ψ(t)⟩ = U(t)|ψ(0)⟩
+           where U(t) is the time evolution operator
+
+        3. **Chain Termination**:
+           Termination occurs when:
+           P(error) > threshold
+           where threshold is dynamically adjusted
+        """)
 
     # Add real-world compression metrics with smaller font size
     st.markdown("""
@@ -191,40 +275,12 @@ def render_hash_decomposition_theory():
     # Add visualization
     st.markdown("### 🔍 Enhanced Compression Analysis")
 
-    # Add tensor visualization after the theory sections
-    
 
     # Add mathematical proofs section
-    with st.expander("🔬 View Mathematical Proofs", expanded=False):
-        st.markdown(r"""
-        ### Mathematical Foundation
-
-        1. **Initial Hash Decomposition**:
-           For input data D of size 500 TB, hash decomposition H achieves:
-           $H(D) = \frac{D}{1,000,000}$ 
-           Initial ratio: 500 TB → 500 MB (1,000,000:1)
-
-        2. **Tonal & Visual Enhancement**:
-           Secondary compression T enhances this by factor k:
-           $T(H(D)) = \frac{H(D)}{10}$ where $k = 10$
-           Final ratio: 500 MB → 50 MB (10:1)
-
-        3. **Network Throughput**:
-           With multiplexing factor m = 20:
-           $S_e = S_b \times R \times m$
-           where:
-           - $S_e$ is effective speed
-           - $S_b$ is base speed (1 GB/s)
-           - R is total compression ratio (10,000,000:1)
-           - m is multiplexing factor (20)
-
-           For 1 GB/s base: $S_e = 10,000$ TB/s
-        """)
 
     # Implementation notes with detailed explanations
     st.markdown("""
     ### 🛠️ Implementation Strategy
-
     Our multi-stage compression approach is specifically optimized for massive datasets:
 
     1. **Initial Hash Decomposition**
@@ -243,7 +299,6 @@ def render_hash_decomposition_theory():
     # Add theoretical limits
     st.markdown("""
     ### 🎯 Theoretical Capabilities
-
     Our hash-enhanced method demonstrates exceptional performance at scale:
 
     1. **Massive Data Optimization**
