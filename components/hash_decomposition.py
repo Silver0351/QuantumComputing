@@ -89,20 +89,24 @@ def render_hash_decomposition_theory():
     ### 1. Bloch Sphere Binary Representation
     Our quantum-inspired hash decomposition method has been enhanced with a revolutionary binary representation 
     system based on the Bloch sphere. This approach enables us to represent quantum states and binary data in 
-    a unified framework:
+    a unified framework that combines classical binary logic with quantum state properties.
 
     - **Binary State Mapping**: 
-      - Positive X-coordinates represent binary 0
-      - Negative X-coordinates represent binary 1
-      - Color gradients indicate the quantum state probability
-      - Y and Z coordinates provide additional state information
+      The system utilizes the Bloch sphere's x-axis coordinate system to represent binary states in a quantum-inspired context. 
+      When a quantum state is measured along the positive x-axis of the Bloch sphere, it represents a binary 0 state, 
+      providing a clear geometric interpretation of classical bits. Conversely, measurements along the negative x-axis 
+      indicate a binary 1 state, creating a natural mapping between quantum and classical information. The y and z 
+      coordinates of the Bloch sphere provide additional state information, enabling us to track phase relationships 
+      and population distributions within the quantum-inspired system.
 
     - **Probabilistic State Representation**: 
-      The color gradient system represents the quantum state probabilities, allowing us to:
-      - Track superposition states through color intensity
-      - Visualize quantum coherence in the state space
-      - Monitor state transitions and evolution
-      - Identify optimal measurement points
+      Our color gradient system implements a sophisticated method for representing quantum state probabilities 
+      throughout the computation process. By mapping color intensities to probability amplitudes, we can track 
+      superposition states with unprecedented clarity, allowing us to visualize quantum coherence as it evolves 
+      in the state space. This visualization enables real-time monitoring of state transitions and evolution, 
+      providing crucial insights into the quantum-inspired computation process. The system also identifies optimal 
+      measurement points by analyzing color gradient patterns, ensuring maximum information extraction from each 
+      quantum-inspired state.
     """)
 
     # Add Bloch sphere visualization
@@ -111,43 +115,55 @@ def render_hash_decomposition_theory():
 
     st.markdown("""
     ### 2. Dynamic Holographic Temporal Framework
-    Our system leverages holographic principles to manage temporal state evolution:
+    Our system leverages advanced holographic principles to manage the complex evolution of quantum-inspired states 
+    through time, creating a sophisticated framework for temporal state management.
 
     1. **Temporal State Evolution**
-       - Multiple quantum states exist simultaneously in the tensor space
-       - Color gradients track state changes over time
-       - State coherence is maintained through probabilistic thresholds
-       - Dynamic updates reflect real-time state changes
+       The framework maintains multiple quantum states simultaneously within the tensor space, creating a holographic 
+       representation of the system's evolution. Through carefully calibrated color gradients, we track state changes 
+       over time with exceptional precision, providing insights into the system's dynamics. State coherence is 
+       actively maintained through a series of probabilistic thresholds that monitor and adjust for quantum 
+       decoherence effects. Our dynamic update system reflects real-time state changes, enabling immediate 
+       response to evolving conditions within the quantum-inspired environment.
 
     2. **Chain Termination Control**
-       - Probabilistic thresholds manage noise and decoherence
-       - Color intensity indicates state stability
-       - Automatic termination prevents error propagation
-       - Dynamic adjustment based on system conditions
+       To maintain system stability and accuracy, we implement sophisticated probabilistic thresholds that 
+       actively manage noise and decoherence effects. The intensity of our color-coding system provides immediate 
+       visual feedback about state stability, allowing for rapid assessment of computational reliability. When 
+       noise levels threaten to compromise results, our automatic termination system intervenes to prevent error 
+       propagation through the computation chain. The system continuously performs dynamic adjustments based on 
+       real-time monitoring of system conditions, ensuring optimal performance throughout the computation process.
     """)
 
     st.markdown("""
     ### 3. Color-Coded Tensor Framework
-    Our color coding system transforms complex tensor relationships into an intuitive 
-    visual and computational framework:
+    Our innovative color coding system transforms complex tensor relationships into an intuitive visual and 
+    computational framework that enhances our understanding of multi-dimensional data interactions.
 
     1. **Color-Mapped Dimensional Analysis**
-       - Each dimension in our tensor space is assigned a unique color family
-       - Color intensity represents the strength of dimensional relationships
-       - Gradient transitions show smooth movements between dimensions
-       - Pattern recognition leverages natural color perception
+       Each dimension within our tensor space is assigned a distinct color family, creating a natural visual 
+       language for multi-dimensional analysis. The intensity of each color represents the strength of 
+       relationships between different dimensions, providing immediate insight into data coupling. Smooth 
+       gradient transitions between colors indicate continuous movements between dimensions, revealing the 
+       natural flow of information through the tensor space. Our pattern recognition system leverages human 
+       color perception capabilities to identify complex relationships that might be missed in traditional 
+       numerical analysis.
 
     2. **Chromatic Tensor Operations**
-       - Color gradients guide tensor operations through multi-dimensional space
-       - Hue variations mark transitions between different tensor dimensions
-       - Intensity levels indicate data density and relationship strength
-       - Color patterns reveal optimal processing pathways
+       The system employs color gradients as guides for tensor operations through multi-dimensional space, 
+       creating intuitive pathways for data transformation. Variations in color hue mark critical transition 
+       points between different tensor dimensions, highlighting important boundaries in the computation space. 
+       The intensity levels of our color coding scheme indicate data density and relationship strength, 
+       revealing the most significant pathways for information flow. Through careful analysis of color 
+       patterns, we identify optimal processing pathways that maximize computational efficiency.
 
     3. **Visual Pattern Recognition**
-       - Color sequences identify recurring tensor patterns
-       - Gradient flows show natural data pathways
-       - Color clustering reveals related data segments
-       - Visual matching enhances pattern detection
+       Our color sequence analysis identifies recurring tensor patterns, providing insights into the underlying 
+       structure of the data. The natural flow of color gradients reveals optimal pathways for data movement 
+       through the tensor space, guiding our optimization strategies. By analyzing color clustering patterns, 
+       we identify related data segments that might not be apparent through traditional analysis methods. 
+       The visual pattern matching capabilities of our system enhance our ability to detect and utilize 
+       complex relationships within the tensor space.
     """)
 
     # Add tensor visualization
@@ -277,6 +293,7 @@ def render_hash_decomposition_theory():
 
 
     # Add mathematical proofs section
+
 
     # Implementation notes with detailed explanations
     st.markdown("""
