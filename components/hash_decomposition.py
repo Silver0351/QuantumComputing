@@ -47,10 +47,11 @@ def create_bloch_sphere_visualization():
 
 def create_merkle_tensor_visualization():
     """Create visualization of color-coded Merkle tree tensor network"""
-    # Create tree structure with interpolation points
+    # Create tree structure with interpolation points and intermediate nodes
     levels = 4
     branching = 2
-    interpolation_points = 3  # Number of points between nodes
+    interpolation_points = 5  # Increased interpolation points
+    intermediate_nodes = 3  # Number of intermediate nodes per connection
     total_nodes = sum(branching**i for i in range(levels))
 
     # Generate node positions and interpolation points
@@ -63,28 +64,27 @@ def create_merkle_tensor_visualization():
     edge_y = []
     edge_z = []
 
+    # Main nodes
     for level in range(levels):
         nodes_in_level = branching**level
         for node in range(nodes_in_level):
             # Node positions with increased depth separation
             x_pos = (node - nodes_in_level/2 + 0.5) * (6/(nodes_in_level+1))
             y_pos = -(level * 3)  # Increased spacing between levels
-            z_pos = np.sin(node * np.pi/nodes_in_level) * 0.5  # Add slight z-variation for 3D effect
+            z_pos = np.sin(node * np.pi/nodes_in_level) * 0.5  # Add slight z-variation
 
             # Store node position
             x.append(x_pos)
             y.append(y_pos)
             z.append(z_pos)
 
-            # Calculate node properties based on tensor characteristics
-            tensor_dim = (levels - level) / levels  # Higher levels have more tensor dimensions
+            # Calculate node properties
+            tensor_dim = (levels - level) / levels
             quantum_state = np.cos(np.pi * node/nodes_in_level) * 0.5 + 0.5
             node_colors.append(quantum_state)
-
-            # Node size decreases with depth to create perspective
             node_sizes.append(30 * (1 - level/levels * 0.5))
 
-            # Create edges to children with interpolation points
+            # Create edges with intermediate nodes
             if level < levels-1:
                 child1 = 2**(level+1) + 2*node
                 child2 = child1 + 1
@@ -94,49 +94,63 @@ def create_merkle_tensor_visualization():
                     child1_y = -((level+1) * 3)
                     child1_z = np.sin(child1 * np.pi/(2**(level+1))) * 0.5
 
-                    # Add interpolation points for smooth curves
-                    for i in range(interpolation_points + 2):
-                        t = i / (interpolation_points + 1)
-                        # Bezier curve interpolation
-                        ix = x_pos * (1-t) + child1_x * t
+                    # Create intermediate nodes and connections
+                    for i in range(interpolation_points + 1):
+                        t = i / interpolation_points
+                        # Bezier curve with more pronounced curvature
+                        ix = x_pos * (1-t)**2 + child1_x * t**2
                         iy = y_pos * (1-t) + child1_y * t
-                        # Add curve in z-axis for better 3D effect
-                        iz = z_pos * (1-t) + child1_z * t + np.sin(np.pi * t) * 0.3
+                        iz = z_pos * (1-t) + child1_z * t + np.sin(np.pi * t) * 0.5
 
                         edge_x.append(ix)
                         edge_y.append(iy)
                         edge_z.append(iz)
+
+                        # Add intermediate nodes at key points
+                        if i > 0 and i < interpolation_points and i % 2 == 0:
+                            x.append(ix)
+                            y.append(iy)
+                            z.append(iz)
+                            node_colors.append(quantum_state * (1 - t))
+                            node_sizes.append(15)  # Smaller intermediate nodes
 
                 if child2 < total_nodes:
                     child2_x = (child2 - 2**(level+1)/2 + 0.5) * (6/(2**(level+1)+1))
                     child2_y = -((level+1) * 3)
                     child2_z = np.sin(child2 * np.pi/(2**(level+1))) * 0.5
 
-                    # Add interpolation points for smooth curves
-                    for i in range(interpolation_points + 2):
-                        t = i / (interpolation_points + 1)
-                        # Bezier curve interpolation
-                        ix = x_pos * (1-t) + child2_x * t
+                    # Create intermediate nodes and connections
+                    for i in range(interpolation_points + 1):
+                        t = i / interpolation_points
+                        # Bezier curve with more pronounced curvature
+                        ix = x_pos * (1-t)**2 + child2_x * t**2
                         iy = y_pos * (1-t) + child2_y * t
-                        # Add curve in z-axis for better 3D effect
-                        iz = z_pos * (1-t) + child2_z * t + np.sin(np.pi * t) * 0.3
+                        iz = z_pos * (1-t) + child2_z * t + np.sin(np.pi * t) * 0.5
 
                         edge_x.append(ix)
                         edge_y.append(iy)
                         edge_z.append(iz)
 
+                        # Add intermediate nodes at key points
+                        if i > 0 and i < interpolation_points and i % 2 == 0:
+                            x.append(ix)
+                            y.append(iy)
+                            z.append(iz)
+                            node_colors.append(quantum_state * (1 - t))
+                            node_sizes.append(15)  # Smaller intermediate nodes
+
     # Create the visualization
     fig = go.Figure()
 
-    # Add edges with enhanced visibility and smooth connections
+    # Add edges with enhanced visibility
     edge_trace = go.Scatter3d(
         x=edge_x, y=edge_y, z=edge_z,
         mode='lines',
         line=dict(
-            color='rgba(150,150,150,0.8)',  # Brighter color for better visibility
-            width=2  # Adjusted line width
+            color='rgba(150,150,150,0.8)',
+            width=2
         ),
-        opacity=0.9,  # Increased opacity
+        opacity=0.9,
         hoverinfo='none'
     )
     fig.add_trace(edge_trace)
@@ -163,13 +177,13 @@ def create_merkle_tensor_visualization():
             opacity=0.9,
             symbol='circle'
         ),
-        text=[f"Node {i}<br>Level: {level}<br>Tensor Dim: {(levels-level)/levels:.2f}<br>Quantum State: {node_colors[i]:.2f}" 
-              for i, level in enumerate(sum([[i]*2**i for i in range(levels)], []))],
+        text=[f"Node {i}<br>Tensor Dim: {color:.2f}" 
+              for i, color in enumerate(node_colors)],
         hoverinfo='text'
     )
     fig.add_trace(node_trace)
 
-    # Update layout with enhanced camera position and lighting
+    # Update layout with enhanced camera position
     fig.update_layout(
         title=dict(
             text="Color-Coded Merkle Tree Tensor Network",
@@ -182,11 +196,11 @@ def create_merkle_tensor_visualization():
             camera=dict(
                 up=dict(x=0, y=0, z=1),
                 center=dict(x=0, y=0, z=0),
-                eye=dict(x=2.0, y=2.0, z=1.5)  # Adjusted for better perspective
+                eye=dict(x=2.0, y=2.0, z=1.5)
             ),
-            aspectratio=dict(x=1.5, y=1, z=0.5)  # Modified aspect ratio
+            aspectratio=dict(x=1.5, y=1, z=0.5)
         ),
-        height=700,  # Increased height
+        height=700,
         showlegend=False,
         margin=dict(t=50, b=50, l=50, r=50)
     )
