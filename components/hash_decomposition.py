@@ -57,93 +57,130 @@ def create_merkle_tensor_visualization():
     y = []
     z = []
     node_colors = []
+    node_sizes = []
     edge_x = []
     edge_y = []
     edge_z = []
+    edge_colors = []
 
     for level in range(levels):
         nodes_in_level = branching**level
         for node in range(nodes_in_level):
-            # Node positions
-            x_pos = (node - nodes_in_level/2 + 0.5) * (4/(nodes_in_level+1))
-            y_pos = -(level * 2)
-            z_pos = 0
+            # Node positions with increased depth separation
+            x_pos = (node - nodes_in_level/2 + 0.5) * (6/(nodes_in_level+1))
+            y_pos = -(level * 3)  # Increased spacing between levels
+            z_pos = np.sin(node * np.pi/nodes_in_level) * 0.5  # Add slight z-variation for 3D effect
 
             # Store node position
             x.append(x_pos)
             y.append(y_pos)
             z.append(z_pos)
 
-            # Calculate node color based on tensor properties
+            # Calculate node properties based on tensor characteristics
             tensor_dim = (levels - level) / levels  # Higher levels have more tensor dimensions
             quantum_state = np.cos(np.pi * node/nodes_in_level) * 0.5 + 0.5
             node_colors.append(quantum_state)
 
-            # Create edges to children
+            # Node size decreases with depth to create perspective
+            node_sizes.append(30 * (1 - level/levels * 0.5))
+
+            # Create edges to children with gradient colors
             if level < levels-1:
                 child1 = 2**(level+1) + 2*node
                 child2 = child1 + 1
 
                 if child1 < total_nodes:
-                    child1_x = (child1 - 2**(level+1)/2 + 0.5) * (4/(2**(level+1)+1))
-                    child1_y = -((level+1) * 2)
+                    child1_x = (child1 - 2**(level+1)/2 + 0.5) * (6/(2**(level+1)+1))
+                    child1_y = -((level+1) * 3)
+                    child1_z = np.sin(child1 * np.pi/(2**(level+1))) * 0.5
+
                     edge_x.extend([x_pos, child1_x, None])
                     edge_y.extend([y_pos, child1_y, None])
-                    edge_z.extend([z_pos, 0, None])
+                    edge_z.extend([z_pos, child1_z, None])
+
+                    # Add edge colors based on tensor relationship strength
+                    edge_colors.extend([quantum_state, 
+                                     quantum_state * 0.8,  # Fade for depth effect
+                                     None])
 
                 if child2 < total_nodes:
-                    child2_x = (child2 - 2**(level+1)/2 + 0.5) * (4/(2**(level+1)+1))
-                    child2_y = -((level+1) * 2)
+                    child2_x = (child2 - 2**(level+1)/2 + 0.5) * (6/(2**(level+1)+1))
+                    child2_y = -((level+1) * 3)
+                    child2_z = np.sin(child2 * np.pi/(2**(level+1))) * 0.5
+
                     edge_x.extend([x_pos, child2_x, None])
                     edge_y.extend([y_pos, child2_y, None])
-                    edge_z.extend([z_pos, 0, None])
+                    edge_z.extend([z_pos, child2_z, None])
+
+                    edge_colors.extend([quantum_state, 
+                                     quantum_state * 0.8,  # Fade for depth effect
+                                     None])
 
     # Create the visualization
     fig = go.Figure()
 
-    # Add edges
-    fig.add_trace(go.Scatter3d(
+    # Add edges with gradient colors
+    edge_trace = go.Scatter3d(
         x=edge_x, y=edge_y, z=edge_z,
         mode='lines',
-        line=dict(color='rgba(100,100,100,0.5)', width=2),
+        line=dict(
+            color=edge_colors,
+            width=3,  # Increased line width
+            colorscale='Viridis'
+        ),
+        opacity=0.8,  # Increased opacity
         hoverinfo='none'
-    ))
+    )
+    fig.add_trace(edge_trace)
 
-    # Add nodes
-    fig.add_trace(go.Scatter3d(
+    # Add nodes with varying sizes
+    node_trace = go.Scatter3d(
         x=x, y=y, z=z,
         mode='markers',
         marker=dict(
-            size=20,
+            size=node_sizes,
             color=node_colors,
             colorscale='Viridis',
             colorbar=dict(
-                title="Quantum State & Tensor Dimension",
-                ticktext=["Low", "Medium", "High"],
+                title=dict(
+                    text="Quantum State & Tensor Dimension",
+                    font=dict(size=14)
+                ),
+                ticktext=["High Dimension", "Medium", "Low Dimension"],
                 tickvals=[0, 0.5, 1],
-                tickmode="array"
-            )
+                tickmode="array",
+                thickness=20,
+                len=0.8
+            ),
+            opacity=0.9,
+            symbol='circle'
         ),
-        text=[f"Node {i}<br>Tensor Dim: {(levels-level)/levels:.2f}" 
+        text=[f"Node {i}<br>Level: {level}<br>Tensor Dim: {(levels-level)/levels:.2f}<br>Quantum State: {node_colors[i]:.2f}" 
               for i, level in enumerate(sum([[i]*2**i for i in range(levels)], []))],
         hoverinfo='text'
-    ))
+    )
+    fig.add_trace(node_trace)
 
-    # Update layout
+    # Update layout with enhanced camera position and lighting
     fig.update_layout(
-        title="Color-Coded Merkle Tree Tensor Network",
+        title=dict(
+            text="Color-Coded Merkle Tree Tensor Network",
+            font=dict(size=20)
+        ),
         scene=dict(
-            xaxis_title="Tree Width",
-            yaxis_title="Tree Depth",
-            zaxis_title="Tensor Dimension",
+            xaxis_title=dict(text="Tree Width", font=dict(size=14)),
+            yaxis_title=dict(text="Tree Depth", font=dict(size=14)),
+            zaxis_title=dict(text="Tensor Dimension", font=dict(size=14)),
             camera=dict(
                 up=dict(x=0, y=0, z=1),
                 center=dict(x=0, y=0, z=0),
-                eye=dict(x=1.5, y=1.5, z=1.5)
-            )
+                eye=dict(x=2.0, y=2.0, z=1.5)  # Adjusted for better perspective
+            ),
+            aspectratio=dict(x=1.5, y=1, z=0.5)  # Modified aspect ratio
         ),
-        height=600,
-        showlegend=False
+        height=700,  # Increased height
+        showlegend=False,
+        margin=dict(t=50, b=50, l=50, r=50)
     )
 
     return fig
