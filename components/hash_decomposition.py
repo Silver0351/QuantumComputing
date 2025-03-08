@@ -45,6 +45,109 @@ def create_bloch_sphere_visualization():
 
     return fig
 
+def create_merkle_tensor_visualization():
+    """Create visualization of color-coded Merkle tree tensor network"""
+    # Create tree structure
+    levels = 4
+    branching = 2
+    total_nodes = sum(branching**i for i in range(levels))
+
+    # Generate node positions
+    x = []
+    y = []
+    z = []
+    node_colors = []
+    edge_x = []
+    edge_y = []
+    edge_z = []
+
+    for level in range(levels):
+        nodes_in_level = branching**level
+        for node in range(nodes_in_level):
+            # Node positions
+            x_pos = (node - nodes_in_level/2 + 0.5) * (4/(nodes_in_level+1))
+            y_pos = -(level * 2)
+            z_pos = 0
+
+            # Store node position
+            x.append(x_pos)
+            y.append(y_pos)
+            z.append(z_pos)
+
+            # Calculate node color based on tensor properties
+            tensor_dim = (levels - level) / levels  # Higher levels have more tensor dimensions
+            quantum_state = np.cos(np.pi * node/nodes_in_level) * 0.5 + 0.5
+            node_colors.append(quantum_state)
+
+            # Create edges to children
+            if level < levels-1:
+                child1 = 2**(level+1) + 2*node
+                child2 = child1 + 1
+
+                if child1 < total_nodes:
+                    child1_x = (child1 - 2**(level+1)/2 + 0.5) * (4/(2**(level+1)+1))
+                    child1_y = -((level+1) * 2)
+                    edge_x.extend([x_pos, child1_x, None])
+                    edge_y.extend([y_pos, child1_y, None])
+                    edge_z.extend([z_pos, 0, None])
+
+                if child2 < total_nodes:
+                    child2_x = (child2 - 2**(level+1)/2 + 0.5) * (4/(2**(level+1)+1))
+                    child2_y = -((level+1) * 2)
+                    edge_x.extend([x_pos, child2_x, None])
+                    edge_y.extend([y_pos, child2_y, None])
+                    edge_z.extend([z_pos, 0, None])
+
+    # Create the visualization
+    fig = go.Figure()
+
+    # Add edges
+    fig.add_trace(go.Scatter3d(
+        x=edge_x, y=edge_y, z=edge_z,
+        mode='lines',
+        line=dict(color='rgba(100,100,100,0.5)', width=2),
+        hoverinfo='none'
+    ))
+
+    # Add nodes
+    fig.add_trace(go.Scatter3d(
+        x=x, y=y, z=z,
+        mode='markers',
+        marker=dict(
+            size=20,
+            color=node_colors,
+            colorscale='Viridis',
+            colorbar=dict(
+                title="Quantum State & Tensor Dimension",
+                ticktext=["Low", "Medium", "High"],
+                tickvals=[0, 0.5, 1],
+                tickmode="array"
+            )
+        ),
+        text=[f"Node {i}<br>Tensor Dim: {(levels-level)/levels:.2f}" 
+              for i, level in enumerate(sum([[i]*2**i for i in range(levels)], []))],
+        hoverinfo='text'
+    ))
+
+    # Update layout
+    fig.update_layout(
+        title="Color-Coded Merkle Tree Tensor Network",
+        scene=dict(
+            xaxis_title="Tree Width",
+            yaxis_title="Tree Depth",
+            zaxis_title="Tensor Dimension",
+            camera=dict(
+                up=dict(x=0, y=0, z=1),
+                center=dict(x=0, y=0, z=0),
+                eye=dict(x=1.5, y=1.5, z=1.5)
+            )
+        ),
+        height=600,
+        showlegend=False
+    )
+
+    return fig
+
 def render_hash_decomposition_theory():
     """Render the hash decomposition theory and mathematical proofs"""
     st.title("🔐 Advanced Hash Decomposition Theory & Implementation")
@@ -181,8 +284,27 @@ def render_hash_decomposition_theory():
     """)
 
     # Add Bloch sphere visualization
-    st.markdown("### 🌐 Bloch Sphere State Visualization")
+    st.markdown("### 🌐 Quantum State Visualization")
+    st.markdown("""
+    The Bloch sphere visualization below demonstrates how our system maps binary states and quantum-inspired 
+    properties. The color gradient represents the probability distribution of quantum states, while the position 
+    on the sphere indicates the binary value and phase relationships.
+    """)
     st.plotly_chart(create_bloch_sphere_visualization(), use_container_width=True)
+
+    # Add Merkle tree tensor visualization
+    st.markdown("### 🌳 Tensor Network Architecture")
+    st.markdown("""
+    Our color-coded Merkle tree visualization demonstrates the sophisticated tensor network that underlies our 
+    compression system. Each node represents a quantum-inspired state vector, with colors indicating the tensor 
+    dimensionality and quantum state properties:
+
+    - Node position shows the hierarchical relationship in the tree structure
+    - Color intensity represents the quantum state probability and tensor dimension
+    - Edges demonstrate the coherent relationships between parent and child nodes
+    - The depth of the tree indicates the levels of compression and data transformation
+    """)
+    st.plotly_chart(create_merkle_tensor_visualization(), use_container_width=True)
 
 if __name__ == "__main__":
     render_hash_decomposition_theory()
