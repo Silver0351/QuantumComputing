@@ -47,12 +47,13 @@ def create_bloch_sphere_visualization():
 
 def create_merkle_tensor_visualization():
     """Create visualization of color-coded Merkle tree tensor network"""
-    # Create tree structure
+    # Create tree structure with interpolation points
     levels = 4
     branching = 2
+    interpolation_points = 3  # Number of points between nodes
     total_nodes = sum(branching**i for i in range(levels))
 
-    # Generate node positions
+    # Generate node positions and interpolation points
     x = []
     y = []
     z = []
@@ -83,7 +84,7 @@ def create_merkle_tensor_visualization():
             # Node size decreases with depth to create perspective
             node_sizes.append(30 * (1 - level/levels * 0.5))
 
-            # Create edges to children with gradient colors
+            # Create edges to children with interpolation points
             if level < levels-1:
                 child1 = 2**(level+1) + 2*node
                 child2 = child1 + 1
@@ -93,25 +94,41 @@ def create_merkle_tensor_visualization():
                     child1_y = -((level+1) * 3)
                     child1_z = np.sin(child1 * np.pi/(2**(level+1))) * 0.5
 
-                    # Add line segments for the first child connection
-                    edge_x.extend([x_pos, child1_x])
-                    edge_y.extend([y_pos, child1_y])
-                    edge_z.extend([z_pos, child1_z])
+                    # Add interpolation points for smooth curves
+                    for i in range(interpolation_points + 2):
+                        t = i / (interpolation_points + 1)
+                        # Bezier curve interpolation
+                        ix = x_pos * (1-t) + child1_x * t
+                        iy = y_pos * (1-t) + child1_y * t
+                        # Add curve in z-axis for better 3D effect
+                        iz = z_pos * (1-t) + child1_z * t + np.sin(np.pi * t) * 0.3
+
+                        edge_x.append(ix)
+                        edge_y.append(iy)
+                        edge_z.append(iz)
 
                 if child2 < total_nodes:
                     child2_x = (child2 - 2**(level+1)/2 + 0.5) * (6/(2**(level+1)+1))
                     child2_y = -((level+1) * 3)
                     child2_z = np.sin(child2 * np.pi/(2**(level+1))) * 0.5
 
-                    # Add line segments for the second child connection
-                    edge_x.extend([x_pos, child2_x])
-                    edge_y.extend([y_pos, child2_y])
-                    edge_z.extend([z_pos, child2_z])
+                    # Add interpolation points for smooth curves
+                    for i in range(interpolation_points + 2):
+                        t = i / (interpolation_points + 1)
+                        # Bezier curve interpolation
+                        ix = x_pos * (1-t) + child2_x * t
+                        iy = y_pos * (1-t) + child2_y * t
+                        # Add curve in z-axis for better 3D effect
+                        iz = z_pos * (1-t) + child2_z * t + np.sin(np.pi * t) * 0.3
+
+                        edge_x.append(ix)
+                        edge_y.append(iy)
+                        edge_z.append(iz)
 
     # Create the visualization
     fig = go.Figure()
 
-    # Add edges with enhanced visibility
+    # Add edges with enhanced visibility and smooth connections
     edge_trace = go.Scatter3d(
         x=edge_x, y=edge_y, z=edge_z,
         mode='lines',
