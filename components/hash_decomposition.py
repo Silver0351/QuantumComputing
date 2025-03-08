@@ -67,16 +67,25 @@ def create_merkle_tensor_visualization():
     # Main nodes
     for level in range(levels):
         nodes_in_level = branching**level
+        level_nodes_x = []  # Store x positions for cross connections
+        level_nodes_y = []  # Store y positions for cross connections
+        level_nodes_z = []  # Store z positions for cross connections
+
         for node in range(nodes_in_level):
             # Node positions with increased depth separation
             x_pos = (node - nodes_in_level/2 + 0.5) * (6/(nodes_in_level+1))
             y_pos = -(level * 3)  # Increased spacing between levels
             z_pos = np.sin(node * np.pi/nodes_in_level) * 0.5
 
-            # Store node position
+            # Store node position for main structure
             x.append(x_pos)
             y.append(y_pos)
             z.append(z_pos)
+
+            # Store positions for cross connections
+            level_nodes_x.append(x_pos)
+            level_nodes_y.append(y_pos)
+            level_nodes_z.append(z_pos)
 
             # Calculate node properties
             tensor_dim = (levels - level) / levels
@@ -142,6 +151,28 @@ def create_merkle_tensor_visualization():
                             # Smaller nodes along the path, slightly larger at endpoints
                             node_size = 15 if i < interpolation_points else 20
                             node_sizes.append(node_size)
+
+        # Add cross connections within each level
+        if level > 0:
+            for i in range(len(level_nodes_x) - 1):
+                # Create curved cross connections between adjacent nodes
+                for t in np.linspace(0, 1, 5):
+                    # Add curve to cross connections
+                    ix = level_nodes_x[i] * (1-t) + level_nodes_x[i+1] * t
+                    iy = level_nodes_y[i] * (1-t) + level_nodes_y[i+1] * t
+                    iz = level_nodes_z[i] * (1-t) + level_nodes_z[i+1] * t + np.sin(np.pi * t) * 0.3
+
+                    edge_x.append(ix)
+                    edge_y.append(iy)
+                    edge_z.append(iz)
+
+                    # Add small nodes along cross connections
+                    if 0 < t < 1 and t % 0.25 == 0:
+                        x.append(ix)
+                        y.append(iy)
+                        z.append(iz)
+                        node_colors.append(quantum_state * 0.8)
+                        node_sizes.append(12)  # Smaller nodes for cross connections
 
     # Create the visualization
     fig = go.Figure()
