@@ -50,8 +50,8 @@ def create_merkle_tensor_visualization():
     # Create tree structure with interpolation points and intermediate nodes
     levels = 4
     branching = 2
-    interpolation_points = 5  # Increased interpolation points
-    intermediate_nodes = 3  # Number of intermediate nodes per connection
+    interpolation_points = 8  # Increased interpolation points
+    intermediate_nodes = 4  # More intermediate nodes per connection
     total_nodes = sum(branching**i for i in range(levels))
 
     # Generate node positions and interpolation points
@@ -71,7 +71,7 @@ def create_merkle_tensor_visualization():
             # Node positions with increased depth separation
             x_pos = (node - nodes_in_level/2 + 0.5) * (6/(nodes_in_level+1))
             y_pos = -(level * 3)  # Increased spacing between levels
-            z_pos = np.sin(node * np.pi/nodes_in_level) * 0.5  # Add slight z-variation
+            z_pos = np.sin(node * np.pi/nodes_in_level) * 0.5
 
             # Store node position
             x.append(x_pos)
@@ -106,13 +106,15 @@ def create_merkle_tensor_visualization():
                         edge_y.append(iy)
                         edge_z.append(iz)
 
-                        # Add intermediate nodes at key points
-                        if i > 0 and i < interpolation_points and i % 2 == 0:
+                        # Add intermediate nodes at regular intervals and curve endpoints
+                        if (i > 0 and i < interpolation_points and i % 2 == 0) or i == interpolation_points:
                             x.append(ix)
                             y.append(iy)
                             z.append(iz)
                             node_colors.append(quantum_state * (1 - t))
-                            node_sizes.append(15)  # Smaller intermediate nodes
+                            # Smaller nodes along the path, slightly larger at endpoints
+                            node_size = 15 if i < interpolation_points else 20
+                            node_sizes.append(node_size)
 
                 if child2 < total_nodes:
                     child2_x = (child2 - 2**(level+1)/2 + 0.5) * (6/(2**(level+1)+1))
@@ -131,13 +133,15 @@ def create_merkle_tensor_visualization():
                         edge_y.append(iy)
                         edge_z.append(iz)
 
-                        # Add intermediate nodes at key points
-                        if i > 0 and i < interpolation_points and i % 2 == 0:
+                        # Add intermediate nodes at regular intervals and curve endpoints
+                        if (i > 0 and i < interpolation_points and i % 2 == 0) or i == interpolation_points:
                             x.append(ix)
                             y.append(iy)
                             z.append(iz)
                             node_colors.append(quantum_state * (1 - t))
-                            node_sizes.append(15)  # Smaller intermediate nodes
+                            # Smaller nodes along the path, slightly larger at endpoints
+                            node_size = 15 if i < interpolation_points else 20
+                            node_sizes.append(node_size)
 
     # Create the visualization
     fig = go.Figure()
@@ -155,7 +159,7 @@ def create_merkle_tensor_visualization():
     )
     fig.add_trace(edge_trace)
 
-    # Add nodes with varying sizes and enhanced colors
+    # Add nodes with varying sizes
     node_trace = go.Scatter3d(
         x=x, y=y, z=z,
         mode='markers',
