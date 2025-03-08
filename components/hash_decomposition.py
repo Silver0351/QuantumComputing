@@ -61,7 +61,6 @@ def create_merkle_tensor_visualization():
     edge_x = []
     edge_y = []
     edge_z = []
-    edge_colors = []
 
     for level in range(levels):
         nodes_in_level = branching**level
@@ -94,41 +93,38 @@ def create_merkle_tensor_visualization():
                     child1_y = -((level+1) * 3)
                     child1_z = np.sin(child1 * np.pi/(2**(level+1))) * 0.5
 
+                    # Add line segments for the first child connection
                     edge_x.extend([x_pos, child1_x])
                     edge_y.extend([y_pos, child1_y])
                     edge_z.extend([z_pos, child1_z])
-
-                    # Create continuous color gradient for edges
-                    edge_colors.extend([quantum_state, quantum_state * 0.8])
 
                 if child2 < total_nodes:
                     child2_x = (child2 - 2**(level+1)/2 + 0.5) * (6/(2**(level+1)+1))
                     child2_y = -((level+1) * 3)
                     child2_z = np.sin(child2 * np.pi/(2**(level+1))) * 0.5
 
+                    # Add line segments for the second child connection
                     edge_x.extend([x_pos, child2_x])
                     edge_y.extend([y_pos, child2_y])
                     edge_z.extend([z_pos, child2_z])
 
-                    edge_colors.extend([quantum_state, quantum_state * 0.8])
-
     # Create the visualization
     fig = go.Figure()
 
-    # Add edges with gradient colors
+    # Add edges with enhanced visibility
     edge_trace = go.Scatter3d(
         x=edge_x, y=edge_y, z=edge_z,
         mode='lines',
         line=dict(
-            color='rgba(100,100,100,0.5)',  # Fixed color for edges
-            width=3  # Increased line width
+            color='rgba(150,150,150,0.8)',  # Brighter color for better visibility
+            width=2  # Adjusted line width
         ),
-        opacity=0.8,  # Increased opacity
+        opacity=0.9,  # Increased opacity
         hoverinfo='none'
     )
     fig.add_trace(edge_trace)
 
-    # Add nodes with varying sizes
+    # Add nodes with varying sizes and enhanced colors
     node_trace = go.Scatter3d(
         x=x, y=y, z=z,
         mode='markers',
