@@ -94,27 +94,23 @@ def create_merkle_tensor_visualization():
                     child1_y = -((level+1) * 3)
                     child1_z = np.sin(child1 * np.pi/(2**(level+1))) * 0.5
 
-                    edge_x.extend([x_pos, child1_x, None])
-                    edge_y.extend([y_pos, child1_y, None])
-                    edge_z.extend([z_pos, child1_z, None])
+                    edge_x.extend([x_pos, child1_x])
+                    edge_y.extend([y_pos, child1_y])
+                    edge_z.extend([z_pos, child1_z])
 
-                    # Add edge colors based on tensor relationship strength
-                    edge_colors.extend([quantum_state, 
-                                     quantum_state * 0.8,  # Fade for depth effect
-                                     None])
+                    # Create continuous color gradient for edges
+                    edge_colors.extend([quantum_state, quantum_state * 0.8])
 
                 if child2 < total_nodes:
                     child2_x = (child2 - 2**(level+1)/2 + 0.5) * (6/(2**(level+1)+1))
                     child2_y = -((level+1) * 3)
                     child2_z = np.sin(child2 * np.pi/(2**(level+1))) * 0.5
 
-                    edge_x.extend([x_pos, child2_x, None])
-                    edge_y.extend([y_pos, child2_y, None])
-                    edge_z.extend([z_pos, child2_z, None])
+                    edge_x.extend([x_pos, child2_x])
+                    edge_y.extend([y_pos, child2_y])
+                    edge_z.extend([z_pos, child2_z])
 
-                    edge_colors.extend([quantum_state, 
-                                     quantum_state * 0.8,  # Fade for depth effect
-                                     None])
+                    edge_colors.extend([quantum_state, quantum_state * 0.8])
 
     # Create the visualization
     fig = go.Figure()
@@ -124,9 +120,8 @@ def create_merkle_tensor_visualization():
         x=edge_x, y=edge_y, z=edge_z,
         mode='lines',
         line=dict(
-            color=edge_colors,
-            width=3,  # Increased line width
-            colorscale='Viridis'
+            color='rgba(100,100,100,0.5)',  # Fixed color for edges
+            width=3  # Increased line width
         ),
         opacity=0.8,  # Increased opacity
         hoverinfo='none'
