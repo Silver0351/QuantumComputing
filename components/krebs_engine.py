@@ -160,7 +160,7 @@ def create_energy_flow_diagram():
                     "rgba(148, 103, 189, 0.4)",
                     "rgba(140, 86, 75, 0.4)",
                     "rgba(227, 119, 194, 0.4)"]
-    ))])
+        ))])
 
     fig.update_layout(
         title=dict(
@@ -220,34 +220,55 @@ def render_krebs_engine_analysis():
         st.plotly_chart(create_energy_flow_diagram(), use_container_width=True)
         st.markdown("""
         The energy flow diagram above illustrates the distribution and transformation of energy throughout 
-        the system, with detailed efficiency metrics at each stage:
+        the system, with detailed efficiency metrics at each stage. The Sankey diagram provides a visual 
+        representation of how energy flows through different components and the efficiency of each conversion process.
 
         **System Efficiency Breakdown:**
+
         1. **Input Stage (Air Intake → Filtration)**
-           - Initial power input: 1.0 kW
-           - Air intake efficiency: 95% (0.95 kW throughput)
-           - Filtration efficiency: 92% (0.87 kW throughput)
-           - Primary losses: Pressure drops and filtration resistance
+           The initial stage of our system begins with a power input of 1.0 kilowatts (kW). The air intake system 
+           operates at a remarkable 95% efficiency, successfully transferring 0.95 kW of power through its processes. 
+           Following this, the filtration system maintains a 92% efficiency rate, effectively processing 0.87 kW of 
+           the incoming energy. The primary energy losses at this stage result from necessary pressure drops across 
+           filters and the inherent resistance in the filtration media. These losses are minimized through careful 
+           engineering of flow paths and selection of optimal filtration materials.
 
         2. **Processing Stage (Reaction Chamber → Heat Exchange)**
-           - Reaction chamber efficiency: 85% (0.74 kW throughput)
-           - Heat exchange efficiency: 78% (0.58 kW throughput)
-           - Losses: Chemical conversion and thermal transfer inefficiencies
+           Within the reaction chamber, we achieve an 85% efficiency rate, successfully utilizing 0.74 kW of the 
+           incoming energy for chemical conversions. The heat exchange system then operates at 78% efficiency, 
+           managing 0.58 kW of thermal energy transfer. Energy losses in this stage primarily occur during chemical 
+           conversion processes and thermal transfer operations. These losses are carefully managed through catalytic 
+           optimization and advanced heat exchanger design, ensuring maximum energy recovery while maintaining 
+           reaction stability.
 
         3. **Output Stage (Power Generation → Cabin Air)**
-           - Power generation efficiency: 65% (0.52 kW output)
-           - Cabin air system efficiency: 90% (recycled to intake)
-           - Waste heat recovery: 25% (0.22 kW recovered)
+           The power generation system operates at 65% efficiency, producing 0.52 kW of usable power output. The 
+           cabin air system achieves 90% efficiency in recycling the processed air back to the intake stage, 
+           creating a highly efficient closed loop. Additionally, our waste heat recovery system captures 25% of 
+           the otherwise lost thermal energy, reclaiming 0.22 kW for useful purposes. This multi-stage recovery 
+           approach significantly enhances the overall system efficiency.
 
         **Key Performance Indicators:**
-        - **Total System Efficiency:** 52% (output power / input power)
-        - **Heat Recovery Rate:** 25% of waste heat recaptured
-        - **Net Energy Conservation:** 77% (system efficiency + heat recovery)
 
-        This closed-loop system demonstrates high efficiency for a spacecraft environment, 
-        with significant energy recovery through waste heat utilization and air recycling.
-        The efficiency values account for both thermodynamic limitations and practical 
-        engineering constraints in zero-gravity conditions.
+        The system demonstrates exceptional performance across several critical metrics:
+
+        - The total system efficiency reaches 52%, representing the ratio of useful power output (0.52 kW) to 
+          initial power input (1.0 kW). This efficiency level is particularly impressive for a spacecraft 
+          environmental system operating under zero-gravity conditions.
+
+        - Our heat recovery system successfully recaptures 25% of waste heat that would otherwise be lost, 
+          significantly improving the overall energy utilization of the system. This recovered energy is 
+          redirected to support various thermal management needs throughout the spacecraft.
+
+        - The net energy conservation achieves 77% when combining the system's operational efficiency with 
+          heat recovery capabilities. This high conservation rate ensures optimal use of available energy 
+          resources in the space environment, where energy management is critically important.
+
+        This closed-loop system has been specifically engineered for spacecraft applications, where resource 
+        conservation is paramount. The achieved efficiency values reflect a careful balance between 
+        thermodynamic limitations and practical engineering constraints in the zero-gravity environment. The 
+        system's ability to maintain such high efficiency while managing multiple simultaneous processes 
+        demonstrates its sophistication and effectiveness in space applications.
         """)
 
     st.markdown("""
