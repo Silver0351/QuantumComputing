@@ -58,46 +58,196 @@ def create_reaction_cycle_visualization():
 
     return fig
 
+def create_spacecraft_integration_diagram():
+    """Create visualization of spacecraft integration system"""
+    fig = go.Figure()
+
+    # Define spacecraft components
+    components = [
+        {'name': 'Cabin Air', 'x': 0, 'y': 0, 'z': 0},
+        {'name': 'Filtration System', 'x': 1, 'y': 0, 'z': 0},
+        {'name': 'Engine Intake', 'x': 2, 'y': 0, 'z': 0},
+        {'name': 'Reaction Chamber', 'x': 2, 'y': 1, 'z': 0},
+        {'name': 'Output Processing', 'x': 1, 'y': 1, 'z': 0},
+        {'name': 'Air Recycling', 'x': 0, 'y': 1, 'z': 0}
+    ]
+
+    # Create nodes
+    x = [c['x'] for c in components]
+    y = [c['y'] for c in components]
+    z = [c['z'] for c in components]
+    labels = [c['name'] for c in components]
+
+    # Add nodes
+    fig.add_trace(go.Scatter3d(
+        x=x, y=y, z=z,
+        mode='markers+text',
+        text=labels,
+        textposition="top center",
+        marker=dict(
+            size=20,
+            color=['rgba(50,150,255,0.8)'] * len(components)
+        )
+    ))
+
+    # Add connecting lines for the cycle
+    edges = [(0,1), (1,2), (2,3), (3,4), (4,5), (5,0)]
+    for edge in edges:
+        fig.add_trace(go.Scatter3d(
+            x=[x[edge[0]], x[edge[1]]],
+            y=[y[edge[0]], y[edge[1]]],
+            z=[z[edge[0]], z[edge[1]]],
+            mode='lines',
+            line=dict(color='rgba(100,100,100,0.8)', width=5)
+        ))
+
+    # Update layout
+    fig.update_layout(
+        title="Spacecraft Integration System",
+        scene=dict(
+            xaxis_title="",
+            yaxis_title="",
+            zaxis_title="",
+            camera=dict(
+                up=dict(x=0, y=0, z=1),
+                center=dict(x=0, y=0, z=0),
+                eye=dict(x=2.5, y=2.5, z=2.5)
+            )
+        ),
+        showlegend=False,
+        height=600
+    )
+
+    return fig
+
+def create_energy_flow_diagram():
+    """Create a Sankey diagram showing energy flow through the system"""
+    fig = go.Figure(data=[go.Sankey(
+        node = dict(
+            pad = 15,
+            thickness = 20,
+            line = dict(color = "black", width = 0.5),
+            label = ["Air Intake", "Filtration", "Reaction Chamber", 
+                    "Heat Exchange", "Power Generation", "Cabin Air",
+                    "Waste Heat"],
+            color = "blue"
+        ),
+        link = dict(
+            source = [0, 1, 2, 2, 3, 4, 5],
+            target = [1, 2, 3, 4, 5, 0, 6],
+            value = [1, 0.9, 0.7, 0.2, 0.4, 0.8, 0.3]
+    ))])
+
+    fig.update_layout(
+        title_text="Energy Flow Diagram",
+        font_size=12,
+        height=600
+    )
+
+    return fig
+
 def render_krebs_engine_analysis():
     """Render the Krebs Engine (Hard Lemonade Engine) analysis page"""
     st.title("🔄 Hard Lemonade Engine Analysis")
 
     st.markdown("""
     ### System Overview
-    The Hard Lemonade Engine represents an innovative chemical cycle system utilizing four key components 
-    in conjunction with atmospheric oxygen from an integrated air intake system:
-
-    1. **Water (H₂O)**: Functions as both a reactant and solvent in the system, participating in 
-    multiple stages of the reaction cycle including hydrolysis and steam generation. The water 
-    component is crucial for maintaining proper concentration balances and facilitating heat transfer 
-    throughout the system.
-
-    2. **Sugar (Glucose - C₆H₁₂O₆)**: Serves as a primary energy storage molecule that undergoes 
-    fermentation to produce ethanol and carbon dioxide. The glucose molecule's high energy content 
-    makes it an ideal starting point for our reaction cascade, providing both fuel and structural 
-    precursors for other reactions.
-
-    3. **Ethanol (C₂H₅OH)**: Acts as both a product of glucose fermentation and a reactive 
-    intermediate, participating in esterification reactions with citric acid. The ethanol component 
-    provides a combustible fuel source while also serving as a chemical building block for more 
-    complex reactions.
-
-    4. **Citric Acid (C₆H₈O₇)**: Functions as both a catalyst and reactant, forming esters with 
-    ethanol while also providing pH control for various reaction stages. The citric acid component 
-    helps optimize reaction conditions and creates additional combustible compounds through 
-    esterification.
-
-    5. **Air Intake System**: A crucial addition to the engine design that provides:
-       - Oxygen supply for combustion reactions
-       - Temperature regulation through air flow control
-       - Pressure balancing across reaction chambers
-       - Removal of excess reaction products
-       - Enhancement of mixing and turbulence for better reaction efficiency
+    The Hard Lemonade Engine represents an innovative chemical cycle system that has been specially 
+    adapted for spacecraft applications, integrating with life support systems to create a closed-loop 
+    environment. The system utilizes four key components while leveraging the spacecraft's air 
+    management systems:
     """)
 
-    # Add reaction cycle visualization
-    st.markdown("### 🔄 Reaction Cycle Visualization")
-    st.plotly_chart(create_reaction_cycle_visualization(), use_container_width=True)
+    # Create tabs for different visualizations
+    tab1, tab2, tab3 = st.tabs(["Reaction Cycle", "Spacecraft Integration", "Energy Flow"])
+
+    with tab1:
+        st.plotly_chart(create_reaction_cycle_visualization(), use_container_width=True)
+        st.markdown("""
+        The reaction cycle visualization above shows the key stages of the process, including the 
+        energy profile at each step. The circular arrangement represents the continuous nature of 
+        the cycle, while the height of the energy profile indicates relative energy states during 
+        each transformation.
+        """)
+
+    with tab2:
+        st.plotly_chart(create_spacecraft_integration_diagram(), use_container_width=True)
+        st.markdown("""
+        The spacecraft integration diagram demonstrates how the engine system interfaces with the 
+        vessel's life support systems. The closed-loop design ensures efficient use of resources 
+        in the space environment, where atmosphere is a precious commodity.
+        """)
+
+    with tab3:
+        st.plotly_chart(create_energy_flow_diagram(), use_container_width=True)
+        st.markdown("""
+        The energy flow diagram illustrates the distribution and transformation of energy throughout 
+        the system, highlighting the efficiency of energy recovery and utilization in the 
+        spacecraft environment.
+        """)
+
+    st.markdown("""
+    ### Component Integration in Space Environment
+
+    1. **Water (H₂O) Management**: In the spacecraft environment, water serves multiple critical functions:
+       - Acts as a primary reactant and solvent within the engine system
+       - Participates in the spacecraft's thermal management through heat exchange processes
+       - Undergoes careful recycling and purification to maintain the closed-loop system
+       - Provides emergency coolant capacity if needed
+       - Supports humidity control in the cabin environment
+
+    2. **Sugar (Glucose - C₆H₁₂O₆) Utilization**: The glucose component functions as:
+       - A dense energy storage medium requiring minimal storage space
+       - A reliable carbon source for maintaining the chemical cycle
+       - A potential emergency nutrition source if needed
+       - A stable compound suitable for long-term space missions
+       - A versatile reactant compatible with multiple reaction pathways
+
+    3. **Ethanol (C₂H₅OH) Processing**: In the space environment, ethanol plays several roles:
+       - Functions as both a reaction product and intermediate
+       - Provides a clean-burning fuel source
+       - Serves as a potential sterilization agent
+       - Offers emergency fuel reserves when needed
+       - Participates in the cabin air purification process
+
+    4. **Citric Acid (C₆H₈O₇) Integration**: This component provides:
+       - Catalytic support for key reactions
+       - pH regulation throughout the system
+       - Antimicrobial properties for system cleanliness
+       - Stable long-term storage characteristics
+       - Multiple reaction pathway options
+
+    5. **Spacecraft Air Management Integration**:
+       The system interfaces with the spacecraft's Environmental Control and Life Support System (ECLSS):
+
+       a) **Air Intake Subsystem**:
+          - Draws from the cabin air circulation system
+          - Incorporates multi-stage filtration processes
+          - Maintains optimal oxygen concentrations
+          - Monitors and adjusts gas mixture ratios
+          - Provides emergency backup air supply pathways
+
+       b) **Filtration and Purification**:
+          - Removes particulate matter from cabin air
+          - Eliminates trace contaminants
+          - Controls humidity levels
+          - Maintains optimal gas mixture ratios
+          - Supports long-term air quality stability
+
+       c) **Pressure Management**:
+          - Maintains consistent system pressure
+          - Compensates for altitude changes
+          - Provides emergency pressure relief
+          - Ensures stable reaction conditions
+          - Supports safe system operation
+
+       d) **Temperature Control**:
+          - Integrates with spacecraft thermal management
+          - Optimizes reaction temperatures
+          - Recovers waste heat
+          - Supports cabin temperature regulation
+          - Enables efficient energy utilization
+    """)
 
     # Add stoichiometric analysis
     st.markdown("### ⚖️ Stoichiometric Analysis")
