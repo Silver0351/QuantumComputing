@@ -476,64 +476,81 @@ def render_krebs_engine_analysis():
 
     st.markdown("""
     ### Component Integration in Space Environment
+
     1. **Water (H₂O) Management**: In the spacecraft environment, water serves multiple critical functions:
-       - Acts as a primary reactant and solvent within the engine system
-       - Participates in the spacecraft's thermal management through heat exchange processes
-       - Undergoes careful recycling and purification to maintain the closed-loop system
-       - Provides emergency coolant capacity if needed
-       - Supports humidity control in the cabin environment
+       The water component serves as a fundamental element of our system, carefully managed to maximize 
+       utility while minimizing waste. The primary water management system actively monitors and controls 
+       all water-related processes, ensuring optimal distribution across various subsystems. Within the 
+       engine, water acts as both a reactant and solvent, participating in multiple reaction stages 
+       while maintaining precise concentration levels. The thermal management capability of water is 
+       leveraged through sophisticated heat exchange networks, allowing efficient temperature control 
+       throughout the system. Advanced purification and recycling systems ensure that water quality 
+       remains consistently high, while emergency reserve systems provide backup capacity for critical 
+       operations.
 
-    2. **Sugar (Glucose - C₆H₁₂O₆) Utilization**: The glucose component functions as:
-       - A dense energy storage medium requiring minimal storage space
-       - A reliable carbon source for maintaining the chemical cycle
-       - A potential emergency nutrition source if needed
-       - A stable compound suitable for long-term space missions
-       - A versatile reactant compatible with multiple reaction pathways
+    2. **Sugar (Glucose - C₆H₁₂O₆) Utilization**: 
+       The glucose component represents a sophisticated approach to energy storage and carbon sourcing 
+       in our space-based system. Its high energy density makes it an ideal storage medium, requiring 
+       minimal storage space while providing maximum energy potential. The molecular structure of glucose 
+       enables it to serve as a versatile carbon source, supporting multiple reaction pathways within 
+       our chemical cycle. The stability of glucose under various environmental conditions makes it 
+       particularly suitable for long-term space missions, where reliability is crucial. In emergency 
+       scenarios, the glucose component can be redirected to serve as an emergency nutrition source, 
+       adding an extra layer of functionality to our system design.
 
-    3. **Ethanol (C₂H₅OH) Processing**: In the space environment, ethanol plays several roles:
-       - Functions as both a reaction product and intermediate
-       - Provides a clean-burning fuel source
-       - Serves as a potential sterilization agent
-       - Offers emergency fuel reserves when needed
-       - Participates in the cabin air purification process
+    3. **Ethanol (C₂H₅OH) Processing**: 
+       The ethanol subsystem demonstrates remarkable versatility within our spacecraft environment. 
+       As a reaction product, it serves as an efficient energy carrier, while its role as a reactive 
+       intermediate enables key chemical transformations. The clean-burning characteristics of ethanol 
+       make it an ideal fuel source, producing minimal contaminants during combustion. Beyond its 
+       primary functions, the ethanol component provides valuable backup capabilities, including 
+       emergency fuel reserves and sterilization capabilities. The integration with the cabin air 
+       purification system allows ethanol vapor to assist in maintaining air quality when needed.
 
-    4. **Citric Acid (C₆H₈O₇) Integration**: This component provides:
-       - Catalytic support for key reactions
-       - pH regulation throughout the system
-       - Antimicrobial properties for system cleanliness
-       - Stable long-term storage characteristics
-       - Multiple reaction pathway options
+    4. **Citric Acid (C₆H₈O₇) Integration**: 
+       The citric acid component performs multiple crucial functions within our system architecture. 
+       Its primary role as a catalyst supports essential chemical transformations while maintaining 
+       optimal pH levels throughout the reaction network. The antimicrobial properties of citric acid 
+       contribute to system cleanliness, reducing the risk of biological contamination in the closed 
+       environment. The molecular stability of citric acid ensures reliable long-term storage 
+       capabilities, while its versatile chemical structure enables multiple reaction pathways, 
+       enhancing system flexibility.
 
     5. **Spacecraft Air Management Integration**:
-       The system interfaces with the spacecraft's Environmental Control and Life Support System (ECLSS):
+       The system interfaces with the spacecraft's Environmental Control and Life Support System (ECLSS) 
+       through several sophisticated subsystems:
 
        a) **Air Intake Subsystem**:
-          - Draws from the cabin air circulation system
-          - Incorporates multi-stage filtration processes
-          - Maintains optimal oxygen concentrations
-          - Monitors and adjusts gas mixture ratios
-          - Provides emergency backup air supply pathways
+          The air intake system represents a critical interface between our engine and the spacecraft's 
+          life support systems. Advanced sensors continuously monitor air composition, ensuring optimal 
+          oxygen levels for both combustion and crew requirements. Multi-stage filtration systems 
+          remove particulates and contaminants, maintaining air purity. The system features sophisticated 
+          gas mixture ratio controls, allowing precise adjustment of oxygen concentrations. Redundant 
+          emergency backup pathways ensure continuous operation even under adverse conditions.
 
        b) **Filtration and Purification**:
-          - Removes particulate matter from cabin air
-          - Eliminates trace contaminants
-          - Controls humidity levels
-          - Maintains optimal gas mixture ratios
-          - Supports long-term air quality stability
+          Our advanced filtration system employs multiple technologies to maintain air quality. Primary 
+          mechanical filters remove particulate matter down to submicron levels, while secondary chemical 
+          filtration systems eliminate trace contaminants. Humidity control mechanisms maintain optimal 
+          moisture levels, preventing condensation issues in sensitive areas. The gas mixture ratio 
+          management system ensures stable atmospheric composition, while long-term monitoring systems 
+          track air quality trends over extended periods.
 
        c) **Pressure Management**:
-          - Maintains consistent system pressure
-          - Compensates for altitude changes
-          - Provides emergency pressure relief
-          - Ensures stable reaction conditions
-          - Supports safe system operation
+          The pressure management subsystem maintains precise control over system operating conditions. 
+          Sophisticated pressure sensors monitor conditions throughout the network, while automated 
+          control systems maintain optimal pressure levels. The system compensates for changes in 
+          spacecraft altitude or orientation, ensuring stable operation. Emergency pressure relief 
+          mechanisms provide safeguards against over-pressurization, while backup systems ensure 
+          continuous operation during maintenance or emergencies.
 
        d) **Temperature Control**:
-          - Integrates with spacecraft thermal management
-          - Optimizes reaction temperatures
-          - Recovers waste heat
-          - Supports cabin temperature regulation
-          - Enables efficient energy utilization
+          Temperature management is achieved through a comprehensive network of thermal control systems. 
+          Integration with the spacecraft's primary thermal management systems allows efficient heat 
+          distribution and utilization. Reaction temperatures are precisely controlled to optimize 
+          chemical processes, while waste heat is captured and redirected to support other systems. 
+          The temperature control network contributes to cabin climate regulation, while sophisticated 
+          energy management systems maximize thermal efficiency throughout the spacecraft.
     """)
 
 
