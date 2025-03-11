@@ -197,103 +197,38 @@ def render_krebs_engine_analysis():
     """)
 
     # Create tabs for different visualizations
-    tab1, tab2, tab3 = st.tabs(["Reaction Cycle", "Spacecraft Integration", "Energy Flow"])
+    tab1, tab2, tab3, tab4 = st.tabs(["Reaction Cycle", "Spacecraft Integration", "Energy Flow", "Chemical Analysis"])
 
     with tab1:
         st.plotly_chart(create_reaction_cycle_visualization(), use_container_width=True)
         st.markdown("""
         The reaction cycle visualization above represents the sophisticated chemical processes occurring 
         within our Hard Lemonade Engine system. The circular arrangement illustrates the continuous 
-        nature of our process, where each stage builds upon the previous one to create a self-sustaining 
-        cycle. The height variations in the energy profile demonstrate the precise energy states required 
-        at each transformation point, allowing us to optimize energy input and recovery throughout the 
-        process.
+        nature of our process, while the height variations in the energy profile demonstrate the 
+        precise energy states required at each transformation point.
 
-        Each stage of the cycle has been carefully engineered to maximize efficiency while maintaining 
-        stable operation in the unique conditions of space:
-
-        1. **Initial Mix Preparation**
-        The process begins with the precise combination of our four key reactants - water, glucose, 
-        ethanol, and citric acid. This initial mixture is carefully balanced to ensure optimal 
-        concentrations for the subsequent reactions, taking into account the unique behavior of fluids 
-        in microgravity conditions.
-
-        2. **Air Intake Integration**
-        The system draws processed air from the spacecraft's life support systems, which provides the 
-        necessary oxygen for combustion reactions while simultaneously helping to regulate temperature 
-        and pressure throughout the system. This integration creates a symbiotic relationship between 
-        the engine and the spacecraft's environmental controls.
-
-        3. **Fermentation Process Control**
-        During the fermentation stage, glucose is converted to ethanol under carefully controlled 
-        conditions. The temperature is maintained between 30-40°C, and the pH is regulated by the 
-        citric acid component. This process is optimized for microgravity operation, with special 
-        consideration given to fluid dynamics and heat transfer in space.
-
-        4. **Esterification Efficiency**
-        The esterification reaction between ethanol and citric acid produces energy-rich esters while 
-        generating water as a byproduct. Operating at 100-150°C, this stage is crucial for energy 
-        storage and system efficiency. The water byproduct is captured and recycled back into the 
-        system, maintaining our closed-loop operation.
-
-        5. **Controlled Combustion**
-        The combustion phase represents the primary energy generation stage, where our fuel compounds 
-        react with oxygen from the air intake system. This process is precisely controlled to maintain 
-        stable operation and optimal energy extraction, with temperatures carefully managed to protect 
-        system components.
-
-        6. **Regeneration Technologies**
-        The final stage employs advanced regeneration techniques to reconstitute our original reactants 
-        from the combustion products. This includes electrochemical reduction processes and catalytic 
-        conversions, all optimized for operation in the space environment.
+        Each stage of the cycle serves a specific purpose:
+        - Initial Mix: Precise combination of reactants
+        - Air Intake: Integration with spacecraft life support
+        - Fermentation: Controlled glucose conversion
+        - Esterification: Energy-rich ester production
+        - Combustion: Primary energy generation
+        - Regeneration: Component reconstitution
         """)
 
     with tab2:
         st.plotly_chart(create_spacecraft_integration_diagram(), use_container_width=True)
         st.markdown("""
-        The spacecraft integration diagram above illustrates the sophisticated interconnection between 
-        our Hard Lemonade Engine and the vessel's life support systems. This integration represents a 
-        significant advancement in space-based chemical processing and environmental control systems.
+        The spacecraft integration diagram demonstrates how the engine system interfaces with the 
+        vessel's life support systems. The closed-loop design ensures efficient use of resources 
+        in the space environment, where atmosphere is a precious commodity.
 
-        **System Architecture Overview:**
-
-        1. **Cabin Air Management**
-        The system begins with the cabin air interface, where sophisticated sensors continuously monitor 
-        air quality, composition, and pressure. This monitoring ensures optimal conditions for both crew 
-        safety and engine operation. The air management system maintains a delicate balance between 
-        oxygen consumption and regeneration, while also controlling humidity levels and removing trace 
-        contaminants.
-
-        2. **Advanced Filtration System**
-        Our multi-stage filtration system employs both mechanical and chemical filtration processes to 
-        ensure air purity. The primary stage removes particulate matter down to 0.3 microns, while 
-        secondary chemical filters eliminate trace organic compounds and other potential contaminants. 
-        This purified air stream then serves both the engine's combustion needs and the crew's 
-        breathing requirements.
-
-        3. **Engine Intake Design**
-        The engine intake system features variable flow control mechanisms that adapt to changing power 
-        demands while maintaining stable pressure conditions. This adaptive system ensures efficient 
-        fuel-air mixing ratios and optimal combustion conditions, regardless of the operational state 
-        of other spacecraft systems.
-
-        4. **Reaction Chamber Engineering**
-        Within the reaction chamber, precise temperature and pressure controls maintain optimal 
-        conditions for our chemical processes. The chamber's design incorporates special considerations 
-        for microgravity operation, ensuring proper fluid dynamics and heat transfer in the space 
-        environment. Multiple safety systems monitor and regulate all processes in real-time.
-
-        5. **Output Processing Subsystem**
-        The output processing section handles both the energy extraction and waste product management. 
-        Advanced heat exchangers capture thermal energy for redistribution, while chemical processing 
-        systems separate and recycle valuable compounds back into the system. This stage is crucial 
-        for maintaining the closed-loop efficiency of our design.
-
-        6. **Air Recycling Integration**
-        The final stage in our cycle returns processed air back to the cabin environment. This air 
-        has been purified, temperature-regulated, and properly humidified to maintain optimal cabin 
-        conditions. The recycling system includes redundant safety checks and emergency bypass 
-        options to ensure continuous safe operation.
+        Key Integration Points:
+        - Cabin Air System: Primary interface for air circulation
+        - Filtration Network: Multi-stage contaminant removal
+        - Engine Interface: Controlled reaction environment
+        - Output Processing: Waste management and recycling
+        - Air Recycling: Closed-loop sustainability
         """)
 
     with tab3:
@@ -301,236 +236,209 @@ def render_krebs_engine_analysis():
         st.markdown("""
         The energy flow diagram above illustrates the distribution and transformation of energy throughout 
         the system, with detailed efficiency metrics at each stage. The Sankey diagram provides a visual 
-        representation of how energy flows through different components and the efficiency of each conversion process.
+        representation of how energy flows through different components.
 
         **System Efficiency Breakdown:**
 
         1. **Input Stage (Air Intake → Filtration)**
-        The initial stage of our system begins with a power input of 1.0 kilowatts (kW). The air intake system 
-        operates at a remarkable 95% efficiency, successfully transferring 0.95 kW of power through its processes. 
-        Following this, the filtration system maintains a 92% efficiency rate, effectively processing 0.87 kW of 
-        the incoming energy. The primary energy losses at this stage result from necessary pressure drops across 
-        filters and the inherent resistance in the filtration media. These losses are minimized through careful 
-        engineering of flow paths and selection of optimal filtration materials.
+        The initial stage begins with a power input of 1.0 kilowatts (kW). The air intake system 
+        operates at 95% efficiency (0.95 kW throughput), while the filtration system maintains 
+        92% efficiency (0.87 kW throughput).
 
         2. **Processing Stage (Reaction Chamber → Heat Exchange)**
-        Within the reaction chamber, we achieve an 85% efficiency rate, successfully utilizing 0.74 kW of the 
-        incoming energy for chemical conversions. The heat exchange system then operates at 78% efficiency, 
-        managing 0.58 kW of thermal energy transfer. Energy losses in this stage primarily occur during chemical 
-        conversion processes and thermal transfer operations. These losses are carefully managed through catalytic 
-        optimization and advanced heat exchanger design, ensuring maximum energy recovery while maintaining 
-        reaction stability.
+        The reaction chamber achieves 85% efficiency (0.74 kW throughput), with the heat exchange 
+        system operating at 78% efficiency (0.58 kW throughput).
 
         3. **Output Stage (Power Generation → Cabin Air)**
-        The power generation system operates at 65% efficiency, producing 0.52 kW of usable power output. The 
-        cabin air system achieves 90% efficiency in recycling the processed air back to the intake stage, 
-        creating a highly efficient closed loop. Additionally, our waste heat recovery system captures 25% of 
-        the otherwise lost thermal energy, reclaiming 0.22 kW for useful purposes. This multi-stage recovery 
-        approach significantly enhances the overall system efficiency.
+        The power generation system operates at 65% efficiency (0.52 kW output), with the cabin 
+        air system achieving 90% efficiency in recycling. Our waste heat recovery system captures 
+        25% (0.22 kW recovered) of otherwise lost thermal energy.
 
-        **Key Performance Indicators:**
-
-        The system demonstrates exceptional performance across several critical metrics:
-
-        - The total system efficiency reaches 52%, representing the ratio of useful power output (0.52 kW) to 
-          initial power input (1.0 kW). This efficiency level is particularly impressive for a spacecraft 
-          environmental system operating under zero-gravity conditions.
-
-        - Our heat recovery system successfully recaptures 25% of waste heat that would otherwise be lost, 
-          significantly improving the overall energy utilization of the system. This recovered energy is 
-          redirected to support various thermal management needs throughout the spacecraft.
-
-        - The net energy conservation achieves 77% when combining the system's operational efficiency with 
-          heat recovery capabilities. This high conservation rate ensures optimal use of available energy 
-          resources in the space environment, where energy management is critically important.
-
-        This closed-loop system has been specifically engineered for spacecraft applications, where resource 
-        conservation is paramount. The achieved efficiency values reflect a careful balance between 
-        thermodynamic limitations and practical engineering constraints in the zero-gravity environment. The 
-        system's ability to maintain such high efficiency while managing multiple simultaneous processes 
-        demonstrates its sophistication and effectiveness in space applications.
+        **Total System Performance:**
+        - Overall Efficiency: 52%
+        - Heat Recovery: 25%
+        - Net Energy Conservation: 77%
         """)
 
-    # Add stoichiometric analysis
-    st.markdown("### ⚖️ Stoichiometric Analysis")
-    st.markdown("""
-    The optimal ratio for the components has been determined through careful analysis of reaction 
-    kinetics and thermodynamics. The current specifications are:
+    with tab4:
+        st.markdown("""
+        ### ⚖️ Stoichiometric Analysis
+        The optimal ratio for the components has been determined through careful analysis of reaction 
+        kinetics and thermodynamics. The current specifications are:
 
-    ```
-    1 C₆H₁₂O₆ : 2 C₂H₅OH : 1 C₆H₈O₇ : 4 H₂O + O₂ (from air intake)
-    ```
+        ```
+        1 C₆H₁₂O₆ : 2 C₂H₅OH : 1 C₆H₈O₇ : 4 H₂O + O₂ (from air intake)
+        ```
 
-    This ratio enables the following key processes:
+        This ratio enables the following key processes:
 
-    1. **Glucose Fermentation Process:**
-    The initial fermentation process converts glucose into ethanol under carefully controlled conditions. 
-    The chemical equation C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂ represents this transformation. Operating conditions 
-    are maintained at 30-40°C to ensure optimal yeast activity in the microgravity environment. A sophisticated 
-    pH control system utilizing the citric acid buffer maintains ideal conditions for the reaction progression. 
-    The process operates under anaerobic conditions, requiring minimal oxygen input from the air management system.
+        1. **Glucose Fermentation Process:**
+        The initial fermentation process converts glucose into ethanol under carefully controlled conditions. 
+        The chemical equation C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂ represents this transformation. Operating conditions 
+        are maintained at 30-40°C to ensure optimal yeast activity in the microgravity environment. A sophisticated 
+        pH control system utilizing the citric acid buffer maintains ideal conditions for the reaction progression. 
+        The process operates under anaerobic conditions, requiring minimal oxygen input from the air management system.
 
-    2. **Esterification Process Enhancement:**
-    The esterification reaction follows the equation C₆H₈O₇ + 3 C₂H₅OH → C₁₂H₂₀O₇ + 3 H₂O, proceeding 
-    at temperatures between 100-150°C for maximum yield. The process is self-catalyzed by excess citric 
-    acid present in the system, eliminating the need for additional catalytic agents. Water removal is 
-    achieved through integration with the spacecraft's air handling system, which helps drive the reaction 
-    to completion while recovering the water for reuse in the cycle.
+        2. **Esterification Process Enhancement:**
+        The esterification reaction follows the equation C₆H₈O₇ + 3 C₂H₅OH → C₁₂H₂₀O₇ + 3 H₂O, proceeding 
+        at temperatures between 100-150°C for maximum yield. The process is self-catalyzed by excess citric 
+        acid present in the system, eliminating the need for additional catalytic agents. Water removal is 
+        achieved through integration with the spacecraft's air handling system, which helps drive the reaction 
+        to completion while recovering the water for reuse in the cycle.
 
-    3. **Optimized Combustion Phase:**
-    The combustion phase involves two parallel reactions: the primary ethanol combustion 
-    (C₂H₅OH + 3 O₂ → 2 CO₂ + 3 H₂O) and the secondary ester combustion 
-    (C₁₂H₂₀O₇ + 14 O₂ → 12 CO₂ + 10 H₂O). Oxygen is supplied through the integrated air intake 
-    system, with precise flow control maintaining optimal combustion conditions. Temperature control 
-    is achieved through careful modulation of the air flow rate, ensuring complete combustion while 
-    protecting system components.
+        3. **Optimized Combustion Phase:**
+        The combustion phase involves two parallel reactions: the primary ethanol combustion 
+        (C₂H₅OH + 3 O₂ → 2 CO₂ + 3 H₂O) and the secondary ester combustion 
+        (C₁₂H₂₀O₇ + 14 O₂ → 12 CO₂ + 10 H₂O). Oxygen is supplied through the integrated air intake 
+        system, with precise flow control maintaining optimal combustion conditions. Temperature control 
+        is achieved through careful modulation of the air flow rate, ensuring complete combustion while 
+        protecting system components.
 
-    4. **Advanced Regeneration Process:**
-    The regeneration phase recombines CO₂ and H₂O with input energy to reconstitute the original 
-    reactants. This process employs multiple sophisticated pathways including:
-        * Electrochemical reduction systems that efficiently convert CO₂ back into usable organic compounds
-        * Photochemical processes that harness available light energy for chemical transformations
-        * Advanced catalytic conversion cycles that minimize energy requirements while maximizing yield
-    The regeneration phase closes the chemical loop, ensuring sustainable operation in the space environment.
-    """)
+        4. **Advanced Regeneration Process:**
+        The regeneration phase recombines CO₂ and H₂O with input energy to reconstitute the original 
+        reactants. This process employs multiple sophisticated pathways including:
+            * Electrochemical reduction systems that efficiently convert CO₂ back into usable organic compounds
+            * Photochemical processes that harness available light energy for chemical transformations
+            * Advanced catalytic conversion cycles that minimize energy requirements while maximizing yield
+        The regeneration phase closes the chemical loop, ensuring sustainable operation in the space environment.
+        """)
 
-    # Add energy analysis
-    st.markdown("### ⚡ Energy Analysis")
-    st.markdown("""
-    The system requires precise energy management at various stages to maintain optimal performance in 
-    the space environment:
+        st.markdown("### ⚡ Energy Analysis")
+        st.markdown("""
+        The system requires precise energy management at various stages to maintain optimal performance in 
+        the space environment:
 
-    1. **Initial Reaction Phase Management:**
-    The fermentation process requires careful maintenance of a 30-40°C temperature range for optimal 
-    reaction kinetics. This temperature control is achieved through an integrated air cooling system 
-    that precisely regulates thermal conditions. Energy input is continuously monitored and regulated 
-    through advanced control systems, ensuring minimal energy waste. The system employs sophisticated 
-    heat exchangers to optimize thermal efficiency throughout the fermentation process.
+        1. **Initial Reaction Phase Management:**
+        The fermentation process requires careful maintenance of a 30-40°C temperature range for optimal 
+        reaction kinetics. This temperature control is achieved through an integrated air cooling system 
+        that precisely regulates thermal conditions. Energy input is continuously monitored and regulated 
+        through advanced control systems, ensuring minimal energy waste. The system employs sophisticated 
+        heat exchangers to optimize thermal efficiency throughout the fermentation process.
 
-    2. **Esterification Stage Control:**
-    During the esterification phase, the system maintains a steady operating temperature between 
-    100-150°C through a network of integrated cooling circuits. This stage capitalizes on heat 
-    distribution from exothermic reactions, capturing and redirecting thermal energy to maintain 
-    optimal temperatures. The air flow system provides precise temperature control while facilitating 
-    the removal of reaction byproducts, ensuring maximum reaction efficiency.
+        2. **Esterification Stage Control:**
+        During the esterification phase, the system maintains a steady operating temperature between 
+        100-150°C through a network of integrated cooling circuits. This stage capitalizes on heat 
+        distribution from exothermic reactions, capturing and redirecting thermal energy to maintain 
+        optimal temperatures. The air flow system provides precise temperature control while facilitating 
+        the removal of reaction byproducts, ensuring maximum reaction efficiency.
 
-    3. **Advanced Combustion Operations:**
-    The combustion phase operates within a carefully controlled temperature range of 500-1000°C, 
-    releasing energy through precisely managed oxidation reactions. The system maintains optimal 
-    air-fuel ratios through sophisticated monitoring and control systems, maximizing energy 
-    extraction while minimizing waste. Thermal energy is captured and utilized through advanced 
-    heat exchange systems, contributing to the overall system efficiency.
+        3. **Advanced Combustion Operations:**
+        The combustion phase operates within a carefully controlled temperature range of 500-1000°C, 
+        releasing energy through precisely managed oxidation reactions. The system maintains optimal 
+        air-fuel ratios through sophisticated monitoring and control systems, maximizing energy 
+        extraction while minimizing waste. Thermal energy is captured and utilized through advanced 
+        heat exchange systems, contributing to the overall system efficiency.
 
-    4. **Regeneration Energy Requirements:**
-    The regeneration phase employs multiple energy input methods working in concert:
-        * Electrochemical processes operating at 1-2V per cell provide efficient molecular reconstruction
-        * Photochemical reactions utilize available UV and solar radiation for energy-efficient transformations
-        * Catalytic systems are optimized for maximum energy efficiency in chemical conversions
-        * Sophisticated heat recovery systems redistribute thermal energy throughout the process
-    """)
+        4. **Regeneration Energy Requirements:**
+        The regeneration phase employs multiple energy input methods working in concert:
+            * Electrochemical processes operating at 1-2V per cell provide efficient molecular reconstruction
+            * Photochemical reactions utilize available UV and solar radiation for energy-efficient transformations
+            * Catalytic systems are optimized for maximum energy efficiency in chemical conversions
+            * Sophisticated heat recovery systems redistribute thermal energy throughout the process
+        """)
 
-    # Add implementation considerations
-    st.markdown("### 🛠️ Implementation Considerations")
-    st.markdown("""
-    The successful implementation of the Hard Lemonade Engine in a spacecraft environment requires 
-    careful attention to several critical factors:
+        st.markdown("### 🛠️ Implementation Considerations")
+        st.markdown("""
+        The successful implementation of the Hard Lemonade Engine in a spacecraft environment requires 
+        careful attention to several critical factors:
 
-    1. **Advanced Temperature Management Systems:**
-    The implementation incorporates comprehensive thermal control across all reaction stages through 
-    integrated heat exchange networks. The system utilizes sophisticated air cooling mechanisms that 
-    respond dynamically to changing thermal loads. Temperature gradients are carefully optimized to 
-    maximize energy efficiency while maintaining stable reaction conditions. The thermal management 
-    system integrates with the spacecraft's existing temperature control infrastructure to ensure 
-    seamless operation.
+        1. **Advanced Temperature Management Systems:**
+        The implementation incorporates comprehensive thermal control across all reaction stages through 
+        integrated heat exchange networks. The system utilizes sophisticated air cooling mechanisms that 
+        respond dynamically to changing thermal loads. Temperature gradients are carefully optimized to 
+        maximize energy efficiency while maintaining stable reaction conditions. The thermal management 
+        system integrates with the spacecraft's existing temperature control infrastructure to ensure 
+        seamless operation.
 
-    2. **Catalyst System Optimization:**
-    The catalytic systems employ advanced acid catalysis mechanisms for esterification reactions, 
-    carefully tuned for maximum efficiency. Metal catalysts used in regeneration processes are 
-    selected for their long-term stability and effectiveness in the space environment. The system 
-    includes protocols for catalyst lifetime monitoring and regeneration to maintain optimal 
-    performance. Catalyst activity and selectivity are enhanced through precise control of 
-    reaction conditions.
+        2. **Catalyst System Optimization:**
+        The catalytic systems employ advanced acid catalysis mechanisms for esterification reactions, 
+        carefully tuned for maximum efficiency. Metal catalysts used in regeneration processes are 
+        selected for their long-term stability and effectiveness in the space environment. The system 
+        includes protocols for catalyst lifetime monitoring and regeneration to maintain optimal 
+        performance. Catalyst activity and selectivity are enhanced through precise control of 
+        reaction conditions.
 
-    3. **Sophisticated Process Control:**
-    The implementation includes detailed evaluation of continuous versus batch processing options 
-    to optimize system performance. Regeneration pathways are selected based on comprehensive 
-    efficiency and reliability criteria. Energy input strategies are continuously optimized through 
-    advanced monitoring and control systems. Air flow modulation is precisely managed to maintain 
-    optimal reaction conditions throughout all processes.
+        3. **Sophisticated Process Control:**
+        The implementation includes detailed evaluation of continuous versus batch processing options 
+        to optimize system performance. Regeneration pathways are selected based on comprehensive 
+        efficiency and reliability criteria. Energy input strategies are continuously optimized through 
+        advanced monitoring and control systems. Air flow modulation is precisely managed to maintain 
+        optimal reaction conditions throughout all processes.
 
-    4. **Comprehensive Safety Protocols:**
-    The system incorporates redundant pressure monitoring systems to ensure safe operation under 
-    all conditions. Temperature control safeguards are implemented at multiple levels to prevent 
-    any potential thermal runaway scenarios. Ventilation systems for CO₂ management are designed 
-    with multiple backup pathways. Emergency shutdown procedures are automated and can be triggered 
-    by various safety parameters.
+        4. **Comprehensive Safety Protocols:**
+        The system incorporates redundant pressure monitoring systems to ensure safe operation under 
+        all conditions. Temperature control safeguards are implemented at multiple levels to prevent 
+        any potential thermal runaway scenarios. Ventilation systems for CO₂ management are designed 
+        with multiple backup pathways. Emergency shutdown procedures are automated and can be triggered 
+        by various safety parameters.
 
-    5. **Advanced Air Intake System Integration:**
-    The air management system features sophisticated flow rate control mechanisms that adapt to 
-    varying process demands. Multi-stage filtration and purification systems ensure air quality 
-    meets both engine and life support requirements. Pressure balancing equipment maintains stable 
-    operating conditions throughout the system. Temperature regulation capabilities are integrated 
-    with the spacecraft's thermal management systems. Humidity control measures ensure optimal 
-    water balance in the closed-loop system.
-    """)
+        5. **Advanced Air Intake System Integration:**
+        The air management system features sophisticated flow rate control mechanisms that adapt to 
+        varying process demands. Multi-stage filtration and purification systems ensure air quality 
+        meets both engine and life support requirements. Pressure balancing equipment maintains stable 
+        operating conditions throughout the system. Temperature regulation capabilities are integrated 
+        with the spacecraft's thermal management systems. Humidity control measures ensure optimal 
+        water balance in the closed-loop system.
+        """)
 
-    st.markdown("""
-    ### Component Integration in Space Environment
+        st.markdown("""
+        ### Component Integration in Space Environment
 
-    1. **Water (H₂O) Management**: 
-       The water component serves as a fundamental element of our system, carefully managed to maximize 
-       utility while minimizing waste. The primary water management system actively monitors and controls 
-       all water-related processes, ensuring optimal distribution across various subsystems. Within the 
-       engine, water acts as both a reactant and solvent, participating in multiple reaction stages 
-       while maintaining precise concentration levels. Advanced purification and recycling systems ensure 
-       water quality remains consistently high, while emergency reserve systems provide backup capacity 
-       for critical operations.
+        1. **Water (H₂O) Management**: 
+           The water component serves as a fundamental element of our system, carefully managed to maximize 
+           utility while minimizing waste. The primary water management system actively monitors and controls 
+           all water-related processes, ensuring optimal distribution across various subsystems. Within the 
+           engine, water acts as both a reactant and solvent, participating in multiple reaction stages 
+           while maintaining precise concentration levels. Advanced purification and recycling systems ensure 
+           water quality remains consistently high, while emergency reserve systems provide backup capacity 
+           for critical operations.
 
-    2. **Sugar (Glucose - C₆H₁₂O₆) Utilization**: 
-       The glucose component represents a sophisticated approach to energy storage and carbon sourcing 
-       in our space-based system. Its high energy density makes it an ideal storage medium, requiring 
-       minimal storage space while providing maximum energy potential. The molecular structure of glucose 
-       enables it to serve as a versatile carbon source, supporting multiple reaction pathways within 
-       our chemical cycle. The stability of glucose under various environmental conditions makes it 
-       particularly suitable for long-term space missions.
+        2. **Sugar (Glucose - C₆H₁₂O₆) Utilization**: 
+           The glucose component represents a sophisticated approach to energy storage and carbon sourcing 
+           in our space-based system. Its high energy density makes it an ideal storage medium, requiring 
+           minimal storage space while providing maximum energy potential. The molecular structure of glucose 
+           enables it to serve as a versatile carbon source, supporting multiple reaction pathways within 
+           our chemical cycle. The stability of glucose under various environmental conditions makes it 
+           particularly suitable for long-term space missions.
 
-    3. **Ethanol (C₂H₅OH) Processing**: 
-       The ethanol subsystem demonstrates remarkable versatility within our spacecraft environment. 
-       As a reaction product, it serves as an efficient energy carrier, while its role as a reactive 
-       intermediate enables key chemical transformations. The clean-burning characteristics of ethanol 
-       make it an ideal fuel source, producing minimal contaminants during combustion. Beyond its 
-       primary functions, the ethanol component provides valuable backup capabilities for emergency 
-       scenarios.
+        3. **Ethanol (C₂H₅OH) Processing**: 
+           The ethanol subsystem demonstrates remarkable versatility within our spacecraft environment. 
+           As a reaction product, it serves as an efficient energy carrier, while its role as a reactive 
+           intermediate enables key chemical transformations. The clean-burning characteristics of ethanol 
+           make it an ideal fuel source, producing minimal contaminants during combustion. Beyond its 
+           primary functions, the ethanol component provides valuable backup capabilities for emergency 
+           scenarios.
 
-    4. **Citric Acid (C₆H₈O₇) Integration**: 
-       The citric acid component performs multiple crucial functions within our system architecture. 
-       Its primary role as a catalyst supports essential chemical transformations while maintaining 
-       optimal pH levels throughout the reaction network. The antimicrobial properties of citric acid 
-       contribute to system cleanliness, reducing the risk of biological contamination in the closed 
-       environment. Its molecular stability ensures reliable long-term storage capabilities.
+        4. **Citric Acid (C₆H₈O₇) Integration**: 
+           The citric acid component performs multiple crucial functions within our system architecture. 
+           Its primary role as a catalyst supports essential chemical transformations while maintaining 
+           optimal pH levels throughout the reaction network. The antimicrobial properties of citric acid 
+           contribute to system cleanliness, reducing the risk of biological contamination in the closed 
+           environment. Its molecular stability ensures reliable long-term storage capabilities.
 
-    5. **Environmental Control Integration**:
-       The system interfaces with the spacecraft's Environmental Control and Life Support System (ECLSS) 
-       through several sophisticated subsystems:
+        5. **Environmental Control Integration**:
+           The system interfaces with the spacecraft's Environmental Control and Life Support System (ECLSS) 
+           through several sophisticated subsystems:
 
-       a) **Air Intake and Processing**:
-          The air intake system represents a critical interface between our engine and the spacecraft's 
-          life support systems. Advanced sensors continuously monitor air composition, ensuring optimal 
-          oxygen levels for both combustion and crew requirements. Multi-stage filtration systems 
-          remove particulates and contaminants, maintaining air purity for both the engine and crew.
+           a) **Air Intake and Processing**:
+              The air intake system represents a critical interface between our engine and the spacecraft's 
+              life support systems. Advanced sensors continuously monitor air composition, ensuring optimal 
+              oxygen levels for both combustion and crew requirements. Multi-stage filtration systems 
+              remove particulates and contaminants, maintaining air purity for both the engine and crew.
 
-       b) **Thermal Management**:
-          Temperature management is achieved through a comprehensive network of thermal control systems. 
-          Integration with the spacecraft's primary thermal management systems allows efficient heat 
-          distribution and utilization. Reaction temperatures are precisely controlled to optimize 
-          chemical processes, while waste heat is captured and redirected to support other systems.
+           b) **Thermal Management**:
+              Temperature management is achieved through a comprehensive network of thermal control systems. 
+              Integration with the spacecraft's primary thermal management systems allows efficient heat 
+              distribution and utilization. Reaction temperatures are precisely controlled to optimize 
+              chemical processes, while waste heat is captured and redirected to support other systems.
 
-       c) **Pressure Control**:
-          The pressure management subsystem maintains precise control over system operating conditions. 
-          Sophisticated pressure sensors monitor conditions throughout the network, while automated 
-          control systems maintain optimal pressure levels. Emergency pressure relief mechanisms provide 
-          safeguards against over-pressurization, ensuring continuous safe operation.
-    """)
+           c) **Pressure Control**:
+              The pressure management subsystem maintains precise control over system operating conditions. 
+              Sophisticated pressure sensors monitor conditions throughout the network, while automated 
+              control systems maintain optimal pressure levels. Emergency pressure relief mechanisms provide 
+              safeguards against over-pressurization, ensuring continuous safe operation.
+        """)
+
 
 if __name__ == "__main__":
     render_krebs_engine_analysis()
