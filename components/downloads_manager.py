@@ -16,7 +16,7 @@ def create_python_package():
     try:
         buffer = io.BytesIO()
         with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
-            # Add Python files
+            # Add core files
             add_core_files(zf)
             add_template_files(zf)
             add_config_files(zf)
@@ -29,7 +29,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="quantum_platform",
-    version="1.1.0",  # Updated version
+    version="1.2.0",  # Updated version
     packages=find_packages(),
     install_requires=[
         'streamlit>=1.10.0',
@@ -50,39 +50,30 @@ setup(
         logger.error(f"Error creating Python package: {str(e)}")
         return None
 
-def add_mathematical_proofs(zf):
-    """Add mathematical proofs and theoretical foundations"""
-    zf.writestr("quantum_platform/proofs/quantum_mappings.py", """
-import numpy as np
-from sympy import symbols, Matrix, exp, I, pi
+def add_core_files(zf):
+    """Add core application files to the zip file"""
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    base_dir = os.path.dirname(current_dir)
 
-def quantum_state_mapping(theta, phi):
-    '''
-    Maps classical bits to quantum-inspired states
-    |ψ⟩ = cos(θ/2)|0⟩ + e^(iφ)sin(θ/2)|1⟩
-    '''
-    return np.array([
-        np.cos(theta/2),
-        np.exp(1j*phi)*np.sin(theta/2)
-    ])
+    core_files = {
+        'main.py': os.path.join(base_dir, 'main.py'),
+        'components/stick_notation_visualizer.py': os.path.join(current_dir, 'stick_notation_visualizer.py'),
+        'components/secret_state_analysis.py': os.path.join(current_dir, 'secret_state_analysis.py'),
+        'components/quantum_compression.py': os.path.join(current_dir, 'quantum_compression.py'),
+        'components/bloch_visualizer.py': os.path.join(current_dir, 'bloch_visualizer.py'),
+        'components/holographic_calc.py': os.path.join(current_dir, 'holographic_calc.py'),
+        'components/hash_decomposition.py': os.path.join(current_dir, 'hash_decomposition.py'),
+        'components/downloads_manager.py': os.path.join(current_dir, 'downloads_manager.py'),
+        'components/krebs_engine.py': os.path.join(current_dir, 'krebs_engine.py')  # Added Krebs Engine component
+    }
 
-def tensor_network_compression(tensor, bond_dimension):
-    '''
-    Implements tensor network compression with specified bond dimension
-    '''
-    # Implementation of tensor decomposition
-    pass
-
-def error_bounds_calculation(compression_levels, local_errors):
-    '''
-    Calculates error bounds for multi-level compression
-    '''
-    total_error = sum(
-        error * np.prod([1 + e for e in local_errors[i+1:]])
-        for i, error in enumerate(local_errors)
-    )
-    return total_error
-""")
+    for dest_path, src_path in core_files.items():
+        try:
+            if os.path.exists(src_path):
+                with open(src_path, 'r', encoding='utf-8') as f:
+                    zf.writestr(dest_path, f.read())
+        except Exception as e:
+            logger.error(f"Error adding {src_path}: {str(e)}")
 
 def create_windows_package():
     """Creates a Windows batch installation package"""
@@ -140,29 +131,61 @@ streamlit run main.py
         logger.error(f"Error creating ISO package: {str(e)}")
         return None
 
-def add_core_files(zf):
-    """Add core application files to the zip file"""
-    current_dir = os.path.dirname(os.path.abspath(__file__))
-    base_dir = os.path.dirname(current_dir)
+def add_config_files(zf):
+    """Add configuration files"""
+    zf.writestr('requirements.txt', """
+streamlit>=1.10.0
+numpy>=1.21.0
+plotly>=5.3.0
+opencv-python>=4.5.0
+tensorflow>=2.8.0
+mne>=1.0.0
+mediapipe>=0.8.9
+librosa>=0.9.0
+pillow>=9.0.0
+sympy>=1.10.0
+""".strip())
 
-    core_files = {
-        'main.py': os.path.join(base_dir, 'main.py'),
-        'components/stick_notation_visualizer.py': os.path.join(current_dir, 'stick_notation_visualizer.py'),
-        'components/secret_state_analysis.py': os.path.join(current_dir, 'secret_state_analysis.py'),
-        'components/quantum_compression.py': os.path.join(current_dir, 'quantum_compression.py'),
-        'components/bloch_visualizer.py': os.path.join(current_dir, 'bloch_visualizer.py'),
-        'components/holographic_calc.py': os.path.join(current_dir, 'holographic_calc.py'),
-        'components/hash_decomposition.py': os.path.join(current_dir, 'hash_decomposition.py'),
-        'components/downloads_manager.py': os.path.join(current_dir, 'downloads_manager.py')
-    }
+    zf.writestr('.streamlit/config.toml', """
+[server]
+headless = true
+address = "0.0.0.0"
+port = 5000
+""".strip())
 
-    for dest_path, src_path in core_files.items():
-        try:
-            if os.path.exists(src_path):
-                with open(src_path, 'r', encoding='utf-8') as f:
-                    zf.writestr(dest_path, f.read())
-        except Exception as e:
-            logger.error(f"Error adding {src_path}: {str(e)}")
+def add_mathematical_proofs(zf):
+    """Add mathematical proofs and theoretical foundations"""
+    zf.writestr("quantum_platform/proofs/quantum_mappings.py", """
+import numpy as np
+from sympy import symbols, Matrix, exp, I, pi
+
+def quantum_state_mapping(theta, phi):
+    '''
+    Maps classical bits to quantum-inspired states
+    |ψ⟩ = cos(θ/2)|0⟩ + e^(iφ)sin(θ/2)|1⟩
+    '''
+    return np.array([
+        np.cos(theta/2),
+        np.exp(1j*phi)*np.sin(theta/2)
+    ])
+
+def tensor_network_compression(tensor, bond_dimension):
+    '''
+    Implements tensor network compression with specified bond dimension
+    '''
+    # Implementation of tensor decomposition
+    pass
+
+def error_bounds_calculation(compression_levels, local_errors):
+    '''
+    Calculates error bounds for multi-level compression
+    '''
+    total_error = sum(
+        error * np.prod([1 + e for e in local_errors[i+1:]])
+        for i, error in enumerate(local_errors)
+    )
+    return total_error
+""")
 
 def add_asset_files(zf):
     """Add asset files including stick notation images"""
@@ -192,28 +215,6 @@ def add_template_files(zf):
     for dest_path, content in templates.items():
         if content:
             zf.writestr(dest_path, content)
-
-def add_config_files(zf):
-    """Add configuration files"""
-    zf.writestr('requirements.txt', """
-streamlit>=1.10.0
-numpy>=1.21.0
-plotly>=5.3.0
-opencv-python>=4.5.0
-tensorflow>=2.8.0
-mne>=1.0.0
-mediapipe>=0.8.9
-librosa>=0.9.0
-pillow>=9.0.0
-sympy>=1.10.0
-""".strip())
-
-    zf.writestr('.streamlit/config.toml', """
-[server]
-headless = true
-address = "0.0.0.0"
-port = 5000
-""".strip())
 
 
 def render_downloads_section():
