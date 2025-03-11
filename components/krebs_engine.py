@@ -351,6 +351,129 @@ def render_krebs_engine_analysis():
         demonstrates its sophistication and effectiveness in space applications.
         """)
 
+    # Add stoichiometric analysis
+    st.markdown("### ⚖️ Stoichiometric Analysis")
+    st.markdown("""
+    The optimal ratio for the components has been determined through careful analysis of reaction 
+    kinetics and thermodynamics. The current specifications are:
+
+    ```
+    1 C₆H₁₂O₆ : 2 C₂H₅OH : 1 C₆H₈O₇ : 4 H₂O + O₂ (from air intake)
+    ```
+
+    This ratio enables the following key processes:
+
+    1. **Glucose Fermentation Process:**
+    The initial fermentation process converts glucose into ethanol under carefully controlled conditions. 
+    The chemical equation C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂ represents this transformation. Operating conditions 
+    are maintained at 30-40°C to ensure optimal yeast activity in the microgravity environment. A sophisticated 
+    pH control system utilizing the citric acid buffer maintains ideal conditions for the reaction progression. 
+    The process operates under anaerobic conditions, requiring minimal oxygen input from the air management system.
+
+    2. **Esterification Process Enhancement:**
+    The esterification reaction follows the equation C₆H₈O₇ + 3 C₂H₅OH → C₁₂H₂₀O₇ + 3 H₂O, proceeding 
+    at temperatures between 100-150°C for maximum yield. The process is self-catalyzed by excess citric 
+    acid present in the system, eliminating the need for additional catalytic agents. Water removal is 
+    achieved through integration with the spacecraft's air handling system, which helps drive the reaction 
+    to completion while recovering the water for reuse in the cycle.
+
+    3. **Optimized Combustion Phase:**
+    The combustion phase involves two parallel reactions: the primary ethanol combustion 
+    (C₂H₅OH + 3 O₂ → 2 CO₂ + 3 H₂O) and the secondary ester combustion 
+    (C₁₂H₂₀O₇ + 14 O₂ → 12 CO₂ + 10 H₂O). Oxygen is supplied through the integrated air intake 
+    system, with precise flow control maintaining optimal combustion conditions. Temperature control 
+    is achieved through careful modulation of the air flow rate, ensuring complete combustion while 
+    protecting system components.
+
+    4. **Advanced Regeneration Process:**
+    The regeneration phase recombines CO₂ and H₂O with input energy to reconstitute the original 
+    reactants. This process employs multiple sophisticated pathways including:
+        * Electrochemical reduction systems that efficiently convert CO₂ back into usable organic compounds
+        * Photochemical processes that harness available light energy for chemical transformations
+        * Advanced catalytic conversion cycles that minimize energy requirements while maximizing yield
+    The regeneration phase closes the chemical loop, ensuring sustainable operation in the space environment.
+    """)
+
+    # Add energy analysis
+    st.markdown("### ⚡ Energy Analysis")
+    st.markdown("""
+    The system requires precise energy management at various stages to maintain optimal performance in 
+    the space environment:
+
+    1. **Initial Reaction Phase Management:**
+    The fermentation process requires careful maintenance of a 30-40°C temperature range for optimal 
+    reaction kinetics. This temperature control is achieved through an integrated air cooling system 
+    that precisely regulates thermal conditions. Energy input is continuously monitored and regulated 
+    through advanced control systems, ensuring minimal energy waste. The system employs sophisticated 
+    heat exchangers to optimize thermal efficiency throughout the fermentation process.
+
+    2. **Esterification Stage Control:**
+    During the esterification phase, the system maintains a steady operating temperature between 
+    100-150°C through a network of integrated cooling circuits. This stage capitalizes on heat 
+    distribution from exothermic reactions, capturing and redirecting thermal energy to maintain 
+    optimal temperatures. The air flow system provides precise temperature control while facilitating 
+    the removal of reaction byproducts, ensuring maximum reaction efficiency.
+
+    3. **Advanced Combustion Operations:**
+    The combustion phase operates within a carefully controlled temperature range of 500-1000°C, 
+    releasing energy through precisely managed oxidation reactions. The system maintains optimal 
+    air-fuel ratios through sophisticated monitoring and control systems, maximizing energy 
+    extraction while minimizing waste. Thermal energy is captured and utilized through advanced 
+    heat exchange systems, contributing to the overall system efficiency.
+
+    4. **Regeneration Energy Requirements:**
+    The regeneration phase employs multiple energy input methods working in concert:
+        * Electrochemical processes operating at 1-2V per cell provide efficient molecular reconstruction
+        * Photochemical reactions utilize available UV and solar radiation for energy-efficient transformations
+        * Catalytic systems are optimized for maximum energy efficiency in chemical conversions
+        * Sophisticated heat recovery systems redistribute thermal energy throughout the process
+    """)
+
+    # Add implementation considerations
+    st.markdown("### 🛠️ Implementation Considerations")
+    st.markdown("""
+    The successful implementation of the Hard Lemonade Engine in a spacecraft environment requires 
+    careful attention to several critical factors:
+
+    1. **Advanced Temperature Management Systems:**
+    The implementation incorporates comprehensive thermal control across all reaction stages through 
+    integrated heat exchange networks. The system utilizes sophisticated air cooling mechanisms that 
+    respond dynamically to changing thermal loads. Temperature gradients are carefully optimized to 
+    maximize energy efficiency while maintaining stable reaction conditions. The thermal management 
+    system integrates with the spacecraft's existing temperature control infrastructure to ensure 
+    seamless operation.
+
+    2. **Catalyst System Optimization:**
+    The catalytic systems employ advanced acid catalysis mechanisms for esterification reactions, 
+    carefully tuned for maximum efficiency. Metal catalysts used in regeneration processes are 
+    selected for their long-term stability and effectiveness in the space environment. The system 
+    includes protocols for catalyst lifetime monitoring and regeneration to maintain optimal 
+    performance. Catalyst activity and selectivity are enhanced through precise control of 
+    reaction conditions.
+
+    3. **Sophisticated Process Control:**
+    The implementation includes detailed evaluation of continuous versus batch processing options 
+    to optimize system performance. Regeneration pathways are selected based on comprehensive 
+    efficiency and reliability criteria. Energy input strategies are continuously optimized through 
+    advanced monitoring and control systems. Air flow modulation is precisely managed to maintain 
+    optimal reaction conditions throughout all processes.
+
+    4. **Comprehensive Safety Protocols:**
+    The system incorporates redundant pressure monitoring systems to ensure safe operation under 
+    all conditions. Temperature control safeguards are implemented at multiple levels to prevent 
+    any potential thermal runaway scenarios. Ventilation systems for CO₂ management are designed 
+    with multiple backup pathways. Emergency shutdown procedures are automated and can be triggered 
+    by various safety parameters.
+
+    5. **Advanced Air Intake System Integration:**
+    The air management system features sophisticated flow rate control mechanisms that adapt to 
+    varying process demands. Multi-stage filtration and purification systems ensure air quality 
+    meets both engine and life support requirements. Pressure balancing equipment maintains stable 
+    operating conditions throughout the system. Temperature regulation capabilities are integrated 
+    with the spacecraft's thermal management systems. Humidity control measures ensure optimal 
+    water balance in the closed-loop system.
+    """)
+
     st.markdown("""
     ### Component Integration in Space Environment
     1. **Water (H₂O) Management**: In the spacecraft environment, water serves multiple critical functions:
@@ -413,110 +536,6 @@ def render_krebs_engine_analysis():
           - Enables efficient energy utilization
     """)
 
-    # Add stoichiometric analysis
-    st.markdown("### ⚖️ Stoichiometric Analysis")
-    st.markdown("""
-    The optimal ratio for the components has been determined through careful analysis of reaction 
-    kinetics and thermodynamics. The current specifications are:
-
-    ```
-    1 C₆H₁₂O₆ : 2 C₂H₅OH : 1 C₆H₈O₇ : 4 H₂O + O₂ (from air intake)
-    ```
-
-    This ratio enables the following key processes:
-
-    1. **Glucose Fermentation:**
-       - Chemical equation: C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂
-       - Operating conditions: Temperature maintained at 30-40°C
-       - pH control through citric acid buffer system
-       - Anaerobic process requiring minimal oxygen
-
-    2. **Esterification Process:**
-       - Reaction: C₆H₈O₇ + 3 C₂H₅OH → C₁₂H₂₀O₇ + 3 H₂O
-       - Temperature range: 100-150°C for optimal yield
-       - Catalyzed by excess citric acid
-       - Water removal through integrated air flow system
-
-    3. **Combustion Phase:**
-       - Primary reaction: C₂H₅OH + 3 O₂ → 2 CO₂ + 3 H₂O
-       - Secondary reaction: C₁₂H₂₀O₇ + 14 O₂ → 12 CO₂ + 10 H₂O
-       - Oxygen supplied through air intake system
-       - Temperature controlled through air flow rate
-
-    4. **Regeneration Process:**
-       - CO₂ + H₂O + energy → Original components
-       - Multiple pathways including:
-         * Electrochemical reduction
-         * Photochemical processes
-         * Catalytic conversion cycles
-    """)
-
-    # Add energy analysis
-    st.markdown("### ⚡ Energy Analysis")
-    st.markdown("""
-    The system requires precise energy management at various stages:
-
-    1. **Initial Reaction Phase:**
-       - Fermentation requires 30-40°C constant temperature
-       - Heat management through air cooling system
-       - Energy input monitored and regulated
-       - Thermal efficiency optimization through heat exchangers
-
-    2. **Esterification Stage:**
-       - Operating temperature: 100-150°C maintained steady
-       - Heat distribution through integrated cooling circuits
-       - Energy recovery from exothermic reactions
-       - Air flow regulation for temperature control
-
-    3. **Combustion Operations:**
-       - Peak temperature range: 500-1000°C
-       - Energy release through controlled oxidation
-       - Air-fuel ratio optimization
-       - Thermal energy capture and utilization
-
-    4. **Regeneration Requirements:**
-       - Electrochemical processes: 1-2V per cell
-       - Photochemical reactions: UV/solar radiation utilization
-       - Catalyst optimization for energy efficiency
-       - Heat recovery and redistribution
-    """)
-
-    # Add implementation considerations
-    st.markdown("### 🛠️ Implementation Considerations")
-    st.markdown("""
-    Critical factors for practical implementation include:
-
-    1. **Temperature Management:**
-       - Precise thermal control across all reaction stages
-       - Integration of heat exchange systems
-       - Utilization of air cooling when needed
-       - Temperature gradient optimization
-
-    2. **Catalyst Optimization:**
-       - Acid catalysis for esterification reactions
-       - Metal catalysts for regeneration processes
-       - Catalyst lifetime and regeneration protocols
-       - Activity and selectivity enhancement
-
-    3. **Process Control:**
-       - Continuous vs batch processing evaluation
-       - Regeneration pathway selection criteria
-       - Energy input optimization strategies
-       - Air flow rate modulation
-
-    4. **Safety Protocols:**
-       - Pressure monitoring systems
-       - Temperature control safeguards
-       - Ventilation requirements for CO₂ management
-       - Emergency shutdown procedures
-
-    5. **Air Intake System Design:**
-       - Flow rate control mechanisms
-       - Filtration and purification systems
-       - Pressure balancing equipment
-       - Temperature regulation capabilities
-       - Humidity control measures
-    """)
 
 if __name__ == "__main__":
     render_krebs_engine_analysis()
