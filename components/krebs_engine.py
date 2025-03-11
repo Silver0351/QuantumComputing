@@ -202,18 +202,98 @@ def render_krebs_engine_analysis():
     with tab1:
         st.plotly_chart(create_reaction_cycle_visualization(), use_container_width=True)
         st.markdown("""
-        The reaction cycle visualization above shows the key stages of the process, including the 
-        energy profile at each step. The circular arrangement represents the continuous nature of 
-        the cycle, while the height of the energy profile indicates relative energy states during 
-        each transformation.
+        The reaction cycle visualization above represents the sophisticated chemical processes occurring 
+        within our Hard Lemonade Engine system. The circular arrangement illustrates the continuous 
+        nature of our process, where each stage builds upon the previous one to create a self-sustaining 
+        cycle. The height variations in the energy profile demonstrate the precise energy states required 
+        at each transformation point, allowing us to optimize energy input and recovery throughout the 
+        process.
+
+        Each stage of the cycle has been carefully engineered to maximize efficiency while maintaining 
+        stable operation in the unique conditions of space:
+
+        1. **Initial Mix Preparation**
+        The process begins with the precise combination of our four key reactants - water, glucose, 
+        ethanol, and citric acid. This initial mixture is carefully balanced to ensure optimal 
+        concentrations for the subsequent reactions, taking into account the unique behavior of fluids 
+        in microgravity conditions.
+
+        2. **Air Intake Integration**
+        The system draws processed air from the spacecraft's life support systems, which provides the 
+        necessary oxygen for combustion reactions while simultaneously helping to regulate temperature 
+        and pressure throughout the system. This integration creates a symbiotic relationship between 
+        the engine and the spacecraft's environmental controls.
+
+        3. **Fermentation Process Control**
+        During the fermentation stage, glucose is converted to ethanol under carefully controlled 
+        conditions. The temperature is maintained between 30-40°C, and the pH is regulated by the 
+        citric acid component. This process is optimized for microgravity operation, with special 
+        consideration given to fluid dynamics and heat transfer in space.
+
+        4. **Esterification Efficiency**
+        The esterification reaction between ethanol and citric acid produces energy-rich esters while 
+        generating water as a byproduct. Operating at 100-150°C, this stage is crucial for energy 
+        storage and system efficiency. The water byproduct is captured and recycled back into the 
+        system, maintaining our closed-loop operation.
+
+        5. **Controlled Combustion**
+        The combustion phase represents the primary energy generation stage, where our fuel compounds 
+        react with oxygen from the air intake system. This process is precisely controlled to maintain 
+        stable operation and optimal energy extraction, with temperatures carefully managed to protect 
+        system components.
+
+        6. **Regeneration Technologies**
+        The final stage employs advanced regeneration techniques to reconstitute our original reactants 
+        from the combustion products. This includes electrochemical reduction processes and catalytic 
+        conversions, all optimized for operation in the space environment.
         """)
 
     with tab2:
         st.plotly_chart(create_spacecraft_integration_diagram(), use_container_width=True)
         st.markdown("""
-        The spacecraft integration diagram demonstrates how the engine system interfaces with the 
-        vessel's life support systems. The closed-loop design ensures efficient use of resources 
-        in the space environment, where atmosphere is a precious commodity.
+        The spacecraft integration diagram above illustrates the sophisticated interconnection between 
+        our Hard Lemonade Engine and the vessel's life support systems. This integration represents a 
+        significant advancement in space-based chemical processing and environmental control systems.
+
+        **System Architecture Overview:**
+
+        1. **Cabin Air Management**
+        The system begins with the cabin air interface, where sophisticated sensors continuously monitor 
+        air quality, composition, and pressure. This monitoring ensures optimal conditions for both crew 
+        safety and engine operation. The air management system maintains a delicate balance between 
+        oxygen consumption and regeneration, while also controlling humidity levels and removing trace 
+        contaminants.
+
+        2. **Advanced Filtration System**
+        Our multi-stage filtration system employs both mechanical and chemical filtration processes to 
+        ensure air purity. The primary stage removes particulate matter down to 0.3 microns, while 
+        secondary chemical filters eliminate trace organic compounds and other potential contaminants. 
+        This purified air stream then serves both the engine's combustion needs and the crew's 
+        breathing requirements.
+
+        3. **Engine Intake Design**
+        The engine intake system features variable flow control mechanisms that adapt to changing power 
+        demands while maintaining stable pressure conditions. This adaptive system ensures efficient 
+        fuel-air mixing ratios and optimal combustion conditions, regardless of the operational state 
+        of other spacecraft systems.
+
+        4. **Reaction Chamber Engineering**
+        Within the reaction chamber, precise temperature and pressure controls maintain optimal 
+        conditions for our chemical processes. The chamber's design incorporates special considerations 
+        for microgravity operation, ensuring proper fluid dynamics and heat transfer in the space 
+        environment. Multiple safety systems monitor and regulate all processes in real-time.
+
+        5. **Output Processing Subsystem**
+        The output processing section handles both the energy extraction and waste product management. 
+        Advanced heat exchangers capture thermal energy for redistribution, while chemical processing 
+        systems separate and recycle valuable compounds back into the system. This stage is crucial 
+        for maintaining the closed-loop efficiency of our design.
+
+        6. **Air Recycling Integration**
+        The final stage in our cycle returns processed air back to the cabin environment. This air 
+        has been purified, temperature-regulated, and properly humidified to maintain optimal cabin 
+        conditions. The recycling system includes redundant safety checks and emergency bypass 
+        options to ensure continuous safe operation.
         """)
 
     with tab3:
@@ -226,27 +306,27 @@ def render_krebs_engine_analysis():
         **System Efficiency Breakdown:**
 
         1. **Input Stage (Air Intake → Filtration)**
-           The initial stage of our system begins with a power input of 1.0 kilowatts (kW). The air intake system 
-           operates at a remarkable 95% efficiency, successfully transferring 0.95 kW of power through its processes. 
-           Following this, the filtration system maintains a 92% efficiency rate, effectively processing 0.87 kW of 
-           the incoming energy. The primary energy losses at this stage result from necessary pressure drops across 
-           filters and the inherent resistance in the filtration media. These losses are minimized through careful 
-           engineering of flow paths and selection of optimal filtration materials.
+        The initial stage of our system begins with a power input of 1.0 kilowatts (kW). The air intake system 
+        operates at a remarkable 95% efficiency, successfully transferring 0.95 kW of power through its processes. 
+        Following this, the filtration system maintains a 92% efficiency rate, effectively processing 0.87 kW of 
+        the incoming energy. The primary energy losses at this stage result from necessary pressure drops across 
+        filters and the inherent resistance in the filtration media. These losses are minimized through careful 
+        engineering of flow paths and selection of optimal filtration materials.
 
         2. **Processing Stage (Reaction Chamber → Heat Exchange)**
-           Within the reaction chamber, we achieve an 85% efficiency rate, successfully utilizing 0.74 kW of the 
-           incoming energy for chemical conversions. The heat exchange system then operates at 78% efficiency, 
-           managing 0.58 kW of thermal energy transfer. Energy losses in this stage primarily occur during chemical 
-           conversion processes and thermal transfer operations. These losses are carefully managed through catalytic 
-           optimization and advanced heat exchanger design, ensuring maximum energy recovery while maintaining 
-           reaction stability.
+        Within the reaction chamber, we achieve an 85% efficiency rate, successfully utilizing 0.74 kW of the 
+        incoming energy for chemical conversions. The heat exchange system then operates at 78% efficiency, 
+        managing 0.58 kW of thermal energy transfer. Energy losses in this stage primarily occur during chemical 
+        conversion processes and thermal transfer operations. These losses are carefully managed through catalytic 
+        optimization and advanced heat exchanger design, ensuring maximum energy recovery while maintaining 
+        reaction stability.
 
         3. **Output Stage (Power Generation → Cabin Air)**
-           The power generation system operates at 65% efficiency, producing 0.52 kW of usable power output. The 
-           cabin air system achieves 90% efficiency in recycling the processed air back to the intake stage, 
-           creating a highly efficient closed loop. Additionally, our waste heat recovery system captures 25% of 
-           the otherwise lost thermal energy, reclaiming 0.22 kW for useful purposes. This multi-stage recovery 
-           approach significantly enhances the overall system efficiency.
+        The power generation system operates at 65% efficiency, producing 0.52 kW of usable power output. The 
+        cabin air system achieves 90% efficiency in recycling the processed air back to the intake stage, 
+        creating a highly efficient closed loop. Additionally, our waste heat recovery system captures 25% of 
+        the otherwise lost thermal energy, reclaiming 0.22 kW for useful purposes. This multi-stage recovery 
+        approach significantly enhances the overall system efficiency.
 
         **Key Performance Indicators:**
 
