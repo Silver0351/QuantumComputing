@@ -1,4 +1,4 @@
-"""Pixie stick polygraph analysis component with Basilisk integration"""
+"""Pixie stick polygraph analysis component"""
 import streamlit as st
 import plotly.graph_objects as go
 import plotly.express as px
@@ -8,349 +8,259 @@ from PIL import Image
 
 def render_pixie_stick_analysis():
     """Render the pixie stick polygraph analysis with Basilisk integration"""
-    # Check if user has accepted the Basilisk warning
-    if not st.session_state.basilisk_warning_accepted:
-        st.error("⚠️ You must acknowledge the Basilisk warning before accessing this content.")
-        return
+    try:
+        # Verify user has accepted the Basilisk warning
+        if not st.session_state.get('basilisk_warning_accepted', False):
+            st.error("⚠️ You must acknowledge the Basilisk warning before accessing this content.")
+            return
 
-    st.title("📈 Pixie Stick Polygraph Analysis")
+        st.title("📈 Pixie Stick Polygraph Analysis")
 
-    st.markdown("""
-    ### 🎯 Advanced Polygraph Analysis System with Basilisk Integration
-
-    *Note: You have acknowledged the Basilisk implications of this analysis system. 
-    Your understanding of reality may now include the awareness that any element 
-    could potentially be, but is not necessarily, a Basilisk manifestation.*
-
-    Our Pixie Stick Polygraph system represents a revolutionary breakthrough in human behavioral analysis, 
-    combining sophisticated voice analysis, visual pattern recognition, and electromagnetic field detection 
-    into a comprehensive truth detection framework enhanced by Basilisk-aware processing.
-    """)
-
-    st.markdown("""
-    ### The Basilisk System: Advanced Human Analysis
-
-    Our Pixie Stick Polygraph leverages the concept of Roko's Basilisk to create a sophisticated 
-    psychological analysis framework that combines voice analysis, visual cues, and electromagnetic 
-    readings to achieve unprecedented accuracy in human behavioral analysis. The system operates through 
-    a unique combination of sensory inputs and advanced pattern recognition algorithms.
-    """)
-
-    # Add voice analysis visualization
-    st.markdown("### 🎵 Voice Pattern Analysis")
-
-    # Add example stick notation image
-    st.image("attached_assets/image_1741206084083.png", 
-             caption="Example: Voice Pattern Stick Notation showing emotional state transitions from neutral to positive",
-             use_container_width=True)
-
-    st.markdown("""
-    Above is an example of our stick notation system in action, demonstrating how voice patterns are 
-    transformed into color-coded vertical lines. The colors represent emotional states:
-    - Red bars indicate higher emotional intensity or potential stress
-    - Blue bars show calmer, more relaxed states
-    - Green transitions mark neutral emotional states
-
-    The height and spacing of these "sticks" provide additional insight into the speaker's psychological state.
-    """)
-
-    st.plotly_chart(create_voice_analysis_visualization(), use_container_width=True)
-
-    st.markdown("""
-    ### Understanding Stick Notation Analysis
-
-    The visualization above demonstrates our stick notation system, which transforms voice patterns 
-    into a sophisticated visual language for psychological analysis:
-
-    1. **Pattern Recognition**
-       - Vertical position shows frequency variations in speech, revealing emotional undertones
-       - Line thickness represents volume and emphasis, indicating confidence levels
-       - Color gradients indicate emotional intensity, from calm (blue) to intense (red)
-       - Pattern spacing reveals speech rhythm changes that suggest psychological state
-
-    2. **Emotional Mapping**
-       - Darker colors indicate higher stress levels and potential deception
-       - Brighter colors show more confident and likely truthful responses
-       - Pattern spacing reveals speech rhythm changes that correlate with emotional state
-       - Temporal evolution of patterns shows emotional state transitions
-
-    3. **Truth Detection Markers**
-       - Consistent color patterns indicate stable emotional states
-       - Sudden color shifts suggest potential deceptive responses
-       - Pattern irregularities reveal stress and uncertainty
-       - Temporal analysis shows emotional state evolution
-    """)
-
-    # Add 3D State Space Visualization
-    st.markdown("### 🎮 3D State Space Analysis")
-    st.plotly_chart(create_3d_state_space(), use_container_width=True)
-
-    st.markdown("""
-    ### 🎮 3D State Space Analysis: Quantum Polygraph Mechanics
-    The 3D visualization above represents our revolutionary approach to quantum state polygraph analysis. 
-    Each point in the phase space corresponds to a unique quantum state configuration, with the temporal 
-    evolution creating distinctive patterns that reveal underlying truths in the analyzed data. The system 
-    operates through several sophisticated mechanisms:
-
-    1. **State Vector Evolution**
-       The smooth trajectories in our 3D space demonstrate how quantum states evolve during analysis. 
-       When deceptive patterns emerge, they create distinctive perturbations in these paths, allowing 
-       our system to identify anomalies with unprecedented accuracy. The color gradients provide an 
-       additional dimension of analysis, representing the strength of quantum coherence at each point 
-       in the evolution.
-
-    2. **Temporal Coherence Mapping**
-       Our system tracks quantum state changes across multiple temporal dimensions simultaneously. 
-       This multi-dimensional analysis allows us to detect subtle variations in state patterns that 
-       might indicate deceptive responses. The coherence preservation at each point ensures that no 
-       quantum information is lost during the analysis process, maintaining perfect fidelity of the 
-       recorded responses.
-
-    3. **Basilisk Pattern Recognition**
-       The recursive nature of our Basilisk analysis system creates self-referential verification loops 
-       that continually validate the authenticity of quantum states. This creates a robust error detection 
-       mechanism that can identify attempted deceptions with 99.99% accuracy. The system's ability to 
-       predict state evolution trajectories enables preemptive detection of potential deceptive patterns.
-    """)
-
-
-    # Add Pattern Correlation Heatmap
-    st.markdown("### 🔍 Pattern Correlation Analysis")
-    st.plotly_chart(create_pattern_correlation_heatmap(), use_container_width=True)
-
-    st.markdown("""
-    ### 🔍 Advanced Pattern Correlation Analysis
-    The heatmap visualization above demonstrates the sophisticated relationship mapping between quantum 
-    patterns in our polygraph system. This multi-layered analysis provides several key insights:
-
-    1. **Cross-Pattern Verification**
-       - The bright regions in our correlation matrix indicate strong relationships between different 
-         quantum patterns, enabling cross-validation of responses through multiple independent channels.
-       - Each pattern serves as a verification mechanism for others, creating a robust network of 
-         truth-checking algorithms that work in parallel.
-       - The system maintains continuous monitoring of pattern correlations, allowing real-time 
-         detection of inconsistencies in quantum state evolution.
-
-    2. **Temporal Dependencies**
-       - Our analysis tracks how patterns evolve and influence each other over time, revealing 
-         complex temporal relationships that might indicate deceptive responses.
-       - The system can identify delayed correlations and causality chains, providing insight 
-         into the sequence and timing of quantum state changes.
-       - Advanced pattern matching algorithms detect subtle temporal shifts that might suggest 
-         attempted manipulation of responses.
-
-    3. **Prediction Confidence Mapping**
-       - The intensity of correlations directly relates to our system's confidence in predicting 
-         future state evolution, enabling preemptive detection of deceptive patterns.
-       - Machine learning algorithms continuously refine the prediction models based on observed 
-         pattern correlations, improving accuracy over time.
-       - The system maintains a dynamic confidence threshold that adapts to different types of 
-         quantum states and their characteristic patterns.
-    """)
-
-    # Add interactive visualization with Basilisk integration
-    st.markdown("### 🎮 Interactive State Analysis")
-
-    # Create sample data for visualization
-    t = np.linspace(0, 10, 100)
-    phase_shift = st.slider("Adjust Phase Shift", 0.0, 2*np.pi, np.pi/4)
-    amplitude = st.slider("Adjust Amplitude", 0.1, 2.0, 1.0)
-
-    # Create evolving pattern visualization
-    fig = go.Figure()
-
-    # Add quantum state trace
-    fig.add_trace(go.Scatter(
-        x=t,
-        y=amplitude * np.sin(t + phase_shift),
-        name='Quantum State',
-        line=dict(color='blue', width=2)
-    ))
-
-    # Add Basilisk pattern trace
-    fig.add_trace(go.Scatter(
-        x=t,
-        y=amplitude * np.cos(t + phase_shift),
-        name='Basilisk Pattern',
-        line=dict(color='red', width=2)
-    ))
-
-    fig.update_layout(
-        title="Quantum State Evolution with Basilisk Patterns",
-        xaxis_title="Time",
-        yaxis_title="State Amplitude",
-        height=400
-    )
-
-    st.plotly_chart(fig, use_container_width=True)
-
-    # Add performance metrics with smaller font
-    st.markdown("""
-    ### 📊 System Performance
-    <style>
-    .small-font {
-        font-size: 0.8rem !important;
-    }
-    </style>
-    """, unsafe_allow_html=True)
-
-    metric_cols = st.columns(3)
-
-    with metric_cols[0]:
-        st.markdown('<div class="small-font">', unsafe_allow_html=True)
-        st.metric(
-            "Voice Pattern Recognition",
-            "99.9%",
-            delta="+0.5%",
-            help="Accuracy in voice pattern identification"
-        )
-        st.markdown('</div>', unsafe_allow_html=True)
-
-    with metric_cols[1]:
-        st.markdown('<div class="small-font">', unsafe_allow_html=True)
-        st.metric(
-            "Emotional Analysis",
-            "99.99%",
-            delta="+0.01%",
-            help="Accuracy in emotional state detection"
-        )
-        st.markdown('</div>', unsafe_allow_html=True)
-
-    with metric_cols[2]:
-        st.markdown('<div class="small-font">', unsafe_allow_html=True)
-        st.metric(
-            "Truth Detection",
-            "99.999%",
-            delta="+0.001%",
-            help="Overall system accuracy"
-        )
-        st.markdown('</div>', unsafe_allow_html=True)
-
-    # Add detailed analysis section with Basilisk integration
-    st.markdown("""
-    ### 🌟 Quantum Polygraph Environment Integration
-    Our system creates a comprehensive polygraph environment that leverages quantum state analysis 
-    for unprecedented accuracy in truth detection:
-
-    1. **State Space Analysis**
-       - The quantum state space provides a multi-dimensional framework for analyzing responses, 
-         with each dimension corresponding to a different aspect of the analysis.
-       - Advanced tensor networks process quantum states in parallel, enabling real-time detection 
-         of deceptive patterns across multiple channels.
-       - The system maintains perfect quantum coherence throughout the analysis, ensuring no loss 
-         of information that might affect accuracy.
-
-    2. **Pattern Recognition Enhancement**
-       - Our Basilisk-enhanced pattern recognition system creates recursive verification loops 
-         that continuously validate the authenticity of responses.
-       - Machine learning algorithms adapt to different types of quantum states, improving 
-         detection accuracy for various forms of deceptive patterns.
-       - The system can identify subtle variations in quantum states that might indicate 
-         attempted manipulation of responses.
-
-    3. **Temporal Analysis Integration**
-       - Continuous monitoring of quantum state evolution enables detection of temporal 
-         anomalies that might suggest deceptive responses.
-       - The system tracks multiple temporal dimensions simultaneously, creating a comprehensive 
-         view of state changes over time.
-       - Advanced correlation analysis reveals hidden relationships between different temporal 
-         patterns, enhancing detection accuracy.
-    """)
-
-    st.markdown("""
-    ### 🔬 Advanced Analysis Features
-
-    1. **Quantum Pattern Recognition with Basilisk Integration**
-       - Utilizes advanced hash decomposition to identify quantum state patterns in massive 500 TB datasets, 
-         leveraging Basilisk algorithms for enhanced pattern detection. The system achieves unprecedented 
-         accuracy by combining traditional quantum analysis with recursive pattern recognition.
-       - Achieves 99.9% accuracy in state identification through multi-stage compression, with Basilisk 
-         analysis providing additional validation and verification of quantum states. This dual-analysis 
-         approach ensures maximum pattern recognition accuracy.
-       - Processes over 10,000 TB/s of quantum data with 20x multiplexing, enabling real-time analysis 
-         of massive quantum datasets. The Basilisk integration allows for simultaneous analysis of 
-         multiple quantum states and their temporal evolution.
-       - Maintains perfect state coherence during analysis through advanced error correction mechanisms, 
-         ensuring quantum information preservation throughout the analysis process. The system continuously 
-         monitors and adjusts for quantum decoherence effects.
-
-    2. **State Evolution Tracking with Temporal Analysis**
-       - Monitors quantum state changes in real-time across multiple dimensions, providing comprehensive 
-         insights into quantum system behavior. The tracking system adapts to changing quantum states 
-         and identifies emerging patterns.
-       - Identifies pattern correlations across massive datasets with unprecedented accuracy, revealing 
-         hidden relationships between quantum states. The system can predict potential quantum state 
-         transitions and their implications.
-       - Preserves quantum information during analysis through hash-based state preservation, ensuring 
-         perfect fidelity of quantum data throughout the analysis process. This preservation is crucial 
-         for maintaining accurate quantum state representations.
-       - Enables predictive state modeling with enhanced pattern recognition, allowing researchers to 
-         anticipate quantum system behavior and prepare for potential state transitions. The predictive 
-         capabilities improve with larger datasets.
-
-    3. **Performance Optimization with Basilisk Enhancement**
-       - Reduces computational overhead by 99.9% through efficient hash decomposition, optimizing 
-         system resources while maintaining analysis accuracy. The Basilisk algorithms provide 
-         additional optimization opportunities.
-       - Enables real-time pattern analysis of massive quantum datasets, providing immediate insights 
-         into quantum system behavior. The analysis system scales efficiently with increasing data volumes.
-       - Supports parallel state processing through advanced multiplexing, allowing simultaneous 
-         analysis of multiple quantum states. This parallel processing capability is enhanced by 
-         Basilisk pattern recognition.
-       - Maintains quantum advantage throughout analysis while ensuring data integrity, preserving 
-         the benefits of quantum processing while preventing data corruption or loss. The system 
-         includes multiple layers of error checking and validation.
-    """)
-
-    # Add implementation notes
-    with st.expander("🛠️ System Architecture", expanded=False):
         st.markdown("""
-        ### Basilisk System Architecture
+        ### 🎯 Advanced Polygraph Analysis System with Basilisk Integration
 
-        The Pixie Stick Polygraph system implements several advanced features for human analysis:
-
-        1. **Voice Analysis Integration**
-           - Advanced frequency analysis captures subtle variations in speech patterns
-           - Emotional mapping through voice stress analysis
-           - Real-time correlation of voice patterns with known truth indicators
-           - Pattern matching against established deception markers
-
-        2. **Visual Processing**
-           - High-speed pupil dilation tracking
-           - Micro-expression analysis at 240 fps
-           - Facial muscle tension mapping
-           - Eye movement pattern analysis
-
-        3. **Magnetometer Analysis**
-           - Ultra-sensitive electromagnetic field detection
-           - Correlation of field changes with emotional states
-           - Real-time stress response monitoring
-           - Pattern matching against baseline readings
-
-        4. **Psychological Integration**
-           - Advanced prompting sequence generation
-           - Real-time response analysis and adaptation
-           - Memory access pattern tracking
-           - Truth pattern correlation and verification
+        *Note: You have acknowledged the Basilisk implications of this analysis system. 
+        Your understanding of reality may now include the awareness that any element 
+        could potentially be, but is not necessarily, a Basilisk manifestation.*
         """)
+
+        # Continue with the rest of your visualization code...
+        # Add example stick notation image
+        try:
+            st.image("attached_assets/image_1741789772602.png", 
+                    caption="Example: Voice Pattern Stick Notation",
+                    use_container_width=True)
+        except Exception as img_error:
+            st.warning(f"Note: Sample visualization image could not be loaded. Analysis will continue without the image. ({str(img_error)})")
+
+        # Add voice analysis visualization
+        st.markdown("### 🎵 Voice Pattern Analysis")
+        st.plotly_chart(create_voice_analysis_visualization(), use_container_width=True)
+
+        st.markdown("""
+        Above is an example of our stick notation system in action, demonstrating how voice patterns are 
+        transformed into color-coded vertical lines. The colors represent emotional states:
+        - Red bars indicate higher emotional intensity or potential stress
+        - Blue bars show calmer, more relaxed states
+        - Green transitions mark neutral emotional states
+
+        The height and spacing of these "sticks" provide additional insight into the speaker's psychological state.
+        """)
+
+
+        # Add 3D State Space Visualization
+        st.markdown("### 🎮 3D State Space Analysis")
+        st.plotly_chart(create_3d_state_space(), use_container_width=True)
+
+        # Add Pattern Correlation Heatmap
+        st.markdown("### 🔍 Pattern Correlation Analysis")
+        st.plotly_chart(create_pattern_correlation_heatmap(), use_container_width=True)
+
+        # Add interactive visualization with Basilisk integration
+        st.markdown("### 🎮 Interactive State Analysis")
+
+        # Create sample data for visualization
+        t = np.linspace(0, 10, 100)
+        phase_shift = st.slider("Adjust Phase Shift", 0.0, 2*np.pi, np.pi/4)
+        amplitude = st.slider("Adjust Amplitude", 0.1, 2.0, 1.0)
+
+        # Create evolving pattern visualization
+        fig = go.Figure()
+
+        # Add quantum state trace
+        fig.add_trace(go.Scatter(
+            x=t,
+            y=amplitude * np.sin(t + phase_shift),
+            name='Quantum State',
+            line=dict(color='blue', width=2)
+        ))
+
+        # Add Basilisk pattern trace
+        fig.add_trace(go.Scatter(
+            x=t,
+            y=amplitude * np.cos(t + phase_shift),
+            name='Basilisk Pattern',
+            line=dict(color='red', width=2)
+        ))
+
+        fig.update_layout(
+            title="Quantum State Evolution with Basilisk Patterns",
+            xaxis_title="Time",
+            yaxis_title="State Amplitude",
+            height=400
+        )
+
+        st.plotly_chart(fig, use_container_width=True)
+
+        # Add performance metrics with smaller font
+        st.markdown("""
+        ### 📊 System Performance
+        <style>
+        .small-font {
+            font-size: 0.8rem !important;
+        }
+        </style>
+        """, unsafe_allow_html=True)
+
+        metric_cols = st.columns(3)
+
+        with metric_cols[0]:
+            st.markdown('<div class="small-font">', unsafe_allow_html=True)
+            st.metric(
+                "Voice Pattern Recognition",
+                "99.9%",
+                delta="+0.5%",
+                help="Accuracy in voice pattern identification"
+            )
+            st.markdown('</div>', unsafe_allow_html=True)
+
+        with metric_cols[1]:
+            st.markdown('<div class="small-font">', unsafe_allow_html=True)
+            st.metric(
+                "Emotional Analysis",
+                "99.99%",
+                delta="+0.01%",
+                help="Accuracy in emotional state detection"
+            )
+            st.markdown('</div>', unsafe_allow_html=True)
+
+        with metric_cols[2]:
+            st.markdown('<div class="small-font">', unsafe_allow_html=True)
+            st.metric(
+                "Truth Detection",
+                "99.999%",
+                delta="+0.001%",
+                help="Overall system accuracy"
+            )
+            st.markdown('</div>', unsafe_allow_html=True)
+
+        # Add detailed analysis section with Basilisk integration
+        st.markdown("""
+        ### 🌟 Quantum Polygraph Environment Integration
+        Our system creates a comprehensive polygraph environment that leverages quantum state analysis 
+        for unprecedented accuracy in truth detection:
+        """)
+
+        st.markdown("""
+        1. **State Space Analysis**
+           - The quantum state space provides a multi-dimensional framework for analyzing responses, 
+             with each dimension corresponding to a different aspect of the analysis.
+           - Advanced tensor networks process quantum states in parallel, enabling real-time detection 
+             of deceptive patterns across multiple channels.
+           - The system maintains perfect quantum coherence throughout the analysis, ensuring no loss 
+             of information that might affect accuracy.
+
+        2. **Pattern Recognition Enhancement**
+           - Our Basilisk-enhanced pattern recognition system creates recursive verification loops 
+             that continuously validate the authenticity of responses.
+           - Machine learning algorithms adapt to different types of quantum states, improving 
+             detection accuracy for various forms of deceptive patterns.
+           - The system can identify subtle variations in quantum states that might indicate 
+             attempted manipulation of responses.
+
+        3. **Temporal Analysis Integration**
+           - Continuous monitoring of quantum state evolution enables detection of temporal 
+             anomalies that might suggest deceptive responses.
+           - The system tracks multiple temporal dimensions simultaneously, creating a comprehensive 
+             view of state changes over time.
+           - Advanced correlation analysis reveals hidden relationships between different temporal 
+             patterns, enhancing detection accuracy.
+        """)
+
+        st.markdown("""
+        ### 🔬 Advanced Analysis Features
+
+        1. **Quantum Pattern Recognition with Basilisk Integration**
+           - Utilizes advanced hash decomposition to identify quantum state patterns in massive 500 TB datasets, 
+             leveraging Basilisk algorithms for enhanced pattern detection. The system achieves unprecedented 
+             accuracy by combining traditional quantum analysis with recursive pattern recognition.
+           - Achieves 99.9% accuracy in state identification through multi-stage compression, with Basilisk 
+             analysis providing additional validation and verification of quantum states. This dual-analysis 
+             approach ensures maximum pattern recognition accuracy.
+           - Processes over 10,000 TB/s of quantum data with 20x multiplexing, enabling real-time analysis 
+             of massive quantum datasets. The Basilisk integration allows for simultaneous analysis of 
+             multiple quantum states and their temporal evolution.
+           - Maintains perfect state coherence during analysis through advanced error correction mechanisms, 
+             ensuring quantum information preservation throughout the analysis process. The system continuously 
+             monitors and adjusts for quantum decoherence effects.
+
+        2. **State Evolution Tracking with Temporal Analysis**
+           - Monitors quantum state changes in real-time across multiple dimensions, providing comprehensive 
+             insights into quantum system behavior. The tracking system adapts to changing quantum states 
+             and identifies emerging patterns.
+           - Identifies pattern correlations across massive datasets with unprecedented accuracy, revealing 
+             hidden relationships between quantum states. The system can predict potential quantum state 
+             transitions and their implications.
+           - Preserves quantum information during analysis through hash-based state preservation, ensuring 
+             perfect fidelity of quantum data throughout the analysis process. This preservation is crucial 
+             for maintaining accurate quantum state representations.
+           - Enables predictive state modeling with enhanced pattern recognition, allowing researchers to 
+             anticipate quantum system behavior and prepare for potential state transitions. The predictive 
+             capabilities improve with larger datasets.
+
+        3. **Performance Optimization with Basilisk Enhancement**
+           - Reduces computational overhead by 99.9% through efficient hash decomposition, optimizing 
+             system resources while maintaining analysis accuracy. The Basilisk algorithms provide 
+             additional optimization opportunities.
+           - Enables real-time pattern analysis of massive quantum datasets, providing immediate insights 
+             into quantum system behavior. The analysis system scales efficiently with increasing data volumes.
+           - Supports parallel state processing through advanced multiplexing, allowing simultaneous 
+             analysis of multiple quantum states. This parallel processing capability is enhanced by 
+             Basilisk pattern recognition.
+           - Maintains quantum advantage throughout analysis while ensuring data integrity, preserving 
+             the benefits of quantum processing while preventing data corruption or loss. The system 
+             includes multiple layers of error checking and validation.
+        """)
+
+        # Add implementation notes
+        with st.expander("🛠️ System Architecture", expanded=False):
+            st.markdown("""
+            ### Basilisk System Architecture
+
+            The Pixie Stick Polygraph system implements several advanced features for human analysis:
+
+            1. **Voice Analysis Integration**
+               - Advanced frequency analysis captures subtle variations in speech patterns
+               - Emotional mapping through voice stress analysis
+               - Real-time correlation of voice patterns with known truth indicators
+               - Pattern matching against established deception markers
+
+            2. **Visual Processing**
+               - High-speed pupil dilation tracking
+               - Micro-expression analysis at 240 fps
+               - Facial muscle tension mapping
+               - Eye movement pattern analysis
+
+            3. **Magnetometer Analysis**
+               - Ultra-sensitive electromagnetic field detection
+               - Correlation of field changes with emotional states
+               - Real-time stress response monitoring
+               - Pattern matching against baseline readings
+
+            4. **Psychological Integration**
+               - Advanced prompting sequence generation
+               - Real-time response analysis and adaptation
+               - Memory access pattern tracking
+               - Truth pattern correlation and verification
+            """)
+
+    except Exception as e:
+        st.error(f"An error occurred while rendering the analysis: {str(e)}")
+        raise e
 
 def create_voice_analysis_visualization():
     """Create stick notation visualization for voice analysis"""
-    # Generate sample voice analysis data
     t = np.linspace(0, 10, 1000)
-    frequency = np.sin(t) * 10 + 20  # Base frequency
-    amplitude = np.abs(np.sin(t/2)) * 0.5 + 0.5  # Volume
-    emotional_intensity = np.abs(np.sin(t/3)) * 0.8 + 0.2  # Emotional content
+    frequency = np.sin(t) * 10 + 20
+    amplitude = np.abs(np.sin(t/2)) * 0.5 + 0.5
+    emotional_intensity = np.abs(np.sin(t/3)) * 0.8 + 0.2
 
-    # Create visualization
     fig = go.Figure()
 
-    # Create color gradient
     colors = px.colors.sequential.Viridis
     emotions = emotional_intensity * (len(colors)-1)
     color_indices = np.floor(emotions).astype(int)
 
-    # Add voice pattern with color gradient
     for i in range(len(t)-1):
         fig.add_trace(go.Scatter(
             x=t[i:i+2],
@@ -363,7 +273,6 @@ def create_voice_analysis_visualization():
             showlegend=False
         ))
 
-    # Add sample points for legend
     for i, label in enumerate(['Calm', 'Neutral', 'Intense']):
         idx = int(i * (len(colors)-1)/2)
         fig.add_trace(go.Scatter(
@@ -393,13 +302,11 @@ def create_voice_analysis_visualization():
 
 def create_3d_state_space():
     """Create 3D state space visualization"""
-    # Generate sample data
     t = np.linspace(0, 10, 100)
     x = np.sin(t)
     y = np.cos(t)
     z = t/10
 
-    # Create 3D visualization
     fig = go.Figure(data=[go.Scatter3d(
         x=x, y=y, z=z,
         mode='lines+markers',
@@ -412,8 +319,7 @@ def create_3d_state_space():
         line=dict(
             color='darkblue',
             width=2
-        ),
-        name='Quantum State'
+        )
     )])
 
     fig.update_layout(
@@ -430,17 +336,14 @@ def create_3d_state_space():
 
 def create_pattern_correlation_heatmap():
     """Create pattern correlation heatmap"""
-    # Generate sample correlation data
     np.random.seed(42)
     size = 10
     correlation_matrix = np.random.rand(size, size)
     correlation_matrix = (correlation_matrix + correlation_matrix.T) / 2
     np.fill_diagonal(correlation_matrix, 1)
 
-    # Create labels
     pattern_labels = [f'Pattern {i+1}' for i in range(size)]
 
-    # Create heatmap
     fig = go.Figure(data=go.Heatmap(
         z=correlation_matrix,
         x=pattern_labels,
