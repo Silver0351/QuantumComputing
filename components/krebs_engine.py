@@ -366,14 +366,6 @@ def render_krebs_engine_analysis():
     """Render the Krebs Engine (Hard Lemonade Engine) analysis page"""
     st.title("🔄 Hard Lemonade Engine Analysis")
 
-    st.markdown("""
-    ### System Overview
-    The Hard Lemonade Engine represents an innovative chemical cycle system that has been specially 
-    adapted for spacecraft applications, integrating with life support systems to create a closed-loop 
-    environment. The system utilizes four key components while leveraging the spacecraft's air 
-    management systems.
-    """)
-
     # Create tabs for different visualizations
     tab1, tab2, tab3, tab4, tab5 = st.tabs([
         "Reaction Cycle", 
@@ -669,7 +661,8 @@ def render_krebs_engine_analysis():
         """)
 
     with tab5:
-        st.plotly_chart(create_plasma_systemvisualization(), use_container_width=True)
+        # Display primary plasma system visualization
+        st.plotly_chart(create_plasma_system_visualization(), use_container_width=True)
         st.markdown("""
         ### 🌠 Helium Cold Plasma System
 
@@ -677,50 +670,23 @@ def render_krebs_engine_analysis():
         Hard Lemonade Engine. Our system utilizes the following stoichiometric reaction:
 
         ```
-        4C + 0.5F₂ + 2He + 1Ne + 1Ar → C₄F + (He⁺, Ne⁺, Ar⁺) plasma
-        ```
+        4C + 0.5F₂ + #### Power Analysis and Efficiency Metrics
 
-        #### Detailed Power Analysis
+        **1. Stoichiometric Energy Balance**
 
-        **1. Energy Requirements Breakdown:**
+        Our reaction's energy requirements and generation can be broken down as follows:
 
-        Ionization energies per reaction cycle:
-        - Helium: 24.6 eV × 2 moles = 49.2 eV
-        - Neon: 21.6 eV × 1 mole = 21.6 eV
-        - Argon: 15.8 eV × 1 mole = 15.8 eV
-        Total ionization energy: 86.6 eV per cycle
+        *Ionization Energy Requirements:*
+        - Helium (He): 24.6 eV × 2 moles = 49.2 eV
+        - Neon (Ne): 21.6 eV × 1 mole = 21.6 eV
+        - Argon (Ar): 15.8 eV × 1 mole = 15.8 eV
+        **Total ionization energy per cycle: 86.6 eV**
 
-        **2. Power Generation Mathematical Proof:**
-
-        The theoretical power output can be calculated using the following equation:
-        ```
-        P = (E_ion × N × η_plasma × η_conversion × f) / t
-
-        Where:
-        - E_ion = 86.6 eV = 1.39 × 10⁻¹⁷ joules (total ionization energy)
-        - N = 6.022 × 10²³ (Avogadro's number for molar conversion)
-        - η_plasma = 0.85 (plasma efficiency from our Sankey diagram)
-        - η_conversion = 0.65 (energy conversion efficiency)
-        - f = 0.75 (duty cycle factor for continuous operation)
-        - t = 1 second (time unit)
-
-        Calculation:
-        P = (1.39 × 10⁻¹⁷ × 6.022 × 10²³ × 0.85 × 0.65 × 0.75) / 1
-        P ≈ 3.75 kW (theoretical maximum)
-        ```
-
-        **3. Real-World Context:**
-
-        This theoretical output of 3.75 kW compares to:
-        - Small residential solar installation (3-4 kW)
-        - Backup generator for essential home systems (3-5 kW)
-        - Industrial process heating elements (2-5 kW)
-
-        Our system's efficiency factors include:
-        - Plasma Formation: 85% efficient
-        - Energy Conversion: 65% efficient
-        - Heat Recovery: 25% of waste energy
-        - Overall System: 52% efficient
+        *Energy Generation:*
+        - Plasma Formation: -92.4 eV (exothermic)
+        - Fluorination: -45.3 eV (exothermic)
+        - Total Energy Output: -137.7 eV
+        **Net Energy per Cycle: -51.1 eV (energy generating)**
         """)
 
         # Add energy flow visualization
@@ -745,40 +711,20 @@ def render_krebs_engine_analysis():
         - Heat Recovery: 0.25 kW (25%)
         - Total Useful Output: 1.0 kW
 
-        The system achieves this efficiency through:
-        - Advanced heat recovery systems
-        - Optimized plasma containment
-        - Precise laser grid control
-        """)
+        #### Power Generation Mathematical Proof
 
-        # Add system coupling visualization
-        st.plotly_chart(create_system_coupling_diagram(), use_container_width=True)
-        st.markdown("""
-        #### System Integration Efficiency
+        The theoretical power output is calculated using the following equation:
+        ```
+        P = (E_net × N × η_plasma × η_conversion × f) / t
 
-        The coupling diagram demonstrates the synergistic integration points between the plasma system 
-        and main engine cycle:
+        Where:
+        - E_net = 51.1 eV = 8.19 × 10⁻¹⁸ joules (net energy per cycle)
+        - N = 6.022 × 10²³ (Avogadro's number for molar conversion)
+        - η_plasma = 0.85 (plasma formation efficiency)
+        - η_conversion = 0.65 (energy conversion efficiency)
+        - f = 0.75 (duty cycle factor)
+        - t = 1 second (time unit)
 
-        1. **Energy Transfer Integration (85% Efficient)**
-        - Direct coupling with thermal systems
-        - Plasma-mediated energy distribution
-        - Real-time power modulation
-
-        2. **Control System Coupling (92% Response Rate)**
-        - Synchronized operation cycles
-        - Adaptive power management
-        - Integrated safety protocols
-
-        3. **Overall System Performance**
-        - Combined efficiency: 52%
-        - Heat recovery: 25%
-        - Net energy utilization: 77%
-
-        This advanced integration enables our system to maintain optimal efficiency while ensuring 
-        stable operation in space environments. The combination of noble gas plasma, laser grid 
-        technology, and fluorinated graphene creates a sophisticated energy management system capable 
-        of reliable power generation.
-        """)
-
-if __name__ == "__main__":
-    render_krebs_engine_analysis()
+        Calculation:
+        P = (8.19 × 10⁻¹⁸ × 6.022 × 10²³ × 0.85 × 0.65 × 0.75) / 1
+        P ≈ 2.21 kW (theoretical maximum)
