@@ -114,7 +114,7 @@ def create_power_comparison_chart():
     fig = go.Figure()
 
     engine_types = [
-        "Traditional ICE",
+        "Traditional ICE", 
         "Modern Electric", 
         "Hydrogen Fuel Cell",
         "Hard Lemonade Base",
@@ -316,13 +316,103 @@ def render_plasma_system():
     ])
 
     with tab1:
+        st.plotly_chart(create_plasma_system_visualization(), use_container_width=True)
         st.markdown("""
-            ### System Architecture
-            [Add content here if needed]
+        ### System Architecture Overview
+
+        The triple-system architecture represents a carefully engineered integration of multiple 
+        advanced technologies, each optimized for optimal performance across diverse operational environments. 
+        The system combines plasma-mediated control, Krebs cycle optimization, and electric propulsion 
+        through sophisticated component integration.
+
+        #### Core Components
+
+        1. **Graphene Sheathing Technology**
+           The system employs specially engineered graphene sheathing that serves multiple critical functions:
+           - Provides stable containment structure for the plasma system
+           - Enables precise control of electron density and energy states
+           - Facilitates efficient heat transfer and thermal management
+           - Incorporates advanced sensor arrays for real-time monitoring
+           - Integrates laser grid nodes for plasma control
+           - Engineered to withstand extreme conditions while maintaining optimal performance
+
+        2. **Noble Gas Mixture Composition**
+           Our carefully balanced gas mixture combines multiple elements for optimal performance:
+           - Helium (50%): Primary plasma medium and stability enhancer
+           - Neon (25%): Laser grid emission source and control medium
+           - Argon (25%): Additional stability and thermal management
+           - Trace fluorine: Precise graphene doping control
+           Each component is precisely proportioned to maximize efficiency while ensuring stable operation.
+
+        3. **Krebs Engine Integration**
+           The Krebs engine component provides essential thermal and chemical processes:
+           - Advanced catalytic surfaces for enhanced reaction control
+           - Integrated heat exchange networks for thermal optimization
+           - Precision fuel injection systems for optimal combustion
+           - Real-time monitoring and adjustment capabilities
+           - Synchronized operation with plasma and electric systems
+
+        4. **Electric Propulsion System**
+           The electric component delivers instant power and precise control:
+           - High-efficiency electric motors with advanced cooling
+           - Sophisticated power management systems
+           - Regenerative braking capabilities
+           - Dynamic load balancing across all three systems
+           - Integrated thermal management with plasma system
+
+        5. **Laser Grid Implementation**
+           The integrated laser grid system provides sophisticated control capabilities:
+           - Multiple synchronized emission points using neon-based emission
+           - Dynamic plasma flow control with real-time monitoring
+           - Rapid response to system changes and load variations
+           - Optimized grid pattern for maximum coverage
+           - Minimal interference patterns and energy losses
         """)
 
     with tab2:
         st.plotly_chart(create_plasma_energy_flow(), use_container_width=True)
+        st.markdown("""
+        ### Energy Management System
+
+        The triple-system's energy flow illustrates the sophisticated process of energy 
+        distribution and transformation throughout all components. Each stage has been optimized 
+        for maximum efficiency while maintaining stable operation across all environmental conditions.
+
+        1. **Input Stage Management**
+           - Helium input achieves 98% efficiency through precise flow control
+           - Fluorine mixing process maintains 95% efficiency via advanced mixing techniques
+           - Real-time monitoring ensures optimal gas ratios
+           - Automated adjustment systems respond to changing conditions
+           - Multiple redundant flow control mechanisms
+
+        2. **Buffer System Performance**
+           - Noble gas buffer stage operates at 92% efficiency
+           - Advanced pressure management systems maintain stability
+           - Sophisticated gas flow control adapts to operational changes
+           - Real-time composition monitoring and adjustment
+           - Integrated safety systems with redundant controls
+
+        3. **Plasma Generation and Control**
+           - Plasma generation maintains 88% efficiency
+           - Optimized electrode design for precise power delivery
+           - Laser control system operates at 85% efficiency
+           - Advanced feedback systems ensure consistent plasma characteristics
+           - Real-time parameter adjustment capabilities
+
+        4. **Energy Transfer and Recovery**
+           - Final energy transfer achieves 82% efficiency
+           - Additional 30% waste heat recovery
+           - Multiple stage heat exchanger system
+           - Advanced energy conversion mechanisms
+           - Integrated thermal management across all systems
+
+        5. **System Integration Efficiency**
+           - Combined system achieves 96% overall efficiency
+           - Real-time load balancing between components
+           - Dynamic power distribution optimization
+           - Integrated thermal management network
+           - Sophisticated control algorithms for maximum performance
+        """)
 
     with tab3:
         st.markdown("""
@@ -599,155 +689,8 @@ def render_plasma_system():
             [Add content here if needed]
         """)
 
-
 import plotly.graph_objects as go
 import streamlit as st
-
-def create_power_comparison_chart():
-    """Create a comparison chart of power outputs and efficiencies"""
-    fig = go.Figure()
-
-    # Define comparison categories
-    engine_types = [
-        "Traditional ICE", 
-        "Modern Electric", 
-        "Hydrogen Fuel Cell",
-        "Hard Lemonade Base",
-        "Plasma Enhanced"
-    ]
-
-    power_density = [2.5, 3.8, 4.2, 5.1, 7.8]  # kW/kg
-    system_efficiency = [35, 85, 60, 77, 92]    # %
-
-    # Add bars for power density
-    fig.add_trace(go.Bar(
-        name='Power Density (kW/kg)',
-        x=engine_types,
-        y=power_density,
-        marker_color='rgba(50,150,255,0.8)'
-    ))
-
-    # Add line for system efficiency
-    fig.add_trace(go.Scatter(
-        name='System Efficiency (%)',
-        x=engine_types,
-        y=system_efficiency,
-        yaxis='y2',
-        mode='lines+markers',
-        line=dict(color='rgba(255,100,100,0.8)', width=3),
-        marker=dict(size=10)
-    ))
-
-    # Update layout
-    fig.update_layout(
-        title="Power Output and Efficiency Comparison",
-        yaxis=dict(title="Power Density (kW/kg)"),
-        yaxis2=dict(
-            title="System Efficiency (%)",
-            overlaying='y',
-            side='right'
-        ),
-        barmode='group',
-        height=500
-    )
-
-    return fig
-
-def create_vehicle_power_comparison():
-    """Create a comparison chart of vehicle power outputs"""
-    fig = go.Figure()
-
-    vehicle_types = [
-        "Standard EV",
-        "Performance EV",
-        "ICE Sports Car",
-        "Plasma-Enhanced EV",
-        "Triple-System Hybrid"
-    ]
-
-    horsepower = [400, 600, 550, 800, 1200]
-    torque = [480, 720, 580, 920, 1500]
-
-    # Add bars for horsepower
-    fig.add_trace(go.Bar(
-        name='Horsepower',
-        x=vehicle_types,
-        y=horsepower,
-        marker_color='rgba(50,150,255,0.8)'
-    ))
-
-    # Add line for torque
-    fig.add_trace(go.Scatter(
-        name='Torque (lb-ft)',
-        x=vehicle_types,
-        y=torque,
-        yaxis='y2',
-        mode='lines+markers',
-        line=dict(color='rgba(255,100,100,0.8)', width=3),
-        marker=dict(size=10)
-    ))
-
-    fig.update_layout(
-        title="Vehicle Power Output Comparison",
-        yaxis=dict(title="Horsepower"),
-        yaxis2=dict(
-            title="Torque (lb-ft)",
-            overlaying='y',
-            side='right'
-        ),
-        barmode='group',
-        height=500
-    )
-
-    return fig
-
-def create_aircraft_thrust_comparison():
-    """Create a comparison chart of aircraft thrust capabilities"""
-    fig = go.Figure()
-
-    categories = [
-        "Standard Turbofan",
-        "Advanced Turbofan",
-        "Military Engine",
-        "Triple-System Commercial",
-        "Triple-System Military"
-    ]
-
-    thrust = [85000, 95000, 75000, 145000, 128000]
-    efficiency = [60, 65, 58, 92, 89]
-
-    # Create the bar chart for thrust
-    fig.add_trace(go.Bar(
-        name='Maximum Thrust (lbs)',
-        x=categories,
-        y=thrust,
-        marker_color='rgba(50,150,255,0.8)'
-    ))
-
-    # Add line for efficiency
-    fig.add_trace(go.Scatter(
-        name='Thermal Efficiency (%)',
-        x=categories,
-        y=efficiency,
-        yaxis='y2',
-        mode='lines+markers',
-        line=dict(color='rgba(255,100,100,0.8)', width=3),
-        marker=dict(size=10)
-    ))
-
-    fig.update_layout(
-        title="Aircraft Engine Performance Comparison",
-        yaxis=dict(title="Maximum Thrust (lbs)"),
-        yaxis2=dict(
-            title="Thermal Efficiency (%)",
-            overlaying='y',
-            side='right'
-        ),
-        barmode='group',
-        height=500
-    )
-
-    return fig
 
 if __name__ == "__main__":
     render_plasma_system()
