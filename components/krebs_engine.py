@@ -237,6 +237,131 @@ def create_plasma_system_visualization():
 
     return fig
 
+def create_plasma_energy_flow():
+    """Create a Sankey diagram showing energy flow in the plasma system"""
+    fig = go.Figure(data=[go.Sankey(
+        node = dict(
+            pad = 15,
+            thickness = 20,
+            line = dict(color = "black", width = 0.5),
+            label = ["Helium Input", "Fluorine Doping", "Neon Excitation", 
+                    "Argon Buffer", "Laser Grid", "Plasma Control", "Energy Output",
+                    "Heat Recovery"],
+            color = ["rgba(31, 119, 180, 0.8)",  # Blue
+                    "rgba(255, 127, 14, 0.8)",   # Orange
+                    "rgba(44, 160, 44, 0.8)",    # Green
+                    "rgba(214, 39, 40, 0.8)",    # Red
+                    "rgba(148, 103, 189, 0.8)",  # Purple
+                    "rgba(140, 86, 75, 0.8)",    # Brown
+                    "rgba(227, 119, 194, 0.8)",  # Pink
+                    "rgba(127, 127, 127, 0.8)"]  # Gray
+        ),
+        link = dict(
+            source = [0, 1, 2, 3, 4, 5, 5],  # Indices of source nodes
+            target = [1, 4, 4, 5, 5, 6, 7],  # Indices of target nodes
+            value = [1.0, 0.8, 0.7, 0.9, 0.85, 0.75, 0.25],  # Flow values
+            color = ["rgba(31, 119, 180, 0.4)",
+                    "rgba(255, 127, 14, 0.4)",
+                    "rgba(44, 160, 44, 0.4)",
+                    "rgba(214, 39, 40, 0.4)",
+                    "rgba(148, 103, 189, 0.4)",
+                    "rgba(140, 86, 75, 0.4)",
+                    "rgba(227, 119, 194, 0.4)"]
+        )
+    )])
+
+    fig.update_layout(
+        title=dict(
+            text="Plasma System Energy Flow",
+            font=dict(size=16),
+            x=0.5,
+            xanchor='center'
+        ),
+        font_size=12,
+        height=500
+    )
+
+    return fig
+
+def create_system_coupling_diagram():
+    """Create visualization of the coupled Krebs-Plasma system"""
+    fig = make_subplots(specs=[[{"secondary_y": True}]])
+
+    # Define primary cycles
+    krebs_cycle = ['Mix', 'Ferment', 'Esterify', 'Combust', 'Regenerate']
+    plasma_cycle = ['Ionize', 'Control', 'Transfer', 'Stabilize']
+
+    # Create main cycle coordinates
+    krebs_angles = np.linspace(0, 2*np.pi, len(krebs_cycle))
+    plasma_angles = np.linspace(0, 2*np.pi, len(plasma_cycle))
+
+    # Krebs cycle points
+    k_x = 2 * np.cos(krebs_angles)
+    k_y = np.sin(krebs_angles)
+
+    # Plasma cycle points
+    p_x = 2 * np.cos(plasma_angles) + 4
+    p_y = np.sin(plasma_angles)
+
+    # Add Krebs cycle
+    fig.add_trace(
+        go.Scatter(
+            x=k_x, y=k_y,
+            mode='lines+markers+text',
+            name='Krebs Cycle',
+            text=krebs_cycle,
+            textposition="top center",
+            line=dict(color='rgba(50,150,255,0.8)', width=3),
+            marker=dict(size=15, color='rgba(50,150,255,0.8)'),
+        )
+    )
+
+    # Add Plasma cycle
+    fig.add_trace(
+        go.Scatter(
+            x=p_x, y=p_y,
+            mode='lines+markers+text',
+            name='Plasma System',
+            text=plasma_cycle,
+            textposition="top center",
+            line=dict(color='rgba(255,100,100,0.8)', width=3),
+            marker=dict(size=15, color='rgba(255,100,100,0.8)'),
+        )
+    )
+
+    # Add coupling lines
+    coupling_points = [
+        (k_x[0], k_y[0], p_x[0], p_y[0]),  # Mix - Ionize
+        (k_x[2], k_y[2], p_x[1], p_y[1]),  # Esterify - Control
+        (k_x[3], k_y[3], p_x[2], p_y[2]),  # Combust - Transfer
+    ]
+
+    for kx, ky, px, py in coupling_points:
+        fig.add_trace(
+            go.Scatter(
+                x=[kx, px],
+                y=[ky, py],
+                mode='lines',
+                name='Coupling',
+                line=dict(color='rgba(100,100,100,0.5)', width=2, dash='dash'),
+                showlegend=False
+            )
+        )
+
+    # Update layout
+    fig.update_layout(
+        title="Krebs Engine - Plasma System Coupling",
+        showlegend=True,
+        height=600,
+        width=1000,
+        plot_bgcolor='rgba(0,0,0,0)',
+        paper_bgcolor='rgba(0,0,0,0)',
+        xaxis=dict(showgrid=False, zeroline=False),
+        yaxis=dict(showgrid=False, zeroline=False),
+    )
+
+    return fig
+
 def render_krebs_engine_analysis():
     """Render the Krebs Engine (Hard Lemonade Engine) analysis page"""
     st.title("🔄 Hard Lemonade Engine Analysis")
@@ -540,112 +665,135 @@ def render_krebs_engine_analysis():
            intermediate enables key chemical transformations. The clean-burning characteristics of ethanol 
            make it an ideal fuel source, producing minimal contaminants during combustion. Beyond its 
            primary functions, the ethanol component provides valuable backup capabilities for emergency 
-           scenarios.
-
-        4. **Citric Acid (C₆H₈O₇) Integration**: 
-           The citric acid component performs multiple crucial functions within our system architecture. 
-           Its primary role as a catalyst supports essential chemical transformations while maintaining 
-           optimal pH levels throughout the reaction network. The antimicrobial properties of citric acid 
-           contribute to system cleanliness, reducing the risk of biological contamination in the closed 
-           environment. Its molecular stability ensures reliable long-term storage capabilities.
-
-        5. **Environmental Control Integration**:
-           The system interfaces with the spacecraft's Environmental Control and Life Support System (ECLSS) 
-           through several sophisticated subsystems:
-
-           a) **Air Intake and Processing**:
-              The air intake system represents a critical interface between our engine and the spacecraft's 
-              life support systems. Advanced sensors continuously monitor air composition, ensuring optimal 
-              oxygen levels for both combustion and crew requirements. Multi-stage filtration systems 
-              remove particulates and contaminants, maintaining air purity for both the engine and crew.
-
-           b) **Thermal Management**:
-              Temperature management is achieved through a comprehensive network of thermal control systems. 
-              Integration with the spacecraft's primary thermal management systems allows efficient heat 
-              distribution and utilization. Reaction temperatures are precisely controlled to optimize 
-              chemical processes, while waste heat is captured and redirected to support other systems.
-
-           c) **Pressure Control**:
-              The pressure management subsystem maintains precise control over system operating conditions. 
-              Sophisticated pressure sensors monitor conditions throughout the network, while automated 
-              control systems maintain optimal pressure levels. Emergency pressure relief mechanisms provide 
-              safeguards against over-pressurization, ensuring continuous safe operation.
+           situations.
         """)
 
-    with tab5:
+with tab5:
         st.plotly_chart(create_plasma_system_visualization(), use_container_width=True)
         st.markdown("""
         ### 🌠 Helium Cold Plasma System
 
         The integration of a helium-based cold plasma system represents a significant enhancement to our 
         Hard Lemonade Engine, enabling precise control over plasma conditions through advanced laser grid 
-        technology and graphene sheathing.
+        technology and graphene sheathing. This innovative system combines noble gases with fluorine-doped 
+        graphene to create a sophisticated plasma control mechanism.
 
         #### Stoichiometric Analysis
-        The optimal mixture ratio has been determined through comprehensive analysis:
+
+        Through careful analysis and optimization, we have determined the ideal mixture ratio for the plasma system:
+
         ```
         4C + 0.5F₂ + 2He + 1Ne + 1Ar
         ```
-        This carefully balanced composition enables:
 
-        1. **Graphene-Plasma Interface**
-        - Fluorinated graphene (C₄F) provides tunable optical properties
-        - Enhanced interaction with 632.8 nm laser light
-        - Stable operation in microgravity conditions
+        This precisely balanced composition creates a stable and controllable plasma environment through several 
+        key mechanisms:
+        """)
 
-        2. **Gas Mixture Dynamics**
-        - Helium (50%): Primary plasma initiation and stability
-        - Neon (25%): Laser grid emission and control
-        - Argon (25%): Additional plasma stabilization
-        - Fluorine: Precise graphene doping control
+        st.markdown("""
+        #### Graphene-Plasma Interface
 
-        3. **Laser Grid Implementation**
-        - Neon-based laser emission at 632.8 nm
-        - Embedded nodes in graphene sheathing
-        - Dynamic plasma flow control
-        - Real-time stability monitoring
+        The foundation of our system lies in the sophisticated graphene-plasma interface. Through careful 
+        fluorination, we create a modified graphene structure (C₄F) that exhibits precisely tuned optical 
+        properties. This fluorinated graphene demonstrates enhanced interaction with 632.8 nm laser light, 
+        enabling precise control over plasma behavior. The graphene sheathing maintains remarkable stability 
+        in microgravity conditions, providing a reliable platform for plasma manipulation.
 
-        #### Integration with Krebs Engine
+        #### Gas Mixture Dynamics
 
-        The cold plasma system enhances several aspects of the engine's operation:
+        Our gas mixture has been carefully engineered to optimize plasma stability and control:
 
-        1. **Enhanced Energy Transfer**
-        - Plasma-mediated energy distribution
-        - Improved thermal management
-        - Reduced energy loss through precise control
+        - Helium (50% composition) serves as the primary plasma medium, offering exceptional ionization 
+          characteristics and stability. Its low atomic mass and high ionization energy create ideal 
+          conditions for controlled plasma formation.
 
-        2. **Advanced Control Systems**
-        - Real-time plasma density monitoring
-        - Adaptive laser grid patterns
-        - Dynamic flow optimization
+        - Neon (25% composition) plays a crucial role in the laser grid system, providing consistent 
+          emission at 632.8 nm when excited. This precise wavelength matches the absorption characteristics 
+          of our fluorinated graphene.
 
-        3. **Safety and Stability**
-        - Multiple containment layers
-        - Redundant control systems
-        - Emergency shutdown protocols
+        - Argon (25% composition) acts as a stabilizing buffer, its larger atomic mass helping to dampen 
+          plasma fluctuations and maintain uniform conditions throughout the system.
 
-        #### Operating Parameters
+        - Fluorine, precisely dosed at 0.5 moles per 4 carbon atoms, enables optimal graphene doping 
+          without oversaturation, maintaining the material's conductive and optical properties.
+        """)
 
-        The system maintains optimal performance through careful control of key parameters:
+        # Add energy flow visualization
+        st.plotly_chart(create_plasma_energy_flow(), use_container_width=True)
+        st.markdown("""
+        #### Energy Flow and System Integration
 
-        1. **Temperature Control**
-        - Cold plasma: 1-10 Torr pressure range
-        - Graphene interface: 200-300°C during doping
-        - Laser grid: Temperature-stabilized operation
+        The energy flow diagram above illustrates the sophisticated energy distribution within our plasma 
+        system. The network of interactions begins with helium ionization and extends through multiple 
+        stages of energy transfer and control. Each pathway represents a carefully optimized energy 
+        transfer mechanism, ensuring maximum efficiency and stability.
 
-        2. **Plasma Characteristics**
-        - Electron density: Precisely controlled through laser grid
-        - Ion temperature: Maintained in the cold plasma regime
-        - Stability: Enhanced by noble gas buffer mixture
+        The helium cold plasma system enhances the Krebs Engine's capabilities through several sophisticated 
+        mechanisms:
 
-        3. **Integration Points**
-        - Direct coupling with engine thermal systems
-        - Synchronized operation with main reaction cycle
-        - Adaptive response to power demands
+        1. **Enhanced Energy Transfer Systems**
+        Our plasma-mediated energy distribution network achieves unprecedented control over thermal 
+        management. The ionized noble gas mixture creates channels of precisely controlled energy 
+        transfer, while the laser grid system enables dynamic adjustment of plasma density and 
+        temperature. This results in significantly reduced energy losses compared to conventional 
+        thermal management systems.
 
-        This advanced plasma system significantly enhances the overall efficiency and 
-        control capabilities of the Hard Lemonade Engine, providing precise manipulation 
-        of reaction conditions and energy transfer processes.
+        2. **Advanced Control Architecture**
+        The system employs a network of sensors and control mechanisms that continuously monitor plasma 
+        density, temperature, and flow patterns. Real-time data analysis enables immediate adjustments 
+        to laser grid patterns, optimizing plasma behavior for current conditions. The adaptive control 
+        system can respond to changing power demands within milliseconds.
+        """)
+
+        # Add system coupling visualization
+        st.plotly_chart(create_system_coupling_diagram(), use_container_width=True)
+        st.markdown("""
+        #### System Coupling and Integration
+
+        The coupling diagram above demonstrates how the plasma system integrates with the main Krebs 
+        Engine cycle. Key interaction points include:
+
+        1. **Initial Mix and Plasma Formation**
+        During the initial mixing phase of the Krebs cycle, the plasma system provides precisely 
+        controlled energy input through the laser grid. This enables optimal temperature control 
+        and mixing efficiency.
+
+        2. **Esterification Enhancement**
+        The plasma system's ability to create localized high-energy regions supports the 
+        esterification process, while maintaining overall temperature stability through sophisticated 
+        thermal management.
+
+        3. **Combustion Support**
+        During the combustion phase, the plasma system helps maintain optimal reaction conditions 
+        through precise energy distribution and temperature control.
+
+        #### Operating Parameters and Safety Protocols
+
+        The system maintains strict control over several critical parameters to ensure safe and 
+        efficient operation:
+
+        1. **Temperature Management**
+        The cold plasma operates within a carefully controlled pressure range of 1-10 Torr, while 
+        the graphene interface maintains temperatures between 200-300°C during the doping process. 
+        The laser grid system operates at thermally stabilized conditions to ensure consistent 
+        performance.
+
+        2. **Plasma Characteristics Control**
+        Electron density in the plasma is precisely regulated through the laser grid system, while 
+        ion temperature is kept within the cold plasma regime. The noble gas buffer mixture provides 
+        enhanced stability through careful pressure and composition control.
+
+        3. **Safety Systems Integration**
+        Multiple containment layers and redundant control systems ensure safe operation under all 
+        conditions. Emergency shutdown protocols can be triggered automatically if any parameters 
+        exceed safe limits, while backup systems maintain essential functions during shutdown 
+        procedures.
+
+        The integration of this advanced plasma system with the Hard Lemonade Engine creates a 
+        sophisticated hybrid system capable of unprecedented control over reaction conditions and 
+        energy transfer processes. The combination of noble gas plasma, laser grid technology, and 
+        fluorinated graphene enables precise manipulation of reaction environments while maintaining 
+        high efficiency and safety standards.
         """)
 
 if __name__ == "__main__":
