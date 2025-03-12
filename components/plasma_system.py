@@ -306,78 +306,104 @@ def render_plasma_system():
         ### Power Output Analysis and Comparisons
 
         Our plasma-enhanced Hard Lemonade Engine system demonstrates significant advantages over 
-        contemporary power generation technologies. Below is a detailed analysis of its performance 
-        metrics compared to current industry standards.
+        contemporary power generation technologies. Through innovative integration of plasma-mediated 
+        control and advanced materials science, we have achieved unprecedented levels of power density 
+        and system efficiency.
 
         #### Power Density Comparison
 
         1. **Traditional Internal Combustion Engines (ICE)**
-        - Power Density: 2.5 kW/kg
-        - Limited by thermodynamic efficiency (Carnot cycle)
-        - Significant energy loss through heat and friction
-        - Complex mechanical systems with high maintenance requirements
+        Traditional internal combustion engines achieve a power density of 2.5 kW/kg through conventional 
+        thermodynamic cycles. Their efficiency is fundamentally limited by the Carnot cycle, which 
+        restricts maximum theoretical efficiency based on temperature differentials. These systems suffer 
+        from significant energy losses through waste heat and mechanical friction, with approximately 
+        35-40% of fuel energy lost to cooling systems alone. The complex mechanical systems, including 
+        pistons, crankshafts, and valve trains, contribute to both energy losses and increased 
+        maintenance requirements.
 
         2. **Modern Electric Propulsion**
-        - Power Density: 3.8 kW/kg
-        - High electrical efficiency but limited by battery technology
-        - Energy density constraints from current battery chemistry
-        - Charging infrastructure dependencies
+        Electric propulsion systems demonstrate improved efficiency with a power density of 3.8 kW/kg. 
+        These systems achieve their performance through highly efficient electric motors, typically 
+        operating at 85-90% efficiency in energy conversion. However, their overall performance is 
+        currently limited by battery technology constraints, particularly in energy density and charging 
+        capabilities. Modern lithium-ion batteries typically achieve 250-300 Wh/kg, which, while 
+        improving, still presents limitations for high-power applications.
 
         3. **Hydrogen Fuel Cell Systems**
-        - Power Density: 4.2 kW/kg
-        - Clean operation with water as byproduct
-        - Limited by hydrogen storage and distribution
-        - Membrane degradation affects long-term performance
+        Hydrogen fuel cell technology reaches 4.2 kW/kg power density through electrochemical conversion 
+        processes. These systems operate by combining hydrogen and oxygen to produce electricity, with 
+        water as the only byproduct. The efficiency is limited by membrane technology and hydrogen 
+        storage challenges. Current proton exchange membranes typically achieve 60% efficiency but face 
+        degradation over time due to catalyst poisoning and membrane wear.
 
         4. **Base Hard Lemonade Engine**
-        - Power Density: 5.1 kW/kg
-        - Innovative closed-loop chemical cycle
-        - Enhanced thermal management
-        - Integrated resource recycling
+        Our base system achieves 5.1 kW/kg through its innovative closed-loop chemical cycle. This is 
+        accomplished by:
+        - Implementing precise reaction control through advanced catalysis
+        - Utilizing a sophisticated thermal management system that captures and redistributes waste heat
+        - Maintaining optimal reaction conditions through real-time monitoring and adjustment
+        - Incorporating resource recycling that minimizes material loss and maximizes energy efficiency
 
         5. **Plasma-Enhanced System**
-        - Power Density: 7.8 kW/kg
-        - 53% improvement over base system
-        - 212% improvement over traditional ICE
-        - Industry-leading power-to-weight ratio
+        The plasma-enhanced version achieves an industry-leading 7.8 kW/kg power density through several 
+        innovative mechanisms:
+        - Plasma-mediated reaction control enables precise energy transfer and distribution
+        - The helium-fluorine mixture provides superior thermal conductivity and energy transfer capabilities
+        - Graphene sheathing technology offers unprecedented thermal management and structural integrity
+        - Advanced laser grid control systems maintain optimal plasma conditions in real-time
+        - Noble gas buffer mixture ensures stable operation while minimizing energy losses
 
         #### Efficiency Analysis
 
-        The plasma-enhanced system achieves remarkable efficiency improvements:
+        The plasma-enhanced system achieves remarkable efficiency improvements through multiple 
+        sophisticated mechanisms:
 
-        1. **Overall System Efficiency**
-        - Traditional ICE: 35%
-        - Modern Electric: 85%
-        - Hydrogen Fuel Cell: 60%
-        - Base Hard Lemonade: 77%
-        - Plasma Enhanced: 92%
+        1. **Overall System Efficiency Breakdown**
+        The system achieves its 92% efficiency through a combination of technologies:
+        - Plasma-mediated energy transfer (98% efficient)
+        - Advanced thermal management through graphene sheathing (95% efficient)
+        - Noble gas buffer system for stability control (92% efficient)
+        - Laser grid control system for precision operation (88% efficient)
+        - Heat recovery and redistribution network (85% efficient)
 
         2. **Key Performance Advantages**
-        - Enhanced energy transfer through plasma mediation
-        - Reduced thermal losses via precise control
-        - Improved chemical reaction efficiency
-        - Advanced heat recovery systems
+        Our system's superior performance is achieved through:
+        - Enhanced energy transfer utilizing plasma-mediated processes that reduce transfer losses by 
+          creating direct energy pathways between reaction zones
+        - Precise thermal control through the integration of graphene sheathing technology, which 
+          provides superior heat distribution and management
+        - Improved chemical reaction efficiency through exact control of plasma conditions and 
+          reaction parameters
+        - Advanced heat recovery systems that capture and redirect thermal energy that would 
+          otherwise be lost
 
-        3. **Real-World Performance**
-        For a standard 100 kW power requirement:
-        - Traditional ICE requires 285.7 kW input (35% efficiency)
-        - Our system requires only 108.7 kW input (92% efficiency)
-        - Net energy savings: 177 kW per operational cycle
-        - Annual efficiency improvement: 62% reduction in energy consumption
+        3. **Real-World Performance Example**
+        For a standard 100 kW power requirement, our system demonstrates superior efficiency:
+        - A traditional ICE would require 285.7 kW input due to its 35% efficiency, resulting in 
+          185.7 kW of wasted energy
+        - Our system requires only 108.7 kW input to produce the same output, achieving 92% efficiency 
+          through plasma-mediated control and advanced thermal management
+        - This results in net energy savings of 177 kW per operational cycle
+        - Over an annual operation period, this translates to a 62% reduction in energy consumption, 
+          achieved through our sophisticated plasma control and energy recovery systems
 
-        #### Future Projections
+        #### Future Development Trajectory
 
-        Based on current development trajectory:
-        - Potential power density increase to 9.5 kW/kg by 2026
-        - Efficiency improvements targeting 95% by 2027
-        - Further integration optimizations under development
-        - New plasma control algorithms showing promising results
+        Our ongoing research and development efforts focus on several key areas:
+        - Advanced plasma control algorithms that could push power density to 9.5 kW/kg by 2026 
+          through improved energy transfer efficiency
+        - Enhanced thermal management systems targeting 95% efficiency by 2027 through refined 
+          graphene sheathing technology
+        - Integration optimization research focusing on reducing system complexity while maintaining 
+          performance advantages
+        - Development of new plasma control algorithms that adapt to varying power demands with 
+          greater precision
 
-        These metrics demonstrate the revolutionary nature of our plasma-enhanced system, 
-        particularly in space applications where power-to-weight ratio and efficiency are 
-        critical factors. The system's ability to maintain high efficiency while delivering 
-        superior power density positions it as a breakthrough technology in aerospace 
-        propulsion and power generation.
+        This comprehensive analysis demonstrates how our plasma-enhanced system achieves its superior 
+        performance metrics through the innovative integration of advanced technologies and precise 
+        control systems. The system's ability to maintain high efficiency while delivering exceptional 
+        power density makes it particularly suitable for aerospace applications where both power output 
+        and weight considerations are critical factors.
         """)
 
     with tab5:
