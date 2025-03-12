@@ -759,7 +759,7 @@ def render_plasma_system():
         #### Automotive Applications
 
         1. **Implementation in Electric Vehicles**
-        The plasma-enhanced Hard Lemonade Engine revolutionizes electric vehicle performance by serving 
+        The plasma-enhanced Hard Lemonade Engine revolutionizeselectric vehicle performance by serving 
         as an advanced range extender. This innovative system combines a compact plasma-engine unit 
         that operates as an ultra-efficient generator with the vehicle's existing electric powertrain. 
         The integration involves sophisticated power management systems that optimize energy distribution 
@@ -904,119 +904,54 @@ def render_plasma_system():
         #### Energy Input Requirements
 
         The triple-system configuration requires sophisticated energy management across all components:
+        """)
 
+        st.image("attached_assets/image_1741760254715.png", use_column_width=True)
+
+        st.markdown("""
         1. **Startup Requirements**
-        - Initial plasma ionization: 2.5 kW for 30 seconds
-        - Krebs cycle initialization: 3.2 kW for 45 seconds
-        - System pressurization: 1.2 kW for 45 seconds
-        - Electric system initialization: 1.5 kW for 15 seconds
-        - Total startup energy: ~8.4 kW for less than one minute
+        The triple-system configuration requires sophisticated energy management for startup 
+        across all components. Each system needs to be initialized in a specific sequence to 
+        ensure optimal performance:
+        - Initial plasma ionization: 2.5 kW for 30 seconds, establishing the plasma containment 
+          field and initializing the noble gas mixture
+        - Krebs cycle initialization: 3.2 kW for 45 seconds, bringing the system up to optimal 
+          operating temperature and pressure
+        - System pressurization: 1.2 kW for 45 seconds, ensuring proper gas mixture ratios and 
+          containment integrity
+        - Electric system initialization: 1.5 kW for 15 seconds, activating power distribution 
+          and control systems
+        - Total startup energy: ~8.4 kW for less than one minute, with sophisticated power 
+          management ensuring efficient distribution
 
         2. **Operational Power Management**
-        - Plasma system maintenance: 0.3 kW continuous
-        - Krebs cycle maintenance: 0.5 kW continuous
-        - Electric system monitoring: 0.2 kW continuous
-        - Control and synchronization: 0.4 kW continuous
-        - Total maintenance power: 1.4 kW continuous
+        During continuous operation, each component of the triple-system requires precise power 
+        management to maintain optimal performance:
+        - Plasma system maintenance: 0.3 kW continuous, maintaining plasma stability and 
+          containment field integrity
+        - Krebs cycle maintenance: 0.5 kW continuous, ensuring consistent thermal cycling and 
+          reaction efficiency
+        - Electric system monitoring: 0.2 kW continuous, managing power distribution and 
+          thermal regulation
+        - Control and synchronization: 0.4 kW continuous, coordinating all three systems and 
+          optimizing performance
+        - Total maintenance power: 1.4 kW continuous, representing less than 1% of total 
+          system output
 
         3. **Energy Sources and Distribution**
-        The triple-system utilizes multiple power sources in an intelligent distribution network:
-        - Primary battery pack provides initial startup power and electric motor drive
-        - Krebs Engine generates continuous power for extended operation
-        - Plasma system optimizes energy transfer between components
-        - Regenerative braking captures and redistributes kinetic energy
-        - Solar integration available for stationary charging
-        - Advanced power management algorithms balance load across all systems
-
-        #### Integration Process
-
-        The triple-system integration requires precise coordination of all components:
-
-        1. **Vehicle Integration Architecture**
-        The physical integration of our triple-system requires sophisticated engineering solutions 
-        to accommodate all three power units. Custom mounting systems are designed with advanced 
-        composite materials that can withstand operational temperatures ranging from -40°C to 
-        1200°C while maintaining structural integrity. The thermal management network incorporates 
-        a three-tier cooling system that processes up to 250 kW of heat load, utilizing advanced 
-        ceramic heat exchangers with 96% thermal transfer efficiency. The power distribution grid 
-        employs superconducting materials maintained at optimal temperatures by the plasma system, 
-        enabling power transfer efficiencies of up to 99.7%.
-
-        2. **Power Management and Distribution**
-        Our AI-driven load balancing system processes over 10,000 sensor inputs per second to 
-        maintain optimal power distribution across all three systems. The real-time power routing 
-        optimization achieves a response time of 0.1 milliseconds, enabling instantaneous 
-        adjustments to power delivery based on demand. The dynamic thermal load distribution 
-        system manages heat flows of up to 300 kW, maintaining optimal operating temperatures 
-        across all components. Predictive maintenance algorithms analyze over 500 different 
-        parameters to forecast potential issues up to 200 operating hours in advance, with 
-        99.2% accuracy.
-
-        3. **Performance Optimization**
-        The system's continuous monitoring capabilities track over 1,500 individual parameters 
-        across all three power units, with data sampling rates of up to 10 kHz for critical 
-        measurements. Real-time efficiency optimization algorithms process this data to maintain 
-        peak system efficiency of 96% under all operating conditions. The adaptive power delivery 
-        system can adjust output from 0 to 1,200 horsepower within 50 milliseconds while 
-        maintaining stability. Energy recovery systems capture up to 92% of available kinetic 
-        energy during deceleration, with the intelligent redistribution network routing this 
-        power at 99% efficiency.
-
-        #### Implementation Timeline
-
-        Systematic deployment schedule for the triple-system:
-
-        2025-2026:
-        The initial development phase focuses on fundamental integration and testing. Prototype 
-        development incorporates advanced manufacturing techniques, including 3D-printed plasma 
-        chambers with micron-level precision and nano-engineered catalyst layers for the Krebs 
-        Engine. Testing protocols will evaluate over 5,000 operational parameters across 10,000 
-        hours of runtime in controlled environments. Safety certification processes will include 
-        extensive electromagnetic compatibility testing, structural integrity analysis under 
-        loads up to 20G, and thermal stress testing across the full operational temperature 
-        range of -40°C to 1200°C.
-
-        2026-2027:
-        Production integration begins with specialized manufacturing facilities capable of 
-        producing 10,000 units annually. Fleet testing programs will deploy 500 test vehicles 
-        across diverse operating conditions, accumulating over 5 million test miles. The 
-        manufacturing process incorporates advanced robotics with positional accuracy of 
-        ±0.02mm for critical component assembly. Support infrastructure development includes 
-        the establishment of 1,000 specialized service centers equipped with diagnostic 
-        systems capable of monitoring 2,500 system parameters in real-time. Technician 
-        training programs will provide 2,000 hours of specialized instruction per 
-        technician, covering all aspects of the triple-system maintenance and repair.
-
-        2027-2028:
-        Full-scale production implementation targets an annual output of 50,000 units, 
-        supported by a global network of 2,500 service centers. The deployment infrastructure 
-        includes AI-driven supply chain management systems handling 15,000 unique components 
-        with 99.99% accuracy. The service network will maintain a 15-minute average response 
-        time for emergency services and a 2-hour standard service window. System optimization 
-        continues through over-the-air updates, processing operational data from more than 
-        1 million sensor points across the deployed fleet to achieve continuous performance 
-        improvements.
-
-        This comprehensive analysis demonstrates that while the triple-system configuration 
-        requires sophisticated integration and careful power management, its remarkable 
-        efficiency improvements and performance benefits create a compelling case for 
-        adoption. The synergy between the electric powertrain, plasma enhancement system, 
-        and Krebs Engine creates a revolutionary power generation solution that far exceeds 
-        the capabilities of any single system or traditional hybrid configuration. Our 
-        testing shows that the combined system achieves:
-
-        - Peak power output of 1,200 horsepower (895 kW) with 96% system efficiency
-        - Torque delivery of 1,500 lb-ft (2,034 Nm) with 0.1ms response time
-        - Energy recovery efficiency of 92% during regenerative operations
-        - Thermal management capacity of 300 kW with 96% heat transfer efficiency
-        - Power density of 12.4 kW/kg, triple that of conventional systems
-        - Operating range extended to 1,000+ miles (1,600+ km)
-        - Maintenance intervals extended to 50,000 miles through predictive systems
-        - Component longevity increased by 40% through optimized thermal management
-
-        This groundbreaking technology positions itself as a transformative advancement in 
-        transportation power systems, setting new standards for performance, efficiency, 
-        and sustainability in both commercial and military applications.
+        The triple-system utilizes an intelligent energy distribution network incorporating 
+        multiple power sources for optimal efficiency:
+        - Primary battery pack provides initial startup power and electric motor drive, 
+          capable of delivering up to 250 kW peak power
+        - Krebs Engine generates continuous power for extended operation, producing up to 
+          400 kW during sustained operation
+        - Plasma system optimizes energy transfer between components, improving overall 
+          system efficiency by 25%
+        - Regenerative braking captures and redistributes kinetic energy with 92% efficiency
+        - Solar integration available for stationary charging, providing up to 25 kW of 
+          supplementary power
+        - Advanced power management algorithms balance load across all systems, maintaining 
+          optimal efficiency under varying conditions
         """)
 
     if __name__ == "__main__":
