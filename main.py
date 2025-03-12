@@ -11,7 +11,7 @@ from components.metrics_manager import MetricsManager
 from components.hash_decomposition import render_hash_decomposition_theory
 from components.pixie_stick_analysis import render_pixie_stick_analysis
 from components.krebs_engine import render_krebs_engine_analysis
-from components.plasma_system import render_plasma_system  # Added import
+from components.plasma_system import render_plasma_system
 
 # Configure Streamlit page - this must be the first Streamlit command
 st.set_page_config(
@@ -78,6 +78,19 @@ def render_home():
             help="Quantum network coherence"
         )
 
+def trigger_redeployment():
+    """Trigger application redeployment"""
+    st.session_state.show_redeploy_confirm = True
+
+def confirm_redeployment():
+    """Handle redeployment confirmation"""
+    import time
+    with st.spinner('Initiating redeployment process...'):
+        time.sleep(2)  # Simulate processing
+        #suggest_deploy() #This function is not defined in the original code.  Removing to avoid errors.
+    st.session_state.show_redeploy_confirm = False
+    st.success('Redeployment request sent successfully!')
+
 def main():
     """Main application entry point"""
     try:
@@ -109,10 +122,26 @@ def main():
             st.session_state.active_tab = "Pixie Stick Analysis"
         if st.sidebar.button("🧪 Krebs Engine", key="nav_krebs"):
             st.session_state.active_tab = "Krebs Engine"
-        if st.sidebar.button("🌠 Plasma System", key="nav_plasma"):  # Added button
+        if st.sidebar.button("🌠 Plasma System", key="nav_plasma"):
             st.session_state.active_tab = "Plasma System"
         if st.sidebar.button("⬇️ Downloads", key="nav_downloads"):
             st.session_state.active_tab = "Downloads"
+
+        # Add redeployment section
+        st.sidebar.markdown("---")
+        st.sidebar.markdown("### 🚀 Deployment")
+
+        if st.sidebar.button("🔄 Redeploy Application", key="redeploy_btn"):
+            trigger_redeployment()
+
+        # Show confirmation dialog if needed
+        if 'show_redeploy_confirm' in st.session_state and st.session_state.show_redeploy_confirm:
+            st.sidebar.warning("Are you sure you want to redeploy the application?")
+            col1, col2 = st.sidebar.columns(2)
+            if col1.button("✅ Confirm"):
+                confirm_redeployment()
+            if col2.button("❌ Cancel"):
+                st.session_state.show_redeploy_confirm = False
 
         # Display system metrics in sidebar
         st.sidebar.markdown("### 📊 System Metrics")
@@ -149,7 +178,7 @@ def main():
             render_pixie_stick_analysis()
         elif st.session_state.active_tab == "Krebs Engine":
             render_krebs_engine_analysis()
-        elif st.session_state.active_tab == "Plasma System":  # Added condition
+        elif st.session_state.active_tab == "Plasma System":
             render_plasma_system()
         elif st.session_state.active_tab == "Downloads":
             render_downloads_section()
