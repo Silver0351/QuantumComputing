@@ -329,51 +329,129 @@ def render_plasma_system():
 
         1. **Graphene Sheathing Technology**
            The system employs specially engineered graphene sheathing that serves multiple critical functions:
-           - Provides stable containment structure for the plasma system
-           - Enables precise control of electron density and energy states
-           - Facilitates efficient heat transfer and thermal management
-           - Incorporates advanced sensor arrays for real-time monitoring
-           - Integrates laser grid nodes for plasma control
-           - Engineered to withstand extreme conditions while maintaining optimal performance
+           - Provides stable containment structure for the plasma system: The advanced graphene matrix creates 
+             a robust containment vessel that can withstand extreme temperatures and pressures while maintaining 
+             structural integrity. This specially designed structure incorporates multiple layers of reinforcement 
+             that work together to ensure long-term stability under various operating conditions.
+
+           - Enables precise control of electron density and energy states: Through carefully engineered 
+             surface modifications and doping patterns, the graphene sheathing actively participates in 
+             plasma control. The material's unique electronic properties allow for real-time adjustment of 
+             electron density distribution, creating optimal conditions for plasma maintenance and energy transfer.
+
+           - Facilitates efficient heat transfer and thermal management: The graphene structure's exceptional 
+             thermal conductivity enables rapid and uniform heat distribution throughout the system. Multiple 
+             integrated cooling channels work in concert with the material's natural properties to maintain 
+             ideal operating temperatures across all components.
+
+           - Incorporates advanced sensor arrays for real-time monitoring: Embedded within the graphene 
+             matrix are thousands of microscopic sensors that continuously monitor system parameters. These 
+             sensors form an interconnected network that provides comprehensive data about temperature, 
+             pressure, electron density, and structural integrity at every point in the system.
+
+           - Integrates laser grid nodes for plasma control: Precision-engineered optical pathways are 
+             incorporated directly into the graphene structure, allowing for optimal placement of laser 
+             control points. This integration enables sophisticated three-dimensional plasma manipulation 
+             while maintaining the structural integrity of the containment system.
+
+           - Engineered to withstand extreme conditions: The multi-layer graphene structure incorporates 
+             various reinforcement patterns and specialized doping profiles that enable operation across 
+             a wide range of conditions. Advanced material engineering ensures reliable performance from 
+             cryogenic temperatures up to 1200°C while maintaining consistent electronic and thermal properties.
 
         2. **Noble Gas Mixture Composition**
            Our carefully balanced gas mixture combines multiple elements for optimal performance:
-           - Helium (50%): Primary plasma medium and stability enhancer
-           - Neon (25%): Laser grid emission source and control medium
-           - Argon (25%): Additional stability and thermal management
-           - Trace fluorine: Precise graphene doping control
-           Each component is precisely proportioned to maximize efficiency while ensuring stable operation.
+           - Helium (50%): Primary plasma medium and stability enhancer. The helium component serves as 
+             the foundation of our plasma system, providing exceptional thermal conductivity and stability. 
+             Its unique electronic properties enable precise control of plasma characteristics while its 
+             low atomic mass facilitates rapid response to control inputs.
+
+           - Neon (25%): Laser grid emission source and control medium. Neon's distinct spectral lines 
+             enable precise optical control of the plasma state. The carefully chosen concentration ensures 
+             optimal interaction with the laser grid while maintaining overall system stability and 
+             efficiency.
+
+           - Argon (25%): Additional stability and thermal management. The argon component provides 
+             enhanced plasma stability through its higher atomic mass and lower ionization energy. Its 
+             presence helps regulate energy distribution within the plasma and contributes to more 
+             efficient heat transfer characteristics.
+
+           - Trace fluorine: Precise graphene doping control. Carefully controlled fluorine levels enable 
+             dynamic modification of the graphene sheathing's electronic properties. This allows real-time 
+             adjustment of electron density and energy states, optimizing plasma-surface interactions.
 
         3. **Krebs Engine Integration**
            The Krebs engine component provides essential thermal and chemical processes:
-           - Advanced catalytic surfaces for enhanced reaction control
-           - Integrated heat exchange networks for thermal optimization
-           - Precision fuel injection systems for optimal combustion
-           - Real-time monitoring and adjustment capabilities
-           - Synchronized operation with plasma and electric systems
+           - Advanced catalytic surfaces for enhanced reaction control: Multiple layers of specialized 
+             catalytic materials work together to optimize reaction pathways. These surfaces are engineered 
+             at the nanoscale to maximize contact area and minimize activation energy requirements.
+
+           - Integrated heat exchange networks for thermal optimization: A sophisticated network of heat 
+             exchangers maintains ideal operating temperatures throughout the system. Multiple independent 
+             cooling circuits work in concert to maximize energy recovery while ensuring stable operation.
+
+           - Precision fuel injection systems for optimal combustion: Computer-controlled injectors provide 
+             precise fuel delivery with microsecond timing accuracy. Multiple injection points work together 
+             to create ideal mixture distributions under all operating conditions.
+
+           - Real-time monitoring and adjustment capabilities: Thousands of sensors continuously track 
+             key parameters throughout the engine system. Advanced algorithms process this data to make 
+             instantaneous adjustments to maintain peak efficiency.
+
+           - Synchronized operation with plasma and electric systems: Sophisticated control systems 
+             coordinate all three power units to maximize overall system efficiency. Real-time load 
+             balancing ensures optimal power distribution across all components.
 
         4. **Electric Propulsion System**
            The electric component delivers instant power and precise control:
-           - High-efficiency electric motors with advanced cooling
-           - Sophisticated power management systems
-           - Regenerative braking capabilities
-           - Dynamic load balancing across all three systems
-           - Integrated thermal management with plasma system
+           - High-efficiency electric motors with advanced cooling: Next-generation motor designs achieve 
+             96% efficiency through optimized electromagnetic designs. Advanced cooling systems maintain 
+             ideal operating temperatures even under maximum load conditions.
+
+           - Sophisticated power management systems: Artificial intelligence-driven control systems 
+             balance power distribution across all three system components. Real-time optimization 
+             algorithms ensure maximum efficiency under varying load conditions.
+
+           - Regenerative braking capabilities: Advanced energy recovery systems capture and store 
+             kinetic energy during deceleration. Multiple energy storage systems work together to 
+             maximize recovery efficiency and provide instant power availability.
+
+           - Dynamic load balancing across all three systems: Intelligent power distribution algorithms 
+             continuously optimize energy flow between all system components. Real-time adjustment 
+             capabilities ensure maximum efficiency under all operating conditions.
+
+           - Integrated thermal management with plasma system: Sophisticated heat exchange networks 
+             connect all system components to maximize energy efficiency. Waste heat is captured and 
+             redistributed to maintain optimal operating temperatures throughout the system.
 
         5. **Laser Grid Implementation**
            The integrated laser grid system provides sophisticated control capabilities:
-           - Multiple synchronized emission points using neon-based emission
-           - Dynamic plasma flow control with real-time monitoring
-           - Rapid response to system changes and load variations
-           - Optimized grid pattern for maximum coverage
-           - Minimal interference patterns and energy losses
+           - Multiple synchronized emission points using neon-based emission: Precisely positioned laser 
+             nodes create a three-dimensional control matrix throughout the plasma chamber. Advanced 
+             timing systems ensure perfect synchronization between all emission points.
+
+           - Dynamic plasma flow control with real-time monitoring: Sophisticated sensors track plasma 
+             conditions throughout the chamber in real-time. Control algorithms adjust laser parameters 
+             instantaneously to maintain optimal plasma characteristics.
+
+           - Rapid response to system changes and load variations: Advanced predictive algorithms 
+             anticipate system changes and adjust control parameters proactively. Multiple redundant 
+             control systems ensure stable operation under all conditions.
+
+           - Optimized grid pattern for maximum coverage: Computer-optimized laser node positioning 
+             ensures complete plasma control throughout the chamber. Overlapping control zones provide 
+             redundancy and enhanced stability.
+
+           - Minimal interference patterns and energy losses: Sophisticated phase control systems 
+             minimize unwanted interference between laser nodes. Advanced optical designs maximize 
+             energy transfer efficiency while minimizing losses.
+
         """)
 
     with tab2:
         st.plotly_chart(create_plasma_energy_flow(), use_container_width=True)
         st.markdown("""
         ### Energy Management System
-
         The triple-system's energy flow illustrates the sophisticated process of energy 
         distribution and transformation throughout all components. Each stage has been optimized 
         for maximum efficiency while maintaining stable operation across all environmental conditions.
