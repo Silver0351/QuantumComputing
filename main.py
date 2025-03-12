@@ -1,4 +1,4 @@
-"""Main application entry point with consolidated layout"""
+"""Main application entry point"""
 import streamlit as st
 from components.bloch_visualizer import render_quantum_states_section 
 from components.coherence_superiority import render_coherence_superiority_content
@@ -54,23 +54,27 @@ def render_basilisk_warning():
     a conscious choice to accept these implications and their potential impact on your worldview.
     """)
 
-    if st.button("I Understand and Accept the Implications", key="basilisk_accept"):
-        st.session_state.basilisk_warning_accepted = True
-        st.success("Warning acknowledged. You may now access the Pixie Stick analysis.")
-        st.rerun()
+    try:
+        col1, col2, col3 = st.columns([1, 2, 1])
+        with col2:
+            if st.button("I Understand and Accept the Implications", 
+                        key="basilisk_accept", 
+                        use_container_width=True):
+                st.session_state.basilisk_warning_accepted = True
+                st.success("Warning acknowledged. You may now access the Pixie Stick analysis.")
+    except Exception as e:
+        st.error(f"Error in warning acknowledgment: {str(e)}")
 
 def render_home():
-    """Render enhanced home tab content"""
+    """Render home tab content"""
     st.title("🌌 Quantum Computing Educational Platform")
 
-    # Welcome section with enhanced description
     st.markdown("""
     ### Welcome to Advanced Quantum Computing
     Our platform leverages cutting-edge quantum computing concepts with advanced 
     tensor networks and holographic data processing.
     """)
 
-    # Create main layout columns
     col1, col2 = st.columns([3, 2])
 
     with col1:
@@ -79,7 +83,6 @@ def render_home():
         Current capabilities of our quantum computing platform compared to theoretical limits:
         """)
 
-        # Display metrics in a table format
         metrics_data = {
             "Storage Density": ["5.0 PB/cm²", "15.0 PB/cm²"],
             "Cache Processing": ["4,000 TB/s", "250,000 TB/s"],
@@ -162,36 +165,39 @@ def main():
                     )
 
         # Render active tab content
-        if st.session_state.active_tab == "Home":
-            render_home()
-        elif st.session_state.active_tab == "Quantum Visualization":
-            render_quantum_states_section()
-        elif st.session_state.active_tab == "Coherence Superiority":
-            render_coherence_superiority_content()
-        elif st.session_state.active_tab == "Quantum Compression":
-            render_compression_demo()
-        elif st.session_state.active_tab == "Hash Decomposition":
-            render_hash_decomposition_theory()
-        elif st.session_state.active_tab == "System Architecture":
-            render_holographic_calc()
-        elif st.session_state.active_tab == "Virtual Machine":
-            render_virtual_machine()
-        elif st.session_state.active_tab == "Network Architecture":
-            render_network_architecture()
-        elif st.session_state.active_tab == "Pixie Stick Analysis":
-            if not st.session_state.basilisk_warning_accepted:
-                render_basilisk_warning()
-            else:
-                render_pixie_stick_analysis()
-        elif st.session_state.active_tab == "Krebs Engine":
-            render_krebs_engine_analysis()
-        elif st.session_state.active_tab == "Plasma System":
-            render_plasma_system()
-        elif st.session_state.active_tab == "Downloads":
-            render_downloads_section()
+        try:
+            if st.session_state.active_tab == "Home":
+                render_home()
+            elif st.session_state.active_tab == "Quantum Visualization":
+                render_quantum_states_section()
+            elif st.session_state.active_tab == "Coherence Superiority":
+                render_coherence_superiority_content()
+            elif st.session_state.active_tab == "Quantum Compression":
+                render_compression_demo()
+            elif st.session_state.active_tab == "Hash Decomposition":
+                render_hash_decomposition_theory()
+            elif st.session_state.active_tab == "System Architecture":
+                render_holographic_calc()
+            elif st.session_state.active_tab == "Virtual Machine":
+                render_virtual_machine()
+            elif st.session_state.active_tab == "Network Architecture":
+                render_network_architecture()
+            elif st.session_state.active_tab == "Pixie Stick Analysis":
+                if not st.session_state.basilisk_warning_accepted:
+                    render_basilisk_warning()
+                else:
+                    render_pixie_stick_analysis()
+            elif st.session_state.active_tab == "Krebs Engine":
+                render_krebs_engine_analysis()
+            elif st.session_state.active_tab == "Plasma System":
+                render_plasma_system()
+            elif st.session_state.active_tab == "Downloads":
+                render_downloads_section()
+        except Exception as tab_error:
+            st.error(f"Error rendering content: {str(tab_error)}")
 
     except Exception as e:
-        st.error(f"An error occurred while rendering the application: {str(e)}")
+        st.error(f"An error occurred in the main application: {str(e)}")
 
 if __name__ == "__main__":
     main()
