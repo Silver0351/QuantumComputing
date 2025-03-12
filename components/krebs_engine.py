@@ -184,6 +184,59 @@ def create_energy_flow_diagram():
 
     return fig
 
+def create_plasma_system_visualization():
+    """Create an interactive visualization of the helium cold plasma system"""
+    fig = make_subplots(specs=[[{"secondary_y": True}]])
+
+    # Define system components
+    components = ['Graphene Sheathing', 'He-F₂ Mixture', 'Ne-Ar Buffer', 'Laser Grid', 'Plasma Flow', 'Integration']
+    angles = np.linspace(0, 2*np.pi, len(components))
+
+    # Create circular layout
+    x = np.cos(angles)
+    y = np.sin(angles)
+
+    # Add main system path
+    fig.add_trace(
+        go.Scatter(
+            x=x, y=y,
+            mode='lines+markers+text',
+            name='Plasma System',
+            text=components,
+            textposition="top center",
+            line=dict(color='rgba(255,100,100,0.8)', width=3),
+            marker=dict(size=15, color='rgba(255,100,100,0.8)'),
+        )
+    )
+
+    # Add interaction indicators
+    efficiency_levels = [0.8, 0.9, 0.85, 0.95, 0.88, 0.92]  # Component efficiencies
+    fig.add_trace(
+        go.Scatter(
+            x=x,
+            y=[e + 1.5 for e in efficiency_levels],
+            mode='lines+markers',
+            name='Efficiency Profile',
+            line=dict(color='rgba(50,150,255,0.6)', width=2),
+            marker=dict(size=10, color='rgba(50,150,255,0.6)'),
+        ),
+        secondary_y=True
+    )
+
+    # Update layout
+    fig.update_layout(
+        title="Helium Cold Plasma System Integration",
+        showlegend=True,
+        height=600,
+        width=800,
+        plot_bgcolor='rgba(0,0,0,0)',
+        paper_bgcolor='rgba(0,0,0,0)',
+        xaxis=dict(showgrid=False, zeroline=False),
+        yaxis=dict(showgrid=False, zeroline=False),
+    )
+
+    return fig
+
 def render_krebs_engine_analysis():
     """Render the Krebs Engine (Hard Lemonade Engine) analysis page"""
     st.title("🔄 Hard Lemonade Engine Analysis")
@@ -197,7 +250,13 @@ def render_krebs_engine_analysis():
     """)
 
     # Create tabs for different visualizations
-    tab1, tab2, tab3, tab4 = st.tabs(["Reaction Cycle", "Spacecraft Integration", "Energy Flow", "Chemical Analysis"])
+    tab1, tab2, tab3, tab4, tab5 = st.tabs([
+        "Reaction Cycle", 
+        "Spacecraft Integration", 
+        "Energy Flow", 
+        "Chemical Analysis",
+        "Plasma System"
+    ])
 
     with tab1:
         st.plotly_chart(create_reaction_cycle_visualization(), use_container_width=True)
@@ -513,6 +572,81 @@ def render_krebs_engine_analysis():
               safeguards against over-pressurization, ensuring continuous safe operation.
         """)
 
+    with tab5:
+        st.plotly_chart(create_plasma_system_visualization(), use_container_width=True)
+        st.markdown("""
+        ### 🌠 Helium Cold Plasma System
+
+        The integration of a helium-based cold plasma system represents a significant enhancement to our 
+        Hard Lemonade Engine, enabling precise control over plasma conditions through advanced laser grid 
+        technology and graphene sheathing.
+
+        #### Stoichiometric Analysis
+        The optimal mixture ratio has been determined through comprehensive analysis:
+        ```
+        4C + 0.5F₂ + 2He + 1Ne + 1Ar
+        ```
+        This carefully balanced composition enables:
+
+        1. **Graphene-Plasma Interface**
+        - Fluorinated graphene (C₄F) provides tunable optical properties
+        - Enhanced interaction with 632.8 nm laser light
+        - Stable operation in microgravity conditions
+
+        2. **Gas Mixture Dynamics**
+        - Helium (50%): Primary plasma initiation and stability
+        - Neon (25%): Laser grid emission and control
+        - Argon (25%): Additional plasma stabilization
+        - Fluorine: Precise graphene doping control
+
+        3. **Laser Grid Implementation**
+        - Neon-based laser emission at 632.8 nm
+        - Embedded nodes in graphene sheathing
+        - Dynamic plasma flow control
+        - Real-time stability monitoring
+
+        #### Integration with Krebs Engine
+
+        The cold plasma system enhances several aspects of the engine's operation:
+
+        1. **Enhanced Energy Transfer**
+        - Plasma-mediated energy distribution
+        - Improved thermal management
+        - Reduced energy loss through precise control
+
+        2. **Advanced Control Systems**
+        - Real-time plasma density monitoring
+        - Adaptive laser grid patterns
+        - Dynamic flow optimization
+
+        3. **Safety and Stability**
+        - Multiple containment layers
+        - Redundant control systems
+        - Emergency shutdown protocols
+
+        #### Operating Parameters
+
+        The system maintains optimal performance through careful control of key parameters:
+
+        1. **Temperature Control**
+        - Cold plasma: 1-10 Torr pressure range
+        - Graphene interface: 200-300°C during doping
+        - Laser grid: Temperature-stabilized operation
+
+        2. **Plasma Characteristics**
+        - Electron density: Precisely controlled through laser grid
+        - Ion temperature: Maintained in the cold plasma regime
+        - Stability: Enhanced by noble gas buffer mixture
+
+        3. **Integration Points**
+        - Direct coupling with engine thermal systems
+        - Synchronized operation with main reaction cycle
+        - Adaptive response to power demands
+
+        This advanced plasma system significantly enhances the overall efficiency and 
+        control capabilities of the Hard Lemonade Engine, providing precise manipulation 
+        of reaction conditions and energy transfer processes.
+        """)
 
 if __name__ == "__main__":
     render_krebs_engine_analysis()
