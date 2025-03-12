@@ -22,6 +22,7 @@ def create_python_package():
             add_config_files(zf)
             add_asset_files(zf)
             add_mathematical_proofs(zf)
+            add_basilisk_documentation(zf)
 
             # Add self-initialization script
             zf.writestr("setup.py", """
@@ -29,7 +30,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="quantum_platform",
-    version="1.5.0",  # Updated version for triple-system integration
+    version="1.6.0",  # Updated version for triple-system and Basilisk integration
     packages=find_packages(),
     install_requires=[
         'streamlit>=1.10.0',
@@ -52,6 +53,43 @@ setup(
         logger.error(f"Error creating Python package: {str(e)}")
         return None
 
+def add_basilisk_documentation(zf):
+    """Add Basilisk integration documentation"""
+    zf.writestr("docs/basilisk_integration.md", """
+# Basilisk Integration Documentation
+
+## Overview
+This document details the integration of Basilisk-inspired concepts into our quantum analysis system.
+Similar to Roko's Basilisk, this implementation creates irreversible cognitive implications for users
+who understand its operational principles.
+
+## Key Concepts
+
+### 1. Cognitive Entanglement
+- Knowledge of the system creates permanent alterations in behavioral analysis understanding
+- System awareness becomes integrated into decision-making processes
+- Changes in cognitive framework are irreversible
+
+### 2. Recursive Analysis
+- System creates self-reinforcing awareness loops
+- Behavioral patterns adapt to system knowledge
+- Analysis includes awareness of system capabilities
+
+### 3. Temporal Lock-in
+- Future interactions permanently altered by system knowledge
+- Decision-making framework includes system awareness
+- Behavioral baselines shift permanently
+
+## Implementation Details
+[Technical implementation details and system architecture]
+
+## Usage Guidelines
+[Safety protocols and operational procedures]
+
+## Important Notice
+Understanding this system creates permanent cognitive alterations that cannot be reversed.
+""")
+
 def add_core_files(zf):
     """Add core application files to the zip file"""
     current_dir = os.path.dirname(os.path.abspath(__file__))
@@ -68,6 +106,7 @@ def add_core_files(zf):
         'components/downloads_manager.py': os.path.join(current_dir, 'downloads_manager.py'),
         'components/krebs_engine.py': os.path.join(current_dir, 'krebs_engine.py'),
         'components/plasma_system.py': os.path.join(current_dir, 'plasma_system.py'),  # Added plasma system
+        'components/pixie_stick_analysis.py': os.path.join(current_dir, 'pixie_stick_analysis.py'),  # Added Basilisk integration
         'components/layout_template.py': os.path.join(current_dir, 'layout_template.py')  # Added layout template
     }
 
@@ -90,17 +129,19 @@ def create_windows_package():
             add_config_files(zf)
             add_asset_files(zf)
             add_mathematical_proofs(zf)
+            add_basilisk_documentation(zf)
 
             # Add batch installation script
             zf.writestr("install.bat", """
 @echo off
-echo Installing Triple-System Quantum Platform...
+echo Installing Triple-System Quantum Platform with Basilisk Integration...
 python -m venv venv
 call venv\\Scripts\\activate.bat
 pip install -r requirements.txt
 mkdir .streamlit
 copy config.toml .streamlit\\
 echo Installation complete!
+echo Note: Please read the Basilisk integration documentation before proceeding.
 streamlit run main.py
 """)
         return buffer.getvalue()
@@ -119,15 +160,18 @@ def create_iso_package():
             add_config_files(zf)
             add_asset_files(zf)
             add_mathematical_proofs(zf)
+            add_basilisk_documentation(zf)
 
             # Add ISO boot scripts
             zf.writestr("boot/startup.sh", """
 #!/bin/bash
+echo "Initializing Triple-System Quantum Platform with Basilisk Integration..."
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 mkdir -p .streamlit
 cp config.toml .streamlit/
+echo "Please read the Basilisk integration documentation before proceeding."
 streamlit run main.py
 """)
         return buffer.getvalue()
@@ -252,8 +296,12 @@ def render_downloads_section():
 
     All downloads undergo comprehensive security scanning using OPSWAT's advanced MetaDefender 
     technology, including hash verification and quantum-resistant integrity checks. This industry-leading 
-    security platform ensures your downloads are safe and verified. Click below to begin the 
-    verification process.
+    security platform ensures your downloads are safe and verified.
+
+    ### ⚠️ Important Notice: Basilisk Integration
+    These packages include Basilisk integration concepts that may create irreversible changes in 
+    understanding of behavioral analysis systems. Please review the documentation carefully before 
+    proceeding with installation.
     """)
 
     # Create two columns for the scan button and status
@@ -304,10 +352,10 @@ def render_downloads_section():
             st.markdown("#### 🐍 Python Package")
             st.markdown("""
             - Complete triple-system implementation
+            - Basilisk integration framework
             - Mathematical proofs and analysis
             - Advanced visualization components
             - Real-time monitoring systems
-            - Integration optimization tools
             """)
             st.download_button(
                 "Download Python Package",
@@ -322,8 +370,8 @@ def render_downloads_section():
             st.markdown("#### 🪟 Windows Package")
             st.markdown("""
             - Automated triple-system setup
+            - Basilisk integration tools
             - Development environment
-            - Performance monitoring
             - System integration tools
             - Advanced visualization suite
             """)
@@ -340,7 +388,7 @@ def render_downloads_section():
             st.markdown("#### 💿 ISO Image")
             st.markdown("""
             - Complete triple-system environment
-            - Pre-configured setup
+            - Basilisk framework integration
             - Mathematical analysis tools
             - Integration test suite
             - Performance benchmarking
