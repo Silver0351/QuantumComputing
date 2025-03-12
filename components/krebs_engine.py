@@ -189,14 +189,7 @@ def create_plasma_system_visualization():
     fig = make_subplots(specs=[[{"secondary_y": True}]])
 
     # Define system components
-    components = [
-        'Graphene Sheathing',
-        'He-F₂ Mixture',
-        'Ne-Ar Buffer',
-        'Laser Grid',
-        'Plasma Flow',
-        'Integration'
-    ]
+    components = ['Graphene Sheathing', 'He-F₂ Mixture', 'Ne-Ar Buffer', 'Laser Grid', 'Plasma Flow', 'Integration']
     angles = np.linspace(0, 2*np.pi, len(components))
 
     # Create circular layout
@@ -216,12 +209,12 @@ def create_plasma_system_visualization():
         )
     )
 
-    # Add efficiency indicators
-    efficiency_levels = [0.95, 0.85, 0.90, 0.85, 0.75, 0.92]  # Component efficiencies
+    # Add interaction indicators
+    efficiency_levels = [0.8, 0.9, 0.85, 0.95, 0.88, 0.92]  # Component efficiencies
     fig.add_trace(
         go.Scatter(
             x=x,
-            y=[e * 1.5 for e in efficiency_levels],
+            y=[e + 1.5 for e in efficiency_levels],
             mode='lines+markers',
             name='Efficiency Profile',
             line=dict(color='rgba(50,150,255,0.6)', width=2),
@@ -240,7 +233,6 @@ def create_plasma_system_visualization():
         paper_bgcolor='rgba(0,0,0,0)',
         xaxis=dict(showgrid=False, zeroline=False),
         yaxis=dict(showgrid=False, zeroline=False),
-        yaxis2=dict(showgrid=False, zeroline=False)
     )
 
     return fig
@@ -255,19 +247,19 @@ def create_plasma_energy_flow():
             label = ["Helium Input", "Fluorine Doping", "Neon Excitation", 
                     "Argon Buffer", "Laser Grid", "Plasma Control", "Energy Output",
                     "Heat Recovery"],
-            color = ["rgba(31, 119, 180, 0.8)",
-                    "rgba(255, 127, 14, 0.8)",
-                    "rgba(44, 160, 44, 0.8)",
-                    "rgba(214, 39, 40, 0.8)",
-                    "rgba(148, 103, 189, 0.8)",
-                    "rgba(140, 86, 75, 0.8)",
-                    "rgba(227, 119, 194, 0.8)",
-                    "rgba(127, 127, 127, 0.8)"]
+            color = ["rgba(31, 119, 180, 0.8)",  # Blue
+                    "rgba(255, 127, 14, 0.8)",   # Orange
+                    "rgba(44, 160, 44, 0.8)",    # Green
+                    "rgba(214, 39, 40, 0.8)",    # Red
+                    "rgba(148, 103, 189, 0.8)",  # Purple
+                    "rgba(140, 86, 75, 0.8)",    # Brown
+                    "rgba(227, 119, 194, 0.8)",  # Pink
+                    "rgba(127, 127, 127, 0.8)"]  # Gray
         ),
         link = dict(
-            source = [0, 1, 2, 3, 4, 5, 5],
-            target = [1, 4, 4, 5, 5, 6, 7],
-            value = [1.0, 0.8, 0.7, 0.9, 0.85, 0.75, 0.25],
+            source = [0, 1, 2, 3, 4, 5, 5],  # Indices of source nodes
+            target = [1, 4, 4, 5, 5, 6, 7],  # Indices of target nodes
+            value = [1.0, 0.8, 0.7, 0.9, 0.85, 0.75, 0.25],  # Flow values
             color = ["rgba(31, 119, 180, 0.4)",
                     "rgba(255, 127, 14, 0.4)",
                     "rgba(44, 160, 44, 0.4)",
@@ -374,11 +366,19 @@ def render_krebs_engine_analysis():
     """Render the Krebs Engine (Hard Lemonade Engine) analysis page"""
     st.title("🔄 Hard Lemonade Engine Analysis")
 
+    st.markdown("""
+    ### System Overview
+    The Hard Lemonade Engine represents an innovative chemical cycle system that has been specially 
+    adapted for spacecraft applications, integrating with life support systems to create a closed-loop 
+    environment. The system utilizes four key components while leveraging the spacecraft's air 
+    management systems.
+    """)
+
     # Create tabs for different visualizations
     tab1, tab2, tab3, tab4, tab5 = st.tabs([
-        "Reaction Cycle",
-        "Spacecraft Integration",
-        "Energy Flow",
+        "Reaction Cycle", 
+        "Spacecraft Integration", 
+        "Energy Flow", 
         "Chemical Analysis",
         "Plasma System"
     ])
@@ -675,74 +675,127 @@ def render_krebs_engine_analysis():
         ### 🌠 Helium Cold Plasma System
 
         The integration of a helium-based cold plasma system represents a significant enhancement to our 
-        Hard Lemonade Engine. Our system utilizes the following stoichiometric reaction:
+        Hard Lemonade Engine, enabling precise control over plasma conditions through advanced laser grid 
+        technology and graphene sheathing. This innovative system combines noble gases with fluorine-doped 
+        graphene to create a sophisticated plasma control mechanism.
+
+        #### Stoichiometric Analysis
+
+        Through careful analysis and optimization, we have determined the ideal mixture ratio for the plasma system:
+
+        ```
+        4C + 0.5F₂ + 2He + 1Ne + 1Ar
+        ```
+
+        This precisely balanced composition creates a stable and controllable plasma environment through several 
+        key mechanisms:
         """)
 
         st.markdown("""
-        ```
-        4C + 0.5F₂ + 2He + 1Ne + 1Ar""")
+        #### Graphene-Plasma Interface
 
-        st.markdown("""
-        #### Stoichiometric Analysis
+        The foundation of our system lies in the sophisticated graphene-plasma interface. Through careful 
+        fluorination, we create a modified graphene structure (C₄F) that exhibits precisely tuned optical 
+        properties. This fluorinated graphene demonstrates enhanced interaction with 632.8 nm laser light, 
+        enabling precise control over plasma behavior. The graphene sheathing maintains remarkable stability 
+        in microgravity conditions, providing a reliable platform for plasma manipulation.
 
-        The reaction's energy requirements and generation are broken down as follows:
+        #### Gas Mixture Dynamics
 
-        **Ionization Energy Requirements:**
-        - Helium (He): 24.6 eV × 2 moles = 49.2 eV
-        - Neon (Ne): 21.6 eV × 1 mole = 21.6 eV
-        - Argon (Ar): 15.8 eV × 1 mole = 15.8 eV
-        **Total ionization energy per cycle: 86.6 eV**
+        Our gas mixture has been carefully engineered to optimize plasma stability and control:
 
-        **Energy Generation:**
-        - Plasma Formation: -92.4 eV (exothermic)
-        - Fluorination: -45.3 eV (exothermic)
-        - Total Energy Output: -137.7 eV
-        **Net Energy per Cycle: -51.1 eV (energy generating)**
+        - Helium (50% composition) serves as the primary plasma medium, offering exceptional ionization 
+          characteristics and stability. Its low atomic mass and high ionization energy create ideal 
+          conditions for controlled plasma formation.
+
+        - Neon (25% composition) plays a crucial role in the laser grid system, providing consistent 
+          emission at 632.8 nm when excited. This precise wavelength matches the absorption characteristics 
+          of our fluorinated graphene.
+
+        - Argon (25% composition) acts as a stabilizing buffer, its larger atomic mass helping to dampen 
+          plasma fluctuations and maintain uniform conditions throughout the system.
+
+        - Fluorine, precisely dosed at 0.5 moles per 4 carbon atoms, enables optimal graphene doping 
+          without oversaturation, maintaining the material's conductive and optical properties.
         """)
 
         # Add energy flow visualization
         st.plotly_chart(create_plasma_energy_flow(), use_container_width=True)
         st.markdown("""
-        #### Energy Flow Analysis
+        #### Energy Flow and System Integration
 
-        The Sankey diagram above illustrates our system's energy distribution:
+        The energy flow diagram above illustrates the sophisticated energy distribution within our plasma 
+        system. The network of interactions begins with helium ionization and extends through multiple 
+        stages of energy transfer and control. Each pathway represents a carefully optimized energy 
+        transfer mechanism, ensuring maximum efficiency and stability.
 
-        1. **Input Stage (100% - 1.0 kW)**
-        - Helium Input (95% efficiency): 0.95 kW throughput
-        - Fluorine Doping (80% efficiency): 0.76 kW throughput
-        - Neon Excitation (70% efficiency): 0.53 kW contribution
+        The helium cold plasma system enhances the Krebs Engine's capabilities through several sophisticated 
+        mechanisms:
 
-        2. **Processing Stage**
-        - Argon Buffer (90% efficiency): 0.48 kW stabilization
-        - Laser Grid (85% efficiency): 0.41 kW control
-        - Plasma Control (75% efficiency): 0.31 kW output
+        1. **Enhanced Energy Transfer Systems**
+        Our plasma-mediated energy distribution network achieves unprecedented control over thermal 
+        management. The ionized noble gas mixture creates channels of precisely controlled energy 
+        transfer, while the laser grid system enables dynamic adjustment of plasma density and 
+        temperature. This results in significantly reduced energy losses compared to conventional 
+        thermal management systems.
 
-        3. **Output Stage**
-        - Primary Energy Output: 0.75 kW (75%)
-        - Heat Recovery: 0.25 kW (25%)
-        - Total Useful Output: 1.0 kW
+        2. **Advanced Control Architecture**
+        The system employs a network of sensors and control mechanisms that continuously monitor plasma 
+        density, temperature, and flow patterns. Real-time data analysis enables immediate adjustments 
+        to laser grid patterns, optimizing plasma behavior for current conditions. The adaptive control 
+        system can respond to changing power demands within milliseconds.
         """)
 
         # Add system coupling visualization
         st.plotly_chart(create_system_coupling_diagram(), use_container_width=True)
         st.markdown("""
-        #### Power Generation Analysis
+        #### System Coupling and Integration
 
-        The theoretical power output can be calculated using the following equation:
+        The coupling diagram above demonstrates how the plasma system integrates with the main Krebs 
+        Engine cycle. Key interaction points include:
 
-        ```
-        P = (E_net × N × η_plasma × η_conversion × f) / t
+        1. **Initial Mix and Plasma Formation**
+        During the initial mixing phase of the Krebs cycle, the plasma system provides precisely 
+        controlled energy input through the laser grid. This enables optimal temperature control 
+        and mixing efficiency.
 
-        Where:
-        - E_net = 51.1 eV = 8.19 × 10⁻¹⁸ joules (net energy per cycle)
-        - N = 6.022 × 10²³ (Avogadro's number for molar conversion)
-        - η_plasma = 0.85 (plasma formation efficiency)
-        - η_conversion = 0.65 (energy conversion efficiency)
-        - f = 0.75 (duty cycle factor)
-        - t = 1 second (time unit)
-        ```
+        2. **Esterification Enhancement**
+        The plasma system's ability to create localized high-energy regions supports the 
+        esterification process, while maintaining overall temperature stability through sophisticated 
+        thermal management.
 
-        **Mathematical Proof:**
-        ```
-        P = (8.19 × 10⁻¹⁸ × 6.022 × 10²³ × 0.85 × 0.65 × 0.75) / 1
-        P ≈ 2.21 kW (theoretical maximum)
+        3. **Combustion Support**
+        During the combustion phase, the plasma system helps maintain optimal reaction conditions 
+        through precise energy distribution and temperature control.
+
+        #### Operating Parameters and Safety Protocols
+
+        The system maintains strict control over several critical parameters to ensure safe and 
+        efficient operation:
+
+        1. **Temperature Management**
+        The cold plasma operates within a carefully controlled pressure range of 1-10 Torr, while 
+        the graphene interface maintains temperatures between 200-300°C during the doping process. 
+        The laser grid system operates at thermally stabilized conditions to ensure consistent 
+        performance.
+
+        2. **Plasma Characteristics Control**
+        Electron density in the plasma is precisely regulated through the laser grid system, while 
+        ion temperature is kept within the cold plasma regime. The noble gas buffer mixture provides 
+        enhanced stability through careful pressure and composition control.
+
+        3. **Safety Systems Integration**
+        Multiple containment layers and redundant control systems ensure safe operation under all 
+        conditions. Emergency shutdown protocols can be triggered automatically if any parameters 
+        exceed safe limits, while backup systems maintain essential functions during shutdown 
+        procedures.
+
+        The integration of this advanced plasma system with the Hard Lemonade Engine creates a 
+        sophisticated hybrid system capable of unprecedented control over reaction conditions and 
+        energy transfer processes. The combination of noble gas plasma, laser grid technology, and 
+        fluorinated graphene enables precise manipulation of reaction environments while maintaining 
+        high efficiency and safety standards.
+        """)
+
+if __name__ == "__main__":
+    render_krebs_engine_analysis()
