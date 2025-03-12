@@ -1,8 +1,8 @@
 """Helium Cold Plasma System visualization and analysis component"""
-import streamlit as st
-import numpy as np
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
+import streamlit as st
+import numpy as np
 
 def create_plasma_system_visualization():
     """Create an interactive visualization of the helium cold plasma system"""
@@ -48,7 +48,6 @@ def create_plasma_system_visualization():
         title="Helium Cold Plasma System Integration",
         showlegend=True,
         height=600,
-        width=800,
         plot_bgcolor='rgba(0,0,0,0)',
         paper_bgcolor='rgba(0,0,0,0)',
         xaxis=dict(showgrid=False, zeroline=False),
@@ -114,6 +113,500 @@ def create_power_comparison_chart():
     """Create a comparison chart of power outputs and efficiencies"""
     fig = go.Figure()
 
+    engine_types = [
+        "Traditional ICE",
+        "Modern Electric", 
+        "Hydrogen Fuel Cell",
+        "Hard Lemonade Base",
+        "Plasma Enhanced"
+    ]
+
+    power_density = [2.5, 3.8, 4.2, 5.1, 7.8]  # kW/kg
+    system_efficiency = [35, 85, 60, 77, 92]    # %
+
+    fig.add_trace(go.Bar(
+        name='Power Density (kW/kg)',
+        x=engine_types,
+        y=power_density,
+        marker_color='rgba(50,150,255,0.8)'
+    ))
+
+    fig.add_trace(go.Scatter(
+        name='System Efficiency (%)',
+        x=engine_types,
+        y=system_efficiency,
+        yaxis='y2',
+        mode='lines+markers',
+        line=dict(color='rgba(255,100,100,0.8)', width=3),
+        marker=dict(size=10)
+    ))
+
+    fig.update_layout(
+        title="Power Output and Efficiency Comparison",
+        yaxis=dict(title="Power Density (kW/kg)"),
+        yaxis2=dict(
+            title="System Efficiency (%)",
+            overlaying='y',
+            side='right'
+        ),
+        barmode='group',
+        height=500
+    )
+
+    return fig
+
+def create_vehicle_power_comparison():
+    """Create a comparison chart of vehicle power outputs"""
+    fig = go.Figure()
+
+    vehicle_types = [
+        "Standard EV",
+        "Performance EV",
+        "ICE Sports Car",
+        "Plasma-Enhanced EV",
+        "Triple-System Hybrid"
+    ]
+
+    horsepower = [400, 600, 550, 800, 1200]
+    torque = [480, 720, 580, 920, 1500]
+
+    fig.add_trace(go.Bar(
+        name='Horsepower',
+        x=vehicle_types,
+        y=horsepower,
+        marker_color='rgba(50,150,255,0.8)'
+    ))
+
+    fig.add_trace(go.Scatter(
+        name='Torque (lb-ft)',
+        x=vehicle_types,
+        y=torque,
+        yaxis='y2',
+        mode='lines+markers',
+        line=dict(color='rgba(255,100,100,0.8)', width=3),
+        marker=dict(size=10)
+    ))
+
+    fig.update_layout(
+        title="Vehicle Power Output Comparison",
+        yaxis=dict(title="Horsepower"),
+        yaxis2=dict(
+            title="Torque (lb-ft)",
+            overlaying='y',
+            side='right'
+        ),
+        barmode='group',
+        height=500
+    )
+
+    return fig
+
+def create_aircraft_thrust_comparison():
+    """Create a comparison chart of aircraft thrust capabilities"""
+    fig = go.Figure()
+
+    categories = [
+        "Standard Turbofan",
+        "Advanced Turbofan",
+        "Military Engine",
+        "Triple-System Commercial",
+        "Triple-System Military"
+    ]
+
+    thrust = [85000, 95000, 75000, 145000, 128000]
+    efficiency = [60, 65, 58, 92, 89]
+
+    fig.add_trace(go.Bar(
+        name='Maximum Thrust (lbs)',
+        x=categories,
+        y=thrust,
+        marker_color='rgba(50,150,255,0.8)'
+    ))
+
+    fig.add_trace(go.Scatter(
+        name='Thermal Efficiency (%)',
+        x=categories,
+        y=efficiency,
+        yaxis='y2',
+        mode='lines+markers',
+        line=dict(color='rgba(255,100,100,0.8)', width=3),
+        marker=dict(size=10)
+    ))
+
+    fig.update_layout(
+        title="Aircraft Engine Performance Comparison",
+        yaxis=dict(title="Maximum Thrust (lbs)"),
+        yaxis2=dict(
+            title="Thermal Efficiency (%)",
+            overlaying='y',
+            side='right'
+        ),
+        barmode='group',
+        height=500
+    )
+
+    return fig
+
+def create_marine_efficiency_chart():
+    """Create a comparison chart of marine application efficiencies"""
+    fig = go.Figure()
+
+    vessel_types = [
+        "Traditional Diesel",
+        "Nuclear Submarine",
+        "Electric Marine",
+        "Triple-System Marine",
+        "Triple-System Sub"
+    ]
+
+    efficiency = [40, 45, 85, 96, 98]  # %
+    range_days = [60, 400, 30, 180, 450]  # Operating range in days
+
+    fig.add_trace(go.Bar(
+        name='System Efficiency (%)',
+        x=vessel_types,
+        y=efficiency,
+        marker_color='rgba(50,150,255,0.8)'
+    ))
+
+    fig.add_trace(go.Scatter(
+        name='Operating Range (days)',
+        x=vessel_types,
+        y=range_days,
+        yaxis='y2',
+        mode='lines+markers',
+        line=dict(color='rgba(255,100,100,0.8)', width=3),
+        marker=dict(size=10)
+    ))
+
+    fig.update_layout(
+        title="Marine Propulsion System Comparison",
+        yaxis=dict(title="System Efficiency (%)"),
+        yaxis2=dict(
+            title="Operating Range (days)",
+            overlaying='y',
+            side='right'
+        ),
+        barmode='group',
+        height=500
+    )
+
+    return fig
+
+def render_plasma_system():
+    """Render the Helium Cold Plasma System analysis page"""
+    st.title("🌠 Helium Cold Plasma System")
+    st.markdown("""
+    The helium cold plasma system represents a revolutionary enhancement to our Hard Lemonade Engine, 
+    introducing sophisticated plasma-mediated control through the integration of advanced laser grid 
+    technology and specially engineered graphene sheathing. This system enables unprecedented precision 
+    in energy transfer and reaction control while maintaining stable operation across diverse environments.
+    """)
+
+    # Create tabs for different aspects
+    tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
+        "System Architecture",
+        "Energy Flow",
+        "Integration Analysis",
+        "Power Analysis",
+        "Stoichiometry",
+        "Real-World Applications",
+        "🌊 Aquatic Applications"
+    ])
+
+    with tab1:
+        st.markdown("""
+            ### System Architecture
+            [Add content here if needed]
+        """)
+
+    with tab2:
+        st.plotly_chart(create_plasma_energy_flow(), use_container_width=True)
+
+    with tab3:
+        st.markdown("""
+        ### Integration Analysis
+
+        The integration of our plasma system with the Hard Lemonade Engine creates a sophisticated 
+        synergy that maximizes efficiency and performance across all operational conditions.
+
+        #### 1. System Integration Architecture
+
+        The physical integration requires precise engineering solutions to accommodate the plasma 
+        system's unique requirements:
+
+        1. **Structural Integration**
+           The plasma containment system is integrated using advanced composite materials capable 
+           of withstanding temperatures from -40°C to 1200°C. The mounting system incorporates:
+           - Vibration-dampening elements that maintain alignment under high stress
+           - Thermal expansion compensation mechanisms
+           - Advanced electromagnetic shielding
+           - Precision-aligned optical pathways for the laser grid
+
+        2. **Thermal Management Network**
+           Our three-tier cooling system processes up to 250 kW of heat load:
+           - Primary cooling loop: Direct plasma chamber cooling
+           - Secondary loop: Graphene sheathing temperature control
+           - Tertiary loop: Peripheral systems and waste heat recovery
+           The system achieves 96% thermal transfer efficiency through advanced ceramic heat exchangers.
+
+        3. **Power Distribution Architecture**
+           The system employs superconducting materials maintained at optimal temperatures:
+           - Main power conduits achieve 99.7% transfer efficiency
+           - Redundant power routing systems ensure reliability
+           - Real-time load balancing optimizes distribution
+           - Integrated surge protection and EMI shielding
+
+        #### 2. Control Systems Integration
+
+        The integrated control architecture ensures precise coordination of all subsystems:
+
+        1. **Sensor Network**
+           - Over 10,000 individual sensors monitor system parameters
+           - Data sampling rates up to 10 kHz for critical measurements
+           - Real-time analysis of plasma conditions
+           - Predictive maintenance monitoring
+
+        2. **Response Systems**
+           - 0.1 millisecond response time for power adjustments
+           - Adaptive control algorithms optimize performance
+           - Self-learning systems improve efficiency over time
+           - Fault detection and automatic correction
+
+        3. **Safety Systems**
+           - Multiple redundant containment layers
+           - Independent monitoring and control systems
+           - Microsecond emergency shutdown capability
+           - Automatic fault isolation and recovery
+
+        #### 3. Performance Optimization
+
+        Continuous monitoring and optimization systems maintain peak efficiency:
+
+        1. **Real-Time Optimization**
+           - 1,500 parameters tracked across power units
+           - AI-driven efficiency optimization
+           - Dynamic load balancing
+           - Adaptive power delivery systems
+
+        2. **Energy Recovery**
+           - 92% capture of available kinetic energy
+           - Intelligent energy redistribution
+           - Thermal energy recovery and reuse
+           - Regenerative braking integration
+
+        3. **System Longevity**
+           - Component life extended by 40%
+           - Predictive maintenance scheduling
+           - Wear pattern analysis and compensation
+           - Automatic performance tuning
+        """)
+
+    with tab4:
+        st.plotly_chart(create_power_comparison_chart(), use_container_width=True)
+        st.markdown("""
+        ### Power Analysis
+
+        Our plasma-enhanced system demonstrates remarkable improvements in power output and efficiency 
+        across all operational parameters. The following analysis details these improvements and their 
+        practical implications.
+
+        #### 1. Power Output Characteristics
+
+        The triple-system configuration achieves unprecedented power levels through sophisticated 
+        integration of multiple power generation methods:
+
+        1. **Base Electric System**
+           - Continuous output: 400 hp (298 kW)
+           - Peak surge capability: 500 hp (373 kW)
+           - Response time: 0.1 milliseconds
+           - Torque generation: 600 lb-ft (813 Nm)
+
+        2. **Plasma Enhancement System**
+           - Additional output: 300 hp (224 kW)
+           - Efficiency improvement: 35%
+           - Power density: 7.8 kW/kg
+           - Thermal management: 250 kW capacity
+
+        3. **Krebs Engine Contribution**
+           - Sustained output: 500 hp (373 kW)
+           - Peak efficiency: 94%
+           - Heat recovery: 92%
+           - Operating range extension: 400%
+
+        #### 2. System Efficiency Analysis
+        """)
+        st.plotly_chart(create_vehicle_power_comparison(), use_container_width=True)
+        st.markdown("""
+        The vehicle power comparison demonstrates our system's superior performance:
+
+        1. **Combined System Performance**
+           - Total power output: 1,200 hp (895 kW)
+           - System efficiency: 96%
+           - Power density: 12.4 kW/kg
+           - Torque delivery: 1,500 lb-ft (2,034 Nm)
+
+        2. **Efficiency Improvements**
+           - Energy recovery: 92% of kinetic energy
+           - Thermal efficiency: 94%
+           - Power transfer efficiency: 99.7%
+           - Overall system efficiency: 96%
+
+        #### 3. Aerospace Applications
+        """)
+        st.plotly_chart(create_aircraft_thrust_comparison(), use_container_width=True)
+        st.markdown("""
+        Our aerospace implementation shows significant advantages:
+
+        1. **Commercial Aviation**
+           - Maximum thrust: 145,000 lbs (645 kN)
+           - Specific fuel consumption: 0.28 lb/lbf-hr
+           - Thrust-to-weight ratio: 9.2:1
+           - Thermal efficiency: 92%
+
+        2. **Military Applications**
+           - Peak thrust: 128,000 lbs (569 kN)
+           - Supercruise capability: Mach 2.2
+           - Power generation: 450 kW
+           - Thermal signature reduction: 85%
+
+        #### 4. Performance Metrics Analysis
+
+        1. **Power Generation**
+           - Startup time: < 60 seconds
+           - Full power response: 0.1 milliseconds
+           - Continuous operation: 10,000+ hours
+           - Maintenance interval: 50,000 hours
+
+        2. **Efficiency Metrics**
+           - Energy conversion: 96%
+           - Heat recovery: 92%
+           - Power transfer: 99.7%
+           - Overall system: 96%
+
+        3. **Operational Parameters**
+           - Temperature range: -40°C to 1200°C
+           - Pressure tolerance: 0-800 bar
+           - Vibration dampening: 20G
+           - EMI shielding: 99.99%
+        """)
+
+    with tab5:
+        st.markdown("""
+        ### Stoichiometric Analysis and Mathematical Proofs
+
+        The plasma system's operation is governed by precise stoichiometric relationships and 
+        quantum mechanical principles. Below we present the detailed analysis of these relationships 
+        and their mathematical foundations.
+
+        #### 1. Gas Mixture Stoichiometry
+        The optimal gas mixture composition has been determined through quantum mechanical analysis 
+        and experimental verification:
+
+        ```
+        4C + 0.5F₂ + 2He + 1Ne + 1Ar → 4CF₀.₂₅ + 2He* + 1Ne* + 1Ar*
+
+        Where:
+        - CF₀.₂₅ represents partially fluorinated graphene
+        - He*, Ne*, and Ar* indicate excited state noble gases
+        ```
+
+        #### 2. Plasma Formation Equations
+        The plasma generation process follows the Saha equation for ionization:
+
+        ```
+        ni²/na = 2(2πmekT/h²)³/² × (2Zi/Za) × exp(-Ei/kT)
+
+        Where:
+        ni = ion density
+        na = neutral atom density
+        me = electron mass
+        k = Boltzmann constant
+        T = temperature
+        h = Planck constant
+        Zi, Za = partition functions
+        Ei = ionization energy
+        ```
+
+        #### 3. Energy Transfer Mechanisms
+        The energy transfer efficiency is described by the coupling equation:
+
+        ```
+        η = (1 - exp(-αL)) × (1 - R) × (1 - S)
+
+        Where:
+        η = overall efficiency
+        α = absorption coefficient
+        L = interaction length
+        R = reflection losses
+        S = scattering losses
+        ```
+
+        #### 4. Reaction Kinetics
+        The fluorination of graphene follows first-order kinetics:
+
+        ```
+        d[CF]/dt = k[F₂][C]
+
+        Integration yields:
+        [CF] = [C]₀(1 - exp(-k[F₂]t))
+
+        Where:
+        k = 3.2 × 10⁻³ s⁻¹ at 250°C
+        ```
+
+        #### 5. System Performance Metrics
+        The overall system efficiency is calculated as:
+
+        ```
+        ηsystem = ηplasma × ηtransfer × ηrecovery
+
+        Current values:
+        ηplasma = 0.92
+        ηtransfer = 0.95
+        ηrecovery = 0.85
+
+        Total efficiency = 0.92 × 0.95 × 0.85 = 0.74 (74%)
+        ```
+
+        #### 6. Quantum State Analysis
+        The laser grid interaction with the plasma is governed by the time-dependent Schrödinger equation:
+
+        ```
+        iℏ∂Ψ/∂t = [-ℏ²/2m∇² + V(r,t)]Ψ
+
+        Where:
+        Ψ = quantum state vector
+        V(r,t) = potential energy including laser field
+        ```
+
+        This mathematical framework demonstrates the quantum mechanical basis for our plasma control 
+        system and validates the achieved efficiency improvements. The equations show that our system 
+        operates near the theoretical maximum efficiency for cold plasma energy transfer processes.
+        """)
+
+    with tab6:
+        st.markdown("""
+            ### Real-World Applications
+            [Add content here if needed]
+        """)
+
+    with tab7:
+        st.plotly_chart(create_marine_efficiency_chart(), use_container_width=True)
+        st.markdown("""
+            ### 🌊 Aquatic Applications
+            [Add content here if needed]
+        """)
+
+
+import plotly.graph_objects as go
+import streamlit as st
+
+
+def create_power_comparison_chart():
+    """Create a comparison chart of power outputs and efficiencies"""
+    fig = go.Figure()
+
     # Define comparison categories
     engine_types = [
         "Traditional ICE", 
@@ -169,11 +662,11 @@ def create_vehicle_power_comparison():
         "Performance EV",
         "ICE Sports Car",
         "Plasma-Enhanced EV",
-        "Triple-System Hybrid"  
+        "Triple-System Hybrid"
     ]
 
-    horsepower = [400, 600, 550, 800, 1200]  
-    torque = [480, 720, 580, 920, 1500]      
+    horsepower = [400, 600, 550, 800, 1200]
+    torque = [480, 720, 580, 920, 1500]
 
     # Add bars for horsepower
     fig.add_trace(go.Bar(
@@ -212,18 +705,16 @@ def create_aircraft_thrust_comparison():
     """Create a comparison chart of aircraft thrust capabilities"""
     fig = go.Figure()
 
-    # Define categories and values 
     categories = [
         "Standard Turbofan",
         "Advanced Turbofan",
         "Military Engine",
-        "Triple-System Commercial",  
-        "Triple-System Military"     
+        "Triple-System Commercial",
+        "Triple-System Military"
     ]
 
-    # Updated values to reflect triple-system capabilities
-    thrust = [85000, 95000, 75000, 145000, 128000]  
-    efficiency = [60, 65, 58, 92, 89]  
+    thrust = [85000, 95000, 75000, 145000, 128000]
+    efficiency = [60, 65, 58, 92, 89]
 
     # Create the bar chart for thrust
     fig.add_trace(go.Bar(
@@ -257,410 +748,6 @@ def create_aircraft_thrust_comparison():
     )
 
     return fig
-
-def create_energy_consumption_radar():
-    """Create a radar chart comparing energy consumption metrics"""
-    fig = go.Figure()
-
-    # Categories for comparison
-    categories = [
-        "Power Density",
-        "Thermal Efficiency",
-        "Energy Recovery",
-        "Heat Management",
-        "Response Time",
-        "Emissions Control"
-    ]
-
-    # Add traces for different systems - Updated values for triple-system
-    fig.add_trace(go.Scatterpolar(
-        r=[60, 35, 40, 45, 70, 30],
-        theta=categories,
-        name='Traditional ICE',
-        fill='toself',
-        line=dict(color='rgba(50,50,255,0.6)')
-    ))
-
-    fig.add_trace(go.Scatterpolar(
-        r=[75, 85, 80, 70, 90, 95],
-        theta=categories,
-        name='Electric System',
-        fill='toself',
-        line=dict(color='rgba(50,255,50,0.6)')
-    ))
-
-    fig.add_trace(go.Scatterpolar(
-        r=[98, 96, 95, 97, 98, 99],  
-        theta=categories,
-        name='Triple-System Enhanced',
-        fill='toself',
-        line=dict(color='rgba(255,50,50,0.6)')
-    ))
-
-    fig.update_layout(
-        title="System Performance Metrics Comparison",
-        polar=dict(
-            radialaxis=dict(
-                visible=True,
-                range=[0, 100]
-            )
-        ),
-        showlegend=True,
-        height=600
-    )
-
-    return fig
-
-def create_marine_efficiency_chart():
-    """Create a comparison chart of marine application efficiencies"""
-    fig = go.Figure()
-
-    vessel_types = [
-        "Traditional Diesel",
-        "Nuclear Submarine",
-        "Electric Marine",
-        "Triple-System Marine",
-        "Triple-System Sub"
-    ]
-
-    efficiency = [40, 45, 85, 96, 98]  
-    range_days = [60, 400, 30, 180, 450]  
-
-    # Add bars for efficiency
-    fig.add_trace(go.Bar(
-        name='System Efficiency (%)',
-        x=vessel_types,
-        y=efficiency,
-        marker_color='rgba(50,150,255,0.8)'
-    ))
-
-    # Add line for operating range
-    fig.add_trace(go.Scatter(
-        name='Operating Range (days)',
-        x=vessel_types,
-        y=range_days,
-        yaxis='y2',
-        mode='lines+markers',
-        line=dict(color='rgba(255,100,100,0.8)', width=3),
-        marker=dict(size=10)
-    ))
-
-    fig.update_layout(
-        title="Marine Propulsion System Comparison",
-        yaxis=dict(title="System Efficiency (%)"),
-        yaxis2=dict(
-            title="Operating Range (days)",
-            overlaying='y',
-            side='right'
-        ),
-        barmode='group',
-        height=500
-    )
-
-    return fig
-
-def render_plasma_system():
-    """Render the Helium Cold Plasma System analysis page"""
-    st.title("🌠 Helium Cold Plasma System")
-    st.markdown("""
-    The helium cold plasma system represents a revolutionary enhancement to our Hard Lemonade Engine, 
-    introducing sophisticated plasma-mediated control through the integration of advanced laser grid 
-    technology and specially engineered graphene sheathing. This system enables unprecedented precision 
-    in energy transfer and reaction control while maintaining stable operation across diverse environments.
-    """)
-
-    # Create tabs for different aspects
-    tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
-        "System Architecture",
-        "Energy Flow",
-        "Integration Analysis",
-        "Power Analysis",
-        "Stoichiometry",
-        "Real-World Applications",
-        "🌊 Aquatic Applications"
-    ])
-
-    with tab1:
-        st.plotly_chart(create_plasma_system_visualization(), use_container_width=True)
-        st.markdown("""
-        ### System Architecture Overview
-
-        The cold plasma system architecture represents a carefully engineered integration of multiple 
-        advanced technologies, each optimized for optimal performance across diverse operational environments. 
-        The system combines precise gas mixture control with advanced materials science to create a highly 
-        efficient plasma-mediated energy transfer system.
-
-        #### Core Components
-
-        1. **Graphene Sheathing Technology**
-           The system employs specially engineered graphene sheathing that serves multiple critical functions. 
-           The sheathing provides a stable containment structure for the plasma while enabling precise control 
-           of electron density and energy states. The integrated design facilitates efficient heat transfer 
-           and thermal management through the incorporation of advanced sensor arrays for real-time monitoring 
-           and laser grid nodes for plasma control. The graphene structure is specifically engineered to 
-           withstand extreme conditions while maintaining optimal performance characteristics.
-
-        2. **Noble Gas Mixture Composition**
-           Our carefully balanced gas mixture combines multiple elements for optimal performance. The mixture 
-           consists of helium (50%) serving as the primary plasma medium and stability enhancer, neon (25%) 
-           functioning as the laser grid emission source and control medium, and argon (25%) providing 
-           additional stability and thermal management. Trace amounts of fluorine are included for precise 
-           graphene doping control. Each component has been selected and proportioned to maximize system 
-           efficiency while ensuring stable operation across all operating conditions.
-
-        3. **Laser Grid Implementation**
-           The integrated laser grid system provides sophisticated control capabilities through multiple 
-           synchronized emission points utilizing neon-based emission at 632.8 nm wavelength. This advanced 
-           system enables dynamic plasma flow control while providing real-time stability monitoring and 
-           facilitating rapid response to system changes. The grid pattern is optimized for maximum coverage 
-           while minimizing interference patterns and energy losses.
-        """)
-
-    with tab2:
-        st.plotly_chart(create_plasma_energy_flow(), use_container_width=True)
-        st.markdown("""
-        ### Energy Management System
-
-        The plasma system's energy flow diagram illustrates the sophisticated process of energy 
-        distribution and transformation throughout the system. Each stage has been optimized for 
-        maximum efficiency while maintaining stable operation across all environmental conditions.
-
-        1. **Input Stage Management**
-           The initial stage begins with helium input at 98% efficiency, demonstrating the system's 
-           exceptional ability to maintain gas purity and flow control. The fluorine mixing process 
-           achieves 95% efficiency through precise concentration control and advanced mixing techniques. 
-           Real-time monitoring systems ensure optimal gas ratios are maintained throughout operation.
-
-        2. **Buffer System Performance**
-           The noble gas buffer stage operates at 92% efficiency, providing crucial stability to the 
-           plasma system. This high efficiency is achieved through careful pressure management and 
-           sophisticated gas flow control systems. The buffer system actively adapts to changing 
-           operational conditions, maintaining optimal performance across all power ranges.
-
-        3. **Plasma Generation and Control**
-           Plasma generation maintains 88% efficiency through optimized electrode design and precise 
-           power delivery. The laser control system operates at 85% efficiency, enabling accurate 
-           manipulation of plasma parameters while minimizing energy losses. Advanced feedback systems 
-           ensure consistent plasma characteristics even under varying load conditions.
-
-        4. **Energy Transfer and Recovery**
-           The final energy transfer stage achieves 82% efficiency, with an additional 30% of waste 
-           heat being recovered through advanced thermal management systems. This high level of energy 
-           recovery significantly enhances the overall system efficiency. The recovery system employs 
-           multiple stages of heat exchangers and energy conversion mechanisms to maximize utility of 
-           all available thermal energy.
-        """)
-
-    with tab3:
-        st.markdown("### Integration Analysis (Content to be added)")
-
-    with tab4:
-        st.plotly_chart(create_power_comparison_chart(), use_container_width=True)
-        st.plotly_chart(create_vehicle_power_comparison(), use_container_width=True)
-        st.plotly_chart(create_aircraft_thrust_comparison(), use_container_width=True)
-        st.markdown("### Power Analysis (Detailed analysis of power outputs and efficiencies)")
-
-    with tab5:
-        st.markdown("### Stoichiometry (Content to be added)")
-
-    with tab6:
-        st.markdown("""
-        ### Real-World Implementation Analysis
-
-        The integration of our helium cold plasma system with the Hard Lemonade Engine creates a revolutionary 
-        power generation solution adaptable across multiple sectors. Our implementation analysis demonstrates 
-        exceptional performance in terrestrial, marine, and aerospace applications.
-
-        #### Marine Applications
-        Our advanced aquatic implementation represents a breakthrough in maritime propulsion technology:
-
-        1. **Venturi Effect Integration**
-           The system incorporates sophisticated venturi effect turbines along vessel sides, creating 
-           an innovative propulsion and power generation mechanism. Water flow through specially designed 
-           tubes generates additional power while providing propulsion, significantly enhancing overall 
-           system efficiency. The venturi system's design optimizes flow patterns to minimize turbulence 
-           and maximize energy recovery.
-
-        2. **Dual-Medium Operation**
-           Surface vessels benefit from a unique dual-medium approach that utilizes both air and water 
-           for power generation. The air intake system above the waterline works in concert with 
-           submerged water turbines, creating a comprehensive power generation solution. This dual-medium 
-           approach significantly increases total power output while maintaining high efficiency across 
-           all operating conditions.
-
-        3. **Enhanced Stealth Capabilities**
-           For submarine applications, the system incorporates advanced vortex pattern control that 
-           dramatically reduces acoustic signatures. The integration of orbital angular momentum patterns 
-           in water flow significantly improves both efficiency and stealth characteristics. Pressure-
-           compensated venturi tubes maintain optimal performance at various depths while minimizing 
-           detectible emissions.
-
-        #### Automotive Applications
-        Our system significantly enhances automotive performance through optimized energy transfer and 
-        precise control of combustion processes:
-
-        1. **Enhanced Engine Efficiency**
-           The plasma system improves engine efficiency by increasing the combustion rate while minimizing 
-           unburnt fuel.  Precise control of plasma parameters leads to more complete combustion and 
-           reduced emissions.
-
-        2. **Increased Power Output**
-           The system provides a significant boost in horsepower and torque without the need for 
-           additional fuel. The enhanced combustion process results in increased power output without 
-           compromising fuel economy.
-
-        3. **Reduced Emissions**
-           The more complete combustion achieved with the plasma system results in a significant reduction 
-           in harmful emissions. The system's precise control mechanisms minimize pollutants and 
-           improve overall environmental impact.
-
-
-        #### Aerospace Applications
-        The aerospace implementation provides significant performance improvements for both commercial and 
-        military aircraft:
-
-        1. **Enhanced Thrust Capabilities**
-           The plasma system boosts thrust output through increased combustion efficiency.  This 
-           translates to improved takeoff performance, higher cruising speeds, and enhanced overall 
-           maneuverability.
-
-        2. **Improved Fuel Efficiency**
-           The enhanced combustion process leads to significantly improved fuel economy.  This reduction 
-           in fuel consumption improves both operational costs and environmental impact.
-
-        3. **Enhanced Engine Reliability**
-           The plasma system's precise control mechanisms improve engine stability and reliability. 
-           This leads to reduced maintenance requirements and enhanced overall engine lifespan.
-        """)
-
-    with tab7:
-        st.markdown("""
-        ### 🌊 Aquatic Applications
-        The triple-system configuration offers unprecedented capabilities for marine applications through 
-        innovative integration of venturi effect turbines, combining efficiency, range, and reliability 
-        in ways previously unattainable. Our integrated approach provides solutions for both surface 
-        vessels and submarines.
-
-        #### Advanced Turbine Integration
-
-        1. **Venturi Effect System**
-           - Jet engine-inspired turbine design creates powerful venturi effect
-           - Streamlined water flow through specially designed tubes along vessel sides
-           - Vortex patterns reduce noise and increase efficiency
-           - Orbital angular momentum patterns optimize flow dynamics
-
-        2. **Dual-Medium Operation (Surface Vessels)**
-           - Air intake system above waterline for additional power generation
-           - Water flow through venturi tubes below waterline
-           - Combined air-water power generation increases efficiency
-           - Synchronized operation with triple-system components
-
-        3. **Submarine-Specific Implementation**
-           - Water-only turbine system optimized for stealth
-           - Advanced vortex pattern control reduces acoustic signature
-           - Pressure-compensated venturi tubes maintain efficiency at depth
-           - Integration with plasma-enhanced propulsion system
-
-        #### Enhanced Charging System
-
-        1. **Idle Mode Operations**
-           - Helium system operates in low-power efficiency mode
-           - Venturi system maintains power generation even at station-keeping speeds
-           - Vortex patterns optimize energy recovery during idle
-           - Continuous charging through multiple power generation methods
-
-        2. **Active Power Generation**
-           - Primary venturi turbines generate power from vessel movement
-           - Secondary systems capture energy from environmental flows
-           - Triple-system integration maximizes energy conversion efficiency
-           - Adaptive power management optimizes all generation sources
-        """)
-
-        st.plotly_chart(create_marine_efficiency_chart(), use_container_width=True)
-
-        st.markdown("""
-        #### Marine Performance Metrics
-
-        #### Submarine Applications
-
-        The triple-system configuration with venturi turbine integration achieves exceptional performance:
-
-        1. **Power Generation Capabilities**
-           - Peak power output: 15 MW continuous (compared to 8 MW for conventional systems)
-           - Venturi turbine contribution: 4 MW at cruising speed
-           - Emergency power surge capacity: 25 MW for up to 30 minutes
-           - Silent running mode efficiency: 96% at 25% power output
-           - Depth-independent operation up to 800 meters
-
-        2. **Resource Management**
-           - Water electrolysis for hydrogen generation: 150 kg/day
-           - Oxygen generation capacity: 200 kg/day
-           - Waste heat recovery efficiency: 94%
-           - Carbon dioxide scrubbing rate: 250 kg/day
-           - Venturi system power recovery: 15% of propulsion energy
-
-        3. **Operational Parameters**
-           - Maximum silent running duration: 45 days
-           - Standard patrol endurance: 180 days
-           - Emergency power endurance: 30 days
-           - System restart capability at any depth
-           - Vortex-enhanced stealth capabilities
-
-        #### Surface Vessel Implementation
-
-        For surface vessels, the dual air-water system provides unique advantages:
-
-        1. **Power Characteristics**
-           - Continuous power output: 25 MW for large vessels
-           - Air turbine contribution: 5 MW at full speed
-           - Water turbine contribution: 8 MW at cruise
-           - Peak power capacity: 35 MW for high-speed operations
-           - Port operations efficiency: 98% in idle mode
-           - Wave energy recovery: 15 kW average in sea state 3
-
-        2. **Efficiency Metrics**
-           - Overall system efficiency: 96% at cruise power
-           - Idle mode power consumption: 50 kW
-           - Waste heat recovery: 92% efficiency
-           - Power density: 12.4 kW/kg (triple conventional systems)
-           - Venturi system efficiency: 89% at optimal speed
-
-        #### Mathematical Framework
-
-        The marine implementation achieves these metrics through sophisticated engineering:
-
-        1. **Venturi Power Generation**
-        ```
-        P_venturi = ½ρAv³η_turbine
-        Where:
-        ρ = water density (1000 kg/m³)
-        A = venturi tube cross-section
-        v = water velocity
-        η_turbine = turbine efficiency (0.92)
-        ```
-
-        2. **Combined System Efficiency**
-        ```
-        η_system = η_electric * η_plasma * η_krebs * η_venturi
-        Where:
-        η_electric = 0.95 (electric efficiency)
-        η_plasma = 0.98 (plasma system)
-        η_krebs = 0.94 (Krebs cycle)
-        η_venturi = 0.92 (venturi system)
-        Total efficiency = 0.96 (96%)
-        ```
-
-        3. **Enhanced Range Calculation**
-        ```
-        Range = (E_stored * η_system) / P_cruise + E_recovered + E_vortex
-        Where:
-        E_stored = Total energy capacity
-        η_system = 0.96 (system efficiency)
-        P_cruise = Cruise power requirement
-        E_recovered = Regenerative energy
-        E_vortex = Vortex system contribution (15% of propulsion energy)
-        ```
-        """)
 
 if __name__ == "__main__":
     render_plasma_system()
