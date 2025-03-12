@@ -209,20 +209,6 @@ def create_plasma_system_visualization():
         )
     )
 
-    # Add interaction indicators
-    efficiency_levels = [0.8, 0.9, 0.85, 0.95, 0.88, 0.92]  # Component efficiencies
-    fig.add_trace(
-        go.Scatter(
-            x=x,
-            y=[e + 1.5 for e in efficiency_levels],
-            mode='lines+markers',
-            name='Efficiency Profile',
-            line=dict(color='rgba(50,150,255,0.6)', width=2),
-            marker=dict(size=10, color='rgba(50,150,255,0.6)'),
-        ),
-        secondary_y=True
-    )
-
     # Update layout
     fig.update_layout(
         title="Helium Cold Plasma System Integration",
@@ -247,19 +233,19 @@ def create_plasma_energy_flow():
             label = ["Helium Input", "Fluorine Doping", "Neon Excitation", 
                     "Argon Buffer", "Laser Grid", "Plasma Control", "Energy Output",
                     "Heat Recovery"],
-            color = ["rgba(31, 119, 180, 0.8)",  # Blue
-                    "rgba(255, 127, 14, 0.8)",   # Orange
-                    "rgba(44, 160, 44, 0.8)",    # Green
-                    "rgba(214, 39, 40, 0.8)",    # Red
-                    "rgba(148, 103, 189, 0.8)",  # Purple
-                    "rgba(140, 86, 75, 0.8)",    # Brown
-                    "rgba(227, 119, 194, 0.8)",  # Pink
-                    "rgba(127, 127, 127, 0.8)"]  # Gray
+            color = ["rgba(31, 119, 180, 0.8)",
+                    "rgba(255, 127, 14, 0.8)",
+                    "rgba(44, 160, 44, 0.8)",
+                    "rgba(214, 39, 40, 0.8)",
+                    "rgba(148, 103, 189, 0.8)",
+                    "rgba(140, 86, 75, 0.8)",
+                    "rgba(227, 119, 194, 0.8)",
+                    "rgba(127, 127, 127, 0.8)"]
         ),
         link = dict(
-            source = [0, 1, 2, 3, 4, 5, 5],  # Indices of source nodes
-            target = [1, 4, 4, 5, 5, 6, 7],  # Indices of target nodes
-            value = [1.0, 0.8, 0.7, 0.9, 0.85, 0.75, 0.25],  # Flow values
+            source = [0, 1, 2, 3, 4, 5, 5],
+            target = [1, 4, 4, 5, 5, 6, 7],
+            value = [1.0, 0.8, 0.7, 0.9, 0.85, 0.75, 0.25],
             color = ["rgba(31, 119, 180, 0.4)",
                     "rgba(255, 127, 14, 0.4)",
                     "rgba(44, 160, 44, 0.4)",
@@ -368,9 +354,9 @@ def render_krebs_engine_analysis():
 
     # Create tabs for different visualizations
     tab1, tab2, tab3, tab4, tab5 = st.tabs([
-        "Reaction Cycle", 
-        "Spacecraft Integration", 
-        "Energy Flow", 
+        "Reaction Cycle",
+        "Spacecraft Integration",
+        "Energy Flow",
         "Chemical Analysis",
         "Plasma System"
     ])
@@ -670,52 +656,22 @@ def render_krebs_engine_analysis():
         Hard Lemonade Engine. Our system utilizes the following stoichiometric reaction:
 
         ```
-        4C + 0.5F₂ + #### Power Analysis and Efficiency Metrics
+        4C + 0.5F₂ + 2He + 1Ne + 1Ar → C₄F + (He⁺, Ne⁺, Ar⁺) plasma
+        ```
 
-        **1. Stoichiometric Energy Balance**
+        #### Stoichiometric Analysis
 
-        Our reaction's energy requirements and generation can be broken down as follows:
+        The reaction's energy requirements and generation are broken down as follows:
 
-        *Ionization Energy Requirements:*
+        **Ionization Energy Requirements:**
         - Helium (He): 24.6 eV × 2 moles = 49.2 eV
         - Neon (Ne): 21.6 eV × 1 mole = 21.6 eV
         - Argon (Ar): 15.8 eV × 1 mole = 15.8 eV
         **Total ionization energy per cycle: 86.6 eV**
 
-        *Energy Generation:*
+        **Energy Generation:**
         - Plasma Formation: -92.4 eV (exothermic)
-        - Fluorination: -45.3 eV (exothermic)
-        - Total Energy Output: -137.7 eV
-        **Net Energy per Cycle: -51.1 eV (energy generating)**
-        """)
-
-        # Add energy flow visualization
-        st.plotly_chart(create_plasma_energy_flow(), use_container_width=True)
-        st.markdown("""
-        #### Energy Flow Analysis
-
-        The Sankey diagram above illustrates our system's energy distribution:
-
-        1. **Input Stage (100% - 1.0 kW)**
-        - Helium Input (95% efficiency): 0.95 kW throughput
-        - Fluorine Doping (80% efficiency): 0.76 kW throughput
-        - Neon Excitation (70% efficiency): 0.53 kW contribution
-
-        2. **Processing Stage**
-        - Argon Buffer (90% efficiency): 0.48 kW stabilization
-        - Laser Grid (85% efficiency): 0.41 kW control
-        - Plasma Control (75% efficiency): 0.31 kW output
-
-        3. **Output Stage**
-        - Primary Energy Output: 0.75 kW (75%)
-        - Heat Recovery: 0.25 kW (25%)
-        - Total Useful Output: 1.0 kW
-
-        #### Power Generation Mathematical Proof
-
-        The theoretical power output is calculated using the following equation:
-        ```
-        P = (E_net × N × η_plasma × η_conversion × f) / t
+        - Fluorination: -45.P = (E_net × N × η_plasma × η_conversion × f) / t
 
         Where:
         - E_net = 51.1 eV = 8.19 × 10⁻¹⁸ joules (net energy per cycle)
@@ -724,7 +680,9 @@ def render_krebs_engine_analysis():
         - η_conversion = 0.65 (energy conversion efficiency)
         - f = 0.75 (duty cycle factor)
         - t = 1 second (time unit)
+        ```
 
-        Calculation:
+        **Mathematical Proof:**
+        ```
         P = (8.19 × 10⁻¹⁸ × 6.022 × 10²³ × 0.85 × 0.65 × 0.75) / 1
         P ≈ 2.21 kW (theoretical maximum)
