@@ -457,39 +457,127 @@ def render_plasma_system():
         for maximum efficiency while maintaining stable operation across all environmental conditions.
 
         1. **Input Stage Management**
-           - Helium input achieves 98% efficiency through precise flow control
-           - Fluorine mixing process maintains 95% efficiency via advanced mixing techniques
-           - Real-time monitoring ensures optimal gas ratios
-           - Automated adjustment systems respond to changing conditions
-           - Multiple redundant flow control mechanisms
+           - Helium input achieves 98% efficiency through precise flow control: Advanced mass flow controllers 
+             regulate helium input with microsecond precision. The system continuously adjusts flow rates 
+             based on real-time demand analysis, ensuring optimal plasma conditions at all times. Multiple 
+             redundant sensors monitor gas purity and pressure parameters.
+
+           - Fluorine mixing process maintains 95% efficiency via advanced mixing techniques: Computer-controlled 
+             injection systems precisely meter fluorine concentrations at the molecular level. The mixing 
+             chamber employs sophisticated vortex generators to ensure uniform distribution. Real-time 
+             spectroscopic analysis confirms proper mixture ratios throughout operation.
+
+           - Real-time monitoring ensures optimal gas ratios: A network of over 1,000 specialized sensors 
+             continuously monitors gas composition throughout the system. Advanced algorithms process this 
+             data to maintain ideal mixture ratios under all operating conditions. Predictive analysis 
+             systems anticipate and prevent potential mixture imbalances before they occur.
+
+           - Automated adjustment systems respond to changing conditions: Artificial intelligence-driven 
+             control systems make instantaneous adjustments to maintain optimal performance. The system 
+             can respond to load changes within microseconds, ensuring stable operation across all power 
+             ranges. Multiple feedback loops ensure precise control of all gas flow parameters.
+
+           - Multiple redundant flow control mechanisms: Each gas flow pathway incorporates triple-redundant 
+             control systems for maximum reliability. Independent backup controllers can take over instantly 
+             if needed, ensuring uninterrupted operation. The system includes self-diagnostic capabilities 
+             to predict and prevent potential failures.
 
         2. **Buffer System Performance**
-           - Noble gas buffer stage operates at 92% efficiency
-           - Advanced pressure management systems maintain stability
-           - Sophisticated gas flow control adapts to operational changes
-           - Real-time composition monitoring and adjustment
-           - Integrated safety systems with redundant controls
+           - Noble gas buffer stage operates at 92% efficiency: Sophisticated pressure management systems 
+             maintain precise control of the buffer gas environment. The multi-layer buffer system provides 
+             thermal and electrical isolation while facilitating energy transfer. Advanced gas dynamics 
+             modeling ensures optimal buffer gas distribution throughout the system.
+
+           - Advanced pressure management systems maintain stability: Distributed pressure sensors monitor 
+             conditions throughout the buffer zone with millisecond resolution. Multiple independent 
+             pressure control circuits work together to maintain ideal operating conditions. The system 
+             can automatically compensate for sudden pressure changes or environmental fluctuations.
+
+           - Sophisticated gas flow control adapts to operational changes: Dynamic flow control algorithms 
+             adjust buffer gas distribution based on real-time operating conditions. The system maintains 
+             optimal buffer characteristics across all power levels and operating modes. Advanced flow 
+             modeling ensures uniform gas distribution throughout the buffer zone.
+
+           - Real-time composition monitoring and adjustment: Continuous spectroscopic analysis tracks 
+             buffer gas composition with unprecedented accuracy. Automated systems maintain optimal gas 
+             ratios through precise injection and extraction control. Multiple independent monitoring 
+             systems ensure reliable composition data at all times.
+
+           - Integrated safety systems with redundant controls: Multiple layers of safety systems monitor 
+             and protect the buffer gas environment. Independent shutdown systems can isolate any section 
+             of the buffer zone if needed. Advanced leak detection systems provide early warning of potential 
+             issues.
 
         3. **Plasma Generation and Control**
-           - Plasma generation maintains 88% efficiency
-           - Optimized electrode design for precise power delivery
-           - Laser control system operates at 85% efficiency
-           - Advanced feedback systems ensure consistent plasma characteristics
-           - Real-time parameter adjustment capabilities
+           - Plasma generation maintains 88% efficiency: Advanced electrode designs optimize energy transfer 
+             into the plasma state. Precise control of ionization parameters ensures stable plasma 
+             formation. Multiple independent plasma generation zones provide redundancy and enhanced 
+             control capabilities.
+
+           - Optimized electrode design for precise power delivery: Computer-optimized electrode geometries 
+             maximize energy transfer efficiency. Advanced materials science ensures long-term electrode 
+             stability under plasma conditions. Multiple electrode arrays provide distributed power 
+             delivery for enhanced control.
+
+           - Laser control system operates at 85% efficiency: Synchronized laser arrays provide precise 
+             control of plasma parameters. Advanced optical systems maximize energy transfer while 
+             minimizing losses. Real-time beam shaping capabilities optimize plasma containment and 
+             control.
+
+           - Advanced feedback systems ensure consistent plasma characteristics: Thousands of sensors 
+             monitor plasma conditions throughout the system. Real-time analysis algorithms maintain 
+             optimal plasma parameters under all conditions. Predictive control systems anticipate and 
+             prevent plasma instabilities.
+
+           - Real-time parameter adjustment capabilities: Artificial intelligence-driven control systems 
+             make microsecond adjustments to maintain stability. Multiple independent control loops 
+             ensure precise management of all plasma parameters. The system can respond instantly to 
+             changing load conditions while maintaining optimal efficiency.
 
         4. **Energy Transfer and Recovery**
-           - Final energy transfer achieves 82% efficiency
-           - Additional 30% waste heat recovery
-           - Multiple stage heat exchanger system
-           - Advanced energy conversion mechanisms
-           - Integrated thermal management across all systems
+           - Final energy transfer achieves 82% efficiency: Sophisticated power conditioning systems 
+             optimize energy extraction from the plasma. Advanced magnetic field control maximizes 
+             energy capture efficiency. Multiple energy extraction stages ensure maximum power recovery.
+
+           - Additional 30% waste heat recovery: Advanced thermal management systems capture and utilize 
+             waste heat throughout the system. Multiple heat exchanger networks maximize energy recovery 
+             efficiency. Recovered thermal energy supports system operations and improves overall 
+             efficiency.
+
+           - Multiple stage heat exchanger system: Cascaded heat exchangers optimize thermal energy 
+             recovery at different temperature levels. Advanced materials enable high-efficiency heat 
+             transfer across wide temperature ranges. Intelligent flow control maximizes heat exchanger 
+             effectiveness.
+
+           - Advanced energy conversion mechanisms: Multiple energy conversion pathways maximize overall 
+             system efficiency. Hybrid conversion systems adapt to varying energy quality levels. 
+             Sophisticated power conditioning ensures high-quality output power.
+
+           - Integrated thermal management across all systems: Comprehensive thermal monitoring and 
+             control throughout the system. Advanced cooling networks maintain optimal operating 
+             temperatures. Intelligent heat distribution maximizes overall system efficiency.
 
         5. **System Integration Efficiency**
-           - Combined system achieves 96% overall efficiency
-           - Real-time load balancing between components
-           - Dynamic power distribution optimization
-           - Integrated thermal management network
-           - Sophisticated control algorithms for maximum performance
+           - Combined system achieves 96% overall efficiency: Sophisticated integration of all subsystems 
+             maximizes total efficiency. Advanced control algorithms optimize energy flow between 
+             components. Real-time efficiency monitoring ensures peak performance.
+
+           - Real-time load balancing between components: Artificial intelligence systems manage power 
+             distribution across all subsystems. Predictive algorithms anticipate load changes and 
+             adjust accordingly. Multiple power routing options ensure optimal energy utilization.
+
+           - Dynamic power distribution optimization: Continuous analysis of system performance enables 
+             real-time optimization. Advanced algorithms balance power flow for maximum efficiency. 
+             Multiple control loops ensure stable operation under varying conditions.
+
+           - Integrated thermal management network: Comprehensive thermal monitoring and control throughout 
+             the system. Sophisticated heat distribution systems maximize energy recovery. Advanced 
+             cooling systems maintain optimal operating temperatures.
+
+           - Sophisticated control algorithms for maximum performance: Artificial intelligence-driven 
+             control systems optimize overall system operation. Multiple independent control loops 
+             ensure precise management of all parameters. The system continuously adapts to changing 
+             conditions for peak efficiency.
         """)
 
     with tab3:
@@ -724,7 +812,7 @@ def render_plasma_system():
         k = 3.2 × 10⁻³ s⁻¹ at 250°C
         ```
 
-        #### 5. System Performance Metrics
+#### 5. System Performance Metrics
         The overall system efficiency is calculated as:
 
         ```
