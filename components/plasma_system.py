@@ -317,9 +317,7 @@ def render_plasma_system():
     st.markdown("""
     The helium cold plasma system represents a revolutionary enhancement to our Hard Lemonade Engine, 
     introducing sophisticated plasma-mediated control through the integration of advanced laser grid 
-    technology and specially engineered graphene sheathing. This system enables unprecedented precision 
-    in energy transfer and reaction control while maintaining stable operation in the challenging 
-    environment of space.
+    technology and specially engineered graphene sheathing.
     """)
 
     # Create tabs for different aspects
@@ -761,7 +759,7 @@ def render_plasma_system():
         1. **Implementation in Electric Vehicles**
         The plasma-enhanced Hard Lemonade Engine revolutionizeselectric vehicle performance by serving 
         as an advanced range extender. This innovative system combines a compact plasma-engine unit 
-        that operates as an ultra-efficient generator with the vehicle's existing electric powertrain. 
+        that operates as an ultra-efficientgenerator with the vehicle's existing electric powertrain. 
         The integration involves sophisticated power management systems that optimize energy distribution 
         between the engine and battery systems, while the plasma-mediated heat distribution network 
         ensures optimal thermal efficiency across all components.
@@ -909,49 +907,88 @@ def render_plasma_system():
         st.image("attached_assets/image_1741760254715.png", use_column_width=True)
 
         st.markdown("""
+        #### System Configuration Requirements
+
+        The triple-system configuration demands careful attention to energy management across all 
+        components. Below is a detailed breakdown of the power requirements and operational 
+        parameters for each subsystem:
+        """)
+
+        st.image("attached_assets/image_1741760460048.png", use_column_width=True)
+
+        st.markdown("""
         1. **Startup Requirements**
-        The triple-system configuration requires sophisticated energy management for startup 
-        across all components. Each system needs to be initialized in a specific sequence to 
-        ensure optimal performance:
-        - Initial plasma ionization: 2.5 kW for 30 seconds, establishing the plasma containment 
-          field and initializing the noble gas mixture
-        - Krebs cycle initialization: 3.2 kW for 45 seconds, bringing the system up to optimal 
-          operating temperature and pressure
-        - System pressurization: 1.2 kW for 45 seconds, ensuring proper gas mixture ratios and 
-          containment integrity
-        - Electric system initialization: 1.5 kW for 15 seconds, activating power distribution 
-          and control systems
-        - Total startup energy: ~8.4 kW for less than one minute, with sophisticated power 
-          management ensuring efficient distribution
+        The initialization sequence requires precise timing and power distribution across all three 
+        systems:
+
+        - Initial plasma ionization: Requires 2.5 kW for 30 seconds to establish the plasma 
+          containment field and achieve stable ionization of the helium-fluorine mixture. This 
+          process involves careful control of electron density and temperature gradients to ensure 
+          uniform plasma formation.
+
+        - Krebs cycle initialization: Demands 3.2 kW for 45 seconds to establish proper operating 
+          conditions. This includes heating the catalyst beds to optimal temperature, initializing 
+          the reaction chambers, and establishing stable chemical cycling for sustained operation.
+
+        - System pressurization: Utilizes 1.2 kW for 45 seconds to achieve proper operating 
+          pressure across all subsystems. This involves careful coordination of gas mixture ratios, 
+          verification of seal integrity, and establishment of proper flow dynamics.
+
+        - Electric system initialization: Consumes 1.5 kW for 15 seconds to activate and 
+          synchronize all electrical subsystems. This encompasses power inverter initialization, 
+          control system boot-up, and sensor network activation.
+
+        - Total startup energy: The combined startup sequence requires approximately 8.4 kW 
+          delivered over less than one minute, with sophisticated power management ensuring 
+          efficient distribution and preventing system overload.
 
         2. **Operational Power Management**
-        During continuous operation, each component of the triple-system requires precise power 
-        management to maintain optimal performance:
-        - Plasma system maintenance: 0.3 kW continuous, maintaining plasma stability and 
-          containment field integrity
-        - Krebs cycle maintenance: 0.5 kW continuous, ensuring consistent thermal cycling and 
-          reaction efficiency
-        - Electric system monitoring: 0.2 kW continuous, managing power distribution and 
-          thermal regulation
-        - Control and synchronization: 0.4 kW continuous, coordinating all three systems and 
-          optimizing performance
-        - Total maintenance power: 1.4 kW continuous, representing less than 1% of total 
-          system output
+        During continuous operation, each component requires precise maintenance power:
 
-        3. **Energy Sources and Distribution**
-        The triple-system utilizes an intelligent energy distribution network incorporating 
-        multiple power sources for optimal efficiency:
-        - Primary battery pack provides initial startup power and electric motor drive, 
-          capable of delivering up to 250 kW peak power
-        - Krebs Engine generates continuous power for extended operation, producing up to 
-          400 kW during sustained operation
-        - Plasma system optimizes energy transfer between components, improving overall 
-          system efficiency by 25%
-        - Regenerative braking captures and redistributes kinetic energy with 92% efficiency
-        - Solar integration available for stationary charging, providing up to 25 kW of 
-          supplementary power
-        - Advanced power management algorithms balance load across all systems, maintaining 
-          optimal efficiency under varying conditions
+        - Plasma system maintenance: Requires 0.3 kW continuous power to maintain stable plasma 
+          conditions. This includes containment field modulation, gas mixture control, and real-time 
+          adjustment of plasma parameters for optimal performance.
+
+        - Krebs cycle maintenance: Consumes 0.5 kW continuous power to maintain reaction efficiency. 
+          This power supports catalyst temperature control, reaction rate monitoring, and product 
+          recycling systems.
+
+        - Electric system monitoring: Uses 0.2 kW continuous power for comprehensive system 
+          oversight. This encompasses sensor operation, data processing, and control system 
+          operation.
+
+        - Control and synchronization: Requires 0.4 kW continuous power for integrated system 
+          management. This supports the AI-driven control systems, real-time optimization 
+          algorithms, and inter-system communication networks.
+
+        3. **Power Sources and Distribution**
+        The system employs multiple power sources in an intelligent distribution network:
+
+        - Primary battery pack: Provides initial startup power and electric motor drive, capable 
+          of delivering up to 250 kW peak power for high-demand situations. The advanced battery 
+          management system ensures optimal charge distribution and thermal regulation.
+
+        - Krebs Engine generation: Produces up to 400 kW during sustained operation, with the 
+          plasma system enhancing combustion efficiency and energy conversion. The engine's output 
+          is carefully managed to maintain optimal operating conditions while maximizing power 
+          generation.
+
+        - Plasma system optimization: Improves overall system efficiency by 25% through advanced 
+          energy transfer mechanisms and thermal management. The plasma-mediated energy transfer 
+          enables more efficient power distribution and reduces losses throughout the system.
+
+        - Regenerative braking: Captures and redistributes kinetic energy with 92% efficiency, 
+          significantly extending operational range. The advanced energy recovery system uses 
+          sophisticated algorithms to maximize energy capture during deceleration events.
+
+        - Solar integration: Provides up to 25 kW of supplementary power during stationary 
+          charging, utilizing high-efficiency photovoltaic systems with advanced power 
+          conditioning.
+
+        - Intelligent power management: Sophisticated algorithms continuously optimize power 
+          distribution across all systems, maintaining peak efficiency under varying operational 
+          conditions. The system adapts to changing power demands while ensuring stable operation 
+          of all components.
         """)
 
     if __name__ == "__main__":
