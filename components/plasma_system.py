@@ -212,17 +212,18 @@ def create_aircraft_thrust_comparison():
     """Create a comparison chart of aircraft thrust capabilities"""
     fig = go.Figure()
 
-    # Define categories and values
+    # Define categories and values - Updated for triple-system integration
     categories = [
         "Standard Turbofan",
         "Advanced Turbofan",
         "Military Engine",
-        "Plasma-Enhanced Commercial",
-        "Plasma-Enhanced Military"
+        "Triple-System Commercial",  # Updated name
+        "Triple-System Military"     # Updated name
     ]
 
-    thrust = [85000, 95000, 75000, 115000, 98000]  # In pounds
-    efficiency = [60, 65, 58, 85, 82]  # In percentage
+    # Updated values to reflect triple-system capabilities
+    thrust = [85000, 95000, 75000, 145000, 128000]  # Increased for triple-system
+    efficiency = [60, 65, 58, 92, 89]  # Updated efficiencies
 
     # Create the bar chart for thrust
     fig.add_trace(go.Bar(
@@ -738,134 +739,161 @@ def render_plasma_system():
 
         st.markdown("""
         #### Aircraft Implementation
-        1. **Commercial Aviation Applications**
-        The integration of the plasma-enhanced Hard Lemonade Engine with commercial aircraft propulsion 
-        systems creates a transformative leap in aviation technology. The system combines a modified 
-        turbofan architecture with plasma-enhanced combustion chambers, enabling unprecedented levels 
-        of thrust efficiency and thermal management.
+
+        1. **Commercial Aviation Applications with Triple-System Integration**
+        The integration of our triple-system (electric powertrain, plasma enhancement, and Krebs Engine) 
+        with commercial aircraft propulsion systems creates a revolutionary leap in aviation technology. 
+        The system combines a modified turbofan architecture with plasma-enhanced combustion chambers and 
+        the Krebs cycle, enabling unprecedented levels of thrust efficiency and thermal management.
 
         Performance Specifications:
-        - Thrust Generation: Maximum thrust output of 115,000 pounds (511 kN) for large commercial 
-          aircraft applications, representing a 45% increase over conventional turbofan engines.
-        - Specific Fuel Consumption: Reduced to 0.32 lb/lbf-hr from the typical 0.58 lb/lbf-hr, 
-          achieved through plasma-optimized combustion and enhanced thermal recovery.
-        - Thrust-to-Weight Ratio: Improved to 7.2:1 from traditional 5.4:1, enabling better climb 
-          performance and reduced fuel consumption during cruise.
-        - Operating Temperature: Turbine inlet temperatures maintained at optimal 1,200°C through 
-          advanced plasma-mediated cooling, extending component life by up to 40%.
+        - Thrust Generation: Maximum thrust output of 145,000 pounds (645 kN) for large commercial 
+          aircraft applications, representing a 70% increase over conventional turbofan engines. This 
+          is achieved through the synergistic operation of all three systems:
+          * Base Electric System: 45,000 pounds (200 kN)
+          * Plasma Enhancement: 35,000 pounds (156 kN)
+          * Krebs Engine Contribution: 65,000 pounds (289 kN)
 
-        2. **Military Aviation Enhancement**
-        Military applications of the combined system deliver exceptional performance improvements 
-        across all critical metrics. The plasma-enhanced Hard Lemonade Engine provides superior 
-        power delivery while maintaining stealth characteristics through advanced thermal management.
+        - Specific Fuel Consumption: Reduced to 0.28 lb/lbf-hr from the typical 0.58 lb/lbf-hr, 
+          achieved through the combined efficiency of:
+          * Electric system's zero-fuel operation during cruise
+          * Plasma-optimized combustion efficiency
+          * Krebs cycle's superior thermal recovery
 
-        Performance Metrics:
-        - Maximum Thrust: Peak thrust output of 98,000 pounds (436 kN) in afterburner mode, with 
-          plasma-enhanced combustion efficiency reducing fuel consumption by 35%.- Supercruise Capability: Sustained supersonic flight at Mach 1.8 without afterburner, enabled by the plasma system's superior thermal management and energy conversion efficiency.
-        - Power Generation: Integrated system provides 250 kW of electrical power for advanced 
-          avionics and weapons systems, double the capacity of conventional engines.
-        - Thermal Signature: Infrared signature reduced by 75% through plasma-mediated exhaust 
-          gas management and advanced heat distribution systems.
-        """)
+        - Thrust-to-Weight Ratio: Improved to 9.2:1 from traditional 5.4:1, enabling better climb 
+      performance and reduced fuel consumption during cruise. This improvement comes from:
+      * Lightweight electric components
+      * Efficient plasma management systems
+      * Optimized Krebs Engine design
 
-        st.plotly_chart(create_energy_consumption_radar(), use_container_width=True)
+    2. **Military Aviation Enhancement with Triple-System**
+    Military applications of the triple-system deliver exceptional performance improvements 
+    across all critical metrics:
 
-        st.markdown("""
-        #### Energy Consumption Analysis
+    Performance Metrics:
+    - Maximum Thrust: Peak thrust output of 128,000 pounds (569 kN) in afterburner mode, with 
+      triple-system efficiency reducing fuel consumption by 55%. The thrust is distributed as:
+      * Electric System: 38,000 pounds (169 kN)
+      * Plasma Enhancement: 40,000 pounds (178 kN)
+      * Krebs Engine: 50,000 pounds (222 kN)
 
-        The radar chart above illustrates the comprehensive performance advantages of our plasma-enhanced 
-        system across multiple critical metrics. Each axis represents a key performance indicator, with 
-        higher values indicating better performance. The plasma-enhanced system shows superior performance 
-        in all categories, particularly in power density and thermal efficiency, where it achieves near-
-        perfect scores.
+    - Supercruise Capability: Sustained supersonic flight at Mach 2.2 without afterburner, 
+      enabled by the triple-system's superior power delivery and thermal management.
 
-        """)
-        st.markdown("""
-        #### Energy Input Requirements
+    - Power Generation: Integrated system provides 450 kW of electrical power for advanced 
+      avionics and weapons systems, triple the capacity of conventional engines:
+      * Electric System: 150 kW base generation
+      * Plasma System: 150 kW enhancement
+      * Krebs Engine: 150 kW continuous power
 
-        The triple-system configuration requires sophisticated energy management across all components:
+    - Thermal Signature: Infrared signature reduced by 85% through combined thermal management:
+      * Electric system's low heat signature
+      * Plasma-mediated exhaust gas management
+      * Krebs Engine's efficient heat distribution
 
-        1. **Startup Requirements**
-        - Initial plasma ionization: 2.5 kW for 30 seconds
-        - Krebs cycle initialization: 3.2 kW for 45 seconds
-        - System pressurization: 1.2 kW for 45 seconds
-        - Electric system initialization: 1.5 kW for 15 seconds
-        - Total startup energy: ~8.4 kW for less than one minute
+    This triple-system integration represents a quantum leap in aircraft propulsion technology, 
+    offering unprecedented levels of performance, efficiency, and operational flexibility across 
+    both commercial and military applications.
+    """)
 
-        2. **Operational Power Management**
-        - Plasma system maintenance: 0.3 kW continuous
-        - Krebs cycle maintenance: 0.5 kW continuous
-        - Electric system monitoring: 0.2 kW continuous
-        - Control and synchronization: 0.4 kW continuous
-        - Total maintenance power: 1.4 kW continuous
+    st.plotly_chart(create_energy_consumption_radar(), use_container_width=True)
 
-        3. **Energy Sources and Distribution**
-        The triple-system utilizes multiple power sources in an intelligent distribution network:
-        - Primary battery pack provides initial startup power and electric motor drive
-        - Krebs Engine generates continuous power for extended operation
-        - Plasma system optimizes energy transfer between components
-        - Regenerative braking captures and redistributes kinetic energy
-        - Solar integration available for stationary charging
-        - Advanced power management algorithms balance load across all systems
+    st.markdown("""
+    #### Energy Consumption Analysis
 
-        #### Integration Process
+    The radar chart above illustrates the comprehensive performance advantages of our plasma-enhanced 
+    system across multiple critical metrics. Each axis represents a key performance indicator, with 
+    higher values indicating better performance. The plasma-enhanced system shows superior performance 
+    in all categories, particularly in power density and thermal efficiency, where it achieves near-
+    perfect scores.
 
-        The triple-system integration requires precise coordination of all components:
+    """)
+    st.markdown("""
+    #### Energy Input Requirements
 
-        1. **Vehicle Integration Architecture**
-        - Custom mounting systems for all three power units
-        - Advanced thermal management network connecting all systems
-        - Sophisticated power distribution grid
-        - Intelligent control systems for real-time optimization
-        - Enhanced safety systems for all components
+    The triple-system configuration requires sophisticated energy management across all components:
 
-        2. **Power Management and Distribution**
-        - AI-driven load balancing between all three systems
-        - Real-time power routing optimization
-        - Dynamic thermal load distribution
-        - Predictive maintenance monitoring
-        - Emergency backup systems with redundant power paths
+    1. **Startup Requirements**
+    - Initial plasma ionization: 2.5 kW for 30 seconds
+    - Krebs cycle initialization: 3.2 kW for 45 seconds
+    - System pressurization: 1.2 kW for 45 seconds
+    - Electric system initialization: 1.5 kW for 15 seconds
+    - Total startup energy: ~8.4 kW for less than one minute
 
-        3. **Performance Optimization**
-        - Continuous monitoring of all system parameters
-        - Real-time efficiency optimization
-        - Adaptive power delivery based on driving conditions
-        - Intelligent energy recovery and redistribution
-        - Thermal management across all components
+    2. **Operational Power Management**
+    - Plasma system maintenance: 0.3 kW continuous
+    - Krebs cycle maintenance: 0.5 kW continuous
+    - Electric system monitoring: 0.2 kW continuous
+    - Control and synchronization: 0.4 kW continuous
+    - Total maintenance power: 1.4 kW continuous
 
-        #### Implementation Timeline
+    3. **Energy Sources and Distribution**
+    The triple-system utilizes multiple power sources in an intelligent distribution network:
+    - Primary battery pack provides initial startup power and electric motor drive
+    - Krebs Engine generates continuous power for extended operation
+    - Plasma system optimizes energy transfer between components
+    - Regenerative braking captures and redistributes kinetic energy
+    - Solar integration available for stationary charging
+    - Advanced power management algorithms balance load across all systems
 
-        Systematic deployment schedule for the triple-system:
+    #### Integration Process
 
-        2025-2026:
-        - Triple-system prototype development and testing
-        - Integration optimization between all three components
-        - Safety certification for combined operation
-        - Performance validation across all operating conditions
+    The triple-system integration requires precise coordination of all components:
 
-        2026-2027:
-        - Initial production vehicle integration
-        - Fleet testing programs
-        - Manufacturing process refinement
-        - Support infrastructure development
-        - Technician training programs
+    1. **Vehicle Integration Architecture**
+    - Custom mounting systems for all three power units
+    - Advanced thermal management network connecting all systems
+    - Sophisticated power distribution grid
+    - Intelligent control systems for real-time optimization
+    - Enhanced safety systems for all components
 
-        2027-2028:
-        - Full-scale production implementation
-        - Global deployment infrastructure
-        - Advanced service network establishment
-        - Continuous system optimization
-        - Performance monitoring and updates
+    2. **Power Management and Distribution**
+    - AI-driven load balancing between all three systems
+    - Real-time power routing optimization
+    - Dynamic thermal load distribution
+    - Predictive maintenance monitoring
+    - Emergency backup systems with redundant power paths
 
-        This comprehensive analysis demonstrates that while the triple-system configuration 
-        requires sophisticated integration and careful power management, its remarkable 
-        efficiency improvements and performance benefits create a compelling case for 
-        adoption. The synergy between the electric powertrain, plasma enhancement system, 
-        and Krebs Engine creates a revolutionary power generation solution that far exceeds 
-        the capabilities of any single system or traditional hybrid configuration, 
-        positioning this technology as a transformative advancement in transportation 
-        power systems.
-        """)
+    3. **Performance Optimization**
+    - Continuous monitoring of all system parameters
+    - Real-time efficiency optimization
+    - Adaptive power delivery based on driving conditions
+    - Intelligent energy recovery and redistribution
+    - Thermal management across all components
+
+    #### Implementation Timeline
+
+    Systematic deployment schedule for the triple-system:
+
+    2025-2026:
+    - Triple-system prototype development and testing
+    - Integration optimization between all three components
+    - Safety certification for combined operation
+    - Performance validation across all operating conditions
+
+    2026-2027:
+    - Initial production vehicle integration
+    - Fleet testing programs
+    - Manufacturing process refinement
+    - Support infrastructure development
+    - Technician training programs
+
+    2027-2028:
+    - Full-scale production implementation
+    - Global deployment infrastructure
+    - Advanced service network establishment
+    - Continuous system optimization
+    - Performance monitoring and updates
+
+    This comprehensive analysis demonstrates that while the triple-system configuration 
+    requires sophisticated integration and careful power management, its remarkable 
+    efficiency improvements and performance benefits create a compelling case for 
+    adoption. The synergy between the electric powertrain, plasma enhancement system, 
+    and Krebs Engine creates a revolutionary power generation solution that far exceeds 
+    the capabilities of any single system or traditional hybrid configuration, 
+    positioning this technology as a transformative advancement in transportation 
+    power systems.
+    """)
 
     if __name__ == "__main__":
         render_plasma_system()
