@@ -365,7 +365,8 @@ def render_plasma_system():
     st.markdown("""
     The helium cold plasma system represents a revolutionary enhancement to our Hard Lemonade Engine, 
     introducing sophisticated plasma-mediated control through the integration of advanced laser grid 
-    technology and specially engineered graphene sheathing.
+    technology and specially engineered graphene sheathing. This system enables unprecedented precision 
+    in energy transfer and reaction control while maintaining stable operation across diverse environments.
     """)
 
     # Create tabs for different aspects
@@ -379,10 +380,162 @@ def render_plasma_system():
         "🌊 Aquatic Applications"
     ])
 
+    with tab1:
+        st.plotly_chart(create_plasma_system_visualization(), use_container_width=True)
+        st.markdown("""
+        ### System Architecture Overview
+
+        The cold plasma system architecture represents a carefully engineered integration of multiple 
+        advanced technologies, each optimized for optimal performance across diverse operational environments. 
+        The system combines precise gas mixture control with advanced materials science to create a highly 
+        efficient plasma-mediated energy transfer system.
+
+        #### Core Components
+
+        1. **Graphene Sheathing Technology**
+           The system employs specially engineered graphene sheathing that serves multiple critical functions. 
+           The sheathing provides a stable containment structure for the plasma while enabling precise control 
+           of electron density and energy states. The integrated design facilitates efficient heat transfer 
+           and thermal management through the incorporation of advanced sensor arrays for real-time monitoring 
+           and laser grid nodes for plasma control. The graphene structure is specifically engineered to 
+           withstand extreme conditions while maintaining optimal performance characteristics.
+
+        2. **Noble Gas Mixture Composition**
+           Our carefully balanced gas mixture combines multiple elements for optimal performance. The mixture 
+           consists of helium (50%) serving as the primary plasma medium and stability enhancer, neon (25%) 
+           functioning as the laser grid emission source and control medium, and argon (25%) providing 
+           additional stability and thermal management. Trace amounts of fluorine are included for precise 
+           graphene doping control. Each component has been selected and proportioned to maximize system 
+           efficiency while ensuring stable operation across all operating conditions.
+
+        3. **Laser Grid Implementation**
+           The integrated laser grid system provides sophisticated control capabilities through multiple 
+           synchronized emission points utilizing neon-based emission at 632.8 nm wavelength. This advanced 
+           system enables dynamic plasma flow control while providing real-time stability monitoring and 
+           facilitating rapid response to system changes. The grid pattern is optimized for maximum coverage 
+           while minimizing interference patterns and energy losses.
+        """)
+
+    with tab2:
+        st.plotly_chart(create_plasma_energy_flow(), use_container_width=True)
+        st.markdown("""
+        ### Energy Management System
+
+        The plasma system's energy flow diagram illustrates the sophisticated process of energy 
+        distribution and transformation throughout the system. Each stage has been optimized for 
+        maximum efficiency while maintaining stable operation across all environmental conditions.
+
+        1. **Input Stage Management**
+           The initial stage begins with helium input at 98% efficiency, demonstrating the system's 
+           exceptional ability to maintain gas purity and flow control. The fluorine mixing process 
+           achieves 95% efficiency through precise concentration control and advanced mixing techniques. 
+           Real-time monitoring systems ensure optimal gas ratios are maintained throughout operation.
+
+        2. **Buffer System Performance**
+           The noble gas buffer stage operates at 92% efficiency, providing crucial stability to the 
+           plasma system. This high efficiency is achieved through careful pressure management and 
+           sophisticated gas flow control systems. The buffer system actively adapts to changing 
+           operational conditions, maintaining optimal performance across all power ranges.
+
+        3. **Plasma Generation and Control**
+           Plasma generation maintains 88% efficiency through optimized electrode design and precise 
+           power delivery. The laser control system operates at 85% efficiency, enabling accurate 
+           manipulation of plasma parameters while minimizing energy losses. Advanced feedback systems 
+           ensure consistent plasma characteristics even under varying load conditions.
+
+        4. **Energy Transfer and Recovery**
+           The final energy transfer stage achieves 82% efficiency, with an additional 30% of waste 
+           heat being recovered through advanced thermal management systems. This high level of energy 
+           recovery significantly enhances the overall system efficiency. The recovery system employs 
+           multiple stages of heat exchangers and energy conversion mechanisms to maximize utility of 
+           all available thermal energy.
+        """)
+
+    with tab3:
+        st.markdown("### Integration Analysis (Content to be added)")
+
+    with tab4:
+        st.plotly_chart(create_power_comparison_chart(), use_container_width=True)
+        st.plotly_chart(create_vehicle_power_comparison(), use_container_width=True)
+        st.plotly_chart(create_aircraft_thrust_comparison(), use_container_width=True)
+        st.markdown("### Power Analysis (Detailed analysis of power outputs and efficiencies)")
+
+    with tab5:
+        st.markdown("### Stoichiometry (Content to be added)")
+
+    with tab6:
+        st.markdown("""
+        ### Real-World Implementation Analysis
+
+        The integration of our helium cold plasma system with the Hard Lemonade Engine creates a revolutionary 
+        power generation solution adaptable across multiple sectors. Our implementation analysis demonstrates 
+        exceptional performance in terrestrial, marine, and aerospace applications.
+
+        #### Marine Applications
+        Our advanced aquatic implementation represents a breakthrough in maritime propulsion technology:
+
+        1. **Venturi Effect Integration**
+           The system incorporates sophisticated venturi effect turbines along vessel sides, creating 
+           an innovative propulsion and power generation mechanism. Water flow through specially designed 
+           tubes generates additional power while providing propulsion, significantly enhancing overall 
+           system efficiency. The venturi system's design optimizes flow patterns to minimize turbulence 
+           and maximize energy recovery.
+
+        2. **Dual-Medium Operation**
+           Surface vessels benefit from a unique dual-medium approach that utilizes both air and water 
+           for power generation. The air intake system above the waterline works in concert with 
+           submerged water turbines, creating a comprehensive power generation solution. This dual-medium 
+           approach significantly increases total power output while maintaining high efficiency across 
+           all operating conditions.
+
+        3. **Enhanced Stealth Capabilities**
+           For submarine applications, the system incorporates advanced vortex pattern control that 
+           dramatically reduces acoustic signatures. The integration of orbital angular momentum patterns 
+           in water flow significantly improves both efficiency and stealth characteristics. Pressure-
+           compensated venturi tubes maintain optimal performance at various depths while minimizing 
+           detectible emissions.
+
+        #### Automotive Applications
+        Our system significantly enhances automotive performance through optimized energy transfer and 
+        precise control of combustion processes:
+
+        1. **Enhanced Engine Efficiency**
+           The plasma system improves engine efficiency by increasing the combustion rate while minimizing 
+           unburnt fuel.  Precise control of plasma parameters leads to more complete combustion and 
+           reduced emissions.
+
+        2. **Increased Power Output**
+           The system provides a significant boost in horsepower and torque without the need for 
+           additional fuel. The enhanced combustion process results in increased power output without 
+           compromising fuel economy.
+
+        3. **Reduced Emissions**
+           The more complete combustion achieved with the plasma system results in a significant reduction 
+           in harmful emissions. The system's precise control mechanisms minimize pollutants and 
+           improve overall environmental impact.
+
+
+        #### Aerospace Applications
+        The aerospace implementation provides significant performance improvements for both commercial and 
+        military aircraft:
+
+        1. **Enhanced Thrust Capabilities**
+           The plasma system boosts thrust output through increased combustion efficiency.  This 
+           translates to improved takeoff performance, higher cruising speeds, and enhanced overall 
+           maneuverability.
+
+        2. **Improved Fuel Efficiency**
+           The enhanced combustion process leads to significantly improved fuel economy.  This reduction 
+           in fuel consumption improves both operational costs and environmental impact.
+
+        3. **Enhanced Engine Reliability**
+           The plasma system's precise control mechanisms improve engine stability and reliability. 
+           This leads to reduced maintenance requirements and enhanced overall engine lifespan.
+        """)
+
     with tab7:
         st.markdown("""
         ### 🌊 Aquatic Applications
-
         The triple-system configuration offers unprecedented capabilities for marine applications through 
         innovative integration of venturi effect turbines, combining efficiency, range, and reliability 
         in ways previously unattainable. Our integrated approach provides solutions for both surface 
