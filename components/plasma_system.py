@@ -809,7 +809,10 @@ def render_plasma_system():
         [CF] = [C]₀(1 - exp(-k[F₂]t))
 
         Where:
-        k = 3#### 5. System Performance Metrics
+        k = 3.2 × 10⁻³ s⁻¹ at 250°C
+        ```
+
+        #### 5. System Performance Metrics
         The overall system efficiency is calculated as:
 
         ```
@@ -835,8 +838,7 @@ def render_plasma_system():
         ```
 
         This mathematical framework demonstrates the quantum mechanical basis for our plasma control 
-        system and validates the achieved efficiency improvements. The equations show that our system 
-        operates near the theoretical maximum efficiency for cold plasma energy transfer processes.
+        system and validates the achieved efficiency improvements.
         """)
 
     with tab6:
@@ -998,7 +1000,6 @@ def render_plasma_system():
         #### Marine Performance Metrics
 
         #### Submarine Applications
-
         The triple-system configuration with venturi turbine integration achieves exceptional performance:
 
         1. **Power Generation Capabilities**
@@ -1071,3 +1072,8 @@ def render_plasma_system():
         P_cruise = Cruise power requirement
         E_recovered = Regenerative energy
         E_vortex = Vortex system contribution (15% of propulsion energy)
+        ```
+        """)
+
+if __name__ == "__main__":
+    render_plasma_system()
