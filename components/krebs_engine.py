@@ -664,11 +664,12 @@ def render_krebs_engine_analysis():
            As a reaction product, it serves as an efficient energy carrier, while its role as a reactive 
            intermediate enables key chemical transformations. The clean-burning characteristics of ethanol 
            make it an ideal fuel source, producing minimal contaminants during combustion. Beyond its 
-           primary functions, the ethanol component provides valuable backup capabilities for emergency 
+           primary functions,the ethanol component provides valuable backup capabilities for emergency 
            situations.
         """)
 
-with tab5:
+    with tab5:
+        # Display primary plasma system visualization
         st.plotly_chart(create_plasma_system_visualization(), use_container_width=True)
         st.markdown("""
         ### 🌠 Helium Cold Plasma System
