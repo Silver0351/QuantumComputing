@@ -584,89 +584,156 @@ def render_plasma_system():
         st.markdown("""
         ### Integration Analysis
 
-        The integration of our triple hybrid engine creates a sophisticated synergy that maximizes 
-        efficiency and performance across all operational conditions. Our comprehensive analysis 
-        demonstrates the system's exceptional capabilities through carefully engineered integration 
-        of multiple advanced technologies.
+        The integration of our triple hybrid engine represents a groundbreaking achievement in power system 
+        engineering. Through sophisticated synchronization of plasma, Krebs cycle, and electric propulsion 
+        components, we've achieved unprecedented levels of efficiency and performance.
 
         #### 1. System Integration Architecture
 
-        The physical integration requires precise engineering solutions to accommodate unique requirements 
-        of each subsystem:
+        The physical integration demonstrates exceptional engineering precision:
 
         1. **Structural Integration**
-           The system utilizes advanced composite materials engineered for extreme conditions:
-           - Temperature tolerance ranges from -40°C to 1200°C through specialized thermal management
-           - Vibration-dampening elements maintain precise component alignment under high stress conditions
-           - Multi-layer electromagnetic shielding protects sensitive control systems
-           - Precision-aligned optical pathways ensure accurate laser grid operation
-           - Advanced stress distribution systems prevent thermal deformation
+           - Advanced Material Design: Our composite framework incorporates nano-engineered materials 
+             capable of withstanding extreme thermal and mechanical stress. The multi-layer structure 
+             combines carbon fiber reinforcement with ceramic thermal barriers, enabling operation 
+             from -40°C to 1200°C while maintaining dimensional stability.
+
+           - Vibration Management: State-of-the-art dampening systems utilize magnetorheological fluid 
+             elements that actively respond to operational vibrations. Multiple sensor arrays provide 
+             real-time feedback for dynamic adjustment of dampening characteristics, ensuring optimal 
+             component alignment under all conditions.
+
+           - Thermal Control: The integrated thermal management system employs a network of microfluidic 
+             channels embedded within the structural components. Advanced phase-change materials provide 
+             additional thermal buffering capacity, while precision-controlled heat pipes ensure uniform 
+             temperature distribution.
+
+           - EMI Protection: A sophisticated electromagnetic shielding system incorporates multiple layers 
+             of specialized materials. The design provides 99.99% EMI protection while maintaining thermal 
+             conductivity and structural integrity. Advanced grounding systems prevent potential 
+             differences between components.
+
+           - Optical Integration: Precision-aligned optical pathways are maintained through active 
+             position control systems. Digital laser alignment systems provide continuous calibration, 
+             ensuring sub-micron precision in optical component positioning. Redundant beam paths 
+             maintain system operation even if primary pathways are compromised.
 
         2. **Thermal Management Network**
-           Our sophisticated three-tier cooling system processes up to 250 kW of heat load:
-           - Primary cooling loop maintains optimal plasma chamber temperatures through direct contact cooling
-           - Secondary loop regulates graphene sheathing temperature with millisecond response time
-           - Tertiary loop manages peripheral systems and recovers waste heat
-           - Advanced ceramic heat exchangers achieve 96% thermal transfer efficiency
-           - Real-time temperature monitoring at over 1,000 points
+           - Primary Cooling Circuit: Direct contact cooling for the plasma chamber utilizes advanced 
+             ceramic heat exchangers with microsecond response times. The system processes up to 150 kW 
+             of thermal load while maintaining temperature uniformity within ±0.5°C. Multiple redundant 
+             cooling loops ensure uninterrupted operation.
+
+           - Secondary Thermal Control: Graphene sheathing temperature regulation employs quantum dot 
+             sensors for precise thermal monitoring. The control system maintains optimal operating 
+             temperature with millisecond response time. Advanced flow distribution algorithms ensure 
+             uniform cooling across all surfaces.
+
+           - Tertiary Heat Management: Peripheral system cooling integrates with waste heat recovery, 
+             achieving 96% thermal transfer efficiency. The system includes multiple cascade heat 
+             exchangers for optimal energy recovery. Intelligent flow control maximizes heat transfer 
+             while minimizing pumping power requirements.
 
         3. **Power Distribution Architecture**
-           The system employs cutting-edge superconducting materials:
-           - Main power conduits achieve 99.7% transfer efficiency through optimized routing
-           - Redundant power systems ensure uninterrupted operation
-           - AI-driven load balancing maximizes system efficiency
-           - Comprehensive surge protection prevents damage from power fluctuations
-           - Advanced EMI shielding protects sensitive control systems
+           - Superconducting Network: Main power conduits utilize advanced high-temperature 
+             superconductors, achieving 99.7% transfer efficiency. The system maintains superconducting 
+             state through precision temperature control. Multiple redundant power paths ensure 
+             uninterrupted operation.
+
+           - Load Management: AI-driven power distribution systems optimize energy flow across all 
+             components. Real-time load balancing algorithms respond within microseconds to changing 
+             demands. Advanced power conditioning ensures clean power delivery to all subsystems.
+
+           - Protection Systems: Comprehensive surge protection includes multiple stages of transient 
+             voltage suppression. Advanced EMI shielding protects sensitive control systems from 
+             interference. Self-diagnostic capabilities identify potential issues before they affect 
+             performance.
 
         #### 2. Control Systems Integration
 
-        The integrated control architecture coordinates all subsystems with unprecedented precision:
+        Our integrated control architecture represents the pinnacle of system coordination:
 
         1. **Sensor Network**
-           - Over 10,000 individual sensors provide real-time system monitoring
-           - Data sampling rates reach 10 kHz for critical measurements
-           - Advanced plasma diagnostics ensure optimal operation
-           - Predictive maintenance algorithms prevent failures
-           - Self-calibrating sensor arrays maintain accuracy
+           - Distributed Monitoring: Over 10,000 individual sensors provide comprehensive system 
+             oversight. Advanced sensor fusion algorithms combine data from multiple sources for 
+             enhanced accuracy. Self-calibrating systems ensure continued precision over time.
+
+           - High-Speed Data Processing: Critical measurements are sampled at rates up to 10 kHz. 
+             Real-time processing provides instantaneous system status updates. Multiple parallel 
+             processors handle data analysis without bottlenecks.
+
+           - Predictive Analytics: Machine learning algorithms analyze operational patterns to 
+             predict maintenance needs. Advanced diagnostic systems identify potential issues before 
+             they affect performance. Continuous learning improves system understanding over time.
 
         2. **Response Systems**
-           - System responds to power adjustments within 0.1 milliseconds
-           - Machine learning algorithms optimize performance continuously
-           - Self-learning systems adapt to changing conditions
-           - Comprehensive fault detection prevents system damage
-           - Multiple redundant control loops ensure reliability
+           - Rapid Adjustment: Control systems respond to power adjustments within 0.1 milliseconds. 
+             Multiple parallel processing units ensure consistent response times. Advanced predictive 
+             algorithms anticipate needed adjustments.
+
+           - Adaptive Control: Self-learning systems continuously optimize performance parameters. 
+             Neural networks adjust control strategies based on operational experience. Multiple 
+             control loops ensure stable operation under all conditions.
+
+           - Fault Management: Comprehensive fault detection systems identify and isolate problems 
+             instantly. Redundant control paths maintain operation during fault conditions. 
+             Self-healing capabilities minimize impact of minor issues.
 
         3. **Safety Systems**
-           - Triple-redundant containment systems protect critical components
-           - Independent monitoring prevents cascading failures
-           - Emergency shutdown executes within microseconds
-           - Automatic fault isolation prevents system damage
-           - Self-diagnostic routines identify potential issues
+           - Containment Protection: Triple-redundant systems ensure complete containment under all 
+             conditions. Independent monitoring prevents cascade failures through early detection. 
+             Multiple backup systems provide failsafe operation.
+
+           - Emergency Response: Microsecond shutdown capability protects critical components. 
+             Automated systems isolate faults without human intervention. Multiple independent 
+             safety circuits ensure reliable protection.
+
+           - Diagnostic Integration: Continuous system health monitoring through thousands of sensors. 
+             Advanced pattern recognition identifies potential issues early. Predictive maintenance 
+             scheduling prevents unexpected failures.
 
         #### 3. Performance Optimization
 
-        Continuous monitoring and optimization maintain peak efficiency:
+        Continuous system optimization maintains peak efficiency:
 
         1. **Real-Time Optimization**
-           - AI systems track 1,500 parameters across all power units
-           - Neural networks optimize system efficiency continuously
-           - Dynamic load balancing maximizes power output
-           - Adaptive control systems respond to changing conditions
-           - Predictive algorithms anticipate system needs
+           - Parameter Tracking: AI systems monitor 1,500 operational parameters continuously. 
+             Advanced neural networks optimize multiple variables simultaneously. Predictive 
+             algorithms anticipate and prevent potential issues.
+
+           - Dynamic Adjustment: Load balancing systems maximize power output under varying 
+             conditions. Adaptive control algorithms respond to changing environmental factors. 
+             Multiple optimization loops ensure peak performance.
+
+           - System Learning: Machine learning systems improve performance through operational 
+             experience. Advanced pattern recognition identifies optimal operating conditions. 
+             Continuous adaptation enhances system efficiency over time.
 
         2. **Energy Recovery**
-           - Advanced systems capture 92% of available kinetic energy
-           - Smart power distribution maximizes energy utilization
-           - Multi-stage heat recovery systems minimize losses
-           - Regenerative systems store recovered energy efficiently
-           - Intelligent power routing optimizes energy flow
+           - Kinetic Capture: Advanced systems recover 92% of available kinetic energy. Multiple 
+             energy storage systems maximize recovery efficiency. Sophisticated power management 
+             optimizes energy utilization.
+
+           - Thermal Recovery: Multi-stage heat exchangers capture waste thermal energy. Advanced 
+             materials enable high-efficiency heat transfer. Intelligent flow control maximizes 
+             recovery effectiveness.
+
+           - Power Distribution: Smart routing systems optimize energy flow throughout the system. 
+             Real-time load balancing maximizes overall efficiency. Multiple power paths ensure 
+             reliable energy distribution.
 
         3. **System Longevity**
-           - Component life extended 40% through precise control
-           - Predictive maintenance prevents unexpected failures
-           - Real-time wear analysis optimizes component life
-           - Automatic performance tuning maintains efficiency
-           - Self-healing systems minimize maintenance needs
+           - Component Life: Advanced materials and control systems extend component life by 40%. 
+             Predictive maintenance prevents unexpected failures. Continuous monitoring ensures 
+             optimal operation.
+
+           - Wear Management: Real-time analysis tracks component wear patterns. Adaptive control 
+             systems compensate for aging effects. Self-healing capabilities minimize degradation.
+
+           - Performance Maintenance: Automatic tuning systems maintain peak efficiency over time. 
+             Regular calibration ensures consistent performance. Multiple redundant systems prevent 
+             single-point failures.
+
         """)
 
     with tab4:
@@ -707,7 +774,7 @@ def render_plasma_system():
         st.markdown("""
         #### 2. System Efficiency Analysis
 
-        Our vehicle performance comparison demonstrates exceptional capabilities:
+        Our vehicle performance comparison demonstratesexceptional capabilities:
 
         1. **Combined System Performance**
            - Total power output reaches 1,200 hp (895 kW) through integrated operation
