@@ -584,79 +584,89 @@ def render_plasma_system():
         st.markdown("""
         ### Integration Analysis
 
-        The integration of our plasma system with the Hard Lemonade Engine creates a sophisticated 
-        synergy that maximizes efficiency and performance across all operational conditions.
+        The integration of our triple hybrid engine creates a sophisticated synergy that maximizes 
+        efficiency and performance across all operational conditions. Our comprehensive analysis 
+        demonstrates the system's exceptional capabilities through carefully engineered integration 
+        of multiple advanced technologies.
 
         #### 1. System Integration Architecture
 
-        The physical integration requires precise engineering solutions to accommodate the plasma 
-        system's unique requirements:
+        The physical integration requires precise engineering solutions to accommodate unique requirements 
+        of each subsystem:
 
         1. **Structural Integration**
-           The plasma containment system is integrated using advanced composite materials capable 
-           of withstanding temperatures from -40°C to 1200°C. The mounting system incorporates:
-           - Vibration-dampening elements that maintain alignment under high stress
-           - Thermal expansion compensation mechanisms
-           - Advanced electromagnetic shielding
-           - Precision-aligned optical pathways for the laser grid
+           The system utilizes advanced composite materials engineered for extreme conditions:
+           - Temperature tolerance ranges from -40°C to 1200°C through specialized thermal management
+           - Vibration-dampening elements maintain precise component alignment under high stress conditions
+           - Multi-layer electromagnetic shielding protects sensitive control systems
+           - Precision-aligned optical pathways ensure accurate laser grid operation
+           - Advanced stress distribution systems prevent thermal deformation
 
         2. **Thermal Management Network**
-           Our three-tier cooling system processes up to 250 kW of heat load:
-           - Primary cooling loop: Direct plasma chamber cooling
-           - Secondary loop: Graphene sheathing temperature control
-           - Tertiary loop: Peripheral systems and waste heat recovery
-           The system achieves 96% thermal transfer efficiency through advanced ceramic heat exchangers.
+           Our sophisticated three-tier cooling system processes up to 250 kW of heat load:
+           - Primary cooling loop maintains optimal plasma chamber temperatures through direct contact cooling
+           - Secondary loop regulates graphene sheathing temperature with millisecond response time
+           - Tertiary loop manages peripheral systems and recovers waste heat
+           - Advanced ceramic heat exchangers achieve 96% thermal transfer efficiency
+           - Real-time temperature monitoring at over 1,000 points
 
         3. **Power Distribution Architecture**
-           The system employs superconducting materials maintained at optimal temperatures:
-           - Main power conduits achieve 99.7% transfer efficiency
-           - Redundant power routing systems ensure reliability
-           - Real-time load balancing optimizes distribution
-           - Integrated surge protection and EMI shielding
+           The system employs cutting-edge superconducting materials:
+           - Main power conduits achieve 99.7% transfer efficiency through optimized routing
+           - Redundant power systems ensure uninterrupted operation
+           - AI-driven load balancing maximizes system efficiency
+           - Comprehensive surge protection prevents damage from power fluctuations
+           - Advanced EMI shielding protects sensitive control systems
 
         #### 2. Control Systems Integration
 
-        The integrated control architecture ensures precise coordination of all subsystems:
+        The integrated control architecture coordinates all subsystems with unprecedented precision:
 
         1. **Sensor Network**
-           - Over 10,000 individual sensors monitor system parameters
-           - Data sampling rates up to 10 kHz for critical measurements
-           - Real-time analysis of plasma conditions
-           - Predictive maintenance monitoring
+           - Over 10,000 individual sensors provide real-time system monitoring
+           - Data sampling rates reach 10 kHz for critical measurements
+           - Advanced plasma diagnostics ensure optimal operation
+           - Predictive maintenance algorithms prevent failures
+           - Self-calibrating sensor arrays maintain accuracy
 
         2. **Response Systems**
-           - 0.1 millisecond response time for power adjustments
-           - Adaptive control algorithms optimize performance
-           - Self-learning systems improve efficiency over time
-           - Fault detection and automatic correction
+           - System responds to power adjustments within 0.1 milliseconds
+           - Machine learning algorithms optimize performance continuously
+           - Self-learning systems adapt to changing conditions
+           - Comprehensive fault detection prevents system damage
+           - Multiple redundant control loops ensure reliability
 
         3. **Safety Systems**
-           - Multiple redundant containment layers
-           - Independent monitoring and control systems
-           - Microsecond emergency shutdown capability
-           - Automatic fault isolation and recovery
+           - Triple-redundant containment systems protect critical components
+           - Independent monitoring prevents cascading failures
+           - Emergency shutdown executes within microseconds
+           - Automatic fault isolation prevents system damage
+           - Self-diagnostic routines identify potential issues
 
         #### 3. Performance Optimization
 
-        Continuous monitoring and optimization systems maintain peak efficiency:
+        Continuous monitoring and optimization maintain peak efficiency:
 
         1. **Real-Time Optimization**
-           - 1,500 parameters tracked across power units
-           - AI-driven efficiency optimization
-           - Dynamic load balancing
-           - Adaptive power delivery systems
+           - AI systems track 1,500 parameters across all power units
+           - Neural networks optimize system efficiency continuously
+           - Dynamic load balancing maximizes power output
+           - Adaptive control systems respond to changing conditions
+           - Predictive algorithms anticipate system needs
 
         2. **Energy Recovery**
-           - 92% capture of available kinetic energy
-           - Intelligent energy redistribution
-           - Thermal energy recovery and reuse
-           - Regenerative braking integration
+           - Advanced systems capture 92% of available kinetic energy
+           - Smart power distribution maximizes energy utilization
+           - Multi-stage heat recovery systems minimize losses
+           - Regenerative systems store recovered energy efficiently
+           - Intelligent power routing optimizes energy flow
 
         3. **System Longevity**
-           - Component life extended by 40%
-           - Predictive maintenance scheduling
-           - Wear pattern analysis and compensation
-           - Automatic performance tuning
+           - Component life extended 40% through precise control
+           - Predictive maintenance prevents unexpected failures
+           - Real-time wear analysis optimizes component life
+           - Automatic performance tuning maintains efficiency
+           - Self-healing systems minimize maintenance needs
         """)
 
     with tab4:
@@ -664,88 +674,98 @@ def render_plasma_system():
         st.markdown("""
         ### Power Analysis
 
-        Our plasma-enhanced system demonstrates remarkable improvements in power output and efficiency 
-        across all operational parameters. The following analysis details these improvements and their 
-        practical implications.
+        Our triple hybrid engine demonstrates unprecedented improvements in power output and efficiency. 
+        This comprehensive analysis details the system's exceptional performance characteristics.
 
         #### 1. Power Output Characteristics
 
-        The triple-system configuration achieves unprecedented power levels through sophisticated 
-        integration of multiple power generation methods:
+        The system achieves exceptional power levels through sophisticated integration:
 
         1. **Base Electric System**
-           - Continuous output: 400 hp (298 kW)
-           - Peak surge capability: 500 hp (373 kW)
-           - Response time: 0.1 milliseconds
-           - Torque generation: 600 lb-ft (813 Nm)
+           - Continuous output reaches 400 hp (298 kW) through advanced motor design
+           - Peak surge capability of 500 hp (373 kW) available for rapid acceleration
+           - System response time of 0.1 milliseconds enables precise power control
+           - Advanced torque control delivers 600 lb-ft (813 Nm) instantly
+           - Multiple redundant power systems ensure reliable operation
 
         2. **Plasma Enhancement System**
-           - Additional output: 300 hp (224 kW)
-           - Efficiency improvement: 35%
-           - Power density: 7.8 kW/kg
-           - Thermal management: 250 kW capacity
+           - System contributes additional 300 hp (224 kW) through plasma-mediated processes
+           - Overall efficiency improves 35% compared to conventional systems
+           - Power density reaches 7.8 kW/kg through advanced integration
+           - Thermal management handles 250 kW through sophisticated cooling
+           - Real-time plasma control optimizes power generation
 
         3. **Krebs Engine Contribution**
-           - Sustained output: 500 hp (373 kW)
-           - Peak efficiency: 94%
-           - Heat recovery: 92%
-           - Operating range extension: 400%
-
-        #### 2. System Efficiency Analysis
+           - Sustained output of 500 hp (373 kW) maintains long-term operation
+           - Peak efficiency reaches 94% through advanced combustion control
+           - Heat recovery systems capture 92% of thermal energy
+           - Operating range extends 400% beyond conventional systems
+           - Intelligent control systems optimize performance continuously
         """)
+
         st.plotly_chart(create_vehicle_power_comparison(), use_container_width=True)
         st.markdown("""
-        The vehicle power comparison demonstrates our system's superior performance:
+        #### 2. System Efficiency Analysis
+
+        Our vehicle performance comparison demonstrates exceptional capabilities:
 
         1. **Combined System Performance**
-           - Total power output: 1,200 hp (895 kW)
-           - System efficiency: 96%
-           - Power density: 12.4 kW/kg
-           - Torque delivery: 1,500 lb-ft (2,034 Nm)
+           - Total power output reaches 1,200 hp (895 kW) through integrated operation
+           - Overall system efficiency achieves 96% through advanced control
+           - Power density of 12.4 kW/kg sets new industry standards
+           - Maximum torque of 1,500 lb-ft (2,034 Nm) enables rapid acceleration
+           - Intelligent power management optimizes performance continuously
 
         2. **Efficiency Improvements**
-           - Energy recovery: 92% of kinetic energy
-           - Thermal efficiency: 94%
-           - Power transfer efficiency: 99.7%
-           - Overall system efficiency: 96%
-
-        #### 3. Aerospace Applications
+           - Energy recovery systems capture 92% of available kinetic energy
+           - Thermal efficiency reaches 94% through advanced heat management
+           - Power transfer efficiency achieves 99.7% using superconducting materials
+           - Overall system efficiency maintains 96% across operating range
+           - Advanced control systems minimize energy losses
         """)
+
         st.plotly_chart(create_aircraft_thrust_comparison(), use_container_width=True)
         st.markdown("""
-        Our aerospace implementation shows significant advantages:
+        #### 3. Aerospace Applications
+
+        The aerospace implementation demonstrates significant advantages:
 
         1. **Commercial Aviation**
-           - Maximum thrust: 145,000 lbs (645 kN)
-           - Specific fuel consumption: 0.28 lb/lbf-hr
-           - Thrust-to-weight ratio: 9.2:1
-           - Thermal efficiency: 92%
+           - Maximum thrust reaches 145,000 lbs (645 kN) through integrated power
+           - Specific fuel consumption reduces to 0.28 lb/lbf-hr
+           - Thrust-to-weight ratio improves to 9.2:1 through advanced design
+           - Thermal efficiency maintains 92% during sustained operation
+           - Multiple redundant systems ensure reliable performance
 
         2. **Military Applications**
-           - Peak thrust: 128,000 lbs (569 kN)
-           - Supercruise capability: Mach 2.2
-           - Power generation: 450 kW
-           - Thermal signature reduction: 85%
+           - Peak thrust achieves 128,000 lbs (569 kN) for combat operations
+           - Supercruise capability enables Mach 2.2 sustained flight
+           - Onboard power generation provides 450 kW for systems
+           - Thermal signature reduces 85% through advanced management
+           - Advanced control systems enable rapid power adjustment
 
         #### 4. Performance Metrics Analysis
 
         1. **Power Generation**
-           - Startup time: < 60 seconds
-           - Full power response: 0.1 milliseconds
-           - Continuous operation: 10,000+ hours
-           - Maintenance interval: 50,000 hours
+           - System startup completes within 60 seconds from cold start
+           - Full power response occurs within 0.1 milliseconds
+           - Continuous operation extends beyond 10,000 hours
+           - Maintenance intervals reach 50,000 hours through advanced design
+           - Real-time monitoring ensures optimal performance
 
         2. **Efficiency Metrics**
-           - Energy conversion: 96%
-           - Heat recovery: 92%
-           - Power transfer: 99.7%
-           - Overall system: 96%
+           - Energy conversion efficiency reaches 96% through integration
+           - Heat recovery systems capture 92% of thermal energy
+           - Power transfer efficiency achieves 99.7% consistently
+           - Overall system efficiency maintains 96% during operation
+           - Advanced controls minimize energy losses continuously
 
         3. **Operational Parameters**
-           - Temperature range: -40°C to 1200°C
-           - Pressure tolerance: 0-800 bar
-           - Vibration dampening: 20G
-           - EMI shielding: 99.99%
+           - Temperature tolerance ranges from -40°C to 1200°C
+           - Pressure handling capability reaches 800 bar
+           - Vibration dampening handles 20G acceleration
+           - EMI shielding achieves 99.99% protection
+           - Multiple redundant systems ensure reliability
         """)
 
     with tab5:
