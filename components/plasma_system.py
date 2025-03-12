@@ -169,11 +169,11 @@ def create_vehicle_power_comparison():
         "Performance EV",
         "ICE Sports Car",
         "Plasma-Enhanced EV",
-        "Plasma Hybrid"
+        "Triple-System Hybrid"  # Changed from "Plasma Hybrid" to better reflect the configuration
     ]
 
-    horsepower = [400, 600, 550, 800, 750]
-    torque = [480, 720, 580, 920, 1100]
+    horsepower = [400, 600, 550, 800, 1200]  # Updated for triple-system
+    torque = [480, 720, 580, 920, 1500]      # Updated for triple-system
 
     # Add bars for horsepower
     fig.add_trace(go.Bar(
@@ -684,21 +684,54 @@ def render_plasma_system():
         - Continuous Operation: The system maintains peak efficiency for extended periods, enabling 
           400-500 miles of additional range beyond battery capacity without performance degradation.
 
-        2. **Full Integration in Hybrid Vehicles**
-        In hybrid applications, the plasma-enhanced Hard Lemonade Engine serves as the primary power 
-        unit, working in concert with electric motors to deliver unprecedented performance. The system 
-        utilizes a multi-stage power generation process where the plasma system optimizes the engine's 
-        thermal efficiency while providing supplementary power through direct energy conversion.
+        2. **Triple-System Integration in Advanced Hybrid Vehicles**
+        Our most advanced configuration combines three distinct power generation and management systems 
+        working in perfect harmony: the traditional electric vehicle powertrain, the plasma enhancement 
+        system, and the Krebs Engine (Hard Lemonade Engine). This revolutionary triple-system 
+        integration creates unprecedented levels of power output and efficiency.
 
-        Performance Metrics:
-        - Combined Power Output: Total system output of 750 horsepower (559 kW), with the ability to 
-          maintain this output for extended periods due to superior thermal management.
-        - Dynamic Torque Distribution: Peak torque of 1,100 lb-ft (1,491 Nm), with the plasma system 
-          enabling precise torque vectoring for enhanced vehicle dynamics.
-        - Acceleration Enhancement: 0-60 mph achieved in 2.8 seconds, representing a 35% improvement 
-          over conventional hybrid systems.
-        - Power Density: Achieves 7.8 kW/kg power density while maintaining 92% thermal efficiency, 
-          significantly outperforming traditional hybrid powertrains that typically achieve 3.5-4.0 kW/kg.
+        System Components and Integration:
+        - Electric Powertrain: Advanced electric motors and high-capacity battery systems provide 
+          instantaneous torque and primary propulsion.
+        - Plasma Enhancement System: Operates as an intelligent power management layer, optimizing 
+          energy transfer between components and providing additional power through plasma-mediated 
+          processes.
+        - Krebs Engine Integration: Functions as both a range extender and power booster, working 
+          in conjunction with the plasma system to provide sustained high output.
+
+        Combined System Performance:
+        - Total Power Output: The triple-system configuration achieves an extraordinary 1,200 
+          horsepower (895 kW) combined output, with each system contributing:
+          * Electric Motors: 400 hp (298 kW) base output
+          * Plasma Enhancement: 300 hp (224 kW) through improved efficiency and power management
+          * Krebs Engine: 500 hp (373 kW) additional power generation
+
+        - Advanced Torque Delivery: Peak torque reaches 1,500 lb-ft (2,034 Nm), distributed through:
+          * Electric System: 600 lb-ft (813 Nm) instantaneous torque
+          * Plasma-Enhanced Systems: 400 lb-ft (542 Nm) sustained torque increase
+          * Krebs Engine Contribution: 500 lb-ft (678 Nm) additional torque
+
+        Performance Characteristics:
+        - Acceleration: 0-60 mph in 2.1 seconds, with sustained acceleration capability
+        - Top Speed: 250+ mph (402+ km/h) electronically limited
+        - Range: 1,000+ miles (1,600+ km) combined range
+        - Power Density: 12.4 kW/kg system-wide power density
+        - System Efficiency: 96% peak efficiency through integrated operation
+
+        Operational Synergy:
+        The three systems work together through sophisticated power management algorithms:
+        1. The electric powertrain provides primary propulsion and instant torque response
+        2. The plasma system optimizes energy transfer and thermal management across all components
+        3. The Krebs Engine supplies continuous power generation while maintaining optimal efficiency
+        4. Dynamic load balancing ensures each system operates in its most efficient range
+        5. Regenerative systems capture and redistribute energy across all three components
+
+        This triple-system configuration represents the pinnacle of our hybrid technology, 
+        delivering performance that exceeds the capabilities of any single system while 
+        maintaining exceptional efficiency and reliability. The sophisticated integration 
+        of these three technologies creates a new paradigm in vehicular power systems, 
+        offering unprecedented levels of performance and efficiency in a practical, 
+        road-ready package.
         """)
 
         st.plotly_chart(create_aircraft_thrust_comparison(), use_container_width=True)
