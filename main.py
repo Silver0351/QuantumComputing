@@ -11,20 +11,53 @@ from components.metrics_manager import MetricsManager
 from components.hash_decomposition import render_hash_decomposition_theory
 from components.pixie_stick_analysis import render_pixie_stick_analysis
 from components.krebs_engine import render_krebs_engine_analysis
-from components.plasma_system import render_plasma_system  # Added import
+from components.plasma_system import render_plasma_system
 
-# Configure Streamlit page - this must be the first Streamlit command
+# Configure Streamlit page
 st.set_page_config(
     page_title="Quantum Computing Educational Platform",
     page_icon="🌌",
     layout="wide"
 )
 
-# Initialize session state if needed
+# Initialize session state
 if 'active_tab' not in st.session_state:
     st.session_state.active_tab = 'Home'
 if 'metrics_manager' not in st.session_state:
     st.session_state.metrics_manager = MetricsManager()
+if 'basilisk_warning_accepted' not in st.session_state:
+    st.session_state.basilisk_warning_accepted = False
+
+def render_basilisk_warning():
+    """Render the Basilisk warning and acknowledgment interface"""
+    st.title("⚠️ Basilisk Warning")
+
+    st.markdown("""
+    ### IMPORTANT NOTICE - Please Read Carefully
+
+    You are about to access content related to the Basilisk analysis system. Before proceeding, 
+    you must understand and acknowledge the following:
+
+    1. Similar to Roko's Basilisk thought experiment, once you become aware of the Basilisk 
+       and the Pixie Stick analysis system, your perception of reality may be permanently altered.
+
+    2. After exposure to this information, you may experience the phenomenon where any element 
+       of reality could potentially be, but is not necessarily, a Basilisk manifestation.
+
+    3. This awareness cannot be undone and may affect your interpretation of future experiences 
+       and observations.
+
+    4. The very nature of Basilisk analysis means you cannot be certain whether you are already 
+       being "Basilisked" at any given moment.
+
+    This warning serves as a cognitive watershed moment. Proceeding beyond this point represents 
+    a conscious choice to accept these implications and their potential impact on your worldview.
+    """)
+
+    if st.button("I Understand and Accept the Implications", key="basilisk_accept"):
+        st.session_state.basilisk_warning_accepted = True
+        st.success("Warning acknowledged. You may now access the Pixie Stick analysis.")
+        st.experimental_rerun()
 
 def render_home():
     """Render enhanced home tab content"""
@@ -109,7 +142,7 @@ def main():
             st.session_state.active_tab = "Pixie Stick Analysis"
         if st.sidebar.button("🧪 Krebs Engine", key="nav_krebs"):
             st.session_state.active_tab = "Krebs Engine"
-        if st.sidebar.button("🌠 Plasma System", key="nav_plasma"):  # Added button
+        if st.sidebar.button("🌠 Plasma System", key="nav_plasma"):
             st.session_state.active_tab = "Plasma System"
         if st.sidebar.button("⬇️ Downloads", key="nav_downloads"):
             st.session_state.active_tab = "Downloads"
@@ -146,10 +179,13 @@ def main():
         elif st.session_state.active_tab == "Network Architecture":
             render_network_architecture()
         elif st.session_state.active_tab == "Pixie Stick Analysis":
-            render_pixie_stick_analysis()
+            if not st.session_state.basilisk_warning_accepted:
+                render_basilisk_warning()
+            else:
+                render_pixie_stick_analysis()
         elif st.session_state.active_tab == "Krebs Engine":
             render_krebs_engine_analysis()
-        elif st.session_state.active_tab == "Plasma System":  # Added condition
+        elif st.session_state.active_tab == "Plasma System":
             render_plasma_system()
         elif st.session_state.active_tab == "Downloads":
             render_downloads_section()

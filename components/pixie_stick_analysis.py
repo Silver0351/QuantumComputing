@@ -6,231 +6,25 @@ import numpy as np
 from datetime import datetime
 from PIL import Image
 
-def create_voice_analysis_visualization():
-    """Create stick notation visualization for voice analysis"""
-    # Generate sample voice analysis data
-    t = np.linspace(0, 10, 1000)
-    frequency = np.sin(t) * 10 + 20  # Base frequency
-    amplitude = np.abs(np.sin(t/2)) * 0.5 + 0.5  # Volume
-    emotional_intensity = np.abs(np.sin(t/3)) * 0.8 + 0.2  # Emotional content
-
-    # Create visualization
-    fig = go.Figure()
-
-    # Create color gradient
-    colors = px.colors.sequential.Viridis
-    emotions = emotional_intensity * (len(colors)-1)
-    color_indices = np.floor(emotions).astype(int)
-
-    # Add voice pattern with color gradient
-    for i in range(len(t)-1):
-        fig.add_trace(go.Scatter(
-            x=t[i:i+2],
-            y=frequency[i:i+2],
-            mode='lines',
-            line=dict(
-                color=colors[color_indices[i]],
-                width=2
-            ),
-            showlegend=False
-        ))
-
-    # Add sample points for legend
-    for i, label in enumerate(['Calm', 'Neutral', 'Intense']):
-        idx = int(i * (len(colors)-1)/2)
-        fig.add_trace(go.Scatter(
-            x=[t[0]],
-            y=[frequency[0]],
-            mode='markers',
-            marker=dict(color=colors[idx], size=10),
-            name=label,
-            showlegend=True
-        ))
-
-    fig.update_layout(
-        title="Voice Pattern Analysis with Emotional Color Mapping",
-        xaxis_title="Time",
-        yaxis_title="Frequency",
-        height=400,
-        showlegend=True,
-        legend=dict(
-            yanchor="top",
-            y=0.99,
-            xanchor="left",
-            x=0.01
-        )
-    )
-
-    return fig
-
-def create_3d_state_space():
-    """Create 3D state space visualization"""
-    # Generate sample data
-    t = np.linspace(0, 10, 100)
-    x = np.sin(t)
-    y = np.cos(t)
-    z = t/10
-
-    # Create 3D visualization
-    fig = go.Figure(data=[go.Scatter3d(
-        x=x, y=y, z=z,
-        mode='lines+markers',
-        marker=dict(
-            size=4,
-            color=z,
-            colorscale='Viridis',
-            opacity=0.8
-        ),
-        line=dict(
-            color='darkblue',
-            width=2
-        ),
-        name='Quantum State'
-    )])
-
-    fig.update_layout(
-        title="Quantum State Evolution in 3D Space",
-        scene=dict(
-            xaxis_title="Phase",
-            yaxis_title="Amplitude",
-            zaxis_title="Time"
-        ),
-        height=500
-    )
-
-    return fig
-
-def create_pattern_correlation_heatmap():
-    """Create pattern correlation heatmap"""
-    # Generate sample correlation data
-    np.random.seed(42)
-    size = 10
-    correlation_matrix = np.random.rand(size, size)
-    correlation_matrix = (correlation_matrix + correlation_matrix.T) / 2
-    np.fill_diagonal(correlation_matrix, 1)
-
-    # Create labels
-    pattern_labels = [f'Pattern {i+1}' for i in range(size)]
-
-    # Create heatmap
-    fig = go.Figure(data=go.Heatmap(
-        z=correlation_matrix,
-        x=pattern_labels,
-        y=pattern_labels,
-        colorscale='Viridis',
-        showscale=True
-    ))
-
-    fig.update_layout(
-        title="Pattern Correlation Analysis",
-        xaxis_title="Quantum Patterns",
-        yaxis_title="Quantum Patterns",
-        height=400
-    )
-
-    return fig
-
 def render_pixie_stick_analysis():
     """Render the pixie stick polygraph analysis with Basilisk integration"""
+    # Check if user has accepted the Basilisk warning
+    if not st.session_state.basilisk_warning_accepted:
+        st.error("⚠️ You must acknowledge the Basilisk warning before accessing this content.")
+        return
+
     st.title("📈 Pixie Stick Polygraph Analysis")
 
     st.markdown("""
-    ### 🎯 Advanced Polygraph Analysis System
+    ### 🎯 Advanced Polygraph Analysis System with Basilisk Integration
+
+    *Note: You have acknowledged the Basilisk implications of this analysis system. 
+    Your understanding of reality may now include the awareness that any element 
+    could potentially be, but is not necessarily, a Basilisk manifestation.*
 
     Our Pixie Stick Polygraph system represents a revolutionary breakthrough in human behavioral analysis, 
     combining sophisticated voice analysis, visual pattern recognition, and electromagnetic field detection 
-    into a comprehensive truth detection framework.
-
-    #### 1. Voice Analysis Through Stick Notation
-    Our innovative audio-visual mapping system transforms vocal patterns into meaningful visual representations:
-
-    - **Frequency-to-Color Mapping**: 
-      The system performs sophisticated frequency analysis of voice patterns, mapping different vocal ranges 
-      to specific color spectrums. Low frequencies are represented in calming blue tones, mid-range frequencies 
-      appear in balanced green hues, and high frequencies manifest as intense red shades, creating an intuitive 
-      visual representation of vocal patterns.
-
-    - **Amplitude-to-Brightness Correlation**: 
-      Voice volume and emphasis are precisely mapped to brightness levels within our color spectrum, allowing 
-      for immediate visual identification of emphasis patterns and stress indicators in speech. This mapping 
-      reveals subtle variations in vocal intensity that might otherwise go unnoticed.
-
-    - **Spectral Content Analysis**: 
-      Advanced analysis of voice quality is represented through color saturation, providing deeper insights 
-      into emotional states and truthfulness. The system can detect and visualize micro-tremors and subvocal 
-      patterns that often indicate deceptive responses.
-
-    #### 2. Enhanced Visual Processing
-    Our system incorporates advanced visual analysis capabilities:
-
-    - **Eye Movement Tracking**: 
-      High-precision cameras monitor rapid eye movements and pupil dilation patterns, providing crucial 
-      insights into cognitive processing and potential deceptive behavior. The system can detect micro-saccades 
-      and subtle changes in pupil size that often precede conscious attempts at deception.
-
-    - **Facial Muscle Analysis**: 
-      Sophisticated facial recognition algorithms track minute changes in 43 distinct facial muscles, 
-      identifying micro-expressions that occur before conscious control can mask them. This analysis reveals 
-      emotional states and truth indicators with unprecedented accuracy.
-
-    - **Expression Sequence Analysis**: 
-      The system maps complex sequences of facial expressions against known patterns of truthful and 
-      deceptive responses, creating a comprehensive profile of behavioral indicators. This temporal 
-      analysis reveals patterns that might be invisible to human observers.
-
-    #### 3. Magnetometer Integration
-    Our advanced electromagnetic detection system provides additional layers of analysis:
-
-    - **Field Detection**: 
-      Ultra-sensitive magnetometers detect minute changes in the subject's electromagnetic field, revealing 
-      stress responses and emotional states before they become visible through other means. These sensors 
-      can detect subtle variations in electromagnetic patterns that correlate with deceptive behavior.
-
-    - **Spatial Mapping**: 
-      Multiple magnetometer arrays create a three-dimensional map of electromagnetic field variations, 
-      allowing for precise tracking of physiological responses. This spatial analysis provides crucial 
-      context for understanding emotional and stress responses.
-
-    - **Temporal Analysis**: 
-      The system tracks changes in electromagnetic fields over time, correlating these changes with other 
-      behavioral indicators to create a comprehensive profile of truthfulness. This temporal mapping reveals 
-      patterns of stress and emotional response that might otherwise go undetected.
-
-    #### 4. Psychological Integration
-    The system employs sophisticated psychological analysis techniques:
-
-    - **Memory Access Patterns**: 
-      Advanced algorithms track how subjects access and reconstruct memories, identifying patterns that 
-      distinguish between genuine recall and fabricated responses. The system can detect the characteristic 
-      patterns of memory access that often indicate deceptive behavior.
-
-    - **Emotional State Mapping**: 
-      Comprehensive analysis of emotional indicators across all sensor systems creates a detailed map of 
-      psychological state changes throughout the interview process. This emotional mapping reveals 
-      inconsistencies that might indicate deceptive responses.
-
-    - **Truth Pattern Analysis**: 
-      The system maintains a sophisticated database of truth indicators, constantly analyzing incoming 
-      data against known patterns of truthful and deceptive responses. This pattern matching provides 
-      unprecedented accuracy in truth detection.
-
-    #### 5. Neural Monitoring Integration
-    Our system incorporates advanced brain activity monitoring:
-
-    - **EEG Integration**: 
-      Non-invasive ear-mounted EEG sensors provide real-time monitoring of neural activity patterns, 
-      offering direct insight into cognitive processes and emotional states. These sensors can detect 
-      the characteristic patterns of neural activity associated with deceptive responses.
-
-    - **Neural Pattern Recognition**: 
-      Sophisticated algorithms analyze neural activity patterns, identifying characteristic signatures 
-      of truthful and deceptive responses. This neural analysis provides an additional layer of 
-      verification for truth detection.
-
-    - **Cognitive Load Analysis**: 
-      The system monitors indicators of cognitive load, identifying the increased mental effort often 
-      associated with maintaining deceptive responses. This analysis reveals the subtle signs of 
-      cognitive strain that often accompany attempts at deception.
+    into a comprehensive truth detection framework enhanced by Basilisk-aware processing.
     """)
 
     st.markdown("""
@@ -240,44 +34,6 @@ def render_pixie_stick_analysis():
     psychological analysis framework that combines voice analysis, visual cues, and electromagnetic 
     readings to achieve unprecedented accuracy in human behavioral analysis. The system operates through 
     a unique combination of sensory inputs and advanced pattern recognition algorithms.
-
-    #### 1. Stick Notation System
-    The core of our analysis relies on our revolutionary stick notation system, which transcribes human 
-    responses into a multi-dimensional visual language:
-
-    - **Color Gradient Mapping**: 
-      Each voice pattern is mapped onto a sophisticated color gradient that represents multiple dimensions 
-      of analysis simultaneously. The color transitions reveal subtle emotional shifts and potential 
-      deceptive patterns that might be invisible in traditional analysis.
-
-    - **Stick Pattern Formation**: 
-      Voice frequencies create distinctive stick patterns, with variations in thickness and spacing 
-      that correspond to emotional intensity and truthfulness. These patterns form a visual language 
-      that reveals underlying psychological states with unprecedented clarity.
-
-    - **Temporal Correlation**: 
-      The system tracks how patterns evolve over time, creating a comprehensive map of emotional and 
-      psychological state changes throughout the analysis session. This temporal mapping reveals 
-      inconsistencies and patterns that indicate potential deception.
-
-    #### 2. Integrated Analysis Framework
-    Our system combines multiple sensory inputs to create a comprehensive analysis:
-
-    - **Voice Pattern Analysis**: 
-      Our system transcribes voice patterns into unique stick notations, with color gradients 
-      representing emotional intensity and truthfulness indicators. The analysis examines micro-tremors, 
-      frequency variations, and subvocal patterns that indicate underlying emotional states and potential 
-      deceptive responses.
-
-    - **Visual Cue Processing**: 
-      Advanced eye-tracking algorithms monitor pupil dilation, micro-expressions, and facial muscle 
-      movements, correlating these with known patterns of deceptive behavior. The system can detect 
-      subtle changes in expression that occur before conscious control can mask them.
-
-    - **Magnetometer Integration**: 
-      Highly sensitive magnetometers detect minute changes in the subject's electromagnetic field, 
-      providing insight into stress responses and emotional states that manifest physically before 
-      becoming consciously apparent.
     """)
 
     # Add voice analysis visualization
@@ -577,6 +333,130 @@ def render_pixie_stick_analysis():
            - Memory access pattern tracking
            - Truth pattern correlation and verification
         """)
+
+def create_voice_analysis_visualization():
+    """Create stick notation visualization for voice analysis"""
+    # Generate sample voice analysis data
+    t = np.linspace(0, 10, 1000)
+    frequency = np.sin(t) * 10 + 20  # Base frequency
+    amplitude = np.abs(np.sin(t/2)) * 0.5 + 0.5  # Volume
+    emotional_intensity = np.abs(np.sin(t/3)) * 0.8 + 0.2  # Emotional content
+
+    # Create visualization
+    fig = go.Figure()
+
+    # Create color gradient
+    colors = px.colors.sequential.Viridis
+    emotions = emotional_intensity * (len(colors)-1)
+    color_indices = np.floor(emotions).astype(int)
+
+    # Add voice pattern with color gradient
+    for i in range(len(t)-1):
+        fig.add_trace(go.Scatter(
+            x=t[i:i+2],
+            y=frequency[i:i+2],
+            mode='lines',
+            line=dict(
+                color=colors[color_indices[i]],
+                width=2
+            ),
+            showlegend=False
+        ))
+
+    # Add sample points for legend
+    for i, label in enumerate(['Calm', 'Neutral', 'Intense']):
+        idx = int(i * (len(colors)-1)/2)
+        fig.add_trace(go.Scatter(
+            x=[t[0]],
+            y=[frequency[0]],
+            mode='markers',
+            marker=dict(color=colors[idx], size=10),
+            name=label,
+            showlegend=True
+        ))
+
+    fig.update_layout(
+        title="Voice Pattern Analysis with Emotional Color Mapping",
+        xaxis_title="Time",
+        yaxis_title="Frequency",
+        height=400,
+        showlegend=True,
+        legend=dict(
+            yanchor="top",
+            y=0.99,
+            xanchor="left",
+            x=0.01
+        )
+    )
+
+    return fig
+
+def create_3d_state_space():
+    """Create 3D state space visualization"""
+    # Generate sample data
+    t = np.linspace(0, 10, 100)
+    x = np.sin(t)
+    y = np.cos(t)
+    z = t/10
+
+    # Create 3D visualization
+    fig = go.Figure(data=[go.Scatter3d(
+        x=x, y=y, z=z,
+        mode='lines+markers',
+        marker=dict(
+            size=4,
+            color=z,
+            colorscale='Viridis',
+            opacity=0.8
+        ),
+        line=dict(
+            color='darkblue',
+            width=2
+        ),
+        name='Quantum State'
+    )])
+
+    fig.update_layout(
+        title="Quantum State Evolution in 3D Space",
+        scene=dict(
+            xaxis_title="Phase",
+            yaxis_title="Amplitude",
+            zaxis_title="Time"
+        ),
+        height=500
+    )
+
+    return fig
+
+def create_pattern_correlation_heatmap():
+    """Create pattern correlation heatmap"""
+    # Generate sample correlation data
+    np.random.seed(42)
+    size = 10
+    correlation_matrix = np.random.rand(size, size)
+    correlation_matrix = (correlation_matrix + correlation_matrix.T) / 2
+    np.fill_diagonal(correlation_matrix, 1)
+
+    # Create labels
+    pattern_labels = [f'Pattern {i+1}' for i in range(size)]
+
+    # Create heatmap
+    fig = go.Figure(data=go.Heatmap(
+        z=correlation_matrix,
+        x=pattern_labels,
+        y=pattern_labels,
+        colorscale='Viridis',
+        showscale=True
+    ))
+
+    fig.update_layout(
+        title="Pattern Correlation Analysis",
+        xaxis_title="Quantum Patterns",
+        yaxis_title="Quantum Patterns",
+        height=400
+    )
+
+    return fig
 
 if __name__ == "__main__":
     render_pixie_stick_analysis()
