@@ -10,7 +10,8 @@ from components.downloads_manager import render_downloads_section
 from components.metrics_manager import MetricsManager
 from components.hash_decomposition import render_hash_decomposition_theory
 from components.pixie_stick_analysis import render_pixie_stick_analysis
-from components.krebs_engine import render_krebs_engine_analysis  # Added import
+from components.krebs_engine import render_krebs_engine_analysis
+from components.plasma_system import render_plasma_system  # Added import
 
 # Configure Streamlit page - this must be the first Streamlit command
 st.set_page_config(
@@ -106,8 +107,10 @@ def main():
             st.session_state.active_tab = "Network Architecture"
         if st.sidebar.button("📈 Pixie Stick Analysis", key="nav_pixie"):
             st.session_state.active_tab = "Pixie Stick Analysis"
-        if st.sidebar.button("🧪 Krebs Engine", key="nav_krebs"):  # Added button
+        if st.sidebar.button("🧪 Krebs Engine", key="nav_krebs"):
             st.session_state.active_tab = "Krebs Engine"
+        if st.sidebar.button("🌠 Plasma System", key="nav_plasma"):  # Added button
+            st.session_state.active_tab = "Plasma System"
         if st.sidebar.button("⬇️ Downloads", key="nav_downloads"):
             st.session_state.active_tab = "Downloads"
 
@@ -144,8 +147,10 @@ def main():
             render_network_architecture()
         elif st.session_state.active_tab == "Pixie Stick Analysis":
             render_pixie_stick_analysis()
-        elif st.session_state.active_tab == "Krebs Engine":  # Added condition
+        elif st.session_state.active_tab == "Krebs Engine":
             render_krebs_engine_analysis()
+        elif st.session_state.active_tab == "Plasma System":  # Added condition
+            render_plasma_system()
         elif st.session_state.active_tab == "Downloads":
             render_downloads_section()
 

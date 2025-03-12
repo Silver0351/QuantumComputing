@@ -121,7 +121,7 @@ def create_spacecraft_integration_diagram():
     return fig
 
 def create_energy_flow_diagram():
-    """Create a Sankey diagram showing energy flow through the system with efficiency metrics"""
+    """Create a Sankey diagram showing energy flow through the system"""
     # Define nodes with efficiency metrics
     nodes = {
         "Air Intake": {"efficiency": "95%", "throughput": "1.0 kW"},
