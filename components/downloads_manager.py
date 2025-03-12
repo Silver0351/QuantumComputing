@@ -29,7 +29,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="quantum_platform",
-    version="1.3.0",  # Updated version
+    version="1.4.0",  # Updated version for plasma system
     packages=find_packages(),
     install_requires=[
         'streamlit>=1.10.0',
@@ -64,7 +64,8 @@ def add_core_files(zf):
         'components/holographic_calc.py': os.path.join(current_dir, 'holographic_calc.py'),
         'components/hash_decomposition.py': os.path.join(current_dir, 'hash_decomposition.py'),
         'components/downloads_manager.py': os.path.join(current_dir, 'downloads_manager.py'),
-        'components/krebs_engine.py': os.path.join(current_dir, 'krebs_engine.py')  # Added Krebs Engine component
+        'components/krebs_engine.py': os.path.join(current_dir, 'krebs_engine.py'),
+        'components/plasma_system.py': os.path.join(current_dir, 'plasma_system.py')  # Added plasma system
     }
 
     for dest_path, src_path in core_files.items():
