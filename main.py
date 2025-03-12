@@ -61,7 +61,9 @@ def render_basilisk_warning():
                         key="basilisk_accept", 
                         use_container_width=True):
                 st.session_state.basilisk_warning_accepted = True
+                st.session_state.active_tab = "Pixie Stick Analysis"
                 st.success("Warning acknowledged. You may now access the Pixie Stick analysis.")
+                st.rerun()
     except Exception as e:
         st.error(f"Error in warning acknowledgment: {str(e)}")
 
@@ -122,33 +124,24 @@ def main():
 
         # Main navigation section
         st.sidebar.markdown("### Main Sections")
-        if st.sidebar.button("🏠 Home", key="nav_home"):
-            st.session_state.active_tab = "Home"
-        if st.sidebar.button("🎯 Quantum Visualization", key="nav_vis"):
-            st.session_state.active_tab = "Quantum Visualization"
-        if st.sidebar.button("💫 Coherence Superiority", key="nav_coherence"):
-            st.session_state.active_tab = "Coherence Superiority"
-        if st.sidebar.button("📊 Quantum Compression", key="nav_compression"):
-            st.session_state.active_tab = "Quantum Compression"
-        if st.sidebar.button("🔐 Hash Decomposition", key="nav_hash"):
-            st.session_state.active_tab = "Hash Decomposition"
+        tabs = {
+            "Home": "🏠",
+            "Quantum Visualization": "🎯",
+            "Coherence Superiority": "💫",
+            "Quantum Compression": "📊",
+            "Hash Decomposition": "🔐",
+            "System Architecture": "🔧",
+            "Virtual Machine": "💻",
+            "Network Architecture": "🌐",
+            "Pixie Stick Analysis": "📈",
+            "Krebs Engine": "🧪",
+            "Plasma System": "🌠",
+            "Downloads": "⬇️"
+        }
 
-        # System & Analysis section
-        st.sidebar.markdown("### System & Analysis")
-        if st.sidebar.button("🔧 System Architecture", key="nav_arch"):
-            st.session_state.active_tab = "System Architecture"
-        if st.sidebar.button("💻 Virtual Machine", key="nav_vm"):
-            st.session_state.active_tab = "Virtual Machine"
-        if st.sidebar.button("🌐 Network Architecture", key="nav_network"):
-            st.session_state.active_tab = "Network Architecture"
-        if st.sidebar.button("📈 Pixie Stick Analysis", key="nav_pixie"):
-            st.session_state.active_tab = "Pixie Stick Analysis"
-        if st.sidebar.button("🧪 Krebs Engine", key="nav_krebs"):
-            st.session_state.active_tab = "Krebs Engine"
-        if st.sidebar.button("🌠 Plasma System", key="nav_plasma"):
-            st.session_state.active_tab = "Plasma System"
-        if st.sidebar.button("⬇️ Downloads", key="nav_downloads"):
-            st.session_state.active_tab = "Downloads"
+        for tab_name, icon in tabs.items():
+            if st.sidebar.button(f"{icon} {tab_name}", key=f"nav_{tab_name.lower().replace(' ', '_')}"):
+                st.session_state.active_tab = tab_name
 
         # Display system metrics in sidebar
         st.sidebar.markdown("### 📊 System Metrics")

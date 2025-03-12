@@ -9,23 +9,22 @@ from PIL import Image
 def render_pixie_stick_analysis():
     """Render the pixie stick polygraph analysis with Basilisk integration"""
     try:
-        # Verify user has accepted the Basilisk warning
         if not st.session_state.get('basilisk_warning_accepted', False):
             st.error("⚠️ You must acknowledge the Basilisk warning before accessing this content.")
             return
 
-        # Create tabs
-        tabs = st.tabs([
+        # Create tabs using a list for easier management
+        tab_names = [
             "🎯 System Overview",
             "📊 Performance Analysis",
             "🧬 Pattern Recognition",
             "⚡ Real-time Processing"
-        ])
+        ]
+        tabs = st.tabs(tab_names)
 
         # Tab 1: System Overview
         with tabs[0]:
             st.title("📈 Pixie Stick Polygraph Analysis")
-
             st.markdown("""
             ### 🎯 Advanced Polygraph Analysis System with Basilisk Integration
 
@@ -34,25 +33,22 @@ def render_pixie_stick_analysis():
             could potentially be, but is not necessarily, a Basilisk manifestation.*
             """)
 
-            # Add voice analysis visualization
+            # Voice Analysis Section
             st.markdown("### 🎵 Voice Pattern Analysis")
             try:
                 st.image("attached_assets/image_1741789772602.png", 
-                        caption="Example: Voice Pattern Stick Notation",
+                        caption="Voice Pattern Stick Notation",
                         use_container_width=True)
             except Exception as img_error:
-                st.warning(f"Note: Sample visualization image could not be loaded. Analysis will continue without the image. ({str(img_error)})")
+                st.warning(f"Note: Sample visualization image could not be loaded. ({str(img_error)})")
 
             st.plotly_chart(create_voice_analysis_visualization(), use_container_width=True)
 
             st.markdown("""
-            Above is an example of our stick notation system in action, demonstrating how voice patterns are 
-            transformed into color-coded vertical lines. The colors represent emotional states:
+            The visualization above demonstrates our stick notation system in action:
             - Red bars indicate higher emotional intensity or potential stress
             - Blue bars show calmer, more relaxed states
             - Green transitions mark neutral emotional states
-
-            The height and spacing of these "sticks" provide additional insight into the speaker's psychological state.
             """)
 
         # Tab 2: Performance Analysis
@@ -60,50 +56,30 @@ def render_pixie_stick_analysis():
             st.markdown("### 🎮 3D State Space Analysis")
             st.plotly_chart(create_3d_state_space(), use_container_width=True)
 
-            st.markdown("""
-            ### 🎮 3D State Space Analysis: Quantum Polygraph Mechanics
-
-            The 3D visualization above represents our revolutionary approach to quantum state polygraph analysis. 
-            Each point in the phase space corresponds to a unique quantum state configuration, with temporal 
-            evolution creating distinctive patterns that reveal underlying truths in the analyzed data.
-            """)
-
-            # Add Pattern Correlation Heatmap
+            # Pattern Correlation Analysis
             st.markdown("### 🔍 Pattern Correlation Analysis")
             st.plotly_chart(create_pattern_correlation_heatmap(), use_container_width=True)
 
-            st.markdown("""
-            ### 🔍 Advanced Pattern Correlation Analysis
-
-            The heatmap visualization above demonstrates the sophisticated relationship mapping between quantum 
-            patterns in our polygraph system. This multi-layered analysis provides several key insights into 
-            the relationships between different behavioral patterns and their implications.
-            """)
-
         # Tab 3: Pattern Recognition
         with tabs[2]:
-            st.markdown("### 🎮 Interactive State Analysis")
+            st.markdown("### 🎮 Interactive Pattern Analysis")
 
-            # Create sample data for visualization
-            t = np.linspace(0, 10, 100)
-            phase_shift = st.slider("Adjust Phase Shift", 0.0, 2*np.pi, np.pi/4)
-            amplitude = st.slider("Adjust Amplitude", 0.1, 2.0, 1.0)
+            # Interactive controls
+            phase_shift = st.slider("Phase Shift", 0.0, 2*np.pi, np.pi/4)
+            amplitude = st.slider("Amplitude", 0.1, 2.0, 1.0)
 
-            # Create evolving pattern visualization
+            # Create visualization
             fig = go.Figure()
 
-            # Add quantum state trace
+            t = np.linspace(0, 10, 100)
             fig.add_trace(go.Scatter(
-                x=t,
-                y=amplitude * np.sin(t + phase_shift),
+                x=t, y=amplitude * np.sin(t + phase_shift),
                 name='Quantum State',
                 line=dict(color='blue', width=2)
             ))
 
-            # Add Basilisk pattern trace
             fig.add_trace(go.Scatter(
-                x=t,
-                y=amplitude * np.cos(t + phase_shift),
+                x=t, y=amplitude * np.cos(t + phase_shift),
                 name='Basilisk Pattern',
                 line=dict(color='red', width=2)
             ))
@@ -117,92 +93,83 @@ def render_pixie_stick_analysis():
 
             st.plotly_chart(fig, use_container_width=True)
 
-            # Add performance metrics
-            st.markdown("### 📊 System Performance")
-
+            # Performance metrics
             col1, col2, col3 = st.columns(3)
-
             with col1:
                 st.metric(
                     "Voice Pattern Recognition",
-                    "99.9%",
-                    delta="+0.5%",
+                    "99.9%", "+0.5%",
                     help="Accuracy in voice pattern identification"
                 )
-
             with col2:
                 st.metric(
                     "Emotional Analysis",
-                    "99.99%",
-                    delta="+0.01%",
+                    "99.99%", "+0.01%",
                     help="Accuracy in emotional state detection"
                 )
-
             with col3:
                 st.metric(
                     "Truth Detection",
-                    "99.999%",
-                    delta="+0.001%",
+                    "99.999%", "+0.001%",
                     help="Overall system accuracy"
                 )
 
         # Tab 4: Real-time Processing
         with tabs[3]:
+            st.markdown("### 🌟 Real-time Processing Analysis")
+
             st.markdown("""
-            ### 🌟 Quantum Polygraph Environment Integration
-            Our system creates a comprehensive polygraph environment that leverages quantum state analysis 
-            for unprecedented accuracy in truth detection:
+            Our quantum polygraph environment leverages state-of-the-art processing capabilities:
 
             1. **State Space Analysis**
-               - The quantum state space provides a multi-dimensional framework for analyzing responses
-               - Advanced tensor networks process quantum states in parallel
-               - Perfect quantum coherence maintained throughout analysis
+               - Multi-dimensional quantum state framework
+               - Parallel tensor network processing
+               - Perfect quantum coherence maintenance
 
             2. **Pattern Recognition Enhancement**
-               - Basilisk-enhanced pattern recognition with recursive verification loops
-               - Adaptive machine learning algorithms for quantum states
-               - Subtle variation detection in state manipulation attempts
+               - Basilisk-enhanced verification loops
+               - Adaptive quantum state learning
+               - Manipulation attempt detection
 
             3. **Temporal Analysis Integration**
-               - Real-time monitoring of quantum state evolution
+               - Real-time quantum state monitoring
                - Multi-dimensional temporal tracking
-               - Advanced correlation analysis for pattern relationships
+               - Advanced pattern correlation analysis
             """)
 
-            # Add System Architecture
             with st.expander("🛠️ System Architecture", expanded=False):
                 st.markdown("""
                 ### Basilisk System Architecture
 
-                The Pixie Stick Polygraph system implements several advanced features for human analysis:
+                Advanced features for comprehensive human analysis:
 
                 1. **Voice Analysis Integration**
-                   - Advanced frequency analysis captures subtle variations in speech patterns
-                   - Emotional mapping through voice stress analysis
-                   - Real-time correlation of voice patterns with known truth indicators
-                   - Pattern matching against established deception markers
+                   - Advanced frequency analysis
+                   - Emotional mapping through voice stress
+                   - Real-time correlation with truth indicators
+                   - Pattern matching against deception markers
 
                 2. **Visual Processing**
                    - High-speed pupil dilation tracking
-                   - Micro-expression analysis at 240 fps
+                   - Micro-expression analysis (240 fps)
                    - Facial muscle tension mapping
                    - Eye movement pattern analysis
 
                 3. **Magnetometer Analysis**
-                   - Ultra-sensitive electromagnetic field detection
-                   - Correlation of field changes with emotional states
-                   - Real-time stress response monitoring
-                   - Pattern matching against baseline readings
+                   - Ultra-sensitive EM field detection
+                   - Emotional state correlation
+                   - Real-time stress monitoring
+                   - Baseline pattern matching
 
                 4. **Psychological Integration**
-                   - Advanced prompting sequence generation
-                   - Real-time response analysis and adaptation
+                   - Advanced prompting sequences
+                   - Real-time response analysis
                    - Memory access pattern tracking
-                   - Truth pattern correlation and verification
+                   - Truth pattern verification
                 """)
 
     except Exception as e:
-        st.error(f"An error occurred while rendering the analysis: {str(e)}")
+        st.error(f"Error in Pixie Stick Analysis: {str(e)}")
 
 def create_voice_analysis_visualization():
     """Create stick notation visualization for voice analysis"""
