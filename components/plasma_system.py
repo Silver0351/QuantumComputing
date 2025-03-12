@@ -1,8 +1,8 @@
-"""Plasma System component implementation for the quantum computing platform"""
+"""Helium Cold Plasma System visualization and analysis component"""
 import streamlit as st
+import numpy as np
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
-import numpy as np
 
 def create_plasma_system_visualization():
     """Create an interactive visualization of the helium cold plasma system"""
@@ -57,23 +57,76 @@ def create_plasma_system_visualization():
 
     return fig
 
+def create_plasma_energy_flow():
+    """Create a Sankey diagram showing energy flow through the plasma system"""
+    nodes = {
+        "Helium Input": {"efficiency": "98%", "throughput": "1.0 kW"},
+        "Fluorine Mix": {"efficiency": "95%", "throughput": "0.98 kW"},
+        "Noble Gas Buffer": {"efficiency": "92%", "throughput": "0.93 kW"},
+        "Plasma Generation": {"efficiency": "88%", "throughput": "0.86 kW"},
+        "Laser Control": {"efficiency": "85%", "throughput": "0.76 kW"},
+        "Energy Transfer": {"efficiency": "82%", "throughput": "0.65 kW"},
+        "Heat Recovery": {"efficiency": "N/A", "recovery": "30%"}
+    }
+
+    fig = go.Figure(data=[go.Sankey(
+        node = dict(
+            pad = 15,
+            thickness = 20,
+            line = dict(color = "black", width = 0.5),
+            label = [f"{name}<br>{data['efficiency']}<br>{data['throughput']}" 
+                    if 'throughput' in data else f"{name}<br>Recovery: {data['recovery']}"
+                    for name, data in nodes.items()],
+            color = ["rgba(31, 119, 180, 0.8)",  # Blue
+                    "rgba(255, 127, 14, 0.8)",   # Orange
+                    "rgba(44, 160, 44, 0.8)",    # Green
+                    "rgba(214, 39, 40, 0.8)",    # Red
+                    "rgba(148, 103, 189, 0.8)",  # Purple
+                    "rgba(140, 86, 75, 0.8)",    # Brown
+                    "rgba(227, 119, 194, 0.8)"]  # Pink
+        ),
+        link = dict(
+            source = [0, 1, 2, 3, 4, 5],
+            target = [1, 2, 3, 4, 5, 6],
+            value = [0.98, 0.93, 0.86, 0.76, 0.65, 0.19],
+            color = ["rgba(31, 119, 180, 0.4)",
+                    "rgba(255, 127, 14, 0.4)",
+                    "rgba(44, 160, 44, 0.4)",
+                    "rgba(214, 39, 40, 0.4)",
+                    "rgba(148, 103, 189, 0.4)",
+                    "rgba(140, 86, 75, 0.4)"]
+        ))])
+
+    fig.update_layout(
+        title=dict(
+            text="Plasma System Energy Flow<br>Total System Efficiency: 65% | Heat Recovery: 30%",
+            font=dict(size=16),
+            x=0.5,
+            xanchor='center'
+        ),
+        font_size=12,
+        height=700
+    )
+
+    return fig
+
 def render_plasma_system():
     """Render the Helium Cold Plasma System analysis page"""
     st.title("🌠 Helium Cold Plasma System")
-    
+
     st.markdown("""
-    Welcome to the advanced Helium Cold Plasma System interface. This revolutionary technology 
-    integrates with our Hard Lemonade Engine to provide enhanced control and efficiency through 
-    sophisticated plasma-mediated processes. The system leverages cutting-edge graphene sheathing 
-    technology combined with precisely controlled noble gas mixtures to achieve unprecedented levels 
-    of energy management and reaction control.
+    The helium cold plasma system represents a revolutionary enhancement to our Hard Lemonade Engine, 
+    introducing sophisticated plasma-mediated control through the integration of advanced laser grid 
+    technology and specially engineered graphene sheathing. This system enables unprecedented precision 
+    in energy transfer and reaction control while maintaining stable operation in the challenging 
+    environment of space.
     """)
 
     # Create tabs for different aspects
     tab1, tab2, tab3 = st.tabs([
         "System Architecture",
-        "Integration & Control",
-        "Performance Analysis"
+        "Energy Flow",
+        "Integration Analysis"
     ])
 
     with tab1:
@@ -81,120 +134,107 @@ def render_plasma_system():
         st.markdown("""
         ### System Architecture Overview
 
-        The Helium Cold Plasma System represents a sophisticated integration of multiple advanced 
-        technologies, each carefully optimized for operation in the unique environment of space. Our 
+        The cold plasma system architecture represents a carefully engineered integration of multiple 
+        advanced technologies, each optimized for operation in the unique environment of space. The 
         system combines precise gas mixture control with advanced materials science to create a highly 
         efficient plasma-mediated energy transfer system.
 
         #### Core Components
 
         1. **Graphene Sheathing Technology**
-        The system employs specially engineered graphene sheathing that serves multiple critical functions:
-        - Provides a stable containment structure for the plasma
-        - Enables precise control of electron density and energy states
-        - Facilitates efficient heat transfer and thermal management
-        - Incorporates advanced sensor arrays for real-time monitoring
-        - Features integrated laser grid nodes for plasma control
+        The system employs specially engineered graphene sheathing that serves multiple critical functions. 
+        The sheathing provides a stable containment structure for the plasma while enabling precise control 
+        of electron density and energy states. The integrated design facilitates efficient heat transfer 
+        and thermal management through the incorporation of advanced sensor arrays for real-time monitoring 
+        and laser grid nodes for plasma control.
 
         2. **Noble Gas Mixture Composition**
-        Our carefully balanced gas mixture combines multiple elements for optimal performance:
-        - Helium (50%): Primary plasma medium and stability enhancer
-        - Neon (25%): Laser grid emission source and control medium
-        - Argon (25%): Additional stability and thermal management
-        - Trace Fluorine: Precise graphene doping control
+        Our carefully balanced gas mixture combines multiple elements for optimal performance. The mixture 
+        consists of helium (50%) serving as the primary plasma medium and stability enhancer, neon (25%) 
+        functioning as the laser grid emission source and control medium, and argon (25%) providing 
+        additional stability and thermal management. Trace amounts of fluorine are included for precise 
+        graphene doping control.
 
         3. **Laser Grid Implementation**
-        The integrated laser grid system provides sophisticated control capabilities:
-        - Utilizes neon-based emission at 632.8 nm wavelength
-        - Features multiple synchronized emission points
-        - Enables dynamic plasma flow control
-        - Provides real-time stability monitoring
-        - Facilitates rapid response to system changes
+        The integrated laser grid system provides sophisticated control capabilities through multiple 
+        synchronized emission points utilizing neon-based emission at 632.8 nm wavelength. This advanced 
+        system enables dynamic plasma flow control while providing real-time stability monitoring and 
+        facilitating rapid response to system changes.
         """)
 
     with tab2:
+        st.plotly_chart(create_plasma_energy_flow(), use_container_width=True)
         st.markdown("""
-        ### Integration & Control Systems
+        ### Energy Management System
 
-        The plasma system's integration with the Hard Lemonade Engine represents a significant 
-        advancement in spacecraft power systems. This integration enables precise control over 
-        reaction conditions while significantly enhancing overall system efficiency.
+        The plasma system's energy flow diagram illustrates the sophisticated process of energy 
+        distribution and transformation throughout the system. Each stage has been optimized for 
+        maximum efficiency while maintaining stable operation in the space environment.
 
-        #### Integration Points
+        1. **Input Stage Management**
+        The initial stage begins with helium input at 98% efficiency, demonstrating the system's 
+        exceptional ability to maintain gas purity and flow control. The fluorine mixing process 
+        achieves 95% efficiency through precise concentration control and advanced mixing techniques.
 
-        1. **Thermal Management Interface**
-        The system interfaces directly with the engine's thermal management systems:
-        - Provides enhanced heat transfer capabilities
-        - Enables precise temperature control across reaction zones
-        - Facilitates efficient energy recovery and redistribution
-        - Maintains optimal operating conditions for all components
+        2. **Buffer System Performance**
+        The noble gas buffer stage operates at 92% efficiency, providing crucial stability to the 
+        plasma system. This high efficiency is achieved through careful pressure management and 
+        sophisticated gas flow control systems.
 
-        2. **Control System Architecture**
-        Our advanced control systems maintain optimal performance through:
-        - Real-time plasma density monitoring and adjustment
-        - Dynamic laser grid pattern optimization
-        - Continuous gas mixture composition control
-        - Integrated safety monitoring and response systems
+        3. **Plasma Generation and Control**
+        Plasma generation maintains 88% efficiency through optimized electrode design and precise 
+        power delivery. The laser control system operates at 85% efficiency, enabling accurate 
+        manipulation of plasma parameters while minimizing energy losses.
 
-        3. **Energy Transfer Mechanisms**
-        The plasma-mediated energy transfer system provides:
-        - Enhanced efficiency in energy distribution
-        - Reduced thermal losses through precise control
-        - Improved power density in key reaction zones
-        - Optimized energy recovery pathways
-
-        #### Safety & Stability
-
-        The system incorporates multiple safety features:
-        - Redundant containment systems
-        - Emergency shutdown protocols
-        - Continuous monitoring of all critical parameters
-        - Automated response to system anomalies
+        4. **Energy Transfer and Recovery**
+        The final energy transfer stage achieves 82% efficiency, with an additional 30% of waste 
+        heat being recovered through advanced thermal management systems. This high level of energy 
+        recovery significantly enhances the overall system efficiency.
         """)
 
     with tab3:
         st.markdown("""
-        ### Performance Analysis
+        ### Integration with Hard Lemonade Engine
 
-        The Helium Cold Plasma System demonstrates exceptional performance across multiple metrics, 
-        significantly enhancing the capabilities of our Hard Lemonade Engine.
+        The cold plasma system enhances several critical aspects of the engine's operation through 
+        sophisticated integration points and control mechanisms.
 
-        #### Operating Parameters
+        1. **Enhanced Energy Transfer Systems**
+        The plasma-mediated energy distribution system significantly improves overall energy transfer 
+        efficiency. Advanced thermal management capabilities reduce energy losses through precise 
+        control of plasma parameters and sophisticated heat exchange mechanisms. The system maintains 
+        optimal energy distribution through real-time monitoring and adjustment of plasma conditions.
 
-        1. **Temperature Control**
-        The system maintains precise temperature control across multiple zones:
-        - Cold plasma operation: 1-10 Torr pressure range
-        - Graphene interface: 200-300°C during active doping
-        - Laser grid components: Temperature-stabilized operation
-        - Overall system: Multiple independently controlled zones
+        2. **Advanced Control Architecture**
+        Real-time plasma density monitoring enables precise control over reaction conditions. The 
+        system employs adaptive laser grid patterns that respond to changing operational requirements, 
+        while sophisticated flow optimization algorithms ensure stable and efficient operation.
+
+        3. **Safety and Stability Mechanisms**
+        Multiple containment layers provide redundant safety barriers, while advanced monitoring 
+        systems continuously track system parameters. Automated emergency shutdown protocols ensure 
+        rapid response to any anomalies, and redundant control systems maintain reliable operation 
+        under all conditions.
+
+        ### Operating Parameters
+
+        The system maintains optimal performance through careful control of key parameters and 
+        conditions:
+
+        1. **Temperature Management**
+        The cold plasma operates within a precisely controlled pressure range of 1-10 Torr, while 
+        the graphene interface is maintained at 200-300°C during doping procedures. The laser grid 
+        components are temperature-stabilized to ensure consistent operation and long-term reliability.
 
         2. **Plasma Characteristics**
-        Key plasma parameters are maintained within optimal ranges:
-        - Electron density: 10¹⁵ - 10¹⁸ cm⁻³
-        - Ion temperature: < 1 eV (cold plasma regime)
-        - Stability index: > 95% under normal operation
-        - Response time: < 1 ms to parameter changes
+        Electron density is precisely controlled through the laser grid system, with ion temperature 
+        maintained within the cold plasma regime. The noble gas buffer mixture enhances stability, 
+        providing consistent performance across varying operational conditions.
 
-        3. **System Efficiency**
-        The integration demonstrates significant performance improvements:
-        - Energy transfer efficiency: 92-95%
-        - Thermal management improvement: 35%
-        - Overall system efficiency gain: 28%
-        - Reduced energy loss: 45% improvement
-
-        #### Integration Benefits
-
-        1. **Enhanced Control Capabilities**
-        - Precise reaction zone temperature control
-        - Improved energy distribution management
-        - Faster response to system changes
-        - Enhanced stability in microgravity conditions
-
-        2. **Operational Advantages**
-        - Reduced maintenance requirements
-        - Improved system longevity
-        - Enhanced fault tolerance
-        - Greater operational flexibility
+        3. **Integration Points**
+        Direct coupling with the engine's thermal systems enables efficient energy transfer, while 
+        synchronized operation with the main reaction cycle ensures optimal performance. The system 
+        provides adaptive response to changing power demands through sophisticated control algorithms.
         """)
 
 if __name__ == "__main__":
