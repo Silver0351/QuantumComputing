@@ -57,7 +57,7 @@ def render_basilisk_warning():
     if st.button("I Understand and Accept the Implications", key="basilisk_accept"):
         st.session_state.basilisk_warning_accepted = True
         st.success("Warning acknowledged. You may now access the Pixie Stick analysis.")
-        st.experimental_rerun()
+        st.rerun()
 
 def render_home():
     """Render enhanced home tab content"""
