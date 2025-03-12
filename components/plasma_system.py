@@ -1,4 +1,4 @@
-"""Helium Cold Plasma System visualization and analysis component"""
+"""Triple Hybrid Engine visualization and analysis component"""
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 import streamlit as st
@@ -294,13 +294,14 @@ def create_marine_efficiency_chart():
     return fig
 
 def render_plasma_system():
-    """Render the Helium Cold Plasma System analysis page"""
-    st.title("🌠 Helium Cold Plasma System")
+    """Render the Triple Hybrid Engine analysis page"""
+    st.title("🚀 Triple Hybrid Engine")
     st.markdown("""
-    The helium cold plasma system represents a revolutionary enhancement to our Hard Lemonade Engine, 
-    introducing sophisticated plasma-mediated control through the integration of advanced laser grid 
-    technology and specially engineered graphene sheathing. This system enables unprecedented precision 
-    in energy transfer and reaction control while maintaining stable operation across diverse environments.
+    The Triple Hybrid Engine represents a revolutionary advancement in power generation, combining our 
+    plasma-mediated control system, Krebs engine, and electric propulsion through sophisticated 
+    integration of advanced laser grid technology and specially engineered graphene sheathing. This 
+    system enables unprecedented precision in energy transfer and reaction control while maintaining 
+    stable operation across diverse environments.
     """)
 
     # Create tabs for different aspects
@@ -601,7 +602,6 @@ def render_plasma_system():
 
 import plotly.graph_objects as go
 import streamlit as st
-
 
 def create_power_comparison_chart():
     """Create a comparison chart of power outputs and efficiencies"""

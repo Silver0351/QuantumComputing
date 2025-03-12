@@ -122,8 +122,8 @@ def main():
             st.session_state.active_tab = "Pixie Stick Analysis"
         if st.sidebar.button("🧪 Krebs Engine", key="nav_krebs"):
             st.session_state.active_tab = "Krebs Engine"
-        if st.sidebar.button("🌠 Plasma System", key="nav_plasma"):
-            st.session_state.active_tab = "Plasma System"
+        if st.sidebar.button("🚀 Triple Hybrid Engine", key="nav_hybrid"):  # Updated name and icon
+            st.session_state.active_tab = "Triple Hybrid Engine"
         if st.sidebar.button("⬇️ Downloads", key="nav_downloads"):
             st.session_state.active_tab = "Downloads"
 
@@ -178,7 +178,7 @@ def main():
             render_pixie_stick_analysis()
         elif st.session_state.active_tab == "Krebs Engine":
             render_krebs_engine_analysis()
-        elif st.session_state.active_tab == "Plasma System":
+        elif st.session_state.active_tab == "Triple Hybrid Engine":  # Updated name
             render_plasma_system()
         elif st.session_state.active_tab == "Downloads":
             render_downloads_section()
