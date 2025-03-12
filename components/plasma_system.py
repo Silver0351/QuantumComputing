@@ -160,10 +160,159 @@ def create_power_comparison_chart():
 
     return fig
 
+def create_vehicle_power_comparison():
+    """Create a comparison chart of vehicle power outputs"""
+    fig = go.Figure()
+
+    vehicle_types = [
+        "Standard EV",
+        "Performance EV",
+        "ICE Sports Car",
+        "Plasma-Enhanced EV",
+        "Plasma Hybrid"
+    ]
+
+    horsepower = [400, 600, 550, 800, 750]
+    torque = [480, 720, 580, 920, 1100]
+
+    # Add bars for horsepower
+    fig.add_trace(go.Bar(
+        name='Horsepower',
+        x=vehicle_types,
+        y=horsepower,
+        marker_color='rgba(50,150,255,0.8)'
+    ))
+
+    # Add line for torque
+    fig.add_trace(go.Scatter(
+        name='Torque (lb-ft)',
+        x=vehicle_types,
+        y=torque,
+        yaxis='y2',
+        mode='lines+markers',
+        line=dict(color='rgba(255,100,100,0.8)', width=3),
+        marker=dict(size=10)
+    ))
+
+    fig.update_layout(
+        title="Vehicle Power Output Comparison",
+        yaxis=dict(title="Horsepower"),
+        yaxis2=dict(
+            title="Torque (lb-ft)",
+            overlaying='y',
+            side='right'
+        ),
+        barmode='group',
+        height=500
+    )
+
+    return fig
+
+def create_aircraft_thrust_comparison():
+    """Create a comparison chart of aircraft thrust capabilities"""
+    fig = go.Figure()
+
+    # Define categories and values
+    categories = [
+        "Standard Turbofan",
+        "Advanced Turbofan",
+        "Military Engine",
+        "Plasma-Enhanced Commercial",
+        "Plasma-Enhanced Military"
+    ]
+
+    thrust = [85000, 95000, 75000, 115000, 98000]  # In pounds
+    efficiency = [60, 65, 58, 85, 82]  # In percentage
+
+    # Create the bar chart for thrust
+    fig.add_trace(go.Bar(
+        name='Maximum Thrust (lbs)',
+        x=categories,
+        y=thrust,
+        marker_color='rgba(50,150,255,0.8)'
+    ))
+
+    # Add line for efficiency
+    fig.add_trace(go.Scatter(
+        name='Thermal Efficiency (%)',
+        x=categories,
+        y=efficiency,
+        yaxis='y2',
+        mode='lines+markers',
+        line=dict(color='rgba(255,100,100,0.8)', width=3),
+        marker=dict(size=10)
+    ))
+
+    fig.update_layout(
+        title="Aircraft Engine Performance Comparison",
+        yaxis=dict(title="Maximum Thrust (lbs)"),
+        yaxis2=dict(
+            title="Thermal Efficiency (%)",
+            overlaying='y',
+            side='right'
+        ),
+        barmode='group',
+        height=500
+    )
+
+    return fig
+
+def create_energy_consumption_radar():
+    """Create a radar chart comparing energy consumption metrics"""
+    fig = go.Figure()
+
+    # Categories for comparison
+    categories = [
+        "Power Density",
+        "Thermal Efficiency",
+        "Energy Recovery",
+        "Heat Management",
+        "Response Time",
+        "Emissions Control"
+    ]
+
+    # Add traces for different systems
+    fig.add_trace(go.Scatterpolar(
+        r=[60, 35, 40, 45, 70, 30],
+        theta=categories,
+        name='Traditional ICE',
+        fill='toself',
+        line=dict(color='rgba(50,50,255,0.6)')
+    ))
+
+    fig.add_trace(go.Scatterpolar(
+        r=[75, 85, 80, 70, 90, 95],
+        theta=categories,
+        name='Electric System',
+        fill='toself',
+        line=dict(color='rgba(50,255,50,0.6)')
+    ))
+
+    fig.add_trace(go.Scatterpolar(
+        r=[95, 92, 90, 95, 95, 98],
+        theta=categories,
+        name='Plasma-Enhanced',
+        fill='toself',
+        line=dict(color='rgba(255,50,50,0.6)')
+    ))
+
+    fig.update_layout(
+        title="System Performance Metrics Comparison",
+        polar=dict(
+            radialaxis=dict(
+                visible=True,
+                range=[0, 100]
+            )
+        ),
+        showlegend=True,
+        height=600
+    )
+
+    return fig
+
 def render_plasma_system():
     """Render the Helium Cold Plasma System analysis page"""
     st.title("🌠 Helium Cold Plasma System")
-
     st.markdown("""
     The helium cold plasma system represents a revolutionary enhancement to our Hard Lemonade Engine, 
     introducing sophisticated plasma-mediated control through the integration of advanced laser grid 
@@ -509,7 +658,11 @@ def render_plasma_system():
         power generation solution that can be adapted for terrestrial applications in current vehicles and 
         aircraft. This combined system offers unprecedented improvements in power generation and efficiency 
         while maintaining practical implementation possibilities.
+        """)
 
+        st.plotly_chart(create_vehicle_power_comparison(), use_container_width=True)
+
+        st.markdown("""
         #### Automotive Applications
 
         1. **Implementation in Electric Vehicles**
@@ -546,9 +699,12 @@ def render_plasma_system():
           over conventional hybrid systems.
         - Power Density: Achieves 7.8 kW/kg power density while maintaining 92% thermal efficiency, 
           significantly outperforming traditional hybrid powertrains that typically achieve 3.5-4.0 kW/kg.
+        """)
 
+        st.plotly_chart(create_aircraft_thrust_comparison(), use_container_width=True)
+
+        st.markdown("""
         #### Aircraft Implementation
-
         1. **Commercial Aviation Applications**
         The integration of the plasma-enhanced Hard Lemonade Engine with commercial aircraft propulsion 
         systems creates a transformative leap in aviation technology. The system combines a modified 
@@ -579,6 +735,18 @@ def render_plasma_system():
           avionics and weapons systems, double the capacity of conventional engines.
         - Thermal Signature: Infrared signature reduced by 75% through plasma-mediated exhaust 
           gas management and advanced heat distribution systems.
+        """)
+
+        st.plotly_chart(create_energy_consumption_radar(), use_container_width=True)
+
+        st.markdown("""
+        #### Energy Consumption Analysis
+
+        The radar chart above illustrates the comprehensive performance advantages of our plasma-enhanced 
+        system across multiple critical metrics. Each axis represents a key performance indicator, with 
+        higher values indicating better performance. The plasma-enhanced system shows superior performance 
+        in all categories, particularly in power density and thermal efficiency, where it achieves near-
+        perfect scores.
 
         #### Energy Input Requirements
 
@@ -653,5 +821,5 @@ def render_plasma_system():
         as a groundbreaking advancement in transportation power systems.
         """)
 
-if __name__ == "__main__":
-    render_plasma_system()
+    if __name__ == "__main__":
+        render_plasma_system()
