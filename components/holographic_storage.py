@@ -10,44 +10,30 @@ def create_2d_tensor_matrix():
         # Create figure for branching pattern
         fig = go.Figure()
 
-        # Define board positions with more vertical layout
-        boards = [
-            {'x': 0, 'y': 4},     # Top board
-            {'x': -2, 'y': 0},    # Bottom left
-            {'x': 0, 'y': -2},    # Bottom center
-            {'x': 2, 'y': 0},     # Bottom right
-        ]
+        # Add top matrix with clear grid and transitions
+        top_x = 0
+        top_y = 4
 
-        # Create each board with 4x4 grid
-        for board in boards:
-            base_x = board['x'] * 4  # Adjusted spacing
-            base_y = board['y'] * 4
+        # Create top grid with enhanced visibility
+        for i in range(4):
+            for j in range(4):
+                fig.add_shape(
+                    type="rect",
+                    x0=i, y0=j+top_y, 
+                    x1=i+1, y1=j+1+top_y,
+                    fillcolor='rgba(40,40,40,0.3)',
+                    line=dict(color="white", width=1),
+                )
 
-            # Add grid cells
-            for i in range(4):
-                for j in range(4):
-                    fillcolor = 'rgba(40,40,40,0.3)'
-                    if (i + j) % 2 == 0:
-                        fillcolor = 'rgba(50,50,50,0.3)'
-
-                    fig.add_shape(
-                        type="rect",
-                        x0=base_x + i, y0=base_y + j,
-                        x1=base_x + i + 1, y1=base_y + j + 1,
-                        fillcolor=fillcolor,
-                        line=dict(color="white", width=1),
-                    )
-
-        # Add state labels and transitions in top board
-        top_board = boards[0]
-        top_x = top_board['x'] * 4
-        top_y = top_board['y'] * 4
-
-        # Add labels for top board
+        # Add state labels
         labels = {
-            (top_x, top_y + 3): "O₁",
-            (top_x, top_y + 2): "O₂",
+            (0, top_y+3): "O₁",
+            (0, top_y+2): "O₂",
+            (2, top_y+3): "A₁",
+            (3, top_y+3): "A₂",
+            (3, top_y+2): "A₃"
         }
+
         for (x, y), label in labels.items():
             fig.add_annotation(
                 x=x + 0.5, y=y + 0.5,
@@ -56,33 +42,55 @@ def create_2d_tensor_matrix():
                 font=dict(size=14, color='white')
             )
 
-        # Add state transitions in top board
-        state_transitions = [
-            {'start': [top_x + 1, top_y + 2], 'end': [top_x + 2, top_y + 2], 'color': 'rgba(255,165,0,0.8)'},  # Orange
-            {'start': [top_x + 1, top_y + 1], 'end': [top_x + 2, top_y + 1], 'color': 'rgba(30,144,255,0.8)'},  # Blue
-            {'start': [top_x - 1, top_y + 1], 'end': [top_x, top_y + 2], 'color': 'rgba(50,205,50,0.8)'},      # Green
+        # State transitions with enhanced color coding
+        transitions = [
+            {'start': [1, top_y+3], 'end': [2, top_y+3], 'color': 'rgba(255,165,0,0.8)'},  # Orange
+            {'start': [1, top_y+2], 'end': [2, top_y+2], 'color': 'rgba(30,144,255,0.8)'},  # Blue
+            {'start': [0, top_y+1], 'end': [1, top_y+2], 'color': 'rgba(50,205,50,0.8)'},   # Green
         ]
 
-        for trans in state_transitions:
+        for trans in transitions:
             fig.add_shape(
                 type="path",
                 path=f"M {trans['start'][0]+0.5},{trans['start'][1]+0.5} L {trans['end'][0]+0.5},{trans['end'][1]+0.5}",
                 line=dict(color=trans['color'], width=3),
             )
 
-        # Add branching arrows
+        # Add branching matrices with precise positioning
+        branch_positions = [
+            {'x': -8, 'y': 0},   # Left
+            {'x': 0, 'y': -4},   # Center
+            {'x': 8, 'y': 0},    # Right
+        ]
+
+        # Create branch grids
+        for pos in branch_positions:
+            for i in range(4):
+                for j in range(4):
+                    fig.add_shape(
+                        type="rect",
+                        x0=pos['x']+i, y0=pos['y']+j,
+                        x1=pos['x']+i+1, y1=pos['y']+j+1,
+                        fillcolor='rgba(40,40,40,0.3)',
+                        line=dict(color="white", width=1),
+                    )
+
+        # Add connecting arrows with enhanced visual effect
         arrows = [
-            # From top to bottom branches
-            {'start': [0, 14], 'end': [-8, 2], 'color': 'rgba(147,112,219,0.8)'},  # Left branch
-            {'start': [0, 14], 'end': [0, -6], 'color': 'rgba(147,112,219,0.8)'},  # Center branch
-            {'start': [0, 14], 'end': [8, 2], 'color': 'rgba(147,112,219,0.8)'},   # Right branch
+            {'start': [0, top_y], 'end': [-8, 2], 'color': 'rgba(147,112,219,0.8)'},    # Left branch
+            {'start': [0, top_y], 'end': [0, -2], 'color': 'rgba(147,112,219,0.8)'},    # Center branch
+            {'start': [0, top_y], 'end': [8, 2], 'color': 'rgba(147,112,219,0.8)'},     # Right branch
         ]
 
         for arrow in arrows:
-            # Add arrow path
+            # Add gradient effect to arrows
+            points = np.linspace(0, 1, 100)
+            x = np.interp(points, [0, 1], [arrow['start'][0], arrow['end'][0]])
+            y = np.interp(points, [0, 1], [arrow['start'][1], arrow['end'][1]])
+
+            # Main arrow line with gradient
             fig.add_trace(go.Scatter(
-                x=[arrow['start'][0], arrow['end'][0]],
-                y=[arrow['start'][1], arrow['end'][1]],
+                x=x, y=y,
                 mode='lines',
                 line=dict(
                     color=arrow['color'],
@@ -90,7 +98,8 @@ def create_2d_tensor_matrix():
                 ),
                 showlegend=False
             ))
-            # Add arrow head
+
+            # Arrow head
             fig.add_trace(go.Scatter(
                 x=[arrow['end'][0]],
                 y=[arrow['end'][1]],
@@ -103,6 +112,7 @@ def create_2d_tensor_matrix():
                 showlegend=False
             ))
 
+        # Layout configuration
         fig.update_layout(
             title=dict(
                 text="4D Tensor State Network",
