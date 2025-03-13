@@ -711,7 +711,7 @@ def render_holographic_storage():
 
         - **Resource Allocation**
             The 3D visualization guides system optimization through sophisticated resource management 
-            strategies. High-connectivity regions support intensive quantum operations through enhanced 
+            strategies. High-connectivity regions support intensive quantum operations through enhanced <previous_generation>
             coupling and multiple parallel channels. Isolated regions provide stable storage zones through controlled isolation and reduced environmental interaction. Intermediate zones 
             facilitate state preparation through carefully controlled quantum operations, while 
             boundary regions implement error correction through topological protection.
@@ -740,23 +740,18 @@ def render_holographic_storage():
         # Display thin film interference section
         st.header("Thin Film Interference Storage Medium")
 
-        # Create two columns for the visualization
-        col1, col2 = st.columns(2)
+        # Display the updated visualization with proper layout
+        st.image("attached_assets/image_1741896464228.png", 
+                caption="Thin Film Interference Pattern and Quantum State Encoding",
+                use_container_width=True)
 
-        with col1:
-            # Display the interference pattern
-            st.image("attached_assets/image_1741892159791.png", 
-                    caption="Thin Film Interference Pattern",
-                    use_column_width=True)
-
-        with col2:
-            # Add descriptive text for the visualization
-            st.markdown("""
-            **Key Components:**
-            1. Interference Layers
-            2. Quantum State Encoding
-            3. Pattern Formation
-            """)
+        # Add the informational text below the image
+        st.markdown("""
+        **Key Components:**
+        1. **Interference Layers**: Precisely engineered quantum optical interfaces
+        2. **Quantum State Encoding**: Advanced phase-space pattern formation
+        3. **Pattern Formation**: Controlled interference for data storage
+        """)
 
         st.markdown("""
         Our holographic storage system leverages advanced thin film interference patterns to achieve 
