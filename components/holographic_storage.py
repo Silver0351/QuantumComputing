@@ -8,18 +8,18 @@ def create_2d_tensor_matrix():
         fig = go.Figure()
 
         # Create top grid with enhanced visibility
-        top_y = 4
+        top_y = 6  # Increased spacing
         for i in range(4):
             for j in range(4):
                 fig.add_shape(
                     type="rect",
                     x0=i, y0=j+top_y, 
                     x1=i+1, y1=j+1+top_y,
-                    fillcolor='rgba(30,30,30,0.4)',  # Enhanced contrast
+                    fillcolor='rgba(30,30,30,0.4)',
                     line=dict(color="white", width=1),
                 )
 
-        # Add state labels with enhanced visibility and descriptive names
+        # Add state labels with enhanced visibility and spacing
         labels = {
             (0, top_y+3): "Ω₁",  # Origin state 1
             (0, top_y+2): "Ω₂",  # Origin state 2
@@ -34,17 +34,14 @@ def create_2d_tensor_matrix():
                 y=y + 0.5,
                 text=label,
                 showarrow=False,
-                font=dict(size=16, color='white')  # Increased font size
+                font=dict(size=16, color='white')
             )
 
-        # Add colored stick notations with enhanced visibility, meaning and interpolation
+        # Add colored stick notations with improved spacing
         stick_patterns = [
-            {'x': 1, 'y': top_y+3, 'color': 'rgba(255,140,0,0.95)', 'angle': 45, 'label': 'Energy Transfer',
-             'desc': 'High-energy quantum tunneling pathway'},
-            {'x': 1, 'y': top_y+2, 'color': 'rgba(30,144,255,0.95)', 'angle': -45, 'label': 'Phase Coherence',
-             'desc': 'Stable phase relationship channel'},
-            {'x': 2, 'y': top_y+2, 'color': 'rgba(50,205,50,0.95)', 'angle': 45, 'label': 'Entanglement',
-             'desc': 'Quantum correlation pathway'}
+            {'x': 1, 'y': top_y+3, 'color': 'rgba(255,140,0,0.95)', 'angle': 45, 'label': 'Energy Transfer'},
+            {'x': 1, 'y': top_y+2, 'color': 'rgba(30,144,255,0.95)', 'angle': -45, 'label': 'Phase Coherence'},
+            {'x': 2, 'y': top_y+2, 'color': 'rgba(50,205,50,0.95)', 'angle': 45, 'label': 'Entanglement'}
         ]
 
         for pattern in stick_patterns:
@@ -69,22 +66,22 @@ def create_2d_tensor_matrix():
                 showlegend=False
             ))
 
-            # Add enhanced labels with descriptions
+            # Add labels with better spacing
             fig.add_annotation(
                 x=x + 0.5,
-                y=y + 0.3,
-                text=f"{pattern['label']}<br>{pattern['desc']}",
+                y=y + 0.7,  # Increased vertical spacing
+                text=pattern['label'],
                 showarrow=False,
                 font=dict(size=12, color=pattern['color'])
             )
 
-        # Add branching matrices with precise positioning and meaning
+        # Add branching matrices with improved spacing
         branch_positions = [
-            {'x': -8, 'y': 0, 'label': 'Storage Region A', 'desc': 'Primary quantum state storage'},
-            {'x': 0, 'y': -4, 'label': 'Processing Hub', 'desc': 'Central quantum operations'},
-            {'x': 8, 'y': 0, 'label': 'Storage Region B', 'desc': 'Secondary quantum state storage'},
-            {'x': -4, 'y': -2, 'label': 'Transfer Node A', 'desc': 'State transition control'},
-            {'x': 4, 'y': -2, 'label': 'Transfer Node B', 'desc': 'Coherence preservation'}
+            {'x': -8, 'y': 0, 'label': 'Storage Region A'},
+            {'x': 0, 'y': -6, 'label': 'Processing Hub'},  # Increased vertical spacing
+            {'x': 8, 'y': 0, 'label': 'Storage Region B'},
+            {'x': -4, 'y': -3, 'label': 'Transfer Node A'},  # Adjusted spacing
+            {'x': 4, 'y': -3, 'label': 'Transfer Node B'}    # Adjusted spacing
         ]
 
         # Create branch grids with enhanced visibility
@@ -95,57 +92,17 @@ def create_2d_tensor_matrix():
                         type="rect",
                         x0=pos['x']+i, y0=pos['y']+j,
                         x1=pos['x']+i+1, y1=pos['y']+j+1,
-                        fillcolor='rgba(30,30,30,0.4)',  # Enhanced contrast
+                        fillcolor='rgba(30,30,30,0.4)',
                         line=dict(color="white", width=1),
                     )
 
-            # Add enhanced region labels with descriptions
+            # Add region labels with improved spacing
             fig.add_annotation(
                 x=pos['x'] + 2,
-                y=pos['y'] - 0.8,
-                text=f"{pos['label']}<br>{pos['desc']}",
+                y=pos['y'] - 1.5,  # Increased spacing
+                text=pos['label'],
                 showarrow=False,
-                font=dict(size=12, color='white')
-            )
-
-        # Add state transition paths with gradient effects and enhanced meaning
-        transitions = [
-            {'start': [-8, 0], 'end': [-4, -2], 'color': 'rgba(255,140,0,0.95)', 'label': 'Energy Transfer',
-             'desc': 'Quantum tunneling pathway'},
-            {'start': [-4, -2], 'end': [0, -4], 'color': 'rgba(30,144,255,0.95)', 'label': 'Phase Coherence',
-             'desc': 'Stable phase channel'},
-            {'start': [0, -4], 'end': [4, -2], 'color': 'rgba(50,205,50,0.95)', 'label': 'Entanglement',
-             'desc': 'Correlation pathway'},
-            {'start': [4, -2], 'end': [8, 0], 'color': 'rgba(147,112,219,0.95)', 'label': 'Complex Transition',
-             'desc': 'Multi-state evolution'}
-        ]
-
-        # Add transitions with gradient effects and enhanced labels
-        for trans in transitions:
-            # Add smooth gradient effect for transitions
-            points = np.linspace(0, 1, 100)
-            x = np.interp(points, [0, 1], [trans['start'][0], trans['end'][0]])
-            y = np.interp(points, [0, 1], [trans['start'][1], trans['end'][1]])
-
-            fig.add_trace(go.Scatter(
-                x=x, y=y,
-                mode='lines',
-                line=dict(
-                    color=trans['color'],
-                    width=4,
-                ),
-                showlegend=False
-            ))
-
-            # Add enhanced transition labels with descriptions
-            mid_x = (trans['start'][0] + trans['end'][0]) / 2
-            mid_y = (trans['start'][1] + trans['end'][1]) / 2
-            fig.add_annotation(
-                x=mid_x,
-                y=mid_y + 0.2,
-                text=f"{trans['label']}<br>{trans['desc']}",
-                showarrow=False,
-                font=dict(size=12, color=trans['color'])
+                font=dict(size=14, color='white')
             )
 
         # Update layout with enhanced visibility and space
@@ -410,13 +367,6 @@ def render_holographic_storage():
 
         st.title("💎 Holographic Storage System")
 
-        st.markdown("""
-        Our advanced holographic storage system represents a revolutionary approach to quantum data storage, 
-        combining sophisticated quantum mechanics with cutting-edge optical technologies. Through innovative 
-        integration of quantum state manipulation and advanced optical interference patterns, we achieve 
-        unprecedented storage density and access speeds.
-        """)
-
         # Display tensor network visualization with enhanced explanation
         st.header("4D Tensor State Network")
         st.markdown("""
@@ -424,6 +374,7 @@ def render_holographic_storage():
         interplay between quantum states through sophisticated color-coded relationships and multi-dimensional 
         transitions. This advanced visualization system provides deep insights into the quantum interactions 
         that enable our high-density storage capabilities:
+        
         
 
         **Color-Coded Quantum Pathways:**
@@ -488,98 +439,6 @@ def render_holographic_storage():
            - Diagonal orange lines show high-energy state transitions
            - Crossed blue lines indicate phase-locked relationships
            - Parallel green lines represent entanglement channels
-        """)
-
-        st.markdown("""
-        ### Matrix Color Coding Implementation
-        Our tensor color coding implementation represents a sophisticated approach to visualizing and managing quantum 
-        state relationships. The system employs a multi-layered color scheme that encodes both state properties and 
-        their interactions:
-        
-
-        **Color Encoding Principles:**
-        
-
-        1. **Orange State Transitions** (Primary Energy Transfer):
-           The orange connections represent our highest-energy quantum pathways, capable of supporting rapid state 
-           transitions. These pathways utilize quantum tunneling effects to achieve near-instantaneous data transfer 
-           between connected states. The intensity of the orange coloring directly correlates with the tunneling 
-           probability and energy transfer efficiency. In practice, these connections form the backbone of our 
-           high-speed data access system, enabling sub-millisecond state transitions across the quantum network.
-        
-
-        2. **Blue Phase Relationships** (Coherence Mapping):
-           Blue pathways indicate stable quantum phase relationships between connected states. The shade and 
-           intensity of blue correlations reveal the strength and stability of phase coherence between quantum 
-           states. Darker blue suggests stronger phase locking and more reliable data preservation, while lighter 
-           shades indicate more flexible, dynamic phase relationships. This color-coding helps operators quickly 
-           identify stable storage regions and monitor phase stability across the network.
-        
-
-        3. **Green Entanglement Patterns** (Quantum Correlation):
-           Green connections visualize the complex web of quantum entanglement throughout the system. The brightness 
-           of green links corresponds to the entanglement fidelity between connected states. Brighter green 
-           indicates stronger entanglement and more reliable quantum correlations, enabling instant state updates 
-           and secure data transmission. The pattern of green connections reveals the topology of our quantum 
-           entanglement network and helps optimize resource distribution.
-        
-
-        4. **Purple Branching Networks** (State Evolution):
-           Purple transition paths show how quantum states can evolve and branch into multiple configurations. The 
-           intensity of purple coloring indicates the probability and stability of different branching pathways. 
-           This color coding helps visualize the system's parallel processing capabilities and identify optimal 
-           paths for quantum state manipulation. The branching patterns reveal the full computational potential 
-           of our quantum network.
-        
-
-        **Pattern Analysis:**
-        
-
-        1. **Intersection Dynamics** (Node Coupling):
-           At matrix intersection points, multiple quantum states interact and exchange information through controlled 
-           coupling. The brightness and size of intersection nodes indicate coupling strength and stability. These 
-           points serve as quantum information hubs, enabling complex state transformations and data routing. The 
-           system continuously monitors and adjusts coupling strengths at these intersections to maintain optimal 
-           performance.
-        
-
-        2. **Grid Architecture** (State Space Mapping):
-           The interconnected grid structure provides a complete map of available quantum states and their 
-           relationships. Grid density varies across the network, with higher density regions indicating areas of 
-           increased storage capacity and computational potential. The grid pattern also reveals forbidden state 
-           transitions and protected memory regions, helping maintain data integrity and system stability.
-        
-
-        3. **Branch Evolution** (Parallel Processing):
-           Multiple grid sections connected by quantum channels demonstrate the system's parallel processing 
-           capabilities. Each branch can operate independently while maintaining quantum coherence through careful 
-           state management. The branching architecture enables simultaneous data access and processing across 
-           different quantum state manifolds, significantly increasing system throughput and flexibility.
-        
-
-        **Practical Applications:**
-        
-
-        1. **Rapid State Location**: 
-           Operators can quickly identify optimal quantum states for data storage by following high-intensity orange 
-           pathways to regions with strong blue phase stability. This visual guidance system helps optimize data 
-           placement and retrieval operations.
-        
-
-        2. **Error Detection**:
-           Changes in color intensity or pattern disruptions can immediately reveal quantum state errors or 
-           coherence loss. The system uses this visual information to trigger automatic error correction protocols 
-           and maintain data integrity.
-        
-
-        3. **Resource Optimization**:
-           The color patterns help identify underutilized quantum resources and overloaded pathways, enabling 
-           dynamic load balancing and resource reallocation to optimize system performance.
-        
-
-        4. **Performance Monitoring**:
-           Real-time visualization of color intensities and patterns allows operators to monitor system health and 
-           performance at a glance, facilitating quick response to changing conditions and maintenance needs.
         """)
 
         tensor_viz = create_2d_tensor_matrix()
@@ -790,16 +649,10 @@ def render_holographic_storage():
         # Display thin film interference section
         st.header("Thin Film Interference Storage Medium")
 
-        # Display both example images side by side
-        col1, col2 = st.columns(2)
-        with col1:
-            st.image("attached_assets/image_1741887262768.png", 
-                    caption="Thin Film Interference Pattern", 
-                    use_column_width=True)
-        with col2:
-            st.image("attached_assets/image_1741888953273.png",
-                    caption="Quantum State Encoding Pattern",
-                    use_column_width=True)
+        # Display the new image
+        st.image("attached_assets/image_1741891354514.png", 
+                caption="Thin Film Interference Pattern",
+                use_container_width=True)
 
         st.markdown("""
         Our holographic storage system leverages advanced thin film interference patterns to achieve 
