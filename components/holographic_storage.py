@@ -5,80 +5,114 @@ import numpy as np
 from plotly.subplots import make_subplots
 
 def create_2d_tensor_matrix():
-    """Create 2D tensor matrix visualization with chess-like pattern"""
+    """Create 2D tensor matrix visualization with branching pattern"""
     try:
-        matrix_size = 6
+        # Create multiple boards in a branching pattern
         fig = go.Figure()
 
-        # Add base grid with alternating colors
-        for i in range(matrix_size):
-            for j in range(matrix_size):
-                fillcolor = 'rgba(40,40,40,0.3)'
-                if (i < 4 and j >= 4):  # Right section
-                    fillcolor = 'rgba(60,60,60,0.3)'
-                elif (i >= 4 and j < 4):  # Left section
-                    fillcolor = 'rgba(50,50,50,0.3)'
-
-                fig.add_shape(
-                    type="rect",
-                    x0=i, y0=j, x1=i+1, y1=j+1,
-                    fillcolor=fillcolor,
-                    line=dict(color="white", width=1),
-                )
-
-        # Add labels
-        labels = {
-            (0, 5): "O₁", (0, 4): "O₂", (0, 3): "O₃",
-            (0, 2): "O₄", (0, 1): "O₅", (0, 0): "O₆",
-            (4, 5): "A₁", (5, 5): "A₂", (3, 0): "A₃"
-        }
-
-        for (x, y), label in labels.items():
-            fig.add_annotation(
-                x=x + 0.5,
-                y=y + 0.5,
-                text=label,
-                showarrow=False,
-                font=dict(size=14, color='white')
-            )
-
-        # Add colored relationship lines with enhanced visibility
-        relationships = [
-            ((1, 5), (2, 5), "rgba(255,165,0,0.8)"),  # Orange connection
-            ((1, 4), (2, 4), "rgba(30,144,255,0.8)"),  # Blue connection
-            ((4, 2), (5, 2), "rgba(50,205,50,0.8)"),   # Green connection
-            ((2, 3), (3, 4), "rgba(255,105,180,0.8)"), # Pink connection
-            ((3, 2), (4, 3), "rgba(147,112,219,0.8)")  # Purple connection
+        # Define board positions
+        boards = [
+            {'x': 0, 'y': 0},    # Center board
+            {'x': -2, 'y': -1},  # Left branch
+            {'x': 2, 'y': -1},   # Right branch
+            {'x': 0, 'y': -2},   # Bottom branch
         ]
 
-        for start, end, color in relationships:
+        # Create each board with 4x4 grid
+        for board in boards:
+            base_x = board['x'] * 5  # Spacing between boards
+            base_y = board['y'] * 5
+
+            # Add grid cells
+            for i in range(4):
+                for j in range(4):
+                    fillcolor = 'rgba(40,40,40,0.3)'
+                    if (i + j) % 2 == 0:
+                        fillcolor = 'rgba(50,50,50,0.3)'
+
+                    fig.add_shape(
+                        type="rect",
+                        x0=base_x + i, y0=base_y + j,
+                        x1=base_x + i + 1, y1=base_y + j + 1,
+                        fillcolor=fillcolor,
+                        line=dict(color="white", width=1),
+                    )
+
+            # Add state labels
+            if board == boards[0]:  # Main board
+                labels = {
+                    (base_x, base_y + 3): "O₁",
+                    (base_x, base_y + 2): "O₂",
+                    (base_x + 3, base_y + 3): "A₁",
+                }
+                for (x, y), label in labels.items():
+                    fig.add_annotation(
+                        x=x + 0.5, y=y + 0.5,
+                        text=label,
+                        showarrow=False,
+                        font=dict(size=14, color='white')
+                    )
+
+        # Add connecting arrows between boards
+        arrows = [
+            # From center to branches
+            {'start': [0, -1], 'end': [-2, -5], 'color': 'rgba(147,112,219,0.8)'},
+            {'start': [0, -1], 'end': [2, -5], 'color': 'rgba(147,112,219,0.8)'},
+            {'start': [0, -2], 'end': [0, -10], 'color': 'rgba(147,112,219,0.8)'},
+        ]
+
+        for arrow in arrows:
+            fig.add_trace(go.Scatter(
+                x=[arrow['start'][0], arrow['end'][0]],
+                y=[arrow['start'][1], arrow['end'][1]],
+                mode='lines+markers',
+                line=dict(
+                    color=arrow['color'],
+                    width=3,
+                    dash='solid',
+                ),
+                marker=dict(
+                    symbol='arrow',
+                    size=15,
+                    angleref="previous"
+                ),
+                showlegend=False
+            ))
+
+        # Add state transitions within boards
+        transitions = [
+            {'start': [1, 1], 'end': [2, 2], 'color': 'rgba(255,165,0,0.8)'},
+            {'start': [2, 1], 'end': [3, 2], 'color': 'rgba(30,144,255,0.8)'},
+            {'start': [-1, 1], 'end': [0, 2], 'color': 'rgba(50,205,50,0.8)'},
+        ]
+
+        for trans in transitions:
             fig.add_shape(
                 type="path",
-                path=f"M {start[0]+0.5},{start[1]+0.5} L {end[0]+0.5},{end[1]+0.5}",
-                line=dict(color=color, width=3),
-            )
-
-        # Add binary values (1's) in specific cells
-        binary_positions = [(1, 1), (2, 1), (3, 1), (4, 1)]
-        for x, y in binary_positions:
-            fig.add_annotation(
-                x=x + 0.5,
-                y=y + 0.5,
-                text="1",
-                showarrow=False,
-                font=dict(size=14, color='white')
+                path=f"M {trans['start'][0]+0.5},{trans['start'][1]+0.5} L {trans['end'][0]+0.5},{trans['end'][1]+0.5}",
+                line=dict(color=trans['color'], width=3),
             )
 
         fig.update_layout(
             title=dict(
-                text="2D Tensor State Matrix",
+                text="4D Tensor State Network",
                 font=dict(color='white', size=20)
             ),
-            width=500,
-            height=500,
+            width=800,
+            height=800,
             showlegend=False,
-            xaxis=dict(range=[-0.5, matrix_size+0.5], showgrid=False, zeroline=False, showticklabels=False),
-            yaxis=dict(range=[-0.5, matrix_size+0.5], showgrid=False, zeroline=False, showticklabels=False),
+            xaxis=dict(
+                range=[-12, 12],
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False
+            ),
+            yaxis=dict(
+                range=[-12, 12],
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False
+            ),
             plot_bgcolor='black',
             paper_bgcolor='black'
         )
