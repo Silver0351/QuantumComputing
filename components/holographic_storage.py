@@ -58,6 +58,17 @@ def create_2d_tensor_matrix():
                 line=dict(color=color, width=3),
             )
 
+        # Add binary values (1's) in specific cells
+        binary_positions = [(1, 1), (2, 1), (3, 1), (4, 1)]
+        for x, y in binary_positions:
+            fig.add_annotation(
+                x=x + 0.5,
+                y=y + 0.5,
+                text="1",
+                showarrow=False,
+                font=dict(size=14, color='white')
+            )
+
         fig.update_layout(
             title=dict(
                 text="2D Tensor State Matrix",
@@ -122,6 +133,25 @@ def create_state_space_diagram():
                 ),
                 textfont=dict(color='white', size=14),
                 name=state
+            ))
+
+        # Add connecting lines between states to show transitions
+        transitions = [
+            ('αα', 'αβ'), ('αα', 'βα'),
+            ('ββ', 'αβ'), ('ββ', 'βα')
+        ]
+
+        for start, end in transitions:
+            fig.add_trace(go.Scatter(
+                x=[states[start][0], states[end][0]],
+                y=[states[start][1], states[end][1]],
+                mode='lines',
+                line=dict(
+                    color='rgba(255,255,255,0.2)',
+                    width=1,
+                    dash='dot'
+                ),
+                showlegend=False
             ))
 
         fig.update_layout(
@@ -429,6 +459,7 @@ def render_holographic_storage():
         - **State Nodes**
             - O₁-O₆: Output quantum states
             - A₁-A₃: Input quantum states
+            - Binary values (1) indicate active states
 
         - **Connections**
             - Colored paths show valid transitions
@@ -450,7 +481,7 @@ def render_holographic_storage():
             - Position encodes phase relationships
 
         - **Evolution**
-            - Paths represent quantum transitions
+            - Dotted lines show transition paths
             - Symmetry preserves coherence
             - Grid structure enables error correction
         """)
@@ -461,17 +492,17 @@ def render_holographic_storage():
     st.markdown("""
     #### Advanced Tensor Network Architecture
 
-    1. **Quantum State Encoding**
+    1. **4D State Encoding**
        - Phase-dependent color transitions show state evolution
        - Dynamic connection patterns reveal quantum correlations
        - Multi-dimensional tensor relationships enable parallel processing
-       - Adaptive node sizing indicates state significance levels
+       - Binary state mapping provides clear state identification
 
     2. **Information Density Optimization**
        - Layered encoding scheme maximizes storage efficiency
        - Phase-space mapping enables multi-state storage
        - Quantum correlation patterns provide error resilience
-       - Dynamic state transitions allow flexible data access
+       - Active state transitions allow flexible data access
 
     3. **System Performance Metrics**
        - Storage Density: 1 PB/cm³
