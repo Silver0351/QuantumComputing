@@ -711,9 +711,9 @@ def render_holographic_storage():
 
         - **Resource Allocation**
             The 3D visualization guides system optimization through sophisticated resource management 
-            strategies. High-connectivity regions support intensive quantum operations through enhanced <previous_generation>
+            strategies. High-connectivity regions support intensive quantum operations through enhanced 
             coupling and multiple parallel channels. Isolated regions provide stable storage zones through controlled isolation and reduced environmental interaction. Intermediate zones 
-            facilitate state preparation through carefully controlled quantum operations, while 
+            facilitate            facilitate state preparation through carefully controlled quantum operations, while 
             boundary regions implement error correction through topological protection.
 
         - **Performance Optimization**
@@ -741,11 +741,17 @@ def render_holographic_storage():
         st.header("Thin Film Interference Storage Medium")
 
         # Display the updated visualization with proper layout
-        st.image("attached_assets/image_1741896464228.png", 
+        st.image("attached_assets/image_1741896778821.png", 
                 caption="Thin Film Interference Pattern and Quantum State Encoding",
                 use_container_width=True)
 
-        # Add the informational text below the image
+        st.markdown("""
+        Our holographic storage system leverages advanced thin film interference patterns to achieve 
+        unprecedented storage density and data stability. Through sophisticated quantum optical effects 
+        in carefully engineered multilayer structures, we create a robust medium for quantum state 
+        preservation and manipulation.
+        """)
+
         st.markdown("""
         **Key Components:**
         1. **Interference Layers**: Precisely engineered quantum optical interfaces
