@@ -37,46 +37,54 @@ def create_2d_tensor_matrix():
                 font=dict(size=16, color='white')  # Increased font size
             )
 
-        # Add colored stick notations with enhanced visibility and meaning
+        # Add colored stick notations with enhanced visibility, meaning and interpolation
         stick_patterns = [
-            {'x': 1, 'y': top_y+3, 'color': 'rgba(255,140,0,0.95)', 'angle': 45, 'label': 'Energy Transfer'},
-            {'x': 1, 'y': top_y+2, 'color': 'rgba(30,144,255,0.95)', 'angle': -45, 'label': 'Phase Coherence'},
-            {'x': 2, 'y': top_y+2, 'color': 'rgba(50,205,50,0.95)', 'angle': 45, 'label': 'Entanglement'}
+            {'x': 1, 'y': top_y+3, 'color': 'rgba(255,140,0,0.95)', 'angle': 45, 'label': 'Energy Transfer',
+             'desc': 'High-energy quantum tunneling pathway'},
+            {'x': 1, 'y': top_y+2, 'color': 'rgba(30,144,255,0.95)', 'angle': -45, 'label': 'Phase Coherence',
+             'desc': 'Stable phase relationship channel'},
+            {'x': 2, 'y': top_y+2, 'color': 'rgba(50,205,50,0.95)', 'angle': 45, 'label': 'Entanglement',
+             'desc': 'Quantum correlation pathway'}
         ]
 
         for pattern in stick_patterns:
             x, y = pattern['x'], pattern['y']
+            # Add gradient effect for smoother transitions
+            points = np.linspace(0, 1, 100)
             if pattern['angle'] == 45:
-                fig.add_shape(
-                    type="line",
-                    x0=x, y0=y,
-                    x1=x+1, y1=y+1,
-                    line=dict(color=pattern['color'], width=4),
-                )
+                x_coords = np.interp(points, [0, 1], [x, x+1])
+                y_coords = np.interp(points, [0, 1], [y, y+1])
             else:
-                fig.add_shape(
-                    type="line",
-                    x0=x, y0=y+1,
-                    x1=x+1, y1=y,
-                    line=dict(color=pattern['color'], width=4),
-                )
+                x_coords = np.interp(points, [0, 1], [x, x+1])
+                y_coords = np.interp(points, [0, 1], [y+1, y])
 
-            # Add labels for stick notations
+            fig.add_trace(go.Scatter(
+                x=x_coords,
+                y=y_coords,
+                mode='lines',
+                line=dict(
+                    color=pattern['color'],
+                    width=4,
+                ),
+                showlegend=False
+            ))
+
+            # Add enhanced labels with descriptions
             fig.add_annotation(
                 x=x + 0.5,
                 y=y + 0.3,
-                text=pattern['label'],
+                text=f"{pattern['label']}<br>{pattern['desc']}",
                 showarrow=False,
-                font=dict(size=12, color=pattern['color'])  # Increased font size
+                font=dict(size=12, color=pattern['color'])
             )
 
         # Add branching matrices with precise positioning and meaning
         branch_positions = [
-            {'x': -8, 'y': 0, 'label': 'Storage Region A'},
-            {'x': 0, 'y': -4, 'label': 'Processing Hub'},
-            {'x': 8, 'y': 0, 'label': 'Storage Region B'},
-            {'x': -4, 'y': -2, 'label': 'Transfer Node A'},
-            {'x': 4, 'y': -2, 'label': 'Transfer Node B'}
+            {'x': -8, 'y': 0, 'label': 'Storage Region A', 'desc': 'Primary quantum state storage'},
+            {'x': 0, 'y': -4, 'label': 'Processing Hub', 'desc': 'Central quantum operations'},
+            {'x': 8, 'y': 0, 'label': 'Storage Region B', 'desc': 'Secondary quantum state storage'},
+            {'x': -4, 'y': -2, 'label': 'Transfer Node A', 'desc': 'State transition control'},
+            {'x': 4, 'y': -2, 'label': 'Transfer Node B', 'desc': 'Coherence preservation'}
         ]
 
         # Create branch grids with enhanced visibility
@@ -91,26 +99,30 @@ def create_2d_tensor_matrix():
                         line=dict(color="white", width=1),
                     )
 
-            # Add region labels with improved visibility
+            # Add enhanced region labels with descriptions
             fig.add_annotation(
                 x=pos['x'] + 2,
-                y=pos['y'] - 1,
-                text=pos['label'],
+                y=pos['y'] - 0.8,
+                text=f"{pos['label']}<br>{pos['desc']}",
                 showarrow=False,
-                font=dict(size=14, color='white')  # Increased font size
+                font=dict(size=12, color='white')
             )
 
-        # Add state transition paths with gradient effects
+        # Add state transition paths with gradient effects and enhanced meaning
         transitions = [
-            {'start': [-8, 0], 'end': [-4, -2], 'color': 'rgba(255,140,0,0.95)', 'label': 'Energy Transfer'},
-            {'start': [-4, -2], 'end': [0, -4], 'color': 'rgba(30,144,255,0.95)', 'label': 'Phase Coherence'},
-            {'start': [0, -4], 'end': [4, -2], 'color': 'rgba(50,205,50,0.95)', 'label': 'Entanglement'},
-            {'start': [4, -2], 'end': [8, 0], 'color': 'rgba(147,112,219,0.95)', 'label': 'Complex Transition'}
+            {'start': [-8, 0], 'end': [-4, -2], 'color': 'rgba(255,140,0,0.95)', 'label': 'Energy Transfer',
+             'desc': 'Quantum tunneling pathway'},
+            {'start': [-4, -2], 'end': [0, -4], 'color': 'rgba(30,144,255,0.95)', 'label': 'Phase Coherence',
+             'desc': 'Stable phase channel'},
+            {'start': [0, -4], 'end': [4, -2], 'color': 'rgba(50,205,50,0.95)', 'label': 'Entanglement',
+             'desc': 'Correlation pathway'},
+            {'start': [4, -2], 'end': [8, 0], 'color': 'rgba(147,112,219,0.95)', 'label': 'Complex Transition',
+             'desc': 'Multi-state evolution'}
         ]
 
-        # Add transitions with gradient effects and improved labels
+        # Add transitions with gradient effects and enhanced labels
         for trans in transitions:
-            # Add gradient effect to transitions
+            # Add smooth gradient effect for transitions
             points = np.linspace(0, 1, 100)
             x = np.interp(points, [0, 1], [trans['start'][0], trans['end'][0]])
             y = np.interp(points, [0, 1], [trans['start'][1], trans['end'][1]])
@@ -120,20 +132,20 @@ def create_2d_tensor_matrix():
                 mode='lines',
                 line=dict(
                     color=trans['color'],
-                    width=4,  # Increased line width
+                    width=4,
                 ),
                 showlegend=False
             ))
 
-            # Add transition labels with improved visibility
+            # Add enhanced transition labels with descriptions
             mid_x = (trans['start'][0] + trans['end'][0]) / 2
             mid_y = (trans['start'][1] + trans['end'][1]) / 2
             fig.add_annotation(
                 x=mid_x,
                 y=mid_y + 0.2,
-                text=trans['label'],
+                text=f"{trans['label']}<br>{trans['desc']}",
                 showarrow=False,
-                font=dict(size=12, color=trans['color'])  # Increased font size
+                font=dict(size=12, color=trans['color'])
             )
 
         # Update layout with enhanced visibility and space
