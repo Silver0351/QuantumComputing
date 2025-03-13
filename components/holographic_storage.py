@@ -2,11 +2,6 @@ import streamlit as st
 import numpy as np
 import plotly.graph_objects as go
 
-# Set page config first, before any other Streamlit commands
-if 'page_config_set' not in st.session_state:
-    st.set_page_config(layout="wide", page_title="Holographic Storage System")
-    st.session_state.page_config_set = True
-
 def create_2d_tensor_matrix():
     """Create 2D tensor matrix visualization with enhanced stick notations"""
     try:
@@ -135,15 +130,14 @@ def create_3d_tensor_network():
                     points.append([i, j, k])
                     # Enhanced phase calculation for smoother gradients
                     phase = (np.sin(i*np.pi) + np.cos(j*np.pi) + np.sin(k*np.pi))/3
-                    phase_color = np.abs(phase)  # Normalized phase value
-                    colors.append(phase_color)
+                    colors.append(phase)
                     # Dynamic size based on position
                     size = 6 + 4 * np.abs(phase)
                     sizes.append(size)
 
         points = np.array(points)
 
-        # Create figure
+        # Create figure with enhanced visibility
         fig = go.Figure()
 
         # Add points with enhanced visual effects
@@ -310,6 +304,9 @@ def render_holographic_storage():
 
     except Exception as e:
         st.error(f"Error rendering page: {str(e)}")
+
+# Export the render function
+__all__ = ['render_holographic_storage']
 
 if __name__ == "__main__":
     render_holographic_storage()

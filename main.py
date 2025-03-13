@@ -1,5 +1,13 @@
 """Main application entry point with consolidated layout"""
 import streamlit as st
+
+# Must be first Streamlit command
+st.set_page_config(
+    page_title="Quantum Computing Educational Platform",
+    page_icon="🌌",
+    layout="wide"
+)
+
 from components.bloch_visualizer import render_quantum_states_section 
 from components.coherence_superiority import render_coherence_superiority_content
 from components.quantum_compression import render_compression_demo
@@ -12,14 +20,7 @@ from components.hash_decomposition import render_hash_decomposition_theory
 from components.pixie_stick_analysis import render_pixie_stick_analysis
 from components.krebs_engine import render_krebs_engine_analysis
 from components.plasma_system import render_plasma_system
-from components.holographic_storage import render_holographic_storage  # Added import
-
-# Configure Streamlit page - this must be the first Streamlit command
-st.set_page_config(
-    page_title="Quantum Computing Educational Platform",
-    page_icon="🌌",
-    layout="wide"
-)
+from components.holographic_storage import render_holographic_storage
 
 # Initialize session state if needed
 if 'active_tab' not in st.session_state:
