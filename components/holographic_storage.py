@@ -19,7 +19,7 @@ def create_2d_tensor_matrix():
                     line=dict(color="white", width=1),
                 )
 
-        # Add state labels with enhanced visibility and spacing
+        # Add state labels with enhanced visibility
         labels = {
             (0, top_y+3): "Ω₁",  # Origin state 1
             (0, top_y+2): "Ω₂",  # Origin state 2
@@ -66,26 +66,18 @@ def create_2d_tensor_matrix():
                 showlegend=False
             ))
 
-            # Add labels with better spacing
-            fig.add_annotation(
-                x=x + 0.5,
-                y=y + 0.7,  # Increased vertical spacing
-                text=pattern['label'],
-                showarrow=False,
-                font=dict(size=12, color=pattern['color'])
-            )
-
         # Add branching matrices with improved spacing
         branch_positions = [
             {'x': -8, 'y': 0, 'label': 'Storage Region A'},
-            {'x': 0, 'y': -6, 'label': 'Processing Hub'},  # Increased vertical spacing
+            {'x': 0, 'y': -6, 'label': 'Processing Hub'},
             {'x': 8, 'y': 0, 'label': 'Storage Region B'},
-            {'x': -4, 'y': -3, 'label': 'Transfer Node A'},  # Adjusted spacing
-            {'x': 4, 'y': -3, 'label': 'Transfer Node B'}    # Adjusted spacing
+            {'x': -4, 'y': -3, 'label': 'Transfer Node A'},
+            {'x': 4, 'y': -3, 'label': 'Transfer Node B'}
         ]
 
-        # Create branch grids with enhanced visibility
+        # Create branch grids with stick notations for all layers
         for pos in branch_positions:
+            # Create grid
             for i in range(4):
                 for j in range(4):
                     fig.add_shape(
@@ -96,14 +88,91 @@ def create_2d_tensor_matrix():
                         line=dict(color="white", width=1),
                     )
 
+            # Add stick notations for each grid
+            stick_patterns_local = [
+                {'x': pos['x']+1, 'y': pos['y']+2, 'color': 'rgba(255,140,0,0.8)', 'angle': 45},
+                {'x': pos['x']+1, 'y': pos['y']+1, 'color': 'rgba(30,144,255,0.8)', 'angle': -45},
+                {'x': pos['x']+2, 'y': pos['y']+1, 'color': 'rgba(50,205,50,0.8)', 'angle': 45}
+            ]
+
+            for pattern in stick_patterns_local:
+                x, y = pattern['x'], pattern['y']
+                points = np.linspace(0, 1, 100)
+                if pattern['angle'] == 45:
+                    x_coords = np.interp(points, [0, 1], [x, x+1])
+                    y_coords = np.interp(points, [0, 1], [y, y+1])
+                else:
+                    x_coords = np.interp(points, [0, 1], [x, x+1])
+                    y_coords = np.interp(points, [0, 1], [y+1, y])
+
+                fig.add_trace(go.Scatter(
+                    x=x_coords,
+                    y=y_coords,
+                    mode='lines',
+                    line=dict(
+                        color=pattern['color'],
+                        width=3,
+                    ),
+                    showlegend=False
+                ))
+
             # Add region labels with improved spacing
             fig.add_annotation(
                 x=pos['x'] + 2,
-                y=pos['y'] - 1.5,  # Increased spacing
+                y=pos['y'] - 1.5,
                 text=pos['label'],
                 showarrow=False,
                 font=dict(size=14, color='white')
             )
+
+        # Add interpolated connections between grids
+        connections = [
+            # Storage A to Transfer Node A
+            {'start': [-8, 0], 'end': [-4, -3], 'color': 'rgba(255,140,0,0.6)'},
+            # Transfer Node A to Processing Hub
+            {'start': [-4, -3], 'end': [0, -6], 'color': 'rgba(30,144,255,0.6)'},
+            # Processing Hub to Transfer Node B
+            {'start': [0, -6], 'end': [4, -3], 'color': 'rgba(50,205,50,0.6)'},
+            # Transfer Node B to Storage B
+            {'start': [4, -3], 'end': [8, 0], 'color': 'rgba(147,112,219,0.6)'},
+        ]
+
+        # Add interpolated connection paths
+        for conn in connections:
+            points = np.linspace(0, 1, 100)
+            x = np.interp(points, [0, 1], [conn['start'][0], conn['end'][0]])
+            y = np.interp(points, [0, 1], [conn['start'][1], conn['end'][1]])
+
+            fig.add_trace(go.Scatter(
+                x=x, y=y,
+                mode='lines',
+                line=dict(
+                    color=conn['color'],
+                    width=2,
+                    dash='dot',
+                ),
+                showlegend=False
+            ))
+
+        # Add multidimensional transition indicators
+        for i, pos1 in enumerate(branch_positions[:-1]):
+            pos2 = branch_positions[i+1]
+            mid_x = (pos1['x'] + pos2['x']) / 2
+            mid_y = (pos1['y'] + pos2['y']) / 2
+
+            # Add transition markers
+            fig.add_trace(go.Scatter(
+                x=[mid_x],
+                y=[mid_y],
+                mode='markers',
+                marker=dict(
+                    symbol='diamond',
+                    size=8,
+                    color='rgba(255,255,255,0.8)',
+                    line=dict(color='rgba(255,255,255,0.5)', width=1)
+                ),
+                showlegend=False
+            ))
 
         # Update layout with enhanced visibility and space
         fig.update_layout(
@@ -376,6 +445,7 @@ def render_holographic_storage():
         that enable our high-density storage capabilities:
         
         
+        
 
         **Color-Coded Quantum Pathways:**
         
@@ -453,6 +523,7 @@ def render_holographic_storage():
         This sophisticated framework enables precise control over quantum state transitions and ensures 
         robust data encoding:
         
+        
 
         **Core Elements:**
         - **Base States**: The four primary states (αα, αβ, βα, ββ) form the corners of our quantum 
@@ -480,6 +551,7 @@ def render_holographic_storage():
         #### Z₄ State Space Implementation
         The Z₄ state space diagram provides a fundamental view of quantum state relationships and transitions. 
         The visualization employs sophisticated geometric representations to map quantum interactions:
+        
         
 
         **State Organization:**
@@ -560,6 +632,7 @@ def render_holographic_storage():
         interactions and their spatial relationships, revealing the complex topology of our quantum storage 
         system. This sophisticated representation enables deep insights into system behavior and optimization:
         
+        
 
         **Key Features:**
         - **Dense Node Patterns**: The intricate arrangement of nodes represents the complete quantum 
@@ -587,6 +660,7 @@ def render_holographic_storage():
         #### 3D Tensor Network Analysis
         The three-dimensional tensor network provides a comprehensive view of quantum state interactions 
         and spatial relationships. This sophisticated visualization reveals:
+        
         
 
         **Structural Components:**
@@ -660,12 +734,15 @@ def render_holographic_storage():
         optical effects in carefully engineered multilayer structures, creating a sophisticated medium 
         for quantum state preservation and manipulation.
         
+        
 
         #### Interference Layer Architecture
+        
         
 
         The storage medium comprises three precisely engineered layers that work in concert to enable 
         robust quantum state encoding and manipulation:
+        
         
 
         1. **Air Interface Layer**
@@ -696,8 +773,10 @@ def render_holographic_storage():
 
         #### Quantum State Encoding Process
         
+        
 
         Our system employs multiplesophisticated beam paths to achieve high-density quantum state encoding:
+        
         
 
         1. **Primary Beam Path Architecture**
@@ -718,8 +797,10 @@ def render_holographic_storage():
 
         #### Performance Characteristics
         
+        
 
         The system achieves exceptional performance metrics through sophisticated quantum-optical integration:
+        
         
 
         - **Storage Density**: Achieves 1 PB/cm³ through multi-layer interference patterns, utilizing 
@@ -744,15 +825,17 @@ def render_holographic_storage():
         The foundation of our system lies in its sophisticated quantum state architecture, which utilizes multiple 
         dimensions for data encoding:
         
+        
 
         #### Phase-Space Mapping
         Phase-space mapping enables the encoding of information within the quantum phase relationships between states. 
         This technique allows multiple bits to be stored at each physical location through the precise manipulation 
         of quantum phase angles.
         
+        
 
         #### Dynamic Coupling
-        The system employs dynamic state coupling that can be reconfigured in real-time to optimize both storage 
+        The system employs dynamic state coupling that can bereconfigured in real-time to optimize both storage 
         density and access patterns:
         - **Automatic Coupling Adjustment**: Continuously monitors and adjusts coupling strengths
         - **Resource Distribution**: Quantum resources are dynamically redistributed
@@ -770,6 +853,7 @@ def render_holographic_storage():
 
         ### 2. Information Flow Dynamics
         The system's sophisticated control mechanisms ensure robust data handling:
+        
         
 
         #### Parallel Pathways
@@ -790,6 +874,7 @@ def render_holographic_storage():
 
         ### 3. System Integration
         Seamless integration with existing infrastructure:
+        
         
 
         #### Quantum-Classical Interface
