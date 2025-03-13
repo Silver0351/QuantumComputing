@@ -453,10 +453,10 @@ def render_holographic_storage():
         </style>
         """, unsafe_allow_html=True)
 
-        st.title("💎 Holographic Storage System")
+        st.markdown("# 💎 Holographic Storage System")
 
         # Display tensor network visualization with enhanced explanation
-        st.header("4D Tensor State Network")
+        st.markdown("## 4D Tensor State Network")
         st.markdown("""
         The quantum tensor network forms the backbone of our storage architecture, demonstrating the intricate 
         interplay between quantum states through sophisticated color-coded relationships and multi-dimensional 
@@ -540,12 +540,13 @@ def render_holographic_storage():
             st.plotly_chart(tensor_viz, use_container_width=True)
 
         # Display state space visualization
-        st.header("Z₄ State Space")
+        st.markdown("## Z₄ State Space")
         st.markdown("""
         The Z₄ state space represents the fundamental quantum relationships that power our storage system, 
         mapping out the complex interactions between quantum states in a clear, geometric representation. 
         This sophisticated framework enables precise control over quantum state transitions and ensures 
         robust data encoding:
+
 
 
         **Core Elements:**
@@ -646,11 +647,12 @@ def render_holographic_storage():
             st.plotly_chart(state_viz, use_container_width=True)
 
         # Display 3D tensor network
-        st.header("3D Tensor Network Structure")
+        st.markdown("## 3D Tensor Network Structure")
         st.markdown("""
         The three-dimensional tensor network visualization provides a comprehensive view of quantum state 
         interactions and their spatial relationships, revealing the complex topology of our quantum storage 
         system. This sophisticated representation enables deep insights into system behavior and optimization:
+
 
 
         **Key Features:**
@@ -709,11 +711,9 @@ def render_holographic_storage():
 
         **Operational Significance:**
 
-        - **Resource Allocation**
-            The 3D visualization guides system optimization through sophisticated resource management 
-            strategies. High-connectivity regions support intensive quantum operations through enhanced 
-            coupling and multiple parallel channels. Isolated regions provide stable storage zones through controlled isolation and reduced environmental interaction. Intermediate zones 
-            facilitate            facilitate state preparation through carefully controlled quantum operations, while 
+        - **Resource Allocation**The 3Dvisualization guides system optimization through sophisticated resource management 
+            strategies. High-connectivity regions support intensive quantum operationsthrough enhanced coupling and multiple parallel channels. Isolated regions provide stable storage zones through controlled isolation and reduced environmentalinteraction.            Intermediate zones 
+            facilitate statepreparation through carefully controlled quantumoperations, while 
             boundary regions implement error correction through topological protection.
 
         - **Performance Optimization**
@@ -738,12 +738,7 @@ def render_holographic_storage():
             st.plotly_chart(tensor_3d, use_container_width=True)
 
         # Display thin film interference section
-        st.header("Thin Film Interference Storage Medium")
-
-        # Display the updated visualization with proper layout
-        st.image("attached_assets/image_1741896778821.png", 
-                caption="Thin Film Interference Pattern and Quantum State Encoding",
-                use_container_width=True)
+        st.markdown("## Thin Film Interference Storage Medium")
 
         st.markdown("""
         Our holographic storage system leverages advanced thin film interference patterns to achieve 
@@ -752,22 +747,24 @@ def render_holographic_storage():
         preservation and manipulation.
         """)
 
+        # Create container for visualization
+        visual_container = st.container()
+        with visual_container:
+            st.image("attached_assets/image_1741896778821.png", 
+                    caption="Thin Film Interference Pattern and Quantum State Encoding")
+
+        st.markdown("### Key System Components")
         st.markdown("""
-        **Key Components:**
-        1. **Interference Layers**: Precisely engineered quantum optical interfaces
-        2. **Quantum State Encoding**: Advanced phase-space pattern formation
-        3. **Pattern Formation**: Controlled interference for data storage
+        The system architecture consists of three primary elements that work in concert to enable quantum state manipulation:
+
+        - **Interference Layers**: Precisely engineered quantum optical interfaces for state manipulation
+        - **Quantum State Encoding**: Advanced phase-space pattern formation for data storage
+        - **Pattern Formation**: Controlled interference patterns for quantum information encoding
         """)
 
+        st.markdown("### Layer Architecture")
         st.markdown("""
-        Our holographic storage system leverages advanced thin film interference patterns to achieve 
-        unprecedented storage density and data stability. Through sophisticated quantum optical effects 
-        in carefully engineered multilayer structures, we create a robust medium for quantum state 
-        preservation and manipulation.
-
-        #### Interference Layer Architecture
-
-        The storage medium comprises three precisely engineered layers that work in concert to enable 
+        Our storage medium comprises three precisely engineered layers that work together to enable 
         robust quantum state encoding and manipulation:
 
         1. **Air Interface Layer**
@@ -784,11 +781,11 @@ def render_holographic_storage():
         2. **Active Storage Film**
            At the heart of our system, this specialized quantum storage layer incorporates multiple advanced features:
            - **State Encoding**: Functions as the primary quantum information storage medium through 
-             sophisticatedphase-space encoding techniques
+             sophisticated phase-space encoding techniques
            - **Coherence Preservation**: Maintains quantum state fidelity through advanced phase-locking 
              mechanisms and dynamic error correction
            - **Multi-Layer Storage**: Supports multiple data encoding layers through controlled interference 
-             pattern formation and manipulation
+             pattern formation
            - **Density Optimization**: Enables high-density storage through precise control of interference 
              fringe patterns and phase relationships
 
@@ -802,35 +799,10 @@ def render_holographic_storage():
              interference pattern modifications
            - **Structural Support**: Provides mechanical and thermal stability while maintaining 
              quantum coherence
+        """)
 
-        #### Quantum State Encoding Process
-
-        Our system employs sophisticated beam paths to achieve high-density quantum state encoding:
-
-        1. **Primary Beam Path Architecture**
-           The system utilizes an advanced network of precisely controlled light beams:
-           - **Incident Ray**: Carries quantum state information with high fidelity through carefully 
-             controlled phase and amplitude modulation
-           - **Reflected Ray**: Creates stable interference patterns for robust data encoding through 
-             precise phase matching and coherent reflection
-           - **Refracted Ray**: Enables access to deeper storage layers through controlled beam steering 
-             and phase preservation
-           - **Secondary Refraction**: Facilitates multi-level state encoding through sophisticated 
-             interference pattern manipulation
-
-        2. **State Preservation Mechanism**
-           Advanced quantum state preservation techniques ensure long-term data stability:
-           - **Phase-Space Mapping**: Encodes data in stable interference patterns through sophisticated 
-             quantum state tomography
-           - **Multi-Layer Storage**: Leverages multiple interference layers for enhanced storage density 
-             and redundancy
-           - **Coherence Preservation**: Maintains stable quantum phase relationships through active 
-             error correction
-           - **Dynamic Access**: Enables flexible pattern modification for efficient data operations 
-             and state manipulation
-
-        #### Performance Characteristics
-
+        st.markdown("### Performance Characteristics")
+        st.markdown("""
         The system achieves exceptional performance metrics through sophisticated quantum-optical integration:
 
         - **Storage Density**: Achieves 1 PB/cm³ through multi-layer interference patterns, utilizing 
