@@ -393,11 +393,20 @@ def render_holographic_storage():
         fractal expansion patterns.
         """)
 
+        # Original 3D visualization first
+        st.markdown("#### 1. Three-Dimensional Tensor Structure")
+        st.markdown("""
+        The system's dynamic tensor relationships are represented in three-dimensional space, 
+        showing the complex interconnections between quantum states:
+        """)
+        st.plotly_chart(create_tensor_matrix_visualization(), use_container_width=True)
+
+        # 2D representations in columns
         col1, col2 = st.columns(2)
 
         with col1:
             st.markdown("""
-            #### 1. Color-Coded Tensor Representation
+            #### 2. Color-Coded Tensor Representation
             The system employs a sophisticated color-coding scheme to represent different tensor dimensions:
             - **Primary States**: Represented through base color mapping (RGB)
             - **Secondary States**: Encoded through color combinations
@@ -408,7 +417,7 @@ def render_holographic_storage():
 
         with col2:
             st.markdown("""
-            #### 2. State Space Evolution
+            #### 3. State Space Evolution
             The state space representation follows the Kleinian quartic pattern:
             - α and β states form the basic encoding units
             - Combinations create complex state matrices (Z₂ and Z₄)
@@ -416,12 +425,6 @@ def render_holographic_storage():
             - State transitions maintain coherence through controlled evolution
             """)
             st.plotly_chart(create_state_space_diagram(), use_container_width=True)
-
-        st.markdown("""
-        #### 3. Three-Dimensional Tensor Structure
-        The system's dynamic tensor relationships are represented in three-dimensional space:
-        """)
-        st.plotly_chart(create_tensor_matrix_visualization(), use_container_width=True)
 
         st.markdown("""
         #### 4. Matrix Branching Structure
