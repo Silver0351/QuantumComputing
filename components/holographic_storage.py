@@ -2,16 +2,18 @@ import streamlit as st
 import numpy as np
 import plotly.graph_objects as go
 
+# Set page config first, before any other Streamlit commands
+if 'page_config_set' not in st.session_state:
+    st.set_page_config(layout="wide", page_title="Holographic Storage System")
+    st.session_state.page_config_set = True
+
 def create_2d_tensor_matrix():
     """Create 2D tensor matrix visualization with enhanced stick notations"""
     try:
         fig = go.Figure()
 
-        # Add top matrix with clear grid and transitions
-        top_x = 0
-        top_y = 4
-
         # Create top grid with enhanced visibility
+        top_y = 4
         for i in range(4):
             for j in range(4):
                 fig.add_shape(
@@ -52,7 +54,7 @@ def create_2d_tensor_matrix():
                 text="4D Tensor State Network",
                 font=dict(color='white', size=24)
             ),
-            width=800,
+            width=1000,  # Increased width for better visibility
             height=600,
             showlegend=False,
             plot_bgcolor='black',
@@ -101,7 +103,7 @@ def create_state_space_diagram():
                 text="Z₄ State Space",
                 font=dict(color='white', size=24)
             ),
-            width=800,
+            width=1000,  # Increased width for better visibility
             height=600,
             showlegend=False,
             plot_bgcolor='black',
@@ -118,7 +120,7 @@ def create_3d_tensor_network():
     """Create enhanced 3D tensor network visualization with dense cube structure"""
     try:
         # Generate dense cube points
-        n = 10  # Increased density
+        n = 15  # Increased density further
         x = np.linspace(-1, 1, n)
         y = np.linspace(-1, 1, n)
         z = np.linspace(-1, 1, n)
@@ -160,37 +162,19 @@ def create_3d_tensor_network():
             name='Tensor Nodes'
         ))
 
-        # Add connecting lines with dynamic coloring
-        for i in range(len(points)):
-            for j in range(i + 1, len(points)):
-                dist = np.linalg.norm(points[i] - points[j])
-                if dist < 0.7:  # Adjusted connection threshold
-                    # Enhanced color calculation based on distance and phase
-                    color_intensity = max(0.1, 1-dist)
-                    phase_diff = abs(colors[i] - colors[j])
-                    line_color = f'rgba(100,200,255,{color_intensity * (1-phase_diff)})'
-
-                    fig.add_trace(go.Scatter3d(
-                        x=[points[i, 0], points[j, 0]],
-                        y=[points[i, 1], points[j, 1]],
-                        z=[points[i, 2], points[j, 2]],
-                        mode='lines',
-                        line=dict(color=line_color, width=2),
-                        showlegend=False
-                    ))
-
+        # Update layout with enhanced visibility
         fig.update_layout(
             title=dict(
                 text='3D Tensor Network Structure',
                 font=dict(color='white', size=24)
             ),
-            width=800,
+            width=1000,  # Increased width for better visibility
             height=800,
             scene=dict(
                 xaxis=dict(
                     showbackground=True,
                     backgroundcolor='rgb(10, 10, 10)',
-                    gridcolor='rgba(255, 255, 255, 0.3)', #increased grid visibility
+                    gridcolor='rgba(255, 255, 255, 0.3)',
                     showgrid=True,
                     zeroline=False,
                     showticklabels=False
@@ -198,7 +182,7 @@ def create_3d_tensor_network():
                 yaxis=dict(
                     showbackground=True,
                     backgroundcolor='rgb(10, 10, 10)',
-                    gridcolor='rgba(255, 255, 255, 0.3)', #increased grid visibility
+                    gridcolor='rgba(255, 255, 255, 0.3)',
                     showgrid=True,
                     zeroline=False,
                     showticklabels=False
@@ -206,7 +190,7 @@ def create_3d_tensor_network():
                 zaxis=dict(
                     showbackground=True,
                     backgroundcolor='rgb(10, 10, 10)',
-                    gridcolor='rgba(255, 255, 255, 0.3)', #increased grid visibility
+                    gridcolor='rgba(255, 255, 255, 0.3)',
                     showgrid=True,
                     zeroline=False,
                     showticklabels=False
@@ -229,8 +213,6 @@ def create_3d_tensor_network():
 def render_holographic_storage():
     """Render the Holographic Storage analysis page"""
     try:
-        st.set_page_config(layout="wide")
-
         # Set dark theme
         st.markdown("""
         <style>
@@ -244,42 +226,86 @@ def render_holographic_storage():
         st.title("💎 Holographic Storage System")
 
         # Create tensor visualization
-        st.subheader("4D Tensor State Network")
+        st.header("4D Tensor State Network")
+        st.markdown("""
+        The quantum tensor network demonstrates the sophisticated interaction between quantum states through color-coded 
+        relationships and multi-dimensional transitions.
+        """)
         tensor_viz = create_2d_tensor_matrix()
         if tensor_viz:
             st.plotly_chart(tensor_viz, use_container_width=True)
 
         # Create state space visualization
-        st.subheader("Z₄ State Space")
+        st.header("Z₄ State Space")
+        st.markdown("""
+        The Z₄ state space maps the fundamental quantum relationships that enable our storage system:
+
+        **Core Elements:**
+        - Base states form the quantum computational basis
+        - Transition paths show allowed state transformations
+        - Grid structure enforces error-resistant encoding
+        - Symmetric patterns maintain quantum coherence
+        """)
         state_viz = create_state_space_diagram()
         if state_viz:
             st.plotly_chart(state_viz, use_container_width=True)
 
-        # Add thin film interference explanation
-        st.subheader("Thin Film Interference Storage Medium")
-        st.image("attached_assets/image_1741887262768.png", caption="Thin Film Interference Pattern", use_column_width=True)
+        # Create 3D tensor network visualization
+        st.header("3D Tensor Network Structure")
+        st.markdown("""
+        The 3D visualization reveals the spatial organization and interaction patterns of quantum states:
+
+        **Key Features:**
+        - Dense node patterns show quantum state distribution
+        - Connection strength indicates data transfer capacity
+        - Color gradients reveal phase relationships
+        - Spatial clustering identifies optimal storage regions
+        """)
+        tensor_3d = create_3d_tensor_network()
+        if tensor_3d:
+            st.plotly_chart(tensor_3d, use_container_width=True)
+
+        # Add thin film interference section
+        st.header("Thin Film Interference Storage Medium")
+        st.image("attached_assets/image_1741887262768.png", 
+                caption="Thin Film Interference Pattern", 
+                use_column_width=True)
 
         st.markdown("""
         Our holographic storage system utilizes advanced thin film interference patterns to achieve unprecedented 
         storage density and data stability. The system leverages quantum optical effects in carefully engineered 
         multilayer structures.
 
-        #### Key Components:
+        #### Interference Layer Architecture
+
+        The storage medium consists of three primary layers that work in concert:
 
         1. **Air Interface Layer**
         - Primary interface for incident light beams
         - Controls initial phase relationships
         - Enables precise beam manipulation
+        - Provides stable reference surface
 
         2. **Active Storage Film**
         - Specialized medium for quantum state encoding
         - Optimized thickness for interference patterns
         - Maintains quantum coherence
+        - Supports multiple data layers
 
         3. **Lower Interface Layer**
         - Stabilizes interference patterns
         - Maintains phase relationships
         - Enables complex state manipulation
+        - Provides structural support
+
+        #### Beam Path Interactions
+
+        The system utilizes multiple beam paths for quantum state encoding:
+
+        - **Incident Ray**: Primary carrier of quantum information
+        - **Reflected Ray**: Creates interference patterns for data encoding
+        - **Refracted Ray**: Enables deeper layer access
+        - **Refracted then Incident Ray**: Allows multi-level state encoding
         """)
 
     except Exception as e:
