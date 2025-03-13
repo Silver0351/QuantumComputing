@@ -176,98 +176,60 @@ def create_state_space_diagram():
     try:
         fig = go.Figure()
 
-        # Add grid lines with enhanced visibility
-        fig.add_trace(go.Scatter(
-            x=[-1, 1], y=[0, 0],
-            mode='lines',
-            line=dict(color='rgba(255,255,255,0.3)', width=1),
-            showlegend=False
-        ))
-        fig.add_trace(go.Scatter(
-            x=[0, 0], y=[-1, 1],
-            mode='lines',
-            line=dict(color='rgba(255,255,255,0.3)', width=1),
-            showlegend=False
-        ))
-
-        # Define states in a square pattern
-        states = {
-            'O₁': (0.7, 0.7),
-            'O₂': (0.7, 0.3),
-            'O₃': (0.7, -0.1),
-            'O₄': (0.7, -0.5),
-            'O₅': (0.7, -0.9),
-            'O₆': (0.7, -1.3),
-            'A₁': (-0.7, 0.7),
-            'A₂': (-0.3, 0.7),
-            'A₃': (0.1, 0.7),
-            'A₄': (0.5, 0.7)
+        # Create 2x2 grid with quadrant labels
+        quadrants = {
+            'αα': {'pos': (0.5, 0.5), 'color': 'rgba(255,255,200,0.1)'},
+            'αβ': {'pos': (0.5, -0.5), 'color': 'rgba(200,255,200,0.1)'},
+            'ββ': {'pos': (-0.5, -0.5), 'color': 'rgba(200,200,255,0.1)'},
+            'βα': {'pos': (-0.5, 0.5), 'color': 'rgba(255,200,200,0.1)'}
         }
 
-        # Add state points with enhanced visibility
-        for state, (x, y) in states.items():
-            fig.add_trace(go.Scatter(
-                x=[x], y=[y],
-                mode='markers+text',
-                text=[state],
-                textposition="middle right" if 'O' in state else "top center",
-                marker=dict(
-                    size=14,
-                    color='rgba(100,200,255,0.9)',
-                    line=dict(color='white', width=1)
-                ),
-                textfont=dict(color='white', size=14),
-                name=state
-            ))
+        # Add quadrant rectangles
+        for label, data in quadrants.items():
+            x, y = data['pos']
+            # Add filled rectangle for each quadrant
+            fig.add_shape(
+                type="rect",
+                x0=x-0.5, y0=y-0.5,
+                x1=x+0.5, y1=y+0.5,
+                fillcolor=data['color'],
+                line=dict(color='rgba(255,255,255,0.5)', width=1),
+            )
+            # Add quadrant label
+            fig.add_annotation(
+                x=x, y=y,
+                text=label,
+                showarrow=False,
+                font=dict(size=16, color='white')
+            )
 
-        # Add connecting lines with enhanced visibility
-        # Vertical connections for O states
-        for i in range(1, 6):
-            state1 = f'O{i}'
-            state2 = f'O{i+1}' if i < 6 else None
-            if state2 and state2 in states:
+        # Add axes lines with enhanced visibility
+        fig.add_trace(go.Scatter(
+            x=[-1.2, 1.2], y=[0, 0],
+            mode='lines',
+            line=dict(color='rgba(255,255,255,0.5)', width=1),
+            showlegend=False
+        ))
+        fig.add_trace(go.Scatter(
+            x=[0, 0], y=[-1.2, 1.2],
+            mode='lines',
+            line=dict(color='rgba(255,255,255,0.5)', width=1),
+            showlegend=False
+        ))
+
+        # Add corner markers for state representation
+        for x in [-0.8, 0.8]:
+            for y in [-0.8, 0.8]:
                 fig.add_trace(go.Scatter(
-                    x=[states[state1][0], states[state2][0]],
-                    y=[states[state1][1], states[state2][1]],
-                    mode='lines',
-                    line=dict(
-                        color='rgba(255,255,255,0.6)',
-                        width=2
+                    x=[x], y=[y],
+                    mode='markers',
+                    marker=dict(
+                        size=8,
+                        color='rgba(255,255,255,0.8)',
+                        line=dict(color='white', width=1)
                     ),
                     showlegend=False
                 ))
-
-        # Horizontal connections for A states
-        for i in range(1, 4):
-            state1 = f'A{i}'
-            state2 = f'A{i+1}'
-            if state2 in states:
-                fig.add_trace(go.Scatter(
-                    x=[states[state1][0], states[state2][0]],
-                    y=[states[state1][1], states[state2][1]],
-                    mode='lines',
-                    line=dict(
-                        color='rgba(255,255,255,0.6)',
-                        width=2
-                    ),
-                    showlegend=False
-                ))
-
-        # Add colored connections between O and A states
-        connections = [
-            ('O₁', 'A₁', 'rgba(255,140,0,0.95)'),  # Orange
-            ('O₂', 'A₂', 'rgba(30,144,255,0.95)'),  # Blue
-            ('O₃', 'A₃', 'rgba(50,205,50,0.95)')    # Green
-        ]
-
-        for start, end, color in connections:
-            fig.add_trace(go.Scatter(
-                x=[states[start][0], states[end][0]],
-                y=[states[start][1], states[end][1]],
-                mode='lines',
-                line=dict(color=color, width=3),
-                showlegend=False
-            ))
 
         fig.update_layout(
             title=dict(
@@ -277,23 +239,22 @@ def create_state_space_diagram():
             width=500,
             height=500,
             xaxis=dict(
-                range=[-1.5, 1.5],
-                zeroline=True,
-                showgrid=True,
+                range=[-1.2, 1.2],
+                zeroline=False,
+                showgrid=False,
                 showticklabels=False,
-                gridcolor='rgba(255,255,255,0.1)',
-                zerolinecolor='rgba(255,255,255,0.2)'
+                showline=False
             ),
             yaxis=dict(
-                range=[-1.5, 1.5],
-                zeroline=True,
-                showgrid=True,
+                range=[-1.2, 1.2],
+                zeroline=False,
+                showgrid=False,
                 showticklabels=False,
-                gridcolor='rgba(255,255,255,0.1)',
-                zerolinecolor='rgba(255,255,255,0.2)'
+                showline=False
             ),
             plot_bgcolor='black',
-            paper_bgcolor='black'
+            paper_bgcolor='black',
+            margin=dict(l=40, r=40, t=40, b=40)
         )
 
         return fig
