@@ -712,7 +712,7 @@ def render_holographic_storage():
         - **Resource Allocation**
             The 3D visualization guides system optimization through sophisticated resource management 
             strategies. High-connectivity regions support intensive quantum operations through enhanced 
-            coupling and multiple parallel channels. Isolated regions provide stable storage zones through controlled isolation and reduced environmental interaction. Intermediate zones 
+coupling and multiple parallel channels. Isolated regions provide stable storage zones through controlled isolation and reduced environmental interaction. Intermediate zones 
             facilitate state preparation through carefully controlled quantum operations, while 
             boundary regions implement error correction through topological protection.
 
@@ -740,11 +740,6 @@ def render_holographic_storage():
         # Display thin film interference section
         st.header("Thin Film Interference Storage Medium")
 
-        # Display the thin film interference image
-        st.image("attached_assets/image_1741892159791.png", 
-                caption="Thin Film Interference Pattern and Quantum State Encoding",
-                use_container_width=True)
-
         st.markdown("""
         Our holographic storage system leverages advanced thin film interference patterns to achieve 
         unprecedented storage density and data stability. Through sophisticated quantum optical effects 
@@ -770,7 +765,7 @@ def render_holographic_storage():
         2. **Active Storage Film**
            At the heart of our system, this specialized quantum storage layer incorporates multiple advanced features:
            - **State Encoding**: Functions as the primary quantum information storage medium through 
-             sophisticatedphase-space encoding techniques
+             sophisticated phase-space encoding techniques
            - **Coherence Preservation**: Maintains quantum state fidelity through advanced phase-locking 
              mechanisms and dynamic error correction
            - **Multi-Layer Storage**: Supports multiple data encoding layers through controlled interference 
@@ -838,6 +833,11 @@ def render_holographic_storage():
           and advanced phase-locking mechanisms. The system maintains this exceptional coherence through 
           sophisticated environmental isolation techniques and dynamic state refreshing protocols.
         """)
+
+        # Display the updated thin film interference visualization
+        st.image("attached_assets/image_1741894265218.png",
+                caption="Thin Film Interference Pattern and Quantum State Encoding: Demonstrating the sophisticated interaction between incident, reflected, and refracted rays in our quantum storage medium",
+                use_container_width=True)
 
         st.markdown("""
         ### 1.Quantum State Architecture
