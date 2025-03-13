@@ -712,8 +712,7 @@ def render_holographic_storage():
         - **Resource Allocation**
             The 3D visualization guides system optimization through sophisticated resource management 
             strategies. High-connectivity regions support intensive quantum operations through enhanced 
-            coupling and multiple parallel channels. Isolated regions provide stable storage zones 
-            through controlled isolation and reduced environmental interaction. Intermediate zones 
+            coupling and multiple parallel channels. Isolated regions provide stable storage zones through controlled isolation and reduced environmental interaction. Intermediate zones 
             facilitate state preparation through carefully controlled quantum operations, while 
             boundary regions implement error correction through topological protection.
 
