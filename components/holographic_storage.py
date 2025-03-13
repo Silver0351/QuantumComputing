@@ -251,10 +251,9 @@ def render_holographic_storage():
     st.title("💎 Holographic Storage System")
 
     st.markdown("""
-    Our advanced holographic storage system utilizes cutting-edge thin film interference patterns 
-    and layered gemstone technology to achieve unprecedented data storage density. The system 
-    leverages 4D fractal Klein's quartic tensor coded data strings that evolve with perspective, 
-    creating a dynamic state space encoding environment.
+    Our advanced holographic storage system leverages sophisticated tensor matrices that combine 
+    multiple dimensions of data encoding through color-coding, state space representation, and 
+    fractal expansion patterns.
     """)
 
     # Create tabs for different aspects
@@ -266,6 +265,91 @@ def render_holographic_storage():
         "Technical Specs",
         "Tensor Matrix"
     ])
+
+    with tab6:
+        st.markdown("""
+        ### Holographic Tensor Matrix
+
+        Our advanced holographic storage system leverages sophisticated tensor matrices that combine 
+        multiple dimensions of data encoding through color-coding, state space representation, and 
+        fractal expansion patterns.
+        """)
+
+        st.markdown("#### 1. Three-Dimensional Tensor Structure")
+        st.markdown("""
+        The system's dynamic tensor relationships are represented in three-dimensional space, 
+        showing the complex interconnections between quantum states:
+        """)
+        three_d_viz = create_tensor_matrix_visualization()
+        st.plotly_chart(three_d_viz, use_container_width=True)
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            st.markdown("""
+            #### 2. Color-Coded Tensor Representation
+            The system employs a sophisticated color-coding scheme to represent different tensor dimensions:
+            - **Primary States**: Represented through base color mapping (RGB)
+            - **Secondary States**: Encoded through color combinations
+            - **Quantum States**: Represented by intensity variations
+            - **Phase Information**: Encoded in color saturation levels
+            """)
+            tensor_matrix = create_2d_tensor_matrix()
+            st.plotly_chart(tensor_matrix, use_container_width=True)
+
+        with col2:
+            st.markdown("""
+            #### 3. State Space Evolution
+            The state space representation follows the Kleinian quartic pattern:
+            - α and β states form the basic encoding units
+            - Combinations create complex state matrices (Z₂ and Z₄)
+            - Pattern evolution follows quantum mechanical principles
+            - State transitions maintain coherence through controlled evolution
+            """)
+            state_space = create_state_space_diagram()
+            st.plotly_chart(state_space, use_container_width=True)
+
+        st.markdown("""
+        #### 4. Matrix Branching Structure
+        The system employs a sophisticated branching matrix structure where:
+        - Each node represents a quantum state with multiple potential transitions
+        - Color-coded pathways indicate valid state transformations
+        - Branching patterns create multidimensional relationship trees
+        - Each branch represents a potential state evolution path
+        - Matrix intersections indicate state correlation points
+
+        This matrix architecture enables:
+        - Dynamic state evolution tracking
+        - Multi-path quantum relationships
+        - Coherent state transitions
+        - Optimized data encoding density
+
+        #### 5. Fractal Matrix Expansion
+        The one-dimensional matrix expands fractally into higher dimensions:
+        - Base patterns evolve into complex multi-dimensional structures
+        - Each node represents a quantum state with multiple degrees of freedom
+        - Fractal expansion enables infinite theoretical storage density
+        - Dynamic state space allows perspective-dependent data access
+
+        #### 6. State Space Flux and Convergence
+        The system maintains dynamic state equilibrium through:
+        - Controlled quantum state evolution
+        - Multi-dimensional data encoding
+        - Phase-space optimization
+        - Coherence preservation mechanisms
+
+        The holographic tensor matrix demonstrates:
+        - **Spatial Organization**: Nodes represent quantum states in 3D space
+        - **Connectivity**: Lines show quantum correlations between states
+        - **Color Intensity**: Represents state probability amplitudes
+        - **Node Size**: Indicates state significance in the overall matrix
+
+        This sophisticated architecture enables:
+        - Unprecedented storage density (>1 PB/cm³)
+        - Rapid data access (<0.1 ms)
+        - Quantum-level data security
+        - Multi-dimensional data encoding
+        """)
 
     with tab1:
         st.markdown("""
@@ -384,87 +468,6 @@ def render_holographic_storage():
            - MTTF: > 50 years
         """)
 
-    with tab6:
-        st.markdown("""
-        ### Holographic Tensor Matrix
-
-        Our advanced holographic storage system leverages sophisticated tensor matrices that combine 
-        multiple dimensions of data encoding through color-coding, state space representation, and 
-        fractal expansion patterns.
-        """)
-
-        st.markdown("#### 1. Three-Dimensional Tensor Structure")
-        st.markdown("""
-        The system's dynamic tensor relationships are represented in three-dimensional space, 
-        showing the complex interconnections between quantum states:
-        """)
-        st.plotly_chart(create_tensor_matrix_visualization())
-
-        col1, col2 = st.columns(2)
-
-        with col1:
-            st.markdown("""
-            #### 2. Color-Coded Tensor Representation
-            The system employs a sophisticated color-coding scheme to represent different tensor dimensions:
-            - **Primary States**: Represented through base color mapping (RGB)
-            - **Secondary States**: Encoded through color combinations
-            - **Quantum States**: Represented by intensity variations
-            - **Phase Information**: Encoded in color saturation levels
-            """)
-            st.plotly_chart(create_2d_tensor_matrix(), use_container_width=True)
-
-        with col2:
-            st.markdown("""
-            #### 3. State Space Evolution
-            The state space representation follows the Kleinian quartic pattern:
-            - α and β states form the basic encoding units
-            - Combinations create complex state matrices (Z₂ and Z₄)
-            - Pattern evolution follows quantum mechanical principles
-            - State transitions maintain coherence through controlled evolution
-            """)
-            st.plotly_chart(create_state_space_diagram(), use_container_width=True)
-
-        st.markdown("""
-        #### 4. Matrix Branching Structure
-        The system employs a sophisticated branching matrix structure where:
-        - Each node represents a quantum state with multiple potential transitions
-        - Color-coded pathways indicate valid state transformations
-        - Branching patterns create multidimensional relationship trees
-        - Each branch represents a potential state evolution path
-        - Matrix intersections indicate state correlation points
-
-        This matrix architecture enables:
-        - Dynamic state evolution tracking
-        - Multi-path quantum relationships
-        - Coherent state transitions
-        - Optimized data encoding density
-
-        #### 5. Fractal Matrix Expansion
-        The one-dimensional matrix expands fractally into higher dimensions:
-        - Base patterns evolve into complex multi-dimensional structures
-        - Each node represents a quantum state with multiple degrees of freedom
-        - Fractal expansion enables infinite theoretical storage density
-        - Dynamic state space allows perspective-dependent data access
-
-        #### 6. State Space Flux and Convergence
-        The system maintains dynamic state equilibrium through:
-        - Controlled quantum state evolution
-        - Multi-dimensional data encoding
-        - Phase-space optimization
-        - Coherence preservation mechanisms
-
-        The holographic tensor matrix demonstrates:
-        - **Spatial Organization**: Nodes represent quantum states in 3D space
-        - **Connectivity**: Lines show quantum correlations between states
-        - **Color Intensity**: Represents state probability amplitudes
-        - **Node Size**: Indicates state significance in the overall matrix
-
-        This sophisticated architecture enables:
-        - Unprecedented storage density (>1 PB/cm³)
-        - Rapid data access (<0.1 ms)
-        - Quantum-level data security
-        - Multi-dimensional data encoding
-        """)
 
 if __name__ == "__main__":
     render_holographic_storage()
