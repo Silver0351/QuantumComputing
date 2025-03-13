@@ -707,7 +707,7 @@ def render_holographic_storage():
       optimal operation. The control system uses machine learning algorithms to predict and 
       prevent performance degradation.
 
-    - **Predictive Maintenance**: Advanced diagnosticspredict and prevent potential failures. 
+    - **Predictive Maintenance**: Advanced diagnostics predict and prevent potential failures. 
       The system monitors component health and schedules maintenance before issues impact 
       performance.
 
@@ -748,7 +748,7 @@ def render_holographic_storage():
         of green links corresponds to the entanglement fidelity between connected states. Brighter green 
         indicates stronger entanglement and more reliable quantum correlations, enabling instant state updates 
         and secure data transmission. The pattern of green connections reveals the topology of our quantum 
-        entanglement network and helps optimize resourcedistribution.
+        entanglement network and helps optimize resource distribution.
 
     - **Purple Branching Networks** (State Evolution):
         Purple transition paths show how quantum states can evolve and branch into multiple configurations. The 
