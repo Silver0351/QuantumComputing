@@ -169,6 +169,83 @@ def create_layered_storage_diagram():
 
     return fig
 
+def create_2d_tensor_matrix():
+    """Create 2D tensor matrix visualization with color-coded relationships"""
+    # Create 8x8 matrix for demonstration
+    matrix_size = 8
+    fig = go.Figure()
+
+    # Add base grid
+    for i in range(matrix_size):
+        for j in range(matrix_size):
+            color = 'lightgray' if (i + j) % 2 == 0 else 'white'
+            fig.add_shape(
+                type="rect",
+                x0=i, y0=j, x1=i+1, y1=j+1,
+                fillcolor=color,
+                line=dict(color="gray", width=1),
+            )
+
+    # Add tensor relationship lines
+    relationships = [
+        ((1, 1), (3, 3), "rgba(255,0,0,0.5)"),  # Red relationship
+        ((2, 2), (4, 4), "rgba(0,255,0,0.5)"),  # Green relationship
+        ((3, 3), (5, 5), "rgba(0,0,255,0.5)"),  # Blue relationship
+    ]
+
+    for start, end, color in relationships:
+        fig.add_shape(
+            type="line",
+            x0=start[0]+0.5, y0=start[1]+0.5,
+            x1=end[0]+0.5, y1=end[1]+0.5,
+            line=dict(color=color, width=3),
+        )
+
+    fig.update_layout(
+        title="2D Tensor Relationship Matrix",
+        showlegend=False,
+        width=600,
+        height=600,
+        xaxis=dict(range=[-0.5, matrix_size+0.5], showgrid=False, zeroline=False),
+        yaxis=dict(range=[-0.5, matrix_size+0.5], showgrid=False, zeroline=False),
+    )
+
+    return fig
+
+def create_state_space_diagram():
+    """Create state space evolution diagram"""
+    fig = go.Figure()
+
+    # Add α and β state points
+    fig.add_trace(go.Scatter(
+        x=[0, 1], y=[0, 0],
+        mode='markers+text',
+        text=['α', 'β'],
+        textposition="top center",
+        marker=dict(size=15, color=['red', 'blue']),
+        name='Base States'
+    ))
+
+    # Add evolution paths
+    fig.add_trace(go.Scatter(
+        x=[0, 0.5, 1],
+        y=[0, 1, 0],
+        mode='lines',
+        line=dict(color='rgba(100,100,100,0.5)', dash='dot'),
+        name='Evolution Path'
+    ))
+
+    fig.update_layout(
+        title="State Space Evolution",
+        showlegend=True,
+        width=600,
+        height=400,
+        xaxis_title="State Dimension 1",
+        yaxis_title="State Dimension 2"
+    )
+
+    return fig
+
 def render_holographic_storage():
     """Render the Holographic Storage analysis page"""
     st.title("💎 Holographic Storage System")
@@ -314,28 +391,40 @@ def render_holographic_storage():
         Our advanced holographic storage system leverages sophisticated tensor matrices that combine 
         multiple dimensions of data encoding through color-coding, state space representation, and 
         fractal expansion patterns.
+        """)
 
-        #### 1. Color-Coded Tensor Representation
-        The system employs a sophisticated color-coding scheme to represent different tensor dimensions:
-        - **Primary States**: Represented through base color mapping (RGB)
-        - **Secondary States**: Encoded through color combinations
-        - **Quantum States**: Represented by intensity variations
-        - **Phase Information**: Encoded in color saturation levels
+        col1, col2 = st.columns(2)
 
-        This multi-dimensional color encoding allows us to represent complex quantum states while 
-        maintaining data integrity and enabling rapid state reconstruction.
+        with col1:
+            st.markdown("""
+            #### 1. Color-Coded Tensor Representation
+            The system employs a sophisticated color-coding scheme to represent different tensor dimensions:
+            - **Primary States**: Represented through base color mapping (RGB)
+            - **Secondary States**: Encoded through color combinations
+            - **Quantum States**: Represented by intensity variations
+            - **Phase Information**: Encoded in color saturation levels
+            """)
+            st.plotly_chart(create_2d_tensor_matrix(), use_container_width=True)
 
-        #### 2. State Space Evolution
-        The state space representation follows the Kleinian quartic pattern:
-        - α and β states form the basic encoding units
-        - Combinations create complex state matrices (Z₂ and Z₄)
-        - Pattern evolution follows quantum mechanical principles
-        - State transitions maintain coherence through controlled evolution
+        with col2:
+            st.markdown("""
+            #### 2. State Space Evolution
+            The state space representation follows the Kleinian quartic pattern:
+            - α and β states form the basic encoding units
+            - Combinations create complex state matrices (Z₂ and Z₄)
+            - Pattern evolution follows quantum mechanical principles
+            - State transitions maintain coherence through controlled evolution
+            """)
+            st.plotly_chart(create_state_space_diagram(), use_container_width=True)
 
-        The system leverages these patterns to create a robust and scalable storage architecture 
-        capable of handling massive data volumes with unprecedented density.
+        st.markdown("""
+        #### 3. Three-Dimensional Tensor Structure
+        The system's dynamic tensor relationships are represented in three-dimensional space:
+        """)
+        st.plotly_chart(create_tensor_matrix_visualization(), use_container_width=True)
 
-        #### 3. Fractal Matrix Expansion
+        st.markdown("""
+        #### 4. Matrix Branching Structure
         The system employs a sophisticated branching matrix structure where:
         - Each node represents a quantum state with multiple potential transitions
         - Color-coded pathways indicate valid state transformations
@@ -349,20 +438,14 @@ def render_holographic_storage():
         - Coherent state transitions
         - Optimized data encoding density
 
+        #### 5. Fractal Matrix Expansion
         The one-dimensional matrix expands fractally into higher dimensions:
         - Base patterns evolve into complex multi-dimensional structures
         - Each node represents a quantum state with multiple degrees of freedom
         - Fractal expansion enables infinite theoretical storage density
         - Dynamic state space allows perspective-dependent data access
 
-        This fractal expansion enables our system to achieve theoretical infinite storage density, 
-        limited only by physical hardware constraints.
-        """)
-
-        st.plotly_chart(create_tensor_matrix_visualization(), use_container_width=True)
-
-        st.markdown("""
-        #### 4. State Space Flux and Convergence
+        #### 6. State Space Flux and Convergence
         The system maintains dynamic state equilibrium through:
         - Controlled quantum state evolution
         - Multi-dimensional data encoding
@@ -380,12 +463,7 @@ def render_holographic_storage():
         - Rapid data access (<0.1 ms)
         - Quantum-level data security
         - Multi-dimensional data encoding
-
-        The visualization above demonstrates the dynamic nature of our holographic tensor matrix, 
-        showing how quantum states are organized and interconnected in three-dimensional space, with 
-        color coding representing different aspects of the stored information.
         """)
-
 
 if __name__ == "__main__":
     render_holographic_storage()
