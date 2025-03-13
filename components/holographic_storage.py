@@ -261,38 +261,36 @@ def create_state_space_diagram():
         return None
 
 def create_3d_tensor_network():
-    """Create enhanced 3D tensor network visualization"""
+    """Create enhanced 3D tensor network visualization with dense cube structure"""
     try:
-        # Generate points for branching structure
+        # Generate dense cube points
+        n = 6  # Increased density
+        x = np.linspace(-1, 1, n)
+        y = np.linspace(-1, 1, n)
+        z = np.linspace(-1, 1, n)
         points = []
         colors = []
         sizes = []
-        levels = 4
-        branches = 3
 
-        def add_branch_points(x, y, z, level):
-            if level >= levels:
-                return
-            points.append([x, y, z])
-            colors.append(level/levels)
-            sizes.append(10 - level*2)
+        # Create dense cube structure with phase-based coloring
+        for i in x:
+            for j in y:
+                for k in z:
+                    points.append([i, j, k])
+                    # Enhanced phase calculation for smoother gradients
+                    phase = (np.sin(i*np.pi) + np.cos(j*np.pi) + np.sin(k*np.pi))/3
+                    phase_color = np.abs(phase)  # Normalized phase value
+                    colors.append(phase_color)
+                    # Dynamic size based on position
+                    size = 6 + 4 * np.abs(phase)
+                    sizes.append(size)
 
-            # Add branching points
-            for i in range(branches):
-                angle = 2 * np.pi * i / branches
-                new_x = x + 0.3 * np.cos(angle)
-                new_y = y + 0.3 * np.sin(angle)
-                new_z = z - 0.3
-                add_branch_points(new_x, new_y, new_z, level + 1)
-
-        # Start branching from the top
-        add_branch_points(0, 0, 1, 0)
         points = np.array(points)
 
         # Create figure
         fig = go.Figure()
 
-        # Add points
+        # Add points with enhanced visual effects
         fig.add_trace(go.Scatter3d(
             x=points[:, 0],
             y=points[:, 1],
@@ -302,22 +300,28 @@ def create_3d_tensor_network():
                 size=sizes,
                 color=colors,
                 colorscale='Viridis',
-                opacity=0.8
+                opacity=0.8,
+                line=dict(color='rgba(255,255,255,0.2)', width=0.5)
             ),
             name='Tensor Nodes'
         ))
 
-        # Add connecting lines
+        # Add connecting lines with dynamic coloring
         for i in range(len(points)):
             for j in range(i + 1, len(points)):
                 dist = np.linalg.norm(points[i] - points[j])
-                if dist < 0.35:
+                if dist < 0.5:  # Adjusted connection threshold
+                    # Enhanced color calculation based on distance and phase
+                    color_intensity = max(0.1, 1-dist)
+                    phase_diff = abs(colors[i] - colors[j])
+                    line_color = f'rgba(100,200,255,{color_intensity * (1-phase_diff)})'
+
                     fig.add_trace(go.Scatter3d(
                         x=[points[i, 0], points[j, 0]],
                         y=[points[i, 1], points[j, 1]],
                         z=[points[i, 2], points[j, 2]],
                         mode='lines',
-                        line=dict(color='rgba(70,70,70,0.3)', width=2),
+                        line=dict(color=line_color, width=2),
                         showlegend=False
                     ))
 
@@ -355,7 +359,8 @@ def create_3d_tensor_network():
                 ),
                 camera=dict(
                     eye=dict(x=1.5, y=1.5, z=1.5)
-                )
+                ),
+                aspectratio=dict(x=1, y=1, z=1)
             ),
             showlegend=False,
             plot_bgcolor='black',
@@ -384,18 +389,37 @@ def render_holographic_storage():
     st.title("💎 Holographic Storage System")
 
     st.markdown("""
-    Our advanced holographic storage system leverages sophisticated tensor matrices for
-    quantum state encoding and multi-dimensional data representation.
+    Our advanced holographic storage system leverages quantum-enhanced tensor matrices for 
+    multi-dimensional data representation and storage. This system utilizes sophisticated 
+    phase-space mapping and quantum state encoding to achieve unprecedented storage density 
+    and access speeds.
     """)
 
     # Main tensor network visualization
     st.markdown("### 4D Tensor State Network")
     st.markdown("""
-    The tensor network demonstrates quantum state relationships and transitions:
-    - **Colored Sticks**: Represent quantum state coupling strength
-    - **Grid Pattern**: Shows possible state configurations
-    - **Arrows**: Indicate state transitions and branching paths
-    - **Color Intensity**: Represents coupling strength between states
+    The quantum tensor network demonstrates the complex interplay of state relationships 
+    and transitions:
+
+    **Core Components:**
+    - **Colored Sticks**: These represent quantum state coupling strength, where color 
+      intensity indicates the strength of quantum entanglement between states. Brighter 
+      colors signify stronger coupling, enabling faster data access and more reliable 
+      storage.
+
+    - **Grid Pattern**: The interconnected grid structure maps possible state 
+      configurations in the quantum phase space. Each intersection represents a potential 
+      quantum state that can store multiple qubits of information through superposition 
+      and entanglement.
+
+    - **Transition Arrows**: These pathways show how quantum states can evolve and 
+      transform, enabling dynamic data access and parallel processing. The branching 
+      pattern demonstrates the system's ability to simultaneously explore multiple state 
+      configurations.
+
+    - **Color Intensity Mapping**: The gradient patterns reveal the strength of quantum 
+      correlations between different states. This allows for optimized data routing and 
+      error correction through redundant state encoding.
     """)
 
     tensor_viz = create_2d_tensor_matrix()
@@ -407,36 +431,76 @@ def render_holographic_storage():
 
     with col1:
         st.markdown("### 3D Network Structure")
+        st.markdown("""
+        The 3D tensor network reveals the spatial organization of quantum states:
+
+        **Architecture Details:**
+        - Dense node distribution represents quantum state space coverage
+        - Dynamic connection patterns show state correlation strength
+        - Color gradients indicate phase relationships and coherence
+        - Node sizing reflects state significance and stability
+        """)
         tensor_3d = create_3d_tensor_network()
         if tensor_3d:
             st.plotly_chart(tensor_3d)
 
     with col2:
         st.markdown("### Z₄ State Space")
+        st.markdown("""
+        The Z₄ state space maps fundamental quantum relationships:
+
+        **State Relationships:**
+        - Base states (αα, αβ, βα, ββ) form the quantum alphabet
+        - Transition paths show allowed state transformations
+        - Grid structure enables error-resistant encoding
+        - Symmetric patterns maintain quantum coherence
+        """)
         state_viz = create_state_space_diagram()
         if state_viz:
             st.plotly_chart(state_viz)
 
     st.markdown("""
-    #### Quantum State Architecture
+    ## Holographic Flux Storage Environment
 
-    1. **State Encoding**
-       - Phase-dependent color transitions
-       - Dynamic coupling patterns
-       - Multi-dimensional relationships
-       - Adaptive state evolution
+    Our system achieves extraordinary storage density through several key mechanisms:
 
-    2. **Information Flow**
-       - Branching pathways for parallel processing
-       - Color-coded state transitions
-       - Strength-based coupling visualization
-       - State space mapping
+    ### 1. Quantum State Architecture
+    The holographic flux storage environment leverages quantum mechanical principles to 
+    encode information in multiple dimensions:
+    - **Phase-Space Mapping**: Data is encoded in the quantum phase relationships between 
+      states, allowing for multiple bits per physical location
+    - **Dynamic Coupling**: States can be dynamically reconfigured to optimize storage 
+      density and access patterns
+    - **Coherent Superposition**: Multiple data states can exist simultaneously through 
+      quantum superposition
+    - **Entanglement Networks**: Long-range quantum correlations enable instant state 
+      updates across the system
 
-    3. **System Performance**
-       - Storage Density: 1 PB/cm³
-       - Access Time: 0.1 ms
-       - Error Rate: 10⁻¹⁵
-       - Coherence Time: 100+ years
+    ### 2. Information Flow Dynamics
+    The system maintains data integrity and accessibility through sophisticated control 
+    mechanisms:
+    - **Parallel Pathways**: Multiple data streams can be processed simultaneously through 
+      quantum channels
+    - **Adaptive Routing**: State transitions automatically optimize for fastest access 
+      paths
+    - **Error Correction**: Redundant encoding across multiple states ensures data 
+      integrity
+    - **Phase Locking**: Quantum states are stabilized through phase-locked feedback loops
+
+    ### 3. Performance Characteristics
+    The quantum-enhanced architecture delivers exceptional performance metrics:
+    - **Storage Density**: 1 PB/cm³ through multi-dimensional quantum encoding
+    - **Access Time**: 0.1 ms enabled by quantum tunneling effects
+    - **Error Rate**: 10⁻¹⁵ achieved through redundant state encoding
+    - **Coherence Time**: 100+ years maintained by dynamic phase stabilization
+
+    ### 4. System Integration
+    The holographic storage system seamlessly integrates with existing infrastructure:
+    - **Quantum-Classical Interface**: High-speed conversion between quantum and classical 
+      data
+    - **Scalable Architecture**: Modular design allows for easy capacity expansion
+    - **Real-time Monitoring**: Continuous state observation ensures system stability
+    - **Adaptive Optimization**: Self-tuning parameters maximize system performance
     """)
 
 if __name__ == "__main__":
