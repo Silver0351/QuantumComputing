@@ -176,15 +176,15 @@ def create_state_space_diagram():
     try:
         fig = go.Figure()
 
-        # Create 2x2 grid with quadrant labels
+        # Create 2x2 grid with quadrant labels and enhanced colors
         quadrants = {
-            'αα': {'pos': (0.5, 0.5), 'color': 'rgba(255,255,200,0.1)'},
-            'αβ': {'pos': (0.5, -0.5), 'color': 'rgba(200,255,200,0.1)'},
-            'ββ': {'pos': (-0.5, -0.5), 'color': 'rgba(200,200,255,0.1)'},
-            'βα': {'pos': (-0.5, 0.5), 'color': 'rgba(255,200,200,0.1)'}
+            'αα': {'pos': (0.5, 0.5), 'color': 'rgba(255,255,180,0.2)'},  # Brighter yellow tint
+            'αβ': {'pos': (0.5, -0.5), 'color': 'rgba(180,255,180,0.2)'}, # Brighter green tint
+            'ββ': {'pos': (-0.5, -0.5), 'color': 'rgba(180,180,255,0.2)'}, # Brighter blue tint
+            'βα': {'pos': (-0.5, 0.5), 'color': 'rgba(255,180,180,0.2)'}  # Brighter red tint
         }
 
-        # Add quadrant rectangles
+        # Add quadrant rectangles with enhanced borders
         for label, data in quadrants.items():
             x, y = data['pos']
             # Add filled rectangle for each quadrant
@@ -193,40 +193,40 @@ def create_state_space_diagram():
                 x0=x-0.5, y0=y-0.5,
                 x1=x+0.5, y1=y+0.5,
                 fillcolor=data['color'],
-                line=dict(color='rgba(255,255,255,0.5)', width=1),
+                line=dict(color='rgba(255,255,255,0.8)', width=2),
             )
-            # Add quadrant label
+            # Add quadrant label with enhanced visibility
             fig.add_annotation(
                 x=x, y=y,
                 text=label,
                 showarrow=False,
-                font=dict(size=16, color='white')
+                font=dict(size=18, color='white', family='Arial')
             )
 
         # Add axes lines with enhanced visibility
         fig.add_trace(go.Scatter(
             x=[-1.2, 1.2], y=[0, 0],
             mode='lines',
-            line=dict(color='rgba(255,255,255,0.5)', width=1),
+            line=dict(color='rgba(255,255,255,0.8)', width=2),
             showlegend=False
         ))
         fig.add_trace(go.Scatter(
             x=[0, 0], y=[-1.2, 1.2],
             mode='lines',
-            line=dict(color='rgba(255,255,255,0.5)', width=1),
+            line=dict(color='rgba(255,255,255,0.8)', width=2),
             showlegend=False
         ))
 
-        # Add corner markers for state representation
+        # Add corner markers with enhanced visibility
         for x in [-0.8, 0.8]:
             for y in [-0.8, 0.8]:
                 fig.add_trace(go.Scatter(
                     x=[x], y=[y],
                     mode='markers',
                     marker=dict(
-                        size=8,
-                        color='rgba(255,255,255,0.8)',
-                        line=dict(color='white', width=1)
+                        size=10,
+                        color='rgba(255,255,255,1)',
+                        line=dict(color='rgba(100,200,255,0.9)', width=2)
                     ),
                     showlegend=False
                 ))
@@ -266,7 +266,7 @@ def create_3d_tensor_network():
     """Create enhanced 3D tensor network visualization with dense cube structure"""
     try:
         # Generate dense cube points
-        n = 6  # Increased density
+        n = 10  # Increased density
         x = np.linspace(-1, 1, n)
         y = np.linspace(-1, 1, n)
         z = np.linspace(-1, 1, n)
@@ -312,7 +312,7 @@ def create_3d_tensor_network():
         for i in range(len(points)):
             for j in range(i + 1, len(points)):
                 dist = np.linalg.norm(points[i] - points[j])
-                if dist < 0.5:  # Adjusted connection threshold
+                if dist < 0.7:  # Adjusted connection threshold
                     # Enhanced color calculation based on distance and phase
                     color_intensity = max(0.1, 1-dist)
                     phase_diff = abs(colors[i] - colors[j])
@@ -338,7 +338,7 @@ def create_3d_tensor_network():
                 xaxis=dict(
                     showbackground=True,
                     backgroundcolor='rgb(10, 10, 10)',
-                    gridcolor='rgba(255, 255, 255, 0.1)',
+                    gridcolor='rgba(255, 255, 255, 0.3)', #increased grid visibility
                     showgrid=True,
                     zeroline=False,
                     showticklabels=False
@@ -346,7 +346,7 @@ def create_3d_tensor_network():
                 yaxis=dict(
                     showbackground=True,
                     backgroundcolor='rgb(10, 10, 10)',
-                    gridcolor='rgba(255, 255, 255, 0.1)',
+                    gridcolor='rgba(255, 255, 255, 0.3)', #increased grid visibility
                     showgrid=True,
                     zeroline=False,
                     showticklabels=False
@@ -354,7 +354,7 @@ def create_3d_tensor_network():
                 zaxis=dict(
                     showbackground=True,
                     backgroundcolor='rgb(10, 10, 10)',
-                    gridcolor='rgba(255, 255, 255, 0.1)',
+                    gridcolor='rgba(255, 255, 255, 0.3)', #increased grid visibility
                     showgrid=True,
                     zeroline=False,
                     showticklabels=False
@@ -736,7 +736,7 @@ def render_holographic_storage():
         probability and energy transfer efficiency. In practice, these connections form the backbone of our 
         high-speed data access system, enabling sub-millisecond state transitions across the quantum network.
 
-    - **Blue Phase Relationships** (Coherence Mapping):
+    - **Blue Phase Relationships (Coherence Mapping):
         Blue pathways indicate stable quantum phase relationships between connected states. The shade and 
         intensity of blue correlations reveal the strength and stability of phase coherence between quantum 
         states. Darker blue suggests stronger phase locking and more reliable data preservation, while lighter 
