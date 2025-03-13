@@ -439,13 +439,13 @@ def render_holographic_storage():
                     use_column_width=True)
 
         with col2:
-            # Display description for the pattern
+            # Display quantum state encoding description
             st.markdown("""
             **Interference Pattern Analysis:**
-            - Incident Ray: Initial quantum state carrier
-            - Reflected Ray: Creates interference pattern
-            - Refracted Ray: Enables multi-layer access
-            - Refracted then Incident: Complex state encoding
+            - **Incident Ray**: Initial quantum state carrier, enabling precise state preparation
+            - **Reflected Ray**: Creates interference pattern for data encoding
+            - **Refracted Ray**: Enables multi-layer access and state manipulation
+            - **Refracted then Incident**: Complex state encoding through multiple interactions
             """)
 
         st.markdown("""
@@ -546,6 +546,7 @@ def render_holographic_storage():
         mapping out the complex interactions between quantum states in a clear, geometric representation. 
         This sophisticated framework enables precise control over quantum state transitions and ensures 
         robust data encoding:
+        
         
         
         
@@ -655,6 +656,7 @@ def render_holographic_storage():
         
         
         
+        
         **Key Features:**
         - **Dense Node Patterns**: The intricate arrangement of nodes represents the complete quantum 
           state manifold, with each node's position corresponding to specific quantum state parameters. 
@@ -713,8 +715,8 @@ def render_holographic_storage():
         
         - **Resource Allocation**
             The 3D visualization guides system optimization through sophisticated resource management 
-            strategies. High-connectivity regions support intensive quantum operations through enhanced 
-            coupling and multiple parallel channels. Isolated regions provide stable storage zones through controlled isolation and reduced environmental interaction. Intermediate zones 
+            strategies. High-connectivity regions support intensive quantum operations through enhanced <replit_final_file>
+coupling and multiple parallel channels. Isolated regions provide stable storage zones through controlled isolation and reduced environmental interaction. Intermediate zones 
             facilitate state preparation through carefully controlled quantum operations, while 
             boundary regions implement error correction through topological protection.
         
