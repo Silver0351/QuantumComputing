@@ -219,56 +219,102 @@ def render_holographic_storage():
 
         st.markdown("""
         Our advanced holographic storage system represents a revolutionary approach to quantum data storage, 
-        combining sophisticated quantum mechanics with cutting-edge optical technologies. The system achieves 
-        unprecedented storage density and access speeds through multi-dimensional quantum state encoding and 
-        manipulation.
+        combining sophisticated quantum mechanics with cutting-edge optical technologies. Through innovative 
+        integration of quantum state manipulation and advanced optical interference patterns, we achieve 
+        unprecedented storage density and access speeds. The system's architecture leverages multiple 
+        dimensions of quantum information encoding, creating a robust and highly efficient storage solution 
+        that transcends traditional limitations.
         """)
 
-        # Create tensor visualization
+        # Display tensor network visualization first
         st.header("4D Tensor State Network")
         st.markdown("""
-        The quantum tensor network demonstrates the sophisticated interaction between quantum states through color-coded 
-        relationships and multi-dimensional transitions:
+        The quantum tensor network forms the backbone of our storage architecture, demonstrating the intricate 
+        interplay between quantum states through sophisticated color-coded relationships and multi-dimensional 
+        transitions. This visualization reveals the complex web of quantum interactions that enable our 
+        high-density storage capabilities:
 
-        - **Orange Pathways**: Represent high-energy quantum transitions enabling rapid state changes
-        - **Blue Connections**: Show stable phase relationships between quantum states
-        - **Green Links**: Indicate quantum entanglement strength and correlation patterns
+        - **Orange Pathways** (High-Energy Transitions): These vibrant connections represent our highest-energy 
+          quantum pathways, capable of supporting rapid state transitions. The intensity of the orange coloring 
+          directly correlates with the tunneling probability and energy transfer efficiency, forming the 
+          backbone of our sub-millisecond access system.
+
+        - **Blue Connections** (Phase Coherence): The blue pathways indicate stable quantum phase relationships 
+          between connected states. The shade and intensity of blue correlations reveal the strength and 
+          stability of phase coherence, with darker blue suggesting stronger phase locking and more reliable 
+          data preservation.
+
+        - **Green Links** (Quantum Entanglement): Green connections visualize the complex web of quantum 
+          entanglement throughout the system. The brightness corresponds to entanglement fidelity between 
+          connected states, with brighter green indicating stronger entanglement and more reliable quantum 
+          correlations.
         """)
         tensor_viz = create_2d_tensor_matrix()
         if tensor_viz:
             st.plotly_chart(tensor_viz, use_container_width=True)
 
-        # Create state space visualization
+        # Display state space visualization
         st.header("Z₄ State Space")
         st.markdown("""
-        The Z₄ state space maps the fundamental quantum relationships that enable our storage system:
+        The Z₄ state space represents the fundamental quantum relationships that power our storage system, 
+        mapping out the complex interactions between quantum states in a clear, geometric representation. 
+        This sophisticated framework enables precise control over quantum state transitions and ensures 
+        robust data encoding:
 
         **Core Elements:**
-        - Base states (αα, αβ, βα, ββ) form the quantum computational basis
-        - Transition paths show allowed state transformations
-        - Grid structure enforces error-resistant encoding
-        - Symmetric patterns maintain quantum coherence
+        - **Base States**: The four primary states (αα, αβ, βα, ββ) form the corners of our quantum 
+          computational basis. These states represent the fundamental building blocks of our quantum 
+          storage system, providing a complete basis for encoding quantum information. Each state 
+          combination offers unique advantages for different types of data storage and processing operations.
+
+        - **Transition Pathways**: The connecting lines between states show allowed quantum transitions. 
+          The arrangement of these pathways reveals the symmetry of our quantum system and helps optimize 
+          data routing and access patterns. These paths enable controlled state evolution while maintaining 
+          quantum coherence.
+
+        - **Grid Structure**: The precise geometric arrangement enforces error-resistant encoding by 
+          maintaining strict quantum state relationships. This structured approach allows for robust 
+          error correction and ensures data integrity even under challenging conditions.
+
+        - **Symmetric Patterns**: The carefully designed symmetry in the state space maintains quantum 
+          coherence through balanced state distributions and controlled interactions. This symmetry is 
+          crucial for long-term data stability and reliable retrieval operations.
         """)
         state_viz = create_state_space_diagram()
         if state_viz:
             st.plotly_chart(state_viz, use_container_width=True)
 
-        # Create 3D tensor network visualization
+        # Display 3D tensor network
         st.header("3D Tensor Network Structure")
         st.markdown("""
-        The 3D visualization reveals the spatial organization and interaction patterns of quantum states:
+        The three-dimensional tensor network visualization provides a comprehensive view of quantum state 
+        interactions and their spatial relationships, revealing the complex topology of our quantum storage 
+        system. This sophisticated representation enables deep insights into system behavior and optimization:
 
         **Key Features:**
-        - Dense node patterns show quantum state distribution
-        - Connection strength indicates data transfer capacity
-        - Color gradients reveal phase relationships
-        - Spatial clustering identifies optimal storage regions
+        - **Dense Node Patterns**: The intricate arrangement of nodes represents the complete quantum 
+          state manifold, with each node's position corresponding to specific quantum state parameters. 
+          The density and distribution of nodes reveal natural clustering of compatible states and optimal 
+          paths for quantum operations.
+
+        - **Connection Strength**: The network's connecting lines indicate potential quantum state 
+          transitions and interactions. Connection opacity and color intensity reflect the strength of 
+          quantum correlations, while line thickness represents the bandwidth of possible data transfer, 
+          enabling efficient routing optimization.
+
+        - **Color Gradients**: The smooth transitions between colors across the network reveal phase 
+          relationships between quantum states. These gradients help maintain phase coherence during 
+          data operations and guide optimal state selection for storage operations.
+
+        - **Spatial Clustering**: The three-dimensional arrangement identifies optimal storage regions 
+          through natural groupings of compatible quantum states. This clustering enables efficient 
+          resource allocation and maximizes storage density while maintaining system stability.
         """)
         tensor_3d = create_3d_tensor_network()
         if tensor_3d:
             st.plotly_chart(tensor_3d, use_container_width=True)
 
-        # Add thin film interference section
+        # Display thin film interference section
         st.header("Thin Film Interference Storage Medium")
 
         # Display both example images side by side
@@ -283,56 +329,73 @@ def render_holographic_storage():
                     use_column_width=True)
 
         st.markdown("""
-        Our holographic storage system utilizes advanced thin film interference patterns to achieve unprecedented 
-        storage density and data stability. The system leverages quantum optical effects in carefully engineered 
-        multilayer structures.
+        Our holographic storage system leverages advanced thin film interference patterns to achieve 
+        unprecedented storage density and data stability. This innovative approach utilizes quantum 
+        optical effects in carefully engineered multilayer structures, creating a sophisticated medium 
+        for quantum state preservation and manipulation.
 
         #### Interference Layer Architecture
 
-        The storage medium consists of three primary layers that work in concert:
+        The storage medium comprises three precisely engineered layers that work in concert to enable 
+        robust quantum state encoding and manipulation:
 
         1. **Air Interface Layer**
-        - Primary interface for incident light beams
-        - Controls initial phase relationships
-        - Enables precise beam manipulation
-        - Provides stable reference surface
+        The topmost layer serves as the primary interface for incident light beams, playing a crucial 
+        role in quantum state manipulation:
+        - Acts as the primary interface for precise beam manipulation
+        - Controls initial phase relationships with high accuracy
+        - Enables sophisticated quantum state preparation
+        - Provides a stable reference surface for interference pattern formation
 
         2. **Active Storage Film**
-        - Specialized medium for quantum state encoding
-        - Optimized thickness for interference patterns
-        - Maintains quantum coherence
-        - Supports multiple data layers
+        The heart of our storage system, this specialized layer enables complex quantum state encoding 
+        and preservation:
+        - Functions as the primary quantum state encoding medium
+        - Maintains precise thickness for optimal interference patterns
+        - Preserves quantum coherence through sophisticated phase control
+        - Supports multiple data layers for enhanced storage density
 
         3. **Lower Interface Layer**
-        - Stabilizes interference patterns
-        - Maintains phase relationships
-        - Enables complex state manipulation
-        - Provides structural support
+        The foundation layer ensures system stability and enables complex quantum operations:
+        - Maintains stable interference patterns through precise phase control
+        - Preserves critical phase relationships between quantum states
+        - Facilitates complex multi-state manipulations
+        - Provides structural support for the entire system
 
         #### Quantum State Encoding Process
 
-        The system utilizes multiple beam paths for sophisticated data encoding:
+        Our system employs multiple sophisticated beam paths to achieve high-density quantum state encoding:
 
-        1. **Primary Beam Path**
-        - Incident Ray: Carries quantum state information
-        - Reflected Ray: Creates interference patterns
-        - Refracted Ray: Enables deeper layer access
-        - Secondary Refraction: Allows multi-level encoding
+        1. **Primary Beam Path Architecture**
+        The system utilizes a complex network of precisely controlled light beams:
+        - Incident Ray: Carries quantum state information with high fidelity
+        - Reflected Ray: Creates interference patterns for data encoding
+        - Refracted Ray: Enables access to deeper storage layers
+        - Secondary Refraction: Facilitates multi-level state encoding
 
         2. **State Preservation Mechanism**
-        - Phase-Space Mapping: Encodes data in interference patterns
-        - Multi-Level Storage: Utilizes multiple interference layers
-        - Coherent Preservation: Maintains stable phase relationships
-        - Dynamic Access: Modifies patterns for data operations
+        Advanced quantum state preservation techniques ensure long-term data stability:
+        - Phase-Space Mapping: Encodes data in stable interference patterns
+        - Multi-Level Storage: Leverages multiple interference layers for density
+        - Coherent Preservation: Maintains stable quantum phase relationships
+        - Dynamic Access: Enables flexible pattern modification for data operations
 
         #### Performance Characteristics
 
-        The system achieves exceptional metrics through quantum-optical integration:
+        The system achieves exceptional performance metrics through sophisticated quantum-optical integration:
 
-        - **Storage Density**: 1 PB/cm³ through multi-layer interference
-        - **Access Speed**: Sub-millisecond state access
-        - **Error Rate**: Below 10⁻¹⁵ with pattern stability
-        - **Coherence Time**: 100+ years through protected states
+        - **Storage Density**: Achieves 1 PB/cm³ through multi-layer interference patterns, utilizing 
+          quantum superposition and phase-space encoding to maximize data density while maintaining 
+          stability.
+
+        - **Access Speed**: Enables sub-millisecond state access through quantum tunneling effects and 
+          sophisticated phase manipulation, allowing rapid data retrieval without sacrificing reliability.
+
+        - **Error Rate**: Maintains an unprecedented error rate below 10⁻¹⁵ through multiple layers of 
+          quantum error correction and stable interference pattern maintenance.
+
+        - **Coherence Time**: Ensures data stability for 100+ years through protected quantum states 
+          and advanced phase-locking mechanisms, providing long-term storage reliability.
         """)
 
         st.markdown("""
