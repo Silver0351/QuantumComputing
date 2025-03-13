@@ -721,86 +721,103 @@ def render_holographic_storage():
         # Display thin film interference section
         st.header("Thin Film Interference Storage Medium")
 
-        # Display the new image
-        st.image("attached_assets/image_1741891354514.png", 
-                caption="Thin Film Interference Pattern",
+        # Display the thin film interference image
+        st.image("attached_assets/image_1741892159791.png", 
+                caption="Thin Film Interference Pattern and Quantum State Encoding",
                 use_container_width=True)
 
         st.markdown("""
         Our holographic storage system leverages advanced thin film interference patterns to achieve 
-        unprecedented storage density and data stability. This innovative approach utilizes quantum 
-        optical effects in carefully engineered multilayer structures, creating a sophisticated medium 
-        for quantum state preservation and manipulation.
-
+        unprecedented storage density and data stability. Through sophisticated quantum optical effects 
+        in carefully engineered multilayer structures, we create a robust medium for quantum state 
+        preservation and manipulation.
 
         #### Interference Layer Architecture
-
 
         The storage medium comprises three precisely engineered layers that work in concert to enable 
         robust quantum state encoding and manipulation:
 
-
         1. **Air Interface Layer**
-        The topmost layer serves as the primary interface for incident light beams, playing a crucial 
-        role in quantum state manipulation:
-        - Acts as the primary interface for precise beam manipulation
-        - Controls initial phase relationships with high accuracy
-        - Enablessophisticated quantum state preparation
-        - Provides a stable reference surface for interference pattern formation
+           The topmost layer serves as the primary quantum state interface, performing several critical functions:
+           - **Beam Manipulation**: Acts as the primary interface for precise quantum beam control and routing, 
+             enabling sophisticated state preparation protocols through multi-path interference
+           - **Phase Control**: Maintains precise phase relationships between incident and reflected beams, 
+             ensuring optimal interference pattern formation and stability
+           - **State Preparation**: Enables complex quantum state initialization through controlled beam 
+             splitting and recombination processes
+           - **Reference Surface**: Provides a stable reference plane for interference pattern formation, 
+             critical for maintaining quantum coherence
 
         2. **Active Storage Film**
-        Theheart of our storage system, this specialized layer enables complex quantum state encoding 
-        and preservation:
-        - Functions as the primary quantum state encoding medium
-        - Maintains precise thickness for optimal interference patterns
-        - Preserves quantum coherence through sophisticated phase control
-        - Supports multiple data layers for enhanced storage density
+           At the heart of our system, this specialized quantum storage layer incorporates multiple advanced features:
+           - **State Encoding**: Functions as the primary quantum information storage medium through 
+             sophisticatedphase-space encoding techniques
+           - **Coherence Preservation**: Maintains quantum state fidelity through advanced phase-locking 
+             mechanisms and dynamic error correction
+           - **Multi-Layer Storage**: Supports multiple data encoding layers through controlled interference 
+             pattern formation and manipulation
+           - **Density Optimization**: Enables high-density storage through precise control of interference 
+             fringe patterns and phase relationships
 
         3. **Lower Interface Layer**
-        The foundation layer ensures system stability and enables complex quantum operations:
-        - Maintains stable interference patterns through precise phase control
-        - Preserves critical phase relationships between quantum states
-        - Facilitatescomplex multi-state manipulations
-        - Provides structural support for the entire system
+           The foundation layer ensures system stability and enables complex operations:
+           - **Pattern Stabilization**: Maintains stable interference patterns through sophisticated 
+             phase control mechanisms and active feedback systems
+           - **Phase Preservation**: Preserves critical quantum phase relationships through geometric 
+             stability and environmental isolation
+           - **State Manipulation**: Facilitates complex multi-state operations through controlled 
+             interference pattern modifications
+           - **Structural Support**: Provides mechanical and thermal stability while maintaining 
+             quantum coherence
 
         #### Quantum State Encoding Process
 
-
-        Our system employs multiplesophisticated beam paths to achieve high-density quantum state encoding:
-
+        Our system employs sophisticated beam paths to achieve high-density quantum state encoding:
 
         1. **Primary Beam Path Architecture**
-        The system utilizes a complex network of precisely controlled light beams:
-        - Incident Ray: Carries quantum state information with high fidelity
-        - Reflected Ray: Creates interference patterns for data encoding
-        - Refracted Ray: Enables access to deeper storage layers
-        - Secondary Refraction: Facilitatesmulti-level state encoding
+           The system utilizes an advanced network of precisely controlled light beams:
+           - **Incident Ray**: Carries quantum state information with high fidelity through carefully 
+             controlled phase and amplitude modulation
+           - **Reflected Ray**: Creates stable interference patterns for robust data encoding through 
+             precise phase matching and coherent reflection
+           - **Refracted Ray**: Enables access to deeper storage layers through controlled beam steering 
+             and phase preservation
+           - **Secondary Refraction**: Facilitates multi-level state encoding through sophisticated 
+             interference pattern manipulation
 
         2. **State Preservation Mechanism**
-        Advanced quantum state preservation techniques ensure long-term data stability:
-        - Phase-Space Mapping: Encodes data in stable interference patterns
-        - Multi-Level Storage: Leverages multiple interference layers for density
-        - Coherent Preservation: Maintains stable quantum phase relationships
-        - Dynamic Access: Enables flexible pattern modification for data operations
+           Advanced quantum state preservation techniques ensure long-term data stability:
+           - **Phase-Space Mapping**: Encodes data in stable interference patterns through sophisticated 
+             quantum state tomography
+           - **Multi-Layer Storage**: Leverages multiple interference layers for enhanced storage density 
+             and redundancy
+           - **Coherence Preservation**: Maintains stable quantum phase relationships through active 
+             error correction
+           - **Dynamic Access**: Enables flexible pattern modification for efficient data operations 
+             and state manipulation
 
         #### Performance Characteristics
 
-
         The system achieves exceptional performance metrics through sophisticated quantum-optical integration:
 
-
         - **Storage Density**: Achieves 1 PB/cm³ through multi-layer interference patterns, utilizing 
-          quantum superposition and phase-space encoding to maximize data density while maintaining 
-          stability.
+          quantum superposition and phase-space encoding. This unprecedented density is made possible 
+          through precise control of interference fringe patterns and sophisticated error correction 
+          mechanisms that maintain data integrity at the quantum level.
 
-        - **Access Speed**: Enables sub-millisecond stateaccess through quantum tunneling effects and 
-          sophisticated phase manipulation, allowing rapid data retrieval without sacrificing reliability.
+        - **Access Speed**: Enables sub-millisecond state access through quantum tunneling effects and 
+          sophisticated phase manipulation. The system achieves this through optimized beam paths and 
+          parallel state access channels, allowing for rapid data retrieval while maintaining quantum 
+          coherence.
 
         - **Error Rate**: Maintains an unprecedented error rate below 10⁻¹⁵ through multiple layers of 
-          quantum error correction and stable interference pattern maintenance.
+          quantum error correction. This is achieved through sophisticated interference pattern stability 
+          monitoring and active phase correction mechanisms that detect and correct errors before they 
+          can propagate.
 
         - **Coherence Time**: Ensures data stability for 100+ years through protected quantum states 
-          and advanced phase-locking mechanisms, providing long-term storage reliability.
+          and advanced phase-locking mechanisms. The system maintains this exceptional coherence through 
+          sophisticated environmental isolation techniques and dynamic state refreshing protocols.
         """)
 
         st.markdown("""
