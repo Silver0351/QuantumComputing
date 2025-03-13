@@ -7,21 +7,21 @@ from plotly.subplots import make_subplots
 def create_2d_tensor_matrix():
     """Create 2D tensor matrix visualization with branching pattern"""
     try:
-        # Create multiple boards in a branching pattern
+        # Create figure for branching pattern
         fig = go.Figure()
 
-        # Define board positions
+        # Define board positions with more vertical layout
         boards = [
-            {'x': 0, 'y': 0},    # Center board
-            {'x': -2, 'y': -1},  # Left branch
-            {'x': 2, 'y': -1},   # Right branch
-            {'x': 0, 'y': -2},   # Bottom branch
+            {'x': 0, 'y': 4},     # Top board
+            {'x': -2, 'y': 0},    # Bottom left
+            {'x': 0, 'y': -2},    # Bottom center
+            {'x': 2, 'y': 0},     # Bottom right
         ]
 
         # Create each board with 4x4 grid
         for board in boards:
-            base_x = board['x'] * 5  # Spacing between boards
-            base_y = board['y'] * 5
+            base_x = board['x'] * 4  # Adjusted spacing
+            base_y = board['y'] * 4
 
             # Add grid cells
             for i in range(4):
@@ -38,60 +38,70 @@ def create_2d_tensor_matrix():
                         line=dict(color="white", width=1),
                     )
 
-            # Add state labels
-            if board == boards[0]:  # Main board
-                labels = {
-                    (base_x, base_y + 3): "O₁",
-                    (base_x, base_y + 2): "O₂",
-                    (base_x + 3, base_y + 3): "A₁",
-                }
-                for (x, y), label in labels.items():
-                    fig.add_annotation(
-                        x=x + 0.5, y=y + 0.5,
-                        text=label,
-                        showarrow=False,
-                        font=dict(size=14, color='white')
-                    )
+        # Add state labels and transitions in top board
+        top_board = boards[0]
+        top_x = top_board['x'] * 4
+        top_y = top_board['y'] * 4
 
-        # Add connecting arrows between boards
-        arrows = [
-            # From center to branches
-            {'start': [0, -1], 'end': [-2, -5], 'color': 'rgba(147,112,219,0.8)'},
-            {'start': [0, -1], 'end': [2, -5], 'color': 'rgba(147,112,219,0.8)'},
-            {'start': [0, -2], 'end': [0, -10], 'color': 'rgba(147,112,219,0.8)'},
+        # Add labels for top board
+        labels = {
+            (top_x, top_y + 3): "O₁",
+            (top_x, top_y + 2): "O₂",
+        }
+        for (x, y), label in labels.items():
+            fig.add_annotation(
+                x=x + 0.5, y=y + 0.5,
+                text=label,
+                showarrow=False,
+                font=dict(size=14, color='white')
+            )
+
+        # Add state transitions in top board
+        state_transitions = [
+            {'start': [top_x + 1, top_y + 2], 'end': [top_x + 2, top_y + 2], 'color': 'rgba(255,165,0,0.8)'},  # Orange
+            {'start': [top_x + 1, top_y + 1], 'end': [top_x + 2, top_y + 1], 'color': 'rgba(30,144,255,0.8)'},  # Blue
+            {'start': [top_x - 1, top_y + 1], 'end': [top_x, top_y + 2], 'color': 'rgba(50,205,50,0.8)'},      # Green
         ]
 
-        for arrow in arrows:
-            fig.add_trace(go.Scatter(
-                x=[arrow['start'][0], arrow['end'][0]],
-                y=[arrow['start'][1], arrow['end'][1]],
-                mode='lines+markers',
-                line=dict(
-                    color=arrow['color'],
-                    width=3,
-                    dash='solid',
-                ),
-                marker=dict(
-                    symbol='arrow',
-                    size=15,
-                    angleref="previous"
-                ),
-                showlegend=False
-            ))
-
-        # Add state transitions within boards
-        transitions = [
-            {'start': [1, 1], 'end': [2, 2], 'color': 'rgba(255,165,0,0.8)'},
-            {'start': [2, 1], 'end': [3, 2], 'color': 'rgba(30,144,255,0.8)'},
-            {'start': [-1, 1], 'end': [0, 2], 'color': 'rgba(50,205,50,0.8)'},
-        ]
-
-        for trans in transitions:
+        for trans in state_transitions:
             fig.add_shape(
                 type="path",
                 path=f"M {trans['start'][0]+0.5},{trans['start'][1]+0.5} L {trans['end'][0]+0.5},{trans['end'][1]+0.5}",
                 line=dict(color=trans['color'], width=3),
             )
+
+        # Add branching arrows
+        arrows = [
+            # From top to bottom branches
+            {'start': [0, 14], 'end': [-8, 2], 'color': 'rgba(147,112,219,0.8)'},  # Left branch
+            {'start': [0, 14], 'end': [0, -6], 'color': 'rgba(147,112,219,0.8)'},  # Center branch
+            {'start': [0, 14], 'end': [8, 2], 'color': 'rgba(147,112,219,0.8)'},   # Right branch
+        ]
+
+        for arrow in arrows:
+            # Add arrow path
+            fig.add_trace(go.Scatter(
+                x=[arrow['start'][0], arrow['end'][0]],
+                y=[arrow['start'][1], arrow['end'][1]],
+                mode='lines',
+                line=dict(
+                    color=arrow['color'],
+                    width=3,
+                ),
+                showlegend=False
+            ))
+            # Add arrow head
+            fig.add_trace(go.Scatter(
+                x=[arrow['end'][0]],
+                y=[arrow['end'][1]],
+                mode='markers',
+                marker=dict(
+                    symbol='arrow-down',
+                    size=15,
+                    color=arrow['color']
+                ),
+                showlegend=False
+            ))
 
         fig.update_layout(
             title=dict(
@@ -108,7 +118,7 @@ def create_2d_tensor_matrix():
                 showticklabels=False
             ),
             yaxis=dict(
-                range=[-12, 12],
+                range=[-12, 20],
                 showgrid=False,
                 zeroline=False,
                 showticklabels=False
