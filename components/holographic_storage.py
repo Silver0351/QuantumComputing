@@ -37,35 +37,6 @@ def create_2d_tensor_matrix():
                 font=dict(size=16, color='white')
             )
 
-        # Add colored stick notations with improved spacing
-        stick_patterns = [
-            {'x': 1, 'y': top_y+3, 'color': 'rgba(255,140,0,0.95)', 'angle': 45},
-            {'x': 1, 'y': top_y+2, 'color': 'rgba(30,144,255,0.95)', 'angle': -45},
-            {'x': 2, 'y': top_y+2, 'color': 'rgba(50,205,50,0.95)', 'angle': 45}
-        ]
-
-        for pattern in stick_patterns:
-            x, y = pattern['x'], pattern['y']
-            # Add gradient effect for smoother transitions
-            points = np.linspace(0, 1, 100)
-            if pattern['angle'] == 45:
-                x_coords = np.interp(points, [0, 1], [x, x+1])
-                y_coords = np.interp(points, [0, 1], [y, y+1])
-            else:
-                x_coords = np.interp(points, [0, 1], [x, x+1])
-                y_coords = np.interp(points, [0, 1], [y+1, y])
-
-            fig.add_trace(go.Scatter(
-                x=x_coords,
-                y=y_coords,
-                mode='lines',
-                line=dict(
-                    color=pattern['color'],
-                    width=4,
-                ),
-                showlegend=False
-            ))
-
         # Add branching matrices with improved spacing
         branch_positions = [
             {'x': -8, 'y': 0, 'label': 'Storage Region A'},
@@ -747,7 +718,7 @@ def render_holographic_storage():
 
         st.markdown("""
         Our holographic storage system leverages advanced thin film interference patterns to achieve 
-        unprecedented storage density and data stability. Through sophisticated quantum optical effects 
+        unprecedented storage density and data stability. Through sophisticatedquantum optical effects 
         in carefully engineered multilayer structures, we create a robust medium for quantum state 
         preservation and manipulation.
 
@@ -953,6 +924,7 @@ def render_holographic_storage():
           conditions.
         """)
 
+        return fig
     except Exception as e:
         st.error(f"Error rendering page: {str(e)}")
 
