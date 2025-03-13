@@ -740,10 +740,23 @@ def render_holographic_storage():
         # Display thin film interference section
         st.header("Thin Film Interference Storage Medium")
 
-        # Display the thin film interference image
-        st.image("attached_assets/image_1741892159791.png", 
-                caption="Thin Film Interference Pattern and Quantum State Encoding",
-                use_container_width=True)
+        # Create two columns for the visualization
+        col1, col2 = st.columns(2)
+
+        with col1:
+            # Display the interference pattern
+            st.image("attached_assets/image_1741892159791.png", 
+                    caption="Thin Film Interference Pattern",
+                    use_column_width=True)
+
+        with col2:
+            # Add descriptive text for the visualization
+            st.markdown("""
+            **Key Components:**
+            1. Interference Layers
+            2. Quantum State Encoding
+            3. Pattern Formation
+            """)
 
         st.markdown("""
         Our holographic storage system leverages advanced thin film interference patterns to achieve 
