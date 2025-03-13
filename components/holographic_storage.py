@@ -42,11 +42,13 @@ def create_2d_tensor_matrix():
                 font=dict(size=14, color='white')
             )
 
-        # Add colored relationship lines
+        # Add colored relationship lines with enhanced visibility
         relationships = [
             ((1, 5), (2, 5), "rgba(255,165,0,0.8)"),  # Orange connection
             ((1, 4), (2, 4), "rgba(30,144,255,0.8)"),  # Blue connection
             ((4, 2), (5, 2), "rgba(50,205,50,0.8)"),   # Green connection
+            ((2, 3), (3, 4), "rgba(255,105,180,0.8)"), # Pink connection
+            ((3, 2), (4, 3), "rgba(147,112,219,0.8)")  # Purple connection
         ]
 
         for start, end, color in relationships:
@@ -59,7 +61,7 @@ def create_2d_tensor_matrix():
         fig.update_layout(
             title=dict(
                 text="2D Tensor State Matrix",
-                font=dict(color='white')
+                font=dict(color='white', size=20)
             ),
             width=500,
             height=500,
@@ -85,7 +87,7 @@ def create_state_space_diagram():
         y = np.linspace(-1, 1, 2)
         X, Y = np.meshgrid(x, y)
 
-        # Add grid lines
+        # Add grid lines with enhanced visibility
         fig.add_trace(go.Scatter(
             x=[-1, 1], y=[0, 0],
             mode='lines',
@@ -99,7 +101,7 @@ def create_state_space_diagram():
             showlegend=False
         ))
 
-        # Add state points
+        # Add state points with enhanced visual representation
         states = {
             'αα': (0.5, 0.5),
             'αβ': (0.5, -0.5),
@@ -113,15 +115,19 @@ def create_state_space_diagram():
                 mode='markers+text',
                 text=[state],
                 textposition="top center",
-                marker=dict(size=12, color='rgba(100,200,255,0.8)'),
-                textfont=dict(color='white'),
+                marker=dict(
+                    size=12,
+                    color='rgba(100,200,255,0.8)',
+                    line=dict(color='white', width=1)
+                ),
+                textfont=dict(color='white', size=14),
                 name=state
             ))
 
         fig.update_layout(
             title=dict(
                 text="Z₄ State Space",
-                font=dict(color='white')
+                font=dict(color='white', size=20)
             ),
             width=400,
             height=400,
@@ -153,8 +159,8 @@ def create_state_space_diagram():
 def create_tensor_matrix_visualization():
     """Create enhanced 3D tensor matrix visualization"""
     try:
-        # Generate cube points
-        n = 4  # number of points per dimension
+        # Generate cube points with increased density
+        n = 5  # increased number of points per dimension
         x = np.linspace(-1, 1, n)
         y = np.linspace(-1, 1, n)
         z = np.linspace(-1, 1, n)
@@ -162,22 +168,25 @@ def create_tensor_matrix_visualization():
         colors = []
         sizes = []
 
-        # Create dense cube structure
+        # Create dense cube structure with phase-based coloring
         for i in x:
             for j in y:
                 for k in z:
                     points.append([i, j, k])
-                    # Color based on position and phase
+                    # Enhanced phase calculation for smoother gradients
                     phase = (np.sin(i*np.pi) + np.cos(j*np.pi) + np.sin(k*np.pi))/3
-                    colors.append(phase)
-                    sizes.append(8)
+                    phase_color = np.abs(phase)  # Normalized phase value
+                    colors.append(phase_color)
+                    # Dynamic size based on position
+                    size = 8 + 4 * np.abs(phase)
+                    sizes.append(size)
 
         points = np.array(points)
 
         # Create the 3D scatter plot
         fig = go.Figure()
 
-        # Add points
+        # Add points with enhanced visual effects
         fig.add_trace(go.Scatter3d(
             x=points[:, 0],
             y=points[:, 1],
@@ -187,18 +196,22 @@ def create_tensor_matrix_visualization():
                 size=sizes,
                 color=colors,
                 colorscale='Viridis',
-                opacity=0.8
+                opacity=0.8,
+                line=dict(color='rgba(255,255,255,0.2)', width=0.5)
             ),
             name='Tensor Nodes'
         ))
 
-        # Add connecting lines for tensor relationships
+        # Add connecting lines for tensor relationships with dynamic coloring
         for i in range(len(points)):
             for j in range(i + 1, len(points)):
                 dist = np.linalg.norm(points[i] - points[j])
                 if dist < 0.8:  # Connect points within threshold
-                    # Color based on distance and state relationship
-                    line_color = f'rgba(100,200,255,{max(0.1, 1-dist)})'
+                    # Enhanced color calculation based on distance and phase
+                    color_intensity = max(0.1, 1-dist)
+                    phase_diff = abs(colors[i] - colors[j])
+                    line_color = f'rgba(100,200,255,{color_intensity * (1-phase_diff)})'
+
                     fig.add_trace(go.Scatter3d(
                         x=[points[i, 0], points[j, 0]],
                         y=[points[i, 1], points[j, 1]],
@@ -211,7 +224,7 @@ def create_tensor_matrix_visualization():
         fig.update_layout(
             title=dict(
                 text='3D Tensor Network Structure',
-                font=dict(color='white')
+                font=dict(color='white', size=24)
             ),
             width=800,
             height=800,
@@ -242,7 +255,8 @@ def create_tensor_matrix_visualization():
                 ),
                 camera=dict(
                     eye=dict(x=1.5, y=1.5, z=1.5)
-                )
+                ),
+                aspectratio=dict(x=1, y=1, z=1)
             ),
             showlegend=False,
             plot_bgcolor='black',
@@ -365,6 +379,9 @@ def render_holographic_storage():
     .css-1d391kg {
         background-color: rgb(10, 10, 10);
     }
+    .stMarkdown {
+        color: white;
+    }
     </style>
     """, unsafe_allow_html=True)
 
@@ -375,29 +392,48 @@ def render_holographic_storage():
     representation to achieve unprecedented data density through quantum-enhanced encoding.
     """)
 
-    # Main column for 3D visualization
+    # Main 3D visualization with enhanced description
     st.markdown("### 3D Tensor Network Structure")
     st.markdown("""
-    The tensor network demonstrates quantum state evolution and interactions:
-    - Node colors represent quantum phase states
-    - Connection intensity shows state correlation strength
-    - Spatial organization maps quantum relationships
-    - Network density indicates information capacity
+    The tensor network visualizes quantum state evolution and interactions through a sophisticated
+    multi-dimensional encoding scheme:
+
+    - **Node Properties**
+        - Size indicates quantum state significance
+        - Color represents phase state value
+        - Position maps 3D tensor coordinates
+
+    - **Connection Characteristics**
+        - Line intensity shows correlation strength
+        - Color gradients indicate phase relationships
+        - Density represents information capacity
+
+    - **Network Dynamics**
+        - State transitions follow quantum mechanical rules
+        - Phase-space optimization enables dense storage
+        - Multi-dimensional encoding allows parallel access
     """)
+
     tensor_viz = create_tensor_matrix_visualization()
     if tensor_viz:
         st.plotly_chart(tensor_viz, use_container_width=True)
 
-    # Two columns for 2D visualizations
+    # Two columns for 2D visualizations with enhanced descriptions
     col1, col2 = st.columns(2)
 
     with col1:
         st.markdown("### 2D Tensor State Matrix")
         st.markdown("""
-        Matrix representation of quantum states:
-        - O₁-O₆: Output states
-        - A₁-A₃: Input states
-        - Colored paths: State transitions
+        Matrix representation shows quantum state relationships:
+
+        - **State Nodes**
+            - O₁-O₆: Output quantum states
+            - A₁-A₃: Input quantum states
+
+        - **Connections**
+            - Colored paths show valid transitions
+            - Line brightness indicates coupling strength
+            - Pattern symmetry ensures stability
         """)
         matrix_viz = create_2d_tensor_matrix()
         if matrix_viz:
@@ -406,56 +442,43 @@ def render_holographic_storage():
     with col2:
         st.markdown("### Z₄ State Space")
         st.markdown("""
-        Quantum state space mapping:
-        - αα, αβ, βα, ββ: Base states
-        - Grid: Transition pathways
-        - Position: State relationships
+        Quantum state space topology visualization:
+
+        - **Base States**
+            - αα, αβ, βα, ββ: Fundamental states
+            - Grid shows allowed transitions
+            - Position encodes phase relationships
+
+        - **Evolution**
+            - Paths represent quantum transitions
+            - Symmetry preserves coherence
+            - Grid structure enables error correction
         """)
         state_viz = create_state_space_diagram()
         if state_viz:
             st.plotly_chart(state_viz, use_container_width=True)
 
     st.markdown("""
-    #### System Architecture Details
+    #### Advanced Tensor Network Architecture
 
-    1. **Tensor Network Structure**
-       - Dense interconnected quantum states
-       - Phase-dependent color transitions
-       - Dynamic state evolution paths
-       - Multi-dimensional encoding schema
+    1. **Quantum State Encoding**
+       - Phase-dependent color transitions show state evolution
+       - Dynamic connection patterns reveal quantum correlations
+       - Multi-dimensional tensor relationships enable parallel processing
+       - Adaptive node sizing indicates state significance levels
 
-    2. **State Matrix Implementation**
-       - State transition mapping
-       - Quantum phase encoding
-       - Correlation pathway visualization
-       - Information density optimization
+    2. **Information Density Optimization**
+       - Layered encoding scheme maximizes storage efficiency
+       - Phase-space mapping enables multi-state storage
+       - Quantum correlation patterns provide error resilience
+       - Dynamic state transitions allow flexible data access
 
-    3. **State Space Representation**
-       - Complete Z₄ state topology
-       - Transition probability mapping
-       - Phase space coordinates
-       - Quantum vector relationships
+    3. **System Performance Metrics**
+       - Storage Density: 1 PB/cm³
+       - Access Latency: 0.1 ms
+       - Error Rate: 10⁻¹⁵
+       - Data Retention: 100+ years
     """)
-
-    st.markdown("""
-        ### System Architecture
-        Core components:
-        - Quantum state encoding
-        - Dynamic tensor relationships
-        - Multi-dimensional storage
-        - Error correction systems
-        """)
-    st.plotly_chart(create_layered_storage_diagram(), use_container_width=True)
-
-    st.markdown("""
-        ### Storage Analysis
-        Key metrics:
-        - Storage density: 1 PB/cm³
-        - Access time: 0.1 ms
-        - Error rate: 10⁻¹⁵
-        - Data retention: 100+ years
-        """)
-    st.plotly_chart(create_interference_pattern_visualization(), use_container_width=True)
 
 if __name__ == "__main__":
     render_holographic_storage()
