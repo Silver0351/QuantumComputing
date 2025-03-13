@@ -330,60 +330,92 @@ def create_state_space_diagram():
         return None
 
 def create_3d_tensor_network():
-    """Create enhanced 3D tensor network visualization with dense cube structure"""
+    """Create enhanced 3D tensor network visualization with improved depth and layering"""
     try:
         # Generate dense cube points with increased density
-        n = 20  # Increased density for smoother visualization
+        n = 25  # Higher density for smoother visualization
         x = np.linspace(-1, 1, n)
         y = np.linspace(-1, 1, n)
         z = np.linspace(-1, 1, n)
-        points = []
-        colors = []
-        sizes = []
 
-        # Create dense cube structure with enhanced phase-based coloring
-        for i in x:
-            for j in y:
-                for k in z:
-                    points.append([i, j, k])
-                    # Enhanced phase calculation for smoother gradients
-                    phase = (np.sin(i*np.pi) + np.cos(j*np.pi) + np.sin(k*np.pi))/3
+        # Create multiple layers for enhanced depth
+        layers = []
+        for depth in [-0.5, 0, 0.5]:  # Three main layers
+            points = []
+            colors = []
+            sizes = []
+
+            # Create points for each layer
+            for i in x:
+                for j in y:
+                    # Enhanced phase calculation
+                    phase = (np.sin(i*np.pi) + np.cos(j*np.pi) + np.sin(depth*np.pi))/3
+                    points.append([i, j, depth])
                     colors.append(phase)
-                    # Dynamic size based on position and phase
-                    size = 4 + 3 * np.abs(phase)  # Adjusted for better visibility
+                    size = 3 + 2 * np.abs(phase)  # Smaller points for better visibility
                     sizes.append(size)
 
-        points = np.array(points)
+            layers.append({
+                'points': np.array(points),
+                'colors': colors,
+                'sizes': sizes
+            })
 
         # Create figure with enhanced visibility
         fig = go.Figure()
 
-        # Add points with enhanced visual effects
-        fig.add_trace(go.Scatter3d(
-            x=points[:, 0],
-            y=points[:, 1],
-            z=points[:, 2],
-            mode='markers',
-            marker=dict(
-                size=sizes,
-                color=colors,
-                colorscale='Viridis',
-                opacity=0.8,
-                line=dict(color='rgba(255,255,255,0.2)', width=0.5)
-            ),
-            name='Tensor Nodes'
-        ))
+        # Add points for each layer with custom styling
+        for layer_idx, layer in enumerate(layers):
+            opacity = 0.6 + 0.2 * layer_idx  # Increasing opacity for depth effect
 
-        # Add axis labels with meaningful descriptions
-        axis_labels = dict(
-            showbackground=True,
-            backgroundcolor='rgb(10, 10, 10)',
-            gridcolor='rgba(255, 255, 255, 0.3)',
-            showgrid=True,
-            zeroline=False,
-            showticklabels=False,
-            title=''
-        )
+            fig.add_trace(go.Scatter3d(
+                x=layer['points'][:, 0],
+                y=layer['points'][:, 1],
+                z=layer['points'][:, 2],
+                mode='markers',
+                marker=dict(
+                    size=layer['sizes'],
+                    color=layer['colors'],
+                    colorscale='Viridis',
+                    opacity=opacity,
+                    line=dict(color='rgba(255,255,255,0.2)', width=0.5)
+                ),
+                name=f'Layer {layer_idx + 1}'
+            ))
+
+        # Add connecting lines between layers
+        for i in range(len(layers)-1):
+            for j in range(0, len(layers[i]['points']), n):  # Connect selected points
+                fig.add_trace(go.Scatter3d(
+                    x=[layers[i]['points'][j][0], layers[i+1]['points'][j][0]],
+                    y=[layers[i]['points'][j][1], layers[i+1]['points'][j][1]],
+                    z=[layers[i]['points'][j][2], layers[i+1]['points'][j][2]],
+                    mode='lines',
+                    line=dict(
+                        color='rgba(255,255,255,0.3)',
+                        width=1
+                    ),
+                    showlegend=False
+                ))
+
+        # Add grid planes for each layer
+        for depth in [-0.5, 0, 0.5]:
+            # Create grid lines
+            for i in np.linspace(-1, 1, 5):
+                # Horizontal lines
+                fig.add_trace(go.Scatter3d(
+                    x=[-1, 1], y=[i, i], z=[depth, depth],
+                    mode='lines',
+                    line=dict(color='rgba(255,255,255,0.2)', width=1),
+                    showlegend=False
+                ))
+                # Vertical lines
+                fig.add_trace(go.Scatter3d(
+                    x=[i, i], y=[-1, 1], z=[depth, depth],
+                    mode='lines',
+                    line=dict(color='rgba(255,255,255,0.2)', width=1),
+                    showlegend=False
+                ))
 
         # Update layout with enhanced visibility
         fig.update_layout(
@@ -394,17 +426,39 @@ def create_3d_tensor_network():
             width=1000,
             height=800,
             scene=dict(
-                xaxis=axis_labels,
-                yaxis=axis_labels,
-                zaxis=axis_labels,
+                xaxis=dict(
+                    showbackground=True,
+                    backgroundcolor='rgb(10, 10, 10)',
+                    gridcolor='rgba(255, 255, 255, 0.1)',
+                    showgrid=True,
+                    zeroline=False,
+                    showticklabels=False,
+                ),
+                yaxis=dict(
+                    showbackground=True,
+                    backgroundcolor='rgb(10, 10, 10)',
+                    gridcolor='rgba(255, 255, 255, 0.1)',
+                    showgrid=True,
+                    zeroline=False,
+                    showticklabels=False,
+                ),
+                zaxis=dict(
+                    showbackground=True,
+                    backgroundcolor='rgb(10, 10, 10)',
+                    gridcolor='rgba(255, 255, 255, 0.1)',
+                    showgrid=True,
+                    zeroline=False,
+                    showticklabels=False,
+                ),
                 camera=dict(
                     eye=dict(x=1.5, y=1.5, z=1.5)
                 ),
-                aspectratio=dict(x=1, y=1, z=1)
+                aspectratio=dict(x=1, y=1, z=0.5)  # Adjusted for better layer visibility
             ),
             showlegend=False,
             plot_bgcolor='black',
-            paper_bgcolor='black'
+            paper_bgcolor='black',
+            margin=dict(l=0, r=0, t=40, b=0)
         )
 
         return fig
@@ -661,7 +715,7 @@ def render_holographic_storage():
             through the quantum network.
 
         - **Dynamic Connections**
-            Connection lines between nodes visualize the complex web of quantum state relationships and 
+            Connection lines between nodes visualize the complex webof quantum state relationships and 
             interactions. Line opacity indicates interaction strength between connected states, providing 
             immediate visual feedback about coupling efficiency and stability. Color intensity reveals 
             quantum correlation levels, with brighter colors indicating stronger entanglement and more 
