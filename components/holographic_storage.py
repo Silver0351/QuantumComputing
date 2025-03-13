@@ -37,6 +37,35 @@ def create_2d_tensor_matrix():
                 font=dict(size=16, color='white')
             )
 
+        # Add colored stick notations with improved spacing
+        stick_patterns = [
+            {'x': 1, 'y': top_y+3, 'color': 'rgba(255,140,0,0.95)', 'angle': 45},
+            {'x': 1, 'y': top_y+2, 'color': 'rgba(30,144,255,0.95)', 'angle': -45},
+            {'x': 2, 'y': top_y+2, 'color': 'rgba(50,205,50,0.95)', 'angle': 45}
+        ]
+
+        for pattern in stick_patterns:
+            x, y = pattern['x'], pattern['y']
+            # Add gradient effect for smoother transitions
+            points = np.linspace(0, 1, 100)
+            if pattern['angle'] == 45:
+                x_coords = np.interp(points, [0, 1], [x, x+1])
+                y_coords = np.interp(points, [0, 1], [y, y+1])
+            else:
+                x_coords = np.interp(points, [0, 1], [x, x+1])
+                y_coords = np.interp(points, [0, 1], [y+1, y])
+
+            fig.add_trace(go.Scatter(
+                x=x_coords,
+                y=y_coords,
+                mode='lines',
+                line=dict(
+                    color=pattern['color'],
+                    width=4,
+                ),
+                showlegend=False
+            ))
+
         # Add branching matrices with improved spacing
         branch_positions = [
             {'x': -8, 'y': 0, 'label': 'Storage Region A'},
@@ -426,35 +455,6 @@ def render_holographic_storage():
 
         st.title("💎 Holographic Storage System")
 
-        # Display thin film interference section with proper visual formatting
-        st.header("Thin Film Interference Storage Medium")
-
-        # Create two columns for the visualization
-        col1, col2 = st.columns(2)
-
-        with col1:
-            # Display the thin film interference pattern
-            st.image("attached_assets/image_1741893108477.png", 
-                    caption="Thin Film Interference Pattern",
-                    use_column_width=True)
-
-        with col2:
-            # Display quantum state encoding description
-            st.markdown("""
-            **Interference Pattern Analysis:**
-            - **Incident Ray**: Initial quantum state carrier, enabling precise state preparation
-            - **Reflected Ray**: Creates interference pattern for data encoding
-            - **Refracted Ray**: Enables multi-layer access and state manipulation
-            - **Refracted then Incident**: Complex state encoding through multiple interactions
-            """)
-
-        st.markdown("""
-        Our holographic storage system leverages advanced thin film interference patterns to achieve 
-        unprecedented storage density and data stability. Through sophisticated quantum optical effects 
-        in carefully engineered multilayer structures, we create a robust medium for quantum state 
-        preservation and manipulation.
-        """)
-
         # Display tensor network visualization with enhanced explanation
         st.header("4D Tensor State Network")
         st.markdown("""
@@ -462,9 +462,9 @@ def render_holographic_storage():
         interplay between quantum states through sophisticated color-coded relationships and multi-dimensional 
         transitions. This advanced visualization system reveals the complex topology of quantum interactions 
         that enable our high-density storage capabilities:
-        
+
         **Color-Coded Quantum Pathways:**
-        
+
         1. **Orange Pathways (High-Energy Transitions)**
            These vibrant connections represent our highest-energy quantum pathways, enabling rapid state 
            transitions through sophisticated quantum tunneling effects. The intensity of the orange coloring 
@@ -473,7 +473,7 @@ def render_holographic_storage():
            of our sub-millisecond access system, allowing for near-instantaneous data retrieval and storage 
            operations. The system continuously monitors and optimizes these pathways to maintain maximum 
            transfer efficiency while preserving quantum coherence.
-        
+
         2. **Blue Connections (Phase Coherence)**
            The blue pathways visualize sophisticated phase relationships between connected quantum states. 
            The shade and intensity of blue correlations provide crucial information about the stability and 
@@ -481,7 +481,7 @@ def render_holographic_storage():
            maintain their relative phases with exceptional fidelity, creating stable information storage zones. 
            The system actively maintains these phase relationships through advanced phase-locking mechanisms, 
            ensuring reliable data preservation and enabling robust error correction capabilities.
-        
+
         3. **Green Links (Quantum Entanglement)**
            Green connections reveal the intricate web of quantum entanglement throughout our storage system. 
            The brightness of each green link corresponds to the entanglement fidelity between connected states, 
@@ -489,9 +489,9 @@ def render_holographic_storage():
            enables instantaneous state updates across the system through non-local quantum correlations. The 
            entanglement patterns are carefully maintained and monitored to provide natural error detection 
            capabilities and ensure system-wide quantum coherence.
-        
+
         **Architectural Elements:**
-        
+
         1. **Storage Regions (A & B)**
            The specialized storage regions, represented by branching matrices on either side, form the 
            foundation of our quantum storage architecture. Each cell within these regions maintains multiple 
@@ -500,7 +500,7 @@ def render_holographic_storage():
            geometric phase relationships, while the branching pattern enables parallel access to multiple 
            quantum states. The system continuously monitors and adjusts these regions to maintain optimal 
            storage conditions and quantum state fidelity.
-        
+
         2. **Processing Hub**
            At the heart of our system, the central matrix serves as a sophisticated quantum processing hub. 
            This region enables parallel quantum operations through multiple independent channels, maximizing 
@@ -508,7 +508,7 @@ def render_holographic_storage():
            correction mechanisms and dynamic resource allocation, ensuring reliable quantum state 
            transformations and data operations. Real-time monitoring systems continuously optimize the hub's 
            performance and maintain quantum coherence during complex processing tasks.
-        
+
         3. **Transfer Nodes**
            The intermediate matrices function as specialized quantum state transfer nodes, facilitating 
            coherent data movement between storage regions and the processing hub. These nodes incorporate 
@@ -516,9 +516,9 @@ def render_holographic_storage():
            while maintaining quantum coherence. The system employs sophisticated error detection and 
            correction mechanisms at these nodes to ensure reliable state transfers and prevent decoherence 
            during data movement operations.
-        
+
         **Dynamic Interactions:**
-        
+
         1. **State Evolution Paths**
            The system implements multiple parallel evolution pathways, visualized through purple arrows, 
            which show the probability distribution of quantum state transitions. These pathways are 
@@ -526,7 +526,7 @@ def render_holographic_storage():
            The gradient effects in the visualization reveal the complex quantum dynamics at play, helping 
            operators understand and optimize system performance. Advanced feedback mechanisms maintain 
            pathway stability and enable real-time adjustment of quantum state evolution parameters.
-        
+
         2. **Coherent Transitions**
            The stick notation patterns demonstrate different types of quantum interactions, each optimized 
            for specific operations:
@@ -546,25 +546,23 @@ def render_holographic_storage():
         mapping out the complex interactions between quantum states in a clear, geometric representation. 
         This sophisticated framework enables precise control over quantum state transitions and ensures 
         robust data encoding:
-        
-        
-        
-        
+
+
         **Core Elements:**
         - **Base States**: The four primary states (αα, αβ, βα, ββ) form the corners of our quantum 
           computational basis. These states represent the fundamental building blocks of our quantum 
           storage system, providing a complete basis for encoding quantum information. Each state 
           combination offers unique advantages for different types of data storage and processing operations.
-        
+
         - **Transition Pathways**: The connecting lines between states show allowed quantum transitions. 
           The arrangement of these pathways reveals the symmetry of our quantum system and helps optimize 
           data routing and access patterns. These paths enable controlled state evolution while maintaining 
           quantum coherence.
-        
+
         - **Grid Structure**: The precise geometric arrangement enforces error-resistant encoding by 
           maintaining strict quantum state relationships. This structured approach allows for robust 
           error correction and ensures data integrity even under challenging conditions.
-        
+
         - **Symmetric Patterns**: The carefully designed symmetry in the state space maintains quantum 
           coherence through balanced state distributions and controlled interactions. This symmetry is 
           crucial for long-term data stability and reliable retrieval operations.
@@ -573,9 +571,9 @@ def render_holographic_storage():
         #### Z₄ State Space Implementation
         The Z₄ state space diagram provides a fundamental view of quantum state relationships and transitions, 
         employing sophisticated geometric representations to map quantum interactions:
-        
+
         **State Organization:**
-        
+
         - **Base State Configuration**
             The four primary states (αα, αβ, βα, ββ) form the cornerstones of our quantum computational basis, 
             each serving distinct roles in our storage architecture. The αα state provides maximum stability 
@@ -585,7 +583,7 @@ def render_holographic_storage():
             offers complementary encoding capabilities with built-in error protection through geometric phase 
             relationships and symmetric state distribution. The ββ state provides high-energy configurations 
             necessary for rapid quantum tunneling and state transitions, enabling fast data transfer operations.
-        
+
         - **Transition Pathways**
             The interconnected network of state transitions represents the sophisticated quantum channels 
             through which information flows. Orange paths indicate high-energy transitions that leverage 
@@ -595,7 +593,7 @@ def render_holographic_storage():
             fidelity. Green paths facilitate entanglement-mediated state transfers, creating non-local 
             correlations that enable instantaneous state updates across the system. Purple paths handle 
             complex multi-state transformations through sophisticated quantum interference patterns.
-        
+
         - **Grid Architecture**
             The geometric arrangement implements error-resistant encoding through multiple complementary 
             mechanisms. Symmetric positioning ensures balanced quantum states by maintaining equal energy 
@@ -604,9 +602,9 @@ def render_holographic_storage():
             Cross-connections enable parallel state access through multiple independent quantum channels, 
             significantly improving system throughput. Boundary markers define protected regions where 
             quantum states maintain enhanced stability through topological protection.
-        
+
         **Pattern Analysis:**
-        
+
         - **Intersection Dynamics**
             Grid intersection points serve as sophisticated quantum information hubs where multiple states 
             interact and exchange information. The brightness of these nodes indicates coupling strength 
@@ -615,7 +613,7 @@ def render_holographic_storage():
             stability of quantum state coupling, providing visual feedback for system optimization. 
             Connection patterns reveal allowed transitions through geometric phase relationships, while 
             precise geometric alignment ensures optimal phase matching for reliable state transfers.
-        
+
         - **Coherence Preservation**
             The symmetric structure implements multiple layers of error correction through geometric encoding. 
             Redundant state encoding across distributed nodes provides protection against local decoherence 
@@ -623,9 +621,9 @@ def render_holographic_storage():
             protection. Protected state regions prevent decoherence through controlled isolation and 
             active error correction, while dynamic phase adjustment capabilities enable real-time 
             optimization of quantum state fidelity.
-        
+
         **Implementation Benefits:**
-        
+
         - **Rapid State Access**
             The geometric organization optimizes quantum operations through sophisticated state preparation 
             and manipulation techniques. Direct paths between frequently accessed states minimize transition 
@@ -633,7 +631,7 @@ def render_holographic_storage():
             decoherence through controlled phase evolution and protected quantum channels. Parallel access 
             through multiple pathways enables simultaneous operations on different quantum states, while 
             geometric phase control ensures precise state preparation and manipulation.
-        
+
         - **Error Protection**
             The symmetric structure provides comprehensive error correction through multiple protective 
             mechanisms. Topological protection through geometric encoding creates stable quantum states 
@@ -653,25 +651,23 @@ def render_holographic_storage():
         The three-dimensional tensor network visualization provides a comprehensive view of quantum state 
         interactions and their spatial relationships, revealing the complex topology of our quantum storage 
         system. This sophisticated representation enables deep insights into system behavior and optimization:
-        
-        
-        
-        
+
+
         **Key Features:**
         - **Dense Node Patterns**: The intricate arrangement of nodes represents the complete quantum 
           state manifold, with each node's position corresponding to specific quantum state parameters. 
           The density and distribution of nodes reveal natural clustering of compatible states and optimal 
           paths for quantum operations.
-        
+
         - **Connection Strength**: The network's connecting lines indicate potential quantum state 
           transitions and interactions. Connection opacity and color intensity reflect the strength of 
           quantum correlations, while line thickness represents the bandwidth of possible data transfer, 
           enabling efficient routing optimization.
-        
+
         - **Color Gradients**: The smooth transitions between colors across the network reveal phase 
           relationships between quantum states. These gradients help maintain phase coherence during 
           data operations and guide optimal state selection for storage operations.
-        
+
         - **Spatial Clustering**: The three-dimensional arrangement identifies optimal storage regions 
           through natural groupings of compatible quantum states. This clustering enables efficient 
           resource allocation and maximizes storage density while maintaining system stability.
@@ -680,9 +676,9 @@ def render_holographic_storage():
         #### 3D Tensor Network Analysis
         The three-dimensional tensor network provides a comprehensive view of quantum state interactions 
         and spatial relationships, revealing sophisticated operational dynamics:
-        
+
         **Structural Components:**
-        
+
         - **Node Distribution**
             The dense arrangement of nodes represents our complete quantum state manifold, implementing 
             multiple layers of functionality. Each node position corresponds to specific quantum parameters, 
@@ -692,7 +688,7 @@ def render_holographic_storage():
             capabilities. Spatial clustering reveals natural quantum state groupings that optimize data 
             organization and access patterns, while node patterns identify optimal operation pathways 
             through the quantum network.
-        
+
         - **Dynamic Connections**
             Connection lines between nodes visualize the complex web of quantum state relationships and 
             interactions. Line opacity indicates interaction strength between connected states, providing 
@@ -701,7 +697,7 @@ def render_holographic_storage():
             reliable information transfer. Line thickness represents data transfer capacity through 
             quantum channels, while connection patterns reveal the underlying topology of quantum state 
             relationships.
-        
+
         - **Phase Relationships**
             Color gradients across the structure map the distribution of quantum phase relationships 
             throughout the network. Smooth color transitions indicate coherent regions where quantum 
@@ -710,24 +706,24 @@ def render_holographic_storage():
             helping identify optimal paths for state manipulation. Color intensity corresponds to phase 
             stability and coherence strength, while gradient patterns guide optimal state selection 
             for various quantum operations.
-        
+
         **Operational Significance:**
-        
+
         - **Resource Allocation**
             The 3D visualization guides system optimization through sophisticated resource management 
-            strategies. High-connectivity regions support intensive quantum operations through enhanced <replit_final_file>
-coupling and multiple parallel channels. Isolated regions provide stable storage zones through controlled isolation and reduced environmental interaction. Intermediate zones 
+            strategies. High-connectivity regions support intensive quantum operations through enhanced 
+            coupling and multiple parallel channels. Isolated regions provide stable storage zones through controlled isolation and reduced environmental interaction. Intermediate zones 
             facilitate state preparation through carefully controlled quantum operations, while 
             boundary regions implement error correction through topological protection.
-        
+
         - **Performance Optimization**
-            Real-time monitoring enables sophisticated system tuning throughmultiple feedback 
+            Real-time monitoring enables sophisticated system tuning through multiple feedback 
             mechanisms. Dynamic load balancing adjusts connection strengths to optimize data flow 
             and processing efficiency across the network. Resource reallocation based on node density 
             ensures optimal utilization of quantum resources, while path optimization using connection 
             patterns minimizes operation times and decoherence effects. Error detection through 
             pattern analysis enables rapid identification and correction of quantum state errors.
-        
+
         - **State Management**
             The visualization enables sophisticated state control through multiple manipulation 
             techniques. Precise state preparation through position selection leverages geometric 
@@ -751,15 +747,15 @@ coupling and multiple parallel channels. Isolated regions provide stable storage
 
         st.markdown("""
         Our holographic storage system leverages advanced thin film interference patterns to achieve 
-        unprecedented storage density and data stability. Through sophisticatedquantum optical effects 
+        unprecedented storage density and data stability. Through sophisticated quantum optical effects 
         in carefully engineered multilayer structures, we create a robust medium for quantum state 
         preservation and manipulation.
-        
+
         #### Interference Layer Architecture
-        
+
         The storage medium comprises three precisely engineered layers that work in concert to enable 
         robust quantum state encoding and manipulation:
-        
+
         1. **Air Interface Layer**
            The topmost layer serves as the primary quantum state interface, performing several critical functions:
            - **Beam Manipulation**: Acts as the primary interface for precise quantum beam control and routing, 
@@ -770,7 +766,7 @@ coupling and multiple parallel channels. Isolated regions provide stable storage
              splitting and recombination processes
            - **Reference Surface**: Provides a stable reference plane for interference pattern formation, 
              critical for maintaining quantum coherence
-        
+
         2. **Active Storage Film**
            At the heart of our system, this specialized quantum storage layer incorporates multiple advanced features:
            - **State Encoding**: Functions as the primary quantum information storage medium through 
@@ -781,7 +777,7 @@ coupling and multiple parallel channels. Isolated regions provide stable storage
              pattern formation and manipulation
            - **Density Optimization**: Enables high-density storage through precise control of interference 
              fringe patterns and phase relationships
-        
+
         3. **Lower Interface Layer**
            The foundation layer ensures system stability and enables complex operations:
            - **Pattern Stabilization**: Maintains stable interference patterns through sophisticated 
@@ -792,11 +788,11 @@ coupling and multiple parallel channels. Isolated regions provide stable storage
              interference pattern modifications
            - **Structural Support**: Provides mechanical and thermal stability while maintaining 
              quantum coherence
-        
+
         #### Quantum State Encoding Process
-        
+
         Our system employs sophisticated beam paths to achieve high-density quantum state encoding:
-        
+
         1. **Primary Beam Path Architecture**
            The system utilizes an advanced network of precisely controlled light beams:
            - **Incident Ray**: Carries quantum state information with high fidelity through carefully 
@@ -807,7 +803,7 @@ coupling and multiple parallel channels. Isolated regions provide stable storage
              and phase preservation
            - **Secondary Refraction**: Facilitates multi-level state encoding through sophisticated 
              interference pattern manipulation
-        
+
         2. **State Preservation Mechanism**
            Advanced quantum state preservation techniques ensure long-term data stability:
            - **Phase-Space Mapping**: Encodes data in stable interference patterns through sophisticated 
@@ -818,44 +814,43 @@ coupling and multiple parallel channels. Isolated regions provide stable storage
              error correction
            - **Dynamic Access**: Enables flexible pattern modification for efficient data operations 
              and state manipulation
-        
+
         #### Performance Characteristics
-        
+
         The system achieves exceptional performance metrics through sophisticated quantum-optical integration:
-        
+
         - **Storage Density**: Achieves 1 PB/cm³ through multi-layer interference patterns, utilizing 
           quantum superposition and phase-space encoding. This unprecedented density is made possible 
           through precise control of interference fringe patterns and sophisticated error correction 
           mechanisms that maintain data integrity at the quantum level.
-        
+
         - **Access Speed**: Enables sub-millisecond state access through quantum tunneling effects and 
           sophisticated phase manipulation. The system achieves this through optimized beam paths and 
           parallel state access channels, allowing for rapid data retrieval while maintaining quantum 
           coherence.
-        
+
         - **Error Rate**: Maintains an unprecedented error rate below 10⁻¹⁵ through multiple layers of 
           quantum error correction. This is achieved through sophisticated interference pattern stability 
           monitoring and active phase correction mechanisms that detect and correct errors before they 
           can propagate.
-        
+
         - **Coherence Time**: Ensures data stability for 100+ years through protected quantum states 
           and advanced phase-locking mechanisms. The system maintains this exceptional coherence through 
           sophisticated environmental isolation techniques and dynamic state refreshing protocols.
         """)
-        
 
         st.markdown("""
         ### 1.Quantum State Architecture
         The foundation of our system lies in its sophisticated quantum state architecture, which utilizes multiple 
         dimensions for data encoding:
-        
-        
+
+
         #### Phase-Space Mapping
         Phase-space mapping enables the encoding of information within the quantum phase relationships between states. 
         This technique allows multiple bits to be stored at each physical location through the precise manipulation 
         of quantum phase angles.
-        
-        
+
+
         #### Dynamic Coupling
         The system employs dynamic state coupling that can bereconfigured in real-time to optimize both storage 
         density and access patterns:
@@ -863,20 +858,20 @@ coupling and multiple parallel channels. Isolated regions provide stable storage
         - **Resource Distribution**: Quantum resources are dynamically redistributed
         - **Performance Optimization**: Maintains optimal performance through tensor network algorithms
         - **Quantum Channel Creation**: Temporary quantum channels for rapid data transfer
-        
-        
+
+
         #### Coherent Superposition
         Our system leverages quantum superposition to maintain multiple data states simultaneously:
         - **Multi-bit Quantum States**: Each quantum state represents multiple bits through superposition
         - **Phase-Locked Stability**: Advanced phase-locking system maintains coherence
         - **Redundant Error Correction**: Multiple layers of error correction through redundant encoding
         - **Interference-Based Storage**: Quantum interference patterns for dense data packing
-        
-        
+
+
         ### 2. Information Flow Dynamics
         The system's sophisticated control mechanisms ensure robust data handling through multiple integrated layers 
         of quantum state management and dynamic routing optimization:
-        
+
         #### Parallel Pathways
         Our system implements true parallel data processing through multiple independent quantum channels, 
         each optimized for specific operations:
@@ -896,7 +891,7 @@ coupling and multiple parallel channels. Isolated regions provide stable storage
           enable parallel data operations. This architecture leverages non-local quantum correlations 
           to facilitate instantaneous state updates across the system, while maintaining coherence 
           through sophisticated error correction mechanisms.
-        
+
         #### Adaptive Routing
         Our advanced routing system implements real-time optimization through multiple sophisticated 
         control mechanisms:
@@ -916,11 +911,11 @@ coupling and multiple parallel channels. Isolated regions provide stable storage
           state bottlenecks. The system employs multiple layers of traffic analysis and control, 
           including quantum buffer management and dynamic pathway reconfiguration, to maintain smooth 
           data flow even under heavy load conditions.
-        
+
         ### 3. System Integration
         Our architecture ensures seamless integration with existing infrastructure through sophisticated 
         interface mechanisms and comprehensive monitoring systems:
-        
+
         #### Quantum-Classical Interface
         High-speed data conversion between quantum and classical domains is achieved through multiple 
         optimized pathways:
@@ -940,7 +935,7 @@ coupling and multiple parallel channels. Isolated regions provide stable storage
           enhance throughput. The system maintains multiple independent conversion pathways, each 
           optimized for specific types of quantum states and classical data formats, enabling efficient 
           parallel processing.
-        
+
         #### Real-time Monitoring
         Comprehensive system observation enables proactive optimization and maintenance:
         - **State Fidelity Tracking**: Continuous monitoring of quantum state integrity ensures reliable 
@@ -957,12 +952,9 @@ coupling and multiple parallel channels. Isolated regions provide stable storage
           processing resource utilization, ensuring optimal system performance under varying load 
           conditions.
         """)
-        
 
-        return None
     except Exception as e:
         st.error(f"Error rendering page: {str(e)}")
-        return None
 
 # Export the render function
 __all__ = ['render_holographic_storage']
