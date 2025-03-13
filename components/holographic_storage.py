@@ -190,41 +190,82 @@ def create_state_space_diagram():
             showlegend=False
         ))
 
-        # Add state points with enhanced representation
+        # Define states in a square pattern
         states = {
-            'αα': (0.5, 0.5),
-            'αβ': (0.5, -0.5),
-            'βα': (-0.5, 0.5),
-            'ββ': (-0.5, -0.5)
+            'O₁': (0.7, 0.7),
+            'O₂': (0.7, 0.3),
+            'O₃': (0.7, -0.1),
+            'O₄': (0.7, -0.5),
+            'O₅': (0.7, -0.9),
+            'O₆': (0.7, -1.3),
+            'A₁': (-0.7, 0.7),
+            'A₂': (-0.3, 0.7),
+            'A₃': (0.1, 0.7),
+            'A₄': (0.5, 0.7)
         }
 
+        # Add state points with enhanced visibility
         for state, (x, y) in states.items():
             fig.add_trace(go.Scatter(
                 x=[x], y=[y],
                 mode='markers+text',
                 text=[state],
-                textposition="top center",
-                marker=dict(size=12, color='rgba(100,200,255,0.8)'),
-                textfont=dict(color='white'),
+                textposition="middle right" if 'O' in state else "top center",
+                marker=dict(
+                    size=14,
+                    color='rgba(100,200,255,0.9)',
+                    line=dict(color='white', width=1)
+                ),
+                textfont=dict(color='white', size=14),
                 name=state
             ))
 
-        # Add connecting lines between states
-        transitions = [
-            ('αα', 'αβ'), ('αα', 'βα'),
-            ('ββ', 'αβ'), ('ββ', 'βα')
+        # Add connecting lines with enhanced visibility
+        # Vertical connections for O states
+        for i in range(1, 6):
+            state1 = f'O{i}'
+            state2 = f'O{i+1}' if i < 6 else None
+            if state2 and state2 in states:
+                fig.add_trace(go.Scatter(
+                    x=[states[state1][0], states[state2][0]],
+                    y=[states[state1][1], states[state2][1]],
+                    mode='lines',
+                    line=dict(
+                        color='rgba(255,255,255,0.6)',
+                        width=2
+                    ),
+                    showlegend=False
+                ))
+
+        # Horizontal connections for A states
+        for i in range(1, 4):
+            state1 = f'A{i}'
+            state2 = f'A{i+1}'
+            if state2 in states:
+                fig.add_trace(go.Scatter(
+                    x=[states[state1][0], states[state2][0]],
+                    y=[states[state1][1], states[state2][1]],
+                    mode='lines',
+                    line=dict(
+                        color='rgba(255,255,255,0.6)',
+                        width=2
+                    ),
+                    showlegend=False
+                ))
+
+        # Add colored connections between O and A states
+        connections = [
+            ('O₁', 'A₁', 'rgba(255,140,0,0.95)'),  # Orange
+            ('O₂', 'A₂', 'rgba(30,144,255,0.95)'),  # Blue
+            ('O₃', 'A₃', 'rgba(50,205,50,0.95)')    # Green
         ]
 
-        for start, end in transitions:
+        for start, end, color in connections:
             fig.add_trace(go.Scatter(
                 x=[states[start][0], states[end][0]],
                 y=[states[start][1], states[end][1]],
                 mode='lines',
-                line=dict(
-                    color='rgba(255,255,255,0.2)',
-                    width=1,
-                    dash='dot'
-                ),
+                line=dict(color=color, width=3),
                 showlegend=False
             ))
 
@@ -236,7 +277,7 @@ def create_state_space_diagram():
             width=500,
             height=500,
             xaxis=dict(
-                range=[-1.2, 1.2],
+                range=[-1.5, 1.5],
                 zeroline=True,
                 showgrid=True,
                 showticklabels=False,
@@ -244,7 +285,7 @@ def create_state_space_diagram():
                 zerolinecolor='rgba(255,255,255,0.2)'
             ),
             yaxis=dict(
-                range=[-1.2, 1.2],
+                range=[-1.5, 1.5],
                 zeroline=True,
                 showgrid=True,
                 showticklabels=False,
@@ -705,7 +746,7 @@ def render_holographic_storage():
       optimal operation. The control system uses machine learning algorithms to predict and 
       prevent performance degradation.
 
-    - **Predictive Maintenance**: Advanced diagnostics predict and prevent potential failures. 
+    - **Predictive Maintenance**: Advanced diagnosticspredict and prevent potential failures. 
       The system monitors component health and schedules maintenance before issues impact 
       performance.
 
