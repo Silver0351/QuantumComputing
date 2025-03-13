@@ -393,15 +393,13 @@ def render_holographic_storage():
         fractal expansion patterns.
         """)
 
-        # Original 3D visualization first
         st.markdown("#### 1. Three-Dimensional Tensor Structure")
         st.markdown("""
         The system's dynamic tensor relationships are represented in three-dimensional space, 
         showing the complex interconnections between quantum states:
         """)
-        st.plotly_chart(create_tensor_matrix_visualization(), use_container_width=True)
+        st.plotly_chart(create_tensor_matrix_visualization())
 
-        # 2D representations in columns
         col1, col2 = st.columns(2)
 
         with col1:
