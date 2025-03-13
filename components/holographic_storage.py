@@ -19,33 +19,33 @@ def create_2d_tensor_matrix():
                     type="rect",
                     x0=i, y0=j+top_y, 
                     x1=i+1, y1=j+1+top_y,
-                    fillcolor='rgba(40,40,40,0.3)',
+                    fillcolor='rgba(30,30,30,0.3)',  # Darker background for better contrast
                     line=dict(color="white", width=1),
                 )
 
-        # Add colored stick notations in top grid
+        # Add colored stick notations in top grid with enhanced visibility
         stick_patterns = [
-            {'x': 1, 'y': top_y+3, 'color': 'orange', 'angle': 45},
-            {'x': 1, 'y': top_y+2, 'color': 'blue', 'angle': -45},
-            {'x': 2, 'y': top_y+2, 'color': 'green', 'angle': 45}
+            {'x': 1, 'y': top_y+3, 'color': 'rgba(255,140,0,0.95)', 'angle': 45},    # Brighter orange
+            {'x': 1, 'y': top_y+2, 'color': 'rgba(30,144,255,0.95)', 'angle': -45},  # Brighter blue
+            {'x': 2, 'y': top_y+2, 'color': 'rgba(50,205,50,0.95)', 'angle': 45}     # Brighter green
         ]
 
         for pattern in stick_patterns:
             x, y = pattern['x'], pattern['y']
-            # Add diagonal line with specific angle
+            # Add diagonal line with specific angle and increased width
             if pattern['angle'] == 45:
                 fig.add_shape(
                     type="line",
                     x0=x, y0=y,
                     x1=x+1, y1=y+1,
-                    line=dict(color=pattern['color'], width=3),
+                    line=dict(color=pattern['color'], width=4),  # Increased line width
                 )
             else:
                 fig.add_shape(
                     type="line",
                     x0=x, y0=y+1,
                     x1=x+1, y1=y,
-                    line=dict(color=pattern['color'], width=3),
+                    line=dict(color=pattern['color'], width=4),  # Increased line width
                 )
 
         # Add state labels
@@ -75,7 +75,7 @@ def create_2d_tensor_matrix():
             {'x': 4, 'y': -2},   # Right-center
         ]
 
-        # Create branch grids with stick notations
+        # Create branch grids with enhanced stick notations
         for pos in branch_positions:
             for i in range(4):
                 for j in range(4):
@@ -83,60 +83,60 @@ def create_2d_tensor_matrix():
                         type="rect",
                         x0=pos['x']+i, y0=pos['y']+j,
                         x1=pos['x']+i+1, y1=pos['y']+j+1,
-                        fillcolor='rgba(40,40,40,0.3)',
+                        fillcolor='rgba(30,30,30,0.3)',  # Darker background
                         line=dict(color="white", width=1),
                     )
 
-            # Add stick notations in branch grids
+            # Add stick notations in branch grids with increased visibility
             if pos['x'] in [-8, 8]:  # Side branches
                 fig.add_shape(
                     type="line",
                     x0=pos['x']+1, y0=pos['y']+1,
                     x1=pos['x']+2, y1=pos['y']+2,
-                    line=dict(color='rgba(255,165,0,0.6)', width=2),
+                    line=dict(color='rgba(255,140,0,0.9)', width=3),  # Brighter orange
                 )
             elif pos['y'] == -4:  # Bottom branch
                 fig.add_shape(
                     type="line",
                     x0=pos['x']+1, y0=pos['y']+2,
                     x1=pos['x']+2, y1=pos['y']+1,
-                    line=dict(color='rgba(30,144,255,0.6)', width=2),
+                    line=dict(color='rgba(30,144,255,0.9)', width=3),  # Brighter blue
                 )
 
-        # Add connecting arrows with gradient effects
+        # Add connecting arrows with enhanced gradient effects
         arrows = [
-            {'start': [0, top_y], 'end': [-8, 2], 'color': 'rgba(147,112,219,0.8)'},    # Left branch
-            {'start': [0, top_y], 'end': [0, -2], 'color': 'rgba(147,112,219,0.8)'},    # Center branch
-            {'start': [0, top_y], 'end': [8, 2], 'color': 'rgba(147,112,219,0.8)'},     # Right branch
-            {'start': [-6, 1], 'end': [-4, -1], 'color': 'rgba(147,112,219,0.6)'},      # Left-center connection
-            {'start': [6, 1], 'end': [4, -1], 'color': 'rgba(147,112,219,0.6)'},        # Right-center connection
+            {'start': [0, top_y], 'end': [-8, 2], 'color': 'rgba(147,112,219,0.95)'},    # Brighter purple
+            {'start': [0, top_y], 'end': [0, -2], 'color': 'rgba(147,112,219,0.95)'},
+            {'start': [0, top_y], 'end': [8, 2], 'color': 'rgba(147,112,219,0.95)'},
+            {'start': [-6, 1], 'end': [-4, -1], 'color': 'rgba(147,112,219,0.9)'},
+            {'start': [6, 1], 'end': [4, -1], 'color': 'rgba(147,112,219,0.9)'},
         ]
 
         for arrow in arrows:
-            # Add gradient effect to arrows
+            # Add gradient effect to arrows with enhanced visibility
             points = np.linspace(0, 1, 100)
             x = np.interp(points, [0, 1], [arrow['start'][0], arrow['end'][0]])
             y = np.interp(points, [0, 1], [arrow['start'][1], arrow['end'][1]])
 
-            # Main arrow line with gradient
+            # Main arrow line with gradient and increased width
             fig.add_trace(go.Scatter(
                 x=x, y=y,
                 mode='lines',
                 line=dict(
                     color=arrow['color'],
-                    width=3,
+                    width=4,
                 ),
                 showlegend=False
             ))
 
-            # Arrow head
+            # Arrow head with increased size
             fig.add_trace(go.Scatter(
                 x=[arrow['end'][0]],
                 y=[arrow['end'][1]],
                 mode='markers',
                 marker=dict(
                     symbol='arrow-down',
-                    size=15,
+                    size=18,  # Increased size
                     color=arrow['color']
                 ),
                 showlegend=False
@@ -746,7 +746,7 @@ def render_holographic_storage():
         of green links corresponds to the entanglement fidelity between connected states. Brighter green 
         indicates stronger entanglement and more reliable quantum correlations, enabling instant state updates 
         and secure data transmission. The pattern of green connections reveals the topology of our quantum 
-        entanglement network and helps optimize resource distribution.
+        entanglement network and helps optimize resourcedistribution.
 
     - **Purple Branching Networks** (State Evolution):
         Purple transition paths show how quantum states can evolve and branch into multiple configurations. The 
@@ -882,6 +882,9 @@ def render_holographic_storage():
         The state space diagram helps plan complex quantum operations by showing all possible state transitions. 
         This allows operators to design efficient sequences of operations while minimizing the risk of 
         decoherence or data loss.
+    """)
+
+    st.markdown("""
     """)
 
     tensor_viz = create_2d_tensor_matrix()
