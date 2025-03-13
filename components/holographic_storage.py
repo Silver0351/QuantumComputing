@@ -4,6 +4,72 @@ import plotly.graph_objects as go
 import numpy as np
 from plotly.subplots import make_subplots
 
+def create_tensor_matrix_visualization():
+    """Create visualization of the holographic tensor matrix structure"""
+    # Generate sample data for tensor matrix
+    x = np.linspace(-2, 2, 20)
+    y = np.linspace(-2, 2, 20)
+    z = np.linspace(-2, 2, 20)
+    X, Y, Z = np.meshgrid(x, y, z)
+
+    # Create points for tensor nodes
+    points = []
+    colors = []
+    sizes = []
+
+    for i in range(len(x)):
+        for j in range(len(y)):
+            for k in range(len(z)):
+                if (i + j + k) % 3 == 0:  # Create pattern of nodes
+                    points.append([x[i], y[j], z[k]])
+                    colors.append(np.sin(x[i])**2 + np.cos(y[j])**2 + np.sin(z[k])**2)
+                    sizes.append(5 + 3 * np.sin(x[i] * y[j] * z[k])**2)
+
+    points = np.array(points)
+
+    # Create visualization
+    fig = go.Figure(data=[
+        go.Scatter3d(
+            x=points[:, 0],
+            y=points[:, 1],
+            z=points[:, 2],
+            mode='markers',
+            marker=dict(
+                size=sizes,
+                color=colors,
+                colorscale='Viridis',
+                opacity=0.8
+            ),
+            name='Tensor Nodes'
+        )
+    ])
+
+    # Add connecting lines for tensor relationships
+    for i in range(len(points)):
+        for j in range(i + 1, len(points)):
+            if np.linalg.norm(points[i] - points[j]) < 0.5:  # Connect close nodes
+                fig.add_trace(go.Scatter3d(
+                    x=[points[i, 0], points[j, 0]],
+                    y=[points[i, 1], points[j, 1]],
+                    z=[points[i, 2], points[j, 2]],
+                    mode='lines',
+                    line=dict(color='rgba(100,100,100,0.2)', width=2),
+                    showlegend=False
+                ))
+
+    fig.update_layout(
+        title='Holographic Tensor Matrix Structure',
+        scene=dict(
+            xaxis_title='X Dimension',
+            yaxis_title='Y Dimension',
+            zaxis_title='Z Dimension'
+        ),
+        height=700,
+        showlegend=True
+    )
+
+    return fig
+
 def create_interference_pattern_visualization():
     """Create visualization of interference patterns in layered storage"""
     # Generate sample data for interference pattern
@@ -11,26 +77,46 @@ def create_interference_pattern_visualization():
     y = np.linspace(-5, 5, 100)
     X, Y = np.meshgrid(x, y)
 
-    # Simulate interference pattern
-    Z = np.sin(X**2 + Y**2) * np.cos(X*Y)
+    # Create multiple interference patterns
+    Z1 = np.sin(X**2 + Y**2) * np.cos(X*Y)
+    Z2 = np.cos(X**2 - Y**2) * np.sin(X*Y)
+    Z3 = np.sin(2*X) * np.sin(2*Y)
 
-    # Create the visualization
-    fig = go.Figure(data=[
-        go.Surface(
-            x=X, y=Y, z=Z,
-            colorscale='Viridis',
-            name='Interference Pattern'
+    # Create subplots for different patterns
+    fig = make_subplots(
+        rows=2, cols=2,
+        specs=[[{'type': 'surface'}, {'type': 'surface'}],
+               [{'type': 'surface'}, {'type': 'surface'}]],
+        subplot_titles=(
+            'Primary Pattern',
+            'Secondary Pattern',
+            'Combined Pattern',
+            'Phase Shifted Pattern'
         )
-    ])
+    )
+
+    # Add individual patterns
+    fig.add_trace(
+        go.Surface(x=X, y=Y, z=Z1, colorscale='Viridis', name='Primary'),
+        row=1, col=1
+    )
+    fig.add_trace(
+        go.Surface(x=X, y=Y, z=Z2, colorscale='Plasma', name='Secondary'),
+        row=1, col=2
+    )
+    fig.add_trace(
+        go.Surface(x=X, y=Y, z=(Z1 + Z2)/2, colorscale='Magma', name='Combined'),
+        row=2, col=1
+    )
+    fig.add_trace(
+        go.Surface(x=X, y=Y, z=Z3, colorscale='Inferno', name='Phase Shifted'),
+        row=2, col=2
+    )
 
     fig.update_layout(
-        title='Holographic Interference Pattern',
-        scene=dict(
-            xaxis_title='X Position',
-            yaxis_title='Y Position',
-            zaxis_title='Intensity'
-        ),
-        height=600
+        title='Holographic Interference Patterns',
+        height=900,
+        showlegend=True
     )
 
     return fig
@@ -41,7 +127,7 @@ def create_layered_storage_diagram():
     fig = make_subplots(specs=[[{"secondary_y": True}]])
 
     # Sample data for layers
-    layers = np.arange(10)  # Changed from range to np.arange
+    layers = np.arange(10)  
     efficiency = [0.95 - 0.02*i for i in layers]
     density = [1000 * (1 - 0.05*i) for i in layers]
 
@@ -95,12 +181,13 @@ def render_holographic_storage():
     """)
 
     # Create tabs for different aspects
-    tab1, tab2, tab3, tab4, tab5 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
         "System Architecture",
         "Interference Patterns",
         "Storage Analysis",
         "Implementation",
-        "Technical Specs"
+        "Technical Specs",
+        "Tensor Matrix"
     ])
 
     with tab1:
@@ -219,6 +306,13 @@ def render_holographic_storage():
            - Access latency: < 0.1 ms
            - MTTF: > 50 years
         """)
+
+    with tab6:
+        st.markdown("""
+        ### Holographic Tensor Matrix
+        """)
+        st.plotly_chart(create_tensor_matrix_visualization(), use_container_width=True)
+
 
 if __name__ == "__main__":
     render_holographic_storage()
