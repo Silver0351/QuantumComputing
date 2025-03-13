@@ -12,6 +12,7 @@ from components.hash_decomposition import render_hash_decomposition_theory
 from components.pixie_stick_analysis import render_pixie_stick_analysis
 from components.krebs_engine import render_krebs_engine_analysis
 from components.plasma_system import render_plasma_system
+from components.holographic_storage import render_holographic_storage  # Added import
 
 # Configure Streamlit page - this must be the first Streamlit command
 st.set_page_config(
@@ -86,8 +87,7 @@ def confirm_redeployment():
     """Handle redeployment confirmation"""
     import time
     with st.spinner('Initiating redeployment process...'):
-        time.sleep(2)  # Simulate processing
-        #suggest_deploy() #This function is not defined in the original code.  Removing to avoid errors.
+        time.sleep(2)
     st.session_state.show_redeploy_confirm = False
     st.success('Redeployment request sent successfully!')
 
@@ -107,6 +107,8 @@ def main():
             st.session_state.active_tab = "Coherence Superiority"
         if st.sidebar.button("📊 Quantum Compression", key="nav_compression"):
             st.session_state.active_tab = "Quantum Compression"
+        if st.sidebar.button("💎 Holographic Storage", key="nav_holographic"):  # Added new button
+            st.session_state.active_tab = "Holographic Storage"
         if st.sidebar.button("🔐 Hash Decomposition", key="nav_hash"):
             st.session_state.active_tab = "Hash Decomposition"
 
@@ -122,7 +124,7 @@ def main():
             st.session_state.active_tab = "Pixie Stick Analysis"
         if st.sidebar.button("🧪 Krebs Engine", key="nav_krebs"):
             st.session_state.active_tab = "Krebs Engine"
-        if st.sidebar.button("🚀 Triple Hybrid Engine", key="nav_hybrid"):  # Updated name and icon
+        if st.sidebar.button("🚀 Triple Hybrid Engine", key="nav_hybrid"):
             st.session_state.active_tab = "Triple Hybrid Engine"
         if st.sidebar.button("⬇️ Downloads", key="nav_downloads"):
             st.session_state.active_tab = "Downloads"
@@ -166,6 +168,8 @@ def main():
             render_coherence_superiority_content()
         elif st.session_state.active_tab == "Quantum Compression":
             render_compression_demo()
+        elif st.session_state.active_tab == "Holographic Storage":  # Added new tab content
+            render_holographic_storage()
         elif st.session_state.active_tab == "Hash Decomposition":
             render_hash_decomposition_theory()
         elif st.session_state.active_tab == "System Architecture":
@@ -178,7 +182,7 @@ def main():
             render_pixie_stick_analysis()
         elif st.session_state.active_tab == "Krebs Engine":
             render_krebs_engine_analysis()
-        elif st.session_state.active_tab == "Triple Hybrid Engine":  # Updated name
+        elif st.session_state.active_tab == "Triple Hybrid Engine":
             render_plasma_system()
         elif st.session_state.active_tab == "Downloads":
             render_downloads_section()
