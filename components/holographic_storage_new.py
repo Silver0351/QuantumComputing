@@ -45,43 +45,63 @@ def render_holographic_storage():
         # Library of Babel Tab
         with viz_tabs[4]:
             st.markdown("""
-            ### Quantum Library of Babel - 3D Architecture
+            ### Quantum Library of Babel - Tensor-Hash Integration Architecture
 
-            The visualization represents our quantum Library of Babel's physical implementation, with the newly integrated hash cache system providing efficient quantum state management and retrieval:
+            The visualization demonstrates our quantum Library of Babel's physical implementation, showcasing the sophisticated integration between our tensor network system and hash cache architecture:
 
-            #### Hash Cache Architecture
-            The hash cache structure (represented by square markers) operates as a sophisticated quantum state indexing system:
+            #### Tensor-Hash Cache Synergy
+            The quantum tensor network (represented by spherical nodes) operates in concert with the hash cache system (square markers) to create a highly efficient quantum state management framework:
 
-            1. **Quantum State Indexing**
-               Each hash cache node maintains a quantum superposition of reference states that index multiple storage locations simultaneously. These nodes operate at a higher quantum energy level (indicated by their elevated position above the main storage layer), enabling rapid state lookups through quantum tunneling effects. The cache density adapts dynamically based on access patterns and quantum state complexity.
+            1. **Quantum Tensor Network Structure**
+               The base hexagonal lattice forms our primary tensor network, where each node maintains quantum states in a high-dimensional tensor space. These tensors interact through sophisticated quantum channels that preserve state coherence while enabling rapid information transfer. The network's geometric arrangement optimizes quantum state preservation through topological protection, while the tensor interconnections enable parallel state processing and transformation.
 
-            2. **Geometric Distribution**
-               The hash cache points are positioned at key geometric intersections of the hexagonal lattice, creating an optimized network for quantum state retrieval. This arrangement reduces the average query path length through quantum tunneling effects, while the geometric phase relationships between cache nodes provide natural error correction capabilities.
+            2. **Hash Cache Integration**
+               The hash cache system exists as an overlay network positioned slightly above the main tensor structure, creating a quantum-classical bridge for rapid state access. Each hash node maintains a superposition of reference states that index multiple tensor configurations simultaneously. This elevated positioning allows the cache to exploit quantum tunneling effects for faster state lookup, while the geometric phase relationships between cache nodes enable error correction through redundant state encoding.
 
-            3. **Adaptive Complexity**
-               The color intensity of hash cache nodes indicates their quantum state complexity, with brighter colors representing higher-dimensional cache spaces. The system dynamically adjusts cache complexity based on access patterns and quantum state relationships, optimizing retrieval efficiency while maintaining coherence.
+            3. **Dynamic State Management**
+               The system implements sophisticated state management through the interplay of tensors and hash caches:
+               - Tensor nodes (spheres) encode quantum states through multi-dimensional representations
+               - Hash cache points (squares) maintain quantum indices for rapid state location
+               - Quantum channels (connecting lines) enable coherent state transfer and entanglement maintenance
+               - Interpolation points (smaller markers) show quantum state transitions between layers
 
-            #### Visualization Elements
+            #### Operational Dynamics
 
-            1. **Storage Nodes (Spheres)**
-               - Primary quantum storage units maintaining multiple superposition states
-               - Color gradient indicates quantum state complexity
-               - Size represents storage capacity and node importance in the network
+            1. **State Storage Process**
+               When storing quantum information:
+               - The tensor network determines optimal state encoding configurations
+               - Hash cache nodes dynamically update their reference states
+               - Geometric phase relationships maintain coherence across the structure
+               - Multiple redundant pathways ensure reliable state preservation
 
-            2. **Hash Cache Points (Squares)**
-               - Quantum state indexing nodes for rapid access
-               - Positioned slightly above storage layers for enhanced tunneling
-               - Color indicates cache complexity and access frequency
+            2. **Retrieval Mechanics**
+               During state retrieval:
+               - Hash cache nodes perform parallel quantum searches
+               - Tensor network paths optimize for shortest quantum routes
+               - Multiple cache levels enable hierarchical state access
+               - Quantum tunneling effects accelerate state location
 
-            3. **Quantum Channels**
-               - White lines: Primary quantum state transfer paths
-               - Blue lines: Hash cache interconnections enabling parallel state lookup
-               - Curved paths: Represent quantum tunneling probabilities
+            3. **Adaptive Optimization**
+               The system continuously optimizes its structure:
+               - Hash cache density adapts to access patterns
+               - Tensor connections strengthen along frequently used paths
+               - State complexity determines node size and interaction strength
+               - Cache levels automatically adjust based on quantum state populations
 
-            4. **Layer Organization**
-               - Multiple hexagonal layers represent different quantum storage domains
-               - Interpolation points show quantum state transitions between layers
-               - Hash cache network provides cross-layer state access optimization
+            #### Visualization Guide
+
+            1. **Network Elements**
+               - Spherical Nodes: Tensor network vertices maintaining quantum states
+               - Square Markers: Hash cache points for rapid state indexing
+               - White Lines: Primary quantum state transfer channels
+               - Blue Lines: Hash cache interconnections for parallel lookup
+               - Interpolation Points: State transition indicators between layers
+
+            2. **Visual Indicators**
+               - Node Size: Indicates quantum storage capacity
+               - Color Intensity: Represents state complexity
+               - Connection Brightness: Shows quantum correlation strength
+               - Geometric Pattern: Demonstrates topological protection structure
             """)
 
             babel_viz = create_babel_visualization()
