@@ -2,6 +2,7 @@ import streamlit as st
 import numpy as np
 import plotly.graph_objects as go
 from utils import system_monitor
+from components.system_monitor_window import render_system_monitor
 
 def create_2d_tensor_matrix():
     """Create 2D tensor matrix visualization with enhanced stick notations"""
@@ -879,6 +880,9 @@ def render_holographic_storage():
         </style>
         """, unsafe_allow_html=True)
 
+        # Render system monitor in sidebar
+        render_system_monitor()
+
         # Main title
         st.title("💎 Holographic Storage System")
 
@@ -888,12 +892,39 @@ def render_holographic_storage():
             "Z₄ State Space", 
             "3D Network Structure",
             "Thin Film Interface",
-            "Library of Babel"  # New tab
+            "Library of Babel"
         ])
-
+        
+        # 4D Tensor Network Tab
+        with viz_tabs[0]:
+            st.markdown("### 4D Tensor State Network Visualization")
+            tensor_fig = create_2d_tensor_matrix()
+            if tensor_fig:
+                st.plotly_chart(tensor_fig, use_container_width=True)
+        
+        # Z₄ State Space Tab
+        with viz_tabs[1]:
+            st.markdown("### Z₄ State Space Analysis")
+            state_fig = create_state_space_diagram()
+            if state_fig:
+                st.plotly_chart(state_fig, use_container_width=True)
+        
+        # 3D Network Structure Tab
+        with viz_tabs[2]:
+            st.markdown("### 3D Tensor Network Structure")
+            network_fig = create_3d_tensor_network()
+            if network_fig:
+                st.plotly_chart(network_fig, use_container_width=True)
+        
+        # Thin Film Interface Tab
+        with viz_tabs[3]:
+            st.markdown("### Quantum State Encoding Through Thin Film")
+            film_fig = create_thin_film_visualization()
+            if film_fig:
+                st.plotly_chart(film_fig, use_container_width=True)
+                
         # Library of Babel Tab
         with viz_tabs[4]:
-            # Section 1: Core Architecture Overview
             st.markdown("""
             ### Quantum Library of Babel - Tensor-Hash Integration Architecture
 
