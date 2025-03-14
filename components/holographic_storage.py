@@ -653,7 +653,7 @@ def create_babel_visualization():
                 color=colors,
                 colorscale='Viridis',
                 opacity=0.8,
-                line=dict(color='rgb(255,255,255)', width=0.5, opacity=0.2)
+                line=dict(color='rgb(255,255,255)', width=0.5)
             ),
             name='Quantum Storage Nodes',
             hovertemplate="Quantum Node<br>" +
