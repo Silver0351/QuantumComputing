@@ -441,6 +441,99 @@ def create_3d_tensor_network():
         st.error(f"Error in 3D visualization: {str(e)}")
         return None
 
+def create_thin_film_visualization():
+    """Create a custom visualization for thin film interference pattern"""
+    try:
+        # Create figure
+        fig = go.Figure()
+
+        # Create the layered structure
+        layers = ['Air Interface', 'Active Storage', 'Lower Interface']
+        y_positions = [3, 2, 1]
+        colors = ['rgba(255,255,255,0.3)', 'rgba(100,200,255,0.4)', 'rgba(50,150,255,0.3)']
+
+        # Add layers
+        for layer, y, color in zip(layers, y_positions, colors):
+            # Add layer rectangle
+            fig.add_shape(
+                type="rect",
+                x0=0, y0=y-0.4,
+                x1=10, y1=y+0.4,
+                fillcolor=color,
+                line=dict(color='rgba(255,255,255,0.8)', width=2),
+            )
+            # Add layer label
+            fig.add_annotation(
+                x=-0.5, y=y,
+                text=layer,
+                showarrow=False,
+                font=dict(color='white', size=14)
+            )
+
+        # Add interference pattern
+        x = np.linspace(0, 10, 200)
+        for phase in [0, np.pi/4, np.pi/2]:
+            y1 = 0.2*np.sin(x + phase) + 2
+            y2 = 0.2*np.cos(x + phase) + 2
+
+            fig.add_trace(go.Scatter(
+                x=x, y=y1,
+                mode='lines',
+                line=dict(color='rgba(255,140,0,0.6)', width=2),
+                showlegend=False
+            ))
+            fig.add_trace(go.Scatter(
+                x=x, y=y2,
+                mode='lines',
+                line=dict(color='rgba(30,144,255,0.6)', width=2),
+                showlegend=False
+            ))
+
+        # Add quantum state indicators
+        for x_pos in [2.5, 5, 7.5]:
+            fig.add_trace(go.Scatter(
+                x=[x_pos], y=[2],
+                mode='markers',
+                marker=dict(
+                    size=12,
+                    color='rgba(255,255,255,0.8)',
+                    symbol='diamond',
+                    line=dict(color='rgba(255,255,255,0.5)', width=1)
+                ),
+                showlegend=False
+            ))
+
+        # Update layout
+        fig.update_layout(
+            title=dict(
+                text="Thin Film Interference Pattern",
+                font=dict(color='white', size=24)
+            ),
+            width=800,
+            height=400,
+            showlegend=False,
+            xaxis=dict(
+                range=[-1, 11],
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False
+            ),
+            yaxis=dict(
+                range=[0, 4],
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False
+            ),
+            plot_bgcolor='black',
+            paper_bgcolor='black',
+            margin=dict(l=100, r=40, t=60, b=40)
+        )
+
+        return fig
+    except Exception as e:
+        st.error(f"Error in thin film visualization: {str(e)}")
+        return None
+
 def render_holographic_storage():
     """Render the Holographic Storage analysis page"""
     try:
@@ -632,7 +725,7 @@ def render_holographic_storage():
 
             - **Intersection Dynamics**
                 Grid intersection points serve as sophisticated quantum information hubs where multiple states 
-                interact and exchange information. The brightness of these nodes indicates coupling strength 
+                interact and exchange information. Thebrightness of these nodes indicates coupling strength 
                 between interacting states, with brighter nodes representing stronger quantum correlations 
                 and more reliable information transfer. Node size reflects the interaction strength and 
                 stability of quantum state coupling, providing visual feedback for system optimization. 
@@ -782,18 +875,90 @@ def render_holographic_storage():
                 visual_container = st.container()
                 with visual_container:
                     st.markdown('<div class="content-overlay">', unsafe_allow_html=True)
-                    st.image("attached_assets/image_1741947633066.png", 
-                            caption="Thin Film Interference Pattern and Quantum State Encoding",
-                            use_column_width=True)
+                    thin_film_viz = create_thin_film_visualization()
+                    if thin_film_viz:
+                        st.plotly_chart(thin_film_viz, use_container_width=True)
                     st.markdown('</div>', unsafe_allow_html=True)
 
-                st.markdown("### Key System Components")
+                st.markdown("### Layer Architecture")
                 st.markdown("""
-                The system architecture consists of three primary elements that work in concert to enable quantum state manipulation:
+                Our storage medium comprises three precisely engineered layers that work together to enable 
+                robust quantum state encoding and manipulation:
 
-                1. **Interference Layers**: Precisely engineered quantum optical interfaces for state manipulation
-                2. **Quantum State Encoding**: Advanced phase-space pattern formation for data storage
-                3. **Pattern Formation**: Controlled interference patterns for quantum information encoding
+                1. **Air Interface Layer**
+                   The topmost layer serves as the primary quantum state interface, performing several critical functions:
+                   - **Beam Manipulation**: Acts as the primary interface for precise quantum beam control and routing, 
+                     enabling sophisticated state preparation protocols through multi-path interference
+                   - **Phase Control**: Maintains precise phase relationships between incident and reflected beams, 
+                     ensuring optimal interference pattern formation and stability
+                   - **State Preparation**: Enables complex quantum state initialization through controlled beam 
+                     splitting and recombination processes
+                   - **Reference Surface**: Provides a stable reference plane for interference pattern formation, 
+                     critical for maintaining quantum coherence
+
+                2. **Active Storage Film**
+                   At the heart of our system, this specialized quantum storage layer incorporates multiple advanced features:
+                   - **State Encoding**: Functions as the primary quantum information storage medium through 
+                     sophisticated phase-space encoding techniques
+                   - **Coherence Preservation**: Maintains quantum state fidelity through advanced phase-locking 
+                     mechanisms and dynamic error correction
+                   - **Multi-Layer Storage**: Supports multiple data encoding layers through controlled interference 
+                     pattern formation
+                   - **Density Optimization**: Enables high-density storage through precise control of interference 
+                     fringe patterns and phase relationships
+
+                3. **Lower Interface Layer**
+                   The foundation layer ensures system stability and enables complex operations:
+                   - **Pattern Stabilization**: Maintains stable interference patterns through sophisticated 
+                     phase control mechanisms and active feedback systems
+                   - **Phase Preservation**: Preserves critical quantum phase relationships through geometric 
+                     stability and environmental isolation
+                   - **State Manipulation**: Facilitates complex multi-state operations through controlled 
+                     interference pattern modifications
+                   - **Structural Support**: Provides mechanical and thermal stability while maintaining 
+                     quantum coherence
+                """)
+
+                st.markdown("### Performance Characteristics")
+                st.markdown("""
+                The system achieves exceptional performance metrics through sophisticated quantum-optical integration:
+
+                - **Storage Density**: Achieves 1 PB/cm³ through multi-layer interference patterns, utilizing 
+                  quantum superposition and phase-space encoding. This unprecedented density is made possible 
+                  through precise control of interference fringe patterns and sophisticated error correction 
+                  mechanisms that maintain data integrity at the quantum level.
+
+                - **Access Speed**: Enables sub-millisecond state access through quantum tunneling effects and 
+                  sophisticated phase manipulation. The system achieves this through optimized beam paths and 
+                  parallel state access channels, allowing for rapid data retrieval while maintaining quantum 
+                  coherence.
+
+                - **Error Rate**: Maintains an unprecedented error rate below 10⁻¹⁵ through multiple layers of 
+                  quantum error correction. This is achieved through sophisticated interference pattern stability 
+                  monitoring and active phase correction mechanisms that detect and correct errors before they 
+                  can propagate.
+
+                - **Coherence Time**: Ensures data stability for 100+ years through protected quantum states 
+                  and advanced phase-locking mechanisms. The system maintains this exceptional coherence through 
+                  sophisticated environmental isolation techniques and dynamic state refreshing protocols.
+                """)
+
+                st.markdown("### Advanced Quantum Features")
+                st.markdown("""
+                #### Phase-Space Mapping
+                - Advanced quantum state encoding through precise phase relationships
+                - Multi-dimensional state representation
+                - Dynamic phase control and error correction
+
+                #### Coherent Superposition
+                - Simultaneous multi-state storage
+                - Enhanced information density through quantum superposition
+                - Robust error correction through redundant encoding
+
+                #### Quantum Tunneling Channels
+                - High-speed state transitions
+                - Optimized energy landscapes
+                - Protected quantum channels
                 """)
 
                 st.markdown('</div>', unsafe_allow_html=True)
