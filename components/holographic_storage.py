@@ -597,105 +597,144 @@ def create_thin_film_visualization():
         return None
 
 def create_babel_visualization():
-    """Create enhanced visualization for the Library of Babel quantum storage architecture"""
+    """Create enhanced 3D visualization for the Library of Babel quantum storage architecture"""
     try:
-        # Create figure with dark theme
-        fig = go.Figure()
-
-        # Create multiple hexagonal rings for depth representation
-        rings = 3  # Number of concentric rings
-        layers = 3  # Number of vertical layers
+        # Generate dense cube points with increased density
+        n = 20  # Increased density for smoother visualization
+        x = np.linspace(-1, 1, n)
+        y = np.linspace(-1, 1, n)
+        z = np.linspace(-1, 1, n)
         points = []
         colors = []
         sizes = []
-        depths = []
 
-        # Generate points for multiple layers
-        for layer in range(layers):
-            for ring in range(rings):
-                n_points = max(1, 6 * ring)  # Points in current ring
-                for i in range(n_points):
-                    # Calculate position on hexagon
-                    angle = (2 * np.pi * i) / n_points
-                    r = (ring + 1) * 2
-                    x = r * np.cos(angle)
-                    y = r * np.sin(angle)
-                    z = layer * 2  # Layer height
-
-                    points.append([x, y, z])
-                    
-                    # Calculate color based on quantum state complexity
-                    state_complexity = (ring + layer + 1) / (rings + layers)
-                    colors.append(state_complexity)
-                    
-                    # Size based on importance in network
-                    size = 20 - (ring * 2) + (layer * 5)
-                    sizes.append(size)
-                    depths.append(z)
+        # Create hexagonal lattice structure in 3D
+        for layer in range(len(z)):
+            for i in range(len(x)):
+                for j in range(len(y)):
+                    # Create hexagonal pattern
+                    if (i + j) % 2 == 0:
+                        x_pos = x[i] + 0.1 * np.sin(2 * np.pi * layer / len(z))
+                        y_pos = y[j] + 0.1 * np.cos(2 * np.pi * layer / len(z))
+                        z_pos = z[layer]
+                        
+                        # Calculate quantum state complexity
+                        r = np.sqrt(x_pos**2 + y_pos**2 + z_pos**2)
+                        phase = np.arctan2(y_pos, x_pos)
+                        state_complexity = (np.sin(phase) + np.cos(r * np.pi))/2
+                        
+                        points.append([x_pos, y_pos, z_pos])
+                        colors.append(state_complexity)
+                        
+                        # Dynamic size based on position and state complexity
+                        size = 8 + 5 * np.abs(state_complexity)
+                        sizes.append(size)
 
         points = np.array(points)
 
-        # Add nodes with 3D effect
-        fig.add_trace(go.Scatter(
+        # Create figure with enhanced 3D visualization
+        fig = go.Figure()
+
+        # Add quantum storage nodes with enhanced visual effects
+        fig.add_trace(go.Scatter3d(
             x=points[:, 0],
             y=points[:, 1],
+            z=points[:, 2],
             mode='markers',
             marker=dict(
                 size=sizes,
                 color=colors,
                 colorscale='Viridis',
-                line=dict(color='rgba(255,255,255,0.5)', width=1),
-                opacity=np.array(depths)/max(depths) * 0.5 + 0.5  # Depth-based opacity
+                opacity=0.8,
+                line=dict(color='rgba(255,255,255,0.2)', width=0.5)
             ),
-            name='Quantum Storage Nodes'
+            name='Quantum Storage Nodes',
+            hovertemplate="Quantum Node<br>" +
+                         "Position: (%{x:.2f}, %{y:.2f}, %{z:.2f})<br>" +
+                         "State Complexity: %{marker.color:.2f}<br>" +
+                         "Storage Capacity: %{marker.size:.0f} qubits<br>" +
+                         "<extra></extra>"
         ))
 
-        # Add quantum channels between nodes
+        # Add quantum connections between nodes
         for i, (x1, y1, z1) in enumerate(points):
             for j, (x2, y2, z2) in enumerate(points[i+1:], i+1):
                 # Connect nodes within reasonable distance
                 distance = np.sqrt((x2-x1)**2 + (y2-y1)**2 + (z2-z1)**2)
-                if distance < 3:
+                if distance < 0.3:  # Adjusted connection threshold
                     # Calculate connection strength based on quantum correlation
-                    correlation = 1 - (distance / 3)
+                    correlation = 1 - (distance / 0.3)
+                    
+                    # Create curved connection path
+                    t = np.linspace(0, 1, 20)
+                    x = x1 + (x2-x1)*t + 0.1*np.sin(np.pi*t)*(y2-y1)/2
+                    y = y1 + (y2-y1)*t + 0.1*np.sin(np.pi*t)*(z2-z1)/2
+                    z = z1 + (z2-z1)*t + 0.1*np.sin(np.pi*t)*(x2-x1)/2
                     
                     # Add quantum channel visualization
-                    fig.add_trace(go.Scatter(
-                        x=[x1, x2],
-                        y=[y1, y2],
+                    fig.add_trace(go.Scatter3d(
+                        x=x, y=y, z=z,
                         mode='lines',
                         line=dict(
                             color=f'rgba(255,255,255,{correlation * 0.3})',
-                            width=correlation * 2
+                            width=2
                         ),
                         showlegend=False
                     ))
 
-        # Add entanglement indicators at key intersections
-        for i, (x, y, z) in enumerate(points):
-            if i % 3 == 0:  # Add indicators at select nodes
-                fig.add_trace(go.Scatter(
-                    x=[x],
-                    y=[y],
-                    mode='markers',
-                    marker=dict(
-                        symbol='diamond',
-                        size=12,
-                        color='rgba(255,140,0,0.8)',
-                        line=dict(color='rgba(255,255,255,0.5)', width=1)
-                    ),
-                    name='Entanglement Points' if i == 0 else '',
-                    showlegend=(i == 0)
-                ))
+        # Add quantum entanglement indicators
+        entanglement_points = points[::20]  # Select subset of points for entanglement
+        fig.add_trace(go.Scatter3d(
+            x=entanglement_points[:, 0],
+            y=entanglement_points[:, 1],
+            z=entanglement_points[:, 2],
+            mode='markers',
+            marker=dict(
+                symbol='diamond',
+                size=12,
+                color='rgba(255,140,0,0.8)',
+                line=dict(color='rgba(255,255,255,0.5)', width=1)
+            ),
+            name='Entanglement Points'
+        ))
 
         # Update layout with enhanced visibility
         fig.update_layout(
             title=dict(
-                text="Quantum Library of Babel Architecture",
+                text="Quantum Library of Babel - 3D Architecture",
                 font=dict(color='white', size=24)
             ),
             width=1000,
             height=800,
+            scene=dict(
+                xaxis=dict(
+                    showbackground=True,
+                    backgroundcolor='rgb(10, 10, 10)',
+                    gridcolor='rgba(255, 255, 255, 0.1)',
+                    showgrid=True,
+                    zeroline=False,
+                    showticklabels=False
+                ),
+                yaxis=dict(
+                    showbackground=True,
+                    backgroundcolor='rgb(10, 10, 10)',
+                    gridcolor='rgba(255, 255, 255, 0.1)',
+                    showgrid=True,
+                    zeroline=False,
+                    showticklabels=False
+                ),
+                zaxis=dict(
+                    showbackground=True,
+                    backgroundcolor='rgb(10, 10, 10)',
+                    gridcolor='rgba(255, 255, 255, 0.1)',
+                    showgrid=True,
+                    zeroline=False,
+                    showticklabels=False
+                ),
+                camera=dict(
+                    eye=dict(x=1.5, y=1.5, z=1.5)
+                )
+            ),
             showlegend=True,
             legend=dict(
                 x=1.02,
@@ -707,28 +746,8 @@ def create_babel_visualization():
                 borderwidth=1,
                 font=dict(color='white', size=12)
             ),
-            xaxis=dict(
-                showgrid=False,
-                zeroline=False,
-                showticklabels=False,
-                range=[-8, 8]
-            ),
-            yaxis=dict(
-                showgrid=False,
-                zeroline=False,
-                showticklabels=False,
-                range=[-8, 8]
-            ),
             plot_bgcolor='black',
             paper_bgcolor='black'
-        )
-
-        # Add hover text explaining node functions
-        fig.update_traces(
-            hovertemplate="Quantum Node<br>" +
-                         "State Complexity: %{marker.color:.2f}<br>" +
-                         "Storage Capacity: %{marker.size} qubits<br>" +
-                         "<extra></extra>"
         )
 
         return fig
