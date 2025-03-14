@@ -13,14 +13,24 @@ def render_system_monitor():
             padding: 10px;
             font-family: monospace;
         }
+        .stButton > button {
+            width: 100%;
+            background-color: #1e1e1e;
+            color: #00ff00;
+            border: 1px solid #333;
+        }
+        .stButton > button:hover {
+            background-color: #2e2e2e;
+            border: 1px solid #00ff00;
+        }
         </style>
         """, unsafe_allow_html=True)
 
         st.sidebar.markdown("### 📊 System Monitor")
-        if st.sidebar.button("Open System Monitor"):
+        if st.sidebar.button("📈 Open System Monitor", key="open_monitor"):
             with st.sidebar.expander("System Monitor", expanded=True):
                 metrics = system_monitor.get_metrics()
-                
+
                 # Create an iframe to display Bottom output
                 components.html(
                     f"""
