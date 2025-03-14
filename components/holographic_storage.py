@@ -599,31 +599,27 @@ def create_thin_film_visualization():
 def create_babel_visualization():
     """Create enhanced 3D visualization for the Library of Babel quantum storage architecture"""
     try:
-        # Generate dense cube points with increased density
-        n = 20  # Increased density for smoother visualization
-        x = np.linspace(-1, 1, n)
-        y = np.linspace(-1, 1, n)
-        z = np.linspace(-1, 1, n)
+        # Generate hexagonal layers
+        layers = 3
+        rings = 3
         points = []
         colors = []
         sizes = []
+        interpolation_points = []
+        interpolation_colors = []
 
         # Create hexagonal lattice structure in 3D
-        for layer in range(len(z)):
-            # Create hexagonal grid for each layer
-            hex_radius = 1.5
-            for ring in range(3):  # Multiple rings for each layer
-                points_in_ring = max(1, 6 * ring)  # Number of points in current ring
-                for point in range(points_in_ring):
-                    angle = 2 * np.pi * point / points_in_ring
+        for layer in range(layers):
+            z_pos = layer * 2 - 2  # Center layers around origin
+            for ring in range(rings):
+                n_points = max(1, 6 * ring)  # Points in current ring
+                radius = (ring + 1) * 2  # Radius increases with each ring
+                
+                for point in range(n_points):
+                    angle = 2 * np.pi * point / n_points
                     # Calculate hexagonal coordinates
-                    x_pos = (ring + 1) * hex_radius * np.cos(angle)
-                    y_pos = (ring + 1) * hex_radius * np.sin(angle)
-                    z_pos = z[layer]
-                    
-                    # Add slight perturbation for more organic look
-                    x_pos += 0.1 * np.sin(2 * np.pi * layer / len(z))
-                    y_pos += 0.1 * np.cos(2 * np.pi * layer / len(z))
+                    x_pos = radius * np.cos(angle)
+                    y_pos = radius * np.sin(angle)
                     
                     points.append([x_pos, y_pos, z_pos])
                     
@@ -633,16 +629,34 @@ def create_babel_visualization():
                     state_complexity = (np.sin(phase) + np.cos(r * np.pi))/2
                     colors.append(state_complexity)
                     
-                    # Dynamic size based on position and state complexity
-                    size = 12 - (ring * 2) + (layer * 2)  # Larger nodes for emphasis
+                    # Dynamic size based on position
+                    size = 15 - (ring * 2)  # Larger nodes for inner rings
                     sizes.append(size)
 
-        points = np.array(points)
+                    # Generate interpolation points between layers
+                    if layer < layers - 1:
+                        n_interp = 5
+                        for i in range(n_interp):
+                            interp_z = z_pos + (2 * (i + 1) / (n_interp + 1))
+                            # Add slight spiral effect
+                            interp_angle = angle + (i + 1) * np.pi / (n_interp + 1) / 3
+                            interp_x = radius * np.cos(interp_angle) * (1 + i * 0.05)
+                            interp_y = radius * np.sin(interp_angle) * (1 + i * 0.05)
+                            
+                            interpolation_points.append([interp_x, interp_y, interp_z])
+                            # Calculate interpolated state complexity
+                            interp_r = np.sqrt(interp_x**2 + interp_y**2 + interp_z**2)
+                            interp_phase = np.arctan2(interp_y, interp_x)
+                            interp_complexity = (np.sin(interp_phase) + np.cos(interp_r * np.pi))/2
+                            interpolation_colors.append(interp_complexity)
 
-        # Create figure with enhanced 3D visualization
+        points = np.array(points)
+        interpolation_points = np.array(interpolation_points)
+
+        # Create figure
         fig = go.Figure()
 
-        # Add quantum storage nodes with enhanced visual effects
+        # Add quantum storage nodes
         fig.add_trace(go.Scatter3d(
             x=points[:, 0],
             y=points[:, 1],
@@ -652,60 +666,77 @@ def create_babel_visualization():
                 size=sizes,
                 color=colors,
                 colorscale='Viridis',
-                opacity=0.8,
-                line=dict(color='rgb(255,255,255)', width=0.5)
+                line=dict(
+                    color='rgb(255,255,255)',
+                    width=1
+                )
             ),
             name='Quantum Storage Nodes',
             hovertemplate="Quantum Node<br>" +
                          "Position: (%{x:.2f}, %{y:.2f}, %{z:.2f})<br>" +
                          "State Complexity: %{marker.color:.2f}<br>" +
-                         "Storage Capacity: %{marker.size:.0f} qubits<br>" +
                          "<extra></extra>"
         ))
 
-        # Add quantum connections between nodes
+        # Add interpolation points
+        if len(interpolation_points) > 0:
+            fig.add_trace(go.Scatter3d(
+                x=interpolation_points[:, 0],
+                y=interpolation_points[:, 1],
+                z=interpolation_points[:, 2],
+                mode='markers',
+                marker=dict(
+                    size=4,
+                    color=interpolation_colors,
+                    colorscale='Plasma',
+                    line=dict(
+                        color='rgb(255,255,255)',
+                        width=0.5
+                    )
+                ),
+                name='State Interpolation',
+                hovertemplate="Interpolation Point<br>" +
+                             "Position: (%{x:.2f}, %{y:.2f}, %{z:.2f})<br>" +
+                             "Complexity: %{marker.color:.2f}<br>" +
+                             "<extra></extra>"
+            ))
+
+        # Add connections between adjacent nodes
         for i, (x1, y1, z1) in enumerate(points):
             for j, (x2, y2, z2) in enumerate(points[i+1:], i+1):
                 distance = np.sqrt((x2-x1)**2 + (y2-y1)**2 + (z2-z1)**2)
-                if distance < hex_radius:  # Connect within hexagonal cell range
-                    # Calculate quantum correlation strength
-                    correlation = np.clip(1 - (distance / hex_radius), 0, 1)  # Ensure correlation is between 0 and 1
-                    
-                    # Create curved connection path
-                    t = np.linspace(0, 1, 20)
-                    x = x1 + (x2-x1)*t + 0.2*np.sin(np.pi*t)*(y2-y1)/2
-                    y = y1 + (y2-y1)*t + 0.2*np.sin(np.pi*t)*(z2-z1)/2
-                    z = z1 + (z2-z1)*t + 0.2*np.sin(np.pi*t)*(x2-x1)/2
-                    
-                    # Add quantum channel visualization with proper color formatting
-                    alpha = max(0.1, min(0.4, correlation))
+                if distance < 3:  # Only connect nearby nodes
                     fig.add_trace(go.Scatter3d(
-                        x=x, y=y, z=z,
+                        x=[x1, x2],
+                        y=[y1, y2],
+                        z=[z1, z2],
                         mode='lines',
                         line=dict(
-                            color=f'rgb(255,255,255)',
-                            width=correlation * 2
+                            color='rgb(255,255,255)',
+                            width=1
                         ),
-                        opacity=alpha,
                         showlegend=False
                     ))
 
-        # Add quantum entanglement indicators at key nodes
-        entanglement_points = points[::10]  # Select subset of points for entanglement
-        fig.add_trace(go.Scatter3d(
-            x=entanglement_points[:, 0],
-            y=entanglement_points[:, 1],
-            z=entanglement_points[:, 2],
-            mode='markers',
-            marker=dict(
-                symbol='diamond',
-                size=10,
-                color='rgb(255,140,0)',  # Use rgb instead of rgba
-                opacity=0.8,
-                line=dict(color='rgb(255,255,255)', width=1)
-            ),
-            name='Entanglement Points'
-        ))
+        # Add spiral connections between layers
+        if len(interpolation_points) > 0:
+            for i in range(0, len(interpolation_points), 5):
+                if i + 5 < len(interpolation_points):
+                    x_spiral = interpolation_points[i:i+5, 0]
+                    y_spiral = interpolation_points[i:i+5, 1]
+                    z_spiral = interpolation_points[i:i+5, 2]
+                    fig.add_trace(go.Scatter3d(
+                        x=x_spiral,
+                        y=y_spiral,
+                        z=z_spiral,
+                        mode='lines',
+                        line=dict(
+                            color='rgb(100,200,255)',
+                            width=1
+                        ),
+                        name='Information Flow' if i == 0 else None,
+                        showlegend=(i == 0)
+                    ))
 
         # Update layout with enhanced visibility
         fig.update_layout(
@@ -719,29 +750,29 @@ def create_babel_visualization():
                 xaxis=dict(
                     showbackground=True,
                     backgroundcolor='rgb(10, 10, 10)',
-                    gridcolor='rgb(255, 255, 255)',
+                    gridcolor='rgb(128,128,128)',
                     showgrid=True,
                     zeroline=False,
                     showticklabels=False,
-                    range=[-5, 5]
+                    range=[-8, 8]
                 ),
                 yaxis=dict(
                     showbackground=True,
                     backgroundcolor='rgb(10, 10, 10)',
-                    gridcolor='rgb(255, 255, 255)',
+                    gridcolor='rgb(128,128,128)',
                     showgrid=True,
                     zeroline=False,
                     showticklabels=False,
-                    range=[-5, 5]
+                    range=[-8, 8]
                 ),
                 zaxis=dict(
                     showbackground=True,
                     backgroundcolor='rgb(10, 10, 10)',
-                    gridcolor='rgb(255, 255, 255)',
+                    gridcolor='rgb(128,128,128)',
                     showgrid=True,
                     zeroline=False,
                     showticklabels=False,
-                    range=[-5, 5]
+                    range=[-8, 8]
                 ),
                 camera=dict(
                     eye=dict(x=1.5, y=1.5, z=1.5)
@@ -754,7 +785,7 @@ def create_babel_visualization():
                 y=0.98,
                 xanchor='left',
                 yanchor='top',
-                bgcolor='rgba(0,0,0,0.5)',
+                bgcolor='rgb(0,0,0)',
                 bordercolor='rgb(255,255,255)',
                 borderwidth=1,
                 font=dict(color='white', size=12)
