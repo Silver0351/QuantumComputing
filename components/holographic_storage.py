@@ -1,6 +1,7 @@
 import streamlit as st
 import numpy as np
 import plotly.graph_objects as go
+from utils import system_monitor
 
 def create_2d_tensor_matrix():
     """Create 2D tensor matrix visualization with enhanced stick notations"""
@@ -892,12 +893,61 @@ def render_holographic_storage():
 
         # Library of Babel Tab
         with viz_tabs[4]:
+            # Section 1: Core Architecture Overview
             st.markdown("""
             ### Quantum Library of Babel - Tensor-Hash Integration Architecture
 
-            The visualization demonstrates our quantum Library of Babel's physical implementation, showcasing the sophisticated integration between our tensor network system and hash cache architecture:
+            Our quantum Library of Babel implementation leverages an advanced tensor-hash cache architecture,
+            integrating real-time monitoring through Bottom for system optimization:
+            """)
 
-            #### Tensor-Hash Cache Synergy
+            # Section 2: Implementation Details
+            st.markdown("""
+            #### Tensor Network Implementation
+            - **Base Structure**: Hexagonal lattice quantum tensor network
+            - **Node Function**: Each node processes multiple quantum states simultaneously
+            - **State Management**: Dynamic tensor transformations handle state transitions
+            - **Coherence**: Topological protection through geometric phase relationships
+            
+            #### Hash Cache System
+            - **Overlay Network**: Positioned above main tensor structure
+            - **Access Speed**: Quantum tunneling enables rapid state lookup
+            - **Error Correction**: Geometric phase relationships maintain data integrity
+            - **State Indexing**: Superposition of reference states for parallel access
+            """)
+
+            # Section 3: Integration and Monitoring
+            st.markdown("""
+            #### System Integration
+            - **Quantum-Classical Bridge**: Hash cache connects quantum and classical domains
+            - **Parallel Processing**: Multiple tensor paths enable concurrent operations
+            - **Adaptive Optimization**: Dynamic adjustment of cache and tensor connections
+            - **State Protection**: Redundant pathways ensure reliable preservation
+            
+            #### Performance Monitoring via Bottom
+            - **Real-Time Metrics**: Continuous system performance tracking
+            - **Resource Optimization**: Dynamic allocation based on usage patterns
+            - **Cache Performance**: Monitoring of hit rates and access patterns
+            - **System Health**: Temperature and resource utilization tracking
+            """)
+
+            st.write("Debug: Loading system metrics")
+
+            # Display current system metrics from Bottom
+            metrics = system_monitor.get_metrics()
+            if metrics:
+                st.markdown("### Current System Metrics")
+                col1, col2 = st.columns(2)
+                with col1:
+                    st.metric("CPU Usage", f"{metrics.get('cpu_usage', 0):.1f}%")
+                    st.metric("Memory Used", f"{metrics.get('memory_used', 0) / 1024 / 1024:.1f} MB")
+                with col2:
+                    st.metric("Quantum Load", f"{metrics.get('quantum_load', 0):.2f}")
+                    st.metric("Cache Efficiency", f"{metrics.get('cache_efficiency', 0):.2f}")
+
+            # Section 4: Technical Details
+            st.markdown("""
+            ### Technical Implementation Details
             The quantum tensor network (represented by spherical nodes) operates in concert with the hash cache system (square markers) to create a highly efficient quantum state management framework:
 
             1. **Quantum Tensor Network Structure**
