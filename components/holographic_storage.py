@@ -472,7 +472,7 @@ def create_thin_film_visualization():
 
         # Add incoming light beams
         x_start = np.linspace(0, 9, 5)
-        for x in x_start:
+        for i, x in enumerate(x_start):
             # Incoming beam
             fig.add_trace(go.Scatter(
                 x=[x, x+0.5],
@@ -481,7 +481,7 @@ def create_thin_film_visualization():
                 line=dict(color='rgba(255,255,0,0.6)', width=2, dash='solid'),
                 name='Incoming Light',
                 legendgroup='light',
-                showlegend=(x == x_start[0])
+                showlegend=(i == 0)  # Show legend only for first instance
             ))
 
             # Reflected beam from top interface
@@ -492,7 +492,7 @@ def create_thin_film_visualization():
                 line=dict(color='rgba(255,140,0,0.6)', width=2, dash='dot'),
                 name='Reflected',
                 legendgroup='reflected',
-                showlegend=(x == x_start[0])
+                showlegend=(i == 0)
             ))
 
             # Refracted beam in active layer
@@ -503,7 +503,7 @@ def create_thin_film_visualization():
                 line=dict(color='rgba(0,255,255,0.6)', width=2, dash='solid'),
                 name='Refracted',
                 legendgroup='refracted',
-                showlegend=(x == x_start[0])
+                showlegend=(i == 0)
             ))
 
             # Internal reflection
@@ -514,12 +514,12 @@ def create_thin_film_visualization():
                 line=dict(color='rgba(0,255,255,0.4)', width=2, dash='dot'),
                 name='Internal Reflection',
                 legendgroup='internal',
-                showlegend=(x == x_start[0])
+                showlegend=(i == 0)
             ))
 
         # Add interference pattern
         x = np.linspace(0, 10, 200)
-        for phase in [0, np.pi/4, np.pi/2]:
+        for i, phase in enumerate([0, np.pi/4, np.pi/2]):
             # Standing wave pattern
             y1 = 0.15*np.sin(3*x + phase) + 2
             y2 = 0.15*np.cos(3*x + phase) + 2
@@ -531,7 +531,7 @@ def create_thin_film_visualization():
                 line=dict(color='rgba(255,140,0,0.4)', width=1),
                 name='Interference Pattern',
                 legendgroup='interference',
-                showlegend=(phase == 0)
+                showlegend=(i == 0)
             ))
             fig.add_trace(go.Scatter(
                 x=x, y=y2,
