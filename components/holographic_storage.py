@@ -653,7 +653,7 @@ def create_babel_visualization():
                 color=colors,
                 colorscale='Viridis',
                 opacity=0.8,
-                line=dict(color='rgba(255,255,255,0.2)', width=0.5)
+                line=dict(color='rgb(255,255,255)', width=0.5, opacity=0.2)
             ),
             name='Quantum Storage Nodes',
             hovertemplate="Quantum Node<br>" +
@@ -669,7 +669,7 @@ def create_babel_visualization():
                 distance = np.sqrt((x2-x1)**2 + (y2-y1)**2 + (z2-z1)**2)
                 if distance < hex_radius:  # Connect within hexagonal cell range
                     # Calculate quantum correlation strength
-                    correlation = 1 - (distance / hex_radius)
+                    correlation = np.clip(1 - (distance / hex_radius), 0, 1)  # Ensure correlation is between 0 and 1
                     
                     # Create curved connection path
                     t = np.linspace(0, 1, 20)
@@ -677,13 +677,15 @@ def create_babel_visualization():
                     y = y1 + (y2-y1)*t + 0.2*np.sin(np.pi*t)*(z2-z1)/2
                     z = z1 + (z2-z1)*t + 0.2*np.sin(np.pi*t)*(x2-x1)/2
                     
-                    # Add quantum channel visualization
+                    # Add quantum channel visualization with properly formatted color
+                    opacity = max(0.1, min(0.4, correlation))  # Limit opacity between 0.1 and 0.4
                     fig.add_trace(go.Scatter3d(
                         x=x, y=y, z=z,
                         mode='lines',
                         line=dict(
-                            color=f'rgba(255,255,255,{correlation * 0.4})',
-                            width=2
+                            color='white',
+                            width=2,
+                            opacity=opacity
                         ),
                         showlegend=False
                     ))
@@ -698,8 +700,9 @@ def create_babel_visualization():
             marker=dict(
                 symbol='diamond',
                 size=10,
-                color='rgba(255,140,0,0.8)',
-                line=dict(color='rgba(255,255,255,0.5)', width=1)
+                color='rgb(255,140,0)',  # Use rgb instead of rgba
+                opacity=0.8,
+                line=dict(color='rgb(255,255,255)', width=1)
             ),
             name='Entanglement Points'
         ))
@@ -716,7 +719,7 @@ def create_babel_visualization():
                 xaxis=dict(
                     showbackground=True,
                     backgroundcolor='rgb(10, 10, 10)',
-                    gridcolor='rgba(255, 255, 255, 0.1)',
+                    gridcolor='rgb(255, 255, 255)',
                     showgrid=True,
                     zeroline=False,
                     showticklabels=False,
@@ -725,7 +728,7 @@ def create_babel_visualization():
                 yaxis=dict(
                     showbackground=True,
                     backgroundcolor='rgb(10, 10, 10)',
-                    gridcolor='rgba(255, 255, 255, 0.1)',
+                    gridcolor='rgb(255, 255, 255)',
                     showgrid=True,
                     zeroline=False,
                     showticklabels=False,
@@ -734,7 +737,7 @@ def create_babel_visualization():
                 zaxis=dict(
                     showbackground=True,
                     backgroundcolor='rgb(10, 10, 10)',
-                    gridcolor='rgba(255, 255, 255, 0.1)',
+                    gridcolor='rgb(255, 255, 255)',
                     showgrid=True,
                     zeroline=False,
                     showticklabels=False,
@@ -752,7 +755,7 @@ def create_babel_visualization():
                 xanchor='left',
                 yanchor='top',
                 bgcolor='rgba(0,0,0,0.5)',
-                bordercolor='rgba(255,255,255,0.3)',
+                bordercolor='rgb(255,255,255)',
                 borderwidth=1,
                 font=dict(color='white', size=12)
             ),
