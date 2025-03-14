@@ -32,8 +32,8 @@ def render_system_monitor():
         </style>
         """, unsafe_allow_html=True)
 
-        st.sidebar.markdown("### 📊 System Monitor")
-        st.sidebar.button("📈 Open Monitor", key="open_monitor", on_click=_show_monitor)
+        st.sidebar.markdown("### 🖥️ System Monitor")
+        st.sidebar.button("⚡ Open Monitor", key="open_monitor", on_click=_show_monitor)
 
     except Exception as e:
         st.error(f"Error rendering system monitor: {str(e)}")
