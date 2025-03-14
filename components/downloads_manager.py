@@ -30,7 +30,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="quantum_platform",
-    version="2.1.0",  # Updated version for enhanced thin film interface
+    version="2.1.0",  # Updated version for enhanced monitoring
     packages=find_packages(),
     install_requires=[
         'streamlit>=1.10.0',
@@ -45,16 +45,17 @@ setup(
         'sympy>=1.10.0',  # For mathematical computations
         'pandas>=1.4.0',  # For data processing
         'scipy>=1.8.0',   # For advanced calculations
-        'qutip>=4.7.0'    # Added for quantum operations
+        'qutip>=4.7.0',   # Added for quantum operations
+        'bottom>=2.0.0'   # Added for system monitoring
     ],
-    description="Advanced Quantum Computing Platform with Enhanced Thin Film Interface",
+    description="Advanced Quantum Computing Platform with Enhanced System Monitoring",
     author="Quantum Research Team",
     author_email="research@quantum.platform",
     url="https://quantum.platform.org",
 )
 """)
 
-            # Add streamlit config
+            # Add streamlit config with updated theme
             zf.writestr('.streamlit/config.toml', """
 [server]
 headless = true
@@ -66,12 +67,234 @@ base = "dark"
 primaryColor = "#00ff87"
 backgroundColor = "#0e1117"
 secondaryBackgroundColor = "#262730"
+textColor = "#00ff00"
 """)
 
         return buffer.getvalue()
     except Exception as e:
         logger.error(f"Error creating Python package: {str(e)}")
         return None
+
+def create_windows_package():
+    """Creates a Windows batch installation package with enhanced components"""
+    try:
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
+            # Add core files
+            add_core_files(zf)
+            add_template_files(zf)
+            add_config_files(zf)
+            add_asset_files(zf)
+            add_mathematical_proofs(zf)
+            add_triple_hybrid_docs(zf)
+
+            # Add enhanced batch installation script with Bottom setup
+            zf.writestr("install.bat", """
+@echo off
+echo Installing Quantum Platform v2.1.0 with Enhanced System Monitoring...
+
+REM Create and activate virtual environment
+python -m venv venv
+call venv\\Scripts\\activate.bat
+
+REM Install core dependencies
+pip install -r requirements.txt
+
+REM Install Bottom for system monitoring
+pip install bottom>=2.0.0
+
+REM Set up Streamlit configuration
+mkdir .streamlit
+copy config.toml .streamlit\\
+
+REM Initialize quantum components and monitoring
+python initialize_quantum.py
+
+echo Installation complete!
+echo.
+echo Key Features:
+echo - Enhanced System Monitoring with Bottom
+echo - Advanced Quantum State Visualization
+echo - Improved Performance Metrics
+echo - Comprehensive Documentation
+echo.
+echo Please read the documentation before proceeding.
+echo Starting the application...
+
+streamlit run main.py
+""")
+
+        return buffer.getvalue()
+    except Exception as e:
+        logger.error(f"Error creating Windows package: {str(e)}")
+        return None
+
+def create_iso_package():
+    """Creates a bootable ISO image with enhanced quantum platform"""
+    try:
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
+            # Add core files
+            add_core_files(zf)
+            add_template_files(zf)
+            add_config_files(zf)
+            add_asset_files(zf)
+            add_mathematical_proofs(zf)
+            add_triple_hybrid_docs(zf)
+
+            # Add enhanced boot scripts with Bottom integration
+            zf.writestr("boot/startup.sh", """
+#!/bin/bash
+echo "Initializing Quantum Platform v2.1.0 with Enhanced System Monitoring..."
+
+# Create virtual environment
+python3 -m venv venv
+source venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Install Bottom for system monitoring
+pip install bottom>=2.0.0
+
+# Set up Streamlit configuration
+mkdir -p .streamlit
+cp config.toml .streamlit/
+
+# Initialize quantum components and monitoring
+python3 initialize_quantum.py
+
+echo "System initialization complete."
+echo "Please read the documentation before proceeding."
+echo "Starting the application..."
+
+streamlit run main.py
+""")
+
+            # Add enhanced system configuration
+            zf.writestr("system/config.yaml", """
+version: 2.1.0
+name: Quantum Platform
+features:
+  - Enhanced System Monitoring
+  - Bottom Integration
+  - Advanced Visualization System
+  - Quantum State Management
+  - Performance Optimization
+components:
+  - holographic_storage
+  - system_monitor
+  - thin_film_interface
+  - quantum_visualization
+  - performance_metrics
+""")
+
+        return buffer.getvalue()
+    except Exception as e:
+        logger.error(f"Error creating ISO package: {str(e)}")
+        return None
+
+def add_config_files(zf):
+    """Add configuration files"""
+    zf.writestr('requirements.txt', """
+streamlit>=1.10.0
+numpy>=1.21.0
+plotly>=5.3.0
+opencv-python>=4.5.0
+tensorflow>=2.8.0
+mne>=1.0.0
+mediapipe>=0.8.9
+librosa>=0.9.0
+pillow>=9.0.0
+sympy>=1.10.0
+pandas>=1.4.0
+scipy>=1.8.0
+bottom>=2.0.0
+""".strip())
+
+    zf.writestr('.streamlit/config.toml', """
+[server]
+headless = true
+address = "0.0.0.0"
+port = 5000
+""".strip())
+
+def add_mathematical_proofs(zf):
+    """Add mathematical proofs and theoretical foundations"""
+    zf.writestr("quantum_platform/proofs/quantum_mappings.py", """
+import numpy as np
+from sympy import symbols, Matrix, exp, I, pi
+
+def quantum_state_mapping(theta, phi):
+    '''
+    Maps classical bits to quantum-inspired states
+    |ψ⟩ = cos(θ/2)|0⟩ + e^(iφ)sin(θ/2)|1⟩
+    '''
+    return np.array([
+        np.cos(theta/2),
+        np.exp(1j*phi)*np.sin(theta/2)
+    ])
+
+def triple_system_integration():
+    '''
+    Implements mathematical model for triple-system integration
+    '''
+    # Implementation of system synergy calculations
+    def calculate_system_efficiency(electric_power, plasma_enhancement, krebs_contribution):
+        total_power = electric_power + plasma_enhancement + krebs_contribution
+        efficiency = 0.96  # 96% system efficiency
+        return total_power * efficiency
+
+    # Example calculation
+    result = calculate_system_efficiency(400, 300, 500)  # 1200 HP total
+    return result
+
+def tensor_network_compression(tensor, bond_dimension):
+    '''
+    Implements tensor network compression with specified bond dimension
+    '''
+    # Implementation of tensor decomposition
+    pass
+
+def error_bounds_calculation(compression_levels, local_errors):
+    '''
+    Calculates error bounds for multi-level compression
+    '''
+    total_error = sum(
+        error * np.prod([1 + e for e in local_errors[i+1:]])
+        for i, error in enumerate(local_errors)
+    )
+    return total_error
+""")
+
+def add_asset_files(zf):
+    """Add asset files including stick notation images"""
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    base_dir = os.path.dirname(current_dir)
+    assets_dir = os.path.join(base_dir, 'attached_assets')
+
+    try:
+        # Add stick notation image
+        image_path = os.path.join(assets_dir, 'image_1741206084083.png')
+        if os.path.exists(image_path):
+            zf.write(image_path, 'attached_assets/image_1741206084083.png')
+    except Exception as e:
+        logger.error(f"Error adding asset files: {str(e)}")
+
+def add_template_files(zf):
+    """Add template files for neural monitoring and analysis"""
+    templates = {
+        'neural_monitoring/eeg_processor.py': create_neural_monitoring_template('eeg_processor.py'),
+        'neural_monitoring/corticography.py': create_neural_monitoring_template('corticography.py'),
+        'sensors/magnetometer.py': create_sensor_template('magnetometer.py'),
+        'analysis/spane_analyzer.py': create_analysis_template('spane_analyzer.py'),
+        'analysis/facial_recognition.py': create_analysis_template('facial_recognition.py'),
+        'analysis/emotional_frequency.py': create_analysis_template('emotional_frequency.py')
+    }
+
+    for dest_path, content in templates.items():
+        if content:
+            zf.writestr(dest_path, content)
 
 def add_triple_hybrid_docs(zf):
     """Add Triple Hybrid Engine documentation"""
@@ -221,233 +444,6 @@ class ElectricDrive:
                 logger.error(f"Error adding {src_path}: {str(e)}")
     except Exception as e:
         logger.error(f"Error adding core files: {str(e)}")
-
-def create_windows_package():
-    """Creates a Windows batch installation package with enhanced components"""
-    try:
-        buffer = io.BytesIO()
-        with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
-            # Add core files
-            add_core_files(zf)
-            add_template_files(zf)
-            add_config_files(zf)
-            add_asset_files(zf)
-            add_mathematical_proofs(zf)
-            add_triple_hybrid_docs(zf)
-
-            # Add enhanced batch installation script
-            zf.writestr("install.bat", """
-@echo off
-echo Installing Quantum Platform v2.1.0 with Enhanced Thin Film Interface...
-
-REM Create and activate virtual environment
-python -m venv venv
-call venv\\Scripts\\activate.bat
-
-REM Install core dependencies
-pip install -r requirements.txt
-
-REM Set up Streamlit configuration
-mkdir .streamlit
-copy config.toml .streamlit\\
-
-REM Initialize quantum components
-python initialize_quantum.py
-
-echo Installation complete!
-echo.
-echo Key Features:
-echo - Enhanced Thin Film Interface
-echo - Advanced Quantum State Visualization
-echo - Improved Performance Metrics
-echo - Comprehensive Documentation
-echo.
-echo Please read the documentation before proceeding.
-echo Starting the application...
-
-streamlit run main.py
-""")
-
-            # Add initialization script
-            zf.writestr("initialize_quantum.py", """
-import numpy as np
-import os
-
-def initialize_quantum_components():
-    print("Initializing quantum components...")
-    print("Setting up thin film interface...")
-    print("Configuring visualization system...")
-    print("Initialization complete.")
-
-if __name__ == "__main__":
-    initialize_quantum_components()
-""")
-
-        return buffer.getvalue()
-    except Exception as e:
-        logger.error(f"Error creating Windows package: {str(e)}")
-        return None
-
-def create_iso_package():
-    """Creates a bootable ISO image with enhanced quantum platform"""
-    try:
-        buffer = io.BytesIO()
-        with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
-            # Add core files
-            add_core_files(zf)
-            add_template_files(zf)
-            add_config_files(zf)
-            add_asset_files(zf)
-            add_mathematical_proofs(zf)
-            add_triple_hybrid_docs(zf)
-
-            # Add enhanced boot scripts
-            zf.writestr("boot/startup.sh", """
-#!/bin/bash
-echo "Initializing Quantum Platform v2.1.0 with Enhanced Thin Film Interface..."
-
-# Create virtual environment
-python3 -m venv venv
-source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Set up Streamlit configuration
-mkdir -p .streamlit
-cp config.toml .streamlit/
-
-# Initialize quantum components
-python3 initialize_quantum.py
-
-echo "System initialization complete."
-echo "Please read the documentation before proceeding."
-echo "Starting the application..."
-
-streamlit run main.py
-""")
-
-            # Add enhanced system configuration
-            zf.writestr("system/config.yaml", """
-version: 2.1.0
-name: Quantum Platform
-features:
-  - Enhanced Thin Film Interface
-  - Advanced Visualization System
-  - Quantum State Management
-  - Performance Optimization
-components:
-  - holographic_storage
-  - thin_film_interface
-  - quantum_visualization
-  - performance_metrics
-""")
-
-        return buffer.getvalue()
-    except Exception as e:
-        logger.error(f"Error creating ISO package: {str(e)}")
-        return None
-
-def add_config_files(zf):
-    """Add configuration files"""
-    zf.writestr('requirements.txt', """
-streamlit>=1.10.0
-numpy>=1.21.0
-plotly>=5.3.0
-opencv-python>=4.5.0
-tensorflow>=2.8.0
-mne>=1.0.0
-mediapipe>=0.8.9
-librosa>=0.9.0
-pillow>=9.0.0
-sympy>=1.10.0
-pandas>=1.4.0
-scipy>=1.8.0
-""".strip())
-
-    zf.writestr('.streamlit/config.toml', """
-[server]
-headless = true
-address = "0.0.0.0"
-port = 5000
-""".strip())
-
-def add_mathematical_proofs(zf):
-    """Add mathematical proofs and theoretical foundations"""
-    zf.writestr("quantum_platform/proofs/quantum_mappings.py", """
-import numpy as np
-from sympy import symbols, Matrix, exp, I, pi
-
-def quantum_state_mapping(theta, phi):
-    '''
-    Maps classical bits to quantum-inspired states
-    |ψ⟩ = cos(θ/2)|0⟩ + e^(iφ)sin(θ/2)|1⟩
-    '''
-    return np.array([
-        np.cos(theta/2),
-        np.exp(1j*phi)*np.sin(theta/2)
-    ])
-
-def triple_system_integration():
-    '''
-    Implements mathematical model for triple-system integration
-    '''
-    # Implementation of system synergy calculations
-    def calculate_system_efficiency(electric_power, plasma_enhancement, krebs_contribution):
-        total_power = electric_power + plasma_enhancement + krebs_contribution
-        efficiency = 0.96  # 96% system efficiency
-        return total_power * efficiency
-
-    # Example calculation
-    result = calculate_system_efficiency(400, 300, 500)  # 1200 HP total
-    return result
-
-def tensor_network_compression(tensor, bond_dimension):
-    '''
-    Implements tensor network compression with specified bond dimension
-    '''
-    # Implementation of tensor decomposition
-    pass
-
-def error_bounds_calculation(compression_levels, local_errors):
-    '''
-    Calculates error bounds for multi-level compression
-    '''
-    total_error = sum(
-        error * np.prod([1 + e for e in local_errors[i+1:]])
-        for i, error in enumerate(local_errors)
-    )
-    return total_error
-""")
-
-def add_asset_files(zf):
-    """Add asset files including stick notation images"""
-    current_dir = os.path.dirname(os.path.abspath(__file__))
-    base_dir = os.path.dirname(current_dir)
-    assets_dir = os.path.join(base_dir, 'attached_assets')
-
-    try:
-        # Add stick notation image
-        image_path = os.path.join(assets_dir, 'image_1741206084083.png')
-        if os.path.exists(image_path):
-            zf.write(image_path, 'attached_assets/image_1741206084083.png')
-    except Exception as e:
-        logger.error(f"Error adding asset files: {str(e)}")
-
-def add_template_files(zf):
-    """Add template files for neural monitoring and analysis"""
-    templates = {
-        'neural_monitoring/eeg_processor.py': create_neural_monitoring_template('eeg_processor.py'),
-        'neural_monitoring/corticography.py': create_neural_monitoring_template('corticography.py'),
-        'sensors/magnetometer.py': create_sensor_template('magnetometer.py'),
-        'analysis/spane_analyzer.py': create_analysis_template('spane_analyzer.py'),
-        'analysis/facial_recognition.py': create_analysis_template('facial_recognition.py'),
-        'analysis/emotional_frequency.py': create_analysis_template('emotional_frequency.py')
-    }
-
-    for dest_path, content in templates.items():
-        if content:
-            zf.writestr(dest_path, content)
 
 def render_downloads_section():
     """Render the downloads page with enhanced security integration"""
