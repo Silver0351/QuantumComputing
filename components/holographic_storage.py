@@ -442,17 +442,17 @@ def create_3d_tensor_network():
         return None
 
 def create_thin_film_visualization():
-    """Create a custom visualization for thin film interference pattern"""
+    """Create an enhanced visualization for thin film interference pattern with light interaction"""
     try:
-        # Create figure
+        # Create figure with dark theme
         fig = go.Figure()
 
         # Create the layered structure
         layers = ['Air Interface', 'Active Storage', 'Lower Interface']
         y_positions = [3, 2, 1]
-        colors = ['rgba(255,255,255,0.3)', 'rgba(100,200,255,0.4)', 'rgba(50,150,255,0.3)']
+        colors = ['rgba(255,255,255,0.2)', 'rgba(100,200,255,0.3)', 'rgba(50,150,255,0.2)']
 
-        # Add layers
+        # Add layers with enhanced visibility
         for layer, y, color in zip(layers, y_positions, colors):
             # Add layer rectangle
             fig.add_shape(
@@ -470,22 +470,63 @@ def create_thin_film_visualization():
                 font=dict(color='white', size=14)
             )
 
+        # Add incoming light beams
+        x_start = np.linspace(0, 9, 5)
+        for x in x_start:
+            # Incoming beam
+            fig.add_trace(go.Scatter(
+                x=[x, x+0.5],
+                y=[4, 3],
+                mode='lines',
+                line=dict(color='rgba(255,255,0,0.6)', width=2, dash='solid'),
+                name='Incoming Light'
+            ))
+
+            # Reflected beam from top interface
+            fig.add_trace(go.Scatter(
+                x=[x+0.5, x+1],
+                y=[3, 4],
+                mode='lines',
+                line=dict(color='rgba(255,140,0,0.6)', width=2, dash='dot'),
+                name='Reflected'
+            ))
+
+            # Refracted beam in active layer
+            fig.add_trace(go.Scatter(
+                x=[x+0.5, x+0.7],
+                y=[3, 2],
+                mode='lines',
+                line=dict(color='rgba(0,255,255,0.6)', width=2, dash='solid'),
+                name='Refracted'
+            ))
+
+            # Internal reflection
+            fig.add_trace(go.Scatter(
+                x=[x+0.7, x+0.9],
+                y=[2, 3],
+                mode='lines',
+                line=dict(color='rgba(0,255,255,0.4)', width=2, dash='dot'),
+                name='Internal Reflection'
+            ))
+
         # Add interference pattern
         x = np.linspace(0, 10, 200)
         for phase in [0, np.pi/4, np.pi/2]:
-            y1 = 0.2*np.sin(x + phase) + 2
-            y2 = 0.2*np.cos(x + phase) + 2
+            # Standing wave pattern
+            y1 = 0.15*np.sin(3*x + phase) + 2
+            y2 = 0.15*np.cos(3*x + phase) + 2
 
+            # Add interference waves
             fig.add_trace(go.Scatter(
                 x=x, y=y1,
                 mode='lines',
-                line=dict(color='rgba(255,140,0,0.6)', width=2),
+                line=dict(color='rgba(255,140,0,0.4)', width=1),
                 showlegend=False
             ))
             fig.add_trace(go.Scatter(
                 x=x, y=y2,
                 mode='lines',
-                line=dict(color='rgba(30,144,255,0.6)', width=2),
+                line=dict(color='rgba(30,144,255,0.4)', width=1),
                 showlegend=False
             ))
 
@@ -503,15 +544,21 @@ def create_thin_film_visualization():
                 showlegend=False
             ))
 
-        # Update layout
+        # Update layout with enhanced visibility
         fig.update_layout(
             title=dict(
-                text="Thin Film Interference Pattern",
+                text="Quantum State Encoding Through Thin Film Interference",
                 font=dict(color='white', size=24)
             ),
-            width=800,
-            height=400,
-            showlegend=False,
+            width=900,
+            height=500,
+            showlegend=True,
+            legend=dict(
+                x=1.1,
+                y=1,
+                font=dict(color='white'),
+                bgcolor='rgba(0,0,0,0)'
+            ),
             xaxis=dict(
                 range=[-1, 11],
                 showgrid=False,
@@ -519,14 +566,14 @@ def create_thin_film_visualization():
                 showticklabels=False
             ),
             yaxis=dict(
-                range=[0, 4],
+                range=[0, 4.5],
                 showgrid=False,
                 zeroline=False,
                 showticklabels=False
             ),
             plot_bgcolor='black',
             paper_bgcolor='black',
-            margin=dict(l=100, r=40, t=60, b=40)
+            margin=dict(l=100, r=120, t=60, b=40)
         )
 
         return fig
@@ -869,6 +916,10 @@ def render_holographic_storage():
                 unprecedented storage density and data stability. Through sophisticated quantum optical effects 
                 in carefully engineered multilayer structures, we create a robust medium for quantum state 
                 preservation and manipulation.
+
+                The visualization below demonstrates the complex interplay of light waves within our quantum 
+                storage medium, showing how incident light creates interference patterns that encode quantum 
+                states with exceptional precision and stability.
                 """)
 
                 # Create container for visualization with overlay
@@ -879,6 +930,16 @@ def render_holographic_storage():
                     if thin_film_viz:
                         st.plotly_chart(thin_film_viz, use_container_width=True)
                     st.markdown('</div>', unsafe_allow_html=True)
+
+                # Explanatory text for the visualization
+                st.markdown("""
+                **Visualization Guide:**
+                - Yellow beams represent incident light entering the system
+                - Orange traces show reflected light at interfaces
+                - Cyan patterns indicate refracted light within the medium
+                - Wave patterns demonstrate interference effects
+                - Diamond markers represent quantum state detection points
+                """)
 
                 st.markdown("### Layer Architecture")
                 st.markdown("""
@@ -917,6 +978,32 @@ def render_holographic_storage():
                      interference pattern modifications
                    - **Structural Support**: Provides mechanical and thermal stability while maintaining 
                      quantum coherence
+                """)
+
+                st.markdown("### Quantum State Architecture")
+                st.markdown("""
+                The foundation of our system lies in its sophisticated quantum state architecture, which utilizes 
+                multiple dimensions for data encoding:
+
+                #### Phase-Space Mapping
+                Phase-space mapping enables the encoding of information within the quantum phase relationships 
+                between states. This technique allows multiple bits to be stored at each physical location through 
+                the precise manipulation of quantum phase angles.
+
+                #### Dynamic Coupling
+                The system employs dynamic state coupling that can be reconfigured in real-time to optimize both 
+                storage density and access patterns:
+                - **Automatic Coupling Adjustment**: Continuously monitors and adjusts coupling strengths
+                - **Resource Distribution**: Quantum resources are dynamically redistributed
+                - **Performance Optimization**: Maintains optimal performance through tensor network algorithms
+                - **Quantum Channel Creation**: Temporary quantum channels for rapid data transfer
+
+                #### Coherent Superposition
+                Our system leverages quantum superposition to maintain multiple data states simultaneously:
+                - **Multi-bit Quantum States**: Each quantum state represents multiple bits through superposition
+                - **Phase-Locked Stability**: Advanced phase-locking system maintains coherence
+                - **Redundant Error Correction**: Multiple layers of error correction through redundant encoding
+                - **Interference-Based Storage**: Quantum interference patterns for dense data packing
                 """)
 
                 st.markdown("### Performance Characteristics")
