@@ -607,6 +607,8 @@ def create_babel_visualization():
         sizes = []
         interpolation_points = []
         interpolation_colors = []
+        hash_cache_points = []
+        hash_cache_colors = []
 
         # Create hexagonal lattice structure in 3D
         for layer in range(layers):
@@ -633,6 +635,16 @@ def create_babel_visualization():
                     size = 15 - (ring * 2)  # Larger nodes for inner rings
                     sizes.append(size)
 
+                    # Generate hash cache points at key intersections
+                    if point % 2 == 0:  # Add hash cache points at select locations
+                        hash_x = x_pos * 0.8  # Slightly inward from main points
+                        hash_y = y_pos * 0.8
+                        hash_z = z_pos + 0.5  # Slightly above the layer
+                        hash_cache_points.append([hash_x, hash_y, hash_z])
+                        # Calculate hash complexity based on position
+                        hash_complexity = (np.cos(phase) + np.sin(r * np.pi))/2
+                        hash_cache_colors.append(hash_complexity)
+
                     # Generate interpolation points between layers
                     if layer < layers - 1:
                         n_interp = 5
@@ -652,6 +664,7 @@ def create_babel_visualization():
 
         points = np.array(points)
         interpolation_points = np.array(interpolation_points)
+        hash_cache_points = np.array(hash_cache_points)
 
         # Create figure
         fig = go.Figure()
@@ -675,6 +688,29 @@ def create_babel_visualization():
             hovertemplate="Quantum Node<br>" +
                          "Position: (%{x:.2f}, %{y:.2f}, %{z:.2f})<br>" +
                          "State Complexity: %{marker.color:.2f}<br>" +
+                         "<extra></extra>"
+        ))
+
+        # Add hash cache points
+        fig.add_trace(go.Scatter3d(
+            x=hash_cache_points[:, 0],
+            y=hash_cache_points[:, 1],
+            z=hash_cache_points[:, 2],
+            mode='markers',
+            marker=dict(
+                symbol='square',
+                size=6,
+                color=hash_cache_colors,
+                colorscale='Plasma',
+                line=dict(
+                    color='rgb(255,255,255)',
+                    width=0.5
+                )
+            ),
+            name='Hash Cache Points',
+            hovertemplate="Hash Cache<br>" +
+                         "Position: (%{x:.2f}, %{y:.2f}, %{z:.2f})<br>" +
+                         "Cache Complexity: %{marker.color:.2f}<br>" +
                          "<extra></extra>"
         ))
 
@@ -713,6 +749,23 @@ def create_babel_visualization():
                         mode='lines',
                         line=dict(
                             color='rgb(255,255,255)',
+                            width=1
+                        ),
+                        showlegend=False
+                    ))
+
+        # Add hash cache connections
+        for i, (x1, y1, z1) in enumerate(hash_cache_points):
+            for j, (x2, y2, z2) in enumerate(hash_cache_points[i+1:], i+1):
+                distance = np.sqrt((x2-x1)**2 + (y2-y1)**2 + (z2-z1)**2)
+                if distance < 4:  # Connect nearby hash points
+                    fig.add_trace(go.Scatter3d(
+                        x=[x1, x2],
+                        y=[y1, y2],
+                        z=[z1, z2],
+                        mode='lines',
+                        line=dict(
+                            color='rgb(100,200,255)',
                             width=1
                         ),
                         showlegend=False
