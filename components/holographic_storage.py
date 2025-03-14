@@ -610,25 +610,32 @@ def create_babel_visualization():
 
         # Create hexagonal lattice structure in 3D
         for layer in range(len(z)):
-            for i in range(len(x)):
-                for j in range(len(y)):
-                    # Create hexagonal pattern
-                    if (i + j) % 2 == 0:
-                        x_pos = x[i] + 0.1 * np.sin(2 * np.pi * layer / len(z))
-                        y_pos = y[j] + 0.1 * np.cos(2 * np.pi * layer / len(z))
-                        z_pos = z[layer]
-                        
-                        # Calculate quantum state complexity
-                        r = np.sqrt(x_pos**2 + y_pos**2 + z_pos**2)
-                        phase = np.arctan2(y_pos, x_pos)
-                        state_complexity = (np.sin(phase) + np.cos(r * np.pi))/2
-                        
-                        points.append([x_pos, y_pos, z_pos])
-                        colors.append(state_complexity)
-                        
-                        # Dynamic size based on position and state complexity
-                        size = 8 + 5 * np.abs(state_complexity)
-                        sizes.append(size)
+            # Create hexagonal grid for each layer
+            hex_radius = 1.5
+            for ring in range(3):  # Multiple rings for each layer
+                points_in_ring = max(1, 6 * ring)  # Number of points in current ring
+                for point in range(points_in_ring):
+                    angle = 2 * np.pi * point / points_in_ring
+                    # Calculate hexagonal coordinates
+                    x_pos = (ring + 1) * hex_radius * np.cos(angle)
+                    y_pos = (ring + 1) * hex_radius * np.sin(angle)
+                    z_pos = z[layer]
+                    
+                    # Add slight perturbation for more organic look
+                    x_pos += 0.1 * np.sin(2 * np.pi * layer / len(z))
+                    y_pos += 0.1 * np.cos(2 * np.pi * layer / len(z))
+                    
+                    points.append([x_pos, y_pos, z_pos])
+                    
+                    # Calculate quantum state complexity
+                    r = np.sqrt(x_pos**2 + y_pos**2 + z_pos**2)
+                    phase = np.arctan2(y_pos, x_pos)
+                    state_complexity = (np.sin(phase) + np.cos(r * np.pi))/2
+                    colors.append(state_complexity)
+                    
+                    # Dynamic size based on position and state complexity
+                    size = 12 - (ring * 2) + (layer * 2)  # Larger nodes for emphasis
+                    sizes.append(size)
 
         points = np.array(points)
 
@@ -659,31 +666,30 @@ def create_babel_visualization():
         # Add quantum connections between nodes
         for i, (x1, y1, z1) in enumerate(points):
             for j, (x2, y2, z2) in enumerate(points[i+1:], i+1):
-                # Connect nodes within reasonable distance
                 distance = np.sqrt((x2-x1)**2 + (y2-y1)**2 + (z2-z1)**2)
-                if distance < 0.3:  # Adjusted connection threshold
-                    # Calculate connection strength based on quantum correlation
-                    correlation = 1 - (distance / 0.3)
+                if distance < hex_radius:  # Connect within hexagonal cell range
+                    # Calculate quantum correlation strength
+                    correlation = 1 - (distance / hex_radius)
                     
                     # Create curved connection path
                     t = np.linspace(0, 1, 20)
-                    x = x1 + (x2-x1)*t + 0.1*np.sin(np.pi*t)*(y2-y1)/2
-                    y = y1 + (y2-y1)*t + 0.1*np.sin(np.pi*t)*(z2-z1)/2
-                    z = z1 + (z2-z1)*t + 0.1*np.sin(np.pi*t)*(x2-x1)/2
+                    x = x1 + (x2-x1)*t + 0.2*np.sin(np.pi*t)*(y2-y1)/2
+                    y = y1 + (y2-y1)*t + 0.2*np.sin(np.pi*t)*(z2-z1)/2
+                    z = z1 + (z2-z1)*t + 0.2*np.sin(np.pi*t)*(x2-x1)/2
                     
                     # Add quantum channel visualization
                     fig.add_trace(go.Scatter3d(
                         x=x, y=y, z=z,
                         mode='lines',
                         line=dict(
-                            color=f'rgba(255,255,255,{correlation * 0.3})',
+                            color=f'rgba(255,255,255,{correlation * 0.4})',
                             width=2
                         ),
                         showlegend=False
                     ))
 
-        # Add quantum entanglement indicators
-        entanglement_points = points[::20]  # Select subset of points for entanglement
+        # Add quantum entanglement indicators at key nodes
+        entanglement_points = points[::10]  # Select subset of points for entanglement
         fig.add_trace(go.Scatter3d(
             x=entanglement_points[:, 0],
             y=entanglement_points[:, 1],
@@ -691,7 +697,7 @@ def create_babel_visualization():
             mode='markers',
             marker=dict(
                 symbol='diamond',
-                size=12,
+                size=10,
                 color='rgba(255,140,0,0.8)',
                 line=dict(color='rgba(255,255,255,0.5)', width=1)
             ),
@@ -713,7 +719,8 @@ def create_babel_visualization():
                     gridcolor='rgba(255, 255, 255, 0.1)',
                     showgrid=True,
                     zeroline=False,
-                    showticklabels=False
+                    showticklabels=False,
+                    range=[-5, 5]
                 ),
                 yaxis=dict(
                     showbackground=True,
@@ -721,7 +728,8 @@ def create_babel_visualization():
                     gridcolor='rgba(255, 255, 255, 0.1)',
                     showgrid=True,
                     zeroline=False,
-                    showticklabels=False
+                    showticklabels=False,
+                    range=[-5, 5]
                 ),
                 zaxis=dict(
                     showbackground=True,
@@ -729,11 +737,13 @@ def create_babel_visualization():
                     gridcolor='rgba(255, 255, 255, 0.1)',
                     showgrid=True,
                     zeroline=False,
-                    showticklabels=False
+                    showticklabels=False,
+                    range=[-5, 5]
                 ),
                 camera=dict(
                     eye=dict(x=1.5, y=1.5, z=1.5)
-                )
+                ),
+                aspectratio=dict(x=1, y=1, z=1)
             ),
             showlegend=True,
             legend=dict(
