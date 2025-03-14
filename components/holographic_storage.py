@@ -479,7 +479,7 @@ def create_thin_film_visualization():
                 y=[4, 3],
                 mode='lines',
                 line=dict(color='rgba(255,255,0,0.6)', width=2, dash='solid'),
-                name='Incoming Light'
+                showlegend=False
             ))
 
             # Reflected beam from top interface
@@ -488,7 +488,7 @@ def create_thin_film_visualization():
                 y=[3, 4],
                 mode='lines',
                 line=dict(color='rgba(255,140,0,0.6)', width=2, dash='dot'),
-                name='Reflected'
+                showlegend=False
             ))
 
             # Refracted beam in active layer
@@ -497,7 +497,7 @@ def create_thin_film_visualization():
                 y=[3, 2],
                 mode='lines',
                 line=dict(color='rgba(0,255,255,0.6)', width=2, dash='solid'),
-                name='Refracted'
+                showlegend=False
             ))
 
             # Internal reflection
@@ -506,7 +506,7 @@ def create_thin_film_visualization():
                 y=[2, 3],
                 mode='lines',
                 line=dict(color='rgba(0,255,255,0.4)', width=2, dash='dot'),
-                name='Internal Reflection'
+                showlegend=False
             ))
 
         # Add interference pattern
@@ -552,13 +552,7 @@ def create_thin_film_visualization():
             ),
             width=900,
             height=500,
-            showlegend=True,
-            legend=dict(
-                x=1.1,
-                y=1,
-                font=dict(color='white'),
-                bgcolor='rgba(0,0,0,0)'
-            ),
+            showlegend=False,
             xaxis=dict(
                 range=[-1, 11],
                 showgrid=False,
@@ -573,7 +567,7 @@ def create_thin_film_visualization():
             ),
             plot_bgcolor='black',
             paper_bgcolor='black',
-            margin=dict(l=100, r=120, t=60, b=40)
+            margin=dict(l=100, r=40, t=60, b=40)
         )
 
         return fig
@@ -933,119 +927,98 @@ def render_holographic_storage():
 
                 # Explanatory text for the visualization
                 st.markdown("""
-                **Visualization Guide:**
-                - Yellow beams represent incident light entering the system
-                - Orange traces show reflected light at interfaces
-                - Cyan patterns indicate refracted light within the medium
-                - Wave patterns demonstrate interference effects
-                - Diamond markers represent quantum state detection points
+                ### Quantum Interference Mechanisms
+
+                The visualization demonstrates several key quantum interference mechanisms that enable our 
+                high-density storage capabilities. Incident light entering the system undergoes multiple 
+                transformations as it interacts with our specialized interference layers. These interactions 
+                create complex interference patterns that form the basis of our quantum state encoding system. 
+                The precise control of these interference patterns allows us to achieve unprecedented storage 
+                density while maintaining quantum coherence.
+
+                The light paths shown in the visualization represent different quantum state transitions. As 
+                light waves propagate through the medium, they create standing wave patterns that encode 
+                quantum information. These patterns are stabilized through sophisticated phase-locking 
+                mechanisms and active feedback control systems. The multiple layers of interference create 
+                a robust encoding scheme that protects against decoherence while enabling rapid state access.
+
+                Each diamond marker in the active storage layer represents a quantum state detection point. 
+                These points serve as nodes in our quantum network, allowing for precise state measurement 
+                and manipulation. The surrounding interference patterns provide multiple channels for quantum 
+                information routing, enabling parallel state operations and high-bandwidth data transfer.
                 """)
 
                 st.markdown("### Layer Architecture")
                 st.markdown("""
                 Our storage medium comprises three precisely engineered layers that work together to enable 
-                robust quantum state encoding and manipulation:
+                robust quantum state encoding and manipulation. Each layer incorporates multiple advanced 
+                features that contribute to the system's exceptional performance characteristics.
 
-                1. **Air Interface Layer**
-                   The topmost layer serves as the primary quantum state interface, performing several critical functions:
-                   - **Beam Manipulation**: Acts as the primary interface for precise quantum beam control and routing, 
-                     enabling sophisticated state preparation protocols through multi-path interference
-                   - **Phase Control**: Maintains precise phase relationships between incident and reflected beams, 
-                     ensuring optimal interference pattern formation and stability
-                   - **State Preparation**: Enables complex quantum state initialization through controlled beam 
-                     splitting and recombination processes
-                   - **Reference Surface**: Provides a stable reference plane for interference pattern formation, 
-                     critical for maintaining quantum coherence
+                #### Air Interface Layer
+                The topmost layer serves as the primary quantum state interface, performing several critical 
+                functions that enable sophisticated quantum operations. Through precise beam manipulation, 
+                this layer controls the entry and exit of quantum states, maintaining phase relationships 
+                crucial for interference pattern formation. The layer's specialized surface structure enables 
+                complex state preparation protocols through controlled beam splitting and recombination 
+                processes. Additionally, it provides a stable reference plane that ensures consistent 
+                interference pattern formation and maintains long-term quantum coherence.
 
-                2. **Active Storage Film**
-                   At the heart of our system, this specialized quantum storage layer incorporates multiple advanced features:
-                   - **State Encoding**: Functions as the primary quantum information storage medium through 
-                     sophisticated phase-space encoding techniques
-                   - **Coherence Preservation**: Maintains quantum state fidelity through advanced phase-locking 
-                     mechanisms and dynamic error correction
-                   - **Multi-Layer Storage**: Supports multiple data encoding layers through controlled interference 
-                     pattern formation
-                   - **Density Optimization**: Enables high-density storage through precise control of interference 
-                     fringe patterns and phase relationships
+                #### Active Storage Film
+                At the heart of our system lies the specialized quantum storage layer, which incorporates 
+                multiple advanced features for quantum information processing. This layer functions as the 
+                primary quantum information storage medium, utilizing sophisticated phase-space encoding 
+                techniques to achieve high storage density. Through advanced phase-locking mechanisms and 
+                dynamic error correction, it maintains quantum state fidelity over extended periods. The 
+                layer's multi-dimensional structure supports multiple data encoding layers through controlled 
+                interference pattern formation, while its density optimization capabilities enable efficient 
+                use of available quantum resources.
 
-                3. **Lower Interface Layer**
-                   The foundation layer ensures system stability and enables complex operations:
-                   - **Pattern Stabilization**: Maintains stable interference patterns through sophisticated 
-                     phase control mechanisms and active feedback systems
-                   - **Phase Preservation**: Preserves critical quantum phase relationships through geometric 
-                     stability and environmental isolation
-                   - **State Manipulation**: Facilitates complex multi-state operations through controlled 
-                     interference pattern modifications
-                   - **Structural Support**: Provides mechanical and thermal stability while maintaining 
-                     quantum coherence
-                """)
-
-                st.markdown("### Quantum State Architecture")
-                st.markdown("""
-                The foundation of our system lies in its sophisticated quantum state architecture, which utilizes 
-                multiple dimensions for data encoding:
-
-                #### Phase-Space Mapping
-                Phase-space mapping enables the encoding of information within the quantum phase relationships 
-                between states. This technique allows multiple bits to be stored at each physical location through 
-                the precise manipulation of quantum phase angles.
-
-                #### Dynamic Coupling
-                The system employs dynamic state coupling that can be reconfigured in real-time to optimize both 
-                storage density and access patterns:
-                - **Automatic Coupling Adjustment**: Continuously monitors and adjusts coupling strengths
-                - **Resource Distribution**: Quantum resources are dynamically redistributed
-                - **Performance Optimization**: Maintains optimal performance through tensor network algorithms
-                - **Quantum Channel Creation**: Temporary quantum channels for rapid data transfer
-
-                #### Coherent Superposition
-                Our system leverages quantum superposition to maintain multiple data states simultaneously:
-                - **Multi-bit Quantum States**: Each quantum state represents multiple bits through superposition
-                - **Phase-Locked Stability**: Advanced phase-locking system maintains coherence
-                - **Redundant Error Correction**: Multiple layers of error correction through redundant encoding
-                - **Interference-Based Storage**: Quantum interference patterns for dense data packing
+                #### Lower Interface Layer
+                The foundation layer ensures system stability and enables complex quantum operations through 
+                multiple sophisticated mechanisms. It maintains stable interference patterns using advanced 
+                phase control mechanisms and active feedback systems that respond to environmental changes. 
+                The layer's specialized structure preserves critical quantum phase relationships through 
+                geometric stability and environmental isolation techniques. Additionally, it facilitates 
+                complex multi-state operations through controlled interference pattern modifications while 
+                providing the mechanical and thermal stability necessary for long-term quantum coherence.
                 """)
 
                 st.markdown("### Performance Characteristics")
                 st.markdown("""
-                The system achieves exceptional performance metrics through sophisticated quantum-optical integration:
+                Our system achieves exceptional performance metrics through sophisticated quantum-optical 
+                integration and multiple layers of optimization:
 
-                - **Storage Density**: Achieves 1 PB/cm³ through multi-layer interference patterns, utilizing 
-                  quantum superposition and phase-space encoding. This unprecedented density is made possible 
-                  through precise control of interference fringe patterns and sophisticated error correction 
-                  mechanisms that maintain data integrity at the quantum level.
+                #### Storage Density Performance
+                The system achieves an unprecedented storage density of 1 PB/cm³ through advanced multi-layer 
+                interference patterns and sophisticated quantum state encoding. This exceptional density is 
+                made possible through precise control of interference fringe patterns that enable multiple 
+                quantum states to be stored in the same physical location. The system employs sophisticated 
+                error correction mechanisms that continuously monitor and maintain data integrity at the 
+                quantum level, ensuring reliable long-term storage.
 
-                - **Access Speed**: Enables sub-millisecond state access through quantum tunneling effects and 
-                  sophisticated phase manipulation. The system achieves this through optimized beam paths and 
-                  parallel state access channels, allowing for rapid data retrieval while maintaining quantum 
-                  coherence.
+                #### Access Speed Optimization
+                Our architecture enables sub-millisecond state access through advanced quantum tunneling 
+                effects and sophisticated phase manipulation techniques. This remarkable speed is achieved 
+                through carefully optimized beam paths that minimize quantum decoherence during state 
+                transitions. The system employs parallel state access channels that enable simultaneous 
+                operations on multiple quantum states, significantly improving overall throughput while 
+                maintaining quantum coherence throughout the access process.
 
-                - **Error Rate**: Maintains an unprecedented error rate below 10⁻¹⁵ through multiple layers of 
-                  quantum error correction. This is achieved through sophisticated interference pattern stability 
-                  monitoring and active phase correction mechanisms that detect and correct errors before they 
-                  can propagate.
+                #### Error Rate Management
+                Through multiple layers of quantum error correction and sophisticated interference pattern 
+                stability monitoring, the system maintains an unprecedented error rate below 10⁻¹⁵. This 
+                exceptional accuracy is achieved through continuous monitoring of quantum state fidelity 
+                and active phase correction mechanisms. The system employs multiple redundant error 
+                detection and correction protocols that identify and address potential issues before they 
+                can affect stored quantum information.
 
-                - **Coherence Time**: Ensures data stability for 100+ years through protected quantum states 
-                  and advanced phase-locking mechanisms. The system maintains this exceptional coherence through 
-                  sophisticated environmental isolation techniques and dynamic state refreshing protocols.
-                """)
-
-                st.markdown("### Advanced Quantum Features")
-                st.markdown("""
-                #### Phase-Space Mapping
-                - Advanced quantum state encoding through precise phase relationships
-                - Multi-dimensional state representation
-                - Dynamic phase control and error correction
-
-                #### Coherent Superposition
-                - Simultaneous multi-state storage
-                - Enhanced information density through quantum superposition
-                - Robust error correction through redundant encoding
-
-                #### Quantum Tunneling Channels
-                - High-speed state transitions
-                - Optimized energy landscapes
-                - Protected quantum channels
+                #### Coherence Time Enhancement
+                The system ensures data stability for over 100 years through protected quantum states and 
+                advanced phase-locking mechanisms. This remarkable coherence time is maintained through 
+                sophisticated environmental isolation techniques that shield quantum states from external 
+                perturbations. The system employs dynamic state refreshing protocols that periodically 
+                reinforce quantum state fidelity without disrupting stored information, ensuring long-term 
+                data preservation.
                 """)
 
                 st.markdown('</div>', unsafe_allow_html=True)
