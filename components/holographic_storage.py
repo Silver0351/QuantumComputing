@@ -766,6 +766,821 @@ def render_holographic_storage():
                storage conditions and quantum state fidelity.
 
             2. **Processing Hub**
+               At the heart of our system, the central matrix serves as a sophisticated quantum processing hub. 
+               This region enables parallel quantum operations through multiple independent channels, maximizing 
+               system throughput and operational efficiency. The hub's architecture incorporates advanced error 
+               correction mechanisms and dynamic resource allocation, ensuring reliable quantum state 
+               transformations and data operations. Real-time monitoring systems continuously optimize the hub's 
+               performance and maintain quantum coherence during complex processing tasks.
+
+            3. **Transfer Nodes**
+               The intermediate matrices function as specialized quantum state transfer nodes, facilitating 
+               coherent data movement between storage regions and the processing hub. These nodes incorporate 
+               advanced routing algorithms and quantum state preservation techniques to optimize data flow patterns 
+               while maintaining quantum coherence. The system employs sophisticated error detection and 
+               correction mechanisms at these nodes to ensure reliable state transfers and prevent decoherence 
+               during data movement operations.
+
+            **Dynamic Interactions:**
+
+            1. **State Evolution Paths**
+               The system implements multiple parallel evolution pathways, visualized through purple arrows, 
+               which show the probability distribution of quantum state transitions. These pathways are 
+               continuously monitored and optimized to ensure efficient data routing and access patterns. 
+               The gradient effects in the visualization reveal the complex quantum dynamics at play, helping 
+               operators understand and optimize system performance. Advanced feedback mechanisms maintain 
+               pathway stability and enable real-time adjustment of quantum state evolution parameters.
+
+            2. **Coherent Transitions**
+               The stick notation patterns demonstrate different types of quantum interactions, each optimized 
+               for specific operations:
+               - Diagonal orange lines indicate high-energy state transitions, enabling rapid data transfer
+               - Crossed blue lines show phase-locked relationships, maintaining quantum coherence
+               - Parallel green lines represent entanglement channels, facilitating non-local correlations
+               These patterns work in concert to create a robust and efficient quantum storage system.
+            """)
+            tensor_viz = create_2d_tensor_matrix()
+            if tensor_viz:
+                st.plotly_chart(tensor_viz, use_container_width=True)
+
+        # Z₄ State Space Tab
+        with viz_tabs[1]:
+            st.markdown("## Z₄ State Space")
+            st.markdown("""
+            The Z₄ state space represents the fundamental quantum relationships that power our storage system, 
+            mapping out the complex interactions between quantum states in a clear, geometric representation. 
+            This sophisticated framework enables precise control over quantum state transitions and ensures 
+            robust data encoding:
+
+
+
+            **Core Elements:**
+            - **Base States**: The four primary states (αα, αβ, βα, ββ) form the corners of our quantum 
+              computational basis. These states represent the fundamental building blocks of our quantum 
+              storage system, providing a complete basis for encoding quantum information. Each state 
+              combination offers unique advantages for different types of data storage and processing operations.
+
+            - **Transition Pathways**: The connecting lines between states show allowed quantum transitions. 
+              The arrangement of these pathways reveals the symmetry of our quantum system and helps optimize 
+              data routing and access patterns. These paths enable controlled stateevolution while maintaining 
+              quantum coherence.
+
+            - **Grid Structure**: The precise geometric arrangement enforces error-resistant encoding by 
+              maintainingstrict quantum state relationships. This structured approach allows for robust 
+              error correction and ensures data integrity even under challenging conditions.- **Symmetric Patterns**: The carefully designed symmetry in the state space maintains quantum 
+              coherence through balanced state distributions and controlled interactions. This symmetry is 
+              crucial for long-term data stability and reliable retrieval operations.
+            """)
+            st.markdown("""
+            #### Z₄ State Space Implementation
+            The Z₄ state space diagram provides a fundamental view of quantum state relationships and transitions, 
+            employing sophisticated geometric representations to map quantum interactions:
+
+            **State Organization:**
+
+            - **Base State Configuration**
+                The four primary states (αα, αβ, βα, ββ) form the cornerstones of our quantum computational basis, 
+                each serving distinct roles in our storage architecture. The αα state provides maximum stability 
+                through enhanced phase locking and redundant error correction, making it ideal for long-term 
+                data preservation. The αβ state enables dynamic operations through controlled phase transitions, 
+                facilitating rapid data access and manipulation while maintaining quantum coherence. The βα state 
+                offers complementary encoding capabilities with built-in error protection through geometric phase 
+                relationships and symmetric state distribution. The ββ state provides high-energy configurations 
+                necessary for rapid quantum tunneling and state transitions, enabling fast data transfer operations.
+
+            - **Transition Pathways**
+                The interconnected network of state transitions represents the sophisticated quantum channels 
+                through which information flows. Orange paths indicate high-energy transitions that leverage 
+                quantum tunneling effects for rapid state changes, enabling sub-millisecond data access times 
+                through optimized energy landscapes. Blue paths maintain phase coherence during state evolution, 
+                employing advanced phase-locking mechanisms and geometric stability to preserve quantum information 
+                fidelity. Green paths facilitate entanglement-mediated state transfers, creating non-local 
+                correlations that enable instantaneous state updates across the system. Purple paths handle 
+                complex multi-state transformations through sophisticated quantum interference patterns.
+
+            - **Grid Architecture**
+                The geometric arrangement implements error-resistant encoding through multiple complementary 
+                mechanisms. Symmetric positioning ensures balanced quantum states by maintaining equal energy 
+                distributions and phase relationships across the entire state space. Regular grid spacing 
+                preserves phase coherence through geometric stability and controlled interference patterns. 
+                Cross-connections enable parallel state access through multiple independent quantum channels, 
+                significantly improving system throughput. Boundary markers define protected regions where 
+                quantum states maintain enhanced stability through topological protection.
+
+            **Pattern Analysis:**
+
+            - **Intersection Dynamics**
+                Grid intersection points serve as sophisticated quantum information hubs where multiple states 
+                interact and exchange information. Thebrightness of these nodes indicates coupling strength 
+                between interacting states, with brighter nodes representing stronger quantum correlations 
+                and more reliable information transfer. Node size reflects the interaction strength and 
+                stability of quantum state coupling, providing visual feedback for system optimization. 
+                Connection patterns reveal allowed transitions through geometric phase relationships, while 
+                precise geometric alignment ensures optimal phase matching for reliable state transfers.
+
+            - **Coherence Preservation**
+                The symmetric structure implements multiple layers of error correction through geometric encoding. 
+                Redundant state encoding across distributed nodes provides protection against local decoherence 
+                effects, while geometric phase relationships maintain global stability through topological 
+                protection. Protected state regions prevent decoherence through controlled isolation and 
+                active error correction, while dynamic phase adjustment capabilities enable real-time 
+                optimization of quantum state fidelity.
+
+            **Implementation Benefits:**
+
+            - **Rapid State Access**
+                The geometric organization optimizes quantum operations through sophisticated state preparation 
+                and manipulation techniques. Direct paths between frequently accessed states minimize transition 
+                times through optimized quantum tunneling channels. Optimized transition routes reduce 
+                decoherence through controlled phase evolution and protected quantum channels. Parallel access 
+                through multiple pathways enables simultaneous operations on different quantum states, while 
+                geometric phase control ensures precise state preparation and manipulation.
+
+            - **Error Protection**
+                The symmetric structure provides comprehensive error correction through multiple protective 
+                mechanisms. Topological protection through geometric encoding creates stable quantum states 
+                resistant to local perturbations and environmental noise. State redundancy through symmetric 
+                positions enables error detection and correction through majority voting schemes. Phase 
+                stability through regular grid spacing maintains quantum coherence through controlled 
+                interference patterns, while automatic error detection through symmetry violations triggers 
+                immediate correction protocols.
+            """)
+            state_viz = create_state_space_diagram()
+            if state_viz:
+                st.plotly_chart(state_viz, use_container_width=True)
+
+        # 3D Network Structure Tab
+        with viz_tabs[2]:
+            st.markdown("## 3D Tensor Network Structure")
+            st.markdown("""
+            The three-dimensional tensor network visualization provides a comprehensive view of quantum state 
+            interactions and their spatial relationships, revealing the complex topology of our quantum storage 
+            system. This sophisticated representation enables deep insights into system behavior and optimization:
+
+
+            **Key Features:**
+            - **Dense Node Patterns**: The intricate arrangement of nodes represents the complete quantum 
+              state manifold, with each node's position corresponding to specific quantum state parameters. 
+              The density and distribution of nodes reveal natural clustering of compatible states and optimal 
+              paths for quantum operations.
+
+            - **Connection Strength**: The network's connecting lines indicate potential quantum state 
+              transitions and interactions. Connection opacity and color intensity reflect the strength of 
+              quantum correlations, while line thickness represents the bandwidth of possible data transfer, 
+              enabling efficient routing optimization.
+
+            - **Color Gradients**: The smooth transitions between colors across the network reveal phase 
+              relationships between quantum states. These gradients help maintain phase coherence during 
+              data operations and guide optimal state selection for storage operations.
+
+            - **Spatial Clustering**: The three-dimensional arrangement identifies optimal storage regions 
+              through natural groupings of compatible quantum states. This clustering enables efficient 
+              resource allocation and maximizes storage density while maintaining system stability.
+            """)
+            st.markdown("""
+            #### 3D Tensor Network Analysis
+            The three-dimensional tensor network provides a comprehensive view of quantum state interactions 
+            and spatial relationships, revealing sophisticated operational dynamics:
+
+            **Structural Components:**
+
+            - **Node Distribution**
+                The dense arrangement of nodes represents our complete quantum state manifold, implementing 
+                multiple layers of functionality. Each node position corresponds to specific quantum parameters, 
+                encoding information through geometric relationships and phase correlations that enable precise 
+                state control and manipulation. Node density distributions indicate storage capacity allocation 
+                across the network, with higher density regions supporting enhanced data storage and processing 
+                capabilities. Spatial clustering reveals natural quantum state groupings that optimize data 
+                organization and access patterns, while node patterns identify optimal operation pathways 
+                through the quantum network.
+
+            - **Dynamic Connections**
+                Connection lines between nodes visualize the complex web of quantum state relationships and 
+                interactions. Line opacity indicates interaction strength between connected states, providing 
+                immediate visual feedback about coupling efficiency and stability. Color intensity reveals 
+                quantum correlation levels, with brighter colors indicating stronger entanglement and more 
+                reliable information transfer. Line thickness represents data transfer capacity through 
+                quantumchannels, while connection patterns reveal the underlying topology of quantum state 
+                relationships.
+
+            - **Phase Relationships**
+                Color gradients across the structure map the distribution of quantum phase relationships 
+                throughout the network                    throughout the network. Smooth color transitions indicate coherent regions where quantum 
+                states maintain stable phase relationships, enabling reliable data storage and retrieval. 
+                Sharp boundaries mark phase transitions between different quantumstate configurations, 
+                helping identify optimal paths for state manipulation. Color intensity corresponds to phase 
+                stability and coherence strength, while gradient patterns guide optimal state selection 
+                for various quantum operations.
+
+            **Operational Significance:**
+
+            - **Resource Allocation**The 3Dvisualization guides system optimization through sophisticated resource management 
+                strategies. High-connectivity regions support intensive quantum operationsthrough enhanced coupling and multiple parallel channels. Isolated regions provide stable storage zones through controlled isolation and reduced environmentalinteraction.            Intermediate zones 
+                facilitate statepreparation through carefully controlled quantumoperations, while 
+                boundary regions implement error correction through topological protection.
+
+            - **Performance Optimization**
+                Real-time monitoring enables sophisticated system tuning through multiple feedback 
+                mechanisms. Dynamic load balancing adjusts connection strengths to optimize data flow 
+                and processing efficiency across the network. Resource reallocation based on node density 
+                ensures optimal utilization of quantum resources, while path optimization using connection 
+                patterns minimizes operation times and decoherence effects. Error detection through 
+                pattern analysis enables rapid identification and correction of quantum state errors.
+
+            - **State Management**
+                The visualization enables sophisticated state control through multiple manipulation 
+                techniques. Precise state preparation through position selection leverages geometric 
+                relationships for optimal quantum state initialization. Controlled transitions along 
+                optimal paths maintain quantum coherence during data operations, while parallel operations 
+                in independent regions enable simultaneous quantum state manipulation. Protected storage 
+                in stable zones ensures long-term data preservation through multiple error correction 
+                mechanisms.
+            """)
+            tensor_3d = create_3d_tensor_network()
+            if tensor_3d:
+                st.plotly_chart(tensor_3d, use_container_width=True)
+
+        # Thin Film Interface Tab
+        with viz_tabs[3]:
+            # Create black overlay container
+            with st.container():
+                st.markdown('<div class="visual-overlay">', unsafe_allow_html=True)
+
+                # Title and introduction
+                st.markdown("## Thin Film Interference Storage Medium")
+
+                # Description
+                st.markdown("""
+                Our holographic storage system leverages advanced thin film interference patterns to achieve 
+                unprecedented storage density and data stability. Through sophisticated quantum optical effects 
+                in carefully engineered multilayer structures, we create a robust medium for quantum state 
+                preservation and manipulation.
+
+                The visualization below demonstrates the complex interplay of light waves within our quantum 
+                storage medium, showing how incident light creates interference patterns that encode quantum 
+                states with exceptional precision and stability.
+                """)
+
+                # Create container for visualization with overlay
+                visual_container = st.container()
+                with visual_container:
+                    st.markdown('<div class="content-overlay">', unsafe_allow_html=True)
+                    thin_film_viz = create_thin_film_visualization()
+                    if thin_film_viz:
+                        st.plotly_chart(thin_film_viz, use_container_width=True)
+                    st.markdown('</div>', unsafe_allow_html=True)
+
+                # Explanatory text for the visualization
+                st.markdown("""
+                ### Quantum Interference Mechanisms
+
+                The visualization demonstrates several key quantum interference mechanisms that enable our 
+                high-density storage capabilities. Incident light entering the system undergoes multiple 
+                transformations as it interacts with our specialized interference layers. These interactions 
+                create complex interference patterns that form the basis of our quantum state encoding system. 
+                The precise control of these interference patterns allows us to achieve unprecedented storage 
+                density while maintaining quantum coherence.
+
+                The light paths shown in the visualization represent different quantum state transitions. As 
+                light waves propagate through the medium, they create standing wave patterns that encode 
+                quantum information. These patterns are stabilized through sophisticated phase-locking 
+                mechanisms and active feedback control systems. The multiple layers of interference create 
+                a robust encoding scheme that protects against decoherence while enabling rapid state access.
+
+                Each diamond marker in the active storage layer represents a quantum state detection point. 
+                These points serve as nodes in our quantum network, allowing for precise state measurement 
+                and manipulation. The surrounding interference patterns provide multiple channels for quantum 
+                information routing, enabling parallel state operations and high-bandwidth data transfer.
+                """)
+
+                st.markdown("### Layer Architecture")
+                st.markdown("""
+                Our storage medium comprises three precisely engineered layers that work together to enable 
+                robust quantum state encoding and manipulation. Each layer incorporates multiple advanced 
+                features that contribute to the system's exceptional performance characteristics.
+
+                #### Air Interface Layer
+                The topmost layer serves as the primary quantum state interface, performing several critical 
+                functions that enable sophisticated quantum operations. Through precise beam manipulation, 
+                this layer controls the entry and exit of quantum states, maintaining phase relationships 
+                crucial for interference pattern formation. The layer's specialized surface structure enables 
+                complex state preparation protocols through controlled beam splitting and recombination 
+                processes. Additionally, it provides a stable reference plane that ensures consistent 
+                interference pattern formation and maintains long-term quantum coherence.
+
+                #### Active Storage Film
+                At the heart of our system lies the specialized quantum storage layer, which incorporates 
+                multiple advanced features for quantum information processing. This layer functions as the 
+                primary quantum information storage medium, utilizing sophisticated phase-space encoding 
+                techniques to achieve high storage density. Through advanced phase-locking mechanisms and 
+                dynamic error correction, it maintains quantum state fidelity over extended periods. The 
+                layer's multi-dimensional structure supports multiple data encoding layers through controlled 
+                interference pattern formation, while its density optimization capabilities enable efficient 
+                use of available quantum resources.
+
+                #### Lower Interface Layer
+                The foundation layer ensures system stability and enables complex quantum operations through 
+                multiple sophisticated mechanisms. It maintains stable interference patterns using advanced 
+                phase control mechanisms and active feedback systems that respond to environmental changes. 
+                The layer's specialized structure preserves critical quantum phase relationships through 
+                geometric stability and environmental isolation techniques. Additionally, it facilitates 
+                complex multi-state operations through controlled interference pattern modifications while 
+                providing the mechanical and thermal stability necessary for long-term quantum coherence.
+                """)
+
+                st.markdown("### Performance Characteristics")
+                st.markdown("""
+                Our system achieves exceptional performance metrics through sophisticated quantum-optical 
+                integration and multiple layers of optimization:
+
+                #### Storage Density Performance
+                The system achieves an unprecedented storage density of 1 PB/cm³ through advanced multi-layer 
+                interference patterns and sophisticated quantum state encoding. This exceptional density is 
+                made possible through precise control of interference fringe patterns that enable multiple 
+                quantum states to be stored in the same physical location. The system employs sophisticated 
+                error correction mechanisms that continuously monitor and maintain data integrity at the 
+                quantum level, ensuring reliable long-term storage.
+
+                #### Access Speed Optimization
+                Our architecture enables sub-millisecond state access through advanced quantum tunneling 
+                effects and sophisticated phase manipulation techniques. This remarkable speed is achieved 
+                through carefully optimized beam paths that minimize quantum decoherence during state 
+                transitions. The system employs parallel state access channels that enable simultaneous 
+                operations on multiple quantum states, significantly improving overall throughput while 
+                maintaining quantum coherence throughout the access process.
+
+                #### Error Rate Management
+                Through multiple layers of quantum error correction and sophisticated interference pattern 
+                stability monitoring, the system maintains an unprecedented error rate below 10⁻¹⁵. This 
+                exceptional accuracy is achieved through continuous monitoring of quantum state fidelity 
+                and active phase correction mechanisms. The system employs multiple redundant error 
+                detection and correction protocols that identify and address potential issues before they 
+                can affect stored quantum information.
+
+                #### Coherence Time Enhancement
+                The system ensures data stability for over 100 years through protected quantum states and 
+                advanced phase-locking mechanisms. This remarkable coherence time is maintained through 
+                sophisticated environmental isolation techniques that shield quantum states from external 
+                perturbations. The system employs dynamic state refreshing protocols that periodically 
+                reinforce quantum state fidelity without disrupting stored information, ensuring long-term 
+                data preservation.
+                """)
+
+                st.markdown("""
+                ### Thin Film Interference Storage Implementation
+
+                Our quantum storage system utilizes advanced thin film interference patterns to achieve 
+                unprecedented storage density and data stability. The system leverages quantum optical 
+                effects in carefully engineered multilayer structures to create a robust medium for 
+                quantum state preservation and manipulation. This implementation represents a significant 
+                advancement in quantum storage technology, combining theoretical quantum mechanics with 
+                practical engineering solutions.
+
+                The implementation combines three key technological innovations:
+
+                1. **Quantum State Encoding Through Interference**
+                   The system employs sophisticated interference patterns created by coherent light 
+                   interactions within our specialized layer structure. These patterns form the basis 
+                   for encoding quantum states with exceptional precision and stability. Through careful 
+                   control of constructive and destructive interference, we create a three-dimensional 
+                   grid of quantum states that enables high-density information storage. The interference 
+                   patterns are continuously monitored and adjusted to maintain optimal encoding conditions, 
+                   ensuring long-term data stability and accessibility.
+
+                2. **Dynamic Phase Control**
+                   Our advanced phase-locking mechanisms operate through a sophisticated network of 
+                   quantum sensors and feedback systems. These systems continuously monitor the phase 
+                   relationships between stored quantum states at picosecond timescales, enabling 
+                   immediate detection and correction of any phase perturbations. The phase control 
+                   system employs multiple redundant monitoring channels to ensure comprehensive 
+                   coverage of all stored states. Through adaptive feedback algorithms, the system 
+                   maintains quantum coherence even under varying environmental conditions.
+
+                3. **Multi-Layer Integration**
+                   The architecture implements a carefully engineered stack of specialized layers, 
+                   each optimized for specific quantum operations. These layers work in concert 
+                   through sophisticated quantum coupling mechanisms that enable seamless information 
+                   transfer between different functional regions. The integration system includes 
+                   advanced isolation barriers that prevent unwanted interactions while maintaining 
+                   necessary quantum correlations. Through precise control of inter-layer coupling, 
+                   we achieve optimal performance across all system functions.
+
+                #### System Architecture Implementation
+
+                The physical implementation consists of three primary layers, each incorporating 
+                multiple advanced features:
+
+                1. **Air Interface Layer**
+                   **Quantum Beam Control**: Our nanoscale optical elements achieve precise control 
+                   over quantum state preparation through sophisticated beam shaping techniques. The 
+                   system employs adaptive optics that dynamically adjust to changing conditions, 
+                   ensuring optimal beam parameters for each operation. Multiple parallel beam paths 
+                   enable simultaneous quantum state manipulation while maintaining coherence through 
+                   advanced phase stabilization systems.
+
+                   **Phase Synchronization**: Advanced interferometric techniques maintain precise 
+                   phase relationships through multiple feedback loops. The system employs quantum 
+                   phase detection arrays that monitor phase stability across the entire interface 
+                   surface. Real-time phase correction mechanisms respond to detected variations 
+                   within picoseconds, ensuring consistent interference pattern formation.
+
+                   **Adaptive Feedback**: Comprehensive monitoring systems track multiple operational 
+                   parameters simultaneously through distributed sensor networks. The feedback system 
+                   employs sophisticated algorithms that predict and prevent potential disruptions 
+                   before they affect stored data. Multiple independent feedback channels ensure 
+                   reliable operation even if individual components experience temporary degradation.
+
+                2. **Active Storage Layer**
+                   **Quantum State Matrix**: The three-dimensional storage grid implements multiple 
+                   layers of quantum states through precisely controlled interference patterns. Each 
+                   storage location supports multiple quantum states through sophisticated superposition 
+                   techniques. The matrix structure includes built-in error correction through geometric 
+                   phase relationships between adjacent states.
+
+                   **Error Protection**: Topological error correction mechanisms operate through 
+                   geometric phase relationships that protect stored quantum information. Multiple 
+                   layers of error detection continuously monitor state integrity through non-destructive 
+                   measurement techniques. The system implements real-time error correction through 
+                   sophisticated quantum error correction codes.
+
+                   **Dynamic Reconfiguration**: Storage patterns adapt to changing requirements through 
+                   real-time optimization algorithms. The system continuously monitors usage patterns 
+                   to optimize storage density and access speeds. Advanced resource allocation 
+                   mechanisms ensure efficient utilization of available quantum resources.
+
+                3. **Lower Interface Layer**
+                   **Stability Control**: Active vibration suppression systems operate across multiple 
+                   frequency ranges to maintain mechanical stability. Sophisticated temperature control 
+                   mechanisms maintain optimal operating conditions through distributed cooling systems. 
+                   Multiple layers of environmental isolation protect against external disturbances.
+
+                   **Quantum Isolation**: Specialized electromagnetic shielding creates protected 
+                   storage regions through multiple containment layers. Advanced materials and field 
+                   generation systems maintain stable quantum environments. The isolation system 
+                   includes active compensation for external field variations.
+
+                   **Pattern Maintenance**: Continuous monitoring systems track interference pattern 
+                   stability through distributed sensor arrays. Real-time adjustment mechanisms 
+                   maintain optimal pattern characteristics through sophisticated feedback control. 
+                   Multiple redundant systems ensure reliable pattern preservation.
+
+                #### Operational Principles
+
+                The system achieves its exceptional performance through several key operational principles:
+
+                1. **State Preparation**
+                   Incident light beams undergo precise manipulation through multiple control stages 
+                   before reaching the storage medium. Advanced beam shaping techniques ensure optimal 
+                   interference pattern formation for each quantum operation. The system maintains 
+                   precise phase relationships through sophisticated synchronization mechanisms that 
+                   operate across multiple timescales. Parallel beam paths enable simultaneous state 
+                   preparation operations while maintaining quantum coherence through advanced isolation 
+                   techniques.
+
+                2. **Information Encoding**
+                   Quantum states are encoded through sophisticated interference pattern geometry that 
+                   maximizes storage density while maintaining stability. The system creates multiple 
+                   independent data layers through precisely controlled phase relationships between 
+                   interference patterns. Advanced error correction mechanisms operate continuously 
+                   to maintain data integrity through redundant state encoding and sophisticated 
+                   error detection algorithms. The encoding system adapts to changing conditions 
+                   through real-time optimization of interference patterns.
+
+                3. **State Maintenance**
+                   Active feedback systems monitor quantum coherence through multiple independent 
+                   measurement channels that operate continuously. Sophisticated environmental 
+                   isolation mechanisms protect stored states from external perturbations through 
+                   multiple layers of shielding and active compensation. The system implements 
+                   dynamic error correction through advanced quantum error correction codes that 
+                   detect and correct errors before they can propagate.
+
+                4. **Data Retrieval**
+                   Specialized beam patterns extract stored quantum states through precisely controlled 
+                   interference effects that maintain quantum coherence. Multiple parallel access 
+                   channels enable high-bandwidth operations through sophisticated routing mechanisms 
+                   that prevent cross-talk between channels. Advanced error detection and correction 
+                   systems operate during retrieval to ensure perfect data reconstruction through 
+                   multiple verification stages.
+
+                #### Performance Optimization
+
+                Our system achieves its exceptional metrics through continuous optimization across 
+                multiple dimensions:
+
+                1. **Storage Density Enhancement**
+                   The system achieves 1 PB/cm³ through sophisticated multi-layer interference patterns 
+                   that maximize spatial utilization while maintaining stability. Advanced quantum 
+                   superposition states enable multiple bits to be stored at each physical location 
+                   through precise control of quantum phase relationships. Comprehensive error 
+                   correction mechanisms maintain data integrity through multiple layers of redundancy 
+                   and sophisticated error detection algorithms. The system continuously optimizes 
+                   storage patterns through real-time monitoring and adjustment of interference 
+                   characteristics.
+
+                2. **Access Speed Optimization**
+                   Sub-millisecond access is achieved through carefully optimized beam paths that 
+                   minimize transit time while maintaining quantum coherence. Multiple parallel 
+                   quantum channels enable simultaneous operations through sophisticated routing 
+                   mechanisms that prevent interference between channels. Advanced phase control 
+                   systems maintain coherence during access operations through multiple layers of 
+                   feedback control and error correction. The system employs predictive algorithms 
+                   to optimize access patterns based on usage statistics.
+
+                3. **Error Rate Minimization**
+                   The 10⁻¹⁵ error rate is maintained through comprehensive quantum state monitoring 
+                   that operates across multiple timescales. Sophisticated active phase correction 
+                   systems respond to detected errors within picoseconds through multiple independent 
+                   correction channels. Multiple layers of error detection and correction operate 
+                   continuously to prevent error propagation through redundant encoding and advanced 
+                   error correction codes. The system employs machine learning algorithms to predict 
+                   and prevent potential errors before they occur.
+
+                4. **Coherence Time Maximization**
+                   100+ year stability is achieved through sophisticated environmental isolation 
+                   techniques that protect quantum states from all forms of external interference. 
+                   Advanced dynamic state refreshing protocols maintain quantum coherence through 
+                   periodic reinforcement of stored states without data loss. Multiple redundant 
+                   error correction mechanisms ensure long-term stability through continuous 
+                   monitoring and correction of quantum states. The system employs advanced 
+                   materials and field control techniques to maintain optimal storage conditions 
+                   indefinitely.
+                """)
+
+                st.markdown('</div>', unsafe_allow_html=True)
+
+        # Library of Babel Tab
+        with viz_tabs[4]:
+            st.markdown("## Quantum Library of Babel Architecture")
+            st.markdown("""
+            ### Conceptual Foundation
+
+            The Library of Babel, conceived by Jorge Luis Borges in his 1941 short story, presents an infinite 
+            library containing all possible 410-page books that could be written using a standard character set. 
+            This profound thought experiment explores the nature of information, infinity, and the fundamental 
+            limits of knowledge representation. In our quantum computing implementation, we translate this 
+            concept into a revolutionary storage architecture that leverages quantum mechanics to create a 
+            finite but vast system capable of representing an effectively infinite state space through 
+            quantum superposition and entanglement.
+
+            Our quantum adaptation of the Library of Babel concept moves beyond classical limitations by 
+            utilizing the unique properties of quantum mechanics. Where Borges' library was limited by 
+            discrete classical states, our quantum implementation exists in a continuous state space, 
+            allowing for infinite variations through superposition. This quantum library doesn't just 
+            store discrete states but maintains coherent quantum information that can exist in multiple 
+            states simultaneously, enabling unprecedented storage density and computational possibilities.
+
+            ### Architectural Principles
+
+            The quantum Library of Babel implementation synthesizes several advanced concepts in quantum 
+            information theory to create a sophisticated storage architecture:
+
+            #### Hexagonal Lattice Structure
+            Our system employs a hexagonal lattice arrangement that represents the optimal configuration 
+            for quantum state storage and manipulation. This geometric choice isn't arbitrary - the 
+            hexagonal structure provides maximum connectivity while minimizing the average distance 
+            between nodes, crucial for maintaining quantum coherence during state transfers. Each 
+            hexagonal cell functions as a quantum storage unit capable of maintaining multiple 
+            superposition states simultaneously, with the geometric arrangement enabling natural 
+            error correction through topological protection. The hexagonal structure also facilitates 
+            efficient quantum routing protocols by providing multiple parallel pathways for state 
+            transfer and manipulation.
+
+            #### Quantum State Encoding Through Superposition
+            Within our quantum Library of Babel, information encoding transcends classical limitations 
+            through sophisticated quantum superposition techniques. Each storage node maintains multiple 
+            quantum states simultaneously, utilizing complex interference patterns to achieve unprecedented 
+            storage density. The encoding system implements multiple layers of quantum error correction 
+            through geometric phase relationships, ensuring long-term stability of stored information. 
+            Advanced phase-locking mechanisms maintain coherence between adjacent nodes, enabling 
+            reliable state transfer and manipulation across the entire storage network.
+
+            #### Recursive Organization and Navigation
+            The system implements a sophisticated recursive organization scheme that mirrors the 
+            infinite nature of Borges' original concept while maintaining practical accessibility. 
+            This hierarchical structure enables efficient navigation through the quantum state space 
+            using advanced quantum search algorithms. Multiple parallel search paths operate 
+            simultaneously through quantum superposition, allowing rapid access to specific quantum 
+            states. The recursive organization also facilitates error correction by maintaining 
+            redundant state information across multiple hierarchical levels.
+
+            ### Implementation Details
+
+            #### Storage Node Architecture
+            Each node in our quantum Library of Babel represents a sophisticated quantum information 
+            processing unit:
+
+            1. **Quantum Memory Units**
+               The core storage elements employ advanced quantum memory registers that maintain multiple 
+               coherent states simultaneously. Each register incorporates independent phase control 
+               mechanisms that enable precise state manipulation and error correction. Sophisticated 
+               feedback systems continuously monitor quantum state fidelity through non-destructive 
+               measurement techniques. The memory units implement dynamic state refreshing protocols 
+               that maintain quantum coherence without disturbing stored information.
+
+            2. **State Transfer Channels**
+               Dedicated quantum channels enable coherent state transfer between adjacent nodes through 
+               carefully controlled quantum tunneling effects. These channels maintain phase relationships 
+               through sophisticated locking mechanisms that prevent decoherence during transfer 
+               operations. Multiple redundant pathways ensure reliable state routing even in the 
+               presence of local disturbances. Advanced error detection systems continuously monitor 
+               transfer fidelity and implement real-time correction protocols.
+
+            3. **Control Systems**
+               Sophisticated quantum state manipulation mechanisms enable precise control over stored 
+               quantum information. Real-time optimization algorithms continuously adjust storage 
+               patterns to maximize efficiency and reliability. Adaptive feedback systems respond to 
+               changing conditions through multiple independent monitoring channels. Dynamic resource 
+               allocation ensures optimal utilization of quantum resources based on current system 
+               demands.
+
+            #### Navigation System
+
+            Our quantum Library of Babel implements an advanced navigation system that enables efficient 
+            access to stored quantum states while maintaining the theoretical framework of an infinite 
+            library:
+
+            1. **Quantum Search Algorithms**
+               Advanced search mechanisms operate through quantum parallelism, enabling simultaneous 
+               exploration of multiple state configurations. The system employs sophisticated routing 
+               algorithms that optimize paths based on quantum state relationships and current system 
+               conditions. Pattern matching capabilities leverage quantum superposition to identify 
+               relevant states across multiple storage nodes simultaneously. Real-time adaptation 
+               mechanisms optimize search patterns based on usage statistics and access patterns.
+
+            2. **State Mapping**
+               The system maintains sophisticated indexing of the quantum state space through multiple 
+               complementary mapping systems. Redundant mapping mechanisms ensure reliable state 
+               addressing even in the presence of local errors or disturbances. Dynamic optimization 
+               algorithms continuously adjust mapping patterns to improve access efficiency. Advanced 
+               error correction protocols maintain mapping integrity through multiple verification 
+               layers.
+
+            ### Performance Characteristics
+
+            Our quantum Library of Babel implementation achieves exceptional performance metrics 
+            through sophisticated quantum-optical integration:
+
+            1. **Storage Capacity**
+               The system approaches theoretical infinite storage capacity through advanced quantum 
+               superposition techniques that enable multiple states to exist simultaneously in each 
+               storage location. Practical implementation achieves storage density of 10^15 states 
+               per node through sophisticated phase-space encoding methods. Multiple parallel access 
+               channels enable high-bandwidth operations while maintaining quantum coherence. Dynamic 
+               expansion capabilities allow the system to scale seamlessly as storage requirements 
+               grow.
+
+            2. **Access Efficiency**
+               The architecture achieves sub-microsecond state access through optimized quantum 
+               channels that minimize transit time while maintaining coherence. Parallel search 
+               capabilities operate across multiple nodes simultaneously through quantum superposition 
+               effects. Sophisticated routing algorithms optimize access patterns based on usage 
+               statistics and quantum state relationships. Real-time adaptation mechanisms ensure 
+               consistent performance under varying load conditions.
+
+            3. **Error Resilience**
+               Multiple layers of quantum error correction operate continuously to maintain data 
+               integrity across the entire system. Geometric protection mechanisms leverage the 
+               hexagonal lattice structure to prevent error propagation between adjacent nodes. 
+               Active monitoring systems detect and correct errors before they can affect stored 
+               quantum information. Redundant state encoding ensures reliable operation even in 
+               the presence of local disturbances.
+
+            ### Theoretical Foundations
+
+            The quantum Library of Babel implementation builds upon several fundamental principles 
+            of quantum mechanics and information theory:
+
+            1. **Quantum Superposition**
+               The system leverages quantum superposition to maintain multiple coherent states 
+               simultaneously in each storage location. This enables effective infinite storage 
+               capacity through continuous state space representation. Advanced phase control 
+               mechanisms maintain quantum coherence across multiple storage nodes. Sophisticated 
+               measurement techniques enable state readout without collapsing superposition states.
+
+            2. **Quantum Entanglement**
+               Entanglement relationships between adjacent nodes enable sophisticated error 
+               correction and state transfer mechanisms. The system maintains multiple entangled 
+               states simultaneously through advanced quantum control techniques. Entanglement 
+               networks provide natural error detection through non-local correlations. 
+               Sophisticated protocols maintain entanglement fidelity during system operations.
+
+            3. **Geometric Phase Effects**
+               The hexagonal lattice structure enables natural error correction through geometric 
+               phase relationships. Topological protection mechanisms prevent error propagation 
+               between adjacent nodes. Advanced phase control systems maintain coherent state 
+               relationships across the entire network. Multiple redundant phase relationships 
+               ensure reliable operation under varying conditions.
+            """)
+
+            # Display the visualization
+            babel_viz = create_babel_visualization()
+            if babel_viz:
+                st.plotly_chart(babel_viz, use_container_width=True)
+
+            st.markdown("""
+            ### Visualization Guide
+
+            The hexagonal visualization above represents our quantum Library of Babel's physical 
+            implementation. Each node (represented by a colored circle) functions as a quantum 
+            storage unit capable of maintaining multiple superposition states. The color gradient 
+            indicates the quantum state complexity, with brighter colors representing higher-dimensional 
+            state spaces. Connecting lines between nodes represent quantum channels that enable 
+            coherent state transfer and maintain entanglement relationships. The hexagonal 
+            arrangement optimizes connectivity while providing natural error correction through 
+            geometric phase relationships.
+            """)
+
+        
+    except Exception as e:
+        st.error(f"Error in holographic storage visualization: {str(e)}")
+        return None
+
+def render_holographic_storage():
+    """Render the Holographic Storage analysis page"""
+    try:
+        # Set dark theme and visual overlay styles
+        st.markdown("""
+        <style>
+        .stApp {
+            background-color: black;
+            color: white;
+        }
+        .visual-overlay {
+            background-color: black;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            position: relative;
+            z-index: 1;
+        }
+        .content-overlay {
+            position: relative;
+            z-index: 2;
+            background-color: black;
+        }
+        </style>
+        """, unsafe_allow_html=True)
+
+        # Main title
+        st.title("💎 Holographic Storage System")
+
+        # Create tabs for different visualizations
+        viz_tabs = st.tabs([
+            "4D Tensor Network", 
+            "Z₄ State Space", 
+            "3D Network Structure",
+            "Thin Film Interface",
+            "Library of Babel"  # New tab
+        ])
+
+        # 4D Tensor Network Tab
+        with viz_tabs[0]:
+            st.markdown("## 4D Tensor State Network")
+            st.markdown("""
+            The quantum tensor network forms the backbone of our storage architecture, demonstrating the intricate 
+            interplay between quantum states through sophisticated color-coded relationships and multi-dimensional 
+            transitions. This advanced visualization system reveals the complex topology of quantum interactions 
+            that enable our high-density storage capabilities:
+
+            **Color-Coded Quantum Pathways:**
+
+            1. **Orange Pathways (High-Energy Transitions)**
+               These vibrant connections represent our highest-energy quantum pathways, enabling rapid state 
+               transitions through sophisticated quantum tunneling effects. The intensity of the orange coloring 
+               directly correlates with the tunneling probability and energy transfer efficiency, with brighter 
+               hues indicating stronger tunneling effects. This enhanced tunneling capability forms the backbone 
+               of our sub-millisecond access system, allowing for near-instantaneous data retrieval and storage 
+               operations. The system continuously monitors and optimizes these pathways to maintain maximum 
+               transfer efficiency while preserving quantum coherence.
+
+            2. **Blue Connections (Phase Coherence)**
+               The blue pathways visualize sophisticated phase relationships between connected quantum states. 
+               The shade and intensity of blue correlations provide crucial information about the stability and 
+               strength of quantum phase coherence. Darker blue segments indicate regions where quantum states 
+               maintain their relative phases with exceptional fidelity, creating stable information storage zones. 
+               The system actively maintains these phase relationships through advanced phase-locking mechanisms, 
+               ensuring reliable data preservation and enabling robust error correction capabilities.
+
+            3. **Green Links (Quantum Entanglement)**
+               Green connections reveal the intricate web of quantum entanglement throughout our storage system. 
+               The brightness of each green link corresponds to the entanglement fidelity between connected states, 
+               with brighter green indicating stronger quantum correlations. This sophisticated entanglement network 
+               enables instantaneous state updates across the system through non-local quantum correlations. The 
+               entanglement patterns are carefully maintained and monitored to provide natural error detection 
+               capabilities and ensure system-wide quantum coherence.
+
+            **Architectural Elements:**
+
+            1. **Storage Regions (A & B)**
+               The specialized storage regions, represented by branching matrices on either side, form the 
+               foundation of our quantum storage architecture. Each cell within these regions maintains multiple 
+               quantum states simultaneously through advanced superposition techniques, dramatically increasing 
+               storage density. The sophisticated grid structure enforces error-resistant encoding through 
+               geometric phase relationships, while the branching pattern enables parallel access to multiple 
+               quantum states. The system continuously monitors and adjusts these regions to maintain optimal 
+               storage conditions and quantum state fidelity.
+
+            2. **Processing Hub**
                At the heart of our system, the central matrix serves asa sophisticated quantum processing hub. 
                This region enables parallel quantum operations through multiple independent channels, maximizing 
                system throughput and operational efficiency. The hub's architecture incorporates advanced error 
@@ -1312,98 +2127,164 @@ def render_holographic_storage():
         with viz_tabs[4]:
             st.markdown("## Quantum Library of Babel Architecture")
             st.markdown("""
-            The Library of Babel concept, translated into our quantum computing architecture, represents 
-            an infinite storage system capable of containing all possible quantum states. This 
-            implementation provides a theoretical framework for understanding the limits and possibilities 
-            of quantum information storage.
+            ### Conceptual Foundation
+
+            The Library of Babel, conceived by Jorge Luis Borges in his 1941 short story, presents an infinite 
+            library containing all possible 410-page books that could be written using a standard character set. 
+            This profound thought experiment explores the nature of information, infinity, and the fundamental 
+            limits of knowledge representation. In our quantum computing implementation, we translate this 
+            concept into a revolutionary storage architecture that leverages quantum mechanics to create a 
+            finite but vast system capable of representing an effectively infinite state space through 
+            quantum superposition and entanglement.
+
+            Our quantum adaptation of the Library of Babel concept moves beyond classical limitations by 
+            utilizing the unique properties of quantum mechanics. Where Borges' library was limited by 
+            discrete classical states, our quantum implementation exists in a continuous state space, 
+            allowing for infinite variations through superposition. This quantum library doesn't just 
+            store discrete states but maintains coherent quantum information that can exist in multiple 
+            states simultaneously, enabling unprecedented storage density and computational possibilities.
 
             ### Architectural Principles
 
-            Our quantum Library of Babel implementation leverages several key principles that enable 
-            efficient storage and retrieval of quantum states:
+            The quantum Library of Babel implementation synthesizes several advanced concepts in quantum 
+            information theory to create a sophisticated storage architecture:
 
             #### Hexagonal Lattice Structure
-            The system employs a hexagonal lattice arrangement that maximizes storage density while 
-            maintaining quantum coherence between adjacent nodes. Each hexagonal cell represents a 
-            quantum storage unit capable of maintaining multiple superposition states simultaneously. 
-            The hexagonal structure provides optimal connectivity between nodes, enabling efficient 
-            quantum state transfer and manipulation through multiple parallel pathways.
+            Our system employs a hexagonal lattice arrangement that represents the optimal configuration 
+            for quantum state storage and manipulation. This geometric choice isn't arbitrary - the 
+            hexagonal structure provides maximum connectivity while minimizing the average distance 
+            between nodes, crucial for maintaining quantum coherence during state transfers. Each 
+            hexagonal cell functions as a quantum storage unit capable of maintaining multiple 
+            superposition states simultaneously, with the geometric arrangement enabling natural 
+            error correction through topological protection. The hexagonal structure also facilitates 
+            efficient quantum routing protocols by providing multiple parallel pathways for state 
+            transfer and manipulation.
 
-            #### Quantum State Encoding
-            Within each storage node, quantum states are encoded using sophisticated interference 
-            patterns that enable high-density information storage. The encoding system employs multiple 
-            layers of quantum superposition, allowing each node to store a vast number of possible 
-            states. Advanced error correction mechanisms ensure the stability and integrity of stored 
-            quantum information through geometric phase relationships and topological protection.
+            #### Quantum State Encoding Through Superposition
+            Within our quantum Library of Babel, information encoding transcends classical limitations 
+            through sophisticated quantum superposition techniques. Each storage node maintains multiple 
+            quantum states simultaneously, utilizing complex interference patterns to achieve unprecedented 
+            storage density. The encoding system implements multiple layers of quantum error correction 
+            through geometric phase relationships, ensuring long-term stability of stored information. 
+            Advanced phase-locking mechanisms maintain coherence between adjacent nodes, enabling 
+            reliable state transfer and manipulation across the entire storage network.
 
-            #### Recursive Organization
-            The storage architecture implements a recursive organization scheme that enables efficient 
-            navigation of the quantum state space. This hierarchical structure allows for rapid 
-            access to specific quantum states through multiple parallel search paths. The system 
-            employs sophisticated quantum routing algorithms that optimize state access patterns 
-            based on usage statistics and quantum state relationships.
+            #### Recursive Organization and Navigation
+            The system implements a sophisticated recursive organization scheme that mirrors the 
+            infinite nature of Borges' original concept while maintaining practical accessibility. 
+            This hierarchical structure enables efficient navigation through the quantum state space 
+            using advanced quantum search algorithms. Multiple parallel search paths operate 
+            simultaneously through quantum superposition, allowing rapid access to specific quantum 
+            states. The recursive organization also facilitates error correction by maintaining 
+            redundant state information across multiple hierarchical levels.
 
             ### Implementation Details
 
             #### Storage Node Architecture
-            Each node in our quantum Library of Babel incorporates multiple advanced features:
+            Each node in our quantum Library of Babel represents a sophisticated quantum information 
+            processing unit:
 
             1. **Quantum Memory Units**
-               - Multiple quantum memory registers with independent phase control
-               - Advanced error correction through geometric phase relationships
-               - Dynamic state refreshing mechanisms for long-term stability
-               - Real-time monitoring of quantum state fidelity
+               The core storage elements employ advanced quantum memory registers that maintain multiple 
+               coherent states simultaneously. Each register incorporates independent phase control 
+               mechanisms that enable precise state manipulation and error correction. Sophisticated 
+               feedback systems continuously monitor quantum state fidelity through non-destructive 
+               measurement techniques. The memory units implement dynamic state refreshing protocols 
+               that maintain quantum coherence without disturbing stored information.
 
             2. **State Transfer Channels**
-               - Dedicated quantum channels for state transfer between nodes
-               - Phase-locked connections maintaining quantum coherence
-               - Multiple redundant pathways for reliable state routing
-               - Advanced error detection during state transfer
+               Dedicated quantum channels enable coherent state transfer between adjacent nodes through 
+               carefully controlled quantum tunneling effects. These channels maintain phase relationships 
+               through sophisticated locking mechanisms that prevent decoherence during transfer 
+               operations. Multiple redundant pathways ensure reliable state routing even in the 
+               presence of local disturbances. Advanced error detection systems continuously monitor 
+               transfer fidelity and implement real-time correction protocols.
 
             3. **Control Systems**
-               - Sophisticated quantum state manipulation mechanisms
-               - Real-time optimization of storage patterns
-               - Adaptive feedback for maintaining state fidelity
-               - Dynamic resource allocation based on usage patterns
+               Sophisticated quantum state manipulation mechanisms enable precise control over stored 
+               quantum information. Real-time optimization algorithms continuously adjust storage 
+               patterns to maximize efficiency and reliability. Adaptive feedback systems respond to 
+               changing conditions through multiple independent monitoring channels. Dynamic resource 
+               allocation ensures optimal utilization of quantum resources based on current system 
+               demands.
 
             #### Navigation System
 
-            The architecture implements an advanced navigation system that enables efficient access 
-            to stored quantum states:
+            Our quantum Library of Babel implements an advanced navigation system that enables efficient 
+            access to stored quantum states while maintaining the theoretical framework of an infinite 
+            library:
 
             1. **Quantum Search Algorithms**
-               - Parallel state search through multiple quantum channels
-               - Optimized routing based on quantum state relationships
-               - Advanced pattern matching for state identification
-               - Real-time adaptation to access patterns
+               Advanced search mechanisms operate through quantum parallelism, enabling simultaneous 
+               exploration of multiple state configurations. The system employs sophisticated routing 
+               algorithms that optimize paths based on quantum state relationships and current system 
+               conditions. Pattern matching capabilities leverage quantum superposition to identify 
+               relevant states across multiple storage nodes simultaneously. Real-time adaptation 
+               mechanisms optimize search patterns based on usage statistics and access patterns.
 
             2. **State Mapping**
-               - Sophisticated indexing of quantum state space
-               - Multiple redundant mapping systems for reliability
-               - Dynamic optimization of access patterns
-               - Advanced error correction in state addressing
+               The system maintains sophisticated indexing of the quantum state space through multiple 
+               complementary mapping systems. Redundant mapping mechanisms ensure reliable state 
+               addressing even in the presence of local errors or disturbances. Dynamic optimization 
+               algorithms continuously adjust mapping patterns to improve access efficiency. Advanced 
+               error correction protocols maintain mapping integrity through multiple verification 
+               layers.
 
             ### Performance Characteristics
 
-            Our quantum Library of Babel implementation achieves exceptional performance metrics:
+            Our quantum Library of Babel implementation achieves exceptional performance metrics 
+            through sophisticated quantum-optical integration:
 
             1. **Storage Capacity**
-               - Theoretical infinite storage through quantum superposition
-               - Practical implementation achieving 10^15 states per node
-               - Multiple parallel access channels for high bandwidth
-               - Dynamic expansion of storage capacity
+               The system approaches theoretical infinite storage capacity through advanced quantum 
+               superposition techniques that enable multiple states to exist simultaneously in each 
+               storage location. Practical implementation achieves storage density of 10^15 states 
+               per node through sophisticated phase-space encoding methods. Multiple parallel access 
+               channels enable high-bandwidth operations while maintaining quantum coherence. Dynamic 
+               expansion capabilities allow the system to scale seamlessly as storage requirements 
+               grow.
 
             2. **Access Efficiency**
-               - Sub-microsecond state access through quantum channels
-               - Parallel search capabilities across multiple nodes
-               - Optimized routing through quantum pathways
-               - Real-time adaptation to access patterns
+               The architecture achieves sub-microsecond state access through optimized quantum 
+               channels that minimize transit time while maintaining coherence. Parallel search 
+               capabilities operate across multiple nodes simultaneously through quantum superposition 
+               effects. Sophisticated routing algorithms optimize access patterns based on usage 
+               statistics and quantum state relationships. Real-time adaptation mechanisms ensure 
+               consistent performance under varying load conditions.
 
             3. **Error Resilience**
-               - Multiple layers of quantum error correction
-               - Geometric protection of stored states
-               - Active monitoring and correction systems
-               - Redundant state encoding for reliability
+               Multiple layers of quantum error correction operate continuously to maintain data 
+               integrity across the entire system. Geometric protection mechanisms leverage the 
+               hexagonal lattice structure to prevent error propagation between adjacent nodes. 
+               Active monitoring systems detect and correct errors before they can affect stored 
+               quantum information. Redundant state encoding ensures reliable operation even in 
+               the presence of local disturbances.
+
+            ### Theoretical Foundations
+
+            The quantum Library of Babel implementation builds upon several fundamental principles 
+            of quantum mechanics and information theory:
+
+            1. **Quantum Superposition**
+               The system leverages quantum superposition to maintain multiple coherent states 
+               simultaneously in each storage location. This enables effective infinite storage 
+               capacity through continuous state space representation. Advanced phase control 
+               mechanisms maintain quantum coherence across multiple storage nodes.Sophisticated 
+               measurement techniques enable state readout without collapsing superposition states.
+
+            2. **Quantum Entanglement**
+               Entanglement relationships between adjacent nodes enable sophisticated error 
+               correction and state transfer mechanisms. The system maintains multiple entangled 
+               states simultaneously through advanced quantum control techniques. Entanglement 
+               networks provide natural error detection through non-local correlations. 
+               Sophisticated protocols maintain entanglement fidelity during system operations.
+
+            3. **Geometric Phase Effects**
+               The hexagonal lattice structure enables natural error correction through geometric 
+               phase relationships. Topological protection mechanisms prevent error propagation 
+               between adjacent nodes. Advanced phase control systems maintain coherent state 
+               relationships across the entire network. Multiple redundant phase relationships 
+               ensure reliable operation under varying conditions.
             """)
 
             # Display the visualization
@@ -1411,6 +2292,20 @@ def render_holographic_storage():
             if babel_viz:
                 st.plotly_chart(babel_viz, use_container_width=True)
 
+            st.markdown("""
+            ### Visualization Guide
+
+            The hexagonal visualization above represents our quantum Library of Babel's physical 
+            implementation. Each node (represented by a colored circle) functions as a quantum 
+            storage unit capable of maintaining multiple superposition states. The color gradient 
+            indicates the quantum state complexity, with brighter colors representing higher-dimensional 
+            state spaces. Connecting lines between nodes represent quantum channels that enable 
+            coherent state transfer and maintain entanglement relationships. The hexagonal 
+            arrangement optimizes connectivity while providing natural error correction through 
+            geometric phase relationships.
+            """)
+
+        
     except Exception as e:
         st.error(f"Error in holographic storage visualization: {str(e)}")
         return None
