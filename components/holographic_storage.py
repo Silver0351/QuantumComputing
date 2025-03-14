@@ -479,7 +479,9 @@ def create_thin_film_visualization():
                 y=[4, 3],
                 mode='lines',
                 line=dict(color='rgba(255,255,0,0.6)', width=2, dash='solid'),
-                showlegend=False
+                name='Incoming Light',
+                legendgroup='light',
+                showlegend=(x == x_start[0])
             ))
 
             # Reflected beam from top interface
@@ -488,7 +490,9 @@ def create_thin_film_visualization():
                 y=[3, 4],
                 mode='lines',
                 line=dict(color='rgba(255,140,0,0.6)', width=2, dash='dot'),
-                showlegend=False
+                name='Reflected',
+                legendgroup='reflected',
+                showlegend=(x == x_start[0])
             ))
 
             # Refracted beam in active layer
@@ -497,7 +501,9 @@ def create_thin_film_visualization():
                 y=[3, 2],
                 mode='lines',
                 line=dict(color='rgba(0,255,255,0.6)', width=2, dash='solid'),
-                showlegend=False
+                name='Refracted',
+                legendgroup='refracted',
+                showlegend=(x == x_start[0])
             ))
 
             # Internal reflection
@@ -506,7 +512,9 @@ def create_thin_film_visualization():
                 y=[2, 3],
                 mode='lines',
                 line=dict(color='rgba(0,255,255,0.4)', width=2, dash='dot'),
-                showlegend=False
+                name='Internal Reflection',
+                legendgroup='internal',
+                showlegend=(x == x_start[0])
             ))
 
         # Add interference pattern
@@ -521,7 +529,9 @@ def create_thin_film_visualization():
                 x=x, y=y1,
                 mode='lines',
                 line=dict(color='rgba(255,140,0,0.4)', width=1),
-                showlegend=False
+                name='Interference Pattern',
+                legendgroup='interference',
+                showlegend=(phase == 0)
             ))
             fig.add_trace(go.Scatter(
                 x=x, y=y2,
@@ -531,18 +541,19 @@ def create_thin_film_visualization():
             ))
 
         # Add quantum state indicators
-        for x_pos in [2.5, 5, 7.5]:
-            fig.add_trace(go.Scatter(
-                x=[x_pos], y=[2],
-                mode='markers',
-                marker=dict(
-                    size=12,
-                    color='rgba(255,255,255,0.8)',
-                    symbol='diamond',
-                    line=dict(color='rgba(255,255,255,0.5)', width=1)
-                ),
-                showlegend=False
-            ))
+        fig.add_trace(go.Scatter(
+            x=[2.5, 5, 7.5],
+            y=[2, 2, 2],
+            mode='markers',
+            marker=dict(
+                size=12,
+                color='rgba(255,255,255,0.8)',
+                symbol='diamond',
+                line=dict(color='rgba(255,255,255,0.5)', width=1)
+            ),
+            name='Quantum State Points',
+            showlegend=True
+        ))
 
         # Update layout with enhanced visibility
         fig.update_layout(
@@ -552,7 +563,17 @@ def create_thin_film_visualization():
             ),
             width=900,
             height=500,
-            showlegend=False,
+            showlegend=True,
+            legend=dict(
+                x=1.02,
+                y=0.98,
+                xanchor='left',
+                yanchor='top',
+                bgcolor='rgba(0,0,0,0.5)',
+                bordercolor='rgba(255,255,255,0.3)',
+                borderwidth=1,
+                font=dict(color='white', size=12),
+            ),
             xaxis=dict(
                 range=[-1, 11],
                 showgrid=False,
@@ -567,7 +588,7 @@ def create_thin_film_visualization():
             ),
             plot_bgcolor='black',
             paper_bgcolor='black',
-            margin=dict(l=100, r=40, t=60, b=40)
+            margin=dict(l=100, r=150, t=60, b=40)
         )
 
         return fig
@@ -720,9 +741,7 @@ def render_holographic_storage():
 
             - **Grid Structure**: The precise geometric arrangement enforces error-resistant encoding by 
               maintaining strict quantum state relationships. This structured approach allows for robust 
-              error correction and ensures data integrity even under challenging conditions.
-
-            - **Symmetric Patterns**: The carefully designed symmetry in the state space maintains quantum 
+              error correction and ensures data integrity even under challenging conditions.- **Symmetric Patterns**: The carefully designed symmetry in the state space maintains quantum 
               coherence through balanced state distributions and controlled interactions. This symmetry is 
               crucial for long-term data stability and reliable retrieval operations.
             """)
