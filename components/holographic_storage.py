@@ -677,16 +677,16 @@ def create_babel_visualization():
                     y = y1 + (y2-y1)*t + 0.2*np.sin(np.pi*t)*(z2-z1)/2
                     z = z1 + (z2-z1)*t + 0.2*np.sin(np.pi*t)*(x2-x1)/2
                     
-                    # Add quantum channel visualization with properly formatted color
-                    opacity = max(0.1, min(0.4, correlation))  # Limit opacity between 0.1 and 0.4
+                    # Add quantum channel visualization with proper color formatting
+                    alpha = max(0.1, min(0.4, correlation))
                     fig.add_trace(go.Scatter3d(
                         x=x, y=y, z=z,
                         mode='lines',
                         line=dict(
-                            color='white',
-                            width=2,
-                            opacity=opacity
+                            color=f'rgb(255,255,255)',
+                            width=correlation * 2
                         ),
+                        opacity=alpha,
                         showlegend=False
                     ))
 
