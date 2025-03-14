@@ -39,70 +39,44 @@ def render_holographic_storage():
             "Z₄ State Space", 
             "3D Network Structure",
             "Thin Film Interface",
-            "Library of Babel"  # New tab
+            "Library of Babel"
         ])
 
         # Library of Babel Tab
         with viz_tabs[4]:
+            st.write("Debug: Loading Library of Babel explanation")  # Debug message
+
             st.markdown("""
             ### Quantum Library of Babel - Tensor-Hash Integration Architecture
 
-            The visualization demonstrates our quantum Library of Babel's physical implementation, showcasing the sophisticated integration between our tensor network system and hash cache architecture:
+            Our quantum Library of Babel implementation leverages an advanced tensor-hash cache architecture:
 
-            #### Tensor-Hash Cache Synergy
-            The quantum tensor network (represented by spherical nodes) operates in concert with the hash cache system (square markers) to create a highly efficient quantum state management framework:
+            #### Tensor Network Implementation
+            - **Base Structure**: Hexagonal lattice quantum tensor network
+            - **Node Function**: Each node processes multiple quantum states simultaneously
+            - **State Management**: Dynamic tensor transformations handle state transitions
+            - **Coherence**: Topological protection through geometric phase relationships
 
-            1. **Quantum Tensor Network Structure**
-               The base hexagonal lattice forms our primary tensor network, where each node maintains quantum states in a high-dimensional tensor space. These tensors interact through sophisticated quantum channels that preserve state coherence while enabling rapid information transfer. The network's geometric arrangement optimizes quantum state preservation through topological protection, while the tensor interconnections enable parallel state processing and transformation.
+            #### Hash Cache System
+            - **Overlay Network**: Positioned above main tensor structure
+            - **Access Speed**: Quantum tunneling enables rapid state lookup
+            - **Error Correction**: Geometric phase relationships maintain data integrity
+            - **State Indexing**: Superposition of reference states for parallel access
 
-            2. **Hash Cache Integration**
-               The hash cache system exists as an overlay network positioned slightly above the main tensor structure, creating a quantum-classical bridge for rapid state access. Each hash node maintains a superposition of reference states that index multiple tensor configurations simultaneously. This elevated positioning allows the cache to exploit quantum tunneling effects for faster state lookup, while the geometric phase relationships between cache nodes enable error correction through redundant state encoding.
+            #### System Integration
+            - **Quantum-Classical Bridge**: Hash cache connects quantum and classical domains
+            - **Parallel Processing**: Multiple tensor paths enable concurrent operations
+            - **Adaptive Optimization**: Dynamic adjustment of cache and tensor connections
+            - **State Protection**: Redundant pathways ensure reliable preservation
 
-            3. **Dynamic State Management**
-               The system implements sophisticated state management through the interplay of tensors and hash caches:
-               - Tensor nodes (spheres) encode quantum states through multi-dimensional representations
-               - Hash cache points (squares) maintain quantum indices for rapid state location
-               - Quantum channels (connecting lines) enable coherent state transfer and entanglement maintenance
-               - Interpolation points (smaller markers) show quantum state transitions between layers
-
-            #### Operational Dynamics
-
-            1. **State Storage Process**
-               When storing quantum information:
-               - The tensor network determines optimal state encoding configurations
-               - Hash cache nodes dynamically update their reference states
-               - Geometric phase relationships maintain coherence across the structure
-               - Multiple redundant pathways ensure reliable state preservation
-
-            2. **Retrieval Mechanics**
-               During state retrieval:
-               - Hash cache nodes perform parallel quantum searches
-               - Tensor network paths optimize for shortest quantum routes
-               - Multiple cache levels enable hierarchical state access
-               - Quantum tunneling effects accelerate state location
-
-            3. **Adaptive Optimization**
-               The system continuously optimizes its structure:
-               - Hash cache density adapts to access patterns
-               - Tensor connections strengthen along frequently used paths
-               - State complexity determines node size and interaction strength
-               - Cache levels automatically adjust based on quantum state populations
-
-            #### Visualization Guide
-
-            1. **Network Elements**
-               - Spherical Nodes: Tensor network vertices maintaining quantum states
-               - Square Markers: Hash cache points for rapid state indexing
-               - White Lines: Primary quantum state transfer channels
-               - Blue Lines: Hash cache interconnections for parallel lookup
-               - Interpolation Points: State transition indicators between layers
-
-            2. **Visual Indicators**
-               - Node Size: Indicates quantum storage capacity
-               - Color Intensity: Represents state complexity
-               - Connection Brightness: Shows quantum correlation strength
-               - Geometric Pattern: Demonstrates topological protection structure
+            #### Real-Time Monitoring
+            - Continuous performance tracking via Bottom integration
+            - Real-time metrics for system optimization
+            - Adaptive resource allocation based on usage patterns
+            - Dynamic cache adjustment using performance data
             """)
+
+            st.write("Debug: Finished loading explanation")  # Debug message
 
             babel_viz = create_babel_visualization()
             if babel_viz:

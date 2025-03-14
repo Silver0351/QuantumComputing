@@ -1,5 +1,6 @@
 {pkgs}: {
   deps = [
+    pkgs.bottom
     pkgs.arrow-cpp
     pkgs.portaudio
     pkgs.libGLU
