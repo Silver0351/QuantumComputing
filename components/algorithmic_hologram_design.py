@@ -12,6 +12,7 @@ def create_tessellation_grid():
         points = []
         colors = []
         connections = []
+        node_labels = []  # Add labels for nodes
 
         # Create tessellated cube structure
         for x in range(n):
@@ -23,6 +24,9 @@ def create_tessellation_grid():
                     # Calculate state complexity for coloring
                     state = np.sin(x*np.pi/n) * np.cos(y*np.pi/n) * np.sin(z*np.pi/n)
                     colors.append(state)
+
+                    # Generate node label
+                    node_labels.append(f"Node ({x},{y},{z})<br>State: {state:.2f}")
 
                     # Add connections between adjacent points
                     idx = len(points) - 1
@@ -36,50 +40,113 @@ def create_tessellation_grid():
         points = np.array(points)
         connections = np.array(connections)
 
-        # Create figure
+        # Create figure with dark theme
         fig = go.Figure()
 
-        # Add vertices
+        # Add vertices with enhanced hover information
         fig.add_trace(go.Scatter3d(
             x=points[:, 0],
             y=points[:, 1],
             z=points[:, 2],
-            mode='markers',
+            mode='markers+text',
             marker=dict(
-                size=6,
+                size=8,
                 color=colors,
                 colorscale='Viridis',
-                opacity=0.8
+                opacity=0.8,
+                colorbar=dict(
+                    title="State Complexity",
+                    titleside="right",
+                    thickness=20,
+                    len=0.7
+                )
             ),
-            name='Vertices'
+            text=node_labels,
+            hoverinfo='text',
+            name='Storage Nodes'
         ))
 
-        # Add connections
-        for conn in connections:
+        # Add connections with hover info
+        for i, conn in enumerate(connections):
             fig.add_trace(go.Scatter3d(
                 x=[points[conn[0]][0], points[conn[1]][0]],
                 y=[points[conn[0]][1], points[conn[1]][1]],
                 z=[points[conn[0]][2], points[conn[1]][2]],
                 mode='lines',
-                line=dict(color='rgba(100,100,100,0.8)', width=2),
+                line=dict(color='rgba(100,200,255,0.6)', width=2),
+                hoverinfo='text',
+                hovertext=f'Data pathway {i}',
                 showlegend=False
             ))
 
-        # Update layout
+        # Add annotations to explain the visualization
+        annotations = [
+            dict(
+                showarrow=False,
+                x=0, y=0, z=5,
+                text="Quantum Storage Grid",
+                xanchor="left",
+                yanchor="bottom",
+                font=dict(color='white', size=16)
+            ),
+            dict(
+                showarrow=True,
+                x=4, y=4, z=4,
+                text="High Density Region",
+                arrowhead=2,
+                arrowsize=1,
+                arrowcolor='white',
+                font=dict(color='white')
+            )
+        ]
+
+        # Update layout with enhanced styling
         fig.update_layout(
             title=dict(
-                text="3D Tessellation Grid",
-                font=dict(color='white', size=24)
+                text="3D Tessellation Grid - Quantum Storage Architecture",
+                font=dict(color='white', size=24),
+                x=0.5,
+                y=0.95
             ),
             scene=dict(
-                xaxis=dict(showbackground=False, showgrid=False),
-                yaxis=dict(showbackground=False, showgrid=False),
-                zaxis=dict(showbackground=False, showgrid=False),
-                bgcolor='black'
+                xaxis=dict(
+                    title="X Dimension",
+                    showbackground=False,
+                    gridcolor='rgba(255,255,255,0.1)',
+                    showgrid=True
+                ),
+                yaxis=dict(
+                    title="Y Dimension",
+                    showbackground=False,
+                    gridcolor='rgba(255,255,255,0.1)',
+                    showgrid=True
+                ),
+                zaxis=dict(
+                    title="Z Dimension",
+                    showbackground=False,
+                    gridcolor='rgba(255,255,255,0.1)',
+                    showgrid=True
+                ),
+                bgcolor='black',
+                annotations=annotations
             ),
             paper_bgcolor='black',
             plot_bgcolor='black',
-            showlegend=False
+            showlegend=True,
+            legend=dict(
+                font=dict(color='white'),
+                bgcolor='rgba(0,0,0,0.5)'
+            ),
+            margin=dict(l=0, r=0, t=50, b=0)
+        )
+
+        # Add camera controls for better interactivity
+        fig.update_layout(
+            scene_camera=dict(
+                up=dict(x=0, y=0, z=1),
+                center=dict(x=0, y=0, z=0),
+                eye=dict(x=1.5, y=1.5, z=1.5)
+            )
         )
 
         return fig
@@ -90,7 +157,6 @@ def create_tessellation_grid():
 def create_fractal_pattern():
     """Create fractal pattern visualization for data encoding"""
     try:
-        # Generate Sierpinski triangle-like pattern
         def sierpinski(n, points):
             if n == 0:
                 return points
@@ -103,40 +169,86 @@ def create_fractal_pattern():
             new_points.append(points[-1])
             return sierpinski(n-1, new_points)
 
-        # Initial triangle
-        points = [(0,0), (1,0), (0.5, np.sqrt(3)/2)]
-        levels = 6
+        # Initial triangle with larger size
+        scale = 2
+        points = [(0,0), (scale,0), (scale/2, scale*np.sqrt(3)/2)]
+        levels = 7  # Increase detail level
         fractal_points = sierpinski(levels, points)
 
-        # Create figure
+        # Create figure with enhanced styling
         fig = go.Figure()
 
-        # Add fractal pattern
+        # Add fractal pattern with gradient coloring
         x = [p[0] for p in fractal_points]
         y = [p[1] for p in fractal_points]
+
+        # Calculate color values based on position
+        colors = [np.sin(2*np.pi*i/len(x)) for i in range(len(x))]
 
         fig.add_trace(go.Scatter(
             x=x,
             y=y,
             mode='lines',
             line=dict(
-                color='rgba(100,200,255,0.8)',
+                color=colors,
+                colorscale='Viridis',
                 width=1
             ),
-            fill='toself'
+            fill='toself',
+            hoverinfo='text',
+            hovertext=['Data Encoding Level ' + str(i % 7 + 1) for i in range(len(x))]
         ))
 
-        # Update layout
+        # Add annotations to explain the pattern
+        annotations = [
+            dict(
+                x=1,
+                y=1.5,
+                text="Self-Similar Data Structures",
+                showarrow=False,
+                font=dict(color='white', size=16)
+            ),
+            dict(
+                x=0.5,
+                y=0.5,
+                text="Recursive Patterns",
+                showarrow=True,
+                arrowhead=2,
+                arrowcolor='white',
+                font=dict(color='white')
+            )
+        ]
+
+        # Update layout with enhanced styling
         fig.update_layout(
             title=dict(
-                text="Fractal Pattern Encoding",
-                font=dict(color='white', size=24)
+                text="Fractal Pattern Encoding System",
+                font=dict(color='white', size=24),
+                x=0.5,
+                y=0.95
             ),
             paper_bgcolor='black',
             plot_bgcolor='black',
-            xaxis=dict(showgrid=False, zeroline=False, visible=False),
-            yaxis=dict(showgrid=False, zeroline=False, visible=False),
-            showlegend=False
+            xaxis=dict(
+                showgrid=False,
+                zeroline=False,
+                visible=False,
+                range=[-0.5, 2.5]
+            ),
+            yaxis=dict(
+                showgrid=False,
+                zeroline=False,
+                visible=False,
+                range=[-0.5, 2]
+            ),
+            showlegend=False,
+            annotations=annotations,
+            margin=dict(l=50, r=50, t=50, b=50),
+            hoverlabel=dict(
+                bgcolor="white",
+                font_size=12,
+                font_family="Arial"
+            )
         )
 
         return fig
@@ -689,7 +801,7 @@ def render_algorithmic_hologram():
 
             Our tensor block organization system implements a revolutionary approach to data structuring 
             that maximizes both storage efficiency and processing performance. Through careful analysis 
-            of data patterns and access characteristics, the system automatically determines optimal 
+            of data patternsand access characteristics, the system automatically determines optimal 
             block sizes and organizations. These modular data structures enable efficient parallel 
             processing by allowing multiple operations to proceed simultaneously on different blocks. 
             The system continuously monitors performance metrics and automatically adjusts block 
