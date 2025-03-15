@@ -171,8 +171,9 @@ def create_fractal_pattern():
         y_linear = np.sin(t_linear)
         z_linear = 0.5 * np.sin(3*t_linear)
 
-        # Create straight line segments
+        # Create straight line segments with convergence points
         for i in range(n_segments):
+            # Add line segment
             fig.add_trace(go.Scatter3d(
                 x=[x_linear[i], x_linear[(i+1)%n_segments]],
                 y=[y_linear[i], y_linear[(i+1)%n_segments]],
@@ -189,13 +190,12 @@ def create_fractal_pattern():
         # Hatori Algorithmic Interpolation (with straight fold lines)
         n_folds = 8  # Number of fold lines
         t_hatori = np.linspace(0, 2*np.pi, n_folds, endpoint=False)
-        x_points = 1.2 * np.cos(t_hatori)  # Increased scale for visibility
+        x_points = 1.2 * np.cos(t_hatori)  # Scaled for visibility
         y_points = 1.2 * np.sin(t_hatori)
         z_points = 0.5 * np.sin(3*t_hatori)
 
         # Create straight fold lines
         for i in range(n_folds):
-            # Connect points across the pattern
             for j in range(i + 1, n_folds):
                 fig.add_trace(go.Scatter3d(
                     x=[x_points[i], x_points[j]],
@@ -210,87 +210,86 @@ def create_fractal_pattern():
                     showlegend=i == 0 and j == 1
                 ))
 
-        # Knot Invariant Interpolation (straight segments with controlled variation)
-        n_knot = 12
-        t_knot = np.linspace(0, 2*np.pi, n_knot, endpoint=False)
-        x_knot = 1.4 * np.cos(t_knot)
+        # Knot Invariant Interpolation (smooth continuous curve)
+        t_knot = np.linspace(0, 2*np.pi, 200)  # More points for smoother curve
+        x_knot = 1.4 * np.cos(t_knot)  # Base circle
         y_knot = 1.4 * np.sin(t_knot)
-        z_knot = 0.7 * np.sin(2*t_knot)
-
-        for i in range(n_knot):
-            fig.add_trace(go.Scatter3d(
-                x=[x_knot[i], x_knot[(i+1)%n_knot]],
-                y=[y_knot[i], y_knot[(i+1)%n_knot]],
-                z=[z_knot[i], z_knot[(i+1)%n_knot]],
-                mode='lines',
-                line=dict(
-                    color='rgba(100,255,100,0.8)',
-                    width=3
-                ),
-                name='Knot Invariant Network' if i == 0 else None,
-                showlegend=i == 0
-            ))
-
-        # Nagel Point Network (Dynamic Weak Measurements)
-        for i in range(5):
-            phase = 2*np.pi*i/5
-            scale_factor = 0.9 - 0.1*i  # Gradually decrease scale for layered effect
-            x_nagel = scale_factor * np.cos(t_knot + phase)
-            y_nagel = scale_factor * np.sin(t_knot + phase)
-            z_nagel = scale_factor * np.sin(2*t_knot) + 0.2*i
-
-            fig.add_trace(go.Scatter3d(
-                x=x_nagel,
-                y=y_nagel,
-                z=z_nagel,
-                mode='lines',
-                line=dict(
-                    color='rgba(200,200,255,0.4)',
-                    width=2,
-                    dash='dot'
-                ),
-                name=f'Nagel Network Layer {i+1}'
-            ))
-
-        # Add triangulation points (adjusted for new scale)
-        theta = np.linspace(0, 2*np.pi, 3)
-        x_tri = 1.5 * np.cos(theta)
-        y_tri = 1.5 * np.sin(theta)
-        z_tri = np.zeros_like(theta)
+        z_knot = 0.7 * np.sin(2*t_knot)  # Smooth variation in z
 
         fig.add_trace(go.Scatter3d(
-            x=x_tri,
-            y=y_tri,
-            z=z_tri,
-            mode='markers+text',
-            marker=dict(
-                size=10,
-                color='white',
-                symbol='diamond'
+            x=x_knot,
+            y=y_knot,
+            z=z_knot,
+            mode='lines',
+            line=dict(
+                color='rgba(100,255,100,0.8)',
+                width=3
             ),
-            text=['T1', 'T2', 'T3'],
-            name='Triangulation Points'
+            name='Knot Invariant Network'
         ))
 
-        # Add dynamic measurement paths
-        for i in range(3):
-            t_measure = np.linspace(0, 1, 50)
-            x_measure = x_tri[i] + t_measure*(x_tri[(i+1)%3] - x_tri[i])
-            y_measure = y_tri[i] + t_measure*(y_tri[(i+1)%3] - y_tri[i])
-            z_measure = np.zeros_like(t_measure) + 0.3*np.sin(np.pi*t_measure)
+        # Add 4 main nodes with their Nagel points
+        node_positions = [
+            (1.0, 1.0, 0.5),
+            (-1.0, 1.0, 0.5),
+            (-1.0, -1.0, 0.5),
+            (1.0, -1.0, 0.5)
+        ]
 
+        for i, pos in enumerate(node_positions):
+            # Add main node
             fig.add_trace(go.Scatter3d(
-                x=x_measure,
-                y=y_measure,
-                z=z_measure,
-                mode='lines',
-                line=dict(
-                    color='rgba(255,255,255,0.5)',
-                    width=2,
-                    dash='dashdot'
+                x=[pos[0]],
+                y=[pos[1]],
+                z=[pos[2]],
+                mode='markers+text',
+                marker=dict(
+                    size=12,
+                    color='white',
+                    symbol='circle'
                 ),
-                name=f'Measurement Path {i+1}'
+                text=[f'Node {i+1}'],
+                name=f'Main Node {i+1}'
             ))
+
+            # Add 4 Nagel points around each main node
+            for j in range(4):
+                angle = j * np.pi/2
+                dx = 0.2 * np.cos(angle)
+                dy = 0.2 * np.sin(angle)
+
+                fig.add_trace(go.Scatter3d(
+                    x=[pos[0] + dx],
+                    y=[pos[1] + dy],
+                    z=[pos[2]],
+                    mode='markers+text',
+                    marker=dict(
+                        size=8,
+                        color='rgba(200,200,255,0.8)',
+                        symbol='diamond'
+                    ),
+                    text=[f'Shift {j+1}'],
+                    name=f'Nagel Point {i+1}-{j+1}'
+                ))
+
+                # Add dynamic path between Nagel points
+                if j < 3:
+                    next_angle = (j + 1) * np.pi/2
+                    next_dx = 0.2 * np.cos(next_angle)
+                    next_dy = 0.2 * np.sin(next_angle)
+
+                    fig.add_trace(go.Scatter3d(
+                        x=[pos[0] + dx, pos[0] + next_dx],
+                        y=[pos[1] + dy, pos[1] + next_dy],
+                        z=[pos[2], pos[2]],
+                        mode='lines',
+                        line=dict(
+                            color='rgba(200,200,255,0.4)',
+                            width=2,
+                            dash='dot'
+                        ),
+                        showlegend=False
+                    ))
 
         # Add annotations for clarity
         annotations = [
@@ -305,15 +304,6 @@ def create_fractal_pattern():
             ),
             dict(
                 x=1.2, y=1.2, z=0,
-                text="Hatori Fold Lines",
-                showarrow=True,
-                arrowhead=2,
-                arrowsize=1,
-                arrowcolor='white',
-                font=dict(color='white', size=14)
-            ),
-            dict(
-                x=-1.2, y=-1.2, z=0,
                 text="Nagel Point System",
                 showarrow=True,
                 arrowhead=2,
@@ -337,27 +327,27 @@ def create_fractal_pattern():
                     showbackground=False,
                     gridcolor='rgba(255,255,255,0.1)',
                     showgrid=True,
-                    range=[-2, 2]  # Adjusted range for new scaling
+                    range=[-2, 2]
                 ),
                 yaxis=dict(
                     title="Y Dimension",
                     showbackground=False,
                     gridcolor='rgba(255,255,255,0.1)',
                     showgrid=True,
-                    range=[-2, 2]  # Adjusted range for new scaling
+                    range=[-2, 2]
                 ),
                 zaxis=dict(
                     title="Z Dimension",
                     showbackground=False,
                     gridcolor='rgba(255,255,255,0.1)',
                     showgrid=True,
-                    range=[-2, 2]  # Adjusted range for new scaling
+                    range=[-2, 2]
                 ),
                 annotations=annotations,
                 camera=dict(
                     up=dict(x=0, y=0, z=1),
                     center=dict(x=0, y=0, z=0),
-                    eye=dict(x=2, y=2, z=2)  # Adjusted camera position for better view
+                    eye=dict(x=2, y=2, z=2)
                 ),
                 aspectmode='cube'
             ),
@@ -751,7 +741,7 @@ def render_algorithmic_hologram():
                priorities to make optimal routing decisions. Load balancing occurs automatically and 
                continuously, ensuring consistent performance under varying workloads.
 
-               The multi-level caching system implements a sophisticated hierarchy of cache levels, 
+               The multi-level caching systemimplements a sophisticated hierarchy of cache levels, 
                each optimized for different types of access patterns. Advanced prediction algorithms 
                preload frequently accessed data into appropriate cache levels, minimizing access 
                latency while maximizing hit rates. The cache system automatically adapts to changing 
@@ -812,7 +802,7 @@ def render_algorithmic_hologram():
                Our access speed of 10¹² bytes per second is made possible through the parallel nature of our 
                geometric storage system. Unlike traditional storage systems that must sequentially traverse data 
                structures, our system can instantly access any point in the geometric space. This capability, 
-               combined with our advanced caching algorithms and hardware acceleration, enables us to achieve 
+combined with our advanced caching algorithms and hardware acceleration, enables us to achieve 
                data transfer rates that were previously thought impossible.
 
                The remarkably low error rate of less than 10⁻¹⁵ is achieved through our sophisticated error 
@@ -992,6 +982,7 @@ def render_algorithmic_hologram():
             availability. Power management systems ensure efficient resource utilization 
             while maintaining performance targets.
             """)
+
 
     except Exception as e:
         st.error(f"Error in algorithmic hologram visualization: {str(e)}")
