@@ -224,7 +224,7 @@ def add_core_files(zf):
     """Add core application files to the zip file"""
     try:
         # Add multilingual translation module with latest working implementation
-        zf.writestr('components/multilingual_matrix.py', """
+        multilingual_content = '''
 import numpy as np
 import streamlit as st
 import plotly.graph_objects as go
@@ -325,7 +325,8 @@ class MultilingualMatrix:
             nn.ReLU(),
             nn.Linear(1024, 512)
         )
-""")
+'''
+        zf.writestr('components/multilingual_matrix.py', multilingual_content)
 
         current_dir = os.path.dirname(os.path.abspath(__file__))
         base_dir = os.path.dirname(current_dir)

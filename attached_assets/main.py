@@ -5,6 +5,7 @@ from components.bloch_visualizer import render_bloch_network, render_quantum_blo
 from components.holographic_calc import render_holographic_calc
 from components.quantum_compression import render_compression_demo
 from components.virtual_environment import render_virtual_environment
+from components.downloads_manager import render_downloads_section #Corrected import statement
 import logging
 import base64
 import zipfile
@@ -956,7 +957,7 @@ def render_quantum_states_section():
            - **Performance Metrics**:
              * Perfect coherence in quantum state transmission
              * Zero-lossdata transfer through phasepreservation
-             * Stealth operation via frequency masking
+             * Stealth operation viafrequency masking
              * Real-time statetransformation capability
 
         #### ⚡System Efficiency
