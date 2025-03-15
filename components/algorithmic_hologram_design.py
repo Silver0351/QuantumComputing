@@ -56,7 +56,6 @@ def create_tessellation_grid():
                 opacity=0.8,
                 colorbar=dict(
                     title="State Complexity",
-                    titleside="right",
                     thickness=20,
                     len=0.7
                 )
@@ -801,8 +800,7 @@ def render_algorithmic_hologram():
 
             Our tensor block organization system implements a revolutionary approach to data structuring 
             that maximizes both storage efficiency and processing performance. Through careful analysis 
-            of data patternsand access characteristics, the system automatically determines optimal 
-            block sizes and organizations. These modular data structures enable efficient parallel 
+            of data patternsand access characteristics, the system automatically determines optimalblock sizes and organizations. These modular data structures enable efficient parallel 
             processing by allowing multiple operations to proceed simultaneously on different blocks. 
             The system continuously monitors performance metrics and automatically adjusts block 
             configurations to maintain optimal efficiency.
