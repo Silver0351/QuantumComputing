@@ -14,7 +14,6 @@ dependencies = [
     "streamlit>=1.42.2",
     "torch>=2.6.0",
     "trafilatura>=2.0.0",
-    "transformers>=4.49.0",
     "twilio>=9.4.6",
     "plotly>=5.19.0",
     "sympy>=1.12",
@@ -1088,7 +1087,6 @@ trainer = [{ index = "pytorch-cpu", marker = "platform_system == 'Linux'" }]
 transformer-engine = [{ index = "pytorch-cpu", marker = "platform_system == 'Linux'" }]
 transformer-lens = [{ index = "pytorch-cpu", marker = "platform_system == 'Linux'" }]
 transformer-smaller-training-vocab = [{ index = "pytorch-cpu", marker = "platform_system == 'Linux'" }]
-transformers = [{ index = "pytorch-cpu", marker = "platform_system == 'Linux'" }]
 transformers-domain-adaptation = [{ index = "pytorch-cpu", marker = "platform_system == 'Linux'" }]
 transfusion-pytorch = [{ index = "pytorch-cpu", marker = "platform_system == 'Linux'" }]
 transparent-background = [{ index = "pytorch-cpu", marker = "platform_system == 'Linux'" }]
@@ -1161,3 +1159,4 @@ yta-general-utils = [{ index = "pytorch-cpu", marker = "platform_system == 'Linu
 zensvi = [{ index = "pytorch-cpu", marker = "platform_system == 'Linux'" }]
 zetascale = [{ index = "pytorch-cpu", marker = "platform_system == 'Linux'" }]
 zuko = [{ index = "pytorch-cpu", marker = "platform_system == 'Linux'" }]
+transformers = [{ index = "pytorch-cpu", marker = "platform_system == 'Linux'" }]
