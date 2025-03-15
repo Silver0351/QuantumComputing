@@ -154,139 +154,152 @@ def create_tessellation_grid():
         return None
 
 def create_fractal_pattern():
-    """Create fractal pattern visualization for data encoding"""
+    """Create enhanced fractal pattern visualization for multi-dimensional data encoding"""
     try:
-        def sierpinski(n, points):
+        # Base sierpinski pattern for each layer
+        def sierpinski_3d(n, points, layer=0):
             if n == 0:
                 return points
             new_points = []
             for i in range(len(points)-1):
                 p1 = points[i]
                 p2 = points[i+1]
-                mid = [(p1[0] + p2[0])/2, (p1[1] + p2[1])/2]
+                # Add z-coordinate for 3D layering
+                mid = [
+                    (p1[0] + p2[0])/2,
+                    (p1[1] + p2[1])/2,
+                    (p1[2] + p2[2])/2 + layer*0.1  # Slight elevation per layer
+                ]
                 new_points.extend([p1, mid])
             new_points.append(points[-1])
-            return sierpinski(n-1, new_points)
+            return sierpinski_3d(n-1, new_points, layer)
 
-        # Initial triangle with larger size
+        # Create multi-layered structure
         scale = 2
-        points = [(0,0), (scale,0), (scale/2, scale*np.sqrt(3)/2)]
-        levels = 7  # Increase detail level
-        fractal_points = sierpinski(levels, points)
+        layers = 3  # Number of environmental layers
+        levels = 6  # Fractal detail level
+        all_points = []
 
-        # Create figure with enhanced styling
+        # Generate points for each layer
+        for layer in range(layers):
+            base_points = [
+                [0, 0, layer*0.5],
+                [scale, 0, layer*0.5],
+                [scale/2, scale*np.sqrt(3)/2, layer*0.5]
+            ]
+            layer_points = sierpinski_3d(levels, base_points, layer)
+            all_points.extend(layer_points)
+
+        # Create figure with 3D capabilities
         fig = go.Figure()
 
-        # Add fractal pattern with gradient coloring
-        x = [p[0] for p in fractal_points]
-        y = [p[1] for p in fractal_points]
+        # Add base fractal layers
+        for layer in range(layers):
+            layer_start = layer * len(all_points)//layers
+            layer_end = (layer + 1) * len(all_points)//layers
 
-        # Add the main pattern
-        fig.add_trace(go.Scatter(
-            x=x,
-            y=y,
-            mode='lines',
-            line=dict(
-                color='rgba(100,200,255,0.8)',
-                width=1
-            ),
-            fill='toself',
-            hoverinfo='text',
-            hovertext=[f'Data Encoding Level {i % 7 + 1}<br>Self-Similar Pattern {i//7 + 1}' for i in range(len(x))],
-            name='Fractal Pattern'
-        ))
+            x = [p[0] for p in all_points[layer_start:layer_end]]
+            y = [p[1] for p in all_points[layer_start:layer_end]]
+            z = [p[2] for p in all_points[layer_start:layer_end]]
 
-        # Add explanatory annotations
+            # Add surface for each layer
+            fig.add_trace(go.Surface(
+                x=np.array(x).reshape(10, 10),
+                y=np.array(y).reshape(10, 10),
+                z=np.array(z).reshape(10, 10),
+                opacity=0.7,
+                colorscale='Viridis',
+                showscale=False,
+                name=f'Layer {layer+1}'
+            ))
+
+        # Add dynamic pathways between layers
+        for i in range(10):
+            pathway_x = [scale/2 + 0.2*np.cos(t) for t in np.linspace(0, 2*np.pi, 100)]
+            pathway_y = [scale/2 + 0.2*np.sin(t) for t in np.linspace(0, 2*np.pi, 100)]
+            pathway_z = [t/10 for t in range(100)]
+
+            fig.add_trace(go.Scatter3d(
+                x=pathway_x,
+                y=pathway_y,
+                z=pathway_z,
+                mode='lines',
+                line=dict(
+                    color='rgba(255,255,255,0.8)',
+                    width=2
+                ),
+                name=f'Dynamic Path {i+1}'
+            ))
+
+        # Add annotations for clarity
         annotations = [
             dict(
-                x=1,
-                y=2,
-                text="Fractal Pattern Encoding System",
-                showarrow=False,
-                font=dict(color='white', size=20),
-                xref="x",
-                yref="y"
-            ),
-            dict(
                 x=scale/2,
-                y=scale*np.sqrt(3)/4,
-                text="Self-Similar<br>Data Structures",
+                y=scale/2,
+                z=1.5,
+                text="Environmental Layers",
                 showarrow=True,
                 arrowhead=2,
                 arrowsize=1,
                 arrowcolor='white',
-                ax=40,
-                ay=-40,
                 font=dict(color='white', size=14)
             ),
             dict(
-                x=scale/4,
-                y=scale*np.sqrt(3)/8,
-                text="Recursive<br>Patterns",
+                x=0,
+                y=0,
+                z=0,
+                text="Tertiary Adjustment Paths",
                 showarrow=True,
                 arrowhead=2,
                 arrowsize=1,
                 arrowcolor='white',
-                ax=-40,
-                ay=-40,
-                font=dict(color='white', size=14)
-            ),
-            dict(
-                x=3*scale/4,
-                y=scale*np.sqrt(3)/8,
-                text="Data Encoding<br>Levels",
-                showarrow=True,
-                arrowhead=2,
-                arrowsize=1,
-                arrowcolor='white',
-                ax=40,
-                ay=-40,
                 font=dict(color='white', size=14)
             )
         ]
 
-        # Add level indicators
-        for i in range(3):
-            fig.add_annotation(
-                x=scale/2 + 0.3*(i-1),
-                y=scale*np.sqrt(3)/6,
-                text=f"Level {i+1}",
-                showarrow=False,
-                font=dict(color='rgba(100,200,255,0.8)', size=12)
-            )
-
-        # Update layout with enhanced styling
+        # Update layout with enhanced 3D styling
         fig.update_layout(
             title=dict(
-                text="Fractal Pattern Encoding System",
+                text="Multi-Dimensional Fractal Pattern Encoding System",
                 font=dict(color='white', size=24),
                 x=0.5,
                 y=0.95
             ),
+            scene=dict(
+                xaxis=dict(
+                    title="Spatial Dimension X",
+                    showbackground=False,
+                    gridcolor='rgba(255,255,255,0.1)',
+                    showgrid=True
+                ),
+                yaxis=dict(
+                    title="Spatial Dimension Y",
+                    showbackground=False,
+                    gridcolor='rgba(255,255,255,0.1)',
+                    showgrid=True
+                ),
+                zaxis=dict(
+                    title="Environmental Layer Depth",
+                    showbackground=False,
+                    gridcolor='rgba(255,255,255,0.1)',
+                    showgrid=True
+                ),
+                annotations=annotations,
+                camera=dict(
+                    up=dict(x=0, y=0, z=1),
+                    center=dict(x=0, y=0, z=0),
+                    eye=dict(x=1.5, y=1.5, z=1.5)
+                ),
+                aspectmode='cube'
+            ),
             paper_bgcolor='black',
             plot_bgcolor='black',
-            xaxis=dict(
-                showgrid=False,
-                zeroline=False,
-                visible=False,
-                range=[-0.5, 2.5]
+            showlegend=True,
+            legend=dict(
+                font=dict(color='white'),
+                bgcolor='rgba(0,0,0,0.5)'
             ),
-            yaxis=dict(
-                showgrid=False,
-                zeroline=False,
-                visible=False,
-                range=[-0.5, 2.5],
-                scaleanchor="x",
-                scaleratio=1
-            ),
-            showlegend=False,
-            annotations=annotations,
-            margin=dict(l=50, r=50, t=50, b=50),
-            hoverlabel=dict(
-                bgcolor="white",
-                font_size=12,
-                font_family="Arial"
-            )
+            margin=dict(l=0, r=0, t=50, b=0)
         )
 
         return fig
@@ -776,8 +789,7 @@ def render_algorithmic_hologram():
                The linear resource scaling capability of our system is achieved through careful architectural 
                design that maintains perfect balance as the system grows. When new resources are added, they 
                are seamlessly integrated into the existing geometric structure, maintaining all mathematical 
-               relationships and performance characteristics. This approach ensures that system performance 
-               scales predictably with resource addition.
+               relationships and performance characteristics. This approach ensures that systemperformance scales predictably with resource addition.
 
                Our exponential performance improvement characteristic comes from the synergistic effects of 
                our geometric processing architecture. As the system grows, the number of potential parallel 
