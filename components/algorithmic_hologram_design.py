@@ -210,12 +210,17 @@ def create_fractal_pattern():
                     showlegend=i == 0 and j == 1
                 ))
 
-        # Knot Invariant Interpolation (smooth continuous curve)
-        t_knot = np.linspace(0, 2*np.pi, 200)  # More points for smoother curve
-        x_knot = 1.4 * np.cos(t_knot)  # Base circle
-        y_knot = 1.4 * np.sin(t_knot)
-        z_knot = 0.7 * np.sin(2*t_knot)  # Smooth variation in z
+        # Knot Invariant Interpolation with OAM-like properties
+        t_knot = np.linspace(0, 4*np.pi, 200)  # Extended range for helical structure
+        l = 2  # OAM mode number
+        r = 1.4  # Radius
 
+        # Create helical OAM-like structure with storage capacity visualization
+        x_knot = r * np.cos(t_knot)
+        y_knot = r * np.sin(t_knot)
+        z_knot = 0.7 * np.sin(l*t_knot)  # Helical phase structure
+
+        # Add main knot path with OAM characteristics
         fig.add_trace(go.Scatter3d(
             x=x_knot,
             y=y_knot,
@@ -227,6 +232,66 @@ def create_fractal_pattern():
             ),
             name='Knot Invariant Network'
         ))
+
+        # Add storage vortex visualization
+        for phase in np.linspace(0, 2*np.pi, 8):
+            r_phase = np.linspace(0.2, 1.4, 50)
+            t_phase = t_knot[:50] + phase
+
+            x_phase = r_phase * np.cos(t_phase)
+            y_phase = r_phase * np.sin(t_phase)
+            z_phase = 0.3 * np.sin(l*t_phase)
+
+            # Add storage vortex paths
+            fig.add_trace(go.Scatter3d(
+                x=x_phase,
+                y=y_phase,
+                z=z_phase,
+                mode='lines',
+                line=dict(
+                    color='rgba(100,255,100,0.2)',
+                    width=2
+                ),
+                showlegend=False
+            ))
+
+            # Add storage points at vortex intersections
+            fig.add_trace(go.Scatter3d(
+                x=[x_phase[-1]],
+                y=[y_phase[-1]],
+                z=[z_phase[-1]],
+                mode='markers',
+                marker=dict(
+                    size=6,
+                    color='rgba(100,255,100,1)',
+                    symbol='circle',
+                    line=dict(color='white', width=1)
+                ),
+                name='Storage Vortex' if phase == 0 else None,
+                showlegend=phase == 0
+            ))
+
+        # Add OAM-based storage annotations
+        annotations = [
+            dict(
+                x=0, y=0, z=2,
+                text="OAM Storage Network",
+                showarrow=True,
+                arrowhead=2,
+                arrowsize=1,
+                arrowcolor='white',
+                font=dict(color='white', size=14)
+            ),
+            dict(
+                x=1.4, y=0, z=0,
+                text="Phase Vortex\nStorage Points",
+                showarrow=True,
+                arrowhead=2,
+                arrowsize=1,
+                arrowcolor='white',
+                font=dict(color='white', size=14)
+            )
+        ]
 
         # Add 4 main nodes with their Nagel points
         node_positions = [
@@ -290,6 +355,14 @@ def create_fractal_pattern():
                         ),
                         showlegend=False
                     ))
+
+        # Update scene with new annotations
+        fig.update_layout(
+            scene=dict(
+                annotations=annotations + fig.layout.scene.annotations
+            )
+        )
+
 
         # Add annotations for clarity
         annotations = [
@@ -741,7 +814,7 @@ def render_algorithmic_hologram():
                priorities to make optimal routing decisions. Load balancing occurs automatically and 
                continuously, ensuring consistent performance under varying workloads.
 
-               The multi-level caching systemimplements a sophisticated hierarchy of cache levels, 
+               The multi-level caching systemimplements a sophisticated hierarchy of cache levels,
                each optimized for different types of access patterns. Advanced prediction algorithms 
                preload frequently accessed data into appropriate cache levels, minimizing access 
                latency while maximizing hit rates. The cache system automatically adapts to changing 
@@ -770,7 +843,7 @@ def render_algorithmic_hologram():
                Real-time issue identification is achieved through continuous monitoring and analysis 
                of system behavior. Advanced pattern recognition algorithms detect anomalies that 
                might indicate problems, enabling rapid response to developing issues. The system 
-               maintains a comprehensive history of system behavior, making it possible to identify 
+               maintains acomprehensive history of system behavior, making it possible to identify 
                long-term trends and predict potential future issues.
 
                AI-driven system optimization continuously analyzes system performance and automatically 
@@ -802,7 +875,7 @@ def render_algorithmic_hologram():
                Our access speed of 10¹² bytes per second is made possible through the parallel nature of our 
                geometric storage system. Unlike traditional storage systems that must sequentially traverse data 
                structures, our system can instantly access any point in the geometric space. This capability, 
-combined with our advanced caching algorithms and hardware acceleration, enables us to achieve 
+               combined with our advanced caching algorithms and hardware acceleration, enables us to achieve 
                data transfer rates that were previously thought impossible.
 
                The remarkably low error rate of less than 10⁻¹⁵ is achieved through our sophisticated error 
@@ -823,7 +896,7 @@ combined with our advanced caching algorithms and hardware acceleration, enables
                enabled by our geometric processing architecture. Each operation can be performed simultaneously 
                across multiple dimensions of the geometric space, allowing us to process vast amounts of data 
                in parallel. This capability is further enhanced by our hardware acceleration units, which are 
-               specifically designed tooptimize geometric calculations.
+               specifically designed to optimize geometric calculations.
 
                Our sub-microsecond latency is made possible through our innovative approach to data organization. 
                By encoding information in geometric relationships, we eliminate the need for traditional data 
@@ -839,7 +912,7 @@ combined with our advanced caching algorithms and hardware acceleration, enables
 
                Our energy efficiency of 10⁻⁶ joules per bit represents a significant advancement in sustainable 
                computing. This extraordinary efficiency is achieved through our geometric approach to data 
-               processing, which minimizes thephysical operations required for each computation. By leveraging 
+               processing, which minimizes the physical operations required for each computation. By leveraging 
                natural mathematical relationships, we can perform complex operations with minimal energy 
                expenditure.
 
@@ -849,7 +922,7 @@ combined with our advanced caching algorithms and hardware acceleration, enables
                The linear resource scaling capability of our system is achieved through careful architectural 
                design that maintains perfect balance as the system grows. When new resources are added, they 
                are seamlessly integrated into the existing geometric structure, maintaining all mathematical 
-               relationships and performance characteristics. This approach ensures that systemperformance scales predictably with resource addition.
+               relationships and performance characteristics. This approach ensures that system performance scales predictably with resource addition.
 
                Our exponential performance improvement characteristic comes from the synergistic effects of 
                our geometric processing architecture. As the system grows, the number of potential parallel 
@@ -874,7 +947,7 @@ combined with our advanced caching algorithms and hardware acceleration, enables
                adjusts memory allocation based on data complexity and access patterns, ensuring that 
                memory resources are used in the most efficient manner possible.
 
-               Our efficient processor usage is maintainedthrough sophisticated scheduling algorithms 
+               Our efficient processor usage is maintained through sophisticated scheduling algorithms 
                that leverage geometric relationships to optimize task distribution. The system can 
                identify opportunities for parallel processing and automatically distribute tasks across 
                available processors in a way that maximizes throughput while minimizing resource 
@@ -912,7 +985,8 @@ combined with our advanced caching algorithms and hardware acceleration, enables
 
             Our tensor block organization system implements a revolutionary approach to data structuring 
             that maximizes both storage efficiency and processing performance. Through careful analysis 
-            of data patternsand access characteristics, the system automatically determines optimalblock sizes and organizations. These modular data structuresenable efficient parallel 
+            of data patterns and access characteristics, the system automatically determines optimal 
+            block sizes and organizations. These modular data structures enable efficient parallel 
             processing by allowing multiple operations to proceed simultaneously on different blocks. 
             The system continuously monitors performance metrics and automatically adjusts block 
             configurations to maintain optimal efficiency.
