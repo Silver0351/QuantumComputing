@@ -178,25 +178,27 @@ def create_fractal_pattern():
         scale = 2
         layers = 3  # Number of environmental layers
         levels = 6  # Fractal detail level
+        grid_size = 8  # Adjusted grid size for proper reshaping
         all_points = []
+
+        # Generate base grid for each layer
+        x = np.linspace(0, scale, grid_size)
+        y = np.linspace(0, scale*np.sqrt(3)/2, grid_size)
+        X, Y = np.meshgrid(x, y)
 
         # Generate points for each layer
         for layer in range(layers):
-            base_points = [
-                [0, 0, layer*0.5],
-                [scale, 0, layer*0.5],
-                [scale/2, scale*np.sqrt(3)/2, layer*0.5]
-            ]
-            layer_points = sierpinski_3d(levels, base_points, layer)
-            all_points.extend(layer_points)
+            Z = np.ones_like(X) * layer*0.5
+            layer_points = np.dstack([X, Y, Z]).reshape(-1, 3)
+            all_points.extend(layer_points.tolist())
 
         # Create figure with 3D capabilities
         fig = go.Figure()
 
         # Add base fractal layers
         for layer in range(layers):
-            layer_start = layer * len(all_points)//layers
-            layer_end = (layer + 1) * len(all_points)//layers
+            layer_start = layer * grid_size * grid_size
+            layer_end = (layer + 1) * grid_size * grid_size
 
             x = [p[0] for p in all_points[layer_start:layer_end]]
             y = [p[1] for p in all_points[layer_start:layer_end]]
@@ -204,20 +206,22 @@ def create_fractal_pattern():
 
             # Add surface for each layer
             fig.add_trace(go.Surface(
-                x=np.array(x).reshape(10, 10),
-                y=np.array(y).reshape(10, 10),
-                z=np.array(z).reshape(10, 10),
+                x=np.array(x).reshape(grid_size, grid_size),
+                y=np.array(y).reshape(grid_size, grid_size),
+                z=np.array(z).reshape(grid_size, grid_size),
                 opacity=0.7,
                 colorscale='Viridis',
                 showscale=False,
-                name=f'Layer {layer+1}'
+                name=f'Environmental Layer {layer+1}'
             ))
 
         # Add dynamic pathways between layers
-        for i in range(10):
-            pathway_x = [scale/2 + 0.2*np.cos(t) for t in np.linspace(0, 2*np.pi, 100)]
-            pathway_y = [scale/2 + 0.2*np.sin(t) for t in np.linspace(0, 2*np.pi, 100)]
-            pathway_z = [t/10 for t in range(100)]
+        for i in range(5):  # Reduced number of pathways for clarity
+            t = np.linspace(0, 2*np.pi, 100)
+            r = 0.2 + 0.1*np.sin(3*t)  # Variable radius for more interesting paths
+            pathway_x = scale/2 + r*np.cos(t)
+            pathway_y = scale/2 + r*np.sin(t)
+            pathway_z = np.linspace(0, layers*0.5, 100)  # Span all layers
 
             fig.add_trace(go.Scatter3d(
                 x=pathway_x,
@@ -228,7 +232,7 @@ def create_fractal_pattern():
                     color='rgba(255,255,255,0.8)',
                     width=2
                 ),
-                name=f'Dynamic Path {i+1}'
+                name=f'Tertiary Adjustment Path {i+1}'
             ))
 
         # Add annotations for clarity
@@ -236,7 +240,7 @@ def create_fractal_pattern():
             dict(
                 x=scale/2,
                 y=scale/2,
-                z=1.5,
+                z=layers*0.5,
                 text="Environmental Layers",
                 showarrow=True,
                 arrowhead=2,
@@ -779,7 +783,7 @@ def render_algorithmic_hologram():
 
                Our energy efficiency of 10⁻⁶ joules per bit represents a significant advancement in sustainable 
                computing. This extraordinary efficiency is achieved through our geometric approach to data 
-               processing, which minimizes the physical operations required for each computation. By leveraging 
+               processing, which minimizes thephysical operations required for each computation. By leveraging 
                natural mathematical relationships, we can perform complex operations with minimal energy 
                expenditure.
 
