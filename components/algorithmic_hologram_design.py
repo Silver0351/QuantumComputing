@@ -171,9 +171,8 @@ def create_fractal_pattern():
         y_linear = np.sin(t_linear)
         z_linear = 0.5 * np.sin(3*t_linear)
 
-        # Create straight line segments with convergence points
+        # Create straight line segments
         for i in range(n_segments):
-            # Add line segment
             fig.add_trace(go.Scatter3d(
                 x=[x_linear[i], x_linear[(i+1)%n_segments]],
                 y=[y_linear[i], y_linear[(i+1)%n_segments]],
@@ -183,32 +182,9 @@ def create_fractal_pattern():
                     color='rgba(100,200,255,0.8)',
                     width=3
                 ),
-                name='Linear Interpolation Network' if i == 0 else None,
-                showlegend=i == 0
+                name='Linear Interpolation Network',
+                showlegend=True if i == 0 else False
             ))
-
-        # Hatori Algorithmic Interpolation (with straight fold lines)
-        n_folds = 8  # Number of fold lines
-        t_hatori = np.linspace(0, 2*np.pi, n_folds, endpoint=False)
-        x_points = 1.2 * np.cos(t_hatori)  # Scaled for visibility
-        y_points = 1.2 * np.sin(t_hatori)
-        z_points = 0.5 * np.sin(3*t_hatori)
-
-        # Create straight fold lines
-        for i in range(n_folds):
-            for j in range(i + 1, n_folds):
-                fig.add_trace(go.Scatter3d(
-                    x=[x_points[i], x_points[j]],
-                    y=[y_points[i], y_points[j]],
-                    z=[z_points[i], z_points[j]],
-                    mode='lines',
-                    line=dict(
-                        color='rgba(255,100,100,0.8)',
-                        width=2
-                    ),
-                    name='Hatori Fold Line' if i == 0 and j == 1 else None,
-                    showlegend=i == 0 and j == 1
-                ))
 
         # Knot Invariant Interpolation with OAM-like properties
         t_knot = np.linspace(0, 4*np.pi, 200)  # Extended range for helical structure
@@ -230,7 +206,8 @@ def create_fractal_pattern():
                 color='rgba(100,255,100,0.8)',
                 width=3
             ),
-            name='Knot Invariant Network'
+            name='Knot Invariant Network',
+            showlegend=True
         ))
 
         # Add storage vortex visualization
@@ -267,31 +244,9 @@ def create_fractal_pattern():
                     symbol='circle',
                     line=dict(color='white', width=1)
                 ),
-                name='Storage Vortex' if phase == 0 else None,
-                showlegend=phase == 0
+                name='Storage Vortex',
+                showlegend=True if phase == 0 else False
             ))
-
-        # Add OAM-based storage annotations
-        annotations = [
-            dict(
-                x=0, y=0, z=2,
-                text="OAM Storage Network",
-                showarrow=True,
-                arrowhead=2,
-                arrowsize=1,
-                arrowcolor='white',
-                font=dict(color='white', size=14)
-            ),
-            dict(
-                x=1.4, y=0, z=0,
-                text="Phase Vortex\nStorage Points",
-                showarrow=True,
-                arrowhead=2,
-                arrowsize=1,
-                arrowcolor='white',
-                font=dict(color='white', size=14)
-            )
-        ]
 
         # Add 4 main nodes with their Nagel points
         node_positions = [
@@ -314,7 +269,8 @@ def create_fractal_pattern():
                     symbol='circle'
                 ),
                 text=[f'Node {i+1}'],
-                name=f'Main Node {i+1}'
+                name=f'Main Node {i+1}',
+                showlegend=True
             ))
 
             # Add 4 Nagel points around each main node
@@ -334,7 +290,8 @@ def create_fractal_pattern():
                         symbol='diamond'
                     ),
                     text=[f'Shift {j+1}'],
-                    name=f'Nagel Point {i+1}-{j+1}'
+                    name=f'Nagel Point {i+1}-{j+1}',
+                    showlegend=True if i == 0 and j == 0 else False
                 ))
 
                 # Add dynamic path between Nagel points
@@ -356,19 +313,20 @@ def create_fractal_pattern():
                         showlegend=False
                     ))
 
-        # Update scene with new annotations
-        fig.update_layout(
-            scene=dict(
-                annotations=annotations + fig.layout.scene.annotations
-            )
-        )
-
-
-        # Add annotations for clarity
+        # Add annotations
         annotations = [
             dict(
                 x=0, y=0, z=2,
-                text="Interpolation Networks",
+                text="OAM Storage Network",
+                showarrow=True,
+                arrowhead=2,
+                arrowsize=1,
+                arrowcolor='white',
+                font=dict(color='white', size=14)
+            ),
+            dict(
+                x=1.4, y=0, z=0,
+                text="Phase Vortex\nStorage Points",
                 showarrow=True,
                 arrowhead=2,
                 arrowsize=1,
@@ -849,7 +807,7 @@ def render_algorithmic_hologram():
                AI-driven system optimization continuously analyzes system performance and automatically 
                adjusts configuration parameters to maximize efficiency. Machine learning algorithms 
                identify complex patterns in system behavior and develop optimization strategies that 
-               would be impossible to discover manually. This autonomous optimization ensures that               the system maintains peak performance with minimal human intervention.
+               would be impossible to discover manually. This autonomousoptimization ensures that the system maintains peak performance with minimal human intervention.
             """)
 
 
