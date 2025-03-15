@@ -159,7 +159,7 @@ def create_fractal_pattern():
         # Create the base figure
         fig = go.Figure()
 
-        # Define main intersection points first
+        # Define main intersection points first (P_n points)
         main_positions = [
             (1.2*np.cos(0), 1.2*np.sin(0), 0.5),
             (1.2*np.cos(np.pi/2), 1.2*np.sin(np.pi/2), 0.5),
@@ -183,10 +183,10 @@ def create_fractal_pattern():
                     width=3
                 ),
                 name='Linear Interpolation Network',
-                showlegend=True if i == 0 else False
+                showlegend=(i == 0)
             ))
 
-        # Hatori Axiom Interpolations through intersection points
+        # Hatori Axiom Interpolations through main nodes
         for i, start in enumerate(main_positions):
             for j, end in enumerate(main_positions[i+1:], i+1):
                 # Add Hatori fold line
@@ -200,10 +200,31 @@ def create_fractal_pattern():
                         width=2
                     ),
                     name='Hatori Fold Line',
-                    showlegend=True if i == 0 and j == 1 else False
+                    showlegend=(i == 0 and j == 1)
                 ))
 
-        # Knot Invariant Interpolation (piecewise through nodes)
+        # Add secondary black nodes at intermediate positions
+        angles = [np.pi/4, 3*np.pi/4, 5*np.pi/4, 7*np.pi/4]  # Fixed angles for secondary nodes
+        for angle in angles:
+            x = 1.2 * np.cos(angle)
+            y = 1.2 * np.sin(angle)
+            z = 0.5 * np.sin(3*angle)
+
+            fig.add_trace(go.Scatter3d(
+                x=[x],
+                y=[y],
+                z=[z],
+                mode='markers',
+                marker=dict(
+                    size=6,
+                    color='black',
+                    symbol='circle'
+                ),
+                name='Secondary Node',
+                showlegend=(angle == angles[0])
+            ))
+
+        # Knot Invariant Network (piecewise through nodes)
         for i in range(len(main_positions)):
             start = main_positions[i]
             end = main_positions[(i+1)%len(main_positions)]
@@ -225,29 +246,8 @@ def create_fractal_pattern():
                     width=3
                 ),
                 name='Knot Invariant Network',
-                showlegend=True if i == 0 else False
+                showlegend=(i == 0)
             ))
-
-        # Add secondary black nodes at intermediate positions
-        for angle in np.linspace(0, 2*np.pi, 8, endpoint=False):
-            if not any(np.isclose(angle%(2*np.pi), np.array([0, np.pi/2, np.pi, 3*np.pi/2])%(2*np.pi))):
-                x = 1.2 * np.cos(angle)
-                y = 1.2 * np.sin(angle)
-                z = 0.5 * np.sin(3*angle)
-
-                fig.add_trace(go.Scatter3d(
-                    x=[x],
-                    y=[y],
-                    z=[z],
-                    mode='markers',
-                    marker=dict(
-                        size=6,
-                        color='black',
-                        symbol='circle'
-                    ),
-                    name='Secondary Node',
-                    showlegend=angle == np.pi/4
-                ))
 
         # Add main nodes and their Nagel points
         for i, pos in enumerate(main_positions):
@@ -262,9 +262,9 @@ def create_fractal_pattern():
                     color='white',
                     symbol='square'
                 ),
-                text=[f'P_n'],
+                text=['P_n'],
                 name='Main Node',
-                showlegend=True if i == 0 else False
+                showlegend=(i == 0)
             ))
 
             # Add 7 Nagel points (P_c,j) around each main node
@@ -285,7 +285,7 @@ def create_fractal_pattern():
                     ),
                     text=[f'P_c,{j+1}'],
                     name='Nagel Point',
-                    showlegend=True if i == 0 and j == 0 else False
+                    showlegend=(i == 0 and j == 0)
                 ))
 
                 # Add directional paths between Nagel points
@@ -307,7 +307,7 @@ def create_fractal_pattern():
                         showlegend=False
                     ))
 
-                    # Add small black markers for direction
+                    # Add small black marker for direction
                     fig.add_trace(go.Scatter3d(
                         x=[pos[0] + next_dx],
                         y=[pos[1] + next_dy],
@@ -321,7 +321,7 @@ def create_fractal_pattern():
                         showlegend=False
                     ))
 
-        # Update layout
+        # Update layout with enhanced styling
         fig.update_layout(
             title=dict(
                 text="Multi-Network Interpolation System",
@@ -411,6 +411,7 @@ def render_algorithmic_hologram():
 
             #### Core Concepts
             1. **Quantum-Inspired Grid Structure**
+
 
                The dynamic node allocation system represents a fundamental breakthrough in data storage architecture. 
                By continuously monitoring data complexity patterns, the system automatically adjusts its node density 
@@ -783,6 +784,7 @@ def render_algorithmic_hologram():
                would be impossible to discover manually. This autonomous optimization ensures that the system maintains peak performance with minimal human intervention.
             """)
 
+
         # Performance Analysis Tab
         with tabs[3]:
             st.markdown("""
@@ -799,7 +801,7 @@ def render_algorithmic_hologram():
                efficiency. This extraordinary level of compression is achieved through our innovative geometric 
                encoding system that leverages quantum-inspired algorithms to identify and exploit mathematical 
                relationships within the data. By mapping information onto multi-dimensional geometric structures, 
-               we can represent vast amounts of data using minimal physical storagespace while maintaining 
+               we can represent vast amountsof data using minimal physical storage space while maintaining 
                perfect reconstruction capabilities.
 
                Our access speed of 10¹² bytes per second is made possible through the parallel nature of our 
