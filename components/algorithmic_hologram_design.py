@@ -159,24 +159,24 @@ def create_fractal_pattern():
         # Create the base figure
         fig = go.Figure()
 
-        # Setup parameters
-        scale = 2
-        n_points = 100
-        t = np.linspace(0, 2*np.pi, n_points)
+        # Define main intersection points first
+        main_positions = [
+            (1.2*np.cos(0), 1.2*np.sin(0), 0.5),
+            (1.2*np.cos(np.pi/2), 1.2*np.sin(np.pi/2), 0.5),
+            (1.2*np.cos(np.pi), 1.2*np.sin(np.pi), 0.5),
+            (1.2*np.cos(3*np.pi/2), 1.2*np.sin(3*np.pi/2), 0.5)
+        ]
 
-        # Linear Interpolation Network (straight lines)
-        n_segments = 8
-        t_linear = np.linspace(0, 2*np.pi, n_segments, endpoint=False)
-        x_linear = np.cos(t_linear)
-        y_linear = np.sin(t_linear)
-        z_linear = 0.5 * np.sin(3*t_linear)
+        # Linear Interpolation Network through main nodes
+        for i in range(len(main_positions)):
+            start = main_positions[i]
+            end = main_positions[(i+1)%len(main_positions)]
 
-        # Create straight line segments
-        for i in range(n_segments):
+            # Add linear path
             fig.add_trace(go.Scatter3d(
-                x=[x_linear[i], x_linear[(i+1)%n_segments]],
-                y=[y_linear[i], y_linear[(i+1)%n_segments]],
-                z=[z_linear[i], z_linear[(i+1)%n_segments]],
+                x=[start[0], end[0]],
+                y=[start[1], end[1]],
+                z=[start[2], end[2]],
                 mode='lines',
                 line=dict(
                     color='rgba(100,200,255,0.8)',
@@ -186,36 +186,14 @@ def create_fractal_pattern():
                 showlegend=True if i == 0 else False
             ))
 
-        # Hatori Axiom Interpolations
-        n_folds = 8  # Number of fold lines
-        t_hatori = np.linspace(0, 2*np.pi, n_folds, endpoint=False)
-        x_points = 1.2 * np.cos(t_hatori)  # Scaled for visibility
-        y_points = 1.2 * np.sin(t_hatori)
-        z_points = 0.5 * np.sin(3*t_hatori)
-
-        # Create Hatori fold pattern
-        for i in range(n_folds):
-            # Add black nodes at intersection points
-            fig.add_trace(go.Scatter3d(
-                x=[x_points[i]],
-                y=[y_points[i]],
-                z=[z_points[i]],
-                mode='markers',
-                marker=dict(
-                    size=6,
-                    color='black',
-                    symbol='circle'
-                ),
-                name='Secondary Node',
-                showlegend=True if i == 0 else False
-            ))
-
-            # Connect points across the pattern
-            for j in range(i + 1, n_folds):
+        # Hatori Axiom Interpolations through intersection points
+        for i, start in enumerate(main_positions):
+            for j, end in enumerate(main_positions[i+1:], i+1):
+                # Add Hatori fold line
                 fig.add_trace(go.Scatter3d(
-                    x=[x_points[i], x_points[j]],
-                    y=[y_points[i], y_points[j]],
-                    z=[z_points[i], z_points[j]],
+                    x=[start[0], end[0]],
+                    y=[start[1], end[1]],
+                    z=[start[2], end[2]],
                     mode='lines',
                     line=dict(
                         color='rgba(255,100,100,0.8)',
@@ -225,62 +203,55 @@ def create_fractal_pattern():
                     showlegend=True if i == 0 and j == 1 else False
                 ))
 
-        # Knot Invariant Interpolation with OAM-like properties
-        t_knot = np.linspace(0, 4*np.pi, 200)  # Extended range for helical structure
-        l = 2  # OAM mode number
-        r = 1.4  # Radius
+        # Knot Invariant Interpolation (piecewise through nodes)
+        for i in range(len(main_positions)):
+            start = main_positions[i]
+            end = main_positions[(i+1)%len(main_positions)]
+            n_points = 50
 
-        # Create helical OAM-like structure
-        x_knot = r * np.cos(t_knot)
-        y_knot = r * np.sin(t_knot)
-        z_knot = 0.7 * np.sin(l*t_knot)  # Helical phase structure
+            # Create smooth curve through nodes
+            t = np.linspace(0, 1, n_points)
+            x = start[0] + (end[0] - start[0])*t + 0.2*np.sin(2*np.pi*t)
+            y = start[1] + (end[1] - start[1])*t + 0.2*np.sin(2*np.pi*t)
+            z = start[2] + (end[2] - start[2])*t + 0.1*np.sin(4*np.pi*t)
 
-        # Add main knot path with OAM characteristics
-        fig.add_trace(go.Scatter3d(
-            x=x_knot,
-            y=y_knot,
-            z=z_knot,
-            mode='lines',
-            line=dict(
-                color='rgba(100,255,100,0.8)',
-                width=3
-            ),
-            name='Knot Invariant Network',
-            showlegend=True
-        ))
-
-        # Add storage vortex visualization
-        for phase in np.linspace(0, 2*np.pi, 8):
-            r_phase = np.linspace(0.2, 1.4, 50)
-            t_phase = t_knot[:50] + phase
-
-            x_phase = r_phase * np.cos(t_phase)
-            y_phase = r_phase * np.sin(t_phase)
-            z_phase = 0.3 * np.sin(l*t_phase)
-
-            # Add storage vortex paths
             fig.add_trace(go.Scatter3d(
-                x=x_phase,
-                y=y_phase,
-                z=z_phase,
+                x=x,
+                y=y,
+                z=z,
                 mode='lines',
                 line=dict(
-                    color='rgba(100,255,100,0.2)',
-                    width=2
+                    color='rgba(100,255,100,0.8)',
+                    width=3
                 ),
-                showlegend=False
+                name='Knot Invariant Network',
+                showlegend=True if i == 0 else False
             ))
 
-        # Add main nodes at intersection points
-        main_positions = [
-            (1.2*np.cos(0), 1.2*np.sin(0), 0.5),  # Aligned with Hatori pattern
-            (1.2*np.cos(np.pi/2), 1.2*np.sin(np.pi/2), 0.5),
-            (1.2*np.cos(np.pi), 1.2*np.sin(np.pi), 0.5),
-            (1.2*np.cos(3*np.pi/2), 1.2*np.sin(3*np.pi/2), 0.5)
-        ]
+        # Add secondary black nodes at intermediate positions
+        for angle in np.linspace(0, 2*np.pi, 8, endpoint=False):
+            if not any(np.isclose(angle%(2*np.pi), np.array([0, np.pi/2, np.pi, 3*np.pi/2])%(2*np.pi))):
+                x = 1.2 * np.cos(angle)
+                y = 1.2 * np.sin(angle)
+                z = 0.5 * np.sin(3*angle)
 
+                fig.add_trace(go.Scatter3d(
+                    x=[x],
+                    y=[y],
+                    z=[z],
+                    mode='markers',
+                    marker=dict(
+                        size=6,
+                        color='black',
+                        symbol='circle'
+                    ),
+                    name='Secondary Node',
+                    showlegend=angle == np.pi/4
+                ))
+
+        # Add main nodes and their Nagel points
         for i, pos in enumerate(main_positions):
-            # Add main node
+            # Add main node (P_n)
             fig.add_trace(go.Scatter3d(
                 x=[pos[0]],
                 y=[pos[1]],
@@ -289,17 +260,17 @@ def create_fractal_pattern():
                 marker=dict(
                     size=12,
                     color='white',
-                    symbol='square'  # Changed to match reference
+                    symbol='square'
                 ),
-                text=[f'P_n'],  # Changed label to match reference
+                text=[f'P_n'],
                 name='Main Node',
                 showlegend=True if i == 0 else False
             ))
 
-            # Add 7 Nagel points in circular pattern around main node
+            # Add 7 Nagel points (P_c,j) around each main node
             for j in range(7):
                 angle = j * 2*np.pi/7
-                dx = 0.3 * np.cos(angle)  # Increased radius for better visibility
+                dx = 0.3 * np.cos(angle)
                 dy = 0.3 * np.sin(angle)
 
                 fig.add_trace(go.Scatter3d(
@@ -309,15 +280,15 @@ def create_fractal_pattern():
                     mode='markers+text',
                     marker=dict(
                         size=8,
-                        color='rgba(0,100,255,0.8)',  # Blue color for Nagel points
+                        color='rgba(0,100,255,0.8)',
                         symbol='circle'
                     ),
-                    text=[f'P_c,{j+1}'],  # Changed label to match reference
+                    text=[f'P_c,{j+1}'],
                     name='Nagel Point',
                     showlegend=True if i == 0 and j == 0 else False
                 ))
 
-                # Draw directional connection with small black endpoints
+                # Add directional paths between Nagel points
                 if j < 6:
                     next_angle = (j + 1) * 2*np.pi/7
                     next_dx = 0.3 * np.cos(next_angle)
@@ -345,34 +316,12 @@ def create_fractal_pattern():
                         marker=dict(
                             size=3,
                             color='black',
-                            symbol='diamond'
+                            symbol='circle'
                         ),
                         showlegend=False
                     ))
 
-        # Add annotations
-        annotations = [
-            dict(
-                x=0, y=0, z=2,
-                text="Multi-Network Interpolation System",
-                showarrow=True,
-                arrowhead=2,
-                arrowsize=1,
-                arrowcolor='white',
-                font=dict(color='white', size=14)
-            ),
-            dict(
-                x=1.2, y=1.2, z=0,
-                text="Nagel Point System",
-                showarrow=True,
-                arrowhead=2,
-                arrowsize=1,
-                arrowcolor='white',
-                font=dict(color='white', size=14)
-            )
-        ]
-
-        # Update layout with enhanced 3D styling
+        # Update layout
         fig.update_layout(
             title=dict(
                 text="Multi-Network Interpolation System",
@@ -402,7 +351,6 @@ def create_fractal_pattern():
                     showgrid=True,
                     range=[-2, 2]
                 ),
-                annotations=annotations,
                 camera=dict(
                     up=dict(x=0, y=0, z=1),
                     center=dict(x=0, y=0, z=0),
@@ -416,8 +364,7 @@ def create_fractal_pattern():
             legend=dict(
                 font=dict(color='white'),
                 bgcolor='rgba(0,0,0,0.5)'
-            ),
-            margin=dict(l=0, r=0, t=50, b=0)
+            )
         )
 
         return fig
@@ -791,16 +738,15 @@ def render_algorithmic_hologram():
                The dynamic allocation system continuously monitors resource utilization and 
                automatically redistributes resources to maximize efficiency. Sophisticated algorithms 
                predict resource requirements based on usage patterns and proactively adjust allocations 
-               to prevent bottlenecks. This autonomous management ensures optimal performance without 
-               requiring manual intervention.
+               to prevent bottlenecks. This autonomous management ensures optimal performance without requiring manual intervention.
 
                Our real-time workload optimization system analyzes incoming requests and distributes 
                them across available resources to minimize latency and maximize throughput. The system 
                takes into account factors such as data locality, resource availability, and request 
-               priorities to make optimalrouting decisions. Load balancing occurs automatically and 
+               priorities to make optimal routing decisions. Load balancing occurs automatically and 
                continuously, ensuring consistent performance under varying workloads.
 
-               The multi-level caching systemimplements a sophisticated hierarchy of cache levels,
+               The multi-level caching system implements a sophisticated hierarchy of cache levels,
                each optimized for different types of access patterns. Advanced prediction algorithms 
                preload frequently accessed data into appropriate cache levels, minimizing access 
                latency while maximizing hit rates. The cache system automatically adapts to changing 
@@ -813,7 +759,7 @@ def render_algorithmic_hologram():
                significantly reduces operating costs while maintaining environmental responsibility.
             2. **System Monitoring**
 
-               Our comprehensive systemanalytics platform provides detailed insight into all aspects 
+               Our comprehensive system analytics platform provides detailed insight into all aspects 
                of system operation. Hundreds of performance metrics are continuously monitored and 
                analyzed, enabling both real-time optimization and long-term trend analysis. The 
                analytics system includes sophisticated visualization tools that make it easy to 
@@ -828,15 +774,14 @@ def render_algorithmic_hologram():
                Real-time issue identification is achieved through continuous monitoring and analysis 
                of system behavior. Advanced pattern recognition algorithms detect anomalies that 
                might indicate problems, enabling rapid response to developing issues. The system 
-               maintains acomprehensive history of system behavior, making it possible to identify 
+               maintains a comprehensive history of system behavior, making it possible to identify 
                long-term trends and predict potential future issues.
 
                AI-driven system optimization continuously analyzes system performance and automatically 
                adjusts configuration parameters to maximize efficiency. Machine learning algorithms 
                identify complex patterns in system behavior and develop optimization strategies that 
-               would be impossible to discover manually. This autonomousoptimization ensures that the system maintains peak performance with minimal human intervention.
+               would be impossible to discover manually. This autonomous optimization ensures that the system maintains peak performance with minimal human intervention.
             """)
-
 
         # Performance Analysis Tab
         with tabs[3]:
@@ -854,7 +799,7 @@ def render_algorithmic_hologram():
                efficiency. This extraordinary level of compression is achieved through our innovative geometric 
                encoding system that leverages quantum-inspired algorithms to identify and exploit mathematical 
                relationships within the data. By mapping information onto multi-dimensional geometric structures, 
-               we can represent vast amounts of data using minimal physical storage space while maintaining 
+               we can represent vast amounts of data using minimal physical storagespace while maintaining 
                perfect reconstruction capabilities.
 
                Our access speed of 10¹² bytes per second is made possible through the parallel nature of our 
