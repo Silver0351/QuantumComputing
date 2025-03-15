@@ -202,6 +202,85 @@ def render_tensor_network_visualization():
 
     return fig
 
+def render_reflection_array_visualization():
+    """Render 3D visualization of reflection/refraction array with tetryonic patterns"""
+    # Create the base figure
+    fig = go.Figure()
+
+    # Generate tetryonic pattern points
+    theta = np.linspace(0, 2*np.pi, 30)
+    phi = np.linspace(0, np.pi, 20)
+    r = np.linspace(0.5, 1, 3)
+
+    # Create the curved convergence structure
+    for radius in r:
+        x = radius * np.outer(np.cos(theta), np.sin(phi))
+        y = radius * np.outer(np.sin(theta), np.sin(phi))
+        z = radius * np.outer(np.ones(30), np.cos(phi))
+
+        # Add curved surface
+        fig.add_trace(go.Surface(
+            x=x, y=y, z=z,
+            opacity=0.3,
+            colorscale='Viridis',
+            showscale=False
+        ))
+
+        # Add triangular patterns
+        for i in range(0, 30, 3):
+            for j in range(0, 20, 2):
+                fig.add_trace(go.Scatter3d(
+                    x=[x[i,j], x[i+1,j], x[i,j+1], x[i,j]],
+                    y=[y[i,j], y[i+1,j], y[i,j+1], y[i,j]],
+                    z=[z[i,j], z[i+1,j], z[i,j+1], z[i,j]],
+                    mode='lines',
+                    line=dict(color='rgba(255,255,255,0.5)', width=2),
+                    showlegend=False
+                ))
+
+    # Add interpolation nodes
+    node_positions = [
+        (0.7, 0.7, 0.7), (-0.7, 0.7, 0.7), (0.7, -0.7, 0.7),
+        (-0.7, -0.7, 0.7), (0, 0, 1), (0, 0, 0)
+    ]
+
+    for i, pos in enumerate(node_positions):
+        fig.add_trace(go.Scatter3d(
+            x=[pos[0]], y=[pos[1]], z=[pos[2]],
+            mode='markers+text',
+            marker=dict(size=10, color=['red', 'blue', 'green', 'yellow', 'white', 'purple'][i]),
+            text=[f'N{i+1}'],
+            showlegend=False
+        ))
+
+        # Add connections between nodes for redundancy visualization
+        if i < len(node_positions)-1:
+            fig.add_trace(go.Scatter3d(
+                x=[pos[0], node_positions[i+1][0]],
+                y=[pos[1], node_positions[i+1][1]],
+                z=[pos[2], node_positions[i+1][2]],
+                mode='lines',
+                line=dict(color='rgba(255,255,255,0.3)', width=1),
+                showlegend=False
+            ))
+
+    # Update layout
+    fig.update_layout(
+        title="Reflection & Refraction Array with Tetryonic Patterns",
+        scene=dict(
+            xaxis_title="X",
+            yaxis_title="Y", 
+            zaxis_title="Z",
+            camera=dict(
+                eye=dict(x=1.5, y=1.5, z=1.5)
+            ),
+            aspectmode='cube'
+        ),
+        showlegend=False
+    )
+
+    return fig
+
 def render_hatori_axioms():
     """Render the Hatori Tensor Axioms page"""
     st.title("🔮 Hatori Tensor Axioms")
@@ -768,7 +847,7 @@ def render_hatori_axioms():
 
         st.markdown("""
         **Resource Management**
-        Our resource management system implements dynamic allocation of quantum resources based 
+        Our resource managementsystem implements dynamic allocation of quantum resources based 
         on current workload and system conditions. It employs sophisticated algorithms to optimize 
         memory utilization through geometric compression techniques. The system includes advanced 
         parallel processing optimization that maximizes throughput while minimizing resource 
@@ -891,6 +970,31 @@ def render_hatori_axioms():
         operations increases. The framework automatically distributes quantum operations across 
         available resources while minimizing interference between parallel processes.
         """)
+
+        st.markdown("""
+        #### Geometric Framework Visualization
+
+        The visualization below demonstrates our reflection and refraction array implementation, 
+        showcasing the integration of tetryonic patterns with curved convergence structures. This 
+        model illustrates how our system achieves redundancy through geometric relationships:
+
+        - **Tetryonic Patterns**: The triangular mesh represents our geometric axiom framework, 
+          providing stable reference points for quantum state transformations.
+
+        - **Curved Convergence**: Multiple curved surfaces demonstrate how our system maintains 
+          coherence across different geometric perspectives while preserving phase relationships.
+
+        - **Interpolation Nodes**: The colored nodes (N1-N6) represent key points in our 
+          probabilistic 3-point approximation system, enabling robust state reconstruction and 
+          error correction.
+
+        - **Redundant Connections**: The interconnected structure shows how multiple geometric 
+          paths provide redundancy, ensuring reliable quantum state preservation and transformation.
+        """)
+
+        # Add the new visualization
+        reflection_fig = render_reflection_array_visualization()
+        st.plotly_chart(reflection_fig, use_container_width=True)
 
         # Display current system metrics using psutil instead of system_monitor
         st.markdown("""
