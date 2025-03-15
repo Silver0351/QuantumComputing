@@ -5,6 +5,8 @@ import plotly.graph_objects as go
 from typing import Dict, Any, Optional
 import torch
 import torch.nn as nn
+from openai import OpenAI
+import os
 
 class LanguageNode:
     def __init__(self, language_code: str, base_features: Dict[str, Any]):
@@ -19,6 +21,7 @@ class MultilingualMatrix:
         self.languages = {}
         self.tensor_environment = None
         self.interpolation_network = None
+        self.openai_client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
         self.initialize_tensor_environment()
 
     def initialize_tensor_environment(self):
@@ -33,132 +36,99 @@ class MultilingualMatrix:
             nn.Linear(1024, 512)
         )
 
+    def get_base_translation(self, text: str, source_lang: str, target_lang: str) -> str:
+        """Get base translation from OpenAI"""
+        try:
+            response = self.openai_client.chat.completions.create(
+                model="gpt-4o",  # OpenAI's latest model
+                messages=[
+                    {"role": "system", "content": f"Translate the following text from {source_lang} to {target_lang}. Provide only the translation without explanations."},
+                    {"role": "user", "content": text}
+                ]
+            )
+            return response.choices[0].message.content.strip()
+        except Exception as e:
+            st.error(f"Translation error: {str(e)}")
+            return text
+
+    def enhance_translation(self, base_translation: str, cultural_weight: float, emotional_weight: float) -> str:
+        """Apply cultural and emotional enhancements to the translation"""
+        # Simulate enhancement with weights
+        return f"{base_translation} [Cultural Enhancement: {cultural_weight:.1f}, Emotional Enhancement: {emotional_weight:.1f}]"
+
     def generate_demo_translation(self, text: str, source_lang: str, target_lang: str,
                                 cultural_weight: float, emotional_weight: float) -> str:
         """Generate a demo translation with simulated cultural and emotional adaptation"""
-        # Expanded translations dictionary
-        translations = {
-            ("English", "Spanish"): {
-                "Hello": "¡Hola!",
-                "Good morning": "¡Buenos días!",
-                "How are you?": "¿Cómo estás?",
-                "Thank you": "Gracias",
-                "Welcome": "Bienvenido",
-                "Goodbye": "Adiós",
-                "Please": "Por favor",
-                "Nice to meet you": "Encantado de conocerte"
-            },
-            ("English", "French"): {
-                "Hello": "Bonjour!",
-                "Good morning": "Bon matin!",
-                "How are you?": "Comment allez-vous?",
-                "Thank you": "Merci",
-                "Welcome": "Bienvenue",
-                "Goodbye": "Au revoir",
-                "Please": "S'il vous plaît",
-                "Nice to meet you": "Enchanté"
-            },
-            ("English", "Japanese"): {
-                "Hello": "こんにちは",
-                "Good morning": "おはようございます",
-                "How are you?": "お元気ですか",
-                "Thank you": "ありがとうございます",
-                "Welcome": "ようこそ",
-                "Goodbye": "さようなら",
-                "Please": "お願いします",
-                "Nice to meet you": "はじめまして"
-            },
-            ("English", "Mandarin"): {
-                "Hello": "你好",
-                "Good morning": "早上好",
-                "How are you?": "你好吗",
-                "Thank you": "谢谢",
-                "Welcome": "欢迎",
-                "Goodbye": "再见",
-                "Please": "请",
-                "Nice to meet you": "很高兴认识你"
-            },
-            ("English", "Arabic"): {
-                "Hello": "مرحبا",
-                "Good morning": "صباح الخير",
-                "How are you?": "كيف حالك؟",
-                "Thank you": "شكرا لك",
-                "Welcome": "أهلا وسهلا",
-                "Goodbye": "مع السلامة",
-                "Please": "من فضلك",
-                "Nice to meet you": "تشرفت بمعرفتك"
-            }
-        }
+        base_translation = self.get_base_translation(text, source_lang, target_lang)
+        return self.enhance_translation(base_translation, cultural_weight, emotional_weight)
 
-        # Add reverse translations
-        reverse_translations = {}
-        for (src, tgt), trans_dict in translations.items():
-            if src == "English":
-                reverse_translations[(tgt, src)] = {v: k for k, v in trans_dict.items()}
-        translations.update(reverse_translations)
-
-        # Generate translation with cultural and emotional weights
-        if (source_lang, target_lang) in translations and text in translations[(source_lang, target_lang)]:
-            base_translation = translations[(source_lang, target_lang)][text]
-            return f"{base_translation} [Cultural: {cultural_weight:.1f}, Emotional: {emotional_weight:.1f}]"
-        return f"[Translation: {text} (Cultural: {cultural_weight:.1f}, Emotional: {emotional_weight:.1f})]"
 
 def create_matrix_visualization(selected_languages):
     """Create an interactive 3D visualization of the language matrix"""
-    # Generate sample data for visualization
-    n_points = 100
-    theta = np.linspace(0, 2*np.pi, n_points)
-    phi = np.linspace(0, np.pi, n_points)
+    # Generate spherical coordinates for language nodes
+    phi = np.linspace(0, 2*np.pi, 100)
+    theta = np.linspace(0, np.pi, 100)
 
-    # Create the base surface
-    x = np.outer(np.cos(theta), np.sin(phi))
-    y = np.outer(np.sin(theta), np.sin(phi))
-    z = np.outer(np.ones_like(theta), np.cos(phi))
+    # Create sphere surface
+    r = 1
+    x = r * np.outer(np.cos(phi), np.sin(theta))
+    y = r * np.outer(np.sin(phi), np.sin(theta))
+    z = r * np.outer(np.ones_like(phi), np.cos(theta))
 
-    # Create the visualization
     fig = go.Figure()
 
-    # Add the holographic surface
+    # Add translucent sphere surface
     fig.add_trace(go.Surface(
         x=x, y=y, z=z,
         colorscale='Viridis',
-        opacity=0.8,
+        opacity=0.3,
         showscale=False,
         hoverinfo='skip'
     ))
 
-    # Enhanced language nodes with more languages and meaningful positions
+    # Calculate node positions on sphere surface
     languages = {
-        'English': [0.8, 0.8, 1.2],
-        'Spanish': [-0.6, 0.6, 1.0],
-        'French': [0.6, -0.6, 1.1],
-        'Japanese': [-0.8, -0.8, 0.9],
-        'Mandarin': [0.4, 0.4, 1.5],
-        'Arabic': [-0.4, -0.4, 1.3],
-        'German': [0.7, 0.2, 1.1],
-        'Italian': [-0.2, 0.7, 1.0],
-        'Russian': [0.2, -0.7, 0.8],
-        'Korean': [-0.7, 0.3, 1.2],
-        'Hindi': [0.3, 0.6, 1.4],
-        'Portuguese': [-0.5, 0.5, 1.1]
+        'English': [0, 0, 1],
+        'Spanish': [0.866, 0, 0.5],
+        'French': [-0.866, 0, 0.5],
+        'Japanese': [0.433, 0.75, 0.5],
+        'Mandarin': [-0.433, 0.75, 0.5],
+        'Arabic': [0.433, -0.75, 0.5],
+        'German': [-0.433, -0.75, 0.5],
+        'Italian': [0, 0.866, -0.5],
+        'Russian': [0, -0.866, -0.5],
+        'Korean': [0.75, 0.433, -0.5],
+        'Hindi': [-0.75, 0.433, -0.5],
+        'Portuguese': [0, 0, -1]
     }
 
-    # Draw connecting lines between selected languages
+    # Draw translation paths
     if len(selected_languages) == 2:
         source_pos = languages[selected_languages[0]]
         target_pos = languages[selected_languages[1]]
+
+        # Create curved path between nodes
+        path_t = np.linspace(0, 1, 20)
+        path_x = np.array([source_pos[0] + (target_pos[0] - source_pos[0])*t for t in path_t])
+        path_y = np.array([source_pos[1] + (target_pos[1] - source_pos[1])*t for t in path_t])
+        path_z = np.array([source_pos[2] + (target_pos[2] - source_pos[2])*t + 0.2*np.sin(np.pi*t) for t in path_t])
+
+        # Normalize path points to sphere surface
+        for i in range(len(path_t)):
+            norm = np.sqrt(path_x[i]**2 + path_y[i]**2 + path_z[i]**2)
+            path_x[i] *= r/norm
+            path_y[i] *= r/norm
+            path_z[i] *= r/norm
+
         fig.add_trace(go.Scatter3d(
-            x=[source_pos[0], target_pos[0]],
-            y=[source_pos[1], target_pos[1]],
-            z=[source_pos[2], target_pos[2]],
+            x=path_x, y=path_y, z=path_z,
             mode='lines',
             line=dict(color='red', width=5),
             name='Translation Path'
         ))
 
-    # Add language nodes with improved visuals
-    for lang in languages:
-        pos = languages[lang]
+    # Add language nodes
+    for lang, pos in languages.items():
         color = 'red' if lang in selected_languages else 'blue'
         size = 12 if lang in selected_languages else 8
 
@@ -177,13 +147,13 @@ def create_matrix_visualization(selected_languages):
             hoverinfo='text'
         ))
 
-    # Update layout for better visualization
+    # Update layout
     fig.update_layout(
         title="Holographic Language Matrix",
         scene=dict(
-            xaxis_title="Language Space",
-            yaxis_title="Cultural Context",
-            zaxis_title="Emotional Markers",
+            xaxis_title="Cultural Space",
+            yaxis_title="Semantic Space",
+            zaxis_title="Phonetic Space",
             camera=dict(
                 eye=dict(x=1.8, y=1.8, z=1.8),
                 up=dict(x=0, y=0, z=1)
