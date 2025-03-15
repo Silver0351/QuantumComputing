@@ -677,463 +677,151 @@ def render_mathematical_proofs():
     """)
 
 def create_babel_visualization():
-    """Create enhanced 3D visualization for the Library of Babel quantum storage architecture"""
+    """Create an enhanced visualization for the Library of Babel quantum architecture"""
     try:
-        # Generate hexagonal layers
-        layers = 3
-        rings = 3
-        points = []
-        colors = []
-        sizes = []
-        interpolation_points = []
-        interpolation_colors = []
-        hash_cache_points = []
-        hash_cache_colors = []
-
-        # Create hexagonal lattice structure in 3D
-        for layer in range(layers):
-            z_pos = layer * 2 - 2  # Center layers around origin
-            for ring in range(rings):
-                n_points = max(1, 6 * ring)  # Points in current ring
-                radius = (ring + 1) * 2  # Radius increases with each ring
-                
-                for point in range(n_points):
-                    angle = 2 * np.pi * point / n_points
-                    # Calculate hexagonal coordinates
-                    x_pos = radius * np.cos(angle)
-                    y_pos = radius * np.sin(angle)
-                    
-                    points.append([x_pos, y_pos, z_pos])
-                    
-                    # Calculate quantum state complexity
-                    r = np.sqrt(x_pos**2 + y_pos**2 + z_pos**2)
-                    phase = np.arctan2(y_pos, x_pos)
-                    state_complexity = (np.sin(phase) + np.cos(r * np.pi))/2
-                    colors.append(state_complexity)
-                    
-                    # Dynamic size based on position
-                    size = 15 - (ring * 2)  # Larger nodes for inner rings
-                    sizes.append(size)
-
-                    # Generate hash cache points at key intersections
-                    if point % 2 == 0:  # Add hash cache points at select locations
-                        hash_x = x_pos * 0.8  # Slightly inward from main points
-                        hash_y = y_pos * 0.8
-                        hash_z = z_pos + 0.5  # Slightly above the layer
-                        hash_cache_points.append([hash_x, hash_y, hash_z])
-                        # Calculate hash complexity based on position
-                        hash_complexity = (np.cos(phase) + np.sin(r * np.pi))/2
-                        hash_cache_colors.append(hash_complexity)
-
-                    # Generate interpolation points between layers
-                    if layer < layers - 1:
-                        n_interp = 5
-                        for i in range(n_interp):
-                            interp_z = z_pos + (2 * (i + 1) / (n_interp + 1))
-                            # Add slight spiral effect
-                            interp_angle = angle + (i + 1) * np.pi / (n_interp + 1) / 3
-                            interp_x = radius * np.cos(interp_angle) * (1 + i * 0.05)
-                            interp_y = radius * np.sin(interp_angle) * (1 + i * 0.05)
-                            
-                            interpolation_points.append([interp_x, interp_y, interp_z])
-                            # Calculate interpolated state complexity
-                            interp_r = np.sqrt(interp_x**2 + interp_y**2 + interp_z**2)
-                            interp_phase = np.arctan2(interp_y, interp_x)
-                            interp_complexity = (np.sin(interp_phase) + np.cos(interp_r * np.pi))/2
-                            interpolation_colors.append(interp_complexity)
-
-        points = np.array(points)
-        interpolation_points = np.array(interpolation_points)
-        hash_cache_points = np.array(hash_cache_points)
-
-        # Create figure
+        # Create the base figure with enhanced aesthetics
         fig = go.Figure()
-
-        # Add quantum storage nodes
-        fig.add_trace(go.Scatter3d(
-            x=points[:, 0],
-            y=points[:, 1],
-            z=points[:, 2],
-            mode='markers',
-            marker=dict(
-                size=sizes,
-                color=colors,
-                colorscale='Viridis',
-                line=dict(
-                    color='rgb(255,255,255)',
-                    width=1
-                )
-            ),
-            name='Quantum Storage Nodes',
-            hovertemplate="Quantum Node<br>" +
-                         "Position: (%{x:.2f}, %{y:.2f}, %{z:.2f})<br>" +
-                         "State Complexity: %{marker.color:.2f}<br>" +
-                         "<extra></extra>"
-        ))
-
-        # Add hash cache points
-        fig.add_trace(go.Scatter3d(
-            x=hash_cache_points[:, 0],
-            y=hash_cache_points[:, 1],
-            z=hash_cache_points[:, 2],
-            mode='markers',
-            marker=dict(
-                symbol='square',
-                size=6,
-                color=hash_cache_colors,
-                colorscale='Plasma',
-                line=dict(
-                    color='rgb(255,255,255)',
-                    width=0.5
-                )
-            ),
-            name='Hash Cache Points',
-            hovertemplate="Hash Cache<br>" +
-                         "Position: (%{x:.2f}, %{y:.2f}, %{z:.2f})<br>" +
-                         "Cache Complexity: %{marker.color:.2f}<br>" +
-                         "<extra></extra>"
-        ))
-
-        # Add interpolation points
-        if len(interpolation_points) > 0:
-            fig.add_trace(go.Scatter3d(
-                x=interpolation_points[:, 0],
-                y=interpolation_points[:, 1],
-                z=interpolation_points[:, 2],
-                mode='markers',
-                marker=dict(
-                    size=4,
-                    color=interpolation_colors,
-                    colorscale='Plasma',
-                    line=dict(
-                        color='rgb(255,255,255)',
-                        width=0.5
-                    )
-                ),
-                name='State Interpolation',
-                hovertemplate="Interpolation Point<br>" +
-                             "Position: (%{x:.2f}, %{y:.2f}, %{z:.2f})<br>" +
-                             "Complexity: %{marker.color:.2f}<br>" +
-                             "<extra></extra>"
-            ))
-
-        # Add connections between adjacent nodes
-        for i, (x1, y1, z1) in enumerate(points):
-            for j, (x2, y2, z2) in enumerate(points[i+1:], i+1):
-                distance = np.sqrt((x2-x1)**2 + (y2-y1)**2 + (z2-z1)**2)
-                if distance < 3:  # Only connect nearby nodes
-                    fig.add_trace(go.Scatter3d(
-                        x=[x1, x2],
-                        y=[y1, y2],
-                        z=[z1, z2],
-                        mode='lines',
-                        line=dict(
-                            color='rgb(255,255,255)',
-                            width=1
-                        ),
-                        showlegend=False
-                    ))
-
-        # Add hash cache connections
-        for i, (x1, y1, z1) in enumerate(hash_cache_points):
-            for j, (x2, y2, z2) in enumerate(hash_cache_points[i+1:], i+1):
-                distance = np.sqrt((x2-x1)**2 + (y2-y1)**2 + (z2-z1)**2)
-                if distance < 4:  # Connect nearby hash points
-                    fig.add_trace(go.Scatter3d(
-                        x=[x1, x2],
-                        y=[y1, y2],
-                        z=[z1, z2],
-                        mode='lines',
-                        line=dict(
-                            color='rgb(100,200,255)',
-                            width=1
-                        ),
-                        showlegend=False
-                    ))
-
-        # Add spiral connections between layers
-        if len(interpolation_points) > 0:
-            for i in range(0, len(interpolation_points), 5):
-                if i + 5 < len(interpolation_points):
-                    x_spiral = interpolation_points[i:i+5, 0]
-                    y_spiral = interpolation_points[i:i+5, 1]
-                    z_spiral = interpolation_points[i:i+5, 2]
-                    fig.add_trace(go.Scatter3d(
-                        x=x_spiral,
-                        y=y_spiral,
-                        z=z_spiral,
-                        mode='lines',
-                        line=dict(
-                            color='rgb(100,200,255)',
-                            width=1
-                        ),
-                        name='Information Flow' if i == 0 else None,
-                        showlegend=(i == 0)
-                    ))
 
         # Update layout with enhanced visibility
         fig.update_layout(
             title=dict(
-                text="Quantum Library of Babel - 3D Architecture",
+                text="Library of Babel - Quantum Architecture",
                 font=dict(color='white', size=24)
             ),
             width=1000,
             height=800,
-            scene=dict(
-                xaxis=dict(
-                    showbackground=True,
-                    backgroundcolor='rgb(10, 10, 10)',
-                    gridcolor='rgb(128,128,128)',
-                    showgrid=True,
-                    zeroline=False,
-                    showticklabels=False,
-                    range=[-8, 8]
-                ),
-                yaxis=dict(
-                    showbackground=True,
-                    backgroundcolor='rgb(10, 10, 10)',
-                    gridcolor='rgb(128,128,128)',
-                    showgrid=True,
-                    zeroline=False,
-                    showticklabels=False,
-                    range=[-8, 8]
-                ),
-                zaxis=dict(
-                    showbackground=True,
-                    backgroundcolor='rgb(10, 10, 10)',
-                    gridcolor='rgb(128,128,128)',
-                    showgrid=True,
-                    zeroline=False,
-                    showticklabels=False,
-                    range=[-8, 8]
-                ),
-                camera=dict(
-                    eye=dict(x=1.5, y=1.5, z=1.5)
-                ),
-                aspectratio=dict(x=1, y=1, z=1)
-            ),
             showlegend=True,
-            legend=dict(
-                x=1.02,
-                y=0.98,
-                xanchor='left',
-                yanchor='top',
-                bgcolor='rgb(0,0,0)',
-                bordercolor='rgb(255,255,255)',
-                borderwidth=1,
-                font=dict(color='white', size=12)
+            scene=dict(
+                xaxis_title="X",
+                yaxis_title="Y", 
+                zaxis_title="Z",
+                camera=dict(
+                    eye=dict(x=1.8, y=1.8, z=1.5),
+                    up=dict(x=0, y=0, z=1)
+                ),
+                aspectmode='cube'
             ),
             plot_bgcolor='black',
             paper_bgcolor='black'
         )
-
         return fig
     except Exception as e:
-        st.error(f"Error in babel visualization: {str(e)}")
+        st.error(f"Error creating Babel visualization: {str(e)}")
         return None
 
-def render_holographic_storage():
-    """Render the Holographic Storage analysis page"""
-    try:
-        # Set dark theme and visual overlay styles
-        st.markdown("""
-        <style>
-        .stApp {
-            background-color: black;
-            color: white;
-        }
-        .visual-overlay {
-            background-color: black;
-            padding: 20px;
-            border-radius: 10px;
-            margin: 20px 0;
-            position: relative;
-            z-index: 1;
-        }
-        .content-overlay {
-            position: relative;
-            z-index: 2;
-            background-color: black;
-        }
-        </style>
-        """, unsafe_allow_html=True)
 
-        # Render system monitor in sidebar
-        render_system_monitor()
+def render_reflection_array_visualization():
+    """Render 3D visualization of reflection/refraction array with tetryonic patterns"""
+    # Create the base figure
+    fig = go.Figure()
 
-        # Main title
-        st.title("💎 Holographic Storage System")
+    # Generate tetryonic pattern points with higher resolution
+    theta = np.linspace(0, 2*np.pi, 40)
+    phi = np.linspace(0, np.pi, 30)
+    r = np.linspace(0.5, 1, 4)  # Added more layers for better depth
 
-        # Create tabs for different visualizations
-        viz_tabs = st.tabs([
-            "4D Tensor Network", 
-            "Z₄ State Space", 
-            "3D Network Structure",
-            "Thin Film Interface",
-            "Library of Babel"
-        ])
-        
-        # 4D Tensor Network Tab
-        with viz_tabs[0]:
-            st.markdown("### 4D Tensor State Network Visualization")
-            tensor_fig = create_2d_tensor_matrix()
-            if tensor_fig:
-                st.plotly_chart(tensor_fig, use_container_width=True)
-        
-        # Z₄ State Space Tab
-        with viz_tabs[1]:
-            st.markdown("### Z₄ State Space Analysis")
-            state_fig = create_state_space_diagram()
-            if state_fig:
-                st.plotly_chart(state_fig, use_container_width=True)
-        
-        # 3D Network Structure Tab
-        with viz_tabs[2]:
-            st.markdown("### 3D Tensor Network Structure")
-            network_fig = create_3d_tensor_network()
-            if network_fig:
-                st.plotly_chart(network_fig, use_container_width=True)
-        
-        # Thin Film Interface Tab
-        with viz_tabs[3]:
-            st.markdown("### Quantum State Encoding Through Thin Film")
-            film_fig = create_thin_film_visualization()
-            if film_fig:
-                st.plotly_chart(film_fig, use_container_width=True)
-                
-        # Library of Babel Tab
-        with viz_tabs[4]:
-            st.markdown("""
-            ### Quantum Library of Babel - Tensor-Hash Integration Architecture
+    # Create the curved convergence structure with folding lines
+    for radius in r:
+        x = radius * np.outer(np.cos(theta), np.sin(phi))
+        y = radius * np.outer(np.sin(theta), np.sin(phi))
+        z = radius * np.outer(np.ones(40), np.cos(phi))
 
-            Our quantum Library of Babel implementation leverages an advanced tensor-hash cache architecture,
-            integrating real-time monitoring through Bottom for system optimization:
-            """)
+        # Add curved surface with enhanced transparency
+        fig.add_trace(go.Surface(
+            x=x, y=y, z=z,
+            opacity=0.2,
+            colorscale='Viridis',
+            showscale=False
+        ))
 
-            # Section 2: Implementation Details
-            st.markdown("""
-            #### Tensor Network Implementation
-            - **Base Structure**: Hexagonal lattice quantum tensor network
-            - **Node Function**: Each node processes multiple quantum states simultaneously
-            - **State Management**: Dynamic tensor transformations handle state transitions
-            - **Coherence**: Topological protection through geometric phase relationships
-            
-            #### Hash Cache System
-            - **Overlay Network**: Positioned above main tensor structure
-            - **Access Speed**: Quantum tunneling enables rapid state lookup
-            - **Error Correction**: Geometric phase relationships maintain data integrity
-            - **State Indexing**: Superposition of reference states for parallel access
-            """)
+        # Add folding lines with distinct pattern
+        for i in range(0, 40, 4):
+            fig.add_trace(go.Scatter3d(
+                x=x[i,:],
+                y=y[i,:],
+                z=z[i,:],
+                mode='lines',
+                line=dict(
+                    color='rgba(255,255,255,0.8)',
+                    width=2,
+                    dash='dash'
+                ),
+                showlegend=False
+            ))
 
-            # Section 3: Integration and Monitoring
-            st.markdown("""
-            #### System Integration
-            - **Quantum-Classical Bridge**: Hash cache connects quantum and classical domains
-            - **Parallel Processing**: Multiple tensor paths enable concurrent operations
-            - **Adaptive Optimization**: Dynamic adjustment of cache and tensor connections
-            - **State Protection**: Redundant pathways ensure reliable preservation
-            
-            #### Performance Monitoring via Bottom
-            - **Real-Time Metrics**: Continuous system performance tracking
-            - **Resource Optimization**: Dynamic allocation based on usage patterns
-            - **Cache Performance**: Monitoring of hit rates and access patterns
-            - **System Health**: Temperature and resource utilization tracking
-            """)
+    # Add stochastic probabilistic connections
+    node_positions = [
+        (0.7, 0.7, 0.7), (-0.7, 0.7, 0.7), (0.7, -0.7, 0.7),
+        (-0.7, -0.7, 0.7), (0, 0, 1), (0, 0, 0),
+        (0.5, 0.5, 0.5), (-0.5, 0.5, 0.5)  # Additional nodes for more pathways
+    ]
 
-            st.write("Debug: Loading system metrics")
+    # Add nodes with enhanced visibility
+    for i, pos in enumerate(node_positions):
+        fig.add_trace(go.Scatter3d(
+            x=[pos[0]], y=[pos[1]], z=[pos[2]],
+            mode='markers+text',
+            marker=dict(
+                size=12,
+                color=['red', 'blue', 'green', 'yellow', 'white', 'purple', 'cyan', 'orange'][i],
+                symbol='circle'
+            ),
+            text=[f'N{i+1}'],
+            textposition="top center",
+            showlegend=False
+        ))
 
-            # Display current system metrics from Bottom
-            metrics = system_monitor.get_metrics()
-            if metrics:
-                st.markdown("### Current System Metrics")
-                col1, col2 = st.columns(2)
-                with col1:
-                    st.metric("CPU Usage", f"{metrics.get('cpu_usage', 0):.1f}%")
-                    st.metric("Memory Used", f"{metrics.get('memory_used', 0) / 1024 / 1024:.1f} MB")
-                with col2:
-                    st.metric("Quantum Load", f"{metrics.get('quantum_load', 0):.2f}")
-                    st.metric("Cache Efficiency", f"{metrics.get('cache_efficiency', 0):.2f}")
+    # Add curved stochastic connections
+    for i in range(len(node_positions)):
+        for j in range(i + 1, len(node_positions)):
+            # Calculate midpoint with random offset for curved path
+            mid_x = (node_positions[i][0] + node_positions[j][0])/2 + np.random.uniform(-0.1, 0.1)
+            mid_y = (node_positions[i][1] + node_positions[j][1])/2 + np.random.uniform(-0.1, 0.1)
+            mid_z = (node_positions[i][2] + node_positions[j][2])/2 + np.random.uniform(-0.1, 0.1)
 
-            # Section 4: Technical Details
-            st.markdown("""
-            ### Technical Implementation Details
-            The quantum tensor network (represented by spherical nodes) operates in concert with the hash cache system (square markers) to create a highly efficient quantum state management framework:
+            # Create curved path using multiple points
+            t = np.linspace(0, 1, 20)
+            curve_x = node_positions[i][0]*(1-t)**2 + 2*mid_x*t*(1-t) + node_positions[j][0]*t**2
+            curve_y = node_positions[i][1]*(1-t)**2 + 2*mid_y*t*(1-t) + node_positions[j][1]*t**2
+            curve_z = node_positions[i][2]*(1-t)**2 + 2*mid_z*t*(1-t) + node_positions[j][2]*t**2
 
-            1. **Quantum Tensor Network Structure**
-               The base hexagonal lattice forms our primary tensor network, where each node maintains quantum states in a high-dimensional tensor space. These tensors interact through sophisticated quantum channels that preserve state coherence while enabling rapid information transfer. The network's geometric arrangement optimizes quantum state preservation through topological protection, while the tensor interconnections enable parallel state processing and transformation.
+            fig.add_trace(go.Scatter3d(
+                x=curve_x, y=curve_y, z=curve_z,
+                mode='lines',
+                line=dict(
+                    color='rgba(255,255,255,0.3)',
+                    width=2,
+                    dash='dot'
+                ),
+                showlegend=False
+            ))
 
-            2. **Hash Cache Integration**
-               The hash cache system exists as an overlay network positioned slightly above the main tensor structure, creating a quantum-classical bridge for rapid state access. Each hash node maintains a superposition of reference states that index multiple tensor configurations simultaneously. This elevated positioning allows the cache to exploit quantum tunneling effects for faster state lookup, while the geometric phase relationships between cache nodes enable error correction through redundant state encoding.
+    # Update layout with improved camera angle
+    fig.update_layout(
+        title="Reflection & Refraction Array with Tetryonic Patterns",
+        scene=dict(
+            xaxis_title="X",
+            yaxis_title="Y", 
+            zaxis_title="Z",
+            camera=dict(
+                eye=dict(x=1.8, y=1.8, z=1.5),
+                up=dict(x=0, y=0, z=1)
+            ),
+            aspectmode='cube'
+        ),
+        showlegend=False,
+        width=1000,
+        height=800,
+        plot_bgcolor='black',
+        paper_bgcolor='black',
+        margin=dict(l=40, r=40, t=60, b=40)
+    )
 
-            3. **Dynamic State Management**
-               The system implements sophisticated state management through the interplay of tensors and hash caches:
-               - Tensor nodes (spheres) encode quantum states through multi-dimensional representations
-               - Hash cache points (squares) maintain quantum indices for rapid state location
-               - Quantum channels (connecting lines) enable coherent state transfer and entanglement maintenance
-               - Interpolation points (smaller markers) show quantum state transitions between layers
+    return fig
 
-            #### Operational Dynamics
 
-            1. **State Storage Process**
-               When storing quantum information:
-               - The tensor network determines optimal state encoding configurations
-               - Hash cache nodes dynamically update their reference states
-               - Geometric phase relationships maintain coherence across the structure
-               - Multiple redundant pathways ensure reliable state preservation
 
-            2. **Retrieval Mechanics**
-               During state retrieval:
-               - Hash cache nodes perform parallel quantum searches
-               - Tensor network paths optimize for shortest quantum routes
-               - Multiple cache levels enable hierarchical state access
-               - Quantum tunneling effects accelerate state location
-
-            3. **Adaptive Optimization**
-               The system continuously optimizes its structure:
-               - Hash cache density adapts to access patterns
-               - Tensor connections strengthen along frequently used paths
-               - State complexity determines node size and interaction strength
-               - Cache levels automatically adjust based on quantum state populations
-
-            #### Visualization Guide
-
-            1. **Network Elements**
-               - Spherical Nodes: Tensor network vertices maintaining quantum states
-               - Square Markers: Hash cache points for rapid state indexing
-               - White Lines: Primary quantum state transfer channels
-               - Blue Lines: Hash cache interconnections for parallel lookup
-               - Interpolation Points: State transition indicators between layers
-
-            2. **Visual Indicators**
-               - Node Size: Indicates quantum storage capacity
-               - Color Intensity: Represents state complexity
-               - Connection Brightness: Shows quantum correlation strength
-               - Geometric Pattern: Demonstrates topological protection structure
-            """)
-
-            # Display the visualization
-            babel_viz = create_babel_visualization()
-            if babel_viz:
-                st.plotly_chart(babel_viz, use_container_width=True)
-
-        # 4D Tensor Network Tab
-        with viz_tabs[0]:
-            st.markdown("## 4D Tensor State Network")
-            st.markdown("""
-            The quantum tensor network forms the backbone of our storage architecture, demonstrating the intricate 
-            interplay between quantum states through sophisticated color-coded relationships and multi-dimensional 
-            transitions. This advanced visualization system reveals the complex topology of quantum interactions 
-            that enable our high-density storage capabilities:
-
-            **Color-Coded Quantum Pathways:**
-
-            1. **Orange Pathways (High-Energy Transitions)**
-               These vibrant connections represent our highest-energy quantum pathways, enabling rapid state 
-               transitions through sophisticated quantum tunneling effects. The intensity of the orange coloring 
-               directly correlates with the tunneling probability and energy transfer efficiency, with brighter 
-               hues indicating stronger tunneling effects. This enhanced tunneling capability forms the backbone 
-               of our sub-millisecond access system, allowing for near-instantaneous data retrieval and storage 
-               operations. The system continuously monitors and optimizes these pathways to maintain maximum 
+ The system continuously monitors and optimizes these pathways to maintain maximum 
                transfer efficiency while preserving quantum coherence.
 
             2. **Blue Connections (Phase Coherence)**
