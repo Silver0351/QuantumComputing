@@ -25,34 +25,41 @@ def create_python_package():
             add_mathematical_proofs(zf)
             add_triple_hybrid_docs(zf)
 
-            # Add enhanced setup script
+            # Add enhanced setup script with updated version and dependencies
             zf.writestr("setup.py", """
 setup(
     name="quantum_platform",
-    version="2.1.0",  # Updated version for enhanced monitoring
+    version="2.2.0",  # Updated version with enhanced monitoring
     packages=find_packages(),
     install_requires=[
-        'streamlit>=1.10.0',
-        'numpy>=1.21.0',
-        'plotly>=5.3.0',
-        'opencv-python>=4.5.0',
-        'tensorflow>=2.8.0',
-        'mne>=1.0.0',
-        'mediapipe>=0.8.9',
-        'librosa>=0.9.0',
-        'pillow>=9.0.0',
-        'sympy>=1.10.0',  # For mathematical computations
-        'pandas>=1.4.0',  # For data processing
-        'scipy>=1.8.0',   # For advanced calculations
-        'qutip>=4.7.0',   # For quantum operations
-        'matplotlib>=3.5.0',  # For enhanced visualizations
-        'networkx>=2.6.0',  # For graph operations
-        'torch>=2.0.0',   # For neural networks
-        'qiskit>=0.39.0', # For quantum circuits
-        'pygame>=2.1.0',  # For interactive simulations
-        'psutil>=5.9.0',  # For system monitoring
-        'openai>=1.0.0',  # For enhanced translation services
-        'bottom>=2.0.0'   # For enhanced system monitoring
+        'streamlit>=1.28.0',
+        'numpy>=1.24.0',
+        'plotly>=5.18.0',
+        'opencv-python>=4.8.0',
+        'tensorflow>=2.14.0',
+        'torch>=2.1.0',
+        'qiskit>=1.0.0',
+        'qutip>=4.7.0',
+        'matplotlib>=3.8.0',
+        'networkx>=3.2.0',
+        'pygame>=2.5.0',
+        'psutil>=5.9.0',
+        'openai>=1.3.0',
+        'sympy>=1.12.0',
+        'pandas>=2.1.0',
+        'scipy>=1.11.0',
+        'pillow>=10.0.0',
+        'librosa>=0.10.0',
+        'mne>=1.5.0',
+        'mediapipe>=0.10.0',
+        'anthropic>=0.3.0',
+        'fastparquet>=2023.10.0',
+        'graphviz>=0.20.0',
+        'pydub>=0.25.0',
+        'scikit-image>=0.21.0',
+        'sounddevice>=0.4.0',
+        'soundfile>=0.12.0',
+        'twilio>=8.10.0'
     ],
     description="Advanced Quantum Computing Platform with Enhanced System Monitoring and Multilingual Translation",
     author="Quantum Research Team",
@@ -74,6 +81,7 @@ primaryColor = "#00ff87"
 backgroundColor = "#0e1117"
 secondaryBackgroundColor = "#262730"
 textColor = "#00ff00"
+font = "monospace"
 """)
 
         return buffer.getvalue()
@@ -97,7 +105,7 @@ def create_windows_package():
             # Add enhanced batch installation script
             zf.writestr("install.bat", """
 @echo off
-echo Installing Quantum Platform v2.1.0 with Enhanced Features...
+echo Installing Quantum Platform v2.2.0 with Enhanced Features...
 
 REM Create and activate virtual environment
 python -m venv venv
@@ -107,7 +115,7 @@ REM Install core dependencies
 pip install -r requirements.txt
 
 REM Install additional packages for visualization and quantum computing
-pip install matplotlib networkx torch qiskit pygame psutil bottom openai
+pip install matplotlib networkx torch qiskit pygame psutil anthropic openai graphviz
 
 REM Set up Streamlit configuration
 mkdir .streamlit 2>nul
@@ -118,8 +126,8 @@ python initialize_quantum.py
 
 echo Installation complete!
 echo.
-echo Key Features:
-echo - Enhanced System Monitoring with Bottom
+echo Latest Features (v2.2.0):
+echo - Enhanced System Monitoring
 echo - Advanced Quantum State Visualization
 echo - Improved Performance Metrics
 echo - Comprehensive Documentation
@@ -130,6 +138,8 @@ echo - Multilingual Translation Matrix
 echo - Cultural-Emotional Context Analysis
 echo - Stick Notation Analysis System
 echo - Color Gradient Voice Processing
+echo - Triple Hybrid Engine Integration
+echo - Holographic Storage System
 echo.
 echo Please read the documentation before proceeding.
 echo Starting the application...
@@ -158,7 +168,7 @@ def create_iso_package():
             # Add enhanced boot scripts
             zf.writestr("boot/startup.sh", """
 #!/bin/bash
-echo "Initializing Quantum Platform v2.1.0 with Enhanced Features..."
+echo "Initializing Quantum Platform v2.2.0 with Enhanced Features..."
 
 # Create virtual environment
 python3 -m venv venv
@@ -168,7 +178,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 
 # Install additional visualization and quantum packages
-pip install matplotlib networkx torch qiskit pygame psutil bottom openai
+pip install matplotlib networkx torch qiskit pygame psutil anthropic openai graphviz
 
 # Set up Streamlit configuration
 mkdir -p .streamlit
@@ -178,6 +188,12 @@ cp config.toml .streamlit/
 python3 initialize_quantum.py
 
 echo "System initialization complete."
+echo "Latest Features (v2.2.0):"
+echo "- Advanced Quantum Processing"
+echo "- Enhanced System Monitoring"
+echo "- Improved Performance Metrics"
+echo "- Triple Hybrid Engine Support"
+echo "- Holographic Storage Integration"
 echo "Please read the documentation before proceeding."
 echo "Starting the application..."
 
@@ -186,7 +202,7 @@ streamlit run main.py
 
             # Add enhanced system configuration
             zf.writestr("system/config.yaml", """
-version: 2.1.0
+version: 2.2.0
 name: Quantum Platform
 features:
   - Enhanced System Monitoring
@@ -201,6 +217,8 @@ features:
   - Stick Notation Analysis System
   - Color Gradient Voice Processing
   - Translation Quality Enhancement
+  - Triple Hybrid Engine Support
+  - Advanced State Management
 components:
   - holographic_storage
   - quantum_simulator
@@ -213,6 +231,9 @@ components:
   - cultural_context_analyzer
   - stick_notation_analyzer
   - voice_pattern_processor
+  - triple_hybrid_engine
+  - krebs_engine
+  - plasma_system
 """)
 
         return buffer.getvalue()
@@ -296,6 +317,14 @@ pygame>=2.1.0
 psutil>=5.9.0
 openai>=1.0.0
 bottom>=2.0.0
+anthropic>=0.3.0
+fastparquet>=2023.10.0
+graphviz>=0.20.0
+pydub>=0.25.0
+scikit-image>=0.21.0
+sounddevice>=0.4.0
+soundfile>=0.12.0
+twilio>=8.10.0
 """.strip())
 
     except Exception as e:
@@ -323,7 +352,7 @@ def render_downloads_section():
     technology. This ensures the integrity and security of our quantum computing platform 
     implementation files.
 
-    ### 🚀 Quantum Computing Platform v2.1.0
+    ### 🚀 Quantum Computing Platform v2.2.0
     This release includes complete implementation of:
     - Advanced quantum computing operations
     - Multilingual translation matrix with cultural-emotional context
