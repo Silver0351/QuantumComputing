@@ -45,8 +45,14 @@ setup(
         'sympy>=1.10.0',  # For mathematical computations
         'pandas>=1.4.0',  # For data processing
         'scipy>=1.8.0',   # For advanced calculations
-        'qutip>=4.7.0',   # Added for quantum operations
-        'bottom>=2.0.0'   # Added for system monitoring
+        'qutip>=4.7.0',   # For quantum operations
+        'matplotlib>=3.5.0',  # For enhanced visualizations
+        'networkx>=2.6.0',  # For graph operations
+        'torch>=2.0.0',   # For neural networks
+        'qiskit>=0.39.0', # For quantum circuits
+        'pygame>=2.1.0',  # For interactive simulations
+        'psutil>=5.9.0',  # For system monitoring
+        'bottom>=2.0.0'   # For enhanced system monitoring
     ],
     description="Advanced Quantum Computing Platform with Enhanced System Monitoring",
     author="Quantum Research Team",
@@ -88,7 +94,7 @@ def create_windows_package():
             add_mathematical_proofs(zf)
             add_triple_hybrid_docs(zf)
 
-            # Add enhanced batch installation script with Bottom setup
+            # Add enhanced batch installation script
             zf.writestr("install.bat", """
 @echo off
 echo Installing Quantum Platform v2.1.0 with Enhanced System Monitoring...
@@ -100,11 +106,11 @@ call venv\\Scripts\\activate.bat
 REM Install core dependencies
 pip install -r requirements.txt
 
-REM Install Bottom for system monitoring
-pip install bottom>=2.0.0
+REM Install additional packages for visualization and quantum computing
+pip install matplotlib networkx torch qiskit pygame psutil bottom
 
 REM Set up Streamlit configuration
-mkdir .streamlit
+mkdir .streamlit 2>nul
 copy config.toml .streamlit\\
 
 REM Initialize quantum components and monitoring
@@ -117,6 +123,9 @@ echo - Enhanced System Monitoring with Bottom
 echo - Advanced Quantum State Visualization
 echo - Improved Performance Metrics
 echo - Comprehensive Documentation
+echo - Neural Network Integration
+echo - Quantum Circuit Simulation
+echo - Interactive Visualization Tools
 echo.
 echo Please read the documentation before proceeding.
 echo Starting the application...
@@ -142,7 +151,7 @@ def create_iso_package():
             add_mathematical_proofs(zf)
             add_triple_hybrid_docs(zf)
 
-            # Add enhanced boot scripts with Bottom integration
+            # Add enhanced boot scripts
             zf.writestr("boot/startup.sh", """
 #!/bin/bash
 echo "Initializing Quantum Platform v2.1.0 with Enhanced System Monitoring..."
@@ -154,8 +163,8 @@ source venv/bin/activate
 # Install dependencies
 pip install -r requirements.txt
 
-# Install Bottom for system monitoring
-pip install bottom>=2.0.0
+# Install additional visualization and quantum packages
+pip install matplotlib networkx torch qiskit pygame psutil bottom
 
 # Set up Streamlit configuration
 mkdir -p .streamlit
@@ -177,16 +186,20 @@ version: 2.1.0
 name: Quantum Platform
 features:
   - Enhanced System Monitoring
-  - Bottom Integration
-  - Advanced Visualization System
-  - Quantum State Management
-  - Performance Optimization
+  - Neural Network Integration
+  - Quantum Circuit Simulation
+  - Interactive Visualization Tools
+  - Advanced Tensor Operations
+  - Real-time Performance Metrics
+  - Holographic Storage System
 components:
   - holographic_storage
+  - quantum_simulator
+  - neural_networks
   - system_monitor
-  - thin_film_interface
-  - quantum_visualization
+  - visualization_engine
   - performance_metrics
+  - tensor_operations
 """)
 
         return buffer.getvalue()
@@ -210,6 +223,12 @@ sympy>=1.10.0
 pandas>=1.4.0
 scipy>=1.8.0
 bottom>=2.0.0
+matplotlib>=3.5.0
+networkx>=2.6.0
+torch>=2.0.0
+qiskit>=0.39.0
+pygame>=2.1.0
+psutil>=5.9.0
 """.strip())
 
     zf.writestr('.streamlit/config.toml', """
@@ -577,8 +596,8 @@ def render_downloads_section():
 
 def create_neural_monitoring_template(filepath: str) -> str:
     """Create template code for neural monitoring components"""
-    if 'eeg_processor.py' in filepath:
-        return '''
+    templates = {
+        'eeg_processor.py': '''
 """EEG signal processing and analysis module"""
 import numpy as np
 import mne
@@ -597,9 +616,8 @@ class EarEEGProcessor:
         """Extract neural features from processed data"""
         # Feature extraction implementation
         pass
-'''
-    elif 'corticography.py' in filepath:
-        return '''
+''',
+        'corticography.py': '''
 """Electrocorticography signal processing module"""
 import numpy as np
 
@@ -613,11 +631,13 @@ class CorticographyProcessor:
         # Signal processing implementation
         pass
 '''
+    }
+    return templates.get(filepath.split('/')[-1], '')
 
 def create_sensor_template(filepath: str) -> str:
     """Create template code for sensor components"""
-    if 'magnetometer.py' in filepath:
-        return '''
+    templates = {
+        'magnetometer.py': '''
 """Magnetometer data processing and analysis"""
 import numpy as np
 
@@ -636,6 +656,8 @@ class MagnetometerProcessor:
         # Implementation
         pass
 '''
+    }
+    return templates.get(filepath.split('/')[-1], '')
 
 def create_analysis_template(filepath: str) -> str:
     """Create template code for analysis components"""
