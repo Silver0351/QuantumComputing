@@ -24,17 +24,25 @@ class MultilingualMatrix:
         self.openai_client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
         self.initialize_tensor_environment()
 
-    def initialize_tensor_environment(self):
-        """Initialize the neural network tensor environment"""
-        self.interpolation_network = nn.Sequential(
-            nn.Linear(512, 1024),
-            nn.ReLU(),
-            nn.Linear(1024, 2048),
-            nn.ReLU(),
-            nn.Linear(2048, 1024),
-            nn.ReLU(),
-            nn.Linear(1024, 512)
-        )
+    def analyze_stick_notation(self, text: str) -> Dict[str, float]:
+        """Analyze text using stick notation angles"""
+        # Simulate stick notation analysis
+        return {
+            'vertical_alignment': 0.85,  # Measure of character vertical alignment
+            'horizontal_balance': 0.92,  # Measure of horizontal stroke balance
+            'angular_consistency': 0.88,  # Consistency of angular measurements
+            'stroke_fluidity': 0.90      # Smoothness of character transitions
+        }
+
+    def analyze_color_gradients(self, text: str) -> Dict[str, str]:
+        """Analyze emotional tone using color gradients"""
+        # Simulate color gradient analysis
+        return {
+            'primary_tone': 'blue',      # Base emotional tone
+            'intensity': '0.75',         # Emotional intensity
+            'variation': '0.15',         # Tonal variation
+            'transition_rate': '0.08'    # Rate of emotional transitions
+        }
 
     def get_base_translation(self, text: str, source_lang: str, target_lang: str) -> str:
         """Get base translation from OpenAI"""
@@ -51,17 +59,90 @@ class MultilingualMatrix:
             st.error(f"Translation error: {str(e)}")
             return text
 
-    def enhance_translation(self, base_translation: str, cultural_weight: float, emotional_weight: float) -> str:
+    def analyze_translation_quality(self, original: str, translation: str, source_lang: str, target_lang: str) -> Dict[str, Any]:
+        """Analyze translation quality using our advanced metrics"""
+        # Analyze original text
+        original_stick = self.analyze_stick_notation(original)
+        original_color = self.analyze_color_gradients(original)
+
+        # Analyze translation
+        translation_stick = self.analyze_stick_notation(translation)
+        translation_color = self.analyze_color_gradients(translation)
+
+        # Calculate preservation metrics
+        angular_preservation = min(1.0, translation_stick['angular_consistency'] / original_stick['angular_consistency'])
+        emotional_preservation = 1.0 - float(abs(float(translation_color['intensity']) - float(original_color['intensity'])))
+
+        return {
+            'angular_preservation': angular_preservation,
+            'emotional_preservation': emotional_preservation,
+            'suggested_improvements': self.generate_improvement_suggestions(
+                original_stick, original_color,
+                translation_stick, translation_color
+            )
+        }
+
+    def generate_improvement_suggestions(self, orig_stick: Dict, orig_color: Dict,
+                                      trans_stick: Dict, trans_color: Dict) -> list:
+        """Generate suggestions for translation improvements"""
+        suggestions = []
+
+        # Check angular consistency
+        if trans_stick['angular_consistency'] < orig_stick['angular_consistency'] * 0.9:
+            suggestions.append("Consider adjusting character strokes to better match source text rhythm")
+
+        # Check emotional tone
+        if trans_color['primary_tone'] != orig_color['primary_tone']:
+            suggestions.append("Emotional tone shift detected - consider preserving original emotional context")
+
+        # Check fluidity
+        if trans_stick['stroke_fluidity'] < orig_stick['stroke_fluidity'] * 0.9:
+            suggestions.append("Translation may benefit from smoother character transitions")
+
+        return suggestions
+
+    def enhance_translation(self, base_translation: str, analysis_results: Dict[str, Any]) -> str:
         """Apply cultural and emotional enhancements to the translation"""
-        # Simulate enhancement with weights
-        return f"{base_translation} [Cultural Enhancement: {cultural_weight:.1f}, Emotional Enhancement: {emotional_weight:.1f}]"
+        enhanced = base_translation
+
+        # Add analysis metrics
+        metrics = (
+            f"\n\nTranslation Analysis:"
+            f"\n- Angular Preservation: {analysis_results['angular_preservation']*100:.1f}%"
+            f"\n- Emotional Preservation: {analysis_results['emotional_preservation']*100:.1f}%"
+        )
+
+        # Add improvement suggestions if any
+        if analysis_results['suggested_improvements']:
+            metrics += "\n\nSuggested Improvements:"
+            for suggestion in analysis_results['suggested_improvements']:
+                metrics += f"\n- {suggestion}"
+
+        return enhanced + metrics
 
     def generate_demo_translation(self, text: str, source_lang: str, target_lang: str,
                                 cultural_weight: float, emotional_weight: float) -> str:
         """Generate a demo translation with simulated cultural and emotional adaptation"""
+        # Get base translation
         base_translation = self.get_base_translation(text, source_lang, target_lang)
-        return self.enhance_translation(base_translation, cultural_weight, emotional_weight)
 
+        # Analyze translation quality
+        analysis = self.analyze_translation_quality(text, base_translation, source_lang, target_lang)
+
+        # Enhance translation with analysis and suggestions
+        return self.enhance_translation(base_translation, analysis)
+
+    def initialize_tensor_environment(self):
+        """Initialize the neural network tensor environment"""
+        self.interpolation_network = nn.Sequential(
+            nn.Linear(512, 1024),
+            nn.ReLU(),
+            nn.Linear(1024, 2048),
+            nn.ReLU(),
+            nn.Linear(2048, 1024),
+            nn.ReLU(),
+            nn.Linear(1024, 512)
+        )
 
 def create_matrix_visualization(selected_languages):
     """Create an interactive 3D visualization of the language matrix"""

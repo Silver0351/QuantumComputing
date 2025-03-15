@@ -6,6 +6,7 @@ import zipfile
 import logging
 import os
 from typing import Dict, Any, Optional
+from setuptools import setup, find_packages
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -26,8 +27,6 @@ def create_python_package():
 
             # Add enhanced setup script
             zf.writestr("setup.py", """
-from setuptools import setup, find_packages
-
 setup(
     name="quantum_platform",
     version="2.1.0",  # Updated version for enhanced monitoring
@@ -52,9 +51,10 @@ setup(
         'qiskit>=0.39.0', # For quantum circuits
         'pygame>=2.1.0',  # For interactive simulations
         'psutil>=5.9.0',  # For system monitoring
+        'openai>=1.0.0',  # For enhanced translation services
         'bottom>=2.0.0'   # For enhanced system monitoring
     ],
-    description="Advanced Quantum Computing Platform with Enhanced System Monitoring",
+    description="Advanced Quantum Computing Platform with Enhanced System Monitoring and Multilingual Translation",
     author="Quantum Research Team",
     author_email="research@quantum.platform",
     url="https://quantum.platform.org",
@@ -97,7 +97,7 @@ def create_windows_package():
             # Add enhanced batch installation script
             zf.writestr("install.bat", """
 @echo off
-echo Installing Quantum Platform v2.1.0 with Enhanced System Monitoring...
+echo Installing Quantum Platform v2.1.0 with Enhanced Features...
 
 REM Create and activate virtual environment
 python -m venv venv
@@ -107,7 +107,7 @@ REM Install core dependencies
 pip install -r requirements.txt
 
 REM Install additional packages for visualization and quantum computing
-pip install matplotlib networkx torch qiskit pygame psutil bottom
+pip install matplotlib networkx torch qiskit pygame psutil bottom openai
 
 REM Set up Streamlit configuration
 mkdir .streamlit 2>nul
@@ -126,6 +126,8 @@ echo - Comprehensive Documentation
 echo - Neural Network Integration
 echo - Quantum Circuit Simulation
 echo - Interactive Visualization Tools
+echo - Multilingual Translation Matrix
+echo - Cultural-Emotional Context Analysis
 echo.
 echo Please read the documentation before proceeding.
 echo Starting the application...
@@ -154,7 +156,7 @@ def create_iso_package():
             # Add enhanced boot scripts
             zf.writestr("boot/startup.sh", """
 #!/bin/bash
-echo "Initializing Quantum Platform v2.1.0 with Enhanced System Monitoring..."
+echo "Initializing Quantum Platform v2.1.0 with Enhanced Features..."
 
 # Create virtual environment
 python3 -m venv venv
@@ -164,7 +166,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 
 # Install additional visualization and quantum packages
-pip install matplotlib networkx torch qiskit pygame psutil bottom
+pip install matplotlib networkx torch qiskit pygame psutil bottom openai
 
 # Set up Streamlit configuration
 mkdir -p .streamlit
@@ -192,6 +194,8 @@ features:
   - Advanced Tensor Operations
   - Real-time Performance Metrics
   - Holographic Storage System
+  - Multilingual Translation Matrix
+  - Cultural-Emotional Context Analysis
 components:
   - holographic_storage
   - quantum_simulator
@@ -200,6 +204,8 @@ components:
   - visualization_engine
   - performance_metrics
   - tensor_operations
+  - multilingual_matrix
+  - cultural_context_analyzer
 """)
 
         return buffer.getvalue()
@@ -229,6 +235,7 @@ torch>=2.0.0
 qiskit>=0.39.0
 pygame>=2.1.0
 psutil>=5.9.0
+openai>=1.0.0
 """.strip())
 
     zf.writestr('.streamlit/config.toml', """
