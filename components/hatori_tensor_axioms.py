@@ -119,27 +119,38 @@ def render_phase_space_visualization():
     """Render visualization of phase space relationships"""
     fig = go.Figure()
 
-    # Generate phase space data
-    theta = np.linspace(0, 2*np.pi, 100)
-    r = np.linspace(0, 2, 50)
+    # Generate phase space data with higher resolution
+    theta = np.linspace(0, 2*np.pi, 200)
+    r = np.linspace(0, 2, 100)
     T, R = np.meshgrid(theta, r)
     Z = R * np.exp(1j * T)  # Complex phase space
 
-    # Add phase space contours
-    fig.add_trace(go.Contour(
+    # Add phase space visualization with enhanced clarity
+    fig.add_trace(go.Surface(
         x=np.real(Z),
         y=np.imag(Z),
         z=np.abs(Z),
-        colorscale='Plasma',
+        colorscale='Viridis',
+        showscale=True,
         name='Phase Space'
     ))
 
-    # Update layout
+    # Update layout with improved visibility
     fig.update_layout(
         title="Phase Space Mapping",
-        xaxis_title="Real Component",
-        yaxis_title="Imaginary Component",
-        showlegend=True
+        width=800,
+        height=600,
+        scene=dict(
+            xaxis_title="Real Component",
+            yaxis_title="Imaginary Component",
+            zaxis_title="Magnitude",
+            camera=dict(
+                eye=dict(x=1.5, y=1.5, z=1.5)
+            ),
+            aspectmode='cube'
+        ),
+        showlegend=True,
+        font=dict(size=14)
     )
 
     return fig
@@ -245,8 +256,7 @@ def render_hatori_axioms():
             "Theoretical Foundation",
             "Mathematical Framework",
             "Implementation Details",
-            "Performance Analysis",
-            "Interactive Visualization"
+            "Performance Analysis"
         ])
 
         with tabs[0]:
@@ -404,9 +414,22 @@ def render_hatori_axioms():
             ### Mathematical Framework
 
             Our mathematical framework extends the Huzita-Hatori axioms into quantum space through a series 
-            of innovative transformations and mathematical principles. This extension provides the rigorous 
-            foundation necessary for our quantum state manipulation system.
+            of innovative transformations and mathematical principles. The visualizations below demonstrate 
+            how these mathematical concepts translate into practical quantum state management.
             """)
+
+            # Add phase space visualization first for better context
+            phase_fig = render_phase_space_visualization()
+            st.plotly_chart(phase_fig, use_container_width=True)
+
+            st.markdown("""
+            The phase space visualization above demonstrates our mathematical framework in action:
+            - Surface height represents quantum state magnitude
+            - Color gradient shows phase relationships
+            - Real and imaginary components map to geometric space
+            - The overall structure reveals the symmetries we leverage for quantum operations
+            """)
+
             st.markdown("""
             #### 1. Extended Huzita-Hatori Axioms
             Our framework builds upon classical origami mathematics by extending the Huzita-Hatori axioms 
@@ -518,16 +541,6 @@ def render_hatori_axioms():
             - Maintenance of state fidelity within $\\epsilon < 10^{-6}$
             - Phase error containment below $\\delta\\phi < 10^{-4}$
             - Tensor decomposition accuracy threshold of $10^{-8}$
-            """)
-
-            # Add phase space visualization here
-            phase_fig = render_phase_space_visualization()
-            st.plotly_chart(phase_fig, use_container_width=True)
-
-            st.markdown("""
-            The phase space visualization above shows how our system manages quantum state relationships. 
-            Contour lines represent constant phase relationships, while color intensity indicates state 
-            magnitude.
             """)
 
 
@@ -882,83 +895,6 @@ def render_hatori_axioms():
                         f"{metrics.get('memory_used', 0) / 1024 / 1024:.1f} MB",
                         help="Total memory consumed by quantum state storage and processing"
                     )
-
-        with tabs[4]:
-            st.markdown("""
-            ### Interactive Visualization
-
-            Our visualization system demonstrates the key principles of the Hatori-Tensor framework 
-            through multiple interactive displays. Each visualization highlights different aspects 
-            of our quantum state management system.
-            """)
-
-            st.markdown("""
-            #### 1. Geometric Framework Visualization
-            The following visualization demonstrates how our system maps quantum states onto 
-            geometric structures while maintaining coherence and phase relationships:
-            """)
-
-            axiom_fig = render_axiom_visualization()
-            st.plotly_chart(axiom_fig, use_container_width=True)
-
-            st.markdown("""
-            **Understanding the Geometric Framework:**
-            - The triangular grid represents our quantum state space
-            - Red andblue points (P1, P2) show state vector transformations
-            - Green and yellow lines (L1, L2) demonstrate coherence paths
-            - Grid intersections indicate potential state locations
-            """)
-
-            st.markdown("""
-            #### 2. Quantum State Visualization
-            This visualization shows how quantum states are mapped and transformed within 
-            our geometric framework:
-            """)
-
-            quantum_fig = render_quantum_state_visualization()
-            st.plotly_chart(quantum_fig, use_container_width=True)
-
-            st.markdown("""
-            **Key Features:**
-            - Surface height represents quantum state amplitude
-            - Color gradient indicates phase information
-            - Wave patterns show quantum interference effects
-            - Geometric transformations preserve state properties
-            """)
-
-            st.markdown("""
-            #### 3. Phase Space Mapping
-            The following visualization demonstrates how our system manages phase relationships 
-            in quantum state transformations:
-            """)
-
-            phase_fig = render_phase_space_visualization()
-            st.plotly_chart(phase_fig, use_container_width=True)
-
-            st.markdown("""
-            **Phase Space Properties:**
-            - Contour lines show constant phase relationships
-            - Color intensity indicates state magnitude
-            - Radial distance represents state amplitude
-            - Angular position shows phase angle
-            """)
-
-            st.markdown("""
-            #### 4. Tensor Network Structure
-            This visualization shows how our tensor network organizes and processes 
-            quantum states:
-            """)
-
-            tensor_fig = render_tensor_network_visualization()
-            st.plotly_chart(tensor_fig, use_container_width=True)
-
-            st.markdown("""
-            **Network Components:**
-            - Central node (T) represents the core tensor
-            - Colored nodes (A,B,C,D) show component matrices
-            - Connecting lines indicate tensor contractions
-            - Network geometry optimizes computational efficiency
-            """)
 
     except Exception as e:
         st.error(f"Error rendering Hatori Tensor Axioms: {str(e)}")
