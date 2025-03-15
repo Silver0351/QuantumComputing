@@ -859,6 +859,11 @@ def render_hatori_axioms():
         """)
 
         # Display current system metrics using psutil instead of system_monitor
+        st.markdown("""
+        #### Real-time System Metrics
+        Below are the current performance metrics of our quantum computing system:
+        """)
+
         col1, col2 = st.columns(2)
         with col1:
             st.metric(
@@ -868,7 +873,7 @@ def render_hatori_axioms():
             )
             st.metric(
                 "Memory Usage", 
-                f"{psutil.virtual_memory().percent:..1f}%",
+                f"{psutil.virtual_memory().percent:.1f}%",
                 help="Percentage of system memory in use"
             )
         with col2:
