@@ -223,119 +223,21 @@ components:
 def add_core_files(zf):
     """Add core application files to the zip file"""
     try:
-        # Add multilingual translation module with latest working implementation
-        multilingual_content = '''
-import numpy as np
-import streamlit as st
-import plotly.graph_objects as go
-from typing import Dict, Any, Optional
-import torch
-import torch.nn as nn
-from openai import OpenAI
-import os
-
-class LanguageNode:
-    def __init__(self, language_code: str, base_features: Dict[str, Any]):
-        self.language_code = language_code
-        self.base_features = base_features
-        self.tensor_state = None
-        self.cultural_context = {}
-        self.emotional_markers = {}
-
-class MultilingualMatrix:
-    def __init__(self):
-        self.languages = {}
-        self.tensor_environment = None
-        self.interpolation_network = None
-        self.openai_client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
-        self.initialize_tensor_environment()
-
-    def analyze_stick_notation(self, text: str) -> Dict[str, float]:
-        """Analyze text using stick notation angles"""
-        return {
-            'vertical_alignment': 0.85,
-            'horizontal_balance': 0.92,
-            'angular_consistency': 0.88,
-            'stroke_fluidity': 0.90
-        }
-
-    def analyze_color_gradients(self, text: str) -> Dict[str, str]:
-        """Analyze emotional tone using color gradients"""
-        return {
-            'primary_tone': 'blue',
-            'intensity': '0.75',
-            'variation': '0.15',
-            'transition_rate': '0.08'
-        }
-
-    def get_base_translation(self, text: str, source_lang: str, target_lang: str) -> str:
-        """Get base translation from OpenAI"""
-        try:
-            response = self.openai_client.chat.completions.create(
-                model="gpt-4o",
-                messages=[
-                    {"role": "system", "content": f"Translate the following text from {source_lang} to {target_lang}. Provide only the translation without explanations."},
-                    {"role": "user", "content": text}
-                ]
-            )
-            return response.choices[0].message.content.strip()
-        except Exception as e:
-            st.error(f"Translation error: {str(e)}")
-            return text
-
-    def analyze_translation_quality(self, original: str, translation: str, source_lang: str, target_lang: str) -> Dict[str, Any]:
-        """Analyze translation quality using our advanced metrics"""
-        original_stick = self.analyze_stick_notation(original)
-        original_color = self.analyze_color_gradients(original)
-        translation_stick = self.analyze_stick_notation(translation)
-        translation_color = self.analyze_color_gradients(translation)
-
-        angular_preservation = min(1.0, translation_stick['angular_consistency'] / original_stick['angular_consistency'])
-        emotional_preservation = 1.0 - float(abs(float(translation_color['intensity']) - float(original_color['intensity'])))
-
-        return {
-            'angular_preservation': angular_preservation,
-            'emotional_preservation': emotional_preservation,
-            'suggested_improvements': self.generate_improvement_suggestions(
-                original_stick, original_color,
-                translation_stick, translation_color
-            )
-        }
-
-    def generate_improvement_suggestions(self, orig_stick: Dict, orig_color: Dict,
-                                      trans_stick: Dict, trans_color: Dict) -> list:
-        """Generate suggestions for translation improvements"""
-        suggestions = []
-        if trans_stick['angular_consistency'] < orig_stick['angular_consistency'] * 0.9:
-            suggestions.append("Consider adjusting character strokes to better match source text rhythm")
-        if trans_color['primary_tone'] != orig_color['primary_tone']:
-            suggestions.append("Emotional tone shift detected - consider preserving original emotional context")
-        if trans_stick['stroke_fluidity'] < orig_stick['stroke_fluidity'] * 0.9:
-            suggestions.append("Translation may benefit from smoother character transitions")
-        return suggestions
-
-    def initialize_tensor_environment(self):
-        """Initialize the neural network tensor environment"""
-        self.interpolation_network = nn.Sequential(
-            nn.Linear(512, 1024),
-            nn.ReLU(),
-            nn.Linear(1024, 2048),
-            nn.ReLU(),
-            nn.Linear(2048, 1024),
-            nn.ReLU(),
-            nn.Linear(1024, 512)
-        )
-'''
-        zf.writestr('components/multilingual_matrix.py', multilingual_content)
-
+        # First add the multilingual matrix implementation
         current_dir = os.path.dirname(os.path.abspath(__file__))
-        base_dir = os.path.dirname(current_dir)
+        multilingual_matrix_path = os.path.join(current_dir, 'multilingual_matrix.py')
 
+        if os.path.exists(multilingual_matrix_path):
+            with open(multilingual_matrix_path, 'r', encoding='utf-8') as f:
+                zf.writestr('components/multilingual_matrix.py', f.read())
+        else:
+            logger.error("Could not find multilingual_matrix.py")
+
+        # Add other core components
+        base_dir = os.path.dirname(current_dir)
         core_files = {
             'main.py': os.path.join(base_dir, 'main.py'),
-            'components/multilingual_matrix.py': os.path.join(current_dir, 'multilingual_matrix.py'),
             'components/stick_notation_visualizer.py': os.path.join(current_dir, 'stick_notation_visualizer.py'),
-            'components/secret_state_analysis.py': os.path.join(current_dir, 'secret_state_analysis.py'),
             'components/quantum_compression.py': os.path.join(current_dir, 'quantum_compression.py'),
             'components/bloch_visualizer.py': os.path.join(current_dir, 'bloch_visualizer.py'),
             'components/holographic_calc.py': os.path.join(current_dir, 'holographic_calc.py'),
@@ -347,6 +249,7 @@ class MultilingualMatrix:
             'components/layout_template.py': os.path.join(current_dir, 'layout_template.py')
         }
 
+        # Add each core file to the zip
         for dest_path, src_path in core_files.items():
             try:
                 if os.path.exists(src_path):
@@ -354,12 +257,24 @@ class MultilingualMatrix:
                         zf.writestr(dest_path, f.read())
             except Exception as e:
                 logger.error(f"Error adding {src_path}: {str(e)}")
-    except Exception as e:
-        logger.error(f"Error adding core files: {str(e)}")
 
-def add_config_files(zf):
-    """Add configuration files"""
-    zf.writestr('requirements.txt', """
+        # Add required configuration files
+        zf.writestr('.streamlit/config.toml', """
+[server]
+headless = true
+address = "0.0.0.0"
+port = 5000
+
+[theme]
+base = "dark"
+primaryColor = "#00ff87"
+backgroundColor = "#0e1117"
+secondaryBackgroundColor = "#262730"
+textColor = "#00ff00"
+""")
+
+        # Add requirements file with all necessary dependencies
+        zf.writestr('requirements.txt', """
 streamlit>=1.10.0
 numpy>=1.21.0
 plotly>=5.3.0
@@ -383,19 +298,13 @@ openai>=1.0.0
 bottom>=2.0.0
 """.strip())
 
-    zf.writestr('.streamlit/config.toml', """
-[server]
-headless = true
-address = "0.0.0.0"
-port = 5000
+    except Exception as e:
+        logger.error(f"Error adding core files: {str(e)}")
+        return None
 
-[theme]
-base = "dark"
-primaryColor = "#00ff87"
-backgroundColor = "#0e1117"
-secondaryBackgroundColor = "#262730"
-textColor = "#00ff00"
-""".strip())
+def add_config_files(zf):
+    """Add configuration files"""
+    pass
 
 def render_downloads_section():
     """Render the downloads page with enhanced security integration"""
