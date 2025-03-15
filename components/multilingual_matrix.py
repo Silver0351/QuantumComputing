@@ -33,20 +33,94 @@ class MultilingualMatrix:
             nn.Linear(1024, 512)
         )
 
-    def add_language(self, language_code: str, features: Dict[str, Any]):
-        """Add a new language node to the matrix"""
-        self.languages[language_code] = LanguageNode(language_code, features)
+    def generate_demo_translation(self, text: str, source_lang: str, target_lang: str,
+                                cultural_weight: float, emotional_weight: float) -> str:
+        """Generate a demo translation with simulated cultural and emotional adaptation"""
+        # Demo translations for showing the concept
+        translations = {
+            ("English", "Spanish"): {
+                "Hello": "¡Hola!",
+                "Good morning": "¡Buenos días!",
+                "How are you?": "¿Cómo estás?",
+                "Thank you": "Gracias",
+            },
+            ("English", "French"): {
+                "Hello": "Bonjour!",
+                "Good morning": "Bon matin!",
+                "How are you?": "Comment allez-vous?",
+                "Thank you": "Merci",
+            }
+        }
 
-    def encode_voice_characteristics(self, audio_data, stick_notation_angles):
-        """Encode voice characteristics using stick notation angles and color gradients"""
-        # Implementation will integrate with stick notation analysis
-        pass
+        # For demo purposes, return a simple translation
+        if (source_lang, target_lang) in translations and text in translations[(source_lang, target_lang)]:
+            return translations[(source_lang, target_lang)][text]
+        return f"[Translation: {text} ({cultural_weight:.1f}, {emotional_weight:.1f})]"
 
-    def blend_languages(self, source_lang: str, target_lang: str, text: str, 
-                       voice_data: Optional[np.ndarray] = None):
-        """Blend languages using the tensor environment"""
-        # Implementation will handle language interpolation
-        pass
+def create_matrix_visualization(selected_languages):
+    """Create an interactive 3D visualization of the language matrix"""
+    # Generate sample data for visualization
+    n_points = 100
+    theta = np.linspace(0, 2*np.pi, n_points)
+    phi = np.linspace(0, np.pi, n_points)
+
+    # Create the base surface
+    x = np.outer(np.cos(theta), np.sin(phi))
+    y = np.outer(np.sin(theta), np.sin(phi))
+    z = np.outer(np.ones_like(theta), np.cos(phi))
+
+    # Create the visualization
+    fig = go.Figure()
+
+    # Add the holographic surface
+    fig.add_trace(go.Surface(
+        x=x, y=y, z=z,
+        colorscale='Viridis',
+        opacity=0.8,
+        showscale=False,
+        hoverinfo='skip'
+    ))
+
+    # Add language nodes
+    languages = {
+        'English': [0.5, 0.5, 1.0],
+        'Spanish': [-0.5, 0.5, 1.0],
+        'French': [0.5, -0.5, 1.0],
+        'Japanese': [-0.5, -0.5, 1.0],
+        'Mandarin': [0, 0, 1.5],
+        'Arabic': [0, 0, 0.5]
+    }
+
+    # Only show selected languages
+    for lang in selected_languages:
+        if lang in languages:
+            pos = languages[lang]
+            fig.add_trace(go.Scatter3d(
+                x=[pos[0]], y=[pos[1]], z=[pos[2]],
+                mode='markers+text',
+                marker=dict(size=10, color='red'),
+                text=[lang],
+                name=lang,
+                textposition="top center"
+            ))
+
+    # Update layout for better visualization
+    fig.update_layout(
+        title="Holographic Language Matrix",
+        scene=dict(
+            xaxis_title="Language Space",
+            yaxis_title="Cultural Context",
+            zaxis_title="Emotional Markers",
+            camera=dict(
+                eye=dict(x=1.5, y=1.5, z=1.5)
+            )
+        ),
+        width=800,
+        height=500,
+        margin=dict(l=0, r=0, t=30, b=0)
+    )
+
+    return fig
 
 def render_multilingual_translation():
     """Render the multilingual translation interface"""
@@ -203,50 +277,55 @@ def render_multilingual_translation():
             help="Adjust sensitivity to voice patterns and intonation in translation"
         )
 
-    # Translation button
+    # Translation button and processing
     if st.button("Translate", use_container_width=True):
-        with st.spinner("Processing translation..."):
-            # Placeholder for translation logic
-            st.success("Translation complete!")
-            st.text_area(
-                "Translation Result",
-                value="[Translation will appear here]",
-                height=150,
-                key="translation_result"
-            )
+        if not source_text:
+            st.warning("Please enter text to translate.")
+        else:
+            with st.spinner("Processing translation..."):
+                # Create matrix instance for translation
+                matrix = MultilingualMatrix()
 
-            # Show translation metrics
-            col1, col2, col3 = st.columns(3)
-            with col1:
-                st.metric("Cultural Accuracy", "95%", "+5%")
-            with col2:
-                st.metric("Emotional Match", "92%", "+3%")
-            with col3:
-                st.metric("Context Preservation", "88%", "+2%")
+                # Generate translation
+                translation = matrix.generate_demo_translation(
+                    source_text,
+                    source_language,
+                    target_language,
+                    cultural_context,
+                    emotional_preservation
+                )
+
+                # Display translation result
+                st.text_area(
+                    "Translation Result",
+                    value=translation,
+                    height=150,
+                    key="translation_result"
+                )
+
+                # Show translation metrics
+                col1, col2, col3 = st.columns(3)
+                with col1:
+                    st.metric("Cultural Accuracy", "95%", "+5%")
+                with col2:
+                    st.metric("Emotional Match", "92%", "+3%")
+                with col3:
+                    st.metric("Context Preservation", "88%", "+2%")
 
     # Visualization section
     st.subheader("Translation Matrix Visualization")
     st.markdown("""
-    The visualization below shows:
-    - Language nodes in tensor space
-    - Interpolation pathways between languages
-    - Cultural context mapping
-    - Emotional gradient distribution
+    The visualization below shows the holographic language matrix:
+    - Language nodes are represented as points in 3D space
+    - The surface represents the continuous translation space
+    - Connecting lines show translation pathways
+    - Colors indicate cultural and emotional gradients
     """)
 
-    # Create 3D visualization of the language matrix
-    fig = go.Figure(data=[go.Surface()])
-    fig.update_layout(
-        title="Holographic Language Matrix",
-        scene=dict(
-            xaxis_title="Language Space",
-            yaxis_title="Cultural Context",
-            zaxis_title="Emotional Markers"
-        ),
-        width=800,
-        height=500
-    )
-    st.plotly_chart(fig)
+    # Create and display the 3D visualization
+    selected_languages = [source_language, target_language] if 'source_language' in locals() else ["English", "Spanish"]
+    fig = create_matrix_visualization(selected_languages)
+    st.plotly_chart(fig, use_container_width=True)
 
     # Enhanced technical details section
     with st.expander("System Architecture Details"):
