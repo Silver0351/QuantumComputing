@@ -156,92 +156,130 @@ def create_tessellation_grid():
 def create_fractal_pattern():
     """Create enhanced fractal pattern visualization for multi-dimensional data encoding"""
     try:
-        # Base sierpinski pattern for each layer
-        def sierpinski_3d(n, points, layer=0):
-            if n == 0:
-                return points
-            new_points = []
-            for i in range(len(points)-1):
-                p1 = points[i]
-                p2 = points[i+1]
-                # Add z-coordinate for 3D layering
-                mid = [
-                    (p1[0] + p2[0])/2,
-                    (p1[1] + p2[1])/2,
-                    (p1[2] + p2[2])/2 + layer*0.1  # Slight elevation per layer
-                ]
-                new_points.extend([p1, mid])
-            new_points.append(points[-1])
-            return sierpinski_3d(n-1, new_points, layer)
-
-        # Create multi-layered structure
-        scale = 2
-        layers = 3  # Number of environmental layers
-        levels = 6  # Fractal detail level
-        grid_size = 8  # Adjusted grid size for proper reshaping
-        all_points = []
-
-        # Generate base grid for each layer
-        x = np.linspace(0, scale, grid_size)
-        y = np.linspace(0, scale*np.sqrt(3)/2, grid_size)
-        X, Y = np.meshgrid(x, y)
-
-        # Generate points for each layer
-        for layer in range(layers):
-            Z = np.ones_like(X) * layer*0.5
-            layer_points = np.dstack([X, Y, Z]).reshape(-1, 3)
-            all_points.extend(layer_points.tolist())
-
-        # Create figure with 3D capabilities
+        # Create the base figure
         fig = go.Figure()
 
-        # Add base fractal layers
-        for layer in range(layers):
-            layer_start = layer * grid_size * grid_size
-            layer_end = (layer + 1) * grid_size * grid_size
+        # Setup parameters
+        scale = 2
+        n_points = 100
+        t = np.linspace(0, 2*np.pi, n_points)
 
-            x = [p[0] for p in all_points[layer_start:layer_end]]
-            y = [p[1] for p in all_points[layer_start:layer_end]]
-            z = [p[2] for p in all_points[layer_start:layer_end]]
+        # Linear Interpolation Network
+        x_linear = np.cos(t)
+        y_linear = np.sin(t)
+        z_linear = 0.5 * np.sin(3*t)
 
-            # Add surface for each layer
-            fig.add_trace(go.Surface(
-                x=np.array(x).reshape(grid_size, grid_size),
-                y=np.array(y).reshape(grid_size, grid_size),
-                z=np.array(z).reshape(grid_size, grid_size),
-                opacity=0.7,
-                colorscale='Viridis',
-                showscale=False,
-                name=f'Environmental Layer {layer+1}'
-            ))
+        fig.add_trace(go.Scatter3d(
+            x=x_linear,
+            y=y_linear,
+            z=z_linear,
+            mode='lines',
+            line=dict(
+                color='rgba(100,200,255,0.8)',
+                width=3
+            ),
+            name='Linear Interpolation Network'
+        ))
 
-        # Add dynamic pathways between layers
-        for i in range(5):  # Reduced number of pathways for clarity
-            t = np.linspace(0, 2*np.pi, 100)
-            r = 0.2 + 0.1*np.sin(3*t)  # Variable radius for more interesting paths
-            pathway_x = scale/2 + r*np.cos(t)
-            pathway_y = scale/2 + r*np.sin(t)
-            pathway_z = np.linspace(0, layers*0.5, 100)  # Span all layers
+        # Hatori Algorithmic Interpolation
+        x_hatori = x_linear + 0.2*np.sin(5*t)
+        y_hatori = y_linear + 0.2*np.cos(5*t)
+        z_hatori = z_linear + 0.3*np.sin(7*t)
+
+        fig.add_trace(go.Scatter3d(
+            x=x_hatori,
+            y=y_hatori,
+            z=z_hatori,
+            mode='lines',
+            line=dict(
+                color='rgba(255,100,100,0.8)',
+                width=3
+            ),
+            name='Hatori Algorithmic Network'
+        ))
+
+        # Knot Invariant Interpolation
+        x_knot = x_linear + 0.3*np.sin(3*t)
+        y_knot = y_linear + 0.3*np.cos(3*t)
+        z_knot = z_linear + 0.4*np.sin(4*t)
+
+        fig.add_trace(go.Scatter3d(
+            x=x_knot,
+            y=y_knot,
+            z=z_knot,
+            mode='lines',
+            line=dict(
+                color='rgba(100,255,100,0.8)',
+                width=3
+            ),
+            name='Knot Invariant Network'
+        ))
+
+        # Nagel Point Network (Dynamic Weak Measurements)
+        for i in range(5):
+            phase = 2*np.pi*i/5
+            x_nagel = 0.7*x_linear*np.cos(t + phase)
+            y_nagel = 0.7*y_linear*np.cos(t + phase)
+            z_nagel = 0.7*z_linear + 0.1*i
 
             fig.add_trace(go.Scatter3d(
-                x=pathway_x,
-                y=pathway_y,
-                z=pathway_z,
+                x=x_nagel,
+                y=y_nagel,
+                z=z_nagel,
                 mode='lines',
                 line=dict(
-                    color='rgba(255,255,255,0.8)',
-                    width=2
+                    color='rgba(200,200,255,0.4)',
+                    width=2,
+                    dash='dot'
                 ),
-                name=f'Tertiary Adjustment Path {i+1}'
+                name=f'Nagel Network Layer {i+1}'
+            ))
+
+        # Add triangulation points
+        theta = np.linspace(0, 2*np.pi, 3)
+        x_tri = np.cos(theta)
+        y_tri = np.sin(theta)
+        z_tri = np.zeros_like(theta)
+
+        fig.add_trace(go.Scatter3d(
+            x=x_tri,
+            y=y_tri,
+            z=z_tri,
+            mode='markers+text',
+            marker=dict(
+                size=10,
+                color='white',
+                symbol='diamond'
+            ),
+            text=['T1', 'T2', 'T3'],
+            name='Triangulation Points'
+        ))
+
+        # Add dynamic measurement paths
+        for i in range(3):
+            t_measure = np.linspace(0, 1, 50)
+            x_measure = x_tri[i] + t_measure*(x_tri[(i+1)%3] - x_tri[i])
+            y_measure = y_tri[i] + t_measure*(y_tri[(i+1)%3] - y_tri[i])
+            z_measure = np.zeros_like(t_measure) + 0.2*np.sin(np.pi*t_measure)
+
+            fig.add_trace(go.Scatter3d(
+                x=x_measure,
+                y=y_measure,
+                z=z_measure,
+                mode='lines',
+                line=dict(
+                    color='rgba(255,255,255,0.5)',
+                    width=2,
+                    dash='dashdot'
+                ),
+                name=f'Measurement Path {i+1}'
             ))
 
         # Add annotations for clarity
         annotations = [
             dict(
-                x=scale/2,
-                y=scale/2,
-                z=layers*0.5,
-                text="Environmental Layers",
+                x=0, y=0, z=1.5,
+                text="Interpolation Networks",
                 showarrow=True,
                 arrowhead=2,
                 arrowsize=1,
@@ -249,10 +287,8 @@ def create_fractal_pattern():
                 font=dict(color='white', size=14)
             ),
             dict(
-                x=0,
-                y=0,
-                z=0,
-                text="Tertiary Adjustment Paths",
+                x=0.7, y=0.7, z=0,
+                text="Nagel Point System",
                 showarrow=True,
                 arrowhead=2,
                 arrowsize=1,
@@ -264,26 +300,26 @@ def create_fractal_pattern():
         # Update layout with enhanced 3D styling
         fig.update_layout(
             title=dict(
-                text="Multi-Dimensional Fractal Pattern Encoding System",
+                text="Multi-Network Interpolation System",
                 font=dict(color='white', size=24),
                 x=0.5,
                 y=0.95
             ),
             scene=dict(
                 xaxis=dict(
-                    title="Spatial Dimension X",
+                    title="X Dimension",
                     showbackground=False,
                     gridcolor='rgba(255,255,255,0.1)',
                     showgrid=True
                 ),
                 yaxis=dict(
-                    title="Spatial Dimension Y",
+                    title="Y Dimension",
                     showbackground=False,
                     gridcolor='rgba(255,255,255,0.1)',
                     showgrid=True
                 ),
                 zaxis=dict(
-                    title="Environmental Layer Depth",
+                    title="Z Dimension",
                     showbackground=False,
                     gridcolor='rgba(255,255,255,0.1)',
                     showgrid=True
@@ -603,6 +639,7 @@ def render_algorithmic_hologram():
             if fractal_fig:
                 st.plotly_chart(fractal_fig, use_container_width=True)
 
+
         # System Integration Tab
         with tabs[2]:
             st.markdown("""
@@ -724,6 +761,7 @@ def render_algorithmic_hologram():
                the system maintains peak performance with minimal human intervention.
             """)
 
+
         # Performance Analysis Tab
         with tabs[3]:
             st.markdown("""
@@ -767,7 +805,7 @@ def render_algorithmic_hologram():
                enabled by our geometric processing architecture. Each operation can be performed simultaneously 
                across multiple dimensions of the geometric space, allowing us to process vast amounts of data 
                in parallel. This capability is further enhanced by our hardware acceleration units, which are 
-               specifically designed to optimize geometric calculations.
+               specifically designed tooptimize geometric calculations.
 
                Our sub-microsecond latency is made possible through our innovative approach to data organization. 
                By encoding information in geometric relationships, we eliminate the need for traditional data 
@@ -835,6 +873,7 @@ def render_algorithmic_hologram():
                processing parameters to maintain optimal performance under varying workload conditions, 
                ensuring consistent high throughput regardless of system load.
             """)
+
 
         # Implementation Notes Tab
         with tabs[4]:
