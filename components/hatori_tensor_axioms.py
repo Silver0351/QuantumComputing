@@ -6,201 +6,186 @@ from utils import system_monitor
 
 def render_axiom_visualization():
     """Render interactive visualization of Hatori-Tensor axioms"""
-    try:
-        fig = go.Figure()
+    # Create base figure for axiom demonstration
+    fig = go.Figure()
 
-        # Create base triangular grid for axiom demonstration
-        x = np.linspace(-5, 5, 20)
-        y = np.linspace(-5, 5, 20)
-        X, Y = np.meshgrid(x, y)
+    # Create base triangular grid for axiom demonstration
+    x = np.linspace(-5, 5, 20)
+    y = np.linspace(-5, 5, 20)
+    X, Y = np.meshgrid(x, y)
 
-        # Add triangular grid
-        for i in range(len(x)-1):
-            for j in range(len(y)-1):
-                fig.add_trace(go.Scatter(
-                    x=[X[i,j], X[i+1,j], X[i,j+1], X[i,j]],
-                    y=[Y[i,j], Y[i+1,j], Y[i,j+1], Y[i,j]],
-                    mode='lines',
-                    line=dict(color='rgba(255,255,255,0.3)', width=1),
-                    showlegend=False
-                ))
+    # Add triangular grid
+    for i in range(len(x)-1):
+        for j in range(len(y)-1):
+            fig.add_trace(go.Scatter(
+                x=[X[i,j], X[i+1,j], X[i,j+1], X[i,j]],
+                y=[Y[i,j], Y[i+1,j], Y[i,j+1], Y[i,j]],
+                mode='lines',
+                line=dict(color='rgba(255,255,255,0.3)', width=1),
+                showlegend=False
+            ))
 
-        # Add key points for axiom demonstration
-        points = {
-            'P1': {'pos': (0, 0), 'color': 'red'},
-            'P2': {'pos': (2, 2), 'color': 'blue'},
-            'L1': {'start': (-3, -3), 'end': (3, 3), 'color': 'green'},
-            'L2': {'start': (-3, 3), 'end': (3, -3), 'color': 'yellow'}
-        }
+    # Add key points for axiom demonstration
+    points = {
+        'P1': {'pos': (0, 0), 'color': 'red'},
+        'P2': {'pos': (2, 2), 'color': 'blue'},
+        'L1': {'start': (-3, -3), 'end': (3, 3), 'color': 'green'},
+        'L2': {'start': (-3, 3), 'end': (3, -3), 'color': 'yellow'}
+    }
 
-        # Plot points
-        for name, data in points.items():
-            if 'pos' in data:
-                fig.add_trace(go.Scatter(
-                    x=[data['pos'][0]],
-                    y=[data['pos'][1]],
-                    mode='markers+text',
-                    marker=dict(size=10, color=data['color']),
-                    text=[name],
-                    textposition="top center",
-                    name=name
-                ))
-            else:
-                fig.add_trace(go.Scatter(
-                    x=[data['start'][0], data['end'][0]],
-                    y=[data['start'][1], data['end'][1]],
-                    mode='lines',
-                    line=dict(color=data['color'], width=2),
-                    name=name
-                ))
-
-        # Update layout
-        fig.update_layout(
-            title="Hatori-Tensor Axiom Visualization",
-            width=800,
-            height=600,
-            showlegend=True,
-            plot_bgcolor='black',
-            paper_bgcolor='black',
-            font=dict(color='white'),
-            xaxis=dict(
-                showgrid=False,
-                zeroline=False,
-                range=[-6, 6]
-            ),
-            yaxis=dict(
-                showgrid=False,
-                zeroline=False,
-                range=[-6, 6]
-            )
-        )
-
-        return fig
-    except Exception as e:
-        st.error(f"Error in axiom visualization: {str(e)}")
-        return None
-
-def render_quantum_state_visualization():
-    """Render interactive visualization of quantum state transformations"""
-    try:
-        # Create the base figure for quantum state visualization
-        fig = go.Figure()
-
-        # Generate quantum state demonstration data
-        x = np.linspace(-2, 2, 100)
-        y = np.linspace(-2, 2, 100)
-        X, Y = np.meshgrid(x, y)
-        Z = np.exp(-(X**2 + Y**2)) * np.cos(2*np.pi*(X + Y))  # Quantum state wave function
-
-        # Add surface plot for quantum state
-        fig.add_trace(go.Surface(
-            x=X, y=Y, z=Z,
-            colorscale='Viridis',
-            name='Quantum State'
-        ))
-
-        # Update layout for quantum visualization
-        fig.update_layout(
-            title="Quantum State Geometric Mapping",
-            scene=dict(
-                xaxis_title="X",
-                yaxis_title="Y",
-                zaxis_title="Amplitude",
-                camera=dict(
-                    eye=dict(x=1.5, y=1.5, z=1.5)
-                )
-            ),
-            showlegend=True
-        )
-
-        return fig
-    except Exception as e:
-        st.error(f"Error in quantum state visualization: {str(e)}")
-        return None
-
-def render_phase_space_visualization():
-    """Render visualization of phase space relationships"""
-    try:
-        fig = go.Figure()
-
-        # Generate phase space data
-        theta = np.linspace(0, 2*np.pi, 100)
-        r = np.linspace(0, 2, 50)
-        T, R = np.meshgrid(theta, r)
-        Z = R * np.exp(1j * T)  # Complex phase space
-
-        # Add phase space contours
-        fig.add_trace(go.Contour(
-            x=np.real(Z),
-            y=np.imag(Z),
-            z=np.abs(Z),
-            colorscale='Plasma',
-            name='Phase Space'
-        ))
-
-        # Update layout
-        fig.update_layout(
-            title="Phase Space Mapping",
-            xaxis_title="Real Component",
-            yaxis_title="Imaginary Component",
-            showlegend=True
-        )
-
-        return fig
-    except Exception as e:
-        st.error(f"Error in phase space visualization: {str(e)}")
-        return None
-
-def render_tensor_network_visualization():
-    """Render visualization of tensor network structure"""
-    try:
-        fig = go.Figure()
-
-        # Create tensor network nodes
-        nodes = {
-            'A': {'pos': (-1, 1), 'color': 'red'},
-            'B': {'pos': (1, 1), 'color': 'blue'},
-            'C': {'pos': (1, -1), 'color': 'green'},
-            'D': {'pos': (-1, -1), 'color': 'yellow'},
-            'T': {'pos': (0, 0), 'color': 'white'}
-        }
-
-        # Add nodes
-        for name, data in nodes.items():
+    # Plot points
+    for name, data in points.items():
+        if 'pos' in data:
             fig.add_trace(go.Scatter(
                 x=[data['pos'][0]],
                 y=[data['pos'][1]],
                 mode='markers+text',
-                marker=dict(size=20, color=data['color']),
+                marker=dict(size=10, color=data['color']),
                 text=[name],
                 textposition="top center",
-                name=f'Node {name}'
+                name=name
             ))
-
-        # Add connections
-        for node in ['A', 'B', 'C', 'D']:
+        else:
             fig.add_trace(go.Scatter(
-                x=[nodes[node]['pos'][0], nodes['T']['pos'][0]],
-                y=[nodes[node]['pos'][1], nodes['T']['pos'][1]],
+                x=[data['start'][0], data['end'][0]],
+                y=[data['start'][1], data['end'][1]],
                 mode='lines',
-                line=dict(color='rgba(255,255,255,0.5)', width=2),
-                showlegend=False
+                line=dict(color=data['color'], width=2),
+                name=name
             ))
 
-        # Update layout
-        fig.update_layout(
-            title="Tensor Network Structure",
-            xaxis=dict(range=[-2, 2], showgrid=False),
-            yaxis=dict(range=[-2, 2], showgrid=False),
-            plot_bgcolor='black',
-            paper_bgcolor='black',
-            font=dict(color='white')
+    # Update layout
+    fig.update_layout(
+        title="Hatori-Tensor Axiom Visualization",
+        width=800,
+        height=600,
+        showlegend=True,
+        plot_bgcolor='black',
+        paper_bgcolor='black',
+        font=dict(color='white'),
+        xaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            range=[-6, 6]
+        ),
+        yaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            range=[-6, 6]
         )
+    )
 
-        return fig
-    except Exception as e:
-        st.error(f"Error in tensor network visualization: {str(e)}")
-        return None
+    return fig
+
+def render_quantum_state_visualization():
+    """Render interactive visualization of quantum state transformations"""
+    # Create the base figure for quantum state visualization
+    fig = go.Figure()
+
+    # Generate quantum state demonstration data
+    x = np.linspace(-2, 2, 100)
+    y = np.linspace(-2, 2, 100)
+    X, Y = np.meshgrid(x, y)
+    Z = np.exp(-(X**2 + Y**2)) * np.cos(2*np.pi*(X + Y))  # Quantum state wave function
+
+    # Add surface plot for quantum state
+    fig.add_trace(go.Surface(
+        x=X, y=Y, z=Z,
+        colorscale='Viridis',
+        name='Quantum State'
+    ))
+
+    # Update layout for quantum visualization
+    fig.update_layout(
+        title="Quantum State Geometric Mapping",
+        scene=dict(
+            xaxis_title="X",
+            yaxis_title="Y",
+            zaxis_title="Amplitude",
+            camera=dict(
+                eye=dict(x=1.5, y=1.5, z=1.5)
+            )
+        ),
+        showlegend=True
+    )
+
+    return fig
+
+def render_phase_space_visualization():
+    """Render visualization of phase space relationships"""
+    fig = go.Figure()
+
+    # Generate phase space data
+    theta = np.linspace(0, 2*np.pi, 100)
+    r = np.linspace(0, 2, 50)
+    T, R = np.meshgrid(theta, r)
+    Z = R * np.exp(1j * T)  # Complex phase space
+
+    # Add phase space contours
+    fig.add_trace(go.Contour(
+        x=np.real(Z),
+        y=np.imag(Z),
+        z=np.abs(Z),
+        colorscale='Plasma',
+        name='Phase Space'
+    ))
+
+    # Update layout
+    fig.update_layout(
+        title="Phase Space Mapping",
+        xaxis_title="Real Component",
+        yaxis_title="Imaginary Component",
+        showlegend=True
+    )
+
+    return fig
+
+def render_tensor_network_visualization():
+    """Render visualization of tensor network structure"""
+    fig = go.Figure()
+
+    # Create tensor network nodes
+    nodes = {
+        'A': {'pos': (-1, 1), 'color': 'red'},
+        'B': {'pos': (1, 1), 'color': 'blue'},
+        'C': {'pos': (1, -1), 'color': 'green'},
+        'D': {'pos': (-1, -1), 'color': 'yellow'},
+        'T': {'pos': (0, 0), 'color': 'white'}
+    }
+
+    # Add nodes
+    for name, data in nodes.items():
+        fig.add_trace(go.Scatter(
+            x=[data['pos'][0]],
+            y=[data['pos'][1]],
+            mode='markers+text',
+            marker=dict(size=20, color=data['color']),
+            text=[name],
+            textposition="top center",
+            name=f'Node {name}'
+        ))
+
+    # Add connections
+    for node in ['A', 'B', 'C', 'D']:
+        fig.add_trace(go.Scatter(
+            x=[nodes[node]['pos'][0], nodes['T']['pos'][0]],
+            y=[nodes[node]['pos'][1], nodes['T']['pos'][1]],
+            mode='lines',
+            line=dict(color='rgba(255,255,255,0.5)', width=2),
+            showlegend=False
+        ))
+
+    # Update layout
+    fig.update_layout(
+        title="Tensor Network Structure",
+        xaxis=dict(range=[-2, 2], showgrid=False),
+        yaxis=dict(range=[-2, 2], showgrid=False),
+        plot_bgcolor='black',
+        paper_bgcolor='black',
+        font=dict(color='white')
+    )
+
+    return fig
 
 def render_hatori_axioms():
     """Render the Hatori Tensor Axioms page"""
@@ -877,8 +862,7 @@ def render_hatori_axioms():
             """)
 
             axiom_fig = render_axiom_visualization()
-            if axiom_fig:
-                st.plotly_chart(axiom_fig, use_container_width=True)
+            st.plotly_chart(axiom_fig, use_container_width=True)
 
             st.markdown("""
             **Understanding the Geometric Framework:**
@@ -895,8 +879,7 @@ def render_hatori_axioms():
             """)
 
             quantum_fig = render_quantum_state_visualization()
-            if quantum_fig:
-                st.plotly_chart(quantum_fig, use_container_width=True)
+            st.plotly_chart(quantum_fig, use_container_width=True)
 
             st.markdown("""
             **Key Features:**
@@ -913,8 +896,7 @@ def render_hatori_axioms():
             """)
 
             phase_fig = render_phase_space_visualization()
-            if phase_fig:
-                st.plotly_chart(phase_fig, use_container_width=True)
+            st.plotly_chart(phase_fig, use_container_width=True)
 
             st.markdown("""
             **Phase Space Properties:**
@@ -931,8 +913,7 @@ def render_hatori_axioms():
             """)
 
             tensor_fig = render_tensor_network_visualization()
-            if tensor_fig:
-                st.plotly_chart(tensor_fig, use_container_width=True)
+            st.plotly_chart(tensor_fig, use_container_width=True)
 
             st.markdown("""
             **Network Components:**
