@@ -2,7 +2,7 @@
 import streamlit as st
 import numpy as np
 import plotly.graph_objects as go
-from utils import system_monitor
+import psutil
 
 def render_axiom_visualization():
     """Render interactive visualization of Hatori-Tensor axioms"""
@@ -858,37 +858,30 @@ def render_hatori_axioms():
         available resources while minimizing interference between parallel processes.
         """)
 
-        # Display current system metrics if available
-        metrics = system_monitor.get_metrics()
-        if metrics:
-            st.markdown("""
-            #### Real-time System Metrics
-            Below are the current performance metrics of our system:
-            """)
-
-            col1, col2 = st.columns(2)
-            with col1:
-                st.metric(
-                    "Quantum Load", 
-                    f"{metrics.get('quantum_load', 0):.2f}",
-                    help="Current quantum processing load as a percentage of total capacity"
-                )
-                st.metric(
-                    "Cache Efficiency", 
-                    f"{metrics.get('cache_efficiency', 0):.2f}",
-                    help="Percentage of successful cache hits for quantum state access"
-                )
-            with col2:
-                st.metric(
-                    "CPU Usage", 
-                    f"{metrics.get('cpu_usage', 0):.1f}%",
-                    help="Current CPU utilization by the quantum processing system"
-                )
-                st.metric(
-                    "Memory Used", 
-                    f"{metrics.get('memory_used', 0) / 1024 / 1024:.1f} MB",
-                    help="Total memory consumed by quantum state storage and processing"
-                )
+        # Display current system metrics using psutil instead of system_monitor
+        col1, col2 = st.columns(2)
+        with col1:
+            st.metric(
+                "CPU Usage", 
+                f"{psutil.cpu_percent(interval=1):.1f}%",
+                help="Current CPU utilization by the quantum processing system"
+            )
+            st.metric(
+                "Memory Usage", 
+                f"{psutil.virtual_memory().percent:..1f}%",
+                help="Percentage of system memory in use"
+            )
+        with col2:
+            st.metric(
+                "Available Memory", 
+                f"{psutil.virtual_memory().available / (1024 * 1024):.1f} MB",
+                help="Amount of available system memory"
+            )
+            st.metric(
+                "Disk Usage", 
+                f"{psutil.disk_usage('/').percent:.1f}%",
+                help="Current disk utilization"
+            )
 
 if __name__ == "__main__":
     render_hatori_axioms()
