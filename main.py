@@ -18,10 +18,11 @@ from components.downloads_manager import render_downloads_section
 from components.metrics_manager import MetricsManager
 from components.hash_decomposition import render_hash_decomposition_theory
 from components.pixie_stick_analysis import render_pixie_stick_analysis
+from components.multilingual_matrix import render_multilingual_translation  # New import
 from components.krebs_engine import render_krebs_engine_analysis
 from components.plasma_system import render_plasma_system
 from components.holographic_storage import render_holographic_storage
-from components.hatori_tensor_axioms import render_hatori_axioms  # New import
+from components.hatori_tensor_axioms import render_hatori_axioms
 
 # Initialize session state if needed
 if 'active_tab' not in st.session_state:
@@ -111,7 +112,7 @@ def main():
             st.session_state.active_tab = "Quantum Compression"
         if st.sidebar.button("💎 Holographic Storage", key="nav_holographic"):
             st.session_state.active_tab = "Holographic Storage"
-        if st.sidebar.button("🔮 Hatori Tensor Axioms", key="nav_hatori"):  # New button
+        if st.sidebar.button("🔮 Hatori Tensor Axioms", key="nav_hatori"):
             st.session_state.active_tab = "Hatori Tensor Axioms"
         if st.sidebar.button("🔐 Hash Decomposition", key="nav_hash"):
             st.session_state.active_tab = "Hash Decomposition"
@@ -126,6 +127,8 @@ def main():
             st.session_state.active_tab = "Network Architecture"
         if st.sidebar.button("📈 Pixie Stick Analysis", key="nav_pixie"):
             st.session_state.active_tab = "Pixie Stick Analysis"
+        if st.sidebar.button("🌍 Multilingual Translation", key="nav_translation"):  # New button
+            st.session_state.active_tab = "Multilingual Translation"
         if st.sidebar.button("🧪 Krebs Engine", key="nav_krebs"):
             st.session_state.active_tab = "Krebs Engine"
         if st.sidebar.button("🚀 Triple Hybrid Engine", key="nav_hybrid"):
@@ -174,7 +177,7 @@ def main():
             render_compression_demo()
         elif st.session_state.active_tab == "Holographic Storage":
             render_holographic_storage()
-        elif st.session_state.active_tab == "Hatori Tensor Axioms":  # New section
+        elif st.session_state.active_tab == "Hatori Tensor Axioms":
             render_hatori_axioms()
         elif st.session_state.active_tab == "Hash Decomposition":
             render_hash_decomposition_theory()
@@ -186,6 +189,8 @@ def main():
             render_network_architecture()
         elif st.session_state.active_tab == "Pixie Stick Analysis":
             render_pixie_stick_analysis()
+        elif st.session_state.active_tab == "Multilingual Translation":  # New section
+            render_multilingual_translation()
         elif st.session_state.active_tab == "Krebs Engine":
             render_krebs_engine_analysis()
         elif st.session_state.active_tab == "Triple Hybrid Engine":
