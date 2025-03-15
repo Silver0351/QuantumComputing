@@ -181,21 +181,18 @@ def create_fractal_pattern():
         x = [p[0] for p in fractal_points]
         y = [p[1] for p in fractal_points]
 
-        # Calculate color values based on position
-        colors = [np.sin(2*np.pi*i/len(x)) for i in range(len(x))]
-
         fig.add_trace(go.Scatter(
             x=x,
             y=y,
             mode='lines',
             line=dict(
-                color=colors,
-                colorscale='Viridis',
+                color='rgba(100,200,255,0.8)',
                 width=1
             ),
             fill='toself',
             hoverinfo='text',
-            hovertext=['Data Encoding Level ' + str(i % 7 + 1) for i in range(len(x))]
+            hovertext=['Data Encoding Level ' + str(i % 7 + 1) for i in range(len(x))],
+            name='Fractal Pattern'
         ))
 
         # Add annotations to explain the pattern
@@ -430,6 +427,7 @@ def render_algorithmic_hologram():
             tessellation_fig = create_tessellation_grid()
             if tessellation_fig:
                 st.plotly_chart(tessellation_fig, use_container_width=True)
+
 
 
         # Fractal Encoding Tab
@@ -800,7 +798,7 @@ def render_algorithmic_hologram():
 
             Our tensor block organization system implements a revolutionary approach to data structuring 
             that maximizes both storage efficiency and processing performance. Through careful analysis 
-            of data patternsand access characteristics, the system automatically determines optimalblock sizes and organizations. These modular data structures enable efficient parallel 
+            of data patternsand access characteristics, the system automatically determines optimalblock sizes and organizations. These modular data structuresenable efficient parallel 
             processing by allowing multiple operations to proceed simultaneously on different blocks. 
             The system continuously monitors performance metrics and automatically adjusts block 
             configurations to maintain optimal efficiency.
