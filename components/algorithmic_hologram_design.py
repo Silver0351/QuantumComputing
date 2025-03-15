@@ -78,6 +78,27 @@ def create_tessellation_grid():
                 showlegend=False
             ))
 
+        # Add annotations to explain visualization
+        annotations = [
+            dict(
+                showarrow=False,
+                x=0, y=0, z=5,
+                text="Quantum Storage Grid",
+                xanchor="left",
+                yanchor="bottom",
+                font=dict(color='white', size=16)
+            ),
+            dict(
+                showarrow=True,
+                x=4, y=4, z=4,
+                text="High Density Region",
+                arrowhead=2,
+                arrowsize=1,
+                arrowcolor='white',
+                font=dict(color='white')
+            )
+        ]
+
         # Update layout with enhanced styling
         fig.update_layout(
             title=dict(
@@ -105,7 +126,8 @@ def create_tessellation_grid():
                     gridcolor='rgba(255,255,255,0.1)',
                     showgrid=True
                 ),
-                bgcolor='black'
+                bgcolor='black',
+                annotations=annotations
             ),
             paper_bgcolor='black',
             plot_bgcolor='black',
@@ -115,6 +137,15 @@ def create_tessellation_grid():
                 bgcolor='rgba(0,0,0,0.5)'
             ),
             margin=dict(l=0, r=0, t=50, b=0)
+        )
+
+        # Add camera controls for better interactivity
+        fig.update_layout(
+            scene_camera=dict(
+                up=dict(x=0, y=0, z=1),
+                center=dict(x=0, y=0, z=0),
+                eye=dict(x=1.5, y=1.5, z=1.5)
+            )
         )
 
         return fig
@@ -135,7 +166,7 @@ def create_fractal_pattern():
             (1.2*np.cos(3*np.pi/2), 1.2*np.sin(3*np.pi/2), 0.5)
         ]
 
-        # Linear Interpolation Network
+        # Linear Interpolation Network through main nodes
         for i in range(len(main_positions)):
             start = main_positions[i]
             end = main_positions[(i+1)%len(main_positions)]
@@ -327,11 +358,30 @@ def render_algorithmic_hologram():
         # Fractal Encoding Tab
         with tabs[1]:
             st.markdown("""
-            ### Fractal Pattern Encoding
+            ### Fractal Encoding System
 
             Our fractal encoding system represents a revolutionary approach to data storage and retrieval, 
             leveraging the inherent properties of self-similar patterns to achieve unprecedented efficiency 
             and reliability.
+
+            #### Key Features:
+            1. **Pattern Recognition**
+               - Sophisticated error detection
+               - Self-similar structure analysis
+               - Multi-scale data representation
+               - Automatic pattern optimization
+
+            2. **Compression Optimization**
+               - Advanced fractal encoding
+               - Multi-dimensional compression
+               - Lossless data preservation
+               - Dynamic compression ratios
+
+            3. **Error Resilience**
+               - Self-healing capabilities
+               - Pattern-based reconstruction
+               - Multiple redundancy levels
+               - Real-time error correction
             """)
 
             fractal_fig = create_fractal_pattern()
@@ -341,10 +391,23 @@ def render_algorithmic_hologram():
         # System Integration Tab
         with tabs[2]:
             st.markdown("""
-            ### System Integration Architecture
+            ### System Integration Framework
 
-            The integration layer of our system provides seamless connectivity between components while 
-            maintaining optimal performance and reliability.
+            The integration of our algorithmic hologram design with existing systems represents a careful 
+            balance between revolutionary capabilities and practical implementation considerations.
+
+            #### Integration Architecture
+            1. **Physical Layer Integration**
+               - Quantum hardware interface
+               - Classical system compatibility
+               - Custom network protocols
+               - Hardware acceleration units
+
+            2. **Software Layer Implementation**
+               - Comprehensive API framework
+               - Custom driver integration
+               - Security implementation
+               - Real-time system analytics
             """)
 
         # Algorithms Tab
@@ -430,6 +493,30 @@ def render_algorithmic_hologram():
 
                 return routing_table
             ```
+
+            #### System Integration
+
+            These three algorithms work together to create a robust storage system:
+
+            1. **Data Ingestion Process**
+               - Hatori Algorithm analyzes and folds incoming data
+               - Linear Interpolation determines optimal storage locations
+               - Knot Invariant ensures topological preservation
+
+            2. **Storage Management Process**
+               - Hatori maintains optimal space utilization
+               - Linear Interpolation manages access paths
+               - Knot Invariant monitors data integrity
+
+            3. **Data Retrieval Process**
+               - Linear Interpolation provides fast access routes
+               - Hatori unfolds data as needed
+               - Knot Invariant verifies data consistency
+
+            4. **Error Recovery Process**
+               - Knot Invariant detects anomalies
+               - Hatori reconstructs damaged structures
+               - Linear Interpolation reroutes around failures
             """)
 
         # Performance Analysis Tab
@@ -449,11 +536,13 @@ def render_algorithmic_hologram():
                relationships within the data.
 
                Our access speed of 10^12 bytes per second is made possible through the parallel nature of our 
-               geometric storage system.
+               geometric storage system. Unlike traditional storage systems that must sequentially traverse data 
+               structures, our system can instantly access any point in the geometric space.
 
             2. **Processing Performance**
                The system's throughput of 10^8 operations per second is achieved through massive parallelization 
-               enabled by our geometric processing architecture.
+               enabled by our geometric processing architecture. Each operation can be performed simultaneously 
+               across multiple dimensions of the geometric space.
 
             3. **System Reliability**
                - Multiple layers of error detection and correction
@@ -483,9 +572,14 @@ def render_algorithmic_hologram():
 
             #### Development Environment
             - Python 3.9+
-            - Streamlit for visualization
-            - NumPy for computations
-            - Plotly for 3D rendering
+            - Streamlit
+            - NumPy
+            - Plotly
+
+            #### Dependencies
+            ```bash
+            pip install streamlit numpy plotly
+            ```
 
             #### Further Development
             This is a prototype system; further development will focus on:
