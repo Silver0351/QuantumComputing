@@ -207,64 +207,100 @@ def render_reflection_array_visualization():
     # Create the base figure
     fig = go.Figure()
 
-    # Generate tetryonic pattern points
-    theta = np.linspace(0, 2*np.pi, 30)
-    phi = np.linspace(0, np.pi, 20)
-    r = np.linspace(0.5, 1, 3)
+    # Generate tetryonic pattern points with higher resolution
+    theta = np.linspace(0, 2*np.pi, 40)
+    phi = np.linspace(0, np.pi, 30)
+    r = np.linspace(0.5, 1, 4)  # Added more layers for better depth
 
-    # Create the curved convergence structure
+    # Create the curved convergence structure with folding lines
     for radius in r:
         x = radius * np.outer(np.cos(theta), np.sin(phi))
         y = radius * np.outer(np.sin(theta), np.sin(phi))
-        z = radius * np.outer(np.ones(30), np.cos(phi))
+        z = radius * np.outer(np.ones(40), np.cos(phi))
 
-        # Add curved surface
+        # Add curved surface with enhanced transparency
         fig.add_trace(go.Surface(
             x=x, y=y, z=z,
-            opacity=0.3,
+            opacity=0.2,
             colorscale='Viridis',
             showscale=False
         ))
 
-        # Add triangular patterns
-        for i in range(0, 30, 3):
-            for j in range(0, 20, 2):
+        # Add folding lines with distinct pattern
+        for i in range(0, 40, 4):
+            fig.add_trace(go.Scatter3d(
+                x=x[i,:],
+                y=y[i,:],
+                z=z[i,:],
+                mode='lines',
+                line=dict(
+                    color='rgba(255,255,255,0.8)',
+                    width=2,
+                    dash='dash'
+                ),
+                showlegend=False
+            ))
+
+        # Add triangular patterns with enhanced visibility
+        for i in range(0, 40, 4):
+            for j in range(0, 30, 3):
                 fig.add_trace(go.Scatter3d(
-                    x=[x[i,j], x[i+1,j], x[i,j+1], x[i,j]],
-                    y=[y[i,j], y[i+1,j], y[i,j+1], y[i,j]],
-                    z=[z[i,j], z[i+1,j], z[i,j+1], z[i,j]],
+                    x=[x[i,j], x[i+2,j], x[i,j+2], x[i,j]],
+                    y=[y[i,j], y[i+2,j], y[i,j+2], y[i,j]],
+                    z=[z[i,j], z[i+2,j], z[i,j+2], z[i,j]],
                     mode='lines',
-                    line=dict(color='rgba(255,255,255,0.5)', width=2),
+                    line=dict(color='rgba(100,200,255,0.6)', width=2),
                     showlegend=False
                 ))
 
-    # Add interpolation nodes
+    # Enhanced interpolation nodes
     node_positions = [
         (0.7, 0.7, 0.7), (-0.7, 0.7, 0.7), (0.7, -0.7, 0.7),
-        (-0.7, -0.7, 0.7), (0, 0, 1), (0, 0, 0)
+        (-0.7, -0.7, 0.7), (0, 0, 1), (0, 0, 0),
+        (0.5, 0.5, 0.5), (-0.5, 0.5, 0.5)  # Additional nodes for more pathways
     ]
 
+    # Add nodes with enhanced visibility
     for i, pos in enumerate(node_positions):
         fig.add_trace(go.Scatter3d(
             x=[pos[0]], y=[pos[1]], z=[pos[2]],
             mode='markers+text',
-            marker=dict(size=10, color=['red', 'blue', 'green', 'yellow', 'white', 'purple'][i]),
+            marker=dict(
+                size=12,
+                color=['red', 'blue', 'green', 'yellow', 'white', 'purple', 'cyan', 'orange'][i],
+                symbol='circle'
+            ),
             text=[f'N{i+1}'],
+            textposition="top center",
             showlegend=False
         ))
 
-        # Add connections between nodes for redundancy visualization
-        if i < len(node_positions)-1:
+    # Add stochastic probabilistic connections
+    for i in range(len(node_positions)):
+        for j in range(i + 1, len(node_positions)):
+            # Calculate midpoint with random offset for curved path
+            mid_x = (node_positions[i][0] + node_positions[j][0])/2 + np.random.uniform(-0.1, 0.1)
+            mid_y = (node_positions[i][1] + node_positions[j][1])/2 + np.random.uniform(-0.1, 0.1)
+            mid_z = (node_positions[i][2] + node_positions[j][2])/2 + np.random.uniform(-0.1, 0.1)
+
+            # Create curved path using multiple points
+            t = np.linspace(0, 1, 20)
+            curve_x = node_positions[i][0]*(1-t)**2 + 2*mid_x*t*(1-t) + node_positions[j][0]*t**2
+            curve_y = node_positions[i][1]*(1-t)**2 + 2*mid_y*t*(1-t) + node_positions[j][1]*t**2
+            curve_z = node_positions[i][2]*(1-t)**2 + 2*mid_z*t*(1-t) + node_positions[j][2]*t**2
+
             fig.add_trace(go.Scatter3d(
-                x=[pos[0], node_positions[i+1][0]],
-                y=[pos[1], node_positions[i+1][1]],
-                z=[pos[2], node_positions[i+1][2]],
+                x=curve_x, y=curve_y, z=curve_z,
                 mode='lines',
-                line=dict(color='rgba(255,255,255,0.3)', width=1),
+                line=dict(
+                    color='rgba(255,255,255,0.3)',
+                    width=2,
+                    dash='dot'
+                ),
                 showlegend=False
             ))
 
-    # Update layout
+    # Update layout with improved camera angle
     fig.update_layout(
         title="Reflection & Refraction Array with Tetryonic Patterns",
         scene=dict(
@@ -272,7 +308,8 @@ def render_reflection_array_visualization():
             yaxis_title="Y", 
             zaxis_title="Z",
             camera=dict(
-                eye=dict(x=1.5, y=1.5, z=1.5)
+                eye=dict(x=1.8, y=1.8, z=1.5),
+                up=dict(x=0, y=0, z=1)
             ),
             aspectmode='cube'
         ),
@@ -780,7 +817,7 @@ def render_hatori_axioms():
         **Topological Protection Mechanisms**
         The system implements topological error correction through a sophisticated network of 
         geometric relationships. These relationships create stable manifolds that protect quantum 
-        states from decoherence. Real-time monitoring systems track topological stability and 
+        states from decoherence. Real-time monitoring systems track topological stabilityand 
         make continuous adjustments to maintain protection. The system adapts error thresholds 
         dynamically based on current operating conditions and required precision levels.
 
