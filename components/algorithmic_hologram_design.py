@@ -186,6 +186,44 @@ def create_fractal_pattern():
                 showlegend=True if i == 0 else False
             ))
 
+        # Hatori Axiom Interpolations
+        n_folds = 8  # Number of fold lines
+        t_hatori = np.linspace(0, 2*np.pi, n_folds, endpoint=False)
+        x_points = 1.2 * np.cos(t_hatori)  # Scaled for visibility
+        y_points = 1.2 * np.sin(t_hatori)
+        z_points = 0.5 * np.sin(3*t_hatori)
+
+        # Create Hatori fold pattern
+        for i in range(n_folds):
+            for j in range(i + 1, n_folds):
+                fig.add_trace(go.Scatter3d(
+                    x=[x_points[i], x_points[j]],
+                    y=[y_points[i], y_points[j]],
+                    z=[z_points[i], z_points[j]],
+                    mode='lines',
+                    line=dict(
+                        color='rgba(255,100,100,0.8)',
+                        width=2
+                    ),
+                    name='Hatori Fold Line',
+                    showlegend=True if i == 0 and j == 1 else False
+                ))
+
+            # Add intersection points for Hatori folds
+            fig.add_trace(go.Scatter3d(
+                x=[x_points[i]],
+                y=[y_points[i]],
+                z=[z_points[i]],
+                mode='markers',
+                marker=dict(
+                    size=6,
+                    color='rgba(255,100,100,1)',
+                    symbol='diamond'
+                ),
+                name='Hatori Intersection',
+                showlegend=True if i == 0 else False
+            ))
+
         # Knot Invariant Interpolation with OAM-like properties
         t_knot = np.linspace(0, 4*np.pi, 200)  # Extended range for helical structure
         l = 2  # OAM mode number
@@ -248,12 +286,12 @@ def create_fractal_pattern():
                 showlegend=True if phase == 0 else False
             ))
 
-        # Add 4 main nodes with their Nagel points
+        # Add 4 main nodes at interpolation intersections
         node_positions = [
-            (1.0, 1.0, 0.5),
-            (-1.0, 1.0, 0.5),
-            (-1.0, -1.0, 0.5),
-            (1.0, -1.0, 0.5)
+            (1.2*np.cos(0), 1.2*np.sin(0), 0.5),  # Aligned with Hatori pattern
+            (1.2*np.cos(np.pi/2), 1.2*np.sin(np.pi/2), 0.5),
+            (1.2*np.cos(np.pi), 1.2*np.sin(np.pi), 0.5),
+            (1.2*np.cos(3*np.pi/2), 1.2*np.sin(3*np.pi/2), 0.5)
         ]
 
         for i, pos in enumerate(node_positions):
@@ -317,7 +355,7 @@ def create_fractal_pattern():
         annotations = [
             dict(
                 x=0, y=0, z=2,
-                text="OAM Storage Network",
+                text="Multi-Network Interpolation System",
                 showarrow=True,
                 arrowhead=2,
                 arrowsize=1,
@@ -769,7 +807,7 @@ def render_algorithmic_hologram():
                Our real-time workload optimization system analyzes incoming requests and distributes 
                them across available resources to minimize latency and maximize throughput. The system 
                takes into account factors such as data locality, resource availability, and request 
-               priorities to make optimal routing decisions. Load balancing occurs automatically and 
+               priorities to make optimalrouting decisions. Load balancing occurs automatically and 
                continuously, ensuring consistent performance under varying workloads.
 
                The multi-level caching systemimplements a sophisticated hierarchy of cache levels,
