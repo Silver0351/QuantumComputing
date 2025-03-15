@@ -257,6 +257,16 @@ def render_hatori_axioms():
             together create a comprehensive system for quantum state management:
             """)
 
+            # Add quantum state visualization here
+            quantum_fig = render_quantum_state_visualization()
+            st.plotly_chart(quantum_fig, use_container_width=True)
+
+            st.markdown("""
+            The visualization above demonstrates how quantum states are mapped and transformed 
+            within our geometric framework. The surface height represents quantum state amplitude, 
+            while the color gradient indicates phase information.
+            """)
+
             st.markdown("""
             #### 1. Quantum-Geometric Integration
 
@@ -388,6 +398,7 @@ def render_hatori_axioms():
             The dynamic reconfiguration allows the system to optimize its performance for various tasks.
             """)
 
+
         with tabs[1]:
             st.markdown("""
             ### Mathematical Framework
@@ -508,6 +519,17 @@ def render_hatori_axioms():
             - Phase error containment below $\\delta\\phi < 10^{-4}$
             - Tensor decomposition accuracy threshold of $10^{-8}$
             """)
+
+            # Add phase space visualization here
+            phase_fig = render_phase_space_visualization()
+            st.plotly_chart(phase_fig, use_container_width=True)
+
+            st.markdown("""
+            The phase space visualization above shows how our system manages quantum state relationships. 
+            Contour lines represent constant phase relationships, while color intensity indicates state 
+            magnitude.
+            """)
+
 
         with tabs[2]:
             st.markdown("""
@@ -723,6 +745,17 @@ def render_hatori_axioms():
             to detected issues without requiring manual intervention. The system maintains detailed 
             error logs for analysis and continuous improvement of error handling strategies.
             """)
+
+            # Add tensor network visualization here
+            tensor_fig = render_tensor_network_visualization()
+            st.plotly_chart(tensor_fig, use_container_width=True)
+
+            st.markdown("""
+            The tensor network visualization above demonstrates how our system organizes and processes 
+            quantum states. The central node (T) represents the core tensor, while colored nodes show 
+            component matrices connected by tensor contractions.
+            """)
+
 
         with tabs[3]:
             st.markdown("""
