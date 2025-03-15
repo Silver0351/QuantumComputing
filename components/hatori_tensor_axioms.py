@@ -80,6 +80,128 @@ def render_axiom_visualization():
         st.error(f"Error in axiom visualization: {str(e)}")
         return None
 
+def render_quantum_state_visualization():
+    """Render interactive visualization of quantum state transformations"""
+    try:
+        # Create the base figure for quantum state visualization
+        fig = go.Figure()
+
+        # Generate quantum state demonstration data
+        x = np.linspace(-2, 2, 100)
+        y = np.linspace(-2, 2, 100)
+        X, Y = np.meshgrid(x, y)
+        Z = np.exp(-(X**2 + Y**2)) * np.cos(2*np.pi*(X + Y))  # Quantum state wave function
+
+        # Add surface plot for quantum state
+        fig.add_trace(go.Surface(
+            x=X, y=Y, z=Z,
+            colorscale='Viridis',
+            name='Quantum State'
+        ))
+
+        # Update layout for quantum visualization
+        fig.update_layout(
+            title="Quantum State Geometric Mapping",
+            scene=dict(
+                xaxis_title="X",
+                yaxis_title="Y",
+                zaxis_title="Amplitude",
+                camera=dict(
+                    eye=dict(x=1.5, y=1.5, z=1.5)
+                )
+            ),
+            showlegend=True
+        )
+
+        return fig
+    except Exception as e:
+        st.error(f"Error in quantum state visualization: {str(e)}")
+        return None
+
+def render_phase_space_visualization():
+    """Render visualization of phase space relationships"""
+    try:
+        fig = go.Figure()
+
+        # Generate phase space data
+        theta = np.linspace(0, 2*np.pi, 100)
+        r = np.linspace(0, 2, 50)
+        T, R = np.meshgrid(theta, r)
+        Z = R * np.exp(1j * T)  # Complex phase space
+
+        # Add phase space contours
+        fig.add_trace(go.Contour(
+            x=np.real(Z),
+            y=np.imag(Z),
+            z=np.abs(Z),
+            colorscale='Plasma',
+            name='Phase Space'
+        ))
+
+        # Update layout
+        fig.update_layout(
+            title="Phase Space Mapping",
+            xaxis_title="Real Component",
+            yaxis_title="Imaginary Component",
+            showlegend=True
+        )
+
+        return fig
+    except Exception as e:
+        st.error(f"Error in phase space visualization: {str(e)}")
+        return None
+
+def render_tensor_network_visualization():
+    """Render visualization of tensor network structure"""
+    try:
+        fig = go.Figure()
+
+        # Create tensor network nodes
+        nodes = {
+            'A': {'pos': (-1, 1), 'color': 'red'},
+            'B': {'pos': (1, 1), 'color': 'blue'},
+            'C': {'pos': (1, -1), 'color': 'green'},
+            'D': {'pos': (-1, -1), 'color': 'yellow'},
+            'T': {'pos': (0, 0), 'color': 'white'}
+        }
+
+        # Add nodes
+        for name, data in nodes.items():
+            fig.add_trace(go.Scatter(
+                x=[data['pos'][0]],
+                y=[data['pos'][1]],
+                mode='markers+text',
+                marker=dict(size=20, color=data['color']),
+                text=[name],
+                textposition="top center",
+                name=f'Node {name}'
+            ))
+
+        # Add connections
+        for node in ['A', 'B', 'C', 'D']:
+            fig.add_trace(go.Scatter(
+                x=[nodes[node]['pos'][0], nodes['T']['pos'][0]],
+                y=[nodes[node]['pos'][1], nodes['T']['pos'][1]],
+                mode='lines',
+                line=dict(color='rgba(255,255,255,0.5)', width=2),
+                showlegend=False
+            ))
+
+        # Update layout
+        fig.update_layout(
+            title="Tensor Network Structure",
+            xaxis=dict(range=[-2, 2], showgrid=False),
+            yaxis=dict(range=[-2, 2], showgrid=False),
+            plot_bgcolor='black',
+            paper_bgcolor='black',
+            font=dict(color='white')
+        )
+
+        return fig
+    except Exception as e:
+        st.error(f"Error in tensor network visualization: {str(e)}")
+        return None
+
 def render_hatori_axioms():
     """Render the Hatori Tensor Axioms page"""
     try:
@@ -285,7 +407,6 @@ def render_hatori_axioms():
             of innovative transformations and mathematical principles. This extension provides the rigorous 
             foundation necessary for our quantum state manipulation system.
             """)
-
             st.markdown("""
             #### 1. Extended Huzita-Hatori Axioms
             Our framework builds upon classical origami mathematics by extending the Huzita-Hatori axioms 
@@ -294,77 +415,89 @@ def render_hatori_axioms():
             """)
 
             st.markdown("""
-            $$H_1: P_1 \rightarrow P_2 \text{ (point-to-point alignment)}$$
+            The first axiom establishes quantum state preservation during transformations:
 
-            This fundamental axiom establishes the basis for quantum state preservation during transformations. 
+            $$
+            H_1: P_1 \\rightarrow P_2 \\text{ (point-to-point alignment)}
+            $$
+
             When applied to quantum states, it ensures:
-            - Conservation of state vector magnitude through the relationship $|\psi_1| = |\psi_2|$
-            - Phase coherence maintenance via the condition $\arg(\psi_1) = \arg(\psi_2) + \phi$
-            - Unitary evolution preservation through the mapping $U|\psi_1\rangle = |\psi_2\rangle$
+            - Conservation of state vector magnitude: $|\\psi_1| = |\\psi_2|$
+            - Phase coherence maintenance: $\\arg(\\psi_1) = \\arg(\\psi_2) + \\phi$
+            - Unitary evolution preservation: $U|\\psi_1\\rangle = |\\psi_2\\rangle$
             """)
 
             st.markdown("""
-            $$H_2: P \rightarrow L \text{ (point-to-line perpendicular)}$$
+            The second axiom enables quantum state projection and decomposition:
 
-            The second axiom enables quantum state projection and decomposition. Its quantum extension provides:
-            - State vector decomposition through the projection operator $P_L|\psi\rangle$
-            - Parallel processing channels defined by $\{L_i\}$ where each $L_i$ represents a processing path
-            - Phase matching conditions given by $\exp(i\theta_L)|\psi\rangle = |\psi_L\rangle$
+            $$
+            H_2: P \\rightarrow L \\text{ (point-to-line perpendicular)}
+            $$
+
+            Its quantum extension provides:
+            - State vector decomposition: $P_L|\\psi\\rangle$
+            - Parallel processing channels: $\\{L_i\\}$ where each $L_i$ represents a processing path
+            - Phase matching conditions: $\\exp(i\\theta_L)|\\psi\\rangle = |\\psi_L\\rangle$
             """)
 
             st.markdown("""
-            $$H_3: L_1 \parallel L_2 \text{ (line-to-line parallel)}$$
+            The third axiom establishes parallel quantum operations:
 
-            This axiom establishes the framework for parallel quantum operations:
-            - State synchronization through the relationship $|\psi_{L1}\rangle \sim |\psi_{L2}\rangle$
-            - Path redundancy ensuring $P(L_1)|\psi\rangle = P(L_2)|\psi\rangle$
-            - Phase-space alignment via $\phi_{L1} = \phi_{L2} + 2\pi n$
+            $$
+            H_3: L_1 \\parallel L_2 \\text{ (line-to-line parallel)}
+            $$
+
+            This establishes:
+            - State synchronization: $|\\psi_{L1}\\rangle \\sim |\\psi_{L2}\\rangle$
+            - Path redundancy: $P(L_1)|\\psi\\rangle = P(L_2)|\\psi\\rangle$
+            - Phase-space alignment: $\\phi_{L1} = \\phi_{L2} + 2\\pi n$
             """)
 
             st.markdown("""
             #### 2. Quantum State Mapping
-            Our quantum state mapping implements a sophisticated transformation that preserves both geometric 
-            and quantum properties:
+            Our quantum state mapping implements a sophisticated transformation:
 
-            $$\Psi(x,t) = \sum_{n=1}^{\infty} \frac{8}{\pi^2n^2} \sin(\frac{n\pi x}{L})\cos(\frac{n\pi ct}{L})$$
+            $$
+            \\Psi(x,t) = \\sum_{n=1}^{\\infty} \\frac{8}{\\pi^2n^2} \\sin\\left(\\frac{n\\pi x}{L}\\right)\\cos\\left(\\frac{n\\pi ct}{L}\\right)
+            $$
 
             This transformation enables:
-            - **Wave Function Evolution**: The temporal component $\cos(\frac{n\pi ct}{L})$ describes state 
-              evolution while maintaining geometric constraints
-            - **Spatial Encoding**: The spatial term $\sin(\frac{n\pi x}{L})$ maps quantum states to 
-              geometric configurations
-            - **Phase Preservation**: The coefficient $\frac{8}{\pi^2n^2}$ ensures proper phase relationships 
-              between states
+            - Wave Function Evolution: The temporal component $\\cos\\left(\\frac{n\\pi ct}{L}\\right)$ describes state evolution
+            - Spatial Encoding: The spatial term $\\sin\\left(\\frac{n\\pi x}{L}\\right)$ maps states to geometric configurations
+            - Phase Preservation: The coefficient $\\frac{8}{\\pi^2n^2}$ ensures proper phase relationships
             """)
 
             st.markdown("""
             #### 3. Geometric Phase Relationships
-            The geometric phase evolution is governed by the fundamental equation:
+            The geometric phase evolution follows:
 
-            $$\phi_g = i\oint \langle\psi(R)|\nabla_R|\psi(R)\rangle \cdot dR$$
+            $$
+            \\phi_g = i\\oint \\langle\\psi(R)|\\nabla_R|\\psi(R)\\rangle \\cdot dR
+            $$
 
             This relationship provides:
-            - **Phase Coherence**: The line integral ensures continuous phase evolution along closed paths
-            - **State Vector Stability**: The gradient operator $\nabla_R$ maintains state vector orientation
-            - **Path Independence**: The closed loop integral $\oint$ guarantees consistent results regardless 
-              of path choice
+            - Phase Coherence: The line integral $\\oint$ ensures continuous phase evolution
+            - State Vector Stability: The gradient operator $\\nabla_R$ maintains orientation
+            - Path Independence: Closed loop integration guarantees consistent results
             """)
 
             st.markdown("""
             #### 4. Tensor Network Integration
-            Our tensor network structure is defined by the following mathematical relationships:
+            Our tensor network structure follows:
 
-            $$T_{ijkl} = \sum_{\alpha=1}^r A_{i\alpha}B_{j\alpha}C_{k\alpha}D_{l\alpha}$$
+            $$
+            T_{ijkl} = \\sum_{\\alpha=1}^r A_{i\\alpha}B_{j\\alpha}C_{k\\alpha}D_{l\\alpha}
+            $$
 
             Where:
             - $T_{ijkl}$ represents the four-dimensional tensor network
-            - $A_{i\alpha}, B_{j\alpha}, C_{k\alpha}, D_{l\alpha}$ are the component matrices
+            - $A_{i\\alpha}, B_{j\\alpha}, C_{k\\alpha}, D_{l\\alpha}$ are component matrices
             - $r$ is the rank of the decomposition
 
-            This structure enables:
-            - **Efficient State Compression**: Reduce the storage requirements from $O(n^4)$ to $O(rn)$
-            - **Fast Operations**: Perform quantum operations in $O(r)$ time instead of $O(n^4)$
-            - **Error Resilience**: Maintain state fidelity through redundant encoding
+            This enables:
+            - Storage compression from $O(n^4)$ to $O(rn)$
+            - Operations in $O(r)$ time instead of $O(n^4)$
+            - Error resilience through redundant encoding
             """)
 
             st.markdown("""
@@ -382,8 +515,8 @@ def render_hatori_axioms():
             - Smart caching of frequently accessed states
 
             3. **Error Bounds**
-            - Maintenance of state fidelity within $\epsilon < 10^{-6}$
-            - Phase error containment below $\delta\phi < 10^{-4}$
+            - Maintenance of state fidelity within $\\epsilon < 10^{-6}$
+            - Phase error containment below $\\delta\\phi < 10^{-4}$
             - Tensor decomposition accuracy threshold of $10^{-8}$
             """)
 
@@ -732,34 +865,81 @@ def render_hatori_axioms():
             st.markdown("""
             ### Interactive Visualization
 
-            Below is an interactive visualization demonstrating the core principles of our 
-            Hatori-Tensor framework. This visualization shows how quantum states are maintained 
-            and transformed within our system.
+            Our visualization system demonstrates the key principles of the Hatori-Tensor framework 
+            through multiple interactive displays. Each visualization highlights different aspects 
+            of our quantum state management system.
             """)
 
-            fig = render_axiom_visualization()
-            if fig:
-                st.plotly_chart(fig, use_container_width=True)
+            st.markdown("""
+            #### 1. Geometric Framework Visualization
+            The following visualization demonstrates how our system maps quantum states onto 
+            geometric structures while maintaining coherence and phase relationships:
+            """)
+
+            axiom_fig = render_axiom_visualization()
+            if axiom_fig:
+                st.plotly_chart(axiom_fig, use_container_width=True)
 
             st.markdown("""
-            #### Understanding the Visualization
-
-            The visualization demonstrates several key aspects of our system:
-
-            1. **Geometric Framework**
+            **Understanding the Geometric Framework:**
             - The triangular grid represents our quantum state space
-            - Grid intersections show potential state locations
-            - Line patterns indicate coherence paths
+            - Red and blue points (P1, P2) show state vector transformations
+            - Green and yellow lines (L1, L2) demonstrate coherence paths
+            - Grid intersections indicate potential state locations
+            """)
 
-            2. **State Transformations**
-            - Points P1 and P2 show state vector evolution
-            - Colored lines represent quantum coherence paths
-            - Grid density indicates information capacity
+            st.markdown("""
+            #### 2. Quantum State Visualization
+            This visualization shows how quantum states are mapped and transformed within 
+            our geometric framework:
+            """)
 
-            3. **Phase Relationships**
-            - Line intersections show phase coupling points
-            - Grid symmetry represents phase stability
-            - Pattern spacing indicates coherence strength
+            quantum_fig = render_quantum_state_visualization()
+            if quantum_fig:
+                st.plotly_chart(quantum_fig, use_container_width=True)
+
+            st.markdown("""
+            **Key Features:**
+            - Surface height represents quantum state amplitude
+            - Color gradient indicates phase information
+            - Wave patterns show quantum interference effects
+            - Geometric transformations preserve state properties
+            """)
+
+            st.markdown("""
+            #### 3. Phase Space Mapping
+            The following visualization demonstrates how our system manages phase relationships 
+            in quantum state transformations:
+            """)
+
+            phase_fig = render_phase_space_visualization()
+            if phase_fig:
+                st.plotly_chart(phase_fig, use_container_width=True)
+
+            st.markdown("""
+            **Phase Space Properties:**
+            - Contour lines show constant phase relationships
+            - Color intensity indicates state magnitude
+            - Radial distance represents state amplitude
+            - Angular position shows phase angle
+            """)
+
+            st.markdown("""
+            #### 4. Tensor Network Structure
+            This visualization shows how our tensor network organizes and processes 
+            quantum states:
+            """)
+
+            tensor_fig = render_tensor_network_visualization()
+            if tensor_fig:
+                st.plotly_chart(tensor_fig, use_container_width=True)
+
+            st.markdown("""
+            **Network Components:**
+            - Central node (T) represents the core tensor
+            - Colored nodes (A,B,C,D) show component matrices
+            - Connecting lines indicate tensor contractions
+            - Network geometry optimizes computational efficiency
             """)
 
     except Exception as e:
