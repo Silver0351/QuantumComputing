@@ -14,33 +14,33 @@ def render_axiom_visualization():
     y = np.linspace(-5, 5, 20)
     X, Y = np.meshgrid(x, y)
 
-    # Add triangular grid
+    # Add triangular grid with enhanced visibility
     for i in range(len(x)-1):
         for j in range(len(y)-1):
             fig.add_trace(go.Scatter(
                 x=[X[i,j], X[i+1,j], X[i,j+1], X[i,j]],
                 y=[Y[i,j], Y[i+1,j], Y[i,j+1], Y[i,j]],
                 mode='lines',
-                line=dict(color='rgba(255,255,255,0.3)', width=1),
+                line=dict(color='rgba(100,100,255,0.3)', width=1),
                 showlegend=False
             ))
 
-    # Add key points for axiom demonstration
+    # Add key points with enhanced visibility
     points = {
-        'P1': {'pos': (0, 0), 'color': 'red'},
-        'P2': {'pos': (2, 2), 'color': 'blue'},
-        'L1': {'start': (-3, -3), 'end': (3, 3), 'color': 'green'},
-        'L2': {'start': (-3, 3), 'end': (3, -3), 'color': 'yellow'}
+        'P1': {'pos': (0, 0), 'color': '#FF4444'},
+        'P2': {'pos': (2, 2), 'color': '#4444FF'},
+        'L1': {'start': (-3, -3), 'end': (3, 3), 'color': '#44FF44'},
+        'L2': {'start': (-3, 3), 'end': (3, -3), 'color': '#FFFF44'}
     }
 
-    # Plot points
+    # Plot points with increased size and visibility
     for name, data in points.items():
         if 'pos' in data:
             fig.add_trace(go.Scatter(
                 x=[data['pos'][0]],
                 y=[data['pos'][1]],
                 mode='markers+text',
-                marker=dict(size=10, color=data['color']),
+                marker=dict(size=15, color=data['color']),
                 text=[name],
                 textposition="top center",
                 name=name
@@ -50,28 +50,32 @@ def render_axiom_visualization():
                 x=[data['start'][0], data['end'][0]],
                 y=[data['start'][1], data['end'][1]],
                 mode='lines',
-                line=dict(color=data['color'], width=2),
+                line=dict(color=data['color'], width=3),
                 name=name
             ))
 
-    # Update layout
+    # Update layout with improved visibility
     fig.update_layout(
         title="Hatori-Tensor Axiom Visualization",
         width=800,
         height=600,
         showlegend=True,
-        plot_bgcolor='black',
-        paper_bgcolor='black',
-        font=dict(color='white'),
+        plot_bgcolor='rgba(0,0,0,0.95)',
+        paper_bgcolor='rgba(0,0,0,0.95)',
+        font=dict(color='white', size=14),
         xaxis=dict(
-            showgrid=False,
-            zeroline=False,
-            range=[-6, 6]
+            showgrid=True,
+            zeroline=True,
+            range=[-6, 6],
+            gridcolor='rgba(128,128,128,0.2)',
+            zerolinecolor='rgba(255,255,255,0.2)'
         ),
         yaxis=dict(
-            showgrid=False,
-            zeroline=False,
-            range=[-6, 6]
+            showgrid=True,
+            zeroline=True,
+            range=[-6, 6],
+            gridcolor='rgba(128,128,128,0.2)',
+            zerolinecolor='rgba(255,255,255,0.2)'
         )
     )
 
@@ -867,7 +871,7 @@ def render_hatori_axioms():
             st.markdown("""
             **Understanding the Geometric Framework:**
             - The triangular grid represents our quantum state space
-            - Red and blue points (P1, P2) show state vector transformations
+            - Red andblue points (P1, P2) show state vector transformations
             - Green and yellow lines (L1, L2) demonstrate coherence paths
             - Grid intersections indicate potential state locations
             """)
