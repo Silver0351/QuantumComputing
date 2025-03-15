@@ -36,26 +36,72 @@ class MultilingualMatrix:
     def generate_demo_translation(self, text: str, source_lang: str, target_lang: str,
                                 cultural_weight: float, emotional_weight: float) -> str:
         """Generate a demo translation with simulated cultural and emotional adaptation"""
-        # Demo translations for showing the concept
+        # Expanded translations dictionary
         translations = {
             ("English", "Spanish"): {
                 "Hello": "¡Hola!",
                 "Good morning": "¡Buenos días!",
                 "How are you?": "¿Cómo estás?",
                 "Thank you": "Gracias",
+                "Welcome": "Bienvenido",
+                "Goodbye": "Adiós",
+                "Please": "Por favor",
+                "Nice to meet you": "Encantado de conocerte"
             },
             ("English", "French"): {
                 "Hello": "Bonjour!",
                 "Good morning": "Bon matin!",
                 "How are you?": "Comment allez-vous?",
                 "Thank you": "Merci",
+                "Welcome": "Bienvenue",
+                "Goodbye": "Au revoir",
+                "Please": "S'il vous plaît",
+                "Nice to meet you": "Enchanté"
+            },
+            ("English", "Japanese"): {
+                "Hello": "こんにちは",
+                "Good morning": "おはようございます",
+                "How are you?": "お元気ですか",
+                "Thank you": "ありがとうございます",
+                "Welcome": "ようこそ",
+                "Goodbye": "さようなら",
+                "Please": "お願いします",
+                "Nice to meet you": "はじめまして"
+            },
+            ("English", "Mandarin"): {
+                "Hello": "你好",
+                "Good morning": "早上好",
+                "How are you?": "你好吗",
+                "Thank you": "谢谢",
+                "Welcome": "欢迎",
+                "Goodbye": "再见",
+                "Please": "请",
+                "Nice to meet you": "很高兴认识你"
+            },
+            ("English", "Arabic"): {
+                "Hello": "مرحبا",
+                "Good morning": "صباح الخير",
+                "How are you?": "كيف حالك؟",
+                "Thank you": "شكرا لك",
+                "Welcome": "أهلا وسهلا",
+                "Goodbye": "مع السلامة",
+                "Please": "من فضلك",
+                "Nice to meet you": "تشرفت بمعرفتك"
             }
         }
 
-        # For demo purposes, return a simple translation
+        # Add reverse translations
+        reverse_translations = {}
+        for (src, tgt), trans_dict in translations.items():
+            if src == "English":
+                reverse_translations[(tgt, src)] = {v: k for k, v in trans_dict.items()}
+        translations.update(reverse_translations)
+
+        # Generate translation with cultural and emotional weights
         if (source_lang, target_lang) in translations and text in translations[(source_lang, target_lang)]:
-            return translations[(source_lang, target_lang)][text]
-        return f"[Translation: {text} ({cultural_weight:.1f}, {emotional_weight:.1f})]"
+            base_translation = translations[(source_lang, target_lang)][text]
+            return f"{base_translation} [Cultural: {cultural_weight:.1f}, Emotional: {emotional_weight:.1f}]"
+        return f"[Translation: {text} (Cultural: {cultural_weight:.1f}, Emotional: {emotional_weight:.1f})]"
 
 def create_matrix_visualization(selected_languages):
     """Create an interactive 3D visualization of the language matrix"""
@@ -81,28 +127,55 @@ def create_matrix_visualization(selected_languages):
         hoverinfo='skip'
     ))
 
-    # Add language nodes
+    # Enhanced language nodes with more languages and meaningful positions
     languages = {
-        'English': [0.5, 0.5, 1.0],
-        'Spanish': [-0.5, 0.5, 1.0],
-        'French': [0.5, -0.5, 1.0],
-        'Japanese': [-0.5, -0.5, 1.0],
-        'Mandarin': [0, 0, 1.5],
-        'Arabic': [0, 0, 0.5]
+        'English': [0.8, 0.8, 1.2],
+        'Spanish': [-0.6, 0.6, 1.0],
+        'French': [0.6, -0.6, 1.1],
+        'Japanese': [-0.8, -0.8, 0.9],
+        'Mandarin': [0.4, 0.4, 1.5],
+        'Arabic': [-0.4, -0.4, 1.3],
+        'German': [0.7, 0.2, 1.1],
+        'Italian': [-0.2, 0.7, 1.0],
+        'Russian': [0.2, -0.7, 0.8],
+        'Korean': [-0.7, 0.3, 1.2],
+        'Hindi': [0.3, 0.6, 1.4],
+        'Portuguese': [-0.5, 0.5, 1.1]
     }
 
-    # Only show selected languages
-    for lang in selected_languages:
-        if lang in languages:
-            pos = languages[lang]
-            fig.add_trace(go.Scatter3d(
-                x=[pos[0]], y=[pos[1]], z=[pos[2]],
-                mode='markers+text',
-                marker=dict(size=10, color='red'),
-                text=[lang],
-                name=lang,
-                textposition="top center"
-            ))
+    # Draw connecting lines between selected languages
+    if len(selected_languages) == 2:
+        source_pos = languages[selected_languages[0]]
+        target_pos = languages[selected_languages[1]]
+        fig.add_trace(go.Scatter3d(
+            x=[source_pos[0], target_pos[0]],
+            y=[source_pos[1], target_pos[1]],
+            z=[source_pos[2], target_pos[2]],
+            mode='lines',
+            line=dict(color='red', width=5),
+            name='Translation Path'
+        ))
+
+    # Add language nodes with improved visuals
+    for lang in languages:
+        pos = languages[lang]
+        color = 'red' if lang in selected_languages else 'blue'
+        size = 12 if lang in selected_languages else 8
+
+        fig.add_trace(go.Scatter3d(
+            x=[pos[0]], y=[pos[1]], z=[pos[2]],
+            mode='markers+text',
+            marker=dict(
+                size=size,
+                color=color,
+                symbol='circle',
+                line=dict(color='white', width=1)
+            ),
+            text=[lang],
+            name=lang,
+            textposition="top center",
+            hoverinfo='text'
+        ))
 
     # Update layout for better visualization
     fig.update_layout(
@@ -112,12 +185,15 @@ def create_matrix_visualization(selected_languages):
             yaxis_title="Cultural Context",
             zaxis_title="Emotional Markers",
             camera=dict(
-                eye=dict(x=1.5, y=1.5, z=1.5)
-            )
+                eye=dict(x=1.8, y=1.8, z=1.8),
+                up=dict(x=0, y=0, z=1)
+            ),
+            aspectmode='cube'
         ),
         width=800,
-        height=500,
-        margin=dict(l=0, r=0, t=30, b=0)
+        height=600,
+        margin=dict(l=0, r=0, t=30, b=0),
+        showlegend=True
     )
 
     return fig
@@ -223,7 +299,7 @@ def render_multilingual_translation():
         st.subheader("Source Input")
         source_language = st.selectbox(
             "Source Language",
-            ["English", "Spanish", "French", "Japanese", "Mandarin", "Arabic"],
+            ["English", "Spanish", "French", "Japanese", "Mandarin", "Arabic", "German", "Italian", "Russian", "Korean", "Hindi", "Portuguese"],
             key="source_lang"
         )
 
@@ -253,7 +329,7 @@ def render_multilingual_translation():
         st.subheader("Translation Output")
         target_language = st.selectbox(
             "Target Language",
-            ["English", "Spanish", "French", "Japanese", "Mandarin", "Arabic"],
+            ["English", "Spanish", "French", "Japanese", "Mandarin", "Arabic", "German", "Italian", "Russian", "Korean", "Hindi", "Portuguese"],
             key="target_lang"
         )
 
