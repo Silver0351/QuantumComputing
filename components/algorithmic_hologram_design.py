@@ -230,7 +230,7 @@ def create_fractal_pattern():
         l = 2  # OAM mode number
         r = 1.4  # Radius
 
-        # Create helical OAM-like structure with storage capacity visualization
+        # Create helical OAM-like structure
         x_knot = r * np.cos(t_knot)
         y_knot = r * np.sin(t_knot)
         z_knot = 0.7 * np.sin(l*t_knot)  # Helical phase structure
@@ -309,7 +309,7 @@ def create_fractal_pattern():
                     mode='markers+text',
                     marker=dict(
                         size=8,
-                        color='rgba(0,100,255,0.8)',  # Changed to blue to match reference
+                        color='rgba(0,100,255,0.8)',  # Blue color for Nagel points
                         symbol='circle'
                     ),
                     text=[f'P_c,{j+1}'],  # Changed label to match reference
@@ -317,25 +317,35 @@ def create_fractal_pattern():
                     showlegend=True if i == 0 and j == 0 else False
                 ))
 
-                # Add directional paths between Nagel points
+                # Draw directional connection with small black endpoints
                 if j < 6:
                     next_angle = (j + 1) * 2*np.pi/7
                     next_dx = 0.3 * np.cos(next_angle)
                     next_dy = 0.3 * np.sin(next_angle)
 
+                    # Add directional path
                     fig.add_trace(go.Scatter3d(
                         x=[pos[0] + dx, pos[0] + next_dx],
                         y=[pos[1] + dy, pos[1] + next_dy],
                         z=[pos[2], pos[2]],
-                        mode='lines+markers',  # Added markers for direction
+                        mode='lines',
                         line=dict(
                             color='rgba(200,200,255,0.4)',
                             width=2
                         ),
+                        showlegend=False
+                    ))
+
+                    # Add small black markers for direction
+                    fig.add_trace(go.Scatter3d(
+                        x=[pos[0] + next_dx],
+                        y=[pos[1] + next_dy],
+                        z=[pos[2]],
+                        mode='markers',
                         marker=dict(
                             size=3,
-                            symbol='arrow',
-                            color='rgba(200,200,255,0.8)'
+                            color='black',
+                            symbol='diamond'
                         ),
                         showlegend=False
                     ))
@@ -803,7 +813,7 @@ def render_algorithmic_hologram():
                significantly reduces operating costs while maintaining environmental responsibility.
             2. **System Monitoring**
 
-               Our comprehensive system analytics platform provides detailed insight into all aspects 
+               Our comprehensive systemanalytics platform provides detailed insight into all aspects 
                of system operation. Hundreds of performance metrics are continuously monitored and 
                analyzed, enabling both real-time optimization and long-term trend analysis. The 
                analytics system includes sophisticated visualization tools that make it easy to 
