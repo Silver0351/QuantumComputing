@@ -177,6 +177,7 @@ def render_hatori_axioms():
             providing additional stability and error protection.
 
 
+
             #### 2. Holographic Encoding Principles
             Our holographic encoding system transcends traditional limitations by:
 
@@ -230,7 +231,6 @@ def render_hatori_axioms():
             system remains in a coherent state throughout all operations. The network ensures that the 
             transitions between states are smooth and do not introduce decoherence.
 
-
             **Dynamic Reconfiguration**
             The tensor network architecture supports dynamic reconfiguration, allowing for flexible adaptation 
             to changing requirements. The network can be adapted to different quantum algorithms and 
@@ -246,49 +246,94 @@ def render_hatori_axioms():
             st.markdown("""
             ### Mathematical Framework
 
-            Our mathematical framework builds upon the Huzita-Hatori axioms, extending them into 
-            quantum space through several key innovations:
+            Our mathematical framework extends the Huzita-Hatori axioms into quantum space through a series 
+            of innovative transformations and mathematical principles. This extension provides the rigorous 
+            foundation necessary for our quantum state manipulation system.
 
             #### 1. Extended Huzita-Hatori Axioms
-            We've extended the classical axioms to quantum space:
+            Our framework builds upon classical origami mathematics by extending the Huzita-Hatori axioms 
+            into quantum space. Each axiom has been carefully adapted to preserve quantum properties while 
+            enabling geometric manipulations:
 
             $$H_1: P_1 \rightarrow P_2 \text{ (point-to-point alignment)}$$
-            This axiom establishes quantum state preservation during transformations:
-            - Maintains state vector magnitude
-            - Preserves phase relationships
-            - Ensures coherent transitions
+
+            This fundamental axiom establishes the basis for quantum state preservation during transformations. 
+            When applied to quantum states, it ensures:
+            - Conservation of state vector magnitude through the relationship $|\psi_1| = |\psi_2|$
+            - Phase coherence maintenance via the condition $\arg(\psi_1) = \arg(\psi_2) + \phi$
+            - Unitary evolution preservation through the mapping $U|\psi_1\rangle = |\psi_2\rangle$
 
             $$H_2: P \rightarrow L \text{ (point-to-line perpendicular)}$$
-            This projection enables:
-            - State vector decomposition
-            - Parallel processing paths
-            - Geometric phase matching
+
+            The second axiom enables quantum state projection and decomposition. Its quantum extension provides:
+            - State vector decomposition through the projection operator $P_L|\psi\rangle$
+            - Parallel processing channels defined by $\{L_i\}$ where each $L_i$ represents a processing path
+            - Phase matching conditions given by $\exp(i\theta_L)|\psi\rangle = |\psi_L\rangle$
 
             $$H_3: L_1 \parallel L_2 \text{ (line-to-line parallel)}$$
-            This establishes:
-            - Quantum state synchronization
-            - Coherent path redundancy
-            - Phase-space alignment
+
+            This axiom establishes the framework for parallel quantum operations:
+            - State synchronization through the relationship $|\psi_{L1}\rangle \sim |\psi_{L2}\rangle$
+            - Path redundancy ensuring $P(L_1)|\psi\rangle = P(L_2)|\psi\rangle$
+            - Phase-space alignment via $\phi_{L1} = \phi_{L2} + 2\pi n$
 
             #### 2. Quantum State Mapping
-            Our quantum state mapping follows the transformation:
+            Our quantum state mapping implements a sophisticated transformation that preserves both geometric 
+            and quantum properties:
 
             $$\Psi(x,t) = \sum_{n=1}^{\infty} \frac{8}{\pi^2n^2} \sin(\frac{n\pi x}{L})\cos(\frac{n\pi ct}{L})$$
 
-            This equation describes:
-            - Wave function evolution
-            - Phase space relationships
-            - Coherence preservation
+            This transformation enables:
+            - **Wave Function Evolution**: The temporal component $\cos(\frac{n\pi ct}{L})$ describes state 
+              evolution while maintaining geometric constraints
+            - **Spatial Encoding**: The spatial term $\sin(\frac{n\pi x}{L})$ maps quantum states to 
+              geometric configurations
+            - **Phase Preservation**: The coefficient $\frac{8}{\pi^2n^2}$ ensures proper phase relationships 
+              between states
 
             #### 3. Geometric Phase Relationships
-            The geometric phase is maintained through:
+            The geometric phase evolution is governed by the fundamental equation:
 
             $$\phi_g = i\oint \langle\psi(R)|\nabla_R|\psi(R)\rangle \cdot dR$$
 
-            This ensures:
-            - Phase coherence
-            - State vector stability
-            - Geometric path independence
+            This relationship provides:
+            - **Phase Coherence**: The line integral ensures continuous phase evolution along closed paths
+            - **State Vector Stability**: The gradient operator $\nabla_R$ maintains state vector orientation
+            - **Path Independence**: The closed loop integral $\oint$ guarantees consistent results regardless 
+              of path choice
+
+            #### 4. Tensor Network Integration
+            Our tensor network structure is defined by the following mathematical relationships:
+
+            $$T_{ijkl} = \sum_{\alpha=1}^r A_{i\alpha}B_{j\alpha}C_{k\alpha}D_{l\alpha}$$
+
+            Where:
+            - $T_{ijkl}$ represents the four-dimensional tensor network
+            - $A_{i\alpha}, B_{j\alpha}, C_{k\alpha}, D_{l\alpha}$ are the component matrices
+            - $r$ is the rank of the decomposition
+
+            This structure enables:
+            - **Efficient State Compression**: Reduce the storage requirements from $O(n^4)$ to $O(rn)$
+            - **Fast Operations**: Perform quantum operations in $O(r)$ time instead of $O(n^4)$
+            - **Error Resilience**: Maintain state fidelity through redundant encoding
+
+            #### 5. Implementation Considerations
+            The practical implementation of these mathematical principles requires careful attention to:
+
+            1. **Numerical Stability**
+            - Use of stable numerical methods for tensor decomposition
+            - Implementation of robust error correction schemes
+            - Maintenance of precision in phase calculations
+
+            2. **Computational Efficiency**
+            - Optimization of tensor contractions
+            - Efficient parallel processing algorithms
+            - Smart caching of frequently accessed states
+
+            3. **Error Bounds**
+            - Maintenance of state fidelity within $\epsilon < 10^{-6}$
+            - Phase error containment below $\delta\phi < 10^{-4}$
+            - Tensor decomposition accuracy threshold of $10^{-8}$
             """)
 
         # Implementation Details Tab
