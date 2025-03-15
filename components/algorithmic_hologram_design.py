@@ -195,6 +195,22 @@ def create_fractal_pattern():
 
         # Create Hatori fold pattern
         for i in range(n_folds):
+            # Add black nodes at intersection points
+            fig.add_trace(go.Scatter3d(
+                x=[x_points[i]],
+                y=[y_points[i]],
+                z=[z_points[i]],
+                mode='markers',
+                marker=dict(
+                    size=6,
+                    color='black',
+                    symbol='circle'
+                ),
+                name='Secondary Node',
+                showlegend=True if i == 0 else False
+            ))
+
+            # Connect points across the pattern
             for j in range(i + 1, n_folds):
                 fig.add_trace(go.Scatter3d(
                     x=[x_points[i], x_points[j]],
@@ -208,21 +224,6 @@ def create_fractal_pattern():
                     name='Hatori Fold Line',
                     showlegend=True if i == 0 and j == 1 else False
                 ))
-
-            # Add intersection points for Hatori folds
-            fig.add_trace(go.Scatter3d(
-                x=[x_points[i]],
-                y=[y_points[i]],
-                z=[z_points[i]],
-                mode='markers',
-                marker=dict(
-                    size=6,
-                    color='rgba(255,100,100,1)',
-                    symbol='diamond'
-                ),
-                name='Hatori Intersection',
-                showlegend=True if i == 0 else False
-            ))
 
         # Knot Invariant Interpolation with OAM-like properties
         t_knot = np.linspace(0, 4*np.pi, 200)  # Extended range for helical structure
@@ -270,31 +271,15 @@ def create_fractal_pattern():
                 showlegend=False
             ))
 
-            # Add storage points at vortex intersections
-            fig.add_trace(go.Scatter3d(
-                x=[x_phase[-1]],
-                y=[y_phase[-1]],
-                z=[z_phase[-1]],
-                mode='markers',
-                marker=dict(
-                    size=6,
-                    color='rgba(100,255,100,1)',
-                    symbol='circle',
-                    line=dict(color='white', width=1)
-                ),
-                name='Storage Vortex',
-                showlegend=True if phase == 0 else False
-            ))
-
-        # Add 4 main nodes at interpolation intersections
-        node_positions = [
+        # Add main nodes at intersection points
+        main_positions = [
             (1.2*np.cos(0), 1.2*np.sin(0), 0.5),  # Aligned with Hatori pattern
             (1.2*np.cos(np.pi/2), 1.2*np.sin(np.pi/2), 0.5),
             (1.2*np.cos(np.pi), 1.2*np.sin(np.pi), 0.5),
             (1.2*np.cos(3*np.pi/2), 1.2*np.sin(3*np.pi/2), 0.5)
         ]
 
-        for i, pos in enumerate(node_positions):
+        for i, pos in enumerate(main_positions):
             # Add main node
             fig.add_trace(go.Scatter3d(
                 x=[pos[0]],
@@ -304,18 +289,18 @@ def create_fractal_pattern():
                 marker=dict(
                     size=12,
                     color='white',
-                    symbol='circle'
+                    symbol='square'  # Changed to match reference
                 ),
-                text=[f'Node {i+1}'],
-                name=f'Main Node {i+1}',
-                showlegend=True
+                text=[f'P_n'],  # Changed label to match reference
+                name='Main Node',
+                showlegend=True if i == 0 else False
             ))
 
-            # Add 4 Nagel points around each main node
-            for j in range(4):
-                angle = j * np.pi/2
-                dx = 0.2 * np.cos(angle)
-                dy = 0.2 * np.sin(angle)
+            # Add 7 Nagel points in circular pattern around main node
+            for j in range(7):
+                angle = j * 2*np.pi/7
+                dx = 0.3 * np.cos(angle)  # Increased radius for better visibility
+                dy = 0.3 * np.sin(angle)
 
                 fig.add_trace(go.Scatter3d(
                     x=[pos[0] + dx],
@@ -324,29 +309,33 @@ def create_fractal_pattern():
                     mode='markers+text',
                     marker=dict(
                         size=8,
-                        color='rgba(200,200,255,0.8)',
-                        symbol='diamond'
+                        color='rgba(0,100,255,0.8)',  # Changed to blue to match reference
+                        symbol='circle'
                     ),
-                    text=[f'Shift {j+1}'],
-                    name=f'Nagel Point {i+1}-{j+1}',
+                    text=[f'P_c,{j+1}'],  # Changed label to match reference
+                    name='Nagel Point',
                     showlegend=True if i == 0 and j == 0 else False
                 ))
 
-                # Add dynamic path between Nagel points
-                if j < 3:
-                    next_angle = (j + 1) * np.pi/2
-                    next_dx = 0.2 * np.cos(next_angle)
-                    next_dy = 0.2 * np.sin(next_angle)
+                # Add directional paths between Nagel points
+                if j < 6:
+                    next_angle = (j + 1) * 2*np.pi/7
+                    next_dx = 0.3 * np.cos(next_angle)
+                    next_dy = 0.3 * np.sin(next_angle)
 
                     fig.add_trace(go.Scatter3d(
                         x=[pos[0] + dx, pos[0] + next_dx],
                         y=[pos[1] + dy, pos[1] + next_dy],
                         z=[pos[2], pos[2]],
-                        mode='lines',
+                        mode='lines+markers',  # Added markers for direction
                         line=dict(
                             color='rgba(200,200,255,0.4)',
-                            width=2,
-                            dash='dot'
+                            width=2
+                        ),
+                        marker=dict(
+                            size=3,
+                            symbol='arrow',
+                            color='rgba(200,200,255,0.8)'
                         ),
                         showlegend=False
                     ))
@@ -356,15 +345,6 @@ def create_fractal_pattern():
             dict(
                 x=0, y=0, z=2,
                 text="Multi-Network Interpolation System",
-                showarrow=True,
-                arrowhead=2,
-                arrowsize=1,
-                arrowcolor='white',
-                font=dict(color='white', size=14)
-            ),
-            dict(
-                x=1.4, y=0, z=0,
-                text="Phase Vortex\nStorage Points",
                 showarrow=True,
                 arrowhead=2,
                 arrowsize=1,
@@ -821,7 +801,6 @@ def render_algorithmic_hologram():
                system automatically scales processing power up or down as needed, minimizing energy 
                consumption while maintaining performance targets. This intelligent power management 
                significantly reduces operating costs while maintaining environmental responsibility.
-
             2. **System Monitoring**
 
                Our comprehensive system analytics platform provides detailed insight into all aspects 
