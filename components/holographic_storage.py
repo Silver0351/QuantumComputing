@@ -77,6 +77,24 @@ def render_holographic_storage():
         # Z₄ State Space Tab
         with viz_tabs[1]:
             st.markdown("### Z₄ State Space Analysis")
+            st.markdown("""
+            The Z₄ state space represents the fundamental quantum relationships that power our storage system, 
+            mapping out the complex interactions between quantum states in a clear, geometric representation.
+
+            **Core Elements:**
+
+            - **Base States**: The four primary states (αα, αβ, βα, ββ) form the corners of our quantum 
+              computational basis, providing a complete foundation for encoding quantum information.
+
+            - **Transition Pathways**: The connecting lines between states show allowed quantum transitions,
+              revealing the symmetry of our quantum system and optimizing data routing.
+
+            - **Grid Structure**: The precise geometric arrangement enforces error-resistant encoding through 
+              strict quantum state relationships.
+
+            - **Symmetric Patterns**: The carefully designed symmetry maintains quantum coherence through 
+              balanced state distributions.
+            """)
             state_fig = create_state_space_diagram()
             if state_fig:
                 st.plotly_chart(state_fig, use_container_width=True)
@@ -84,6 +102,25 @@ def render_holographic_storage():
         # 3D Network Structure Tab
         with viz_tabs[2]:
             st.markdown("### 3D Tensor Network Structure")
+            st.markdown("""
+            The three-dimensional tensor network visualization provides a comprehensive view of quantum state 
+            interactions and their spatial relationships, revealing the complex topology of our quantum storage 
+            system.
+
+            **Key Features:**
+
+            - **Dense Node Patterns**: The intricate arrangement of nodes represents the complete quantum 
+              state manifold, with each node's position corresponding to specific quantum state parameters.
+
+            - **Connection Strength**: Network connecting lines indicate potential quantum state transitions 
+              and interactions. Connection opacity and color intensity reflect quantum correlation strength.
+
+            - **Color Gradients**: Smooth transitions between colors reveal phase relationships between 
+              quantum states, helping maintain coherence during operations.
+
+            - **Spatial Clustering**: The three-dimensional arrangement identifies optimal storage regions 
+              through natural groupings of compatible quantum states.
+            """)
             network_fig = create_3d_tensor_network()
             if network_fig:
                 st.plotly_chart(network_fig, use_container_width=True)
@@ -91,6 +128,32 @@ def render_holographic_storage():
         # Thin Film Interface Tab
         with viz_tabs[3]:
             st.markdown("### Quantum State Encoding Through Thin Film")
+            st.markdown("""
+            Our holographic storage system leverages advanced thin film interference patterns to achieve 
+            unprecedented storage density and data stability. Through sophisticated quantum optical effects 
+            in carefully engineered multilayer structures, we create a robust medium for quantum state 
+            preservation and manipulation.
+
+            **Layer Architecture:**
+
+            1. **Air Interface Layer**
+               - Primary quantum state interface
+               - Controls entry and exit of quantum states
+               - Maintains phase relationships
+               - Provides stable reference plane
+
+            2. **Active Storage Film**
+               - Primary quantum information storage
+               - Phase-space encoding for high density
+               - Multi-dimensional storage capability
+               - Dynamic error correction
+
+            3. **Lower Interface Layer**
+               - System stability maintenance
+               - Environmental isolation
+               - Mechanical and thermal stability
+               - Phase relationship preservation
+            """)
             film_fig = create_thin_film_visualization()
             if film_fig:
                 st.plotly_chart(film_fig, use_container_width=True)
@@ -102,6 +165,26 @@ def render_holographic_storage():
 
             Our quantum Library of Babel implementation leverages an advanced tensor-hash cache architecture,
             integrating real-time monitoring through Bottom for system optimization.
+
+            **Architectural Components:**
+
+            1. **Quantum Storage Nodes**
+               - Dynamic state preservation
+               - Multi-dimensional encoding
+               - Error-resistant storage
+               - Real-time coherence monitoring
+
+            2. **Hash Cache System**
+               - Rapid state lookup
+               - Quantum fingerprinting
+               - Pattern recognition
+               - State verification
+
+            3. **Interpolation Layer**
+               - Smooth state transitions
+               - Coherence preservation
+               - Dynamic routing
+               - Error correction
             """)
             babel_fig = create_babel_visualization()
             if babel_fig:
