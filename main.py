@@ -18,11 +18,12 @@ from components.downloads_manager import render_downloads_section
 from components.metrics_manager import MetricsManager
 from components.hash_decomposition import render_hash_decomposition_theory
 from components.pixie_stick_analysis import render_pixie_stick_analysis
-from components.multilingual_matrix import render_multilingual_translation  # New import
+from components.multilingual_matrix import render_multilingual_translation
 from components.krebs_engine import render_krebs_engine_analysis
 from components.plasma_system import render_plasma_system
 from components.holographic_storage import render_holographic_storage
 from components.hatori_tensor_axioms import render_hatori_axioms
+from components.algorithmic_hologram_design import render_algorithmic_hologram  # New import
 
 # Initialize session state if needed
 if 'active_tab' not in st.session_state:
@@ -112,6 +113,8 @@ def main():
             st.session_state.active_tab = "Quantum Compression"
         if st.sidebar.button("💎 Holographic Storage", key="nav_holographic"):
             st.session_state.active_tab = "Holographic Storage"
+        if st.sidebar.button("🎨 Algorithmic Hologram Design", key="nav_alg_hologram"):  # New button
+            st.session_state.active_tab = "Algorithmic Hologram Design"
         if st.sidebar.button("🔮 Hatori Tensor Axioms", key="nav_hatori"):
             st.session_state.active_tab = "Hatori Tensor Axioms"
         if st.sidebar.button("🔐 Hash Decomposition", key="nav_hash"):
@@ -177,6 +180,8 @@ def main():
             render_compression_demo()
         elif st.session_state.active_tab == "Holographic Storage":
             render_holographic_storage()
+        elif st.session_state.active_tab == "Algorithmic Hologram Design":  # New section
+            render_algorithmic_hologram()
         elif st.session_state.active_tab == "Hatori Tensor Axioms":
             render_hatori_axioms()
         elif st.session_state.active_tab == "Hash Decomposition":
