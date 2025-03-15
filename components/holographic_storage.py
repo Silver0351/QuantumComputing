@@ -3,6 +3,7 @@ import numpy as np
 import plotly.graph_objects as go
 from utils import system_monitor
 from components.system_monitor_window import render_system_monitor
+from components.algorithmic_hologram_design import render_algorithmic_hologram
 
 def create_2d_tensor_matrix():
     """Create 2D tensor matrix visualization with enhanced stick notations"""
@@ -970,7 +971,9 @@ def render_holographic_storage():
             "Z₄ State Space", 
             "3D Network Structure",
             "Thin Film Interface",
-            "Library of Babel"
+            "Library of Babel",
+            "Mathematical Proofs",
+            "Algorithmic Design"  # New tab
         ])
         
         # 4D Tensor Network Tab
@@ -1053,6 +1056,14 @@ def render_holographic_storage():
                 with col2:
                     st.metric("Quantum Load", f"{metrics.get('quantum_load', 0):.2f}")
                     st.metric("Cache Efficiency", f"{metrics.get('cache_efficiency', 0):.2f}")
+
+        # Mathematical Proofs Tab
+        with viz_tabs[5]:
+            render_mathematical_proofs()
+            
+        # Algorithmic Design Tab
+        with viz_tabs[6]:
+            render_algorithmic_hologram()
 
             # Section 4: Technical Details
             st.markdown("""
