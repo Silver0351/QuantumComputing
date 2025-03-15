@@ -181,6 +181,7 @@ def create_fractal_pattern():
         x = [p[0] for p in fractal_points]
         y = [p[1] for p in fractal_points]
 
+        # Add the main pattern
         fig.add_trace(go.Scatter(
             x=x,
             y=y,
@@ -191,29 +192,68 @@ def create_fractal_pattern():
             ),
             fill='toself',
             hoverinfo='text',
-            hovertext=['Data Encoding Level ' + str(i % 7 + 1) for i in range(len(x))],
+            hovertext=[f'Data Encoding Level {i % 7 + 1}<br>Self-Similar Pattern {i//7 + 1}' for i in range(len(x))],
             name='Fractal Pattern'
         ))
 
-        # Add annotations to explain the pattern
+        # Add explanatory annotations
         annotations = [
             dict(
                 x=1,
-                y=1.5,
-                text="Self-Similar Data Structures",
+                y=2,
+                text="Fractal Pattern Encoding System",
                 showarrow=False,
-                font=dict(color='white', size=16)
+                font=dict(color='white', size=20),
+                xref="x",
+                yref="y"
             ),
             dict(
-                x=0.5,
-                y=0.5,
-                text="Recursive Patterns",
+                x=scale/2,
+                y=scale*np.sqrt(3)/4,
+                text="Self-Similar<br>Data Structures",
                 showarrow=True,
                 arrowhead=2,
+                arrowsize=1,
                 arrowcolor='white',
-                font=dict(color='white')
+                ax=40,
+                ay=-40,
+                font=dict(color='white', size=14)
+            ),
+            dict(
+                x=scale/4,
+                y=scale*np.sqrt(3)/8,
+                text="Recursive<br>Patterns",
+                showarrow=True,
+                arrowhead=2,
+                arrowsize=1,
+                arrowcolor='white',
+                ax=-40,
+                ay=-40,
+                font=dict(color='white', size=14)
+            ),
+            dict(
+                x=3*scale/4,
+                y=scale*np.sqrt(3)/8,
+                text="Data Encoding<br>Levels",
+                showarrow=True,
+                arrowhead=2,
+                arrowsize=1,
+                arrowcolor='white',
+                ax=40,
+                ay=-40,
+                font=dict(color='white', size=14)
             )
         ]
+
+        # Add level indicators
+        for i in range(3):
+            fig.add_annotation(
+                x=scale/2 + 0.3*(i-1),
+                y=scale*np.sqrt(3)/6,
+                text=f"Level {i+1}",
+                showarrow=False,
+                font=dict(color='rgba(100,200,255,0.8)', size=12)
+            )
 
         # Update layout with enhanced styling
         fig.update_layout(
@@ -235,7 +275,9 @@ def create_fractal_pattern():
                 showgrid=False,
                 zeroline=False,
                 visible=False,
-                range=[-0.5, 2]
+                range=[-0.5, 2.5],
+                scaleanchor="x",
+                scaleratio=1
             ),
             showlegend=False,
             annotations=annotations,
@@ -427,7 +469,6 @@ def render_algorithmic_hologram():
             tessellation_fig = create_tessellation_grid()
             if tessellation_fig:
                 st.plotly_chart(tessellation_fig, use_container_width=True)
-
 
 
         # Fractal Encoding Tab
@@ -761,7 +802,7 @@ def render_algorithmic_hologram():
                adjusts memory allocation based on data complexity and access patterns, ensuring that 
                memory resources are used in the most efficient manner possible.
 
-               Our efficient processor usage is maintained through sophisticated scheduling algorithms 
+               Our efficient processor usage is maintainedthrough sophisticated scheduling algorithms 
                that leverage geometric relationships to optimize task distribution. The system can 
                identify opportunities for parallel processing and automatically distribute tasks across 
                available processors in a way that maximizes throughput while minimizing resource 
