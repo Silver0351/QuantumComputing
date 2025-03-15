@@ -164,63 +164,80 @@ def create_fractal_pattern():
         n_points = 100
         t = np.linspace(0, 2*np.pi, n_points)
 
-        # Linear Interpolation Network
-        x_linear = np.cos(t)
-        y_linear = np.sin(t)
-        z_linear = 0.5 * np.sin(3*t)
+        # Linear Interpolation Network (straight lines)
+        n_segments = 8
+        t_linear = np.linspace(0, 2*np.pi, n_segments, endpoint=False)
+        x_linear = np.cos(t_linear)
+        y_linear = np.sin(t_linear)
+        z_linear = 0.5 * np.sin(3*t_linear)
 
-        fig.add_trace(go.Scatter3d(
-            x=x_linear,
-            y=y_linear,
-            z=z_linear,
-            mode='lines',
-            line=dict(
-                color='rgba(100,200,255,0.8)',
-                width=3
-            ),
-            name='Linear Interpolation Network'
-        ))
+        # Create straight line segments
+        for i in range(n_segments):
+            fig.add_trace(go.Scatter3d(
+                x=[x_linear[i], x_linear[(i+1)%n_segments]],
+                y=[y_linear[i], y_linear[(i+1)%n_segments]],
+                z=[z_linear[i], z_linear[(i+1)%n_segments]],
+                mode='lines',
+                line=dict(
+                    color='rgba(100,200,255,0.8)',
+                    width=3
+                ),
+                name='Linear Interpolation Network' if i == 0 else None,
+                showlegend=i == 0
+            ))
 
-        # Hatori Algorithmic Interpolation
-        x_hatori = x_linear + 0.2*np.sin(5*t)
-        y_hatori = y_linear + 0.2*np.cos(5*t)
-        z_hatori = z_linear + 0.3*np.sin(7*t)
+        # Hatori Algorithmic Interpolation (with straight fold lines)
+        n_folds = 8  # Number of fold lines
+        t_hatori = np.linspace(0, 2*np.pi, n_folds, endpoint=False)
+        x_points = 1.2 * np.cos(t_hatori)  # Increased scale for visibility
+        y_points = 1.2 * np.sin(t_hatori)
+        z_points = 0.5 * np.sin(3*t_hatori)
 
-        fig.add_trace(go.Scatter3d(
-            x=x_hatori,
-            y=y_hatori,
-            z=z_hatori,
-            mode='lines',
-            line=dict(
-                color='rgba(255,100,100,0.8)',
-                width=3
-            ),
-            name='Hatori Algorithmic Network'
-        ))
+        # Create straight fold lines
+        for i in range(n_folds):
+            # Connect points across the pattern
+            for j in range(i + 1, n_folds):
+                fig.add_trace(go.Scatter3d(
+                    x=[x_points[i], x_points[j]],
+                    y=[y_points[i], y_points[j]],
+                    z=[z_points[i], z_points[j]],
+                    mode='lines',
+                    line=dict(
+                        color='rgba(255,100,100,0.8)',
+                        width=2
+                    ),
+                    name='Hatori Fold Line' if i == 0 and j == 1 else None,
+                    showlegend=i == 0 and j == 1
+                ))
 
-        # Knot Invariant Interpolation
-        x_knot = x_linear + 0.3*np.sin(3*t)
-        y_knot = y_linear + 0.3*np.cos(3*t)
-        z_knot = z_linear + 0.4*np.sin(4*t)
+        # Knot Invariant Interpolation (straight segments with controlled variation)
+        n_knot = 12
+        t_knot = np.linspace(0, 2*np.pi, n_knot, endpoint=False)
+        x_knot = 1.4 * np.cos(t_knot)
+        y_knot = 1.4 * np.sin(t_knot)
+        z_knot = 0.7 * np.sin(2*t_knot)
 
-        fig.add_trace(go.Scatter3d(
-            x=x_knot,
-            y=y_knot,
-            z=z_knot,
-            mode='lines',
-            line=dict(
-                color='rgba(100,255,100,0.8)',
-                width=3
-            ),
-            name='Knot Invariant Network'
-        ))
+        for i in range(n_knot):
+            fig.add_trace(go.Scatter3d(
+                x=[x_knot[i], x_knot[(i+1)%n_knot]],
+                y=[y_knot[i], y_knot[(i+1)%n_knot]],
+                z=[z_knot[i], z_knot[(i+1)%n_knot]],
+                mode='lines',
+                line=dict(
+                    color='rgba(100,255,100,0.8)',
+                    width=3
+                ),
+                name='Knot Invariant Network' if i == 0 else None,
+                showlegend=i == 0
+            ))
 
         # Nagel Point Network (Dynamic Weak Measurements)
         for i in range(5):
             phase = 2*np.pi*i/5
-            x_nagel = 0.7*x_linear*np.cos(t + phase)
-            y_nagel = 0.7*y_linear*np.cos(t + phase)
-            z_nagel = 0.7*z_linear + 0.1*i
+            scale_factor = 0.9 - 0.1*i  # Gradually decrease scale for layered effect
+            x_nagel = scale_factor * np.cos(t_knot + phase)
+            y_nagel = scale_factor * np.sin(t_knot + phase)
+            z_nagel = scale_factor * np.sin(2*t_knot) + 0.2*i
 
             fig.add_trace(go.Scatter3d(
                 x=x_nagel,
@@ -235,10 +252,10 @@ def create_fractal_pattern():
                 name=f'Nagel Network Layer {i+1}'
             ))
 
-        # Add triangulation points
+        # Add triangulation points (adjusted for new scale)
         theta = np.linspace(0, 2*np.pi, 3)
-        x_tri = np.cos(theta)
-        y_tri = np.sin(theta)
+        x_tri = 1.5 * np.cos(theta)
+        y_tri = 1.5 * np.sin(theta)
         z_tri = np.zeros_like(theta)
 
         fig.add_trace(go.Scatter3d(
@@ -260,7 +277,7 @@ def create_fractal_pattern():
             t_measure = np.linspace(0, 1, 50)
             x_measure = x_tri[i] + t_measure*(x_tri[(i+1)%3] - x_tri[i])
             y_measure = y_tri[i] + t_measure*(y_tri[(i+1)%3] - y_tri[i])
-            z_measure = np.zeros_like(t_measure) + 0.2*np.sin(np.pi*t_measure)
+            z_measure = np.zeros_like(t_measure) + 0.3*np.sin(np.pi*t_measure)
 
             fig.add_trace(go.Scatter3d(
                 x=x_measure,
@@ -278,7 +295,7 @@ def create_fractal_pattern():
         # Add annotations for clarity
         annotations = [
             dict(
-                x=0, y=0, z=1.5,
+                x=0, y=0, z=2,
                 text="Interpolation Networks",
                 showarrow=True,
                 arrowhead=2,
@@ -287,7 +304,16 @@ def create_fractal_pattern():
                 font=dict(color='white', size=14)
             ),
             dict(
-                x=0.7, y=0.7, z=0,
+                x=1.2, y=1.2, z=0,
+                text="Hatori Fold Lines",
+                showarrow=True,
+                arrowhead=2,
+                arrowsize=1,
+                arrowcolor='white',
+                font=dict(color='white', size=14)
+            ),
+            dict(
+                x=-1.2, y=-1.2, z=0,
                 text="Nagel Point System",
                 showarrow=True,
                 arrowhead=2,
@@ -310,25 +336,28 @@ def create_fractal_pattern():
                     title="X Dimension",
                     showbackground=False,
                     gridcolor='rgba(255,255,255,0.1)',
-                    showgrid=True
+                    showgrid=True,
+                    range=[-2, 2]  # Adjusted range for new scaling
                 ),
                 yaxis=dict(
                     title="Y Dimension",
                     showbackground=False,
                     gridcolor='rgba(255,255,255,0.1)',
-                    showgrid=True
+                    showgrid=True,
+                    range=[-2, 2]  # Adjusted range for new scaling
                 ),
                 zaxis=dict(
                     title="Z Dimension",
                     showbackground=False,
                     gridcolor='rgba(255,255,255,0.1)',
-                    showgrid=True
+                    showgrid=True,
+                    range=[-2, 2]  # Adjusted range for new scaling
                 ),
                 annotations=annotations,
                 camera=dict(
                     up=dict(x=0, y=0, z=1),
                     center=dict(x=0, y=0, z=0),
-                    eye=dict(x=1.5, y=1.5, z=1.5)
+                    eye=dict(x=2, y=2, z=2)  # Adjusted camera position for better view
                 ),
                 aspectmode='cube'
             ),
@@ -757,8 +786,7 @@ def render_algorithmic_hologram():
                AI-driven system optimization continuously analyzes system performance and automatically 
                adjusts configuration parameters to maximize efficiency. Machine learning algorithms 
                identify complex patterns in system behavior and develop optimization strategies that 
-               would be impossible to discover manually. This autonomous optimization ensures that 
-               the system maintains peak performance with minimal human intervention.
+               would be impossible to discover manually. This autonomous optimization ensures that               the system maintains peak performance with minimal human intervention.
             """)
 
 
