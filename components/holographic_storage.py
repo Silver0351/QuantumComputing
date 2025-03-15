@@ -33,6 +33,10 @@ def render_holographic_storage():
             border-radius: 10px;
             margin: 20px 0;
         }
+        .latex-content {
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
         </style>
         """, unsafe_allow_html=True)
 
@@ -49,12 +53,23 @@ def render_holographic_storage():
             "3D Network Structure",
             "Thin Film Interface",
             "Library of Babel",
-            "Mathematical Proofs"  # New tab
+            "Mathematical Proofs"
         ])
 
         # 4D Tensor Network Tab
         with viz_tabs[0]:
             st.markdown("### 4D Tensor State Network Visualization")
+            st.markdown("""
+            The quantum tensor network forms the backbone of our storage architecture, demonstrating the intricate 
+            interplay between quantum states through sophisticated color-coded relationships and multi-dimensional 
+            transitions.
+
+            **Color-Coded Quantum Pathways:**
+
+            - **Orange Pathways**: High-energy quantum tunneling routes
+            - **Blue Connections**: Phase coherence preservation
+            - **Green Links**: Quantum entanglement channels
+            """)
             tensor_fig = create_2d_tensor_matrix()
             if tensor_fig:
                 st.plotly_chart(tensor_fig, use_container_width=True)
@@ -94,71 +109,81 @@ def render_holographic_storage():
 
         # Mathematical Proofs Tab
         with viz_tabs[5]:
-            with st.container():
-                st.markdown("""
-                ## Mathematical Framework for Holographic Convergence Arrays
-                """)
+            st.markdown('<div class="latex-content">', unsafe_allow_html=True)
 
-                # Section 1: Huzita-Hatori Axioms
-                with st.container():
-                    st.markdown("""
-                    ### 1. Huzita-Hatori Axioms Implementation
-                    The 2D representation of our 3D tensor environment utilizes Huzita-Hatori axioms to create perspective-shifting matrices:
+            st.markdown("""
+            ## Mathematical Framework for Holographic Convergence Arrays
 
-                    $$H_1: P_1 \rightarrow P_2 \text{ (point-to-point alignment)}$$
-                    $$H_2: P \rightarrow L \text{ (point-to-line perpendicular)}$$
-                    $$H_3: L_1 \parallel L_2 \text{ (line-to-line parallel)}$$
+            Our holographic storage system leverages advanced mathematical principles to enable multi-dimensional 
+            quantum state encoding and manipulation.
+            """)
 
-                    These axioms enable the construction of geometric frameworks that preserve tensor relationships across different viewing angles.
-                    """)
+            # Section 1: Huzita-Hatori Axioms
+            st.markdown("""
+            ### 1. Huzita-Hatori Axioms Implementation
 
-                # Section 2: Isogonal Conjugate Functions
-                with st.container():
-                    st.markdown("""
-                    ### 2. Isogonal Conjugate Functions
-                    For a triangle ABC with point P, the isogonal conjugate P* is defined by:
+            The 2D representation of our 3D tensor environment utilizes Huzita-Hatori axioms to create 
+            perspective-shifting matrices:
 
-                    $$\frac{\sin(BPC)}{\sin(BPA)} = \frac{\sin(BP^*A)}{\sin(BP^*C)}$$
+            $H_1: P_1 \\rightarrow P_2 \\text{ (point-to-point alignment)}$
 
-                    This property ensures symmetrical transformations in our tensor matrix, particularly important for:
-                    - Maintaining coherence across perspective shifts
-                    - Preserving quantum state relationships
-                    - Enabling multi-dimensional data encoding
-                    """)
+            $H_2: P \\rightarrow L \\text{ (point-to-line perpendicular)}$
 
-                # Section 3: Nagel Point Convergence
-                with st.container():
-                    st.markdown("""
-                    ### 3. Nagel Point Convergence
-                    The Nagel point (N) coordinates in our system are calculated using:
+            $H_3: L_1 \\parallel L_2 \\text{ (line-to-line parallel)}$
 
-                    $$N = \frac{aA + bB + cC}{a + b + c}$$
+            These axioms enable the construction of geometric frameworks that preserve tensor relationships 
+            across different viewing angles.
+            """)
 
-                    where:
-                    - A, B, C are triangle vertices
-                    - a, b, c are side lengths
-                    """)
+            # Section 2: Isogonal Conjugate Functions
+            st.markdown("""
+            ### 2. Isogonal Conjugate Functions
 
-                # Section 4: Hexagonal Lattice Integration
-                with st.container():
-                    st.markdown("""
-                    ### 4. Hexagonal Lattice Integration
-                    Our hexagonal structure follows the pattern:
+            For a triangle ABC with point P, the isogonal conjugate P* is defined by:
 
-                    $$H(n,m) = \begin{cases} 
-                    x = \sqrt{3}(n + m/2) \\
-                    y = \frac{3}{2}m 
-                    \end{cases}$$
-                    """)
+            $\\frac{\\sin(BPC)}{\\sin(BPA)} = \\frac{\\sin(BP^*A)}{\\sin(BP^*C)}$
 
-                # Section 5: Quantum State Probability Distribution
-                with st.container():
-                    st.markdown("""
-                    ### 5. Quantum State Probability Distribution
-                    Triangle wave patterns in quantum superposition follow:
+            This property ensures symmetrical transformations in our tensor matrix, particularly important for:
+            - Maintaining coherence across perspective shifts
+            - Preserving quantum state relationships
+            - Enabling multi-dimensional data encoding
+            """)
 
-                    $$\Psi(x,t) = \sum_{n=1}^{\infty} \frac{8}{\pi^2n^2} \sin(\frac{n\pi x}{L})\cos(\frac{n\pi ct}{L})$$
-                    """)
+            # Section 3: Nagel Point Convergence
+            st.markdown("""
+            ### 3. Nagel Point Convergence
+
+            The Nagel point (N) coordinates in our system are calculated using:
+
+            $N = \\frac{aA + bB + cC}{a + b + c}$
+
+            where:
+            - A, B, C are triangle vertices
+            - a, b, c are side lengths
+            """)
+
+            # Section 4: Hexagonal Lattice Integration
+            st.markdown("""
+            ### 4. Hexagonal Lattice Integration
+
+            Our hexagonal structure follows the pattern:
+
+            $H(n,m) = \\begin{cases} 
+            x = \\sqrt{3}(n + m/2) \\\\
+            y = \\frac{3}{2}m 
+            \\end{cases}$
+            """)
+
+            # Section 5: Quantum State Probability Distribution
+            st.markdown("""
+            ### 5. Quantum State Probability Distribution
+
+            Triangle wave patterns in quantum superposition follow:
+
+            $\\Psi(x,t) = \\sum_{n=1}^{\\infty} \\frac{8}{\\pi^2n^2} \\sin(\\frac{n\\pi x}{L})\\cos(\\frac{n\\pi ct}{L})$
+            """)
+
+            st.markdown('</div>', unsafe_allow_html=True)
 
     except Exception as e:
         st.error(f"Error in rendering holographic storage: {str(e)}")
@@ -620,91 +645,3 @@ def create_babel_visualization():
     except Exception as e:
         st.error(f"Error in babel visualization: {str(e)}")
         return None
-
-def render_mathematical_proofs():
-    """Render the mathematical proofs section for holographic storage"""
-    # Add custom CSS for mathematical content
-    st.markdown("""
-    <style>
-    .math-proof {
-        background-color: rgba(30, 30, 30, 0.8);
-        padding: 20px;
-        border-radius: 10px;
-        margin: 10px 0;
-        border: 1px solid #333;
-    }
-    .katex { 
-        font-size: 1em !important; 
-    }
-    </style>
-    """, unsafe_allow_html=True)
-
-    st.markdown("""
-    ## Mathematical Framework for Holographic Convergence Arrays
-    """)
-
-    with st.container():
-        st.markdown('<div class="math-proof">', unsafe_allow_html=True)
-        st.markdown("""
-        ### 1. Huzita-Hatori Axioms Implementation
-        The 2D representation of our 3D tensor environment utilizes Huzita-Hatori axioms to create perspective-shifting matrices:
-
-        $$H_1: P_1 \rightarrow P_2 \text{ (point-to-point alignment)}$$
-        $$H_2: P \rightarrow L \text{ (point-to-line perpendicular)}$$
-        $$H_3: L_1 \parallel L_2 \text{ (line-to-line parallel)}$$
-
-        These axioms enable the construction of geometric frameworks that preserve tensor relationships across different viewing angles.
-        """)
-        st.markdown('</div>', unsafe_allow_html=True)
-
-    with st.container():
-        st.markdown('<div class="math-proof">', unsafe_allow_html=True)
-        st.markdown("""
-        ### 2. Isogonal Conjugate Functions
-        For a triangle ABC with point P, the isogonal conjugate P* is defined by:
-
-        $$\frac{\sin(BPC)}{\sin(BPA)} = \frac{\sin(BP^*A)}{\sin(BP^*C)}$$
-
-        This property ensures symmetrical transformations in our tensor matrix, particularly important for:
-        - Maintaining coherence across perspective shifts
-        - Preserving quantum state relationships
-        - Enabling multi-dimensional data encoding
-        """)
-        st.markdown('</div>', unsafe_allow_html=True)
-
-    with st.container():
-        st.markdown('<div class="math-proof">', unsafe_allow_html=True)
-        st.markdown("""
-        ### 3. Nagel Point Convergence
-        The Nagel point (N) coordinates in our system are calculated using:
-
-        $$N = \frac{aA + bB + cC}{a + b + c}$$
-
-        where:
-        - A, B, C are triangle vertices
-        - a, b, c are side lengths
-        """)
-        st.markdown('</div>', unsafe_allow_html=True)
-
-    with st.container():
-        st.markdown('<div class="math-proof">', unsafe_allow_html=True)
-        st.markdown("""
-        ### 4. Hexagonal Lattice Integration
-        Our hexagonal structure follows the pattern:
-
-        $$H(n,m) = \begin{cases} 
-        x = \sqrt{3}(n + m/2) \\
-        y = \frac{3}{2}m 
-        \end{cases}$$
-        """)
-        st.markdown('</div>', unsafe_allow_html=True)
-
-    with st.container():
-        st.markdown('<div class="math-proof">', unsafe_allow_html=True)
-        st.markdown("""
-        ### 5. Quantum State Probability Distribution
-        Triangle wave patterns in quantum superposition follow:
-
-        $$\Psi(x,t) = \sum_{n=1}^{\infty} \frac{8}{\pi^2n^2} \sin(\frac{n\pi x}{L})\cos(\frac{n\pi ct}{L})$$
-        """)
-        st.markdown('</div>', unsafe_allow_html=True)
