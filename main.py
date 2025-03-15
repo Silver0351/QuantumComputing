@@ -21,6 +21,7 @@ from components.pixie_stick_analysis import render_pixie_stick_analysis
 from components.krebs_engine import render_krebs_engine_analysis
 from components.plasma_system import render_plasma_system
 from components.holographic_storage import render_holographic_storage
+from components.hatori_tensor_axioms import render_hatori_axioms  # New import
 
 # Initialize session state if needed
 if 'active_tab' not in st.session_state:
@@ -108,8 +109,10 @@ def main():
             st.session_state.active_tab = "Coherence Superiority"
         if st.sidebar.button("📊 Quantum Compression", key="nav_compression"):
             st.session_state.active_tab = "Quantum Compression"
-        if st.sidebar.button("💎 Holographic Storage", key="nav_holographic"):  # Added new button
+        if st.sidebar.button("💎 Holographic Storage", key="nav_holographic"):
             st.session_state.active_tab = "Holographic Storage"
+        if st.sidebar.button("🔮 Hatori Tensor Axioms", key="nav_hatori"):  # New button
+            st.session_state.active_tab = "Hatori Tensor Axioms"
         if st.sidebar.button("🔐 Hash Decomposition", key="nav_hash"):
             st.session_state.active_tab = "Hash Decomposition"
 
@@ -169,8 +172,10 @@ def main():
             render_coherence_superiority_content()
         elif st.session_state.active_tab == "Quantum Compression":
             render_compression_demo()
-        elif st.session_state.active_tab == "Holographic Storage":  # Added new tab content
+        elif st.session_state.active_tab == "Holographic Storage":
             render_holographic_storage()
+        elif st.session_state.active_tab == "Hatori Tensor Axioms":  # New section
+            render_hatori_axioms()
         elif st.session_state.active_tab == "Hash Decomposition":
             render_hash_decomposition_theory()
         elif st.session_state.active_tab == "System Architecture":
