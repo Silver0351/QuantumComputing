@@ -422,7 +422,7 @@ def render_algorithmic_hologram():
             "Tessellation Engine",
             "Fractal Encoding",
             "System Integration",
-            "Algorithms",  # New tab
+            "Algorithms",
             "Performance Analysis",
             "Implementation Notes"
         ])
@@ -430,15 +430,52 @@ def render_algorithmic_hologram():
         # Tessellation Engine Tab
         with tabs[0]:
             st.markdown("""
-            ### 3D Tessellation Engine
+            ### 3D Tessellation Engine with Integrated Spin Networks
 
             Our advanced tessellation engine forms the cornerstone of our holographic storage architecture, 
-            implementing a sophisticated approach to data organization and retrieval. This system represents 
-            a quantum leap in storage technology, combining theoretical physics with practical computing.
+            implementing a sophisticated approach to data organization and retrieval through quantum spin networks.
+            """)
 
+            # Display the 3D Tessellation Grid
+            tessellation_fig = create_tessellation_grid()
+            if tessellation_fig:
+                st.plotly_chart(tessellation_fig, use_container_width=True)
+
+            # Add the 2D holographic network array visualizations
+            st.markdown("""
+            ### 2D Holographic Network Array Representations
+
+            Below are complementary visualizations that demonstrate the principles of our holographic network array in 2D:
+
+            1. **Fractal Crystalline Structure**: Shows the multi-dimensional data encoding through geometric patterns
+            2. **Quantum Spin Network Mapping**: Illustrates the spin state connections and their interactions
+            """)
+
+            # Create two columns for the images
+            col1, col2 = st.columns(2)
+
+            with col1:
+                st.image("attached_assets/image_1742112163656.png", 
+                        caption="Fractal Crystalline Structure: Multi-dimensional data encoding patterns",
+                        use_column_width=True)
+                st.markdown("""
+                This visualization demonstrates how data is encoded through geometric patterns in our system,
+                creating a fractal crystalline structure that enables efficient storage and retrieval.
+                """)
+
+            with col2:
+                st.image("attached_assets/image_1742112190491.png", 
+                        caption="Quantum Spin Network Mapping: State connections and interactions",
+                        use_column_width=True)
+                st.markdown("""
+                This representation shows the quantum spin network topology, where nodes represent quantum states
+                and edges indicate their interactions, enabling complex quantum operations.
+                """)
+
+
+            st.markdown("""
             #### Core Concepts
             1. **Quantum-Inspired Grid Structure**
-
 
 
                The dynamic node allocation system represents a fundamental breakthrough in data storage architecture. 
@@ -468,7 +505,6 @@ def render_algorithmic_hologram():
             2. **Multi-Dimensional Data Organization**
 
 
-
                The spatial encoding framework revolutionizes data storage by embedding information within the 
                geometric relationships between nodes. Rather than storing data as traditional bit patterns, our 
                system encodes information in the relative positions, orientations, and connections between grid 
@@ -491,7 +527,6 @@ def render_algorithmic_hologram():
                data recovery even if significant portions of the grid become inaccessible.
 
             3. **Adaptive Architecture**
-
 
 
                The self-organizing structures within our system demonstrate emergent intelligence in optimizing 
@@ -576,10 +611,6 @@ def render_algorithmic_hologram():
                while ensuring perfect fidelity. This capability enables real-time processing of massive 
                data streams without traditional buffering or synchronization overhead.
             """)
-
-            tessellation_fig = create_tessellation_grid()
-            if tessellation_fig:
-                st.plotly_chart(tessellation_fig, use_container_width=True)
 
 
         # Fractal Encoding Tab
@@ -771,7 +802,7 @@ def render_algorithmic_hologram():
                The dynamic allocation system continuously monitors resource utilization and 
                automatically redistributes resources to maximize efficiency. Sophisticated algorithms 
                predict resource requirements based on usage patterns and proactively adjust allocations 
-               to prevent bottlenecks. This autonomous management ensures optimal performance without requiring manual intervention.
+               to preventbottlenecks. This autonomous management ensures optimal performance without requiring manual intervention.
 
                Our real-time workload optimization system analyzes incoming requests and distributes 
                them across available resources to minimize latency and maximize throughput. The system 
