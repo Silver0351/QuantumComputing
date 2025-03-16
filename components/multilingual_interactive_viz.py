@@ -128,7 +128,7 @@ def create_enhanced_visualization() -> go.Figure:
     # Add quantum state space visualization
     nodes, edges, trajectories = create_holographic_network()
 
-    # Add voice characteristic trajectories
+    # Add voice characteristic trajectories with enhanced visualization
     for x_traj, y_traj, z_traj, color in trajectories:
         fig.add_trace(go.Scatter3d(
             x=x_traj, y=y_traj, z=z_traj,
@@ -143,37 +143,58 @@ def create_enhanced_visualization() -> go.Figure:
             showlegend=False
         ))
 
-    # Add holographic connections with refractive effects
+    # Add holographic connections with enhanced refractive effects
     for edge in edges:
         start, end = nodes[edge[0]], nodes[edge[1]]
         metrics = edge[2]
 
-        # Create refraction-based path
-        refraction = float(metrics['refraction'][:-1])
-        mid_point = np.array([
-            (start[0] + end[0])/2 + 0.1 * refraction,
-            (start[1] + end[1])/2 + 0.1 * refraction,
-            (start[2] + end[2])/2 + 0.1 * refraction
+        # Create more points for smooth color transition
+        num_points = 20
+        t = np.linspace(0, 1, num_points)
+
+        # Calculate refraction-based curved path
+        refraction = float(metrics['refraction'])
+
+        # Generate curved path with varying height based on refraction
+        x = np.array([start[0] + (end[0] - start[0]) * ti for ti in t])
+        y = np.array([start[1] + (end[1] - start[1]) * ti for ti in t])
+        z = np.array([
+            start[2] + (end[2] - start[2]) * ti + 
+            refraction * 0.2 * np.sin(np.pi * ti) # Add curved path based on refraction
+            for ti in t
         ])
 
-        fig.add_trace(go.Scatter3d(
-            x=[start[0], mid_point[0], end[0]],
-            y=[start[1], mid_point[1], end[1]],
-            z=[start[2], mid_point[2], end[2]],
-            mode='lines',
-            line=dict(
-                color='rgba(255,255,255,0.5)',
-                width=2
-            ),
-            text=f"""Voice Characteristics:
-                    Stability: {metrics['stability']}
-                    Voice Match: {metrics['voice_match']}
-                    Refractive Index: {metrics['refraction']}""",
-            hoverinfo='text',
-            showlegend=False
-        ))
+        # Create color gradient along the path
+        start_color = np.array([int(start[6][1:3], 16), int(start[6][3:5], 16), int(start[6][5:7], 16)])
+        end_color = np.array([int(end[6][1:3], 16), int(end[6][3:5], 16), int(end[6][5:7], 16)])
 
-    # Add language nodes with enhanced characteristics
+        # Generate color gradient
+        colors = []
+        for ti in t:
+            # Interpolate colors with gamma correction
+            gamma = 2.2
+            color_mix = start_color * (1 - ti) ** gamma + end_color * ti ** gamma
+            color_mix = np.clip(color_mix, 0, 255)
+            colors.append(f'rgb({int(color_mix[0])},{int(color_mix[1])},{int(color_mix[2])})')
+
+        # Add segments with color gradients
+        for i in range(len(t)-1):
+            fig.add_trace(go.Scatter3d(
+                x=x[i:i+2], y=y[i:i+2], z=z[i:i+2],
+                mode='lines',
+                line=dict(
+                    color=colors[i],
+                    width=3
+                ),
+                text=f"""Voice Characteristics:
+                        Stability: {metrics['stability']}
+                        Voice Match: {metrics['voice_match']}
+                        Refractive Index: {metrics['refraction']}""",
+                hoverinfo='text',
+                showlegend=False
+            ))
+
+    # Add language nodes with enhanced styling
     node_x = [n[0] for n in nodes]
     node_y = [n[1] for n in nodes]
     node_z = [n[2] for n in nodes]
