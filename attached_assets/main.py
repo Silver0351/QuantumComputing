@@ -19,7 +19,7 @@ st.set_page_config(
     layout="wide"
 )
 
-# Initialize session state for navigation
+# Initialize session state for navigation  (moved here from original main function)
 if 'page' not in st.session_state:
     st.session_state.page = 'home'
 
@@ -1252,10 +1252,14 @@ Note: Requires Python 3.8 or higher to be installed on your system.
 
 def main():
     """Main application entry point"""
-    # Render navigation
+    # Initialize session state
+    if 'page' not in st.session_state:
+        st.session_state.page = 'home'
+
+    # Call navigation to render sidebar
     navigation()
 
-    # Render content based on selected page
+    # Handle page routing
     if st.session_state.page == 'home':
         render_home_screen()
     elif st.session_state.page == 'quantum_states':
