@@ -29,7 +29,7 @@ def create_python_package():
             zf.writestr("setup.py", """
 setup(
     name="quantum_platform",
-    version="2.2.1",  # Updated version with spin network integration
+    version="2.2.2",  # Updated version with enhanced multilingual visualization
     packages=find_packages(),
     install_requires=[
         'streamlit>=1.28.0',
@@ -105,7 +105,7 @@ def create_windows_package():
             # Add enhanced batch installation script
             zf.writestr("install.bat", """
 @echo off
-echo Installing Quantum Platform v2.2.1 with Enhanced Features...
+echo Installing Quantum Platform v2.2.2 with Enhanced Features...
 
 REM Create and activate virtual environment
 python -m venv venv
@@ -126,21 +126,20 @@ python initialize_quantum.py
 
 echo Installation complete!
 echo.
-echo Latest Features (v2.2.1):
+echo Latest Features (v2.2.2):
 echo - Enhanced Holographic Array Visualization
-echo - Voice Characteristic Mapping
-echo - Bloch Sphere Integration
-echo - Refractive Path Analysis
-echo - Color Gradient Encoding
+echo - Advanced Voice Characteristic Analysis
+echo - Bloch Sphere Integration with Knot Invariants
+echo - Refractive Path Analysis with Color Gradients
 echo - Quantum State Visualization
 echo - Interactive 3D Navigation
 echo - Multilingual Translation Matrix
-echo - Cultural-Emotional Context Analysis
+echo - Cultural-Emotional Context Integration
 echo - Stick Notation Analysis System
-echo - Quantum Voice Processing
-echo - Triple Hybrid Engine Integration
-echo - Holographic Storage System
-echo - Spin Network Integration
+echo - Voice Pattern Recognition
+echo - Triple Hybrid Engine System
+echo - Holographic Storage Implementation
+echo - Spin Network Visualization
 echo.
 echo Please read the documentation before proceeding.
 echo Starting the application...
@@ -169,7 +168,7 @@ def create_iso_package():
             # Add enhanced boot scripts
             zf.writestr("boot/startup.sh", """
 #!/bin/bash
-echo "Initializing Quantum Platform v2.2.1 with Enhanced Features..."
+echo "Initializing Quantum Platform v2.2.2 with Enhanced Features..."
 
 # Create virtual environment
 python3 -m venv venv
@@ -189,13 +188,14 @@ cp config.toml .streamlit/
 python3 initialize_quantum.py
 
 echo "System initialization complete."
-echo "Latest Features (v2.2.1):"
-echo "- Advanced Quantum Processing"
-echo "- Enhanced System Monitoring"
-echo "- Improved Performance Metrics"
-echo "- Triple Hybrid Engine Support"
-echo "- Holographic Storage Integration"
-echo "- Spin Network Integration"
+echo "Latest Features (v2.2.2):"
+echo "- Enhanced Holographic Visualization"
+echo "- Advanced Voice Analysis"
+echo "- Bloch Sphere Integration"
+echo "- Refractive Path Analysis"
+echo "- Color Gradient System"
+echo "- Knot Invariant Mapping"
+echo "- Quantum State Processing"
 echo "Please read the documentation before proceeding."
 echo "Starting the application..."
 
@@ -204,10 +204,10 @@ streamlit run main.py
 
             # Add enhanced system configuration
             zf.writestr("system/config.yaml", """
-version: 2.2.1
+version: 2.2.2
 name: Quantum Platform
 features:
-  - Enhanced System Monitoring
+  - Enhanced Voice Analysis
   - Neural Network Integration
   - Quantum Circuit Simulation
   - Interactive Visualization Tools
@@ -222,6 +222,9 @@ features:
   - Triple Hybrid Engine Support
   - Advanced State Management
   - Spin Network Integration
+  - Bloch Sphere Visualization
+  - Refractive Path Analysis
+  - Knot Invariant Mapping
 components:
   - holographic_storage
   - quantum_simulator
@@ -238,6 +241,9 @@ components:
   - krebs_engine
   - plasma_system
   - spin_network_visualizer
+  - bloch_sphere_mapper
+  - refractive_path_analyzer
+  - knot_invariant_processor
 """)
 
         return buffer.getvalue()
@@ -256,15 +262,16 @@ def render_downloads_section():
     technology. This ensures the integrity and security of our quantum computing platform 
     implementation files.
 
-    ### 🚀 Quantum Computing Platform v2.2.1
+    ### 🚀 Quantum Computing Platform v2.2.2
     This release includes complete implementation of:
     - Advanced quantum computing operations
     - Multilingual translation matrix with cultural-emotional context
     - Stick notation analysis system
-    - Color gradient voice processing
+    - Color Gradient voice processing
     - Neural network integration
     - Real-time monitoring capabilities
     - Spin network visualization integration
+    - Enhanced multilingual visualization system with refractive pathways and knot invariants
     """)
 
     # Create two columns for the scan button and status
