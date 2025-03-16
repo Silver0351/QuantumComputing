@@ -457,7 +457,7 @@ def render_algorithmic_hologram():
             with col1:
                 st.image("attached_assets/image_1742112163656.png", 
                         caption="Fractal Crystalline Structure: Multi-dimensional data encoding patterns",
-                        use_column_width=True)
+                        use_container_width=True)
                 st.markdown("""
                 This visualization demonstrates how data is encoded through geometric patterns in our system,
                 creating a fractal crystalline structure that enables efficient storage and retrieval.
@@ -466,7 +466,7 @@ def render_algorithmic_hologram():
             with col2:
                 st.image("attached_assets/image_1742112190491.png", 
                         caption="Quantum Spin Network Mapping: State connections and interactions",
-                        use_column_width=True)
+                        use_container_width=True)
                 st.markdown("""
                 This representation shows the quantum spin network topology, where nodes represent quantum states
                 and edges indicate their interactions, enabling complex quantum operations.
@@ -476,6 +476,7 @@ def render_algorithmic_hologram():
             st.markdown("""
             #### Core Concepts
             1. **Quantum-Inspired Grid Structure**
+
 
 
                The dynamic node allocation system represents a fundamental breakthrough in data storage architecture. 
@@ -611,6 +612,7 @@ def render_algorithmic_hologram():
                while ensuring perfect fidelity. This capability enables real-time processing of massive 
                data streams without traditional buffering or synchronization overhead.
             """)
+
 
 
         # Fractal Encoding Tab
@@ -799,7 +801,7 @@ def render_algorithmic_hologram():
             #### Optimization Strategies
             1. **Resource Management**
 
-               The dynamic allocation system continuously monitors resource utilization and 
+               The dynamic allocation system continuouslymonitors resource utilization and 
                automatically redistributes resources to maximize efficiency. Sophisticated algorithms 
                predict resource requirements based on usage patterns and proactively adjust allocations 
                to preventbottlenecks. This autonomous management ensures optimal performance without requiring manual intervention.
