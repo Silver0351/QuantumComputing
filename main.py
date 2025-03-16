@@ -23,7 +23,7 @@ from components.krebs_engine import render_krebs_engine_analysis
 from components.plasma_system import render_plasma_system
 from components.holographic_storage import render_holographic_storage
 from components.hatori_tensor_axioms import render_hatori_axioms
-from components.algorithmic_hologram_design import render_algorithmic_hologram  # New import
+from components.algorithmic_hologram_design import render_algorithmic_hologram
 
 # Initialize session state if needed
 if 'active_tab' not in st.session_state:
@@ -83,18 +83,6 @@ def render_home():
             help="Quantum network coherence"
         )
 
-def trigger_redeployment():
-    """Trigger application redeployment"""
-    st.session_state.show_redeploy_confirm = True
-
-def confirm_redeployment():
-    """Handle redeployment confirmation"""
-    import time
-    with st.spinner('Initiating redeployment process...'):
-        time.sleep(2)
-    st.session_state.show_redeploy_confirm = False
-    st.success('Redeployment request sent successfully!')
-
 def main():
     """Main application entry point"""
     try:
@@ -113,7 +101,7 @@ def main():
             st.session_state.active_tab = "Quantum Compression"
         if st.sidebar.button("💎 Holographic Storage", key="nav_holographic"):
             st.session_state.active_tab = "Holographic Storage"
-        if st.sidebar.button("🎨 Algorithmic Hologram Design", key="nav_alg_hologram"):  # New button
+        if st.sidebar.button("🎨 Algorithmic Hologram Design", key="nav_alg_hologram"):
             st.session_state.active_tab = "Algorithmic Hologram Design"
         if st.sidebar.button("🔮 Hatori Tensor Axioms", key="nav_hatori"):
             st.session_state.active_tab = "Hatori Tensor Axioms"
@@ -130,7 +118,7 @@ def main():
             st.session_state.active_tab = "Network Architecture"
         if st.sidebar.button("📈 Pixie Stick Analysis", key="nav_pixie"):
             st.session_state.active_tab = "Pixie Stick Analysis"
-        if st.sidebar.button("🌍 Multilingual Translation", key="nav_translation"):  # New button
+        if st.sidebar.button("🌍 Multilingual Translation", key="nav_translation"):
             st.session_state.active_tab = "Multilingual Translation"
         if st.sidebar.button("🧪 Krebs Engine", key="nav_krebs"):
             st.session_state.active_tab = "Krebs Engine"
@@ -138,22 +126,6 @@ def main():
             st.session_state.active_tab = "Triple Hybrid Engine"
         if st.sidebar.button("⬇️ Downloads", key="nav_downloads"):
             st.session_state.active_tab = "Downloads"
-
-        # Add redeployment section
-        st.sidebar.markdown("---")
-        st.sidebar.markdown("### 🚀 Deployment")
-
-        if st.sidebar.button("🔄 Redeploy Application", key="redeploy_btn"):
-            trigger_redeployment()
-
-        # Show confirmation dialog if needed
-        if 'show_redeploy_confirm' in st.session_state and st.session_state.show_redeploy_confirm:
-            st.sidebar.warning("Are you sure you want to redeploy the application?")
-            col1, col2 = st.sidebar.columns(2)
-            if col1.button("✅ Confirm"):
-                confirm_redeployment()
-            if col2.button("❌ Cancel"):
-                st.session_state.show_redeploy_confirm = False
 
         # Display system metrics in sidebar
         st.sidebar.markdown("### 📊 System Metrics")
@@ -180,7 +152,7 @@ def main():
             render_compression_demo()
         elif st.session_state.active_tab == "Holographic Storage":
             render_holographic_storage()
-        elif st.session_state.active_tab == "Algorithmic Hologram Design":  # New section
+        elif st.session_state.active_tab == "Algorithmic Hologram Design":
             render_algorithmic_hologram()
         elif st.session_state.active_tab == "Hatori Tensor Axioms":
             render_hatori_axioms()
@@ -194,7 +166,7 @@ def main():
             render_network_architecture()
         elif st.session_state.active_tab == "Pixie Stick Analysis":
             render_pixie_stick_analysis()
-        elif st.session_state.active_tab == "Multilingual Translation":  # New section
+        elif st.session_state.active_tab == "Multilingual Translation":
             render_multilingual_translation()
         elif st.session_state.active_tab == "Krebs Engine":
             render_krebs_engine_analysis()
