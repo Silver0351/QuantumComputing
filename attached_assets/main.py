@@ -5,7 +5,7 @@ from components.bloch_visualizer import render_bloch_network, render_quantum_blo
 from components.holographic_calc import render_holographic_calc
 from components.quantum_compression import render_compression_demo
 from components.virtual_environment import render_virtual_environment
-from components.downloads_manager import render_downloads_section #Corrected import statement
+from components.downloads_manager import render_downloads_section
 import logging
 import base64
 import zipfile
@@ -1245,6 +1245,8 @@ def main():
         st.session_state.current_page = 'library'
     if st.sidebar.button("Hacking Implications"):
         st.session_state.current_page = 'hacking'
+    if st.sidebar.button("Spin Networks"): #Added button for spin networks
+        st.session_state.current_page = 'spin_networks' #Added page for spin networks
 
     # Render selected page
     if st.session_state.current_page == 'home':
@@ -1272,6 +1274,8 @@ def main():
                 mime="application/zip",
                 help="Download the complete virtual environment package"
             )
+    elif st.session_state.current_page == 'spin_networks': #Added rendering for spin networks
+        render_spin_network_section()
 
 # Add initialization verification to main.py
 def verify_installation():
@@ -1292,6 +1296,65 @@ def verify_installation():
     except Exception as e:
         print(f"❌ Initialization error: {str(e)}")
         return False
+
+def render_spin_network_section():
+    """Render the spin network visualization and explanation section"""
+    st.header("🔄 Quantum Spin Networks")
+
+    st.markdown("""
+    ### Introduction to Spin Networks
+
+    Spin networks represent a fundamental structure in quantum gravity and quantum computing,
+    providing a mathematical framework for describing quantum states of space and information flow.
+
+    #### Key Concepts:
+    1. **Network Structure**
+       - Nodes represent quantum states
+       - Edges show quantum interactions
+       - Labels indicate spin values
+
+    2. **Quantum Properties**
+       - Superposition states
+       - Entanglement relationships
+       - Quantum coherence
+    """)
+
+    # Create columns for controls and visualization
+    control_col, viz_col = st.columns([1, 2])
+
+    with control_col:
+        st.markdown("### Network Controls")
+        num_nodes = st.slider("Number of Nodes", 3, 10, 5)
+        connection_density = st.slider("Connection Density", 0.1, 1.0, 0.5)
+        spin_magnitude = st.slider("Spin Magnitude", 0.5, 2.0, 1.0)
+
+    with viz_col:
+        st.markdown("### Network Visualization")
+        # Here we would add the actual spin network visualization
+        # For now, display a placeholder
+        st.info("Spin network visualization will be implemented here")
+
+    st.markdown("""
+    ### Applications
+
+    Spin networks have crucial applications in:
+
+    1. **Quantum Computing**
+       - Quantum circuit design
+       - Error correction codes
+       - Quantum memory architecture
+
+    2. **Quantum Gravity**
+       - Spacetime structure
+       - Black hole physics
+       - Quantum geometry
+
+    3. **Information Processing**
+       - Quantum state transfer
+       - Quantum routing protocols
+       - Quantum network optimization
+    """)
+
 
 if __name__ == "__main__":
     if verify_installation():
