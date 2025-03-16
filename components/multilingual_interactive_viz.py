@@ -3,77 +3,84 @@ import streamlit as st
 import plotly.graph_objects as go
 import numpy as np
 
+def generate_fractal_data(n_points=100, max_iter=50):
+    """Generate Mandelbrot-like fractal data"""
+    x = np.linspace(-2, 1, n_points)
+    y = np.linspace(-1.5, 1.5, n_points)
+    X, Y = np.meshgrid(x, y)
+    Z = X + 1j * Y
+    c = Z
+    z = np.zeros_like(c)
+    divtime = max_iter + np.zeros(Z.shape, dtype=int)
+
+    for i in range(max_iter):
+        z = z**2 + c
+        diverge = z*np.conj(z) > 2**2
+        div_now = diverge & (divtime == max_iter)
+        divtime[div_now] = i
+        z[diverge] = 2
+
+    return divtime
+
+def create_spin_network():
+    """Create spin network visualization data"""
+    nodes = [(0, 0), (1, 1), (-1, 1), (1, -1), (-1, -1)]
+    edges = [(0, 1), (0, 2), (0, 3), (0, 4)]
+    node_labels = ['N0', 'N1', 'N2', 'N3', 'N4']
+    edge_labels = ['1', '1/2', '2', '5/2']
+
+    return nodes, edges, node_labels, edge_labels
+
 def create_interactive_matrix():
     """Create an interactive visualization of the multilingual translation matrix"""
     # Create figure with subplots
     fig = go.Figure()
 
-    # Generate fractal pattern data (simplified Mandelbrot-like)
-    n_points = 1000
-    x = np.linspace(-2, 1, n_points)
-    y = np.linspace(-1.5, 1.5, n_points)
-    X, Y = np.meshgrid(x, y)
-    Z = X + 1j * Y
-    
-    # Create mandelbrot set
-    max_iter = 100
-    c = Z.copy()
-    Z = np.zeros_like(c)
-    divtime = max_iter + np.zeros(Z.shape, dtype=int)
-
-    for i in range(max_iter):
-        Z = Z**2 + c
-        diverge = Z*np.conj(Z) > 2**2
-        div_now = diverge & (divtime == max_iter)
-        divtime[div_now] = i
-        Z[diverge] = 2
-
     # Add fractal pattern
+    fractal_data = generate_fractal_data()
     fig.add_trace(go.Heatmap(
-        z=divtime,
+        z=fractal_data,
         colorscale='Viridis',
         showscale=False,
         name='Translation Matrix'
     ))
 
-    # Add nodes for languages
-    languages = ['English', 'Spanish', 'French', 'German', 'Chinese', 'Japanese']
-    angles = np.linspace(0, 2*np.pi, len(languages), endpoint=False)
-    radius = 1.2
-    x_coords = radius * np.cos(angles)
-    y_coords = radius * np.sin(angles)
+    # Add spin network
+    nodes, edges, node_labels, edge_labels = create_spin_network()
 
-    # Add connections between languages
-    for i in range(len(languages)):
-        for j in range(i+1, len(languages)):
-            fig.add_trace(go.Scatter(
-                x=[x_coords[i], x_coords[j]],
-                y=[y_coords[i], y_coords[j]],
-                mode='lines',
-                line=dict(color='rgba(255,255,255,0.3)', width=1),
-                hoverinfo='none',
-                showlegend=False
-            ))
+    # Add edges
+    for i, (start, end) in enumerate(edges):
+        fig.add_trace(go.Scatter(
+            x=[nodes[start][0], nodes[end][0]],
+            y=[nodes[start][1], nodes[end][1]],
+            mode='lines',
+            line=dict(color='rgba(255,255,255,0.5)', width=2),
+            hoverinfo='text',
+            text=f'Connection: {edge_labels[i]}',
+            showlegend=False
+        ))
 
-    # Add language nodes
+    # Add nodes
+    x_coords = [n[0] for n in nodes]
+    y_coords = [n[1] for n in nodes]
     fig.add_trace(go.Scatter(
         x=x_coords,
         y=y_coords,
         mode='markers+text',
         marker=dict(
             size=15,
-            color='white',
+            color='red',
             symbol='diamond'
         ),
-        text=languages,
+        text=node_labels,
         textposition="top center",
-        name='Languages'
+        name='States'
     ))
 
     # Update layout
     fig.update_layout(
         title=dict(
-            text="Interactive Multilingual Translation Matrix",
+            text="Quantum Spin Network Visualization",
             font=dict(color='white', size=24),
             x=0.5,
             y=0.95
@@ -103,16 +110,16 @@ def create_interactive_matrix():
 def render_interactive_section():
     """Render the interactive visualization section"""
     st.markdown("""
-    ## 🌐 Interactive Translation Matrix
-    
-    Explore our advanced multilingual translation system through this interactive visualization. 
-    The fractal background represents the complex interconnections between languages, while the 
-    nodes represent individual languages in our translation network.
-    
+    ## 🔮 Quantum Spin Network Visualization
+
+    This interactive visualization demonstrates our advanced quantum spin network integration with 
+    fractal-based data encoding. The pattern represents the complex interconnections between quantum 
+    states in our translation matrix.
+
     **Interaction Guide:**
     - Pan by clicking and dragging
     - Zoom using the scroll wheel or pinch gesture
-    - Hover over language nodes for details
+    - Hover over nodes and connections for details
     """)
 
     # Create and display the interactive visualization
@@ -120,18 +127,12 @@ def render_interactive_section():
     st.plotly_chart(fig, use_container_width=True)
 
     st.markdown("""
-    ### Matrix Features
-    
-    This visualization demonstrates several key aspects of our translation system:
-    
-    1. **Fractal Complexity**: The background pattern represents the intricate relationships 
-       between languages, showing how translation paths can branch and interconnect.
-       
-    2. **Language Nodes**: Diamond markers represent supported languages, with connections 
-       showing direct translation paths.
-       
-    3. **Dynamic Interactions**: The interactive nature of the visualization mirrors our 
-       system's ability to dynamically adapt to different translation contexts.
+    ### Visualization Components
+
+    1. **Fractal Background**: Represents the quantum state space and potential translation pathways
+    2. **Network Nodes**: Diamond markers indicate quantum states in the translation matrix
+    3. **State Connections**: Lines between nodes show possible translation paths
+    4. **Interactive Features**: Real-time exploration of the quantum translation space
     """)
 
 if __name__ == "__main__":
