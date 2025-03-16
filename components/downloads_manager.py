@@ -29,7 +29,7 @@ def create_python_package():
             zf.writestr("setup.py", """
 setup(
     name="quantum_platform",
-    version="2.2.0",  # Updated version with enhanced monitoring
+    version="2.2.1",  # Updated version with spin network integration
     packages=find_packages(),
     install_requires=[
         'streamlit>=1.28.0',
@@ -61,14 +61,14 @@ setup(
         'soundfile>=0.12.0',
         'twilio>=8.10.0'
     ],
-    description="Advanced Quantum Computing Platform with Enhanced System Monitoring and Multilingual Translation",
+    description="Advanced Quantum Computing Platform with Enhanced System Monitoring, Spin Network Integration, and Multilingual Translation",
     author="Quantum Research Team",
     author_email="research@quantum.platform",
     url="https://quantum.platform.org",
 )
 """)
 
-            # Add streamlit config with updated theme
+            # Add streamlit config
             zf.writestr('.streamlit/config.toml', """
 [server]
 headless = true
@@ -105,7 +105,7 @@ def create_windows_package():
             # Add enhanced batch installation script
             zf.writestr("install.bat", """
 @echo off
-echo Installing Quantum Platform v2.2.0 with Enhanced Features...
+echo Installing Quantum Platform v2.2.1 with Enhanced Features...
 
 REM Create and activate virtual environment
 python -m venv venv
@@ -126,7 +126,7 @@ python initialize_quantum.py
 
 echo Installation complete!
 echo.
-echo Latest Features (v2.2.0):
+echo Latest Features (v2.2.1):
 echo - Enhanced System Monitoring
 echo - Advanced Quantum State Visualization
 echo - Improved Performance Metrics
@@ -140,6 +140,7 @@ echo - Stick Notation Analysis System
 echo - Color Gradient Voice Processing
 echo - Triple Hybrid Engine Integration
 echo - Holographic Storage System
+echo - Spin Network Integration
 echo.
 echo Please read the documentation before proceeding.
 echo Starting the application...
@@ -168,7 +169,7 @@ def create_iso_package():
             # Add enhanced boot scripts
             zf.writestr("boot/startup.sh", """
 #!/bin/bash
-echo "Initializing Quantum Platform v2.2.0 with Enhanced Features..."
+echo "Initializing Quantum Platform v2.2.1 with Enhanced Features..."
 
 # Create virtual environment
 python3 -m venv venv
@@ -188,12 +189,13 @@ cp config.toml .streamlit/
 python3 initialize_quantum.py
 
 echo "System initialization complete."
-echo "Latest Features (v2.2.0):"
+echo "Latest Features (v2.2.1):"
 echo "- Advanced Quantum Processing"
 echo "- Enhanced System Monitoring"
 echo "- Improved Performance Metrics"
 echo "- Triple Hybrid Engine Support"
 echo "- Holographic Storage Integration"
+echo "- Spin Network Integration"
 echo "Please read the documentation before proceeding."
 echo "Starting the application..."
 
@@ -202,7 +204,7 @@ streamlit run main.py
 
             # Add enhanced system configuration
             zf.writestr("system/config.yaml", """
-version: 2.2.0
+version: 2.2.1
 name: Quantum Platform
 features:
   - Enhanced System Monitoring
@@ -219,6 +221,7 @@ features:
   - Translation Quality Enhancement
   - Triple Hybrid Engine Support
   - Advanced State Management
+  - Spin Network Integration
 components:
   - holographic_storage
   - quantum_simulator
@@ -234,6 +237,7 @@ components:
   - triple_hybrid_engine
   - krebs_engine
   - plasma_system
+  - spin_network_visualizer
 """)
 
         return buffer.getvalue()
@@ -241,109 +245,9 @@ components:
         logger.error(f"Error creating ISO package: {str(e)}")
         return None
 
-def add_core_files(zf):
-    """Add core application files to the zip file"""
-    try:
-        # First add the multilingual matrix implementation
-        current_dir = os.path.dirname(os.path.abspath(__file__))
-        multilingual_matrix_path = os.path.join(current_dir, 'multilingual_matrix.py')
-
-        if os.path.exists(multilingual_matrix_path):
-            with open(multilingual_matrix_path, 'r', encoding='utf-8') as f:
-                zf.writestr('components/multilingual_matrix.py', f.read())
-        else:
-            logger.error("Could not find multilingual_matrix.py")
-
-        # Add other core components
-        base_dir = os.path.dirname(current_dir)
-        core_files = {
-            'main.py': os.path.join(base_dir, 'main.py'),
-            'components/stick_notation_visualizer.py': os.path.join(current_dir, 'stick_notation_visualizer.py'),
-            'components/quantum_compression.py': os.path.join(current_dir, 'quantum_compression.py'),
-            'components/bloch_visualizer.py': os.path.join(current_dir, 'bloch_visualizer.py'),
-            'components/holographic_calc.py': os.path.join(current_dir, 'holographic_calc.py'),
-            'components/hash_decomposition.py': os.path.join(current_dir, 'hash_decomposition.py'),
-            'components/downloads_manager.py': os.path.join(current_dir, 'downloads_manager.py'),
-            'components/krebs_engine.py': os.path.join(current_dir, 'krebs_engine.py'),
-            'components/plasma_system.py': os.path.join(current_dir, 'plasma_system.py'),
-            'components/pixie_stick_analysis.py': os.path.join(current_dir, 'pixie_stick_analysis.py'),
-            'components/layout_template.py': os.path.join(current_dir, 'layout_template.py')
-        }
-
-        # Add each core file to the zip
-        for dest_path, src_path in core_files.items():
-            try:
-                if os.path.exists(src_path):
-                    with open(src_path, 'r', encoding='utf-8') as f:
-                        zf.writestr(dest_path, f.read())
-            except Exception as e:
-                logger.error(f"Error adding {src_path}: {str(e)}")
-
-        # Add required configuration files
-        zf.writestr('.streamlit/config.toml', """
-[server]
-headless = true
-address = "0.0.0.0"
-port = 5000
-
-[theme]
-base = "dark"
-primaryColor = "#00ff87"
-backgroundColor = "#0e1117"
-secondaryBackgroundColor = "#262730"
-textColor = "#00ff00"
-""")
-
-        # Add requirements file with all necessary dependencies
-        zf.writestr('requirements.txt', """
-streamlit>=1.10.0
-numpy>=1.21.0
-plotly>=5.3.0
-opencv-python>=4.5.0
-tensorflow>=2.8.0
-mne>=1.0.0
-mediapipe>=0.8.9
-librosa>=0.9.0
-pillow>=9.0.0
-sympy>=1.10.0
-pandas>=1.4.0
-scipy>=1.8.0
-qutip>=4.7.0
-matplotlib>=3.5.0
-networkx>=2.6.0
-torch>=2.0.0
-qiskit>=0.39.0
-pygame>=2.1.0
-psutil>=5.9.0
-openai>=1.0.0
-bottom>=2.0.0
-anthropic>=0.3.0
-fastparquet>=2023.10.0
-graphviz>=0.20.0
-pydub>=0.25.0
-scikit-image>=0.21.0
-sounddevice>=0.4.0
-soundfile>=0.12.0
-twilio>=8.10.0
-""".strip())
-
-    except Exception as e:
-        logger.error(f"Error adding core files: {str(e)}")
-        return None
-
-def add_config_files(zf):
-    """Add configuration files"""
-    pass
-
 def render_downloads_section():
     """Render the downloads page with enhanced security integration"""
     st.title("📥 Secure Downloads")
-
-    # Initialize session state
-    if 'scanning_in_progress' not in st.session_state:
-        st.session_state.scanning_in_progress = False
-    if 'scan_results' not in st.session_state:
-        st.session_state.scan_results = {}
 
     st.markdown("""
     ### 🛡️ Enhanced Security Verification (Powered by OPSWAT)
@@ -352,7 +256,7 @@ def render_downloads_section():
     technology. This ensures the integrity and security of our quantum computing platform 
     implementation files.
 
-    ### 🚀 Quantum Computing Platform v2.2.0
+    ### 🚀 Quantum Computing Platform v2.2.1
     This release includes complete implementation of:
     - Advanced quantum computing operations
     - Multilingual translation matrix with cultural-emotional context
@@ -360,6 +264,7 @@ def render_downloads_section():
     - Color gradient voice processing
     - Neural network integration
     - Real-time monitoring capabilities
+    - Spin network visualization integration
     """)
 
     # Create two columns for the scan button and status
@@ -385,7 +290,7 @@ def render_downloads_section():
                 st.success("✅ OPSWAT Security verification complete!")
 
     with scan_col2:
-        if st.session_state.scan_results.get('status') == 'complete':
+        if st.session_state.get('scan_results', {}).get('status') == 'complete':
             st.metric(
                 "OPSWAT Security Status",
                 "Verified",
@@ -401,7 +306,7 @@ def render_downloads_section():
             )
 
     # Show download options if scan is complete
-    if st.session_state.scan_results.get('status') == 'complete':
+    if st.session_state.get('scan_results', {}).get('status') == 'complete':
         st.markdown("### 📦 Download Options")
 
         col1, col2, col3 = st.columns(3)
@@ -415,6 +320,7 @@ def render_downloads_section():
             - Advanced visualization tools
             - Multilingual translation system
             - Cultural context analysis
+            - Spin network integration
             """)
             st.download_button(
                 "Download Python Package",
@@ -434,6 +340,7 @@ def render_downloads_section():
             - Testing frameworks
             - Documentation suite
             - Translation components
+            - Visualization tools
             """)
             st.download_button(
                 "Download Windows Package",
@@ -453,6 +360,7 @@ def render_downloads_section():
             - Testing suites
             - Analysis tools
             - Language processing
+            - Spin network tools
             """)
             st.download_button(
                 "Download ISO Image",
@@ -728,6 +636,100 @@ class EmotionalFrequencyAnalyzer:
 '''
     }
     return templates.get(filepath.split('/')[-1], '')
+
+def add_core_files(zf):
+    """Add core application files to the zip file"""
+    try:
+        # First add the multilingual matrix implementation
+        current_dir = os.path.dirname(os.path.abspath(__file__))
+        multilingual_matrix_path = os.path.join(current_dir, 'multilingual_matrix.py')
+
+        if os.path.exists(multilingual_matrix_path):
+            with open(multilingual_matrix_path, 'r', encoding='utf-8') as f:
+                zf.writestr('components/multilingual_matrix.py', f.read())
+        else:
+            logger.error("Could not find multilingual_matrix.py")
+
+        # Add other core components
+        base_dir = os.path.dirname(current_dir)
+        core_files = {
+            'main.py': os.path.join(base_dir, 'main.py'),
+            'components/stick_notation_visualizer.py': os.path.join(current_dir, 'stick_notation_visualizer.py'),
+            'components/quantum_compression.py': os.path.join(current_dir, 'quantum_compression.py'),
+            'components/bloch_visualizer.py': os.path.join(current_dir, 'bloch_visualizer.py'),
+            'components/holographic_calc.py': os.path.join(current_dir, 'holographic_calc.py'),
+            'components/hash_decomposition.py': os.path.join(current_dir, 'hash_decomposition.py'),
+            'components/downloads_manager.py': os.path.join(current_dir, 'downloads_manager.py'),
+            'components/krebs_engine.py': os.path.join(current_dir, 'krebs_engine.py'),
+            'components/plasma_system.py': os.path.join(current_dir, 'plasma_system.py'),
+            'components/pixie_stick_analysis.py': os.path.join(current_dir, 'pixie_stick_analysis.py'),
+            'components/layout_template.py': os.path.join(current_dir, 'layout_template.py')
+        }
+
+        # Add each core file to the zip
+        for dest_path, src_path in core_files.items():
+            try:
+                if os.path.exists(src_path):
+                    with open(src_path, 'r', encoding='utf-8') as f:
+                        zf.writestr(dest_path, f.read())
+            except Exception as e:
+                logger.error(f"Error adding {src_path}: {str(e)}")
+
+        # Add required configuration files
+        zf.writestr('.streamlit/config.toml', """
+[server]
+headless = true
+address = "0.0.0.0"
+port = 5000
+
+[theme]
+base = "dark"
+primaryColor = "#00ff87"
+backgroundColor = "#0e1117"
+secondaryBackgroundColor = "#262730"
+textColor = "#00ff00"
+""")
+
+        # Add requirements file with all necessary dependencies
+        zf.writestr('requirements.txt', """
+streamlit>=1.10.0
+numpy>=1.21.0
+plotly>=5.3.0
+opencv-python>=4.5.0
+tensorflow>=2.8.0
+mne>=1.0.0
+mediapipe>=0.8.9
+librosa>=0.9.0
+pillow>=9.0.0
+sympy>=1.10.0
+pandas>=1.4.0
+scipy>=1.8.0
+qutip>=4.7.0
+matplotlib>=3.5.0
+networkx>=2.6.0
+torch>=2.0.0
+qiskit>=0.39.0
+pygame>=2.1.0
+psutil>=5.9.0
+openai>=1.0.0
+bottom>=2.0.0
+anthropic>=0.3.0
+fastparquet>=2023.10.0
+graphviz>=0.20.0
+pydub>=0.25.0
+scikit-image>=0.21.0
+sounddevice>=0.4.0
+soundfile>=0.12.0
+twilio>=8.10.0
+""".strip())
+
+    except Exception as e:
+        logger.error(f"Error adding core files: {str(e)}")
+        return None
+
+def add_config_files(zf):
+    """Add configuration files"""
+    pass
 
 if __name__ == "__main__":
     render_downloads_section()
