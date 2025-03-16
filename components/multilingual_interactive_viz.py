@@ -259,73 +259,103 @@ def render_interactive_section():
 
     Our advanced visualization system demonstrates the quantum-enhanced voice analysis and translation 
     capabilities through a sophisticated Bloch sphere representation. The system combines multiple 
-    dimensions of language analysis into a unified holographic environment.
+    dimensions of language analysis into a unified holographic environment, enabling unprecedented 
+    accuracy in multilingual translation.
 
     ### Quantum Voice Analysis Architecture
 
-    The visualization demonstrates several key technological innovations:
+    The visualization demonstrates several key technological innovations that form the foundation of 
+    our translation system:
 
     1. **Bloch Sphere Mapping**
-       - Voice patterns mapped to quantum states on Bloch sphere
-       - X-axis represents voice pattern characteristics
-       - Y-axis captures tonal variations
-       - Z-axis shows stability metrics
-       - Quantum state vectors encode complete voice signatures
+       Our system utilizes quantum mechanical principles to map voice patterns onto a Bloch sphere, 
+       creating a complete representation of linguistic characteristics. The X-axis captures the 
+       fundamental voice pattern characteristics, including pitch variations, rhythmic patterns, and 
+       tonal sequences. The Y-axis represents the complex tonal variations, encompassing both micro 
+       and macro-level changes in voice modulation. The Z-axis provides a precise measurement of 
+       stability metrics, quantifying the consistency and reliability of voice patterns. Through 
+       this mapping, our quantum state vectors can encode complete voice signatures with unprecedented 
+       precision, preserving every nuance of the original speech.
 
     2. **Voice Trajectory Visualization**
-       - Dotted lines show characteristic voice patterns
-       - Chaotic trajectories indicate complex voice variations
-       - Smooth paths represent stable voice patterns
-       - Real-time path updates based on voice analysis
-       - Color gradients encode voice characteristics
+       The system employs sophisticated pattern recognition to visualize voice characteristics through 
+       dynamic trajectories. Dotted lines in the visualization represent the continuous flow of voice 
+       patterns, with each point encoding specific vocal attributes. For unstable or highly dynamic 
+       voice patterns, the system generates chaotic trajectories that accurately reflect the complexity 
+       of the variations. In contrast, stable voice patterns are represented by smooth, wavelike paths 
+       that demonstrate consistent vocal characteristics. The visualization updates in real-time as 
+       voice patterns change, with color gradients providing immediate feedback about the nature of 
+       the transformations. These trajectories serve as a powerful tool for understanding and 
+       preservating voice characteristics during translation.
 
     3. **Refractive Interpolation System**
-       - Holographic connections show translation pathways
-       - Refractive indices indicate translation complexity
-       - Path curvature represents voice pattern transitions
-       - Gradient effects show characteristic blending
-       - Dynamic adjustment based on voice stability
+       Our innovative approach uses holographic connections to visualize and optimize translation 
+       pathways between languages. The system calculates refractive indices based on the complexity 
+       of translation between any two languages, with higher indices indicating more complex 
+       transformations. Path curvature is dynamically adjusted to represent the intricate process 
+       of voice pattern transitions, with smoother curves indicating more natural translations. 
+       The visualization employs sophisticated gradient effects to show how voice characteristics 
+       blend and transform during translation, with colors smoothly transitioning to represent the 
+       changing vocal patterns. The system continuously adjusts these pathways based on measured 
+       voice stability, ensuring optimal translation routes.
 
     4. **Stability Analysis**
-       - Node colors indicate voice pattern types
-       - Connection thickness shows translation confidence
-       - Refractive indices reveal processing complexity
-       - Trajectory patterns demonstrate stability
-       - Real-time stability metrics
+       The system performs comprehensive stability analysis across multiple dimensions. Node colors 
+       are carefully chosen to indicate distinct voice pattern types, making it easy to identify 
+       and categorize different vocal characteristics. Connection thickness provides an immediate 
+       visual indicator of translation confidence, with thicker lines representing more reliable 
+       translations. The calculated refractive indices reveal the underlying complexity of the 
+       processing required for accurate translation. Trajectory patterns serve as dynamic indicators 
+       of stability, with their shape and smoothness reflecting the consistency of voice patterns. 
+       The system maintains real-time stability metrics, constantly updating to reflect changes in 
+       voice characteristics and translation quality.
 
     ### Advanced Features
 
-    Our system incorporates cutting-edge quantum voice analysis:
+    Our system incorporates cutting-edge quantum voice analysis technologies:
 
     1. **Quantum State Encoding**
-       - Voice patterns mapped to Bloch sphere coordinates
-       - Superposition states for complex voice characteristics
-       - Quantum entanglement for pattern matching
-       - State vector evolution for dynamic analysis
-       - Coherence preservation during translation
+       The system leverages quantum mechanical principles to create a sophisticated encoding 
+       system for voice patterns. By mapping vocal characteristics to specific coordinates on 
+       the Bloch sphere, we achieve precise representation of complex voice patterns. The system 
+       utilizes quantum superposition to simultaneously process multiple potential translations, 
+       enabling more accurate results. Pattern matching is enhanced through quantum entanglement, 
+       allowing for instantaneous correlation between related voice characteristics. The state 
+       vector evolution provides a dynamic framework for analyzing and adapting to changing voice 
+       patterns, while sophisticated coherence preservation techniques ensure the integrity of 
+       voice characteristics throughout the translation process.
 
     2. **Holographic Integration**
-       - Multi-dimensional characteristic mapping
-       - Light-based pattern encoding
-       - Interference-based feature extraction
-       - Dynamic reconfiguration capabilities
-       - Real-time state synchronization
+       Our holographic integration system creates a multi-dimensional mapping of voice 
+       characteristics, capturing subtle nuances that traditional systems might miss. The 
+       light-based pattern encoding leverages advanced optical principles to store and process 
+       voice information with unprecedented density. Interference-based feature extraction enables 
+       the system to identify and preserve complex voice patterns through constructive and 
+       destructive interference. The system's dynamic reconfiguration capabilities allow it to 
+       adapt to changing translation requirements in real-time, while maintaining perfect 
+       synchronization across all components through sophisticated state management.
 
     ### Interaction Guide
 
-    Explore the visualization's advanced features:
+    Explore the visualization's advanced features through intuitive controls:
 
     🔄 **Navigation Controls**
-    - Rotate to explore Bloch sphere coordinates
-    - Zoom to examine voice trajectories
-    - Pan to observe refractive patterns
-    - Double-click to reset the view
+    The interface provides comprehensive 3D navigation capabilities. Users can rotate the 
+    visualization to explore different aspects of the Bloch sphere coordinates, revealing 
+    relationships between voice patterns and translation pathways. Zooming functionality allows 
+    detailed examination of voice trajectories, making it possible to study specific aspects of 
+    voice pattern evolution. Panning enables users to observe refractive patterns from different 
+    angles, providing insights into translation complexity. A double-click feature instantly 
+    resets the view to the default perspective, facilitating easy navigation.
 
     🔍 **Analysis Tools**
-    - Hover over nodes for voice characteristics
-    - Examine trajectories for stability patterns
-    - Study refractive paths for translation complexity
-    - Observe color gradients for voice signatures
+    Our analysis tools provide deep insights into the translation process. Users can hover over 
+    nodes to access detailed information about voice characteristics, including pattern type, 
+    stability metrics, and quantum state coordinates. The trajectory examination feature allows 
+    users to study stability patterns over time, revealing the evolution of voice characteristics. 
+    Refractive paths can be analyzed to understand translation complexity and optimize pathways. 
+    The color gradient system provides immediate visual feedback about voice signatures and their 
+    transformations during translation.
     """)
 
     # Create and display the enhanced visualization
