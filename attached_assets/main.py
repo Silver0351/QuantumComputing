@@ -197,7 +197,6 @@ def render_home_screen():
     """)
 
 
-
 # Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -955,7 +954,7 @@ def render_quantum_states_section():
            - **Wave Structure**: S(t) = ∑Ak sin(2πfkt + φk)⋅M(t)
                           * Ak: Amplitude coefficients for quantum states
              * fk: Frequency components (20 Hz - 440 Hz range)
-             * φk: Phase relationships for data encoding
+             * φk:* φk: Phase relationships for data encoding
              * M(t): Masking function for stealth
 
            - **Performance Metrics**:
@@ -1234,52 +1233,58 @@ Note: Requires Python 3.8 or higher to be installed on your system.
 
 def main():
     """Main application entry point"""
-    # Navigation sidebar
+    # Sidebar navigation
     st.sidebar.title("Navigation")
 
-    # Navigation buttons with visual separation
-    st.sidebar.markdown("### Main Sections")
+    # Main sections
+    st.sidebar.markdown("### Core Features")
     if st.sidebar.button("🏠 Home"):
         st.session_state.current_page = 'home'
-    if st.sidebar.button("🧮 System Architecture"):
-        st.session_state.current_page = 'architecture'
+    if st.sidebar.button("🔍 Secret State Analysis"):
+        st.session_state.current_page = 'secret'
+    if st.sidebar.button("📚 Temporal Library"):
+        st.session_state.current_page = 'library'
+
+    # Advanced sections
+    st.sidebar.markdown("### Advanced Features")
+    if st.sidebar.button("🧮 Hatori Tensor Axioms"):
+        st.session_state.current_page = 'hatori'
     if st.sidebar.button("🔄 Spin Networks"):
         st.session_state.current_page = 'spin_networks'
-
-    st.sidebar.markdown("### Additional Features")
-    if st.sidebar.button("📚 Library"):
-        st.session_state.current_page = 'library'
-    if st.sidebar.button("🔒 Security"):
+    if st.sidebar.button("⚡ System Architecture"):
+        st.session_state.current_page = 'architecture'
+    if st.sidebar.button("🔒 Security Analysis"):
         st.session_state.current_page = 'security'
 
     # Render the selected page
     if st.session_state.current_page == 'home':
         render_home_screen()
-    elif st.session_state.current_page == 'architecture':
-        render_architecture_section()
-    elif st.session_state.current_page == 'spin_networks':
-        render_spin_network_section()
+    elif st.session_state.current_page == 'secret':
+        render_secret_app()
     elif st.session_state.current_page == 'library':
         render_library_section()
+    elif st.session_state.current_page == 'hatori':
+        render_hatori_tensor_section()
+    elif st.session_state.current_page == 'spin_networks':
+        render_spin_network_section()
+    elif st.session_state.current_page == 'architecture':
+        render_architecture_section()
     elif st.session_state.current_page == 'security':
         render_security_section()
 
 def render_architecture_section():
-    st.title("🧮 System Architecture")
-    # Add your architecture section content here.  This function is not defined in the original or edited code.
+    st.title("⚡ System Architecture")
     st.write("This section will describe the system architecture.")
     render_quantum_states_section()
 
 
 def render_library_section():
-    st.title("📚 Library")
-    # Add your library section content here. This function is not defined in the original or edited code.
+    st.title("📚 Temporal Library")
     st.write("This section will contain links to relevant resources.")
 
 
 def render_security_section():
-    st.title("🔒 Security")
-    # Add your security section content here. This function is not defined in the original or edited code.
+    st.title("🔒 Security Analysis")
     st.write("This section will discuss the security features of the system.")
 
 
@@ -1360,6 +1365,10 @@ def render_spin_network_section():
        - Quantum network optimization
     """)
 
+
+def render_hatori_tensor_section():
+    st.title("🧮 Hatori Tensor Axioms")
+    st.write("This section will explain the Hatori Tensor Axioms.")
 
 if __name__ == "__main__":
     if verify_installation():
