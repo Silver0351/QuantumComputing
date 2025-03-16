@@ -19,6 +19,10 @@ st.set_page_config(
     layout="wide"
 )
 
+# Initialize session state
+if 'current_page' not in st.session_state:
+    st.session_state.current_page = 'home'
+
 def render_home_screen():
     """Render the comprehensive home screen with platform explanation"""
     st.title("🌌 Quantum Computing Educational Platform")
@@ -949,7 +953,7 @@ def render_quantum_states_section():
 
         1. **Signal Composition**
            - **Wave Structure**: S(t) = ∑Ak sin(2πfkt + φk)⋅M(t)
-             * Ak: Amplitude coefficients for quantum states
+                          * Ak: Amplitude coefficients for quantum states
              * fk: Frequency components (20 Hz - 440 Hz range)
              * φk: Phase relationships for data encoding
              * M(t): Masking function for stealth
@@ -1227,57 +1231,58 @@ Note: Requires Python 3.8 or higher to be installed on your system.
 
     return zip_buffer.getvalue()
 
-# Update the main navigation and routing
-def main():
-    # Initialize session state
-    if 'current_page' not in st.session_state:
-        st.session_state.current_page = 'home'
 
-    # Sidebar navigation
+def main():
+    """Main application entry point"""
+    # Navigation sidebar
     st.sidebar.title("Navigation")
 
-    # Regular navigation buttons
-    if st.sidebar.button("Home"):
+    # Navigation buttons with visual separation
+    st.sidebar.markdown("### Main Sections")
+    if st.sidebar.button("🏠 Home"):
         st.session_state.current_page = 'home'
-    if st.sidebar.button("Secret State Analysis"):
-        st.session_state.current_page = 'secret'
-    if st.sidebar.button("Temporal Library Architecture"):
-        st.session_state.current_page = 'library'
-    if st.sidebar.button("Hacking Implications"):
-        st.session_state.current_page = 'hacking'
-    if st.sidebar.button("Spin Networks"): #Added button for spin networks
-        st.session_state.current_page = 'spin_networks' #Added page for spin networks
+    if st.sidebar.button("🧮 System Architecture"):
+        st.session_state.current_page = 'architecture'
+    if st.sidebar.button("🔄 Spin Networks"):
+        st.session_state.current_page = 'spin_networks'
 
-    # Render selected page
+    st.sidebar.markdown("### Additional Features")
+    if st.sidebar.button("📚 Library"):
+        st.session_state.current_page = 'library'
+    if st.sidebar.button("🔒 Security"):
+        st.session_state.current_page = 'security'
+
+    # Render the selected page
     if st.session_state.current_page == 'home':
         render_home_screen()
-    elif st.session_state.current_page == 'secret':
-        render_secret_app()
-    elif st.session_state.current_page == 'library':
-        from components.library_architecture import render_library_architecture
-        render_library_architecture()
-    elif st.session_state.current_page == 'hacking':
-        render_hacking_implications()
-        # Add download button
-        st.markdown("### 📥 Download Virtual Environment")
-        st.markdown("""
-        Download our quantum computing virtual environment implementation for local testing.
-        Includes all necessary components for running the simulation on your system.
-        """)
-
-        package_data = create_downloadable_package()
-        if package_data:
-            st.download_button(
-                label="Download Quantum Environment",
-                data=package_data,
-                file_name="quantum_virtual_env.zip",
-                mime="application/zip",
-                help="Download the complete virtual environment package"
-            )
-    elif st.session_state.current_page == 'spin_networks': #Added rendering for spin networks
+    elif st.session_state.current_page == 'architecture':
+        render_architecture_section()
+    elif st.session_state.current_page == 'spin_networks':
         render_spin_network_section()
+    elif st.session_state.current_page == 'library':
+        render_library_section()
+    elif st.session_state.current_page == 'security':
+        render_security_section()
 
-# Add initialization verification to main.py
+def render_architecture_section():
+    st.title("🧮 System Architecture")
+    # Add your architecture section content here.  This function is not defined in the original or edited code.
+    st.write("This section will describe the system architecture.")
+    render_quantum_states_section()
+
+
+def render_library_section():
+    st.title("📚 Library")
+    # Add your library section content here. This function is not defined in the original or edited code.
+    st.write("This section will contain links to relevant resources.")
+
+
+def render_security_section():
+    st.title("🔒 Security")
+    # Add your security section content here. This function is not defined in the original or edited code.
+    st.write("This section will discuss the security features of the system.")
+
+
 def verify_installation():
     """Verify that all components are properly initialized"""
     try:
