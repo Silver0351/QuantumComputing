@@ -19,9 +19,28 @@ st.set_page_config(
     layout="wide"
 )
 
-# Initialize session state
-if 'current_page' not in st.session_state:
-    st.session_state.current_page = 'home'
+# Initialize session state for navigation
+if 'page' not in st.session_state:
+    st.session_state.page = 'home'
+
+def navigation():
+    """Render the navigation sidebar"""
+    with st.sidebar:
+        st.title("Navigation")
+
+        # Basic navigation buttons
+        if st.button("🏠 Home", key="nav_home"):
+            st.session_state.page = 'home'
+        if st.button("🔍 Quantum States", key="nav_quantum"):
+            st.session_state.page = 'quantum_states'
+        if st.button("📚 Library", key="nav_library"):
+            st.session_state.page = 'library'
+        if st.button("🧮 Hatori Tensor Axioms", key="nav_hatori"):
+            st.session_state.page = 'hatori'
+        if st.button("🔄 Spin Networks", key="nav_spin"):
+            st.session_state.page = 'spin_networks'
+        if st.button("📥 Downloads", key="nav_downloads"):
+            st.session_state.page = 'downloads'
 
 def render_home_screen():
     """Render the comprehensive home screen with platform explanation"""
@@ -918,8 +937,8 @@ def render_quantum_states_section():
         #### 🌐 Communication Excellence
         """)
 
-        # Create columns for communication benchmarks
-        comm_col1, comm_col2 = st.columns(2)
+        # Createcolumns for communication benchmarks
+        comm_col1, commcol2 = st.columns(2)
 
         with comm_col1:
             st.metric(
@@ -933,7 +952,7 @@ def render_quantum_states_section():
                 "Sub-audible transmission"
             )
 
-        with comm_col2:
+        with commcol2:
             st.metric(
                 "Signal Structure",
                 "S(t)",
@@ -1233,44 +1252,24 @@ Note: Requires Python 3.8 or higher to be installed on your system.
 
 def main():
     """Main application entry point"""
-    # Sidebar navigation
-    st.sidebar.title("Navigation")
+    # Render navigation
+    navigation()
 
-    # Main sections
-    st.sidebar.markdown("### Core Features")
-    if st.sidebar.button("🏠 Home"):
-        st.session_state.current_page = 'home'
-    if st.sidebar.button("🔍 Secret State Analysis"):
-        st.session_state.current_page = 'secret'
-    if st.sidebar.button("📚 Temporal Library"):
-        st.session_state.current_page = 'library'
-
-    # Advanced sections
-    st.sidebar.markdown("### Advanced Features")
-    if st.sidebar.button("🧮 Hatori Tensor Axioms"):
-        st.session_state.current_page = 'hatori'
-    if st.sidebar.button("🔄 Spin Networks"):
-        st.session_state.current_page = 'spin_networks'
-    if st.sidebar.button("⚡ System Architecture"):
-        st.session_state.current_page = 'architecture'
-    if st.sidebar.button("🔒 Security Analysis"):
-        st.session_state.current_page = 'security'
-
-    # Render the selected page
-    if st.session_state.current_page == 'home':
+    # Render content based on selected page
+    if st.session_state.page == 'home':
         render_home_screen()
-    elif st.session_state.current_page == 'secret':
-        render_secret_app()
-    elif st.session_state.current_page == 'library':
+    elif st.session_state.page == 'quantum_states':
+        render_quantum_states_section()
+    elif st.session_state.page == 'library':
         render_library_section()
-    elif st.session_state.current_page == 'hatori':
+    elif st.session_state.page == 'hatori':
         render_hatori_tensor_section()
-    elif st.session_state.current_page == 'spin_networks':
+    elif st.session_state.page == 'spin_networks':
         render_spin_network_section()
-    elif st.session_state.current_page == 'architecture':
-        render_architecture_section()
-    elif st.session_state.current_page == 'security':
-        render_security_section()
+    elif st.session_state.page == 'downloads':
+        render_downloads_section()
+
+# Keep all other functions (render_home_screen, render_quantum_states_section, etc.) unchanged
 
 def render_architecture_section():
     st.title("⚡ System Architecture")
@@ -1369,6 +1368,16 @@ def render_spin_network_section():
 def render_hatori_tensor_section():
     st.title("🧮 Hatori Tensor Axioms")
     st.write("This section will explain the Hatori Tensor Axioms.")
+
+def render_downloads_section():
+    st.title("📥 Downloads")
+    st.markdown("Download the complete virtual environment:")
+    download_button = st.download_button(
+        "Download",
+        create_downloadable_package(),
+        "quantum_env.zip",
+        "application/zip"
+    )
 
 if __name__ == "__main__":
     if verify_installation():
