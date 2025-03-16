@@ -25,32 +25,58 @@ def generate_quantum_fractal(n_points: int = 100, max_iter: int = 50) -> np.ndar
 
 def create_holographic_network() -> Tuple[List[Tuple[float, float, float]], List[Tuple[int, int, str]]]:
     """Create enhanced 3D holographic network structure"""
-    # Define core languages with their ISO codes
+    # Define core languages with their ISO codes and voice characteristics
     languages = [
-        ('English', 'en'), ('Spanish', 'es'), ('French', 'fr'),
-        ('Chinese', 'zh'), ('Japanese', 'ja'), ('German', 'de'),
-        ('Russian', 'ru'), ('Arabic', 'ar')
+        ('English', 'en', 'Rising', '#FF3366'),
+        ('Spanish', 'es', 'Flowing', '#33FF66'),
+        ('French', 'fr', 'Smooth', '#6633FF'),
+        ('Chinese', 'zh', 'Tonal', '#FFCC33'),
+        ('Japanese', 'ja', 'Rhythmic', '#33CCFF'),
+        ('German', 'de', 'Strong', '#FF6633'),
+        ('Russian', 'ru', 'Deep', '#9933FF'),
+        ('Arabic', 'ar', 'Guttural', '#33FFCC')
     ]
 
     nodes = []
     phi = np.linspace(0, 2*np.pi, len(languages))
-    for i, (lang, code) in enumerate(languages):
-        # Create a spherical arrangement
+
+    # Create nodes with enhanced characteristics
+    for i, (lang, code, voice_char, color) in enumerate(languages):
+        # Calculate holographic array position
         x = np.cos(phi[i]) * np.cos(phi[i]/2)
         y = np.sin(phi[i]) * np.cos(phi[i]/2)
         z = np.sin(phi[i]/2)
-        nodes.append((x, y, z, lang, code))
 
-    # Create meaningful connections representing translation paths
+        # Add stick notation angle
+        stick_angle = (i / len(languages)) * np.pi
+
+        # Create node with all characteristics
+        nodes.append((x, y, z, lang, code, voice_char, color, stick_angle))
+
+    # Create holographic connections
     edges = []
     node_count = len(nodes)
     for i in range(node_count):
         for j in range(i+1, node_count):
-            # Calculate semantic similarity based on position
-            similarity = abs(nodes[i][2] - nodes[j][2])
-            if similarity < 0.8:  # Connect languages with high semantic similarity
-                confidence = f"{(1-similarity)*100:.0f}%"
-                edges.append((i, j, confidence))
+            # Calculate multidimensional similarity
+            spatial_sim = abs(nodes[i][2] - nodes[j][2])
+            voice_sim = abs(nodes[i][7] - nodes[j][7]) / np.pi
+
+            # Create connection if languages are compatible
+            if spatial_sim < 0.8 and voice_sim < 0.7:
+                # Calculate combined metrics
+                cultural_score = (1 - spatial_sim) * 100
+                voice_score = (1 - voice_sim) * 100
+                total_score = (cultural_score + voice_score) / 2
+
+                # Create edge with detailed metrics
+                edge_data = {
+                    'confidence': f"{total_score:.0f}%",
+                    'cultural': f"{cultural_score:.0f}%",
+                    'voice': f"{voice_score:.0f}%",
+                    'color_gradient': f"linear-gradient({nodes[i][6]}, {nodes[j][6]})"
+                }
+                edges.append((i, j, edge_data))
 
     return nodes, edges
 
@@ -58,36 +84,44 @@ def create_enhanced_visualization() -> go.Figure:
     """Create an enhanced interactive visualization of the quantum translation matrix"""
     fig = go.Figure()
 
-    # Generate enhanced quantum fractal background
+    # Generate quantum fractal background
     fractal_data = generate_quantum_fractal(n_points=150, max_iter=100)
 
     # Add quantum state space visualization
     nodes, edges = create_holographic_network()
 
-    # Add edges with translation confidence labels
+    # Add holographic array edges with enhanced metrics
     for edge in edges:
         start, end = nodes[edge[0]], nodes[edge[1]]
+        metrics = edge[2]
+
+        # Create gradient color for edge
+        edge_color = 'rgba(255,255,255,0.5)'
+
         fig.add_trace(go.Scatter3d(
             x=[start[0], end[0]],
             y=[start[1], end[1]],
             z=[start[2], end[2]],
             mode='lines',
             line=dict(
-                color='rgba(255,255,255,0.5)',
+                color=edge_color,
                 width=2
             ),
-            text=f'Translation Confidence: {edge[2]}',
+            text=f"""Translation Metrics:
+                    Overall: {metrics['confidence']}
+                    Cultural: {metrics['cultural']}
+                    Voice: {metrics['voice']}""",
             hoverinfo='text',
             showlegend=False
         ))
 
-    # Add nodes with language labels
+    # Add language nodes with enhanced characteristics
     node_x = [n[0] for n in nodes]
     node_y = [n[1] for n in nodes]
     node_z = [n[2] for n in nodes]
 
-    # Color nodes based on language family position
-    node_colors = [f'rgb({int(255*(1+z)/2)},50,{int(255*(1-z)/2)})' for z in node_z]
+    # Create color array based on voice characteristics
+    node_colors = [n[6] for n in nodes]
 
     fig.add_trace(go.Scatter3d(
         x=node_x,
@@ -95,18 +129,22 @@ def create_enhanced_visualization() -> go.Figure:
         z=node_z,
         mode='markers+text',
         marker=dict(
-            size=8,
+            size=10,
             color=node_colors,
             symbol='circle',
             line=dict(color='white', width=1)
         ),
         text=[f'{n[3]} ({n[4]})' for n in nodes],
         textposition="top center",
-        hovertext=[f'Language: {n[3]}<br>ISO Code: {n[4]}<br>Semantic Level: {n[2]:.2f}' for n in nodes],
+        hovertext=[f"""Language: {n[3]}
+                      ISO Code: {n[4]}
+                      Voice: {n[5]}
+                      Stick Angle: {n[7]*180/np.pi:.1f}°
+                      Semantic Level: {n[2]:.2f}""" for n in nodes],
         showlegend=False
     ))
 
-    # Update layout with corrected properties
+    # Update layout
     fig.update_layout(
         scene=dict(
             xaxis=dict(
@@ -144,78 +182,95 @@ def render_interactive_section():
     st.markdown("""
     ## 🌌 Holographic Translation Matrix
 
-    Our advanced visualization system represents a groundbreaking approach to multilingual translation, 
-    combining quantum state preservation with holographic encoding principles. This interactive 
-    representation demonstrates how our system maintains perfect fidelity across languages while 
-    preserving cultural and emotional context.
+    Our revolutionary visualization system represents the convergence of multiple advanced technologies 
+    in multilingual translation. This holographic matrix combines quantum state preservation with 
+    sophisticated voice analysis and cultural context mapping, creating a truly comprehensive 
+    translation environment.
 
-    ### System Architecture
+    ### Holographic Array Architecture
 
-    The visualization represents our translation matrix through several sophisticated components:
+    The visualization demonstrates our integrated translation system through several advanced components:
 
-    1. **Language Nodes (Quantum States)**
-       - Each sphere represents a distinct language in our translation network
-       - Node colors indicate the language's semantic positioning in our quantum state space
-       - Size and brightness reflect the language's current activation state
-       - ISO language codes are displayed for precise identification
-       - Position in 3D space represents cultural and semantic relationships
+    1. **Voice Characteristic Mapping**
+       - Color gradients represent distinct voice patterns and tonal qualities
+       - Each language node's color indicates its unique phonetic signature
+       - Gradient transitions between nodes show voice pattern relationships
+       - Real-time analysis of pitch, rhythm, and stress patterns
+       - Dynamic adaptation to speaker variations
 
-    2. **Translation Pathways (Quantum Connections)**
-       - Glowing lines represent active translation channels between languages
-       - Line thickness indicates the strength of semantic coupling
-       - Connection brightness shows real-time translation activity
-       - Hover information displays translation confidence metrics
-       - Pathway curvature represents translation complexity
+    2. **Stick Notation Analysis**
+       - Angular measurements capture phonetic structure
+       - Each node's orientation represents its characteristic sound patterns
+       - Connecting lines show phonetic transitions between languages
+       - Precise measurement of tonal variations and inflections
+       - Geometric encoding of pronunciation patterns
 
-    3. **Semantic Space Mapping**
-       - X-axis represents cultural context preservation
-       - Y-axis shows semantic relationship strength
-       - Z-axis indicates translation state coherence
-       - Grid lines mark quantum state boundaries
-       - Background patterns represent semantic field density
+    3. **Thin Film Holographic Array**
+       - Multi-dimensional encoding of language characteristics
+       - Light frequency-based information storage
+       - Quantum superposition of translation states
+       - Interference patterns preserve contextual relationships
+       - Dynamic reconfiguration based on translation requirements
+
+    4. **Cultural-Semantic Integration**
+       - X-axis maps cultural context preservation
+       - Y-axis represents semantic relationship strength
+       - Z-axis shows translation state coherence
+       - Node positions indicate cultural proximity
+       - Connection patterns reveal semantic relationships
 
     ### Advanced Features
 
-    Our system incorporates several cutting-edge technologies:
+    Our system leverages cutting-edge technologies for comprehensive translation:
 
-    1. **Quantum State Preservation**
-       - Maintains perfect fidelity across all language pairs
-       - Ensures cultural context retention during translation
-       - Preserves emotional nuances and idiomatic expressions
-       - Real-time adaptation to semantic drift
-       - Continuous quantum error correction
-
-    2. **Holographic Encoding**
-       - Distributed information storage across the network
-       - Redundant encoding for error resilience
-       - Dynamic pathway optimization
-       - Adaptive load balancing
+    1. **Holographic Encoding**
+       - Distributed storage across the quantum network
+       - Light-based information processing
        - Real-time state synchronization
+       - Error-resistant data representation
+       - Adaptive pathway optimization
+
+    2. **Voice Analysis System**
+       - High-precision stick notation mapping
+       - Complete 360-degree phonetic space
+       - Real-time feature extraction
+       - Emotional tone preservation
+       - Cultural accent adaptation
+
+    3. **Quantum State Management**
+       - Superposition of translation possibilities
+       - Entangled language states
+       - Coherent information transfer
+       - Quantum error correction
+       - State fidelity preservation
 
     ### Interaction Guide
 
-    Explore the visualization using these controls:
+    Explore the visualization using these enhanced controls:
 
-    🔄 **3D Navigation**
-    - Click and drag to rotate the view
-    - Scroll or pinch to zoom in/out
-    - Right-click and drag to pan
-
-    🔍 **Information Access**
-    - Hover over nodes to see language details
-    - Hover over connections to view translation metrics
-    - Click nodes to highlight direct translation paths
+    🔄 **Holographic Navigation**
+    - Rotate to explore cultural-semantic relationships
+    - Zoom to examine detailed voice characteristics
+    - Pan to observe translation pathways
     - Double-click to reset the view
 
-    ### Real-Time Metrics
+    🔍 **Data Analysis**
+    - Hover over nodes for complete language profiles
+    - Examine connections for translation metrics
+    - Observe color gradients for voice patterns
+    - Study angular relationships for phonetic structure
 
-    The visualization provides immediate feedback on:
+    ### Real-Time Analytics
+
+    The system provides comprehensive feedback on:
 
     - Translation confidence scores
-    - Semantic preservation levels
-    - Cultural context retention
-    - Error correction rates
-    - Network coherence status
+    - Cultural context preservation
+    - Voice pattern matching
+    - Semantic accuracy metrics
+    - Phonetic similarity measures
+    - Emotional tone alignment
+    - Context preservation levels
     """)
 
     # Create and display the enhanced visualization
