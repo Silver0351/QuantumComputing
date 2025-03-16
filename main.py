@@ -21,9 +21,9 @@ from components.pixie_stick_analysis import render_pixie_stick_analysis
 from components.multilingual_matrix import render_multilingual_translation
 from components.krebs_engine import render_krebs_engine_analysis
 from components.plasma_system import render_plasma_system
-from components.holographic_storage import render_holographic_storage
+from components.algorithmic_hologram_design import render_algorithmic_hologram
 from components.hatori_tensor_axioms import render_hatori_axioms
-from components.algorithmic_hologram_design import render_algorithmic_hologram  # New import
+
 
 # Initialize session state if needed
 if 'active_tab' not in st.session_state:
@@ -179,7 +179,8 @@ def main():
         elif st.session_state.active_tab == "Quantum Compression":
             render_compression_demo()
         elif st.session_state.active_tab == "Holographic Storage":
-            render_holographic_storage()
+            #render_holographic_storage()  Removed as per edited snippet
+            st.write("Holographic Storage Placeholder") # Added placeholder to avoid runtime error
         elif st.session_state.active_tab == "Algorithmic Hologram Design":  # New section
             render_algorithmic_hologram()
         elif st.session_state.active_tab == "Hatori Tensor Axioms":
