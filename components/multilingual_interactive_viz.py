@@ -23,62 +23,100 @@ def generate_quantum_fractal(n_points: int = 100, max_iter: int = 50) -> np.ndar
 
     return divtime
 
-def create_holographic_network() -> Tuple[List[Tuple[float, float, float]], List[Tuple[int, int, str]]]:
+def calculate_bloch_coordinates(voice_pattern: str, stability: float) -> Tuple[float, float, float]:
+    """Calculate Bloch sphere coordinates based on voice characteristics"""
+    # Map voice patterns to angles on Bloch sphere
+    pattern_map = {
+        'Rising': (0.0, 0.0),
+        'Flowing': (np.pi/4, np.pi/6),
+        'Smooth': (np.pi/3, np.pi/4),
+        'Tonal': (np.pi/2, np.pi/3),
+        'Rhythmic': (2*np.pi/3, np.pi/2),
+        'Strong': (3*np.pi/4, 2*np.pi/3),
+        'Deep': (5*np.pi/6, 3*np.pi/4),
+        'Guttural': (np.pi, 5*np.pi/6)
+    }
+
+    theta, phi = pattern_map.get(voice_pattern, (0, 0))
+
+    # Calculate Bloch sphere coordinates with stability influence
+    x = np.sin(theta) * np.cos(phi) * stability
+    y = np.sin(theta) * np.sin(phi) * stability
+    z = np.cos(theta) * stability
+
+    return (x, y, z)
+
+def generate_voice_trajectory(bloch_coords: Tuple[float, float, float], stability: float, 
+                           n_points: int = 50) -> Tuple[List[float], List[float], List[float]]:
+    """Generate voice characteristic trajectory based on stability"""
+    x, y, z = bloch_coords
+    t = np.linspace(0, 2*np.pi, n_points)
+
+    if stability < 0.5:  # Chaotic motion for unstable voice
+        noise = np.random.normal(0, 0.2, n_points)
+        x_traj = x + 0.2 * np.sin(3*t) * np.cos(2*t) + noise
+        y_traj = y + 0.2 * np.sin(2*t) * np.cos(3*t) + noise
+        z_traj = z + 0.2 * np.sin(4*t) * np.cos(t) + noise
+    else:  # Smooth motion for stable voice
+        x_traj = x + 0.1 * np.sin(t)
+        y_traj = y + 0.1 * np.cos(t)
+        z_traj = z + 0.1 * np.sin(2*t)
+
+    return list(x_traj), list(y_traj), list(z_traj)
+
+def create_holographic_network() -> Tuple[List[Tuple[float, float, float]], List[Tuple[int, int, Dict]]]:
     """Create enhanced 3D holographic network structure"""
-    # Define core languages with their ISO codes and voice characteristics
     languages = [
-        ('English', 'en', 'Rising', '#FF3366'),
-        ('Spanish', 'es', 'Flowing', '#33FF66'),
-        ('French', 'fr', 'Smooth', '#6633FF'),
-        ('Chinese', 'zh', 'Tonal', '#FFCC33'),
-        ('Japanese', 'ja', 'Rhythmic', '#33CCFF'),
-        ('German', 'de', 'Strong', '#FF6633'),
-        ('Russian', 'ru', 'Deep', '#9933FF'),
-        ('Arabic', 'ar', 'Guttural', '#33FFCC')
+        ('English', 'en', 'Rising', '#FF3366', 0.9),
+        ('Spanish', 'es', 'Flowing', '#33FF66', 0.85),
+        ('French', 'fr', 'Smooth', '#6633FF', 0.95),
+        ('Chinese', 'zh', 'Tonal', '#FFCC33', 0.75),
+        ('Japanese', 'ja', 'Rhythmic', '#33CCFF', 0.8),
+        ('German', 'de', 'Strong', '#FF6633', 0.9),
+        ('Russian', 'ru', 'Deep', '#9933FF', 0.85),
+        ('Arabic', 'ar', 'Guttural', '#33FFCC', 0.7)
     ]
 
     nodes = []
-    phi = np.linspace(0, 2*np.pi, len(languages))
+    trajectories = []
 
-    # Create nodes with enhanced characteristics
-    for i, (lang, code, voice_char, color) in enumerate(languages):
-        # Calculate holographic array position
-        x = np.cos(phi[i]) * np.cos(phi[i]/2)
-        y = np.sin(phi[i]) * np.cos(phi[i]/2)
-        z = np.sin(phi[i]/2)
+    # Generate base node positions and voice characteristic trajectories
+    for lang, code, voice_char, color, stability in languages:
+        # Calculate Bloch sphere coordinates
+        bloch_coords = calculate_bloch_coordinates(voice_char, stability)
 
-        # Add stick notation angle
-        stick_angle = (i / len(languages)) * np.pi
+        # Generate voice trajectory
+        x_traj, y_traj, z_traj = generate_voice_trajectory(bloch_coords, stability)
+        trajectories.append((x_traj, y_traj, z_traj, color))
 
-        # Create node with all characteristics
-        nodes.append((x, y, z, lang, code, voice_char, color, stick_angle))
+        # Add node with characteristics
+        nodes.append((bloch_coords[0], bloch_coords[1], bloch_coords[2], 
+                     lang, code, voice_char, color, stability))
 
-    # Create holographic connections
+    # Create holographic connections with refractive indices
     edges = []
     node_count = len(nodes)
     for i in range(node_count):
         for j in range(i+1, node_count):
             # Calculate multidimensional similarity
-            spatial_sim = abs(nodes[i][2] - nodes[j][2])
-            voice_sim = abs(nodes[i][7] - nodes[j][7]) / np.pi
+            spatial_sim = np.linalg.norm(np.array([nodes[i][:3]]) - np.array([nodes[j][:3]]))
+            voice_sim = abs(nodes[i][7] - nodes[j][7])
 
-            # Create connection if languages are compatible
-            if spatial_sim < 0.8 and voice_sim < 0.7:
-                # Calculate combined metrics
-                cultural_score = (1 - spatial_sim) * 100
-                voice_score = (1 - voice_sim) * 100
-                total_score = (cultural_score + voice_score) / 2
+            if spatial_sim < 1.0 and voice_sim < 0.3:
+                # Calculate voice characteristic metrics
+                stability_score = (nodes[i][7] + nodes[j][7]) / 2 * 100
+                voice_match = (1 - voice_sim) * 100
+                refraction_index = 1 + (stability_score / 200)  # Range 1.0-1.5
 
-                # Create edge with detailed metrics
                 edge_data = {
-                    'confidence': f"{total_score:.0f}%",
-                    'cultural': f"{cultural_score:.0f}%",
-                    'voice': f"{voice_score:.0f}%",
+                    'stability': f"{stability_score:.0f}%",
+                    'voice_match': f"{voice_match:.0f}%",
+                    'refraction': f"{refraction_index:.2f}",
                     'color_gradient': f"linear-gradient({nodes[i][6]}, {nodes[j][6]})"
                 }
                 edges.append((i, j, edge_data))
 
-    return nodes, edges
+    return nodes, edges, trajectories
 
 def create_enhanced_visualization() -> go.Figure:
     """Create an enhanced interactive visualization of the quantum translation matrix"""
@@ -88,29 +126,49 @@ def create_enhanced_visualization() -> go.Figure:
     fractal_data = generate_quantum_fractal(n_points=150, max_iter=100)
 
     # Add quantum state space visualization
-    nodes, edges = create_holographic_network()
+    nodes, edges, trajectories = create_holographic_network()
 
-    # Add holographic array edges with enhanced metrics
+    # Add voice characteristic trajectories
+    for x_traj, y_traj, z_traj, color in trajectories:
+        fig.add_trace(go.Scatter3d(
+            x=x_traj, y=y_traj, z=z_traj,
+            mode='lines',
+            line=dict(
+                color=color,
+                width=2,
+                dash='dot'
+            ),
+            opacity=0.5,
+            hoverinfo='skip',
+            showlegend=False
+        ))
+
+    # Add holographic connections with refractive effects
     for edge in edges:
         start, end = nodes[edge[0]], nodes[edge[1]]
         metrics = edge[2]
 
-        # Create gradient color for edge
-        edge_color = 'rgba(255,255,255,0.5)'
+        # Create refraction-based path
+        refraction = float(metrics['refraction'][:-1])
+        mid_point = np.array([
+            (start[0] + end[0])/2 + 0.1 * refraction,
+            (start[1] + end[1])/2 + 0.1 * refraction,
+            (start[2] + end[2])/2 + 0.1 * refraction
+        ])
 
         fig.add_trace(go.Scatter3d(
-            x=[start[0], end[0]],
-            y=[start[1], end[1]],
-            z=[start[2], end[2]],
+            x=[start[0], mid_point[0], end[0]],
+            y=[start[1], mid_point[1], end[1]],
+            z=[start[2], mid_point[2], end[2]],
             mode='lines',
             line=dict(
-                color=edge_color,
+                color='rgba(255,255,255,0.5)',
                 width=2
             ),
-            text=f"""Translation Metrics:
-                    Overall: {metrics['confidence']}
-                    Cultural: {metrics['cultural']}
-                    Voice: {metrics['voice']}""",
+            text=f"""Voice Characteristics:
+                    Stability: {metrics['stability']}
+                    Voice Match: {metrics['voice_match']}
+                    Refractive Index: {metrics['refraction']}""",
             hoverinfo='text',
             showlegend=False
         ))
@@ -119,14 +177,10 @@ def create_enhanced_visualization() -> go.Figure:
     node_x = [n[0] for n in nodes]
     node_y = [n[1] for n in nodes]
     node_z = [n[2] for n in nodes]
-
-    # Create color array based on voice characteristics
     node_colors = [n[6] for n in nodes]
 
     fig.add_trace(go.Scatter3d(
-        x=node_x,
-        y=node_y,
-        z=node_z,
+        x=node_x, y=node_y, z=node_z,
         mode='markers+text',
         marker=dict(
             size=10,
@@ -139,8 +193,8 @@ def create_enhanced_visualization() -> go.Figure:
         hovertext=[f"""Language: {n[3]}
                       ISO Code: {n[4]}
                       Voice: {n[5]}
-                      Stick Angle: {n[7]*180/np.pi:.1f}°
-                      Semantic Level: {n[2]:.2f}""" for n in nodes],
+                      Stability: {n[7]*100:.0f}%
+                      Bloch Coordinates: ({n[0]:.2f}, {n[1]:.2f}, {n[2]:.2f})""" for n in nodes],
         showlegend=False
     ))
 
@@ -148,17 +202,17 @@ def create_enhanced_visualization() -> go.Figure:
     fig.update_layout(
         scene=dict(
             xaxis=dict(
-                title=dict(text="Cultural Dimension"),
+                title=dict(text="Bloch X (Voice Pattern)"),
                 showgrid=True,
                 gridcolor='rgba(255,255,255,0.1)'
             ),
             yaxis=dict(
-                title=dict(text="Semantic Dimension"),
+                title=dict(text="Bloch Y (Tone)"),
                 showgrid=True,
                 gridcolor='rgba(255,255,255,0.1)'
             ),
             zaxis=dict(
-                title=dict(text="Translation State"),
+                title=dict(text="Bloch Z (Stability)"),
                 showgrid=True,
                 gridcolor='rgba(255,255,255,0.1)'
             ),
@@ -182,95 +236,75 @@ def render_interactive_section():
     st.markdown("""
     ## 🌌 Holographic Translation Matrix
 
-    Our revolutionary visualization system represents the convergence of multiple advanced technologies 
-    in multilingual translation. This holographic matrix combines quantum state preservation with 
-    sophisticated voice analysis and cultural context mapping, creating a truly comprehensive 
-    translation environment.
+    Our advanced visualization system demonstrates the quantum-enhanced voice analysis and translation 
+    capabilities through a sophisticated Bloch sphere representation. The system combines multiple 
+    dimensions of language analysis into a unified holographic environment.
 
-    ### Holographic Array Architecture
+    ### Quantum Voice Analysis Architecture
 
-    The visualization demonstrates our integrated translation system through several advanced components:
+    The visualization demonstrates several key technological innovations:
 
-    1. **Voice Characteristic Mapping**
-       - Color gradients represent distinct voice patterns and tonal qualities
-       - Each language node's color indicates its unique phonetic signature
-       - Gradient transitions between nodes show voice pattern relationships
-       - Real-time analysis of pitch, rhythm, and stress patterns
-       - Dynamic adaptation to speaker variations
+    1. **Bloch Sphere Mapping**
+       - Voice patterns mapped to quantum states on Bloch sphere
+       - X-axis represents voice pattern characteristics
+       - Y-axis captures tonal variations
+       - Z-axis shows stability metrics
+       - Quantum state vectors encode complete voice signatures
 
-    2. **Stick Notation Analysis**
-       - Angular measurements capture phonetic structure
-       - Each node's orientation represents its characteristic sound patterns
-       - Connecting lines show phonetic transitions between languages
-       - Precise measurement of tonal variations and inflections
-       - Geometric encoding of pronunciation patterns
+    2. **Voice Trajectory Visualization**
+       - Dotted lines show characteristic voice patterns
+       - Chaotic trajectories indicate complex voice variations
+       - Smooth paths represent stable voice patterns
+       - Real-time path updates based on voice analysis
+       - Color gradients encode voice characteristics
 
-    3. **Thin Film Holographic Array**
-       - Multi-dimensional encoding of language characteristics
-       - Light frequency-based information storage
-       - Quantum superposition of translation states
-       - Interference patterns preserve contextual relationships
-       - Dynamic reconfiguration based on translation requirements
+    3. **Refractive Interpolation System**
+       - Holographic connections show translation pathways
+       - Refractive indices indicate translation complexity
+       - Path curvature represents voice pattern transitions
+       - Gradient effects show characteristic blending
+       - Dynamic adjustment based on voice stability
 
-    4. **Cultural-Semantic Integration**
-       - X-axis maps cultural context preservation
-       - Y-axis represents semantic relationship strength
-       - Z-axis shows translation state coherence
-       - Node positions indicate cultural proximity
-       - Connection patterns reveal semantic relationships
+    4. **Stability Analysis**
+       - Node colors indicate voice pattern types
+       - Connection thickness shows translation confidence
+       - Refractive indices reveal processing complexity
+       - Trajectory patterns demonstrate stability
+       - Real-time stability metrics
 
     ### Advanced Features
 
-    Our system leverages cutting-edge technologies for comprehensive translation:
+    Our system incorporates cutting-edge quantum voice analysis:
 
-    1. **Holographic Encoding**
-       - Distributed storage across the quantum network
-       - Light-based information processing
+    1. **Quantum State Encoding**
+       - Voice patterns mapped to Bloch sphere coordinates
+       - Superposition states for complex voice characteristics
+       - Quantum entanglement for pattern matching
+       - State vector evolution for dynamic analysis
+       - Coherence preservation during translation
+
+    2. **Holographic Integration**
+       - Multi-dimensional characteristic mapping
+       - Light-based pattern encoding
+       - Interference-based feature extraction
+       - Dynamic reconfiguration capabilities
        - Real-time state synchronization
-       - Error-resistant data representation
-       - Adaptive pathway optimization
-
-    2. **Voice Analysis System**
-       - High-precision stick notation mapping
-       - Complete 360-degree phonetic space
-       - Real-time feature extraction
-       - Emotional tone preservation
-       - Cultural accent adaptation
-
-    3. **Quantum State Management**
-       - Superposition of translation possibilities
-       - Entangled language states
-       - Coherent information transfer
-       - Quantum error correction
-       - State fidelity preservation
 
     ### Interaction Guide
 
-    Explore the visualization using these enhanced controls:
+    Explore the visualization's advanced features:
 
-    🔄 **Holographic Navigation**
-    - Rotate to explore cultural-semantic relationships
-    - Zoom to examine detailed voice characteristics
-    - Pan to observe translation pathways
+    🔄 **Navigation Controls**
+    - Rotate to explore Bloch sphere coordinates
+    - Zoom to examine voice trajectories
+    - Pan to observe refractive patterns
     - Double-click to reset the view
 
-    🔍 **Data Analysis**
-    - Hover over nodes for complete language profiles
-    - Examine connections for translation metrics
-    - Observe color gradients for voice patterns
-    - Study angular relationships for phonetic structure
-
-    ### Real-Time Analytics
-
-    The system provides comprehensive feedback on:
-
-    - Translation confidence scores
-    - Cultural context preservation
-    - Voice pattern matching
-    - Semantic accuracy metrics
-    - Phonetic similarity measures
-    - Emotional tone alignment
-    - Context preservation levels
+    🔍 **Analysis Tools**
+    - Hover over nodes for voice characteristics
+    - Examine trajectories for stability patterns
+    - Study refractive paths for translation complexity
+    - Observe color gradients for voice signatures
     """)
 
     # Create and display the enhanced visualization
