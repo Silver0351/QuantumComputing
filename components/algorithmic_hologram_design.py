@@ -5,30 +5,40 @@ import plotly.graph_objects as go
 from utils import system_monitor
 
 def create_tessellation_grid():
-    """Create 3D tessellation grid visualization with modular design capabilities"""
+    """Create 3D tessellation grid visualization with integrated spin network capabilities"""
     try:
         # Generate base grid points
         n = 5  # Grid density
         points = []
         colors = []
         connections = []
-        node_labels = []  # Add labels for nodes
+        node_labels = []
+        spin_states = []  # Added for spin network integration
 
-        # Create tessellated cube structure
+        # Create tessellated cube structure with spin network properties
         for x in range(n):
             for y in range(n):
                 for z in range(n):
                     # Add vertex
                     points.append([x, y, z])
 
-                    # Calculate state complexity for coloring
+                    # Calculate quantum state complexity for coloring
                     state = np.sin(x*np.pi/n) * np.cos(y*np.pi/n) * np.sin(z*np.pi/n)
                     colors.append(state)
 
-                    # Generate node label
-                    node_labels.append(f"Node ({x},{y},{z})<br>State: {state:.2f}")
+                    # Calculate spin state (up/down) based on position
+                    spin = 1 if (x + y + z) % 2 == 0 else -1
+                    spin_states.append(spin)
 
-                    # Add connections between adjacent points
+                    # Generate enhanced node label with spin information
+                    node_labels.append(
+                        f"Node ({x},{y},{z})<br>"
+                        f"State: {state:.2f}<br>"
+                        f"Spin: {'↑' if spin == 1 else '↓'}<br>"
+                        f"Coherence: {abs(state):.2f}"
+                    )
+
+                    # Add spin network connections
                     idx = len(points) - 1
                     if x > 0:
                         connections.append([idx, idx-n*n])
@@ -36,6 +46,13 @@ def create_tessellation_grid():
                         connections.append([idx, idx-n])
                     if z > 0:
                         connections.append([idx, idx-1])
+                    # Add diagonal connections for spin network interactions
+                    if x > 0 and y > 0:
+                        connections.append([idx, idx-n*n-n])
+                    if y > 0 and z > 0:
+                        connections.append([idx, idx-n-1])
+                    if x > 0 and z > 0:
+                        connections.append([idx, idx-n*n-1])
 
         points = np.array(points)
         connections = np.array(connections)
@@ -43,19 +60,20 @@ def create_tessellation_grid():
         # Create figure with dark theme
         fig = go.Figure()
 
-        # Add vertices with enhanced hover information
+        # Add vertices with enhanced spin network information
         fig.add_trace(go.Scatter3d(
             x=points[:, 0],
             y=points[:, 1],
             z=points[:, 2],
             mode='markers+text',
             marker=dict(
-                size=8,
+                size=[12 if s == 1 else 8 for s in spin_states],  # Larger markers for spin-up states
                 color=colors,
                 colorscale='Viridis',
                 opacity=0.8,
+                symbol=['diamond' if s == 1 else 'circle' for s in spin_states],  # Different shapes for spin states
                 colorbar=dict(
-                    title="State Complexity",
+                    title="Quantum State Complexity",
                     thickness=20,
                     len=0.7
                 )
@@ -65,16 +83,24 @@ def create_tessellation_grid():
             name='Storage Nodes'
         ))
 
-        # Add connections with hover info
+        # Add connections with enhanced visualization for spin interactions
         for i, conn in enumerate(connections):
+            # Calculate connection color based on spin interaction
+            spin_interaction = spin_states[conn[0]] * spin_states[conn[1]]
+            connection_color = 'rgba(255,100,100,0.6)' if spin_interaction < 0 else 'rgba(100,200,255,0.6)'
+
             fig.add_trace(go.Scatter3d(
                 x=[points[conn[0]][0], points[conn[1]][0]],
                 y=[points[conn[0]][1], points[conn[1]][1]],
                 z=[points[conn[0]][2], points[conn[1]][2]],
                 mode='lines',
-                line=dict(color='rgba(100,200,255,0.6)', width=2),
+                line=dict(
+                    color=connection_color, 
+                    width=2,
+                    dash='dot' if spin_interaction < 0 else 'solid'  # Dotted lines for anti-aligned spins
+                ),
                 hoverinfo='text',
-                hovertext=f'Data pathway {i}',
+                hovertext=f'Spin Interaction: {"Anti-aligned" if spin_interaction < 0 else "Aligned"}',
                 showlegend=False
             ))
 
@@ -83,7 +109,7 @@ def create_tessellation_grid():
             dict(
                 showarrow=False,
                 x=0, y=0, z=5,
-                text="Quantum Storage Grid",
+                text="Quantum Storage Grid with Spin Network",
                 xanchor="left",
                 yanchor="bottom",
                 font=dict(color='white', size=16)
@@ -91,7 +117,7 @@ def create_tessellation_grid():
             dict(
                 showarrow=True,
                 x=4, y=4, z=4,
-                text="High Density Region",
+                text="High Density Spin Region",
                 arrowhead=2,
                 arrowsize=1,
                 arrowcolor='white',
@@ -102,7 +128,7 @@ def create_tessellation_grid():
         # Update layout with enhanced styling
         fig.update_layout(
             title=dict(
-                text="3D Tessellation Grid - Quantum Storage Architecture",
+                text="3D Tessellation Grid - Quantum Storage Architecture with Spin Networks",
                 font=dict(color='white', size=24),
                 x=0.5,
                 y=0.95
@@ -414,6 +440,7 @@ def render_algorithmic_hologram():
             1. **Quantum-Inspired Grid Structure**
 
 
+
                The dynamic node allocation system represents a fundamental breakthrough in data storage architecture. 
                By continuously monitoring data complexity patterns, the system automatically adjusts its node density 
                in real-time. This adaptive approach ensures optimal resource utilization while maintaining perfect 
@@ -441,6 +468,7 @@ def render_algorithmic_hologram():
             2. **Multi-Dimensional Data Organization**
 
 
+
                The spatial encoding framework revolutionizes data storage by embedding information within the 
                geometric relationships between nodes. Rather than storing data as traditional bit patterns, our 
                system encodes information in the relative positions, orientations, and connections between grid 
@@ -463,6 +491,7 @@ def render_algorithmic_hologram():
                data recovery even if significant portions of the grid become inaccessible.
 
             3. **Adaptive Architecture**
+
 
 
                The self-organizing structures within our system demonstrate emergent intelligence in optimizing 
@@ -770,44 +799,9 @@ def render_algorithmic_hologram():
                understand system behavior and identify optimization opportunities.
 
                The automatic system diagnostics framework continuously monitors system health and 
-               performance, proactively identifying potential issues before they impact operations. 
-               Sophisticated analysis algorithms correlate multiple metrics to detect subtle patterns 
-               that might indicate developing problems. When issues are detected, the system can 
-               automatically initiate corrective actions or alert operators as appropriate.
-
-               Real-time issue identification is achieved through continuous monitoring and analysis 
-               of system behavior. Advanced pattern recognition algorithms detect anomalies that 
-               might indicate problems, enabling rapid response to developing issues. The system 
-               maintains a comprehensive history of system behavior, making it possible to identify 
-               long-term trends and predict potential future issues.
-
-               AI-driven system optimization continuously analyzes system performance and automatically 
-               adjusts configuration parameters to maximize efficiency. Machine learning algorithms 
-               identify complex patterns in system behavior and develop optimization strategies that 
-               would be impossible to discover manually. This autonomous optimization ensures that the system maintains peak performance with minimal human intervention.
-            """)
-
-
-        # New Algorithms Tab
-        with tabs[3]:
-            st.markdown("""
-            ### Core Algorithms
-
-            Our system leverages three sophisticated algorithms that work in harmony to create a robust and efficient storage architecture. Each algorithm serves a specific purpose while complementing the others, resulting in a highly optimized system for data storage and retrieval.
-
-            #### 1. Knot Invariant Algorithm
-
-            The Knot Invariant Algorithm forms the backbone of our topological data preservation system, ensuring data integrity through geometric invariance.
-
-            **Key Features:**
-            - **Topological Preservation**: Maintains data relationships through continuous deformations
-            - **Error Detection**: Automatically identifies inconsistencies through invariant violations
-            - **Self-Healing**: Reconstructs damaged data using topological constraints
-
-            **Implementation:**
-            ```python
-            def knot_invariant_mapping(data_structure):
-                # Map dataknot_points = create_knot_embedding(data_structure)
+               performance, proactively identifying potential issues beforedef knot_invariant_mapping(data_structure):
+                # Map data
+                knot_points = create_knot_embedding(data_structure)
                 # Calculate invariants
                 invariants = compute_geometric_invariants(knot_points)
                 # Verify integrity
@@ -906,6 +900,7 @@ def render_algorithmic_hologram():
             - Inherently resistant to errors and corruption
             - Automatically self-healing and self-optimizing
             """)
+
 
         # Performance Analysis Tab
         with tabs[4]:
