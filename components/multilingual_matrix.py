@@ -7,6 +7,7 @@ import torch
 import torch.nn as nn
 from openai import OpenAI
 import os
+from components.multilingual_interactive_viz import render_interactive_section
 
 class LanguageNode:
     def __init__(self, language_code: str, base_features: Dict[str, Any]):
@@ -252,6 +253,9 @@ def create_matrix_visualization(selected_languages):
 def render_multilingual_translation():
     """Render the multilingual translation interface"""
     st.title("🌐 Multilingual Translation Matrix")
+
+    # Add the new interactive visualization section
+    render_interactive_section()
 
     # Enhanced concept explanation section
     st.markdown("""
