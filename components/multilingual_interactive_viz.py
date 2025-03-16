@@ -14,7 +14,6 @@ def generate_quantum_fractal(n_points: int = 100, max_iter: int = 50) -> np.ndar
     z = np.zeros_like(c)
     divtime = max_iter + np.zeros(Z.shape, dtype=int)
 
-    # Enhanced iteration to create more intricate patterns
     for i in range(max_iter):
         z = z**2 + c
         diverge = z*np.conj(z) > 2**2
@@ -26,12 +25,10 @@ def generate_quantum_fractal(n_points: int = 100, max_iter: int = 50) -> np.ndar
 
 def create_holographic_network() -> Tuple[List[Tuple[float, float, float]], List[Tuple[int, int, str]]]:
     """Create enhanced 3D holographic network structure"""
-    # Generate nodes in a more complex 3D arrangement
     phi = np.linspace(0, 2*np.pi, 8)
     theta = np.linspace(-np.pi/2, np.pi/2, 3)
     nodes = []
 
-    # Create nodes in multiple layers
     for t in theta:
         radius = np.cos(t)
         z_coord = np.sin(t)
@@ -40,14 +37,11 @@ def create_holographic_network() -> Tuple[List[Tuple[float, float, float]], List
             y_coord = radius * np.sin(p)
             nodes.append((x_coord, y_coord, z_coord))
 
-    # Create meaningful connections between nodes
     edges = []
     node_count = len(nodes)
     for i in range(node_count):
         for j in range(i+1, node_count):
-            # Create selective connections based on geometric proximity
-            if np.random.random() < 0.3:  # 30% chance of connection
-                # Calculate quantum state value based on node positions
+            if np.random.random() < 0.3:
                 state_value = f"{abs(nodes[i][2] - nodes[j][2]):.1f}ℏ"
                 edges.append((i, j, state_value))
 
@@ -55,7 +49,6 @@ def create_holographic_network() -> Tuple[List[Tuple[float, float, float]], List
 
 def create_enhanced_visualization() -> go.Figure:
     """Create an enhanced interactive visualization of the quantum translation matrix"""
-    # Create figure with subplots
     fig = go.Figure()
 
     # Generate enhanced quantum fractal background
@@ -67,28 +60,26 @@ def create_enhanced_visualization() -> go.Figure:
     # Add edges with quantum state labels
     for edge in edges:
         start, end = nodes[edge[0]], nodes[edge[1]]
-        # Create curved paths between nodes
-        path = go.Scatter3d(
-            x=[start[0], (start[0]+end[0])/2 + 0.1, end[0]],
-            y=[start[1], (start[1]+end[1])/2 + 0.1, end[1]],
-            z=[start[2], (start[2]+end[2])/2 + 0.1, end[2]],
+        fig.add_trace(go.Scatter3d(
+            x=[start[0], end[0]],
+            y=[start[1], end[1]],
+            z=[start[2], end[2]],
             mode='lines',
             line=dict(
                 color='rgba(255,255,255,0.5)',
                 width=2
             ),
-            hoverinfo='text',
             text=f'Quantum State: {edge[2]}',
+            hoverinfo='text',
             showlegend=False
-        )
-        fig.add_trace(path)
+        ))
 
     # Add nodes with enhanced styling
     node_x = [n[0] for n in nodes]
     node_y = [n[1] for n in nodes]
     node_z = [n[2] for n in nodes]
 
-    # Color nodes based on their z-position (quantum state level)
+    # Color nodes based on z-position
     node_colors = [f'rgb({int(255*(1+z)/2)},50,{int(255*(1-z)/2)})' for z in node_z]
 
     fig.add_trace(go.Scatter3d(
@@ -99,40 +90,30 @@ def create_enhanced_visualization() -> go.Figure:
         marker=dict(
             size=8,
             color=node_colors,
-            symbol='diamond',
+            symbol='circle',
             line=dict(color='white', width=1)
         ),
         text=[f'N{i}' for i in range(len(nodes))],
         textposition="top center",
-        hoverinfo='text',
         hovertext=[f'Quantum Node {i}<br>State: {z:.2f}ℏ' for i, z in enumerate(node_z)],
-        name='Quantum States'
+        showlegend=False
     ))
 
-    # Update layout with enhanced styling
+    # Update layout with corrected properties
     fig.update_layout(
-        title=dict(
-            text="Holographic Quantum Translation Matrix",
-            font=dict(color='white', size=24),
-            x=0.5,
-            y=0.95
-        ),
         scene=dict(
             xaxis=dict(
-                title="Cultural Dimension",
-                titlefont=dict(color='white'),
+                title=dict(text="Cultural Dimension"),
                 showgrid=True,
                 gridcolor='rgba(255,255,255,0.1)'
             ),
             yaxis=dict(
-                title="Semantic Dimension",
-                titlefont=dict(color='white'),
+                title=dict(text="Semantic Dimension"),
                 showgrid=True,
                 gridcolor='rgba(255,255,255,0.1)'
             ),
             zaxis=dict(
-                title="Quantum State (ℏ)",
-                titlefont=dict(color='white'),
+                title=dict(text="Quantum State (ℏ)"),
                 showgrid=True,
                 gridcolor='rgba(255,255,255,0.1)'
             ),
@@ -146,8 +127,7 @@ def create_enhanced_visualization() -> go.Figure:
         showlegend=False,
         paper_bgcolor='black',
         plot_bgcolor='black',
-        margin=dict(l=0, r=0, t=50, b=0),
-        hovermode='closest'
+        margin=dict(l=0, r=0, t=30, b=0)
     )
 
     return fig
@@ -163,7 +143,7 @@ def render_interactive_section():
 
     ### Key Components:
 
-    1. **Quantum State Nodes** (Diamond Markers)
+    1. **Quantum State Nodes** (Colored Spheres)
        - Represent discrete quantum states in the translation space
        - Colors indicate state energy levels (ℏ)
        - Position encodes cultural and semantic information
@@ -183,7 +163,6 @@ def render_interactive_section():
     fig = create_enhanced_visualization()
     st.plotly_chart(fig, use_container_width=True)
 
-    # Add detailed interaction guide
     st.markdown("""
     ### Interaction Guide:
 
