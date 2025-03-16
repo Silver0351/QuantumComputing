@@ -25,7 +25,7 @@ def create_python_package():
             add_mathematical_proofs(zf)
             add_triple_hybrid_docs(zf)
 
-            # Add enhanced setup script with updated version and dependencies
+            # Add updated setup script with latest version and dependencies
             zf.writestr("setup.py", """
 setup(
     name="quantum_platform",
