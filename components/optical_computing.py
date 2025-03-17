@@ -159,7 +159,7 @@ def create_disc_visualization() -> go.Figure:
     y = r_mesh * np.sin(theta_mesh)
     z = np.zeros_like(x)
 
-    # Generate and resize holographic pattern
+    # Generate and resize holographic pattern with higher resolution
     pattern = create_holographic_pattern(200)  # Higher resolution pattern
     pattern_resized = zoom(pattern, x.shape[0] / pattern.shape[0], order=1)  # Better interpolation
 
