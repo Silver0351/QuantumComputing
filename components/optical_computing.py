@@ -2,6 +2,7 @@ import streamlit as st
 import numpy as np
 import plotly.graph_objects as go
 from typing import List, Tuple
+from scipy.ndimage import zoom
 
 def create_holographic_pattern(size: int = 100) -> np.ndarray:
     """Create a holographic interference pattern similar to the reference image"""
@@ -78,27 +79,27 @@ def create_3d_lattice_visualization() -> go.Figure:
                 name=f'Gate {i+1}'
             ))
 
-    # Add connecting lines between layers to show data pathways
-    for layer in range(n_layers-1):
-        z1 = layer * layer_spacing
-        z2 = (layer + 1) * layer_spacing
+        # Add connecting lines between layers to show data pathways
+        for layer in range(n_layers-1):
+            z1 = layer * layer_spacing
+            z2 = (layer + 1) * layer_spacing
 
-        for i in range(7):
-            angle = (i / 7) * 2 * np.pi
-            x = 0.7 * np.cos(angle)
-            y = 0.7 * np.sin(angle)
+            for i in range(7):
+                angle = (i / 7) * 2 * np.pi
+                x = 0.7 * np.cos(angle)
+                y = 0.7 * np.sin(angle)
 
-            fig.add_trace(go.Scatter3d(
-                x=[x, x],
-                y=[y, y],
-                z=[z1, z2],
-                mode='lines',
-                line=dict(
-                    color=f'rgb({int(255*i/7)},100,255)',
-                    width=2
-                ),
-                showlegend=False
-            ))
+                fig.add_trace(go.Scatter3d(
+                    x=[x, x],
+                    y=[y, y],
+                    z=[z1, z2],
+                    mode='lines',
+                    line=dict(
+                        color=f'rgb({int(255*i/7)},100,255)',
+                        width=2
+                    ),
+                    showlegend=False
+                ))
 
     # Update layout with improved camera position and lighting
     fig.update_layout(
@@ -126,6 +127,110 @@ def create_3d_lattice_visualization() -> go.Figure:
         ),
         title=dict(
             text="3D Lattice Optical Computing Architecture",
+            y=0.95
+        ),
+        margin=dict(l=0, r=0, b=0, t=0),
+        showlegend=False
+    )
+
+    return fig
+
+def create_disc_visualization() -> go.Figure:
+    """Create an interactive visualization of the optical computing disc concept"""
+    # Create figure
+    fig = go.Figure()
+
+    # Generate disc representation
+    theta = np.linspace(0, 2*np.pi, 100)
+    r = np.linspace(0.2, 1, 20)
+    theta_mesh, r_mesh = np.meshgrid(theta, r)
+
+    # Calculate x, y coordinates
+    x = r_mesh * np.cos(theta_mesh)
+    y = r_mesh * np.sin(theta_mesh)
+
+    # Generate z values for the disc surface
+    z = np.zeros_like(x)
+
+    # Add disc surface with holographic pattern
+    pattern = create_holographic_pattern(100)
+    # Resize pattern to match disc dimensions
+    zoom_factor = x.shape[0] / pattern.shape[0]
+    pattern_resized = zoom(pattern, zoom_factor)
+
+    # Add disc surface
+    fig.add_trace(go.Surface(
+        x=x, y=y, z=z,
+        surfacecolor=pattern_resized,
+        colorscale=[[0, 'black'], [1, 'white']],
+        showscale=False,
+        opacity=0.8
+    ))
+
+    # Add logic gate locations
+    gate_types = ['AND', 'OR', 'NOT', 'XOR', 'NAND', 'NOR', 'XNOR']
+    radius = 0.7
+    for i, gate in enumerate(gate_types):
+        angle = (i / len(gate_types)) * 2 * np.pi
+        x_pos = radius * np.cos(angle)
+        y_pos = radius * np.sin(angle)
+
+        # Add gate marker
+        fig.add_trace(go.Scatter3d(
+            x=[x_pos],
+            y=[y_pos],
+            z=[0.01],
+            mode='markers+text',
+            marker=dict(
+                size=10,
+                color=f'rgb({int(255*i/len(gate_types))},100,255)',
+                symbol='circle'
+            ),
+            text=[gate],
+            textposition="top center",
+            hoverinfo='text',
+            hovertext=f"{gate} Gate<br>Wavelength: {400 + i*50}nm",
+            showlegend=False
+        ))
+
+    # Add laser path visualization
+    fig.add_trace(go.Scatter3d(
+        x=[0, 0.3, 0.5],
+        y=[0, 0.3, 0.5],
+        z=[0.5, 0.25, 0],
+        mode='lines',
+        line=dict(
+            color='red',
+            width=5
+        ),
+        name='Laser Path'
+    ))
+
+    # Update layout
+    fig.update_layout(
+        scene=dict(
+            xaxis=dict(
+                title='X',
+                showgrid=True,
+                gridcolor='rgba(255,255,255,0.1)'
+            ),
+            yaxis=dict(
+                title='Y',
+                showgrid=True,
+                gridcolor='rgba(255,255,255,0.1)'
+            ),
+            zaxis=dict(
+                title='Z',
+                range=[-0.5, 1],
+                showgrid=True,
+                gridcolor='rgba(255,255,255,0.1)'
+            ),
+            camera=dict(
+                eye=dict(x=1.5, y=1.5, z=1.5)
+            )
+        ),
+        title=dict(
+            text="Optical Computing Disc Concept",
             y=0.95
         ),
         margin=dict(l=0, r=0, b=0, t=0),
@@ -229,105 +334,6 @@ def render_optical_computing():
        - Enhanced error correction through redundancy
        - Scalable architecture for increased complexity
 
-    3. **Dynamic Processing Through Rotation**
-       The disc's rotation enables sequential processing of logic operations, with each revolution 
-       potentially handling multiple computational cycles. The speed of rotation can be adjusted to 
-       optimize processing efficiency, while multiple read/write heads could enable parallel 
-       processing capabilities. This mechanical-optical synchronization creates a unique computational 
-       paradigm that leverages both spatial and temporal dimensions.
-
-    4. **Holographic Data Processing**
-       By utilizing the three-dimensional nature of light propagation, our system can process 
-       information in ways that traditional electronic computers cannot. Light interference patterns 
-       create holographic computational spaces, allowing for more complex operations per physical unit 
-       of space. This approach enables the implementation of sophisticated algorithms through the 
-       manipulation of optical wavefronts and phase relationships.
-
-    5. **Wavelength Multiplexing**
-       The system's ability to process multiple wavelengths simultaneously opens possibilities for 
-       parallel computation. Different logical operations can be performed concurrently using 
-       different wavelengths of light, potentially increasing computational throughput. The precise 
-       control over wavelength-dependent responses enables the creation of complex, multi-layered 
-       computational structures within a single disc.
-
-    6. **Adaptive Feedback Systems**
-       Our design incorporates real-time monitoring and feedback mechanisms to maintain optimal 
-       performance. Advanced sensors track the intensity and phase of light signals throughout the 
-       system, enabling dynamic adjustments to compensate for environmental variations or mechanical 
-       imperfections. This adaptive approach ensures reliable operation across a wide range of 
-       conditions.
-
-    ## Technical Implementation
-
-    The practical implementation of this concept involves several key components:
-
-    1. **Specialized Surface Engineering**
-       The disc's surface requires precise nanoscale engineering to create structures that can:
-       - Respond differently to specific wavelengths through carefully designed diffraction gratings
-       - Generate predictable refraction patterns using advanced photonic crystal structures
-       - Maintain stability during high-speed rotation through robust material selection
-       - Support multiple logical operations via multi-layer optical interfaces
-       - Implement error correction through redundant optical pathways
-       - Enable dynamic reconfiguration through adaptive optical elements
-
-    2. **Advanced Optical Systems**
-       The read/write mechanism incorporates:
-       - Multi-wavelength laser arrays for parallel operation
-       - Precision optical sensors with phase-sensitive detection
-       - Adaptive focusing systems using advanced feedback control
-       - Real-time pattern recognition through optical correlation
-       - Wavelength-selective filters for signal isolation
-       - Phase-locked loops for timing synchronization
-
-    3. **Processing Architecture**
-       The system processes data through:
-       - Wavelength-specific logic gates with precise spectral responses
-       - Rotational processing sequences optimized for throughput
-       - Parallel operation channels using spatial multiplexing
-       - Holographic interference patterns for complex operations
-       - Error detection and correction using redundant encoding
-       - Dynamic reconfiguration based on computational requirements
-
-    ## Current Limitations and Future Potential
-
-    While our proof-of-concept demonstrates exciting possibilities, several challenges remain:
-
-    1. **Physical Constraints**
-       - Mechanical limitations of disc rotation speeds affect processing rates
-       - Precision requirements for optical alignment demand sophisticated engineering
-       - Thermal management during operation requires advanced cooling solutions
-       - Manufacturing complexity of logic gate structures increases production costs
-       - Material stability under high-intensity illumination must be maintained
-       - Environmental sensitivity requires careful system isolation
-
-    2. **Technical Challenges**
-       - Achieving consistent gate operation across wavelengths requires precise control
-       - Managing signal noise and interference demands sophisticated filtering
-       - Maintaining computational accuracy at high speeds needs advanced error correction
-       - Scaling the system for complex operations requires careful optimization
-       - Synchronizing multiple optical paths presents timing challenges
-       - Implementing dynamic reconfiguration requires complex control systems
-
-    ### Future Directions
-
-    Despite these challenges, the potential applications are compelling:
-
-    1. **Specialized Computing Applications**
-       - High-speed pattern matching for advanced data analysis
-       - Parallel data processing in scientific simulations
-       - Real-time signal analysis for communications
-       - Optical neural networks for machine learning
-       - Quantum-inspired algorithms for optimization
-       - Advanced cryptographic operations
-
-    2. **Research Opportunities**
-       - Advanced optical materials with enhanced nonlinear responses
-       - Novel computational architectures using photonic structures
-       - Hybrid electronic-optical systems for improved efficiency
-       - Quantum-inspired processing techniques for complex algorithms
-       - Advanced error correction methods for optical computing
-       - Innovative system integration approaches
-
     ## Interactive 3D Lattice Visualization
 
     Below is an interactive visualization of our 3D lattice optical computing architecture. This model 
@@ -344,61 +350,79 @@ def render_optical_computing():
     - Interference patterns: Holographic storage regions
     """)
 
-    # Create and display the visualization
-    fig = create_3d_lattice_visualization()
-    st.plotly_chart(fig, use_container_width=True)
+    # Create and display the 3D lattice visualization
+    fig_lattice = create_3d_lattice_visualization()
+    st.plotly_chart(fig_lattice, use_container_width=True)
 
     st.markdown("""
-    ### Interaction Guide
+    ## Proof of Concept: Blu-ray Based Implementation
 
-    The visualization provides several ways to explore the concept:
+    As a practical first step towards realizing our 3D lattice architecture, we propose using modified 
+    Blu-ray technology as a proof of concept. This approach allows us to demonstrate the fundamental 
+    principles of optical computing while leveraging existing technology.
 
-    🔄 **Rotation Control**
-    - Click and drag to rotate the visualization in three dimensions
-    - Observe how different angles reveal the complex structure of logic gates
-    - Study the spatial relationships between different wavelength-sensitive regions
-    - Analyze the geometric arrangement of computational elements
-    - Explore the laser path trajectories from various perspectives
-    - Understand the rotational symmetry of the processing elements
+    ### Implementation Overview
 
-    🔍 **Detailed Inspection**
-    - Hover over gates to examine wavelength-specific information
-    - Study the refraction patterns created by different logic operations
-    - Analyze the spatial distribution of computational elements
-    - Observe the relationships between adjacent processing nodes
-    - Investigate the laser focusing and beam paths
-    - Examine the surface topology of the computational disc
+    The Blu-ray-based proof of concept system demonstrates several key features:
 
+    1. **Modified Optical Media**
+       - Custom surface patterns for logic operations
+       - Wavelength-selective structures
+       - Holographic data encoding
+       - Integrated processing paths
+
+    2. **Seven-Gate Logic System**
+       The system implements seven fundamental Boolean operations:
+       - AND Gate: Activated by 400nm wavelength
+       - OR Gate: Activated by 450nm wavelength
+       - NOT Gate: Activated by 500nm wavelength
+       - XOR Gate: Activated by 550nm wavelength
+       - NAND Gate: Activated by 600nm wavelength
+       - NOR Gate: Activated by 650nm wavelength
+       - XNOR Gate: Activated by 700nm wavelength
+
+    3. **Processing Mechanism**
+       - Rotational scanning for sequential operations
+       - Multi-wavelength laser system
+       - Parallel processing through multiple read heads
+       - Real-time computation through optical interference
+
+    ### Interactive Disc Visualization
+
+    Below is an interactive visualization of our optical computing disc concept, showing:
+    - Logic gate positions and wavelength interactions
+    - Holographic interference patterns
+    - Laser path trajectories
+    - Processing zone layout
+    """)
+
+    # Create and display the disc visualization
+    fig_disc = create_disc_visualization()
+    st.plotly_chart(fig_disc, use_container_width=True)
+
+    st.markdown("""
     ### Technical Implementation Notes
 
-    The system demonstrates several key principles:
+    The Blu-ray proof of concept demonstrates several key principles:
 
     1. **Optical Logic Implementation**
-    Light-based computation offers unique advantages:
-    - Inherent parallelism through wavelength and spatial multiplexing
-    - Minimal heat generation due to photonic operation
-    - Ultra-high speed signal propagation through optical paths
-    - Natural support for analog and digital computation
-    - Efficient implementation of complex mathematical operations
-    - Robust error correction through redundant encoding
+       - Direct hardware implementation of Boolean operations
+       - Wavelength-multiplexed processing
+       - Parallel computation capability
+       - Error detection through interference patterns
 
-    2. **Physical Computing Architecture**
-    The system leverages fundamental physical principles:
-    - Direct implementation of logic through optical interference
-    - Exploitation of nonlinear optical effects
-    - Precise control of phase relationships
-    - Multi-dimensional data encoding
-    - Advanced signal processing techniques
-    - Quantum-inspired computational methods
+    2. **Scalability Considerations**
+       - Multiple laser wavelengths for increased parallelism
+       - Enhanced surface patterns for higher gate density
+       - Multi-layer disc potential
+       - Advanced error correction methods
 
-    3. **Scalability and Integration**
-    Future development paths include:
-    - Multi-layer disc structures for increased density
-    - Advanced material integration for enhanced performance
-    - Extended wavelength range for greater parallelism
-    - Enhanced processing density through improved fabrication
-    - Hybrid integration with electronic systems
-    - Novel architectural approaches for specific applications
+    3. **Future Integration Path**
+       This proof of concept provides a stepping stone toward the full 3D lattice architecture by:
+       - Validating optical logic principles
+       - Demonstrating wavelength-selective operations
+       - Proving holographic data processing
+       - Establishing manufacturing techniques
     """)
 
 if __name__ == "__main__":
