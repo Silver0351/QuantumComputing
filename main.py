@@ -24,10 +24,11 @@ from components.plasma_system import render_plasma_system
 from components.holographic_storage import render_holographic_storage
 from components.hatori_tensor_axioms import render_hatori_axioms
 from components.algorithmic_hologram_design import render_algorithmic_hologram
+from components.optical_computing import render_optical_computing  # Add new import
 
 # Initialize session state if needed
 if 'active_tab' not in st.session_state:
-    st.session_state.active_tab = 'Home'
+    st.session_state.active_tab = 'home'
 if 'metrics_manager' not in st.session_state:
     st.session_state.metrics_manager = MetricsManager()
 
@@ -103,6 +104,8 @@ def main():
             st.session_state.active_tab = "Holographic Storage"
         if st.sidebar.button("🎨 Algorithmic Hologram Design", key="nav_alg_hologram"):
             st.session_state.active_tab = "Algorithmic Hologram Design"
+        if st.sidebar.button("💻 Optical Computing", key="nav_optical"):  # Add new button
+            st.session_state.active_tab = "Optical Computing"
         if st.sidebar.button("🔮 Hatori Tensor Axioms", key="nav_hatori"):
             st.session_state.active_tab = "Hatori Tensor Axioms"
         if st.sidebar.button("🔐 Hash Decomposition", key="nav_hash"):
@@ -154,6 +157,8 @@ def main():
             render_holographic_storage()
         elif st.session_state.active_tab == "Algorithmic Hologram Design":
             render_algorithmic_hologram()
+        elif st.session_state.active_tab == "Optical Computing":  # Add new section
+            render_optical_computing()
         elif st.session_state.active_tab == "Hatori Tensor Axioms":
             render_hatori_axioms()
         elif st.session_state.active_tab == "Hash Decomposition":
