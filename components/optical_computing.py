@@ -22,7 +22,12 @@ def create_holographic_pattern(size: int = 100) -> np.ndarray:
 
     # Normalize and threshold the pattern
     pattern = (pattern - pattern.min()) / (pattern.max() - pattern.min())
-    pattern = (pattern > 0.5).astype(float)  # Create sharper black/white contrast
+
+    # Create center hole mask
+    hole_mask = R > 0.2
+
+    # Apply center hole and create sharp contrast
+    pattern = (pattern > 0.5).astype(float) * hole_mask
 
     return pattern
 
@@ -156,8 +161,7 @@ def create_disc_visualization() -> go.Figure:
 
     # Generate and resize holographic pattern
     pattern = create_holographic_pattern(200)  # Higher resolution pattern
-    zoom_factor = x.shape[0] / pattern.shape[0]
-    pattern_resized = zoom(pattern, zoom_factor, order=1)  # Better interpolation
+    pattern_resized = zoom(pattern, x.shape[0] / pattern.shape[0], order=1)  # Better interpolation
 
     # Add disc surface with enhanced pattern
     fig.add_trace(go.Surface(
