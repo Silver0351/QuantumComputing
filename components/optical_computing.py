@@ -103,26 +103,51 @@ def create_disc_visualization() -> go.Figure:
 def render_optical_computing():
     """Render the optical computing concept section"""
     st.markdown("""
-    # 🔷 Optical Computing Using Blu-ray Technology
+    # 🔷 Optical Computing Using Advanced Photonic Structures
 
     In the realm of next-generation computing architectures, we're exploring an innovative approach 
-    that transforms conventional Blu-ray technology into a sophisticated optical computing platform. 
-    This groundbreaking concept leverages the physical properties of light and the precision of 
-    optical storage media to perform complex computational tasks.
+    that transforms conventional optical technology into a sophisticated computing platform. This 
+    groundbreaking concept leverages the physical properties of light, thin film interference, and 
+    3D lattice structures to perform complex computational tasks while simultaneously serving as a 
+    storage medium.
 
-    ## The Foundation: Reimagining Blu-ray Technology
+    ## The Foundation: Advanced Photonic Computing Architecture
 
-    Traditional Blu-ray discs, primarily known for data storage, possess untapped potential for 
-    computational processing. By carefully engineering the disc's surface with specialized refractive 
-    patterns, we can create a system where light itself becomes the medium for computation. Each 
-    microscopic structure on the disc can function as a logic gate, activated by specific 
-    wavelengths of light, enabling a new paradigm in optical computing.
+    ### 3D Lattice Structure Implementation
+
+    Our system extends beyond traditional 2D optical computing by implementing a sophisticated 3D 
+    lattice architecture using thin films. This revolutionary approach creates a volumetric 
+    computing environment where:
+
+    1. **Layered Processing Units**
+       The system utilizes multiple layers of thin films and graphene to create a 3D computational 
+       matrix. Each layer acts as both a storage medium and processing unit, with carefully designed 
+       interference patterns enabling complex operations. The layered structure allows for:
+       - Vertical integration of computing elements
+       - Enhanced data density through volumetric storage
+       - Parallel processing across multiple layers
+       - Dynamic reconfiguration of computational pathways
+
+    2. **Holographic Pattern Integration**
+       Within the 3D lattice, we implement clusters of seven spherical processing nodes, each 
+       corresponding to a fundamental Boolean operation. These clusters:
+       - Form interconnected processing networks
+       - Enable seamless transitions between operations
+       - Support parallel computation through spatial multiplexing
+       - Maintain quantum-like coherence in classical operations
+
+    3. **Thin Film Interference Processing**
+       The system leverages thin film interference patterns to:
+       - Create precise optical pathways for computation
+       - Store data in interference patterns
+       - Enable wavelength-selective operations
+       - Implement dynamic reconfiguration of logic gates
 
     ### Quantum-Inspired Architecture
 
     Our system draws inspiration from quantum computing principles while operating in the classical 
-    domain. The disc's surface is engineered with precise patterns that can manipulate light in ways 
-    that mirror quantum operations. This approach offers several unique advantages:
+    domain. The 3D lattice structure is engineered with precise patterns that can manipulate light 
+    in ways that mirror quantum operations:
 
     1. **Wavelength-Based Logic Gates**
        The system utilizes seven distinct wavelengths of light, each corresponding to a fundamental 
@@ -152,32 +177,46 @@ def render_optical_computing():
        interference-based computations. This approach allows for the implementation of 
        quantum-inspired algorithms while using conventional optical components.
 
-    ### Advanced Features and Capabilities
+    ### Advanced Implementation Features
 
     Our proof-of-concept demonstrates several sophisticated features:
 
-    1. **Dynamic Processing Through Rotation**
+    1. **Dual-Purpose Architecture**
+       The system uniquely combines storage and processing capabilities:
+       - Storage through holographic interference patterns
+       - Processing through wavelength-selective operations
+       - Simultaneous read/write and compute operations
+       - Dynamic allocation of resources between storage and processing
+
+    2. **3D Lattice Integration**
+       The lattice structure enables:
+       - Volumetric data storage
+       - Multi-path processing
+       - Enhanced error correction through redundancy
+       - Scalable architecture for increased complexity
+
+    3. **Dynamic Processing Through Rotation**
        The disc's rotation enables sequential processing of logic operations, with each revolution 
        potentially handling multiple computational cycles. The speed of rotation can be adjusted to 
        optimize processing efficiency, while multiple read/write heads could enable parallel 
        processing capabilities. This mechanical-optical synchronization creates a unique computational 
        paradigm that leverages both spatial and temporal dimensions.
 
-    2. **Holographic Data Processing**
+    4. **Holographic Data Processing**
        By utilizing the three-dimensional nature of light propagation, our system can process 
        information in ways that traditional electronic computers cannot. Light interference patterns 
        create holographic computational spaces, allowing for more complex operations per physical unit 
        of space. This approach enables the implementation of sophisticated algorithms through the 
        manipulation of optical wavefronts and phase relationships.
 
-    3. **Wavelength Multiplexing**
+    5. **Wavelength Multiplexing**
        The system's ability to process multiple wavelengths simultaneously opens possibilities for 
        parallel computation. Different logical operations can be performed concurrently using 
        different wavelengths of light, potentially increasing computational throughput. The precise 
        control over wavelength-dependent responses enables the creation of complex, multi-layered 
        computational structures within a single disc.
 
-    4. **Adaptive Feedback Systems**
+    6. **Adaptive Feedback Systems**
        Our design incorporates real-time monitoring and feedback mechanisms to maintain optimal 
        performance. Advanced sensors track the intensity and phase of light signals throughout the 
        system, enabling dynamic adjustments to compensate for environmental variations or mechanical 
