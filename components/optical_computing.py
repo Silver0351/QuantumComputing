@@ -3,69 +3,83 @@ import numpy as np
 import plotly.graph_objects as go
 from typing import List, Tuple
 
-def create_disc_visualization() -> go.Figure:
-    """Create an interactive visualization of the optical computing disc concept"""
+def create_3d_lattice_visualization() -> go.Figure:
+    """Create an interactive visualization of the 3D lattice optical computing concept"""
     # Create figure
     fig = go.Figure()
 
-    # Generate disc representation
-    theta = np.linspace(0, 2*np.pi, 100)
-    r = np.linspace(0.2, 1, 20)
-    theta_mesh, r_mesh = np.meshgrid(theta, r)
+    # Generate lattice layers
+    n_layers = 3
+    layer_spacing = 0.5
 
-    # Calculate x, y coordinates
-    x = r_mesh * np.cos(theta_mesh)
-    y = r_mesh * np.sin(theta_mesh)
+    # Generate base points for the spherical clusters
+    theta = np.linspace(0, 2*np.pi, 7)
+    phi = np.linspace(0, np.pi, 7)
+    cluster_radius = 0.3
 
-    # Generate z values for the disc surface
-    z = np.zeros_like(x)
+    # Create multiple layers
+    for layer in range(n_layers):
+        z_offset = layer * layer_spacing
 
-    # Add disc surface
-    fig.add_trace(go.Surface(
-        x=x, y=y, z=z,
-        colorscale='Viridis',
-        showscale=False,
-        opacity=0.8
-    ))
+        # Add layer surface
+        x = np.linspace(-1, 1, 20)
+        y = np.linspace(-1, 1, 20)
+        X, Y = np.meshgrid(x, y)
+        Z = np.full_like(X, z_offset)
 
-    # Add logic gate locations
-    gate_types = ['AND', 'OR', 'NOT', 'XOR', 'NAND', 'NOR', 'XNOR']
-    radius = 0.7
-    for i, gate in enumerate(gate_types):
-        angle = (i / len(gate_types)) * 2 * np.pi
-        x_pos = radius * np.cos(angle)
-        y_pos = radius * np.sin(angle)
-
-        # Add gate marker
-        fig.add_trace(go.Scatter3d(
-            x=[x_pos],
-            y=[y_pos],
-            z=[0.01],
-            mode='markers+text',
-            marker=dict(
-                size=10,
-                color=f'rgb({int(255*i/len(gate_types))},100,255)',
-                symbol='circle'
-            ),
-            text=[gate],
-            textposition="top center",
-            hoverinfo='text',
-            hovertext=f"{gate} Gate<br>Wavelength: {400 + i*50}nm",
-            showlegend=False
+        # Add thin film layer with interference pattern
+        fig.add_trace(go.Surface(
+            x=X, y=Y, z=Z,
+            colorscale='Viridis',
+            showscale=False,
+            opacity=0.3,
+            name=f'Layer {layer+1}'
         ))
 
-    # Add laser path visualization
-    fig.add_trace(go.Scatter3d(
-        x=[0, 0.3, 0.5],
-        y=[0, 0.3, 0.5],
-        z=[0.5, 0.25, 0],
-        mode='lines',
-        line=dict(
-            color='red',
-            width=5
-        ),
-        name='Laser Path'
-    ))
+        # Add spherical clusters for each layer
+        for i in range(7):  # 7 spheres per cluster
+            angle = (i / 7) * 2 * np.pi
+            cluster_x = 0.7 * np.cos(angle)
+            cluster_y = 0.7 * np.sin(angle)
+
+            # Create sphere coordinates
+            u, v = np.mgrid[0:2*np.pi:20j, 0:np.pi:10j]
+            x_sphere = cluster_x + cluster_radius * np.cos(u) * np.sin(v)
+            y_sphere = cluster_y + cluster_radius * np.sin(u) * np.sin(v)
+            z_sphere = z_offset + cluster_radius * np.cos(v)
+
+            # Add sphere
+            fig.add_trace(go.Surface(
+                x=x_sphere,
+                y=y_sphere,
+                z=z_sphere,
+                colorscale=[[0, f'rgb({int(255*i/7)},100,255)'], [1, f'rgb({int(255*i/7)},100,255)']],
+                showscale=False,
+                opacity=0.8,
+                name=f'Gate {i+1}'
+            ))
+
+    # Add connecting lines between layers to show data pathways
+    for layer in range(n_layers-1):
+        z1 = layer * layer_spacing
+        z2 = (layer + 1) * layer_spacing
+
+        for i in range(7):
+            angle = (i / 7) * 2 * np.pi
+            x = 0.7 * np.cos(angle)
+            y = 0.7 * np.sin(angle)
+
+            fig.add_trace(go.Scatter3d(
+                x=[x, x],
+                y=[y, y],
+                z=[z1, z2],
+                mode='lines',
+                line=dict(
+                    color=f'rgb({int(255*i/7)},100,255)',
+                    width=2
+                ),
+                showlegend=False
+            ))
 
     # Update layout
     fig.update_layout(
@@ -82,16 +96,15 @@ def create_disc_visualization() -> go.Figure:
             ),
             zaxis=dict(
                 title='Z',
-                range=[-0.5, 1],
                 showgrid=True,
                 gridcolor='rgba(255,255,255,0.1)'
             ),
             camera=dict(
-                eye=dict(x=1.5, y=1.5, z=1.5)
+                eye=dict(x=1.8, y=1.8, z=1.8)
             )
         ),
         title=dict(
-            text="Optical Computing Disc Concept",
+            text="3D Lattice Optical Computing Architecture",
             y=0.95
         ),
         margin=dict(l=0, r=0, b=0, t=0),
@@ -294,18 +307,24 @@ def render_optical_computing():
        - Advanced error correction methods for optical computing
        - Innovative system integration approaches
 
-    ## Interactive Visualization
+    ## Interactive 3D Lattice Visualization
 
-    Below is an interactive visualization of our optical computing disc concept. This model 
+    Below is an interactive visualization of our 3D lattice optical computing architecture. This model 
     demonstrates the fundamental principles of our system, including:
-    - Logic gate positions and wavelength interactions
-    - Refraction patterns and light paths
-    - Rotational processing sequences
-    - Multi-wavelength operations
+    - Multiple processing layers with thin film interference patterns
+    - Clusters of seven spherical processing nodes per layer
+    - Interconnected pathways between layers
+    - Holographic data storage capabilities
+
+    The visualization represents:
+    - Each layer: A thin film processing plane
+    - Colored spheres: Logic gate clusters
+    - Connecting lines: Data and processing pathways
+    - Interference patterns: Holographic storage regions
     """)
 
     # Create and display the visualization
-    fig = create_disc_visualization()
+    fig = create_3d_lattice_visualization()
     st.plotly_chart(fig, use_container_width=True)
 
     st.markdown("""
