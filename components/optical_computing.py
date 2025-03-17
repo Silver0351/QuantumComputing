@@ -1,7 +1,6 @@
 import streamlit as st
 import numpy as np
 import plotly.graph_objects as go
-from typing import List, Tuple
 from scipy.ndimage import zoom
 
 def create_holographic_pattern(size: int = 100) -> np.ndarray:
@@ -15,19 +14,13 @@ def create_holographic_pattern(size: int = 100) -> np.ndarray:
     Theta = np.arctan2(Y, X)
 
     # Generate pattern using trigonometric functions to mimic the image
-    # Increased frequency and adjusted phase for sharper pattern
     pattern = np.sin(8 * Theta) * np.cos(6 * np.pi * R) + \
              np.cos(12 * Theta) * np.sin(4 * np.pi * R) + \
              np.sin(6 * Theta) * np.cos(10 * np.pi * R)
 
     # Normalize and threshold the pattern
     pattern = (pattern - pattern.min()) / (pattern.max() - pattern.min())
-
-    # Create center hole mask
-    hole_mask = R > 0.2
-
-    # Apply center hole and create sharp contrast
-    pattern = (pattern > 0.5).astype(float) * hole_mask
+    pattern = (pattern > 0.5).astype(float)
 
     return pattern
 
@@ -159,15 +152,10 @@ def create_disc_visualization() -> go.Figure:
     y = r_mesh * np.sin(theta_mesh)
     z = np.zeros_like(x)
 
-    # Generate and resize holographic pattern with higher resolution
-    pattern = create_holographic_pattern(200)  # Higher resolution pattern
-    pattern_resized = zoom(pattern, x.shape[0] / pattern.shape[0], order=1)  # Better interpolation
-
-    # Add disc surface with enhanced pattern
+    # Add disc surface with solid color
     fig.add_trace(go.Surface(
         x=x, y=y, z=z,
-        surfacecolor=pattern_resized,
-        colorscale=[[0, 'black'], [1, 'white']],
+        colorscale=[[0, 'rgb(50,50,50)'], [1, 'rgb(70,70,70)']],  # Dark gray surface
         showscale=False,
         opacity=0.9  # Slightly increased opacity for better contrast
     ))
