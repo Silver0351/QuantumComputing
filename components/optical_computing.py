@@ -17,8 +17,12 @@ def create_holographic_pattern(size: int = 100) -> np.ndarray:
     # Generate pattern using trigonometric functions to mimic the image
     # Increased frequency and adjusted phase for sharper pattern
     pattern = np.sin(8 * Theta) * np.cos(6 * np.pi * R) + \
-             np.sin(4 * Theta) * np.cos(8 * np.pi * R)
-    pattern = (pattern > 0).astype(float)  # Convert to binary pattern
+             np.cos(12 * Theta) * np.sin(4 * np.pi * R) + \
+             np.sin(6 * Theta) * np.cos(10 * np.pi * R)
+
+    # Normalize and threshold the pattern
+    pattern = (pattern - pattern.min()) / (pattern.max() - pattern.min())
+    pattern = (pattern > 0.5).astype(float)  # Create sharper black/white contrast
 
     return pattern
 
@@ -140,34 +144,31 @@ def create_disc_visualization() -> go.Figure:
     # Create figure
     fig = go.Figure()
 
-    # Generate disc representation
-    theta = np.linspace(0, 2*np.pi, 100)
-    r = np.linspace(0.2, 1, 20)
+    # Generate disc representation with higher resolution
+    theta = np.linspace(0, 2*np.pi, 200)  # Increased resolution
+    r = np.linspace(0.2, 1, 100)  # Increased resolution
     theta_mesh, r_mesh = np.meshgrid(theta, r)
 
     # Calculate x, y coordinates
     x = r_mesh * np.cos(theta_mesh)
     y = r_mesh * np.sin(theta_mesh)
-
-    # Generate z values for the disc surface
     z = np.zeros_like(x)
 
-    # Add disc surface with holographic pattern
-    pattern = create_holographic_pattern(100)
-    # Resize pattern to match disc dimensions
+    # Generate and resize holographic pattern
+    pattern = create_holographic_pattern(200)  # Higher resolution pattern
     zoom_factor = x.shape[0] / pattern.shape[0]
-    pattern_resized = zoom(pattern, zoom_factor)
+    pattern_resized = zoom(pattern, zoom_factor, order=1)  # Better interpolation
 
-    # Add disc surface
+    # Add disc surface with enhanced pattern
     fig.add_trace(go.Surface(
         x=x, y=y, z=z,
         surfacecolor=pattern_resized,
         colorscale=[[0, 'black'], [1, 'white']],
         showscale=False,
-        opacity=0.8
+        opacity=0.9  # Slightly increased opacity for better contrast
     ))
 
-    # Add logic gate locations
+    # Add logic gate locations with improved visibility
     gate_types = ['AND', 'OR', 'NOT', 'XOR', 'NAND', 'NOR', 'XNOR']
     radius = 0.7
     for i, gate in enumerate(gate_types):
@@ -175,25 +176,27 @@ def create_disc_visualization() -> go.Figure:
         x_pos = radius * np.cos(angle)
         y_pos = radius * np.sin(angle)
 
-        # Add gate marker
+        # Add gate marker with enhanced visibility
         fig.add_trace(go.Scatter3d(
             x=[x_pos],
             y=[y_pos],
-            z=[0.01],
+            z=[0.02],  # Slightly raised for better visibility
             mode='markers+text',
             marker=dict(
-                size=10,
+                size=12,  # Increased size
                 color=f'rgb({int(255*i/len(gate_types))},100,255)',
-                symbol='circle'
+                symbol='circle',
+                line=dict(color='white', width=1)  # Added white outline
             ),
             text=[gate],
             textposition="top center",
+            textfont=dict(size=12, color='white'),  # Enhanced text visibility
             hoverinfo='text',
             hovertext=f"{gate} Gate<br>Wavelength: {400 + i*50}nm",
             showlegend=False
         ))
 
-    # Add laser path visualization
+    # Add enhanced laser path visualization
     fig.add_trace(go.Scatter3d(
         x=[0, 0.3, 0.5],
         y=[0, 0.3, 0.5],
@@ -201,40 +204,49 @@ def create_disc_visualization() -> go.Figure:
         mode='lines',
         line=dict(
             color='red',
-            width=5
+            width=6  # Increased width
         ),
         name='Laser Path'
     ))
 
-    # Update layout
+    # Update layout with improved aesthetics
     fig.update_layout(
         scene=dict(
             xaxis=dict(
                 title='X',
                 showgrid=True,
-                gridcolor='rgba(255,255,255,0.1)'
+                gridcolor='rgba(255,255,255,0.1)',
+                showbackground=True,
+                backgroundcolor='rgba(0,0,0,0.95)'
             ),
             yaxis=dict(
                 title='Y',
                 showgrid=True,
-                gridcolor='rgba(255,255,255,0.1)'
+                gridcolor='rgba(255,255,255,0.1)',
+                showbackground=True,
+                backgroundcolor='rgba(0,0,0,0.95)'
             ),
             zaxis=dict(
                 title='Z',
                 range=[-0.5, 1],
                 showgrid=True,
-                gridcolor='rgba(255,255,255,0.1)'
+                gridcolor='rgba(255,255,255,0.1)',
+                showbackground=True,
+                backgroundcolor='rgba(0,0,0,0.95)'
             ),
             camera=dict(
-                eye=dict(x=1.5, y=1.5, z=1.5)
+                eye=dict(x=1.5, y=1.5, z=1.5),
+                up=dict(x=0, y=0, z=1)
             )
         ),
         title=dict(
             text="Optical Computing Disc Concept",
-            y=0.95
+            y=0.95,
+            font=dict(size=24)
         ),
-        margin=dict(l=0, r=0, b=0, t=0),
-        showlegend=False
+        margin=dict(l=0, r=0, b=0, t=40),
+        showlegend=False,
+        template="plotly_dark"  # Enhanced dark theme
     )
 
     return fig
@@ -363,37 +375,96 @@ def render_optical_computing():
 
     ### Implementation Overview
 
-    The Blu-ray-based proof of concept system demonstrates several key features:
+    Our Blu-ray-based proof of concept leverages existing optical technology while introducing novel 
+    modifications for computational purposes. This system serves as a bridge between current 
+    technology and our envisioned 3D lattice architecture.
 
-    1. **Modified Optical Media**
-       - Custom surface patterns for logic operations
-       - Wavelength-selective structures
-       - Holographic data encoding
-       - Integrated processing paths
+    1. **Modified Optical Media Structure**
+       The system employs a specially modified Blu-ray disc featuring:
+       - Nanoscale diffraction gratings for logic operations
+       - Wavelength-selective photonic crystals
+       - Multi-layer holographic encoding regions
+       - Integrated optical waveguides
+       - Phase-sensitive interference zones
+       - Error correction patterns
+       - Quantum-inspired computational pathways
 
-    2. **Seven-Gate Logic System**
-       The system implements seven fundamental Boolean operations:
-       - AND Gate: Activated by 400nm wavelength
-       - OR Gate: Activated by 450nm wavelength
-       - NOT Gate: Activated by 500nm wavelength
-       - XOR Gate: Activated by 550nm wavelength
-       - NAND Gate: Activated by 600nm wavelength
-       - NOR Gate: Activated by 650nm wavelength
-       - XNOR Gate: Activated by 700nm wavelength
+    2. **Seven-Gate Logic System Implementation**
+       The system implements seven fundamental Boolean operations through wavelength-specific 
+       structures:
 
-    3. **Processing Mechanism**
-       - Rotational scanning for sequential operations
-       - Multi-wavelength laser system
-       - Parallel processing through multiple read heads
-       - Real-time computation through optical interference
+       a) **AND Gate (400nm)**
+          - Utilizes constructive interference for binary multiplication
+          - Implements threshold-based activation
+          - Features built-in noise reduction
+
+       b) **OR Gate (450nm)**
+          - Employs parallel optical pathways
+          - Combines multiple input signals
+          - Includes signal amplification regions
+
+       c) **NOT Gate (500nm)**
+          - Uses phase inversion principles
+          - Incorporates optical isolation
+          - Features automatic signal normalization
+
+       d) **XOR Gate (550nm)**
+          - Implements interference-based comparison
+          - Utilizes dual-path phase detection
+          - Includes balance compensation
+
+       e) **NAND Gate (600nm)**
+          - Combines AND operation with phase inversion
+          - Features enhanced noise immunity
+          - Includes redundant processing paths
+
+       f) **NOR Gate (650nm)**
+          - Integrates OR operation with signal inversion
+          - Employs parallel processing channels
+          - Contains error checking mechanisms
+
+       g) **XNOR Gate (700nm)**
+          - Implements equality comparison
+          - Features phase-sensitive detection
+          - Includes signal verification paths
+
+    3. **Advanced Processing Mechanisms**
+       The system incorporates sophisticated processing features:
+
+       a) **Rotational Processing**
+          - Variable speed operation for different computational needs
+          - Multiple processing zones per revolution
+          - Synchronized multi-track operations
+          - Dynamic speed adjustment based on complexity
+
+       b) **Multi-wavelength System**
+          - Parallel operation of different logic gates
+          - Wavelength multiplexing for increased throughput
+          - Spectral isolation between channels
+          - Cross-talk suppression mechanisms
+
+       c) **Real-time Computation**
+          - Direct optical interference processing
+          - Phase-sensitive detection systems
+          - Adaptive error correction
+          - Dynamic reconfiguration capabilities
 
     ### Interactive Disc Visualization
 
-    Below is an interactive visualization of our optical computing disc concept, showing:
-    - Logic gate positions and wavelength interactions
-    - Holographic interference patterns
-    - Laser path trajectories
-    - Processing zone layout
+    Below is an interactive visualization demonstrating our optical computing disc concept. The 
+    visualization showcases:
+    - Precise positioning of logic gates for optimal operation
+    - Holographic interference patterns enabling computation
+    - Multi-wavelength laser interaction paths
+    - Processing zone organization and layout
+    - Gate activation sequences
+    - Data flow pathways
+
+    Key interaction features:
+    - Rotate the view to examine the disc structure
+    - Hover over gates to see wavelength information
+    - Observe laser path trajectories
+    - Explore the holographic pattern distribution
     """)
 
     # Create and display the disc visualization
@@ -403,26 +474,36 @@ def render_optical_computing():
     st.markdown("""
     ### Technical Implementation Notes
 
-    The Blu-ray proof of concept demonstrates several key principles:
+    The Blu-ray proof of concept demonstrates several sophisticated principles:
 
-    1. **Optical Logic Implementation**
-       - Direct hardware implementation of Boolean operations
-       - Wavelength-multiplexed processing
-       - Parallel computation capability
-       - Error detection through interference patterns
+    1. **Advanced Optical Logic Implementation**
+       The system achieves computation through:
+       - Wavelength-multiplexed Boolean operations
+       - Phase-sensitive interference detection
+       - Multi-layer holographic processing
+       - Parallel gate activation
+       - Real-time error correction
+       - Dynamic reconfiguration capabilities
+       - Quantum-inspired computational methods
 
-    2. **Scalability Considerations**
-       - Multiple laser wavelengths for increased parallelism
-       - Enhanced surface patterns for higher gate density
-       - Multi-layer disc potential
-       - Advanced error correction methods
+    2. **Scalability and Performance Considerations**
+       The system's architecture supports:
+       - Multiple simultaneous wavelength operations
+       - Enhanced processing density through layering
+       - Sophisticated error detection and correction
+       - Adaptive performance optimization
+       - Dynamic resource allocation
+       - Future expansion capabilities
 
-    3. **Future Integration Path**
-       This proof of concept provides a stepping stone toward the full 3D lattice architecture by:
-       - Validating optical logic principles
-       - Demonstrating wavelength-selective operations
-       - Proving holographic data processing
-       - Establishing manufacturing techniques
+    3. **Integration and Future Development Path**
+       This proof of concept establishes:
+       - Fundamental optical computing principles
+       - Wavelength-selective logic operations
+       - Holographic data processing methods
+       - Advanced manufacturing techniques
+       - System integration approaches
+       - Scaling strategies for future implementations
+       - Transition pathway to full 3D lattice architecture
     """)
 
 if __name__ == "__main__":
