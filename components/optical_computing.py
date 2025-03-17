@@ -3,7 +3,7 @@ import numpy as np
 import plotly.graph_objects as go
 from typing import List, Tuple
 
-def create_holographic_pattern(size: int = 20) -> np.ndarray:
+def create_holographic_pattern(size: int = 100) -> np.ndarray:
     """Create a holographic interference pattern similar to the reference image"""
     x = np.linspace(-1, 1, size)
     y = np.linspace(-1, 1, size)
@@ -14,7 +14,9 @@ def create_holographic_pattern(size: int = 20) -> np.ndarray:
     Theta = np.arctan2(Y, X)
 
     # Generate pattern using trigonometric functions to mimic the image
-    pattern = np.sin(7 * Theta) * np.cos(5 * np.pi * R)
+    # Increased frequency and adjusted phase for sharper pattern
+    pattern = np.sin(8 * Theta) * np.cos(6 * np.pi * R) + \
+             np.sin(4 * Theta) * np.cos(8 * np.pi * R)
     pattern = (pattern > 0).astype(float)  # Convert to binary pattern
 
     return pattern
@@ -28,16 +30,16 @@ def create_3d_lattice_visualization() -> go.Figure:
     n_layers = 3
     layer_spacing = 0.5
 
-    # Generate holographic pattern
-    pattern = create_holographic_pattern(40)
+    # Generate holographic pattern with higher resolution
+    pattern = create_holographic_pattern(100)
 
     # Create multiple layers
     for layer in range(n_layers):
         z_offset = layer * layer_spacing
 
         # Add layer surface with holographic pattern
-        x = np.linspace(-1, 1, 40)
-        y = np.linspace(-1, 1, 40)
+        x = np.linspace(-1, 1, 100)
+        y = np.linspace(-1, 1, 100)
         X, Y = np.meshgrid(x, y)
         Z = np.full_like(X, z_offset)
 
@@ -59,13 +61,13 @@ def create_3d_lattice_visualization() -> go.Figure:
             cluster_x = 0.7 * np.cos(angle)
             cluster_y = 0.7 * np.sin(angle)
 
-            # Create sphere coordinates
-            u, v = np.mgrid[0:2*np.pi:20j, 0:np.pi:10j]
+            # Create sphere coordinates with higher resolution
+            u, v = np.mgrid[0:2*np.pi:40j, 0:np.pi:20j]
             x_sphere = cluster_x + 0.3 * np.cos(u) * np.sin(v)
             y_sphere = cluster_y + 0.3 * np.sin(u) * np.sin(v)
             z_sphere = z_offset + 0.3 * np.cos(v)
 
-            # Add sphere
+            # Add sphere with improved rendering
             fig.add_trace(go.Surface(
                 x=x_sphere,
                 y=y_sphere,
@@ -98,7 +100,7 @@ def create_3d_lattice_visualization() -> go.Figure:
                 showlegend=False
             ))
 
-    # Update layout
+    # Update layout with improved camera position and lighting
     fig.update_layout(
         scene=dict(
             xaxis=dict(
@@ -117,8 +119,10 @@ def create_3d_lattice_visualization() -> go.Figure:
                 gridcolor='rgba(255,255,255,0.1)'
             ),
             camera=dict(
-                eye=dict(x=1.8, y=1.8, z=1.8)
-            )
+                eye=dict(x=1.8, y=1.8, z=1.8),
+                up=dict(x=0, y=0, z=1)
+            ),
+            aspectmode='cube'
         ),
         title=dict(
             text="3D Lattice Optical Computing Architecture",
