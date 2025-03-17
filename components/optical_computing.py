@@ -3,6 +3,22 @@ import numpy as np
 import plotly.graph_objects as go
 from typing import List, Tuple
 
+def create_holographic_pattern(size: int = 20) -> np.ndarray:
+    """Create a holographic interference pattern similar to the reference image"""
+    x = np.linspace(-1, 1, size)
+    y = np.linspace(-1, 1, size)
+    X, Y = np.meshgrid(x, y)
+
+    # Create radial component
+    R = np.sqrt(X**2 + Y**2)
+    Theta = np.arctan2(Y, X)
+
+    # Generate pattern using trigonometric functions to mimic the image
+    pattern = np.sin(7 * Theta) * np.cos(5 * np.pi * R)
+    pattern = (pattern > 0).astype(float)  # Convert to binary pattern
+
+    return pattern
+
 def create_3d_lattice_visualization() -> go.Figure:
     """Create an interactive visualization of the 3D lattice optical computing concept"""
     # Create figure
@@ -12,25 +28,26 @@ def create_3d_lattice_visualization() -> go.Figure:
     n_layers = 3
     layer_spacing = 0.5
 
-    # Generate base points for the spherical clusters
-    theta = np.linspace(0, 2*np.pi, 7)
-    phi = np.linspace(0, np.pi, 7)
-    cluster_radius = 0.3
+    # Generate holographic pattern
+    pattern = create_holographic_pattern(40)
 
     # Create multiple layers
     for layer in range(n_layers):
         z_offset = layer * layer_spacing
 
-        # Add layer surface
-        x = np.linspace(-1, 1, 20)
-        y = np.linspace(-1, 1, 20)
+        # Add layer surface with holographic pattern
+        x = np.linspace(-1, 1, 40)
+        y = np.linspace(-1, 1, 40)
         X, Y = np.meshgrid(x, y)
         Z = np.full_like(X, z_offset)
 
         # Add thin film layer with interference pattern
         fig.add_trace(go.Surface(
-            x=X, y=Y, z=Z,
-            colorscale='Viridis',
+            x=X,
+            y=Y,
+            z=Z,
+            surfacecolor=pattern,
+            colorscale=[[0, 'black'], [1, 'white']],
             showscale=False,
             opacity=0.3,
             name=f'Layer {layer+1}'
@@ -44,9 +61,9 @@ def create_3d_lattice_visualization() -> go.Figure:
 
             # Create sphere coordinates
             u, v = np.mgrid[0:2*np.pi:20j, 0:np.pi:10j]
-            x_sphere = cluster_x + cluster_radius * np.cos(u) * np.sin(v)
-            y_sphere = cluster_y + cluster_radius * np.sin(u) * np.sin(v)
-            z_sphere = z_offset + cluster_radius * np.cos(v)
+            x_sphere = cluster_x + 0.3 * np.cos(u) * np.sin(v)
+            y_sphere = cluster_y + 0.3 * np.sin(u) * np.sin(v)
+            z_sphere = z_offset + 0.3 * np.cos(v)
 
             # Add sphere
             fig.add_trace(go.Surface(
