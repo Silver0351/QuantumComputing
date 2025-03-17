@@ -138,6 +138,20 @@ def render_optical_computing():
        The rotation itself becomes part of the computational process, creating a unique fusion of 
        mechanical and optical computing.
 
+    3. **Advanced Signal Processing**
+       Our system employs sophisticated optical interference patterns to process multiple signals 
+       simultaneously. Each logic gate's response varies based on the wavelength of incident light, 
+       creating a multi-dimensional computation space. The interference patterns generated during 
+       operation can be precisely controlled to implement complex logical operations, while the 
+       disc's rotation enables sequential processing of multiple operations.
+
+    4. **Quantum State Preservation**
+       Although operating in the classical domain, our system incorporates principles from quantum 
+       computing to maintain coherence during operations. The carefully designed optical pathways 
+       preserve the phase relationships between different light signals, enabling complex 
+       interference-based computations. This approach allows for the implementation of 
+       quantum-inspired algorithms while using conventional optical components.
+
     ### Advanced Features and Capabilities
 
     Our proof-of-concept demonstrates several sophisticated features:
@@ -146,18 +160,29 @@ def render_optical_computing():
        The disc's rotation enables sequential processing of logic operations, with each revolution 
        potentially handling multiple computational cycles. The speed of rotation can be adjusted to 
        optimize processing efficiency, while multiple read/write heads could enable parallel 
-       processing capabilities.
+       processing capabilities. This mechanical-optical synchronization creates a unique computational 
+       paradigm that leverages both spatial and temporal dimensions.
 
     2. **Holographic Data Processing**
        By utilizing the three-dimensional nature of light propagation, our system can process 
        information in ways that traditional electronic computers cannot. Light interference patterns 
        create holographic computational spaces, allowing for more complex operations per physical unit 
-       of space.
+       of space. This approach enables the implementation of sophisticated algorithms through the 
+       manipulation of optical wavefronts and phase relationships.
 
     3. **Wavelength Multiplexing**
        The system's ability to process multiple wavelengths simultaneously opens possibilities for 
        parallel computation. Different logical operations can be performed concurrently using 
-       different wavelengths of light, potentially increasing computational throughput.
+       different wavelengths of light, potentially increasing computational throughput. The precise 
+       control over wavelength-dependent responses enables the creation of complex, multi-layered 
+       computational structures within a single disc.
+
+    4. **Adaptive Feedback Systems**
+       Our design incorporates real-time monitoring and feedback mechanisms to maintain optimal 
+       performance. Advanced sensors track the intensity and phase of light signals throughout the 
+       system, enabling dynamic adjustments to compensate for environmental variations or mechanical 
+       imperfections. This adaptive approach ensures reliable operation across a wide range of 
+       conditions.
 
     ## Technical Implementation
 
@@ -165,56 +190,70 @@ def render_optical_computing():
 
     1. **Specialized Surface Engineering**
        The disc's surface requires precise nanoscale engineering to create structures that can:
-       - Respond differently to specific wavelengths
-       - Generate predictable refraction patterns
-       - Maintain stability during high-speed rotation
-       - Support multiple logical operations simultaneously
+       - Respond differently to specific wavelengths through carefully designed diffraction gratings
+       - Generate predictable refraction patterns using advanced photonic crystal structures
+       - Maintain stability during high-speed rotation through robust material selection
+       - Support multiple logical operations via multi-layer optical interfaces
+       - Implement error correction through redundant optical pathways
+       - Enable dynamic reconfiguration through adaptive optical elements
 
     2. **Advanced Optical Systems**
        The read/write mechanism incorporates:
-       - Multi-wavelength laser arrays
-       - Precision optical sensors
-       - Adaptive focusing systems
-       - Real-time pattern recognition
+       - Multi-wavelength laser arrays for parallel operation
+       - Precision optical sensors with phase-sensitive detection
+       - Adaptive focusing systems using advanced feedback control
+       - Real-time pattern recognition through optical correlation
+       - Wavelength-selective filters for signal isolation
+       - Phase-locked loops for timing synchronization
 
     3. **Processing Architecture**
        The system processes data through:
-       - Wavelength-specific logic gates
-       - Rotational processing sequences
-       - Parallel operation channels
-       - Holographic interference patterns
+       - Wavelength-specific logic gates with precise spectral responses
+       - Rotational processing sequences optimized for throughput
+       - Parallel operation channels using spatial multiplexing
+       - Holographic interference patterns for complex operations
+       - Error detection and correction using redundant encoding
+       - Dynamic reconfiguration based on computational requirements
 
     ## Current Limitations and Future Potential
 
     While our proof-of-concept demonstrates exciting possibilities, several challenges remain:
 
     1. **Physical Constraints**
-       - Mechanical limitations of disc rotation speeds
-       - Precision requirements for optical alignment
-       - Thermal management during operation
-       - Manufacturing complexity of logic gate structures
+       - Mechanical limitations of disc rotation speeds affect processing rates
+       - Precision requirements for optical alignment demand sophisticated engineering
+       - Thermal management during operation requires advanced cooling solutions
+       - Manufacturing complexity of logic gate structures increases production costs
+       - Material stability under high-intensity illumination must be maintained
+       - Environmental sensitivity requires careful system isolation
 
     2. **Technical Challenges**
-       - Achieving consistent gate operation across wavelengths
-       - Managing signal noise and interference
-       - Maintaining computational accuracy at high speeds
-       - Scaling the system for complex operations
+       - Achieving consistent gate operation across wavelengths requires precise control
+       - Managing signal noise and interference demands sophisticated filtering
+       - Maintaining computational accuracy at high speeds needs advanced error correction
+       - Scaling the system for complex operations requires careful optimization
+       - Synchronizing multiple optical paths presents timing challenges
+       - Implementing dynamic reconfiguration requires complex control systems
 
     ### Future Directions
 
     Despite these challenges, the potential applications are compelling:
 
     1. **Specialized Computing Applications**
-       - High-speed pattern matching
-       - Parallel data processing
-       - Real-time signal analysis
-       - Optical neural networks
+       - High-speed pattern matching for advanced data analysis
+       - Parallel data processing in scientific simulations
+       - Real-time signal analysis for communications
+       - Optical neural networks for machine learning
+       - Quantum-inspired algorithms for optimization
+       - Advanced cryptographic operations
 
     2. **Research Opportunities**
-       - Advanced optical materials
-       - Novel computational architectures
-       - Hybrid electronic-optical systems
-       - Quantum-inspired processing techniques
+       - Advanced optical materials with enhanced nonlinear responses
+       - Novel computational architectures using photonic structures
+       - Hybrid electronic-optical systems for improved efficiency
+       - Quantum-inspired processing techniques for complex algorithms
+       - Advanced error correction methods for optical computing
+       - Innovative system integration approaches
 
     ## Interactive Visualization
 
@@ -236,39 +275,51 @@ def render_optical_computing():
     The visualization provides several ways to explore the concept:
 
     🔄 **Rotation Control**
-    - Click and drag to rotate the visualization
-    - Observe how different angles reveal various aspects of the logic gate structure
-    - Study the relationships between wavelengths and gate positions
+    - Click and drag to rotate the visualization in three dimensions
+    - Observe how different angles reveal the complex structure of logic gates
+    - Study the spatial relationships between different wavelength-sensitive regions
+    - Analyze the geometric arrangement of computational elements
+    - Explore the laser path trajectories from various perspectives
+    - Understand the rotational symmetry of the processing elements
 
     🔍 **Detailed Inspection**
-    - Hover over gates to see wavelength information
-    - Examine light paths and refraction patterns
-    - Observe the spatial arrangement of logic structures
+    - Hover over gates to examine wavelength-specific information
+    - Study the refraction patterns created by different logic operations
+    - Analyze the spatial distribution of computational elements
+    - Observe the relationships between adjacent processing nodes
+    - Investigate the laser focusing and beam paths
+    - Examine the surface topology of the computational disc
 
     ### Technical Implementation Notes
 
     The system demonstrates several key principles:
 
-    1. **Optical Logic**
+    1. **Optical Logic Implementation**
     Light-based computation offers unique advantages:
-    - Inherent parallelism through wavelength multiplexing
-    - Minimal heat generation compared to electronic systems
-    - Potential for high-speed operation
-    - Natural support for analog computation
+    - Inherent parallelism through wavelength and spatial multiplexing
+    - Minimal heat generation due to photonic operation
+    - Ultra-high speed signal propagation through optical paths
+    - Natural support for analog and digital computation
+    - Efficient implementation of complex mathematical operations
+    - Robust error correction through redundant encoding
 
-    2. **Physical Computing**
-    The system leverages physical principles:
-    - Direct implementation of logic in optical structures
-    - Use of interference patterns for computation
-    - Mechanical-optical synchronization
-    - Multi-dimensional data processing
+    2. **Physical Computing Architecture**
+    The system leverages fundamental physical principles:
+    - Direct implementation of logic through optical interference
+    - Exploitation of nonlinear optical effects
+    - Precise control of phase relationships
+    - Multi-dimensional data encoding
+    - Advanced signal processing techniques
+    - Quantum-inspired computational methods
 
-    3. **Scalability Considerations**
+    3. **Scalability and Integration**
     Future development paths include:
-    - Multi-layer disc structures
-    - Advanced material integration
-    - Increased wavelength range
-    - Enhanced processing density
+    - Multi-layer disc structures for increased density
+    - Advanced material integration for enhanced performance
+    - Extended wavelength range for greater parallelism
+    - Enhanced processing density through improved fabrication
+    - Hybrid integration with electronic systems
+    - Novel architectural approaches for specific applications
     """)
 
 if __name__ == "__main__":
