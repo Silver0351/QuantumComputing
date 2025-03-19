@@ -212,18 +212,50 @@ def render_build_section():
            - Breadboard for prototyping (optional)
         """)
 
+        # Display the board layout image with error handling
+        board_layout_path = "attached_assets/image_1742405831196.png"
         try:
-            st.image("attached_assets/image_1742405831196.png", 
-                    caption="LilyGo ESP32 S3 Board Layout",
-                    use_column_width=True)
-
-            st.markdown("#### 📊 Wiring Diagram")
-            st.image("attached_assets/image_1742406214267.png",
-                    caption="ESP32 S3 Wiring Configuration",
-                    use_column_width=True)
+            if os.path.exists(board_layout_path):
+                st.image(board_layout_path, 
+                        caption="LilyGo ESP32 S3 Board Layout",
+                        use_column_width=True)
+            else:
+                st.warning("Board layout image not found. Check the assets directory.")
         except Exception as e:
-            st.error(f"Error displaying hardware images: {str(e)}")
-            st.info("Please ensure all required image assets are available in the assets folder.")
+            st.error(f"Error loading board layout image: {str(e)}")
+
+        st.markdown("#### 📊 Wiring Configuration")
+        # Display the wiring diagram with error handling
+        wiring_path = "attached_assets/image_1742406214267.png"
+        try:
+            if os.path.exists(wiring_path):
+                st.image(wiring_path,
+                        caption="ESP32 S3 Wiring Configuration",
+                        use_column_width=True)
+            else:
+                st.warning("Wiring diagram not found. Check the assets directory.")
+        except Exception as e:
+            st.error(f"Error loading wiring diagram: {str(e)}")
+
+        st.markdown("""
+        #### Hardware Connection Guide
+
+        1. **Power Supply**
+           - Connect USB-C cable for programming and power
+           - Optional: Connect LiPo battery for portable operation
+
+        2. **SD Card Connection**
+           - Insert formatted SD card into onboard slot
+           - Verify proper contact and mounting
+
+        3. **Display Setup**
+           - Built-in LCD requires no additional wiring
+           - Verify display initialization during boot
+
+        4. **Optional Connections**
+           - External antenna if needed (U.FL connector)
+           - Additional sensors via I2C/SPI ports
+        """)
 
     with st.expander("💻 Software Requirements", expanded=True):
         st.markdown("""
