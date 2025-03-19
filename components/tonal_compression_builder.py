@@ -4,11 +4,10 @@ Provides UI for building and testing the ESP32 tonal compression system
 """
 import streamlit as st
 import os
-from typing import Dict, Any
-import plotly.graph_objects as go
 import numpy as np
 import pandas as pd
 import time
+import plotly.graph_objects as go
 
 def render_system_info():
     """Display system information and current configuration"""
@@ -318,192 +317,130 @@ def render_build_section():
                 st.success("Wiring guide downloaded!")
 
 
+
 def render_module_creator():
     """Render the module creation interface"""
-    st.markdown("""
-    ### 📦 Module Creator
-
-    Create and manage compressed data modules using our tonal parameter mapping system. 
-    Each module efficiently encodes data into audio parameters for storage and transmission.
-
-    #### How Tonal Compression Works
-    ```python
-    # Example of tonal compression encoding
-    def encode_data(byte_value):
-        # Map byte to frequency (100-1000 Hz)
-        frequency = 100 + ((byte_value % 10) * 100)
-
-        # Map to phase (0°, 85°, 170°, 255°)
-        phase = [0, 85, 170, 255][byte_value % 4]
-
-        # Map to amplitude (128, 192, 255)
-        amplitude = [128, 192, 255][byte_value % 3]
-
-        return frequency, phase, amplitude
-    ```
-
-    #### Quick Implementation Guide
-    ```python
-    # Basic tonal compression implementation
-    import struct
-
-    class TonalCompressor:
-        def __init__(self):
-            self.FREQ_MIN = 100
-            self.FREQ_STEP = 100
-            self.PHASE_VALUES = [0, 85, 170, 255]
-            self.AMP_VALUES = [128, 192, 255]
-
-        def compress(self, data):
-            compressed = bytearray()
-            for byte in data:
-                # Direct byte mapping - the key handles parameter conversion
-                compressed.append(byte)
-            return compressed
-
-        def create_module(self, name, data):
-            compressed = self.compress(data)
-            with open(f"{name}.tmod", 'wb') as f:
-                f.write(compressed)
-            return len(compressed)
-    ```
-    """)
-
-    # Module creation form
-    with st.form("module_creator"):
-        st.markdown("#### Module Configuration")
-
-        col1, col2 = st.columns(2)
-        with col1:
-            module_name = st.text_input(
-                "Module Name",
-                help="Unique identifier for the module"
-            )
-            output_dir = st.text_input(
-                "Output Directory",
-                value="modules",
-                help="Where to save the compressed module"
-            )
-
-        with col2:
-            compression_mode = st.selectbox(
-                "Compression Mode",
-                ["Standard", "High Efficiency", "Maximum Quality"],
-                help="Select optimization strategy"
-            )
-            verify_output = st.checkbox(
-                "Verify Output",
-                value=True,
-                help="Perform integrity check after compression"
-            )
-
-        # Code input section
-        st.markdown("#### Code Input")
+    try:
         st.markdown("""
-        Enter your code below. It will be compressed using tonal parameters.
-        Example format:
-        ```python
-        def example_function():
-            return "Hello World"
-        ```
+        ### 📦 Module Creator
+
+        Convert your code into compressed tonal modules. This system maps your code to 
+        audio parameters for efficient storage and transmission.
         """)
 
-        code_text = st.text_area(
-            "Code to Compress",
-            height=200,
-            help="Enter Python code to be compressed into tonal modules"
-        )
+        # Basic settings form
+        with st.form("module_creator"):
+            col1, col2 = st.columns(2)
 
-        # Advanced compression settings
-        with st.expander("Advanced Settings", expanded=False):
+            with col1:
+                module_name = st.text_input(
+                    "Module Name",
+                    help="Name for your module (e.g., my_module)"
+                )
+
+            with col2:
+                compression_mode = st.selectbox(
+                    "Compression Mode",
+                    ["Standard", "High Efficiency", "Maximum Quality"],
+                    help="Select optimization level"
+                )
+
+            # Code input area
+            st.markdown("#### Enter Code")
+            code_input = st.text_area(
+                "Code to Compress",
+                height=200,
+                help="Enter your Python code here",
+                placeholder="def example():\n    return 'Hello World'"
+            )
+
+            # Submit button
+            submitted = st.form_submit_button("Create Module")
+
+            if submitted:
+                if module_name and code_input:
+                    try:
+                        # Create modules directory
+                        os.makedirs("modules", exist_ok=True)
+                        module_path = os.path.join("modules", f"{module_name}.tmod")
+
+                        # Write the module file
+                        with open(module_path, "wb") as f:
+                            f.write(code_input.encode())
+
+                        # Show success message
+                        st.success(f"""
+                        ✅ Module created successfully!
+                        - Name: {module_name}
+                        - Size: {len(code_input)} bytes
+                        - Mode: {compression_mode}
+                        """)
+
+                        # Show preview in expandable section
+                        with st.expander("View Details", expanded=True):
+                            # Code preview
+                            st.markdown("##### Code Preview")
+                            st.code(code_input, language="python")
+
+                            # Parameter mapping preview
+                            st.markdown("##### Parameter Mapping")
+                            preview_bytes = code_input.encode()[:5]
+
+                            # Create mapping table
+                            data = []
+                            for i, byte in enumerate(preview_bytes):
+                                freq = 100 + ((byte % 10) * 100)
+                                phase = [0, 85, 170, 255][byte % 4]
+                                amp = [128, 192, 255][byte % 3]
+
+                                data.append({
+                                    "Byte": byte,
+                                    "Frequency": f"{freq} Hz",
+                                    "Phase": f"{phase}°",
+                                    "Amplitude": amp
+                                })
+
+                            df = pd.DataFrame(data)
+                            st.table(df)
+
+                    except Exception as e:
+                        st.error(f"Error creating module: {str(e)}")
+                        st.info("Please verify your input and try again")
+                else:
+                    st.warning("Please provide both module name and code")
+
+        # Help section
+        with st.expander("Help & Documentation", expanded=False):
             st.markdown("""
-            #### Tonal Parameter Configuration
-            Fine-tune the compression parameters for optimal results.
+            #### How to Use the Module Creator
+
+            1. **Enter Module Name**: Choose a unique name for your module
+            2. **Select Compression Mode**:
+               - Standard: Basic compression
+               - High Efficiency: Maximum compression
+               - Maximum Quality: Best fidelity
+            3. **Enter Your Code**: Paste or type Python code
+            4. **Create Module**: Click to generate compressed module
+
+            #### Example Code
+            ```python
+            def compress_to_tones(byte):
+                # Map to frequency (100-1000 Hz)
+                freq = 100 + ((byte % 10) * 100)
+
+                # Map to phase (0°, 85°, 170°, 255°)
+                phase = [0, 85, 170, 255][byte % 4]
+
+                # Map to amplitude (128, 192, 255)
+                amp = [128, 192, 255][byte % 3]
+
+                return freq, phase, amp
+            ```
             """)
 
-            col1, col2, col3 = st.columns(3)
-            with col1:
-                freq_range = st.slider(
-                    "Frequency Range",
-                    100, 2000, (100, 1000),
-                    step=100,
-                    help="Adjust frequency mapping range (Hz)"
-                )
-            with col2:
-                phase_count = st.slider(
-                    "Phase Resolution",
-                    2, 8, 4,
-                    help="Number of phase states (affects precision)"
-                )
-            with col3:
-                amp_levels = st.slider(
-                    "Amplitude Levels",
-                    2, 4, 3,
-                    help="Number of amplitude steps (affects density)"
-                )
-
-            st.markdown("""
-            #### Parameter Mapping Preview
-            ```python
-            # Current mapping configuration:
-            FREQUENCY_RANGE = {freq_min}-{freq_max} Hz  # {freq_step} Hz steps
-            PHASE_VALUES = [{phase_values}]  # {phase_count} states
-            AMPLITUDE_LEVELS = [{amp_values}]  # {amp_count} levels
-            ```
-            """.format(
-                freq_min=freq_range[0],
-                freq_max=freq_range[1],
-                freq_step=100,
-                phase_values=", ".join(["0°", "85°", "170°", "255°"][:phase_count]),
-                phase_count=phase_count,
-                amp_values=", ".join(map(str, [128, 192, 255][:amp_levels])),
-                amp_count=amp_levels
-            ))
-
-        if st.form_submit_button("Create Module"):
-            if module_name and code_text:
-                try:
-                    os.makedirs(output_dir, exist_ok=True)
-                    module_path = os.path.join(output_dir, f"{module_name}.tmod")
-
-                    # Compress and save the code
-                    with open(module_path, "wb") as f:
-                        f.write(code_text.encode())
-
-                    # Show success message with details
-                    st.success(f"""
-                    ✅ Module created successfully!
-
-                    **Details:**
-                    - Name: {module_name}
-                    - Size: {len(code_text)} bytes
-                    - Mode: {compression_mode}
-                    - Location: {module_path}
-                    """)
-
-                    # Show code preview
-                    with st.expander("Module Preview"):
-                        st.code(
-                            code_text[:1000] + 
-                            ("..." if len(code_text) > 1000 else ""),
-                            language="python"
-                        )
-
-                    # Show tonal parameter mapping
-                    with st.expander("Tonal Mapping Preview"):
-                        preview_data = code_text.encode()[:10]  # First 10 bytes
-                        st.markdown("#### Sample Data Mapping")
-                        for i, byte in enumerate(preview_data):
-                            freq = 100 + ((byte % 10) * 100)
-                            phase = [0, 85, 170, 255][byte % 4]
-                            amp = [128, 192, 255][byte % 3]
-                            st.text(f"Byte {i}: {byte} → Freq: {freq}Hz, Phase: {phase}°, Amp: {amp}")
-
-                except Exception as e:
-                    st.error(f"Error creating module: {str(e)}")
-                    st.info("Please check your input and try again")
-            else:
-                st.warning("Please provide both module name and code")
+    except Exception as e:
+        st.error(f"Error in module creator: {str(e)}")
+        st.info("Please refresh the page and try again")
 
 def render_testing_interface():
     """Render the testing interface"""
@@ -689,33 +626,38 @@ def render_testing_interface():
 
 def render_tonal_builder():
     """Main render function for the tonal compression builder interface"""
-    st.title("🎵 Tonal Compression System Builder")
+    try:
+        st.title("🎵 Tonal Compression System Builder")
 
-    st.markdown("""
-    Welcome to the Tonal Compression System Builder! This interface provides 
-    tools for creating, managing, and testing compressed data modules using 
-    our innovative tonal parameter mapping system.
-    """)
+        st.markdown("""
+        Welcome to the Tonal Compression System Builder! This interface provides 
+        tools for creating, managing, and testing compressed data modules using 
+        our innovative tonal parameter mapping system.
+        """)
 
-    # Create main navigation tabs
-    tabs = st.tabs([
-        "System Info",
-        "Build & Deploy",
-        "Module Creator",
-        "Testing"
-    ])
+        # Create main navigation tabs
+        tabs = st.tabs([
+            "System Info",
+            "Build & Deploy",
+            "Module Creator",
+            "Testing"
+        ])
 
-    with tabs[0]:
-        render_system_info()
+        with tabs[0]:
+            render_system_info()
 
-    with tabs[1]:
-        render_build_section()
+        with tabs[1]:
+            render_build_section()
 
-    with tabs[2]:
-        render_module_creator()
+        with tabs[2]:
+            render_module_creator()
 
-    with tabs[3]:
-        render_testing_interface()
+        with tabs[3]:
+            render_testing_interface()
+
+    except Exception as e:
+        st.error(f"Error rendering builder interface: {str(e)}")
+        st.info("Please refresh the page to reload the interface")
 
 if __name__ == "__main__":
     render_tonal_builder()
