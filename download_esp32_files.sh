@@ -4,10 +4,10 @@
 mkdir -p esp32_tonal_compressor
 
 # Copy the required files
-cp tonal_compression.py esp32_tonal_compressor/
-cp esp32_config.py esp32_tonal_compressor/
-cp install.py esp32_tonal_compressor/
+cp TonalCompression.ino esp32_tonal_compressor/
+cp ARDUINO_INSTALL.md esp32_tonal_compressor/
+
 
 echo "Files have been copied to esp32_tonal_compressor directory."
-echo "Please use Thonny IDE to transfer these files to your ESP32 S3."
-echo "Follow the instructions in install.py for complete setup steps."
+echo "Please find your Arduino files in the 'esp32_tonal_compressor' folder."
+echo "Open TonalCompression.ino in Arduino IDE to begin."
