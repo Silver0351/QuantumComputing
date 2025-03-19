@@ -435,14 +435,19 @@ def render_build_section():
 
             # Download buttons for core files
             download_file(
+                "auto_installer.py",
+                "Setup Script",
+                "Automated installation script for T-Dongle-S3 environment"
+            )
+            download_file(
+                "Launch Quantum Platform.bat",
+                "Launch Script",
+                "Windows batch file to start the platform"
+            )
+            download_file(
                 "TonalCompression.ino",
                 "Arduino Code",
                 "Main ESP32 program with tonal compression implementation"
-            )
-            download_file(
-                "tonal_key.h",
-                "Key Header",
-                "Parameter mapping definitions and key structure"
             )
 
         with col2:
@@ -452,6 +457,19 @@ def render_build_section():
                 "Setup Guide",
                 "Detailed setup and configuration instructions"
             )
+            st.markdown("""
+            #### Installation Process
+            1. Download and run the Setup Script (auto_installer.py)
+            2. Follow the Setup Guide for hardware configuration
+            3. Upload the Arduino Code to your T-Dongle-S3
+            4. Use the Launch Script to start the platform
+
+            #### Requirements
+            - Python 3.11 or newer
+            - Arduino IDE 2.0+
+            - T-Dongle-S3 board
+            - USB-C cable for programming
+            """)
 
 def render_module_creator():
     """Render the module creation interface"""
