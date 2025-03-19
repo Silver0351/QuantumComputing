@@ -199,30 +199,35 @@ def render_build_section():
            - Latest firmware recommended
         """)
 
-        # Create two columns for the images
+        # Create two columns for images
         col1, col2 = st.columns(2)
 
-        with col1:
+        # Helper function to display images with proper error handling
+        def display_image(path, caption, column):
             try:
-                if os.path.exists("attached_assets/image_1742405831196.png"):
-                    st.image("attached_assets/image_1742405831196.png",
-                            caption="LilyGo ESP32 S3 Board Layout",
-                            use_container_width=True)
+                if os.path.exists(path):
+                    column.image(
+                        path,
+                        caption=caption,
+                        use_container_width=True
+                    )
                 else:
-                    st.warning("Board layout diagram will be added to the documentation")
+                    column.error(f"Image not found: {caption}") #Improved error message
             except Exception as e:
-                st.warning("Board layout diagram will be added to the documentation")
+                column.error(f"Error displaying image {caption}: {e}") #Improved error message
 
-        with col2:
-            try:
-                if os.path.exists("attached_assets/image_1742406214267.png"):
-                    st.image("attached_assets/image_1742406214267.png",
-                            caption="ESP32 S3 Wiring Configuration",
-                            use_container_width=True)
-                else:
-                    st.warning("Wiring diagram will be added to the documentation")
-            except Exception as e:
-                st.warning("Wiring diagram will be added to the documentation")
+
+        # Display images in columns
+        display_image(
+            "attached_assets/image_1742405831196.png",
+            "LilyGo ESP32 S3 Board Layout",
+            col1
+        )
+        display_image(
+            "attached_assets/image_1742407310807.png",
+            "ESP32 S3 Wiring Configuration",
+            col2
+        )
 
         st.markdown("""
         #### Connection Guide
@@ -283,56 +288,48 @@ def render_build_section():
         with col1:
             st.markdown("##### Core System Files")
 
-            try:
-                if st.download_button(
-                    "Download Arduino Code",
-                    data=open("TonalCompression.ino").read(),
-                    file_name="TonalCompression.ino",
-                    mime="text/plain",
-                    help="Main ESP32 program with tonal compression implementation"
-                ):
-                    st.success("Arduino code downloaded!")
-            except Exception as e:
-                st.warning("Arduino code file will be available soon")
+            # Helper function to handle file downloads
+            def download_file(filename, display_name, help_text, mime_type="text/plain"):
+                try:
+                    if os.path.exists(filename):
+                        if st.download_button(
+                            f"Download {display_name}",
+                            data=open(filename).read(),
+                            file_name=os.path.basename(filename),
+                            mime=mime_type,
+                            help=help_text
+                        ):
+                            st.success(f"{display_name} downloaded!")
+                    else:
+                        st.error(f"{display_name} not found") #Improved error message
+                except Exception as e:
+                    st.error(f"Error downloading {display_name}: {e}") #Improved error message
 
-            try:
-                if st.download_button(
-                    "Download Key Header",
-                    data=open("tonal_key.h").read(),
-                    file_name="tonal_key.h",
-                    mime="text/plain",
-                    help="Parameter mapping definitions and key structure"
-                ):
-                    st.success("Key file downloaded!")
-            except Exception as e:
-                st.warning("Key header file will be available soon")
+            # Download buttons for core files
+            download_file(
+                "TonalCompression.ino",
+                "Arduino Code",
+                "Main ESP32 program with tonal compression implementation"
+            )
+            download_file(
+                "tonal_key.h",
+                "Key Header",
+                "Parameter mapping definitions and key structure"
+            )
 
         with col2:
             st.markdown("##### Documentation & Guides")
-
-            try:
-                if st.download_button(
-                    "Download Setup Guide",
-                    data=open("ARDUINO_INSTALL.md").read(),
-                    file_name="ARDUINO_INSTALL.md",
-                    mime="text/plain",
-                    help="Detailed setup and configuration instructions"
-                ):
-                    st.success("Setup guide downloaded!")
-            except Exception as e:
-                st.warning("Setup guide will be available soon")
-
-            try:
-                if st.download_button(
-                    "Download Wiring Guide",
-                    data=open("ESP32_WIRING.pdf").read(),
-                    file_name="ESP32_WIRING.pdf",
-                    mime="application/pdf",
-                    help="Hardware connection diagrams and pinouts"
-                ):
-                    st.success("Wiring guide downloaded!")
-            except Exception as e:
-                st.warning("Wiring guide will be available soon")
+            download_file(
+                "ARDUINO_INSTALL.md",
+                "Setup Guide",
+                "Detailed setup and configuration instructions"
+            )
+            download_file(
+                "ESP32_WIRING.pdf",
+                "Wiring Guide",
+                "Hardware connection diagrams and pinouts",
+                "application/pdf"
+            )
 
 def render_module_creator():
     """Render the module creation interface"""
