@@ -421,6 +421,7 @@ def render_tonal_method_section():
             - Amplitude Modulation: 0-1 (data magnitude)
             """)
 
+
 def render_compression_demo():
     """Render the quantum compression demonstration with comprehensive information"""
     st.title("🌌 Quantum-Neural Compression System")
@@ -644,137 +645,84 @@ def render_compression_demo():
         ### 🎨 Visual Quantum Encoding
 
         Our visual encoding system leverages multi-dimensional color space and quantum 
-        principles to achieve unprecedented data density. By combining tensor network 
-        operations with our nodal hash cache system, we create a sophisticated visual 
-        encoding framework that maximizes information storage while maintaining perfect 
-        state coherence.
-
-        #### Theory of Operation
-
-        1. **Quantum Color State Engineering**
-           Our system maps data to quantum color representations through tensor network 
-           optimization. Each color component (RGB) operates as an independent quantum 
-           system, capable of storing multiple superposed states. The color space is 
-           dynamically optimized through our hash cache system, which maintains state 
-           coherence across the network.
-
-           The quantum color state is described by:
-           $|C\\rangle = \\sum_{rgb} \\alpha_{rgb}|rgb\\rangle e^{i\\phi_{rgb}} \\otimes H_{rgb}$
-           where $H_{rgb}$ represents the color-specific hash cache tensor.
-
-        2. **Phase Angle Encoding & Information Density**
-           The system encodes phase information continuously through hue (0-360°), 
-           enabling high-precision data storage. Phase angles map directly to quantum 
-           state relationships, with error correction maintained through phase redundancy. 
-           Our tensor network infrastructure enables dynamic phase adjustment for optimal 
-           stability.
-
-           Phase encoding follows:
-           $\\phi(\\theta) = 2\\pi\\sum_{n=1}^{360} \\alpha_n e^{i\\theta_n} \\otimes H_n$
-
-        3. **Amplitude Encoding & State Preservation**
-           Brightness values encode information magnitude through continuous value mapping 
-           in the amplitude domain. Multiple data points share amplitude spaces through 
-           quantum superposition, while error detection is maintained through amplitude 
-           monitoring. The system employs adaptive brightness scaling for optimal contrast 
-           and data preservation.
-
-        4. **Coherence Preservation & Network Architecture**
-           Color saturation indicates quantum state purity and enables coherence 
-           preservation across the network. Our distributed node architecture maintains 
-           state integrity through dynamic saturation adjustment and real-time error 
-           correction protocols. The hash cache system enables instant state reconstruction 
-           when needed.
-
-        #### Performance Metrics & System Architecture
-
-        1. **Color Channel Operations**
-           Each RGB channel functions as an independent quantum processing unit while 
-           maintaining coherent relationships through our tensor network infrastructure:
-
-           - **Independent quantum state processing per channel**:
-             Each color channel maintains its own quantum state space, operating at 
-             frequencies optimized for its spectral range. The red channel operates at 
-             780-620nm, green at 570-495nm, and blue at 450-400nm, each capable of 
-             maintaining up to 10⁸ simultaneous quantum states through our tensor 
-             network architecture: $|C_i\\rangle = \\sum_{j=1}^{10^8} \\alpha_{ij}|j\\rangle$
-
-           - **Cross-channel synchronization for error detection**:
-             Our system implements a sophisticated error detection protocol using 
-             quantum entanglement between channels. When an error occurs in one channel, 
-             its entangled partners in other channels exhibit correlated state changes, 
-             enabling instant error detection and correction. The synchronization follows 
-             the principle: $\\rho_{RGB} = Tr_{ancilla}(|\\psi_{RGB}\\rangle\\langle\\psi_{RGB}|)$
-
-           - **Parallel processing across all channels**:
-             Through tensor network optimization, each channel processes data simultaneously 
-             while maintaining quantum coherence. The system achieves this through our 
-             distributed node architecture, where each node cluster specializes in a 
-             specific color channel: $T_{RGB} = T_R \\otimes T_G \\otimes T_B \\otimes H_{cache}$
-
-           - **Dynamic optimization through tensor networks**:
-             Real-time tensor network adjustment maintains optimal processing efficiency. 
-             The system continuously monitors channel performance and adjusts tensor 
-             configurations to maximize data throughput while minimizing error rates:
-             $\\eta_{opt} = max_{\\{T\\}}\\{\\langle\\psi|T^†T|\\psi\\rangle\\}$
-
-        2. **Phase State Processing**
-           Our high-precision phase angle encoding system leverages quantum coherence 
-           to maximize information density:
-
-           - **Continuous phase space utilization**:
-             The system maps data onto a continuous phase space using holographic 
-             principles, achieving infinite-dimensional encoding within practical 
-             coherence limits. Each phase angle encodes multiple data points through 
-             quantum superposition: $\\phi(\\theta) = \\sum_{n=0}^{\\infty} c_n e^{in\\theta}$
-
-           - **Multiple data points per phase segment**:
-             Through quantum multiplexing, each phase segment can store multiple 
-             independent data points. This is achieved using our nodal hash cache 
-             system, which maintains coherent relationships between phase segments:
-             $D_{segment} = \\int_0^{2\\pi} \\rho(\\theta)|\\theta\\rangle\\langle\\theta|d\\theta$
-
-           - **Error correction through phase redundancy**:
-             Our system implements quantum error correction using phase-space 
-             redundancy. Each data point is encoded across multiple phase segments, 
-             enabling error detection and correction through majority voting:
-             $E_{corr} = \\sum_i P_i\\rho P_i^†$
-
-           - **Real-time phase monitoring and adjustment**:
-             Continuous phase tracking and adjustment maintain optimal encoding 
-             efficiency. The system uses quantum weak measurements to monitor phase 
-             stability without collapsing quantum states:
-             $M(t) = \\langle\\psi(t)|e^{i\\hat{Ht}|\\psi(0)\\rangle$
-
-        3. **Spatial Resolution Enhancement**
-           Our 4x subdivision capabilities leverage quantum principles for enhanced 
-           spatial resolution:
-
-           - **Spatial multiplexing for increased density**:
-             The system uses quantum spatial multiplexing to encode multiple data 
-             streams in the same physical space. This is achieved through our tensor 
-             network architecture, which maintains coherent spatial relationships:
-             $\\rho_{spatial} = \\sum_{i,j} \\alpha_{ij}|i\\rangle\\langle j| \\otimes H_{ij}$
-
-           - **Multi-level subdivision encoding**:
-             Each spatial region implements hierarchical quantum encoding, allowing 
-             for nested data structures. The system maintains coherence across all 
-             subdivision levels through our hash cache system:
-             $S_{level} = \\prod_{k=1}^4 T_k \\otimes H_k$
-
-           - **Error correction through spatial redundancy**:
-             Spatial error correction uses quantum redundancy coding across multiple 
-             physical locations. The system maintains multiple copies of critical 
-             data in spatially separated nodes: 
-             $E_{spatial} = \\sum_r U_r\\rho U_r^†$
-
-           - **Dynamic resolutionadaptation**:
-             Real-time adjustment of spatial resolution based on data complexity 
-             and error rates. The system continuously optimizes subdivision levels 
-             to maintain optimal performance while minimizing error rates.
+        principles to achieve unprecedented data density. Through tensor network 
+        optimization and nodal hash caching, we create a sophisticated visual 
+        encoding framework that maximizes information storage while maintaining 
+        perfect state coherence.
         """)
 
-        # Visual encoding visualization andinteractive components
+        # Visual encoding visualization and interactive components
+        visual_text = st.text_input(
+            "Enter text to encode:",
+            "Quantum",
+            key="visual_input_demo"
+        )
+
+        if st.button("🎨 Generate Visual Encoding"):
+            with st.spinner("Generating quantum visualization..."):
+                metrics = calculate_compression_metrics(len(visual_text), "visual")
+
+                # Display metrics
+                cols = st.columns(3)
+                with cols[0]:
+                    st.metric(
+                        "Compression Ratio",
+                        f"{metrics['compression_ratio']:,.0f}:1",
+                        help="Visual compression factor"
+                    )
+                with cols[1]:
+                    st.metric(
+                        "Quantum States",
+                        f"{metrics['quantum_states']:,}",
+                        help="Active quantum states"
+                    )
+                with cols[2]:
+                    st.metric(
+                        "Processing Speed",
+                        f"{metrics['processing_speed']:,.0f} TB/s",
+                        help="Visual processing speed"
+                    )
+
+                # Generate visual encoding
+                ascii_values = [ord(char) for char in visual_text]
+                grid_size = int(np.ceil(np.sqrt(len(ascii_values))))
+
+                st.markdown("#### 🔮 Quantum State Matrix")
+                cols = st.columns(grid_size)
+                for i, value in enumerate(ascii_values):
+                    col_idx = i % grid_size
+                    with cols[col_idx]:
+                        st.markdown(
+                            f"""
+                            <div style='
+                                background: hsl({value % 360}, 80%, 50%);
+                                width: 50px;
+                                height: 50px;
+                                border-radius: 5px;
+                                margin: 2px;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                color: white;
+                                font-size: 10px;
+                                cursor: pointer;
+                                transition: all 0.3s ease;
+                            ' title='State {i+1}: Phase {value % 360}°'>
+                            {chr(value)}
+                            </div>
+                            """,
+                            unsafe_allow_html=True
+                        )
+
+                st.info("""
+                **Visual Encoding Components:**
+                - Hue: Quantum phase angle (0-360°)
+                - Saturation: State coherence (80%)
+                - Brightness: Information amplitude
+                - Grid: Spatial state relationships
+                """)
+
+    # Tonal Method Tab
     with method_tabs[2]:
         render_tonal_method_section()
 
@@ -785,132 +733,82 @@ def render_compression_demo():
 
         Our tonal compression system has been carefully adapted for hardware implementation 
         on the LilyGo ESP32 S3 platform, providing a practical demonstration of quantum-inspired 
-        compression techniques in embedded systems.
+        compression techniques in embedded systems. This implementation represents a significant 
+        milestone in bridging theoretical quantum compression principles with real-world 
+        applications through careful hardware optimization and efficient resource utilization.
         """)
 
-        # Display T-Dongle-S3 Specifications
-        st.image("attached_assets/image_1742379444728.png", caption="T-Dongle-S3 Hardware Specifications", use_column_width=True)
+        # Display T-Dongle-S3 Specifications with error handling
+        try:
+            st.markdown("#### Hardware Specifications")
+            st.image(
+                "attached_assets/image_1742379444728.png",
+                caption="T-Dongle-S3 Hardware Specifications",
+                use_container_width=True
+            )
+        except Exception as e:
+            st.error("Error loading hardware specifications image. Please check the image path and format.")
 
         st.markdown("""
-        The LilyGo T-Dongle-S3 provides an ideal platform for our compression system, featuring:
-        - ESP32-S3 Xtensa LX7 microprocessor
-        - Integrated Wi-Fi 802.11 b/g/n and Bluetooth 5
-        - Support for Arduino IDE, PlatformIO, and MicroPython
-        - 16MB Flash storage for program and data
-        - Built-in high-sensitivity ceramic antenna
+        The LilyGo T-Dongle-S3 serves as an ideal platform for our compression system, 
+        offering a powerful combination of processing capabilities and connectivity options:
+
+        #### Core Hardware Features
+        1. **Processing Unit**
+           - ESP32-S3 Xtensa LX7 dual-core microprocessor
+           - Operating frequency up to 240MHz
+           - Advanced instruction set for digital signal processing
+           - Hardware acceleration for cryptographic operations
+
+        2. **Connectivity**
+           - Integrated Wi-Fi 802.11 b/g/n for network communication
+           - Bluetooth 5 support for local device interaction
+           - High-sensitivity ceramic antenna for optimal signal reception
+           - USB Type-A interface for direct computer connection
+
+        3. **Storage and Memory**
+           - 16MB Flash storage for program and data retention
+           - Optimized memory management for real-time processing
+           - Support for external storage expansion via TF card
+           - Efficient DMA controllers for data transfer
         """)
 
-        # Display Pin Layout
-        st.image("attached_assets/image_1742379466431.png", caption="T-Dongle-S3 Pin Layout and Connections", use_column_width=True)
+        # Display Pin Layout with error handling
+        try:
+            st.markdown("#### Hardware Integration Details")
+            st.image(
+                "attached_assets/image_1742379466431.png",
+                caption="T-Dongle-S3 Pin Layout and Connections",
+                use_container_width=True
+            )
+        except Exception as e:
+            st.error("Error loading pin layout image. Please check the image path and format.")
 
         st.markdown("""
-        #### Hardware Integration Details
+        #### Comprehensive Pin Layout and Interface Specifications
 
-        The pin layout above shows the precise connections needed for our implementation:
-        - **Display Interface**: Uses the ST7735 LCD (80x160 resolution)
-            - TFT_SDA_PIN: IO03
-            - TFT_SCL_PIN: IO05
-            - TFT_DC_PIN: IO02
-            - TFT_RES_PIN: IO01
+        The T-Dongle-S3's pin configuration has been carefully optimized for our 
+        tonal compression implementation:
 
-        - **Audio Processing**: I2S interface for high-quality audio
-            - BCLK: GPIO 16
-            - LRCK: GPIO 15
-            - DIN: GPIO 14
+        1. **Display Interface (ST7735 LCD)**
+           - Resolution: 80x160 pixels
+           - Interface Type: 4-Wire SPI
+           - Pin Assignments:
+             * TFT_SDA_PIN (IO03): Serial data line for display communication
+             * TFT_SCL_PIN (IO05): Serial clock line for synchronization
+             * TFT_DC_PIN (IO02): Data/Command control signal
+             * TFT_RES_PIN (IO01): Display reset control
 
-        - **Additional Features**:
-            - Boot Button (IO00) for programming mode
-            - RGB LED (IO38-40) for status indication
-            - SD Card support for data storage
-        """)
+        2. **Audio Processing Interface (I2S)**
+           - High-quality digital audio transmission
+           - Dedicated pins for optimal signal integrity:
+             * BCLK (GPIO 16): Bit clock for data synchronization
+             * LRCK (GPIO 15): Left/Right channel clock
+             * DIN (GPIO 14): Digital audio data input
 
-        st.markdown("""
-        #### Implementation Architecture
-
-        The system utilizes these hardware capabilities through several key components:
-
-        1. **Core Processing Pipeline**:
-           - Real-time audio compression using I2S
-           - Visual feedback through ST7735 LCD
-           - Optional data storage on SD card
-           - LED status indication for system states
-
-        2. **Memory Management**:
-           - Efficient use of 16MB Flash storage
-           - Dynamic buffer allocation for audio processing
-           - Optimized display update routines
-           - Careful RAM usage monitoring
-
-        3. **Performance Optimization**:
-           - Hardware-accelerated audio processing
-           - DMA transfers for efficient I/O
-           - Multi-core task distribution
-           - Power-efficient operation modes
-        """)
-
-        # Add Arduino code viewer
-        with st.expander("📝 View Arduino Implementation", expanded=True):
-            st.code("""
-            /*
-             * Tonal Compression System for ESP32 S3
-             * Using Arduino IDE
-             */
-
-            #include <Wire.h>
-            #include <Adafruit_GFX.h>
-            #include <Adafruit_SSD1306.h>
-            #include <driver/i2s.h>
-
-            // Display Configuration
-            #define SCREEN_WIDTH 128
-            #define SCREEN_HEIGHT 64
-            #define OLED_RESET -1
-            #define SCREEN_ADDRESS 0x3C
-
-            // I2S Configuration
-            #define I2S_BCLK 16
-            #define I2S_LRC  15
-            #define I2S_DOUT 14
-            #define SAMPLE_RATE 8000
-            #define BUFFER_SIZE 1024
-
-            // Add rest of the Arduino code here...
-            """, language="cpp")
-
-        with st.expander("📋 Installation Guide", expanded=True):
-            st.markdown("""
-            #### Installation Steps
-            1. **Setup Arduino IDE**
-               - Install ESP32 board support
-               - Add required libraries
-               - Configure board settings
-
-            2. **Hardware Connections**
-               Display:
-               - SDA -> IO03
-               - SCL -> IO05
-               - DC -> IO02
-               - RES -> IO01
-
-               I2S Audio:
-               - BCLK -> GPIO 16
-               - LRCK -> GPIO 15
-               - DIN -> GPIO 14
-
-            3. **Upload Code**
-               - Select "LILYGO T-Display-S3" board
-               - Choose proper COM port
-               - Upload sketch
-            """)
-
-        # Add download button
-        if st.button("📥 Download Arduino Files"):
-            st.markdown("""
-            Download the following files:
-            1. TonalCompression.ino - Main Arduino sketch
-            2. ARDUINO_INSTALL.md - Detailed installation guide
-
-            Files will be available in the 'esp32_tonal_compressor' folder.
-            """)
-
-render_compression_demo()
+        3. **System Control and Status**
+           - Boot Button (IO00):
+             * Enables programming mode for firmware updates
+             * Long press detection for system reset
+             * Short press for userRaw Data → Quantum-Inspired Encoding → Buffer Management → 
+           Hardware Acceleration → I2S Output → Display Update
