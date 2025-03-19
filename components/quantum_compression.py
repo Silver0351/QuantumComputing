@@ -505,7 +505,8 @@ def render_compression_demo():
     method_tabs = st.tabs([
         "🎵 Audio Encoding",
         "🎨 Visual Encoding",
-        "🌊 Tonal Method"
+        "🌊 Tonal Method",
+        "🔧 Arduino Implementation"  # New tab
     ])
 
     # Audio Encoding Tab
@@ -767,115 +768,115 @@ def render_compression_demo():
              data in spatially separated nodes: 
              $E_{spatial} = \\sum_r U_r\\rho U_r^†$
 
-           - **Dynamic resolution adaptation**:
+           - **Dynamic resolutionadaptation**:
              Real-time adjustment of spatial resolution based on data complexity 
              and error rates. The system continuously optimizes subdivision levels 
-             to maintain maximum data density while ensuring error-free transmission:
-             $R_{opt} = max_{\\{S\\}}{\\eta_{density} \\cdot (1-\\epsilon_{error})\\}$
-
-        4. **Processing Architecture**
-           Our system leverages 100 parallel quantum channels through sophisticated 
-           tensor network optimization:
-
-           - **Simultaneous multi-state processing**:
-             Each channel maintains multiple quantum states in superposition, 
-             processed simultaneously through our tensor network infrastructure. 
-             The system achieves this through quantum parallelization:
-             $|\\psi_{multi}\\rangle = \\otimes_{i=1}^{100} \\sum_j \\alpha_{ij}|j\\rangle_i$
-
-           - **Real-time error correction through tensor networks**:
-             Continuous error monitoring and correction using tensor network 
-             stabilization. The system maintains quantum coherence through dynamic 
-             error correction protocols: 
-             $E_{tensor} = T^†T \\otimes H_{cache}$
-
-           - **Dynamic load balancing across nodes**:
-             Geographical distribution of processing nodes optimizes latency and 
-             resource utilization. The system automatically redistributes workload 
-             based on node performance and network conditions:
-             $L_{balance} = \\sum_{nodes} \\eta_{node} \\cdot P_{availability}$
-
-           - **Automated optimization through hash cache system**:
-             The hash cache system provides near-instantaneous state lookup and 
-             verification. Each node maintains a local cache of frequently accessed 
-             quantum states, enabling rapid state reconstruction:
-             $C_{efficiency} = \\frac{H_{hits}}{H_{total}} \\geq 0.984$
-
+             to maintain optimal performance while minimizing error rates.
         """)
-
-        visual_text = st.text_input(
-            "Enter text to encode:",
-            "Quantum",
-            key="visual_input_demo"
-        )
-
-        if st.button("🎨 Generate Visual Encoding"):
-            with st.spinner("Generating quantum visualization..."):
-                metrics = calculate_compression_metrics(len(visual_text), "visual")
-
-                # Display metrics
-                cols = st.columns(3)
-                with cols[0]:
-                    st.metric(
-                        "Compression Ratio",
-                        f"{metrics['compression_ratio']:,.0f}:1",
-                        help="Visual compression factor"
-                    )
-                with cols[1]:
-                    st.metric(
-                        "Quantum States",
-                        f"{metrics['quantum_states']:,}",
-                        help="Active quantum states"
-                    )
-                with cols[2]:
-                    st.metric(
-                        "Processing Speed",
-                        f"{metrics['processing_speed']:,.0f} TB/s",
-                        help="Visual processing speed"
-                    )
-
-                # Generate visual encoding
-                ascii_values = [ord(char) for char in visual_text]
-                grid_size = int(np.ceil(np.sqrt(len(ascii_values))))
-
-                st.markdown("#### 🔮 Quantum State Matrix")
-                cols = st.columns(grid_size)
-                for i, value in enumerate(ascii_values):
-                    col_idx = i % grid_size
-                    with cols[col_idx]:
-                        st.markdown(
-                            f"""
-                            <div style='
-                                background: hsl({value % 360}, 80%, 50%);
-                                width: 50px;
-                                height: 50px;
-                                border-radius: 5px;
-                                margin: 2px;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                                color: white;
-                                font-size: 10px;
-                                cursor: pointer;
-                                transition: all 0.3s ease;
-                            ' title='State {i+1}: Phase {value % 360}°'>
-                            {chr(value)}
-                            </div>
-                            """,
-                            unsafe_allow_html=True
-                        )
-
-                st.info("""
-                **Visual Encoding Components:**
-                - Hue: Quantum phase angle (0-360°)
-                - Saturation: State coherence (80%)
-                - Brightness: Information amplitude
-                - Grid: Spatial state relationships
-                """)
 
     # Tonal Method Tab
     with method_tabs[2]:
         render_tonal_method_section()
+
+    # Arduino Implementation Tab
+    with method_tabs[3]:
+        st.markdown("""
+        ### 🔧 Arduino Implementation for LilyGo ESP32 S3
+
+        This implementation provides a hardware version of our tonal compression system,
+        optimized for the LilyGo ESP32 S3 platform. The system uses I2S for audio
+        processing and an OLED display for real-time metrics visualization.
+
+        #### Hardware Requirements
+        - LilyGo ESP32 S3 board
+        - OLED Display (SSD1306)
+        - Audio output device (I2S compatible)
+
+        #### Key Features
+        1. **Real-time Compression**
+           - Audio-based data encoding
+           - Hardware-optimized processing
+           - OLED display feedback
+           - I2S audio output
+
+        2. **Hardware Integration**
+           - I2S audio processing
+           - OLED display metrics
+           - Configurable GPIO pins
+           - Low memory footprint
+
+        3. **Performance Metrics**
+           - Compression ratio display
+           - Real-time audio encoding
+           - Visual feedback system
+           - Hardware-level optimization
+        """)
+
+        # Add Arduino code viewer
+        with st.expander("📝 View Arduino Implementation", expanded=True):
+            st.code("""
+            /*
+             * Tonal Compression System for ESP32 S3
+             * Using Arduino IDE
+             */
+
+            #include <Wire.h>
+            #include <Adafruit_GFX.h>
+            #include <Adafruit_SSD1306.h>
+            #include <driver/i2s.h>
+
+            // Display Configuration
+            #define SCREEN_WIDTH 128
+            #define SCREEN_HEIGHT 64
+            #define OLED_RESET -1
+            #define SCREEN_ADDRESS 0x3C
+
+            // I2S Configuration
+            #define I2S_BCLK 16
+            #define I2S_LRC  15
+            #define I2S_DOUT 14
+            #define SAMPLE_RATE 8000
+            #define BUFFER_SIZE 1024
+
+            // Add rest of the Arduino code here...
+            """, language="cpp")
+
+        # Add installation guide
+        with st.expander("📋 Installation Guide", expanded=True):
+            st.markdown("""
+            #### Installation Steps
+            1. **Setup Arduino IDE**
+               - Install ESP32 board support
+               - Add required libraries
+               - Configure board settings
+
+            2. **Hardware Connections**
+               OLED Display:
+               - SCL -> GPIO 22
+               - SDA -> GPIO 21
+               - VCC -> 3.3V
+               - GND -> GND
+
+               I2S Audio:
+               - BCLK -> GPIO 16
+               - LRCK -> GPIO 15
+               - DIN  -> GPIO 14
+
+            3. **Upload Code**
+               - Select correct board type
+               - Choose proper COM port
+               - Upload sketch
+            """)
+
+        # Add download button
+        if st.button("📥 Download Arduino Files"):
+            st.markdown("""
+            Download the following files:
+            1. TonalCompression.ino - Main Arduino sketch
+            2. ARDUINO_INSTALL.md - Detailed installation guide
+
+            Files will be available in the 'esp32_tonal_compressor' folder.
+            """)
 
     # Theoretical Framework Section
     st.markdown("""
