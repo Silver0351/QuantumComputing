@@ -198,63 +198,50 @@ def render_build_section():
            - Integrated USB-C port
            - Battery management system
            - Latest firmware recommended
-
-        2. **Storage Components**
-           - SD Card (Class 10 or higher)
-           - Minimum 8GB capacity
-           - FAT32 formatted
-           - Pre-formatted for optimal performance
-
-        3. **Development Hardware**
-           - USB-C programming cable
-           - 5V/2A power supply
-           - Optional: External antenna for extended range
-           - Breadboard for prototyping (optional)
         """)
 
-        # Display the board layout image with error handling
-        board_layout_path = "attached_assets/image_1742405831196.png"
-        try:
-            if os.path.exists(board_layout_path):
-                st.image(board_layout_path, 
-                        caption="LilyGo ESP32 S3 Board Layout",
-                        use_column_width=True)
-            else:
-                st.warning("Board layout image not found. Check the assets directory.")
-        except Exception as e:
-            st.error(f"Error loading board layout image: {str(e)}")
+        # Create two columns for the images
+        col1, col2 = st.columns(2)
 
-        st.markdown("#### 📊 Wiring Configuration")
-        # Display the wiring diagram with error handling
-        wiring_path = "attached_assets/image_1742406214267.png"
-        try:
-            if os.path.exists(wiring_path):
-                st.image(wiring_path,
+        with col1:
+            try:
+                st.image("attached_assets/image_1742405831196.png",
+                        caption="LilyGo ESP32 S3 Board Layout",
+                        use_container_width=True)
+            except Exception as e:
+                st.warning("Board layout diagram will be added to the documentation")
+
+        with col2:
+            try:
+                st.image("attached_assets/image_1742406214267.png",
                         caption="ESP32 S3 Wiring Configuration",
-                        use_column_width=True)
-            else:
-                st.warning("Wiring diagram not found. Check the assets directory.")
-        except Exception as e:
-            st.error(f"Error loading wiring diagram: {str(e)}")
+                        use_container_width=True)
+            except Exception as e:
+                st.warning("Wiring diagram will be added to the documentation")
 
         st.markdown("""
-        #### Hardware Connection Guide
+        #### Connection Guide
 
-        1. **Power Supply**
-           - Connect USB-C cable for programming and power
-           - Optional: Connect LiPo battery for portable operation
+        1. **Power Supply Configuration**
+           - Primary: USB-C for programming/power
+           - Secondary: LiPo battery (optional)
+           - Power LED indicators should be active
 
-        2. **SD Card Connection**
-           - Insert formatted SD card into onboard slot
-           - Verify proper contact and mounting
+        2. **Storage Setup**
+           - Insert formatted SD card (Class 10+)
+           - Minimum 8GB storage recommended
+           - FAT32 format required
+           - Verify proper mounting
 
-        3. **Display Setup**
-           - Built-in LCD requires no additional wiring
-           - Verify display initialization during boot
+        3. **Display Integration**
+           - Built-in 2.4" LCD screen
+           - No additional wiring needed
+           - Verify during boot sequence
 
-        4. **Optional Connections**
-           - External antenna if needed (U.FL connector)
-           - Additional sensors via I2C/SPI ports
+        4. **Optional Peripherals**
+           - External antenna (U.FL)
+           - Additional sensors (I2C/SPI)
+           - Debugging headers
         """)
 
     with st.expander("💻 Software Requirements", expanded=True):
@@ -330,24 +317,6 @@ def render_build_section():
             ):
                 st.success("Wiring guide downloaded!")
 
-    st.markdown("""
-    #### Post-Installation Steps
-
-    1. **Hardware Verification**
-       - Connect ESP32 board via USB
-       - Verify power LED indicators
-       - Check SD card insertion
-
-    2. **Software Setup**
-       - Upload TonalCompression.ino
-       - Monitor serial output for status
-       - Verify LCD initialization
-
-    3. **System Testing**
-       - Create test module
-       - Verify compression ratios
-       - Check real-time display updates
-    """)
 
 def render_module_creator():
     """Render the module creation interface"""
