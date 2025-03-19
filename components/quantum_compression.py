@@ -1070,92 +1070,105 @@ def render_compression_demo():
         render_arduino_implementation()
 
     def render_download_section():
-        """Render the download section for LilyGo ESP32 S3 program."""
-        st.markdown("""
-        ### 📥 Download LilyGo ESP32 S3 Tonal Compression System
+            """Render the download section for LilyGo ESP32 S3 program."""
+            st.markdown("""
+            ### 📥 LilyGo ESP32 S3 Tonal Compression System Downloads
 
-        This package contains everything you need to implement the abstract tonal compression system 
-        on your LilyGo ESP32 S3 board, featuring real-time visualization on the integrated LCD display.
+            This comprehensive package contains everything you need to implement and run the abstract tonal compression system.
 
-        #### Package Contents
+            #### Available Downloads
 
-        1. **Main Program Files**
-           - `TonalCompression.ino` - Core implementation
-             * Abstract tonal parameter compression
-             * Real-time LCD status display
-             * Progress bar visualization
-             * SD card data management
-             * Error handling with visual feedback
+            1. **Core Program Files**
+               - `TonalCompression.ino` - ESP32 implementation
+                 * Abstract tonal parameter compression
+                 * Real-time LCD status display
+                 * Progress bar visualization
+                 * SD card data management
 
-        2. **Documentation**
-           - `ARDUINO_INSTALL.md` - Complete setup guide
-             * Step-by-step installation instructions
-             * LCD display configuration
-             * Hardware connection diagrams
-             * Troubleshooting guide
-             * Performance optimization tips
+            2. **Installation & Setup**
+               - `ARDUINO_INSTALL.md` - Complete setup guide
+               - `auto_installer.py` - Automated Python installer
+               - `Launch Application.bat` - Windows quick start
+               - `download_esp32_files.sh` - Unix/Mac setup script
 
-        3. **Download Script**
-           - `download_esp32_files.sh` - Automated setup script
-             * Creates project directory
-             * Copies all required files
-             * Generates README
-             * Sets up proper file structure
+            3. **System Requirements**
+               - LilyGo ESP32 S3 board (with integrated LCD)
+               - Arduino IDE 2.0 or newer
+               - Python 3.11 or newer
+               - SD card module (Class 10 recommended)
+            """)
 
-        #### System Requirements
-        - LilyGo ESP32 S3 board (with integrated LCD)
-        - Arduino IDE 2.0 or newer
-        - SD card module (Class 10 recommended)
-        - Stable 5V power supply
+            # Create three columns for downloads
+            col1, col2, col3 = st.columns(3)
 
-        #### LCD Interface Features
-        - Real-time compression progress bar
-        - Compression ratio display
-        - Status messages and alerts
-        - Error notifications
-        - System status indicators
-        """)
+            with col1:
+                st.markdown("#### 📱 ESP32 Program")
+                if st.download_button(
+                    "Download Arduino Code",
+                    data=open("TonalCompression.ino").read(),
+                    file_name="TonalCompression.ino",
+                    mime="text/plain",
+                    help="Main ESP32 program implementing tonal compression"
+                ):
+                    st.success("ESP32 program downloaded successfully!")
 
-        col1, col2, col3 = st.columns(3)
+            with col2:
+                st.markdown("#### 🛠️ Setup Tools")
 
-        with col1:
-            if st.download_button(
-                "📱 Download Program",
-                data=open("TonalCompression.ino").read(),
-                file_name="TonalCompression.ino",
-                mime="text/plain",
-                help="Download the main Arduino program"
-            ):
-                st.success("Main program downloaded! Open in Arduino IDE.")
+                # Python installer
+                if st.download_button(
+                    "Download Python Installer",
+                    data=open("auto_installer.py").read(),
+                    file_name="auto_installer.py",
+                    mime="text/plain",
+                    help="Automated Python installation script"
+                ):
+                    st.success("Python installer downloaded!")
 
-        with col2:
-            if st.download_button(
-                "📖 Download Guide",
-                data=open("ARDUINO_INSTALL.md").read(),
-                file_name="ARDUINO_INSTALL.md",
-                mime="text/plain",
-                help="Download the installation guide"
-            ):
-                st.success("Installation guide downloaded! Follow for setup.")
+                # Windows batch file
+                if st.download_button(
+                    "Download Windows Launcher",
+                    data=open("Launch Application.bat").read(),
+                    file_name="Launch Application.bat",
+                    mime="text/plain",
+                    help="Windows quick start batch file"
+                ):
+                    st.success("Windows launcher downloaded!")
 
-        with col3:
-            if st.download_button(
-                "🛠️ Download Setup Script",
-                data=open("download_esp32_files.sh").read(),
-                file_name="download_esp32_files.sh",
-                mime="text/plain",
-                help="Download the automated setup script"
-            ):
-                st.success("Setup script downloaded! Run to set up project.")
+            with col3:
+                st.markdown("#### 📖 Documentation")
+                # Installation guide
+                if st.download_button(
+                    "Download Setup Guide",
+                    data=open("ARDUINO_INSTALL.md").read(),
+                    file_name="ARDUINO_INSTALL.md",
+                    mime="text/plain",
+                    help="Complete installation and setup guide"
+                ):
+                    st.success("Setup guide downloaded!")
 
-        st.info("""
-        **Quick Start Guide:**
-        1. Download all files using the buttons above
-        2. Run the setup script to create project structure
-        3. Follow the installation guide in ARDUINO_INSTALL.md
-        4. Open TonalCompression.ino in Arduino IDE
-        5. Upload to your board and watch the compression progress on the LCD!
-        """)
+                # Unix/Mac setup script
+                if st.download_button(
+                    "Download Unix/Mac Script",
+                    data=open("download_esp32_files.sh").read(),
+                    file_name="download_esp32_files.sh",
+                    mime="text/plain",
+                    help="Unix/Mac setup script"
+                ):
+                    st.success("Unix/Mac script downloaded!")
+
+            st.info("""
+            **Quick Start Guide:**
+            1. Download the ESP32 program and setup guide
+            2. For Windows users:
+               - Download and run the Python installer
+               - Use the Windows launcher to start the application
+            3. For Unix/Mac users:
+               - Download and run the setup script
+               - Follow the terminal instructions
+            4. Upload the program to your LilyGo ESP32 S3
+            5. Watch the compression progress on the LCD!
+            """)
 
     with method_tabs[4]:
         render_download_section()
