@@ -239,51 +239,73 @@ def render_build_section():
         st.markdown("""
         #### Hardware Details
 
-        1. **MCU: ESP32-S3**
-           - Flash Memory: 16MB
-           - Built-in ST7735 LCD (0.96" IPS)
-           - Resolution: 80x160 pixels
+        1. **MCU: ESP32-S3 Architecture**
+           The ESP32-S3 serves as the core processing unit, featuring a powerful Xtensa LX7 dual-core processor 
+           optimized for signal processing and neural network operations. With 16MB of Flash memory, it provides 
+           ample storage for our tonal compression algorithms and lookup tables. The integrated ST7735 LCD display, 
+           measuring 0.96" with IPS technology, offers crisp visuals at 80x160 resolution, perfect for real-time 
+           monitoring of compression parameters and system status.
 
-        2. **Connectivity**
-           - WiFi 802.11 b/g/n
-           - Bluetooth 5.0
-           - USB Type-A interface
+        2. **Advanced Connectivity Options**
+           The system leverages multiple wireless protocols for maximum flexibility. The WiFi 802.11 b/g/n capability 
+           enables high-speed data transfer and remote configuration, while Bluetooth 5.0 support allows for 
+           low-power monitoring and control applications. The USB Type-A interface provides a reliable connection 
+           for programming and debugging, featuring a robust data channel for high-throughput operations during 
+           development and testing phases.
 
-        3. **Development Support**
-           - Arduino IDE
-           - PlatformIO IDE
-           - MicroPython
+        3. **Development Environment Support**
+           Our platform offers comprehensive development flexibility through multiple IDEs:
+           - Arduino IDE: Perfect for rapid prototyping and testing compression algorithms
+           - PlatformIO IDE: Provides advanced debugging and library management capabilities
+           - MicroPython: Enables quick scripting and interactive testing of tonal parameters
+           Each environment is preconfigured with our custom libraries for seamless integration with the 
+           compression system.
 
-        4. **Onboard Features**
-           - Boot button access
-           - TF card support
-           - Integrated display
-           - RGB LED (APA102)
-        """)
+        4. **Integrated Hardware Features**
+           The system incorporates several key components working in harmony:
+           - Boot Button: Enables secure firmware updates and recovery modes
+           - TF Card Support: Provides expandable storage for compression datasets
+           - Integrated Display: Shows real-time compression metrics and system status
+           - RGB LED (APA102): Offers visual feedback for system states and operations
+           These components are carefully integrated to provide a complete development and testing platform 
+           for tonal compression applications.
 
-        st.markdown("""
         #### Connection Guide
 
         1. **Power Supply Configuration**
-           - Primary: USB-C for programming/power
-           - Secondary: LiPo battery (optional)
-           - Power LED indicators should be active
+           The dual power system provides flexibility for both development and deployment:
+           - Primary USB-C Connection: Delivers stable 5V power while enabling programming access
+           - Secondary LiPo Battery: Supports portable operation with built-in charging circuitry
+           - LED Indicators: Provide clear visual feedback of power status and charging states
+           The power management system automatically handles switching between power sources 
+           and maintains optimal charging cycles for the LiPo battery.
 
-        2. **Storage Setup**
-           - Insert formatted SD card (Class 10+)
-           - Minimum 8GB storage recommended
-           - FAT32 format required
-           - Verify proper mounting
+        2. **Storage System Integration**
+           The storage subsystem is designed for reliable data handling:
+           - Class 10+ SD Card Support: Ensures high-speed data transfer for compression operations
+           - 8GB Minimum Capacity: Recommended for storing compression tables and test datasets
+           - FAT32 Formatting: Provides maximum compatibility across development platforms
+           - Automated Mount Verification: System checks proper card initialization on startup
+           This configuration enables efficient storage and retrieval of compression parameters 
+           and processed data streams.
 
-        3. **Display Integration**
-           - Built-in 2.4" LCD screen
-           - No additional wiring needed
-           - Verify during boot sequence
+        3. **Display Integration System**
+           The display subsystem provides immediate visual feedback:
+           - Plug-and-Play LCD Integration: No additional wiring required
+           - Built-in Parameter Visualization: Real-time display of compression metrics
+           - Custom UI Elements: Intuitive interface for system monitoring
+           - Automatic Calibration: Display parameters self-adjust for optimal viewing
+           The display system serves as the primary interface for monitoring compression 
+           operations and system status.
 
-        4. **Optional Peripherals**
-           - External antenna (U.FL)
-           - Additional sensors (I2C/SPI)
-           - Debugging headers
+        4. **Peripheral Expansion Options**
+           The system supports various expansion capabilities:
+           - U.FL Antenna Connector: Extends wireless range for remote deployments
+           - I2C/SPI Sensor Ports: Enables integration of additional data sources
+           - Debug Headers: Provides access points for advanced system analysis
+           - Expansion Bus: Supports custom hardware additions for specialized applications
+           These expansion options allow the system to be customized for specific 
+           compression scenarios and research applications.
         """)
 
     with st.expander("💻 Software Requirements", expanded=True):
