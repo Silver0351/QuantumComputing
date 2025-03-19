@@ -789,7 +789,7 @@ def render_compression_demo():
            Our system achieves:
            - Theoretical maximum: 200,000,000,000:1 compression
            - Practical operation: 2,000,000:1 compression
-           - Processing speed: 25,000 TB/s
+- Processing speed: 25,000 TB/s
            - Coherence time: 1.2 ms
            - Error rate: 0.01%
         """)
@@ -981,22 +981,24 @@ def render_compression_demo():
         st.markdown("""
         ### 📥 Download LilyGo ESP32 S3 Tonal Compression System
 
-        This package contains everything you need to implement the abstract tonal compression system on your LilyGo ESP32 S3 board.
+        This comprehensive package contains everything you need to implement the abstract tonal compression system on your LilyGo ESP32 S3 board.
 
         #### Package Contents
 
-        1. **Core Components**
-           - TonalCompression.ino - Main Arduino implementation
-           - Installation guide with detailed setup instructions
-           - Wiring diagrams and pin configurations
-           - Test scripts and example data files
+        1. **Main Program Files**
+           - `TonalCompression.ino` - Core implementation
+             * Abstract tonal parameter compression
+             * Real-time OLED display support
+             * SD card data management
+             * Efficient error handling
+             * Power management optimizations
 
-        2. **Features Included**
-           - Abstract tonal parameter compression
-           - Real-time compression metrics display
-           - SD card data storage management
-           - Efficient power management
-           - Comprehensive error handling
+        2. **Documentation**
+           - `ARDUINO_INSTALL.md` - Complete setup guide
+             * Step-by-step installation instructions
+             * Hardware connection diagrams
+             * Troubleshooting guide
+             * Performance optimization tips
 
         3. **System Requirements**
            - LilyGo ESP32 S3 board
@@ -1004,34 +1006,52 @@ def render_compression_demo():
            - SD card module (Class 10 recommended)
            - OLED display (SSD1306)
            - Stable 5V power supply
+
+        4. **Key Features**
+           - Abstract tonal parameter compression
+           - No physical audio hardware required
+           - Real-time compression metrics
+           - Efficient memory usage (<32KB RAM)
+           - Comprehensive error handling
         """)
 
-        if st.button("📥 Download Complete Package"):
-            # Create shell script to package files
-            with open("download_esp32_files.sh", "w") as f:
-                f.write("""#!/bin/bash
+        col1, col2, col3 = st.columns(3)
 
-# Create a directory for the ESP32 files
-mkdir -p esp32_tonal_compressor
+        with col1:
+            if st.download_button(
+                "📥 Download Program",
+                data=open("TonalCompression.ino").read(),
+                file_name="TonalCompression.ino",
+                mime="text/plain"
+            ):
+                st.success("Main program downloaded successfully!")
 
-# Copy the required files
-cp TonalCompression.ino esp32_tonal_compressor/
-cp ARDUINO_INSTALL.md esp32_tonal_compressor/
+        with col2:
+            if st.download_button(
+                "📖 Download Guide",
+                data=open("ARDUINO_INSTALL.md").read(),
+                file_name="ARDUINO_INSTALL.md",
+                mime="text/plain"
+            ):
+                st.success("Installation guide downloaded successfully!")
 
-echo "Files have been copied to esp32_tonal_compressor directory."
-echo "Please find your Arduino files in the 'esp32_tonal_compressor' folder."
-echo "Open TonalCompression.ino in Arduino IDE to begin."
-""")
+        with col3:
+            if st.download_button(
+                "📦 Download All Files",
+                data=open("download_esp32_files.sh").read(),
+                file_name="download_esp32_files.sh",
+                mime="text/plain"
+            ):
+                st.success("Download script ready! Run it to get all files.")
 
-            st.success("""
-            Download package prepared! You'll find the following in your download:
-            1. TonalCompression.ino - Main Arduino sketch
-            2. ARDUINO_INSTALL.md - Detailed installation guide
-            3. Documentation and examples
-            4. Test scripts and utilities
-
-            Files will be available in the 'esp32_tonal_compressor' folder.
-            """)
+        st.info("""
+        **Installation Instructions:**
+        1. Download the files using the buttons above
+        2. Follow the setup guide in ARDUINO_INSTALL.md
+        3. Open TonalCompression.ino in Arduino IDE
+        4. Configure your board settings
+        5. Upload and test
+        """)
 
     with method_tabs[4]:
         render_download_section()

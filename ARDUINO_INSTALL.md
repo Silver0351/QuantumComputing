@@ -1,4 +1,4 @@
-# ESP32 S3 Tonal Compression Tool - Arduino Installation Guide
+# ESP32 S3 Tonal Compression Tool - Installation Guide
 
 ## Prerequisites
 1. Arduino IDE installed on your computer
@@ -7,6 +7,7 @@
    - Adafruit GFX Library
    - Adafruit SSD1306
    - ESP32 Arduino Core
+   - SD card library
 
 ## Installation Steps
 
@@ -26,6 +27,7 @@
 2. Search and install:
    - "Adafruit GFX Library"
    - "Adafruit SSD1306"
+   - "SD" (usually pre-installed)
 
 ### 3. Configure Board Settings
 1. Select Tools > Board > ESP32 Arduino > LILYGO T-Display-S3
@@ -44,10 +46,13 @@ OLED Display (I2C):
 - VCC -> 3.3V
 - GND -> GND
 
-Audio Output (I2S):
-- BCLK -> GPIO 16
-- LRCK -> GPIO 15
-- DIN  -> GPIO 14
+SD Card Module:
+- CS  -> GPIO 5
+- SCK -> GPIO 18
+- MISO -> GPIO 19
+- MOSI -> GPIO 23
+- VCC -> 3.3V
+- GND -> GND
 
 ### 5. Upload the Code
 1. Open TonalCompression.ino in Arduino IDE
@@ -68,9 +73,14 @@ Audio Output (I2S):
    - Verify wire connections
    - Try different SDA/SCL pins
 
-3. If no audio output:
-   - Verify I2S pin connections
-   - Check audio output device connections
-   - Try adjusting volume in code
+3. If SD card issues:
+   - Verify card is formatted as FAT32
+   - Check connections
+   - Try a different card
+
+4. If system performance is slow:
+   - Use a Class 10 or faster SD card
+   - Verify power supply is stable
+   - Check CPU frequency settings
 
 For additional help, check the Arduino ESP32 documentation or create an issue in the project repository.
