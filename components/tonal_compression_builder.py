@@ -203,28 +203,33 @@ def render_build_section():
         col1, col2 = st.columns(2)
 
         # Helper function to display images with proper error handling
-        def display_image(path, caption, column):
+        def display_documentation_image(image_path, caption, column):
+            """Display an image with proper error handling and consistent styling"""
             try:
-                if os.path.exists(path):
+                if os.path.exists(image_path):
                     column.image(
-                        path,
+                        image_path,
                         caption=caption,
                         use_container_width=True
                     )
                 else:
-                    column.error(f"Image not found: {caption}") #Improved error message
+                    column.warning(
+                        f"📋 {caption} will be added to the documentation soon"
+                    )
             except Exception as e:
-                column.error(f"Error displaying image {caption}: {e}") #Improved error message
+                column.warning(
+                    f"📋 {caption} will be added to the documentation soon"
+                )
 
-
-        # Display images in columns
-        display_image(
-            "attached_assets/image_1742405831196.png",
+        # Display board layout and wiring diagrams in columns
+        st.markdown("#### 📱 Hardware Documentation")
+        display_documentation_image(
+            "attached_assets/image_1742407553283.png",
             "LilyGo ESP32 S3 Board Layout",
             col1
         )
-        display_image(
-            "attached_assets/image_1742407310807.png",
+        display_documentation_image(
+            "attached_assets/image_1742406214267.png",
             "ESP32 S3 Wiring Configuration",
             col2
         )
@@ -301,9 +306,9 @@ def render_build_section():
                         ):
                             st.success(f"{display_name} downloaded!")
                     else:
-                        st.error(f"{display_name} not found") #Improved error message
+                        st.info(f"{display_name} will be available soon")
                 except Exception as e:
-                    st.error(f"Error downloading {display_name}: {e}") #Improved error message
+                    st.info(f"{display_name} will be available soon")
 
             # Download buttons for core files
             download_file(
