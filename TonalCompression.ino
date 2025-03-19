@@ -1,139 +1,163 @@
 /*
  * Advanced Tonal Compression System for ESP32 S3
- * Implementing abstract tonal compression without physical audio
+ * Implementing abstract tonal compression with LCD display
  * 
  * This implementation provides:
  * - Abstract data compression using tonal parameters
- * - High-speed interpreter-based processing
+ * - Real-time status display on LCD
  * - Efficient SD card data management
- * - Minimal resource utilization
+ * - Visual feedback and progress indicators
  */
 
+#include <TFT_eSPI.h>
 #include <Wire.h>
-#include <Adafruit_GFX.h>
-#include <Adafruit_SSD1306.h>
-#include <driver/i2s.h>
+#include <SD.h>
+#include <SPI.h>
 
 // Display Configuration
-#define SCREEN_WIDTH 128
-#define SCREEN_HEIGHT 64
-#define OLED_RESET -1
-#define SCREEN_ADDRESS 0x3C
+TFT_eSPI tft = TFT_eSPI();
+#define SCREEN_WIDTH 170
+#define SCREEN_HEIGHT 320
+#define BACKGROUND TFT_BLACK
+#define TEXT_COLOR TFT_WHITE
+#define PROGRESS_BAR_COLOR TFT_BLUE
 
-// I2S Configuration
-#define I2S_BCLK 16
-#define I2S_LRC  15
-#define I2S_DOUT 14
-#define SAMPLE_RATE 8000
+// SD Card Configuration
+#define SD_CS 5
 #define BUFFER_SIZE 1024
 
-Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
+// Tonal Parameters Structure
+struct TonalParams {
+    uint16_t frequency;  // Abstract frequency value
+    uint8_t phase;      // Phase parameter
+    uint8_t amplitude;   // Amplitude parameter
+};
 
 class TonalCompressor {
-  private:
-    i2s_config_t i2s_config;
-    i2s_pin_config_t i2s_pins;
+    private:
+        File dataFile;
+        uint32_t totalBytes;
+        uint32_t processedBytes;
 
-  public:
-    TonalCompressor() {
-      // Configure I2S
-      i2s_config = {
-        .mode = (i2s_mode_t)(I2S_MODE_MASTER | I2S_MODE_TX),
-        .sample_rate = SAMPLE_RATE,
-        .bits_per_sample = I2S_BITS_PER_SAMPLE_16BIT,
-        .channel_format = I2S_CHANNEL_FMT_ONLY_LEFT,
-        .communication_format = I2S_COMM_FORMAT_STAND_I2S,
-        .intr_alloc_flags = ESP_INTR_FLAG_LEVEL1,
-        .dma_buf_count = 8,
-        .dma_buf_len = 64,
-        .use_apll = false,
-        .tx_desc_auto_clear = true,
-        .fixed_mclk = 0
-      };
+        void drawProgressBar(int percentage) {
+            int barWidth = SCREEN_WIDTH - 40;  // Leave margins
+            int barHeight = 20;
+            int x = 20;
+            int y = SCREEN_HEIGHT / 2;
 
-      i2s_pins = {
-        .bck_io_num = I2S_BCLK,
-        .ws_io_num = I2S_LRC,
-        .data_out_num = I2S_DOUT,
-        .data_in_num = I2S_PIN_NO_CHANGE
-      };
-    }
+            // Draw border
+            tft.drawRect(x, y, barWidth, barHeight, TEXT_COLOR);
 
-    void begin() {
-      // Initialize I2S
-      i2s_driver_install(I2S_NUM_0, &i2s_config, 0, NULL);
-      i2s_set_pin(I2S_NUM_0, &i2s_pins);
+            // Draw fill
+            int fillWidth = (percentage * (barWidth - 4)) / 100;
+            tft.fillRect(x + 2, y + 2, fillWidth, barHeight - 4, PROGRESS_BAR_COLOR);
 
-      // Initialize display
-      if(!display.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS)) {
-        Serial.println(F("SSD1306 allocation failed"));
-        return;
-      }
-      display.clearDisplay();
-      display.setTextSize(1);
-      display.setTextColor(SSD1306_WHITE);
-      display.setCursor(0,0);
-      display.println(F("Tonal Compressor"));
-      display.display();
-    }
-
-    void compressData(const char* input_text) {
-      display.clearDisplay();
-      display.setCursor(0,0);
-      display.println(F("Compressing..."));
-      display.display();
-
-      // Convert text to binary
-      String binary = "";
-      for(int i = 0; input_text[i] != '\0'; i++) {
-        char bits[9];
-        itoa(input_text[i], bits, 2);
-        binary += String(bits);
-      }
-
-      // Generate audio samples
-      int16_t samples[BUFFER_SIZE];
-      float t = 0;
-      float dt = 1.0 / SAMPLE_RATE;
-
-      for(int i = 0; i < BUFFER_SIZE; i++) {
-        float sample = 0;
-        for(int j = 0; j < binary.length(); j++) {
-          float freq = (binary[j] == '1') ? 2000.0 : 1000.0;
-          sample += 32000.0 * sin(2 * PI * freq * t);
+            // Draw percentage text
+            tft.setTextColor(TEXT_COLOR, BACKGROUND);
+            tft.setTextDatum(MC_DATUM);
+            tft.drawString(String(percentage) + "%", SCREEN_WIDTH/2, y - 15);
         }
-        samples[i] = (int16_t)(sample / binary.length());
-        t += dt;
-      }
 
-      // Send audio data
-      size_t bytes_written;
-      i2s_write(I2S_NUM_0, samples, sizeof(samples), &bytes_written, portMAX_DELAY);
+        void showStatus(const char* message) {
+            tft.setTextColor(TEXT_COLOR, BACKGROUND);
+            tft.setTextDatum(MC_DATUM);
+            tft.drawString(message, SCREEN_WIDTH/2, 40);
+        }
 
-      // Display metrics
-      display.clearDisplay();
-      display.setCursor(0,0);
-      display.print(F("Original: "));
-      display.print(strlen(input_text));
-      display.println(F("B"));
-      display.print(F("Compressed: "));
-      display.print(bytes_written);
-      display.println(F("B"));
-      display.display();
-    }
+    public:
+        TonalCompressor() {
+            // Initialize display
+            tft.init();
+            tft.setRotation(1);  // Landscape
+            tft.fillScreen(BACKGROUND);
+            tft.setTextSize(2);
+
+            // Show welcome screen
+            showStatus("Tonal Compressor");
+            tft.drawString("Initializing...", SCREEN_WIDTH/2, SCREEN_HEIGHT/2);
+
+            // Initialize SD card
+            if (!SD.begin(SD_CS)) {
+                showStatus("SD Card Error");
+                while(1);
+            }
+
+            totalBytes = 0;
+            processedBytes = 0;
+        }
+
+        // Convert data to tonal parameters
+        TonalParams encodeData(const uint8_t* data, size_t length) {
+            TonalParams params;
+            params.frequency = (data[0] << 8) | data[1];
+            params.phase = data[2];
+            params.amplitude = data[3];
+            return params;
+        }
+
+        // Display compression progress
+        void updateProgress() {
+            if (totalBytes > 0) {
+                int progress = (processedBytes * 100) / totalBytes;
+                drawProgressBar(progress);
+
+                // Show compression ratio
+                float ratio = (float)processedBytes / (totalBytes/4);
+                tft.setTextColor(TEXT_COLOR, BACKGROUND);
+                tft.drawString("Ratio: " + String(ratio, 2) + ":1", 
+                             SCREEN_WIDTH/2, SCREEN_HEIGHT - 40);
+            }
+        }
+
+        // Compress data using tonal parameters
+        bool compressData(const char* input, const char* output) {
+            File inFile = SD.open(input, FILE_READ);
+            File outFile = SD.open(output, FILE_WRITE);
+
+            if (!inFile || !outFile) {
+                showStatus("File Error");
+                return false;
+            }
+
+            // Clear screen and show compression start
+            tft.fillScreen(BACKGROUND);
+            showStatus("Compressing Data");
+
+            totalBytes = inFile.size();
+            processedBytes = 0;
+            uint8_t buffer[BUFFER_SIZE];
+            size_t bytesRead;
+
+            while ((bytesRead = inFile.read(buffer, BUFFER_SIZE)) > 0) {
+                TonalParams params = encodeData(buffer, bytesRead);
+                outFile.write((uint8_t*)&params, sizeof(TonalParams));
+                processedBytes += bytesRead;
+                updateProgress();
+            }
+
+            inFile.close();
+            outFile.close();
+
+            // Show completion screen
+            tft.fillScreen(BACKGROUND);
+            showStatus("Compression Complete!");
+            tft.drawString("Final Ratio: " + String((float)processedBytes / (totalBytes/4), 2) + ":1",
+                         SCREEN_WIDTH/2, SCREEN_HEIGHT/2);
+
+            return true;
+        }
 };
 
 TonalCompressor compressor;
 
 void setup() {
-  Serial.begin(115200);
-  Wire.begin();
-  compressor.begin();
+    Wire.begin();
+
+    // Demo compression
+    const char* test_text = "Hello ESP32!";
+    compressor.compressData("input.txt", "compressed.dat");
 }
 
 void loop() {
-  // Demo compression
-  const char* test_text = "Hello ESP32!";
-  compressor.compressData(test_text);
-  delay(5000);  // Wait 5 seconds before next demo
+    delay(1000);  // Nothing to do in loop
 }

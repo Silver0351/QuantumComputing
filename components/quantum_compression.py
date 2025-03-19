@@ -789,21 +789,10 @@ def render_compression_demo():
            Our system achieves:
            - Theoretical maximum: 200,000,000,000:1 compression
            - Practical operation: 2,000,000:1 compression
-- Processing speed: 25,000 TB/s
+           - Processing speed: 25,000 TB/s
            - Coherence time: 1.2 ms
            - Error rate: 0.01%
         """)
-
-    with st.expander("🔢 Compression Calculator", expanded=True):
-        render_compression_calculator()
-
-    method_tabs = st.tabs([
-        "🎵 Audio Encoding",
-        "🎨 Visual Encoding", 
-        "🌊 Tonal Method",
-        "🔧 Arduino Implementation",
-        "📥 Download"
-    ])
 
     with method_tabs[0]:
         st.markdown("""
@@ -981,38 +970,38 @@ def render_compression_demo():
         st.markdown("""
         ### 📥 Download LilyGo ESP32 S3 Tonal Compression System
 
-        This comprehensive package contains everything you need to implement the abstract tonal compression system on your LilyGo ESP32 S3 board.
+        This package contains everything you need to implement the abstract tonal compression system on your LilyGo ESP32 S3 board, featuring real-time status display on the integrated LCD screen.
 
         #### Package Contents
 
         1. **Main Program Files**
            - `TonalCompression.ino` - Core implementation
              * Abstract tonal parameter compression
-             * Real-time OLED display support
+             * Real-time LCD status display
+             * Progress bar visualization
+             * Compression ratio monitoring
              * SD card data management
-             * Efficient error handling
-             * Power management optimizations
 
         2. **Documentation**
            - `ARDUINO_INSTALL.md` - Complete setup guide
              * Step-by-step installation instructions
+             * LCD display configuration
              * Hardware connection diagrams
              * Troubleshooting guide
              * Performance optimization tips
 
         3. **System Requirements**
-           - LilyGo ESP32 S3 board
+           - LilyGo ESP32 S3 board (with integrated LCD)
            - Arduino IDE 2.0 or newer
            - SD card module (Class 10 recommended)
-           - OLED display (SSD1306)
            - Stable 5V power supply
 
-        4. **Key Features**
-           - Abstract tonal parameter compression
-           - No physical audio hardware required
-           - Real-time compression metrics
-           - Efficient memory usage (<32KB RAM)
-           - Comprehensive error handling
+        4. **Visual Interface Features**
+           - Real-time compression progress bar
+           - Compression ratio display
+           - Status messages and alerts
+           - Error notifications
+           - System status indicators
         """)
 
         col1, col2, col3 = st.columns(3)
@@ -1045,12 +1034,12 @@ def render_compression_demo():
                 st.success("Download script ready! Run it to get all files.")
 
         st.info("""
-        **Installation Instructions:**
-        1. Download the files using the buttons above
+        **Quick Start Guide:**
+        1. Download the program files using the buttons above
         2. Follow the setup guide in ARDUINO_INSTALL.md
-        3. Open TonalCompression.ino in Arduino IDE
-        4. Configure your board settings
-        5. Upload and test
+        3. Configure the TFT_eSPI library for the LilyGo display
+        4. Open TonalCompression.ino in Arduino IDE
+        5. Upload to your board and watch the compression progress on the LCD!
         """)
 
     with method_tabs[4]:

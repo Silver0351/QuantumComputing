@@ -4,8 +4,7 @@
 1. Arduino IDE installed on your computer
 2. ESP32 board support installed in Arduino IDE
 3. Required Libraries:
-   - Adafruit GFX Library
-   - Adafruit SSD1306
+   - TFT_eSPI Library (for LCD display)
    - ESP32 Arduino Core
    - SD card library
 
@@ -25,11 +24,17 @@
 ### 2. Install Required Libraries
 1. Go to Tools > Manage Libraries
 2. Search and install:
-   - "Adafruit GFX Library"
-   - "Adafruit SSD1306"
+   - "TFT_eSPI"
    - "SD" (usually pre-installed)
 
-### 3. Configure Board Settings
+### 3. Configure TFT_eSPI Library
+1. Locate the TFT_eSPI library folder in your Arduino libraries directory
+2. Open User_Setup_Select.h
+3. Comment out default setup file
+4. Uncomment Setup25_TTGO_T_Display.h
+5. Save the file
+
+### 4. Configure Board Settings
 1. Select Tools > Board > ESP32 Arduino > LILYGO T-Display-S3
 2. Set:
    - Upload Speed: 921600
@@ -37,14 +42,8 @@
    - Flash Mode: QIO
    - Partition Scheme: Default 4MB with spiffs
 
-### 4. Hardware Connections
+### 5. Hardware Connections
 Connect your ESP32 S3 as follows:
-
-OLED Display (I2C):
-- SCL -> GPIO 22
-- SDA -> GPIO 21
-- VCC -> 3.3V
-- GND -> GND
 
 SD Card Module:
 - CS  -> GPIO 5
@@ -54,7 +53,9 @@ SD Card Module:
 - VCC -> 3.3V
 - GND -> GND
 
-### 5. Upload the Code
+Note: The LCD display is already integrated into the LilyGo T-Display-S3 board.
+
+### 6. Upload the Code
 1. Open TonalCompression.ino in Arduino IDE
 2. Click Verify to compile
 3. Connect ESP32 S3 via USB
@@ -69,9 +70,9 @@ SD Card Module:
    - Try a different USB port
 
 2. If display doesn't work:
-   - Check I2C address (default 0x3C)
-   - Verify wire connections
-   - Try different SDA/SCL pins
+   - Verify TFT_eSPI library configuration
+   - Check if board is properly powered
+   - Try resetting the board
 
 3. If SD card issues:
    - Verify card is formatted as FAT32
