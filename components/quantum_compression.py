@@ -506,7 +506,7 @@ def render_compression_demo():
         "🎵 Audio Encoding",
         "🎨 Visual Encoding",
         "🌊 Tonal Method",
-        "🔧 Arduino Implementation"  # New tab
+        "🔧 Arduino Implementation"
     ])
 
     # Audio Encoding Tab
@@ -774,78 +774,7 @@ def render_compression_demo():
              to maintain optimal performance while minimizing error rates.
         """)
 
-        # Visual encoding visualization and interactive components
-        visual_text = st.text_input(
-            "Enter text to encode:",
-            "Quantum",
-            key="visual_input_demo"
-        )
-
-        if st.button("🎨 Generate Visual Encoding"):
-            with st.spinner("Generating quantum visualization..."):
-                metrics = calculate_compression_metrics(len(visual_text), "visual")
-
-                # Display metrics
-                cols = st.columns(3)
-                with cols[0]:
-                    st.metric(
-                        "Compression Ratio",
-                        f"{metrics['compression_ratio']:,.0f}:1",
-                        help="Visual compression factor"
-                    )
-                with cols[1]:
-                    st.metric(
-                        "Quantum States",
-                        f"{metrics['quantum_states']:,}",
-                        help="Active quantum states"
-                    )
-                with cols[2]:
-                    st.metric(
-                        "Processing Speed",
-                        f"{metrics['processing_speed']:,.0f} TB/s",
-                        help="Visual processing speed"
-                    )
-
-                # Generate visual encoding
-                ascii_values = [ord(char) for char in visual_text]
-                grid_size = int(np.ceil(np.sqrt(len(ascii_values))))
-
-                st.markdown("#### 🔮 Quantum State Matrix")
-                cols = st.columns(grid_size)
-                for i, value in enumerate(ascii_values):
-                    col_idx = i % grid_size
-                    with cols[col_idx]:
-                        st.markdown(
-                            f"""
-                            <div style='
-                                background: hsl({value % 360}, 80%, 50%);
-                                width: 50px;
-                                height: 50px;
-                                border-radius: 5px;
-                                margin: 2px;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                                color: white;
-                                font-size: 10px;
-                                cursor: pointer;
-                                transition: all 0.3s ease;
-                            ' title='State {i+1}: Phase {value % 360}°'>
-                            {chr(value)}
-                            </div>
-                            """,
-                            unsafe_allow_html=True
-                        )
-
-                st.info("""
-                **Visual Encoding Components:**
-                - Hue: Quantum phase angle (0-360°)
-                - Saturation: State coherence (80%)
-                - Brightness: Information amplitude
-                - Grid: Spatial state relationships
-                """)
-
-    # Tonal Method Tab
+        # Visual encoding visualization andinteractive components
     with method_tabs[2]:
         render_tonal_method_section()
 
@@ -854,33 +783,69 @@ def render_compression_demo():
         st.markdown("""
         ### 🔧 Arduino Implementation for LilyGo ESP32 S3
 
-        This implementation provides a hardware version of our tonal compression system,
-        optimized for the LilyGo ESP32 S3 platform. The system uses I2S for audio
-        processing and an OLED display for real-time metrics visualization.
+        Our tonal compression system has been carefully adapted for hardware implementation 
+        on the LilyGo ESP32 S3 platform, providing a practical demonstration of quantum-inspired 
+        compression techniques in embedded systems.
+        """)
 
-        #### Hardware Requirements
-        - LilyGo ESP32 S3 board
-        - OLED Display (SSD1306)
-        - Audio output device (I2S compatible)
+        # Display T-Dongle-S3 Specifications
+        st.image("attached_assets/image_1742379444728.png", caption="T-Dongle-S3 Hardware Specifications", use_column_width=True)
 
-        #### Key Features
-        1. **Real-time Compression**
-           - Audio-based data encoding
-           - Hardware-optimized processing
-           - OLED display feedback
-           - I2S audio output
+        st.markdown("""
+        The LilyGo T-Dongle-S3 provides an ideal platform for our compression system, featuring:
+        - ESP32-S3 Xtensa LX7 microprocessor
+        - Integrated Wi-Fi 802.11 b/g/n and Bluetooth 5
+        - Support for Arduino IDE, PlatformIO, and MicroPython
+        - 16MB Flash storage for program and data
+        - Built-in high-sensitivity ceramic antenna
+        """)
 
-        2. **Hardware Integration**
-           - I2S audio processing
-           - OLED display metrics
-           - Configurable GPIO pins
-           - Low memory footprint
+        # Display Pin Layout
+        st.image("attached_assets/image_1742379466431.png", caption="T-Dongle-S3 Pin Layout and Connections", use_column_width=True)
 
-        3. **Performance Metrics**
-           - Compression ratio display
-           - Real-time audio encoding
-           - Visual feedback system
-           - Hardware-level optimization
+        st.markdown("""
+        #### Hardware Integration Details
+
+        The pin layout above shows the precise connections needed for our implementation:
+        - **Display Interface**: Uses the ST7735 LCD (80x160 resolution)
+            - TFT_SDA_PIN: IO03
+            - TFT_SCL_PIN: IO05
+            - TFT_DC_PIN: IO02
+            - TFT_RES_PIN: IO01
+
+        - **Audio Processing**: I2S interface for high-quality audio
+            - BCLK: GPIO 16
+            - LRCK: GPIO 15
+            - DIN: GPIO 14
+
+        - **Additional Features**:
+            - Boot Button (IO00) for programming mode
+            - RGB LED (IO38-40) for status indication
+            - SD Card support for data storage
+        """)
+
+        st.markdown("""
+        #### Implementation Architecture
+
+        The system utilizes these hardware capabilities through several key components:
+
+        1. **Core Processing Pipeline**:
+           - Real-time audio compression using I2S
+           - Visual feedback through ST7735 LCD
+           - Optional data storage on SD card
+           - LED status indication for system states
+
+        2. **Memory Management**:
+           - Efficient use of 16MB Flash storage
+           - Dynamic buffer allocation for audio processing
+           - Optimized display update routines
+           - Careful RAM usage monitoring
+
+        3. **Performance Optimization**:
+           - Hardware-accelerated audio processing
+           - DMA transfers for efficient I/O
+           - Multi-core task distribution
+           - Power-efficient operation modes
         """)
 
         # Add Arduino code viewer
@@ -912,7 +877,6 @@ def render_compression_demo():
             // Add rest of the Arduino code here...
             """, language="cpp")
 
-        # Add installation guide
         with st.expander("📋 Installation Guide", expanded=True):
             st.markdown("""
             #### Installation Steps
@@ -922,19 +886,19 @@ def render_compression_demo():
                - Configure board settings
 
             2. **Hardware Connections**
-               OLED Display:
-               - SCL -> GPIO 22
-               - SDA -> GPIO 21
-               - VCC -> 3.3V
-               - GND -> GND
+               Display:
+               - SDA -> IO03
+               - SCL -> IO05
+               - DC -> IO02
+               - RES -> IO01
 
                I2S Audio:
                - BCLK -> GPIO 16
                - LRCK -> GPIO 15
-               - DIN  -> GPIO 14
+               - DIN -> GPIO 14
 
             3. **Upload Code**
-               - Select correct board type
+               - Select "LILYGO T-Display-S3" board
                - Choose proper COM port
                - Upload sketch
             """)
@@ -949,29 +913,4 @@ def render_compression_demo():
             Files will be available in the 'esp32_tonal_compressor' folder.
             """)
 
-    # Theoretical Framework Section
-    st.markdown("""
-    ### 🔮 Theoretical Framework
-    Our compression system combines quantum principles with classical signal processing:
-
-    1. **Quantum State Mapping**
-       - Classical data → Quantum states
-       - Amplitude and phase encoding
-       - Holographic information density
-       - Coherent state preservation
-
-    2. **Performance Optimization**
-       - Multi-channel parallel processing
-       - Real-time error correction
-       - Adaptive compression ratios
-       - Dynamic resource allocation
-
-    3. **System Architecture**
-       - Quantum-classical hybrid processing
-       - Tertiary logarithmic caching
-       - Holographic data storage
-       - Neural network optimization
-    """)
-
-if __name__ == "__main__":
-    render_compression_demo()
+render_compression_demo()
