@@ -330,6 +330,36 @@ def render_build_section():
            - Partition Scheme: "Default"
            - CPU Frequency: "240MHz"
         """)
+        st.markdown("""
+        #### Troubleshooting
+
+        1. **Upload Issues**
+           If you encounter a serial port error during upload:
+           - Ensure the correct COM port is selected in Arduino IDE
+           - Try unplugging and reconnecting the ESP32 board
+           - Hold the BOOT button while uploading if needed
+           - On Linux/Mac, check USB port permissions
+           - Try a different USB cable or port
+
+        2. **Common Error Messages**
+           - "Cannot configure port": Usually a permission or hardware connection issue
+           - "A device attached to the system is not functioning": Try reconnecting the device
+           - "Failed uploading": Hold BOOT button during upload
+
+        3. **Hardware Checks**
+           - Verify USB connection is secure
+           - Check if board is recognized in Device Manager
+           - Ensure correct USB driver is installed
+           - Try a different USB cable
+           - Test multiple USB ports
+
+        4. **Development Environment**
+           - Verify correct board selection ("ESP32S3 Dev Module")
+           - Confirm Flash Mode is set to "QIO"
+           - Check Flash Size is "16MB"
+           - Set correct upload speed (115200 recommended)
+           - Select appropriate partition scheme
+        """)
 
     with st.expander("📥 Installation Files", expanded=True):
         st.markdown("""
