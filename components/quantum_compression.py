@@ -272,6 +272,7 @@ def render_compression_calculator():
             st.markdown(metrics['state_coherence_explanation'])
 
 
+
 def render_tonal_method_section():
     """Render the quantum tonal communication method section"""
     st.markdown("""
@@ -794,6 +795,19 @@ def render_compression_demo():
            - Error rate: 0.01%
         """)
 
+    with st.expander("🔢 Compression Calculator", expanded=True):
+        render_compression_calculator()
+
+    # Define tabs correctly at the top level
+    method_tabs = st.tabs([
+        "🎵 Audio Encoding",
+        "🎨 Visual Encoding", 
+        "🌊 Tonal Method",
+        "🔧 Arduino Implementation",
+        "📥 Download"
+    ])
+
+    # Audio Encoding Tab
     with method_tabs[0]:
         st.markdown("""
         ### 🎵 Audio-Based Quantum Compression
