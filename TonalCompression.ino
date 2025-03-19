@@ -1,7 +1,10 @@
 /*
- * Advanced Tonal Compression System for ESP32 S3
- * Module-based initializer with LCD TUI support
- * Debug version with screen validation
+ * LilyGo T-Dongle-S3 Tonal Compression System
+ * Self-contained implementation for ESP32-S3
+ * 
+ * Hardware: LilyGo T-Dongle-S3
+ * Display: ST7735 0.96" IPS LCD (80x160)
+ * Flash: 16MB
  */
 
 #include <TFT_eSPI.h>
@@ -9,12 +12,11 @@
 #include <SD.h>
 #include <SPI.h>
 #include <FS.h>
-#include "tonal_key.h"
 
 // Display Configuration
 TFT_eSPI tft = TFT_eSPI();
-#define SCREEN_WIDTH 170
-#define SCREEN_HEIGHT 320
+#define SCREEN_WIDTH 80
+#define SCREEN_HEIGHT 160
 #define BACKGROUND TFT_BLACK
 #define TEXT_COLOR TFT_WHITE
 #define ACCENT_COLOR TFT_BLUE
@@ -22,16 +24,52 @@ TFT_eSPI tft = TFT_eSPI();
 #define SUCCESS_COLOR TFT_GREEN
 
 // SD Card Configuration
-#define SD_CS 5
+#define SD_CS 5  // SD Card CS pin
 #define BUFFER_SIZE 1024
 
 // Module System
 #define MAX_MODULES 32
 #define MODULE_EXT ".tmod"
+#define KEY_FILENAME "tonal.key"
+
+// Pin Definitions for LilyGo T-Dongle-S3
+#define BOOT_BTN 0     // IO0
+#define TF_CS 14       // SDMMC_D0 IO14
+#define TF_MOSI 17     // SDMMC_D1 IO17
+#define TF_CLK 12      // SDMMC_CLK IO12
+#define TF_MISO 16     // SDMMC_CMD IO16
+
+#define LED_DI 40      // LED_DI_PIN IO40
+#define LED_CI 39      // LED_CI_PIN IO39
+
+#define TFT_CS 4       // TFT_CS_PIN IO4
+#define TFT_DC 2       // TFT_DC_PIN IO2
+#define TFT_RST 1      // TFT_RES_PIN IO1
+#define TFT_BL 38      // TFT_LED_PIN IO38
+
+// Tonal Parameter Ranges
+#define FREQ_MIN 100
+#define FREQ_MAX 1000
+#define FREQ_STEP 100
+
+#define PHASE_COUNT 4
+const uint8_t PHASE_VALUES[PHASE_COUNT] = {0, 85, 170, 255};
+
+#define AMP_COUNT 3
+const uint8_t AMP_VALUES[AMP_COUNT] = {128, 192, 255};
 
 // Debug Configuration
 #define DEBUG_SERIAL true
 #define SCREEN_TEST_DELAY 500
+
+// Tonal Key Structure
+struct TonalKey {
+    uint16_t frequencies[256];
+    uint8_t phases[256];
+    uint8_t amplitudes[256];
+    uint8_t version;
+    uint32_t checksum;
+};
 
 // Tonal Parameters Structure
 struct TonalParams {
@@ -49,12 +87,55 @@ class ModuleInitializer {
         int moduleCount = 0;
         TonalKey compressionKey;
 
-        // Screen initialization and validation
+        void generateTonalKey() {
+            compressionKey.version = 1;
+            compressionKey.checksum = 0;
+
+            // Create deterministic mapping for all 256 possible bytes
+            for (int i = 0; i < 256; i++) {
+                // Map to frequency range (100-1000Hz, steps of 100Hz)
+                compressionKey.frequencies[i] = FREQ_MIN + ((i % ((FREQ_MAX - FREQ_MIN) / FREQ_STEP + 1)) * FREQ_STEP);
+
+                // Map to phase values (0, 85, 170, 255)
+                compressionKey.phases[i] = PHASE_VALUES[i % PHASE_COUNT];
+
+                // Map to amplitude values (128, 192, 255)
+                compressionKey.amplitudes[i] = AMP_VALUES[i % AMP_COUNT];
+            }
+
+            // Calculate checksum
+            for (int i = 0; i < 256; i++) {
+                compressionKey.checksum += compressionKey.frequencies[i];
+                compressionKey.checksum += compressionKey.phases[i];
+                compressionKey.checksum += compressionKey.amplitudes[i];
+            }
+        }
+
+        bool verifyTonalKey() {
+            if (compressionKey.version != 1) {
+                return false;
+            }
+
+            uint32_t calculated_checksum = 0;
+            for (int i = 0; i < 256; i++) {
+                calculated_checksum += compressionKey.frequencies[i];
+                calculated_checksum += compressionKey.phases[i];
+                calculated_checksum += compressionKey.amplitudes[i];
+            }
+
+            return calculated_checksum == compressionKey.checksum;
+        }
+
         void initScreen() {
             if (DEBUG_SERIAL) Serial.println("Initializing screen...");
 
             tft.init();
-            tft.setRotation(1);  // Landscape
+            tft.setRotation(0);  // Portrait mode for T-Dongle
+            tft.setSwapBytes(true);
+
+            // Enable backlight
+            pinMode(TFT_BL, OUTPUT);
+            digitalWrite(TFT_BL, HIGH);
 
             // Screen test pattern
             testScreenDisplay();
@@ -80,7 +161,7 @@ class ModuleInitializer {
         void resetScreen() {
             if (DEBUG_SERIAL) Serial.println("Resetting screen...");
             tft.fillScreen(BACKGROUND);
-            tft.setTextSize(2);
+            tft.setTextSize(1);
             showSplashScreen();
         }
 
@@ -95,15 +176,15 @@ class ModuleInitializer {
 
             // Animated border
             for (int i = 0; i < 4; i++) {
-                tft.drawRect(centerX - 60, centerY - 40, 120, 80, ACCENT_COLOR);
+                tft.drawRect(centerX - 30, centerY - 20, 60, 40, ACCENT_COLOR);
                 delay(200);
-                tft.drawRect(centerX - 60, centerY - 40, 120, 80, BACKGROUND);
+                tft.drawRect(centerX - 30, centerY - 20, 60, 40, BACKGROUND);
                 delay(200);
             }
-            tft.drawRect(centerX - 60, centerY - 40, 120, 80, ACCENT_COLOR);
+            tft.drawRect(centerX - 30, centerY - 20, 60, 40, ACCENT_COLOR);
 
-            tft.drawString("Tonal System", centerX, centerY - 20);
-            tft.drawString("Initializer", centerX, centerY + 20);
+            tft.drawString("Tonal", centerX, centerY - 10);
+            tft.drawString("System", centerX, centerY + 10);
 
             delay(2000);
             tft.fillScreen(BACKGROUND);
@@ -111,7 +192,7 @@ class ModuleInitializer {
 
         void drawProgressBar(int x, int y, int width, int height, int percentage) {
             if (DEBUG_SERIAL) {
-                Serial.print("Drawing progress bar: ");
+                Serial.print("Progress: ");
                 Serial.print(percentage);
                 Serial.println("%");
             }
@@ -129,7 +210,12 @@ class ModuleInitializer {
 
             tft.setTextColor(color, BACKGROUND);
             tft.setTextDatum(MC_DATUM);
-            tft.drawString(message, SCREEN_WIDTH/2, 40);
+
+            // Clear previous status
+            tft.fillRect(0, 0, SCREEN_WIDTH, 20, BACKGROUND);
+
+            // Show new status
+            tft.drawString(message, SCREEN_WIDTH/2, 10);
         }
 
         bool loadModule(const char* moduleName) {
@@ -162,14 +248,14 @@ class ModuleInitializer {
                 processedBytes += bytesRead;
 
                 int progress = (processedBytes * 100) / totalBytes;
-                drawProgressBar(20, SCREEN_HEIGHT/2, SCREEN_WIDTH-40, 20, progress);
+                drawProgressBar(10, SCREEN_HEIGHT/2, SCREEN_WIDTH-20, 10, progress);
 
                 if (DEBUG_SERIAL) {
-                    Serial.print("Decoded parameters - Freq: ");
+                    Serial.print("Decoded - F:");
                     Serial.print(params.frequency);
-                    Serial.print(", Phase: ");
+                    Serial.print(" P:");
                     Serial.print(params.phase);
-                    Serial.print(", Amp: ");
+                    Serial.print(" A:");
                     Serial.println(params.amplitude);
                 }
             }
@@ -202,8 +288,9 @@ class ModuleInitializer {
                 keyFile.close();
 
                 // Verify key integrity
-                if (!verifyTonalKey(&compressionKey)) {
+                if (!verifyTonalKey()) {
                     if (DEBUG_SERIAL) Serial.println("Key verification failed, generating new key");
+                    generateTonalKey();
                     return createNewKey();
                 }
 
@@ -211,14 +298,12 @@ class ModuleInitializer {
                 return true;
             } else {
                 if (DEBUG_SERIAL) Serial.println("Key file not found, generating new key");
+                generateTonalKey();
                 return createNewKey();
             }
         }
 
         bool createNewKey() {
-            // Generate new key
-            generateTonalKey(&compressionKey);
-
             // Save key to SD card
             File keyFile = SD.open(KEY_FILENAME, FILE_WRITE);
             if (!keyFile) {
@@ -232,7 +317,6 @@ class ModuleInitializer {
             if (DEBUG_SERIAL) Serial.println("New key generated and saved");
             return true;
         }
-
 
         TonalParams decodeTonalData(uint8_t* data, size_t length) {
             TonalParams params;
@@ -254,11 +338,11 @@ class ModuleInitializer {
             tft.setTextColor(TEXT_COLOR, BACKGROUND);
             tft.setTextDatum(TL_DATUM);
 
-            tft.drawString("Loaded Modules:", 10, 10);
+            tft.drawString("Modules:", 5, 5);
 
             for (int i = 0; i < moduleCount; i++) {
                 String moduleText = String(i+1) + ". " + loadedModules[i];
-                tft.drawString(moduleText, 20, 40 + (i * 30));
+                tft.drawString(moduleText.substring(0, 15), 10, 20 + (i * 10));
 
                 if (DEBUG_SERIAL) {
                     Serial.print("Module ");
@@ -273,20 +357,25 @@ class ModuleInitializer {
         ModuleInitializer() {
             if (DEBUG_SERIAL) {
                 Serial.begin(115200);
+                while (!Serial) delay(10);
                 Serial.println("\nTonal Compression System Initializer");
             }
 
+            // Initialize display first
             initScreen();
 
-            if (!SD.begin(SD_CS)) {
+            // Configure SD card pins
+            SPI.begin(TF_CLK, TF_MISO, TF_MOSI, TF_CS);
+
+            if (!SD.begin(TF_CS)) {
                 showStatus("SD Card Error", ERROR_COLOR);
                 if (DEBUG_SERIAL) Serial.println("SD Card initialization failed");
-                while(1);
+                while(1) delay(1000);
             }
 
             if (!initializeKey()) {
-                showStatus("Key initialization failed", ERROR_COLOR);
-                while(1);
+                showStatus("Key init failed", ERROR_COLOR);
+                while(1) delay(1000);
             }
 
             if (DEBUG_SERIAL) Serial.println("System initialized successfully");
@@ -301,7 +390,7 @@ class ModuleInitializer {
                 String fileName = String(entry.name());
                 if (fileName.endsWith(MODULE_EXT)) {
                     if (DEBUG_SERIAL) {
-                        Serial.print("Found module file: ");
+                        Serial.print("Found module: ");
                         Serial.println(fileName);
                     }
                     loadModule(fileName.substring(0, fileName.length()-5).c_str());
@@ -315,14 +404,14 @@ class ModuleInitializer {
 
         bool addModule(const char* name, const uint8_t* data, size_t length) {
             if (DEBUG_SERIAL) {
-                Serial.print("Adding new module: ");
+                Serial.print("Adding module: ");
                 Serial.println(name);
             }
 
             String fileName = String(name) + MODULE_EXT;
             File moduleFile = SD.open(fileName, FILE_WRITE);
             if (!moduleFile) {
-                showStatus("Failed to create module", ERROR_COLOR);
+                showStatus("Create failed", ERROR_COLOR);
                 return false;
             }
 
@@ -342,5 +431,5 @@ void setup() {
 }
 
 void loop() {
-    delay(1000);
+    delay(1000);  // Main loop delay
 }
