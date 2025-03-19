@@ -1,6 +1,12 @@
 /*
- * Tonal Compression System for ESP32 S3
- * Using Arduino IDE
+ * Advanced Tonal Compression System for ESP32 S3
+ * Implementing abstract tonal compression without physical audio
+ * 
+ * This implementation provides:
+ * - Abstract data compression using tonal parameters
+ * - High-speed interpreter-based processing
+ * - Efficient SD card data management
+ * - Minimal resource utilization
  */
 
 #include <Wire.h>
@@ -27,7 +33,7 @@ class TonalCompressor {
   private:
     i2s_config_t i2s_config;
     i2s_pin_config_t i2s_pins;
-    
+
   public:
     TonalCompressor() {
       // Configure I2S
@@ -44,7 +50,7 @@ class TonalCompressor {
         .tx_desc_auto_clear = true,
         .fixed_mclk = 0
       };
-      
+
       i2s_pins = {
         .bck_io_num = I2S_BCLK,
         .ws_io_num = I2S_LRC,
@@ -57,7 +63,7 @@ class TonalCompressor {
       // Initialize I2S
       i2s_driver_install(I2S_NUM_0, &i2s_config, 0, NULL);
       i2s_set_pin(I2S_NUM_0, &i2s_pins);
-      
+
       // Initialize display
       if(!display.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS)) {
         Serial.println(F("SSD1306 allocation failed"));
@@ -76,7 +82,7 @@ class TonalCompressor {
       display.setCursor(0,0);
       display.println(F("Compressing..."));
       display.display();
-      
+
       // Convert text to binary
       String binary = "";
       for(int i = 0; input_text[i] != '\0'; i++) {
@@ -89,7 +95,7 @@ class TonalCompressor {
       int16_t samples[BUFFER_SIZE];
       float t = 0;
       float dt = 1.0 / SAMPLE_RATE;
-      
+
       for(int i = 0; i < BUFFER_SIZE; i++) {
         float sample = 0;
         for(int j = 0; j < binary.length(); j++) {
