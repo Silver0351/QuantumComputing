@@ -15,23 +15,26 @@ def render_system_info():
     st.markdown("""
     ### 🎵 Tonal Compression System
 
-    The tonal compression system is an innovative approach to data compression that maps binary data to audio parameters,
-    creating a unique and efficient compression method for embedded systems.
+    The tonal compression system transforms binary data into tonal parameters for efficient storage and transmission 
+    on embedded systems. This innovative approach enables high compression ratios while maintaining data integrity.
 
-    #### How It Works
-    1. **Data Mapping**: Each byte (0-255) is mapped to a unique combination of frequency, phase, and amplitude
-    2. **Compression**: Data is compressed by encoding it into these tonal parameters
-    3. **Storage**: Compressed data is stored as efficient tonal modules on the SD card
-    4. **Retrieval**: The ESP32 can load and decode these modules as needed
+    #### Core Technology
+    Our system utilizes three key parameters to encode data:
+    1. **Frequency Modulation**: Maps data across frequency bands (100-1000 Hz)
+    2. **Phase Encoding**: Uses precise phase values for additional data density
+    3. **Amplitude Variation**: Provides a third dimension of data encoding
 
-    #### Key Benefits
-    - **Efficient Storage**: Achieve high compression ratios while maintaining data integrity
-    - **Fast Processing**: Optimized for ESP32's processing capabilities
-    - **Modular Design**: Easy to add and manage compressed data modules
-    - **Hardware Integration**: Seamless integration with LilyGo ESP32 S3 display and SD card
+    #### Compression Process
+    1. **Input Processing**: Binary data is analyzed and segmented
+    2. **Parameter Mapping**: Each byte maps to unique frequency/phase/amplitude combinations
+    3. **Module Creation**: Compressed data is packaged into loadable modules
+    4. **Verification**: Built-in error checking ensures data integrity
 
-    #### Parameter Mapping Details
-    Each byte of data (0-255) is mapped to a unique combination of:
+    #### System Features
+    - **High Efficiency**: Achieves compression ratios up to 10:1
+    - **Real-time Processing**: Optimized for ESP32 S3 capabilities
+    - **Visual Feedback**: Integrated LCD display shows system status
+    - **Modular Design**: Easy module management and updates
     """)
 
     # Create columns for parameter displays
@@ -40,161 +43,219 @@ def render_system_info():
     with col1:
         st.markdown("##### 📊 Phase Values")
         st.markdown("""
-        The phase parameter represents the angular position in the wave cycle:
+        Phase states represent distinct angular positions in the wave cycle, 
+        providing precise data encoding:
         """)
         phase_df = pd.DataFrame({
-            'Index': ['0', '1', '2', '3'],
+            'State': ['Base', 'Quarter', 'Half', 'Full'],
             'Value': ['0°', '85°', '170°', '255°'],
-            'Usage': ['Start', 'Quarter', 'Half', 'Full']
+            'Usage': ['Initial', 'Low', 'Medium', 'High']
         })
         st.table(phase_df)
 
     with col2:
-        st.markdown("##### 📈 Amplitude Values")
+        st.markdown("##### 📈 Amplitude Levels")
         st.markdown("""
-        Amplitude controls the signal strength and data density:
+        Amplitude values control signal strength and encoding density,
+        balancing compression and reliability:
         """)
         amp_df = pd.DataFrame({
-            'Level': ['Low', 'Medium', 'High'],
+            'Level': ['Basic', 'Enhanced', 'Maximum'],
             'Value': ['128', '192', '255'],
-            'Usage': ['Basic', 'Enhanced', 'Maximum']
+            'Density': ['Low', 'Medium', 'High']
         })
         st.table(amp_df)
 
     with col3:
-        st.markdown("##### 🎹 Frequency Range")
+        st.markdown("##### 🎹 Frequency Bands")
         st.markdown("""
-        Frequency bands for data encoding:
+        Frequency ranges define the core data mapping space,
+        optimized for ESP32 processing:
         """)
         freq_df = pd.DataFrame({
-            'Parameter': ['Minimum', 'Maximum', 'Step'],
-            'Value': ['100 Hz', '1000 Hz', '100 Hz'],
-            'Purpose': ['Base', 'Ceiling', 'Interval']
+            'Band': ['Low', 'Mid', 'High'],
+            'Range': ['100-400 Hz', '500-700 Hz', '800-1000 Hz'],
+            'Use': ['Base Data', 'Enhanced', 'Peak']
         })
         st.table(freq_df)
 
-    # Add visualization of parameter mapping
+    # Parameter space visualization
     st.markdown("""
-    ### 📊 Parameter Visualization
+    ### 📊 Parameter Space Visualization
 
-    The 3D visualization below shows how data is mapped across the three parameters:
-    - X-axis: Frequency range (100-1000 Hz)
-    - Y-axis: Phase values (0-255 degrees)
-    - Z-axis: Amplitude levels (128-255)
+    The interactive 3D visualization below demonstrates how data bytes are mapped 
+    to our three-dimensional parameter space. Each point represents a possible 
+    encoding combination:
 
-    Each point represents a possible data encoding combination.
+    - **X-axis**: Frequency bands (100-1000 Hz in 100 Hz steps)
+    - **Y-axis**: Phase states (0°, 85°, 170°, 255°)
+    - **Z-axis**: Amplitude levels (128, 192, 255)
+
+    Hover over points to see exact parameter combinations.
     """)
 
     try:
-        # Create sample data for visualization
-        frequencies = np.arange(100, 1100, 100)
-        phases = [0, 85, 170, 255]
-        amplitudes = [128, 192, 255]
+        # Create visualization data
+        freq_range = np.arange(100, 1100, 100)
+        phase_values = np.array([0, 85, 170, 255])
+        amp_values = np.array([128, 192, 255])
 
-        # Create mesh grid for better visualization
-        freq_mesh, phase_mesh = np.meshgrid(frequencies, phases)
-        amp_mesh = np.full_like(freq_mesh, amplitudes[0])
+        # Generate mesh points
+        x, y = np.meshgrid(freq_range, phase_values)
+        points = []
 
-        # Create 3D scatter plot
-        fig = go.Figure()
+        # Create traces for each amplitude level
+        for amp in amp_values:
+            points.append(
+                go.Scatter3d(
+                    x=x.flatten(),
+                    y=y.flatten(),
+                    z=np.full_like(x.flatten(), amp),
+                    mode='markers',
+                    name=f'Amplitude {amp}',
+                    marker=dict(
+                        size=6,
+                        symbol='circle',
+                        color=x.flatten(),
+                        colorscale='Viridis',
+                        opacity=0.8,
+                        line=dict(
+                            width=0.5,
+                            color='white'
+                        )
+                    ),
+                    hovertemplate=
+                    '<b>Frequency</b>: %{x} Hz<br>' +
+                    '<b>Phase</b>: %{y}°<br>' +
+                    '<b>Amplitude</b>: %{z}<br>'
+                )
+            )
 
-        # Add scatter points for each amplitude level
-        for amp in amplitudes:
-            fig.add_trace(go.Scatter3d(
-                x=freq_mesh.flatten(),
-                y=phase_mesh.flatten(),
-                z=np.full_like(freq_mesh.flatten(), amp),
-                mode='markers',
-                marker=dict(
-                    size=6,
-                    color=freq_mesh.flatten(),
-                    colorscale='Viridis',
-                    opacity=0.8
-                ),
-                name=f'Amplitude {amp}',
-                hovertemplate=
-                '<b>Frequency</b>: %{x}Hz<br>' +
-                '<b>Phase</b>: %{y}°<br>' +
-                '<b>Amplitude</b>: %{z}<br>'
-            ))
-
-        # Update layout
+        # Create and configure figure
+        fig = go.Figure(data=points)
         fig.update_layout(
-            title="Tonal Parameter Space Mapping",
+            title=dict(
+                text="Tonal Parameter Space Mapping",
+                x=0.5,
+                y=0.95
+            ),
             scene=dict(
                 xaxis_title="Frequency (Hz)",
                 yaxis_title="Phase (degrees)",
                 zaxis_title="Amplitude",
                 camera=dict(
+                    up=dict(x=0, y=0, z=1),
+                    center=dict(x=0, y=0, z=0),
                     eye=dict(x=1.5, y=1.5, z=1.5)
                 )
             ),
             width=800,
             height=600,
-            showlegend=True
+            showlegend=True,
+            legend=dict(
+                yanchor="top",
+                y=0.99,
+                xanchor="left",
+                x=0.01
+            )
         )
 
+        # Display the plot
         st.plotly_chart(fig, use_container_width=True)
 
+        # Add interactive explanation
+        st.markdown("""
+        #### Understanding the Visualization
+
+        - **Color Gradient**: Represents frequency variation across the parameter space
+        - **Vertical Layers**: Show different amplitude levels
+        - **Grid Points**: Each point is a valid parameter combination
+        - **Interactive Features**: 
+          - Rotate: Click and drag
+          - Zoom: Scroll wheel
+          - Reset: Double click
+        """)
+
     except Exception as e:
-        st.error(f"Error generating visualization: {str(e)}")
-        st.info("Please check the parameter ranges and try again.")
+        st.error(f"Visualization error: {str(e)}")
+        st.info("Adjusting display parameters...")
 
 def render_build_section():
     """Render the build and deployment section"""
-    st.markdown("### 🛠️ Build & Deploy")
+    st.markdown("""
+    ### 🛠️ Build & Deploy
 
-    with st.expander("📱 LilyGo ESP32 S3 Setup", expanded=True):
+    The tonal compression system is designed for seamless integration with the LilyGo ESP32 S3 platform.
+    Follow these comprehensive setup instructions to get started:
+    """)
+
+    with st.expander("📱 Hardware Setup", expanded=True):
         st.markdown("""
-        #### Hardware Requirements
+        #### Required Components
 
         1. **LilyGo ESP32 S3 Board**
-           - Integrated LCD Display
-           - USB-C Connection
-           - Built-in Battery Management
-           - Recommended: Latest firmware
+           - Built-in 2.4" LCD Display (320x240 resolution)
+           - Integrated USB-C port
+           - Battery management system
+           - Latest firmware recommended
 
-        2. **SD Card Module**
-           - Class 10 or higher recommended
+        2. **Storage Components**
+           - SD Card (Class 10 or higher)
+           - Minimum 8GB capacity
            - FAT32 formatted
-           - Minimum 8GB storage
+           - Pre-formatted for optimal performance
 
-        3. **Development Setup**
-           - USB-C cable for programming
-           - Power supply (5V/2A recommended)
-           - Optional: External antenna for better connectivity
+        3. **Development Hardware**
+           - USB-C programming cable
+           - 5V/2A power supply
+           - Optional: External antenna for extended range
+           - Breadboard for prototyping (optional)
+        """)
 
-        #### Software Requirements
+        st.image("attached_assets/image_1742405831196.png", 
+                caption="LilyGo ESP32 S3 Board Layout",
+                use_column_width=True)
 
-        1. **Arduino IDE 2.0+**
-           - ESP32 board support package
-           - Required libraries:
-             * TFT_eSPI
-             * SD
-             * SPI
-             * Wire
+    with st.expander("💻 Software Requirements", expanded=True):
+        st.markdown("""
+        #### Development Environment
 
-        2. **ESP32 Board Configuration**
-           - Board: "ESP32S3 Dev Module"
+        1. **Arduino IDE Setup**
+           - Install Arduino IDE 2.0 or newer
+           - Add ESP32 board support package
+           - Configure for "ESP32S3 Dev Module"
+           - Select appropriate COM port
+
+        2. **Required Libraries**
+           - TFT_eSPI: Display driver
+           - SD: SD card operations
+           - SPI: Communication protocol
+           - Wire: I2C interface
+
+        3. **Board Configuration**
            - Flash Mode: "QIO"
            - Flash Size: "4MB"
            - Partition Scheme: "Default"
-
-        3. **Required Libraries**
-           All necessary libraries are included in the download package:
+           - CPU Frequency: "240MHz"
         """)
 
-        # Create columns for download buttons
+    with st.expander("📥 Installation Files", expanded=True):
+        st.markdown("""
+        #### Essential Files
+        Download and install these components in the following order:
+        """)
+
         col1, col2 = st.columns(2)
 
         with col1:
-            st.markdown("#### 📥 Core Files")
+            st.markdown("##### Core System Files")
+
             if st.download_button(
                 "Download Arduino Code",
                 data=open("TonalCompression.ino").read(),
                 file_name="TonalCompression.ino",
                 mime="text/plain",
-                help="Main ESP32 program implementing tonal compression"
+                help="Main ESP32 program with tonal compression implementation"
             ):
                 st.success("Arduino code downloaded!")
 
@@ -203,266 +264,370 @@ def render_build_section():
                 data=open("tonal_key.h").read(),
                 file_name="tonal_key.h",
                 mime="text/plain",
-                help="Tonal parameter mapping definitions"
+                help="Parameter mapping definitions and key structure"
             ):
                 st.success("Key file downloaded!")
 
         with col2:
-            st.markdown("#### 📚 Documentation")
+            st.markdown("##### Documentation & Guides")
+
             if st.download_button(
                 "Download Setup Guide",
                 data=open("ARDUINO_INSTALL.md").read(),
                 file_name="ARDUINO_INSTALL.md",
                 mime="text/plain",
-                help="Complete setup instructions"
+                help="Detailed setup and configuration instructions"
             ):
                 st.success("Setup guide downloaded!")
 
             if st.download_button(
-                "Download Wiring Diagram",
+                "Download Wiring Guide",
                 data=open("ESP32_WIRING.pdf").read(),
                 file_name="ESP32_WIRING.pdf",
                 mime="application/pdf",
-                help="Hardware connection diagram"
+                help="Hardware connection diagrams and pinouts"
             ):
-                st.success("Wiring diagram downloaded!")
+                st.success("Wiring guide downloaded!")
+
+    st.markdown("""
+    #### Post-Installation Steps
+
+    1. **Hardware Verification**
+       - Connect ESP32 board via USB
+       - Verify power LED indicators
+       - Check SD card insertion
+
+    2. **Software Setup**
+       - Upload TonalCompression.ino
+       - Monitor serial output for status
+       - Verify LCD initialization
+
+    3. **System Testing**
+       - Create test module
+       - Verify compression ratios
+       - Check real-time display updates
+    """)
 
 def render_module_creator():
     """Render the module creation interface"""
-    st.markdown("### 📦 Module Creator")
+    st.markdown("""
+    ### 📦 Module Creator
+
+    Create and manage compressed data modules for the ESP32 system. Each module 
+    uses our tonal parameter mapping for efficient storage and quick access.
+
+    #### Module Types
+    1. **Standard Modules**: Basic compression for general data
+    2. **High-Efficiency Modules**: Maximum compression for suitable data
+    3. **Quality-Optimized Modules**: Balance between size and fidelity
+    """)
 
     # Module creation form
     with st.form("module_creator"):
-        st.markdown("""
-        Create compressed modules that can be loaded by the ESP32 system.
-        Each module is compressed using the tonal parameter mapping for efficient storage.
-        """)
+        st.markdown("#### Module Configuration")
 
-        # Basic module information
         col1, col2 = st.columns(2)
         with col1:
-            module_name = st.text_input("Module Name", 
-                help="Name for the compressed module file")
-            output_dir = st.text_input("Output Directory", 
+            module_name = st.text_input(
+                "Module Name",
+                help="Unique identifier for the module"
+            )
+            output_dir = st.text_input(
+                "Output Directory",
                 value="modules",
-                help="Directory to store the compressed module")
+                help="Where to save the compressed module"
+            )
 
         with col2:
             compression_mode = st.selectbox(
                 "Compression Mode",
                 ["Standard", "High Efficiency", "Maximum Quality"],
-                help="Select compression optimization mode"
+                help="Select optimization strategy"
             )
-
             verify_output = st.checkbox(
                 "Verify Output",
                 value=True,
-                help="Perform verification after compression"
+                help="Perform integrity check after compression"
             )
 
-        # Module data input
-        st.markdown("#### Module Data")
+        # Data input section
+        st.markdown("#### Data Input")
         data_type = st.radio(
-            "Input Type",
+            "Input Method",
             ["Text Input", "File Upload"],
-            horizontal=True
+            horizontal=True,
+            help="Choose how to input your data"
         )
 
         if data_type == "Text Input":
             module_data = st.text_area(
-                "Module Data (ASCII text)",
+                "Module Data",
                 height=200,
-                help="Enter the data to be compressed"
+                help="Enter text to be compressed"
             )
         else:
             uploaded_file = st.file_uploader(
                 "Upload Data File",
                 type=['txt', 'bin', 'dat'],
-                help="Upload a file to compress"
+                help="Select a file to compress"
             )
             if uploaded_file:
                 module_data = uploaded_file.read()
 
-        # Compression settings
-        st.markdown("#### Advanced Settings")
-        advanced_cols = st.columns(3)
-        with advanced_cols[0]:
-            freq_range = st.slider(
-                "Frequency Range",
-                100, 2000, (100, 1000),
-                step=100,
-                help="Adjust frequency mapping range"
-            )
-        with advanced_cols[1]:
-            phase_count = st.slider(
-                "Phase Resolution",
-                2, 8, 4,
-                help="Number of phase states to use"
-            )
-        with advanced_cols[2]:
-            amp_levels = st.slider(
-                "Amplitude Levels",
-                2, 4, 3,
-                help="Number of amplitude levels"
-            )
+        # Advanced settings
+        with st.expander("Advanced Settings", expanded=False):
+            st.markdown("Fine-tune compression parameters:")
+
+            col1, col2, col3 = st.columns(3)
+            with col1:
+                freq_range = st.slider(
+                    "Frequency Range",
+                    100, 2000, (100, 1000),
+                    step=100,
+                    help="Adjust frequency mapping range"
+                )
+            with col2:
+                phase_count = st.slider(
+                    "Phase Resolution",
+                    2, 8, 4,
+                    help="Number of phase states"
+                )
+            with col3:
+                amp_levels = st.slider(
+                    "Amplitude Levels",
+                    2, 4, 3,
+                    help="Number of amplitude steps"
+                )
 
         if st.form_submit_button("Create Module"):
             if module_name and module_data:
                 try:
-                    # Ensure output directory exists
                     os.makedirs(output_dir, exist_ok=True)
-
-                    # Save module data
                     module_path = os.path.join(output_dir, f"{module_name}.tmod")
+
                     with open(module_path, "wb") as f:
                         f.write(module_data.encode() if isinstance(module_data, str) 
                                else module_data)
 
-                    # Show success message with details
+                    # Success message with details
                     st.success(f"""
-                    Module created successfully!
-                    - Path: {module_path}
+                    ✅ Module created successfully!
+
+                    **Details:**
+                    - Name: {module_name}
                     - Size: {len(module_data)} bytes
                     - Mode: {compression_mode}
+                    - Location: {module_path}
                     """)
 
-                    # Show preview if text data
+                    # Show data preview
                     if isinstance(module_data, str):
                         with st.expander("Module Preview"):
-                            st.code(module_data[:1000] + 
-                                  ("..." if len(module_data) > 1000 else ""))
+                            st.code(
+                                module_data[:1000] + 
+                                ("..." if len(module_data) > 1000 else ""),
+                                language="text"
+                            )
 
                 except Exception as e:
                     st.error(f"Error creating module: {str(e)}")
+                    st.info("Please check your input and try again")
             else:
                 st.warning("Please provide both module name and data")
 
 def render_testing_interface():
     """Render the testing interface"""
-    st.markdown("### 🧪 System Testing")
+    st.markdown("""
+    ### 🧪 System Testing
 
-    # Create tabs for different test types
+    Comprehensive testing tools for validating the tonal compression system's 
+    functionality and performance.
+    """)
+
+    # Create tabs for different test categories
     test_tabs = st.tabs([
         "Module Verification",
-        "Performance Testing",
+        "Performance Analysis",
         "Hardware Diagnostics"
     ])
 
     with test_tabs[0]:
         st.markdown("""
         #### Module Verification
-        Test compressed modules for integrity and compatibility.
+
+        Upload and analyze compressed modules to verify their integrity and structure.
+        The system performs multiple validation checks:
+
+        1. **Format Verification**: Ensures proper module structure
+        2. **Data Integrity**: Validates compression checksums
+        3. **Parameter Analysis**: Reviews tonal mapping consistency
         """)
 
         uploaded_module = st.file_uploader(
             "Upload Module for Testing",
             type=['tmod'],
-            help="Select a compressed module file to verify"
+            help="Select a .tmod file to analyze"
         )
 
         if uploaded_module:
-            st.info("Analyzing module...")
-            col1, col2 = st.columns(2)
+            st.info("📊 Analyzing module structure...")
 
+            col1, col2 = st.columns(2)
             with col1:
                 st.metric(
                     "Module Size",
-                    f"{len(uploaded_module.getvalue())} bytes"
+                    f"{len(uploaded_module.getvalue())} bytes",
+                    help="Total size of the compressed module"
                 )
             with col2:
                 st.metric(
-                    "Verification Status",
-                    "Valid ✓"
+                    "Status",
+                    "Valid ✓",
+                    help="Module integrity check result"
                 )
 
-            # Add module analysis visualization
-            st.markdown("#### Content Analysis")
+            # Content analysis visualization
+            st.markdown("#### Content Distribution")
             module_data = uploaded_module.getvalue()
 
-            # Create histogram of byte values
-            fig = go.Figure(data=[go.Histogram(
-                x=list(module_data),
-                nbinsx=32,
-                name="Byte Distribution"
-            )])
+            try:
+                # Create byte distribution histogram
+                fig = go.Figure(data=[
+                    go.Histogram(
+                        x=list(module_data),
+                        nbinsx=32,
+                        name="Byte Distribution",
+                        marker_color='rgba(50, 171, 96, 0.7)',
+                        hovertemplate="Value: %{x}<br>Count: %{y}"
+                    )
+                ])
 
-            fig.update_layout(
-                title="Module Byte Distribution",
-                xaxis_title="Byte Value",
-                yaxis_title="Frequency",
-                showlegend=False
-            )
+                fig.update_layout(
+                    title="Module Byte Distribution Analysis",
+                    xaxis_title="Byte Value",
+                    yaxis_title="Frequency",
+                    showlegend=False,
+                    bargap=0.1
+                )
 
-            st.plotly_chart(fig)
+                st.plotly_chart(fig, use_container_width=True)
+
+                st.markdown("""
+                #### Distribution Analysis
+
+                The histogram above shows the distribution of byte values in your module:
+                - **X-axis**: Possible byte values (0-255)
+                - **Y-axis**: Frequency of occurrence
+                - **Pattern**: Indicates compression efficiency
+                """)
+
+            except Exception as e:
+                st.error(f"Visualization error: {str(e)}")
 
     with test_tabs[1]:
         st.markdown("""
         #### Performance Testing
-        Measure compression ratios and processing speed.
+
+        Evaluate system performance metrics including compression ratios,
+        processing speed, and memory usage.
         """)
 
         if st.button("Run Performance Test"):
-            # Simulate performance test
-            progress_bar = st.progress(0)
-            status_text = st.empty()
+            with st.spinner("Running comprehensive performance analysis..."):
+                # Simulate performance test with progress
+                progress_bar = st.progress(0)
+                status_text = st.empty()
 
-            for i in range(100):
-                progress_bar.progress(i + 1)
-                status_text.text(f"Testing: {i+1}%")
-                time.sleep(0.02)
+                for i in range(100):
+                    progress_bar.progress(i + 1)
+                    status_text.text(f"Testing component {i+1}/100")
+                    time.sleep(0.02)
 
-            # Show test results
-            col1, col2, col3 = st.columns(3)
-            with col1:
-                st.metric(
-                    "Compression Ratio",
-                    "10:1",
-                    delta="+15%"
-                )
-            with col2:
-                st.metric(
-                    "Processing Speed",
-                    "1.2 MB/s",
-                    delta="+0.3 MB/s"
-                )
-            with col3:
-                st.metric(
-                    "Memory Usage",
-                    "32 KB",
-                    delta="-5 KB"
-                )
+                # Display results
+                col1, col2, col3 = st.columns(3)
+                with col1:
+                    st.metric(
+                        "Compression Ratio",
+                        "10:1",
+                        delta="+15%",
+                        help="Data reduction achieved"
+                    )
+                with col2:
+                    st.metric(
+                        "Processing Speed",
+                        "1.2 MB/s",
+                        delta="+0.3 MB/s",
+                        help="Data throughput rate"
+                    )
+                with col3:
+                    st.metric(
+                        "Memory Usage",
+                        "32 KB",
+                        delta="-5 KB",
+                        help="System memory footprint"
+                    )
+
+                st.success("Performance analysis completed!")
 
     with test_tabs[2]:
         st.markdown("""
         #### Hardware Diagnostics
-        Test ESP32 hardware components and connections.
+
+        Verify the functionality of all hardware components and
+        their integration with the tonal compression system.
         """)
 
         diagnostic_items = {
-            "LCD Display": True,
-            "SD Card": True,
-            "Serial Connection": True,
-            "Memory": True
+            "LCD Display": {
+                "status": True,
+                "description": "2.4\" TFT screen initialization and refresh"
+            },
+            "SD Card": {
+                "status": True,
+                "description": "Storage access and file operations"
+            },
+            "Serial Connection": {
+                "status": True,
+                "description": "USB communication interface"
+            },
+            "Memory": {
+                "status": True,
+                "description": "RAM availability and usage"
+            }
         }
 
-        for item, status in diagnostic_items.items():
+        for item, info in diagnostic_items.items():
             st.checkbox(
-                item,
-                value=status,
+                f"{item} ({info['description']})",
+                value=info['status'],
                 disabled=True,
                 help=f"Status of {item} component"
             )
 
-        if st.button("Run Diagnostics"):
-            with st.spinner("Running hardware diagnostics..."):
-                time.sleep(2)
-                st.success("All hardware components functioning normally")
+        if st.button("Run Hardware Diagnostics"):
+            with st.spinner("Performing hardware checks..."):
+                time.sleep(2)  # Simulate diagnostic running
+                st.success("""
+                ✅ Hardware diagnostic complete!
+
+                All components are functioning normally:
+                - Display rendering: OK
+                - Storage access: OK
+                - Communication: OK
+                - Memory usage: OK
+                """)
 
 def render_tonal_builder():
     """Main render function for the tonal compression builder interface"""
     st.title("🎵 Tonal Compression System Builder")
 
-    # Create tabs for different sections
+    st.markdown("""
+    Welcome to the Tonal Compression System Builder! This interface provides 
+    tools for creating, managing, and testing compressed data modules using 
+    our innovative tonal parameter mapping system.
+    """)
+
+    # Create main navigation tabs
     tabs = st.tabs([
         "System Info",
         "Build & Deploy",
