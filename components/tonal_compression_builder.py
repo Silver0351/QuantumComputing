@@ -214,25 +214,52 @@ def render_build_section():
                     )
                 else:
                     column.warning(
-                        f"📋 {caption} will be added to the documentation soon"
+                        f"📋 {caption} diagram is being prepared"
                     )
             except Exception as e:
                 column.warning(
-                    f"📋 {caption} will be added to the documentation soon"
+                    f"📋 {caption} diagram will be added soon"
                 )
 
         # Display board layout and wiring diagrams in columns
         st.markdown("#### 📱 Hardware Documentation")
+
+        # Display the pin layout and specifications
         display_documentation_image(
-            "attached_assets/image_1742407553283.png",
-            "LilyGo ESP32 S3 Board Layout",
+            "attached_assets/image_1742407780998.png",
+            "LilyGo T-Dongle-S3 Pin Layout",
             col1
         )
         display_documentation_image(
-            "attached_assets/image_1742406214267.png",
-            "ESP32 S3 Wiring Configuration",
+            "attached_assets/image_1742407800673.png",
+            "T-Dongle-S3 Specifications",
             col2
         )
+
+        st.markdown("""
+        #### Hardware Details
+
+        1. **MCU: ESP32-S3**
+           - Flash Memory: 16MB
+           - Built-in ST7735 LCD (0.96" IPS)
+           - Resolution: 80x160 pixels
+
+        2. **Connectivity**
+           - WiFi 802.11 b/g/n
+           - Bluetooth 5.0
+           - USB Type-A interface
+
+        3. **Development Support**
+           - Arduino IDE
+           - PlatformIO IDE
+           - MicroPython
+
+        4. **Onboard Features**
+           - Boot button access
+           - TF card support
+           - Integrated display
+           - RGB LED (APA102)
+        """)
 
         st.markdown("""
         #### Connection Guide
