@@ -774,6 +774,77 @@ def render_compression_demo():
              to maintain optimal performance while minimizing error rates.
         """)
 
+        # Visual encoding visualization and interactive components
+        visual_text = st.text_input(
+            "Enter text to encode:",
+            "Quantum",
+            key="visual_input_demo"
+        )
+
+        if st.button("🎨 Generate Visual Encoding"):
+            with st.spinner("Generating quantum visualization..."):
+                metrics = calculate_compression_metrics(len(visual_text), "visual")
+
+                # Display metrics
+                cols = st.columns(3)
+                with cols[0]:
+                    st.metric(
+                        "Compression Ratio",
+                        f"{metrics['compression_ratio']:,.0f}:1",
+                        help="Visual compression factor"
+                    )
+                with cols[1]:
+                    st.metric(
+                        "Quantum States",
+                        f"{metrics['quantum_states']:,}",
+                        help="Active quantum states"
+                    )
+                with cols[2]:
+                    st.metric(
+                        "Processing Speed",
+                        f"{metrics['processing_speed']:,.0f} TB/s",
+                        help="Visual processing speed"
+                    )
+
+                # Generate visual encoding
+                ascii_values = [ord(char) for char in visual_text]
+                grid_size = int(np.ceil(np.sqrt(len(ascii_values))))
+
+                st.markdown("#### 🔮 Quantum State Matrix")
+                cols = st.columns(grid_size)
+                for i, value in enumerate(ascii_values):
+                    col_idx = i % grid_size
+                    with cols[col_idx]:
+                        st.markdown(
+                            f"""
+                            <div style='
+                                background: hsl({value % 360}, 80%, 50%);
+                                width: 50px;
+                                height: 50px;
+                                border-radius: 5px;
+                                margin: 2px;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                color: white;
+                                font-size: 10px;
+                                cursor: pointer;
+                                transition: all 0.3s ease;
+                            ' title='State {i+1}: Phase {value % 360}°'>
+                            {chr(value)}
+                            </div>
+                            """,
+                            unsafe_allow_html=True
+                        )
+
+                st.info("""
+                **Visual Encoding Components:**
+                - Hue: Quantum phase angle (0-360°)
+                - Saturation: State coherence (80%)
+                - Brightness: Information amplitude
+                - Grid: Spatial state relationships
+                """)
+
     # Tonal Method Tab
     with method_tabs[2]:
         render_tonal_method_section()
