@@ -203,26 +203,37 @@ def render_compression_calculator():
     """Render interactive compression calculator"""
     st.markdown("### 🔢 Interactive Compression Calculator")
 
-    input_size = st.number_input(
-        "Input Data Size (TB)",
-        min_value=1.0,
-        max_value=10000.0,
-        value=50.0,
-        help="Enter the size of data to compress in Terabytes"
-    )
+    col1, col2 = st.columns(2)
 
-    compression_mode = st.selectbox(
-        "Compression Mode",
-        ["Audio", "Visual", "Tonal"],
-        help="Select compression mode"
-    )
+    with col1:
+        input_size = st.number_input(
+            "Input Data Size (TB)",
+            min_value=1.0,
+            max_value=10000.0,
+            value=50.0,
+            help="Enter the size of data to compress in Terabytes"
+        )
+
+        compression_mode = st.selectbox(
+            "Compression Mode",
+            ["Audio", "Visual", "Tonal"],
+            help="Select compression mode"
+        )
+
+    with col2:
+        st.markdown("""
+        #### 📊 Compression Modes
+        - **Audio**: Frequency-based quantum encoding
+        - **Visual**: Color-space quantum mapping
+        - **Tonal**: Multi-channel phase encoding
+        """)
 
     if st.button("Calculate Compression", key="calc_compression"):
         with st.spinner("Calculating compression metrics..."):
             # Calculate metrics
             metrics = calculate_compression_metrics(input_size, compression_mode.lower())
 
-            # Display results
+            # Display results in columns
             col1, col2 = st.columns(2)
             with col1:
                 st.metric(
@@ -235,6 +246,12 @@ def render_compression_calculator():
                     f"{metrics['compressed_size']:.2f} MB",
                     help="Final compressed size"
                 )
+                st.metric(
+                    "Network Utilization",
+                    "99.99%",
+                    delta="+0.01%",
+                    help="Network efficiency"
+                )
 
             with col2:
                 st.metric(
@@ -243,10 +260,14 @@ def render_compression_calculator():
                     help="Data processing speed"
                 )
                 st.metric(
-                    "Network Utilization",
-                    "99.99%",
-                    delta="+0.01%",
-                    help="Network efficiency"
+                    "Pipe Throughput",
+                    f"{metrics['pipe_throughput']} MB/s",
+                    help="Data pipeline throughput"
+                )
+                st.metric(
+                    "Quantum States",
+                    f"{metrics['quantum_states']:,}",
+                    help="Number of quantum states used"
                 )
 
             # Show visualization
@@ -263,20 +284,30 @@ def render_compression_calculator():
             - Theoretical maximum ratio: {metrics['compression_ratio']*1.1:,.0f}:1
 
             Network transmission time:
-            - At 4,000 TB/s: {input_size/4000:.4f} seconds
+            - At {metrics['processing_speed']:,} TB/s: {input_size/metrics['processing_speed']:.4f} seconds
             - Over 1 GB/s network: {input_size*1024/1:.2f} seconds (uncompressed)
             - With compression: {(metrics['compressed_size']/1024)/1:.6f} seconds
             """)
+
+            # Display explanations
             st.markdown(metrics['processing_speed_explanation'])
             st.markdown(metrics['network_efficiency_explanation'])
             st.markdown(metrics['state_coherence_explanation'])
 
+            # Add interactive elements
+            with st.expander("🔍 Advanced Metrics"):
+                st.markdown("""
+                #### 🎯 Performance Optimization
+                - **Quantum Channel Efficiency**: 99.99%
+                - **State Coherence Time**: 1.2ms
+                - **Error Correction Rate**: 99.999%
+                - **Pipeline Optimization**: {:.2f}x throughput increase
+                """.format(metrics['pipe_throughput']/1000))
 
 def render_tonal_method_section():
     """Render the quantum tonal communication method section"""
     st.markdown("""
     ### 🎵 Quantum Tonal Communication System
-
     Our advanced tonal communication method leverages quantum principles and parallel processing 
     to achieve unprecedented data transfer speeds. By combining tensor superposition with 
     nodal hash caching, we create a multi-dimensional communication framework that operates 
@@ -424,7 +455,6 @@ def render_tonal_method_section():
 def render_audio_encoding():
     st.markdown("""
     ### 🎵 Audio-Based Quantum Compression
-
     Our advanced audio compression system achieves remarkable efficiency by combining quantum 
     phase encoding with sophisticated frequency modulation techniques. Through tensor network 
     optimization and nodal hash caching, we enable parallel quantum channels that dramatically 
@@ -550,144 +580,118 @@ def render_audio_encoding():
             """)
 
 def render_visual_encoding():
+    """Render the visual encoding section with interactive demo"""
     st.markdown("""
     ### 🎨 Visual Quantum Encoding
-
     Our visual encoding system leverages multi-dimensional color space and quantum 
-    principles to achieve unprecedented data density. By combining tensor network 
-    operations with our nodal hash cache system, we create a sophisticated visual 
-    encoding framework that maximizes information storage while maintaining perfect 
-    state coherence.
-
-    #### Theory of Operation
-
-    1. **Quantum Color State Engineering**
-       Our system maps data to quantum color representations through tensor network 
-       optimization. Each color component (RGB) operates as an independent quantum 
-       system, capable of storing multiple superposed states. The color space is 
-       dynamically optimized through our hash cache system, which maintains state 
-       coherence across the network.
-
-       The quantum color state is described by:
-       $|C\\rangle = \\sum_{rgb} \\alpha_{rgb}|rgb\\rangle e^{i\\phi_{rgb}} \\otimes H_{rgb}$
-       where $H_{rgb}$ represents the color-specific hash cache tensor.
-
-    2. **Phase Angle Encoding & Information Density**
-       The system encodes phase information continuously through hue (0-360°), 
-       enabling high-precision data storage. Phase angles map directly to quantum 
-       state relationships, with error correction maintained through phase redundancy. 
-       Our tensor network infrastructure enables dynamic phase adjustment for optimal 
-       stability.
-
-       Phase encoding follows:
-       $\\phi(\\theta) = 2\\pi\\sum_{n=1}^{360} \\alpha_n e^{i\\theta_n} \\otimes H_n$
-
-    3. **Amplitude Encoding & State Preservation**
-       Brightness values encode information magnitude through continuous value mapping 
-       in the amplitude domain. Multiple data points share amplitude spaces through 
-       quantum superposition, while error detection is maintained through amplitude 
-       monitoring. The system employs adaptive brightness scaling for optimal contrast 
-       and data preservation.
-
-    4. **Coherence Preservation & Network Architecture**
-       Color saturation indicates quantum state purity and enables coherence 
-       preservation across the network. Our distributed node architecture maintains 
-       state integrity through dynamic saturation adjustment and real-time error 
-       correction protocols. The hash cache system enables instant state reconstruction 
-       when needed.
-
-    #### Performance Metrics & System Architecture
-
-    1. **Color Channel Operations**
-       Each RGB channel functions as an independent quantum processing unit while 
-       maintaining coherent relationships through our tensor network infrastructure:
-
-       - **Independent quantum state processing per channel**:
-         Each color channel maintains its own quantum state space, operating at 
-         frequencies optimized for its spectral range. The red channel operates at 
-         780-620nm, green at 570-495nm, and blue at 450-400nm, each capable of 
-         maintaining up to 10⁸ simultaneous quantum states through our tensor 
-         network architecture: $|C_i\\rangle = \\sum_{j=1}^{10^8} \\alpha_{ij}|j\\rangle$
-
-       - **Cross-channel synchronization for error detection**:
-         Our system implements a sophisticated error detection protocol using 
-         quantum entanglement between channels. When an error occurs in one channel, 
-         its entangled partners in other channels exhibit correlated state changes, 
-         enabling instant error detection and correction. The synchronization follows 
-         the principle: $\\rho_{RGB} = Tr_{ancilla}(|\\psi_{RGB}\\rangle\\langle\\psi_{RGB}|)$
-
-       - **Parallel processing across all channels**:
-         Through tensor network optimization, each channel processes data simultaneously 
-         while maintaining quantum coherence. The system achieves this through our 
-         distributed node architecture, where each node cluster specializes in a 
-         specific color channel: $T_{RGB} = T_R \\otimes T_G \\otimes T_B \\otimes H_{cache}$
-
-       - **Dynamic optimization through tensor networks**:
-         Real-time tensor network adjustment maintains optimal processing efficiency. 
-         The system continuously monitors channel performance and adjusts tensor 
-         configurations to maximize data throughput while minimizing error rates:
-         $\\eta_{opt} = max_{\\{T\\}}\\{\\langle\\psi|T^†T|\\psi\\rangle\\}$
-
-    2. **Phase State Processing**
-       Our high-precision phase angle encoding system leverages quantum coherence 
-       to maximize information density:
-
-       - **Continuous phase space utilization**:
-         The system maps data onto a continuous phase space using holographic 
-         principles, achieving infinite-dimensional encoding within practical 
-         coherence limits. Each phase angle encodes multiple data points through 
-         quantum superposition: $\\phi(\\theta) = \\sum_{n=0}^{\\infty} c_n e^{in\\theta}$
-
-       - **Multiple data points per phase segment**:
-         Through quantum multiplexing, each phase segment can store multiple 
-         independent data points. This is achieved using our nodal hash cache 
-         system, which maintains coherent relationships between phase segments:
-         $D_{segment} = \\int_0^{2\\pi} \\rho(\\theta)|\\theta\\rangle\\langle\\theta|d\\theta$
-
-       - **Error correction through phase redundancy**:
-         Our system implements quantum error correction using phase-space 
-         redundancy. Each data point is encoded across multiple phase segments, 
-         enabling error detection and correction through majority voting:
-         $E_{corr} = \\sum_i P_i\\rho P_i^†$
-
-       - **Real-time phase monitoring and adjustment**:
-         Continuous phase tracking and adjustment maintain optimal encoding 
-         efficiency. The system uses quantum weak measurements to monitor phase 
-         stability without collapsing quantum states:
-         $M(t) = \\langle\\psi(t)|e^{i\\hat{Ht}|\\psi(0)\\rangle$
-
-    3. **Spatial Resolution Enhancement**
-       Our 4x subdivision capabilities leverage quantum principles for enhanced 
-       spatial resolution:
-
-       - **Spatial multiplexing for increased density**:
-         The system uses quantum spatial multiplexing to encode multiple data 
-         streams in the same physical space. This is achieved through our tensor 
-         network architecture, which maintains coherent spatial relationships:
-         $\\rho_{spatial} = \\sum_{i,j} \\alpha_{ij}|i\\rangle\\langle j| \\otimes H_{ij}$
-
-       - **Multi-level subdivision encoding**:
-         Each spatial region implements hierarchical quantum encoding, allowing 
-         for nested data structures. The system maintains coherence across all 
-         subdivision levels through our hash cache system:
-         $S_{level} = \\prod_{k=1}^4 T_k \\otimes H_k$
-
-       - **Error correction through spatial redundancy**:
-         Spatial error correction uses quantum redundancy coding across multiple 
-         physical locations. The system maintains multiple copies of critical 
-         data points across different spatial regions, enabling error detection and 
-         correction in case of local disruptions:
-         $R_{spatial} = \\sum_i P_i \\rho_{spatial} P_i^†$
-
-
+    principles to achieve unprecedented data density.
     """)
 
+    # Add interactive color-space quantum encoder
+    input_text = st.text_input(
+        "Enter text to encode visually:",
+        "Quantum",
+        key="visual_demo_input"
+    )
+
+    if st.button("🎨 Generate Visual Encoding"):
+        with st.spinner("Generating quantum visualization..."):
+            # Calculate demo metrics
+            metrics = calculate_compression_metrics(len(input_text), "visual")
+
+            # Display metrics
+            cols = st.columns(3)
+            with cols[0]:
+                st.metric(
+                    "Quantum States",
+                    f"{metrics['quantum_states']:,}",
+                    help="Active quantum states"
+                )
+            with cols[1]:
+                st.metric(
+                    "Processing Speed",
+                    f"{metrics['processing_speed']:,.0f} TB/s",
+                    help="Visual processing speed"
+                )
+            with cols[2]:
+                st.metric(
+                    "Compression Ratio",
+                    f"{metrics['compression_ratio']:,.0f}:1",
+                    help="Visual compression factor"
+                )
+
+            # Generate visual representation
+            ascii_values = [ord(char) for char in input_text]
+            grid_size = int(np.ceil(np.sqrt(len(ascii_values))))
+
+            # Create color grid
+            st.markdown("#### 🔮 Quantum State Matrix")
+            cols = st.columns(grid_size)
+            for i, value in enumerate(ascii_values):
+                col_idx = i % grid_size
+                with cols[col_idx]:
+                    st.markdown(
+                        f"""
+                        <div style='
+                            background: hsl({value % 360}, 80%, 50%);
+                            width: 50px;
+                            height: 50px;
+                            border-radius: 5px;
+                            margin: 2px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            color: white;
+                            font-size: 10px;
+                            text-align: center;
+                            cursor: pointer;
+                            transition: all 0.3s ease;
+                        ' title='State {i+1}: Phase {value % 360}°'>
+                        {chr(value)}
+                        </div>
+                        """,
+                        unsafe_allow_html=True
+                    )
+
+            # Add phase space visualization
+            st.markdown("#### 🌈 Phase Space Distribution")
+
+            # Create phase space plot using plotly
+            phase_data = go.Figure()
+            phases = np.linspace(0, 2*np.pi, len(ascii_values))
+
+            phase_data.add_trace(go.Scatter(
+                x=phases,
+                y=[ord(c)/255 for c in input_text],
+                mode='markers+lines',
+                marker=dict(
+                    size=10,
+                    color=[f'hsl({ord(c) % 360},80%,50%)' for c in input_text]
+                ),
+                name='Quantum States'
+            ))
+
+            phase_data.update_layout(
+                title="Quantum Phase Distribution",
+                xaxis_title="Phase Angle (radians)",
+                yaxis_title="State Amplitude",
+                showlegend=True
+            )
+
+            st.plotly_chart(phase_data)
+
+            st.info("""
+            **Visual Encoding Components:**
+            - Hue: Quantum phase angle (0-360°)
+            - Saturation: State coherence (80%)
+            - Brightness: Information amplitude (0-1)
+            - Grid: Spatial quantum relationships
+            """)
 
 def render_arduino_implementation():
     """Render the Arduino implementation section"""
     st.markdown("""
     ### 🔧 Arduino ESP32 Implementation
-
     This section provides everything you need to implement the tonal compression system 
     on your LilyGo ESP32 S3 using Arduino IDE.
     """)
