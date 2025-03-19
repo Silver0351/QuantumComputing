@@ -272,7 +272,6 @@ def render_compression_calculator():
             st.markdown(metrics['state_coherence_explanation'])
 
 
-
 def render_tonal_method_section():
     """Render the quantum tonal communication method section"""
     st.markdown("""
@@ -427,82 +426,46 @@ def render_arduino_implementation():
     st.markdown("""
     ### 🔧 Advanced Tonal Compression System for LilyGo ESP32 S3
 
-    Our implementation transforms the theoretical quantum-inspired compression into a practical solution using abstract tonal parameters as data carriers. This innovative approach leverages the concept of tonal compression without requiring actual audio generation or processing, allowing for significantly faster operation on resource-constrained platforms like the ESP32 S3.
+    Our implementation transforms the theoretical quantum-inspired compression into a practical solution using abstract tonal parameters as data carriers. Rather than requiring physical audio generation or processing hardware, this innovative approach leverages tonal characteristics as purely computational constructs. The system achieves remarkable compression ratios while maintaining high processing speeds by treating data compression as an interpretation process rather than traditional encryption.
 
     #### System Philosophy & Architecture
 
-    The tonal method achieves exceptional compression ratios and processing speeds by functioning as an interpreter rather than a traditional encryption device. This fundamental distinction provides several key advantages:
+    The tonal method achieves exceptional compression ratios and processing speeds by functioning as an interpreter rather than a traditional encryption device. This fundamental distinction provides several key advantages that make it particularly well-suited for resource-constrained environments:
 
     1. **Interpreter-Based Processing**
-       - Instead of complex encryption algorithms, the system interprets data through abstract tonal parameters
-       - This approach allows massive data compression into simple tone data structures
-       - Information can be quickly interpreted from small files
-       - The system excels in processing compressed information as tonal patterns
-       - Perfect for simple systems where processing power is limited
+       The system operates fundamentally differently from traditional compression methods by acting as an interpreter rather than an encryptor. Instead of using complex mathematical transformations, it maps data directly into abstract tonal parameters that can be quickly processed and interpreted. This approach allows for massive data compression while maintaining rapid processing speeds, as the system doesn't need to perform intensive calculations for encryption or decryption. The interpreter-based methodology is particularly effective for simple systems like the ESP32 S3, where processing power and memory resources are limited but quick data access is essential.
 
     2. **Abstract Tonal Parameters**
-       - Data is compressed into abstract tonal characteristics without generating actual audio
-       - Each parameter (frequency, phase, amplitude) carries multiple data points
-       - The system maintains high compression ratios while ensuring quick processing
-       - Parameters can be rapidly interpreted and manipulated
-       - No audio hardware requirements, purely computational approach
+       Our implementation uses tonal parameters as abstract data carriers without generating actual audio signals. Each parameter - frequency, phase, and amplitude - serves as a multi-dimensional data container that can encode multiple data points simultaneously. The system maintains these parameters as pure computational constructs, eliminating the need for audio hardware while preserving the efficient encoding properties of tonal representations. This approach allows for extremely fast processing since there's no need to generate or process physical audio signals, and the abstract parameters can be manipulated directly in memory.
 
     3. **Communication Architecture**
-       - System can send and receive information while processing tones
-       - Compressed data stored efficiently on SD card
-       - Instructions can be provided while the system executes tasks
-       - Tonal compression/decompression methods locate and unpack data
-       - Essential data remains readily accessible for system startup
+       The system implements a sophisticated communication framework that enables efficient data flow between components. The ESP32 can continuously process and transmit compressed data while simultaneously executing other tasks, thanks to its dual-core architecture. Data is stored efficiently on the SD card in a format that allows for quick retrieval and interpretation, while the system maintains essential startup and configuration data in readily accessible memory locations. This architecture ensures smooth operation even under heavy data loads while maintaining rapid response times for all system functions.
 
     #### Core Implementation Components
 
-    The hardware implementation leverages several key components to achieve optimal performance:
+    The hardware implementation leverages several key components that work together to achieve optimal performance:
 
     1. **Processing Unit**
-       - LilyGo ESP32 S3 dual-core processor
-       - One core dedicated to tonal parameter processing
-       - Second core handles system management and display
-       - Efficient task distribution across cores
-       - Real-time performance monitoring and optimization
+       The LilyGo ESP32 S3's dual-core processor forms the heart of the system, with carefully orchestrated task distribution between the cores. The first core is dedicated to tonal parameter processing, handling the compression and decompression operations with maximum efficiency. The second core manages system operations, including display updates and communication protocols, ensuring smooth multitasking capabilities. This separation of duties allows for real-time performance monitoring and dynamic optimization of processing resources, resulting in consistently high performance even under varying workloads.
 
     2. **Storage System**
-       - SD card module for compressed data storage
-       - Efficient file system management
-       - Quick access to tonal parameters
-       - Reliable data persistence
-       - Optimized read/write operations
+       The storage system utilizes an SD card module optimized for high-speed data access and efficient file management. The implementation includes sophisticated file system handling that minimizes write cycles while maintaining data integrity. Special attention is paid to the organization of tonal parameters on the storage medium, ensuring quick access patterns that align with the system's processing methodology. The storage system also implements robust error checking and recovery mechanisms to maintain data reliability under all operating conditions.
 
     3. **User Interface**
-       - OLED display for real-time metrics
-       - Compression ratio monitoring
-       - Processing speed indicators
-       - System status updates
-       - Error notifications and debugging information
+       The OLED display serves as a crucial feedback mechanism, providing real-time insight into system operation. It continuously updates compression ratios, processing speeds, and system status information, allowing users to monitor performance at a glance. The interface includes comprehensive error notification systems that can detect and display various types of system issues, from storage problems to processing anomalies. This real-time feedback system helps users optimize system operation and quickly address any performance issues that may arise.
 
     #### Performance Characteristics
 
-    The implementation achieves impressive real-world performance metrics:
+    The implementation achieves impressive real-world performance metrics through careful optimization:
 
     1. **Compression Capabilities**
-       - High compression ratios through tonal parameter mapping
-       - Quick processing due to interpreter-based approach
-       - Minimal latency in data access and manipulation
-       - Efficient memory utilization
-       - Adaptive compression based on data characteristics
+       The system achieves remarkable compression ratios through its innovative use of tonal parameters. By mapping data to abstract tonal characteristics, it can represent large amounts of information in compact parameter sets. The compression process is adaptive, automatically adjusting to different types of input data to maintain optimal compression ratios. Real-time processing ensures minimal latency between input and output, while sophisticated error checking maintains data integrity throughout the compression cycle.
 
     2. **System Resources**
-       - Low memory footprint (<32KB RAM)
-       - Efficient power consumption (<500mA typical)
-       - Balanced CPU utilization across cores
-       - Minimal storage overhead
-       - Optimized resource management
+       Memory usage is carefully optimized to maintain a small footprint, typically staying under 32KB RAM even during peak operation. Power consumption is kept minimal through intelligent use of sleep modes and processor state management, with typical current draw remaining below 500mA. CPU utilization is balanced across both cores through sophisticated task scheduling, ensuring neither core becomes a bottleneck. Storage overhead is minimized through efficient parameter encoding and smart buffer management.
 
     3. **Processing Speed**
-       - Rapid compression through direct parameter mapping
-       - Quick decompression via interpreter approach
-       - Minimal computational overhead
-       - Real-time processing capabilities
-       - Efficient data throughput
+       The system achieves exceptional processing speeds through several optimization techniques. Direct parameter mapping eliminates the need for complex transformations, allowing for rapid compression operations. The interpreter-based approach enables quick decompression by avoiding heavyweight decryption algorithms. The implementation maintains minimal computational overhead through careful memory management and efficient data structures. Real-time processing capabilities ensure consistent performance even with varying data loads.
 
     #### Practical Implementation
     """)
@@ -828,7 +791,7 @@ def render_compression_demo():
            Our system achieves:
            - Theoretical maximum: 200,000,000:1 compression
            - Practical operation: 2,000,000:1 compression
-           - Processing speed: 25,000 TB/s
+- Processing speed: 25,000 TB/s
            - Coherence time: 1.2 ms
            - Error rate: 0.01%
         """)
@@ -838,7 +801,7 @@ def render_compression_demo():
 
     method_tabs = st.tabs([
         "🎵 Audio Encoding",
-        "🎨 Visual Encoding",
+        "🎨 Visual Encoding", 
         "🌊 Tonal Method",
         "🔧 Arduino Implementation"
     ])
