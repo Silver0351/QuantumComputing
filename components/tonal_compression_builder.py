@@ -372,17 +372,11 @@ def render_build_section():
             )
 
         with col2:
-            st.markdown("##### Documentation & Guides")
+            st.markdown("##### Documentation")
             download_file(
                 "ARDUINO_INSTALL.md",
                 "Setup Guide",
                 "Detailed setup and configuration instructions"
-            )
-            download_file(
-                "ESP32_WIRING.pdf",
-                "Wiring Guide",
-                "Hardware connection diagrams and pinouts",
-                "application/pdf"
             )
 
 def render_module_creator():
