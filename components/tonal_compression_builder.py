@@ -15,10 +15,22 @@ def render_system_info():
     st.markdown("""
     ### 🎵 Tonal Compression System
 
-    The tonal compression system uses a unique mapping between data bytes and audio parameters 
-    to achieve efficient data compression and transfer.
+    The tonal compression system is an innovative approach to data compression that maps binary data to audio parameters,
+    creating a unique and efficient compression method for embedded systems.
 
-    #### Parameter Mapping
+    #### How It Works
+    1. **Data Mapping**: Each byte (0-255) is mapped to a unique combination of frequency, phase, and amplitude
+    2. **Compression**: Data is compressed by encoding it into these tonal parameters
+    3. **Storage**: Compressed data is stored as efficient tonal modules on the SD card
+    4. **Retrieval**: The ESP32 can load and decode these modules as needed
+
+    #### Key Benefits
+    - **Efficient Storage**: Achieve high compression ratios while maintaining data integrity
+    - **Fast Processing**: Optimized for ESP32's processing capabilities
+    - **Modular Design**: Easy to add and manage compressed data modules
+    - **Hardware Integration**: Seamless integration with LilyGo ESP32 S3 display and SD card
+
+    #### Parameter Mapping Details
     Each byte of data (0-255) is mapped to a unique combination of:
     """)
 
@@ -27,65 +39,106 @@ def render_system_info():
 
     with col1:
         st.markdown("##### 📊 Phase Values")
+        st.markdown("""
+        The phase parameter represents the angular position in the wave cycle:
+        """)
         phase_df = pd.DataFrame({
             'Index': ['0', '1', '2', '3'],
-            'Value': ['0°', '85°', '170°', '255°']
+            'Value': ['0°', '85°', '170°', '255°'],
+            'Usage': ['Start', 'Quarter', 'Half', 'Full']
         })
         st.table(phase_df)
 
     with col2:
         st.markdown("##### 📈 Amplitude Values")
+        st.markdown("""
+        Amplitude controls the signal strength and data density:
+        """)
         amp_df = pd.DataFrame({
             'Level': ['Low', 'Medium', 'High'],
-            'Value': ['128', '192', '255']
+            'Value': ['128', '192', '255'],
+            'Usage': ['Basic', 'Enhanced', 'Maximum']
         })
         st.table(amp_df)
 
     with col3:
         st.markdown("##### 🎹 Frequency Range")
+        st.markdown("""
+        Frequency bands for data encoding:
+        """)
         freq_df = pd.DataFrame({
             'Parameter': ['Minimum', 'Maximum', 'Step'],
-            'Value': ['100 Hz', '1000 Hz', '100 Hz']
+            'Value': ['100 Hz', '1000 Hz', '100 Hz'],
+            'Purpose': ['Base', 'Ceiling', 'Interval']
         })
         st.table(freq_df)
 
     # Add visualization of parameter mapping
-    st.markdown("### 📊 Parameter Visualization")
+    st.markdown("""
+    ### 📊 Parameter Visualization
 
-    # Create sample data for visualization
-    frequencies = np.arange(100, 1100, 100)
-    phases = [0, 85, 170, 255]
+    The 3D visualization below shows how data is mapped across the three parameters:
+    - X-axis: Frequency range (100-1000 Hz)
+    - Y-axis: Phase values (0-255 degrees)
+    - Z-axis: Amplitude levels (128-255)
 
-    # Create 3D scatter plot
-    fig = go.Figure(data=[go.Scatter3d(
-        x=frequencies,
-        y=[p for p in phases for _ in range(len(frequencies))],
-        z=[128, 192, 255] * (len(frequencies) * len(phases) // 3),
-        mode='markers',
-        marker=dict(
-            size=8,
-            color=frequencies,
-            colorscale='Viridis',
-            opacity=0.8
-        ),
-        hovertemplate=
-        '<b>Frequency</b>: %{x}Hz<br>' +
-        '<b>Phase</b>: %{y}°<br>' +
-        '<b>Amplitude</b>: %{z}<br>'
-    )])
+    Each point represents a possible data encoding combination.
+    """)
 
-    fig.update_layout(
-        title="Tonal Parameter Space",
-        scene=dict(
-            xaxis_title="Frequency (Hz)",
-            yaxis_title="Phase (degrees)",
-            zaxis_title="Amplitude"
-        ),
-        width=800,
-        height=600
-    )
+    try:
+        # Create sample data for visualization
+        frequencies = np.arange(100, 1100, 100)
+        phases = [0, 85, 170, 255]
+        amplitudes = [128, 192, 255]
 
-    st.plotly_chart(fig)
+        # Create mesh grid for better visualization
+        freq_mesh, phase_mesh = np.meshgrid(frequencies, phases)
+        amp_mesh = np.full_like(freq_mesh, amplitudes[0])
+
+        # Create 3D scatter plot
+        fig = go.Figure()
+
+        # Add scatter points for each amplitude level
+        for amp in amplitudes:
+            fig.add_trace(go.Scatter3d(
+                x=freq_mesh.flatten(),
+                y=phase_mesh.flatten(),
+                z=np.full_like(freq_mesh.flatten(), amp),
+                mode='markers',
+                marker=dict(
+                    size=6,
+                    color=freq_mesh.flatten(),
+                    colorscale='Viridis',
+                    opacity=0.8
+                ),
+                name=f'Amplitude {amp}',
+                hovertemplate=
+                '<b>Frequency</b>: %{x}Hz<br>' +
+                '<b>Phase</b>: %{y}°<br>' +
+                '<b>Amplitude</b>: %{z}<br>'
+            ))
+
+        # Update layout
+        fig.update_layout(
+            title="Tonal Parameter Space Mapping",
+            scene=dict(
+                xaxis_title="Frequency (Hz)",
+                yaxis_title="Phase (degrees)",
+                zaxis_title="Amplitude",
+                camera=dict(
+                    eye=dict(x=1.5, y=1.5, z=1.5)
+                )
+            ),
+            width=800,
+            height=600,
+            showlegend=True
+        )
+
+        st.plotly_chart(fig, use_container_width=True)
+
+    except Exception as e:
+        st.error(f"Error generating visualization: {str(e)}")
+        st.info("Please check the parameter ranges and try again.")
 
 def render_build_section():
     """Render the build and deployment section"""
