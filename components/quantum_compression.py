@@ -984,7 +984,8 @@ def render_compression_demo():
         st.markdown("""
         ### 📥 Download LilyGo ESP32 S3 Tonal Compression System
 
-        This package contains everything you need to implement the abstract tonal compression system on your LilyGo ESP32 S3 board, featuring real-time status display on the integrated LCD screen.
+        This package contains everything you need to implement the abstract tonal compression system 
+        on your LilyGo ESP32 S3 board, featuring real-time visualization on the integrated LCD display.
 
         #### Package Contents
 
@@ -993,8 +994,8 @@ def render_compression_demo():
              * Abstract tonal parameter compression
              * Real-time LCD status display
              * Progress bar visualization
-             * Compression ratio monitoring
              * SD card data management
+             * Error handling with visual feedback
 
         2. **Documentation**
            - `ARDUINO_INSTALL.md` - Complete setup guide
@@ -1004,54 +1005,64 @@ def render_compression_demo():
              * Troubleshooting guide
              * Performance optimization tips
 
-        3. **System Requirements**
-           - LilyGo ESP32 S3 board (with integrated LCD)
-           - Arduino IDE 2.0 or newer
-           - SD card module (Class 10 recommended)
-           - Stable 5V power supply
+        3. **Download Script**
+           - `download_esp32_files.sh` - Automated setup script
+             * Creates project directory
+             * Copies all required files
+             * Generates README
+             * Sets up proper file structure
 
-        4. **Visual Interface Features**
-           - Real-time compression progress bar
-           - Compression ratio display
-           - Status messages and alerts
-           - Error notifications
-           - System status indicators
+        #### System Requirements
+        - LilyGo ESP32 S3 board (with integrated LCD)
+        - Arduino IDE 2.0 or newer
+        - SD card module (Class 10 recommended)
+        - Stable 5V power supply
+
+        #### LCD Interface Features
+        - Real-time compression progress bar
+        - Compression ratio display
+        - Status messages and alerts
+        - Error notifications
+        - System status indicators
         """)
 
         col1, col2, col3 = st.columns(3)
 
         with col1:
             if st.download_button(
-                "📥 Download Program",
+                "📱 Download Program",
                 data=open("TonalCompression.ino").read(),
                 file_name="TonalCompression.ino",
-                mime="text/plain"
+                mime="text/plain",
+                help="Download the main Arduino program"
             ):
-                st.success("Main program downloaded successfully!")
+                st.success("Main program downloaded! Open in Arduino IDE.")
 
         with col2:
             if st.download_button(
                 "📖 Download Guide",
                 data=open("ARDUINO_INSTALL.md").read(),
                 file_name="ARDUINO_INSTALL.md",
-                mime="text/plain"
+                mime="text/plain",
+                help="Download the installation guide"
             ):
-                st.success("Installation guide downloaded successfully!")
+                st.success("Installation guide downloaded! Follow for setup.")
 
         with col3:
             if st.download_button(
-                "📦 Download All Files",
+                "🛠️ Download Setup Script",
                 data=open("download_esp32_files.sh").read(),
                 file_name="download_esp32_files.sh",
-                mime="text/plain"
+                mime="text/plain",
+                help="Download the automated setup script"
             ):
-                st.success("Download script ready! Run it to get all files.")
+                st.success("Setup script downloaded! Run to set up project.")
 
         st.info("""
         **Quick Start Guide:**
-        1. Download the program files using the buttons above
-        2. Follow the setup guide in ARDUINO_INSTALL.md
-        3. Configure the TFT_eSPI library for the LilyGo display
+        1. Download all files using the buttons above
+        2. Run the setup script to create project structure
+        3. Follow the installation guide in ARDUINO_INSTALL.md
         4. Open TonalCompression.ino in Arduino IDE
         5. Upload to your board and watch the compression progress on the LCD!
         """)
@@ -1059,5 +1070,5 @@ def render_compression_demo():
     with method_tabs[4]:
         render_download_section()
 
-if __name__ == "__main__":
-    render_compression_demo()
+    if __name__ == "__main__":
+        render_compression_demo()
