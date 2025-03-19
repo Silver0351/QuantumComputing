@@ -331,6 +331,50 @@ def render_build_section():
            - CPU Frequency: "240MHz"
         """)
         st.markdown("""
+        #### Board Configuration for T-Dongle-S3
+
+        1. **Arduino IDE Settings**
+           Follow these exact steps to configure your board:
+           - Board: "ESP32S3 Dev Module"
+           - USB CDC On Boot: "Enabled"
+           - CPU Frequency: "240MHz"
+           - USB DFU On Boot: "Enabled"
+           - Flash Size: "16MB (128Mb)"
+           - USB Firmware MSC On Boot: "Disabled"
+           - PSRAM: "Disabled"
+           - Partition Scheme: "16MB Flash (3MB APP/9.9MB FATFS)"
+           - Upload Mode: "UART0 / Hardware CDC"
+           - Upload Speed: "921600"
+
+        2. **Upload Process**
+           When uploading code to the T-Dongle-S3:
+           1. Connect the device via USB
+           2. Select the correct COM port
+           3. Hold the BOOT button (IO0)
+           4. Click Upload in Arduino IDE
+           5. Release BOOT button after upload starts
+           6. Wait for automatic reset after upload
+
+        3. **Common T-Dongle-S3 Issues**
+           - If upload fails with "A device attached to the system is not functioning":
+             1. Unplug the device
+             2. Hold BOOT button
+             3. Plug in the device while holding BOOT
+             4. Release BOOT after 2 seconds
+             5. Try upload again
+
+           - If Windows shows driver issues:
+             1. Open Device Manager
+             2. Look for "USB Serial Device" with warning
+             3. Update driver using "USB Serial (CDC)" from ESP32-S3
+             4. Reconnect device
+
+           - If serial port is not detected:
+             1. Try a different USB cable
+             2. Use USB 2.0 ports instead of 3.0
+             3. Install CP210x or CH340 drivers if needed
+        """)
+        st.markdown("""
         #### Troubleshooting
 
         1. **Upload Issues**
