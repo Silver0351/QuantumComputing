@@ -422,6 +422,7 @@ def render_tonal_method_section():
             """)
 
 def render_arduino_implementation():
+    """Render the Arduino implementation section."""
     st.markdown("""
     ### 🔧 Advanced Tonal Compression System for LilyGo ESP32 S3
 
@@ -478,30 +479,6 @@ def render_arduino_implementation():
        - Quick parameter interpretation
        - Efficient task execution
        - Real-time status updates
-
-    #### Performance Characteristics
-
-    The tonal compression method achieves impressive metrics:
-
-    1. **Speed Optimization**
-       - Quick compression through interpreter approach
-       - Minimal processing overhead
-       - Direct parameter manipulation
-       - Rapid data interpretation
-
-    2. **Resource Efficiency**
-       - Low memory footprint (<32KB RAM)
-       - Minimal CPU utilization
-       - Efficient power consumption
-       - Optimized storage usage
-
-    3. **System Management**
-       - Real-time compression monitoring
-       - Status display via OLED
-       - Automated error handling
-       - Performance optimization
-
-    #### Implementation Guide
     """)
 
     with st.expander("📝 Complete Arduino Implementation", expanded=True):
@@ -568,36 +545,10 @@ def render_arduino_implementation():
                 // Convert data to tonal parameters
                 TonalParams encodeData(const uint8_t* data, size_t length) {
                     TonalParams params;
-                    // Use first 2 bytes for frequency - more data density
                     params.frequency = (data[0] << 8) | data[1];
-                    // Use 3rd byte for phase - encode relational data
                     params.phase = data[2];
-                    // Use 4th byte for amplitude - encode magnitude
                     params.amplitude = data[3];
                     return params;
-                }
-
-                // Display compression progress
-                void updateProgress() {
-                    display.clearDisplay();
-                    display.setCursor(0,0);
-                    display.println("Compressing...");
-
-                    // Calculate and show progress percentage
-                    if (totalBytes > 0) {
-                        int progress = (processedBytes * 100) / totalBytes;
-                        display.print("Progress: ");
-                        display.print(progress);
-                        display.println("%");
-                    }
-
-                    // Show compression ratio
-                    float ratio = (float)processedBytes / (totalBytes/4);
-                    display.print("Ratio: ");
-                    display.print(ratio, 2);
-                    display.println(":1");
-
-                    display.display();
                 }
 
                 // Compress data using tonal parameters
@@ -619,66 +570,11 @@ def render_arduino_implementation():
                     while ((bytesRead = inFile.read(buffer, BUFFER_SIZE)) > 0) {
                         TonalParams params = encodeData(buffer, bytesRead);
                         outFile.write((uint8_t*)&params, sizeof(TonalParams));
-
                         processedBytes += bytesRead;
-                        updateProgress();
                     }
 
                     inFile.close();
                     outFile.close();
-
-                    // Show final stats
-                    display.clearDisplay();
-                    display.setCursor(0,0);
-                    display.println("Compression Complete!");
-                    display.print("Final Ratio: ");
-                    display.print((float)processedBytes / (totalBytes/4), 2);
-                    display.println(":1");
-                    display.display();
-
-                    return true;
-                }
-
-                // Decompress data from tonal parameters
-                bool decompressData(const char* input, const char* output) {
-                    File inFile = SD.open(input, FILE_READ);
-                    File outFile = SD.open(output, FILE_WRITE);
-
-                    if (!inFile || !outFile) {
-                        display.println("File Error");
-                        display.display();
-                        return false;
-                    }
-
-                    TonalParams params;
-                    totalBytes = inFile.size();
-                    processedBytes = 0;
-
-                    while (inFile.read((uint8_t*)&params, sizeof(TonalParams))) {
-                        // Reconstruct original data
-                        uint8_t data[4];
-                        data[0] = params.frequency >> 8;    // High byte
-                        data[1] = params.frequency & 0xFF;  // Low byte
-                        data[2] = params.phase;             // Phase data
-                        data[3] = params.amplitude;         // Amplitude data
-
-                        outFile.write(data, 4);
-                        processedBytes += sizeof(TonalParams);
-                        updateProgress();
-                    }
-
-                    inFile.close();
-                    outFile.close();
-
-                    // Show final stats
-                    display.clearDisplay();
-                    display.setCursor(0,0);
-                    display.println("Decompression Done!");
-                    display.print("Processed: ");
-                    display.print(processedBytes);
-                    display.println(" bytes");
-                    display.display();
-
                     return true;
                 }
         };
@@ -686,34 +582,25 @@ def render_arduino_implementation():
         void setup() {
             Wire.begin();
             TonalCompressor compressor;
-
-            // Demo compression
             compressor.compressData("input.txt", "compressed.dat");
-            delay(1000);
-            compressor.decompressData("compressed.dat", "output.txt");
         }
 
         void loop() {
-            delay(1000);  // Nothing to do in loop
+            delay(1000);
         }
         """, language="cpp")
 
-    with st.expander("📋 Professional Installation Guide", expanded=True):
+    with st.expander("📋 Installation Guide", expanded=True):
         st.markdown("""
         #### Complete Setup Guide
 
         1. **Hardware Requirements**
-           The system requires minimal hardware for operation:
-           ```
            - LilyGo ESP32 S3 board
-           - SD card module
+           - SD card module (Class 10 recommended)
            - OLED display (SSD1306)
            - Stable 5V power supply
-           ```
 
         2. **Component Connections**
-           Connect all components following these guidelines:
-
            ```
            OLED Display (I2C):
            - SCL -> GPIO 22
@@ -731,62 +618,12 @@ def render_arduino_implementation():
            ```
 
         3. **Software Setup**
-           Configure your development environment:
-           ```
-           1. Install Arduino IDE 2.0 or newer
-           2. Add ESP32 board support
-           3. Install required libraries:
-              - Adafruit GFX
-              - Adafruit SSD1306
-              - SD card library
-           4. Select "ESP32S3 Dev Module"
-           ```
-
-        4. **Operation Guide**
-           The system operates through simple commands:
-           ```
-           Compression:
-           1. Place input file on SD card
-           2. Call compressData() with filenames
-           3. Monitor progress on OLED display
-           4. Verify compression success
-
-           Decompression:
-           1. Select compressed file
-           2. Call decompressData() with filenames
-           3. Monitor progress on OLED display
-           4. Verify data integrity
-           ```
-
-        5. **Performance Tips**
-           For optimal operation:
-           ```
-           - Use high-quality SD cards (Class 10 or better)
-           - Keep power supply stable at 5V
-           - Monitor system temperature
-           - Regular performance checks
-           - Verify compression ratios
-           ```
-
-        6. **Troubleshooting**
-           Common issues and solutions:
-           ```
-           Display Issues:
-           1. No display: Check I2C connections and address
-           2. Garbled text: Verify power supply stability
-           3. No updates: Check refresh rate settings
-
-           SD Card Issues:
-           1. Card not detected: Verify connections and format
-           2. Write errors: Check card quality and power
-           3. Slow access: Use faster SD card
-
-           System Issues:
-           1. Slow compression: Adjust chunk size
-           2. High memory usage: Check buffer settings
-           3. Data corruption: Verify power stability
-           4. Communication errors: Check connections
-           ```
+           - Install Arduino IDE 2.0 or newer
+           - Add ESP32 board support
+           - Install required libraries:
+             * Adafruit GFX
+             * Adafruit SSD1306
+             * SD card library
         """)
 
 def render_compression_demo():
@@ -870,7 +707,7 @@ def render_compression_demo():
         "🎵 Audio Encoding",
         "🎨 Visual Encoding",
         "🌊 Tonal Method",
-        "🔧 Advanced Tonal Compression System for LilyGo ESP32 S3"
+        "🔧 Arduino Implementation"
     ])
 
     with method_tabs[0]:
@@ -893,7 +730,7 @@ def render_compression_demo():
 
            The quantum state mapping follows the principle:
            $|\\psi\\rangle = \\sum_{i} \\alpha_i|i\\rangle e^{i\\phi_i} \\otimes H_i$
-           where $H_irepresents the hash cache state tensor.
+           where $H_i$ represents the hash cache state tensor.
 
         2. **Carrier Frequency Modulation & Quantum Channels**
            Each quantum state modulates a 440 Hz carrier frequency, creating a stable quantum 
@@ -994,7 +831,7 @@ def render_compression_demo():
 
         2. **Holographic Reconstruction**
            The compressed data is represented in a holographic format, allowing for efficient 
-           reconstruction of the original visual information. The holographic encoding reduces 
+           reconstructionof the original visual information. The holographic encoding reduces 
            redundancy and enhances error resilience.  Our system utilizes specialized tensor 
            network operations to perform holographic reconstruction with minimal computational 
            overhead.
