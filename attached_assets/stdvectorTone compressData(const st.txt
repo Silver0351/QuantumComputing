@@ -1,0 +1,16 @@
+std::vector<Tone> compressData(const std::vector<uint8_t>& data, const std::map<uint8_t, Tone>& key) {
+    std::vector<Tone> toneSequence;
+    for (uint8_t byte : data) {
+        toneSequence.push_back(key.at(byte));
+    }
+    return toneSequence;
+}
+
+void saveAsAudioFile(const std::string& filename, const std::vector<Tone>& toneSequence) {
+    // Simulate WAV file structure; in practice, add a WAV header
+    std::ofstream file(filename, std::ios::binary);
+    for (const Tone& t : toneSequence) {
+        file.write(reinterpret_cast<const char*>(&t), sizeof(Tone));
+    }
+    file.close();
+}

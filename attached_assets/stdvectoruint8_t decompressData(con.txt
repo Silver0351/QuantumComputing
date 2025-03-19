@@ -1,0 +1,7 @@
+std::vector<uint8_t> decompressData(const std::vector<Tone>& toneSequence, const std::map<Tone, uint8_t>& reverseKey) {
+    std::vector<uint8_t> data;
+    for (const Tone& t : toneSequence) {
+        data.push_back(reverseKey.at(t));
+    }
+    return data;
+}

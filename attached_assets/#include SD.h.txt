@@ -1,0 +1,8 @@
+#include <SD.h>
+void saveToSD(const char* filename, const std::vector<Tone>& toneSequence) {
+    File file = SD.open(filename, FILE_WRITE);
+    for (const Tone& t : toneSequence) {
+        file.write((uint8_t*)&t, sizeof(Tone));
+    }
+    file.close();
+}

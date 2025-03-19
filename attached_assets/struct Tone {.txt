@@ -1,0 +1,24 @@
+struct Tone {
+    int frequency;  // Hz
+    int phase;      // Degrees
+    float amplitude;
+};
+
+std::map<uint8_t, Tone> generateKey() {
+    std::map<uint8_t, Tone> key;
+    std::vector<Tone> tones;
+    // Populate tones with all possible combinations (simplified here)
+    for (int f = 100; f <= 1000; f += 100) {
+        for (int p : {0, 90, 180, 270}) {
+            for (float a : {0.5, 1.0, 1.5}) {
+                tones.push_back({f, p, a});
+            }
+        }
+    }
+    // Shuffle tones and map to bytes 0-255
+    std::random_shuffle(tones.begin(), tones.end());
+    for (int i = 0; i < 256; i++) {
+        key[i] = tones[i];
+    }
+    return key;
+}
