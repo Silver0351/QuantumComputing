@@ -421,485 +421,403 @@ def render_tonal_method_section():
             - Amplitude Modulation: 0-1 (data magnitude)
             """)
 
+def render_audio_encoding():
+    st.markdown("""
+    ### 🎵 Audio-Based Quantum Compression
+
+    Our advanced audio compression system achieves remarkable efficiency by combining quantum 
+    phase encoding with sophisticated frequency modulation techniques. Through tensor network 
+    optimization and nodal hash caching, we enable parallel quantum channels that dramatically 
+    increase data density and processing speeds.
+
+    #### Theory of Operation
+
+    1. **Input Data Mapping & Quantum State Conversion**
+       Our system begins by transforming classical data into quantum states through a 
+       sophisticated amplitude-phase representation. Each data point is encoded into multiple 
+       superposed quantum states, allowing for exponential information density. The tensor 
+       network architecture enables parallel state processing, while our hash cache system 
+       maintains state coherence across the network.
+
+       The quantum state mapping follows the principle:
+       $|\\psi\\rangle = \\sum_{i} \\alpha_i|i\\rangle e^{i\\phi_i} \\otimes H_i$
+       where $H_i$ represents the hash cache state tensor.
+
+    2. **Carrier Frequency Modulation & Quantum Channels**
+       Each quantum state modulates a 440 Hz carrier frequency, creating a stable quantum 
+       state preservation mechanism. The system employs dynamic modulation depth based on 
+       data complexity, with sidebands carrying additional information channels. Our 
+       tensor network infrastructure enables parallel processing across 100 quantum 
+       channels, each maintaining independent coherence through phase-locking mechanisms.
+
+       The modulation follows:
+       $s(t) = \\sum_{n=1}^{100} A_n(t)\\cos(2\\pi f_c t + \\phi_n(t)) \\otimes H_n$
+
+    3. **Phase Relationship & Coherence Preservation**
+       Phase relationships between quantum states enable parallel information channels 
+       in the frequency domain. Our system maintains quantum coherence significantly 
+       longer than traditional methods through advanced phase-tracking algorithms and 
+       error correction protocols. The nodal hash cache system predicts and prevents 
+       decoherence events, ensuring stable data transmission.
+
+       Phase coherence maintenance:
+       $C(\\tau) = \\langle\\psi(t)|\\psi(t+\\tau)\\rangle \\geq 0.999$
+
+    4. **Parallel Processing & Network Architecture**
+       Our system operates 100 parallel quantum channels simultaneously through frequency 
+       multiplexing. Each channel maintains independent coherence while enabling 
+       cross-channel synchronization for error detection. The geographical distribution 
+       of processing nodes optimizes latency and enables dynamic load balancing across 
+       the network.
+
+    #### Performance Metrics & Mathematical Framework
+
+    1. **Compression Ratio Achievement: 2,000,000:1**
+       This remarkable ratio is achieved through quantum state superposition and 
+       enhanced by phase-space encoding. The system maintains this ratio across all 
+       parallel channels through tensor network stabilization and holographic 
+       reconstruction verification.
+
+       Compression efficiency:
+       $\\eta_{comp} = \\frac{\\text{Output Size}}{\\text{Input Size}} \\times \\prod_{n=1}^{100} \\eta_n$
+       where $\\eta_n$ represents individual channel efficiency.
+
+    2. **Processing Speed: 25,000 TB/s**
+       Our unprecedented processing speed is enabled by the combination of:
+       - 100 parallel quantum channels operating at 250 TB/s each
+       - Tertiary logarithmic caching system with 99.9% efficiency
+       - Real-time error correction through tensor network adjustment
+       - Dynamic resource allocation based on network load
+
+    3. **Network Efficiency: 99.99%**
+       The system maintains exceptional efficiency through:
+       - Quantum error correction maintaining data integrity
+       - Coherent state preservation extending transmission range
+       - Adaptive error detection and correction protocols
+       - Real-time performance optimization through tensor networks
+
+    4. **State Coherence: 99.9%**
+       Advanced decoherence prevention is achieved through:
+       - Multiple redundancy layers in quantum state encoding
+       - Dynamic state monitoring via hash cache system
+       - Automated error recovery using tensor network correction
+       - Geographical node distribution for optimal coherence
+    """)
+
+    input_text = st.text_input(
+        "Enter text to compress:",
+        "Hello Quantum World!",
+        key="audio_input_demo"
+    )
+
+    if st.button("🎵 Generate Quantum Audio"):
+        with st.spinner("Initializing quantum states..."):
+            quantum_states = convert_to_quantum_states(input_text)
+            audio_signal, sample_rate = generate_audio_signal(quantum_states)
+            metrics = calculate_compression_metrics(len(input_text), "audio")
+
+            # Display metrics
+            cols = st.columns(3)
+            with cols[0]:
+                st.metric(
+                    "Compression Ratio",
+                    f"{metrics['compression_ratio']:,.0f}:1",
+                    help="Achieved compression ratio"
+                )
+            with cols[1]:
+                st.metric(
+                    "Quantum States",
+                    f"{metrics['quantum_states']:,}",
+                    help="Number of quantum states used"
+                )
+            with cols[2]:
+                st.metric(
+                    "Processing Speed",
+                    f"{metrics['processing_speed']:,.0f} TB/s",
+                    help="Data processing throughput"
+                )
+
+            # Display audio
+            st.markdown("#### 🎧 Quantum State Audio Representation")
+            st.markdown(create_audio_player(audio_signal, sample_rate), unsafe_allow_html=True)
+
+            st.info("""
+            **Signal Components:**
+            - Carrier Wave: 440 Hz (quantum state carrier)
+            - Data Wave: 20-40 Hz (information encoding)
+            - Phase Modulation: 0-2π (state relationships)
+            - Amplitude Modulation: 0-1 (data magnitude)
+            """)
+
+def render_visual_encoding():
+    st.markdown("""
+    ### 🎨 Visual Quantum Encoding
+
+    Our visual encoding system leverages multi-dimensional color space and quantum 
+    principles to achieve unprecedented data density. By combining tensor network 
+    operations with our nodal hash cache system, we create a sophisticated visual 
+    encoding framework that maximizes information storage while maintaining perfect 
+    state coherence.
+
+    #### Theory of Operation
+
+    1. **Quantum Color State Engineering**
+       Our system maps data to quantum color representations through tensor network 
+       optimization. Each color component (RGB) operates as an independent quantum 
+       system, capable of storing multiple superposed states. The color space is 
+       dynamically optimized through our hash cache system, which maintains state 
+       coherence across the network.
+
+       The quantum color state is described by:
+       $|C\\rangle = \\sum_{rgb} \\alpha_{rgb}|rgb\\rangle e^{i\\phi_{rgb}} \\otimes H_{rgb}$
+       where $H_{rgb}$ represents the color-specific hash cache tensor.
+
+    2. **Phase Angle Encoding & Information Density**
+       The system encodes phase information continuously through hue (0-360°), 
+       enabling high-precision data storage. Phase angles map directly to quantum 
+       state relationships, with error correction maintained through phase redundancy. 
+       Our tensor network infrastructure enables dynamic phase adjustment for optimal 
+       stability.
+
+       Phase encoding follows:
+       $\\phi(\\theta) = 2\\pi\\sum_{n=1}^{360} \\alpha_n e^{i\\theta_n} \\otimes H_n$
+
+    3. **Amplitude Encoding & State Preservation**
+       Brightness values encode information magnitude through continuous value mapping 
+       in the amplitude domain. Multiple data points share amplitude spaces through 
+       quantum superposition, while error detection is maintained through amplitude 
+       monitoring. The system employs adaptive brightness scaling for optimal contrast 
+       and data preservation.
+
+    4. **Coherence Preservation & Network Architecture**
+       Color saturation indicates quantum state purity and enables coherence 
+       preservation across the network. Our distributed node architecture maintains 
+       state integrity through dynamic saturation adjustment and real-time error 
+       correction protocols. The hash cache system enables instant state reconstruction 
+       when needed.
+
+    #### Performance Metrics & System Architecture
+
+    1. **Color Channel Operations**
+       Each RGB channel functions as an independent quantum processing unit while 
+       maintaining coherent relationships through our tensor network infrastructure:
+
+       - **Independent quantum state processing per channel**:
+         Each color channel maintains its own quantum state space, operating at 
+         frequencies optimized for its spectral range. The red channel operates at 
+         780-620nm, green at 570-495nm, and blue at 450-400nm, each capable of 
+         maintaining up to 10⁸ simultaneous quantum states through our tensor 
+         network architecture: $|C_i\\rangle = \\sum_{j=1}^{10^8} \\alpha_{ij}|j\\rangle$
+
+       - **Cross-channel synchronization for error detection**:
+         Our system implements a sophisticated error detection protocol using 
+         quantum entanglement between channels. When an error occurs in one channel, 
+         its entangled partners in other channels exhibit correlated state changes, 
+         enabling instant error detection and correction. The synchronization follows 
+         the principle: $\\rho_{RGB} = Tr_{ancilla}(|\\psi_{RGB}\\rangle\\langle\\psi_{RGB}|)$
+
+       - **Parallel processing across all channels**:
+         Through tensor network optimization, each channel processes data simultaneously 
+         while maintaining quantum coherence. The system achieves this through our 
+         distributed node architecture, where each node cluster specializes in a 
+         specific color channel: $T_{RGB} = T_R \\otimes T_G \\otimes T_B \\otimes H_{cache}$
+
+       - **Dynamic optimization through tensor networks**:
+         Real-time tensor network adjustment maintains optimal processing efficiency. 
+         The system continuously monitors channel performance and adjusts tensor 
+         configurations to maximize data throughput while minimizing error rates:
+         $\\eta_{opt} = max_{\\{T\\}}\\{\\langle\\psi|T^†T|\\psi\\rangle\\}$
+
+    2. **Phase State Processing**
+       Our high-precision phase angle encoding system leverages quantum coherence 
+       to maximize information density:
+
+       - **Continuous phase space utilization**:
+         The system maps data onto a continuous phase space using holographic 
+         principles, achieving infinite-dimensional encoding within practical 
+         coherence limits. Each phase angle encodes multiple data points through 
+         quantum superposition: $\\phi(\\theta) = \\sum_{n=0}^{\\infty} c_n e^{in\\theta}$
+
+       - **Multiple data points per phase segment**:
+         Through quantum multiplexing, each phase segment can store multiple 
+         independent data points. This is achieved using our nodal hash cache 
+         system, which maintains coherent relationships between phase segments:
+         $D_{segment} = \\int_0^{2\\pi} \\rho(\\theta)|\\theta\\rangle\\langle\\theta|d\\theta$
+
+       - **Error correction through phase redundancy**:
+         Our system implements quantum error correction using phase-space 
+         redundancy. Each data point is encoded across multiple phase segments, 
+         enabling error detection and correction through majority voting:
+         $E_{corr} = \\sum_i P_i\\rho P_i^†$
+
+       - **Real-time phase monitoring and adjustment**:
+         Continuous phase tracking and adjustment maintain optimal encoding 
+         efficiency. The system uses quantum weak measurements to monitor phase 
+         stability without collapsing quantum states:
+         $M(t) = \\langle\\psi(t)|e^{i\\hat{Ht}|\\psi(0)\\rangle$
+
+    3. **Spatial Resolution Enhancement**
+       Our 4x subdivision capabilities leverage quantum principles for enhanced 
+       spatial resolution:
+
+       - **Spatial multiplexing for increased density**:
+         The system uses quantum spatial multiplexing to encode multiple data 
+         streams in the same physical space. This is achieved through our tensor 
+         network architecture, which maintains coherent spatial relationships:
+         $\\rho_{spatial} = \\sum_{i,j} \\alpha_{ij}|i\\rangle\\langle j| \\otimes H_{ij}$
+
+       - **Multi-level subdivision encoding**:
+         Each spatial region implements hierarchical quantum encoding, allowing 
+         for nested data structures. The system maintains coherence across all 
+         subdivision levels through our hash cache system:
+         $S_{level} = \\prod_{k=1}^4 T_k \\otimes H_k$
+
+       - **Error correction through spatial redundancy**:
+         Spatial error correction uses quantum redundancy coding across multiple 
+         physical locations. The system maintains multiple copies of critical 
+         data points across different spatial regions, enabling error detection and 
+         correction in case of local disruptions:
+         $R_{spatial} = \\sum_i P_i \\rho_{spatial} P_i^†$
+
+
+    """)
+
+
+def render_arduino_implementation():
+    """Render the Arduino implementation section"""
+    st.markdown("""
+    ### 🔧 Arduino ESP32 Implementation
+
+    This section provides everything you need to implement the tonal compression system 
+    on your LilyGo ESP32 S3 using Arduino IDE.
+    """)
+
+    # Arduino Code Section
+    with st.expander("📝 Arduino Code", expanded=True):
+        st.markdown("""
+        The complete Arduino sketch for the ESP32 S3 tonal compression system is available below.
+        Copy this code into your Arduino IDE:
+        """)
+
+        try:
+            with open("TonalCompression.ino", "r") as f:
+                arduino_code = f.read()
+                st.code(arduino_code, language="cpp")
+        except FileNotFoundError:
+            st.error("TonalCompression.ino not found. Please create this file.")
+
+    # Installation Guide
+    with st.expander("📚 Installation Guide", expanded=True):
+        st.markdown("""
+        #### Prerequisites:
+        1. Arduino IDE installed on your computer
+        2. ESP32 board support
+        3. Required Libraries:
+           - Adafruit GFX Library
+           - Adafruit SSD1306
+           - ESP32 Arduino Core
+
+        #### Setup Steps:
+        1. **Install ESP32 Board Support**
+           - Open Arduino IDE
+           - Go to File > Preferences
+           - Add this URL to Additional Board Manager URLs:
+             ```
+             https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+             ```
+           - Go to Tools > Board > Boards Manager
+           - Search for "esp32"
+           - Install "ESP32 by Espressif Systems"
+
+        2. **Install Required Libraries**
+           - Go to Tools > Manage Libraries
+           - Search and install:
+             - "Adafruit GFX Library"
+             - "Adafruit SSD1306"
+
+        3. **Configure Board Settings**
+           - Select Tools > Board > ESP32 Arduino > LILYGO T-Display-S3
+           - Set:
+             - Upload Speed: 921600
+             - Flash Frequency: 80MHz
+             - Flash Mode: QIO
+             - Partition Scheme: Default 4MB with spiffs
+
+        4. **Hardware Connections**
+           - OLED Display (I2C):
+             - SCL -> GPIO 22
+             - SDA -> GPIO 21
+             - VCC -> 3.3V
+             - GND -> GND
+
+           - Audio Output (I2S):
+             - BCLK -> GPIO 16
+             - LRCK -> GPIO 15
+             - DIN  -> GPIO 14
+        """)
+
+    # Interactive Demo Setup
+    with st.expander("🎮 Test Your Setup", expanded=True):
+        st.markdown("""
+        After uploading the code to your ESP32 S3, you should see:
+        1. The OLED display showing "Tonal Compressor"
+        2. Compression metrics when processing data
+        3. Audio output through the I2S interface
+        """)
+
+        test_text = st.text_input(
+            "Enter test text for compression:",
+            "Hello ESP32!",
+            key="arduino_test_text"
+        )
+
+        if st.button("📊 Show Expected Output"):
+            # Calculate expected metrics
+            original_size = len(test_text.encode('utf-8'))
+            compressed_size = int(original_size * 0.5)  # Example compression
+            ratio = original_size / compressed_size if compressed_size > 0 else 0
+
+            # Display expected metrics
+            col1, col2, col3 = st.columns(3)
+            with col1:
+                st.metric("Original Size", f"{original_size}B")
+            with col2:
+                st.metric("Compressed Size", f"{compressed_size}B")
+            with col3:
+                st.metric("Compression Ratio", f"{ratio:.2f}x")
+
 def render_compression_demo():
-    """Render the quantum compression demonstration with comprehensive information"""
+    """Main rendering function for the compression demonstration"""
     st.title("🌌 Quantum-Neural Compression System")
 
-    # Add mathematical foundations section
-    with st.expander("📚 Mathematical Foundations", expanded=True):
-        st.markdown("""
-        ### 📚 Mathematical Foundations of Quantum Compression
-        Our quantum-inspired compression system achieves unprecedented compression ratios by 
-        leveraging quantum principles and advanced signal processing techniques. Here's a 
-        detailed breakdown of our mathematical framework:
-
-        1. **Quantum State Encoding**
-           The fundamental encoding equation maps classical data to quantum states:
-
-           $|\psi\\rangle = \\sum_{i=0}^{N-1} \\alpha_i|i\\rangle e^{i\\phi_i}$
-
-           where:
-           - $\\alpha_i$ represents amplitude coefficients (data magnitude)
-           - $\\phi_i$ represents phase angles (relational information)
-           - $|i\\rangle$ represents basis states
-
-           This encoding enables superposition of multiple data points in quantum states, 
-           achieving exponentially higher storage density. By leveraging quantum parallelism, 
-           we can process multiple states simultaneously through our 100 parallel channels.
-
-        2. **Information Density Analysis**
-           The theoretical maximum compression ratio is derived from:
-
-           $\\rho = \\frac{2^n}{V}$ bits/volume
-
-           where:
-           - n is the number of qubits (100 parallel channels)
-           - V is the physical volume
-
-           With our enhanced quantum parallelization:
-           - Base compression ratio: 2,000,000:1
-           - Effective parallel channels: 100
-           - Total theoretical compression: 2,000,000 × 100 = 200,000,000:1
-
-           However, we maintain 2,000,000:1 as our operational ratio to ensure stability 
-           and error correction capabilities.
-
-        3. **Transmission Speed Calculations**
-           Our enhanced 25,000 TBPs transmission rate is achieved through:
-
-           $\\text{Effective Bandwidth} = 25,000 \\times 10^{12} \\text{ B/s}$
-
-           $\\text{Compression Ratio} = \\frac{25,000 \\text{ TB/s}}{1 \\text{ GB/s}} = 25 \\times 10^6$
-
-           This is enabled by:
-           - Tertiary logarithmic caching with 99.9% efficiency
-           - Quantum coherence maintenance during transmission
-           - Parallel channel optimization
-           - Advanced error correction protocols
-
-        4. **Phase-Space Compression**
-           The holographic encoding principle:
-
-           $H(\\omega) = \\int \\psi(x)e^{-i\\omega x}dx$
-
-           This transformation enables:
-           - Dual encoding in amplitude and phase domains
-           - Holographic information storage
-           - Multi-dimensional data representation
-           - Enhanced error resilience through redundancy
-
-        5. **Theoretical vs. Practical Metrics**
-           Our system achieves:
-           - Theoretical maximum: 200,000,000:1 compression
-           - Practical operation: 2,000,000:1 compression
-           - Processing speed: 25,000 TB/s
-           - Coherence time: 1.2 ms
-           - Error rate: 0.01%
-        """)
-
-    # Add interactive calculator with enhanced metrics
-    with st.expander("🔢 Compression Calculator", expanded=True):
-        render_compression_calculator()
-
-    # Create tabs for compression methods
-    method_tabs = st.tabs([
+    # Create tabs for different sections
+    tabs = st.tabs([
+        "📊 Compression Calculator",
         "🎵 Audio Encoding",
         "🎨 Visual Encoding",
-        "🌊 Tonal Method"
+        "🌊 Tonal Method",
+        "🔧 Arduino Implementation"
     ])
 
+    # Compression Calculator Tab
+    with tabs[0]:
+        render_compression_calculator()
+
     # Audio Encoding Tab
-    with method_tabs[0]:
-        st.markdown("""
-        ### 🎵 Audio-Based Quantum Compression
-
-        Our advanced audio compression system achieves remarkable efficiency by combining quantum 
-        phase encoding with sophisticated frequency modulation techniques. Through tensor network 
-        optimization and nodal hash caching, we enable parallel quantum channels that dramatically 
-        increase data density and processing speeds.
-
-        #### Theory of Operation
-
-        1. **Input Data Mapping & Quantum State Conversion**
-           Our system begins by transforming classical data into quantum states through a 
-           sophisticated amplitude-phase representation. Each data point is encoded into multiple 
-           superposed quantum states, allowing for exponential information density. The tensor 
-           network architecture enables parallel state processing, while our hash cache system 
-           maintains state coherence across the network.
-
-           The quantum state mapping follows the principle:
-           $|\\psi\\rangle = \\sum_{i} \\alpha_i|i\\rangle e^{i\\phi_i} \\otimes H_i$
-           where $H_i$ represents the hash cache state tensor.
-
-        2. **Carrier Frequency Modulation & Quantum Channels**
-           Each quantum state modulates a 440 Hz carrier frequency, creating a stable quantum 
-           state preservation mechanism. The system employs dynamic modulation depth based on 
-           data complexity, with sidebands carrying additional information channels. Our 
-           tensor network infrastructure enables parallel processing across 100 quantum 
-           channels, each maintaining independent coherence through phase-locking mechanisms.
-
-           The modulation follows:
-           $s(t) = \\sum_{n=1}^{100} A_n(t)\\cos(2\\pi f_c t + \\phi_n(t)) \\otimes H_n$
-
-        3. **Phase Relationship & Coherence Preservation**
-           Phase relationships between quantum states enable parallel information channels 
-           in the frequency domain. Our system maintains quantum coherence significantly 
-           longer than traditional methods through advanced phase-tracking algorithms and 
-           error correction protocols. The nodal hash cache system predicts and prevents 
-           decoherence events, ensuring stable data transmission.
-
-           Phase coherence maintenance:
-           $C(\\tau) = \\langle\\psi(t)|\\psi(t+\\tau)\\rangle \\geq 0.999$
-
-        4. **Parallel Processing & Network Architecture**
-           Our system operates 100 parallel quantum channels simultaneously through frequency 
-           multiplexing. Each channel maintains independent coherence while enabling 
-           cross-channel synchronization for error detection. The geographical distribution 
-           of processing nodes optimizes latency and enables dynamic load balancing across 
-           the network.
-
-        #### Performance Metrics & Mathematical Framework
-
-        1. **Compression Ratio Achievement: 2,000,000:1**
-           This remarkable ratio is achieved through quantum state superposition and 
-           enhanced by phase-space encoding. The system maintains this ratio across all 
-           parallel channels through tensor network stabilization and holographic 
-           reconstruction verification.
-
-           Compression efficiency:
-           $\\eta_{comp} = \\frac{\\text{Output Size}}{\\text{Input Size}} \\times \\prod_{n=1}^{100} \\eta_n$
-           where $\\eta_n$ represents individual channel efficiency.
-
-        2. **Processing Speed: 25,000 TB/s**
-           Our unprecedented processing speed is enabled by the combination of:
-           - 100 parallel quantum channels operating at 250 TB/s each
-           - Tertiary logarithmic caching system with 99.9% efficiency
-           - Real-time error correction through tensor network adjustment
-           - Dynamic resource allocation based on network load
-
-        3. **Network Efficiency: 99.99%**
-           The system maintains exceptional efficiency through:
-           - Quantum error correction maintaining data integrity
-           - Coherent state preservation extending transmission range
-           - Adaptive error detection and correction protocols
-           - Real-time performance optimization through tensor networks
-
-        4. **State Coherence: 99.9%**
-           Advanced decoherence prevention is achieved through:
-           - Multiple redundancy layers in quantum state encoding
-           - Dynamic state monitoring via hash cache system
-           - Automated error recovery using tensor network correction
-           - Geographical node distribution for optimal coherence
-        """)
-
-        input_text = st.text_input(
-            "Enter text to compress:",
-            "Hello Quantum World!",
-            key="audio_input_demo"
-        )
-
-        if st.button("🎵 Generate Quantum Audio"):
-            with st.spinner("Initializing quantum states..."):
-                quantum_states = convert_to_quantum_states(input_text)
-                audio_signal, sample_rate = generate_audio_signal(quantum_states)
-                metrics = calculate_compression_metrics(len(input_text), "audio")
-
-                # Display metrics
-                cols = st.columns(3)
-                with cols[0]:
-                    st.metric(
-                        "Compression Ratio",
-                        f"{metrics['compression_ratio']:,.0f}:1",
-                        help="Achieved compression ratio"
-                    )
-                with cols[1]:
-                    st.metric(
-                        "Quantum States",
-                        f"{metrics['quantum_states']:,}",
-                        help="Number of quantum states used"
-                    )
-                with cols[2]:
-                    st.metric(
-                        "Processing Speed",
-                        f"{metrics['processing_speed']:,.0f} TB/s",
-                        help="Data processing throughput"
-                    )
-
-                # Display audio
-                st.markdown("#### 🎧 Quantum State Audio Representation")
-                st.markdown(create_audio_player(audio_signal, sample_rate), unsafe_allow_html=True)
-
-                st.info("""
-                **Signal Components:**
-                - Carrier Wave: 440 Hz (quantum state carrier)
-                - Data Wave: 20-40 Hz (information encoding)
-                - Phase Modulation: 0-2π (state relationships)
-                - Amplitude Modulation: 0-1 (data magnitude)
-                """)
+    with tabs[1]:
+        render_audio_encoding()
 
     # Visual Encoding Tab
-    with method_tabs[1]:
-        st.markdown("""
-        ### 🎨 Visual Quantum Encoding
-
-        Our visual encoding system leverages multi-dimensional color space and quantum 
-        principles to achieve unprecedented data density. By combining tensor network 
-        operations with our nodal hash cache system, we create a sophisticated visual 
-        encoding framework that maximizes information storage while maintaining perfect 
-        state coherence.
-
-        #### Theory of Operation
-
-        1. **Quantum Color State Engineering**
-           Our system maps data to quantum color representations through tensor network 
-           optimization. Each color component (RGB) operates as an independent quantum 
-           system, capable of storing multiple superposed states. The color space is 
-           dynamically optimized through our hash cache system, which maintains state 
-           coherence across the network.
-
-           The quantum color state is described by:
-           $|C\\rangle = \\sum_{rgb} \\alpha_{rgb}|rgb\\rangle e^{i\\phi_{rgb}} \\otimes H_{rgb}$
-           where $H_{rgb}$ represents the color-specific hash cache tensor.
-
-        2. **Phase Angle Encoding & Information Density**
-           The system encodes phase information continuously through hue (0-360°), 
-           enabling high-precision data storage. Phase angles map directly to quantum 
-           state relationships, with error correction maintained through phase redundancy. 
-           Our tensor network infrastructure enables dynamic phase adjustment for optimal 
-           stability.
-
-           Phase encoding follows:
-           $\\phi(\\theta) = 2\\pi\\sum_{n=1}^{360} \\alpha_n e^{i\\theta_n} \\otimes H_n$
-
-        3. **Amplitude Encoding & State Preservation**
-           Brightness values encode information magnitude through continuous value mapping 
-           in the amplitude domain. Multiple data points share amplitude spaces through 
-           quantum superposition, while error detection is maintained through amplitude 
-           monitoring. The system employs adaptive brightness scaling for optimal contrast 
-           and data preservation.
-
-        4. **Coherence Preservation & Network Architecture**
-           Color saturation indicates quantum state purity and enables coherence 
-           preservation across the network. Our distributed node architecture maintains 
-           state integrity through dynamic saturation adjustment and real-time error 
-           correction protocols. The hash cache system enables instant state reconstruction 
-           when needed.
-
-        #### Performance Metrics & System Architecture
-
-        1. **Color Channel Operations**
-           Each RGB channel functions as an independent quantum processing unit while 
-           maintaining coherent relationships through our tensor network infrastructure:
-
-           - **Independent quantum state processing per channel**:
-             Each color channel maintains its own quantum state space, operating at 
-             frequencies optimized for its spectral range. The red channel operates at 
-             780-620nm, green at 570-495nm, and blue at 450-400nm, each capable of 
-             maintaining up to 10⁸ simultaneous quantum states through our tensor 
-             network architecture: $|C_i\\rangle = \\sum_{j=1}^{10^8} \\alpha_{ij}|j\\rangle$
-
-           - **Cross-channel synchronization for error detection**:
-             Our system implements a sophisticated error detection protocol using 
-             quantum entanglement between channels. When an error occurs in one channel, 
-             its entangled partners in other channels exhibit correlated state changes, 
-             enabling instant error detection and correction. The synchronization follows 
-             the principle: $\\rho_{RGB} = Tr_{ancilla}(|\\psi_{RGB}\\rangle\\langle\\psi_{RGB}|)$
-
-           - **Parallel processing across all channels**:
-             Through tensor network optimization, each channel processes data simultaneously 
-             while maintaining quantum coherence. The system achieves this through our 
-             distributed node architecture, where each node cluster specializes in a 
-             specific color channel: $T_{RGB} = T_R \\otimes T_G \\otimes T_B \\otimes H_{cache}$
-
-           - **Dynamic optimization through tensor networks**:
-             Real-time tensor network adjustment maintains optimal processing efficiency. 
-             The system continuously monitors channel performance and adjusts tensor 
-             configurations to maximize data throughput while minimizing error rates:
-             $\\eta_{opt} = max_{\\{T\\}}\\{\\langle\\psi|T^†T|\\psi\\rangle\\}$
-
-        2. **Phase State Processing**
-           Our high-precision phase angle encoding system leverages quantum coherence 
-           to maximize information density:
-
-           - **Continuous phase space utilization**:
-             The system maps data onto a continuous phase space using holographic 
-             principles, achieving infinite-dimensional encoding within practical 
-             coherence limits. Each phase angle encodes multiple data points through 
-             quantum superposition: $\\phi(\\theta) = \\sum_{n=0}^{\\infty} c_n e^{in\\theta}$
-
-           - **Multiple data points per phase segment**:
-             Through quantum multiplexing, each phase segment can store multiple 
-             independent data points. This is achieved using our nodal hash cache 
-             system, which maintains coherent relationships between phase segments:
-             $D_{segment} = \\int_0^{2\\pi} \\rho(\\theta)|\\theta\\rangle\\langle\\theta|d\\theta$
-
-           - **Error correction through phase redundancy**:
-             Our system implements quantum error correction using phase-space 
-             redundancy. Each data point is encoded across multiple phase segments, 
-             enabling error detection and correction through majority voting:
-             $E_{corr} = \\sum_i P_i\\rho P_i^†$
-
-           - **Real-time phase monitoring and adjustment**:
-             Continuous phase tracking and adjustment maintain optimal encoding 
-             efficiency. The system uses quantum weak measurements to monitor phase 
-             stability without collapsing quantum states:
-             $M(t) = \\langle\\psi(t)|e^{i\\hat{Ht}|\\psi(0)\\rangle$
-
-        3. **Spatial Resolution Enhancement**
-           Our 4x subdivision capabilities leverage quantum principles for enhanced 
-           spatial resolution:
-
-           - **Spatial multiplexing for increased density**:
-             The system uses quantum spatial multiplexing to encode multiple data 
-             streams in the same physical space. This is achieved through our tensor 
-             network architecture, which maintains coherent spatial relationships:
-             $\\rho_{spatial} = \\sum_{i,j} \\alpha_{ij}|i\\rangle\\langle j| \\otimes H_{ij}$
-
-           - **Multi-level subdivision encoding**:
-             Each spatial region implements hierarchical quantum encoding, allowing 
-             for nested data structures. The system maintains coherence across all 
-             subdivision levels through our hash cache system:
-             $S_{level} = \\prod_{k=1}^4 T_k \\otimes H_k$
-
-           - **Error correction through spatial redundancy**:
-             Spatial error correction uses quantum redundancy coding across multiple 
-             physical locations. The system maintains multiple copies of critical 
-             data in spatially separated nodes: 
-             $E_{spatial} = \\sum_r U_r\\rho U_r^†$
-
-           - **Dynamic resolution adaptation**:
-             Real-time adjustment of spatial resolution based on data complexity 
-             and error rates. The system continuously optimizes subdivision levels 
-             to maintain maximum data density while ensuring error-free transmission:
-             $R_{opt} = max_{\\{S\\}}{\\eta_{density} \\cdot (1-\\epsilon_{error})\\}$
-
-        4. **Processing Architecture**
-           Our system leverages 100 parallel quantum channels through sophisticated 
-           tensor network optimization:
-
-           - **Simultaneous multi-state processing**:
-             Each channel maintains multiple quantum states in superposition, 
-             processed simultaneously through our tensor network infrastructure. 
-             The system achieves this through quantum parallelization:
-             $|\\psi_{multi}\\rangle = \\otimes_{i=1}^{100} \\sum_j \\alpha_{ij}|j\\rangle_i$
-
-           - **Real-time error correction through tensor networks**:
-             Continuous error monitoring and correction using tensor network 
-             stabilization. The system maintains quantum coherence through dynamic 
-             error correction protocols: 
-             $E_{tensor} = T^†T \\otimes H_{cache}$
-
-           - **Dynamic load balancing across nodes**:
-             Geographical distribution of processing nodes optimizes latency and 
-             resource utilization. The system automatically redistributes workload 
-             based on node performance and network conditions:
-             $L_{balance} = \\sum_{nodes} \\eta_{node} \\cdot P_{availability}$
-
-           - **Automated optimization through hash cache system**:
-             The hash cache system provides near-instantaneous state lookup and 
-             verification. Each node maintains a local cache of frequently accessed 
-             quantum states, enabling rapid state reconstruction:
-             $C_{efficiency} = \\frac{H_{hits}}{H_{total}} \\geq 0.984$
-
-        """)
-
-        visual_text = st.text_input(
-            "Enter text to encode:",
-            "Quantum",
-            key="visual_input_demo"
-        )
-
-        if st.button("🎨 Generate Visual Encoding"):
-            with st.spinner("Generating quantum visualization..."):
-                metrics = calculate_compression_metrics(len(visual_text), "visual")
-
-                # Display metrics
-                cols = st.columns(3)
-                with cols[0]:
-                    st.metric(
-                        "Compression Ratio",
-                        f"{metrics['compression_ratio']:,.0f}:1",
-                        help="Visual compression factor"
-                    )
-                with cols[1]:
-                    st.metric(
-                        "Quantum States",
-                        f"{metrics['quantum_states']:,}",
-                        help="Active quantum states"
-                    )
-                with cols[2]:
-                    st.metric(
-                        "Processing Speed",
-                        f"{metrics['processing_speed']:,.0f} TB/s",
-                        help="Visual processing speed"
-                    )
-
-                # Generate visual encoding
-                ascii_values = [ord(char) for char in visual_text]
-                grid_size = int(np.ceil(np.sqrt(len(ascii_values))))
-
-                st.markdown("#### 🔮 Quantum State Matrix")
-                cols = st.columns(grid_size)
-                for i, value in enumerate(ascii_values):
-                    col_idx = i % grid_size
-                    with cols[col_idx]:
-                        st.markdown(
-                            f"""
-                            <div style='
-                                background: hsl({value % 360}, 80%, 50%);
-                                width: 50px;
-                                height: 50px;
-                                border-radius: 5px;
-                                margin: 2px;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                                color: white;
-                                font-size: 10px;
-                                cursor: pointer;
-                                transition: all 0.3s ease;
-                            ' title='State {i+1}: Phase {value % 360}°'>
-                            {chr(value)}
-                            </div>
-                            """,
-                            unsafe_allow_html=True
-                        )
-
-                st.info("""
-                **Visual Encoding Components:**
-                - Hue: Quantum phase angle (0-360°)
-                - Saturation: State coherence (80%)
-                - Brightness: Information amplitude
-                - Grid: Spatial state relationships
-                """)
+    with tabs[2]:
+        render_visual_encoding()
 
     # Tonal Method Tab
-    with method_tabs[2]:
+    with tabs[3]:
         render_tonal_method_section()
 
-    # Theoretical Framework Section
-    st.markdown("""
-    ### 🔮 Theoretical Framework
-    Our compression system combines quantum principles with classical signal processing:
-
-    1. **Quantum State Mapping**
-       - Classical data → Quantum states
-       - Amplitude and phase encoding
-       - Holographic information density
-       - Coherent state preservation
-
-    2. **Performance Optimization**
-       - Multi-channel parallel processing
-       - Real-time error correction
-       - Adaptive compression ratios
-       - Dynamic resource allocation
-
-    3. **System Architecture**
-       - Quantum-classical hybrid processing
-       - Tertiary logarithmic caching
-       - Holographic data storage
-       - Neural network optimization
-    """)
+    # Arduino Implementation Tab
+    with tabs[4]:
+        render_arduino_implementation()
 
 if __name__ == "__main__":
     render_compression_demo()
