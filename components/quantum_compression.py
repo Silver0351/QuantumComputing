@@ -76,9 +76,9 @@ def calculate_compression_metrics(data_size: float, mode: str = "audio") -> Dict
         "processing_speed": processing_speed
     }
 
-def render_compression_calculator():
-    """Render interactive compression calculator"""
-    st.markdown("### 🔢 Interactive Compression Calculator")
+def render_quantum_compression():
+    """Render the quantum compression calculator section"""
+    st.markdown("### 📊 Quantum Compression Calculator")
 
     input_size = st.number_input(
         "Input Data Size (TB)",
@@ -116,6 +116,29 @@ def render_compression_calculator():
                 f"{metrics['processing_speed']:,.0f} TB/s",
                 help="Data processing speed"
             )
+
+def render_audio_encoding():
+    """Render the audio encoding section"""
+    st.markdown("### 🎵 Audio Encoding")
+    input_text = st.text_input(
+        "Enter text to encode:",
+        "Hello Quantum World!",
+        key="audio_input_demo"
+    )
+    if st.button("Generate Audio"):
+        quantum_states = convert_to_quantum_states(input_text)
+        audio_signal, sample_rate = generate_audio_signal(quantum_states)
+        st.markdown(create_audio_player(audio_signal, sample_rate), unsafe_allow_html=True)
+
+def render_visual_encoding():
+    """Render the visual encoding section"""
+    st.markdown("### 🎨 Visual Encoding")
+    st.write("Visual quantum encoding visualization will be implemented here.")
+
+def render_tonal_method():
+    """Render the tonal method section"""
+    st.markdown("### 🌊 Tonal Method")
+    st.write("Tonal compression method demonstration will be implemented here.")
 
 def render_arduino_implementation():
     """Render the Arduino implementation section"""
@@ -199,30 +222,19 @@ def render_compression_demo():
 
     # Quantum Compression Calculator Tab
     with tabs[0]:
-        render_compression_calculator()
+        render_quantum_compression()
 
     # Audio Encoding Tab
     with tabs[1]:
-        st.markdown("### 🎵 Audio Encoding")
-        input_text = st.text_input(
-            "Enter text to encode:",
-            "Hello Quantum World!",
-            key="audio_input_demo"
-        )
-        if st.button("Generate Audio"):
-            quantum_states = convert_to_quantum_states(input_text)
-            audio_signal, sample_rate = generate_audio_signal(quantum_states)
-            st.markdown(create_audio_player(audio_signal, sample_rate), unsafe_allow_html=True)
+        render_audio_encoding()
 
     # Visual Encoding Tab
     with tabs[2]:
-        st.markdown("### 🎨 Visual Encoding")
-        st.write("Visual quantum encoding visualization will be implemented here.")
+        render_visual_encoding()
 
     # Tonal Method Tab
     with tabs[3]:
-        st.markdown("### 🌊 Tonal Method")
-        st.write("Tonal compression method demonstration will be implemented here.")
+        render_tonal_method()
 
     # Arduino Implementation Tab
     with tabs[4]:
