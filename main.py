@@ -25,6 +25,8 @@ from components.holographic_storage import render_holographic_storage
 from components.hatori_tensor_axioms import render_hatori_axioms
 from components.algorithmic_hologram_design import render_algorithmic_hologram
 from components.optical_computing import render_optical_computing
+from components.tonal_compression_builder import render_tonal_builder  # Add this import
+
 
 # Initialize session state if needed
 if 'active_tab' not in st.session_state:
@@ -100,6 +102,8 @@ def main():
             st.session_state.active_tab = "Coherence Superiority"
         if st.sidebar.button("📊 Quantum Compression", key="nav_compression"):
             st.session_state.active_tab = "Quantum Compression"
+        if st.sidebar.button("🔧 Tonal Builder", key="nav_tonal"):  # Add new button
+            st.session_state.active_tab = "Tonal Builder"
         if st.sidebar.button("💎 Holographic Storage", key="nav_holographic"):
             st.session_state.active_tab = "Holographic Storage"
         if st.sidebar.button("🎨 Algorithmic Hologram Design", key="nav_alg_hologram"):
@@ -179,6 +183,8 @@ def main():
             render_plasma_system()
         elif st.session_state.active_tab == "Downloads":
             render_downloads_section()
+        elif st.session_state.active_tab == "Tonal Builder": #added
+            render_tonal_builder() #added
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
