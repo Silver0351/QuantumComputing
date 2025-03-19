@@ -212,9 +212,18 @@ def render_build_section():
            - Breadboard for prototyping (optional)
         """)
 
-        st.image("attached_assets/image_1742405831196.png", 
-                caption="LilyGo ESP32 S3 Board Layout",
-                use_column_width=True)
+        try:
+            st.image("attached_assets/image_1742405831196.png", 
+                    caption="LilyGo ESP32 S3 Board Layout",
+                    use_column_width=True)
+
+            st.markdown("#### 📊 Wiring Diagram")
+            st.image("attached_assets/image_1742406214267.png",
+                    caption="ESP32 S3 Wiring Configuration",
+                    use_column_width=True)
+        except Exception as e:
+            st.error(f"Error displaying hardware images: {str(e)}")
+            st.info("Please ensure all required image assets are available in the assets folder.")
 
     with st.expander("💻 Software Requirements", expanded=True):
         st.markdown("""
