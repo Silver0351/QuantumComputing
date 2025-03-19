@@ -272,6 +272,7 @@ def render_compression_calculator():
             st.markdown(metrics['state_coherence_explanation'])
 
 
+
 def render_tonal_method_section():
     """Render the quantum tonal communication method section"""
     st.markdown("""
@@ -425,81 +426,46 @@ def render_arduino_implementation():
     st.markdown("""
     ### 🔧 Advanced Tonal Compression System for LilyGo ESP32 S3
 
-    Our implementation transforms theoretical quantum-inspired compression into a practical solution using abstract tonal parameters as data carriers. Rather than working with physical audio signals, the system uses tonal characteristics as an abstract compression and interpretation method, allowing for significantly faster processing on the ESP32 S3 platform.
+    Our implementation transforms the theoretical quantum compression principles into a practical solution by leveraging the unique capabilities of the LilyGo ESP32 S3 platform. The system utilizes tonal parameters as abstract data carriers, enabling significantly faster processing without the need for physical audio generation. This approach fundamentally differs from traditional compression methods by acting as an interpreter rather than an encryption device, which is particularly advantageous for embedded systems with limited resources. This innovative method allows massive data compression into simple tone data which can be interpreted from a small file very quickly by decompressing or interpreting the signal.
 
     #### System Architecture
 
-    The tonal method achieves high compression with quicker speeds by acting as an interpreter rather than an encryption device. This gives it a significant advantage for simple systems like the ESP32 S3:
+    The architecture combines efficient tonal compression with flexible system booting options in a sophisticated multi-layered approach:
 
-    1. **Core Components**
-       - LilyGo ESP32 S3 (Dual-core processor)
-       - SD Card Module (data storage)
-       - OLED Display (compression metrics)
-       - Abstract tonal interpreter system
+    1. **Core Components & Integration**
+       The system is built around several key components working in harmony. The LilyGo ESP32 S3's dual-core processor serves as the central processing unit, managing both the compression operations and system coordination. The OLED display provides real-time feedback on compression metrics and system status, while the SD card module handles the storage of compressed data. This integrated approach ensures efficient data flow throughout the system. Each component has been carefully selected and optimized to work within the resource constraints of an embedded platform while maintaining high performance.
 
-    2. **Key Features**
-       - Abstract tonal parameter mapping (no physical audio required)
-       - High-speed interpreter-based processing
-       - Efficient SD card data management
-       - Real-time compression metrics
-       - Minimal resource utilization
+    2. **USB Boot System Integration**
+       The system can be booted from a USB stick, providing additional flexibility for larger datasets and operating system integration. When using USB boot mode, the system operates with its own operating system stack, allowing the LilyGo to communicate via USB as a serial device. The USB stick can store both the boot system and compressed data, with only essential boot instructions and communication protocols stored in uncompressed format. This allows the system to maintain a small bootloader footprint while still providing access to larger storage capacities and more sophisticated operating system features.
+
+    3. **Communication Architecture**
+       The system implements a sophisticated communication framework where the LilyGo acts as a controller or interpreter, managing data flow between components. It can read compressed data from storage, process it using the tonal method, and communicate with the host system through various interfaces. This flexible architecture allows for efficient data handling whether operating standalone or in conjunction with a host system. The communication system is designed to minimize latency while maintaining data integrity across all interfaces.
 
     #### Tonal Compression Method
 
-    Our system achieves remarkable efficiency by leveraging tonal parameters as abstract data carriers:
+    Our implementation leverages several innovative approaches to achieve remarkable efficiency:
 
     1. **Abstract Tonal Encoding**
-       The system compresses data into simple tone parameters which can be interpreted very quickly:
-       ```
-       Input Data -> Tonal Parameter Mapping -> Compressed Storage -> Interpretation -> Output
-       ```
-       - Each step optimized for speed and efficiency
-       - No actual audio generation/processing required
-       - Direct parameter manipulation for faster operation
-       - Immediate data interpretation
+       The system utilizes an abstract interpretation of tonal parameters rather than actual audio signals. This method compresses data into simplified tone parameter sets that can be interpreted very quickly by the system. The tonal compression method achieves high compression ratios by acting as an interpreter rather than an encryption device, allowing for much quicker processing speeds especially on simple systems like the ESP32. This approach provides a simple method of communication which compresses/decompresses information to allow for greater processing power on a smaller platform.
 
-    2. **Interpreter Advantages**
-       The interpreter-based approach provides several benefits:
-       - Faster than traditional encryption methods
-       - Simple and efficient data processing
-       - Quick compression/decompression cycles
-       - Minimal computational overhead
+    2. **Interpreter-Based Processing**
+       The interpreter approach provides significant advantages over traditional compression methods. By treating data as abstract tonal parameters, the system can process information more efficiently than conventional encryption-based compression. This results in faster compression/decompression cycles and reduced computational overhead, making it ideal for resource-constrained environments. As long as the system can understand the tonal communication methods, it can send and receive information while processing the tones to control its functions.
 
-    3. **Storage Integration**
-       The system utilizes the SD card for efficient data management:
-       - Compressed data stored as tonal parameters
-       - Fast parameter retrieval and interpretation
-       - Efficient storage utilization
-       - Minimal memory footprint
-
-    4. **System Communication**
-       The ESP32 can provide instructions while the system executes tasks:
-       - Compressed data storage on SD card
-       - Quick parameter interpretation
-       - Efficient task execution
-       - Real-time status updates
+    3. **Storage and System Integration**
+       The storage system is designed to work seamlessly with both SD cards and USB devices. When using USB boot mode, the system can leverage the additional storage capacity while maintaining high-speed access to compressed data. Information can be stored on both the SD card and the USB stick used to boot the system. Using the tonal compression/decompression method, the data is obscured into abstract tonal parameters except for the initial data needed to start the system and ensure communication between the interpreter and compiler.
 
     #### Performance Characteristics
 
-    The tonal compression method achieves impressive metrics:
+    The system achieves impressive real-world performance metrics through several optimization techniques:
 
     1. **Speed Optimization**
-       - Quick compression through interpreter approach
-       - Minimal processing overhead
-       - Direct parameter manipulation
-       - Rapid data interpretation
+       By utilizing the interpreter-based approach, the system achieves remarkable processing speeds. The direct manipulation of tonal parameters, combined with efficient memory management and parallel processing capabilities of the ESP32 S3, enables rapid compression and decompression operations with minimal latency. The tonal method allows for high compression but with much quicker speeds as it is more of an interpreter rather than encryption device, providing an ideal balance between compression ratio and processing speed.
 
-    2. **Resource Efficiency**
-       - Low memory footprint (<32KB RAM)
-       - Minimal CPU utilization
-       - Efficient power consumption
-       - Optimized storage usage
+    2. **Resource Management**
+       The system maintains efficient resource utilization through careful memory management and optimized processing algorithms. The low memory footprint (<32KB RAM) and minimal CPU utilization make it ideal for embedded applications, while the power-efficient design ensures long-term operation reliability. The system can execute tasks from its stored SD card utilizing the tonal compression/decompression methods to locate and unpack the data efficiently.
 
-    3. **System Management**
-       - Real-time compression monitoring
-       - Status display via OLED
-       - Automated error handling
-       - Performance optimization
+    3. **System Monitoring**
+       Real-time performance monitoring through the OLED display provides immediate feedback on compression operations. The system continuously tracks compression ratios, processing speeds, and resource utilization, enabling operators to optimize performance based on actual usage patterns. This comprehensive monitoring ensures optimal operation and allows for quick identification and resolution of any performance issues.
 
     #### Implementation Guide
     """)
@@ -709,6 +675,7 @@ def render_arduino_implementation():
            - SD card module
            - OLED display (SSD1306)
            - Stable 5V power supply
+           - USB flash drive (optional, for USB boot)
            ```
 
         2. **Component Connections**
@@ -728,6 +695,9 @@ def render_arduino_implementation():
            - MOSI -> GPIO 23
            - VCC -> 3.3V
            - GND -> Ground
+
+           USB Flash Drive:
+           - Connect to the USB port on the LilyGo ESP32 S3
            ```
 
         3. **Software Setup**
@@ -739,6 +709,7 @@ def render_arduino_implementation():
               - Adafruit GFX
               - Adafruit SSD1306
               - SD card library
+              - USB Serial library (for USB boot communication)
            4. Select "ESP32S3 Dev Module"
            ```
 
@@ -746,13 +717,13 @@ def render_arduino_implementation():
            The system operates through simple commands:
            ```
            Compression:
-           1. Place input file on SD card
+           1. Place input file on SD card or USB flash drive (if using USB boot)
            2. Call compressData() with filenames
            3. Monitor progress on OLED display
            4. Verify compression success
 
            Decompression:
-           1. Select compressed file
+           1. Select compressed file from SD card or USB flash drive
            2. Call decompressData() with filenames
            3. Monitor progress on OLED display
            4. Verify data integrity
@@ -766,6 +737,7 @@ def render_arduino_implementation():
            - Monitor system temperature
            - Regular performance checks
            - Verify compression ratios
+           - For USB boot, ensure the flash drive is properly formatted and the boot system is correctly installed.
            ```
 
         6. **Troubleshooting**
@@ -780,6 +752,10 @@ def render_arduino_implementation():
            1. Card not detected: Verify connections and format
            2. Write errors: Check card quality and power
            3. Slow access: Use faster SD card
+
+           USB Boot Issues:
+           1. System fails to boot from USB: Check USB drive format and boot system installation.
+           2. USB communication errors: Check USB drivers and connections.
 
            System Issues:
            1. Slow compression: Adjust chunk size
@@ -893,7 +869,7 @@ def render_compression_demo():
 
            The quantum state mapping follows the principle:
            $|\\psi\\rangle = \\sum_{i} \\alpha_i|i\\rangle e^{i\\phi_i} \\otimes H_i$
-           where $H_irepresents the hash cache state tensor.
+           where $H_i$represents the hash cache state tensor.
 
         2. **Carrier Frequency Modulation & Quantum Channels**
            Each quantum state modulates a 440 Hz carrier frequency, creating a stable quantum 
