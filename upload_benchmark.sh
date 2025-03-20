@@ -1,82 +1,220 @@
 #!/bin/bash
-# Upload Script for Tonal Benchmark System
-# This script helps upload the benchmark to a LilyGo ESP32 S3 device
+# LilyGo ESP32 S3 Benchmark File Uploader
+# This script helps prepare SD cards for the benchmark system
 
-# Configuration
-BOARD="esp32:esp32:esp32s3"
-PORT=""
-SKETCH="tonal_benchmark.ino"
+# Terminal colors
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[0;33m'
+NC='\033[0m' # No Color
 
-# Check if arduino-cli is installed
-if ! command -v arduino-cli &> /dev/null; then
-    echo "Error: arduino-cli is not installed."
-    echo "Please install it from https://arduino.github.io/arduino-cli/installation/"
-    exit 1
-fi
+# Print header
+echo -e "${GREEN}=== LilyGo ESP32 S3 Benchmark File Uploader ===${NC}"
+echo "This script will help prepare an SD card for the tonal compression benchmark."
+echo 
 
-# Function to find ESP32 port
-find_port() {
-    # List all serial ports
-    PORTS=$(arduino-cli board list | grep "ESP32" | awk '{print $1}')
+# Check if benchmark files exist
+if [ ! -f benchmark_data.bin ] || [ ! -f large_test.bin ]; then
+    echo -e "${YELLOW}Benchmark files not found in current directory.${NC}"
+    echo "Attempting to generate them using the Python script..."
     
-    if [ -z "$PORTS" ]; then
-        echo "No ESP32 device found. Please connect your LilyGo device."
+    if command -v python3 > /dev/null; then
+        python3 generate_benchmark_data.py
+    elif command -v python > /dev/null; then
+        python generate_benchmark_data.py
+    else
+        echo -e "${RED}Error: Python not found. Please install Python or manually create the benchmark files.${NC}"
         exit 1
     fi
     
-    # If multiple ports are found, let the user choose
-    PORT_COUNT=$(echo "$PORTS" | wc -l)
-    if [ $PORT_COUNT -gt 1 ]; then
-        echo "Multiple ESP32 devices found. Please select one:"
-        select PORT_CHOICE in $PORTS; do
-            if [ -n "$PORT_CHOICE" ]; then
-                PORT=$PORT_CHOICE
-                break
-            fi
-        done
-    else
-        PORT=$PORTS
+    if [ ! -f benchmark_data.bin ] || [ ! -f large_test.bin ]; then
+        echo -e "${RED}Failed to generate benchmark files. Exiting.${NC}"
+        exit 1
+    fi
+fi
+
+# Find available SD card devices
+echo -e "${YELLOW}Looking for storage devices...${NC}"
+
+if [[ "$OSTYPE" == "darwin"* ]]; then
+    # macOS
+    echo "Detected macOS system"
+    DEVICES=$(diskutil list | grep -E 'external' | grep -v 'disk0' | awk '{print $1}')
+    if [ -z "$DEVICES" ]; then
+        echo -e "${RED}No external storage devices found.${NC}"
+        echo "Please insert an SD card and try again."
+        exit 1
     fi
     
-    echo "Using port: $PORT"
-}
-
-# Display header
-echo "========================================"
-echo "  Tonal Benchmark Upload Script"
-echo "========================================"
-echo ""
-
-# Check if board package is installed
-if ! arduino-cli core list | grep -q "esp32"; then
-    echo "Installing ESP32 board package..."
-    arduino-cli core update-index
-    arduino-cli core install esp32:esp32
+    # Display available devices
+    echo -e "${GREEN}Found the following storage devices:${NC}"
+    COUNT=1
+    declare -a DEVICE_ARRAY
+    
+    for dev in $DEVICES; do
+        echo "$COUNT) $dev"
+        DEVICE_ARRAY[$COUNT]=$dev
+        COUNT=$((COUNT+1))
+    done
+    
+    # Ask user to select a device
+    echo
+    echo "Which device is your SD card? (enter number)"
+    read -r selection
+    
+    if [[ ! "$selection" =~ ^[0-9]+$ ]] || [ "$selection" -lt 1 ] || [ "$selection" -ge "$COUNT" ]; then
+        echo -e "${RED}Invalid selection. Exiting.${NC}"
+        exit 1
+    fi
+    
+    SELECTED_DEVICE=${DEVICE_ARRAY[$selection]}
+    echo "Selected device: $SELECTED_DEVICE"
+    
+    # Ask for confirmation
+    echo -e "${RED}WARNING: All data on $SELECTED_DEVICE will be erased!${NC}"
+    echo "Are you sure you want to continue? (y/N)"
+    read -r confirm
+    
+    if [[ ! "$confirm" =~ ^[Yy]$ ]]; then
+        echo "Operation cancelled."
+        exit 0
+    fi
+    
+    # Format SD card
+    echo -e "${YELLOW}Formatting SD card...${NC}"
+    diskutil eraseDisk FAT32 BENCHMARK MBRFormat $SELECTED_DEVICE
+    
+    # Mount the SD card
+    MOUNT_POINT="/Volumes/BENCHMARK"
+    if [ ! -d "$MOUNT_POINT" ]; then
+        echo -e "${RED}Failed to mount SD card. Please try manually.${NC}"
+        exit 1
+    fi
+    
+    # Copy benchmark files
+    echo -e "${YELLOW}Copying benchmark files to SD card...${NC}"
+    cp benchmark_data.bin "$MOUNT_POINT/"
+    cp large_test.bin "$MOUNT_POINT/"
+    
+    # Unmount the SD card
+    echo -e "${YELLOW}Unmounting SD card...${NC}"
+    diskutil unmount "$MOUNT_POINT"
+    
+elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
+    # Linux
+    echo "Detected Linux system"
+    DEVICES=$(lsblk -o NAME,SIZE,TYPE,MOUNTPOINT | grep -E 'sd[a-z]|mmcblk[0-9]' | grep -v 'part' | awk '{print $1}')
+    
+    if [ -z "$DEVICES" ]; then
+        echo -e "${RED}No storage devices found.${NC}"
+        echo "Please insert an SD card and try again."
+        exit 1
+    fi
+    
+    # Display available devices
+    echo -e "${GREEN}Found the following storage devices:${NC}"
+    COUNT=1
+    declare -a DEVICE_ARRAY
+    
+    for dev in $DEVICES; do
+        if [[ "$dev" == mmcblk* ]]; then
+            dev_path="/dev/$dev"
+            part_dev="${dev}p1"
+        else
+            dev_path="/dev/$dev"
+            part_dev="${dev}1"
+        fi
+        
+        echo "$COUNT) $dev_path ($(lsblk -o SIZE,MODEL -n -d $dev_path | tr -s ' '))"
+        DEVICE_ARRAY[$COUNT]=$dev
+        COUNT=$((COUNT+1))
+    done
+    
+    # Ask user to select a device
+    echo
+    echo "Which device is your SD card? (enter number)"
+    read -r selection
+    
+    if [[ ! "$selection" =~ ^[0-9]+$ ]] || [ "$selection" -lt 1 ] || [ "$selection" -ge "$COUNT" ]; then
+        echo -e "${RED}Invalid selection. Exiting.${NC}"
+        exit 1
+    fi
+    
+    SELECTED_DEVICE=${DEVICE_ARRAY[$selection]}
+    
+    if [[ "$SELECTED_DEVICE" == mmcblk* ]]; then
+        dev_path="/dev/$SELECTED_DEVICE"
+        part_dev="/dev/${SELECTED_DEVICE}p1"
+    else
+        dev_path="/dev/$SELECTED_DEVICE"
+        part_dev="/dev/${SELECTED_DEVICE}1"
+    fi
+    
+    echo "Selected device: $dev_path"
+    
+    # Ask for confirmation
+    echo -e "${RED}WARNING: All data on $dev_path will be erased!${NC}"
+    echo "Are you sure you want to continue? (y/N)"
+    read -r confirm
+    
+    if [[ ! "$confirm" =~ ^[Yy]$ ]]; then
+        echo "Operation cancelled."
+        exit 0
+    fi
+    
+    # Format SD card
+    echo -e "${YELLOW}Formatting SD card...${NC}"
+    
+    # Unmount if mounted
+    mount_point=$(lsblk -o MOUNTPOINT -n $part_dev 2>/dev/null)
+    if [ -n "$mount_point" ] && [ "$mount_point" != "" ]; then
+        echo "Unmounting $part_dev from $mount_point..."
+        sudo umount $part_dev
+    fi
+    
+    # Create new partition table and FAT32 partition
+    echo "Creating new partition table and FAT32 partition..."
+    sudo parted $dev_path --script -- mklabel msdos
+    sudo parted $dev_path --script -- mkpart primary fat32 1MiB 100%
+    
+    # Format FAT32
+    echo "Formatting partition as FAT32..."
+    sudo mkfs.vfat -F 32 -n "BENCHMARK" $part_dev
+    
+    # Mount the SD card
+    mount_dir="/tmp/benchmark_sd"
+    mkdir -p $mount_dir
+    sudo mount $part_dev $mount_dir
+    
+    # Copy benchmark files
+    echo -e "${YELLOW}Copying benchmark files to SD card...${NC}"
+    sudo cp benchmark_data.bin $mount_dir/
+    sudo cp large_test.bin $mount_dir/
+    
+    # Sync and unmount
+    echo "Syncing data..."
+    sync
+    
+    echo -e "${YELLOW}Unmounting SD card...${NC}"
+    sudo umount $mount_dir
+    rmdir $mount_dir
+    
+else
+    # Windows/Other
+    echo -e "${YELLOW}Automatic SD card formatting not available on this OS.${NC}"
+    echo "Please manually format the SD card as FAT32 and copy the benchmark files to it."
+    echo "Required files:"
+    echo "- benchmark_data.bin"
+    echo "- large_test.bin"
+    exit 0
 fi
 
-# Find ESP32 port
-find_port
-
-# Compile the sketch
-echo "Compiling sketch..."
-arduino-cli compile --fqbn $BOARD $SKETCH
-if [ $? -ne 0 ]; then
-    echo "Error: Compilation failed."
-    exit 1
-fi
-
-# Upload the sketch
-echo "Uploading to LilyGo device..."
-arduino-cli upload -p $PORT --fqbn $BOARD $SKETCH
-if [ $? -ne 0 ]; then
-    echo "Error: Upload failed."
-    exit 1
-fi
-
-echo ""
-echo "Upload successful!"
-echo "The benchmark should now be running on your LilyGo device."
-echo "Open Serial Monitor at 115200 baud to see detailed results."
-echo ""
-echo "To view serial output, run:"
-echo "arduino-cli monitor -p $PORT"
+echo 
+echo -e "${GREEN}SD card preparation complete!${NC}"
+echo "The SD card now contains the benchmark files and is ready to use."
+echo "Next steps:"
+echo "1. Insert the SD card into your LilyGo T-Dongle-S3 device"
+echo "2. Upload the benchmark sketch to the device"
+echo "3. Run the benchmark tests"
+echo 
+echo "For more information, refer to TONAL_BENCHMARK_README.md"

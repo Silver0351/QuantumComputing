@@ -1,171 +1,206 @@
-# LilyGo ESP32 S3 Setup for Tonal Compression
+# LilyGo ESP32 S3 Arduino Setup Guide
 
-This guide will walk you through setting up your LilyGo ESP32 S3 device for use with the tonal compression benchmark system.
+This guide provides step-by-step instructions for setting up Arduino IDE to work with the LilyGo T-Dongle-S3 board and installing all necessary drivers and libraries.
 
-## Hardware Requirements
+## Prerequisites
 
-- LilyGo ESP32 S3 T-Dongle board
-- MicroSD card (8GB or larger recommended)
-- USB-C cable for data transfer and power
-- Computer with Arduino IDE installed
+- Arduino IDE 1.8.13 or later (2.x.x is also supported)
+- USB-C cable with data capability (not just power)
+- MicroSD card (FAT32 formatted) for benchmark files
+- Internet connection for downloading libraries
 
-## Software Requirements
+## 1. Arduino IDE Installation
 
-- Arduino IDE 2.0 or newer
-- ESP32 board support package
-- Required libraries:
-  - TFT_eSPI
-  - SD
-  - SPI
-  - Wire
+If you don't have Arduino IDE installed:
 
-## Installation Steps
+1. Download Arduino IDE from [arduino.cc/en/software](https://www.arduino.cc/en/software)
+2. Install the application following the instructions for your operating system
 
-### Step 1: Install Arduino IDE and ESP32 Support
+## 2. ESP32 Board Support Installation
 
-1. Download and install Arduino IDE 2.0 or newer from [arduino.cc](https://www.arduino.cc/en/software)
-2. Open Arduino IDE
-3. Go to **File > Preferences**
-4. Add the following URL to the "Additional Boards Manager URLs" field:
+1. Open Arduino IDE
+2. Go to **File > Preferences**
+3. In the "Additional Boards Manager URLs" field, add:
    ```
    https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
    ```
+   (If there are already URLs, separate them with commas)
+4. Click "OK"
 5. Go to **Tools > Board > Boards Manager**
-6. Search for "ESP32" and install the latest version of "ESP32 by Espressif Systems"
+6. Search for "esp32"
+7. Install "ESP32 by Espressif Systems" (version 2.0.5 or newer)
+8. Close the Boards Manager window
 
-### Step 2: Configure Board Settings
+## 3. Board Configuration
 
-1. After installing the ESP32 package, go to **Tools > Board > ESP32 Arduino**
+Configure the Arduino IDE settings for LilyGo T-Dongle-S3:
+
+1. Go to **Tools > Board > ESP32 Arduino**
 2. Select **ESP32S3 Dev Module**
-3. Configure the following settings under the Tools menu:
+3. Set the following options:
    - USB CDC On Boot: **Enabled**
-   - CPU Frequency: **240MHz**
-   - USB DFU On Boot: **Enabled**
-   - Flash Size: **16MB (128Mb)**
+   - CPU Frequency: **240MHz (WiFi)**
+   - Core Debug Level: **None**
+   - USB DFU On Boot: **Disabled**
    - USB Firmware MSC On Boot: **Disabled**
-   - PSRAM: **Disabled**
-   - Partition Scheme: **16MB Flash (3MB APP/9.9MB FATFS)**
+   - USB Mode: **Hardware CDC and JTAG**
    - Upload Mode: **UART0 / Hardware CDC**
-   - Upload Speed: **921600**
+   - Partition Scheme: **16MB Flash (3MB APP/9.9MB FATFS)**
+   - Flash Mode: **QIO 80MHz**
+   - Flash Size: **16MB (128Mb)**
+   - PSRAM: **QSPI PSRAM**
+   - Arduino Runs On: **Core 1**
+   - Events Run On: **Core 1**
+   - Erase All Flash Before Sketch Upload: **Disabled**
 
-### Step 3: Install Required Libraries
+## 4. Required Libraries Installation
 
-1. Go to **Tools > Manage Libraries**
-2. Search for and install the following libraries:
-   - TFT_eSPI
-   - SD (usually pre-installed)
-   - Wire (usually pre-installed)
-   - SPI (usually pre-installed)
+Install the following libraries through the Arduino Library Manager:
 
-### Step 4: Configure TFT_eSPI for T-Dongle-S3
+1. Go to **Sketch > Include Library > Manage Libraries**
+2. Install the following libraries:
+   - **TFT_eSPI** by Bodmer
+   - **SPI** (usually included with Arduino IDE)
+   - **SD** (usually included with Arduino IDE)
 
-The TFT_eSPI library needs to be configured specifically for LilyGo T-Dongle-S3:
+## 5. TFT_eSPI Configuration for LilyGo T-Dongle-S3
 
-1. Find the TFT_eSPI library folder (usually in your Arduino libraries folder)
+The TFT_eSPI library requires specific configuration for the T-Dongle-S3 display:
+
+1. Locate the TFT_eSPI library folder:
+   - Windows: `Documents\Arduino\libraries\TFT_eSPI`
+   - macOS: `~/Documents/Arduino/libraries/TFT_eSPI`
+   - Linux: `~/Arduino/libraries/TFT_eSPI`
+
 2. Open the `User_Setup_Select.h` file
-3. Comment out the default setup line: 
+
+3. Comment out the default setup line:
+   ```cpp
+   //#include <User_Setup.h>
    ```
-   // #include <User_Setup.h>
-   ```
-4. Add the following line (uncommented):
-   ```
+
+4. Uncomment or add the line:
+   ```cpp
    #include <User_Setups/Setup71_ESP32_S3_Dongle.h>
    ```
-5. Save and close the file
 
-> **Alternative**: Create a new file named `User_Setup_Select.h` in your sketch folder with only the line `#include <User_Setups/Setup71_ESP32_S3_Dongle.h>`. This will override the library's default file.
+5. If `Setup71_ESP32_S3_Dongle.h` doesn't exist in the User_Setups folder, create it with the following content:
 
-### Step 5: Prepare SD Card
+```cpp
+// Configuration for LilyGo T-Dongle-S3
+#define ST7735_DRIVER
 
-1. Format your MicroSD card to FAT32 format
-2. Download the benchmark data files:
-   - benchmark_data.bin (1KB test file)
-   - large_test.bin (32KB test file)
-3. Copy these files to the root directory of your SD card
-4. Insert the SD card into the T-Dongle-S3's microSD slot
+#define TFT_WIDTH  80
+#define TFT_HEIGHT 160
 
-### Step 6: Upload the Tester Sketch
+#define CGRAM_OFFSET
 
-1. First, upload the `LilyGoTester.ino` sketch to verify all hardware components are working correctly
-2. To upload:
-   - Connect the T-Dongle-S3 to your computer via USB
-   - In Arduino IDE, select the correct COM port under **Tools > Port**
-   - Click the Upload button (right-facing arrow)
-   - If needed, press the BOOT button on the device during the "Connecting..." stage
-3. After successful upload, the device will run a hardware test sequence
-4. Verify that all critical components (display and SD card) pass the tests
+// ESP32-S3 pins used for the display
+#define TFT_MISO -1
+#define TFT_MOSI 3
+#define TFT_SCLK 5
+#define TFT_CS   4
+#define TFT_DC   2
+#define TFT_RST  1
+#define TFT_BL   38  // Backlight control
 
-### Step 7: Factory Reset (Optional)
+// Default rotation
+#define TFT_ROTATION 0
 
-If you need to reset your device to a clean state:
+#define LOAD_GLCD
+#define LOAD_FONT2
+#define LOAD_FONT4
+#define LOAD_FONT6
+#define LOAD_FONT7
+#define LOAD_FONT8
+#define LOAD_GFXFF
 
-1. Upload the `FactoryReset.ino` sketch
-2. Follow the on-screen instructions to perform a factory reset
-3. This will erase all configuration and prepare the device for use
+#define SMOOTH_FONT
 
-### Step 8: Upload the Benchmark Sketch
+// Use hardware SPI
+#define SPI_FREQUENCY  27000000
+#define SPI_READ_FREQUENCY  20000000
+#define SPI_TOUCH_FREQUENCY  2500000
+```
 
-1. Upload the `tonal_benchmark_fixed.ino` sketch
-2. The benchmark will start automatically after upload
-3. Results will be displayed on the device's screen and logged to the SD card
+## 6. Preparing the SD Card
 
-## Troubleshooting
+1. Format a microSD card to FAT32
+2. Copy the provided benchmark files to the root directory:
+   - `benchmark_data.bin` (1KB test file)
+   - `large_test.bin` (32KB test file)
+3. Insert the SD card into the T-Dongle-S3
 
-### Upload Issues
+## 7. Connecting the Device
 
-- **Serial port not found**
-  - Check that the device is properly connected
-  - Try a different USB cable (some cables are power-only)
-  - Try a different USB port (preferably USB 2.0)
-  - Install CP210x or CH340 drivers if needed
+1. Connect your LilyGo T-Dongle-S3 to your computer using a USB-C cable
+2. Windows users might need to install CH340 drivers if the device is not recognized:
+   - Download from [WCH CH340 Drivers](http://www.wch-ic.com/downloads/CH341SER_EXE.html)
+   - Install the drivers
+   - Reconnect the device
 
-- **Upload fails with "A device attached to the system is not functioning"**
-  1. Unplug the device
-  2. Hold BOOT button
-  3. Plug in the device while holding BOOT
-  4. Release BOOT after 2 seconds
-  5. Try upload again
+3. Identify the correct port:
+   - Go to **Tools > Port**
+   - Select the port that appears when your T-Dongle-S3 is connected
+   - On Windows, it will be something like `COM3`
+   - On macOS, it will be something like `/dev/cu.usbserial-XXX`
+   - On Linux, it will be something like `/dev/ttyUSB0`
 
-- **"Failed to connect" error**
-  - Press and hold BOOT button when you see "Connecting..." in the IDE
-  - Try enabling "Erase All Flash Before Sketch Upload" in the Tools menu
-  - Try a slower upload speed (115200)
+## 8. Upload the Setup Sketch
+
+1. Open the provided `LilyGo_Complete_Setup.ino` sketch
+2. Click the **Upload** button (right arrow)
+3. If upload fails with "Timed out waiting for packet header":
+   - Press and hold the BOOT button on the T-Dongle-S3
+   - Click Upload
+   - Release the BOOT button when you see "Connecting..."
+4. After successful upload, the sketch will:
+   - Initialize all necessary drivers
+   - Test the display and SD card functionality
+   - Verify that benchmark files are present
+   - Show installation status on the display
+
+## 9. Troubleshooting
+
+### Upload Problems
+
+- **Error: "Failed to connect to ESP32: Timed out waiting for packet header"**
+  - Solution: Hold down the BOOT button while starting the upload, release when you see "Connecting..."
+
+- **Error: "A fatal error occurred: Failed to connect to ESP32: Invalid head of packet"**
+  - Solutions: 
+    - Try a different USB-C cable (some are power-only)
+    - Try a different USB port (preferably USB 2.0)
+    - In **Tools**, set "Erase All Flash Before Sketch Upload" to "Enabled"
+
+- **Error: "error: esp_image: image at 0x10000 has invalid magic byte"**
+  - Solution: Verify that you selected the correct board (ESP32S3 Dev Module)
 
 ### Display Issues
 
-- **No display output**
-  - Check that the TFT_eSPI library is properly configured for T-Dongle-S3
-  - Verify the backlight is working (should emit light)
-  - Try resetting the device
+- **No output on display**
+  - Check TFT_eSPI configuration in `User_Setup_Select.h`
+  - Verify pin definitions match the T-Dongle-S3
+  - Ensure the backlight pin (38) is properly configured
+
+- **Garbled or partial display**
+  - Try different rotation settings (0-3)
+  - Reduce SPI frequency in TFT_eSPI configuration
 
 ### SD Card Issues
 
 - **"Card Mount Failed" error**
-  - Check that the SD card is properly inserted
-  - Try reformatting the card to FAT32
-  - Try a different card
+  - Verify the card is properly inserted
+  - Try formatting the card using the [SD Card Formatter](https://www.sdcard.org/downloads/formatter/)
+  - Check that SD_CS pin is set to 10
 
-## LED Status Codes
+## 10. Next Steps
 
-The onboard LED will blink in different patterns to indicate status:
+After successful installation and verification:
 
-- **Rapid blinking (10 times)**: Factory reset cancelled
-- **Slow blinking (once every 2 seconds)**: Device failed critical tests
-- **Quick blink followed by long pause**: Device passed all tests and is ready
-- **Three quick blinks every 3 seconds**: Factory reset complete, reboot required
+1. Upload the `tonal_benchmark_fixed.ino` sketch to run benchmarks
+2. View results on the device's display
+3. For detailed analysis, check the log file created on the SD card
 
-## Serial Commands
-
-The benchmark sketch accepts the following commands via Serial Monitor (115200 baud):
-
-- `help` - Show command list
-- `run_benchmark` - Run the standard benchmark
-- `run_large_benchmark` - Run the extended benchmark
-- `create_large_file` - Create a new large test file
-- `show_results` - Show current benchmark results
-
-## Additional Resources
-
-- [LilyGo T-Dongle-S3 GitHub Repository](https://github.com/Xinyuan-LilyGO/T-Dongle-S3)
-- [ESP32-S3 Technical Reference Manual](https://www.espressif.com/sites/default/files/documentation/esp32-s3_technical_reference_manual_en.pdf)
-- [TFT_eSPI Library Documentation](https://github.com/Bodmer/TFT_eSPI)
+For more detailed information about the benchmark process, refer to `TONAL_BENCHMARK_README.md`.
+For troubleshooting, refer to `DIAGNOSTIC_README.md`.
