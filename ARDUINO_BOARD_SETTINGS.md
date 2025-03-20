@@ -94,21 +94,34 @@ If you encounter upload problems:
 
 If you encounter "PSRAM read error" or "chip not found or not supported" errors:
 
-1. First, try changing the PSRAM setting:
-   - For ESP32S3 Dev Module: Try changing PSRAM from "OPI PSRAM" to "QSPI PSRAM" or "Disabled"
-   - For LilyGo T-Display-S3: Try changing PSRAM to "Disabled" temporarily
+1. First, try matching the Flash Mode with your PSRAM type:
+   - For "OPI PSRAM": Use "OPI 80MHz" for Flash Mode
+   - For "QSPI PSRAM": Use "QIO 80MHz" for Flash Mode
    
-2. If the error persists, try this combination of settings:
+2. If using OPI PSRAM fails, try these combinations in order:
+   
+   **Combination 1:**
+   - PSRAM: "QSPI PSRAM"
+   - Flash Mode: "QIO 80MHz"
+   - Flash Size: "16MB (128Mb)"
+   - Partition Scheme: "16MB Flash (3MB APP/9.9MB FATFS)"
+   
+   **Combination 2:**
    - PSRAM: "Disabled"
    - Flash Mode: "QIO 80MHz" 
    - Flash Size: "16MB (128Mb)"
    - Partition Scheme: "Huge APP (3MB No OTA/1MB SPIFFS)"
    
-3. Once the upload succeeds with these settings, you may be able to re-enable PSRAM in subsequent uploads.
+3. For the LilyGo T-Dongle-S3, QSPI PSRAM is typically more reliable than OPI PSRAM.
 
-4. Some ESP32-S3 boards have different PSRAM configurations or may not have PSRAM at all. The T-Dongle-S3 should use the QSPI PSRAM setting if available, instead of OPI PSRAM.
+4. Flash/PSRAM Compatibility:
+   - OPI PSRAM works best with OPI Flash modes
+   - QSPI PSRAM works best with QIO Flash modes
+   - Mismatched combinations may cause detection failures
 
-5. Another possible solution is to first upload the "FactoryReset.ino" sketch with PSRAM disabled, then try your main sketch with the correct PSRAM setting.
+5. Once a sketch uploads successfully with one combination, you can try other combinations for subsequent uploads.
+
+6. Another effective solution is to use the provided "LilyGo_PSRAM_Fix.ino" utility with PSRAM disabled, then try your main sketch with your preferred PSRAM setting.
 
 ## Note on SD Card and Display Configuration
 

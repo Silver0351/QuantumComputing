@@ -109,11 +109,18 @@ void fixPSRAM() {
   Serial.println("\nPSRAM fix procedure completed.");
   Serial.println("Next steps:");
   Serial.println("1. Close this Serial Monitor");
-  Serial.println("2. In Arduino IDE Tools menu, select:");
-  Serial.println("   - PSRAM: \"QSPI PSRAM\" (or try \"Disabled\" if problems persist)");
+  Serial.println("2. In Arduino IDE Tools menu, select one of these combinations:");
+  Serial.println("\n   Option 1 (Recommended for most LilyGo boards):");
+  Serial.println("   - PSRAM: \"QSPI PSRAM\"");
   Serial.println("   - Flash Mode: \"QIO 80MHz\"");
   Serial.println("   - Flash Size: \"16MB (128Mb)\"");
-  Serial.println("3. Upload your main sketch with these settings");
+  Serial.println("   - Partition Scheme: \"16MB Flash (3MB APP/9.9MB FATFS)\"");
+  Serial.println("\n   Option 2 (For OPI PSRAM boards):");
+  Serial.println("   - PSRAM: \"OPI PSRAM\"");
+  Serial.println("   - Flash Mode: \"OPI 80MHz\"");
+  Serial.println("   - Flash Size: \"16MB (128Mb)\"");
+  Serial.println("   - Partition Scheme: \"16MB Flash (3MB APP/9.9MB FATFS)\"");
+  Serial.println("\n3. Upload your main sketch with these settings");
 }
 
 void testPSRAM() {
