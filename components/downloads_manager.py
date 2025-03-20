@@ -29,31 +29,27 @@ def create_python_package():
             # Add updated setup script with latest version and dependencies
             zf.writestr("setup.py", """
 setup(
-    name="quantum_platform",
-    version="2.3.0",  # Updated version with optical computing implementation
+    name="tonal_compression_benchmark",
+    version="2.4.0",  # Updated version with PSRAM configuration fixes
     packages=find_packages(),
     install_requires=[
         'streamlit>=1.28.0',
         'numpy>=1.24.0',
         'plotly>=5.18.0',
         'opencv-python>=4.8.0',
-        'tensorflow>=2.14.0',
-        'qiskit>=1.0.0',
-        'qutip>=4.7.0',
         'matplotlib>=3.8.0',
         'networkx>=3.2.0',
         'psutil>=5.9.0',
-        'sympy>=1.12.0',
         'pandas>=2.1.0',
         'scipy>=1.11.0',
         'pillow>=10.0.0',
-        'fastparquet>=2023.10.0',
-        'graphviz>=0.20.0'
+        'esptool>=4.6.0',  # Added for ESP32 flashing support
+        'pyserial>=3.5',   # Added for serial communication
     ],
-    description="Advanced Quantum Computing Platform with 3D Lattice Architecture and Optical Computing",
-    author="Quantum Research Team",
-    author_email="research@quantum.platform",
-    url="https://quantum.platform.org",
+    description="Advanced Tonal Compression Benchmark Platform for ESP32-S3 with PSRAM Optimization",
+    author="Tonal Compression Team",
+    author_email="support@tonal.benchmark",
+    url="https://tonal.compression.benchmark",
 )
 """)
 
@@ -153,7 +149,7 @@ def create_windows_package():
             # Add enhanced batch installation script
             zf.writestr("install.bat", """
 @echo off
-echo Installing Quantum Platform v2.3.0 with Enhanced Features...
+echo Installing Tonal Compression Benchmark Platform v2.4.0...
 
 REM Create and activate virtual environment
 python -m venv venv
@@ -162,26 +158,26 @@ call venv\\Scripts\\activate.bat
 REM Install core dependencies
 pip install -r requirements.txt
 
-REM Install additional packages for visualization and quantum computing
-pip install matplotlib networkx qiskit pygame psutil sympy graphviz
+REM Install additional packages for ESP32 development
+pip install esptool pyserial matplotlib pandas plotly streamlit psutil
 
 REM Set up Streamlit configuration
 mkdir .streamlit 2>nul
 copy config.toml .streamlit\\
 
-REM Initialize quantum components and monitoring
-python initialize_quantum.py
+REM Initialize benchmark components
+python setup.py
 
 echo Installation complete!
 echo.
-echo Latest Features (v2.3.0):
-echo - Advanced 3D Lattice Architecture
-echo - Blu-ray Proof of Concept Implementation
-echo - Seven-Gate Logic System
-echo - Holographic Data Storage
-echo - Quantum-Inspired Processing
-echo - Enhanced Visualization Systems
-echo - Real-time Computation
+echo Latest Features (v2.4.0):
+echo - PSRAM Configuration and Troubleshooting
+echo - LilyGo ESP32-S3 Optimized Benchmarking
+echo - Flash Mode and PSRAM Compatibility Fixes
+echo - Comprehensive Diagnostic Tools
+echo - Tonal Compression Benchmark with PSRAM Support
+echo - Enhanced Benchmark Data Generation
+echo - Complete Documentation Suite
 echo.
 echo Please read the documentation before proceeding.
 echo Starting the application...
@@ -211,7 +207,7 @@ def create_iso_package():
             # Add enhanced boot scripts
             zf.writestr("boot/startup.sh", """
 #!/bin/bash
-echo "Initializing Quantum Platform v2.3.0 with Enhanced Features..."
+echo "Initializing Tonal Compression Benchmark Platform v2.4.0..."
 
 # Create virtual environment
 python3 -m venv venv
@@ -220,23 +216,25 @@ source venv/bin/activate
 # Install dependencies
 pip install -r requirements.txt
 
-# Install additional visualization and quantum packages
-pip install matplotlib networkx qiskit pygame psutil sympy graphviz
+# Install additional packages for ESP32 development
+pip install esptool pyserial matplotlib pandas plotly streamlit psutil
 
 # Set up Streamlit configuration
 mkdir -p .streamlit
 cp config.toml .streamlit/
 
-# Initialize quantum components and monitoring
-python3 initialize_quantum.py
+# Initialize benchmark components
+python3 setup.py
 
 echo "System initialization complete."
-echo "Latest Features (v2.3.0):"
-echo "- 3D Lattice Computing Architecture"
-echo "- Optical Computing Implementation"
-echo "- Seven-Gate Logic System"
-echo "- Holographic Data Storage"
-echo "- Quantum-Inspired Processing"
+echo "Latest Features (v2.4.0):"
+echo "- PSRAM Configuration and Troubleshooting"
+echo "- LilyGo ESP32-S3 Optimized Benchmarking"
+echo "- Flash Mode and PSRAM Compatibility Fixes"
+echo "- Comprehensive Diagnostic Tools"
+echo "- Tonal Compression Benchmark with PSRAM Support"
+echo "- Enhanced Benchmark Data Generation"
+echo "- Complete Documentation Suite"
 echo "Please read the documentation before proceeding."
 echo "Starting the application..."
 
@@ -245,23 +243,24 @@ streamlit run main.py
 
             # Add enhanced system configuration
             zf.writestr("system/config.yaml", """
-version: 2.3.0
-name: Quantum Platform
+version: 2.4.0
+name: Tonal Compression Benchmark Platform
 features:
-  - 3D Lattice Architecture
-  - Optical Computing
-  - Quantum-Inspired Processing
-  - Holographic Storage
-  - Seven-Gate Logic System
-  - Real-time Computation
-  - Dynamic Reconfiguration
+  - PSRAM Configuration and Troubleshooting
+  - Flash Mode Compatibility System
+  - LilyGo ESP32-S3 Optimization
+  - Tonal Compression Benchmarking
+  - Comprehensive Diagnostic Tools
+  - ESP32 Performance Analysis
+  - Automated SD Card Testing
 components:
-  - optical_computing
-  - holographic_storage
-  - quantum_simulator
+  - tonal_compression_system
+  - benchmark_engine
+  - diagnostic_tools
   - visualization_engine
   - performance_metrics
   - system_monitor
+  - psram_configuration_utility
 """)
 
         return buffer.getvalue()
@@ -280,18 +279,18 @@ def render_downloads_section():
     technology. This ensures the integrity and security of our quantum computing platform 
     implementation files.
 
-    ### 🚀 Quantum Computing Platform v2.3.0
-    This release includes complete implementation of:
-    - Advanced quantum computing operations
-    - Multilingual translation matrix with cultural-emotional context
-    - Stick notation analysis system
-    - Color Gradient voice processing
-    - Neural network integration
-    - Real-time monitoring capabilities
-    - Spin network visualization integration
-    - Enhanced multilingual visualization system with refractive pathways and knot invariants
-    - Optical Computing Implementation
-    - 3D Lattice Architecture
+    ### 🚀 Tonal Compression Benchmark Platform v2.4.0
+    This release includes comprehensive updates for the ESP32-S3:
+    - PSRAM Configuration and Troubleshooting
+    - Flash Mode Compatibility System
+    - LilyGo ESP32-S3 Optimization
+    - Tonal Compression Benchmarking
+    - PSRAM Fix Utility
+    - SD Card Testing Tools
+    - Complete Diagnostic Package
+    - Core Debug Level Configuration
+    - Flash/PSRAM Mode Compatibility Guide
+    - Enhanced Documentation and Examples
     """)
 
     # Create two columns for the scan button and status
