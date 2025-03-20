@@ -45,37 +45,54 @@ This comprehensive tool benchmarks both the compression/decompression performanc
 ## Running the Benchmark
 
 1. After uploading, the benchmark will start automatically
-2. The display will show:
+2. The benchmark runs through three phases:
+   - **Phase 1**: Compression/decompression testing (5 seconds)
+   - **Phase 2**: Standard serial transmission testing (5 seconds)
+   - **Phase 3**: Tonal method transmission testing (5 seconds)
+3. The display will show:
    - An initial welcome screen
-   - A progress bar during the 15-second benchmark
-   - Final results showing:
-     - Cycles completed
-     - Total data processed
-     - Processing speed (KB/s)
-     - Compression ratio
+   - A progress bar during each phase of the benchmark
+   - Individual results for each phase
+   - Final comprehensive results showing:
+     - Compression performance (cycles, speed, ratio)
+     - Transmission comparison (standard vs. tonal)
+     - Overall system performance gain
 
 ## Understanding the Results
 
-- **Cycles**: The number of complete compression/decompression cycles completed in 15 seconds
-- **Data**: The total amount of data processed during the benchmark
-- **Speed**: The processing speed in KB per second
+### Compression Phase Results
+- **Cycles**: The number of complete compression/decompression cycles completed during the benchmark
+- **Speed**: The processing speed in KB per second for compression/decompression
 - **Ratio**: The compression ratio achieved (bytes in : bytes out)
 
-A higher number of cycles and processing speed indicates better performance.
+### Transmission Phase Results
+- **Standard Tx**: Speed of conventional serial data transmission (KB/s)
+- **Tonal Tx**: Speed of data transmission using the tonal method (KB/s)
+- **Improvement**: Percentage improvement of tonal transmission over standard
+
+### Overall System Performance
+- **Total System Gain**: Combined performance improvement from both compression and transmission optimization, showing how many times faster the complete system is compared to conventional approaches
+
+A higher number of cycles, faster speeds, and greater improvements indicate better performance.
 
 ## Customization
 
 You can modify the following parameters in the code:
 
 - `DATA_SIZE`: Change the size of the data chunk processed in each cycle (default: 1024 bytes)
-- `BENCHMARK_DURATION`: Change the benchmark duration (default: 15000 ms)
+- `BENCHMARK_DURATION`: Change the total benchmark duration (default: 15000 ms)
 - `DISPLAY_UPDATE_INTERVAL`: Change how often the display updates (default: 100 ms)
+- `BAUD_RATE_STANDARD`: Standard serial communication speed (default: 9600 baud)
+- `BAUD_RATE_TONAL`: Tonal method transmission speed (default: 38400 baud)
+- `UART_TX_PIN` and `UART_RX_PIN`: Define the pins used for transmission testing
 
 ## Troubleshooting
 
 - If the display doesn't show anything, check that your TFT_eSPI library is configured correctly for your board
 - If you see verification errors in the Serial Monitor, there may be issues with the encoding/decoding algorithms
 - If the benchmark seems slow, ensure your board is running at the correct CPU frequency (240MHz recommended)
+- For transmission testing issues, check that UART pins are correctly defined and not conflicting with other used pins
+- If tonal transmission shows no improvement over standard, try adjusting the `BAUD_RATE_TONAL` value to better match your hardware capabilities
 
 ## Serial Output
 

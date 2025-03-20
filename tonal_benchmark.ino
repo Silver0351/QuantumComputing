@@ -1,6 +1,7 @@
 #include <TFT_eSPI.h>
 #include <SPI.h>
 #include <SD.h>
+#include <FS.h>
 
 // For ESP32 hardware serial emulation
 #if defined(ESP32)
@@ -13,11 +14,21 @@
 // Initialize the TFT display
 TFT_eSPI tft = TFT_eSPI();
 
-// Define pins for SD card if used
+// Define pins for SD card
 #define SD_CS 5  // SD card CS pin
+
+// SD card status flag
+bool sdCardAvailable = false;
+
+// Test file names
+const char* TEST_DATA_FILENAME = "/benchmark_data.bin";
+const char* RESULTS_FILENAME = "/benchmark_results.txt";
 
 // Define data size for benchmarking
 #define DATA_SIZE 1024
+#define LARGE_TEST_FILE_SIZE (32 * 1024)  // 32KB for larger tests
+const char* LARGE_TEST_FILENAME = "/large_test.bin";  // For extended testing
+
 uint8_t data[DATA_SIZE];           // Original data
 float amplitude[DATA_SIZE];        // Encoded amplitude values
 int phase[DATA_SIZE];              // Encoded phase values
@@ -69,6 +80,35 @@ void setup() {
   tft.setCursor(0, 0);
   tft.println("Tonal System");
   tft.println("Benchmark Tool");
+  
+  // Initialize SD card
+  tft.println("");
+  tft.println("Checking SD...");
+  
+  if (SD.begin(SD_CS)) {
+    sdCardAvailable = true;
+    tft.println("SD card found");
+    Serial.println("SD card initialized successfully");
+    
+    // Try to load test data from SD card
+    if (loadTestDataFromSD()) {
+      tft.println("Test data loaded");
+      Serial.println("Using test data from SD card");
+    } else {
+      // Generate random data
+      generateRandomData();
+      
+      // Save the data to SD card for future use
+      saveTestDataToSD();
+    }
+  } else {
+    tft.println("No SD card");
+    Serial.println("SD card initialization failed or card not present");
+    Serial.println("Using generated test data");
+    
+    // Generate random data for benchmarking
+    generateRandomData();
+  }
   delay(2000);
   
   // Initialize UART for transmission tests
@@ -86,14 +126,6 @@ void setup() {
     uart_driver_install(UART_NUM, 1024 * 2, 0, 0, NULL, 0);
   #endif
   
-  // Generate random data for benchmarking
-  randomSeed(analogRead(0));  // Seed for randomness
-  Serial.println("Generating test data...");
-  
-  for (int i = 0; i < DATA_SIZE; i++) {
-    data[i] = random(256);  // Random bytes (0-255)
-  }
-  
   // Show benchmark starting
   tft.fillScreen(TFT_BLACK);
   tft.setCursor(0, 0);
@@ -108,6 +140,11 @@ void setup() {
   
   // Display final results
   displayResults();
+  
+  // Save results to SD card if available
+  if (sdCardAvailable) {
+    saveResultsToSD();
+  }
 }
 
 void runCompressionBenchmark() {
@@ -377,6 +414,118 @@ uint8_t decodeTonalParameters(uint16_t freq, uint8_t phase, float amp) {
   // Combine components (this is a simplified mapping)
   // In reality, we would use a more sophisticated mapping
   return (freqComponent * 12 + phaseComponent * 3 + ampComponent) % 256;
+}
+
+// Generate random test data
+void generateRandomData() {
+  randomSeed(analogRead(0));  // Seed for randomness
+  Serial.println("Generating random test data...");
+  
+  for (int i = 0; i < DATA_SIZE; i++) {
+    data[i] = random(256);  // Random bytes (0-255)
+  }
+  
+  Serial.println("Random data generation complete");
+}
+
+// Load test data from SD card
+bool loadTestDataFromSD() {
+  if (!sdCardAvailable) {
+    return false;
+  }
+  
+  Serial.printf("Trying to load test data from %s\n", TEST_DATA_FILENAME);
+  
+  if (!SD.exists(TEST_DATA_FILENAME)) {
+    Serial.println("Test data file not found on SD card");
+    return false;
+  }
+  
+  File dataFile = SD.open(TEST_DATA_FILENAME, FILE_READ);
+  if (!dataFile) {
+    Serial.println("Failed to open test data file");
+    return false;
+  }
+  
+  // Check file size
+  if (dataFile.size() < DATA_SIZE) {
+    Serial.println("Test data file is too small");
+    dataFile.close();
+    return false;
+  }
+  
+  // Read the data
+  Serial.println("Reading test data from SD card...");
+  dataFile.read(data, DATA_SIZE);
+  dataFile.close();
+  
+  Serial.println("Test data loaded successfully from SD card");
+  return true;
+}
+
+// Save test data to SD card
+bool saveTestDataToSD() {
+  if (!sdCardAvailable) {
+    return false;
+  }
+  
+  Serial.printf("Saving test data to %s\n", TEST_DATA_FILENAME);
+  
+  // Remove existing file if it exists
+  if (SD.exists(TEST_DATA_FILENAME)) {
+    SD.remove(TEST_DATA_FILENAME);
+  }
+  
+  // Create a new file
+  File dataFile = SD.open(TEST_DATA_FILENAME, FILE_WRITE);
+  if (!dataFile) {
+    Serial.println("Failed to create test data file");
+    return false;
+  }
+  
+  // Write the data
+  dataFile.write(data, DATA_SIZE);
+  dataFile.close();
+  
+  Serial.println("Test data saved successfully to SD card");
+  return true;
+}
+
+// Save benchmark results to SD card
+bool saveResultsToSD() {
+  if (!sdCardAvailable) {
+    return false;
+  }
+  
+  Serial.printf("Saving benchmark results to %s\n", RESULTS_FILENAME);
+  
+  // Create or append to results file
+  File resultFile = SD.open(RESULTS_FILENAME, FILE_WRITE);
+  if (!resultFile) {
+    Serial.println("Failed to create results file");
+    return false;
+  }
+  
+  // Get timestamp (ESP32 doesn't have built-in RTC, so just use uptime)
+  unsigned long uptime = millis() / 1000;  // seconds
+  
+  // Write results in CSV format
+  resultFile.printf("Benchmark %lu,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f\n",
+                  uptime,
+                  results.compressionSpeed,
+                  results.compressionRatio,
+                  results.standardTxSpeed,
+                  results.tonalTxSpeed,
+                  results.speedImprovement,
+                  results.compressionRatio * (results.tonalTxSpeed / results.standardTxSpeed));
+  
+  resultFile.close();
+  
+  Serial.println("Results saved successfully to SD card");
+  tft.setTextSize(1);
+  tft.println("\nResults saved to SD");
+  
+  return true;
 }
 
 void loop() {
