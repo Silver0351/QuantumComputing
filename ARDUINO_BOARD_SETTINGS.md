@@ -127,6 +127,14 @@ If you encounter "PSRAM read error" or "chip not found or not supported" errors:
 
 6. Another effective solution is to use the provided "LilyGo_PSRAM_Fix.ino" utility with PSRAM disabled, then try your main sketch with your preferred PSRAM setting.
 
+7. For persistent PSRAM issues, the Core Debug Level setting can be useful:
+   - For normal operation: Keep "Core Debug Level" at "None" (recommended)
+   - For basic troubleshooting: Try "Core Debug Level" set to "Error"
+   - For detailed debugging: Try "Core Debug Level" set to "Info" or "Debug"
+   - For comprehensive logs: Set to "Verbose" (will significantly slow down operation)
+   
+   Higher debug levels provide more information in the Serial Monitor but may affect performance.
+
 ## Note on SD Card and Display Configuration
 
 For both board options:

@@ -38,6 +38,34 @@ The onboard LED (GPIO2) provides valuable information about the device status:
    - Should feel tactile feedback when pressed
    - Test continuity with multimeter if available
 
+### Hardware Configuration Settings
+
+For optimal performance, verify these board settings in Arduino IDE:
+
+1. **CPU Frequency**: 240MHz (WiFi) is recommended
+   - Lower to 160MHz only if experiencing instability
+
+2. **Flash/PSRAM Configuration**:
+   - For OPI PSRAM: Use OPI 80MHz flash mode
+   - For QSPI PSRAM: Use QIO 80MHz flash mode (more reliable)
+   - If experiencing errors, try disabling PSRAM temporarily
+
+3. **Core Settings**:
+   - "Arduino Runs On": Core 1 (default)
+   - "Events Run On": Core 1 (default)
+   - Only change if experiencing task scheduling issues
+
+4. **Debug Level**:
+   - For normal use: Set "Core Debug Level" to "None"
+   - For troubleshooting: Set to "Error" or "Info"
+   - For deep debugging: Set to "Debug" or "Verbose" (impacts performance)
+
+5. **USB Configuration**:
+   - "USB CDC On Boot": Enabled
+   - "USB DFU On Boot": Enabled
+   - "USB Mode": USB-OTG (TinyUSB)
+   - "Upload Mode": USB-OTG
+
 ## Software Diagnostic Procedures
 
 ### Serial Monitor Diagnostics
@@ -237,6 +265,15 @@ If benchmark results are significantly lower than expected:
 4. **Check power supply**
    - Unstable power can cause CPU throttling
    - Use a dedicated USB port (not a hub)
+
+5. **Check debugging settings**
+   - Set "Core Debug Level" to "None" for benchmark tests
+   - Higher debug levels (Error, Info, Debug, Verbose) slow performance
+
+6. **Verify PSRAM settings**
+   - Make sure PSRAM is properly configured
+   - For best performance with QSPI PSRAM, use QIO 80MHz flash mode
+   - For best performance with OPI PSRAM, use OPI 80MHz flash mode
 
 ## Factory Reset
 
