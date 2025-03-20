@@ -874,6 +874,7 @@ def render_benchmark_section():
                     "large_test.bin",
                     "TONAL_BENCHMARK_README.md",
                     "ARDUINO_INSTALL.md",
+                    "ARDUINO_BOARD_SETTINGS.md",
                     "DIAGNOSTIC_README.md",
                     "download_esp32_files.sh",
                     "generate_benchmark_data.py",
@@ -1054,7 +1055,19 @@ def render_benchmark_section():
         st.markdown(arduino_link, unsafe_allow_html=True)
         
         st.markdown("""
-        3. **DIAGNOSTIC_README.md**
+        3. **ARDUINO_BOARD_SETTINGS.md**
+           - Detailed board settings for Arduino IDE
+           - Configuration for both supported boards
+           - Exact Tools menu settings
+           - Troubleshooting tips for uploads
+        """)
+        
+        # Generate download link for board settings docs
+        board_link = get_download_link("ARDUINO_BOARD_SETTINGS.md", "📥 Download Board Settings Guide")
+        st.markdown(board_link, unsafe_allow_html=True)
+        
+        st.markdown("""
+        4. **DIAGNOSTIC_README.md**
            - Troubleshooting guide
            - Hardware diagnostics
            - Common issues and solutions
