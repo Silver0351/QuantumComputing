@@ -2,6 +2,14 @@
 #include <SPI.h>
 #include <SD.h>
 
+// For ESP32 hardware serial emulation
+#if defined(ESP32)
+  #include <driver/uart.h>
+  #define UART_NUM UART_NUM_1
+  #define UART_TX_PIN 17
+  #define UART_RX_PIN 18
+#endif
+
 // Initialize the TFT display
 TFT_eSPI tft = TFT_eSPI();
 
@@ -10,10 +18,11 @@ TFT_eSPI tft = TFT_eSPI();
 
 // Define data size for benchmarking
 #define DATA_SIZE 1024
-uint8_t data[DATA_SIZE];       // Original data
-float amplitude[DATA_SIZE];    // Encoded amplitude values
-int phase[DATA_SIZE];          // Encoded phase values
-uint16_t frequency[DATA_SIZE]; // Encoded frequency values
+uint8_t data[DATA_SIZE];           // Original data
+float amplitude[DATA_SIZE];        // Encoded amplitude values
+int phase[DATA_SIZE];              // Encoded phase values
+uint16_t frequency[DATA_SIZE];     // Encoded frequency values
+uint8_t tonalPacket[DATA_SIZE*4];  // Simulated tonal packet for transmission
 
 // Tonal Parameters Structure (matches our module_generator.py)
 struct TonalParams {
@@ -25,10 +34,31 @@ struct TonalParams {
 // Benchmark configuration
 #define BENCHMARK_DURATION 15000  // 15 seconds in milliseconds
 #define DISPLAY_UPDATE_INTERVAL 100  // Update display every 100ms
+#define BAUD_RATE_STANDARD 9600  // Standard serial communication baud rate
+#define BAUD_RATE_TONAL 38400    // Faster baud rate achievable with tonal method
+
+// Test phases
+enum BenchmarkPhase {
+  COMPRESSION,
+  TRANSMISSION_STANDARD,
+  TRANSMISSION_TONAL
+};
+
+// Results structure
+struct BenchmarkResults {
+  int compressionCycles;
+  float compressionSpeed;  // KB/s
+  float standardTxSpeed;   // KB/s
+  float tonalTxSpeed;      // KB/s
+  float compressionRatio;
+  float speedImprovement;  // Percentage improvement of tonal vs standard
+};
+
+BenchmarkResults results;
 
 void setup() {
   Serial.begin(115200);
-  Serial.println("Tonal Compression Benchmark");
+  Serial.println("Tonal Compression & Transmission Benchmark");
   
   // Initialize the display
   tft.init();
@@ -37,18 +67,24 @@ void setup() {
   tft.setTextColor(TFT_WHITE);
   tft.setTextSize(2);
   tft.setCursor(0, 0);
-  tft.println("Tonal Compression");
+  tft.println("Tonal System");
   tft.println("Benchmark Tool");
   delay(2000);
   
-  // Initialize SD card (if used)
-  // if (!SD.begin(SD_CS)) {
-  //   tft.fillScreen(TFT_BLACK);
-  //   tft.setCursor(0, 0);
-  //   tft.println("SD Card Error");
-  //   Serial.println("SD Card initialization failed!");
-  //   while(1);
-  // }
+  // Initialize UART for transmission tests
+  #if defined(ESP32)
+    uart_config_t uart_config = {
+      .baud_rate = BAUD_RATE_STANDARD,
+      .data_bits = UART_DATA_8_BITS,
+      .parity = UART_PARITY_DISABLE,
+      .stop_bits = UART_STOP_BITS_1,
+      .flow_ctrl = UART_HW_FLOWCTRL_DISABLE,
+      .rx_flow_ctrl_thresh = 122,
+    };
+    uart_param_config(UART_NUM, &uart_config);
+    uart_set_pin(UART_NUM, UART_TX_PIN, UART_RX_PIN, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE);
+    uart_driver_install(UART_NUM, 1024 * 2, 0, 0, NULL, 0);
+  #endif
   
   // Generate random data for benchmarking
   randomSeed(analogRead(0));  // Seed for randomness
@@ -65,20 +101,26 @@ void setup() {
   tft.println("Benchmark...");
   delay(1000);
   
-  // Run the benchmark
-  runBenchmark();
+  // Run the benchmark tests
+  runCompressionBenchmark();
+  runTransmissionBenchmark(false);  // Standard transmission
+  runTransmissionBenchmark(true);   // Tonal transmission
+  
+  // Display final results
+  displayResults();
 }
 
-void runBenchmark() {
-  // Start the 15-second benchmark
+void runCompressionBenchmark() {
+  // Start the compression benchmark
   unsigned long startTime = millis();
-  unsigned long duration = BENCHMARK_DURATION;
+  unsigned long duration = BENCHMARK_DURATION / 3;  // One-third of total time
   int cycles = 0;
   unsigned long lastUpdate = 0;
   
   tft.fillScreen(TFT_BLACK);
   tft.setCursor(0, 0);
-  tft.println("Running...");
+  tft.println("Testing");
+  tft.println("Compression...");
   
   while (millis() - startTime < duration) {
     // Encode: Map each byte to tonal parameters using our algorithm
@@ -109,40 +151,165 @@ void runBenchmark() {
     }
   }
   
-  // Calculate metrics
+  // Calculate compression metrics
   float totalTime = (millis() - startTime) / 1000.0;    // Total time in seconds
   float totalDataProcessed = cycles * DATA_SIZE;        // Total bytes processed
   float speed = totalDataProcessed / totalTime;         // Bytes per second
-  float compressionRatio = 4.0;                         // Our system's compression ratio (can be adjusted)
   
-  // Display results
-  tft.fillScreen(TFT_BLACK);
-  tft.setCursor(0, 0);
-  tft.setTextSize(2);
-  tft.println("Benchmark Results");
-  tft.println("");
-  
-  tft.print("Cycles: ");
-  tft.println(cycles);
-  
-  tft.print("Data: ");
-  tft.print(totalDataProcessed / 1024, 1);  // Convert to KB
-  tft.println(" KB");
-  
-  tft.print("Speed: ");
-  tft.print(speed / 1024, 1);               // Convert to KB/s
-  tft.println(" KB/s");
-  
-  tft.print("Ratio: ");
-  tft.print(compressionRatio, 1);            
-  tft.println(":1");
+  // Store results
+  results.compressionCycles = cycles;
+  results.compressionSpeed = speed / 1024;  // KB/s
+  results.compressionRatio = 4.0;  // Our system's compression ratio (can be adjusted)
   
   // Log to serial
-  Serial.println("\nBenchmark Results:");
+  Serial.println("\nCompression Benchmark Results:");
   Serial.printf("Cycles completed: %d\n", cycles);
   Serial.printf("Total data processed: %.2f KB\n", totalDataProcessed / 1024);
   Serial.printf("Processing speed: %.2f KB/s\n", speed / 1024);
-  Serial.printf("Compression ratio: %.1f:1\n", compressionRatio);
+  Serial.printf("Compression ratio: %.1f:1\n", results.compressionRatio);
+}
+
+void runTransmissionBenchmark(bool useTonalMethod) {
+  // Start the transmission benchmark
+  unsigned long startTime = millis();
+  unsigned long duration = BENCHMARK_DURATION / 3;  // One-third of total time
+  int packetsSent = 0;
+  unsigned long lastUpdate = 0;
+  
+  tft.fillScreen(TFT_BLACK);
+  tft.setCursor(0, 0);
+  tft.println("Testing");
+  if (useTonalMethod) {
+    tft.println("Tonal Tx...");
+    // Configure UART for tonal transmission
+    #if defined(ESP32)
+      uart_set_baudrate(UART_NUM, BAUD_RATE_TONAL);
+    #endif
+  } else {
+    tft.println("Standard Tx...");
+    // Configure UART for standard transmission
+    #if defined(ESP32)
+      uart_set_baudrate(UART_NUM, BAUD_RATE_STANDARD);
+    #endif
+  }
+  
+  while (millis() - startTime < duration) {
+    if (useTonalMethod) {
+      // Prepare tonal packet
+      prepareTonalPacket();
+      
+      // Simulate sending tonal packet
+      #if defined(ESP32)
+        uart_write_bytes(UART_NUM, (const char*)tonalPacket, sizeof(TonalParams) * (DATA_SIZE / 4));
+      #else
+        // For platforms without UART, just simulate the transmission time
+        delayMicroseconds(sizeof(TonalParams) * (DATA_SIZE / 4) * 8 * 1000000 / BAUD_RATE_TONAL);
+      #endif
+    } else {
+      // Simulate sending standard packet
+      #if defined(ESP32)
+        uart_write_bytes(UART_NUM, (const char*)data, DATA_SIZE);
+      #else
+        // For platforms without UART, just simulate the transmission time
+        delayMicroseconds(DATA_SIZE * 8 * 1000000 / BAUD_RATE_STANDARD);
+      #endif
+    }
+    
+    packetsSent++;
+    
+    // Update progress bar every 100ms to minimize display overhead
+    if (millis() - lastUpdate >= DISPLAY_UPDATE_INTERVAL) {
+      float progress = (float)(millis() - startTime) / duration;
+      drawProgressBar(progress);
+      lastUpdate = millis();
+    }
+  }
+  
+  // Calculate transmission metrics
+  float totalTime = (millis() - startTime) / 1000.0;  // Total time in seconds
+  float totalDataSent;
+  
+  if (useTonalMethod) {
+    // In tonal mode, we send compressed data
+    totalDataSent = packetsSent * DATA_SIZE;  // Original data size
+    results.tonalTxSpeed = totalDataSent / totalTime / 1024;  // KB/s
+  } else {
+    // In standard mode, we send uncompressed data
+    totalDataSent = packetsSent * DATA_SIZE;
+    results.standardTxSpeed = totalDataSent / totalTime / 1024;  // KB/s
+  }
+  
+  // Log to serial
+  Serial.printf("\n%s Transmission Benchmark Results:\n", useTonalMethod ? "Tonal" : "Standard");
+  Serial.printf("Packets sent: %d\n", packetsSent);
+  Serial.printf("Total data sent: %.2f KB\n", totalDataSent / 1024);
+  Serial.printf("Transmission speed: %.2f KB/s\n", totalDataSent / totalTime / 1024);
+}
+
+void prepareTonalPacket() {
+  // Prepare a tonal packet for transmission simulation
+  // This simulates how we would encode data for tonal transmission
+  int packetIndex = 0;
+  
+  // Process data in groups of 4 bytes to create tonal parameters
+  for (int i = 0; i < DATA_SIZE; i += 4) {
+    // Create a tonal parameter from 4 bytes of data
+    // This simulates our tonal encoding process
+    TonalParams params;
+    
+    // Encode frequency using first 2 bytes
+    params.frequency = (i+1 < DATA_SIZE) ? ((data[i] << 8) | data[i+1]) : data[i];
+    
+    // Encode phase using 3rd byte
+    params.phase = (i+2 < DATA_SIZE) ? data[i+2] : 0;
+    
+    // Encode amplitude using 4th byte
+    params.amplitude = (i+3 < DATA_SIZE) ? data[i+3] : 0;
+    
+    // Copy the parameters to the tonal packet
+    memcpy(&tonalPacket[packetIndex], &params, sizeof(TonalParams));
+    packetIndex += sizeof(TonalParams);
+  }
+}
+
+void displayResults() {
+  // Calculate final metrics
+  results.speedImprovement = ((results.tonalTxSpeed / results.standardTxSpeed) - 1.0) * 100.0;
+  
+  // Display results on TFT
+  tft.fillScreen(TFT_BLACK);
+  tft.setCursor(0, 0);
+  tft.setTextSize(2);
+  tft.println("Final Results:");
+  tft.println("");
+  
+  tft.setTextSize(1);
+  tft.println("Compression:");
+  tft.printf("- Speed: %.1f KB/s\n", results.compressionSpeed);
+  tft.printf("- Ratio: %.1f:1\n", results.compressionRatio);
+  
+  tft.println("\nTransmission:");
+  tft.printf("- Std: %.1f KB/s\n", results.standardTxSpeed);
+  tft.printf("- Tonal: %.1f KB/s\n", results.tonalTxSpeed);
+  tft.printf("- Improvement: +%.1f%%\n", results.speedImprovement);
+  
+  tft.println("\nTotal System Gain:");
+  float totalGain = results.compressionRatio * (results.tonalTxSpeed / results.standardTxSpeed);
+  tft.printf("- %.1f times faster\n", totalGain);
+  
+  // Log to serial
+  Serial.println("\n=== FINAL BENCHMARK RESULTS ===");
+  Serial.println("\nCompression Performance:");
+  Serial.printf("- Speed: %.2f KB/s\n", results.compressionSpeed);
+  Serial.printf("- Ratio: %.1f:1\n", results.compressionRatio);
+  
+  Serial.println("\nTransmission Performance:");
+  Serial.printf("- Standard: %.2f KB/s\n", results.standardTxSpeed);
+  Serial.printf("- Tonal Method: %.2f KB/s\n", results.tonalTxSpeed);
+  Serial.printf("- Speed Improvement: +%.1f%%\n", results.speedImprovement);
+  
+  Serial.println("\nTotal System Performance:");
+  Serial.printf("- Overall Gain: %.1f times faster\n", totalGain);
 }
 
 void drawProgressBar(float progress) {

@@ -1,12 +1,15 @@
-# LilyGo ESP32 S3 Tonal Compression Benchmark Tool
+# LilyGo ESP32 S3 Tonal Compression & Transmission Benchmark Tool
 
-This tool allows you to benchmark the performance of the tonal compression/decompression methods on your LilyGo ESP32 S3 device.
+This comprehensive tool benchmarks both the compression/decompression performance and data transmission capabilities of the tonal method on your LilyGo ESP32 S3 device. It compares standard serial transmission with our optimized tonal transmission approach for a complete system evaluation.
 
 ## Features
 
-- **15-second performance test**: Measures how many compression/decompression cycles can be performed in 15 seconds
+- **Three-phase benchmark**: Tests compression, standard transmission, and tonal transmission
+- **15-second performance test**: Each phase runs for 5 seconds for a total of 15 seconds of benchmarking
 - **Visual feedback**: Real-time progress bar and percentage display during the benchmark
-- **Detailed metrics**: Shows cycles completed, data processed, processing speed, and compression ratio
+- **Detailed metrics**: Shows compression cycles, data processed, processing speed, compression ratio
+- **Transmission comparison**: Directly compares standard serial transmission with tonal transmission
+- **Overall system gain**: Calculates the total performance improvement from the combined approach
 - **Verification**: Validates that decompressed data matches the original
 
 ## Hardware Requirements
@@ -14,6 +17,7 @@ This tool allows you to benchmark the performance of the tonal compression/decom
 - LilyGo ESP32 S3 device (T-Dongle-S3 or similar)
 - USB cable for programming
 - TFT display (integrated in most LilyGo ESP32 S3 boards)
+- Optional: Second ESP32 device for actual serial communication testing (the benchmark will simulate the transmission if a second device is not available)
 
 ## Installation Instructions
 
