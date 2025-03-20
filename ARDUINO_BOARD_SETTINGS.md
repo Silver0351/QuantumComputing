@@ -2,7 +2,7 @@
 
 This guide provides the exact settings to use in the Arduino IDE Tools menu for both board options that work with the LilyGo T-Dongle-S3 device.
 
-> **Important Note about USB Mode**: When DFU on Boot is enabled, the USB Mode should be set to "USB-OTG (TinyUSB)" as this is required for proper functionality. This has been corrected in the settings tables below.
+> **Important Note about USB Mode and Upload Mode**: When DFU on Boot is enabled, both USB Mode should be set to "USB-OTG (TinyUSB)" and Upload Mode should be set to "USB-OTG" as these are required for proper functionality with DFU. These settings have been corrected in the tables below.
 
 ## Option 1: ESP32S3 Dev Module (Recommended)
 
@@ -19,7 +19,7 @@ This is the generic ESP32-S3 board option that works well with the LilyGo T-Dong
 | USB DFU On Boot | "Enabled" |
 | USB Firmware MSC On Boot | "Disabled" |
 | USB Mode | "USB-OTG (TinyUSB)" |
-| Upload Mode | "UART0 / Hardware CDC" |
+| Upload Mode | "USB-OTG" |
 | Partition Scheme | "16MB Flash (3MB APP/9.9MB FATFS)" |
 | Flash Mode | "QIO 80MHz" |
 | Flash Size | "16MB (128Mb)" |
@@ -49,7 +49,7 @@ This is the option specifically for LilyGo boards. While the T-Display-S3 is sli
 | PSRAM | "OPI PSRAM" |
 | Arduino Runs On | "Core 1" |
 | Events Run On | "Core 1" |
-| Upload Mode | "UART0 / Hardware CDC" |
+| Upload Mode | "USB-OTG" |
 | Upload Speed | "921600" |
 
 ## Upload Instructions (Both Options)
