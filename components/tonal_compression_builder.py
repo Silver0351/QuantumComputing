@@ -854,20 +854,113 @@ def render_benchmark_section():
         These files contain everything needed to run the tonal compression benchmark on your LilyGo ESP32 S3 device:
         """)
         
+        # Create a complete package download option
+        try:
+            import zipfile
+            import io
+            
+            # Create a BytesIO object to store the zip file
+            zip_buffer = io.BytesIO()
+            
+            # Create a ZipFile object
+            with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED) as zipf:
+                # Add all necessary files to the zip
+                files_to_include = [
+                    "tonal_benchmark_fixed.ino",
+                    "LilyGo_Complete_Setup.ino",
+                    "LilyGoTester.ino", 
+                    "FactoryReset.ino",
+                    "benchmark_data.bin",
+                    "large_test.bin",
+                    "TONAL_BENCHMARK_README.md",
+                    "ARDUINO_INSTALL.md",
+                    "DIAGNOSTIC_README.md",
+                    "download_esp32_files.sh",
+                    "generate_benchmark_data.py",
+                    "upload_benchmark.sh",
+                    "Launch Application.bat"
+                ]
+                
+                for file in files_to_include:
+                    try:
+                        if os.path.exists(file):
+                            zipf.write(file)
+                    except Exception as e:
+                        st.warning(f"Could not add {file} to package: {str(e)}")
+            
+            # Get the bytes of the zip file
+            zip_buffer.seek(0)
+            zip_data = zip_buffer.getvalue()
+            
+            # Generate download link for the complete package
+            b64 = base64.b64encode(zip_data).decode()
+            href = f'<a href="data:application/zip;base64,{b64}" download="LilyGo_ESP32_Benchmark_Package.zip"><h3>📥 Download Complete Benchmark Package (All Files)</h3></a>'
+            st.markdown(href, unsafe_allow_html=True)
+            
+            st.markdown("The complete package includes all files needed for setting up and running the benchmark system.")
+        except Exception as e:
+            st.error(f"Error creating package: {str(e)}")
+            
+        st.markdown("### Individual Files")
+        
         st.markdown("""
-        1. **tonal_benchmark.ino**
-           - Main Arduino sketch for ESP32
-           - Complete benchmarking system
-           - TFT display visualization
-           - SD card integration
+        #### Arduino Sketches
         """)
         
-        # Generate download link for Arduino sketch
-        sketch_link = get_download_link("tonal_benchmark_fixed.ino", "📥 Download Arduino Sketch (Fixed Version)")
+        st.markdown("""
+        1. **LilyGo_Complete_Setup.ino**
+           - All-in-one setup utility
+           - Configures all drivers and hardware
+           - Tests device functionality
+           - Verifies SD card and display
+        """)
+        
+        # Generate download link for Complete Setup sketch
+        setup_link = get_download_link("LilyGo_Complete_Setup.ino", "📥 Download Complete Setup Sketch")
+        st.markdown(setup_link, unsafe_allow_html=True)
+        
+        st.markdown("""
+        2. **tonal_benchmark_fixed.ino**
+           - Main benchmark Arduino sketch
+           - Complete benchmarking system
+           - Fixed data type issues
+           - TFT display visualization
+        """)
+        
+        # Generate download link for benchmark sketch
+        sketch_link = get_download_link("tonal_benchmark_fixed.ino", "📥 Download Benchmark Sketch (Fixed Version)")
         st.markdown(sketch_link, unsafe_allow_html=True)
         
         st.markdown("""
-        2. **benchmark_data.bin**
+        3. **LilyGoTester.ino**
+           - Hardware diagnostic utility
+           - Tests all device components
+           - Verifies display and SD card
+           - System health check
+        """)
+        
+        # Generate download link for tester sketch
+        tester_link = get_download_link("LilyGoTester.ino", "📥 Download Hardware Tester Sketch")
+        st.markdown(tester_link, unsafe_allow_html=True)
+        
+        st.markdown("""
+        4. **FactoryReset.ino**
+           - Factory reset utility
+           - Clears all settings
+           - Prepares device for fresh setup
+           - Recovery tool
+        """)
+        
+        # Generate download link for reset sketch
+        reset_link = get_download_link("FactoryReset.ino", "📥 Download Factory Reset Sketch")
+        st.markdown(reset_link, unsafe_allow_html=True)
+
+        st.markdown("""
+        #### Test Data Files
+        """)
+        
+        st.markdown("""
+        1. **benchmark_data.bin**
            - 1KB test data file
            - Optimized pattern for testing
            - Copy to SD card root directory
@@ -878,7 +971,7 @@ def render_benchmark_section():
         st.markdown(data_link, unsafe_allow_html=True)
         
         st.markdown("""
-        3. **large_test.bin**
+        2. **large_test.bin**
            - 32KB extended test file
            - For advanced performance testing
            - Optional additional benchmark
@@ -889,18 +982,87 @@ def render_benchmark_section():
         st.markdown(large_link, unsafe_allow_html=True)
         
         st.markdown("""
-        4. **README Files**
-           - Complete documentation
-           - Setup and usage instructions
-           - Troubleshooting guide
+        #### Utility Scripts
         """)
         
-        # Generate download links for README files
-        readme_link = get_download_link("README.md", "📥 Download Quick Start Guide")
-        st.markdown(readme_link, unsafe_allow_html=True)
+        st.markdown("""
+        1. **generate_benchmark_data.py**
+           - Generate custom test files
+           - Create benchmark data
+           - Python script for data generation
+        """)
         
-        detailed_readme_link = get_download_link("TONAL_BENCHMARK_README.md", "📥 Download Detailed Documentation")
+        # Generate download link for generator script
+        gen_link = get_download_link("generate_benchmark_data.py", "📥 Download Data Generator Script")
+        st.markdown(gen_link, unsafe_allow_html=True)
+        
+        st.markdown("""
+        2. **download_esp32_files.sh** (Linux/Mac)
+           - Downloads required files
+           - Shell script for setup
+        """)
+        
+        # Generate download link for shell script
+        shell_link = get_download_link("download_esp32_files.sh", "📥 Download Shell Helper Script")
+        st.markdown(shell_link, unsafe_allow_html=True)
+        
+        st.markdown("""
+        3. **upload_benchmark.sh** (Linux/Mac)
+           - Prepares SD card
+           - Uploads benchmark files
+        """)
+        
+        # Generate download link for upload script
+        upload_link = get_download_link("upload_benchmark.sh", "📥 Download Upload Helper Script")
+        st.markdown(upload_link, unsafe_allow_html=True)
+        
+        st.markdown("""
+        4. **Launch Application.bat** (Windows)
+           - Windows helper utility
+           - Interactive menu system
+           - File management tools
+        """)
+        
+        # Generate download link for batch file
+        batch_link = get_download_link("Launch Application.bat", "📥 Download Windows Launcher")
+        st.markdown(batch_link, unsafe_allow_html=True)
+        
+        st.markdown("""
+        #### Documentation
+        """)
+        
+        st.markdown("""
+        1. **TONAL_BENCHMARK_README.md**
+           - Complete benchmark documentation
+           - Testing methodology
+           - Results interpretation
+        """)
+        
+        # Generate download link for documentation
+        detailed_readme_link = get_download_link("TONAL_BENCHMARK_README.md", "📥 Download Benchmark Documentation")
         st.markdown(detailed_readme_link, unsafe_allow_html=True)
+        
+        st.markdown("""
+        2. **ARDUINO_INSTALL.md**
+           - Arduino setup instructions
+           - Board configuration guide
+           - Library installation
+        """)
+        
+        # Generate download link for Arduino docs
+        arduino_link = get_download_link("ARDUINO_INSTALL.md", "📥 Download Arduino Setup Guide")
+        st.markdown(arduino_link, unsafe_allow_html=True)
+        
+        st.markdown("""
+        3. **DIAGNOSTIC_README.md**
+           - Troubleshooting guide
+           - Hardware diagnostics
+           - Common issues and solutions
+        """)
+        
+        # Generate download link for diagnostic docs
+        diag_link = get_download_link("DIAGNOSTIC_README.md", "📥 Download Troubleshooting Guide")
+        st.markdown(diag_link, unsafe_allow_html=True)
     
     with col2:
         st.markdown("#### 📈 Expected Results")
