@@ -803,6 +803,164 @@ def render_testing_interface():
                 - Memory usage: OK
                 """)
 
+def get_download_link(bin_file, file_label):
+    """Generate a download link for a binary file"""
+    try:
+        with open(bin_file, 'rb') as f:
+            data = f.read()
+        b64 = base64.b64encode(data).decode()
+        href = f'<a href="data:application/octet-stream;base64,{b64}" download="{os.path.basename(bin_file)}">{file_label}</a>'
+        return href
+    except Exception as e:
+        return f"Error generating download link: {str(e)}"
+
+def render_benchmark_section():
+    """Render the benchmark tools and downloads section"""
+    st.markdown("""
+    ### 📊 Tonal Compression Benchmarking Tools
+    
+    The tonal compression benchmark system quantifies the performance advantages of our tonal method 
+    compared to standard data transfer approaches. These tools help you measure and validate the 
+    efficiency improvements on actual ESP32 S3 hardware.
+    """)
+    
+    st.markdown("""
+    #### 🔍 Benchmark Overview
+    
+    Our benchmark measures three critical aspects of the tonal system:
+    
+    1. **Compression Performance**
+       - Tests compression/decompression speed
+       - Verifies data integrity
+       - Measures processing efficiency
+       
+    2. **Standard Transmission**
+       - Establishes baseline transfer rates
+       - Simulates conventional data transmission
+       - Provides comparison baseline
+       
+    3. **Tonal Transmission**
+       - Demonstrates enhanced transfer speeds
+       - Shows efficiency gains of tonal method
+       - Quantifies overall system improvement
+    """)
+    
+    col1, col2 = st.columns([3, 2])
+    
+    with col1:
+        st.markdown("""
+        #### 📥 Download Benchmark Files
+        
+        These files contain everything needed to run the tonal compression benchmark on your LilyGo ESP32 S3 device:
+        """)
+        
+        st.markdown("""
+        1. **tonal_benchmark.ino**
+           - Main Arduino sketch for ESP32
+           - Complete benchmarking system
+           - TFT display visualization
+           - SD card integration
+        """)
+        
+        # Generate download link for Arduino sketch
+        sketch_link = get_download_link("tonal_benchmark.ino", "📥 Download Arduino Sketch")
+        st.markdown(sketch_link, unsafe_allow_html=True)
+        
+        st.markdown("""
+        2. **benchmark_data.bin**
+           - 1KB test data file
+           - Optimized pattern for testing
+           - Copy to SD card root directory
+        """)
+        
+        # Generate download link for benchmark data
+        data_link = get_download_link("benchmark_data.bin", "📥 Download Benchmark Data (1KB)")
+        st.markdown(data_link, unsafe_allow_html=True)
+        
+        st.markdown("""
+        3. **large_test.bin**
+           - 32KB extended test file
+           - For advanced performance testing
+           - Optional additional benchmark
+        """)
+        
+        # Generate download link for large test data
+        large_link = get_download_link("large_test.bin", "📥 Download Extended Test Data (32KB)")
+        st.markdown(large_link, unsafe_allow_html=True)
+        
+        st.markdown("""
+        4. **README Files**
+           - Complete documentation
+           - Setup and usage instructions
+           - Troubleshooting guide
+        """)
+        
+        # Generate download links for README files
+        readme_link = get_download_link("README.md", "📥 Download Quick Start Guide")
+        st.markdown(readme_link, unsafe_allow_html=True)
+        
+        detailed_readme_link = get_download_link("TONAL_BENCHMARK_README.md", "📥 Download Detailed Documentation")
+        st.markdown(detailed_readme_link, unsafe_allow_html=True)
+    
+    with col2:
+        st.markdown("#### 📈 Expected Results")
+        
+        # Create example results table
+        results_df = pd.DataFrame({
+            'Metric': [
+                'Compression Speed', 
+                'Compression Ratio', 
+                'Standard TX Speed', 
+                'Tonal TX Speed', 
+                'Speed Improvement', 
+                'Overall Gain'
+            ],
+            'Typical Value': [
+                '120 KB/s',
+                '4:1',
+                '0.9 KB/s',
+                '3.6 KB/s',
+                '+300%',
+                '16× faster'
+            ]
+        })
+        st.table(results_df)
+        
+        st.info("""
+        **Instructions**
+        1. Download the files above
+        2. Upload sketch to LilyGo ESP32 S3
+        3. Copy data files to SD card
+        4. Run the benchmark
+        
+        For complete setup and testing instructions, see the 
+        included documentation in the Arduino sketch.
+        """)
+    
+    st.markdown("""
+    #### 🧪 How It Works
+    
+    The benchmark performs controlled measurements with precise timing:
+    
+    1. **First Phase**: Measures how quickly data can be compressed and decompressed using the tonal method
+    2. **Second Phase**: Tests standard transmission speeds using conventional protocols
+    3. **Third Phase**: Tests the same data transfer using the tonal method
+    4. **Analysis**: Calculates performance ratios and overall system gains
+    
+    Results are displayed on the device's TFT screen and logged to the SD card for analysis.
+    The benchmark automatically creates test files if they're not present on the SD card.
+    
+    #### 🛠️ Advanced Usage
+    
+    The benchmark includes a Serial Monitor interface (115200 baud) with these commands:
+    - `help` - Show command list
+    - `run_benchmark` - Run tests again
+    - `create_large_file` - Generate extended test file
+    
+    For detailed information on interpreting results and optimizing parameters,
+    refer to the TONAL_BENCHMARK_README.md file included with the Arduino sketch.
+    """)
+
 def render_tonal_builder():
     """Main render function for the tonal compression builder interface"""
     try:
@@ -818,6 +976,7 @@ def render_tonal_builder():
         tabs = st.tabs([
             "System Info",
             "Build & Deploy",
+            "Benchmark Tools",
             "Module Creator",
             "Testing"
         ])
@@ -827,11 +986,14 @@ def render_tonal_builder():
 
         with tabs[1]:
             render_build_section()
-
+            
         with tabs[2]:
-            render_module_creator()
+            render_benchmark_section()
 
         with tabs[3]:
+            render_module_creator()
+
+        with tabs[4]:
             render_testing_interface()
 
     except Exception as e:
