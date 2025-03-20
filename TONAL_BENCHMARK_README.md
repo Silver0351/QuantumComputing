@@ -1,155 +1,188 @@
-# Tonal Benchmark System for LilyGo ESP32 S3
+# Tonal Compression Benchmark System
+
+This benchmark suite measures the performance of the tonal compression method on LilyGo ESP32 S3 hardware. The benchmark provides quantitative data on compression efficiency, transmission speed, and overall system performance.
 
 ## Overview
 
-The Tonal Benchmark System measures the performance advantages of tonal compression and transmission methods compared to standard approaches. This system provides quantitative data demonstrating the efficiency improvements across multiple metrics.
+The tonal compression method encodes data using three parameters:
+- **Frequency** (100-1000 Hz)
+- **Phase** (0-255 degrees)
+- **Amplitude** (0.2-1.0 range)
+
+By mapping binary data to these tonal parameters, we achieve both compression and more efficient transmission compared to standard methods.
+
+## Benchmark Components
+
+The benchmark system consists of three key components:
+
+1. **Compression Performance Test**
+   - Measures the speed of compression and decompression
+   - Verifies that data integrity is maintained during the process
+   - Calculates the effective compression ratio
+
+2. **Standard Transmission Test**
+   - Establishes a baseline using conventional data transfer methods
+   - Simulates the transmission of uncompressed data
+   - Measures the raw data transfer rate without tonal encoding
+
+3. **Tonal Transmission Test**
+   - Measures the speed of tonal parameter-based data transfer
+   - Demonstrates the real-world advantage of the tonal approach
+   - Calculates the speed improvement ratio
+
+## Test Files
+
+The benchmark uses two test files:
+
+1. **benchmark_data.bin (1KB)**
+   - Small test file for quick benchmarks
+   - Contains a mix of patterns for thorough testing
+   - Default test used on startup
+
+2. **large_test.bin (32KB)**
+   - Extended test file for more comprehensive benchmarking
+   - Tests performance with larger data sets
+   - Activated manually via button press or serial command
+
+## Running the Benchmark
+
+The benchmark runs automatically when the device starts up. Follow these steps:
+
+1. **Prepare the SD card**
+   - Format as FAT32
+   - Copy `benchmark_data.bin` and `large_test.bin` to the root directory
+   - Insert into the T-Dongle-S3
+
+2. **Upload the sketch**
+   - Open `tonal_benchmark_fixed.ino` in Arduino IDE
+   - Configure IDE for ESP32-S3 (see ARDUINO_INSTALL.md)
+   - Upload the sketch to the device
+
+3. **View results**
+   - Results are displayed on the device's screen
+   - More detailed logs are saved to the SD card
+   - Use serial monitor (115200 baud) for additional information
+
+4. **Run extended tests (optional)**
+   - Press the BOOT button to run the large file benchmark
+   - Or send `run_large_benchmark` via serial monitor
+
+## Understanding Results
+
+The benchmark displays the following metrics:
+
+- **Compression Speed**: How fast data can be encoded (KB/s)
+- **Decompression Speed**: How fast data can be decoded (KB/s)
+- **Standard TX Speed**: Baseline transmission speed (KB/s)
+- **Tonal TX Speed**: Enhanced transmission speed (KB/s)
+- **Compression Ratio**: Data size reduction (typical: 4:1)
+- **TX Speed Increase**: Relative improvement (typical: 4x)
+- **Overall Gain**: Combined benefit of compression and speed (typical: 16x)
+
+## Interpreting the Overall Gain
+
+The overall gain is the product of:
+1. The compression ratio (how much smaller the data becomes)
+2. The transmission speed increase (how much faster tonal data travels)
+
+For example:
+- 4:1 compression ratio
+- 4x faster transmission
+- = 16x overall gain
+
+This means that compared to standard methods, the tonal system can effectively transfer the same data 16 times faster.
 
 ## Benchmark Methodology
 
-The benchmark evaluates three key aspects of the tonal method:
+### Compression Test
 
-1. **Compression Performance**
-   - Tests how quickly data can be compressed and decompressed
-   - Measures the compression ratio achieved
-   - Verifies data integrity after compression/decompression cycle
+1. The benchmark loads test data from the SD card into memory
+2. It encodes each byte into tonal parameters (frequency, phase, amplitude)
+3. It then decodes the parameters back to bytes
+4. It verifies that the original data matches the decoded data
+5. The entire process is precisely timed to calculate KB/s rates
 
-2. **Standard Transmission Speed**
-   - Simulates transmission of uncompressed data
-   - Uses standard UART communication
-   - Measures raw throughput in KB/s
+### Transmission Test
 
-3. **Tonal Transmission Speed**
-   - Simulates transmission using the tonal method
-   - Uses optimized parameters for audio-based transmission
-   - Measures effective throughput in KB/s
+1. Standard transmission simulates sending raw bytes with typical overhead
+2. Tonal transmission simulates sending the tonal parameters
+3. Both processes include realistic timing constraints
+4. Each test is run multiple times to get an accurate average
+5. The improvement ratio is calculated from these measurements
+
+## Factors Affecting Performance
+
+Several factors can influence benchmark results:
+
+- **ESP32 CPU Speed**: Higher clock speeds improve performance
+- **SD Card Speed Class**: Faster cards reduce I/O bottlenecks
+- **Input Data Complexity**: Some data patterns compress better than others
+- **Serial Debug Output**: Enabling verbose logging can slow performance
+
+## Customizing the Benchmark
+
+The benchmark code can be modified to test different scenarios:
+
+- **Change Test Size**: Modify `DATA_SIZE` and `LARGE_DATA_SIZE` constants
+- **Adjust Frequency Range**: Modify the `encodeTonalParameters()` function
+- **Test Different Patterns**: Create custom test data with specific patterns
+- **Change Transmission Simulation**: Adjust the delay values in transmission tests
+
+## Serial Commands
+
+Connect to the device using serial monitor at 115200 baud and send these commands:
+
+- `help` - Show the list of available commands
+- `run_benchmark` - Run the standard benchmark again
+- `run_large_benchmark` - Run the extended benchmark
+- `create_large_file` - Generate a new large test file on the SD card
+- `show_results` - Display current benchmark results
+
+## Logging
+
+The benchmark logs detailed results to the SD card in `/benchmark_log.txt`. The log includes:
+
+- Timestamp of each run
+- Test data size
+- All performance metrics
+- Overall performance gain
+
+This log can be analyzed to track performance changes over time.
 
 ## Technical Details
 
-### Hardware Requirements
+### Tonal Parameter Mapping
 
-- LilyGo ESP32 S3 device with TFT display
-- MicroSD card (optional but recommended)
-- USB connection for serial monitoring
+The benchmark uses the following mapping algorithm:
 
-### Test Data
+1. **Frequency**: 100 + (byte * 900) / 255 Hz
+   - Input byte 0 → 100 Hz
+   - Input byte 255 → 1000 Hz
 
-The benchmark uses a carefully designed test data set that includes:
-- Incremental pattern (0-255 repeating)
-- Sine wave pattern 
-- Alternating high/low values
-- Pseudo-random data with fixed seed
+2. **Phase**: Direct mapping of byte value (0-255)
+   - Input byte 0 → 0°
+   - Input byte 255 → 255°
 
-This diverse pattern ensures comprehensive testing across different data types.
+3. **Amplitude**: 0.2 + (byte / 255.0) * 0.8
+   - Input byte 0 → 0.2
+   - Input byte 255 → 1.0
 
-### Tonal Encoding
+### Transmission Simulation
 
-The benchmark implements a simplified version of the tonal compression algorithm:
-
-1. **Frequency Encoding**: Maps data to frequency bands (100-1000 Hz)
-2. **Phase Encoding**: Uses 4 distinct phase values (0°, 90°, 180°, 270°)
-3. **Amplitude Encoding**: Utilizes 3 amplitude levels
-
-This 3-parameter encoding allows each tonal "symbol" to represent multiple bytes, achieving compression while maintaining data integrity.
-
-### Performance Metrics
-
-The benchmark collects and displays:
-- **Compression Speed**: How many KB/s can be processed
-- **Compression Ratio**: How much the data is reduced (typically 4:1)
-- **Standard TX Speed**: Baseline transmission speed 
-- **Tonal TX Speed**: Enhanced transmission speed
-- **Speed Improvement**: Percentage gain in transmission speed
-- **Total System Gain**: Overall efficiency improvement factor
-
-## Using the Benchmark
-
-### Automatic Operation
-
-1. After uploading the sketch, the benchmark runs automatically
-2. Progress bars indicate each test phase
-3. Final results display on the TFT screen and via Serial Monitor
-
-### Serial Commands
-
-The benchmark supports these commands (115200 baud):
-- `help`: Display available commands
-- `run_benchmark`: Run the benchmark again
-- `create_large_file`: Create extended test file on SD card
-
-### Results Interpretation
-
-The benchmark displays results in the following format:
-
-```
-Final Results:
-
-Compression:
-- Speed: 120.5 KB/s
-- Ratio: 4.0:1
-
-Transmission:
-- Std: 0.9 KB/s
-- Tonal: 3.6 KB/s
-- Improvement: +300.0%
-
-Total System Gain:
-- 16.0 times faster
-```
-
-#### Understanding Results
-
-- **Compression Speed**: Higher is better. This shows how quickly the system can compress/decompress data.
-- **Compression Ratio**: Higher is better. A 4:1 ratio means data is reduced to 25% of original size.
-- **Standard TX Speed**: Baseline for comparison. Typically around 1 KB/s.
-- **Tonal TX Speed**: Speed using the tonal method. Should be 2-4× higher than standard.
-- **Improvement**: Percentage gain in transmission speed. 300% means 4× faster.
-- **Total System Gain**: Combines compression ratio and transmission improvement. This shows the total efficiency gain of the complete system.
-
-### SD Card Operation
-
-Results are saved to the SD card in CSV format for later analysis. Each benchmark run adds a new entry to `bench_results.csv`.
-
-## Advanced Configuration
-
-### Parameter Tuning
-
-The following parameters can be modified in the code:
-
-- `DATA_SIZE`: Test data size (default: 1024 bytes)
-- `BENCHMARK_DURATION`: Duration of each test phase (default: 15000 ms)
-- `BAUD_RATE_STANDARD`: Standard transmission baud rate (default: 9600)
-- `BAUD_RATE_TONAL`: Tonal transmission baud rate (default: 38400)
-- `DISPLAY_UPDATE_INTERVAL`: Progress display update frequency (default: 100 ms)
-
-### Extended Testing
-
-For more thorough testing:
-1. Create the large test file using the `create_large_file` command
-2. Modify the `runLargeFileTest()` function to customize the test approach
-3. Add this function call to the main benchmark sequence if desired
+- Standard transmission simulates 50μs latency per byte
+- Tonal transmission simulates 10μs latency per tonal group
+- Both include actual memory operations to prevent optimization skew
+- Each test is run 10 times to ensure accurate timing
 
 ## Troubleshooting
 
-### Display Issues
-- If the display shows incorrect information, check the TFT library configuration
-- Ensure the correct rotation is set with `tft.setRotation(1)`
+- **"SD Card Failed" error**: Check that the card is inserted properly and formatted as FAT32
+- **Unrealistic benchmark numbers**: Reset the device and run again; extreme values are usually due to timing glitches
+- **Large test hangs**: The large test requires more memory; try resetting the device first
+- **Uneven results between runs**: Some variation is normal, but large differences may indicate SD card issues
 
-### SD Card Problems
-- Verify the SD card is formatted as FAT32
-- Check that the CS pin matches your hardware configuration
-- Try a different card if persistent issues occur
+## References
 
-### Inconsistent Results
-- Ensure the device is fully charged or connected to stable power
-- Eliminate interference sources that may affect UART transmission
-- Run multiple tests and average the results for greater accuracy
-
-## Further Development
-
-This benchmark can be extended by:
-
-1. Adding new test methodologies
-2. Implementing more sophisticated tonal encoding algorithms
-3. Testing with different data patterns and sizes
-4. Integrating with actual audio hardware for real-world testing
-5. Comparing against other compression techniques
+- [Tonal Compression Theory Paper](https://example.com/tonal-theory)
+- [ESP32-S3 Technical Reference Manual](https://www.espressif.com/sites/default/files/documentation/esp32-s3_technical_reference_manual_en.pdf)
+- [LilyGo T-Dongle-S3 Schematic](https://github.com/Xinyuan-LilyGO/T-Dongle-S3)

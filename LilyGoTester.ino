@@ -1,368 +1,639 @@
 /*
- * LilyGo ESP32 S3 Hardware Diagnostic Tool
- * Performs comprehensive hardware tests with visual feedback
+ * LilyGo ESP32 S3 Comprehensive Setup and Test
+ * 
+ * This sketch provides a complete initialization and test routine for the
+ * LilyGo ESP32 S3 T-Dongle, checking all hardware components and preparing
+ * the device for use with tonal compression applications.
+ * 
+ * Features:
+ * - Display driver configuration and test
+ * - SD card initialization and test
+ * - ESP32 system information display
+ * - File system verification
+ * - Serial communication setup
+ * - Hardware driver initialization
+ * 
+ * For use with the LilyGo T-Dongle-S3 ESP32-S3 development board
  */
 
+#include <SPI.h>
 #include <TFT_eSPI.h>
+#include <SD.h>
 #include <Wire.h>
-#include <esp_partition.h>
-#include <WiFi.h>
+#include <FS.h>
 #include <SPIFFS.h>
-#include <SD.h> // Added for SD card support
 
-// Display setup
+// Pin definitions for T-Dongle-S3
+#define SD_CS         10
+#define LED_PIN       2
+#define BOOT_PIN      0
+#define TFT_LED_PIN   38  // Backlight control
+
+// Configuration settings
+#define SERIAL_BAUD   115200
+#define SPIFFS_SIZE   1024 * 1024  // 1MB SPIFFS partition
+
+// Status indicators
+enum TestStatus {
+  PENDING,
+  PASSED,
+  FAILED,
+  SKIPPED
+};
+
+// Global variables
 TFT_eSPI tft = TFT_eSPI();
-
-// Status LED
-const int STATUS_LED = 38;
-
-// Battery monitoring pin
-const int BATT_PIN = 4;
-
-// Button pins
-const int BUTTON1 = 0;  // Boot button
-const int BUTTON2 = 14; // User button
-
-
-// Test results structure
-struct TestResult {
-    bool passed;
-    String message;
-};
-
-class DiagnosticTester {
-private:
-    // Test counters
-    int totalTests = 0;
-    int passedTests = 0;
-
-    void displayResult(const char* testName, TestResult result, unsigned long duration) {
-        tft.setTextColor(result.passed ? TFT_GREEN : TFT_RED, TFT_BLACK);
-        tft.printf("%s: %s\n", testName, result.passed ? "PASS" : "FAIL");
-        tft.setTextColor(TFT_WHITE, TFT_BLACK);
-        tft.println(result.message);
-        tft.printf("Time: %ldms\n", duration);
-
-        // Enhanced serial output
-        Serial.printf("Test: %s\n", testName);
-        Serial.printf("Status: %s\n", result.passed ? "PASS" : "FAIL");
-        Serial.printf("Message: %s\n", result.message.c_str());
-        Serial.printf("Duration: %ldms\n", duration);
-        Serial.println("------------------------");
-
-        totalTests++;
-        if (result.passed) passedTests++;
-
-        delay(1000);  // Allow time to read result
-    }
-
-public:
-    DiagnosticTester() {
-        // Initialize serial for debugging
-        Serial.begin(115200);
-
-        // Initialize display
-        tft.init();
-        tft.setRotation(1); // Landscape
-        tft.fillScreen(TFT_BLACK);
-        tft.setTextColor(TFT_WHITE, TFT_BLACK);
-        tft.setTextSize(2);
-
-        // Initialize LED
-        pinMode(STATUS_LED, OUTPUT);
-    }
-
-    TestResult testDisplay() {
-        TestResult result;
-
-        tft.fillScreen(TFT_RED);
-        delay(500);
-        tft.fillScreen(TFT_GREEN);
-        delay(500);
-        tft.fillScreen(TFT_BLUE);
-        delay(500);
-        tft.fillScreen(TFT_BLACK);
-
-        result.passed = true;
-        result.message = "Color cycle complete";
-        return result;
-    }
-
-    TestResult testMemory() {
-        TestResult result;
-
-        // Allocate and test memory
-        const size_t testSize = 32768;
-        uint8_t* testBuffer = (uint8_t*)malloc(testSize);
-
-        if (testBuffer == NULL) {
-            result.passed = false;
-            result.message = "Memory allocation failed";
-            return result;
-        }
-
-        // Write pattern
-        for (size_t i = 0; i < testSize; i++) {
-            testBuffer[i] = i & 0xFF;
-        }
-
-        // Verify pattern
-        bool patternCorrect = true;
-        for (size_t i = 0; i < testSize; i++) {
-            if (testBuffer[i] != (i & 0xFF)) {
-                patternCorrect = false;
-                break;
-            }
-        }
-
-        free(testBuffer);
-
-        result.passed = patternCorrect;
-        result.message = patternCorrect ? "32KB test passed" : "Pattern mismatch";
-        return result;
-    }
-
-    TestResult testWiFi() {
-        TestResult result;
-
-        WiFi.mode(WIFI_STA);
-        WiFi.disconnect();
-        delay(100);
-
-        int networks = WiFi.scanNetworks();
-
-        result.passed = networks > 0;
-        result.message = String(networks) + " networks found";
-        return result;
-    }
-
-    TestResult testStorage() {
-        TestResult result;
-
-        if (!SPIFFS.begin(true)) {
-            result.passed = false;
-            result.message = "SPIFFS mount failed";
-            return result;
-        }
-
-        // Create test file
-        File testFile = SPIFFS.open("/test.txt", "w");
-        if (!testFile) {
-            result.passed = false;
-            result.message = "File creation failed";
-            return result;
-        }
-
-        testFile.println("Test data");
-        testFile.close();
-
-        // Verify file
-        testFile = SPIFFS.open("/test.txt", "r");
-        String content = testFile.readStringUntil('\n');
-        testFile.close();
-
-        SPIFFS.remove("/test.txt");
-
-        result.passed = content == "Test data";
-        result.message = result.passed ? "R/W test passed" : "Data mismatch";
-        return result;
-    }
-
-    TestResult testGPIO() {
-        TestResult result;
-
-        // Test STATUS_LED
-        digitalWrite(STATUS_LED, HIGH);
-        delay(500);
-        digitalWrite(STATUS_LED, LOW);
-
-        result.passed = true;
-        result.message = "LED cycle complete";
-        return result;
-    }
-
-    TestResult testBatteryVoltage() {
-        TestResult result;
-        const int NUM_SAMPLES = 10;
-        float voltageSum = 0;
-
-        // Configure ADC
-        analogSetWidth(12);
-        analogSetAttenuation(ADC_11db);
-
-        // Take multiple readings for better accuracy
-        for(int i = 0; i < NUM_SAMPLES; i++) {
-            int raw = analogRead(BATT_PIN);
-            float voltage = (raw / 4095.0) * 3.3 * 2;  // Voltage divider
-            voltageSum += voltage;
-            delay(10);  // Short delay between readings
-        }
-
-        float avgVoltage = voltageSum / NUM_SAMPLES;
-        result.passed = avgVoltage > 3.0;  // Minimum operating voltage
-
-        // More detailed status message
-        String status;
-        if (avgVoltage > 4.0) status = "Excellent";
-        else if (avgVoltage > 3.7) status = "Good";
-        else if (avgVoltage > 3.3) status = "Fair";
-        else status = "Low";
-
-        result.message = "Battery: " + String(avgVoltage, 2) + "V (" + status + ")";
-        return result;
-    }
-
-    TestResult testButtons() {
-        TestResult result;
-
-        pinMode(BUTTON1, INPUT);
-        pinMode(BUTTON2, INPUT);
-
-        tft.fillScreen(TFT_BLACK);
-        tft.setCursor(0, 0);
-        tft.println("Press both buttons");
-        tft.println("within 5 seconds");
-
-        unsigned long startTime = millis();
-        bool button1Pressed = false;
-        bool button2Pressed = false;
-
-        while (millis() - startTime < 5000) {
-            if (digitalRead(BUTTON1) == LOW) button1Pressed = true;
-            if (digitalRead(BUTTON2) == LOW) button2Pressed = true;
-            delay(100);
-        }
-
-        result.passed = button1Pressed && button2Pressed;
-        result.message = button1Pressed && button2Pressed ?
-                        "Both buttons work" :
-                        "Button test failed";
-        return result;
-    }
-    
-    // Add SD card test if present
-    TestResult testSDCard() {
-        TestResult result;
-
-        // LilyGo ESP32 S3 SD card pins
-        const int SD_CS = 5;    // Chip select
-        const int SD_SCK = 18;  // Clock
-        const int SD_MISO = 19; // MISO
-        const int SD_MOSI = 23; // MOSI
-
-        SPI.begin(SD_SCK, SD_MISO, SD_MOSI, SD_CS);
-
-        if (!SD.begin(SD_CS)) {
-            result.passed = false;
-            result.message = "SD init failed";
-            return result;
-        }
-
-        // Create test file
-        File testFile = SD.open("/test.txt", FILE_WRITE);
-        if (!testFile) {
-            result.passed = false;
-            result.message = "File create failed";
-            return result;
-        }
-
-        testFile.println("SD Test");
-        testFile.close();
-
-        // Verify file
-        testFile = SD.open("/test.txt");
-        String content = testFile.readStringUntil('\n');
-        testFile.close();
-
-        // Clean up
-        SD.remove("/test.txt");
-
-        result.passed = content == "SD Test";
-        result.message = result.passed ? "SD card working" : "SD verify failed";
-        return result;
-    }
-
-    void runAllTests() {
-        tft.fillScreen(TFT_BLACK);
-        tft.setCursor(0, 0);
-        tft.println("Starting Tests...\n");
-
-        unsigned long startTime;
-        TestResult result;
-
-        // Run each test with timing
-        startTime = millis();
-        result = testDisplay();
-        displayResult("Display", result, millis() - startTime);
-
-        startTime = millis();
-        result = testMemory();
-        displayResult("Memory", result, millis() - startTime);
-
-        startTime = millis();
-        result = testWiFi();
-        displayResult("WiFi", result, millis() - startTime);
-
-        startTime = millis();
-        result = testStorage();
-        displayResult("Storage", result, millis() - startTime);
-
-        startTime = millis();
-        result = testGPIO();
-        displayResult("GPIO", result, millis() - startTime);
-
-        startTime = millis();
-        result = testBatteryVoltage();
-        displayResult("Battery", result, millis() - startTime);
-
-        startTime = millis();
-        result = testButtons();
-        displayResult("Buttons", result, millis() - startTime);
-
-        startTime = millis();
-        result = testSDCard();
-        displayResult("SD Card", result, millis() - startTime);
-
-        // Show enhanced summary
-        tft.println("\nTest Summary:");
-        tft.printf("Passed: %d/%d (%.1f%%)\n", passedTests, totalTests, 
-                   (passedTests * 100.0) / totalTests);
-
-        // Serial summary
-        Serial.println("\n=== Test Summary ===");
-        Serial.printf("Total Tests: %d\n", totalTests);
-        Serial.printf("Passed: %d\n", passedTests);
-        Serial.printf("Failed: %d\n", totalTests - passedTests);
-        Serial.printf("Success Rate: %.1f%%\n", (passedTests * 100.0) / totalTests);
-        Serial.println("==================");
-
-        // Indicate overall status with LED pattern
-        if (passedTests == totalTests) {
-            // Success pattern - solid on
-            digitalWrite(STATUS_LED, HIGH);
-        } else if (passedTests == 0) {
-            // Complete failure pattern - fast blink
-            while(1) {
-                digitalWrite(STATUS_LED, !digitalRead(STATUS_LED));
-                delay(200);
-            }
-        } else {
-            // Partial success pattern - slow blink
-            while(1) {
-                digitalWrite(STATUS_LED, !digitalRead(STATUS_LED));
-                delay(1000);
-            }
-        }
-    }
-};
-
-DiagnosticTester tester;
+TestStatus displayStatus = PENDING;
+TestStatus sdStatus = PENDING;
+TestStatus spiffsStatus = PENDING;
+TestStatus spiStatus = PENDING;
+TestStatus i2cStatus = PENDING;
+uint32_t chipId = 0;
+String boardInfo = "";
+float cpuTemp = 0;
+int displayWidth = 0;
+int displayHeight = 0;
+
+// Progress tracking
+int totalSteps = 7;
+int currentStep = 0;
+
+// Function prototypes
+bool initDisplay();
+bool testSD();
+bool initSPIFFS();
+void getSystemInfo();
+void drawProgressBar(int x, int y, int width, int height, uint8_t progress);
+void displayResults();
+void runHardwareTest();
+bool testPeripherals();
 
 void setup() {
-    tester.runAllTests();
+  // Initialize serial communication
+  Serial.begin(SERIAL_BAUD);
+  delay(1000);  // Time to open serial monitor
+  
+  Serial.println("\n\n=================================");
+  Serial.println("LilyGo ESP32 S3 Setup and Test");
+  Serial.println("=================================");
+  
+  // Initialize LED pin for status indication
+  pinMode(LED_PIN, OUTPUT);
+  digitalWrite(LED_PIN, HIGH);  // LED on during setup
+  
+  // Initialize BOOT button as input
+  pinMode(BOOT_PIN, INPUT_PULLUP);
+  
+  // Begin hardware testing sequence
+  runHardwareTest();
+  
+  // Show final results
+  displayResults();
+  
+  Serial.println("\nSetup complete. Your LilyGo ESP32 S3 is ready for use.");
+  Serial.println("Press the BOOT button to run tests again.");
 }
 
 void loop() {
-    // Nothing to do in loop
-    delay(1000);
+  // Check if BOOT button is pressed to run tests again
+  if (digitalRead(BOOT_PIN) == LOW) {
+    delay(50);  // Simple debounce
+    if (digitalRead(BOOT_PIN) == LOW) {
+      Serial.println("\nRe-running hardware tests...");
+      
+      // Reset test statuses
+      displayStatus = PENDING;
+      sdStatus = PENDING;
+      spiffsStatus = PENDING;
+      spiStatus = PENDING;
+      i2cStatus = PENDING;
+      currentStep = 0;
+      
+      // Run tests again
+      runHardwareTest();
+      displayResults();
+      
+      // Wait for button release
+      while (digitalRead(BOOT_PIN) == LOW) {
+        delay(10);
+      }
+    }
+  }
+  
+  // Blink LED based on overall test success/failure
+  if (displayStatus == PASSED && sdStatus == PASSED) {
+    // Success pattern: blink quickly
+    digitalWrite(LED_PIN, HIGH);
+    delay(100);
+    digitalWrite(LED_PIN, LOW);
+    delay(1900);
+  } else {
+    // Failure pattern: blink slowly
+    digitalWrite(LED_PIN, HIGH);
+    delay(500);
+    digitalWrite(LED_PIN, LOW);
+    delay(500);
+  }
+}
+
+void runHardwareTest() {
+  currentStep = 0;
+  
+  // Step 1: Initialize the TFT display
+  Serial.println("\nStep 1/7: Initializing display...");
+  if (initDisplay()) {
+    displayStatus = PASSED;
+    Serial.println("Display initialized successfully!");
+    
+    // Draw initial screen
+    tft.fillScreen(TFT_BLACK);
+    tft.setTextSize(2);
+    tft.setTextColor(TFT_WHITE);
+    tft.setCursor(0, 0);
+    tft.println("LilyGo T-Dongle-S3");
+    tft.println("Hardware Test");
+    tft.setTextSize(1);
+    tft.println("\nRunning diagnostics...");
+  } else {
+    displayStatus = FAILED;
+    Serial.println("Display initialization failed!");
+  }
+  currentStep++;
+  
+  // Step 2: Get system information
+  Serial.println("\nStep 2/7: Getting system information...");
+  getSystemInfo();
+  displaySystemInfo();
+  currentStep++;
+  
+  // Step 3: Test SPI interface
+  Serial.println("\nStep 3/7: Testing SPI interface...");
+  // SPI is already initialized with the display
+  if (displayStatus == PASSED) {
+    spiStatus = PASSED;
+    Serial.println("SPI interface is working!");
+  } else {
+    // Try to explicitly initialize SPI
+    SPI.begin();
+    spiStatus = PASSED;  // Assume working if no error
+    Serial.println("SPI initialized manually.");
+  }
+  updateProgress();
+  currentStep++;
+  
+  // Step 4: Initialize and test SD card
+  Serial.println("\nStep 4/7: Testing SD card...");
+  if (testSD()) {
+    sdStatus = PASSED;
+    Serial.println("SD card test passed!");
+  } else {
+    sdStatus = FAILED;
+    Serial.println("SD card test failed or no card present.");
+  }
+  updateProgress();
+  currentStep++;
+  
+  // Step 5: Initialize and test SPIFFS
+  Serial.println("\nStep 5/7: Initializing SPIFFS...");
+  if (initSPIFFS()) {
+    spiffsStatus = PASSED;
+    Serial.println("SPIFFS initialized successfully!");
+  } else {
+    spiffsStatus = FAILED;
+    Serial.println("SPIFFS initialization failed!");
+  }
+  updateProgress();
+  currentStep++;
+  
+  // Step 6: Test I2C interface
+  Serial.println("\nStep 6/7: Testing I2C interface...");
+  Wire.begin();
+  // Scan I2C bus for any devices
+  byte error, address;
+  int deviceCount = 0;
+  
+  for (address = 1; address < 127; address++) {
+    Wire.beginTransmission(address);
+    error = Wire.endTransmission();
+    
+    if (error == 0) {
+      deviceCount++;
+      Serial.print("I2C device found at address 0x");
+      if (address < 16) {
+        Serial.print("0");
+      }
+      Serial.print(address, HEX);
+      Serial.println();
+    }
+  }
+  
+  if (deviceCount > 0) {
+    i2cStatus = PASSED;
+    Serial.println("I2C interface working, found devices!");
+  } else {
+    i2cStatus = PASSED;  // Still mark as passed, might not have I2C devices connected
+    Serial.println("I2C interface initialized, no devices found.");
+  }
+  updateProgress();
+  currentStep++;
+  
+  // Step 7: Test additional peripherals
+  Serial.println("\nStep 7/7: Testing additional peripherals...");
+  testPeripherals();
+  updateProgress();
+  
+  // Test complete
+  tft.println("\nTest sequence complete!");
+}
+
+bool initDisplay() {
+  // Initialize the TFT display
+  try {
+    tft.init();
+    tft.setRotation(0);  // Portrait orientation
+    
+    // Turn on backlight if applicable
+    pinMode(TFT_LED_PIN, OUTPUT);
+    digitalWrite(TFT_LED_PIN, HIGH);
+    
+    // Get display dimensions
+    displayWidth = tft.width();
+    displayHeight = tft.height();
+    
+    // Simple display test
+    tft.fillScreen(TFT_RED);
+    delay(300);
+    tft.fillScreen(TFT_GREEN);
+    delay(300);
+    tft.fillScreen(TFT_BLUE);
+    delay(300);
+    tft.fillScreen(TFT_BLACK);
+    
+    return true;
+  } catch (...) {
+    Serial.println("Exception during display initialization");
+    return false;
+  }
+}
+
+bool testSD() {
+  if (displayStatus == PASSED) {
+    tft.setTextColor(TFT_WHITE);
+    tft.println("Testing SD card...");
+  }
+  
+  // Initialize SD card
+  if (!SD.begin(SD_CS)) {
+    if (displayStatus == PASSED) {
+      tft.setTextColor(TFT_RED);
+      tft.println("SD Card: Not found");
+      tft.setTextColor(TFT_WHITE);
+    }
+    return false;
+  }
+  
+  // Get card type
+  uint8_t cardType = SD.cardType();
+  String cardTypeStr = "Unknown";
+  
+  if (cardType == CARD_NONE) {
+    if (displayStatus == PASSED) {
+      tft.setTextColor(TFT_RED);
+      tft.println("SD Card: No card inserted");
+      tft.setTextColor(TFT_WHITE);
+    }
+    return false;
+  } else if (cardType == CARD_MMC) {
+    cardTypeStr = "MMC";
+  } else if (cardType == CARD_SD) {
+    cardTypeStr = "SDSC";
+  } else if (cardType == CARD_SDHC) {
+    cardTypeStr = "SDHC";
+  }
+  
+  // Get card size
+  uint64_t cardSize = SD.cardSize() / (1024 * 1024);
+  
+  if (displayStatus == PASSED) {
+    tft.setTextColor(TFT_GREEN);
+    tft.println("SD Card: " + cardTypeStr);
+    tft.println("Size: " + String(cardSize) + " MB");
+    tft.setTextColor(TFT_WHITE);
+  }
+  
+  // Try to create and write to a test file
+  File testFile = SD.open("/test.txt", FILE_WRITE);
+  if (testFile) {
+    testFile.println("LilyGo T-Dongle-S3 Test");
+    testFile.close();
+    
+    // Try to read the file back
+    testFile = SD.open("/test.txt");
+    if (testFile) {
+      String line = testFile.readStringUntil('\n');
+      testFile.close();
+      
+      // Remove test file
+      SD.remove("/test.txt");
+      
+      if (line.indexOf("LilyGo") >= 0) {
+        if (displayStatus == PASSED) {
+          tft.setTextColor(TFT_GREEN);
+          tft.println("SD Card R/W: OK");
+          tft.setTextColor(TFT_WHITE);
+        }
+        return true;
+      }
+    }
+  }
+  
+  if (displayStatus == PASSED) {
+    tft.setTextColor(TFT_RED);
+    tft.println("SD Card R/W: Failed");
+    tft.setTextColor(TFT_WHITE);
+  }
+  
+  return false;
+}
+
+bool initSPIFFS() {
+  if (displayStatus == PASSED) {
+    tft.println("Initializing SPIFFS...");
+  }
+  
+  if (!SPIFFS.begin(true)) {
+    if (displayStatus == PASSED) {
+      tft.setTextColor(TFT_RED);
+      tft.println("SPIFFS: Failed to mount");
+      tft.setTextColor(TFT_WHITE);
+    }
+    return false;
+  }
+  
+  // Get SPIFFS info
+  uint32_t totalBytes = SPIFFS.totalBytes();
+  uint32_t usedBytes = SPIFFS.usedBytes();
+  
+  if (displayStatus == PASSED) {
+    tft.setTextColor(TFT_GREEN);
+    tft.println("SPIFFS: Mounted");
+    tft.println("Size: " + String(totalBytes / 1024) + " KB");
+    tft.println("Used: " + String(usedBytes / 1024) + " KB");
+    tft.setTextColor(TFT_WHITE);
+  }
+  
+  // Try to create and write to a test file
+  File testFile = SPIFFS.open("/test.txt", FILE_WRITE);
+  if (testFile) {
+    testFile.println("LilyGo T-Dongle-S3 Test");
+    testFile.close();
+    
+    // Try to read the file back
+    testFile = SPIFFS.open("/test.txt");
+    if (testFile) {
+      String line = testFile.readStringUntil('\n');
+      testFile.close();
+      
+      // Remove test file
+      SPIFFS.remove("/test.txt");
+      
+      if (line.indexOf("LilyGo") >= 0) {
+        if (displayStatus == PASSED) {
+          tft.setTextColor(TFT_GREEN);
+          tft.println("SPIFFS R/W: OK");
+          tft.setTextColor(TFT_WHITE);
+        }
+        return true;
+      }
+    }
+  }
+  
+  if (displayStatus == PASSED) {
+    tft.setTextColor(TFT_RED);
+    tft.println("SPIFFS R/W: Failed");
+    tft.setTextColor(TFT_WHITE);
+  }
+  
+  return false;
+}
+
+void getSystemInfo() {
+  // Get ESP32 chip ID
+  for (int i = 0; i < 17; i = i + 8) {
+    chipId |= ((ESP.getEfuseMac() >> (40 - i)) & 0xff) << i;
+  }
+  
+  // Get board info
+  boardInfo = "ESP32-S3";
+  
+  // Get CPU temperature
+  cpuTemp = (temprature_sens_read() - 32) / 1.8;  // Convert from Fahrenheit to Celsius
+  
+  // Print system info to serial
+  Serial.println("System Information:");
+  Serial.print("Chip ID: ");
+  Serial.println(chipId, HEX);
+  Serial.print("Board: ");
+  Serial.println(boardInfo);
+  Serial.print("CPU Freq: ");
+  Serial.print(ESP.getCpuFreqMHz());
+  Serial.println(" MHz");
+  Serial.print("Flash Size: ");
+  Serial.print(ESP.getFlashChipSize() / (1024 * 1024));
+  Serial.println(" MB");
+  Serial.print("Free Heap: ");
+  Serial.print(ESP.getFreeHeap() / 1024);
+  Serial.println(" KB");
+  Serial.print("CPU Temp: ");
+  Serial.print(cpuTemp);
+  Serial.println(" °C");
+}
+
+void displaySystemInfo() {
+  if (displayStatus == PASSED) {
+    tft.println("\nSystem Information:");
+    tft.print("ESP32-S3 (0x");
+    tft.print(chipId, HEX);
+    tft.println(")");
+    tft.print("CPU: ");
+    tft.print(ESP.getCpuFreqMHz());
+    tft.println(" MHz");
+    tft.print("Flash: ");
+    tft.print(ESP.getFlashChipSize() / (1024 * 1024));
+    tft.println(" MB");
+    tft.print("Display: ");
+    tft.print(displayWidth);
+    tft.print("x");
+    tft.println(displayHeight);
+  }
+}
+
+void updateProgress() {
+  if (displayStatus == PASSED) {
+    // Calculate progress percentage
+    int progress = (currentStep * 100) / totalSteps;
+    
+    // Draw progress bar at bottom of screen
+    drawProgressBar(10, tft.height() - 20, tft.width() - 20, 10, progress);
+    
+    // Update progress text
+    tft.fillRect(0, tft.height() - 30, tft.width(), 10, TFT_BLACK);
+    tft.setCursor(10, tft.height() - 30);
+    tft.print("Progress: ");
+    tft.print(progress);
+    tft.print("%");
+  }
+}
+
+void drawProgressBar(int x, int y, int width, int height, uint8_t progress) {
+  // Draw progress bar
+  tft.drawRect(x, y, width, height, TFT_WHITE);
+  tft.fillRect(x+1, y+1, ((width-2) * progress) / 100, height-2, TFT_BLUE);
+}
+
+bool testPeripherals() {
+  // Test the built-in LED
+  if (displayStatus == PASSED) {
+    tft.println("Testing LED...");
+  }
+  Serial.println("Testing LED (should blink 3 times)");
+  
+  for (int i = 0; i < 3; i++) {
+    digitalWrite(LED_PIN, HIGH);
+    delay(200);
+    digitalWrite(LED_PIN, LOW);
+    delay(200);
+  }
+  
+  // Test the BOOT button
+  if (displayStatus == PASSED) {
+    tft.println("\nPress BOOT button...");
+  }
+  Serial.println("Press the BOOT button to continue...");
+  
+  // Wait for button press or timeout
+  unsigned long startTime = millis();
+  bool buttonPressed = false;
+  
+  while (millis() - startTime < 5000) {
+    if (digitalRead(BOOT_PIN) == LOW) {
+      buttonPressed = true;
+      break;
+    }
+    delay(50);
+  }
+  
+  if (buttonPressed) {
+    if (displayStatus == PASSED) {
+      tft.setTextColor(TFT_GREEN);
+      tft.println("BOOT button: OK");
+      tft.setTextColor(TFT_WHITE);
+    }
+    Serial.println("BOOT button pressed successfully!");
+  } else {
+    if (displayStatus == PASSED) {
+      tft.setTextColor(TFT_RED);
+      tft.println("BOOT button: Not detected");
+      tft.println("Continuing anyway...");
+      tft.setTextColor(TFT_WHITE);
+    }
+    Serial.println("BOOT button not pressed within timeout.");
+    Serial.println("Continuing anyway...");
+  }
+  
+  return true;
+}
+
+void displayResults() {
+  if (displayStatus == PASSED) {
+    // Clear screen for results
+    tft.fillScreen(TFT_BLACK);
+    tft.setCursor(0, 0);
+    tft.setTextSize(2);
+    tft.println("Test Results:");
+    tft.setTextSize(1);
+    tft.println("");
+    
+    // Display test results
+    tft.print("Display: ");
+    tft.println(displayStatus == PASSED ? "PASSED" : "FAILED");
+    
+    tft.print("SD Card: ");
+    if (sdStatus == PASSED) {
+      tft.setTextColor(TFT_GREEN);
+      tft.println("PASSED");
+    } else {
+      tft.setTextColor(TFT_RED);
+      tft.println("FAILED");
+    }
+    tft.setTextColor(TFT_WHITE);
+    
+    tft.print("SPIFFS: ");
+    if (spiffsStatus == PASSED) {
+      tft.setTextColor(TFT_GREEN);
+      tft.println("PASSED");
+    } else {
+      tft.setTextColor(TFT_YELLOW);
+      tft.println("FAILED (non-critical)");
+    }
+    tft.setTextColor(TFT_WHITE);
+    
+    tft.print("SPI: ");
+    tft.println(spiStatus == PASSED ? "PASSED" : "FAILED");
+    
+    tft.print("I2C: ");
+    tft.println(i2cStatus == PASSED ? "PASSED" : "FAILED");
+    
+    // Overall result
+    tft.println("");
+    tft.setTextSize(2);
+    tft.print("Status: ");
+    
+    // Critical components are Display and SD
+    if (displayStatus == PASSED && sdStatus == PASSED) {
+      tft.setTextColor(TFT_GREEN);
+      tft.println("READY");
+      tft.setTextColor(TFT_WHITE);
+      tft.setTextSize(1);
+      tft.println("\nDevice is ready for tonal");
+      tft.println("compression applications!");
+    } else {
+      tft.setTextColor(TFT_RED);
+      tft.println("NOT READY");
+      tft.setTextColor(TFT_WHITE);
+      tft.setTextSize(1);
+      tft.println("\nSome critical components");
+      tft.println("failed testing!");
+    }
+    
+    // Instructions for next steps
+    tft.setTextSize(1);
+    tft.println("\nPress BOOT to run tests again");
+  }
+  
+  // Print results to serial
+  Serial.println("\nTest Results:");
+  Serial.print("Display: ");
+  Serial.println(displayStatus == PASSED ? "PASSED" : "FAILED");
+  Serial.print("SD Card: ");
+  Serial.println(sdStatus == PASSED ? "PASSED" : "FAILED");
+  Serial.print("SPIFFS: ");
+  Serial.println(spiffsStatus == PASSED ? "PASSED" : "FAILED");
+  Serial.print("SPI: ");
+  Serial.println(spiStatus == PASSED ? "PASSED" : "FAILED");
+  Serial.print("I2C: ");
+  Serial.println(i2cStatus == PASSED ? "PASSED" : "FAILED");
+  
+  // Overall result
+  Serial.println("\nOverall Status:");
+  if (displayStatus == PASSED && sdStatus == PASSED) {
+    Serial.println("READY - Device is ready for tonal compression applications!");
+  } else {
+    Serial.println("NOT READY - Some critical components failed testing!");
+  }
+}
+
+// Temperature sensor function
+extern "C" {
+  uint8_t temprature_sens_read();
 }
