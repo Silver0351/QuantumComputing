@@ -61,6 +61,20 @@ This is the option specifically for LilyGo boards. While the T-Display-S3 is sli
    - Click the Upload button in Arduino IDE
    - Release the BOOT button when you see "Connecting..." in the output window
 
+## Serial Port Settings
+
+If you need to check or configure the COM port settings in Device Manager (Windows) or similar tools, use these parameters:
+
+| Parameter | Value |
+|-----------|-------|
+| Bits per second (Baud rate) | 115200 |
+| Data bits | 8 |
+| Parity | None |
+| Stop bits | 1 |
+| Flow control | None |
+
+These settings are standard for ESP32 devices and should be automatically configured when using the Arduino IDE. When opened in a serial terminal, these settings will allow proper communication with the device for debugging and sending commands.
+
 ## Troubleshooting Upload Issues
 
 If you encounter upload problems:
@@ -91,3 +105,16 @@ For both board options:
   - TFT_BL = 38
 
 These pin definitions are already included in the sketch files, so you don't need to modify them.
+
+## Serial Monitor Usage
+
+When using the Serial Monitor in Arduino IDE to communicate with the device:
+
+1. Set the baud rate to 115200 (this matches the setting in the sketch)
+2. Make sure "Both NL & CR" is selected for line ending
+3. After uploading a sketch, wait a few seconds for the device to initialize before opening the Serial Monitor
+4. The benchmark sketch supports several commands via Serial Monitor:
+   - `help` - Display available commands
+   - `run_benchmark` - Run the benchmark tests again
+   - `create_large_file` - Generate a large test file on the SD card
+   - `info` - Display device information
