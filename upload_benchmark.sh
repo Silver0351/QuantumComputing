@@ -1,80 +1,82 @@
 #!/bin/bash
+# Upload Script for Tonal Benchmark System
+# This script helps upload the benchmark to a LilyGo ESP32 S3 device
 
-# Script to prepare and upload the tonal benchmark to a LilyGo ESP32 S3 device
-# This script assumes you have arduino-cli installed and configured
-
-echo "Tonal Compression & Transmission Benchmark Uploader"
-echo "===================================================="
-echo ""
+# Configuration
+BOARD="esp32:esp32:esp32s3"
+PORT=""
+SKETCH="tonal_benchmark.ino"
 
 # Check if arduino-cli is installed
 if ! command -v arduino-cli &> /dev/null; then
-    echo "Error: arduino-cli is not installed or not in your PATH"
-    echo "Please install it from https://arduino.github.io/arduino-cli/latest/installation/"
+    echo "Error: arduino-cli is not installed."
+    echo "Please install it from https://arduino.github.io/arduino-cli/installation/"
     exit 1
 fi
 
-# Check if the sketch file exists
-if [ ! -f "tonal_benchmark.ino" ]; then
-    echo "Error: tonal_benchmark.ino not found in the current directory"
-    exit 1
-fi
+# Function to find ESP32 port
+find_port() {
+    # List all serial ports
+    PORTS=$(arduino-cli board list | grep "ESP32" | awk '{print $1}')
+    
+    if [ -z "$PORTS" ]; then
+        echo "No ESP32 device found. Please connect your LilyGo device."
+        exit 1
+    fi
+    
+    # If multiple ports are found, let the user choose
+    PORT_COUNT=$(echo "$PORTS" | wc -l)
+    if [ $PORT_COUNT -gt 1 ]; then
+        echo "Multiple ESP32 devices found. Please select one:"
+        select PORT_CHOICE in $PORTS; do
+            if [ -n "$PORT_CHOICE" ]; then
+                PORT=$PORT_CHOICE
+                break
+            fi
+        done
+    else
+        PORT=$PORTS
+    fi
+    
+    echo "Using port: $PORT"
+}
 
-# Create a temporary directory for the sketch
-SKETCH_DIR="tonal_benchmark"
-mkdir -p "$SKETCH_DIR"
+# Display header
+echo "========================================"
+echo "  Tonal Benchmark Upload Script"
+echo "========================================"
+echo ""
 
-# Copy the sketch file
-cp tonal_benchmark.ino "$SKETCH_DIR/"
-echo "Sketch file prepared in $SKETCH_DIR directory"
-
-# Install ESP32 board package if needed
-echo "Checking for ESP32 board package..."
+# Check if board package is installed
 if ! arduino-cli core list | grep -q "esp32"; then
     echo "Installing ESP32 board package..."
-    arduino-cli core update-index --additional-urls https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
-    arduino-cli core install esp32:esp32 --additional-urls https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+    arduino-cli core update-index
+    arduino-cli core install esp32:esp32
 fi
 
-# Install required libraries
-echo "Checking for required libraries..."
-if ! arduino-cli lib list | grep -q "TFT_eSPI"; then
-    echo "Installing TFT_eSPI library..."
-    arduino-cli lib install "TFT_eSPI"
+# Find ESP32 port
+find_port
+
+# Compile the sketch
+echo "Compiling sketch..."
+arduino-cli compile --fqbn $BOARD $SKETCH
+if [ $? -ne 0 ]; then
+    echo "Error: Compilation failed."
+    exit 1
 fi
 
-# List available ports
-echo ""
-echo "Available serial ports:"
-arduino-cli board list
-
-# Ask for the port to use
-echo ""
-read -p "Enter the port to use (e.g., /dev/ttyUSB0 or COM3): " PORT
-
-# Compile and upload
-echo ""
-echo "Compiling and uploading to LilyGo ESP32 S3..."
-arduino-cli compile --fqbn esp32:esp32:esp32s3 "$SKETCH_DIR" && \
-arduino-cli upload -p "$PORT" --fqbn esp32:esp32:esp32s3 "$SKETCH_DIR"
-
-if [ $? -eq 0 ]; then
-    echo ""
-    echo "Upload successful! The benchmark will start automatically."
-    echo "You can view the serial output at 115200 baud for detailed results."
-else
-    echo ""
-    echo "Upload failed. Please check your connections and try again."
-    echo "Make sure your LilyGo ESP32 S3 is in bootloader mode (press and hold BOOT button while connecting)."
-fi
-
-# Cleanup
-echo ""
-read -p "Clean up temporary files? (y/n): " CLEANUP
-if [ "$CLEANUP" = "y" ] || [ "$CLEANUP" = "Y" ]; then
-    rm -rf "$SKETCH_DIR"
-    echo "Temporary files removed."
+# Upload the sketch
+echo "Uploading to LilyGo device..."
+arduino-cli upload -p $PORT --fqbn $BOARD $SKETCH
+if [ $? -ne 0 ]; then
+    echo "Error: Upload failed."
+    exit 1
 fi
 
 echo ""
-echo "Done!"
+echo "Upload successful!"
+echo "The benchmark should now be running on your LilyGo device."
+echo "Open Serial Monitor at 115200 baud to see detailed results."
+echo ""
+echo "To view serial output, run:"
+echo "arduino-cli monitor -p $PORT"

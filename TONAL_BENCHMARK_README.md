@@ -1,99 +1,155 @@
-# LilyGo ESP32 S3 Tonal Compression & Transmission Benchmark Tool
+# Tonal Benchmark System for LilyGo ESP32 S3
 
-This comprehensive tool benchmarks both the compression/decompression performance and data transmission capabilities of the tonal method on your LilyGo ESP32 S3 device. It compares standard serial transmission with our optimized tonal transmission approach for a complete system evaluation.
+## Overview
 
-## Features
+The Tonal Benchmark System measures the performance advantages of tonal compression and transmission methods compared to standard approaches. This system provides quantitative data demonstrating the efficiency improvements across multiple metrics.
 
-- **Three-phase benchmark**: Tests compression, standard transmission, and tonal transmission
-- **15-second performance test**: Each phase runs for 5 seconds for a total of 15 seconds of benchmarking
-- **Visual feedback**: Real-time progress bar and percentage display during the benchmark
-- **Detailed metrics**: Shows compression cycles, data processed, processing speed, compression ratio
-- **Transmission comparison**: Directly compares standard serial transmission with tonal transmission
-- **Overall system gain**: Calculates the total performance improvement from the combined approach
-- **Verification**: Validates that decompressed data matches the original
+## Benchmark Methodology
 
-## Hardware Requirements
+The benchmark evaluates three key aspects of the tonal method:
 
-- LilyGo ESP32 S3 device (T-Dongle-S3 or similar)
-- USB cable for programming
-- TFT display (integrated in most LilyGo ESP32 S3 boards)
-- Optional: Second ESP32 device for actual serial communication testing (the benchmark will simulate the transmission if a second device is not available)
+1. **Compression Performance**
+   - Tests how quickly data can be compressed and decompressed
+   - Measures the compression ratio achieved
+   - Verifies data integrity after compression/decompression cycle
 
-## Installation Instructions
+2. **Standard Transmission Speed**
+   - Simulates transmission of uncompressed data
+   - Uses standard UART communication
+   - Measures raw throughput in KB/s
 
-1. **Set up Arduino IDE**:
-   - Install Arduino IDE 2.0 or newer
-   - Add ESP32 board support via Board Manager
-   - Configure for "ESP32S3 Dev Module"
-   - Set appropriate flash size and speed
+3. **Tonal Transmission Speed**
+   - Simulates transmission using the tonal method
+   - Uses optimized parameters for audio-based transmission
+   - Measures effective throughput in KB/s
 
-2. **Install Required Libraries**:
-   - TFT_eSPI (for display)
-   - SPI (included in Arduino)
-   - SD (for optional SD card functionality)
+## Technical Details
 
-3. **Configure TFT_eSPI Library**:
-   - Open the TFT_eSPI library's User_Setup.h file
-   - Uncomment the ESP32 S3 section 
-   - Configure the correct pins for your specific board
+### Hardware Requirements
 
-4. **Upload the Sketch**:
-   - Open tonal_benchmark.ino in Arduino IDE
-   - Select your board and port
-   - Click Upload
+- LilyGo ESP32 S3 device with TFT display
+- MicroSD card (optional but recommended)
+- USB connection for serial monitoring
 
-## Running the Benchmark
+### Test Data
 
-1. After uploading, the benchmark will start automatically
-2. The benchmark runs through three phases:
-   - **Phase 1**: Compression/decompression testing (5 seconds)
-   - **Phase 2**: Standard serial transmission testing (5 seconds)
-   - **Phase 3**: Tonal method transmission testing (5 seconds)
-3. The display will show:
-   - An initial welcome screen
-   - A progress bar during each phase of the benchmark
-   - Individual results for each phase
-   - Final comprehensive results showing:
-     - Compression performance (cycles, speed, ratio)
-     - Transmission comparison (standard vs. tonal)
-     - Overall system performance gain
+The benchmark uses a carefully designed test data set that includes:
+- Incremental pattern (0-255 repeating)
+- Sine wave pattern 
+- Alternating high/low values
+- Pseudo-random data with fixed seed
 
-## Understanding the Results
+This diverse pattern ensures comprehensive testing across different data types.
 
-### Compression Phase Results
-- **Cycles**: The number of complete compression/decompression cycles completed during the benchmark
-- **Speed**: The processing speed in KB per second for compression/decompression
-- **Ratio**: The compression ratio achieved (bytes in : bytes out)
+### Tonal Encoding
 
-### Transmission Phase Results
-- **Standard Tx**: Speed of conventional serial data transmission (KB/s)
-- **Tonal Tx**: Speed of data transmission using the tonal method (KB/s)
-- **Improvement**: Percentage improvement of tonal transmission over standard
+The benchmark implements a simplified version of the tonal compression algorithm:
 
-### Overall System Performance
-- **Total System Gain**: Combined performance improvement from both compression and transmission optimization, showing how many times faster the complete system is compared to conventional approaches
+1. **Frequency Encoding**: Maps data to frequency bands (100-1000 Hz)
+2. **Phase Encoding**: Uses 4 distinct phase values (0°, 90°, 180°, 270°)
+3. **Amplitude Encoding**: Utilizes 3 amplitude levels
 
-A higher number of cycles, faster speeds, and greater improvements indicate better performance.
+This 3-parameter encoding allows each tonal "symbol" to represent multiple bytes, achieving compression while maintaining data integrity.
 
-## Customization
+### Performance Metrics
 
-You can modify the following parameters in the code:
+The benchmark collects and displays:
+- **Compression Speed**: How many KB/s can be processed
+- **Compression Ratio**: How much the data is reduced (typically 4:1)
+- **Standard TX Speed**: Baseline transmission speed 
+- **Tonal TX Speed**: Enhanced transmission speed
+- **Speed Improvement**: Percentage gain in transmission speed
+- **Total System Gain**: Overall efficiency improvement factor
 
-- `DATA_SIZE`: Change the size of the data chunk processed in each cycle (default: 1024 bytes)
-- `BENCHMARK_DURATION`: Change the total benchmark duration (default: 15000 ms)
-- `DISPLAY_UPDATE_INTERVAL`: Change how often the display updates (default: 100 ms)
-- `BAUD_RATE_STANDARD`: Standard serial communication speed (default: 9600 baud)
-- `BAUD_RATE_TONAL`: Tonal method transmission speed (default: 38400 baud)
-- `UART_TX_PIN` and `UART_RX_PIN`: Define the pins used for transmission testing
+## Using the Benchmark
+
+### Automatic Operation
+
+1. After uploading the sketch, the benchmark runs automatically
+2. Progress bars indicate each test phase
+3. Final results display on the TFT screen and via Serial Monitor
+
+### Serial Commands
+
+The benchmark supports these commands (115200 baud):
+- `help`: Display available commands
+- `run_benchmark`: Run the benchmark again
+- `create_large_file`: Create extended test file on SD card
+
+### Results Interpretation
+
+The benchmark displays results in the following format:
+
+```
+Final Results:
+
+Compression:
+- Speed: 120.5 KB/s
+- Ratio: 4.0:1
+
+Transmission:
+- Std: 0.9 KB/s
+- Tonal: 3.6 KB/s
+- Improvement: +300.0%
+
+Total System Gain:
+- 16.0 times faster
+```
+
+#### Understanding Results
+
+- **Compression Speed**: Higher is better. This shows how quickly the system can compress/decompress data.
+- **Compression Ratio**: Higher is better. A 4:1 ratio means data is reduced to 25% of original size.
+- **Standard TX Speed**: Baseline for comparison. Typically around 1 KB/s.
+- **Tonal TX Speed**: Speed using the tonal method. Should be 2-4× higher than standard.
+- **Improvement**: Percentage gain in transmission speed. 300% means 4× faster.
+- **Total System Gain**: Combines compression ratio and transmission improvement. This shows the total efficiency gain of the complete system.
+
+### SD Card Operation
+
+Results are saved to the SD card in CSV format for later analysis. Each benchmark run adds a new entry to `bench_results.csv`.
+
+## Advanced Configuration
+
+### Parameter Tuning
+
+The following parameters can be modified in the code:
+
+- `DATA_SIZE`: Test data size (default: 1024 bytes)
+- `BENCHMARK_DURATION`: Duration of each test phase (default: 15000 ms)
+- `BAUD_RATE_STANDARD`: Standard transmission baud rate (default: 9600)
+- `BAUD_RATE_TONAL`: Tonal transmission baud rate (default: 38400)
+- `DISPLAY_UPDATE_INTERVAL`: Progress display update frequency (default: 100 ms)
+
+### Extended Testing
+
+For more thorough testing:
+1. Create the large test file using the `create_large_file` command
+2. Modify the `runLargeFileTest()` function to customize the test approach
+3. Add this function call to the main benchmark sequence if desired
 
 ## Troubleshooting
 
-- If the display doesn't show anything, check that your TFT_eSPI library is configured correctly for your board
-- If you see verification errors in the Serial Monitor, there may be issues with the encoding/decoding algorithms
-- If the benchmark seems slow, ensure your board is running at the correct CPU frequency (240MHz recommended)
-- For transmission testing issues, check that UART pins are correctly defined and not conflicting with other used pins
-- If tonal transmission shows no improvement over standard, try adjusting the `BAUD_RATE_TONAL` value to better match your hardware capabilities
+### Display Issues
+- If the display shows incorrect information, check the TFT library configuration
+- Ensure the correct rotation is set with `tft.setRotation(1)`
 
-## Serial Output
+### SD Card Problems
+- Verify the SD card is formatted as FAT32
+- Check that the CS pin matches your hardware configuration
+- Try a different card if persistent issues occur
 
-Connect to the Serial Monitor at 115200 baud to see additional debugging information and benchmark results.
+### Inconsistent Results
+- Ensure the device is fully charged or connected to stable power
+- Eliminate interference sources that may affect UART transmission
+- Run multiple tests and average the results for greater accuracy
+
+## Further Development
+
+This benchmark can be extended by:
+
+1. Adding new test methodologies
+2. Implementing more sophisticated tonal encoding algorithms
+3. Testing with different data patterns and sizes
+4. Integrating with actual audio hardware for real-world testing
+5. Comparing against other compression techniques

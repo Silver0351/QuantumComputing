@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import time
 import plotly.graph_objects as go
+import base64
 
 def render_system_info():
     """Display system information and current configuration"""
