@@ -340,19 +340,19 @@ def render_downloads_section():
         with col1:
             st.markdown("#### 🐍 Python Package")
             st.markdown("""
-            Complete quantum platform implementation:
-            - Full system integration
-            - Mathematical frameworks
-            - Advanced visualization tools
-            - Multilingual translation system
-            - Cultural context analysis
-            - Spin network integration
-            - Optical Computing Integration
+            Complete tonal compression benchmark suite:
+            - PSRAM configuration utility
+            - Flash mode compatibility tools
+            - ESP32-S3 diagnostic systems
+            - Benchmark data generation
+            - SD card testing utilities
+            - Core debug level settings
+            - Full documentation suite
             """)
             st.download_button(
                 "Download Python Package",
                 data=st.session_state.scan_results['packages']['python'],
-                file_name="quantum_platform_setup.py",
+                file_name="tonal_benchmark_setup.py",
                 mime="application/x-python",
                 key="python_download",
                 use_container_width=True
@@ -361,19 +361,19 @@ def render_downloads_section():
         with col2:
             st.markdown("#### 🪟 Windows Package")
             st.markdown("""
-            Automated system deployment:
-            - Installation scripts
-            - Development tools
-            - Testing frameworks
-            - Documentation suite
-            - Translation components
-            - Visualization tools
-            - Optical Computing Integration
+            Automated ESP32 development environment:
+            - Arduino environment setup
+            - Board configuration utilities
+            - LilyGo device drivers
+            - Flash/PSRAM configuration tools
+            - Benchmark data generators
+            - SD card formatting utilities
+            - Comprehensive documentation
             """)
             st.download_button(
                 "Download Windows Package",
                 data=st.session_state.scan_results['packages']['windows'],
-                file_name="quantum_platform_setup.bat",
+                file_name="tonal_benchmark_setup.bat",
                 mime="application/x-bat",
                 key="windows_download",
                 use_container_width=True
@@ -382,19 +382,19 @@ def render_downloads_section():
         with col3:
             st.markdown("#### 💿 ISO Image")
             st.markdown("""
-            Complete deployment environment:
-            - Boot configuration
-            - System integration
-            - Testing suites
-            - Analysis tools
-            - Language processing
-            - Spin network tools
-            - Optical Computing Integration
+            Complete tonal benchmarking environment:
+            - Pre-installed Arduino IDE
+            - LilyGo ESP32 S3 toolchain
+            - Pre-configured board libraries
+            - TFT_eSPI display drivers
+            - SD card drivers and utilities
+            - Performance analysis tools
+            - Real-time benchmark visualizers
             """)
             st.download_button(
                 "Download ISO Image",
                 data=st.session_state.scan_results['packages']['iso'],
-                file_name="quantum_platform.iso",
+                file_name="tonal_benchmark.iso",
                 mime="application/x-iso9660-image",
                 key="iso_download",
                 use_container_width=True
