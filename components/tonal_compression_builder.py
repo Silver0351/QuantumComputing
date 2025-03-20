@@ -863,7 +863,7 @@ def render_benchmark_section():
         """)
         
         # Generate download link for Arduino sketch
-        sketch_link = get_download_link("tonal_benchmark.ino", "📥 Download Arduino Sketch")
+        sketch_link = get_download_link("tonal_benchmark_fixed.ino", "📥 Download Arduino Sketch (Fixed Version)")
         st.markdown(sketch_link, unsafe_allow_html=True)
         
         st.markdown("""
