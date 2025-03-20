@@ -1,0 +1,88 @@
+#include <TFT_eSPI.h>
+#include <SPI.h>
+
+// Initialize the TFT display
+TFT_eSPI tft = TFT_eSPI();
+
+// Define data size for benchmarking (1 KB chunk)
+#define DATA_SIZE 1024
+uint8_t data[DATA_SIZE];      // Original data
+float amplitude[DATA_SIZE];   // Encoded amplitude values
+int phase[DATA_SIZE];         // Encoded phase values
+
+void setup() {
+  // Initialize the display
+  tft.init();
+  tft.setRotation(1);  // Adjust rotation (0-3) based on your display orientation
+  tft.fillScreen(TFT_BLACK);
+
+  // Generate random data for benchmarking
+  randomSeed(analogRead(0));  // Seed for randomness
+  for (int i = 0; i < DATA_SIZE; i++) {
+    data[i] = random(256);  // Random bytes (0-255)
+  }
+
+  // Start the 15-second benchmark
+  unsigned long startTime = millis();
+  unsigned long duration = 15000;  // 15 seconds in milliseconds
+  int cycles = 0;                  // Number of encode/decode cycles
+  unsigned long lastUpdate = 0;    // Time of last display update
+
+  while (millis() - startTime < duration) {
+    // Encode: Map each byte to amplitude and phase
+    for (int i = 0; i < DATA_SIZE; i++) {
+      amplitude[i] = (data[i] % 16) / 15.0;  // Amplitude: 0 to 1 (4 bits)
+      phase[i] = (data[i] / 16) * 22.5;      // Phase: 0 to 337.5° (4 bits)
+    }
+
+    // Decode: Map amplitude and phase back to byte
+    for (int i = 0; i < DATA_SIZE; i++) {
+      int byte = (int)(phase[i] / 22.5) * 16 + (int)(amplitude[i] * 15);
+      // Optional: Verify byte == data[i] for correctness
+    }
+
+    cycles++;
+
+    // Update progress bar every 100ms to minimize display overhead
+    if (millis() - lastUpdate >= 100) {
+      float progress = (float)(millis() - startTime) / duration;
+      drawProgressBar(progress);
+      lastUpdate = millis();
+    }
+  }
+
+  // Calculate metrics
+  float totalTime = (millis() - startTime) / 1000.0;    // Total time in seconds
+  float totalDataProcessed = cycles * DATA_SIZE;        // Total bytes processed
+  float speed = totalDataProcessed / totalTime;         // Bytes per second
+
+  // Display results
+  tft.fillScreen(TFT_BLACK);
+  tft.setCursor(0, 0);
+  tft.setTextColor(TFT_WHITE);
+  tft.setTextSize(2);
+  tft.println("Benchmark Results");
+  tft.println("");
+  tft.print("Cycles: ");
+  tft.println(cycles);
+  tft.print("Data Processed: ");
+  tft.print(totalDataProcessed / 1024);  // Convert to KB
+  tft.println(" KB");
+  tft.print("Speed: ");
+  tft.print(speed / 1024);               // Convert to KB/s
+  tft.println(" KB/s");
+}
+
+void drawProgressBar(float progress) {
+  int barWidth = tft.width() - 20;    // Width of the progress bar
+  int barHeight = 20;                 // Height of the progress bar
+  int x = 10;                         // X position
+  int y = tft.height() / 2 - barHeight / 2;  // Center vertically
+  tft.drawRect(x, y, barWidth, barHeight, TFT_WHITE);  // Outline
+  int fillWidth = progress * barWidth;  // Fill based on progress
+  tft.fillRect(x, y, fillWidth, barHeight, TFT_GREEN); // Filled portion
+}
+
+void loop() {
+  // Empty loop; benchmark runs once in setup()
+}
