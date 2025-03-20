@@ -118,6 +118,10 @@ If you encounter "PSRAM read error" or "chip not found or not supported" errors:
    - OPI PSRAM works best with OPI Flash modes
    - QSPI PSRAM works best with QIO Flash modes
    - Mismatched combinations may cause detection failures
+   
+   Note: The 80MHz in these settings refers to the SPI bus clock speed for Flash/PSRAM communication.
+   This is separate from WiFi frequency settings (which are controlled by the "CPU Frequency" option
+   set to "240MHz (WiFi)" in both board configurations).
 
 5. Once a sketch uploads successfully with one combination, you can try other combinations for subsequent uploads.
 
