@@ -95,11 +95,21 @@ void setup() {
       tft.println("Test data loaded");
       Serial.println("Using test data from SD card");
     } else {
-      // Generate random data
-      generateRandomData();
+      tft.println("Creating test file");
+      Serial.println("Test data file not found, creating default benchmark file");
       
-      // Save the data to SD card for future use
-      saveTestDataToSD();
+      // Generate default benchmark data
+      createDefaultBenchmarkData();
+      
+      // Load the newly created benchmark data
+      if (loadTestDataFromSD()) {
+        tft.println("Test data loaded");
+        Serial.println("Using created benchmark data");
+      } else {
+        // Fallback to random data if file creation fails
+        generateRandomData();
+        saveTestDataToSD();
+      }
     }
   } else {
     tft.println("No SD card");
@@ -528,6 +538,179 @@ bool saveResultsToSD() {
   return true;
 }
 
+// Create default benchmark data on SD card
+bool createDefaultBenchmarkData() {
+  if (!sdCardAvailable) {
+    Serial.println("SD card not available for benchmark file creation");
+    return false;
+  }
+  
+  Serial.printf("Creating default benchmark file at %s\n", TEST_DATA_FILENAME);
+  
+  // Remove existing file if it exists
+  if (SD.exists(TEST_DATA_FILENAME)) {
+    SD.remove(TEST_DATA_FILENAME);
+  }
+  
+  // Create a new file
+  File dataFile = SD.open(TEST_DATA_FILENAME, FILE_WRITE);
+  if (!dataFile) {
+    Serial.println("Failed to create benchmark file");
+    return false;
+  }
+  
+  // Generate structured benchmark data
+  uint8_t benchData[DATA_SIZE];
+  
+  // First quarter: incremental pattern (0-255 repeating)
+  for (int i = 0; i < DATA_SIZE / 4; i++) {
+    benchData[i] = i % 256;
+  }
+  
+  // Second quarter: sine wave pattern
+  for (int i = DATA_SIZE / 4; i < DATA_SIZE / 2; i++) {
+    // Generate sine wave values mapped to 0-255
+    float angle = (i - DATA_SIZE / 4) * (2 * PI) / 64;
+    benchData[i] = (uint8_t)(127.5 + 127.5 * sin(angle));
+  }
+  
+  // Third quarter: alternating high/low values
+  for (int i = DATA_SIZE / 2; i < 3 * DATA_SIZE / 4; i++) {
+    benchData[i] = (i % 2 == 0) ? 240 : 16;
+  }
+  
+  // Fourth quarter: pseudo-random with fixed seed
+  randomSeed(42);  // Fixed seed for reproducibility
+  for (int i = 3 * DATA_SIZE / 4; i < DATA_SIZE; i++) {
+    benchData[i] = random(256);
+  }
+  
+  // Write the benchmark data
+  dataFile.write(benchData, DATA_SIZE);
+  dataFile.close();
+  
+  // Copy the data to our working buffer
+  memcpy(data, benchData, DATA_SIZE);
+  
+  Serial.println("Default benchmark data created and saved to SD card");
+  return true;
+}
+
+// Create a large test file for extended benchmarking
+// This function can be called manually from setup or loop when needed
+bool createLargeTestFile() {
+  if (!sdCardAvailable) {
+    Serial.println("SD card not available for large test file creation");
+    return false;
+  }
+  
+  tft.fillScreen(TFT_BLACK);
+  tft.setCursor(0, 0);
+  tft.setTextSize(2);
+  tft.println("Creating large");
+  tft.println("test file...");
+  
+  Serial.printf("Creating large test file (%d KB) at %s\n", LARGE_TEST_FILE_SIZE / 1024, LARGE_TEST_FILENAME);
+  
+  // Remove existing file if it exists
+  if (SD.exists(LARGE_TEST_FILENAME)) {
+    Serial.println("Removing existing large test file");
+    SD.remove(LARGE_TEST_FILENAME);
+  }
+  
+  // Create a new file
+  File dataFile = SD.open(LARGE_TEST_FILENAME, FILE_WRITE);
+  if (!dataFile) {
+    Serial.println("Failed to create large test file");
+    tft.setTextSize(1);
+    tft.println("\nFailed!");
+    return false;
+  }
+  
+  // Write data in chunks to avoid memory issues
+  randomSeed(analogRead(0));  // Seed for randomness
+  const int CHUNK_SIZE = 512;  // Write 512 bytes at a time
+  uint8_t chunk[CHUNK_SIZE];
+  int bytesWritten = 0;
+  int totalChunks = LARGE_TEST_FILE_SIZE / CHUNK_SIZE;
+  
+  tft.setTextSize(1);
+  tft.println("\nProgress:");
+  
+  for (int i = 0; i < totalChunks; i++) {
+    // Generate random data for this chunk
+    for (int j = 0; j < CHUNK_SIZE; j++) {
+      chunk[j] = random(256);
+    }
+    
+    // Write the chunk to file
+    dataFile.write(chunk, CHUNK_SIZE);
+    bytesWritten += CHUNK_SIZE;
+    
+    // Update progress every 4 chunks
+    if (i % 4 == 0) {
+      float progress = (float)bytesWritten / LARGE_TEST_FILE_SIZE;
+      drawProgressBar(progress);
+      
+      tft.setCursor(0, tft.height() - 20);
+      tft.printf("%d KB / %d KB", bytesWritten / 1024, LARGE_TEST_FILE_SIZE / 1024);
+      
+      Serial.printf("Progress: %.1f%% (%d KB written)\n", progress * 100, bytesWritten / 1024);
+    }
+  }
+  
+  dataFile.close();
+  
+  tft.fillScreen(TFT_BLACK);
+  tft.setCursor(0, 0);
+  tft.setTextSize(2);
+  tft.println("Large file");
+  tft.println("created!");
+  tft.setTextSize(1);
+  tft.printf("\n%d KB written to SD", LARGE_TEST_FILE_SIZE / 1024);
+  
+  Serial.printf("Large test file created successfully (%d KB)\n", LARGE_TEST_FILE_SIZE / 1024);
+  delay(2000);
+  
+  return true;
+}
+
 void loop() {
-  // Nothing to do in loop, benchmark runs once in setup
+  // Check for serial commands
+  if (Serial.available() > 0) {
+    String command = Serial.readStringUntil('\n');
+    command.trim();
+    
+    if (command.equals("create_large_file")) {
+      Serial.println("Received command to create large test file");
+      createLargeTestFile();
+    }
+    else if (command.equals("run_benchmark")) {
+      Serial.println("Received command to run benchmark again");
+      // Run the benchmark tests again
+      runCompressionBenchmark();
+      runTransmissionBenchmark(false);  // Standard transmission
+      runTransmissionBenchmark(true);   // Tonal transmission
+      
+      // Display final results
+      displayResults();
+      
+      // Save results to SD card if available
+      if (sdCardAvailable) {
+        saveResultsToSD();
+      }
+    }
+    else if (command.equals("help")) {
+      Serial.println("Available commands:");
+      Serial.println("  create_large_file - Create a large test file for advanced testing");
+      Serial.println("  run_benchmark - Run the benchmark tests again");
+      Serial.println("  help - Show this help message");
+    }
+    else {
+      Serial.println("Unknown command. Type 'help' for available commands.");
+    }
+  }
+  
+  // Sleep to reduce power consumption
+  delay(100);
 }
