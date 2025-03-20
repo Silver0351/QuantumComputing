@@ -870,6 +870,7 @@ def render_benchmark_section():
                     "LilyGo_Complete_Setup.ino",
                     "LilyGoTester.ino", 
                     "FactoryReset.ino",
+                    "LilyGo_PSRAM_Fix.ino",
                     "benchmark_data.bin",
                     "large_test.bin",
                     "TONAL_BENCHMARK_README.md",
@@ -955,6 +956,18 @@ def render_benchmark_section():
         # Generate download link for reset sketch
         reset_link = get_download_link("FactoryReset.ino", "📥 Download Factory Reset Sketch")
         st.markdown(reset_link, unsafe_allow_html=True)
+        
+        st.markdown("""
+        5. **LilyGo_PSRAM_Fix.ino**
+           - PSRAM error fix utility
+           - Resolves "chip not found or not supported" errors
+           - Upload with PSRAM disabled
+           - Special hardware reset sequence
+        """)
+        
+        # Generate download link for PSRAM fix sketch
+        psram_fix_link = get_download_link("LilyGo_PSRAM_Fix.ino", "📥 Download PSRAM Fix Utility")
+        st.markdown(psram_fix_link, unsafe_allow_html=True)
 
         st.markdown("""
         #### Test Data Files

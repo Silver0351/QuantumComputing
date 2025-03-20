@@ -90,6 +90,26 @@ If you encounter upload problems:
    - Release BOOT
    - Start the upload immediately
 
+## Troubleshooting PSRAM Errors
+
+If you encounter "PSRAM read error" or "chip not found or not supported" errors:
+
+1. First, try changing the PSRAM setting:
+   - For ESP32S3 Dev Module: Try changing PSRAM from "OPI PSRAM" to "QSPI PSRAM" or "Disabled"
+   - For LilyGo T-Display-S3: Try changing PSRAM to "Disabled" temporarily
+   
+2. If the error persists, try this combination of settings:
+   - PSRAM: "Disabled"
+   - Flash Mode: "QIO 80MHz" 
+   - Flash Size: "16MB (128Mb)"
+   - Partition Scheme: "Huge APP (3MB No OTA/1MB SPIFFS)"
+   
+3. Once the upload succeeds with these settings, you may be able to re-enable PSRAM in subsequent uploads.
+
+4. Some ESP32-S3 boards have different PSRAM configurations or may not have PSRAM at all. The T-Dongle-S3 should use the QSPI PSRAM setting if available, instead of OPI PSRAM.
+
+5. Another possible solution is to first upload the "FactoryReset.ino" sketch with PSRAM disabled, then try your main sketch with the correct PSRAM setting.
+
 ## Note on SD Card and Display Configuration
 
 For both board options:
