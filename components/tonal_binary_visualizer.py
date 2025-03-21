@@ -716,7 +716,7 @@ def create_esp32_benchmark_visualization() -> go.Figure:
         marker=dict(size=10)
     ))
     
-    # Update layout
+    # Update layout with a better scale
     fig.update_layout(
         title="ESP32 Encoding/Decoding Performance Benchmark (Simulated)",
         xaxis_title="Data Size (KB)",
@@ -726,14 +726,13 @@ def create_esp32_benchmark_visualization() -> go.Figure:
         plot_bgcolor='rgba(0,0,0,0)',   # Transparent plot area
         font=dict(color='white'),
         xaxis=dict(
-            type="log",
             gridcolor='rgba(80,80,80,0.2)',
             zerolinecolor='rgba(80,80,80,0.5)'
         ),
         yaxis=dict(
-            type="log",
             gridcolor='rgba(80,80,80,0.2)',
-            zerolinecolor='rgba(80,80,80,0.5)'
+            zerolinecolor='rgba(80,80,80,0.5)',
+            range=[0, 3.5]  # Set a fixed range for better visualization
         ),
         legend=dict(
             orientation="h",
@@ -745,27 +744,21 @@ def create_esp32_benchmark_visualization() -> go.Figure:
     )
     
     # Add annotations for improvement percentages
-    for i, size in enumerate(data_sizes):
-        if i > 0 and i < len(data_sizes) - 1:
-            continue  # Only show for first and last points
-        
-        standard = standard_times[i]
-        quantum = quantum_times[i]
-        improvement = (standard - quantum) / standard * 100
-        
-        fig.add_annotation(
-            x=size,
-            y=quantum,
-            text=f"{improvement:.1f}% faster",
-            showarrow=True,
-            arrowhead=2,
-            arrowcolor="rgba(255,255,255,0.5)",
-            arrowsize=1,
-            arrowwidth=1,
-            ax=0,
-            ay=-30,
-            font=dict(color="rgba(255,255,255,0.8)")
-        )
+    improvement = (standard_times[0] - quantum_times[0]) / standard_times[0] * 100
+    
+    fig.add_annotation(
+        x=data_sizes[0],
+        y=quantum_times[0],
+        text=f"{improvement:.1f}% faster",
+        showarrow=True,
+        arrowhead=2,
+        arrowcolor="rgba(255,255,255,0.8)",
+        arrowsize=1,
+        arrowwidth=1,
+        ax=0,
+        ay=-30,
+        font=dict(color="rgba(255,255,255,0.9)")
+    )
     
     return fig
 
