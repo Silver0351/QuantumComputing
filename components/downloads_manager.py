@@ -1940,7 +1940,7 @@ pause
             zf.writestr("Sketches/LilyGoTester.ino", """
 /*
  * LilyGo ESP32-S3 Hardware Diagnostic Tool
- * Version: 2.4.0
+ * Version: 3.0.0
  */
 
 #include <TFT_eSPI.h>
