@@ -1,8 +1,14 @@
 """
-Tonal Binary Encoder - Advanced Quantum-Inspired Compression System
+Multi-Dimensional Tonal Binary Encoder - Advanced Quantum-Inspired Compression System
 This module implements a variable-length binary encoding system integrated with
-color/azimuth information for quantum state representation, enabling highly
-efficient data compression for ESP32-S3 embedded systems.
+multiple dimensions of information encoding:
+1. Serial binary data (time domain)
+2. Voltage-level modulation (amplitude domain) for superposition states 
+3. Tonal/frequency modulation (frequency domain) for parallel channels
+4. Color/azimuth mapping (spatial domain) for holographic data representation
+
+This enables exceptionally efficient data compression and parallel transmission
+capabilities optimized for ESP32-S3 embedded systems.
 """
 
 import numpy as np
@@ -15,6 +21,12 @@ class TonalBinaryEncoder:
     This encoder utilizes color gradients and azimuth angles to represent quantum
     states while using variable-length binary codes for character representation,
     eliminating the need for fixed-width encodings and separator characters.
+    
+    The multi-dimensional approach enables:
+    1. Serial binary data transmission through time-domain encoding
+    2. Quantum-like superposition states through voltage-level modulation
+    3. Parallel channels through frequency-domain tonal multiplexing
+    4. Holographic data representation through spatial color mapping
     """
     
     def __init__(self, optimize_for_english=True):
