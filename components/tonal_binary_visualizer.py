@@ -1286,7 +1286,7 @@ def render_tonal_binary_visualizer():
     """)
     
     # Create tabs for different sections
-    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(["Overview", "Encoding System", "Visualization", "Multi-Dimensional", "3D State Space", "Performance"])
+    tab1, tab2, tab3, tab4, tab5 = st.tabs(["Overview", "Encoding System", "Visualization", "Multi-Dimensional", "Performance"])
     
     with tab1:
         st.markdown("""
