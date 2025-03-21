@@ -15,26 +15,47 @@ def create_benchmark_visualization():
     """Create visualization of the tonal compression benchmarking results"""
     # Sample data for visualization
     x = np.linspace(0, 1, 100)
-    standard_y = np.exp(x * 3)
-    tonal_y = np.exp(x * 5)
-    quantum_tonal_y = np.exp(x * 2.2)  # Quantum tonal shows even better performance
     
-    # Create figure
+    # Standard transmission should have the steepest curve (highest time growth)
+    standard_y = np.exp(x * 5)  # Changed from 3 to 5 (was incorrectly assigned to tonal)
+    
+    # Tonal transmission has moderate growth
+    tonal_y = np.exp(x * 3)  # Changed from 5 to 3 (was incorrectly assigned to standard)
+    
+    # Quantum-tonal has the flattest curve (best performance)
+    quantum_tonal_y = np.exp(x * 2.2)
+    
+    # Create figure with dark theme to match the screenshot
     fig = go.Figure()
     
-    # Add traces
-    fig.add_trace(go.Scatter(x=x, y=standard_y, mode='lines', name='Standard Transmission'))
-    fig.add_trace(go.Scatter(x=x, y=tonal_y, mode='lines', name='Tonal Transmission'))
-    fig.add_trace(go.Scatter(x=x, y=quantum_tonal_y, mode='lines', name='Quantum-Tonal Transmission', 
-                             line=dict(color='rgb(148, 0, 211)', width=3)))
+    # Add traces with corrected colors to match the screenshot
+    fig.add_trace(go.Scatter(x=x, y=standard_y, mode='lines', name='Standard Transmission',
+                             line=dict(color='rgb(0, 128, 255)', width=2)))  # Blue
     
-    # Update layout
+    fig.add_trace(go.Scatter(x=x, y=tonal_y, mode='lines', name='Tonal Transmission',
+                             line=dict(color='rgb(180, 180, 180)', width=2)))  # Light gray
+    
+    fig.add_trace(go.Scatter(x=x, y=quantum_tonal_y, mode='lines', name='Quantum-Tonal Transmission', 
+                             line=dict(color='rgb(148, 0, 211)', width=3)))  # Purple
+    
+    # Update layout with darker theme
     fig.update_layout(
         title="Transmission Performance Comparison",
         xaxis_title="Data Size (normalized)",
         yaxis_title="Time (ms)",
         legend_title="Method",
         height=400,
+        paper_bgcolor='rgba(0,0,0,0)',  # Transparent background
+        plot_bgcolor='rgba(0,0,0,0)',   # Transparent plot area
+        font=dict(color='white'),       # White text
+        xaxis=dict(
+            gridcolor='rgba(80,80,80,0.2)',
+            zerolinecolor='rgba(80,80,80,0.5)'
+        ),
+        yaxis=dict(
+            gridcolor='rgba(80,80,80,0.2)',
+            zerolinecolor='rgba(80,80,80,0.5)'
+        )
     )
     
     return fig
