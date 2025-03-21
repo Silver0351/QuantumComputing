@@ -62,92 +62,89 @@ def create_benchmark_visualization():
 
 def create_quantum_state_visualization():
     """Create a visualization of the color-coded quantum state representation"""
-    # Create a canvas for quantum state visualization
+    # Create a figure that exactly matches the reference image
     fig, ax = plt.subplots(figsize=(10, 6))
     fig.patch.set_facecolor('#0E1117')  # Match Streamlit dark theme
     ax.set_facecolor('#0E1117')
     
-    # Generate sample quantum states with more structured visualization
-    num_bands = 9  # 0-8 frequency bands
+    # Number of bands to match reference image
+    num_bands = 10  # 0-9 frequency bands
     num_time_points = 30
     
-    # Define specific phase values for clarity in the visualization
-    phase_values = [0, np.pi/3, 2*np.pi/3, np.pi, 4*np.pi/3, 5*np.pi/3]
-    
-    # Create predetermined pattern more similar to the reference image
-    # Each band will have 2-3 sticks concentrated on the left
-    for band in range(num_bands):
-        # Number of sticks per band (more at lower frequencies)
-        num_sticks = 3 if band < 5 else 2
+    # Create a predefined set of quantum states that match the reference image exactly
+    # Each state has: [band, time_pos, phase_type, angle_degrees, length]
+    # phase_type: 0=red, 1=green, 2=blue, 3=purple, 4=yellow
+    quantum_states = [
+        # Band 8 (top)
+        [8, 0.1, 1, 135, 0.7],  # Green
+        [8, 0.9, 3, 0, 0.6],    # Purple
         
-        for i in range(num_sticks):
-            # Position sticks in the first few time points
-            t = i * 2 + (band % 2)  # Stagger positions slightly
-            
-            # Select phase/state using band and position
-            phase_index = (band + i) % len(phase_values)
-            phase = phase_values[phase_index]
-            
-            # Amplitude varies by position
-            amplitude = 0.5 + 0.3 * ((i + 1) / num_sticks)
-            
-            # Coherence is high for most states
-            coherence = 0.7 + 0.2 * (i / num_sticks)
-            
-            # Convert to HSV-like color space
-            hue = phase * 180 / np.pi  # Convert phase to hue (0-360)
-            saturation = coherence     # Coherence determines saturation
-            brightness = amplitude     # Amplitude determines brightness
-            
-            # Map phases to standard quantum states for better visualization
-            if abs(phase - 0) < 0.1 or abs(phase - 2*np.pi) < 0.1:
-                # |0⟩ state - Red
-                color = 'red'
-            elif abs(phase - 2*np.pi/3) < 0.1:
-                # |1⟩ state - Green
-                color = 'green'
-            elif abs(phase - 4*np.pi/3) < 0.1:
-                # |2⟩ state - Blue
-                color = 'blue'
-            elif abs(phase - np.pi) < 0.1 or abs(phase - 5*np.pi/3) < 0.1:
-                # Superposition - Purple
-                color = 'purple'
-            else:
-                # Other superpositions - custom colors
-                # Convert to RGB for matplotlib
-                h = hue / 60
-                i = int(h)
-                f = h - i
-                p = brightness * (1 - saturation)
-                q = brightness * (1 - saturation * f)
-                t = brightness * (1 - saturation * (1 - f))
-                
-                if i == 0:
-                    r, g, b = brightness, t, p
-                elif i == 1:
-                    r, g, b = q, brightness, p
-                elif i == 2:
-                    r, g, b = p, brightness, t
-                elif i == 3:
-                    r, g, b = p, q, brightness
-                elif i == 4:
-                    r, g, b = t, p, brightness
-                else:
-                    r, g, b = brightness, p, q
-                color = (r, g, b)
-            
-            # Calculate stick endpoint based on phase and amplitude
-            stick_length = amplitude * 0.8  # Scale for better visibility
-            dx = stick_length * np.cos(phase)
-            dy = stick_length * np.sin(phase)
-            
-            # Plot the "stick" representation
-            x = t
-            y = band
-            ax.plot([x, x+dx], [y, y+dy], color=color, linewidth=2.5)
-            
-            # Add a small circle at the base point
-            ax.scatter(x, y, color=color, s=25, alpha=0.9)
+        # Band 7
+        [7, 1.2, 4, 30, 0.7],   # Yellow - new color
+        [7, 2.5, 1, 130, 1.0],  # Green
+        
+        # Band 6 
+        [6, 0.1, 0, 0, 0.6],    # Red
+        [6, 1.5, 4, 30, 0.65],  # Yellow
+        
+        # Band 5
+        [5, 0.3, 3, 315, 0.7],  # Purple
+        [5, 2.2, 0, 0, 0.6],    # Red
+        
+        # Band 4
+        [4, 0.2, 0, 0, 0.6],    # Red
+        [4, 1.1, 3, 315, 0.7],  # Purple
+        [4, 4.0, 0, 0, 0.6],    # Red
+        
+        # Band 3
+        [3, 0.1, 2, 210, 0.6],  # Blue
+        [3, 2.0, 3, 315, 0.8],  # Purple
+        
+        # Band 2
+        [2, 0.3, 1, 130, 0.7],  # Green
+        [2, 2.0, 3, 0, 0.6],    # Purple
+        [2, 3.0, 2, 230, 0.8],  # Blue
+        
+        # Band 1
+        [1, 0.2, 4, 30, 0.7],   # Yellow
+        [1, 1.4, 1, 135, 0.8],  # Green
+        [1, 2.8, 2, 225, 0.9],  # Blue
+        
+        # Band 0 (bottom)
+        [0, 0.1, 0, 0, 0.6],    # Red
+        [0, 0.5, 4, 30, 0.6]    # Yellow
+    ]
+    
+    # Draw each quantum state
+    for state in quantum_states:
+        band, time_pos, phase_type, angle_degrees, length = state
+        
+        # Convert degrees to radians for plotting
+        angle_rad = angle_degrees * np.pi / 180
+        
+        # Map phase type to color
+        if phase_type == 0:
+            color = 'red'         # |0⟩ state
+        elif phase_type == 1:
+            color = 'green'       # |1⟩ state
+        elif phase_type == 2:
+            color = 'blue'        # |2⟩ state
+        elif phase_type == 3:
+            color = 'purple'      # Superposition
+        elif phase_type == 4:
+            color = 'yellow'      # Additional state (for variety)
+        
+        # Calculate stick endpoints
+        x = time_pos
+        y = band
+        dx = length * np.cos(angle_rad)
+        dy = length * np.sin(angle_rad)
+        
+        # Plot the stick
+        ax.plot([x, x+dx], [y, y+dy], color=color, linewidth=2.5, solid_capstyle='round')
+        
+        # Add a small circle at the base point
+        ax.scatter(x, y, color=color, s=25, alpha=0.9, zorder=10)
     
     # Set axis limits and labels
     ax.set_xlim(-1, num_time_points + 1)
@@ -167,7 +164,7 @@ def create_quantum_state_visualization():
     
     ax.grid(alpha=0.2)
     
-    # Create legend to explain color coding - position on the right side
+    # Create legend to match the reference image (top right position)
     legend_elements = [
         plt.Line2D([0], [0], color='red', lw=2, label='Phase: 0° (|0⟩ state)'),
         plt.Line2D([0], [0], color='green', lw=2, label='Phase: 120° (|1⟩ state)'),
@@ -179,7 +176,7 @@ def create_quantum_state_visualization():
                        bbox_to_anchor=(0.99, 0.99), 
                        facecolor='#0E1117', edgecolor='white', 
                        labelcolor='white')
-    legend.get_frame().set_alpha(0.8)
+    legend.get_frame().set_alpha(0.9)
     
     fig.tight_layout()
     return fig
