@@ -682,6 +682,10 @@ def create_esp32_benchmark_visualization() -> go.Figure:
     vl_binary_times = [0.72, 1.44, 2.88, 5.76, 11.52, 23.04, 46.08]  # Variable-length binary (40% improvement)
     quantum_times = [0.48, 0.96, 1.92, 3.84, 7.68, 15.36, 30.72]  # Quantum-tonal with VL binary (60% improvement)
     
+    # Multi-dimensional capabilities (8 voltage levels x 4 tonal channels = 32x parallelism)
+    # Combined with VL binary (2.1x) for a total of 67.2x improvement
+    multi_dim_times = [0.018, 0.036, 0.071, 0.143, 0.286, 0.571, 1.143]  # Multi-dimensional (67.2x improvement)
+    
     # Create figure
     fig = go.Figure()
     
@@ -722,7 +726,17 @@ def create_esp32_benchmark_visualization() -> go.Figure:
         marker=dict(size=10)
     ))
     
-    # Update layout with a better scale
+    # Add multi-dimensional approach
+    fig.add_trace(go.Scatter(
+        x=data_sizes,
+        y=multi_dim_times,
+        mode="lines+markers",
+        name="Multi-Dimensional (8V × 4T)",
+        line=dict(color="rgb(255, 0, 100)", width=4),  # Pink/magenta
+        marker=dict(size=12, symbol="star")
+    ))
+    
+    # Update layout with a better scale and logarithmic y-axis for better visualization
     fig.update_layout(
         title="ESP32 Encoding/Decoding Performance Benchmark (Theoretical)",
         xaxis=dict(
@@ -733,13 +747,13 @@ def create_esp32_benchmark_visualization() -> go.Figure:
             color='white'
         ),
         yaxis=dict(
-            title="Processing Time (ms)",
+            title="Processing Time (ms) - Log Scale",
             gridcolor='rgba(80,80,80,0.2)',
             zerolinecolor='rgba(80,80,80,0.5)',
-            range=[0, 80],  # Updated range to accommodate new values
+            type="log",  # Use logarithmic scale to show the massive improvement
             color='white'
         ),
-        height=500,
+        height=600,  # Increased height for better visibility
         paper_bgcolor='rgba(0,0,0,0)',  # Transparent background
         plot_bgcolor='rgba(0,0,0,0)',   # Transparent plot area
         font=dict(color='white'),
@@ -754,20 +768,37 @@ def create_esp32_benchmark_visualization() -> go.Figure:
     )
     
     # Add annotations for improvement percentages
-    improvement = (standard_times[0] - quantum_times[0]) / standard_times[0] * 100
+    quantum_improvement = (standard_times[6] - quantum_times[6]) / standard_times[6] * 100
     
     fig.add_annotation(
-        x=data_sizes[0],
-        y=quantum_times[0],
-        text=f"{improvement:.1f}% faster",
+        x=data_sizes[6],  # At 64KB point
+        y=quantum_times[6],
+        text=f"{quantum_improvement:.1f}% faster",
         showarrow=True,
         arrowhead=2,
         arrowcolor="rgba(255,255,255,0.8)",
         arrowsize=1,
         arrowwidth=1,
-        ax=0,
+        ax=-50,
         ay=-30,
         font=dict(color="rgba(255,255,255,0.9)")
+    )
+    
+    # Add annotation for multi-dimensional improvement
+    multi_dim_improvement = (standard_times[6] - multi_dim_times[6]) / standard_times[6] * 100
+    
+    fig.add_annotation(
+        x=data_sizes[6],  # At 64KB point
+        y=multi_dim_times[6],
+        text=f"{multi_dim_improvement:.1f}% faster<br>(67.2x throughput)",
+        showarrow=True,
+        arrowhead=2,
+        arrowcolor="rgba(255,0,100,0.8)",
+        arrowsize=1,
+        arrowwidth=2,
+        ax=-80,
+        ay=30,
+        font=dict(color="rgba(255,200,220,1)")
     )
     
     return fig
