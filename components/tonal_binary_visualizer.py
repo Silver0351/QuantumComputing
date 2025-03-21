@@ -724,10 +724,7 @@ def create_esp32_benchmark_visualization() -> go.Figure:
     
     # Update layout with a better scale
     fig.update_layout(
-        title=dict(
-            text="ESP32 Encoding/Decoding Performance Benchmark (Theoretical)",
-            font=dict(color='white')
-        ),
+        title="ESP32 Encoding/Decoding Performance Benchmark (Theoretical)",
         xaxis=dict(
             title="Data Size (KB)",
             gridcolor='rgba(80,80,80,0.2)',
