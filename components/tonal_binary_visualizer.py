@@ -1208,15 +1208,13 @@ def create_multi_dimensional_encoding_visualization(text: str) -> go.Figure:
             gridcolor='rgba(80,80,80,0.2)',
         ),
         yaxis=dict(
-            title="Binary Length (bits)",
-            titlefont=dict(color="#636EFA"),
+            title=dict(text="Binary Length (bits)", font=dict(color="#636EFA")),
             tickfont=dict(color="#636EFA"),
             gridcolor='rgba(80,80,80,0.2)',
             side="left",
         ),
         yaxis2=dict(
-            title="Voltage (V)",
-            titlefont=dict(color="yellow"),
+            title=dict(text="Voltage (V)", font=dict(color="yellow")),
             tickfont=dict(color="yellow"),
             gridcolor='rgba(80,80,80,0.2)',
             anchor="x",
@@ -1226,8 +1224,7 @@ def create_multi_dimensional_encoding_visualization(text: str) -> go.Figure:
             range=[0, 3.5]  # 0-3.3V for ESP32
         ),
         yaxis3=dict(
-            title="Frequency (Hz)",
-            titlefont=dict(color="cyan"),
+            title=dict(text="Frequency (Hz)", font=dict(color="cyan")),
             tickfont=dict(color="cyan"),
             gridcolor='rgba(80,80,80,0.2)',
             anchor="x",
