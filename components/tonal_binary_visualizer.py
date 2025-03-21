@@ -1,7 +1,12 @@
 """
-Tonal Binary Encoding Visualization Component
-This component visualizes the variable-length binary encoding with quantum state
-color integration to demonstrate the efficiency and capabilities of the system.
+Multi-Dimensional Tonal Binary Encoding Visualization Component
+This component visualizes the multi-dimensional encoding system that combines:
+1. Serial binary data (time domain) - Traditional 0/1 bits
+2. Voltage-level modulation (amplitude domain) - Analog voltage values for superposition states 
+3. Tonal/frequency modulation (frequency domain) - Multiple frequency bands for parallel channels
+4. Color/azimuth mapping (spatial domain) - Visual/holographic data representation
+
+This approach enables parallel processing of serial data, significantly increasing efficiency.
 """
 
 import streamlit as st

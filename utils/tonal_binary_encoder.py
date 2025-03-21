@@ -29,18 +29,32 @@ class TonalBinaryEncoder:
     4. Holographic data representation through spatial color mapping
     """
     
-    def __init__(self, optimize_for_english=True):
+    def __init__(self, optimize_for_english=True, voltage_levels=8, tonal_channels=4):
         """
         Initialize the encoder with appropriate character frequencies.
         
         Args:
             optimize_for_english: If True, uses English character frequencies
                                   for optimal encoding. Otherwise, uses uniform.
+            voltage_levels: Number of discrete voltage levels for analog transmission (2-16)
+                           Higher values enable more parallel states but require more precise hardware
+            tonal_channels: Number of frequency bands for tonal multiplexing (1-16)
+                           Higher values enable more parallel transmission but require more bandwidth
         """
         self._encoding_table = {}
         self._decoding_table = {}
         self._azimuth_map = {}
         self._inverse_azimuth_map = {}
+        
+        # Multi-dimensional parameters
+        self._voltage_levels = max(2, min(16, voltage_levels))  # Constrain between 2-16 levels
+        self._tonal_channels = max(1, min(16, tonal_channels))  # Constrain between 1-16 channels
+        
+        # Initialize voltage level mapping (0.0-3.3V for ESP32)
+        self._voltage_map = self._initialize_voltage_levels()
+        
+        # Initialize frequency bands for tonal channels
+        self._frequency_bands = self._initialize_frequency_bands()
         
         # Initialize the encoding tables
         self._initialize_encoding(optimize_for_english)
@@ -99,6 +113,63 @@ class TonalBinaryEncoder:
         # print("Variable-Length Binary Encoding:")
         # for char, code in codes:
         #     print(f"'{char}': {code}")
+    
+    def _initialize_voltage_levels(self):
+        """
+        Initialize voltage level mapping for multi-level signal modulation.
+        Uses ESP32 DAC range (0-3.3V) to represent quantum superposition states.
+        
+        Returns:
+            Dictionary mapping level index to voltage value
+        """
+        voltage_map = {}
+        max_voltage = 3.3  # ESP32 max voltage
+        
+        # Create evenly spaced voltage levels
+        for i in range(self._voltage_levels):
+            # Calculate voltage (leave a small margin at the bottom and top)
+            margin = 0.1  # 0.1V margin for noise tolerance
+            usable_range = max_voltage - (2 * margin)
+            
+            if self._voltage_levels == 1:
+                voltage = max_voltage / 2
+            else:
+                voltage = margin + (i * usable_range / (self._voltage_levels - 1))
+                
+            voltage_map[i] = voltage
+            
+        return voltage_map
+        
+    def _initialize_frequency_bands(self):
+        """
+        Initialize frequency bands for tonal multiplexing.
+        Uses audible frequency range plus some higher frequencies for ESP32.
+        
+        Returns:
+            List of (min_freq, max_freq) tuples defining each band
+        """
+        frequency_bands = []
+        
+        # Define overall frequency range
+        min_freq = 20    # 20Hz lower limit of human hearing
+        max_freq = 16000 # 16kHz upper practical limit for ESP32 DAC
+        
+        # Create logarithmically spaced frequency bands (better matches human perception)
+        log_min = np.log10(min_freq)
+        log_max = np.log10(max_freq)
+        log_step = (log_max - log_min) / self._tonal_channels
+        
+        for i in range(self._tonal_channels):
+            band_min = 10 ** (log_min + (i * log_step))
+            band_max = 10 ** (log_min + ((i + 1) * log_step))
+            
+            # Round to nearest integer Hz
+            band_min = int(round(band_min))
+            band_max = int(round(band_max))
+            
+            frequency_bands.append((band_min, band_max))
+            
+        return frequency_bands
     
     def _initialize_azimuth_mapping(self):
         """
@@ -350,6 +421,145 @@ class TonalBinaryEncoder:
         # Return compression ratio
         return original_size / total_encoded_size
     
+    def encode_multi_dimensional(self, text: str, quantum_states: Optional[List[Tuple[int, int, float]]] = None) -> Dict:
+        """
+        Encode text using all available dimensions: binary, voltage, tonal, and color.
+        
+        This multi-dimensional encoding enables parallel processing of serial data through:
+        1. Binary values (time domain) - Traditional 0/1 bits
+        2. Voltage levels (amplitude domain) - Analog voltage values for superposition representation
+        3. Tonal channels (frequency domain) - Multiple frequency bands for parallel transmission
+        4. Color mapping (spatial domain) - Visual/holographic data representation
+        
+        Args:
+            text: The text to encode
+            quantum_states: Optional list of (theta, phi, amplitude) quantum states.
+                           If not provided, defaults are used.
+                           
+        Returns:
+            Dictionary containing all encoding dimensions and metadata
+        """
+        # Get standard encoding first (binary + color)
+        standard_encoding = self.encode(text, quantum_states)
+        
+        # Initialize multi-dimensional containers
+        voltage_levels = []
+        tonal_frequencies = []
+        parallel_channels = []
+        
+        # Ensure we have quantum states
+        if quantum_states is None:
+            quantum_states = [(i * 30, 0, 0) for i in range(len(text))]
+        
+        # Extend if needed
+        while len(quantum_states) < len(text):
+            quantum_states.append((0, 0, 0))
+        
+        # For each character, assign:
+        # 1. A voltage level based on phi angle (0-359° → 0 to voltage_levels-1)
+        # 2. A tonal frequency based on binary code length (shorter codes = lower frequencies)
+        # 3. A parallel channel based on position in text mod channels
+        for i, ((binary, rgb, grayscale), (theta, phi, amplitude)) in enumerate(zip(standard_encoding, quantum_states)):
+            # Map phi to voltage level index
+            voltage_index = min(self._voltage_levels - 1, 
+                               int((phi % 360) * self._voltage_levels / 360))
+            voltage = self._voltage_map[voltage_index]
+            voltage_levels.append((voltage_index, voltage))
+            
+            # Map binary length to frequency band index
+            freq_index = min(self._tonal_channels - 1, len(binary) - 1)
+            freq_band = self._frequency_bands[freq_index]
+            # Use phi to determine exact frequency within the band
+            min_freq, max_freq = freq_band
+            exact_freq = min_freq + ((phi % 360) / 360) * (max_freq - min_freq)
+            tonal_frequencies.append((freq_index, int(exact_freq)))
+            
+            # Determine parallel channel
+            channel = i % self._tonal_channels
+            parallel_channels.append(channel)
+            
+        # Return comprehensive multi-dimensional encoding
+        return {
+            "binary_encoding": standard_encoding,
+            "voltage_levels": voltage_levels,
+            "tonal_frequencies": tonal_frequencies,
+            "parallel_channels": parallel_channels,
+            "quantum_states": quantum_states,
+            "voltage_level_count": self._voltage_levels,
+            "tonal_channel_count": self._tonal_channels
+        }
+    
+    def decode_multi_dimensional(self, encoded_data: Dict) -> str:
+        """
+        Decode text from multi-dimensional encoding.
+        
+        Args:
+            encoded_data: Dictionary containing multi-dimensional encoding data
+            
+        Returns:
+            Decoded text string
+        """
+        # Extract standard encoding
+        binary_encoding = encoded_data["binary_encoding"]
+        
+        # Decode using standard method
+        decoded_text, _ = self.decode(binary_encoding)
+        
+        return decoded_text
+    
+    def get_multi_dimensional_compression_ratio(self, text: str, encoded_data: Dict) -> Dict:
+        """
+        Calculate comprehensive compression statistics for multi-dimensional encoding.
+        
+        Args:
+            text: Original text
+            encoded_data: Multi-dimensional encoding data
+            
+        Returns:
+            Dictionary of compression statistics
+        """
+        # Original size (8 bits per character)
+        original_size = len(text) * 8
+        
+        # Binary encoding size
+        binary_encoding = encoded_data["binary_encoding"]
+        binary_bits = sum(len(binary) for binary, _, _ in binary_encoding)
+        
+        # Storage requirements for other dimensions
+        # Voltage levels: log2(voltage_levels) bits per character
+        voltage_bits = len(text) * np.ceil(np.log2(self._voltage_levels))
+        
+        # Tonal frequencies: log2(tonal_channels) bits per character
+        tonal_bits = len(text) * np.ceil(np.log2(self._tonal_channels))
+        
+        # Color/azimuth: 9 bits for angle (0-359) + 1 bit for grayscale
+        color_bits = len(text) * 10
+        
+        # Total bits required for all dimensions
+        total_bits = binary_bits + voltage_bits + tonal_bits + color_bits
+        
+        # Return detailed statistics
+        return {
+            "original_size_bits": original_size,
+            "binary_bits": binary_bits,
+            "voltage_level_bits": voltage_bits,
+            "tonal_frequency_bits": tonal_bits,
+            "color_azimuth_bits": color_bits,
+            "total_encoded_bits": total_bits,
+            "compression_ratio": original_size / total_bits,
+            
+            # Transmission efficiency (parallel vs serial)
+            # With multi-dimensional encoding, we can transmit multiple bits simultaneously
+            "effective_transmission_channels": self._tonal_channels,
+            "parallel_efficiency_multiplier": self._tonal_channels,
+            "effective_compression_ratio": (original_size / total_bits) * self._tonal_channels,
+            
+            # Detail breakdown
+            "bits_per_character": total_bits / len(text),
+            "effective_bits_per_character": total_bits / (len(text) * self._tonal_channels),
+            "standard_bits_per_character": 8.0
+        }
+    
     def analyze_encoding(self, text: str) -> Dict:
         """
         Analyze the encoding efficiency for the given text.
@@ -360,17 +570,23 @@ class TonalBinaryEncoder:
         Returns:
             Dictionary of statistics
         """
-        # Encode the text
-        encoded = self.encode(text)
+        # Get standard encoding
+        standard_encoded = self.encode(text)
         
-        # Calculate basic statistics
+        # Get multi-dimensional encoding
+        multi_encoded = self.encode_multi_dimensional(text)
+        
+        # Calculate standard statistics
         char_count = len(text)
-        binary_bits = sum(len(binary) for binary, _, _ in encoded)
-        azimuth_bits = len(encoded) * 9  # 9 bits per azimuth value
-        grayscale_bits = len(encoded)    # 1 bit per character
+        binary_bits = sum(len(binary) for binary, _, _ in standard_encoded)
+        azimuth_bits = len(standard_encoded) * 9  # 9 bits per azimuth value
+        grayscale_bits = len(standard_encoded)    # 1 bit per character
         
         total_bits = binary_bits + azimuth_bits + grayscale_bits
         standard_bits = char_count * 8   # 8 bits per character in standard encoding
+        
+        # Multi-dimensional statistics
+        multi_stats = self.get_multi_dimensional_compression_ratio(text, multi_encoded)
         
         # Return comprehensive statistics
         return {
@@ -384,7 +600,15 @@ class TonalBinaryEncoder:
             "bits_per_character": total_bits / char_count,
             "standard_bits_per_character": 8.0,
             "binary_bits_per_character": binary_bits / char_count,
-            "overhead_bits_per_character": (azimuth_bits + grayscale_bits) / char_count
+            "overhead_bits_per_character": (azimuth_bits + grayscale_bits) / char_count,
+            
+            # Multi-dimensional statistics
+            "multi_dimensional": {
+                "voltage_levels": self._voltage_levels,
+                "tonal_channels": self._tonal_channels,
+                "effective_compression_ratio": multi_stats["effective_compression_ratio"],
+                "parallel_efficiency_multiplier": multi_stats["parallel_efficiency_multiplier"]
+            }
         }
 
 
@@ -463,9 +687,9 @@ def apply_grayscale(rgb: Tuple[int, int, int]) -> Tuple[int, int, int]:
 
 
 def demo():
-    """Demonstrate the tonal binary encoder functionality."""
-    # Create encoder
-    encoder = TonalBinaryEncoder(optimize_for_english=True)
+    """Demonstrate the tonal binary encoder functionality with multi-dimensional encoding."""
+    # Create encoder with 8 voltage levels and 4 tonal channels
+    encoder = TonalBinaryEncoder(optimize_for_english=True, voltage_levels=8, tonal_channels=4)
     
     # Test text
     test_text = "Hello, Quantum World!"
@@ -473,7 +697,8 @@ def demo():
     # Generate some quantum states (just for demonstration)
     quantum_states = [(i * 20, i * 10, 0.7) for i in range(len(test_text))]
     
-    # Encode the text
+    print("\n== STANDARD ENCODING (Binary + Color) ==")
+    # Standard encoding (binary + color)
     encoded = encoder.encode(test_text, quantum_states)
     
     # Convert to binary stream
@@ -485,17 +710,72 @@ def demo():
     # Decode back to text
     decoded_text, decoded_states = encoder.decode(decoded_encoded)
     
-    # Calculate compression ratio
+    # Calculate standard compression ratio
     ratio = encoder.calculate_compression_ratio(test_text, encoded)
     
-    # Print results
+    # Print standard encoding results
     print(f"Original text: {test_text}")
     print(f"Encoded size: {sum(len(b) for b, _, _ in encoded)} bits (plus quantum overhead)")
     print(f"Decoded text: {decoded_text}")
     print(f"Compression ratio: {ratio:.2f}x")
-    print(f"Analysis: {encoder.analyze_encoding(test_text)}")
     
-    return encoded
+    print("\n== MULTI-DIMENSIONAL ENCODING (Binary + Voltage + Tonal + Color) ==")
+    # Multi-dimensional encoding
+    multi_encoded = encoder.encode_multi_dimensional(text=test_text, quantum_states=quantum_states)
+    
+    # Decode multi-dimensional encoding
+    multi_decoded = encoder.decode_multi_dimensional(multi_encoded)
+    
+    # Calculate multi-dimensional compression statistics
+    multi_stats = encoder.get_multi_dimensional_compression_ratio(test_text, multi_encoded)
+    
+    # Print multi-dimensional results
+    print(f"Original text: {test_text}")
+    print(f"Decoded text: {multi_decoded}")
+    print(f"Voltage levels: {encoder._voltage_levels}")
+    print(f"Tonal channels: {encoder._tonal_channels}")
+    
+    # Print sample of voltage levels (first 5 characters)
+    print("\nVoltage levels (first 5 characters):")
+    for i, (idx, voltage) in enumerate(multi_encoded["voltage_levels"][:5]):
+        char = test_text[i]
+        print(f"  '{char}': Level {idx} = {voltage:.2f}V")
+    
+    # Print sample of tonal frequencies (first 5 characters)
+    print("\nTonal frequencies (first 5 characters):")
+    for i, (band_idx, freq) in enumerate(multi_encoded["tonal_frequencies"][:5]):
+        char = test_text[i]
+        band = encoder._frequency_bands[band_idx]
+        print(f"  '{char}': Band {band_idx} = {freq}Hz (band range: {band[0]}-{band[1]}Hz)")
+    
+    # Print sample of parallel channels (first 5 characters)
+    print("\nParallel channels (first 5 characters):")
+    for i, channel in enumerate(multi_encoded["parallel_channels"][:5]):
+        char = test_text[i]
+        print(f"  '{char}': Channel {channel}")
+    
+    # Print compression statistics
+    print("\nCompression Statistics:")
+    print(f"  Standard compression ratio: {ratio:.2f}x")
+    print(f"  Multi-dimensional compression ratio: {multi_stats['compression_ratio']:.2f}x")
+    print(f"  Parallel efficiency multiplier: {multi_stats['parallel_efficiency_multiplier']}x")
+    print(f"  Effective compression ratio: {multi_stats['effective_compression_ratio']:.2f}x")
+    
+    # Full analysis
+    print("\nFull Analysis:")
+    analysis = encoder.analyze_encoding(test_text)
+    for key, value in analysis.items():
+        if key != "multi_dimensional":
+            print(f"  {key}: {value}")
+    
+    print("\nMulti-dimensional Analysis:")
+    for key, value in analysis["multi_dimensional"].items():
+        print(f"  {key}: {value}")
+    
+    return {
+        "standard_encoding": encoded,
+        "multi_dimensional_encoding": multi_encoded
+    }
 
 
 if __name__ == "__main__":
