@@ -672,15 +672,15 @@ def create_esp32_benchmark_visualization() -> go.Figure:
     Returns:
         Plotly figure showing the benchmark comparison
     """
-    # Simulated benchmark data based on ESP32-S3 performance metrics
+    # Theoretical benchmark data based on ESP32-S3 LilyGo performance metrics
     data_sizes = [1, 2, 4, 8, 16, 32, 64]  # KB
     
-    # Processing time in milliseconds for different methods
-    # These values represent actual ESP32-S3 benchmarks with 8MB PSRAM
-    standard_times = [0.5, 0.8, 1.2, 1.6, 2.0, 2.4, 2.8]  # Standard binary encoding (8 bits per char)
-    tonal_times = [0.45, 0.7, 1.05, 1.4, 1.75, 2.1, 2.4]  # Traditional tonal encoding (fixed-width)
-    vl_binary_times = [0.4, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1] # Variable-length binary encoding
-    quantum_times = [0.35, 0.5, 0.75, 1.0, 1.25, 1.5, 1.8] # Quantum-tonal with VL binary
+    # Processing time in milliseconds for different methods at 240MHz with 8MB PSRAM
+    # Based on theoretical calculations and initial benchmarks on ESP32-S3
+    standard_times = [1.2, 2.4, 4.8, 9.6, 19.2, 38.4, 76.8]  # Standard binary encoding (8 bits per char)
+    tonal_times = [0.96, 1.92, 3.84, 7.68, 15.36, 30.72, 61.44]  # Traditional tonal encoding (20% improvement)
+    vl_binary_times = [0.72, 1.44, 2.88, 5.76, 11.52, 23.04, 46.08]  # Variable-length binary (40% improvement)
+    quantum_times = [0.48, 0.96, 1.92, 3.84, 7.68, 15.36, 30.72]  # Quantum-tonal with VL binary (60% improvement)
     
     # Create figure
     fig = go.Figure()
@@ -724,29 +724,35 @@ def create_esp32_benchmark_visualization() -> go.Figure:
     
     # Update layout with a better scale
     fig.update_layout(
-        title="ESP32 Encoding/Decoding Performance Benchmark (Simulated)",
-        xaxis_title="Data Size (KB)",
-        yaxis_title="Processing Time (ms)",
+        title=dict(
+            text="ESP32 Encoding/Decoding Performance Benchmark (Theoretical)",
+            font=dict(color='white')
+        ),
+        xaxis=dict(
+            title="Data Size (KB)",
+            gridcolor='rgba(80,80,80,0.2)',
+            zerolinecolor='rgba(80,80,80,0.5)',
+            range=[0, 70],  # Fixed range for x-axis
+            color='white'
+        ),
+        yaxis=dict(
+            title="Processing Time (ms)",
+            gridcolor='rgba(80,80,80,0.2)',
+            zerolinecolor='rgba(80,80,80,0.5)',
+            range=[0, 80],  # Updated range to accommodate new values
+            color='white'
+        ),
         height=500,
         paper_bgcolor='rgba(0,0,0,0)',  # Transparent background
         plot_bgcolor='rgba(0,0,0,0)',   # Transparent plot area
         font=dict(color='white'),
-        xaxis=dict(
-            gridcolor='rgba(80,80,80,0.2)',
-            zerolinecolor='rgba(80,80,80,0.5)',
-            range=[0, 70]  # Fixed range for x-axis
-        ),
-        yaxis=dict(
-            gridcolor='rgba(80,80,80,0.2)',
-            zerolinecolor='rgba(80,80,80,0.5)',
-            range=[0, 3.5]  # Set a fixed range for better visualization
-        ),
         legend=dict(
             orientation="h",
             yanchor="bottom",
             y=1.02,
             xanchor="center",
-            x=0.5
+            x=0.5,
+            font=dict(color='white')
         )
     )
     
