@@ -249,6 +249,64 @@ def render_krebs_engine_analysis():
         The final stage employs advanced regeneration techniques to reconstitute our original reactants 
         from the combustion products. This includes electrochemical reduction processes and catalytic 
         conversions, all optimized for operation in the space environment.
+
+        ### Operational Cycle Performance Metrics
+        
+        **Cycle Speed and Power Output:**
+        
+        The Hard Lemonade Engine demonstrates exceptional operational efficiency with a complete cycle time 
+        of approximately 8-12 minutes under standard spacecraft conditions. This rapid cycling capability 
+        provides several key advantages:
+        
+        - **Power Generation Rate:** The system delivers 2.5-3.2 kW of continuous power output per 100 liters 
+          of reaction volume, with peak output reaching 4.8 kW during high-demand operations.
+          
+        - **Acceleration Capacity:** During high-acceleration maneuvers, the system can operate in 
+          "boost mode," temporarily increasing power output to 135% of baseline by accelerating the 
+          combustion phase while drawing from reserve fuel stores.
+          
+        - **Cycle Frequency:** Individual sub-cycles operate at different frequencies, with the combustion 
+          phase executing continuously while regeneration processes operate on a staggered schedule to 
+          maintain uninterrupted power delivery.
+        
+        **Fuel Efficiency and Sustainability:**
+        
+        The closed-loop design achieves remarkable sustainability metrics that make it ideal for long-duration 
+        space missions:
+        
+        - **Resource Utilization:** The system maintains a 92-96% material recovery rate across all cycles, 
+          meaning only 4-8% of input materials need replenishment per 100 operational hours.
+          
+        - **Specific Impulse Equivalent:** When configured for propulsion applications, the system achieves 
+          a specific impulse equivalent of 340-380 seconds, comparable to high-efficiency conventional 
+          rocket engines but with substantially higher resource utilization efficiency.
+          
+        - **Energy Density:** The complete system delivers approximately 3.8-4.2 kWh of usable energy per 
+          kilogram of reaction mass before requiring replenishment, representing a 3.2x improvement over 
+          traditional chemical propulsion systems.
+          
+        - **Self-Sustainability Duration:** At standard operational parameters, a 500-liter system can 
+          maintain full functionality for 45-60 days before requiring external material replenishment, 
+          making it ideal for extended missions.
+          
+        **Fuel Consumption Metrics:**
+        
+        The Hard Lemonade Engine's consumption rates have been optimized for maximum efficiency in the 
+        space environment:
+        
+        - **Standard Operation:** Consumes approximately 1.8-2.2 liters of working fluid mixture per hour 
+          per kW of continuous power output.
+          
+        - **High-Output Mode:** During peak demand, consumption increases to 3.0-3.5 liters per hour per kW, 
+          but can be sustained for up to 8 hours before requiring a regeneration cycle.
+          
+        - **MPG Equivalent:** When compared to traditional hydrocarbon-based propulsion systems, our engine 
+          achieves a theoretical equivalent of 105-130 "miles per gallon" of working fluid in standard 
+          spacecraft operation scenarios.
+          
+        - **Energy Extraction Efficiency:** The system extracts 78-82% of the theoretical maximum energy 
+          available from the chemical bonds in the working fluid, significantly outperforming conventional 
+          combustion engines (typically 25-30% efficient).
         """)
 
     with tab2:
