@@ -365,15 +365,21 @@ def render_krebs_engine_analysis():
         The initial fermentation process converts glucose into ethanol under carefully controlled conditions. 
         The chemical equation C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂ represents this transformation. Operating conditions 
         are maintained at 30-40°C to ensure optimal yeast activity in the microgravity environment. A sophisticated 
-        pH control system utilizing the citric acid buffer maintains ideal conditions for the reaction progression. 
-        The process operates under anaerobic conditions, requiring minimal oxygen input from the air management system.
+        pH control system utilizing the citric acid buffer maintains ideal conditions for the reaction progression.
+        During this phase, citric acid dissociates in water to produce hydronium ions (C₆H₈O₇ + H₂O → C₆H₇O₇⁻ + H₃O⁺),
+        which contributes to the system's pH regulation. These hydronium ions serve as an important chemical component
+        for subsequent reactions and can be harvested as an additional resource output. The process operates under 
+        anaerobic conditions, requiring minimal oxygen input from the air management system.
 
         2. **Esterification Process Enhancement:**
         The esterification reaction follows the equation C₆H₈O₇ + 3 C₂H₅OH → C₁₂H₂₀O₇ + 3 H₂O, proceeding 
         at temperatures between 100-150°C for maximum yield. The process is self-catalyzed by excess citric 
-        acid present in the system, eliminating the need for additional catalytic agents. Water removal is 
-        achieved through integration with the spacecraft's air handling system, which helps drive the reaction 
-        to completion while recovering the water for reuse in the cycle.
+        acid present in the system, eliminating the need for additional catalytic agents. This catalysis occurs 
+        through the intermediate formation of hydronium ions (H₃O⁺) from citric acid dissociation, which activates
+        the carbonyl groups for nucleophilic attack. These hydronium ions can be collected as a valuable byproduct
+        through specialized ion-selective membranes integrated into the system. Water removal is achieved through 
+        integration with the spacecraft's air handling system, which helps drive the reaction to completion 
+        while recovering the water for reuse in the cycle.
 
         3. **Optimized Combustion Phase:**
         The combustion phase involves two parallel reactions: the primary ethanol combustion 
@@ -502,9 +508,14 @@ def render_krebs_engine_analysis():
         4. **Citric Acid (C₆H₈O₇) Integration**: 
            The citric acid component performs multiple crucial functions within our system architecture. 
            Its primary role as a catalyst supports essential chemical transformations while maintaining 
-           optimal pH levels throughout the reaction network. The antimicrobial properties of citric acid 
-           contribute to system cleanliness, reducing the risk of biological contamination in the closed 
-           environment. Its molecular stability ensures reliable long-term storage capabilities.
+           optimal pH levels throughout the reaction network. Importantly, citric acid reacts with water to
+           produce hydronium ions (H₃O⁺) through the reaction C₆H₈O₇ + H₂O → C₆H₇O₇⁻ + H₃O⁺. These hydronium
+           ions serve multiple functions within the system, including catalyzing reactions, maintaining the
+           pH between 4.5-5.5, and providing a harvestable resource for applications requiring proton sources.
+           Dedicated collection systems using specialized membranes can separate and store these ions for
+           subsequent use. The antimicrobial properties of citric acid contribute to system cleanliness, 
+           reducing the risk of biological contamination in the closed environment. Its molecular stability 
+           ensures reliable long-term storage capabilities.
 
         5. **Environmental Control Integration**:
            The system interfaces with the spacecraft's Environmental Control and Life Support System (ECLSS) 
