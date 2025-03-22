@@ -307,6 +307,25 @@ def render_krebs_engine_analysis():
         - **Energy Extraction Efficiency:** The system extracts 78-82% of the theoretical maximum energy 
           available from the chemical bonds in the working fluid, significantly outperforming conventional 
           combustion engines (typically 25-30% efficient).
+          
+        **Fuel Regeneration Capacity:**
+        
+        The closed-loop design of the Hard Lemonade Engine creates a continuous regeneration process that 
+        produces usable fuel:
+        
+        - **Regeneration Rate:** The system regenerates approximately 4.2-4.8 liters of usable fuel mixture 
+          per hour per 100 liters of reaction volume under standard operation conditions.
+          
+        - **Cycle Production:** Each complete 8-12 minute cycle produces approximately 0.6-0.9 liters of 
+          regenerated fuel mixture per 100 liters of reaction volume.
+          
+        - **Net Production vs. Consumption:** The system achieves a positive production-to-consumption ratio 
+          of 1.9:1 to 2.3:1, meaning it produces nearly twice as much usable fuel as it consumes during 
+          standard operations.
+          
+        - **Scalability Metrics:** Fuel production scales linearly with system volume up to approximately 
+          1000 liters, after which diminishing returns in efficiency require additional engineering 
+          optimizations.
         """)
 
     with tab2:
