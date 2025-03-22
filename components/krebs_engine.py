@@ -289,6 +289,35 @@ def render_krebs_engine_analysis():
           maintain full functionality for 45-60 days before requiring external material replenishment, 
           making it ideal for extended missions.
           
+        **Replenishment Requirements:**
+        
+        The system requires periodic replenishment of the following materials, with each component 
+        having different loss rates and mechanisms:
+        
+        1. **Water (H₂O)**
+           - **Loss Rate:** 4-8% per operational cycle
+           - **Loss Mechanisms:** Micro-evaporation during combustion phases, unavoidable leakage at
+             sealing points, and incomplete recovery during condensation phases
+           - **Replenishment Priority:** Low (high recovery efficiency)
+           
+        2. **Glucose/Sugar (C₆H₁₂O₆)**
+           - **Loss Rate:** 10-14% per operational cycle
+           - **Loss Mechanisms:** Partial conversion into other compounds during reactions, degradation 
+             from repeated cycle exposure, and non-recoverable molecular breakdown
+           - **Replenishment Priority:** High (primary energy source)
+           
+        3. **Citric Acid (C₆H₈O₇)**
+           - **Loss Rate:** 6-9% per operational cycle
+           - **Loss Mechanisms:** pH neutralization reactions, esterification with ethanol, and
+             catalyst sites becoming less effective over time
+           - **Replenishment Priority:** Medium
+           
+        4. **Ethanol (C₂H₅OH)**
+           - **Loss Rate:** 5-7% per operational cycle
+           - **Loss Mechanisms:** Combustion phases where some percentage is fully consumed and
+             incomplete recovery during condensation
+           - **Replenishment Priority:** Medium-Low (high regeneration capacity)
+          
         **Fuel Consumption Metrics:**
         
         The Hard Lemonade Engine's consumption rates have been optimized for maximum efficiency in the 

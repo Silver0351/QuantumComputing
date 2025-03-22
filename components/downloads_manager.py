@@ -4225,6 +4225,29 @@ The Hard Lemonade Engine demonstrates exceptional operational efficiency with a 
 - **Energy Density:** 3.8-4.2 kWh per kilogram of reaction mass
 - **Self-Sustainability:** A 500-liter system can operate 45-60 days before requiring replenishment
 
+#### Replenishment Requirements
+The system requires periodic replenishment of the following materials:
+
+1. **Water (H₂O)**
+   - Loss Rate: 4-8% per operational cycle
+   - Loss Mechanisms: Micro-evaporation during combustion, sealing point leakage, incomplete condensation recovery
+   - Replenishment Priority: Low (high recovery efficiency)
+
+2. **Glucose/Sugar (C₆H₁₂O₆)**
+   - Loss Rate: 10-14% per operational cycle
+   - Loss Mechanisms: Partial conversion to other compounds, thermal degradation, non-recoverable molecular breakdown
+   - Replenishment Priority: High (primary energy source)
+
+3. **Citric Acid (C₆H₈O₇)**
+   - Loss Rate: 6-9% per operational cycle
+   - Loss Mechanisms: pH neutralization reactions, esterification with ethanol, catalyst site degradation
+   - Replenishment Priority: Medium
+
+4. **Ethanol (C₂H₅OH)**
+   - Loss Rate: 5-7% per operational cycle
+   - Loss Mechanisms: Combustion consumption, incomplete condensation recovery
+   - Replenishment Priority: Medium-Low (high regeneration capacity)
+
 #### Fuel Production & Consumption
 - **Consumption Rate:** 1.8-2.2 liters per hour per kW during standard operation
 - **Regeneration Rate:** 4.2-4.8 liters of usable fuel produced per hour per 100 liters of reaction volume
