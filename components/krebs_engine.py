@@ -347,6 +347,18 @@ def render_krebs_engine_analysis():
         1 C₆H₁₂O₆ : 2 C₂H₅OH : 1 C₆H₈O₇ : 4 H₂O + O₂ (from air intake)
         ```
 
+        #### Practical Mixture Ratios
+        For practical implementation, this translates to the following mixture proportions by volume:
+        
+        | Component | Chemical Formula | Volume Ratio | Percentage |
+        |-----------|-----------------|--------------|------------|
+        | Water     | H₂O             | 4 parts      | 50%        |
+        | Glucose (Sugar) | C₆H₁₂O₆   | 1 part       | 12.5%      |
+        | Ethanol   | C₂H₅OH          | 2 parts      | 25%        |
+        | Citric Acid | C₆H₈O₇        | 1 part       | 12.5%      |
+        
+        *Note: Air intake provides oxygen (O₂) separately from this mixture.*
+
         This ratio enables the following key processes:
 
         1. **Glucose Fermentation Process:**
