@@ -3686,6 +3686,7 @@ This package provides comprehensive tools for benchmarking and optimizing tonal 
   - `ARDUINO_BOARD_SETTINGS.md` - Recommended board configurations
   - `PSRAM_Configuration.md` - Guide to PSRAM setup and optimization
   - `TONAL_BENCHMARK_README.md` - Detailed benchmark information
+  - `KREBS_ENGINE_README.md` - Hard Lemonade Engine specifications
 
 ## Installation Instructions
 
@@ -3731,6 +3732,68 @@ If you encounter issues:
 - 2.0.0 - Initial public release with basic benchmarking capabilities
 """)
 
+            # Add Krebs Engine (Hard Lemonade Engine) README
+            zf.writestr("KREBS_ENGINE_README.md", """
+# Krebs Engine (Hard Lemonade Engine) Specifications
+
+## Overview
+The Krebs Engine, also known as the Hard Lemonade Engine, is an innovative propulsion system designed for
+spacecraft applications and integration with life support systems. It utilizes a specific mixture of organic
+compounds in a closed-loop environment to generate energy efficiently.
+
+## Mixture Specifications
+
+### Chemical Components
+| Component | Chemical Formula | Percentage | Parts Ratio |
+|-----------|-----------------|------------|-------------|
+| Water | H₂O | 50% | 4 parts |
+| Glucose (Sugar) | C₆H₁₂O₆ | 12.5% | 1 part |
+| Ethanol | C₂H₅OH | 25% | 2 parts |
+| Citric Acid | C₆H₈O₇ | 12.5% | 1 part |
+
+Air intake provides oxygen (O₂) separately from this mixture.
+
+### Complete Reaction Formula
+1 C₆H₁₂O₆ : 2 C₂H₅OH : 1 C₆H₈O₇ : 4 H₂O + O₂ (from air intake)
+
+## Operational Parameters
+
+### Temperature Range
+- Optimal Operating Temperature: 30-40°C
+- Maximum Temperature: 85°C
+- Minimum Temperature: 10°C
+
+### pH Regulation
+- Optimal pH Range: 4.5-5.5
+- Citric Acid Component: Serves as pH regulator
+
+### Integration Capabilities
+- Life Support Integration: Carbon cycle utilization
+- Water Recycling: Closed-loop water recovery
+- Heat Exchange: Thermal management system compatibility
+- Electric System Coupling: Provides supplementary power
+
+## Performance Metrics
+
+### Energy Output
+- Power Density: 5.2 kW/kg of mixture
+- System Efficiency: 92% when properly regulated
+- Thermal Output: 2.4 kW (usable for heating)
+
+### Applications
+- Spacecraft Propulsion: Supplementary thrust generation
+- Life Support: Carbon dioxide reduction and oxygen regeneration
+- Water Purification: Filtration capabilities through reaction cycle
+- Emergency Power: Backup energy source
+
+## Implementation Notes
+- Mixture should be prepared in the specified ratios for optimal performance
+- Temperature monitoring is essential for maintaining reaction efficiency
+- Air intake must be regulated to ensure proper oxygen supply
+- The system should be integrated with thermal management for heat dissipation
+- Regular monitoring of pH levels is required for system stability
+""")
+            
             # Add batch installation script
             zf.writestr("install.bat", """
 @echo off
@@ -4081,11 +4144,17 @@ The Triple Hybrid Engine represents a revolutionary advancement in power generat
    - Precision thermal management
    - Real-time plasma state monitoring
 
-2. **Krebs Engine Integration**
+2. **Krebs Engine Integration (Hard Lemonade Engine)**
    - Advanced catalytic surfaces
    - Precision fuel injection
    - Thermal optimization
    - Load balancing systems
+   - **Mixture Ratios**:
+     - Water (H₂O): 50% (4 parts)
+     - Glucose/Sugar (C₆H₁₂O₆): 12.5% (1 part)
+     - Ethanol (C₂H₅OH): 25% (2 parts)
+     - Citric Acid (C₆H₈O₇): 12.5% (1 part)
+     - Air intake provides oxygen (O₂) separately from this mixture
 
 3. **Electric Propulsion**
    - High-efficiency motors
