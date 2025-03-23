@@ -130,7 +130,9 @@ def create_ufo_structure():
     # Add viewport dome (smaller dome in the center top)
     viewport_radius = radius * 0.2
     phi = np.linspace(0, np.pi/2, resolution)
-    theta_grid, phi_grid = np.meshgrid(theta, phi)  # Order changed to match dimensions
+    # Consistent ordering of parameters for all meshgrids
+    theta_dome = np.linspace(0, 2*np.pi, resolution)
+    theta_grid, phi_grid = np.meshgrid(theta_dome, phi)
     
     x_viewport = viewport_radius * np.sin(phi_grid) * np.cos(theta_grid)
     y_viewport = viewport_radius * np.sin(phi_grid) * np.sin(theta_grid)
@@ -852,8 +854,8 @@ def create_cross_section_view():
     # Create a half-dome (top)
     phi = np.linspace(0, np.pi/2, resolution)
     theta = np.linspace(0, np.pi, resolution)
-    # Ensure consistent dimensions
-    phi_grid, theta_grid = np.meshgrid(phi, theta)
+    # Ensure consistent dimensions - using consistent ordering
+    theta_grid, phi_grid = np.meshgrid(theta, phi)
     
     x_dome = radius * np.sin(phi_grid) * np.cos(theta_grid)
     y_dome = radius * np.cos(phi_grid) + (height/2)
@@ -892,7 +894,8 @@ def create_cross_section_view():
     # Create a sphere for the distributor core
     phi = np.linspace(0, np.pi, resolution)
     theta = np.linspace(0, np.pi, resolution)
-    phi_grid, theta_grid = np.meshgrid(phi, theta)
+    # Ensure consistent dimensions - using consistent ordering
+    theta_grid, phi_grid = np.meshgrid(theta, phi)
     
     x_core = core_x + core_radius * np.sin(phi_grid) * np.cos(theta_grid)
     y_core = core_y + core_radius * np.cos(phi_grid)
