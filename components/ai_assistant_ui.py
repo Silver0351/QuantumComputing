@@ -11,14 +11,20 @@ DEFAULT_TOPICS = [
     "Krebs Engine",
     "Holographic Storage",
     "Tonal Binary Encoding",
-    "UFO Design Principles",
+    "UFO Design",
     "PETN Synthesis",
     "Stoichiometric Surplus",
-    "Quantum State Visualization",
+    "Quantum Visualization",
     "Hatori Tensor Axioms",
-    "Babel Library Implementation",
+    "Babel Library",
     "Coherence Superiority",
-    "Algorithmic Hologram Design"
+    "Algorithmic Hologram Design",
+    "Quantum Compression",
+    "Optical Computing",
+    "Engine Performance Metrics",
+    "Network Architecture",
+    "System Architecture",
+    "Hash Decomposition"
 ]
 
 # Comprehensive system knowledge about all concepts in our application

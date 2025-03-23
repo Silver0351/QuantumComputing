@@ -75,16 +75,17 @@ class AIAssistant:
         """Get code analysis from Claude"""
         try:
             response = await self.anthropic.messages.create(
-                model="claude-3-5-sonnet-20241022",
+                model="claude-3-opus-20240229",
+                max_tokens=2000,
                 messages=[{
                     "role": "user",
                     "content": f"Analyze this code and suggest improvements. Context: {context}\n\nCode:\n{code}"
                 }]
             )
             return AIResponse(
-                content=response.content,
+                content=response.content[0].text,
                 confidence=0.9,
-                model_name="claude-3"
+                model_name="claude-3-opus"
             )
         except Exception as e:
             logger.error(f"Claude analysis error: {str(e)}")
@@ -93,8 +94,9 @@ class AIAssistant:
     async def _get_openai_analysis(self, code: str, context: str) -> Optional[AIResponse]:
         """Get code analysis from OpenAI"""
         try:
-            response = await self.openai.chat.completions.create(
-                model="gpt-4-turbo-preview",
+            # Non-async call for OpenAI
+            response = self.openai.chat.completions.create(
+                model="gpt-3.5-turbo",
                 messages=[
                     {"role": "system", "content": "You are an expert code analyzer."},
                     {"role": "user", "content": f"Analyze this code and suggest improvements. Context: {context}\n\nCode:\n{code}"}
@@ -103,7 +105,7 @@ class AIAssistant:
             return AIResponse(
                 content=response.choices[0].message.content,
                 confidence=0.85,
-                model_name="gpt-4-turbo"
+                model_name="gpt-3.5-turbo"
             )
         except Exception as e:
             logger.error(f"OpenAI analysis error: {str(e)}")
