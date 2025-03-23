@@ -974,7 +974,7 @@ def create_triple_hybrid_engine_detailed():
     # Create figure with subplots: main 3D model and cross-section view
     fig = make_subplots(
         rows=1, cols=2,
-        specs=[[{'type': 'scene'}, {'type': 'scene'}]],
+        specs=[[{'type': 'scene'}, {'type': 'xy'}]],
         subplot_titles=["3D Engine Model", "Cross-Section View"],
         column_widths=[0.5, 0.5]
     )
@@ -1324,15 +1324,8 @@ def create_triple_hybrid_engine_detailed():
                 up=dict(x=0, y=0, z=1)
             )
         ),
-        scene2=dict(
-            xaxis_title="Engine Width",
-            yaxis_title="Engine Length",
-            aspectmode="data",
-            camera=dict(
-                eye=dict(x=0, y=0, z=1),
-                up=dict(x=0, y=1, z=0)
-            )
-        ),
+        xaxis2=dict(title="Engine Width"),
+        yaxis2=dict(title="Engine Length"),
         annotations=annotations,
         margin=dict(l=0, r=0, b=0, t=40)
     )
