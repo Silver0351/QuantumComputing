@@ -1,5 +1,6 @@
 @echo off
 echo Starting Tonal Compression Platform Installation...
+echo Version 3.4.0 - March 23, 2025 (PETN Enhanced)
 echo.
 
 REM Check if Python is installed

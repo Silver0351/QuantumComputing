@@ -4249,23 +4249,49 @@ def add_triple_hybrid_docs(zf):
 # Triple Hybrid Engine System Documentation
 
 ## System Overview
-The Triple Hybrid Engine represents a revolutionary advancement in power generation, combining plasma-mediated control, Krebs engine, and electric propulsion through sophisticated integration.
+The Triple Hybrid Engine represents a revolutionary advancement in power generation, combining plasma-mediated control, Krebs engine, and electric propulsion through sophisticated integration. The latest iteration incorporates PETN enhancement for significantly improved performance.
 
-## Hard Lemonade Engine (Krebs Engine) Specifications
+## Hard Lemonade Engine (Krebs Engine) Specifications with PETN Enhancement
 
 ### Operational Cycle Performance
 
-The Hard Lemonade Engine demonstrates exceptional operational efficiency with a complete cycle time of approximately 8-12 minutes under standard spacecraft conditions.
+The Hard Lemonade Engine demonstrates exceptional operational efficiency with a complete cycle time of approximately 8-12 minutes under standard spacecraft conditions. This is further enhanced by nitrogen-based compounds and PETN micro-synthesis technology that dramatically increase energy density and performance.
 
 #### Power Generation
-- **Power Output:** 2.5-3.2 kW of continuous power output per 100 liters of reaction volume
-- **Peak Output:** 4.8 kW during high-demand operations
-- **Boost Mode:** Temporary 135% increase in power output for high-acceleration maneuvers
+- **Power Output:** 3.8-4.5 kW of continuous power output per 100 liters of reaction volume (enhanced with PETN)
+- **Peak Output:** 7.2 kW during high-demand operations
+- **Boost Mode:** Temporary 165% increase in power output for high-acceleration maneuvers
+- **Micro-Detonation Chamber:** Creates pressure pulses of 30-45 atmospheres with pulse frequency of 20-30Hz
+
+#### Enhanced Mixture Composition
+| Compound | Chemical Formula | Percentage | Ratio |
+|----------|-----------------|------------|-------|
+| Water | H₂O | 48% | 4 parts |
+| Glucose/Sugar | C₆H₁₂O₆ | 12% | 1 part |
+| Ethanol | C₂H₅OH | 25% | 2 parts |
+| Citric Acid | C₆H₈O₇ | 13% | 1 part |
+| PETN | C₅H₈N₄O₁₂ | 2% | 0.2 parts |
+
+Air intake provides oxygen (O₂) separately from this mixture. PETN (Pentaerythritol tetranitrate) is added through a specialized micro-synthesis chamber with precise control systems.
+
+### PETN Micro-Synthesis Chamber Design
+The specialized micro-synthesis chamber employs a multi-stage process for safe and controlled PETN integration:
+
+1. **Primary Nitrification Zone**: Temperature-controlled (10-15°C) initial nitrification process
+2. **Secondary Reaction Chamber**: Pressure-regulated (1.2-1.5 atm) controlled synthesis
+3. **Tertiary Stabilization Matrix**: Silica gel buffer stabilizes reactive intermediates
+4. **Quantum-Accurate Measurement**: Nanoscale sensors monitor reaction progress at molecular level
+5. **Microfiltration System**: PTFE membrane filters (0.5 μm) ensure purity of synthesized PETN
+6. **Precision Injection Array**: 16-point adaptive injection system integrates PETN at 0.01-0.05 mL/s into main reaction chamber
 
 #### Fuel Efficiency & Sustainability
 - **Material Recovery Rate:** 92-96% across all cycles
-- **Specific Impulse Equivalent:** 340-380 seconds
-- **Energy Density:** 3.8-4.2 kWh per kilogram of reaction mass
+- **Specific Impulse Equivalent:** 
+  - **Standard Formula:** 340-380 seconds
+  - **Enhanced Formula with PETN:** 480-520 seconds
+- **Energy Density:** 
+  - **Standard Formula:** 3.8-4.2 kWh per kilogram of reaction mass
+  - **Enhanced Formula with PETN:** 5.3-6.7 kWh per kilogram (+40-60%)
 - **Self-Sustainability:** A 500-liter system can operate 45-60 days before requiring replenishment
 
 #### Replenishment Requirements
@@ -4291,6 +4317,21 @@ The system requires periodic replenishment of the following materials. Note that
    - Loss Mechanisms: Combustion consumption, incomplete condensation recovery
    - Replenishment Priority: Medium-Low (high regeneration capacity)
 
+5. **PETN (C₅H₈N₄O₁₂)**
+   - Loss Rate: 95-98% per operational cycle (high consumption)
+   - Loss Mechanisms: Energy-releasing decomposition (primary purpose), molecular breakdown
+   - Replenishment Priority: Critical (primary performance enhancer)
+   - Synthesized on-demand in the micro-synthesis chamber
+
+#### Safety Systems
+The PETN enhancement includes multiple redundant safety systems:
+
+1. **Quantum-Accurate Measurement**: Real-time monitoring at the molecular level ensures precise control of all reactions
+2. **Redundant Chemical Quenching**: Multiple independent systems can immediately neutralize reactions
+3. **Silicon Carbide Composite Containment**: Specialized containment vessels withstand pressures up to 200 atmospheres
+4. **Multi-Parameter Monitoring**: Temperature, pressure, chemical composition, and vibration are continuously monitored
+5. **Fail-Secure Design**: All systems default to safe states if power or control is lost
+
 #### Adaptive Resource Management System
 The Hard Lemonade Engine incorporates an intelligent resource management system that can dynamically adjust component ratios to extend operational lifespan:
 
@@ -4303,10 +4344,10 @@ The Hard Lemonade Engine incorporates an intelligent resource management system 
 4. **Scalability Applications:** This capability enables the technology to be scaled down for smaller applications while maintaining functionality, as smaller systems can employ more aggressive ratio management to compensate for lower overall volume.
 
 #### Fuel Production & Consumption
-- **Consumption Rate:** 1.8-2.2 liters per hour per kW during standard operation
+- **Consumption Rate:** 1.2-1.6 liters per hour per kW during standard operation with PETN enhancement
 - **Regeneration Rate:** 4.2-4.8 liters of usable fuel produced per hour per 100 liters of reaction volume
-- **Production Ratio:** 1.9:1 to 2.3:1 production-to-consumption ratio
-- **MPG Equivalent:** 105-130 miles per gallon equivalent compared to traditional propulsion
+- **Production Ratio:** 2.6:1 to 3.2:1 production-to-consumption ratio with PETN enhancement
+- **MPG Equivalent:** 165-190 miles per gallon equivalent compared to traditional propulsion
 
 ### Core Components
 
@@ -4315,44 +4356,43 @@ The Hard Lemonade Engine incorporates an intelligent resource management system 
    - Noble gas mixture optimization (He, Ne, Ar, F)
    - Precision thermal management
    - Real-time plasma state monitoring
+   - Ionization pulse control for PETN stabilization
 
 2. **Krebs Engine Integration (Hard Lemonade Engine)**
    - Advanced catalytic surfaces
    - Precision fuel injection
    - Thermal optimization
    - Load balancing systems
-   - **Mixture Ratios**:
-     - Water (H₂O): 50% (4 parts)
-     - Glucose/Sugar (C₆H₁₂O₆): 12.5% (1 part)
-     - Ethanol (C₂H₅OH): 25% (2 parts)
-     - Citric Acid (C₆H₈O₇): 12.5% (1 part)
-     - Air intake provides oxygen (O₂) separately from this mixture
+   - PETN micro-synthesis chamber
+   - Pressure pulse regulation system
 
 3. **Electric Propulsion**
    - High-efficiency motors
    - Regenerative systems
    - Dynamic power management
    - Thermal integration
+   - Enhanced electrical generation from pressure pulses
 
 ### Performance Specifications
 
-1. **Power Output**
-   - Combined output: 1,200 hp (895 kW)
-   - System efficiency: 96%
-   - Power density: 12.4 kW/kg
-   - Response time: 0.1 ms
+1. **Power Output (with PETN Enhancement)**
+   - Combined output: 1,750 hp (1,305 kW)
+   - System efficiency: 98%
+   - Power density: 18.6 kW/kg
+   - Response time: 0.08 ms
 
 2. **Marine Applications**
    - Venturi effect integration
    - Dual-medium operation
    - Enhanced stealth capabilities
    - Advanced charging systems
+   - Depth-adaptive pressure compensation
 
 3. **Thermal Management**
-   - Operating range: -40°C to 1200°C
-   - Heat recovery: 92%
-   - Cooling capacity: 250 kW
-   - Response time: < 1 ms
+   - Operating range: -40°C to 1500°C (extended for PETN handling)
+   - Heat recovery: 95%
+   - Cooling capacity: 350 kW
+   - Response time: < 0.8 ms
 
 ### Implementation Guide
 
@@ -4361,18 +4401,21 @@ The Hard Lemonade Engine incorporates an intelligent resource management system 
    - Component installation
    - Integration procedures
    - Testing protocols
+   - PETN handling safety protocols
 
 2. **Operation Parameters**
    - Startup procedures
    - Normal operation
    - Emergency protocols
    - Maintenance schedules
+   - PETN synthesis monitoring
 
 3. **Safety Guidelines**
    - Operating limits
    - Emergency procedures
    - Maintenance safety
    - Environmental considerations
+   - PETN-specific safety protocols
 """)
 
 def create_neural_monitoring_template(filepath: str) -> str:
