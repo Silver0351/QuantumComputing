@@ -1,9 +1,11 @@
 @echo off
-REM LilyGo ESP32 S3 Benchmark Launcher for Windows
+REM LilyGo ESP32 S3 Benchmark Launcher for Windows 
 REM This batch file helps users prepare benchmark files and set up their device
+REM Version 3.4.0 - March 23, 2025 (PETN Enhanced)
 
 echo.
 echo === LilyGo ESP32 S3 Tonal Compression Benchmark System ===
+echo Version 3.4.0 - Triple Hybrid Engine (PETN Enhanced)
 echo.
 echo This launcher will help you set up the tonal compression benchmark system.
 echo.
@@ -173,9 +175,10 @@ echo.
 echo 1. Benchmark Guide (TONAL_BENCHMARK_README.md)
 echo 2. Arduino Setup Guide (ARDUINO_INSTALL.md)
 echo 3. Troubleshooting Guide (DIAGNOSTIC_README.md)
-echo 4. Return to main menu
+echo 4. Quantum Tonal Guide with PETN Enhancement (QUANTUM_TONAL_README.md)
+echo 5. Return to main menu
 echo.
-set /p DOC_OPTION="Enter option (1-4): "
+set /p DOC_OPTION="Enter option (1-5): "
 
 if "%DOC_OPTION%"=="1" (
     if exist "TONAL_BENCHMARK_README.md" (
@@ -196,6 +199,12 @@ if "%DOC_OPTION%"=="1" (
         echo Error: DIAGNOSTIC_README.md not found.
     )
 ) else if "%DOC_OPTION%"=="4" (
+    if exist "QUANTUM_TONAL_README.md" (
+        start QUANTUM_TONAL_README.md
+    ) else (
+        echo Error: QUANTUM_TONAL_README.md not found.
+    )
+) else if "%DOC_OPTION%"=="5" (
     goto MENU
 ) else (
     echo Invalid option. Please try again.
@@ -209,6 +218,7 @@ goto MENU
 :EXIT
 echo.
 echo Thank you for using the LilyGo ESP32 S3 Tonal Compression Benchmark System.
+echo Version 3.4.0 - Triple Hybrid Engine with PETN Enhancement
 echo Goodbye!
 echo.
 exit /b
