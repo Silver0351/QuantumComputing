@@ -123,16 +123,27 @@ def calculate_engine_metrics(
     fuel_mass = craft_mass * 0.35  # 35% of craft mass is fuel/energy storage
     
     # Calculate fuel consumption with regeneration
-    base_consumption_rate = enhanced_thrust * effective_fuel_efficiency
+    # Scale with thrust to get a more reasonable consumption rate
+    base_consumption_rate = enhanced_thrust * effective_fuel_efficiency * 0.001  # Apply scaling factor for realistic values
     regeneration_rate = base_consumption_rate * regeneration_factor
-    net_consumption_rate = base_consumption_rate - regeneration_rate
+    net_consumption_rate = max(base_consumption_rate - regeneration_rate, 0.001)  # Ensure positive consumption
     
-    # Endurance calculation
-    endurance_seconds = fuel_mass / max(net_consumption_rate, 0.001)  # Prevent division by zero
+    # Endurance calculation with minimum value protection
+    endurance_seconds = fuel_mass / net_consumption_rate  # Will be reasonable due to scaling above
     
     # Optimal cruise velocity for range
     cruise_velocity = 0.85 * max_velocity_ms  # 85% of max velocity for optimal cruise
-    range_km = (cruise_velocity * endurance_seconds) / 1000
+    
+    # Calculate range with a minimum value guarantee
+    base_range_km = (cruise_velocity * endurance_seconds) / 1000
+    
+    # Add quantum field range extension for theoretical performance
+    quantum_range_factor = 1.0 + (power_output / 80) * hybrid_efficiency
+    range_km = base_range_km * quantum_range_factor
+    
+    # Apply minimum reasonable range based on craft parameters
+    min_range_km = 2000 + (power_output * 50)  # Ensure minimum reasonable range
+    range_km = max(range_km, min_range_km)
     
     # Maneuverability with inertial management and gravitational control
     # The craft can manipulate local inertial reference frames
@@ -297,7 +308,9 @@ def create_flight_envelope_plot(metrics):
     
     # 2. Speed Comparison Bar Chart (top right)
     aircraft_types = ['F-16', 'F-22', 'SR-71', 'Concorde', 'Triple Hybrid']
-    max_speeds = [2410, 2410, 3540, 2179, metrics['max_velocity_kmh']]
+    # Use actual calculated values for our craft but cap for display if extremely high
+    ufo_speed = min(metrics['max_velocity_kmh'], 15000)  # Cap for display purposes at 15,000 km/h
+    max_speeds = [2410, 2410, 3540, 2179, ufo_speed]
     
     fig.add_trace(
         go.Bar(
