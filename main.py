@@ -28,7 +28,7 @@ from components.optical_computing import render_optical_computing
 from components.tonal_compression_builder import render_tonal_builder
 from components.tonal_binary_visualizer import render_tonal_binary_visualizer
 from components.ufo_design import render_ufo_design  # Add UFO design component
-from components.pepe_reactions import initialize_pepe_reactions  # Add Pepe reactions
+# Removed pepe reactions
 from components.engine_performance import render_engine_performance_metrics  # Add engine performance metrics
 
 
@@ -93,9 +93,6 @@ def render_home():
 def main():
     """Main application entry point"""
     try:
-        # Initialize the Pepe reactions
-        initialize_pepe_reactions()
-        
         # Sidebar navigation
         st.sidebar.title("🌌 Navigation")
 
