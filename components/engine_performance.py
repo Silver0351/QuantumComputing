@@ -312,7 +312,7 @@ def calculate_engine_metrics(
     # Minimum turn radius with quantum field manipulation
     # The craft can manipulate spacetime curvature locally for tighter turns
     turn_enhancement = 1.0 + (hybrid_efficiency * 0.7)
-    turn_radius_min = (craft_mass * cruise_velocity**2) / (enhanced_thrust * 0.8 * turn_enhancement)
+    min_turn_radius = (craft_mass * cruise_velocity**2) / (enhanced_thrust * 0.8 * turn_enhancement)
     
     # Comparison factors (relative to modern fighter jets)
     f22_thrust_to_weight = 1.09  # F-22 Raptor thrust-to-weight ratio
@@ -339,7 +339,7 @@ def calculate_engine_metrics(
         "range_km": range_km,
         "endurance_hours": endurance_hours,
         "max_g_force": max_g_force,
-        "turn_radius_min_m": turn_radius_min,
+        "min_turn_radius": min_turn_radius,
         "power_output_mw": power_output,
         "power_to_weight_w_kg": power_to_weight,
         "disc_tip_velocity_ms": disc_tip_velocity,
@@ -654,7 +654,7 @@ def render_engine_performance_metrics():
         st.metric("Operational Range", f"{metrics['range_km']:.0f} km")
         st.metric("Endurance", f"{metrics['endurance_hours']:.1f} hours")
         st.metric("Maximum G-Force", f"{metrics['max_g_force']:.1f} G")
-        st.metric("Minimum Turn Radius", f"{metrics['turn_radius_min_m']:.0f} m")
+        st.metric("Minimum Turn Radius", f"{metrics['min_turn_radius']:.0f} m")
     
     # Comparison to modern jets
     st.subheader("Comparison to Modern Fighter Jets")

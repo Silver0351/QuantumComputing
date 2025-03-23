@@ -2366,6 +2366,9 @@ def render_ufo_design():
             hybrid_efficiency=hybrid_efficiency
         )
         
+        # Debug: Print available keys in metrics to help with debugging
+        print("Available metrics keys:", metrics.keys())
+        
         # Create three columns for metrics display using the calculated values
         col1, col2, col3 = st.columns(3)
         
@@ -2414,9 +2417,11 @@ def render_ufo_design():
                 value=f"{metrics['endurance_hours']:.1f} hours", 
                 delta="+240 hours"
             )
+            # Get minimum turn radius from the metrics
+            turn_radius = metrics.get('min_turn_radius', 450)
             st.metric(
                 label="Turn Radius", 
-                value=f"{metrics['turn_radius_min']:.0f} m", 
+                value=f"{turn_radius:.0f} m", 
                 delta="-220 m"
             )
         
