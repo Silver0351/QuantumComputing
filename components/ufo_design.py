@@ -18,8 +18,10 @@ def create_ufo_structure():
     # Create a disc (main body)
     theta = np.linspace(0, 2*np.pi, resolution)
     r = np.linspace(0, radius, resolution)
-    r_grid, theta_grid = np.meshgrid(r, theta)  # Order changed to match dimensions
+    # Use same order for all meshgrids - first parameter varies along rows, second along columns
+    theta_grid, r_grid = np.meshgrid(theta, r)
     
+    # Calculate coordinates with correct grid dimensions
     x_disc = r_grid * np.cos(theta_grid)
     y_disc = r_grid * np.sin(theta_grid)
     z_disc_top = np.ones_like(x_disc) * (height/2)
@@ -27,7 +29,9 @@ def create_ufo_structure():
     
     # Create a dome (top)
     phi = np.linspace(0, np.pi/2, resolution)
-    theta_grid, phi_grid = np.meshgrid(theta, phi)  # Order changed to match dimensions
+    # Consistent ordering of parameters for all meshgrids
+    theta_dome = np.linspace(0, 2*np.pi, resolution)
+    theta_grid, phi_grid = np.meshgrid(theta_dome, phi)
     
     x_dome = radius * np.sin(phi_grid) * np.cos(theta_grid)
     y_dome = radius * np.sin(phi_grid) * np.sin(theta_grid)
@@ -182,7 +186,8 @@ def create_ufo_structure():
         # Add foot pad (simplified to just use a flat circle)
         foot_theta = np.linspace(0, 2*np.pi, 20)
         foot_r = np.linspace(0, 0.5, 5)
-        foot_r_grid, foot_theta_grid = np.meshgrid(foot_r, foot_theta)  # Order changed to match dimensions
+        # Consistent ordering with our other meshgrids
+        foot_theta_grid, foot_r_grid = np.meshgrid(foot_theta, foot_r)
         
         foot_x = leg_x[2] + foot_r_grid * np.cos(foot_theta_grid)
         foot_y = leg_y[2] + foot_r_grid * np.sin(foot_theta_grid)
@@ -461,7 +466,8 @@ def create_distributor_core_visualization():
     # Create the spherical shell for the distributor core
     phi = np.linspace(0, np.pi, resolution)
     theta = np.linspace(0, 2 * np.pi, resolution)
-    phi_grid, theta_grid = np.meshgrid(phi, theta)
+    # Consistent ordering of parameters for all meshgrids
+    theta_grid, phi_grid = np.meshgrid(theta, phi)
     
     # Outer sphere
     x_outer = radius * np.sin(phi_grid) * np.cos(theta_grid)
@@ -639,7 +645,8 @@ def create_triple_hybrid_engine_detailed():
     # Add engine intake (front)
     intake_z = np.linspace(-1, 0, 10)
     intake_radius = np.linspace(radius*0.8, radius, 10)
-    intake_r_grid, intake_theta_grid = np.meshgrid(intake_radius, theta)
+    # Consistent ordering of parameters for all meshgrids
+    intake_theta_grid, intake_r_grid = np.meshgrid(theta, intake_radius)
     
     x_intake = intake_r_grid * np.cos(intake_theta_grid)
     y_intake = intake_r_grid * np.sin(intake_theta_grid)
@@ -660,7 +667,8 @@ def create_triple_hybrid_engine_detailed():
     # Add engine nozzle (rear)
     nozzle_z = np.linspace(length, length+2, 10)
     nozzle_radius = np.linspace(radius, radius*1.2, 10)
-    nozzle_r_grid, nozzle_theta_grid = np.meshgrid(nozzle_radius, theta)
+    # Consistent ordering of parameters for all meshgrids
+    nozzle_theta_grid, nozzle_r_grid = np.meshgrid(theta, nozzle_radius)
     
     x_nozzle = nozzle_r_grid * np.cos(nozzle_theta_grid)
     y_nozzle = nozzle_r_grid * np.sin(nozzle_theta_grid)
