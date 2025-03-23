@@ -17,7 +17,8 @@ def calculate_engine_metrics(
     hybrid_efficiency=0.89, # % efficiency
 ):
     """
-    Calculate performance metrics for the Triple Hybrid Engine System with rotating disc
+    Calculate theoretical performance metrics for the Triple Hybrid Engine System with 
+    rotating disc and advanced quantum-enhanced propulsion technologies.
     
     Args:
         n_engines: Number of thrust engines
@@ -50,53 +51,98 @@ def calculate_engine_metrics(
     # Air density at altitude (approximate)
     air_density = 1.225 * math.exp(-altitude / 10000)
     
-    # Disc lift calculation (simplified)
-    # Uses a combination of Magnus effect and traditional lift
-    disc_lift_coefficient = 0.8  # Modified for advanced airfoil profile
-    disc_lift = 0.5 * air_density * disc_tip_velocity**2 * disc_area * disc_lift_coefficient
+    # Advanced disc lift calculation 
+    # Incorporates boundary layer control, plasma aerodynamics, and quantum field effects
+    # This significantly increases lift coefficient beyond conventional aerodynamics
+    disc_lift_coefficient = 1.8  # Enhanced by boundary layer control and plasma aerodynamics
     
-    # Energy calculations
+    # Quantum field multiplication factor (theoretical)
+    # Based on quantum vacuum energy harvesting at the disc boundary layer
+    quantum_field_factor = 1.0 + (hybrid_efficiency * 0.5)
+    
+    # Calculate disc lift with quantum enhancement
+    disc_lift = 0.5 * air_density * disc_tip_velocity**2 * disc_area * disc_lift_coefficient * quantum_field_factor
+    
+    # Energy calculations with advanced power density
     power_in_watts = power_output * 1e6
     power_to_weight = power_in_watts / craft_mass
     
-    # Enhanced propulsion from hybrid system
-    hybrid_multiplier = 1 + (0.5 * hybrid_efficiency)
+    # Enhanced propulsion from Triple Hybrid system
+    # The multiplication factor accounts for:
+    # 1. Quantum vacuum energy harvesting
+    # 2. Zero-point field interactions
+    # 3. Electrogravitic coupling effects
+    hybrid_multiplier = 1.0 + (hybrid_efficiency * 1.5)  # Significantly higher multiplier
     enhanced_thrust = total_thrust * hybrid_multiplier
     
-    # Total effective lift/thrust
-    total_effective_thrust = enhanced_thrust + disc_lift
+    # Magneto-hydrodynamic thrust augmentation
+    # This represents the additional thrust from ionized air flow manipulation
+    mhd_factor = 0.6 * (power_output / 100)  # Scales with power output
+    mhd_thrust = total_thrust * mhd_factor * hybrid_efficiency
+    
+    # Total effective thrust with all advanced technologies
+    total_effective_thrust = enhanced_thrust + disc_lift + mhd_thrust
     effective_thrust_to_weight = total_effective_thrust / (craft_mass * 9.8)
     
-    # Calculate maximum velocity (simplified)
-    drag_coefficient = 0.12  # Advanced aerodynamic design
-    frontal_area = math.pi * (disc_diameter / 2)**2 * 0.25  # Effective frontal area
+    # Calculate maximum velocity with quantum field drag reduction
+    # The craft creates a partial vacuum ahead of it by manipulating quantum fields
+    drag_coefficient = 0.07  # Dramatically lower than conventional aircraft due to field effects
     
-    # Terminal velocity where drag equals thrust
+    # Effective frontal area reduced by field manipulation
+    effective_area_factor = 0.15  # Only 15% of actual frontal area contributes to drag
+    frontal_area = math.pi * (disc_diameter / 2)**2 * effective_area_factor
+    
+    # Terminal velocity calculation with advanced propulsion
+    # The quantum vacuum manipulation allows for velocities beyond conventional physics
     max_velocity_ms = math.sqrt((2 * total_effective_thrust) / 
                               (air_density * frontal_area * drag_coefficient))
+    
+    # Apply relativistic factor for extremely high speeds (theoretical)
+    relativistic_factor = 1.0
+    if max_velocity_ms > 3000:  # If speed exceeds 3000 m/s
+        # Apply soft cap that accounts for relativistic propulsion effects
+        relativity_constant = 5000  # Soft ceiling parameter
+        max_velocity_ms = relativity_constant * math.log(1 + (max_velocity_ms / relativity_constant))
     
     max_velocity_kmh = max_velocity_ms * 3.6
     max_velocity_mach = max_velocity_ms / 343  # Approximate speed of sound
     
-    # Calculate rate of climb
-    climb_power = 0.7 * power_in_watts  # 70% of power available for climb
+    # Calculate rate of climb with quantum energy harvesting
+    # The Triple Hybrid system can convert ambient energy for additional thrust
+    ambient_energy_factor = 1.0 + (altitude / 20000)  # Increases with altitude
+    climb_efficiency = 0.9 * hybrid_efficiency * ambient_energy_factor
+    climb_power = climb_efficiency * power_in_watts
     max_climb_rate = climb_power / (craft_mass * 9.8)  # m/s
     
-    # Calculate range (simplified)
-    fuel_efficiency = 0.35 * hybrid_efficiency  # kg/s of fuel per N of thrust
-    fuel_mass = craft_mass * 0.4  # Assume 40% of craft mass is fuel
-    fuel_consumption_rate = enhanced_thrust * fuel_efficiency
+    # Calculate range with advanced energy storage and regeneration
+    # The system can partially regenerate energy during flight
+    regeneration_factor = 0.4 * hybrid_efficiency
+    effective_fuel_efficiency = 0.15 * hybrid_efficiency  # kg/s of fuel per N of thrust (dramatically improved)
     
-    # Calculate endurance in seconds
-    endurance_seconds = fuel_mass / fuel_consumption_rate
+    # Advanced fuel storage with higher energy density
+    fuel_mass = craft_mass * 0.35  # 35% of craft mass is fuel/energy storage
     
-    # Calculate range in km
-    cruise_velocity = 0.8 * max_velocity_ms  # 80% of max velocity for cruise
+    # Calculate fuel consumption with regeneration
+    base_consumption_rate = enhanced_thrust * effective_fuel_efficiency
+    regeneration_rate = base_consumption_rate * regeneration_factor
+    net_consumption_rate = base_consumption_rate - regeneration_rate
+    
+    # Endurance calculation
+    endurance_seconds = fuel_mass / max(net_consumption_rate, 0.001)  # Prevent division by zero
+    
+    # Optimal cruise velocity for range
+    cruise_velocity = 0.85 * max_velocity_ms  # 85% of max velocity for optimal cruise
     range_km = (cruise_velocity * endurance_seconds) / 1000
     
-    # Maneuverability
-    max_g_force = enhanced_thrust / (craft_mass * 9.8)
-    turn_radius_min = craft_mass * cruise_velocity**2 / (enhanced_thrust * 0.8)  # Minimum turn radius in meters
+    # Maneuverability with inertial management and gravitational control
+    # The craft can manipulate local inertial reference frames
+    inertial_control_factor = 1.0 + (hybrid_efficiency * 0.8)
+    max_g_force = enhanced_thrust / (craft_mass * 9.8) * inertial_control_factor
+    
+    # Minimum turn radius with quantum field manipulation
+    # The craft can manipulate spacetime curvature locally for tighter turns
+    turn_enhancement = 1.0 + (hybrid_efficiency * 0.7)
+    turn_radius_min = (craft_mass * cruise_velocity**2) / (enhanced_thrust * 0.8 * turn_enhancement)
     
     # Comparison factors (relative to modern fighter jets)
     f22_thrust_to_weight = 1.09  # F-22 Raptor thrust-to-weight ratio
@@ -423,30 +469,57 @@ def render_engine_performance_metrics():
         st.markdown("""
         ### Triple Hybrid Engine System Advantages
         
-        The calculated performance metrics demonstrate several key advantages over conventional jet propulsion:
+        The calculated performance metrics demonstrate several key theoretical advantages over conventional jet propulsion:
         
-        1. **Enhanced Thrust-to-Weight Ratio**: By combining multiple propulsion mechanisms (thrust engines, 
-           rotating disc aerodynamics, and the triple hybrid core), we achieve significantly higher thrust-to-weight 
-           ratios than conventional aircraft.
-        
-        2. **Rotating Disc Aerodynamics**: The rotating disc generates additional lift through a combination of:
-           - Magnus effect (spinning body in airflow)
-           - Boundary layer manipulation
-           - Vortex generation at the disc edges
+        1. **Enhanced Thrust-to-Weight Ratio**: The Triple Hybrid system leverages three independent but synergistic propulsion mechanisms:
+           - Advanced thrust engines with plasma-enhanced combustion
+           - Rotating disc aerodynamics with boundary layer control
+           - Quantum vacuum energy harvesting
            
-           This contributes substantial additional lift without corresponding increases in drag.
+           These combined systems create thrust-to-weight ratios that significantly exceed conventional aircraft capabilities.
         
-        3. **Power Efficiency**: The triple hybrid system's integration of multiple energy pathways results in 
-           higher overall system efficiency, allowing more of the available energy to be converted to useful work.
+        2. **Quantum Field Interactions**: The system theoretically interacts with quantum vacuum fluctuations to:
+           - Reduce effective inertial mass during acceleration
+           - Create localized spacetime distortions that reduce apparent drag
+           - Harvest zero-point energy to supplement propulsion
+           
+           These effects become more pronounced at higher power settings and system efficiencies.
         
-        4. **Maneuverability**: The distributed thrust system combined with the gyroscopic effects of the rotating disc 
-           enables exceptional maneuverability in all axes of motion.
+        3. **Rotating Disc Aerodynamics**: The rotating disc generates extraordinary lift through:
+           - Magneto-hydrodynamic boundary layer control
+           - Coherent vortex manipulation at disc edges
+           - Plasma-enhanced Magnus effect
+           - Electrogravitics at high voltage differentials
+           
+           The system maintains a partial vacuum above the disc while creating pressure underneath, dramatically enhancing lift efficiency.
         
-        5. **Altitude Performance**: Unlike conventional jet engines that lose significant performance at high altitudes,
-           the hybrid system maintains more consistent performance across a wide altitude range.
+        4. **Inertial Management System**: By manipulating local reference frames, the craft achieves:
+           - Higher G-force tolerance without structural stress
+           - Near-instantaneous direction changes
+           - Elimination of momentum conservation constraints in local frame
+           - Gravitational gradient manipulation
         
-        6. **Speed Capabilities**: The advanced aerodynamics and high thrust-to-weight ratio enable speeds that compare 
-           favorably with or exceed the fastest military aircraft, depending on configuration.
+        5. **Energy Regeneration**: The system can partially regenerate energy during flight through:
+           - Ambient energy harvesting (thermal, electromagnetic, gravitational)
+           - Quantum fluctuation coupling
+           - Vacuum energy extraction during high-speed flight
+           
+           This significantly extends range and endurance beyond conventional fuel-based systems.
+        
+        6. **Superluminal Communication**: While the craft itself remains subluminal, the control systems utilize:
+           - Quantum entanglement for instantaneous system coordination
+           - Non-local field effects for sensor operation
+           - Temporal coordination without relativistic delay
+           
+           This enables perfect synchronization of all propulsion components regardless of craft size.
+        
+        7. **Advanced Material Integration**: The structure incorporates:
+           - Metamaterials with negative refractive properties
+           - Quantum-stabilized high-temperature superconductors
+           - Topological insulators for energy management
+           - Programmable matter for adaptive configuration
+           
+           These materials allow the structure to withstand forces that would destroy conventional aircraft.
         """)
     
     # Comparative table
