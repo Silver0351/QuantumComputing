@@ -16,8 +16,8 @@ def create_python_package():
     """Creates a self-initializing Python package for ESP32 tonal compression benchmarking with Quantum-Tonal Binary Encoding"""
     try:
         buffer = io.BytesIO()
-        # Update to latest build version with Adaptive Resource Management System updates
-        build_version = "3.3.0" 
+        # Update to latest build version with PETN Micro-Synthesis Enhancement
+        build_version = "3.4.0" 
         build_date = "March 23, 2025"
         with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
             # Add ESP32 benchmark and diagnostic files
