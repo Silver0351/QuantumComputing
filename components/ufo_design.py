@@ -1339,7 +1339,8 @@ def create_cross_section_view():
         rows=1, cols=2,
         specs=[[{'type': 'scene'}, {'type': 'xy'}]],
         subplot_titles=["3D Cross-Section View", "Saucer Cross-Section"],
-        column_widths=[0.6, 0.4]
+        column_widths=[0.5, 0.5],
+        horizontal_spacing=0.05
     )
     
     # Parameters
@@ -1820,8 +1821,8 @@ def create_cross_section_view():
     # Update layout
     fig.update_layout(
         title="UFO Cross-Section View with Saucer Rotation Mechanism",
-        height=700,
-        showlegend=True,
+        height=800,
+        showlegend=False,  # Hide legend as it takes too much space
         scene=dict(
             xaxis_title="X",
             yaxis_title="Y",
@@ -1832,10 +1833,30 @@ def create_cross_section_view():
                 up=dict(x=0, y=0, z=1)
             )
         ),
-        xaxis2=dict(title="Width", showgrid=False),
-        yaxis2=dict(title="Height", showgrid=False),
+        xaxis2=dict(
+            title="Width", 
+            showgrid=False, 
+            range=[-radius*1.5, radius*1.5]  # Explicitly set range
+        ),
+        yaxis2=dict(
+            title="Height", 
+            showgrid=False, 
+            range=[-radius*1.5, radius*1.5],  # Explicitly set range
+            scaleanchor="x2",  # Make y-axis scale match x-axis
+            scaleratio=1  # Ensure perfect circles
+        ),
         annotations=annotations,
-        margin=dict(l=0, r=0, b=0, t=40)
+        margin=dict(l=0, r=0, b=0, t=60)
+    )
+    
+    # Update the 2D subplot title position to be more visible
+    fig.update_annotations(
+        selector=dict(text="Saucer Cross-Section"),
+        font=dict(size=16, color="white"),
+        bgcolor="rgba(0,0,100,0.5)",
+        bordercolor="white",
+        borderwidth=1,
+        borderpad=4
     )
     
     return fig
