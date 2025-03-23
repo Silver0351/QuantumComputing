@@ -254,18 +254,8 @@ def render_ai_assistant():
                 st.session_state.chat_history.append({"role": "user", "content": user_question})
                 topic_clicked = True
                 
-        # Display system stats
+        # Just a divider 
         st.divider()
-        st.subheader("System Parameters")
-        
-        st.markdown("**Triple Hybrid Engine**")
-        st.markdown("- Engines: 6")
-        st.markdown("- Thrust: 85,000 N/engine")
-        st.markdown("- Efficiency: 89%")
-        
-        st.markdown("**Krebs Engine**")
-        st.markdown("- Cycle efficiency: 94.8%")
-        st.markdown("- Reaction rate: 28-32% enhanced")
     
     with col2:
         st.subheader("Ask a Question")
