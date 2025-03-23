@@ -17,7 +17,7 @@ def create_ufo_structure():
     # Create a disc (main body)
     theta = np.linspace(0, 2*np.pi, resolution)
     r = np.linspace(0, radius, resolution)
-    theta_grid, r_grid = np.meshgrid(theta, r)
+    r_grid, theta_grid = np.meshgrid(r, theta)  # Order changed to match dimensions
     
     x_disc = r_grid * np.cos(theta_grid)
     y_disc = r_grid * np.sin(theta_grid)
@@ -26,7 +26,7 @@ def create_ufo_structure():
     
     # Create a dome (top)
     phi = np.linspace(0, np.pi/2, resolution)
-    phi_grid, theta_grid = np.meshgrid(phi, theta)
+    theta_grid, phi_grid = np.meshgrid(theta, phi)  # Order changed to match dimensions
     
     x_dome = radius * np.sin(phi_grid) * np.cos(theta_grid)
     y_dome = radius * np.sin(phi_grid) * np.sin(theta_grid)
@@ -125,7 +125,7 @@ def create_ufo_structure():
     # Add viewport dome (smaller dome in the center top)
     viewport_radius = radius * 0.2
     phi = np.linspace(0, np.pi/2, resolution)
-    phi_grid, theta_grid = np.meshgrid(phi, theta)
+    theta_grid, phi_grid = np.meshgrid(theta, phi)  # Order changed to match dimensions
     
     x_viewport = viewport_radius * np.sin(phi_grid) * np.cos(theta_grid)
     y_viewport = viewport_radius * np.sin(phi_grid) * np.sin(theta_grid)
@@ -178,10 +178,10 @@ def create_ufo_structure():
             name=f"Landing Gear {i+1}"
         ))
         
-        # Add foot pad
+        # Add foot pad (simplified to just use a flat circle)
         foot_theta = np.linspace(0, 2*np.pi, 20)
         foot_r = np.linspace(0, 0.5, 5)
-        foot_theta_grid, foot_r_grid = np.meshgrid(foot_theta, foot_r)
+        foot_r_grid, foot_theta_grid = np.meshgrid(foot_r, foot_theta)  # Order changed to match dimensions
         
         foot_x = leg_x[2] + foot_r_grid * np.cos(foot_theta_grid)
         foot_y = leg_y[2] + foot_r_grid * np.sin(foot_theta_grid)
