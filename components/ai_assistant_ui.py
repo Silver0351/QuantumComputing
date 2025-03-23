@@ -1,4 +1,7 @@
-"""AI Assistant UI Component for the Quantum Computing Educational Platform"""
+"""
+AI Assistant functionality completely removed per user request.
+This file is kept as a placeholder to avoid breaking imports.
+"""
 import streamlit as st
 import os
 import asyncio

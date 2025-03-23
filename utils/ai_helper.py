@@ -1,5 +1,5 @@
-# This file is kept as a placeholder for future AI functionality
-# Currently disabled to ensure stable deployment
+# AI functionality completely removed per user request
+# This file is kept as a placeholder to avoid breaking imports
 
 class AIExplainer:
     def __init__(self):

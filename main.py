@@ -29,7 +29,7 @@ from components.tonal_compression_builder import render_tonal_builder
 from components.tonal_binary_visualizer import render_tonal_binary_visualizer
 from components.ufo_design import render_ufo_design  # Add UFO design component
 from components.engine_performance import render_engine_performance_metrics  # Add engine performance metrics
-from components.ai_assistant_ui import render_ai_assistant  # Add AI assistant component
+# AI assistant removed per user request
 
 
 # Initialize session state if needed
@@ -100,8 +100,6 @@ def main():
         st.sidebar.markdown("### Main Sections")
         if st.sidebar.button("🏠 Home", key="nav_home"):
             st.session_state.active_tab = "Home"
-        if st.sidebar.button("🤖 AI Assistant", key="nav_assistant"):
-            st.session_state.active_tab = "AI Assistant"
         if st.sidebar.button("🎯 Quantum Visualization", key="nav_vis"):
             st.session_state.active_tab = "Quantum Visualization"
         if st.sidebar.button("💫 Coherence Superiority", key="nav_coherence"):
@@ -163,8 +161,6 @@ def main():
         # Render active tab content
         if st.session_state.active_tab == "Home":
             render_home()
-        elif st.session_state.active_tab == "AI Assistant":
-            render_ai_assistant()
         elif st.session_state.active_tab == "Quantum Visualization":
             render_quantum_states_section()
         elif st.session_state.active_tab == "Coherence Superiority":
