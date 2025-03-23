@@ -1381,8 +1381,9 @@ def render_ufo_design():
     """)
     
     # Create tabs
-    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
         "UFO Structure", 
+        "Rotation Mechanism",
         "Distributor Core",
         "Triple Hybrid Engine",
         "Cross-Section View",
@@ -1420,6 +1421,38 @@ def render_ufo_design():
         
     with tab2:
         st.markdown("""
+        ### Saucer Rotation Mechanism
+        
+        The UFO design features a revolutionary rotating saucer mechanism that significantly enhances propulsion efficiency. 
+        The outer disc is attached to the central core via a C-beam maglev design, allowing it to spin freely with minimal friction.
+        This rotation creates a turbine effect that forces more air through the angled thrust chambers.
+        """)
+        
+        # Display rotation mechanism visualization
+        st.plotly_chart(create_rotation_mechanism_visualization(), use_container_width=True)
+        
+        # Additional information about rotation mechanism
+        st.markdown("""
+        #### Rotation Mechanism Benefits
+        
+        1. **Enhanced Airflow** - The spinning saucer acts as a turbine, increasing the amount of air directed through 
+           the angled thrust chambers by up to 300% compared to a static design.
+           
+        2. **Frictionless Operation** - The C-beam maglev attachment system creates a magnetic levitation field that allows 
+           the saucer to rotate with near-zero friction around the central core.
+           
+        3. **Directional Thrust Control** - Deflector flaps at the ends of the air vents can be adjusted to control 
+           the direction of thrust while the saucer rotates.
+           
+        4. **Plasma Stabilization** - The rotation creates a gyroscopic effect that helps stabilize the plasma for 
+           the Triple Hybrid Engine system.
+           
+        5. **Solenoidal Generator** - The rotating magnetic fields created during saucer rotation can be harnessed to 
+           generate additional electricity through electromagnetic induction.
+        """)
+        
+    with tab3:
+        st.markdown("""
         ### Distributor Core
         
         The Distributor Core is the central component of the UFO design, functioning as both an energy distribution
@@ -1450,7 +1483,7 @@ def render_ufo_design():
            allowing for redundant storage and instant access from any point in the system.
         """)
         
-    with tab3:
+    with tab4:
         st.markdown("""
         ### Triple Hybrid Engine with PETN Enhancement
         
@@ -1482,7 +1515,7 @@ def render_ufo_design():
            changes without moving parts, using electromagnetic field manipulation.
         """)
         
-    with tab4:
+    with tab5:
         st.markdown("""
         ### Cross-Section View
         
@@ -1559,7 +1592,7 @@ def render_ufo_design():
             for spec in specs["Computing"]:
                 st.markdown(f"- {spec}")
     
-    with tab5:
+    with tab6:
         st.markdown("""
         ### Systems Integration
         
@@ -1591,7 +1624,7 @@ def render_ufo_design():
            the system can adapt to stress points during high-performance maneuvers.
         """)
     
-    with tab6:
+    with tab7:
         st.markdown("""
         ### Performance Metrics
         
