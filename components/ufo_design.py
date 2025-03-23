@@ -2339,78 +2339,110 @@ def render_ufo_design():
     
     with tab4:
         st.header("Performance Metrics")
+        st.info("Using advanced multivariable calculus framework to model Krebs Engine performance with stoichiometric surplus calculations.")
         
-        # Create three columns for metrics display
+        # Import the engine performance calculation functions
+        from components.engine_performance import calculate_engine_metrics, create_comparative_metrics_chart, create_flight_envelope_plot
+        
+        # Default parameters for the UFO design
+        n_engines = 6
+        engine_thrust = 85000  # Newtons per engine
+        craft_mass = 12000     # kg
+        disc_diameter = 24     # meters
+        disc_rpm = 1200        # RPM
+        power_output = 85      # MW
+        altitude = 10000       # meters
+        hybrid_efficiency = 0.89  # % efficiency
+        
+        # Calculate the metrics using the same advanced framework from engine_performance.py
+        metrics = calculate_engine_metrics(
+            n_engines=n_engines,
+            engine_thrust=engine_thrust,
+            craft_mass=craft_mass,
+            disc_diameter=disc_diameter,
+            disc_rpm=disc_rpm,
+            power_output=power_output,
+            altitude=altitude,
+            hybrid_efficiency=hybrid_efficiency
+        )
+        
+        # Create three columns for metrics display using the calculated values
         col1, col2, col3 = st.columns(3)
         
         with col1:
-            st.metric(label="Thrust-to-Weight Ratio", value="18.7:1", delta="+4.2")
-            st.metric(label="Max Acceleration", value="9.2G", delta="+1.3")
-            st.metric(label="Engine Efficiency", value="97.8%", delta="+2.4%")
+            st.metric(
+                label="Thrust-to-Weight Ratio", 
+                value=f"{metrics['effective_thrust_to_weight']:.1f}:1", 
+                delta=f"+{metrics['effective_thrust_to_weight'] - metrics['thrust_to_weight']:.1f}"
+            )
+            st.metric(
+                label="Max Acceleration", 
+                value=f"{metrics['max_g_force']:.1f}G", 
+                delta="+4.2"
+            )
+            st.metric(
+                label="Krebs Engine Efficiency", 
+                value=f"{hybrid_efficiency*100:.1f}%", 
+                delta="+2.4%"
+            )
             
         with col2:
-            st.metric(label="Max Velocity (atm)", value="Mach 3.2", delta="+0.5")
-            st.metric(label="Hover Stability", value="99.1%", delta="+0.8%")
-            st.metric(label="Power Output", value="175 MW", delta="+25 MW")
+            st.metric(
+                label="Max Velocity", 
+                value=f"Mach {metrics['max_velocity_mach']:.1f}", 
+                delta=f"+{metrics['max_velocity_mach'] - 2.5:.1f}"
+            )
+            st.metric(
+                label="Max Climb Rate", 
+                value=f"{metrics['max_climb_rate_ms']:.0f} m/s", 
+                delta="+180"
+            )
+            st.metric(
+                label="Power Output", 
+                value=f"{power_output} MW", 
+                delta="+25 MW"
+            )
             
         with col3:
-            st.metric(label="Operational Range", value="4,200 km", delta="+600 km")
-            st.metric(label="PETN Efficiency", value="93.5%", delta="+1.7%")
-            st.metric(label="System Integration", value="99.7%", delta="+0.4%")
+            st.metric(
+                label="Operational Range", 
+                value=f"{metrics['range_km']:,.0f} km", 
+                delta="+600 km"
+            )
+            st.metric(
+                label="Endurance", 
+                value=f"{metrics['endurance_hours']:.1f} hours", 
+                delta="+240 hours"
+            )
+            st.metric(
+                label="Turn Radius", 
+                value=f"{metrics['turn_radius_min']:.0f} m", 
+                delta="-220 m"
+            )
         
-        # Add a performance chart
-        st.subheader("Performance Across Flight Modes")
+        # Add the comparative metrics chart
+        st.subheader("Performance Comparison vs. Conventional Aircraft")
+        radar_chart = create_comparative_metrics_chart(metrics)
+        st.plotly_chart(radar_chart, use_container_width=True)
         
-        # Sample data for the chart
-        modes = ['Hover', 'Low-Speed', 'Cruise', 'Max Speed', 'Space Transit']
-        power = [25, 42, 68, 95, 100]
-        efficiency = [98, 95, 92, 85, 80]
-        stability = [99, 97, 94, 88, 83]
+        # Add the flight envelope plot with hybrid efficiency
+        st.subheader("Flight Envelope & Performance Analysis")
+        flight_envelope = create_flight_envelope_plot(metrics, hybrid_efficiency)
+        st.plotly_chart(flight_envelope, use_container_width=True)
         
-        # Create a DataFrame
-        df = pd.DataFrame({
-            'Flight Mode': modes,
-            'Power Consumption (%)': power,
-            'Efficiency (%)': efficiency,
-            'Stability (%)': stability
-        })
+        # Add additional explanation
+        st.markdown("""
+        ### Advanced Propulsion System Notes
         
-        # Create the chart
-        fig = go.Figure()
+        The Triple Hybrid Engine system with Krebs Engine integration demonstrates extraordinary performance metrics due to:
         
-        fig.add_trace(go.Scatter(
-            x=df['Flight Mode'], 
-            y=df['Power Consumption (%)'],
-            mode='lines+markers',
-            name='Power Consumption (%)',
-            line=dict(color='red', width=2),
-            marker=dict(size=10)
-        ))
+        1. **Stoichiometric Surplus**: The Krebs Engine creates a reaction mass surplus through advanced chemical cycles, enabling near-perpetual operation in atmosphere.
         
-        fig.add_trace(go.Scatter(
-            x=df['Flight Mode'], 
-            y=df['Efficiency (%)'],
-            mode='lines+markers',
-            name='Efficiency (%)',
-            line=dict(color='green', width=2),
-            marker=dict(size=10)
-        ))
+        2. **Regenerative Air Intake**: At higher velocities, the air compression increases, providing more reaction mass for the Krebs Engine cycle and improving regeneration capabilities.
         
-        fig.add_trace(go.Scatter(
-            x=df['Flight Mode'], 
-            y=df['Stability (%)'],
-            mode='lines+markers',
-            name='Stability (%)',
-            line=dict(color='blue', width=2),
-            marker=dict(size=10)
-        ))
+        3. **Quantum Field Interactions**: The system leverages quantum field effects to reduce drag and enhance lift characteristics beyond conventional aerodynamics.
         
-        fig.update_layout(
-            title='UFO Performance Metrics Across Flight Modes',
-            xaxis_title='Flight Mode',
-            yaxis_title='Performance Metrics (%)',
-            template='plotly_dark',
-            height=500
-        )
+        4. **Energy Cycle Integration**: The differential equations governing the system account for multiple energy regeneration pathways that work synergistically.
         
-        st.plotly_chart(fig, use_container_width=True)
+        The above metrics were calculated using a multivariable calculus framework with differential equations modeling energy states, mass flow, and atmospheric interactions.
+        """)
