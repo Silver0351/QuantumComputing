@@ -186,7 +186,10 @@ def create_ufo_structure():
     
     theta = np.linspace(0, 2*np.pi, 30)
     z_core = np.linspace(-quantum_core_height/2, quantum_core_height/2, 20)
-    theta_grid, z_grid = np.meshgrid(theta, z_core)
+    
+    # Use our consistent meshgrid helper with fixed dimensions
+    core_grid_shape = (30, 20)
+    theta_grid, z_grid = create_consistent_meshgrid(theta, z_core, core_grid_shape)
     
     x_core = quantum_core_radius * np.cos(theta_grid)
     y_core = quantum_core_radius * np.sin(theta_grid)
@@ -222,8 +225,9 @@ def create_ufo_structure():
         # Add foot pad (simplified to just use a flat circle)
         foot_theta = np.linspace(0, 2*np.pi, 20)
         foot_r = np.linspace(0, 0.5, 5)
-        # Consistent ordering with our other meshgrids
-        foot_theta_grid, foot_r_grid = np.meshgrid(foot_theta, foot_r)
+        # Use our consistent meshgrid helper
+        foot_grid_shape = (20, 5)
+        foot_theta_grid, foot_r_grid = create_consistent_meshgrid(foot_theta, foot_r, foot_grid_shape)
         
         foot_x = leg_x[2] + foot_r_grid * np.cos(foot_theta_grid)
         foot_y = leg_y[2] + foot_r_grid * np.sin(foot_theta_grid)
@@ -502,8 +506,9 @@ def create_distributor_core_visualization():
     # Create the spherical shell for the distributor core
     phi = np.linspace(0, np.pi, resolution)
     theta = np.linspace(0, 2 * np.pi, resolution)
-    # Consistent ordering of parameters for all meshgrids
-    theta_grid, phi_grid = np.meshgrid(theta, phi)
+    # Use our consistent meshgrid helper
+    core_grid_shape = (resolution, resolution)
+    theta_grid, phi_grid = create_consistent_meshgrid(theta, phi, core_grid_shape)
     
     # Outer sphere
     x_outer = radius * np.sin(phi_grid) * np.cos(theta_grid)
@@ -614,7 +619,9 @@ def create_distributor_core_visualization():
     tube_radius = radius * 0.15
     torus_theta = np.linspace(0, 2*np.pi, 50)
     tube_phi = np.linspace(0, 2*np.pi, 20)
-    torus_theta_grid, tube_phi_grid = np.meshgrid(torus_theta, tube_phi)
+    # Use our consistent meshgrid helper
+    torus_grid_shape = (50, 20)
+    torus_theta_grid, tube_phi_grid = create_consistent_meshgrid(torus_theta, tube_phi, torus_grid_shape)
     
     # Compute the coordinates for the torus
     x_torus = (torus_radius + tube_radius * np.cos(tube_phi_grid)) * np.cos(torus_theta_grid)
@@ -660,7 +667,9 @@ def create_triple_hybrid_engine_detailed():
     # Create engine body cylinder
     theta = np.linspace(0, 2*np.pi, resolution)
     z = np.linspace(0, length, resolution)
-    theta_grid, z_grid = np.meshgrid(theta, z)
+    # Use our consistent meshgrid helper
+    engine_grid_shape = (resolution, resolution)
+    theta_grid, z_grid = create_consistent_meshgrid(theta, z, engine_grid_shape)
     
     x_cylinder = radius * np.cos(theta_grid)
     y_cylinder = radius * np.sin(theta_grid)
@@ -681,8 +690,9 @@ def create_triple_hybrid_engine_detailed():
     # Add engine intake (front)
     intake_z = np.linspace(-1, 0, 10)
     intake_radius = np.linspace(radius*0.8, radius, 10)
-    # Consistent ordering of parameters for all meshgrids
-    intake_theta_grid, intake_r_grid = np.meshgrid(theta, intake_radius)
+    # Use our consistent meshgrid helper
+    intake_grid_shape = (resolution, 10)
+    intake_theta_grid, intake_r_grid = create_consistent_meshgrid(theta, intake_radius, intake_grid_shape)
     
     x_intake = intake_r_grid * np.cos(intake_theta_grid)
     y_intake = intake_r_grid * np.sin(intake_theta_grid)
@@ -703,8 +713,9 @@ def create_triple_hybrid_engine_detailed():
     # Add engine nozzle (rear)
     nozzle_z = np.linspace(length, length+2, 10)
     nozzle_radius = np.linspace(radius, radius*1.2, 10)
-    # Consistent ordering of parameters for all meshgrids
-    nozzle_theta_grid, nozzle_r_grid = np.meshgrid(theta, nozzle_radius)
+    # Use our consistent meshgrid helper
+    nozzle_grid_shape = (resolution, 10)
+    nozzle_theta_grid, nozzle_r_grid = create_consistent_meshgrid(theta, nozzle_radius, nozzle_grid_shape)
     
     x_nozzle = nozzle_r_grid * np.cos(nozzle_theta_grid)
     y_nozzle = nozzle_r_grid * np.sin(nozzle_theta_grid)
@@ -728,7 +739,9 @@ def create_triple_hybrid_engine_detailed():
     chamber_radius = radius * 0.6
     
     chamber_z = np.linspace(chamber_start, chamber_start + chamber_length, 20)
-    chamber_theta_grid, chamber_z_grid = np.meshgrid(theta, chamber_z)
+    # Use our consistent meshgrid helper
+    chamber_grid_shape = (resolution, 20)
+    chamber_theta_grid, chamber_z_grid = create_consistent_meshgrid(theta, chamber_z, chamber_grid_shape)
     
     x_chamber = chamber_radius * np.cos(chamber_theta_grid)
     y_chamber = chamber_radius * np.sin(chamber_theta_grid)
@@ -753,7 +766,9 @@ def create_triple_hybrid_engine_detailed():
     # Create a torus for the Krebs cycle visualizer
     torus_theta = np.linspace(0, 2*np.pi, 50)
     tube_phi = np.linspace(0, 2*np.pi, 20)
-    torus_theta_grid, tube_phi_grid = np.meshgrid(torus_theta, tube_phi)
+    # Use our consistent meshgrid helper
+    krebs_torus_shape = (50, 20)
+    torus_theta_grid, tube_phi_grid = create_consistent_meshgrid(torus_theta, tube_phi, krebs_torus_shape)
     
     x_krebs = (krebs_radius + krebs_tube_radius * np.cos(tube_phi_grid)) * np.cos(torus_theta_grid)
     y_krebs = (krebs_radius + krebs_tube_radius * np.cos(tube_phi_grid)) * np.sin(torus_theta_grid)
@@ -953,7 +968,9 @@ def create_cross_section_view():
     # Create a cylinder for the engine
     theta = np.linspace(0, np.pi, 30)
     y_engine = np.linspace(engine_y, engine_y + engine_length, 10)
-    theta_grid, y_grid = np.meshgrid(theta, y_engine)
+    # Use our consistent meshgrid helper
+    engine_grid_shape = (30, 10)
+    theta_grid, y_grid = create_consistent_meshgrid(theta, y_engine, engine_grid_shape)
     
     x_engine = engine_x + engine_radius * np.cos(theta_grid)
     z_engine = engine_z + engine_radius * np.sin(theta_grid)
