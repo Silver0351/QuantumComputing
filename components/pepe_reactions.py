@@ -101,6 +101,16 @@ def show_pepe_reaction():
         st.session_state.last_active_tab = current_tab
         st.session_state.last_active_subtab = current_subtab
     
+    # Adjust animation duration based on reaction type
+    pepe_type = st.session_state.pepe_reactions.get('pepe_type', 'happy')
+    if pepe_type == "easter":
+        animation_duration = 5.0
+    else:
+        animation_duration = 3.0  # Default is 3 seconds
+    
+    # Update the animation duration in session state
+    st.session_state.pepe_reactions['animation_duration'] = animation_duration
+    
     # Check if we should hide the Pepe reaction based on time elapsed
     if st.session_state.pepe_reactions['show_pepe']:
         time_elapsed = time.time() - st.session_state.pepe_reactions['last_tab_change']
@@ -115,8 +125,6 @@ def show_pepe_reaction():
         # Render the Pepe reaction SVG
         pepe_img = PEPE_REACTIONS[pepe_type].strip()
         
-        # Set animation duration - longer for Easter animation
-        animation_duration = 5.0 if pepe_type == "easter" else st.session_state.pepe_reactions['animation_duration']
         # Set size - larger for Easter animation
         img_size = 200 if pepe_type == "easter" else 150
         
