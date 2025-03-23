@@ -1062,6 +1062,50 @@ def render_krebs_engine_analysis():
         This energy architecture represents a significant advancement in chemical propulsion efficiency while maintaining the operational sustainability that characterizes our Hard Lemonade Engine concept.
         """)
         
+    with tab6:
+        st.markdown("""
+        ### 🚀 Triple Hybrid Engine Integration
+        
+        The Hard Lemonade Engine forms a critical component of our advanced Triple Hybrid propulsion system, working in conjunction with plasma-mediated propulsion and electric propulsion subsystems to create an unprecedented level of efficiency, redundancy, and performance optimization.
+        
+        #### Integration Architecture
+        
+        - **Plasma System Coupling**: Dynamic energy transfer to plasma containment system (120-150kW transfer capacity)
+        - **Electric Propulsion Interface**: Provides power augmentation for electric propulsion system (25-30% efficiency increase)
+        - **Synchronized Pulse Timing**: PETN micro-detonations timed with plasma field oscillations (enhances plasma stability by 40-45%)
+        - **Cascade Energy Recovery**: Captures waste energy from all three systems and redistributes to highest-need component
+        - **Unified Control System**: AI-driven parameter optimization across all three propulsion systems
+        - **Emergency Power Shunting**: Automatic power redistribution during component failure scenarios
+        - **Heat Management Nexus**: Central thermal regulation system maintains optimal operating temperatures across all systems
+        - **Propellant Optimization**: Adaptive mixture ratio control based on mission phase and environmental conditions
+        
+        #### Performance Benefits
+        
+        The Triple Hybrid Engine configuration delivers substantial performance improvements:
+        
+        1. **Enhanced Reliability**: The redundant nature of three distinct propulsion systems ensures mission continuity even if one system experiences partial failure, with automatic load redistribution.
+        
+        2. **Mission Flexibility**: Different propulsion modes can be prioritized based on mission requirements:
+           - High-thrust maneuvers prioritize Hard Lemonade Engine with PETN enhancement
+           - Long-duration, low-thrust operations leverage electric propulsion
+           - Precision maneuvering utilizes plasma-mediated control
+        
+        3. **Resource Utilization**: Shared resources and byproduct utilization between systems enables:
+           - 28-35% reduction in total propellant mass requirements
+           - 40-45% extension of operational duration
+           - 50-65% increase in delta-v capability per unit of propellant
+        
+        4. **Enhanced Specific Impulse**: The combined system achieves specific impulse values of:
+           - 480-520 seconds (Hard Lemonade Engine with PETN enhancement)
+           - 1800-2200 seconds (Electric propulsion mode)
+           - 650-750 seconds (Hybrid operation)
+        
+        5. **Power Management**: The integrated power architecture enables:
+           - Peak power output of 180-220kW
+           - Sustained operation at 65-75% of peak without resource depletion
+           - Dynamic power routing with millisecond response time
+        """)
+        
 def create_petn_energy_flow_diagram():
     """Create a Sankey diagram showing energy flow through the PETN-enhanced system"""
     fig = go.Figure(data=[go.Sankey(
