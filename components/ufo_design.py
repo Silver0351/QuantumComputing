@@ -1039,100 +1039,98 @@ def render_ufo_design():
         
     with tab2:
         st.markdown("""
-        ### Systems Integration
+        ### Distributor Core
         
-        The Triple Hybrid Engine system integrates with all other UFO systems through
-        a quantum-enhanced control network. The AI integration layer manages all interactions
-        between systems, optimizing performance in real-time.
+        The Distributor Core is the central component of the UFO design, functioning as both an energy distribution
+        system and a quantum computing nexus. It features a spherical design with an interconnected quantum lattice
+        architecture that allows for instantaneous communication between all ship systems.
         """)
         
-        # Display systems integration diagram
-        st.plotly_chart(create_integration_diagram(), use_container_width=True)
+        # Display distributor core visualization
+        st.plotly_chart(create_distributor_core_visualization(), use_container_width=True)
         
-        # Additional information about systems integration
+        # Additional information about the distributor core
         st.markdown("""
-        #### Key Integration Points
+        #### Distributor Core Components
         
-        1. **Quantum-Enhanced Propulsion Control** - The quantum computing core provides real-time
-           optimization for the Triple Hybrid Engine, adjusting parameters thousands of times per second.
+        1. **Quantum Lattice Architecture** - The core features 12 quantum nodes arranged in a precise
+           geometric pattern that maintains quantum coherence and allows for instantaneous data transfer.
            
-        2. **Power Distribution Network** - Enhanced energy flow management ensures all systems
-           receive optimal power levels, with priority-based allocation during high-demand scenarios.
+        2. **Energy Field Torus** - A toroidal energy field surrounds the core, serving as both a buffer
+           for power fluctuations and a stabilizer for quantum computations.
            
-        3. **AI Oversight** - The artificial intelligence layer monitors all systems and makes
-           autonomous adjustments based on mission parameters and environmental conditions.
+        3. **Inner Core** - The central processor uses quantum entanglement to coordinate all ship systems
+           and maintain operational harmony across all subsystems.
            
-        4. **Sensor Array Integration** - All sensor data is processed through the quantum core
-           before being presented to both the AI and human operators.
+        4. **Nodal Connection Network** - Quantum connections between nodes create a resilient network that
+           can reconfigure in real-time to adapt to changing energy and computational needs.
            
-        5. **Structural Feedback Loop** - Constant monitoring of structural integrity ensures
-           the system can adapt to stress points during high-performance maneuvers.
+        5. **Holographic Memory Matrix** - Data is stored holographically throughout the quantum lattice,
+           allowing for redundant storage and instant access from any point in the system.
         """)
         
     with tab3:
         st.markdown("""
-        ### AI-Quantum Integration
+        ### Triple Hybrid Engine with PETN Enhancement
         
-        The integration of quantum computing with advanced AI creates a system that far exceeds
-        the capabilities of conventional aerospace platforms. This radar chart demonstrates
-        the performance enhancement across multiple domains.
+        The Triple Hybrid Engine represents a revolutionary propulsion system that combines plasma dynamics,
+        quantum field manipulation, and enhanced thermochemical reactions using PETN (Pentaerythritol tetranitrate)
+        as a catalytic enhancement. This detailed visualization shows the internal structure and operating principles.
         """)
         
-        # Display AI integration visualization
-        st.plotly_chart(create_ai_integration_diagram(), use_container_width=True)
+        # Display Triple Hybrid Engine visualization
+        st.plotly_chart(create_triple_hybrid_engine_detailed(), use_container_width=True)
         
-        # Additional information about AI integration
+        # Additional information about the Triple Hybrid Engine
         st.markdown("""
-        #### Quantum-AI Synergy
+        #### Triple Hybrid Engine Components
         
-        The integration of quantum computing with artificial intelligence creates several unique advantages:
-        
-        1. **Massively Parallel Processing** - Quantum computing allows the AI to explore multiple
-           solution pathways simultaneously, dramatically increasing decision-making speed.
+        1. **PETN Reaction Chamber** - The central chamber where catalytic PETN enhancement occurs,
+           creating a self-sustaining energy cascade with minimal fuel consumption.
            
-        2. **Predictive Analytics** - The system can model complex scenarios and predict outcomes
-           with unprecedented accuracy, including atmospheric conditions and potential threats.
+        2. **Krebs Cycle Visualizer** - Monitors and optimizes the chemical reaction cycle in real-time,
+           ensuring maximum efficiency and minimal waste byproducts.
            
-        3. **Adaptive Learning** - Neural networks optimized through quantum algorithms learn
-           from experience at rates thousands of times faster than conventional systems.
+        3. **Plasma Channels** - Six specialized channels that use quantum-stabilized plasma flows to
+           generate additional thrust while serving as a secondary power generation system.
            
-        4. **Holographic Data Management** - Information is stored and accessed using quantum-holographic
-           principles, allowing for instant retrieval regardless of data volume.
+        4. **Quantum Control Nodes** - Distributed quantum processors that maintain precise control
+           over all engine parameters, continuously optimizing for current flight conditions.
            
-        5. **Quantum Encryption** - All communications and data are protected by unhackable quantum
-           encryption protocols that change continuously.
+        5. **Thrust Vectoring Nozzle** - Advanced nozzle design allows for instantaneous thrust direction
+           changes without moving parts, using electromagnetic field manipulation.
         """)
         
     with tab4:
         st.markdown("""
-        ### Performance Metrics
+        ### Cross-Section View
         
-        The AI-Quantum UFO design significantly outperforms conventional aircraft across
-        all performance metrics. The following charts illustrate the dramatic improvements
-        in capabilities.
+        This detailed cross-section view reveals the internal layout of the UFO design, showing how
+        the Distributor Core serves as the central hub for all systems. The visualization highlights 
+        key component locations and their interconnections.
         """)
         
-        # Display performance metrics
-        st.plotly_chart(create_performance_metrics(), use_container_width=True)
+        # Display cross-section visualization
+        st.plotly_chart(create_cross_section_view(), use_container_width=True)
         
-        # Additional information about performance
+        # Additional information about the cross-section
         st.markdown("""
-        #### Performance Highlights
+        #### Key Components in Cross-Section
         
-        1. **Triple Hybrid Propulsion** - The PETN-enhanced Triple Hybrid Engine delivers
-           unprecedented thrust-to-weight ratios with minimal energy consumption.
+        1. **Central Distributor Core** - Positioned at the geometric center of the craft, the Distributor
+           Core serves as both the primary computational system and the energy distribution nexus.
            
-        2. **Quantum Navigation** - Positioning accurate to within nanometers, even during
-           high-speed maneuvers or in GPS-denied environments.
+        2. **Triple Hybrid Engine** - Located in the lower section, the primary propulsion system
+           integrates seamlessly with the power distribution network from the Distributor Core.
            
-        3. **Adaptive Hull Configuration** - Meta-materials can reconfigure in real-time to
-           optimize aerodynamic properties for current flight conditions.
+        3. **PETN Reaction Chamber** - The specialized thermochemical enhancement system is carefully
+           isolated but maintains quantum connectivity to the Distributor Core for precise control.
            
-        4. **Stealth Capabilities** - Quantum field manipulation reduces radar cross-section
-           by over 90% compared to conventional stealth technology.
+        4. **Hull Structure** - The advanced meta-materials of the hull feature quantum-stabilized
+           lattice patterns that can reconfigure to optimize for different flight conditions.
            
-        5. **Energy Efficiency** - Closed-loop systems recapture and reuse over 95% of energy,
-           dramatically extending operational range and duration.
+        5. **Energy Field** - A quantum-generated energy field surrounds critical components, providing
+           both protection from external forces and a medium for instantaneous data transmission.
         """)
         
         # Add specifications table
@@ -1179,3 +1177,67 @@ def render_ufo_design():
                 st.markdown(f"- {spec}")
             for spec in specs["Computing"]:
                 st.markdown(f"- {spec}")
+    
+    with tab5:
+        st.markdown("""
+        ### Systems Integration
+        
+        The UFO design achieves unprecedented performance through seamless integration of all subsystems,
+        centered around the Distributor Core. This integration diagram shows how energy, data, and control
+        signals flow between the various components.
+        """)
+        
+        # Display systems integration diagram
+        st.plotly_chart(create_integration_diagram(), use_container_width=True)
+        
+        # Additional information about systems integration
+        st.markdown("""
+        #### Key Integration Points
+        
+        1. **Quantum-Enhanced Propulsion Control** - The Distributor Core provides real-time
+           optimization for the Triple Hybrid Engine, adjusting parameters thousands of times per second.
+           
+        2. **Power Distribution Network** - Enhanced energy flow management ensures all systems
+           receive optimal power levels, with priority-based allocation during high-demand scenarios.
+           
+        3. **AI Oversight** - The artificial intelligence layer monitors all systems and makes
+           autonomous adjustments based on mission parameters and environmental conditions.
+           
+        4. **Sensor Array Integration** - All sensor data is processed through the quantum core
+           before being presented to both the AI and human operators.
+           
+        5. **Structural Feedback Loop** - Constant monitoring of structural integrity ensures
+           the system can adapt to stress points during high-performance maneuvers.
+        """)
+    
+    with tab6:
+        st.markdown("""
+        ### Performance Metrics
+        
+        The UFO design with its integrated Distributor Core and Triple Hybrid Engine system
+        significantly outperforms conventional aircraft across all performance metrics. The
+        following charts illustrate the dramatic improvements in capabilities.
+        """)
+        
+        # Display performance metrics
+        st.plotly_chart(create_performance_metrics(), use_container_width=True)
+        
+        # Additional information about performance
+        st.markdown("""
+        #### Performance Highlights
+        
+        1. **Triple Hybrid Propulsion** - The PETN-enhanced Triple Hybrid Engine delivers
+           unprecedented thrust-to-weight ratios with minimal energy consumption.
+           
+        2. **Quantum Navigation** - Positioning accurate to within nanometers, even during
+           high-speed maneuvers or in GPS-denied environments.
+           
+        3. **Adaptive Hull Configuration** - Meta-materials can reconfigure in real-time to
+           optimize aerodynamic properties for current flight conditions.
+           
+        4. **Stealth Capabilities** - Quantum field manipulation reduces radar cross-section
+           by over 90% compared to conventional stealth technology.
+           
+        5. **Energy Efficiency** - Closed-loop systems recapture and reuse over 95% of energy,
+           dramatically extending operational range and duration.
+        """)
