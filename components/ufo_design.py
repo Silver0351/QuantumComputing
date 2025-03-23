@@ -2289,6 +2289,9 @@ def create_engine_visualization():
 
 def render_ufo_design():
     """Main function to render the UFO design section"""
+    # Import the improved visualizations
+    from components.improved_ufo_viz import create_ufo_visualization, create_engine_visualization
+    
     st.title("UFO Design and Triple Hybrid Engine Integration")
     
     tab1, tab2, tab3, tab4 = st.tabs([
