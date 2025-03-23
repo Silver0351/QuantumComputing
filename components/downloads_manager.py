@@ -1240,15 +1240,21 @@ compounds and PETN micro-synthesis technology that dramatically increase energy 
 ### Chemical Components
 | Component | Chemical Formula | Percentage | Parts Ratio |
 |-----------|-----------------|------------|-------------|
-| Water | H₂O | 50% | 4 parts |
-| Glucose (Sugar) | C₆H₁₂O₆ | 12.5% | 1 part |
-| Ethanol | C₂H₅OH | 25% | 2 parts |
-| Citric Acid | C₆H₈O₇ | 12.5% | 1 part |
+| Water | H₂O | 47% | 4 parts |
+| Glucose (Sugar) | C₆H₁₂O₆ | 11.5% | 1 part |
+| Ethanol | C₂H₅OH | 23% | 2 parts |
+| Citric Acid | C₆H₈O₇ | 11.5% | 1 part |
+| Nitriloacetate | C₆H₉NO₆ | 5% | 0.5 parts |
+| PETN | C₅H₈N₄O₁₂ | 2% | 0.2 parts |
 
-Air intake provides oxygen (O₂) separately from this mixture.
+Air intake provides oxygen (O₂) separately from this mixture. PETN (Pentaerythritol tetranitrate) is added through a specialized micro-synthesis chamber with precise control systems.
 
 ### Complete Reaction Formula
+**Base Formula:**
 1 C₆H₁₂O₆ : 2 C₂H₅OH : 1 C₆H₈O₇ : 4 H₂O + O₂ (from air intake)
+
+**Enhanced Formula with PETN:**
+1 C₆H₁₂O₆ : 2 C₂H₅OH : 1 C₆H₈O₇ : 0.5 C₆H₉NO₆ : 0.2 C₅H₈N₄O₁₂ : 4 H₂O + O₂ (from air intake)
 
 ## Operational Parameters
 
