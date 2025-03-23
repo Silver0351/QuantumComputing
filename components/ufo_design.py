@@ -812,9 +812,11 @@ def create_cross_section_view():
     resolution = 50
     
     # Create a half-disc for cross-section (main body)
+    # Use consistent dimensions for both axes
     theta = np.linspace(0, np.pi, resolution)
     r = np.linspace(0, radius, resolution)
-    r_grid, theta_grid = np.meshgrid(r, theta)
+    # Create consistent dimensions for meshgrid
+    theta_grid, r_grid = np.meshgrid(theta, r)
     
     x_disc = r_grid * np.cos(theta_grid)
     y_disc = r_grid * np.sin(theta_grid)
@@ -842,7 +844,8 @@ def create_cross_section_view():
     # Create a half-dome (top)
     phi = np.linspace(0, np.pi/2, resolution)
     theta = np.linspace(0, np.pi, resolution)
-    theta_grid, phi_grid = np.meshgrid(theta, phi)
+    # Ensure consistent dimensions
+    phi_grid, theta_grid = np.meshgrid(phi, theta)
     
     x_dome = radius * np.sin(phi_grid) * np.cos(theta_grid)
     y_dome = radius * np.cos(phi_grid) + (height/2)
