@@ -313,14 +313,15 @@ def render_plasma_system():
     """)
 
     # Create tabs for different aspects
-    tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
         "System Architecture",
         "Energy Flow",
         "Integration Analysis",
         "Power Analysis",
         "Stoichiometry",
         "Real-World Applications",
-        "🌊 Aquatic Applications"
+        "🌊 Aquatic Applications",
+        "PETN Micro-Synthesis"
     ])
 
     with tab1:
