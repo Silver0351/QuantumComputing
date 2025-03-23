@@ -7,6 +7,34 @@ import pandas as pd
 import math
 from datetime import datetime
 
+def create_consistent_meshgrid(x, y, shape_dims=(50, 50)):
+    """
+    Creates a meshgrid with consistent dimensions regardless of input shapes.
+    This is to avoid broadcasting errors when meshgrid dimensions flip.
+    
+    Args:
+        x: First array (typically theta or angle)
+        y: Second array (typically radius or another dimension)
+        shape_dims: Target output shape dimensions for both grids
+        
+    Returns:
+        x_grid, y_grid with guaranteed consistent dimensions
+    """
+    # Resample inputs to target dimensions if needed
+    if len(x) != shape_dims[0]:
+        x = np.linspace(x.min(), x.max(), shape_dims[0])
+    if len(y) != shape_dims[1]:
+        y = np.linspace(y.min(), y.max(), shape_dims[1])
+    
+    # Create meshgrid with explicit dimensions
+    x_grid, y_grid = np.meshgrid(x, y, indexing='ij')
+    
+    # Reshape to ensure consistent dimensions
+    x_grid = x_grid.reshape(shape_dims)
+    y_grid = y_grid.reshape(shape_dims)
+    
+    return x_grid, y_grid
+
 def create_ufo_structure():
     """Create an interactive 3D visualization of the UFO structure with engine placement"""
     # Create the base UFO shape
@@ -14,12 +42,13 @@ def create_ufo_structure():
     radius = 10
     height = 3
     resolution = 50
+    grid_shape = (resolution, resolution)
     
     # Create a disc (main body)
     theta = np.linspace(0, 2*np.pi, resolution)
     r = np.linspace(0, radius, resolution)
-    # Use same order for all meshgrids - first parameter varies along rows, second along columns
-    theta_grid, r_grid = np.meshgrid(theta, r)
+    # Use our consistent meshgrid helper for properly sized grids
+    theta_grid, r_grid = create_consistent_meshgrid(theta, r, grid_shape)
     
     # Calculate coordinates with correct grid dimensions
     x_disc = r_grid * np.cos(theta_grid)
@@ -96,7 +125,10 @@ def create_ufo_structure():
         # Create a cylinder for each engine
         theta = np.linspace(0, 2*np.pi, 30)
         z_engine = np.linspace(z, z + engine_height, 10)
-        theta_grid, z_grid = np.meshgrid(theta, z_engine)
+        
+        # Use consistent meshgrid with fixed dimensions for all engine parts
+        engine_grid_shape = (30, 10)  # Standard shape for all engine grids
+        theta_grid, z_grid = create_consistent_meshgrid(theta, z_engine, engine_grid_shape)
         
         x_engine = x + engine_radius * np.cos(theta_grid)
         y_engine = y + engine_radius * np.sin(theta_grid)
@@ -113,8 +145,10 @@ def create_ufo_structure():
         # Add engine nozzle
         nozzle_z = np.linspace(z + engine_height, z + engine_height * 1.2, 10)
         nozzle_radius = np.linspace(engine_radius, engine_radius * 1.5, 10)
-        nozzle_theta_grid, nozzle_z_grid = np.meshgrid(theta, nozzle_z)
-        nozzle_r_grid, _ = np.meshgrid(nozzle_radius, theta)
+        
+        # Consistent shape for all nozzle grids
+        nozzle_theta_grid, nozzle_z_grid = create_consistent_meshgrid(theta, nozzle_z, engine_grid_shape)
+        nozzle_r_grid, nozzle_theta_grid2 = create_consistent_meshgrid(nozzle_radius, theta, engine_grid_shape)
         
         x_nozzle = x + nozzle_r_grid * np.cos(nozzle_theta_grid)
         y_nozzle = y + nozzle_r_grid * np.sin(nozzle_theta_grid)
