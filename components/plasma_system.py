@@ -121,11 +121,12 @@ def create_power_comparison_chart():
         "Modern Electric", 
         "Hydrogen Fuel Cell",
         "Hard Lemonade Base",
-        "Plasma Enhanced"
+        "Plasma Enhanced",
+        "PETN Micro-Synthesis"
     ]
 
-    power_density = [2.5, 3.8, 4.2, 5.1, 7.8]  # kW/kg
-    system_efficiency = [35, 85, 60, 77, 92]    # %
+    power_density = [2.5, 3.8, 4.2, 5.1, 7.8, 10.2]  # kW/kg
+    system_efficiency = [35, 85, 60, 77, 92, 96]    # %
 
     fig.add_trace(go.Bar(
         name='Power Density (kW/kg)',
@@ -167,11 +168,12 @@ def create_vehicle_power_comparison():
         "Performance EV",
         "ICE Sports Car",
         "Plasma-Enhanced EV",
-        "Triple-System Hybrid"
+        "Triple-System Hybrid",
+        "PETN Enhanced Hybrid"
     ]
 
-    horsepower = [400, 600, 550, 800, 1200]
-    torque = [480, 720, 580, 920, 1500]
+    horsepower = [400, 600, 550, 800, 1200, 1450]
+    torque = [480, 720, 580, 920, 1500, 1850]
 
     fig.add_trace(go.Bar(
         name='Horsepower',
@@ -213,11 +215,12 @@ def create_aircraft_thrust_comparison():
         "Advanced Turbofan",
         "Military Engine",
         "Triple-System Commercial",
-        "Triple-System Military"
+        "Triple-System Military",
+        "PETN-Enhanced Triple"
     ]
 
-    thrust = [85000, 95000, 75000, 145000, 128000]
-    efficiency = [60, 65, 58, 92, 89]
+    thrust = [85000, 95000, 75000, 145000, 128000, 168000]
+    efficiency = [60, 65, 58, 92, 89, 96]
 
     fig.add_trace(go.Bar(
         name='Maximum Thrust (lbs)',
@@ -259,11 +262,12 @@ def create_marine_efficiency_chart():
         "Nuclear Submarine",
         "Electric Marine",
         "Triple-System Marine",
-        "Triple-System Sub"
+        "Triple-System Sub",
+        "PETN-Enhanced Sub"
     ]
 
-    efficiency = [40, 45, 85, 96, 98]  # %
-    range_days = [60, 400, 30, 180, 450]  # Operating range in days
+    efficiency = [40, 45, 85, 96, 98, 99.5]  # %
+    range_days = [60, 400, 30, 180, 450, 650]  # Operating range in days
 
     fig.add_trace(go.Bar(
         name='System Efficiency (%)',
