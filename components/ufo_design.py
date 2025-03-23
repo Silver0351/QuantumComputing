@@ -1558,81 +1558,81 @@ def create_cross_section_view():
             row=1, col=1
         )
     
-    # Now create the 2D saucer cross-section view
-    # Create a detailed cross-section of saucer showing internal structure
-    x_cross = np.linspace(-radius*1.2, radius*1.2, 240)
-    y_cross = np.linspace(-height*2, height*2, 120)
-    x_grid, y_grid = np.meshgrid(x_cross, y_cross)
+    # Now create a simpler 2D saucer cross-section view using shapes rather than heatmap
+    # Create a layout for the cross-section view
     
-    # Create base saucer shape - teardrop profile
-    teardrop_mask = np.zeros_like(x_grid)
+    # Add center circle for the core
+    fig.add_trace(
+        go.Scatter(
+            x=[0],
+            y=[0],
+            mode='markers',
+            marker=dict(
+                size=radius*0.25*20,
+                color='rgba(150,50,150,0.8)',
+                line=dict(width=2, color='white')
+            ),
+            name="Distributor Core"
+        ),
+        row=1, col=2
+    )
     
-    # Main disc part - ellipse
-    disc_mask = ((x_grid/radius)**2 + (y_grid/(height*0.5))**2 <= 1)
+    # Add main saucer outline
+    theta = np.linspace(0, 2*np.pi, 100)
+    x_saucer = radius * np.cos(theta)
+    y_saucer = radius*0.5 * np.sin(theta)
+    fig.add_trace(
+        go.Scatter(
+            x=x_saucer,
+            y=y_saucer,
+            mode='lines',
+            line=dict(width=3, color='rgba(50,120,240,0.7)'),
+            fill='toself',
+            fillcolor='rgba(50,120,240,0.5)',
+            name="Main Saucer"
+        ),
+        row=1, col=2
+    )
     
-    # Add tapered edges for aerodynamic profile
-    taper_top = (np.abs(x_grid) <= radius*0.8) & (y_grid >= 0) & (y_grid <= height*0.5) & ((x_grid/(radius*0.8))**2 + ((y_grid-height*0.25)/(height*0.5))**2 <= 1)
-    taper_bottom = (np.abs(x_grid) <= radius*0.8) & (y_grid <= 0) & (y_grid >= -height*0.5) & ((x_grid/(radius*0.8))**2 + ((y_grid+height*0.25)/(height*0.5))**2 <= 1)
+    # Add C-beam maglev attachments
+    beam_count = 6
+    beam_angles = np.linspace(0, 2*np.pi, beam_count, endpoint=False)
+    beam_inner_radius = radius * 0.25 * 1.2
+    beam_outer_radius = radius * 0.65
     
-    # Combine masks
-    teardrop_mask[disc_mask | taper_top | taper_bottom] = 1
-    
-    # Add cores and internal structure
-    # Central core
-    core_mask = ((x_grid/(radius*0.25))**2 + (y_grid/(height*0.25))**2 <= 1)
-    teardrop_mask[core_mask] = 2
-    
-    # C-beam attachments
-    for angle in beam_angles:
-        beam_x = np.cos(angle)
-        beam_y = np.sin(angle)
+    for i, angle in enumerate(beam_angles):
+        beam_x = [beam_inner_radius * np.cos(angle), beam_outer_radius * np.cos(angle)]
+        beam_y = [beam_inner_radius * np.sin(angle), beam_outer_radius * np.sin(angle)]
         
-        # Create beam path
-        beam_path = np.zeros_like(x_grid)
-        for i in range(20):
-            r = beam_inner_radius + (beam_outer_radius - beam_inner_radius) * (i/19)
-            x_point = r * beam_x
-            y_point = r * beam_y
-            
-            # Add points around the beam centerline
-            for dx in range(-3, 4):
-                for dy in range(-3, 4):
-                    if dx**2 + dy**2 <= 9:  # Make it somewhat circular
-                        x_idx = np.argmin(np.abs(x_cross - (x_point + dx*0.1)))
-                        y_idx = np.argmin(np.abs(y_cross - (y_point + dy*0.1)))
-                        if 0 <= x_idx < beam_path.shape[1] and 0 <= y_idx < beam_path.shape[0]:
-                            beam_path[y_idx, x_idx] = 1
-            
-        # Add beam to mask
-        teardrop_mask[beam_path > 0] = 3
+        fig.add_trace(
+            go.Scatter(
+                x=beam_x,
+                y=beam_y,
+                mode='lines',
+                line=dict(width=8, color='rgba(100,100,100,0.8)'),
+                name=f"C-Beam {i+1}"
+            ),
+            row=1, col=2
+        )
     
     # Add air vents
     for i in range(6):
         angle = 2*np.pi * i/6
         start_x = radius * 0.3 * np.cos(angle)
         start_y = radius * 0.3 * np.sin(angle)
-        end_x = radius * 0.9 * np.cos(angle)
-        end_y = radius * 0.9 * np.sin(angle)
+        end_x = radius * 0.95 * np.cos(angle)
+        end_y = radius * 0.95 * np.sin(angle)
         
-        # Create vent path
-        vent_path = np.zeros_like(x_grid)
-        for j in range(20):
-            t = j/19
-            x_point = start_x + (end_x - start_x) * t
-            y_point = start_y + (end_y - start_y) * t
-            
-            # Add points around the vent centerline
-            width = 0.2 + 0.1 * t  # Widen slightly toward the edge
-            for dx in range(-3, 4):
-                for dy in range(-3, 4):
-                    if dx**2 + dy**2 <= 9:  # Make it somewhat circular
-                        x_idx = np.argmin(np.abs(x_cross - (x_point + dx*width)))
-                        y_idx = np.argmin(np.abs(y_cross - (y_point + dy*width)))
-                        if 0 <= x_idx < vent_path.shape[1] and 0 <= y_idx < vent_path.shape[0]:
-                            vent_path[y_idx, x_idx] = 1
-        
-        # Add vent to mask
-        teardrop_mask[vent_path > 0] = 4
+        fig.add_trace(
+            go.Scatter(
+                x=[start_x, end_x],
+                y=[start_y, end_y],
+                mode='lines',
+                line=dict(width=6, color='rgba(50,200,50,0.8)'),
+                name=f"Air Vent {i+1}"
+            ),
+            row=1, col=2
+        )
     
     # Add engine positions
     engine_positions = [
@@ -1644,29 +1644,25 @@ def create_cross_section_view():
         {"x": -radius*0.5, "y": height*0.9},  # Top left
     ]
     
-    for engine in engine_positions:
-        # Create engine circle
-        engine_mask = ((x_grid - engine["x"])**2 + (y_grid - engine["y"])**2 <= (radius*0.2)**2)
-        teardrop_mask[engine_mask] = 5
+    for i, engine in enumerate(engine_positions):
+        fig.add_trace(
+            go.Scatter(
+                x=[engine["x"]],
+                y=[engine["y"]],
+                mode='markers',
+                marker=dict(
+                    size=15,
+                    color='rgba(240,80,30,0.9)',
+                    line=dict(width=1, color='black'),
+                    symbol='circle'
+                ),
+                name=f"Engine {i+1}"
+            ),
+            row=1, col=2
+        )
     
-    # Add cross-section heatmap to second subplot
-    fig.add_trace(
-        go.Heatmap(
-            z=teardrop_mask,
-            x=x_cross,
-            y=y_cross,
-            colorscale=[
-                [0, 'rgba(0,0,0,0)'],  # Transparent for outside
-                [0.2, 'rgba(50,120,240,0.7)'],  # Blue for main saucer
-                [0.4, 'rgba(150,50,150,0.8)'],  # Purple for core
-                [0.6, 'rgba(100,100,100,0.8)'],  # Gray for C-beams
-                [0.8, 'rgba(50,200,50,0.8)'],  # Green for air vents
-                [1.0, 'rgba(240,80,30,0.9)'],  # Orange-red for engines
-            ],
-            showscale=False
-        ),
-        row=1, col=2
-    )
+    # Add rotation direction indicators (commented out as we'll add this later with airflow)
+    # The rotation indicators are added at the end of the function
     
     # Add labels to the 2D cross-section
     annotations = [
