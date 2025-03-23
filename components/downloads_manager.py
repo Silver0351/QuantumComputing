@@ -4226,7 +4226,7 @@ The Hard Lemonade Engine demonstrates exceptional operational efficiency with a 
 - **Self-Sustainability:** A 500-liter system can operate 45-60 days before requiring replenishment
 
 #### Replenishment Requirements
-The system requires periodic replenishment of the following materials:
+The system requires periodic replenishment of the following materials. Note that an "operational cycle" refers to a complete 8-12 minute reaction cycle, and the system can complete approximately 7,200-10,800 operational cycles within the 45-60 day self-sustainability period:
 
 1. **Water (H₂O)**
    - Loss Rate: 4-8% per operational cycle
@@ -4247,6 +4247,17 @@ The system requires periodic replenishment of the following materials:
    - Loss Rate: 5-7% per operational cycle
    - Loss Mechanisms: Combustion consumption, incomplete condensation recovery
    - Replenishment Priority: Medium-Low (high regeneration capacity)
+
+#### Adaptive Resource Management System
+The Hard Lemonade Engine incorporates an intelligent resource management system that can dynamically adjust component ratios to extend operational lifespan:
+
+1. **Component Segregation:** The system can selectively filter and segregate components with different depletion rates into a reserve tank, effectively managing resources based on their availability and replenishment requirements.
+
+2. **Ratio Adjustment:** As operation continues beyond standard parameters, the system can continuously readjust mixture ratios, gradually shifting to a diminishing fuel supply while increasing the reserve tank of components requiring re-ratioing.
+
+3. **Extended Operation Mode:** This adaptive management can extend operational duration by 15-30% beyond the standard 45-60 day self-sustainability period, with graduated power output reduction to maintain critical functions.
+
+4. **Scalability Applications:** This capability enables the technology to be scaled down for smaller applications while maintaining functionality, as smaller systems can employ more aggressive ratio management to compensate for lower overall volume.
 
 #### Fuel Production & Consumption
 - **Consumption Rate:** 1.8-2.2 liters per hour per kW during standard operation

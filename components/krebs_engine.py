@@ -292,7 +292,9 @@ def render_krebs_engine_analysis():
         **Replenishment Requirements:**
         
         The system requires periodic replenishment of the following materials, with each component 
-        having different loss rates and mechanisms:
+        having different loss rates and mechanisms. Note that an "operational cycle" refers to a complete
+        8-12 minute reaction cycle, and the system can complete approximately 7,200-10,800 operational
+        cycles within the 45-60 day self-sustainability period:
         
         1. **Water (H₂O)**
            - **Loss Rate:** 4-8% per operational cycle
@@ -355,6 +357,27 @@ def render_krebs_engine_analysis():
         - **Scalability Metrics:** Fuel production scales linearly with system volume up to approximately 
           1000 liters, after which diminishing returns in efficiency require additional engineering 
           optimizations.
+          
+        **Adaptive Resource Management System:**
+        
+        The Hard Lemonade Engine incorporates an intelligent resource management system that can dynamically 
+        adjust component ratios to extend operational lifespan:
+        
+        1. **Component Segregation:** The system can selectively filter and segregate components with different 
+          depletion rates into a reserve tank, effectively managing resources based on their availability 
+          and replenishment requirements.
+          
+        2. **Ratio Adjustment:** As operation continues beyond standard parameters, the system can 
+          continuously readjust mixture ratios, gradually shifting to a diminishing fuel supply while 
+          increasing the reserve tank of components requiring re-ratioing.
+          
+        3. **Extended Operation Mode:** This adaptive management can extend operational duration by 
+          15-30% beyond the standard 45-60 day self-sustainability period, with graduated power output 
+          reduction to maintain critical functions.
+          
+        4. **Scalability Applications:** This capability enables the technology to be scaled down for 
+          smaller applications while maintaining functionality, as smaller systems can employ more 
+          aggressive ratio management to compensate for lower overall volume.
         """)
 
     with tab2:
