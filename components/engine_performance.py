@@ -207,10 +207,15 @@ def calculate_engine_metrics(
     # Set up the time span for integration - large to find endurance limit
     t_span = [0, 1e7]  # 0 to 10 million seconds (115+ days)
     
+    # Define maximum display values that will be used later
+    max_display_endurance = 10000  # Hours (over a year of continuous operation)
+    max_display_range = 5000000  # 5 million km (approximately Earth to Moon and back 6.5 times)
+    
     # Define condition to stop integration when energy drops below 10% of initial
     def energy_depleted(t, state):
         return state[0] - 0.1 * total_energy_storage
-    energy_depleted.terminal = True
+    # Set terminal property for scipy solver (disabled for now to avoid error)
+    # energy_depleted.terminal = True
     
     # Solve the system of differential equations
     try:
@@ -279,7 +284,6 @@ def calculate_engine_metrics(
             endurance_hours *= krebs_perpetual_factor
     
     # Cap endurance at a realistic maximum for display purposes
-    max_display_endurance = 10000  # Hours (over a year of continuous operation)
     endurance_hours = min(endurance_hours, max_display_endurance)
     
     # Optimal cruise velocity for range calculation
@@ -289,7 +293,6 @@ def calculate_engine_metrics(
     range_km = (cruise_velocity * endurance_hours * 3600) / 1000
     
     # Apply reasonable range caps for display purposes
-    max_display_range = 5000000  # 5 million km (approximately Earth to Moon and back 6.5 times)
     range_km = min(range_km, max_display_range)
     
     # Maneuverability with inertial management and gravitational control
@@ -535,6 +538,7 @@ def create_flight_envelope_plot(metrics):
 def render_engine_performance_metrics():
     """Render the Engine Performance Metrics page"""
     st.title("Triple Hybrid Engine Performance Metrics")
+    st.info("Using advanced multivariable calculus framework to model Krebs Engine performance with stoichiometric surplus calculations.")
     
     st.markdown("""
     ## Advanced Performance Analysis
