@@ -1227,12 +1227,13 @@ If encountering issues:
             
             # Add the Krebs Engine (Hard Lemonade Engine) README
             zf.writestr("KREBS_ENGINE_README.md", """
-# Krebs Engine (Hard Lemonade Engine) Specifications
+# Krebs Engine (Hard Lemonade Engine) Specifications with PETN Enhancement
 
 ## Overview
 The Krebs Engine, also known as the Hard Lemonade Engine, is an innovative propulsion system designed for
 spacecraft applications and integration with life support systems. It utilizes a specific mixture of organic
-compounds in a closed-loop environment to generate energy efficiently.
+compounds in a closed-loop environment to generate energy efficiently. Recent enhancements include nitrogen-based
+compounds and PETN micro-synthesis technology that dramatically increase energy density and performance.
 
 ## Mixture Specifications
 
