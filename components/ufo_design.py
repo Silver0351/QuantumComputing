@@ -970,8 +970,14 @@ def create_distributor_core_visualization():
     return fig
 
 def create_triple_hybrid_engine_detailed():
-    """Create a detailed visualization of the Triple Hybrid Engine based on notes"""
-    fig = go.Figure()
+    """Create a detailed visualization of the Triple Hybrid Engine based on user specifications"""
+    # Create figure with subplots: main 3D model and cross-section view
+    fig = make_subplots(
+        rows=1, cols=2,
+        specs=[[{'type': 'scene'}, {'type': 'scene'}]],
+        subplot_titles=["3D Engine Model", "Cross-Section View"],
+        column_widths=[0.5, 0.5]
+    )
     
     # Engine dimensions
     length = 10
@@ -988,7 +994,7 @@ def create_triple_hybrid_engine_detailed():
     x_cylinder = radius * np.cos(theta_grid)
     y_cylinder = radius * np.sin(theta_grid)
     
-    # Add the main engine body
+    # Add the main engine body to the 3D model
     fig.add_trace(
         go.Surface(
             x=x_cylinder,
@@ -998,13 +1004,15 @@ def create_triple_hybrid_engine_detailed():
             opacity=0.8,
             showscale=False,
             name="Engine Housing"
-        )
+        ),
+        row=1, col=1
     )
     
-    # Add engine intake (front)
+    # Add engine components to 3D model
+    
+    # 1. Add engine intake (front)
     intake_z = np.linspace(-1, 0, 10)
     intake_radius = np.linspace(radius*0.8, radius, 10)
-    # Use our consistent meshgrid helper
     intake_grid_shape = (resolution, 10)
     intake_theta_grid, intake_r_grid = create_consistent_meshgrid(theta, intake_radius, intake_grid_shape)
     
@@ -1021,19 +1029,18 @@ def create_triple_hybrid_engine_detailed():
             opacity=0.7,
             showscale=False,
             name="Engine Intake"
-        )
+        ),
+        row=1, col=1
     )
     
-    # Add engine nozzle (rear)
+    # 2. Add engine nozzle (rear)
     nozzle_z = np.linspace(length, length+2, 10)
     nozzle_radius = np.linspace(radius, radius*1.2, 10)
-    # Use our consistent meshgrid helper
     nozzle_grid_shape = (resolution, 10)
     nozzle_theta_grid, nozzle_r_grid = create_consistent_meshgrid(theta, nozzle_radius, nozzle_grid_shape)
     
     x_nozzle = nozzle_r_grid * np.cos(nozzle_theta_grid)
     y_nozzle = nozzle_r_grid * np.sin(nozzle_theta_grid)
-    z_nozzle = np.ones_like(x_nozzle) * length
     
     fig.add_trace(
         go.Surface(
@@ -1044,16 +1051,16 @@ def create_triple_hybrid_engine_detailed():
             opacity=0.8,
             showscale=False,
             name="Engine Nozzle"
-        )
+        ),
+        row=1, col=1
     )
     
-    # Add PETN Reaction Chamber (middle section)
+    # 3. Add PETN Reaction Chamber (middle section)
     chamber_length = length * 0.3
     chamber_start = length * 0.4
     chamber_radius = radius * 0.6
     
     chamber_z = np.linspace(chamber_start, chamber_start + chamber_length, 20)
-    # Use our consistent meshgrid helper
     chamber_grid_shape = (resolution, 20)
     chamber_theta_grid, chamber_z_grid = create_consistent_meshgrid(theta, chamber_z, chamber_grid_shape)
     
@@ -1069,18 +1076,17 @@ def create_triple_hybrid_engine_detailed():
             opacity=0.9,
             showscale=False,
             name="PETN Reaction Chamber"
-        )
+        ),
+        row=1, col=1
     )
     
-    # Add Krebs Cycle visualizer ring
+    # 4. Add Krebs Cycle visualizer ring
     krebs_radius = radius * 0.8
     krebs_tube_radius = radius * 0.1
     krebs_center_z = chamber_start + chamber_length / 2
     
-    # Create a torus for the Krebs cycle visualizer
     torus_theta = np.linspace(0, 2*np.pi, 50)
     tube_phi = np.linspace(0, 2*np.pi, 20)
-    # Use our consistent meshgrid helper
     krebs_torus_shape = (50, 20)
     torus_theta_grid, tube_phi_grid = create_consistent_meshgrid(torus_theta, tube_phi, krebs_torus_shape)
     
@@ -1097,10 +1103,11 @@ def create_triple_hybrid_engine_detailed():
             opacity=0.7,
             showscale=False,
             name="Krebs Cycle Visualizer"
-        )
+        ),
+        row=1, col=1
     )
     
-    # Add quantum computing control nodes
+    # 5. Add quantum control nodes to 3D model
     node_count = 8
     node_theta = np.linspace(0, 2*np.pi, node_count, endpoint=False)
     node_z = [length * 0.2, length * 0.6, length * 0.8]
@@ -1125,10 +1132,11 @@ def create_triple_hybrid_engine_detailed():
                 symbol='circle'
             ),
             name="Quantum Control Nodes"
-        )
+        ),
+        row=1, col=1
     )
     
-    # Add plasma channels
+    # 6. Add plasma channels to 3D model
     plasma_count = 6
     plasma_theta = np.linspace(0, 2*np.pi, plasma_count, endpoint=False)
     plasma_r = radius * 0.7
@@ -1155,21 +1163,178 @@ def create_triple_hybrid_engine_detailed():
                     width=5
                 ),
                 name=f"Plasma Channel {i+1}"
-            )
+            ),
+            row=1, col=1
         )
     
-    # Update layout
+    # Now create cross-section view with labels for better understanding
+    
+    # Create a slice through the middle of engine on y=0 plane
+    x_cross = np.linspace(-radius*1.5, radius*1.5, 100)
+    z_cross = np.linspace(-1, length+2, 100)
+    x_grid, z_grid = np.meshgrid(x_cross, z_cross)
+    y_grid = np.zeros_like(x_grid)
+    
+    # Base engine housing
+    engine_mask = (x_grid**2 <= radius**2) & (z_grid >= 0) & (z_grid <= length)
+    engine_values = np.zeros_like(x_grid)
+    engine_values[engine_mask] = 1
+    
+    # Chamber mask
+    chamber_mask = (x_grid**2 <= chamber_radius**2) & (z_grid >= chamber_start) & (z_grid <= chamber_start + chamber_length)
+    engine_values[chamber_mask] = 2
+    
+    # Add cross-section to second subplot
+    fig.add_trace(
+        go.Heatmap(
+            z=engine_values,
+            x=x_cross,
+            y=z_cross,
+            colorscale=[
+                [0, 'rgba(0,0,0,0)'],  # Transparent for outside
+                [0.5, 'rgba(25,75,125,0.7)'],  # Blue for engine housing
+                [1, 'rgba(200,50,25,0.9)']  # Red for reaction chamber
+            ],
+            showscale=False
+        ),
+        row=1, col=2
+    )
+    
+    # Add flow line arrows showing the triple hybrid process
+    # 1. Air intake flow
+    fig.add_trace(
+        go.Scatter(
+            x=[-radius*0.8, -radius*0.4, 0],
+            y=[0, length*0.25, chamber_start],
+            mode='lines+markers',
+            line=dict(color='lightblue', width=3, dash='dash'),
+            marker=dict(size=10, symbol='arrow', angleref='previous'),
+            name="Air Intake Flow"
+        ),
+        row=1, col=2
+    )
+    
+    # 2. Fuel injection
+    fig.add_trace(
+        go.Scatter(
+            x=[radius*0.8, radius*0.5, 0],
+            y=[length*0.3, length*0.4, chamber_start + chamber_length*0.3],
+            mode='lines+markers',
+            line=dict(color='orange', width=3, dash='dash'),
+            marker=dict(size=10, symbol='arrow', angleref='previous'),
+            name="Fuel Injection"
+        ),
+        row=1, col=2
+    )
+    
+    # 3. PETN catalyst flow
+    fig.add_trace(
+        go.Scatter(
+            x=[0, 0],
+            y=[chamber_start + chamber_length*0.3, chamber_start + chamber_length*0.7],
+            mode='lines+markers',
+            line=dict(color='red', width=3),
+            marker=dict(size=10, symbol='arrow', angleref='previous'),
+            name="PETN Reaction"
+        ),
+        row=1, col=2
+    )
+    
+    # 4. Exhaust flow
+    fig.add_trace(
+        go.Scatter(
+            x=[0, 0],
+            y=[chamber_start + chamber_length, length + 1.5],
+            mode='lines+markers',
+            line=dict(color='yellow', width=3),
+            marker=dict(size=10, symbol='arrow', angleref='previous'),
+            name="Exhaust Flow"
+        ),
+        row=1, col=2
+    )
+    
+    # Add labels to the cross-section
+    annotations = [
+        dict(
+            x=0, y=length*0.15,
+            text="Initial Compression",
+            showarrow=True,
+            arrowhead=1,
+            ax=40, ay=0,
+            font=dict(size=12, color="white"),
+            bgcolor="rgba(0,0,100,0.7)",
+            bordercolor="lightblue",
+            borderwidth=2,
+            borderpad=4,
+            xref="x2", yref="y2"
+        ),
+        dict(
+            x=0, y=chamber_start + chamber_length*0.5,
+            text="PETN Reaction Chamber",
+            showarrow=True,
+            arrowhead=1,
+            ax=-60, ay=0,
+            font=dict(size=12, color="white"),
+            bgcolor="rgba(150,30,30,0.7)",
+            bordercolor="red",
+            borderwidth=2,
+            borderpad=4,
+            xref="x2", yref="y2"
+        ),
+        dict(
+            x=0, y=length*0.85,
+            text="Acceleration Chamber",
+            showarrow=True,
+            arrowhead=1,
+            ax=60, ay=0,
+            font=dict(size=12, color="white"),
+            bgcolor="rgba(100,70,0,0.7)",
+            bordercolor="orange",
+            borderwidth=2,
+            borderpad=4,
+            xref="x2", yref="y2"
+        ),
+        dict(
+            x=0, y=length + 1,
+            text="Thrust Exhaust",
+            showarrow=True,
+            arrowhead=1,
+            ax=-40, ay=0,
+            font=dict(size=12, color="white"),
+            bgcolor="rgba(150,100,0,0.7)", 
+            bordercolor="yellow",
+            borderwidth=2,
+            borderpad=4,
+            xref="x2", yref="y2"
+        )
+    ]
+    
+    # Update layout with improved titles and better camera angles
     fig.update_layout(
-        title="Triple Hybrid Engine with PETN Enhancement (Detailed View)",
-        width=800,
-        height=600,
+        title="Triple Hybrid Engine with PETN Enhancement",
+        height=700,
+        showlegend=True,
         scene=dict(
             xaxis_title="X",
             yaxis_title="Y",
             zaxis_title="Z",
-            aspectmode="data"
+            aspectmode="data",
+            camera=dict(
+                eye=dict(x=1.5, y=1.5, z=0.8),
+                up=dict(x=0, y=0, z=1)
+            )
         ),
-        margin=dict(l=0, r=0, b=0, t=30)
+        scene2=dict(
+            xaxis_title="Engine Width",
+            yaxis_title="Engine Length",
+            aspectmode="data",
+            camera=dict(
+                eye=dict(x=0, y=0, z=1),
+                up=dict(x=0, y=1, z=0)
+            )
+        ),
+        annotations=annotations,
+        margin=dict(l=0, r=0, b=0, t=40)
     )
     
     return fig
