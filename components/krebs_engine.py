@@ -1074,7 +1074,7 @@ def render_krebs_engine_analysis():
         
         with col1:
             # Display the 3D system diagram
-            st.plotly_chart(create_triple_hybrid_diagram(), use_container_width=True)
+            st.plotly_chart(create_triple_hybrid_diagram(), use_container_width=True, key="triple_hybrid_diagram")
         
         with col2:
             st.markdown("""
@@ -1096,20 +1096,20 @@ def render_krebs_engine_analysis():
         st.subheader("Performance Metrics")
         
         # Display the radar chart comparing propulsion systems
-        st.plotly_chart(create_triple_hybrid_performance_chart(), use_container_width=True)
+        st.plotly_chart(create_triple_hybrid_performance_chart(), use_container_width=True, key="hybrid_performance_chart")
         
         # Create columns for performance benefits and mission profile
         col1, col2 = st.columns(2)
         
         with col1:
-            st.plotly_chart(create_system_synergy_diagram(), use_container_width=True)
+            st.plotly_chart(create_system_synergy_diagram(), use_container_width=True, key="synergy_diagram")
         
         with col2:
-            st.plotly_chart(create_mission_profile_chart(), use_container_width=True)
+            st.plotly_chart(create_mission_profile_chart(), use_container_width=True, key="mission_profile_chart")
             
         # Display detailed metrics
         st.markdown("### Detailed Performance Metrics")
-        st.plotly_chart(create_performance_comparison_chart(), use_container_width=True)
+        st.plotly_chart(create_performance_comparison_chart(), use_container_width=True, key="performance_metrics")
         
         st.markdown("""
         ### Performance Benefits
