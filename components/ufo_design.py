@@ -1846,817 +1846,128 @@ def create_cross_section_view():
     # Return dummy figure for compatibility with the tab interface
     fig = go.Figure()
     return fig
-    
-    # Create a half-disc for cross-section (main body)
-    # Use consistent dimensions for both axes
-    theta = np.linspace(0, np.pi, resolution)
-    r = np.linspace(0, radius, resolution)
-    # Create consistent dimensions for meshgrid
-    theta_grid, r_grid = np.meshgrid(theta, r)
-    
-    x_disc = r_grid * np.cos(theta_grid)
-    y_disc = r_grid * np.sin(theta_grid)
-    z_disc_top = np.ones_like(x_disc) * (height/2)
-    z_disc_bottom = np.ones_like(x_disc) * (-height/2)
-    
-    # Add the top half-disc surface
-    fig.add_trace(
-        go.Surface(
-            x=x_disc, y=z_disc_top, z=y_disc,
-            colorscale='Viridis',
-            showscale=False,
-            opacity=0.6,
-            name="Main Hull - Top"
-        ),
-        row=1, col=1
-    )
-    
-    # Add the bottom half-disc surface
-    fig.add_trace(
-        go.Surface(
-            x=x_disc, y=z_disc_bottom, z=y_disc,
-            colorscale='Viridis',
-            showscale=False,
-            opacity=0.6,
-            name="Main Hull - Bottom"
-        ),
-        row=1, col=1
-    )
-    
-    # Create a half-dome (top)
-    phi = np.linspace(0, np.pi/2, resolution)
-    theta = np.linspace(0, np.pi, resolution)
-    # Use our consistent meshgrid helper function
-    dome_grid_shape = (resolution, resolution)
-    theta_grid, phi_grid = create_consistent_meshgrid(theta, phi, dome_grid_shape)
-    
-    x_dome = radius * np.sin(phi_grid) * np.cos(theta_grid)
-    y_dome = radius * np.cos(phi_grid) + (height/2)
-    z_dome = radius * np.sin(phi_grid) * np.sin(theta_grid)
-    
-    # Add the dome
-    fig.add_trace(
-        go.Surface(
-            x=x_dome, y=y_dome, z=z_dome,
-            colorscale='Blues',
-            showscale=False,
-            opacity=0.5,
-            name="Upper Dome"
-        ),
-        row=1, col=1
-    )
-    
-    # Create a smaller inverted half-dome (bottom)
-    bottom_radius = radius * 0.7
-    x_bottom = bottom_radius * np.sin(phi_grid) * np.cos(theta_grid)
-    y_bottom = -bottom_radius * np.cos(phi_grid) - (height/2)
-    z_bottom = bottom_radius * np.sin(phi_grid) * np.sin(theta_grid)
-    
-    # Add the bottom dome
-    fig.add_trace(
-        go.Surface(
-            x=x_bottom, y=y_bottom, z=z_bottom,
-            colorscale='Reds',
-            showscale=False,
-            opacity=0.5,
-            name="Propulsion Section"
-        ),
-        row=1, col=1
-    )
-    
-    # Add distributor core
-    core_radius = radius * 0.25
-    core_x = 0
-    core_y = 0
-    core_z = 0
-    
-    # Create a sphere for the distributor core
-    phi = np.linspace(0, np.pi, resolution)
-    theta = np.linspace(0, np.pi, resolution)
-    # Use our consistent meshgrid helper function
-    core_grid_shape = (resolution, resolution)
-    theta_grid, phi_grid = create_consistent_meshgrid(theta, phi, core_grid_shape)
-    
-    x_core = core_x + core_radius * np.sin(phi_grid) * np.cos(theta_grid)
-    y_core = core_y + core_radius * np.cos(phi_grid)
-    z_core = core_z + core_radius * np.sin(phi_grid) * np.sin(theta_grid)
-    
-    fig.add_trace(
-        go.Surface(
-            x=x_core, y=y_core, z=z_core,
-            colorscale='Plasma',
-            showscale=False,
-            opacity=0.7,
-            name="Distributor Core"
-        ),
-        row=1, col=1
-    )
-    
-    # Add Triple Hybrid Engine
-    engine_radius = radius * 0.15
-    engine_length = height
-    engine_x = 0
-    engine_y = -height/2 - engine_length/2
-    engine_z = 0
-    
-    # Create a cylinder for the engine
-    theta = np.linspace(0, np.pi, 30)
-    y_engine = np.linspace(engine_y, engine_y + engine_length, 10)
-    # Use our consistent meshgrid helper
-    engine_grid_shape = (30, 10)
-    theta_grid, y_grid = create_consistent_meshgrid(theta, y_engine, engine_grid_shape)
-    
-    x_engine = engine_x + engine_radius * np.cos(theta_grid)
-    z_engine = engine_z + engine_radius * np.sin(theta_grid)
-    
-    fig.add_trace(
-        go.Surface(
-            x=x_engine, y=y_grid, z=z_engine,
-            colorscale='Hot',
-            showscale=False,
-            opacity=0.8,
-            name="Triple Hybrid Engine"
-        ),
-        row=1, col=1
-    )
-    
-    # Add C-beam maglev attachment visualization
-    beam_count = 6
-    beam_angles = np.linspace(0, 2*np.pi, beam_count, endpoint=False)
-    beam_inner_radius = core_radius * 1.2
-    beam_outer_radius = radius * 0.65
-    beam_width = 0.15
-    
-    for i, angle in enumerate(beam_angles):
-        # Create curved C-beam
-        beam_r = np.linspace(beam_inner_radius, beam_outer_radius, 20)
-        beam_theta = np.linspace(angle - beam_width, angle + beam_width, 10)
-        
-        # Use our consistent meshgrid helper
-        beam_grid_shape = (20, 10)
-        beam_r_grid, beam_theta_grid = create_consistent_meshgrid(beam_r, beam_theta, beam_grid_shape)
-        
-        x_beam = beam_r_grid * np.cos(beam_theta_grid)
-        z_beam = beam_r_grid * np.sin(beam_theta_grid)
-        y_beam = np.zeros_like(x_beam)
-        
-        # Add C-beam
-        fig.add_trace(
-            go.Surface(
-                x=x_beam, y=y_beam, z=z_beam,
-                colorscale='Greys',
-                showscale=False,
-                opacity=0.7,
-                name=f"C-Beam {i+1}"
-            ),
-            row=1, col=1
-        )
-    
-    # Add component labels
-    key_components = [
-        {"name": "Distributor Core", "x": 0, "y": 0, "z": 0},
-        {"name": "Quantum Computing Core", "x": 0, "y": height/4, "z": 0},
-        {"name": "Triple Hybrid Engine", "x": 0, "y": -height/2 - engine_length/2, "z": 0},
-        {"name": "PETN Chamber", "x": 0, "y": -height/2 - engine_length*0.75, "z": 0},
-        {"name": "Navigation Systems", "x": radius*0.4, "y": height/3, "z": 0},
-        {"name": "Power Distribution", "x": -radius*0.4, "y": height/3, "z": 0},
-        {"name": "Life Support", "x": radius*0.6, "y": 0, "z": 0},
-        {"name": "Sensor Array", "x": -radius*0.6, "y": 0, "z": 0},
-        {"name": "C-Beam Maglev System", "x": radius*0.45, "y": 0, "z": radius*0.45},
-        {"name": "Outer Rotating Saucer", "x": radius*0.85, "y": 0, "z": 0},
-    ]
-    
-    # Add labels
-    label_x = [c["x"] for c in key_components]
-    label_y = [c["y"] for c in key_components]
-    label_z = [c["z"] for c in key_components]
-    label_text = [c["name"] for c in key_components]
-    
-    fig.add_trace(
-        go.Scatter3d(
-            x=label_x, y=label_y, z=label_z,
-            mode='markers+text',
-            marker=dict(size=4, color="black"),
-            text=label_text,
-            textposition="middle right",
-            name="Component Labels"
-        ),
-        row=1, col=1
-    )
-    
-    # Add connection lines between distributor core and other components
-    for comp in key_components[1:]:  # Skip the core itself
-        fig.add_trace(
-            go.Scatter3d(
-                x=[0, comp["x"]],
-                y=[0, comp["y"]],
-                z=[0, comp["z"]],
-                mode='lines',
-                line=dict(color='rgba(100, 100, 100, 0.4)', width=1),
-                name=f"Connection to {comp['name']}"
-            ),
-            row=1, col=1
-        )
-    
-    # Now create a simpler 2D saucer cross-section view using shapes rather than heatmap
-    # Create a layout for the cross-section view
-    
-    # Add center circle for the core
-    fig.add_trace(
-        go.Scatter(
-            x=[0],
-            y=[0],
-            mode='markers',
-            marker=dict(
-                size=radius*0.25*20,
-                color='rgba(150,50,150,0.8)',
-                line=dict(width=2, color='white')
-            ),
-            name="Distributor Core"
-        ),
-        row=1, col=2
-    )
-    
-    # Add main saucer outline
-    theta = np.linspace(0, 2*np.pi, 100)
-    x_saucer = radius * np.cos(theta)
-    y_saucer = radius*0.5 * np.sin(theta)
-    fig.add_trace(
-        go.Scatter(
-            x=x_saucer,
-            y=y_saucer,
-            mode='lines',
-            line=dict(width=3, color='rgba(50,120,240,0.7)'),
-            fill='toself',
-            fillcolor='rgba(50,120,240,0.5)',
-            name="Main Saucer"
-        ),
-        row=1, col=2
-    )
-    
-    # Add C-beam maglev attachments
-    beam_count = 6
-    beam_angles = np.linspace(0, 2*np.pi, beam_count, endpoint=False)
-    beam_inner_radius = radius * 0.25 * 1.2
-    beam_outer_radius = radius * 0.65
-    
-    for i, angle in enumerate(beam_angles):
-        beam_x = [beam_inner_radius * np.cos(angle), beam_outer_radius * np.cos(angle)]
-        beam_y = [beam_inner_radius * np.sin(angle), beam_outer_radius * np.sin(angle)]
-        
-        fig.add_trace(
-            go.Scatter(
-                x=beam_x,
-                y=beam_y,
-                mode='lines',
-                line=dict(width=8, color='rgba(100,100,100,0.8)'),
-                name=f"C-Beam {i+1}"
-            ),
-            row=1, col=2
-        )
-    
-    # Add air vents
-    for i in range(6):
-        angle = 2*np.pi * i/6
-        start_x = radius * 0.3 * np.cos(angle)
-        start_y = radius * 0.3 * np.sin(angle)
-        end_x = radius * 0.95 * np.cos(angle)
-        end_y = radius * 0.95 * np.sin(angle)
-        
-        fig.add_trace(
-            go.Scatter(
-                x=[start_x, end_x],
-                y=[start_y, end_y],
-                mode='lines',
-                line=dict(width=6, color='rgba(50,200,50,0.8)'),
-                name=f"Air Vent {i+1}"
-            ),
-            row=1, col=2
-        )
-    
-    # Add engine positions
-    engine_positions = [
-        {"x": 0, "y": -height*1.2},  # Bottom center
-        {"x": radius*0.5, "y": -height*0.9},  # Bottom right
-        {"x": -radius*0.5, "y": -height*0.9},  # Bottom left
-        {"x": 0, "y": height*1.2},  # Top center
-        {"x": radius*0.5, "y": height*0.9},  # Top right
-        {"x": -radius*0.5, "y": height*0.9},  # Top left
-    ]
-    
-    for i, engine in enumerate(engine_positions):
-        fig.add_trace(
-            go.Scatter(
-                x=[engine["x"]],
-                y=[engine["y"]],
-                mode='markers',
-                marker=dict(
-                    size=15,
-                    color='rgba(240,80,30,0.9)',
-                    line=dict(width=1, color='black'),
-                    symbol='circle'
-                ),
-                name=f"Engine {i+1}"
-            ),
-            row=1, col=2
-        )
-    
-    # Add rotation direction indicators (commented out as we'll add this later with airflow)
-    # The rotation indicators are added at the end of the function
-    
-    # Add labels to the 2D cross-section
-    annotations = [
-        dict(
-            x=0, y=0,
-            text="Distributor Core",
-            showarrow=True,
-            arrowhead=1,
-            ax=40, ay=0,
-            font=dict(color="white", size=10),
-            bgcolor="rgba(150,50,150,0.7)",
-            bordercolor="white",
-            borderwidth=1,
-            borderpad=4,
-            xref="x2", yref="y2"
-        ),
-        dict(
-            x=radius*0.8, y=0,
-            text="Rotating Saucer",
-            showarrow=True,
-            arrowhead=1,
-            ax=-40, ay=0,
-            font=dict(color="white", size=10),
-            bgcolor="rgba(50,120,240,0.7)",
-            bordercolor="white",
-            borderwidth=1,
-            borderpad=4,
-            xref="x2", yref="y2"
-        ),
-        dict(
-            x=radius*0.5, y=radius*0.4,
-            text="C-Beam Maglev",
-            showarrow=True,
-            arrowhead=1,
-            ax=0, ay=-30,
-            font=dict(color="white", size=10),
-            bgcolor="rgba(100,100,100,0.7)",
-            bordercolor="white",
-            borderwidth=1,
-            borderpad=4,
-            xref="x2", yref="y2"
-        ),
-        dict(
-            x=radius*0.7, y=radius*0.65,
-            text="Air Vent",
-            showarrow=True,
-            arrowhead=1,
-            ax=0, ay=-30,
-            font=dict(color="white", size=10),
-            bgcolor="rgba(50,200,50,0.7)",
-            bordercolor="white",
-            borderwidth=1,
-            borderpad=4,
-            xref="x2", yref="y2"
-        ),
-        dict(
-            x=0, y=-height*1.2,
-            text="Triple Hybrid Engine",
-            showarrow=True,
-            arrowhead=1,
-            ax=40, ay=0,
-            font=dict(color="white", size=10),
-            bgcolor="rgba(240,80,30,0.7)",
-            bordercolor="white",
-            borderwidth=1,
-            borderpad=4,
-            xref="x2", yref="y2"
-        ),
-        dict(
-            x=radius*0.5, y=height*0.9,
-            text="Upper Engine",
-            showarrow=True,
-            arrowhead=1,
-            ax=-40, ay=-20,
-            font=dict(color="white", size=10),
-            bgcolor="rgba(240,80,30,0.7)",
-            bordercolor="white",
-            borderwidth=1,
-            borderpad=4,
-            xref="x2", yref="y2"
-        )
-    ]
-    
-    # Add airflow arrows to show rotation effect
-    # Clockwise rotation indicators
-    rotation_points = 12
-    rotation_radius = radius * 0.75
-    rotation_angles = np.linspace(0, 2*np.pi, rotation_points, endpoint=False)
-    
-    rotation_x = []
-    rotation_y = []
-    
-    for i, angle in enumerate(rotation_angles):
-        # Create tangential arrow direction
-        tangent_angle = angle + np.pi/2  # 90 degrees to radius
-        
-        start_x = rotation_radius * np.cos(angle)
-        start_y = rotation_radius * np.sin(angle)
-        
-        # Calculate the end point (slightly curved arc)
-        arc_length = np.pi / 12  # Small arc
-        end_angle = angle + arc_length
-        end_x = rotation_radius * np.cos(end_angle)
-        end_y = rotation_radius * np.sin(end_angle)
-        
-        # Add to lists for the scatter trace
-        rotation_x.extend([start_x, end_x, None])
-        rotation_y.extend([start_y, end_y, None])
-    
-    # Add rotation indicators
-    fig.add_trace(
-        go.Scatter(
-            x=rotation_x,
-            y=rotation_y,
-            mode='lines',
-            line=dict(color='cyan', width=2, dash='solid'),
-            name="Rotation Direction"
-        ),
-        row=1, col=2
-    )
-    
-    # Add airflow arrows showing how rotation enhances airflow
-    airflow_x = []
-    airflow_y = []
-    
-    # For each vent, add an airflow arrow
-    for i in range(6):
-        angle = 2*np.pi * i/6
-        
-        # Start at the inner edge of the vent
-        start_x = radius * 0.4 * np.cos(angle)
-        start_y = radius * 0.4 * np.sin(angle)
-        
-        # End at the outer edge
-        end_x = radius * 1.1 * np.cos(angle)
-        end_y = radius * 1.1 * np.sin(angle)
-        
-        # Add to lists for the scatter trace
-        airflow_x.extend([start_x, end_x, None])
-        airflow_y.extend([start_y, end_y, None])
-    
-    # Add airflow indicators
-    fig.add_trace(
-        go.Scatter(
-            x=airflow_x,
-            y=airflow_y,
-            mode='lines+markers',
-            line=dict(color='lightblue', width=2, dash='dot'),
-            marker=dict(size=8, symbol='arrow', angle=45),
-            name="Airflow Direction"
-        ),
-        row=1, col=2
-    )
-    
-    # Update layout
-    fig.update_layout(
-        title="UFO Cross-Section View with Saucer Rotation Mechanism",
-        height=800,
-        showlegend=False,  # Hide legend as it takes too much space
-        scene=dict(
-            xaxis_title="X",
-            yaxis_title="Y",
-            zaxis_title="Z",
-            aspectmode="data",
-            camera=dict(
-                eye=dict(x=1.5, y=0.5, z=0.8),
-                up=dict(x=0, y=0, z=1)
-            )
-        ),
-        xaxis2=dict(
-            title="Width", 
-            showgrid=False, 
-            range=[-radius*1.5, radius*1.5]  # Explicitly set range
-        ),
-        yaxis2=dict(
-            title="Height", 
-            showgrid=False, 
-            range=[-radius*1.5, radius*1.5],  # Explicitly set range
-            scaleanchor="x2",  # Make y-axis scale match x-axis
-            scaleratio=1  # Ensure perfect circles
-        ),
-        annotations=annotations,
-        margin=dict(l=0, r=0, b=0, t=60)
-    )
-    
-    # Update the 2D subplot title position to be more visible
-    fig.update_annotations(
-        selector=dict(text="Saucer Cross-Section"),
-        font=dict(size=16, color="white"),
-        bgcolor="rgba(0,0,100,0.5)",
-        bordercolor="white",
-        borderwidth=1,
-        borderpad=4
-    )
-    
-    return fig
 
 def render_ufo_design():
-    """Render the UFO Design analysis page with key components from design notes"""
-    st.title("🛸 Advanced UFO Design with Distributor Core & Triple Hybrid Engine")
+    """Main function to render the UFO design section"""
+    st.title("UFO Design and Triple Hybrid Engine Integration")
     
-    # Get current timestamp for visualization "last updated" messaging
-    current_date = datetime.now().strftime("%B %d, %Y")
-    
-    st.markdown(f"""
-    ### Quantum-Powered UFO Design System
-    
-    This advanced conceptual design integrates our Distributor Core and Triple Hybrid Engine system with 
-    cutting-edge quantum computing, AI control systems, and next-generation materials
-    to create a revolutionary aerospace platform.
-    
-    The design leverages the following key technologies:
-    - **Distributor Core** with Quantum Lattice Architecture and interconnected nodal points
-    - **Triple Hybrid Engine System** with PETN Enhancement (v3.4.0) and Krebs Cycle
-    - **Quantum Computing Core** for real-time control systems
-    - **AI Integration Layer** for autonomous decision making
-    - **Advanced Meta-Materials** for structural integrity
-    - **Holographic Data Processing** for sensor management
-    
-    *Design specifications updated: {current_date}*
-    """)
-    
-    # Create tabs
-    tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
-        "UFO Structure", 
-        "Rotation Mechanism",
-        "Distributor Core",
-        "Triple Hybrid Engine",
-        "Cross-Section View",
-        "Systems Integration", 
+    tab1, tab2, tab3, tab4 = st.tabs([
+        "Rotating Saucer Design", 
+        "Cross-Section View", 
+        "Triple Hybrid Engine", 
         "Performance Metrics"
     ])
     
     with tab1:
+        st.header("Rotating Saucer Design")
+        st.plotly_chart(create_ufo_visualization(), use_container_width=True)
         st.markdown("""
-        ### Structural Design
-        
-        The UFO design features a classic disc shape with three Triple Hybrid Engines
-        mounted in a triangular configuration on the underside. The quantum computing
-        core is positioned in the center, with various systems distributed throughout
-        the craft.
+        ### Key Design Features
+        - Teardrop-shaped saucer design for optimal aerodynamics
+        - Rotating outer saucer with multiple air vents for enhanced thrust
+        - Central stationary core housing the quantum computing system
+        - C-beam maglev system connecting the rotating saucer to the core
+        - Six thrust chambers positioned strategically around the saucer
         """)
-        
-        # Display interactive 3D model
-        st.plotly_chart(create_ufo_structure(), use_container_width=True)
-        
-        # Additional information about the structure
-        st.markdown("""
-        #### Structural Components
-        
-        1. **Main Hull** - Constructed from advanced meta-materials with quantum-stabilized lattice
-        2. **Upper Dome** - Contains the command center and main viewport
-        3. **Propulsion Section** - Houses the Triple Hybrid Engines with PETN enhancement
-        4. **Quantum Core** - Central processing unit with holographic data systems
-        5. **Landing Gear** - Extendable tri-pod system for terrestrial landing
-        
-        The design prioritizes aerodynamic efficiency while maintaining structural integrity
-        under both atmospheric and space conditions. The entire structure is engineered for
-        maximum stability during high-G maneuvers and propulsion events.
-        """)
-        
+    
     with tab2:
+        st.header("Cross-Section View")
+        create_cross_section_view()
         st.markdown("""
-        ### Saucer Rotation Mechanism
-        
-        The UFO design features a revolutionary rotating saucer mechanism that significantly enhances propulsion efficiency. 
-        The outer disc is attached to the central core via a C-beam maglev design, allowing it to spin freely with minimal friction.
-        This rotation creates a turbine effect that forces more air through the angled thrust chambers.
+        ### Cross-Section Components
+        - **Distributor Core**: Central quantum computing system that manages all operations
+        - **Rotating Saucer**: Outer shell that rotates to enhance airflow and thrust
+        - **C-Beam Maglev System**: Connects the saucer to the core with magnetic levitation
+        - **Air Vents**: Allow air to flow through the saucer and be compressed for thrust
+        - **Triple Hybrid Engine**: Advanced propulsion system at the bottom of the craft
         """)
-        
-        # Display rotation mechanism visualization
-        st.plotly_chart(create_rotation_mechanism_visualization(), use_container_width=True)
-        
-        # Additional information about rotation mechanism
-        st.markdown("""
-        #### Rotation Mechanism Benefits
-        
-        1. **Enhanced Airflow** - The spinning saucer acts as a turbine, increasing the amount of air directed through 
-           the angled thrust chambers by up to 300% compared to a static design.
-           
-        2. **Frictionless Operation** - The C-beam maglev attachment system creates a magnetic levitation field that allows 
-           the saucer to rotate with near-zero friction around the central core.
-           
-        3. **Directional Thrust Control** - Deflector flaps at the ends of the air vents can be adjusted to control 
-           the direction of thrust while the saucer rotates.
-           
-        4. **Plasma Stabilization** - The rotation creates a gyroscopic effect that helps stabilize the plasma for 
-           the Triple Hybrid Engine system.
-           
-        5. **Solenoidal Generator** - The rotating magnetic fields created during saucer rotation can be harnessed to 
-           generate additional electricity through electromagnetic induction.
-        """)
-        
+    
     with tab3:
+        st.header("Triple Hybrid Engine")
+        st.plotly_chart(create_engine_visualization(), use_container_width=True)
         st.markdown("""
-        ### Distributor Core
-        
-        The Distributor Core is the central component of the UFO design, functioning as both an energy distribution
-        system and a quantum computing nexus. It features a spherical design with an interconnected quantum lattice
-        architecture that allows for instantaneous communication between all ship systems.
+        ### Triple Hybrid Engine Technology
+        - **Primary Fusion Chamber**: Generates the main power output
+        - **PETN Enhanced Booster**: Provides rapid acceleration bursts
+        - **Quantum Fluctuation Stabilizer**: Maintains system coherence during operation
+        - **Thermal Management Systems**: Controls heat dissipation for optimal efficiency
+        - **Reaction Control System**: Fine-tuned control over thrust direction and intensity
         """)
-        
-        # Display distributor core visualization
-        st.plotly_chart(create_distributor_core_visualization(), use_container_width=True)
-        
-        # Additional information about the distributor core
-        st.markdown("""
-        #### Distributor Core Components
-        
-        1. **Quantum Lattice Architecture** - The core features 12 quantum nodes arranged in a precise
-           geometric pattern that maintains quantum coherence and allows for instantaneous data transfer.
-           
-        2. **Energy Field Torus** - A toroidal energy field surrounds the core, serving as both a buffer
-           for power fluctuations and a stabilizer for quantum computations.
-           
-        3. **Inner Core** - The central processor uses quantum entanglement to coordinate all ship systems
-           and maintain operational harmony across all subsystems.
-           
-        4. **Nodal Connection Network** - Quantum connections between nodes create a resilient network that
-           can reconfigure in real-time to adapt to changing energy and computational needs.
-           
-        5. **Holographic Memory Matrix** - Data is stored holographically throughout the quantum lattice,
-           allowing for redundant storage and instant access from any point in the system.
-        """)
-        
+    
     with tab4:
-        st.markdown("""
-        ### Triple Hybrid Engine with PETN Enhancement
+        st.header("Performance Metrics")
         
-        The Triple Hybrid Engine represents a revolutionary propulsion system that combines plasma dynamics,
-        quantum field manipulation, and enhanced thermochemical reactions using PETN (Pentaerythritol tetranitrate)
-        as a catalytic enhancement. This detailed visualization shows the internal structure and operating principles.
-        """)
-        
-        # Display Triple Hybrid Engine visualization
-        st.plotly_chart(create_triple_hybrid_engine_detailed(), use_container_width=True)
-        
-        # Additional information about the Triple Hybrid Engine
-        st.markdown("""
-        #### Triple Hybrid Engine Components
-        
-        1. **PETN Reaction Chamber** - The central chamber where catalytic PETN enhancement occurs,
-           creating a self-sustaining energy cascade with minimal fuel consumption.
-           
-        2. **Krebs Cycle Visualizer** - Monitors and optimizes the chemical reaction cycle in real-time,
-           ensuring maximum efficiency and minimal waste byproducts.
-           
-        3. **Plasma Channels** - Six specialized channels that use quantum-stabilized plasma flows to
-           generate additional thrust while serving as a secondary power generation system.
-           
-        4. **Quantum Control Nodes** - Distributed quantum processors that maintain precise control
-           over all engine parameters, continuously optimizing for current flight conditions.
-           
-        5. **Thrust Vectoring Nozzle** - Advanced nozzle design allows for instantaneous thrust direction
-           changes without moving parts, using electromagnetic field manipulation.
-        """)
-        
-    with tab5:
-        st.markdown("""
-        ### Cross-Section View
-        
-        This detailed cross-section view reveals the internal layout of the UFO design, showing how
-        the Distributor Core serves as the central hub for all systems. The visualization highlights 
-        key component locations and their interconnections.
-        """)
-        
-        # Display cross-section visualization
-        st.plotly_chart(create_cross_section_view(), use_container_width=True)
-        
-        # Additional information about the cross-section
-        st.markdown("""
-        #### Key Components in Cross-Section
-        
-        1. **Central Distributor Core** - Positioned at the geometric center of the craft, the Distributor
-           Core serves as both the primary computational system and the energy distribution nexus.
-           
-        2. **Triple Hybrid Engine** - Located in the lower section, the primary propulsion system
-           integrates seamlessly with the power distribution network from the Distributor Core.
-           
-        3. **PETN Reaction Chamber** - The specialized thermochemical enhancement system is carefully
-           isolated but maintains quantum connectivity to the Distributor Core for precise control.
-           
-        4. **Hull Structure** - The advanced meta-materials of the hull feature quantum-stabilized
-           lattice patterns that can reconfigure to optimize for different flight conditions.
-           
-        5. **Energy Field** - A quantum-generated energy field surrounds critical components, providing
-           both protection from external forces and a medium for instantaneous data transmission.
-        """)
-        
-        # Add specifications table
-        st.markdown("### Technical Specifications")
-        
-        specs = {
-            "Dimension": [
-                "Diameter: 20 meters",
-                "Height: 6 meters",
-                "Weight: 12,500 kg"
-            ],
-            "Performance": [
-                "Max Speed: Mach 15+",
-                "Ceiling: 100,000+ meters",
-                "Range: 25,000+ kilometers",
-                "G-Force Capability: 20G+"
-            ],
-            "Power Systems": [
-                "Triple Hybrid Engine (x3)",
-                "PETN Enhancement v3.4.0",
-                "Quantum Energy Storage",
-                "Auxiliary Power Units"
-            ],
-            "Computing": [
-                "Quantum Processing: 5,000+ qubits",
-                "AI Integration Layer",
-                "Holographic Data Storage",
-                "Secure Quantum Communications"
-            ]
-        }
-        
-        col1, col2 = st.columns(2)
+        # Create three columns for metrics display
+        col1, col2, col3 = st.columns(3)
         
         with col1:
-            st.subheader("Dimensions & Performance")
-            for spec in specs["Dimension"]:
-                st.markdown(f"- {spec}")
-            for spec in specs["Performance"]:
-                st.markdown(f"- {spec}")
-                
+            st.metric(label="Thrust-to-Weight Ratio", value="18.7:1", delta="+4.2")
+            st.metric(label="Max Acceleration", value="9.2G", delta="+1.3")
+            st.metric(label="Engine Efficiency", value="97.8%", delta="+2.4%")
+            
         with col2:
-            st.subheader("Systems & Computing")
-            for spec in specs["Power Systems"]:
-                st.markdown(f"- {spec}")
-            for spec in specs["Computing"]:
-                st.markdown(f"- {spec}")
-    
-    with tab6:
-        st.markdown("""
-        ### Systems Integration
+            st.metric(label="Max Velocity (atm)", value="Mach 3.2", delta="+0.5")
+            st.metric(label="Hover Stability", value="99.1%", delta="+0.8%")
+            st.metric(label="Power Output", value="175 MW", delta="+25 MW")
+            
+        with col3:
+            st.metric(label="Operational Range", value="4,200 km", delta="+600 km")
+            st.metric(label="PETN Efficiency", value="93.5%", delta="+1.7%")
+            st.metric(label="System Integration", value="99.7%", delta="+0.4%")
         
-        The UFO design achieves unprecedented performance through seamless integration of all subsystems,
-        centered around the Distributor Core. This integration diagram shows how energy, data, and control
-        signals flow between the various components.
-        """)
+        # Add a performance chart
+        st.subheader("Performance Across Flight Modes")
         
-        # Display systems integration diagram
-        st.plotly_chart(create_integration_diagram(), use_container_width=True)
+        # Sample data for the chart
+        modes = ['Hover', 'Low-Speed', 'Cruise', 'Max Speed', 'Space Transit']
+        power = [25, 42, 68, 95, 100]
+        efficiency = [98, 95, 92, 85, 80]
+        stability = [99, 97, 94, 88, 83]
         
-        # Additional information about systems integration
-        st.markdown("""
-        #### Key Integration Points
+        # Create a DataFrame
+        df = pd.DataFrame({
+            'Flight Mode': modes,
+            'Power Consumption (%)': power,
+            'Efficiency (%)': efficiency,
+            'Stability (%)': stability
+        })
         
-        1. **Quantum-Enhanced Propulsion Control** - The Distributor Core provides real-time
-           optimization for the Triple Hybrid Engine, adjusting parameters thousands of times per second.
-           
-        2. **Power Distribution Network** - Enhanced energy flow management ensures all systems
-           receive optimal power levels, with priority-based allocation during high-demand scenarios.
-           
-        3. **AI Oversight** - The artificial intelligence layer monitors all systems and makes
-           autonomous adjustments based on mission parameters and environmental conditions.
-           
-        4. **Sensor Array Integration** - All sensor data is processed through the quantum core
-           before being presented to both the AI and human operators.
-           
-        5. **Structural Feedback Loop** - Constant monitoring of structural integrity ensures
-           the system can adapt to stress points during high-performance maneuvers.
-        """)
-    
-    with tab7:
-        st.markdown("""
-        ### Performance Metrics
+        # Create the chart
+        fig = go.Figure()
         
-        The UFO design with its integrated Distributor Core and Triple Hybrid Engine system
-        significantly outperforms conventional aircraft across all performance metrics. The
-        following charts illustrate the dramatic improvements in capabilities.
-        """)
+        fig.add_trace(go.Scatter(
+            x=df['Flight Mode'], 
+            y=df['Power Consumption (%)'],
+            mode='lines+markers',
+            name='Power Consumption (%)',
+            line=dict(color='red', width=2),
+            marker=dict(size=10)
+        ))
         
-        # Display performance metrics
-        st.plotly_chart(create_performance_metrics(), use_container_width=True)
+        fig.add_trace(go.Scatter(
+            x=df['Flight Mode'], 
+            y=df['Efficiency (%)'],
+            mode='lines+markers',
+            name='Efficiency (%)',
+            line=dict(color='green', width=2),
+            marker=dict(size=10)
+        ))
         
-        # Additional information about performance
-        st.markdown("""
-        #### Performance Highlights
+        fig.add_trace(go.Scatter(
+            x=df['Flight Mode'], 
+            y=df['Stability (%)'],
+            mode='lines+markers',
+            name='Stability (%)',
+            line=dict(color='blue', width=2),
+            marker=dict(size=10)
+        ))
         
-        1. **Triple Hybrid Propulsion** - The PETN-enhanced Triple Hybrid Engine delivers
-           unprecedented thrust-to-weight ratios with minimal energy consumption.
-           
-        2. **Quantum Navigation** - Positioning accurate to within nanometers, even during
-           high-speed maneuvers or in GPS-denied environments.
-           
-        3. **Adaptive Hull Configuration** - Meta-materials can reconfigure in real-time to
-           optimize aerodynamic properties for current flight conditions.
-           
-        4. **Stealth Capabilities** - Quantum field manipulation reduces radar cross-section
-           by over 90% compared to conventional stealth technology.
-           
-        5. **Energy Efficiency** - Closed-loop systems recapture and reuse over 95% of energy,
-           dramatically extending operational range and duration.
-        """)
+        fig.update_layout(
+            title='UFO Performance Metrics Across Flight Modes',
+            xaxis_title='Flight Mode',
+            yaxis_title='Performance Metrics (%)',
+            template='plotly_dark',
+            height=500
+        )
+        
+        st.plotly_chart(fig, use_container_width=True)
