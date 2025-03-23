@@ -1391,11 +1391,11 @@ def create_system_synergy_diagram():
     fig.update_layout(
         title='Triple Hybrid Engine Synergistic Performance Gains',
         barmode='stack',
-        xaxis_tickfont_size=12,
+        xaxis=dict(tickfont=dict(size=12)),
         yaxis=dict(
             title='Performance Score (0-100)',
-            titlefont_size=14,
-            tickfont_size=12,
+            title_font=dict(size=14),
+            tickfont=dict(size=12),
             range=[0, 100]
         ),
         legend=dict(
@@ -1469,11 +1469,11 @@ def create_performance_comparison_chart():
     
     fig.update_layout(
         title='Performance Comparison Between Engine Configurations',
-        xaxis_tickfont_size=12,
+        xaxis=dict(tickfont=dict(size=12)),
         yaxis=dict(
             title='Relative Performance',
-            title_font_size=14,
-            tickfont_size=12,
+            title_font=dict(size=14),
+            tickfont=dict(size=12),
         ),
         legend=dict(
             x=0.01,
