@@ -1,8 +1,11 @@
-"""Triple Hybrid Engine visualization and analysis component"""
+"""Triple Hybrid Engine visualization and analysis component - Enhanced with NH₄NO₃/Nitriloacetate System"""
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 import streamlit as st
 import numpy as np
+import matplotlib.pyplot as plt
+from PIL import Image
+import io
 
 def create_plasma_system_visualization():
     """Create an interactive visualization of the helium cold plasma system"""
