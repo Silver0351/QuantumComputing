@@ -1,10 +1,11 @@
-"""UFO Design System with Triple Hybrid Engine Integration"""
+"""UFO Design System with Triple Hybrid Engine Integration and Distributor Core Technology"""
 import streamlit as st
 import numpy as np
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 import pandas as pd
 import math
+from datetime import datetime
 
 def create_ufo_structure():
     """Create an interactive 3D visualization of the UFO structure with engine placement"""
@@ -444,30 +445,567 @@ def create_performance_metrics():
     
     return fig
 
-def render_ufo_design():
-    """Render the UFO Design analysis page"""
-    st.title("🛸 Advanced UFO Design with Triple Hybrid Engine")
+def create_distributor_core_visualization():
+    """Create an interactive visualization of the Distributor Core based on notes"""
+    # Create figure with subplots
+    fig = make_subplots(
+        rows=1, cols=1,
+        specs=[[{"type": "scatter3d"}]]
+    )
     
-    st.markdown("""
+    # Core parameters
+    radius = 5
+    inner_radius = 2
+    resolution = 36
+    
+    # Create the spherical shell for the distributor core
+    phi = np.linspace(0, np.pi, resolution)
+    theta = np.linspace(0, 2 * np.pi, resolution)
+    phi_grid, theta_grid = np.meshgrid(phi, theta)
+    
+    # Outer sphere
+    x_outer = radius * np.sin(phi_grid) * np.cos(theta_grid)
+    y_outer = radius * np.sin(phi_grid) * np.sin(theta_grid)
+    z_outer = radius * np.cos(phi_grid)
+    
+    # Inner sphere (for hollow effect)
+    x_inner = inner_radius * np.sin(phi_grid) * np.cos(theta_grid)
+    y_inner = inner_radius * np.sin(phi_grid) * np.sin(theta_grid)
+    z_inner = inner_radius * np.cos(phi_grid)
+    
+    # Add outer sphere
+    fig.add_trace(
+        go.Surface(
+            x=x_outer, y=y_outer, z=z_outer,
+            colorscale='Blues',
+            opacity=0.7,
+            showscale=False,
+            name="Distributor Core Shell"
+        )
+    )
+    
+    # Add inner sphere (with opposite normals)
+    fig.add_trace(
+        go.Surface(
+            x=x_inner, y=y_inner, z=z_inner,
+            colorscale='Reds',
+            opacity=0.5,
+            showscale=False,
+            name="Inner Core"
+        )
+    )
+    
+    # Create the interconnection lattice (inspired by notes)
+    # Create 12 points distributed on the sphere for the quantum nodes
+    node_count = 12
+    node_phi = np.linspace(0.2*np.pi, 0.8*np.pi, 4)
+    node_theta = np.linspace(0, 2*np.pi, node_count//4, endpoint=False)
+    
+    node_points = []
+    for p in node_phi:
+        for t in node_theta:
+            x = 0.8 * radius * np.sin(p) * np.cos(t)
+            y = 0.8 * radius * np.sin(p) * np.sin(t)
+            z = 0.8 * radius * np.cos(p)
+            node_points.append((x, y, z))
+    
+    # Add quantum nodes
+    node_x = [p[0] for p in node_points]
+    node_y = [p[1] for p in node_points]
+    node_z = [p[2] for p in node_points]
+    
+    fig.add_trace(
+        go.Scatter3d(
+            x=node_x, y=node_y, z=node_z,
+            mode='markers',
+            marker=dict(
+                size=10,
+                color='cyan',
+                opacity=0.8,
+                symbol='circle'
+            ),
+            name="Quantum Nodes"
+        )
+    )
+    
+    # Create interconnections between nodes (based on their proximity)
+    edge_x, edge_y, edge_z = [], [], []
+    for i, p1 in enumerate(node_points):
+        for j, p2 in enumerate(node_points[i+1:], i+1):
+            # Calculate distance between nodes
+            dist = np.sqrt((p1[0]-p2[0])**2 + (p1[1]-p2[1])**2 + (p1[2]-p2[2])**2)
+            # Connect only nearby nodes to avoid a messy visualization
+            if dist < radius * 0.8:
+                edge_x.extend([p1[0], p2[0], None])
+                edge_y.extend([p1[1], p2[1], None])
+                edge_z.extend([p1[2], p2[2], None])
+    
+    fig.add_trace(
+        go.Scatter3d(
+            x=edge_x, y=edge_y, z=edge_z,
+            mode='lines',
+            line=dict(color='rgba(0, 255, 255, 0.6)', width=2),
+            name="Quantum Connections"
+        )
+    )
+    
+    # Add central connection to inner core
+    central_x, central_y, central_z = [], [], []
+    for p in node_points:
+        # Connect each node to the center
+        central_x.extend([p[0], 0, None])
+        central_y.extend([p[1], 0, None])
+        central_z.extend([p[2], 0, None])
+    
+    fig.add_trace(
+        go.Scatter3d(
+            x=central_x, y=central_y, z=central_z,
+            mode='lines',
+            line=dict(color='rgba(255, 150, 0, 0.4)', width=1),
+            name="Core Connections"
+        )
+    )
+    
+    # Add rotating energy field visualization (based on the notes)
+    # Create a toroidal field around the distributor core
+    torus_radius = radius * 0.9
+    tube_radius = radius * 0.15
+    torus_theta = np.linspace(0, 2*np.pi, 50)
+    tube_phi = np.linspace(0, 2*np.pi, 20)
+    torus_theta_grid, tube_phi_grid = np.meshgrid(torus_theta, tube_phi)
+    
+    # Compute the coordinates for the torus
+    x_torus = (torus_radius + tube_radius * np.cos(tube_phi_grid)) * np.cos(torus_theta_grid)
+    y_torus = (torus_radius + tube_radius * np.cos(tube_phi_grid)) * np.sin(torus_theta_grid)
+    z_torus = tube_radius * np.sin(tube_phi_grid)
+    
+    # Add the energy field torus
+    fig.add_trace(
+        go.Surface(
+            x=x_torus, y=y_torus, z=z_torus,
+            colorscale='Viridis',
+            opacity=0.3,
+            showscale=False,
+            name="Energy Field"
+        )
+    )
+    
+    # Update layout
+    fig.update_layout(
+        title="Distributor Core with Quantum Lattice Architecture",
+        width=800,
+        height=700,
+        scene=dict(
+            xaxis_title="X",
+            yaxis_title="Y",
+            zaxis_title="Z",
+            aspectmode="data"
+        ),
+        margin=dict(l=0, r=0, b=0, t=30)
+    )
+    
+    return fig
+
+def create_triple_hybrid_engine_detailed():
+    """Create a detailed visualization of the Triple Hybrid Engine based on notes"""
+    fig = go.Figure()
+    
+    # Engine dimensions
+    length = 10
+    radius = 3
+    resolution = 36
+    
+    # Create engine body cylinder
+    theta = np.linspace(0, 2*np.pi, resolution)
+    z = np.linspace(0, length, resolution)
+    theta_grid, z_grid = np.meshgrid(theta, z)
+    
+    x_cylinder = radius * np.cos(theta_grid)
+    y_cylinder = radius * np.sin(theta_grid)
+    
+    # Add the main engine body
+    fig.add_trace(
+        go.Surface(
+            x=x_cylinder,
+            y=y_cylinder,
+            z=z_grid,
+            colorscale='Viridis',
+            opacity=0.8,
+            showscale=False,
+            name="Engine Housing"
+        )
+    )
+    
+    # Add engine intake (front)
+    intake_z = np.linspace(-1, 0, 10)
+    intake_radius = np.linspace(radius*0.8, radius, 10)
+    intake_r_grid, intake_theta_grid = np.meshgrid(intake_radius, theta)
+    
+    x_intake = intake_r_grid * np.cos(intake_theta_grid)
+    y_intake = intake_r_grid * np.sin(intake_theta_grid)
+    z_intake = np.ones_like(x_intake) * 0
+    
+    fig.add_trace(
+        go.Surface(
+            x=x_intake,
+            y=y_intake,
+            z=z_intake,
+            colorscale='Blues',
+            opacity=0.7,
+            showscale=False,
+            name="Engine Intake"
+        )
+    )
+    
+    # Add engine nozzle (rear)
+    nozzle_z = np.linspace(length, length+2, 10)
+    nozzle_radius = np.linspace(radius, radius*1.2, 10)
+    nozzle_r_grid, nozzle_theta_grid = np.meshgrid(nozzle_radius, theta)
+    
+    x_nozzle = nozzle_r_grid * np.cos(nozzle_theta_grid)
+    y_nozzle = nozzle_r_grid * np.sin(nozzle_theta_grid)
+    z_nozzle = np.ones_like(x_nozzle) * length
+    
+    fig.add_trace(
+        go.Surface(
+            x=x_nozzle,
+            y=y_nozzle,
+            z=nozzle_z,
+            colorscale='Hot',
+            opacity=0.8,
+            showscale=False,
+            name="Engine Nozzle"
+        )
+    )
+    
+    # Add PETN Reaction Chamber (middle section)
+    chamber_length = length * 0.3
+    chamber_start = length * 0.4
+    chamber_radius = radius * 0.6
+    
+    chamber_z = np.linspace(chamber_start, chamber_start + chamber_length, 20)
+    chamber_theta_grid, chamber_z_grid = np.meshgrid(theta, chamber_z)
+    
+    x_chamber = chamber_radius * np.cos(chamber_theta_grid)
+    y_chamber = chamber_radius * np.sin(chamber_theta_grid)
+    
+    fig.add_trace(
+        go.Surface(
+            x=x_chamber,
+            y=y_chamber,
+            z=chamber_z_grid,
+            colorscale='Reds',
+            opacity=0.9,
+            showscale=False,
+            name="PETN Reaction Chamber"
+        )
+    )
+    
+    # Add Krebs Cycle visualizer ring
+    krebs_radius = radius * 0.8
+    krebs_tube_radius = radius * 0.1
+    krebs_center_z = chamber_start + chamber_length / 2
+    
+    # Create a torus for the Krebs cycle visualizer
+    torus_theta = np.linspace(0, 2*np.pi, 50)
+    tube_phi = np.linspace(0, 2*np.pi, 20)
+    torus_theta_grid, tube_phi_grid = np.meshgrid(torus_theta, tube_phi)
+    
+    x_krebs = (krebs_radius + krebs_tube_radius * np.cos(tube_phi_grid)) * np.cos(torus_theta_grid)
+    y_krebs = (krebs_radius + krebs_tube_radius * np.cos(tube_phi_grid)) * np.sin(torus_theta_grid)
+    z_krebs = krebs_center_z + krebs_tube_radius * np.sin(tube_phi_grid)
+    
+    fig.add_trace(
+        go.Surface(
+            x=x_krebs,
+            y=y_krebs,
+            z=z_krebs,
+            colorscale='Oranges',
+            opacity=0.7,
+            showscale=False,
+            name="Krebs Cycle Visualizer"
+        )
+    )
+    
+    # Add quantum computing control nodes
+    node_count = 8
+    node_theta = np.linspace(0, 2*np.pi, node_count, endpoint=False)
+    node_z = [length * 0.2, length * 0.6, length * 0.8]
+    
+    node_x, node_y, node_z_points = [], [], []
+    for z in node_z:
+        for t in node_theta:
+            node_x.append(radius * 0.9 * np.cos(t))
+            node_y.append(radius * 0.9 * np.sin(t))
+            node_z_points.append(z)
+    
+    fig.add_trace(
+        go.Scatter3d(
+            x=node_x,
+            y=node_y,
+            z=node_z_points,
+            mode='markers',
+            marker=dict(
+                size=8,
+                color='cyan',
+                opacity=0.8,
+                symbol='circle'
+            ),
+            name="Quantum Control Nodes"
+        )
+    )
+    
+    # Add plasma channels
+    plasma_count = 6
+    plasma_theta = np.linspace(0, 2*np.pi, plasma_count, endpoint=False)
+    plasma_r = radius * 0.7
+    
+    for i, t in enumerate(plasma_theta):
+        x = plasma_r * np.cos(t)
+        y = plasma_r * np.sin(t)
+        
+        # Create a spiral plasma channel
+        spiral_z = np.linspace(chamber_start, chamber_start + chamber_length, 100)
+        spiral_t = np.linspace(t, t + 4*np.pi, 100)
+        
+        spiral_x = x + 0.3 * np.sin(spiral_t) * (1 - (spiral_z - chamber_start) / chamber_length)
+        spiral_y = y + 0.3 * np.cos(spiral_t) * (1 - (spiral_z - chamber_start) / chamber_length)
+        
+        fig.add_trace(
+            go.Scatter3d(
+                x=spiral_x,
+                y=spiral_y,
+                z=spiral_z,
+                mode='lines',
+                line=dict(
+                    color=f'rgb({200-i*30}, {50+i*30}, {255-i*20})',
+                    width=5
+                ),
+                name=f"Plasma Channel {i+1}"
+            )
+        )
+    
+    # Update layout
+    fig.update_layout(
+        title="Triple Hybrid Engine with PETN Enhancement (Detailed View)",
+        width=800,
+        height=600,
+        scene=dict(
+            xaxis_title="X",
+            yaxis_title="Y",
+            zaxis_title="Z",
+            aspectmode="data"
+        ),
+        margin=dict(l=0, r=0, b=0, t=30)
+    )
+    
+    return fig
+
+def create_cross_section_view():
+    """Create a cross-section view of the UFO with key components highlighted"""
+    # Create the base figure
+    fig = go.Figure()
+    
+    # Parameters
+    radius = 10
+    height = 3
+    resolution = 50
+    
+    # Create a half-disc for cross-section (main body)
+    theta = np.linspace(0, np.pi, resolution)
+    r = np.linspace(0, radius, resolution)
+    r_grid, theta_grid = np.meshgrid(r, theta)
+    
+    x_disc = r_grid * np.cos(theta_grid)
+    y_disc = r_grid * np.sin(theta_grid)
+    z_disc_top = np.ones_like(x_disc) * (height/2)
+    z_disc_bottom = np.ones_like(x_disc) * (-height/2)
+    
+    # Add the top half-disc surface
+    fig.add_trace(go.Surface(
+        x=x_disc, y=z_disc_top, z=y_disc,
+        colorscale='Viridis',
+        showscale=False,
+        opacity=0.6,
+        name="Main Hull - Top"
+    ))
+    
+    # Add the bottom half-disc surface
+    fig.add_trace(go.Surface(
+        x=x_disc, y=z_disc_bottom, z=y_disc,
+        colorscale='Viridis',
+        showscale=False,
+        opacity=0.6,
+        name="Main Hull - Bottom"
+    ))
+    
+    # Create a half-dome (top)
+    phi = np.linspace(0, np.pi/2, resolution)
+    theta = np.linspace(0, np.pi, resolution)
+    theta_grid, phi_grid = np.meshgrid(theta, phi)
+    
+    x_dome = radius * np.sin(phi_grid) * np.cos(theta_grid)
+    y_dome = radius * np.cos(phi_grid) + (height/2)
+    z_dome = radius * np.sin(phi_grid) * np.sin(theta_grid)
+    
+    # Add the dome
+    fig.add_trace(go.Surface(
+        x=x_dome, y=y_dome, z=z_dome,
+        colorscale='Blues',
+        showscale=False,
+        opacity=0.5,
+        name="Upper Dome"
+    ))
+    
+    # Create a smaller inverted half-dome (bottom)
+    bottom_radius = radius * 0.7
+    x_bottom = bottom_radius * np.sin(phi_grid) * np.cos(theta_grid)
+    y_bottom = -bottom_radius * np.cos(phi_grid) - (height/2)
+    z_bottom = bottom_radius * np.sin(phi_grid) * np.sin(theta_grid)
+    
+    # Add the bottom dome
+    fig.add_trace(go.Surface(
+        x=x_bottom, y=y_bottom, z=z_bottom,
+        colorscale='Reds',
+        showscale=False,
+        opacity=0.5,
+        name="Propulsion Section"
+    ))
+    
+    # Add distributor core
+    core_radius = radius * 0.25
+    core_x = 0
+    core_y = 0
+    core_z = 0
+    
+    # Create a sphere for the distributor core
+    phi = np.linspace(0, np.pi, resolution)
+    theta = np.linspace(0, np.pi, resolution)
+    phi_grid, theta_grid = np.meshgrid(phi, theta)
+    
+    x_core = core_x + core_radius * np.sin(phi_grid) * np.cos(theta_grid)
+    y_core = core_y + core_radius * np.cos(phi_grid)
+    z_core = core_z + core_radius * np.sin(phi_grid) * np.sin(theta_grid)
+    
+    fig.add_trace(go.Surface(
+        x=x_core, y=y_core, z=z_core,
+        colorscale='Plasma',
+        showscale=False,
+        opacity=0.7,
+        name="Distributor Core"
+    ))
+    
+    # Add Triple Hybrid Engine
+    engine_radius = radius * 0.15
+    engine_length = height
+    engine_x = 0
+    engine_y = -height/2 - engine_length/2
+    engine_z = 0
+    
+    # Create a cylinder for the engine
+    theta = np.linspace(0, np.pi, 30)
+    y_engine = np.linspace(engine_y, engine_y + engine_length, 10)
+    theta_grid, y_grid = np.meshgrid(theta, y_engine)
+    
+    x_engine = engine_x + engine_radius * np.cos(theta_grid)
+    z_engine = engine_z + engine_radius * np.sin(theta_grid)
+    
+    fig.add_trace(go.Surface(
+        x=x_engine, y=y_grid, z=z_engine,
+        colorscale='Hot',
+        showscale=False,
+        opacity=0.8,
+        name="Triple Hybrid Engine"
+    ))
+    
+    # Add component labels
+    key_components = [
+        {"name": "Distributor Core", "x": 0, "y": 0, "z": 0},
+        {"name": "Quantum Computing Core", "x": 0, "y": height/4, "z": 0},
+        {"name": "Triple Hybrid Engine", "x": 0, "y": -height/2 - engine_length/2, "z": 0},
+        {"name": "PETN Chamber", "x": 0, "y": -height/2 - engine_length*0.75, "z": 0},
+        {"name": "Navigation Systems", "x": radius*0.4, "y": height/3, "z": 0},
+        {"name": "Power Distribution", "x": -radius*0.4, "y": height/3, "z": 0},
+        {"name": "Life Support", "x": radius*0.6, "y": 0, "z": 0},
+        {"name": "Sensor Array", "x": -radius*0.6, "y": 0, "z": 0},
+        {"name": "Hull Structure", "x": radius*0.8, "y": height/3, "z": 0},
+        {"name": "Energy Field", "x": 0, "y": height/2, "z": 0},
+    ]
+    
+    # Add labels
+    label_x = [c["x"] for c in key_components]
+    label_y = [c["y"] for c in key_components]
+    label_z = [c["z"] for c in key_components]
+    label_text = [c["name"] for c in key_components]
+    
+    fig.add_trace(go.Scatter3d(
+        x=label_x, y=label_y, z=label_z,
+        mode='markers+text',
+        marker=dict(size=4, color="black"),
+        text=label_text,
+        textposition="middle right",
+        name="Component Labels"
+    ))
+    
+    # Add connection lines between distributor core and other components
+    for comp in key_components[1:]:  # Skip the core itself
+        fig.add_trace(go.Scatter3d(
+            x=[0, comp["x"]],
+            y=[0, comp["y"]],
+            z=[0, comp["z"]],
+            mode='lines',
+            line=dict(color='rgba(100, 100, 100, 0.4)', width=1),
+            name=f"Connection to {comp['name']}"
+        ))
+    
+    # Update layout
+    fig.update_layout(
+        title="UFO Cross-Section View with Distributor Core and Triple Hybrid Engine",
+        width=800,
+        height=600,
+        scene=dict(
+            xaxis_title="X",
+            yaxis_title="Y",
+            zaxis_title="Z",
+            aspectmode="data"
+        ),
+        margin=dict(l=0, r=0, b=0, t=30)
+    )
+    
+    return fig
+
+def render_ufo_design():
+    """Render the UFO Design analysis page with key components from design notes"""
+    st.title("🛸 Advanced UFO Design with Distributor Core & Triple Hybrid Engine")
+    
+    # Get current timestamp for visualization "last updated" messaging
+    current_date = datetime.now().strftime("%B %d, %Y")
+    
+    st.markdown(f"""
     ### Quantum-Powered UFO Design System
     
-    This advanced conceptual design integrates our Triple Hybrid Engine system with 
+    This advanced conceptual design integrates our Distributor Core and Triple Hybrid Engine system with 
     cutting-edge quantum computing, AI control systems, and next-generation materials
     to create a revolutionary aerospace platform.
     
     The design leverages the following key technologies:
-    - **Triple Hybrid Engine System** with PETN Enhancement (v3.4.0)
+    - **Distributor Core** with Quantum Lattice Architecture and interconnected nodal points
+    - **Triple Hybrid Engine System** with PETN Enhancement (v3.4.0) and Krebs Cycle
     - **Quantum Computing Core** for real-time control systems
     - **AI Integration Layer** for autonomous decision making
-    - **Advanced Materials** for structural integrity
+    - **Advanced Meta-Materials** for structural integrity
     - **Holographic Data Processing** for sensor management
+    
+    *Design specifications updated: {current_date}*
     """)
     
     # Create tabs
-    tab1, tab2, tab3, tab4 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
         "UFO Structure", 
+        "Distributor Core",
+        "Triple Hybrid Engine",
+        "Cross-Section View",
         "Systems Integration", 
-        "AI-Quantum Integration",
         "Performance Metrics"
     ])
     
