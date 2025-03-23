@@ -3952,8 +3952,8 @@ streamlit run main.py
 
 def create_iso_package():
     """Creates a bootable ISO image with enhanced quantum platform"""
-    # Update to latest build version with PETN Micro-Synthesis Enhancement
-    build_version = "3.5.0" 
+    # Update to latest build version with complete AI Assistant removal
+    build_version = "3.6.0" 
     build_date = "March 23, 2025"
     try:
         buffer = io.BytesIO()
@@ -4042,8 +4042,8 @@ def render_downloads_section():
     technology. This ensures the integrity and security of our quantum computing platform 
     implementation files.
 
-    ### 🚀 Multi-Dimensional Quantum-Tonal Platform v4.0.0 with PETN Enhancement
-    This release includes revolutionary multi-dimensional capabilities with PETN Micro-Synthesis:
+    ### 🚀 Multi-Dimensional Quantum-Tonal Platform v4.1.0
+    This release includes revolutionary multi-dimensional capabilities and system optimizations:
     - Complete Multi-Dimensional Encoding System (4 orthogonal dimensions)
     - Binary Values (time domain) - Variable-length encoding
     - Voltage Levels (amplitude domain) - 8 discrete voltage levels
@@ -4114,9 +4114,9 @@ def render_downloads_section():
             - Full documentation suite
             """)
             st.download_button(
-                "Download Python Package with PETN Micro-Synthesis",
+                "Download Python Package",
                 data=st.session_state.scan_results['packages']['python'],
-                file_name="multi_dim_tonal_benchmark_v3.5.0_petn.py",
+                file_name="multi_dim_tonal_benchmark_v3.6.0.py",
                 mime="application/x-python",
                 key="python_download",
                 use_container_width=True
@@ -4135,9 +4135,9 @@ def render_downloads_section():
             - Comprehensive documentation
             """)
             st.download_button(
-                "Download Windows Package with PETN Micro-Synthesis",
+                "Download Windows Package",
                 data=st.session_state.scan_results['packages']['windows'],
-                file_name="multi_dim_tonal_benchmark_v3.5.0_petn.bat",
+                file_name="multi_dim_tonal_benchmark_v3.6.0.bat",
                 mime="application/x-bat",
                 key="windows_download",
                 use_container_width=True
@@ -4156,9 +4156,9 @@ def render_downloads_section():
             - Real-time benchmark visualizers
             """)
             st.download_button(
-                "Download ISO Image with PETN Micro-Synthesis",
+                "Download ISO Image",
                 data=st.session_state.scan_results['packages']['iso'],
-                file_name="multi_dim_tonal_benchmark_v3.5.0_petn.iso",
+                file_name="multi_dim_tonal_benchmark_v3.6.0.iso",
                 mime="application/x-iso9660-image",
                 key="iso_download",
                 use_container_width=True
