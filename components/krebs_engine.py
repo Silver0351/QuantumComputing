@@ -1064,22 +1064,55 @@ def render_krebs_engine_analysis():
         
     with tab6:
         st.markdown("""
-        ### 🚀 Triple Hybrid Engine Integration
+        # 🚀 Triple Hybrid Engine Integration
         
         The Hard Lemonade Engine forms a critical component of our advanced Triple Hybrid propulsion system, working in conjunction with plasma-mediated propulsion and electric propulsion subsystems to create an unprecedented level of efficiency, redundancy, and performance optimization.
+        """)
         
-        #### Integration Architecture
+        # Create columns for system architecture visualization
+        col1, col2 = st.columns([3, 2])
         
-        - **Plasma System Coupling**: Dynamic energy transfer to plasma containment system (120-150kW transfer capacity)
-        - **Electric Propulsion Interface**: Provides power augmentation for electric propulsion system (25-30% efficiency increase)
-        - **Synchronized Pulse Timing**: PETN micro-detonations timed with plasma field oscillations (enhances plasma stability by 40-45%)
-        - **Cascade Energy Recovery**: Captures waste energy from all three systems and redistributes to highest-need component
-        - **Unified Control System**: AI-driven parameter optimization across all three propulsion systems
-        - **Emergency Power Shunting**: Automatic power redistribution during component failure scenarios
-        - **Heat Management Nexus**: Central thermal regulation system maintains optimal operating temperatures across all systems
-        - **Propellant Optimization**: Adaptive mixture ratio control based on mission phase and environmental conditions
+        with col1:
+            # Display the 3D system diagram
+            st.plotly_chart(create_triple_hybrid_diagram(), use_container_width=True)
         
-        #### Performance Benefits
+        with col2:
+            st.markdown("""
+            ### Integration Architecture
+            
+            - **Plasma System Coupling**: Dynamic energy transfer to plasma containment system (120-150kW transfer capacity)
+            - **Electric Propulsion Interface**: Power augmentation for electric propulsion (25-30% efficiency increase)
+            - **Synchronized Pulse Timing**: PETN micro-detonations timed with plasma field oscillations
+            - **Cascade Energy Recovery**: Waste energy capture and redistribution system
+            - **Unified Control System**: AI-driven parameter optimization across all propulsion systems
+            - **Emergency Power Shunting**: Automatic power redistribution during failure scenarios
+            - **Heat Management Nexus**: Central thermal regulation system
+            - **Propellant Optimization**: Adaptive mixture ratio control for optimal performance
+            """)
+        
+        st.markdown("---")
+        
+        # Add performance comparison visualization
+        st.subheader("Performance Metrics")
+        
+        # Display the radar chart comparing propulsion systems
+        st.plotly_chart(create_triple_hybrid_performance_chart(), use_container_width=True)
+        
+        # Create columns for performance benefits and mission profile
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            st.plotly_chart(create_system_synergy_diagram(), use_container_width=True)
+        
+        with col2:
+            st.plotly_chart(create_mission_profile_chart(), use_container_width=True)
+            
+        # Display detailed metrics
+        st.markdown("### Detailed Performance Metrics")
+        st.plotly_chart(create_performance_comparison_chart(), use_container_width=True)
+        
+        st.markdown("""
+        ### Performance Benefits
         
         The Triple Hybrid Engine configuration delivers substantial performance improvements:
         
@@ -1104,6 +1137,33 @@ def render_krebs_engine_analysis():
            - Peak power output of 180-220kW
            - Sustained operation at 65-75% of peak without resource depletion
            - Dynamic power routing with millisecond response time
+        
+        ### System Integration Advantages
+        
+        The true power of the Triple Hybrid Engine system comes from the synergistic integration of these three propulsion technologies:
+        
+        1. **Complementary Strengths**: Each propulsion system compensates for the weaknesses of the others:
+           - Hard Lemonade Engine provides high thrust but moderate efficiency
+           - Plasma propulsion offers moderate thrust with excellent responsiveness
+           - Electric propulsion delivers exceptional efficiency but lower thrust
+        
+        2. **Unified Resource Management**: The integrated system shares resources between all propulsion methods:
+           - Common power generation and distribution grid
+           - Shared thermal management systems
+           - Unified propellant storage and pre-processing
+           - Integrated waste recycling and byproduct utilization
+        
+        3. **Adaptive Mission Profiles**: The unified control system can dynamically adjust propulsion profiles:
+           - Optimize for thrust during critical maneuvers
+           - Prioritize efficiency during long-duration transit phases
+           - Balance performance parameters based on real-time mission conditions
+           - Compensate for component degradation over time
+        
+        4. **Fault Tolerance**: The triple redundancy provides exceptional resilience against failures:
+           - Complete loss of any one propulsion system allows continued mission operations
+           - Partial system failures can be compensated for by the remaining systems
+           - Automatic reconfiguration in response to detected anomalies
+           - Graceful degradation pathways for all critical systems
         """)
         
 def create_petn_energy_flow_diagram():
@@ -1149,6 +1209,222 @@ def create_petn_energy_flow_diagram():
     
     return fig
 
+def create_triple_hybrid_system_diagram():
+    """Create a visualization of the Triple Hybrid Engine system architecture"""
+    
+    fig = go.Figure()
+    
+    # Define system components and positions
+    components = [
+        {"name": "Krebs Engine", "x": 0, "y": 0, "size": 30, "color": "rgba(214, 39, 40, 0.8)"},
+        {"name": "Plasma System", "x": 2, "y": 0, "size": 30, "color": "rgba(31, 119, 180, 0.8)"},
+        {"name": "Electric Propulsion", "x": 1, "y": 1.5, "size": 30, "color": "rgba(44, 160, 44, 0.8)"},
+        {"name": "Unified Control", "x": 1, "y": -1, "size": 25, "color": "rgba(148, 103, 189, 0.8)"},
+        {"name": "Power Distribution", "x": 1, "y": 0, "size": 25, "color": "rgba(255, 127, 14, 0.8)"},
+        {"name": "Heat Management", "x": 1, "y": 0.75, "size": 20, "color": "rgba(140, 86, 75, 0.8)"},
+        {"name": "Resource Recycling", "x": 1, "y": -0.75, "size": 20, "color": "rgba(227, 119, 194, 0.8)"}
+    ]
+    
+    # Create nodes
+    for comp in components:
+        fig.add_trace(go.Scatter(
+            x=[comp["x"]], 
+            y=[comp["y"]],
+            mode="markers+text",
+            marker=dict(
+                size=comp["size"],
+                color=comp["color"]
+            ),
+            text=comp["name"],
+            textposition="middle center",
+            name=comp["name"]
+        ))
+    
+    # Define connections between components
+    connections = [
+        (0, 4), (1, 4), (2, 4),  # All systems to Power Distribution
+        (4, 5), (4, 6),  # Power Distribution to Heat Management and Resource Recycling
+        (0, 5), (1, 5), (2, 5),  # All systems to Heat Management
+        (0, 6), (1, 6), (2, 6),  # All systems to Resource Recycling
+        (3, 0), (3, 1), (3, 2),  # Control to all systems
+        (0, 1), (1, 2), (2, 0)   # Primary systems interconnected
+    ]
+    
+    # Add connecting lines
+    for conn in connections:
+        fig.add_trace(go.Scatter(
+            x=[components[conn[0]]["x"], components[conn[1]]["x"]],
+            y=[components[conn[0]]["y"], components[conn[1]]["y"]],
+            mode="lines",
+            line=dict(width=2, color='rgba(100, 100, 100, 0.6)'),
+            hoverinfo="none",
+            showlegend=False
+        ))
+    
+    # Update layout
+    fig.update_layout(
+        title="Triple Hybrid Engine System Architecture",
+        xaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False,
+            range=[-0.5, 2.5]
+        ),
+        yaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False,
+            range=[-1.5, 2]
+        ),
+        showlegend=False,
+        height=600,
+        width=900,
+        paper_bgcolor='rgba(0,0,0,0)'
+    )
+    
+    return fig
+
+def create_triple_hybrid_performance_comparison():
+    """Create a radar chart comparing different propulsion configurations"""
+    
+    categories = ['Specific Impulse', 'Power Density', 'Fuel Efficiency', 
+                  'Operational Duration', 'Thrust', 'Safety Factor']
+    
+    # Create radar chart with multiple traces
+    fig = go.Figure()
+    
+    fig.add_trace(go.Scatterpolar(
+        r=[60, 50, 65, 70, 85, 60],
+        theta=categories,
+        fill='toself',
+        name='Krebs Engine Only',
+        line_color='rgba(214, 39, 40, 0.8)'
+    ))
+    
+    fig.add_trace(go.Scatterpolar(
+        r=[80, 80, 60, 50, 40, 75],
+        theta=categories,
+        fill='toself',
+        name='Plasma System Only',
+        line_color='rgba(31, 119, 180, 0.8)'
+    ))
+    
+    fig.add_trace(go.Scatterpolar(
+        r=[90, 60, 85, 85, 30, 70],
+        theta=categories,
+        fill='toself',
+        name='Electric Propulsion Only',
+        line_color='rgba(44, 160, 44, 0.8)'
+    ))
+    
+    fig.add_trace(go.Scatterpolar(
+        r=[95, 90, 90, 90, 90, 85],
+        theta=categories,
+        fill='toself',
+        name='Triple Hybrid System',
+        line_color='rgba(148, 103, 189, 0.8)'
+    ))
+    
+    fig.update_layout(
+        title="Performance Comparison Across Propulsion Configurations",
+        polar=dict(
+            radialaxis=dict(
+                visible=True,
+                range=[0, 100]
+            )
+        ),
+        showlegend=True,
+        height=600,
+        width=900,
+        legend=dict(
+            yanchor="top",
+            y=0.99,
+            xanchor="left",
+            x=0.01
+        ),
+        paper_bgcolor='rgba(0,0,0,0)'
+    )
+    
+    return fig
+
+def create_system_synergy_diagram():
+    """Create a diagram showing synergistic gains from system interaction"""
+    
+    # Create figure
+    fig = go.Figure()
+    
+    # Categories for x-axis
+    categories = [
+        'Specific Impulse', 
+        'Power Density', 
+        'Resource Utilization', 
+        'System Reliability', 
+        'Mission Flexibility'
+    ]
+    
+    # Values for expected performance (sum of individual systems)
+    expected_values = [75, 70, 65, 80, 70]
+    
+    # Values for actual performance (with synergistic gains)
+    actual_values = [95, 90, 90, 95, 92]
+    
+    # Synergy values (difference between actual and expected)
+    synergy_values = [actual - expected for actual, expected in zip(actual_values, expected_values)]
+    
+    # Add expected performance bars
+    fig.add_trace(go.Bar(
+        x=categories,
+        y=expected_values,
+        name='Expected Performance<br>(Sum of Individual Systems)',
+        marker_color='rgba(55, 83, 109, 0.7)'
+    ))
+    
+    # Add synergy bars (stacked on top of expected)
+    fig.add_trace(go.Bar(
+        x=categories,
+        y=synergy_values,
+        name='Synergistic Gain',
+        marker_color='rgba(26, 118, 255, 0.7)'
+    ))
+    
+    # Update layout for stacked bars
+    fig.update_layout(
+        title='Triple Hybrid Engine Synergistic Performance Gains',
+        barmode='stack',
+        xaxis_tickfont_size=12,
+        yaxis=dict(
+            title='Performance Score (0-100)',
+            titlefont_size=14,
+            tickfont_size=12,
+            range=[0, 100]
+        ),
+        legend=dict(
+            x=0.01,
+            y=0.99,
+            bgcolor='rgba(255, 255, 255, 0)',
+            bordercolor='rgba(255, 255, 255, 0)'
+        ),
+        annotations=[
+            dict(
+                x=categories[i],
+                y=actual_values[i] + 2,
+                text=f"+{synergy_values[i]}%",
+                showarrow=False,
+                font=dict(
+                    size=12,
+                    color='rgba(26, 118, 255, 1.0)'
+                )
+            ) for i in range(len(categories))
+        ],
+        bargap=0.15,
+        bargroupgap=0.1,
+        height=500,
+        width=900,
+        paper_bgcolor='rgba(0,0,0,0)'
+    )
+    
+    return fig
+
 def create_performance_comparison_chart():
     """Create a bar chart comparing performance metrics between different engine configurations"""
     
@@ -1159,6 +1435,7 @@ def create_performance_comparison_chart():
     basic_values = [4.8, 340, 3.2, 1.0, 60]
     nta_values = [5.5, 380, 4.2, 1.3, 72]
     petn_values = [14.5, 520, 8.6, 2.2, 84]
+    hybrid_values = [18.2, 650, 11.3, 2.8, 120]
     
     fig = go.Figure()
     
@@ -1183,6 +1460,13 @@ def create_performance_comparison_chart():
         marker_color='rgba(204, 0, 0, 0.7)'
     ))
     
+    fig.add_trace(go.Bar(
+        x=categories,
+        y=hybrid_values,
+        name='Triple Hybrid System',
+        marker_color='rgba(148, 103, 189, 0.7)'
+    ))
+    
     fig.update_layout(
         title='Performance Comparison Between Engine Configurations',
         xaxis_tickfont_size=12,
@@ -1203,6 +1487,261 @@ def create_performance_comparison_chart():
         height=500,
         width=900,
         paper_bgcolor='rgba(0,0,0,0)'
+    )
+    
+    return fig
+    
+def create_triple_hybrid_diagram():
+    """Create an interactive visualization of the Triple Hybrid Engine system"""
+    # Create a figure with 3D traces for the components
+    fig = go.Figure()
+    
+    # Define the three main systems and their connections
+    systems = [
+        {"name": "Hard Lemonade Engine", "x": 0, "y": 0, "z": 0, "size": 25, "color": "rgba(204, 0, 0, 0.8)"},
+        {"name": "Plasma Propulsion", "x": 2, "y": 1, "z": 0, "size": 25, "color": "rgba(0, 102, 204, 0.8)"},
+        {"name": "Electric Propulsion", "x": 1, "y": -1, "z": 0, "size": 25, "color": "rgba(0, 153, 51, 0.8)"}
+    ]
+    
+    # Add central integration hub
+    systems.append({"name": "Central Control System", "x": 1, "y": 0, "z": 1, "size": 30, "color": "rgba(153, 51, 153, 0.8)"})
+    
+    # Add subsystems
+    subsystems = [
+        {"name": "Power Distribution", "x": 1, "y": 0.5, "z": 0.5, "size": 15, "color": "rgba(255, 153, 51, 0.8)"},
+        {"name": "Heat Management", "x": 0.5, "y": -0.5, "z": 0.5, "size": 15, "color": "rgba(153, 204, 0, 0.8)"},
+        {"name": "Resource Recycling", "x": 1.5, "y": -0.5, "z": 0.5, "size": 15, "color": "rgba(0, 204, 204, 0.8)"},
+        {"name": "PETN Enhancement", "x": -0.5, "y": 0, "z": 0.25, "size": 12, "color": "rgba(255, 51, 51, 0.8)"},
+        {"name": "Field Oscillator", "x": 2.5, "y": 1, "z": 0.25, "size": 12, "color": "rgba(51, 153, 255, 0.8)"},
+        {"name": "Ion Accelerator", "x": 1, "y": -1.5, "z": 0.25, "size": 12, "color": "rgba(51, 204, 51, 0.8)"}
+    ]
+    
+    # Combine all nodes
+    all_nodes = systems + subsystems
+    
+    # Create node traces
+    x_values = [node["x"] for node in all_nodes]
+    y_values = [node["y"] for node in all_nodes]
+    z_values = [node["z"] for node in all_nodes]
+    node_names = [node["name"] for node in all_nodes]
+    node_sizes = [node["size"] for node in all_nodes]
+    node_colors = [node["color"] for node in all_nodes]
+    
+    # Add nodes
+    fig.add_trace(go.Scatter3d(
+        x=x_values, y=y_values, z=z_values,
+        text=node_names,
+        mode='markers+text',
+        textposition="top center",
+        marker=dict(
+            size=node_sizes,
+            color=node_colors,
+            opacity=0.9,
+            line=dict(
+                color='rgb(50, 50, 50)',
+                width=1
+            )
+        )
+    ))
+    
+    # Define connections between nodes
+    connections = [
+        # Main systems to central control
+        (0, 3), (1, 3), (2, 3),
+        # Main systems to subsystems
+        (0, 4), (0, 5), (0, 7),
+        (1, 4), (1, 6), (1, 8),
+        (2, 4), (2, 5), (2, 6), (2, 9),
+        # Subsystems to subsystems
+        (4, 5), (4, 6),
+        (5, 6),
+        (7, 4), (8, 4), (9, 4)
+    ]
+    
+    # Add each connection as a separate line trace
+    for conn in connections:
+        x_line = [all_nodes[conn[0]]["x"], all_nodes[conn[1]]["x"]]
+        y_line = [all_nodes[conn[0]]["y"], all_nodes[conn[1]]["y"]]
+        z_line = [all_nodes[conn[0]]["z"], all_nodes[conn[1]]["z"]]
+        
+        fig.add_trace(go.Scatter3d(
+            x=x_line, y=y_line, z=z_line,
+            mode='lines',
+            line=dict(
+                color='rgba(100, 100, 100, 0.7)',
+                width=4
+            ),
+            showlegend=False
+        ))
+    
+    # Update the layout
+    fig.update_layout(
+        title="Triple Hybrid Engine Integration Architecture",
+        scene=dict(
+            xaxis=dict(showticklabels=False, showgrid=False, zeroline=False, showbackground=False),
+            yaxis=dict(showticklabels=False, showgrid=False, zeroline=False, showbackground=False),
+            zaxis=dict(showticklabels=False, showgrid=False, zeroline=False, showbackground=False),
+            camera=dict(
+                up=dict(x=0, y=0, z=1),
+                center=dict(x=0, y=0, z=0),
+                eye=dict(x=1.5, y=-1.5, z=2)
+            )
+        ),
+        margin=dict(l=0, r=0, b=0, t=40),
+        height=700,
+        width=800
+    )
+    
+    return fig
+
+def create_triple_hybrid_performance_chart():
+    """Create a radar chart comparing the three propulsion systems"""
+    
+    # Define the performance metrics
+    metrics = ['Specific Impulse', 'Thrust', 'Efficiency', 'Response Time', 
+               'Power Density', 'Reliability', 'Operational Life']
+    
+    # Performance values for each system (scale 0-10)
+    lemonade_values = [7, 9, 6, 8, 9, 7, 6]
+    plasma_values = [8, 5, 8, 9, 7, 8, 9]
+    electric_values = [10, 3, 10, 4, 6, 9, 10]
+    hybrid_values = [9, 8, 9, 8, 8, 9, 9]
+    
+    # Close the loop for the radar chart
+    metrics = metrics + [metrics[0]]
+    lemonade_values = lemonade_values + [lemonade_values[0]]
+    plasma_values = plasma_values + [plasma_values[0]]
+    electric_values = electric_values + [electric_values[0]]
+    hybrid_values = hybrid_values + [hybrid_values[0]]
+    
+    # Create the figure
+    fig = go.Figure()
+    
+    # Add each propulsion system as a trace
+    fig.add_trace(go.Scatterpolar(
+        r=lemonade_values,
+        theta=metrics,
+        fill='toself',
+        name='Hard Lemonade Engine',
+        line=dict(color='rgba(204, 0, 0, 0.7)'),
+        fillcolor='rgba(204, 0, 0, 0.2)'
+    ))
+    
+    fig.add_trace(go.Scatterpolar(
+        r=plasma_values,
+        theta=metrics,
+        fill='toself',
+        name='Plasma Propulsion',
+        line=dict(color='rgba(0, 102, 204, 0.7)'),
+        fillcolor='rgba(0, 102, 204, 0.2)'
+    ))
+    
+    fig.add_trace(go.Scatterpolar(
+        r=electric_values,
+        theta=metrics,
+        fill='toself',
+        name='Electric Propulsion',
+        line=dict(color='rgba(0, 153, 51, 0.7)'),
+        fillcolor='rgba(0, 153, 51, 0.2)'
+    ))
+    
+    fig.add_trace(go.Scatterpolar(
+        r=hybrid_values,
+        theta=metrics,
+        fill='toself',
+        name='Triple Hybrid System',
+        line=dict(color='rgba(153, 51, 153, 0.7)'),
+        fillcolor='rgba(153, 51, 153, 0.2)'
+    ))
+    
+    # Update the layout
+    fig.update_layout(
+        title="Performance Comparison of Propulsion Systems",
+        polar=dict(
+            radialaxis=dict(
+                visible=True,
+                range=[0, 10]
+            )
+        ),
+        showlegend=True,
+        legend=dict(
+            x=0.02,
+            y=1.1,
+            orientation='h'
+        ),
+        height=600,
+        width=800
+    )
+    
+    return fig
+    
+def create_mission_profile_chart():
+    """Create a chart showing propulsion utilization across different mission phases"""
+    
+    # Define mission phases
+    phases = ['Launch', 'Orbital Insertion', 'Transit', 'Orbital Correction', 
+              'Rendezvous', 'Station Keeping', 'Deorbit']
+    
+    # Propulsion system utilization percentages for each phase
+    lemonade_util = [80, 65, 15, 30, 20, 10, 70]
+    plasma_util = [5, 15, 35, 40, 50, 40, 15]
+    electric_util = [5, 10, 45, 25, 25, 45, 10]
+    aux_systems = [10, 10, 5, 5, 5, 5, 5]
+    
+    # Create the figure
+    fig = go.Figure()
+    
+    # Create a stacked area chart
+    fig.add_trace(go.Scatter(
+        x=phases, y=lemonade_util,
+        mode='lines',
+        line=dict(width=0),
+        stackgroup='one',
+        name='Hard Lemonade Engine',
+        fillcolor='rgba(204, 0, 0, 0.7)'
+    ))
+    
+    fig.add_trace(go.Scatter(
+        x=phases, y=plasma_util,
+        mode='lines',
+        line=dict(width=0),
+        stackgroup='one',
+        name='Plasma Propulsion',
+        fillcolor='rgba(0, 102, 204, 0.7)'
+    ))
+    
+    fig.add_trace(go.Scatter(
+        x=phases, y=electric_util,
+        mode='lines',
+        line=dict(width=0),
+        stackgroup='one',
+        name='Electric Propulsion',
+        fillcolor='rgba(0, 153, 51, 0.7)'
+    ))
+    
+    fig.add_trace(go.Scatter(
+        x=phases, y=aux_systems,
+        mode='lines',
+        line=dict(width=0),
+        stackgroup='one',
+        name='Auxiliary Systems',
+        fillcolor='rgba(153, 153, 153, 0.7)'
+    ))
+    
+    # Update the layout
+    fig.update_layout(
+        title="Propulsion System Utilization Across Mission Phases",
+        xaxis_title="Mission Phase",
+        yaxis_title="Power Allocation (%)",
+        hovermode='x unified',
+        legend=dict(
+            x=0.01,
+            y=0.99,
+            bgcolor='rgba(255, 255, 255, 0.5)',
+            bordercolor='rgba(255, 255, 255, 0)'
+        ),
+        height=500,
+        width=900
     )
     
     return fig
