@@ -1276,9 +1276,12 @@ Air intake provides oxygen (O₂) separately from this mixture. PETN (Pentaeryth
 ## Performance Metrics
 
 ### Energy Output
-- Power Density: 5.2 kW/kg of mixture
-- System Efficiency: 92% when properly regulated
-- Thermal Output: 2.4 kW (usable for heating)
+- Power Density: 5.2 kW/kg of base mixture, 8.3 kW/kg with PETN enhancement
+- System Efficiency: 92% when properly regulated, 95% with PETN micro-synthesis
+- Thermal Output: 2.4 kW (usable for heating), 3.6 kW with PETN enhancement
+- Specific Impulse: 340-380 seconds (base), 480-520 seconds (with PETN)
+- Energy Density: 3.8-4.2 kWh/kg (base), 5.5-6.0 kWh/kg (with PETN)
+- Micro-Detonation Pressure: 30-45 atmospheres at pulse frequency of 20-30Hz (PETN only)
 
 ### Applications
 - Spacecraft Propulsion: Supplementary thrust generation
@@ -3852,9 +3855,12 @@ Air intake provides oxygen (O₂) separately from this mixture.
 ## Performance Metrics
 
 ### Energy Output
-- Power Density: 5.2 kW/kg of mixture
-- System Efficiency: 92% when properly regulated
-- Thermal Output: 2.4 kW (usable for heating)
+- Power Density: 5.2 kW/kg of base mixture, 8.3 kW/kg with PETN enhancement
+- System Efficiency: 92% when properly regulated, 95% with PETN micro-synthesis
+- Thermal Output: 2.4 kW (usable for heating), 3.6 kW with PETN enhancement
+- Specific Impulse: 340-380 seconds (base), 480-520 seconds (with PETN)
+- Energy Density: 3.8-4.2 kWh/kg (base), 5.5-6.0 kWh/kg (with PETN)
+- Micro-Detonation Pressure: 30-45 atmospheres at pulse frequency of 20-30Hz (PETN only)
 
 ### Applications
 - Spacecraft Propulsion: Supplementary thrust generation
