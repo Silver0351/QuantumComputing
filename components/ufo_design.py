@@ -36,216 +36,313 @@ def create_consistent_meshgrid(x, y, shape_dims=(50, 50)):
     return x_grid, y_grid
 
 def create_ufo_structure():
-    """Create an interactive 3D visualization of the UFO structure with engine placement"""
-    # Create the base UFO shape
+    """Create an interactive 3D visualization of the UFO structure with Triple Hybrid Engine System"""
+    # Create the base UFO shape based on the teardrop-shaped saucer design
     # Parameters for the UFO
-    radius = 10
-    height = 3
-    resolution = 50
+    saucer_radius = 12     # Outer saucer radius
+    saucer_height = 2.5    # Saucer height
+    core_radius = 4        # Central sphere/oval core radius
+    core_height = 5        # Height of central core (oval)
+    resolution = 50        # Resolution for meshgrids
     grid_shape = (resolution, resolution)
-    
-    # Create a disc (main body)
-    theta = np.linspace(0, 2*np.pi, resolution)
-    r = np.linspace(0, radius, resolution)
-    # Use our consistent meshgrid helper for properly sized grids
-    theta_grid, r_grid = create_consistent_meshgrid(theta, r, grid_shape)
-    
-    # Calculate coordinates with correct grid dimensions
-    x_disc = r_grid * np.cos(theta_grid)
-    y_disc = r_grid * np.sin(theta_grid)
-    z_disc_top = np.ones_like(x_disc) * (height/2)
-    z_disc_bottom = np.ones_like(x_disc) * (-height/2)
-    
-    # Create a dome (top)
-    phi = np.linspace(0, np.pi/2, resolution)
-    # Consistent ordering of parameters for all meshgrids
-    theta_dome = np.linspace(0, 2*np.pi, resolution)
-    # Use our consistent meshgrid helper function
-    dome_grid_shape = (resolution, resolution)
-    theta_grid, phi_grid = create_consistent_meshgrid(theta_dome, phi, dome_grid_shape)
-    
-    x_dome = radius * np.sin(phi_grid) * np.cos(theta_grid)
-    y_dome = radius * np.sin(phi_grid) * np.sin(theta_grid)
-    z_dome = radius * np.cos(phi_grid) + (height/2)
-    
-    # Create a smaller inverted dome (bottom)
-    bottom_radius = radius * 0.7
-    x_bottom = bottom_radius * np.sin(phi_grid) * np.cos(theta_grid)
-    y_bottom = bottom_radius * np.sin(phi_grid) * np.sin(theta_grid)
-    z_bottom = -bottom_radius * np.cos(phi_grid) - (height/2)
     
     # Create figure
     fig = go.Figure()
     
-    # Add the top disc surface
-    fig.add_trace(go.Surface(
-        x=x_disc, y=y_disc, z=z_disc_top,
-        colorscale='Viridis',
-        showscale=False,
-        opacity=0.8,
-        name="Main Hull"
-    ))
+    # Create the central oval core (spheroid)
+    phi = np.linspace(0, np.pi, resolution)
+    theta = np.linspace(0, 2*np.pi, resolution)
+    core_grid_shape = (resolution, resolution)
+    theta_grid, phi_grid = create_consistent_meshgrid(theta, phi, core_grid_shape)
     
-    # Add the bottom disc surface
-    fig.add_trace(go.Surface(
-        x=x_disc, y=y_disc, z=z_disc_bottom,
-        colorscale='Viridis',
-        showscale=False,
-        opacity=0.8,
-        name="Main Hull"
-    ))
+    # Create slightly oval core (vertically elongated sphere)
+    x_core = core_radius * np.sin(phi_grid) * np.cos(theta_grid)
+    y_core = core_radius * np.sin(phi_grid) * np.sin(theta_grid)
+    z_core = core_height/core_radius * core_radius * np.cos(phi_grid)
     
-    # Add the dome
+    # Add the core
     fig.add_trace(go.Surface(
-        x=x_dome, y=y_dome, z=z_dome,
+        x=x_core, y=y_core, z=z_core,
         colorscale='Blues',
         showscale=False,
-        opacity=0.7,
-        name="Upper Dome"
+        opacity=0.8,
+        name="Central Core"
     ))
     
-    # Add the bottom dome
+    # Create the rotating outer saucer with teardrop profile
+    # Create top surface with teardrop profile (smoother aerodynamic curve)
+    theta_saucer = np.linspace(0, 2*np.pi, resolution)
+    r_saucer = np.linspace(core_radius*0.9, saucer_radius, resolution)  # Start from close to core
+    saucer_grid_shape = (resolution, resolution)
+    theta_grid, r_grid = create_consistent_meshgrid(theta_saucer, r_saucer, saucer_grid_shape)
+    
+    # Calculate x,y coordinates of the saucer
+    x_saucer = r_grid * np.cos(theta_grid)
+    y_saucer = r_grid * np.sin(theta_grid)
+    
+    # Create teardrop profile for top and bottom (for aerodynamic shape)
+    # Normalize radius for profile calculation
+    normalized_r = (r_grid - core_radius*0.9) / (saucer_radius - core_radius*0.9)
+    
+    # Top profile - teardrop shape
+    z_top = saucer_height/2 * (1 - normalized_r**0.5)
+    
+    # Bottom profile - inverse teardrop shape
+    z_bottom = -saucer_height/2 * (1 - normalized_r**0.5)
+    
+    # Add the top saucer surface
     fig.add_trace(go.Surface(
-        x=x_bottom, y=y_bottom, z=z_bottom,
-        colorscale='Reds',
+        x=x_saucer, y=y_saucer, z=z_top,
+        colorscale='Viridis',
         showscale=False,
-        opacity=0.7,
-        name="Propulsion Section"
+        opacity=0.85,
+        name="Rotating Saucer (Top)"
     ))
     
-    # Add the Triple Hybrid Engines (3 engines equally spaced)
-    engine_radius = radius * 0.15
-    engine_height = height * 0.8
-    engine_positions = [
-        (radius * 0.6, 0, -height/2 - engine_height/2),                      # Rear
-        (radius * 0.6 * np.cos(2*np.pi/3), radius * 0.6 * np.sin(2*np.pi/3), -height/2 - engine_height/2),  # Left
-        (radius * 0.6 * np.cos(4*np.pi/3), radius * 0.6 * np.sin(4*np.pi/3), -height/2 - engine_height/2)   # Right
-    ]
+    # Add the bottom saucer surface
+    fig.add_trace(go.Surface(
+        x=x_saucer, y=y_saucer, z=z_bottom,
+        colorscale='Viridis',
+        showscale=False,
+        opacity=0.85,
+        name="Rotating Saucer (Bottom)"
+    ))
     
-    # Add the engines
-    for i, (x, y, z) in enumerate(engine_positions):
-        # Create a cylinder for each engine
-        theta = np.linspace(0, 2*np.pi, 30)
-        z_engine = np.linspace(z, z + engine_height, 10)
+    # Create the saucer edge (connecting top and bottom)
+    theta_edge = np.linspace(0, 2*np.pi, resolution)
+    height_edge = np.linspace(z_bottom[0][-1], z_top[0][-1], 20)  # Edge from bottom to top at outer radius
+    edge_grid_shape = (resolution, 20)
+    
+    theta_grid, height_grid = create_consistent_meshgrid(theta_edge, height_edge, edge_grid_shape)
+    
+    x_edge = saucer_radius * np.cos(theta_grid)
+    y_edge = saucer_radius * np.sin(theta_grid)
+    
+    # Add the edge surface
+    fig.add_trace(go.Surface(
+        x=x_edge, y=y_edge, z=height_grid,
+        colorscale='Viridis',
+        showscale=False,
+        opacity=0.85,
+        name="Saucer Edge"
+    ))
+    
+    # Create the C-beam maglev attachment structures connecting core to saucer
+    # We'll create 8 C-beams equally spaced around
+    n_beams = 8
+    beam_width = 0.4
+    beam_angles = np.linspace(0, 2*np.pi, n_beams, endpoint=False)
+    
+    for angle in beam_angles:
+        # Create coordinates for C-beam shape
+        c_radius = np.linspace(core_radius, saucer_radius * 0.6, 20)
+        c_angle_1 = np.ones(20) * (angle - beam_width/2)
+        c_angle_2 = np.ones(20) * (angle + beam_width/2)
         
-        # Use consistent meshgrid with fixed dimensions for all engine parts
-        engine_grid_shape = (30, 10)  # Standard shape for all engine grids
-        theta_grid, z_grid = create_consistent_meshgrid(theta, z_engine, engine_grid_shape)
+        # C-beam trace 1 (left side)
+        x_beam_1 = c_radius * np.cos(c_angle_1)
+        y_beam_1 = c_radius * np.sin(c_angle_1)
+        z_beam_1 = np.zeros(20)  # At the middle of the UFO
         
-        x_engine = x + engine_radius * np.cos(theta_grid)
-        y_engine = y + engine_radius * np.sin(theta_grid)
+        # C-beam trace 2 (right side)
+        x_beam_2 = c_radius * np.cos(c_angle_2)
+        y_beam_2 = c_radius * np.sin(c_angle_2)
+        z_beam_2 = np.zeros(20)  # At the middle of the UFO
         
-        # Add engine body
-        fig.add_trace(go.Surface(
-            x=x_engine, y=y_engine, z=z_grid,
-            colorscale='Plasma',
-            showscale=False,
-            opacity=0.9,
-            name=f"Triple Hybrid Engine {i+1}"
+        # Add C-beam traces
+        fig.add_trace(go.Scatter3d(
+            x=x_beam_1, y=y_beam_1, z=z_beam_1,
+            mode='lines',
+            line=dict(color='silver', width=6),
+            name=f"Maglev C-Beam"
         ))
         
-        # Add engine nozzle
-        nozzle_z = np.linspace(z + engine_height, z + engine_height * 1.2, 10)
-        nozzle_radius = np.linspace(engine_radius, engine_radius * 1.5, 10)
+        fig.add_trace(go.Scatter3d(
+            x=x_beam_2, y=y_beam_2, z=z_beam_2,
+            mode='lines',
+            line=dict(color='silver', width=6),
+            name=f"Maglev C-Beam"
+        ))
         
-        # Consistent shape for all nozzle grids
-        nozzle_theta_grid, nozzle_z_grid = create_consistent_meshgrid(theta, nozzle_z, engine_grid_shape)
-        nozzle_r_grid, nozzle_theta_grid2 = create_consistent_meshgrid(nozzle_radius, theta, engine_grid_shape)
+        # Cross-connector
+        x_conn = [x_beam_1[-1], x_beam_2[-1]]
+        y_conn = [y_beam_1[-1], y_beam_2[-1]]
+        z_conn = [z_beam_1[-1], z_beam_2[-1]]
         
-        x_nozzle = x + nozzle_r_grid * np.cos(nozzle_theta_grid)
-        y_nozzle = y + nozzle_r_grid * np.sin(nozzle_theta_grid)
-        
-        fig.add_trace(go.Surface(
-            x=x_nozzle, y=y_nozzle, z=nozzle_z_grid,
-            colorscale='Hot',
-            showscale=False,
-            opacity=0.8,
-            name=f"Engine Nozzle {i+1}"
+        fig.add_trace(go.Scatter3d(
+            x=x_conn, y=y_conn, z=z_conn,
+            mode='lines',
+            line=dict(color='silver', width=6),
+            name=f"Maglev Connector"
         ))
     
-    # Add viewport dome (smaller dome in the center top)
-    viewport_radius = radius * 0.2
-    phi = np.linspace(0, np.pi/2, resolution)
-    # Consistent ordering of parameters for all meshgrids
-    theta_dome = np.linspace(0, 2*np.pi, resolution)
-    # Use our consistent meshgrid helper function
-    viewport_grid_shape = (resolution, resolution)
-    theta_grid, phi_grid = create_consistent_meshgrid(theta_dome, phi, viewport_grid_shape)
+    # Add the air vents with deflector flaps (6 engines, 3 pointing up, 3 pointing down)
+    n_engines = 6
+    engine_positions = []
+    
+    # Calculate engine positions equally spaced around the saucer edge
+    engine_angles = np.linspace(0, 2*np.pi, n_engines, endpoint=False)
+    
+    # Create the engine positions
+    for i, angle in enumerate(engine_angles):
+        x = saucer_radius * 0.8 * np.cos(angle)
+        y = saucer_radius * 0.8 * np.sin(angle)
+        
+        # Engines alternate between upward and downward facing
+        z_direction = 1 if i % 2 == 0 else -1
+        z = 0  # Central position
+        
+        engine_positions.append((x, y, z, z_direction, angle))
+    
+    # Add the engines and air vents
+    for i, (x, y, z, direction, angle) in enumerate(engine_positions):
+        engine_radius = 0.8
+        engine_length = 1.5
+        
+        # Air intake and output vents
+        # Create angled cylinder for air path
+        # Cylinder base at (x,y,z) with direction angle
+        cylinder_r = np.linspace(0, engine_radius, 10)
+        cylinder_theta = np.linspace(0, 2*np.pi, 20)
+        cylinder_grid_shape = (20, 10)
+        cylinder_theta_grid, cylinder_r_grid = create_consistent_meshgrid(cylinder_theta, cylinder_r, cylinder_grid_shape)
+        
+        # Calculate coordinates of cylinder base - tangent to the saucer edge
+        x_cylinder_base = x
+        y_cylinder_base = y
+        z_cylinder_base = z
+        
+        # Engine body is angled based on its position and direction
+        # Radial component (outward from center)
+        radial_vector = np.array([np.cos(angle), np.sin(angle), 0])
+        # Vertical component (up or down based on direction)
+        vertical_vector = np.array([0, 0, direction])
+        # Combine for a 45-degree angled direction
+        engine_vector = radial_vector + 0.3 * vertical_vector
+        engine_vector = engine_vector / np.linalg.norm(engine_vector)  # Normalize
+        
+        # Calculate points along the engine path
+        engine_points = []
+        for t in np.linspace(0, engine_length, 10):
+            point = np.array([x_cylinder_base, y_cylinder_base, z_cylinder_base]) + t * engine_vector
+            engine_points.append(point)
+        
+        # Create a path for the engine
+        x_path = [p[0] for p in engine_points]
+        y_path = [p[1] for p in engine_points]
+        z_path = [p[2] for p in engine_points]
+        
+        # Draw the engine body
+        fig.add_trace(go.Scatter3d(
+            x=x_path, y=y_path, z=z_path,
+            mode='lines',
+            line=dict(color='grey', width=10),
+            name=f"Engine Path {i+1}"
+        ))
+        
+        # Create the deflector flaps at the engine exit
+        flap_length = 0.5
+        
+        # Position at the end of the engine path
+        x_flap_base = x_path[-1]
+        y_flap_base = y_path[-1]
+        z_flap_base = z_path[-1]
+        
+        # Create four flaps around the engine exit
+        for flap_angle in [0, np.pi/2, np.pi, 3*np.pi/2]:
+            # Flap direction vector - perpendicular to engine vector
+            # and at angle around the engine
+            flap_x = np.cos(angle + flap_angle)
+            flap_y = np.sin(angle + flap_angle)
+            flap_direction = np.array([flap_x, flap_y, 0])
+            
+            # Normalize and adjust
+            flap_direction = flap_direction - np.dot(flap_direction, engine_vector) * engine_vector
+            if np.linalg.norm(flap_direction) > 0:
+                flap_direction = flap_direction / np.linalg.norm(flap_direction)
+            
+            # Calculate flap end point
+            flap_end = np.array([x_flap_base, y_flap_base, z_flap_base]) + flap_length * flap_direction
+            
+            # Draw the flap
+            fig.add_trace(go.Scatter3d(
+                x=[x_flap_base, flap_end[0]],
+                y=[y_flap_base, flap_end[1]],
+                z=[z_flap_base, flap_end[2]],
+                mode='lines',
+                line=dict(color='darkred', width=5),
+                name=f"Deflector Flap"
+            ))
+    
+    # Add viewport dome at the top of the core
+    viewport_radius = 1.5
+    phi_viewport = np.linspace(0, np.pi/2, 20)
+    theta_viewport = np.linspace(0, 2*np.pi, 30)
+    viewport_grid_shape = (30, 20)
+    theta_grid, phi_grid = create_consistent_meshgrid(theta_viewport, phi_viewport, viewport_grid_shape)
     
     x_viewport = viewport_radius * np.sin(phi_grid) * np.cos(theta_grid)
     y_viewport = viewport_radius * np.sin(phi_grid) * np.sin(theta_grid)
-    z_viewport = viewport_radius * np.cos(phi_grid) + (height/2) + 0.5
+    z_viewport = viewport_radius * np.cos(phi_grid) + core_height/2 + 0.5
     
     fig.add_trace(go.Surface(
         x=x_viewport, y=y_viewport, z=z_viewport,
         colorscale='Cividis',
         showscale=False,
-        opacity=0.6,
-        name="Viewport"
+        opacity=0.7,
+        name="Viewport Dome"
     ))
     
-    # Add quantum computing core (central column)
-    quantum_core_radius = radius * 0.1
-    quantum_core_height = height * 0.8
+    # Add small windows around the core
+    n_windows = 12
+    window_radius = 0.4
+    window_positions = []
     
-    theta = np.linspace(0, 2*np.pi, 30)
-    z_core = np.linspace(-quantum_core_height/2, quantum_core_height/2, 20)
+    # Calculate window positions in two rows
+    window_angles = np.linspace(0, 2*np.pi, n_windows//2, endpoint=False)
     
-    # Use our consistent meshgrid helper with fixed dimensions
-    core_grid_shape = (30, 20)
-    theta_grid, z_grid = create_consistent_meshgrid(theta, z_core, core_grid_shape)
-    
-    x_core = quantum_core_radius * np.cos(theta_grid)
-    y_core = quantum_core_radius * np.sin(theta_grid)
-    
-    fig.add_trace(go.Surface(
-        x=x_core, y=y_core, z=z_grid,
-        colorscale='Teal',
-        showscale=False,
-        opacity=0.9,
-        name="Quantum Computing Core"
-    ))
-    
-    # Add landing gear (three legs)
-    leg_positions = [
-        (radius * 0.8, 0),
-        (radius * 0.8 * np.cos(2*np.pi/3), radius * 0.8 * np.sin(2*np.pi/3)),
-        (radius * 0.8 * np.cos(4*np.pi/3), radius * 0.8 * np.sin(4*np.pi/3))
-    ]
-    
-    for i, (x, y) in enumerate(leg_positions):
-        # Create a simple leg
-        leg_x = [x, x * 1.1, x * 1.2]
-        leg_y = [y, y * 1.1, y * 1.2]
-        leg_z = [-height/2, -height/2 - 3, -height/2 - 5]
+    for angle in window_angles:
+        # Upper row of windows
+        window_positions.append((
+            core_radius * 0.95 * np.cos(angle),
+            core_radius * 0.95 * np.sin(angle),
+            core_height * 0.3
+        ))
         
+        # Lower row of windows
+        window_positions.append((
+            core_radius * 0.95 * np.cos(angle + np.pi/(n_windows//2)),
+            core_radius * 0.95 * np.sin(angle + np.pi/(n_windows//2)),
+            core_height * -0.3
+        ))
+    
+    # Add the windows
+    for i, (x, y, z) in enumerate(window_positions):
+        phi_window = np.linspace(0, 2*np.pi, 20)
+        theta_window = np.linspace(0, 2*np.pi, 20)
+        window_grid_shape = (20, 20)
+        phi_grid, theta_grid = create_consistent_meshgrid(phi_window, theta_window, window_grid_shape)
+        
+        # Calculate window surface (basically a circle)
+        x_window = x + window_radius * np.cos(theta_grid)
+        y_window = y + window_radius * np.sin(theta_grid)
+        z_window = np.ones_like(x_window) * z
+        
+        # Add window
         fig.add_trace(go.Scatter3d(
-            x=leg_x, y=leg_y, z=leg_z,
-            mode='lines',
-            line=dict(color='darkgray', width=10),
-            name=f"Landing Gear {i+1}"
-        ))
-        
-        # Add foot pad (simplified to just use a flat circle)
-        foot_theta = np.linspace(0, 2*np.pi, 20)
-        foot_r = np.linspace(0, 0.5, 5)
-        # Use our consistent meshgrid helper
-        foot_grid_shape = (20, 5)
-        foot_theta_grid, foot_r_grid = create_consistent_meshgrid(foot_theta, foot_r, foot_grid_shape)
-        
-        foot_x = leg_x[2] + foot_r_grid * np.cos(foot_theta_grid)
-        foot_y = leg_y[2] + foot_r_grid * np.sin(foot_theta_grid)
-        foot_z = np.ones_like(foot_x) * leg_z[2]
-        
-        fig.add_trace(go.Surface(
-            x=foot_x, y=foot_y, z=foot_z,
-            colorscale='Greys',
-            showscale=False,
-            opacity=0.8,
-            name=f"Foot Pad {i+1}"
+            x=x_window.flatten(),
+            y=y_window.flatten(),
+            z=z_window.flatten(),
+            mode='markers',
+            marker=dict(
+                size=3,
+                color='cyan',
+                opacity=0.8
+            ),
+            name=f"Window {i+1}"
         ))
     
-    # Update layout
+    # Update layout with improved camera view
     fig.update_layout(
         title="UFO Design with Triple Hybrid Engine System",
         width=800,
@@ -254,7 +351,11 @@ def create_ufo_structure():
             xaxis_title="X (meters)",
             yaxis_title="Y (meters)",
             zaxis_title="Z (meters)",
-            aspectmode="data"
+            aspectmode="data",
+            camera=dict(
+                eye=dict(x=1.5, y=1.5, z=0.7),
+                up=dict(x=0, y=0, z=1)
+            )
         ),
         margin=dict(l=0, r=0, b=0, t=30)
     )
@@ -370,6 +471,215 @@ def create_integration_diagram():
         yaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
         width=800,
         height=600
+    )
+    
+    return fig
+
+def create_rotation_mechanism_visualization():
+    """Create visualization of the rotating saucer mechanism showing airflow effect"""
+    # Create the base figure
+    fig = go.Figure()
+    
+    # Parameters
+    center_radius = 4
+    saucer_radius = 12
+    rotation_steps = 6  # Number of steps to show rotation effect
+    
+    # Create static central core
+    theta = np.linspace(0, 2*np.pi, 50)
+    phi = np.linspace(0, np.pi, 50)
+    core_grid_shape = (50, 50)
+    theta_grid, phi_grid = create_consistent_meshgrid(theta, phi, core_grid_shape)
+    
+    x_core = center_radius * np.sin(phi_grid) * np.cos(theta_grid)
+    y_core = center_radius * np.sin(phi_grid) * np.sin(theta_grid)
+    z_core = center_radius * np.cos(phi_grid)
+    
+    # Add central core
+    fig.add_trace(go.Surface(
+        x=x_core, y=y_core, z=z_core,
+        colorscale='Blues',
+        showscale=False,
+        opacity=0.8,
+        name="Central Core"
+    ))
+    
+    # Create flat saucer (simplified)
+    r_saucer = np.linspace(center_radius*1.2, saucer_radius, 30)
+    theta_saucer = np.linspace(0, 2*np.pi, 50)
+    saucer_grid_shape = (50, 30)
+    theta_grid, r_grid = create_consistent_meshgrid(theta_saucer, r_saucer, saucer_grid_shape)
+    
+    x_saucer = r_grid * np.cos(theta_grid)
+    y_saucer = r_grid * np.sin(theta_grid)
+    z_saucer = np.zeros_like(x_saucer)
+    
+    # Add simplified saucer
+    fig.add_trace(go.Surface(
+        x=x_saucer, y=y_saucer, z=z_saucer,
+        colorscale='Viridis',
+        showscale=False,
+        opacity=0.7,
+        name="Rotating Saucer"
+    ))
+    
+    # Create air vent positions (12 vents in total)
+    n_vents = 12
+    vent_angles = np.linspace(0, 2*np.pi, n_vents, endpoint=False)
+    vent_positions = []
+    for angle in vent_angles:
+        x = saucer_radius * 0.8 * np.cos(angle)
+        y = saucer_radius * 0.8 * np.sin(angle)
+        z = 0
+        vent_positions.append((x, y, z, angle))
+    
+    # Add vents
+    for i, (x, y, z, angle) in enumerate(vent_positions):
+        # Create vent opening
+        vent_radius = 0.4
+        vent_theta = np.linspace(0, 2*np.pi, 20)
+        vent_grid_shape = (20, 1)
+        vent_theta_grid, vent_r_grid = create_consistent_meshgrid(vent_theta, np.array([vent_radius]), vent_grid_shape)
+        
+        x_vent = x + vent_radius * np.cos(vent_theta_grid)
+        y_vent = y + vent_radius * np.sin(vent_theta_grid)
+        z_vent = np.zeros_like(x_vent)
+        
+        # Add vent opening
+        fig.add_trace(go.Scatter3d(
+            x=x_vent.flatten(),
+            y=y_vent.flatten(),
+            z=z_vent.flatten(),
+            mode='markers',
+            marker=dict(
+                size=5,
+                color='darkred',
+                opacity=0.9
+            ),
+            name=f"Air Vent {i+1}"
+        ))
+    
+    # Create rotation effect with airflow visualization
+    for step in range(rotation_steps):
+        rotation_angle = step * (2*np.pi / rotation_steps / 3)  # Partial rotation to show steps
+        
+        # Add airflow streams for each vent
+        for i, (x, y, z, angle) in enumerate(vent_positions):
+            # Adjust vent position based on rotation
+            rotated_angle = angle + rotation_angle
+            x_rotated = saucer_radius * 0.8 * np.cos(rotated_angle)
+            y_rotated = saucer_radius * 0.8 * np.sin(rotated_angle)
+            
+            # Create airflow path with increasing intensity based on rotation
+            intensity = 0.5 + step/(rotation_steps*2)  # Intensity increases with rotation
+            airflow_length = 3 * intensity
+            
+            # Airflow direction based on vent position (alternating up/down)
+            z_direction = 1 if i % 2 == 0 else -1
+            
+            # Calculate airflow path
+            path_points = 10
+            x_path = np.linspace(x_rotated, x_rotated + airflow_length * np.cos(rotated_angle), path_points)
+            y_path = np.linspace(y_rotated, y_rotated + airflow_length * np.sin(rotated_angle), path_points)
+            z_path = np.linspace(z, z + z_direction * airflow_length * 0.5, path_points)
+            
+            # Create color intensity based on distance (fading effect)
+            color_intensity = np.linspace(1, 0, path_points)
+            colors = []
+            for ci in color_intensity:
+                # Blue for upward, red for downward airflow
+                if z_direction > 0:
+                    colors.append(f'rgba(30, 144, 255, {ci*intensity})')  # Blue with fading opacity
+                else:
+                    colors.append(f'rgba(220, 20, 60, {ci*intensity})')  # Red with fading opacity
+            
+            # Add airflow path
+            fig.add_trace(go.Scatter3d(
+                x=x_path, y=y_path, z=z_path,
+                mode='lines',
+                line=dict(
+                    color=colors[0],
+                    width=5 * intensity
+                ),
+                name=f"Airflow {i+1} (Step {step+1})",
+                showlegend=False,
+                opacity=intensity
+            ))
+    
+    # Add annotations for the rotation mechanism
+    # MagLev C-beam connectors (simplified)
+    n_beams = 8
+    beam_width = 0.3
+    beam_angles = np.linspace(0, 2*np.pi, n_beams, endpoint=False)
+    
+    for angle in beam_angles:
+        # Create coordinates for C-beam shape
+        c_radius = np.linspace(center_radius*1.1, saucer_radius * 0.5, 20)
+        c_angle_1 = np.ones(20) * (angle - beam_width/2)
+        c_angle_2 = np.ones(20) * (angle + beam_width/2)
+        
+        # C-beam trace 1 (left side)
+        x_beam_1 = c_radius * np.cos(c_angle_1)
+        y_beam_1 = c_radius * np.sin(c_angle_1)
+        z_beam_1 = np.zeros(20)  # At the middle of the UFO
+        
+        # Add C-beam traces
+        fig.add_trace(go.Scatter3d(
+            x=x_beam_1, y=y_beam_1, z=z_beam_1,
+            mode='lines',
+            line=dict(color='silver', width=3),
+            name=f"MagLev C-Beam",
+            showlegend=False
+        ))
+    
+    # Add annotation arrows for rotation direction
+    arrow_points = 16
+    arrow_angles = np.linspace(0, 2*np.pi, arrow_points, endpoint=False)
+    arrow_radius = saucer_radius * 0.65
+    arrow_length = saucer_radius * 0.1
+    
+    for angle in arrow_angles:
+        # Arrow start point
+        x_start = arrow_radius * np.cos(angle)
+        y_start = arrow_radius * np.sin(angle)
+        z_start = 0.5  # Slightly above the saucer
+        
+        # Arrow end point (tangential direction for rotation)
+        x_end = x_start + arrow_length * np.cos(angle + np.pi/2)
+        y_end = y_start + arrow_length * np.sin(angle + np.pi/2)
+        z_end = z_start
+        
+        # Add rotation direction arrow
+        fig.add_trace(go.Scatter3d(
+            x=[x_start, x_end],
+            y=[y_start, y_end],
+            z=[z_start, z_end],
+            mode='lines',
+            line=dict(
+                color='rgba(255, 165, 0, 0.7)',
+                width=5,
+                dash='dash'
+            ),
+            name="Rotation Direction",
+            showlegend=False
+        ))
+    
+    # Update layout
+    fig.update_layout(
+        title="Saucer Rotation Mechanism with Airflow Enhancement",
+        width=800,
+        height=600,
+        scene=dict(
+            xaxis_title="X (meters)",
+            yaxis_title="Y (meters)",
+            zaxis_title="Z (meters)",
+            aspectmode="data",
+            camera=dict(
+                eye=dict(x=0.1, y=0.1, z=2),
+                up=dict(x=0, y=0, z=1)
+            )
+        ),
+        margin=dict(l=0, r=0, b=0, t=30)
     )
     
     return fig
