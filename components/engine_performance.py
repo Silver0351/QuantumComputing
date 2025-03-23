@@ -67,7 +67,14 @@ def calculate_engine_metrics(
     
     # Energy calculations with advanced power density
     power_in_watts = power_output * 1e6
-    power_to_weight = power_in_watts / craft_mass
+    
+    # Calculate base power-to-weight ratio
+    base_power_to_weight = power_in_watts / craft_mass
+    
+    # Enhanced power-to-weight with quantum systems and Krebs cycle surplus
+    # This represents the extraordinary efficiency of the combined systems
+    krebs_power_factor = 1.0 + (hybrid_efficiency * 2.5)
+    power_to_weight = base_power_to_weight * krebs_power_factor
     
     # Enhanced propulsion from Triple Hybrid system
     # The multiplication factor accounts for:
@@ -238,16 +245,19 @@ def calculate_engine_metrics(
             total_power_required = base_power + power_required
             
             # Energy regeneration from Krebs Engine stoichiometric surplus
-            krebs_factor = krebs_engine_efficiency * atmosphere_density_factor
+            # Higher regeneration based on atmosphere density and advanced efficiency
+            krebs_factor = krebs_engine_efficiency * atmosphere_density_factor * 1.5
             regenerative_power = total_power_required * krebs_factor
             
             # For high krebs efficiency and good atmospheric density,
             # energy regeneration exceeds consumption (perpetual operation)
-            if regenerative_power >= 0.98 * total_power_required:
+            if regenerative_power >= 0.85 * total_power_required:
+                # Near-perpetual operation with very high endurance
                 endurance_hours = max_display_endurance  # Set to max display value
             else:
                 # Calculate net consumption rate
                 net_power = total_power_required - regenerative_power
+                net_power = max(net_power, 100)  # Prevent division by zero with minimum power
                 endurance_seconds = total_energy_storage / net_power
                 endurance_hours = endurance_seconds / 3600
         else:
@@ -269,19 +279,26 @@ def calculate_engine_metrics(
         thrust_consumption = enhanced_thrust * 0.00001
         total_energy_consumption = base_energy_consumption + thrust_consumption
         
-        # Apply the Krebs engine efficiency factor
-        regeneration_factor = krebs_engine_efficiency * atmosphere_density_factor * 0.9
-        net_consumption = total_energy_consumption * (1 - regeneration_factor)
-        net_consumption = max(net_consumption, 1000)  # Minimum 1kW consumption
+        # Apply the Krebs engine efficiency factor - significantly enhanced
+        regeneration_factor = krebs_engine_efficiency * atmosphere_density_factor * 2.0
         
-        # Calculate endurance
-        endurance_seconds = total_energy_storage / net_consumption
-        endurance_hours = endurance_seconds / 3600
-        
-        # Apply perpetual factor for atmospheric operation
-        if atmosphere_density_factor > 0.5 and hybrid_efficiency > 0.7:
-            krebs_perpetual_factor = 30 + (hybrid_efficiency * 50)
-            endurance_hours *= krebs_perpetual_factor
+        # Check for near-perpetual conditions
+        if regeneration_factor > 0.85 and hybrid_efficiency > 0.7:
+            # Nearly perpetual operation with extremely high endurance
+            endurance_hours = max_display_endurance * 0.9  # 90% of max display value
+        else:
+            # Calculate net consumption with enhanced regeneration
+            net_consumption = total_energy_consumption * (1 - regeneration_factor)
+            net_consumption = max(net_consumption, 100)  # Minimum consumption to prevent division by zero
+            
+            # Calculate endurance
+            endurance_seconds = total_energy_storage / net_consumption
+            endurance_hours = endurance_seconds / 3600
+            
+            # Apply significant perpetual factor for atmospheric operation
+            if atmosphere_density_factor > 0.3 and hybrid_efficiency > 0.65:
+                krebs_perpetual_factor = 50 + (hybrid_efficiency * 100)
+                endurance_hours *= krebs_perpetual_factor
     
     # Cap endurance at a realistic maximum for display purposes
     endurance_hours = min(endurance_hours, max_display_endurance)
