@@ -28,6 +28,7 @@ from components.optical_computing import render_optical_computing
 from components.tonal_compression_builder import render_tonal_builder
 from components.tonal_binary_visualizer import render_tonal_binary_visualizer
 from components.ufo_design import render_ufo_design  # Add UFO design component
+from components.engine_performance import render_engine_performance_metrics  # Add engine performance metrics
 
 
 # Initialize session state if needed
@@ -137,6 +138,8 @@ def main():
             st.session_state.active_tab = "Triple Hybrid Engine"
         if st.sidebar.button("🛸 UFO Design", key="nav_ufo"):
             st.session_state.active_tab = "UFO Design"
+        if st.sidebar.button("🚀 Engine Performance", key="nav_engine_perf"):
+            st.session_state.active_tab = "Engine Performance"
         if st.sidebar.button("⬇️ Downloads", key="nav_downloads"):
             st.session_state.active_tab = "Downloads"
 
@@ -195,6 +198,8 @@ def main():
             render_tonal_binary_visualizer()
         elif st.session_state.active_tab == "UFO Design":
             render_ufo_design()
+        elif st.session_state.active_tab == "Engine Performance":
+            render_engine_performance_metrics()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
