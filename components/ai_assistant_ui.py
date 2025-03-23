@@ -319,41 +319,125 @@ def get_ai_response(question: str) -> str:
         if topic_name in question.lower() or any(keyword in question.lower() for keyword in topic_name.split()):
             relevant_topics.append(topic)
     
-    # If no specific topics found but appears to be an on-topic question, include all knowledge
-    if not relevant_topics and not is_off_topic_question(question):
-        # Use all system knowledge for context
-        system_info = "\n\n".join(SYSTEM_KNOWLEDGE.values())
-        instruction = """
-        Answer the following question specifically about our system and how the concepts interrelate. 
-        Always frame your answer in the context of our quantum computing platform and its components 
-        like the Triple Hybrid Engine, Krebs Engine, and other subsystems. Focus on explaining how 
-        these technologies work in our specific implementation, not as general concepts.
-        """
-    # If specific topics found, use those
-    elif relevant_topics:
-        # Combine relevant topic knowledge
-        system_info = "\n\n".join([SYSTEM_KNOWLEDGE[topic] for topic in relevant_topics])
-        instruction = """
-        Answer the following question specifically about our system's implementation of these concepts.
-        Explain how they function within our quantum computing platform and how they interconnect with
-        other components like the Triple Hybrid Engine and Krebs Engine. Always relate your answer
-        back to our specific system implementation.
-        """
     # If clearly off-topic, give a polite redirect
-    else:
+    if not relevant_topics and is_off_topic_question(question):
         return "I'm focused on explaining the concepts in our quantum computing platform, such as the Triple Hybrid Engine, Krebs Engine, holographic storage, and related technologies. Could you please ask me about one of these system-specific concepts?"
     
-    # Try using any available API-based AI model
-    if has_api_key():
-        try:
-            response = asyncio.run(get_api_response(question, system_info, instruction))
-            if response:
-                return response
-        except Exception as e:
-            st.error(f"Error accessing AI service: {str(e)}")
+    # If specific topics found, create a targeted response
+    if relevant_topics:
+        # If only one topic found, provide detailed information about it
+        if len(relevant_topics) == 1:
+            topic = relevant_topics[0]
+            topic_name = topic.replace("_", " ").title()
+            return f"""**{topic_name}**
+
+{SYSTEM_KNOWLEDGE[topic].strip()}
+
+This component is an integral part of our quantum computing platform and works directly with other systems to provide optimized performance."""
+        
+        # If multiple topics found, synthesize a response about their integration
+        else:
+            intro = f"You asked about several integrated components of our system: {', '.join([t.replace('_', ' ').title() for t in relevant_topics])}.\n\n"
+            details = []
+            
+            for topic in relevant_topics:
+                topic_name = topic.replace("_", " ").title()
+                # Get first paragraph only for each topic
+                topic_info = SYSTEM_KNOWLEDGE[topic].strip().split("\n\n")[0]
+                details.append(f"**{topic_name}**: {topic_info}")
+            
+            integration = "\n\nThese components work together in our quantum computing platform by:"
+            
+            # Add specific integration points between the topics
+            if "triple_hybrid_engine" in relevant_topics and "krebs_engine" in relevant_topics:
+                integration += "\n- The Krebs Engine provides the stoichiometric surplus that powers the Triple Hybrid Engine"
+            
+            if "holographic_storage" in relevant_topics and any(t in relevant_topics for t in ["triple_hybrid_engine", "krebs_engine"]):
+                integration += "\n- The Holographic Storage system stores optimal reaction parameters for the engine systems"
+            
+            if "quantum_visualization" in relevant_topics and any(t in relevant_topics for t in ["triple_hybrid_engine", "krebs_engine"]):
+                integration += "\n- Quantum Visualization allows for real-time monitoring of engine performance at the quantum level"
+                
+            if "babel_library" in relevant_topics and "holographic_storage" in relevant_topics:
+                integration += "\n- The Babel Library provides the indexing framework for the Holographic Storage system"
+                
+            if "stoichiometric_surplus" in relevant_topics and any(t in relevant_topics for t in ["krebs_engine", "triple_hybrid_engine"]):
+                integration += "\n- Stoichiometric surplus from the reaction chambers is efficiently channeled into the propulsion system"
+                
+            if "petn_synthesis" in relevant_topics and any(t in relevant_topics for t in ["krebs_engine", "stoichiometric_surplus"]):
+                integration += "\n- PETN synthesis provides additional energy input during high-demand operational phases"
+                
+            if "tonal_binary_encoding" in relevant_topics and "holographic_storage" in relevant_topics:
+                integration += "\n- Tonal Binary Encoding provides compression for the data stored in the Holographic Storage system"
+                
+            if "algorithmic_hologram" in relevant_topics and any(t in relevant_topics for t in ["quantum_visualization", "holographic_storage"]):
+                integration += "\n- Algorithmic Hologram Design provides intuitive visualization of quantum states and data structures"
+                
+            return intro + "\n\n".join(details) + integration
     
-    # Fallback to system knowledge
-    return generate_fallback_response(question, system_info)
+    # If no specific topics found but appears to be an on-topic question, provide a general response
+    question_lower = question.lower()
+    
+    # Check for different topics or themes
+    if any(term in question_lower for term in ["overview", "explain", "system", "work", "function"]):
+        return """Our quantum computing platform is an integrated system with multiple specialized components:
+
+1. **Triple Hybrid Engine** - An advanced propulsion system with 6 engines producing 85,000 Newtons of thrust each at 89% efficiency.
+
+2. **Krebs Engine** - Utilizes advanced stoichiometric reactions with nitriloacetate and ammonium nitrate for optimal energy generation.
+
+3. **Holographic Storage** - A multi-dimensional data storage architecture with 5.0 PB/cm² density for storing reaction parameters.
+
+4. **Quantum Visualization** - Real-time insight into quantum states through Bloch sphere visualization.
+
+5. **Tonal Binary Encoding** - A unique data compression technology using musical tones for up to 4:1 compression ratio.
+
+All components are interconnected, with the Babel Library providing the indexing framework that allows rapid access to stored data, while the Coherence Superiority system maintains quantum coherence across all operational components at 99.7% efficiency."""
+    
+    if any(term in question_lower for term in ["performance", "metrics", "output", "efficiency"]):
+        return """Our system's performance metrics include:
+
+- **Engine Thrust**: 85,000 Newtons per engine × 6 engines = 510,000 Newtons total
+- **Hybrid Efficiency**: 89% (compared to 40-45% for conventional systems)
+- **Power Output**: 85 MW sustained
+- **Reaction Enhancement**: Metal-NTA catalysts improve reaction rates by 28-32%
+- **Synthesis Efficiency**: PETN micro-synthesis improved by 22-28% over traditional methods
+- **Coherence Maintenance**: Quantum coherence preserved at 99.7% efficiency
+- **Data Storage Density**: Holographic Storage reaches 5.0 PB/cm²
+- **Data Compression**: Tonal Binary Encoding achieves 4:1 compression ratio
+
+These metrics represent the integrated performance of our quantum computing platform when all systems are operating in concert."""
+    
+    if any(term in question_lower for term in ["integration", "connection", "interface", "relate"]):
+        return """Our system components integrate through multiple pathways:
+
+- The **Triple Hybrid Engine** receives optimized reaction parameters from the **Holographic Storage** system in real-time.
+- The **Krebs Engine** interfaces with the **Quantum Visualization** module to monitor reaction progress at the quantum level.
+- Our **Coherence Superiority** system maintains quantum coherence of the metal-NTA catalysts to maximize reaction efficiency.
+- The **Hatori Tensor Axioms** provide mathematical frameworks for optimizing reaction parameters used by the engines.
+- The **Babel Library** manages all information related to the Triple Hybrid Engine, Krebs Engine, and stoichiometric processes.
+- **Tonal Binary Encoding** provides compression for the reaction parameters database stored in the Holographic Storage.
+- The **Algorithmic Hologram Design** visualizes reaction states and engine performance for intuitive operator control.
+
+This multi-layered integration creates a synergistic system where each component enhances the others."""
+    
+    if any(term in question_lower for term in ["compare", "difference", "versus", "vs"]):
+        return """Our quantum computing platform offers several advantages over conventional systems:
+
+- **Propulsion Efficiency**: 89% compared to 40-45% for conventional rocket engines
+- **Energy Regeneration**: Near-perpetual operation in atmosphere under certain conditions
+- **Data Storage Density**: 5.0 PB/cm² compared to approximately 1.0 TB/cm² for advanced SSDs
+- **Reaction Enhancement**: 28-32% improvement through metal-NTA catalyst complexes
+- **Quantum Coherence**: 99.7% coherence maintenance versus typical 60-70% in standard quantum systems
+- **Synthesis Efficiency**: 22-28% improvement in PETN synthesis over traditional methods
+- **Data Compression**: 4:1 compression ratio using Tonal Binary Encoding
+
+These improvements are achieved through the synergistic integration of our system components, particularly the Krebs Engine's advanced stoichiometric reactions and the Holographic Storage system's quantum-entangled data architecture."""
+    
+    # If unable to determine the context but question still seems on-topic, use general knowledge
+    if not is_off_topic_question(question):
+        # Generate a response from our fallback system
+        return generate_fallback_response(question, "")
 
 def is_off_topic_question(question: str) -> bool:
     """Check if a question is completely off-topic"""
