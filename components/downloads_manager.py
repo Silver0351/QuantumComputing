@@ -4116,7 +4116,7 @@ def render_downloads_section():
             st.download_button(
                 "Download Python Package",
                 data=st.session_state.scan_results['packages']['python'],
-                file_name="multi_dim_tonal_benchmark_v4.0.0.py",
+                file_name="multi_dim_tonal_benchmark_v4.0.0_petn.py",
                 mime="application/x-python",
                 key="python_download",
                 use_container_width=True
@@ -4137,7 +4137,7 @@ def render_downloads_section():
             st.download_button(
                 "Download Windows Package",
                 data=st.session_state.scan_results['packages']['windows'],
-                file_name="multi_dim_tonal_benchmark_v4.0.0.bat",
+                file_name="multi_dim_tonal_benchmark_v4.0.0_petn.bat",
                 mime="application/x-bat",
                 key="windows_download",
                 use_container_width=True
@@ -4158,7 +4158,7 @@ def render_downloads_section():
             st.download_button(
                 "Download ISO Image",
                 data=st.session_state.scan_results['packages']['iso'],
-                file_name="multi_dim_tonal_benchmark_v4.0.0.iso",
+                file_name="multi_dim_tonal_benchmark_v4.0.0_petn.iso",
                 mime="application/x-iso9660-image",
                 key="iso_download",
                 use_container_width=True
