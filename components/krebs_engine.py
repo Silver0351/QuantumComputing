@@ -1143,7 +1143,7 @@ def create_performance_comparison_chart():
         xaxis_tickfont_size=12,
         yaxis=dict(
             title='Relative Performance',
-            titlefont_size=14,
+            title_font_size=14,
             tickfont_size=12,
         ),
         legend=dict(
