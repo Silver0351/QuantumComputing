@@ -1332,21 +1332,520 @@ def create_triple_hybrid_engine_detailed():
     
     return fig
 
-def create_cross_section_view():
-    """Create a detailed cross-section view of the UFO with saucer, core components, and rotating mechanism"""
-    # Create the figure with subplots: 3D cross-section and 2D saucer cross-section
-    fig = make_subplots(
-        rows=1, cols=2,
-        specs=[[{'type': 'scene'}, {'type': 'xy'}]],
-        subplot_titles=["3D Cross-Section View", "Saucer Cross-Section"],
-        column_widths=[0.5, 0.5],
-        horizontal_spacing=0.05
+def create_2d_saucer_cross_section():
+    """Create a 2D cross-section view of the saucer"""
+    # Parameters
+    radius = 10
+    height = 3
+    
+    # Create a figure for the 2D saucer cross-section
+    fig = go.Figure()
+    
+    # Add center circle for the core
+    fig.add_trace(
+        go.Scatter(
+            x=[0],
+            y=[0],
+            mode='markers',
+            marker=dict(
+                size=radius*0.25*20,
+                color='rgba(150,50,150,0.8)',
+                line=dict(width=2, color='white')
+            ),
+            name="Distributor Core"
+        )
     )
     
+    # Add main saucer outline
+    theta = np.linspace(0, 2*np.pi, 100)
+    x_saucer = radius * np.cos(theta)
+    y_saucer = radius*0.5 * np.sin(theta)
+    fig.add_trace(
+        go.Scatter(
+            x=x_saucer,
+            y=y_saucer,
+            mode='lines',
+            line=dict(width=3, color='rgba(50,120,240,0.7)'),
+            fill='toself',
+            fillcolor='rgba(50,120,240,0.5)',
+            name="Main Saucer"
+        )
+    )
+    
+    # Add C-beam maglev attachments
+    beam_count = 6
+    beam_angles = np.linspace(0, 2*np.pi, beam_count, endpoint=False)
+    beam_inner_radius = radius * 0.25 * 1.2
+    beam_outer_radius = radius * 0.65
+    
+    for i, angle in enumerate(beam_angles):
+        beam_x = [beam_inner_radius * np.cos(angle), beam_outer_radius * np.cos(angle)]
+        beam_y = [beam_inner_radius * np.sin(angle), beam_outer_radius * np.sin(angle)]
+        
+        fig.add_trace(
+            go.Scatter(
+                x=beam_x,
+                y=beam_y,
+                mode='lines',
+                line=dict(width=8, color='rgba(100,100,100,0.8)'),
+                name=f"C-Beam {i+1}"
+            )
+        )
+    
+    # Add air vents
+    for i in range(6):
+        angle = 2*np.pi * i/6
+        start_x = radius * 0.3 * np.cos(angle)
+        start_y = radius * 0.3 * np.sin(angle)
+        end_x = radius * 0.95 * np.cos(angle)
+        end_y = radius * 0.95 * np.sin(angle)
+        
+        fig.add_trace(
+            go.Scatter(
+                x=[start_x, end_x],
+                y=[start_y, end_y],
+                mode='lines',
+                line=dict(width=6, color='rgba(50,200,50,0.8)'),
+                name=f"Air Vent {i+1}"
+            )
+        )
+    
+    # Add engine positions
+    engine_positions = [
+        {"x": 0, "y": -height*1.2},  # Bottom center
+        {"x": radius*0.5, "y": -height*0.9},  # Bottom right
+        {"x": -radius*0.5, "y": -height*0.9},  # Bottom left
+        {"x": 0, "y": height*1.2},  # Top center
+        {"x": radius*0.5, "y": height*0.9},  # Top right
+        {"x": -radius*0.5, "y": height*0.9},  # Top left
+    ]
+    
+    for i, engine in enumerate(engine_positions):
+        fig.add_trace(
+            go.Scatter(
+                x=[engine["x"]],
+                y=[engine["y"]],
+                mode='markers',
+                marker=dict(
+                    size=15,
+                    color='rgba(240,80,30,0.9)',
+                    line=dict(width=1, color='black'),
+                    symbol='circle'
+                ),
+                name=f"Engine {i+1}"
+            )
+        )
+    
+    # Add rotation direction indicators
+    rotation_points = 12
+    rotation_radius = radius * 0.75
+    rotation_angles = np.linspace(0, 2*np.pi, rotation_points, endpoint=False)
+    
+    rotation_x = []
+    rotation_y = []
+    
+    for i, angle in enumerate(rotation_angles):
+        # Create tangential arrow direction
+        start_x = rotation_radius * np.cos(angle)
+        start_y = rotation_radius * np.sin(angle)
+        
+        # Calculate the end point (slightly curved arc)
+        arc_length = np.pi / 12  # Small arc
+        end_angle = angle + arc_length
+        end_x = rotation_radius * np.cos(end_angle)
+        end_y = rotation_radius * np.sin(end_angle)
+        
+        # Add to lists for the scatter trace
+        rotation_x.extend([start_x, end_x, None])
+        rotation_y.extend([start_y, end_y, None])
+    
+    # Add rotation indicators
+    fig.add_trace(
+        go.Scatter(
+            x=rotation_x,
+            y=rotation_y,
+            mode='lines',
+            line=dict(color='cyan', width=2, dash='solid'),
+            name="Rotation Direction"
+        )
+    )
+    
+    # Add airflow arrows showing how rotation enhances airflow
+    airflow_x = []
+    airflow_y = []
+    
+    # For each vent, add an airflow arrow
+    for i in range(6):
+        angle = 2*np.pi * i/6
+        
+        # Start at the inner edge of the vent
+        start_x = radius * 0.4 * np.cos(angle)
+        start_y = radius * 0.4 * np.sin(angle)
+        
+        # End at the outer edge
+        end_x = radius * 1.1 * np.cos(angle)
+        end_y = radius * 1.1 * np.sin(angle)
+        
+        # Add to lists for the scatter trace
+        airflow_x.extend([start_x, end_x, None])
+        airflow_y.extend([start_y, end_y, None])
+    
+    # Add airflow indicators
+    fig.add_trace(
+        go.Scatter(
+            x=airflow_x,
+            y=airflow_y,
+            mode='lines+markers',
+            line=dict(color='lightblue', width=2, dash='dot'),
+            marker=dict(size=8, symbol='arrow', angle=45),
+            name="Airflow Direction"
+        )
+    )
+    
+    # Add labels
+    annotations = [
+        dict(
+            x=0, y=0,
+            text="Distributor Core",
+            showarrow=True,
+            arrowhead=1,
+            ax=40, ay=0,
+            font=dict(color="white", size=10),
+            bgcolor="rgba(150,50,150,0.7)",
+            bordercolor="white",
+            borderwidth=1,
+            borderpad=4
+        ),
+        dict(
+            x=radius*0.8, y=0,
+            text="Rotating Saucer",
+            showarrow=True,
+            arrowhead=1,
+            ax=-40, ay=0,
+            font=dict(color="white", size=10),
+            bgcolor="rgba(50,120,240,0.7)",
+            bordercolor="white",
+            borderwidth=1,
+            borderpad=4
+        ),
+        dict(
+            x=radius*0.5, y=radius*0.4,
+            text="C-Beam Maglev",
+            showarrow=True,
+            arrowhead=1,
+            ax=0, ay=-30,
+            font=dict(color="white", size=10),
+            bgcolor="rgba(100,100,100,0.7)",
+            bordercolor="white",
+            borderwidth=1,
+            borderpad=4
+        ),
+        dict(
+            x=radius*0.7, y=radius*0.65,
+            text="Air Vent",
+            showarrow=True,
+            arrowhead=1,
+            ax=0, ay=-30,
+            font=dict(color="white", size=10),
+            bgcolor="rgba(50,200,50,0.7)",
+            bordercolor="white",
+            borderwidth=1,
+            borderpad=4
+        ),
+        dict(
+            x=0, y=-height*1.2,
+            text="Triple Hybrid Engine",
+            showarrow=True,
+            arrowhead=1,
+            ax=40, ay=0,
+            font=dict(color="white", size=10),
+            bgcolor="rgba(240,80,30,0.7)",
+            bordercolor="white",
+            borderwidth=1,
+            borderpad=4
+        ),
+        dict(
+            x=radius*0.5, y=height*0.9,
+            text="Upper Engine",
+            showarrow=True,
+            arrowhead=1,
+            ax=-40, ay=-20,
+            font=dict(color="white", size=10),
+            bgcolor="rgba(240,80,30,0.7)",
+            bordercolor="white",
+            borderwidth=1,
+            borderpad=4
+        )
+    ]
+    
+    # Update layout
+    fig.update_layout(
+        title="Saucer Cross-Section",
+        height=600,
+        showlegend=False,
+        xaxis=dict(
+            title="Width", 
+            showgrid=False, 
+            range=[-radius*1.5, radius*1.5]
+        ),
+        yaxis=dict(
+            title="Height", 
+            showgrid=False, 
+            range=[-radius*1.5, radius*1.5],
+            scaleanchor="x",
+            scaleratio=1
+        ),
+        annotations=annotations,
+        margin=dict(l=0, r=0, b=0, t=40),
+        template="plotly_dark"
+    )
+    
+    return fig
+
+def create_3d_cross_section():
+    """Create a 3D cross-section view of the UFO"""
     # Parameters
     radius = 10
     height = 3
     resolution = 50
+    
+    # Create the 3D cross-section figure
+    fig = go.Figure()
+    
+    # Create a half-disc for cross-section (main body)
+    theta = np.linspace(0, np.pi, resolution)
+    r = np.linspace(0, radius, resolution)
+    theta_grid, r_grid = np.meshgrid(theta, r)
+    
+    x_disc = r_grid * np.cos(theta_grid)
+    y_disc = r_grid * np.sin(theta_grid)
+    z_disc_top = np.ones_like(x_disc) * (height/2)
+    z_disc_bottom = np.ones_like(x_disc) * (-height/2)
+    
+    # Add the top half-disc surface
+    fig.add_trace(
+        go.Surface(
+            x=x_disc, y=z_disc_top, z=y_disc,
+            colorscale='Viridis',
+            showscale=False,
+            opacity=0.6,
+            name="Main Hull - Top"
+        )
+    )
+    
+    # Add the bottom half-disc surface
+    fig.add_trace(
+        go.Surface(
+            x=x_disc, y=z_disc_bottom, z=y_disc,
+            colorscale='Viridis',
+            showscale=False,
+            opacity=0.6,
+            name="Main Hull - Bottom"
+        )
+    )
+    
+    # Create a half-dome (top)
+    phi = np.linspace(0, np.pi/2, resolution)
+    theta = np.linspace(0, np.pi, resolution)
+    dome_grid_shape = (resolution, resolution)
+    theta_grid, phi_grid = create_consistent_meshgrid(theta, phi, dome_grid_shape)
+    
+    x_dome = radius * np.sin(phi_grid) * np.cos(theta_grid)
+    y_dome = radius * np.cos(phi_grid) + (height/2)
+    z_dome = radius * np.sin(phi_grid) * np.sin(theta_grid)
+    
+    # Add the dome
+    fig.add_trace(
+        go.Surface(
+            x=x_dome, y=y_dome, z=z_dome,
+            colorscale='Blues',
+            showscale=False,
+            opacity=0.5,
+            name="Upper Dome"
+        )
+    )
+    
+    # Create a smaller inverted half-dome (bottom)
+    bottom_radius = radius * 0.7
+    x_bottom = bottom_radius * np.sin(phi_grid) * np.cos(theta_grid)
+    y_bottom = -bottom_radius * np.cos(phi_grid) - (height/2)
+    z_bottom = bottom_radius * np.sin(phi_grid) * np.sin(theta_grid)
+    
+    # Add the bottom dome
+    fig.add_trace(
+        go.Surface(
+            x=x_bottom, y=y_bottom, z=z_bottom,
+            colorscale='Reds',
+            showscale=False,
+            opacity=0.5,
+            name="Propulsion Section"
+        )
+    )
+    
+    # Add distributor core
+    core_radius = radius * 0.25
+    core_x = 0
+    core_y = 0
+    core_z = 0
+    
+    # Create a sphere for the distributor core
+    phi = np.linspace(0, np.pi, resolution)
+    theta = np.linspace(0, np.pi, resolution)
+    core_grid_shape = (resolution, resolution)
+    theta_grid, phi_grid = create_consistent_meshgrid(theta, phi, core_grid_shape)
+    
+    x_core = core_x + core_radius * np.sin(phi_grid) * np.cos(theta_grid)
+    y_core = core_y + core_radius * np.cos(phi_grid)
+    z_core = core_z + core_radius * np.sin(phi_grid) * np.sin(theta_grid)
+    
+    fig.add_trace(
+        go.Surface(
+            x=x_core, y=y_core, z=z_core,
+            colorscale='Plasma',
+            showscale=False,
+            opacity=0.7,
+            name="Distributor Core"
+        )
+    )
+    
+    # Add Triple Hybrid Engine
+    engine_radius = radius * 0.15
+    engine_length = height
+    engine_x = 0
+    engine_y = -height/2 - engine_length/2
+    engine_z = 0
+    
+    # Create a cylinder for the engine
+    theta = np.linspace(0, np.pi, 30)
+    y_engine = np.linspace(engine_y, engine_y + engine_length, 10)
+    engine_grid_shape = (30, 10)
+    theta_grid, y_grid = create_consistent_meshgrid(theta, y_engine, engine_grid_shape)
+    
+    x_engine = engine_x + engine_radius * np.cos(theta_grid)
+    z_engine = engine_z + engine_radius * np.sin(theta_grid)
+    
+    fig.add_trace(
+        go.Surface(
+            x=x_engine, y=y_grid, z=z_engine,
+            colorscale='Hot',
+            showscale=False,
+            opacity=0.8,
+            name="Triple Hybrid Engine"
+        )
+    )
+    
+    # Add C-beam maglev attachment visualization
+    beam_count = 6
+    beam_angles = np.linspace(0, 2*np.pi, beam_count, endpoint=False)
+    beam_inner_radius = core_radius * 1.2
+    beam_outer_radius = radius * 0.65
+    beam_width = 0.15
+    
+    for i, angle in enumerate(beam_angles):
+        # Create curved C-beam
+        beam_r = np.linspace(beam_inner_radius, beam_outer_radius, 20)
+        beam_theta = np.linspace(angle - beam_width, angle + beam_width, 10)
+        
+        beam_grid_shape = (20, 10)
+        beam_r_grid, beam_theta_grid = create_consistent_meshgrid(beam_r, beam_theta, beam_grid_shape)
+        
+        x_beam = beam_r_grid * np.cos(beam_theta_grid)
+        z_beam = beam_r_grid * np.sin(beam_theta_grid)
+        y_beam = np.zeros_like(x_beam)
+        
+        # Add C-beam
+        fig.add_trace(
+            go.Surface(
+                x=x_beam, y=y_beam, z=z_beam,
+                colorscale='Greys',
+                showscale=False,
+                opacity=0.7,
+                name=f"C-Beam {i+1}"
+            )
+        )
+    
+    # Add component labels
+    key_components = [
+        {"name": "Distributor Core", "x": 0, "y": 0, "z": 0},
+        {"name": "Quantum Computing Core", "x": 0, "y": height/4, "z": 0},
+        {"name": "Triple Hybrid Engine", "x": 0, "y": -height/2 - engine_length/2, "z": 0},
+        {"name": "PETN Chamber", "x": 0, "y": -height/2 - engine_length*0.75, "z": 0},
+        {"name": "Navigation Systems", "x": radius*0.4, "y": height/3, "z": 0},
+        {"name": "Power Distribution", "x": -radius*0.4, "y": height/3, "z": 0},
+        {"name": "Life Support", "x": radius*0.6, "y": 0, "z": 0},
+        {"name": "Sensor Array", "x": -radius*0.6, "y": 0, "z": 0},
+        {"name": "C-Beam Maglev System", "x": radius*0.45, "y": 0, "z": radius*0.45},
+        {"name": "Outer Rotating Saucer", "x": radius*0.85, "y": 0, "z": 0},
+    ]
+    
+    # Add labels
+    label_x = [c["x"] for c in key_components]
+    label_y = [c["y"] for c in key_components]
+    label_z = [c["z"] for c in key_components]
+    label_text = [c["name"] for c in key_components]
+    
+    fig.add_trace(
+        go.Scatter3d(
+            x=label_x, y=label_y, z=label_z,
+            mode='markers+text',
+            marker=dict(size=4, color="black"),
+            text=label_text,
+            textposition="middle right",
+            name="Component Labels"
+        )
+    )
+    
+    # Add connection lines between distributor core and other components
+    for comp in key_components[1:]:  # Skip the core itself
+        fig.add_trace(
+            go.Scatter3d(
+                x=[0, comp["x"]],
+                y=[0, comp["y"]],
+                z=[0, comp["z"]],
+                mode='lines',
+                line=dict(color='rgba(100, 100, 100, 0.4)', width=1),
+                name=f"Connection to {comp['name']}"
+            )
+        )
+    
+    # Update layout
+    fig.update_layout(
+        title="3D Cross-Section View",
+        height=600,
+        showlegend=False,
+        scene=dict(
+            xaxis_title="X",
+            yaxis_title="Y",
+            zaxis_title="Z",
+            aspectmode="data",
+            camera=dict(
+                eye=dict(x=1.5, y=0.5, z=0.8),
+                up=dict(x=0, y=0, z=1)
+            )
+        ),
+        margin=dict(l=0, r=0, b=0, t=40),
+        template="plotly_dark"
+    )
+    
+    return fig
+
+def create_cross_section_view():
+    """Create a detailed cross-section view of the UFO with saucer, core components, and rotating mechanism"""
+    # In the new approach, we create two separate figures and display them side by side
+    st.subheader("UFO Cross-Section View with Saucer Rotation Mechanism")
+    
+    # Create two columns
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        st.plotly_chart(create_3d_cross_section(), use_container_width=True)
+        
+    with col2:
+        st.plotly_chart(create_2d_saucer_cross_section(), use_container_width=True)
+    
+    # Return dummy figure for compatibility with the tab interface
+    fig = go.Figure()
+    return fig
     
     # Create a half-disc for cross-section (main body)
     # Use consistent dimensions for both axes
