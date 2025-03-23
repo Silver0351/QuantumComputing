@@ -3909,9 +3909,9 @@ streamlit run main.py
 
 def create_iso_package():
     """Creates a bootable ISO image with enhanced quantum platform"""
-    # Update to latest build version with the Hydronium Optimization and Fuel Regeneration updates
-    build_version = "3.2.0" 
-    build_date = "March 22, 2025"
+    # Update to latest build version with Adaptive Resource Management System updates
+    build_version = "3.3.0" 
+    build_date = "March 23, 2025"
     try:
         buffer = io.BytesIO()
         with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
