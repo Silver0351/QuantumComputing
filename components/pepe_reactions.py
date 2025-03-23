@@ -32,7 +32,7 @@ def initialize_pepe_states():
             'show_pepe': False,
             'last_tab_change': time.time(),
             'pepe_type': None,
-            'animation_duration': 2.0,  # seconds to show the animation
+            'animation_duration': 3.0,  # seconds to show the animation
             'last_position': {'x': 0, 'y': 0}
         }
     if 'last_active_tab' not in st.session_state:
