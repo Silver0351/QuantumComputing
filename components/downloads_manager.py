@@ -4114,9 +4114,9 @@ def render_downloads_section():
             - Full documentation suite
             """)
             st.download_button(
-                "Download Python Package",
+                "Download Python Package with PETN Micro-Synthesis",
                 data=st.session_state.scan_results['packages']['python'],
-                file_name="multi_dim_tonal_benchmark_v4.0.0_petn.py",
+                file_name="multi_dim_tonal_benchmark_v3.5.0_petn.py",
                 mime="application/x-python",
                 key="python_download",
                 use_container_width=True
@@ -4135,9 +4135,9 @@ def render_downloads_section():
             - Comprehensive documentation
             """)
             st.download_button(
-                "Download Windows Package",
+                "Download Windows Package with PETN Micro-Synthesis",
                 data=st.session_state.scan_results['packages']['windows'],
-                file_name="multi_dim_tonal_benchmark_v4.0.0_petn.bat",
+                file_name="multi_dim_tonal_benchmark_v3.5.0_petn.bat",
                 mime="application/x-bat",
                 key="windows_download",
                 use_container_width=True
@@ -4156,9 +4156,9 @@ def render_downloads_section():
             - Real-time benchmark visualizers
             """)
             st.download_button(
-                "Download ISO Image",
+                "Download ISO Image with PETN Micro-Synthesis",
                 data=st.session_state.scan_results['packages']['iso'],
-                file_name="multi_dim_tonal_benchmark_v4.0.0_petn.iso",
+                file_name="multi_dim_tonal_benchmark_v3.5.0_petn.iso",
                 mime="application/x-iso9660-image",
                 key="iso_download",
                 use_container_width=True
