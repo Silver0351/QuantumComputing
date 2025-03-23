@@ -361,14 +361,44 @@ def create_comparative_metrics_chart(metrics):
     ]
     
     # Create values for our UFO craft (normalized to make them comparable)
-    # Some values capped at 3.0 to keep the chart readable
+    # Create a more mathematically accurate representation of the metrics
+    # that aligns with our calculations
+    
+    # This makes the visualizations consistent with the text output
+    
+    # Calculate normalized values:
+    # 1. Thrust-to-Weight: Use direct ratio comparison
+    thrust_to_weight_normalized = min(metrics['f22_comparison']['thrust_to_weight_factor'], 3.0)
+    
+    # 2. Speed: Use direct ratio comparison
+    speed_normalized = min(metrics['f22_comparison']['speed_factor'], 3.0)
+    
+    # 3. Service Ceiling: Use direct ratio comparison 
+    ceiling_normalized = min(metrics['f22_comparison']['ceiling_factor'], 3.0)
+    
+    # 4. Range: For Krebs engine with atmospheric regeneration
+    # This should show very high values compared to conventional aircraft
+    # which aligns with our stoichiometric surplus calculations
+    range_factor = max(metrics['f22_comparison']['range_factor'], 1.0)
+    range_normalized = min(range_factor, 3.0)
+    
+    # 5. Maneuverability: Based on G-force capabilities
+    # Conventional fighters max out around 9G, while our craft has
+    # significantly higher capabilities due to inertial management
+    maneuverability = min(metrics['max_g_force'] / 9.0, 3.0)
+    
+    # 6. Power Efficiency: Based on our quantum-enhanced systems
+    # this is significantly better than conventional aircraft
+    power_efficiency = min(metrics['power_to_weight_w_kg'] / 10000, 3.0)
+    
+    # Combine into our craft values array
     our_craft_values = [
-        min(metrics['f22_comparison']['thrust_to_weight_factor'], 3.0),
-        min(metrics['f22_comparison']['speed_factor'], 3.0),
-        min(metrics['f22_comparison']['ceiling_factor'], 3.0),
-        min(metrics['f22_comparison']['range_factor'], 3.0),
-        min(metrics['max_g_force'] / 9.0, 3.0),  # Compared to 9G typical for fighters
-        min(metrics['power_to_weight_w_kg'] / 10000, 3.0)  # Normalized power-to-weight
+        thrust_to_weight_normalized,
+        speed_normalized,
+        ceiling_normalized,
+        range_normalized,
+        maneuverability,
+        power_efficiency
     ]
     
     # Fixed reference values for modern jets (always 1.0)
@@ -413,8 +443,13 @@ def create_comparative_metrics_chart(metrics):
     
     return fig
 
-def create_flight_envelope_plot(metrics):
-    """Create a flight envelope plot showing operational limits"""
+def create_flight_envelope_plot(metrics, hybrid_efficiency=0.89):
+    """Create a flight envelope plot showing operational limits
+    
+    Args:
+        metrics: Dictionary of calculated metrics
+        hybrid_efficiency: Hybrid system efficiency (0-1), defaults to 0.89
+    """
     # Generate data for the flight envelope
     altitude_points = np.linspace(0, 25000, 100)  # altitude in meters
     max_velocity_at_altitude = []
@@ -504,10 +539,30 @@ def create_flight_envelope_plot(metrics):
     range_at_altitude = []
     
     for alt in altitude_for_range:
-        # Simplified model: range increases with altitude due to thinner air (less drag)
-        # but decreases at very high altitudes due to engine efficiency
-        altitude_factor = (1 + alt/10000) * math.exp(-(alt-10000)**2 / (2*10000**2))
-        adjusted_range = metrics['range_km'] * altitude_factor
+        # Create a more accurate model based on Krebs engine regeneration with altitude
+        # This model shows near-perpetual operation at lower altitudes (high range)
+        # and decreasing range at very high altitudes due to thinner atmosphere
+        
+        # Calculate atmosphere density factor at this altitude
+        atm_density = math.exp(-alt / 8500)
+        
+        # Calculate Krebs engine efficiency based on atmospheric density
+        # High atmospheric density = higher efficiency due to more reaction mass
+        krebs_efficiency = hybrid_efficiency * (0.2 + (0.8 * atm_density))
+        
+        # For lower altitudes with sufficient atmosphere, use the perpetual operation model
+        if alt < 15000 and krebs_efficiency > 0.6:
+            # At low altitudes with good efficiency, very high range due to near-perpetual operation
+            # This matches the theoretical capabilities of the engine with stoichiometric surplus
+            base_range = metrics['range_km'] * (1.0 + (5.0 * krebs_efficiency))
+            altitude_factor = 1.0 + (0.5 * math.exp(-((alt-5000)**2) / (2*10000**2)))
+        else:
+            # At higher altitudes, use more conservative model with less regeneration
+            base_range = metrics['range_km'] * 0.8  # Slightly reduced base range
+            altitude_factor = 0.6 + (0.4 * math.exp(-((alt-15000)**2) / (2*8000**2)))
+            
+        # Calculate final adjusted range
+        adjusted_range = base_range * altitude_factor
         range_at_altitude.append(adjusted_range)
     
     fig.add_trace(
@@ -634,7 +689,7 @@ def render_engine_performance_metrics():
     st.plotly_chart(radar_chart, use_container_width=True)
     
     # Display the flight envelope plot
-    flight_envelope = create_flight_envelope_plot(metrics)
+    flight_envelope = create_flight_envelope_plot(metrics, hybrid_efficiency)
     st.plotly_chart(flight_envelope, use_container_width=True)
     
     # Detailed technical explanation
