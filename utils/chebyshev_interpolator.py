@@ -537,7 +537,8 @@ class ChebyshevInterpolator:
         Calculate overall metrics for the state space.
         
         Returns:
-            Dictionary of metrics
+            Dictionary of metrics including coherence, stability, uniformity,
+            connectivity, and interpolation quality.
         """
         if not self.nodes:
             return {
@@ -553,7 +554,15 @@ class ChebyshevInterpolator:
         avg_coherence = np.mean(coherence_values)
         
         # Stability (low variance in coherence)
-        stability = 1.0 - min(1.0, np.std(coherence_values))
+        # Avoid potentially unstable behavior with very small coherence value sets
+        if len(coherence_values) < 2:
+            stability = 0.95  # Default to high stability with insufficient data
+        else:
+            coherence_std = np.std(coherence_values)
+            # Normalize to 0-1 range with exponential decay for better visualization
+            stability = np.exp(-2.0 * coherence_std)
+            # Ensure it stays in valid range
+            stability = max(0.0, min(1.0, stability))
         
         # Uniformity of node distribution
         positions = np.array([node['position'] for node in self.nodes.values()])

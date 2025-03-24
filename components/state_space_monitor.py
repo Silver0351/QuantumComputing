@@ -324,6 +324,9 @@ def update_system_metrics():
             'cpu': 0.0,
             'memory': 0.0,
             'coherence': 0.0,
+            'stability': 0.0,
+            'uniformity': 0.0,
+            'connectivity': 0.0,
             'optimization': 0.0
         }
     
@@ -340,15 +343,15 @@ def update_system_metrics():
     interpolator = get_interpolator()
     metrics = interpolator.get_state_space_metrics()
     
-    # Update metrics
+    # Update metrics - ensure all required keys are present
     st.session_state.system_metrics = {
         'cpu': cpu_percent,
         'memory': memory_percent,
-        'coherence': metrics['coherence'] * 100,
-        'stability': metrics['stability'] * 100,
-        'uniformity': metrics['uniformity'] * 100,
-        'connectivity': metrics['connectivity'] * 100,
-        'optimization': metrics['interpolation_quality'] * 100
+        'coherence': metrics.get('coherence', 0.0) * 100,
+        'stability': metrics.get('stability', 0.0) * 100,
+        'uniformity': metrics.get('uniformity', 0.0) * 100,
+        'connectivity': metrics.get('connectivity', 0.0) * 100,
+        'optimization': metrics.get('interpolation_quality', 0.0) * 100
     }
     
     st.session_state.last_metrics_update = current_time
@@ -438,11 +441,13 @@ def render_mathematical_principles():
         st.markdown("""
         ### Three-Point Chebyshev Interpolation in Hilbert Space
         
-        Our approach uses Chebyshev polynomials for high-precision interpolation between quantum states:
+        Our approach uses Chebyshev polynomials for high-precision interpolation between quantum states. Chebyshev polynomials of the first kind are defined as:
         
-        $$P_n(x) = \cos(n \cdot \arccos(x))$$
+        $$T_n(x) = \cos(n \cdot \arccos(x))$$
         
-        For state space interpolation, we use a three-point approach:
+        These polynomials form an orthogonal basis with respect to the weight function $w(x) = 1/\sqrt{1-x^2}$ on the interval $[-1, 1]$, making them optimal for minimizing maximum interpolation error (the minimax property).
+        
+        For state space interpolation, we use a three-point approach to strike an optimal balance between accuracy and computational efficiency:
         
         $$\psi_{interp}(x) = \sum_{i=0}^{2} c_i \cdot T_i(x)$$
         
@@ -450,23 +455,56 @@ def render_mathematical_principles():
         
         $$c_i = \frac{2}{n} \sum_{j=0}^{n-1} \psi(x_j) \cdot T_i(x_j) \cdot w_j$$
         
-        with $w_j$ being the weights that account for node density.
+        with $w_j$ being the weights that account for node density. The Chebyshev nodes are optimally distributed to minimize interpolation error according to:
         
-        ### Gradient Field Calculation
+        $$x_j = \cos\left( \frac{(2j+1)\pi}{2n} \right), \quad j = 0, 1, ..., n-1$$
+        
+        ### Tensor State Interpolation
+        
+        For quantum state interpolation in tensor networks, we extend the Chebyshev polynomial approach to multi-dimensional Hilbert spaces:
+        
+        $$|\psi_{interp}(\boldsymbol{r})\rangle = \sum_{i,j,k} c_{ijk} \cdot T_i(x) \cdot T_j(y) \cdot T_k(z) \cdot |ijk\rangle$$
+        
+        This tensor-based interpolation allows us to smoothly transition between quantum states in the holographic environment while preserving their properties.
+        
+        ### Gradient Field Calculation and Optimal Path Finding
         
         The state space gradient is calculated as the direction of maximum coherence change:
         
         $$\nabla C(\boldsymbol{r}) = \left( \frac{\partial C}{\partial x}, \frac{\partial C}{\partial y}, \frac{\partial C}{\partial z} \right)$$
         
-        Convergence points are locations where $\nabla C(\boldsymbol{r}) \approx \boldsymbol{0}$, indicating stability.
+        Convergence points are locations where $\nabla C(\boldsymbol{r}) \approx \boldsymbol{0}$, indicating stability. These points are crucial for error correction as they represent natural stability attractors in the state space.
         
-        ### Error Correction Through Interpolation
+        The topological gradient field allows us to identify optimal paths between states using the path integral:
+        
+        $$S = \int_{\gamma} \nabla C(\boldsymbol{r}) \cdot d\boldsymbol{r}$$
+        
+        where $\gamma$ represents a path in state space. The minimal action principle states that optimal transitions follow paths that minimize this integral.
+        
+        ### Error Correction Through Non-Collapsing Interpolation
         
         Our error correction mechanism uses the calculated gradients and interpolated states:
         
-        $$\psi_{corrected} = (1-\alpha) \cdot \psi_{original} + \alpha \cdot \psi_{interpolated}$$
+        $$|\psi_{corrected}\rangle = (1-\alpha) \cdot |\psi_{original}\rangle + \alpha \cdot |\psi_{interpolated}\rangle$$
         
-        where $\alpha$ is determined by the confidence level of the interpolation.
+        where $\alpha$ is determined by the confidence level of the interpolation. This approach preserves quantum coherence because:
+        
+        1. It operates on the parameter space rather than performing projective measurements
+        2. It maintains superposition through the linear combination of states
+        3. It respects the Hilbert space structure and state normalization
+        
+        ### Tertiary Layer Integration with Tensor Networks
+        
+        The tertiary monitoring layer integrates with tensor networks through the mapping:
+        
+        $$T_{network} = \sum_{i,j} T_{ij} \otimes H_{ij} \otimes B_{ij}$$
+        
+        where:
+        - $T_{ij}$ represents tensor connections
+        - $H_{ij}$ is the cache tensor
+        - $B_{ij}$ represents boundary conditions
+        
+        The Chebyshev interpolation system adds an additional monitoring tensor $M_{ijk}$ that tracks state space coherence without disturbing the primary computation.
         """)
 
 def render_state_space_monitor():
