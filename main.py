@@ -31,6 +31,7 @@ from components.ufo_design import render_ufo_design  # Add UFO design component
 from components.engine_performance import render_engine_performance_metrics  # Add engine performance metrics
 from components.state_space_monitor import render_state_space_monitor  # Add state space monitor component
 from components.serial_framework_demo import render_serial_framework_demo  # Add serial framework demo component
+from components.static_tensor_network import render_static_tensor_network  # Add static tensor network component
 # AI assistant removed per user request
 
 
@@ -126,6 +127,8 @@ def main():
             st.session_state.active_tab = "State Space Monitor"
         if st.sidebar.button("🔄 Serial Framework", key="nav_serial"):
             st.session_state.active_tab = "Serial Framework"
+        if st.sidebar.button("📊 Static Tensor Network", key="nav_tensor"):
+            st.session_state.active_tab = "Static Tensor Network"
 
         # System & Analysis section
         st.sidebar.markdown("### System & Analysis")
@@ -211,6 +214,8 @@ def main():
             render_state_space_monitor()
         elif st.session_state.active_tab == "Serial Framework":
             render_serial_framework_demo()
+        elif st.session_state.active_tab == "Static Tensor Network":
+            render_static_tensor_network()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
