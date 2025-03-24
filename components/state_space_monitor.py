@@ -435,8 +435,6 @@ def create_control_panel():
     st.sidebar.progress(metrics['optimization'] / 100)
     st.sidebar.caption(f"Optimization: {metrics['optimization']:.1f}%")
 
-
-
 def render_state_space_monitor():
     """Main function to render the state space monitor component"""
     st.title("🌌 State Space Monitor with Chebyshev Interpolation")
