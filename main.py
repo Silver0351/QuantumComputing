@@ -30,6 +30,7 @@ from components.tonal_binary_visualizer import render_tonal_binary_visualizer
 from components.ufo_design import render_ufo_design  # Add UFO design component
 from components.engine_performance import render_engine_performance_metrics  # Add engine performance metrics
 from components.state_space_monitor import render_state_space_monitor  # Add state space monitor component
+from components.serial_framework_demo import render_serial_framework_demo  # Add serial framework demo component
 # AI assistant removed per user request
 
 
@@ -123,6 +124,8 @@ def main():
             st.session_state.active_tab = "Hash Decomposition"
         if st.sidebar.button("🎯 State Space Monitor", key="nav_state_space"):
             st.session_state.active_tab = "State Space Monitor"
+        if st.sidebar.button("🔄 Serial Framework", key="nav_serial"):
+            st.session_state.active_tab = "Serial Framework"
 
         # System & Analysis section
         st.sidebar.markdown("### System & Analysis")
@@ -206,6 +209,8 @@ def main():
             render_engine_performance_metrics()
         elif st.session_state.active_tab == "State Space Monitor":
             render_state_space_monitor()
+        elif st.session_state.active_tab == "Serial Framework":
+            render_serial_framework_demo()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
