@@ -1293,7 +1293,8 @@ class ChebyshevInterpolator:
                 'connections': [],
                 'interpolation_points': [],
                 'gradients': [],
-                'convergence_points': []
+                'convergence_points': [],
+                'predicted_states': []
             }
             
         # Ensure 3D visualization even if using higher dimensions
@@ -1397,5 +1398,75 @@ class ChebyshevInterpolator:
             'connections': connections,
             'interpolation_points': interp_points,
             'gradients': gradients[:25],  # Limit for visualization clarity
-            'convergence_points': conv_points_data
+            'convergence_points': conv_points_data,
+            'predicted_states': self._get_predicted_states_visualization()
         }
+        
+    def _get_predicted_states_visualization(self) -> List[Dict[str, Any]]:
+        """
+        Get visualization data for predicted states
+        
+        Returns:
+            List of predicted state visualization data
+        """
+        predicted_states = []
+        
+        # If prediction is not enabled, return empty list
+        if not hasattr(self, 'enable_prediction') or not self.enable_prediction:
+            return predicted_states
+            
+        # Get all predictions
+        for pred_id, prediction in self.predicted_states.items():
+            # Skip old predictions
+            age = np.datetime64('now') - prediction['timestamp']
+            if age > np.timedelta64(10, 's'):  # Only show recent predictions
+                continue
+                
+            # Get source node
+            node_id = prediction['node_id']
+            if node_id not in self.nodes:
+                continue
+                
+            # Get node position for base of prediction arrow
+            source_pos = self.nodes[node_id]['position']
+            source_pos_3d = source_pos[:min(3, self.dimension)]
+            if len(source_pos_3d) < 3:
+                source_pos_3d = np.append(source_pos_3d, np.zeros(3 - len(source_pos_3d)))
+                
+            # Since we don't have a position for the predicted state,
+            # we'll create a position slightly offset from the source
+            # in a direction based on the state difference
+            state_diff = prediction['state'] - self.nodes[node_id]['state']
+            # Normalize and scale
+            state_diff_norm = np.linalg.norm(state_diff)
+            if state_diff_norm > 0:
+                direction = state_diff / state_diff_norm
+            else:
+                # If no direction, use a random one
+                direction = np.random.randn(len(state_diff))
+                direction = direction / np.linalg.norm(direction)
+                
+            # Use first 3 dimensions for direction visualization
+            direction_3d = direction[:min(3, self.dimension)]
+            if len(direction_3d) < 3:
+                direction_3d = np.append(direction_3d, np.zeros(3 - len(direction_3d)))
+                
+            # Scale based on time steps
+            time_steps = prediction['time_steps']
+            scale = 0.2 * time_steps  # Adjust scale factor as needed
+            
+            # Calculate target position
+            target_pos_3d = source_pos_3d + direction_3d * scale
+            
+            # Add to visualization data
+            predicted_states.append({
+                'id': pred_id,
+                'source_node': node_id,
+                'source_position': source_pos_3d.tolist(),
+                'target_position': target_pos_3d.tolist(),
+                'confidence': float(prediction['confidence']),
+                'coherence': float(prediction['coherence']),
+                'time_steps': int(time_steps)
+            })
+            
+        return predicted_states
