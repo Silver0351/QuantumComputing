@@ -435,77 +435,7 @@ def create_control_panel():
     st.sidebar.progress(metrics['optimization'] / 100)
     st.sidebar.caption(f"Optimization: {metrics['optimization']:.1f}%")
 
-def render_mathematical_principles():
-    """Render mathematical principles behind the Chebyshev interpolation approach"""
-    with st.expander("📐 Mathematical Principles", expanded=False):
-        st.markdown("""
-        ### Three-Point Chebyshev Interpolation in Hilbert Space
-        
-        Our approach uses Chebyshev polynomials for high-precision interpolation between quantum states. Chebyshev polynomials of the first kind are defined as:
-        
-        $$T_n(x) = \cos(n \cdot \arccos(x))$$
-        
-        These polynomials form an orthogonal basis with respect to the weight function $w(x) = 1/\sqrt{1-x^2}$ on the interval $[-1, 1]$, making them optimal for minimizing maximum interpolation error (the minimax property).
-        
-        For state space interpolation, we use a three-point approach to strike an optimal balance between accuracy and computational efficiency:
-        
-        $$\psi_{interp}(x) = \sum_{i=0}^{2} c_i \cdot T_i(x)$$
-        
-        where $T_i(x)$ are Chebyshev polynomials and $c_i$ are coefficients determined by:
-        
-        $$c_i = \frac{2}{n} \sum_{j=0}^{n-1} \psi(x_j) \cdot T_i(x_j) \cdot w_j$$
-        
-        with $w_j$ being the weights that account for node density. The Chebyshev nodes are optimally distributed to minimize interpolation error according to:
-        
-        $$x_j = \cos\left( \frac{(2j+1)\pi}{2n} \right), \quad j = 0, 1, ..., n-1$$
-        
-        ### Tensor State Interpolation
-        
-        For quantum state interpolation in tensor networks, we extend the Chebyshev polynomial approach to multi-dimensional Hilbert spaces:
-        
-        $$|\psi_{interp}(\boldsymbol{r})\rangle = \sum_{i,j,k} c_{ijk} \cdot T_i(x) \cdot T_j(y) \cdot T_k(z) \cdot |ijk\rangle$$
-        
-        This tensor-based interpolation allows us to smoothly transition between quantum states in the holographic environment while preserving their properties.
-        
-        ### Gradient Field Calculation and Optimal Path Finding
-        
-        The state space gradient is calculated as the direction of maximum coherence change:
-        
-        $$\nabla C(\boldsymbol{r}) = \left( \frac{\partial C}{\partial x}, \frac{\partial C}{\partial y}, \frac{\partial C}{\partial z} \right)$$
-        
-        Convergence points are locations where $\nabla C(\boldsymbol{r}) \approx \boldsymbol{0}$, indicating stability. These points are crucial for error correction as they represent natural stability attractors in the state space.
-        
-        The topological gradient field allows us to identify optimal paths between states using the path integral:
-        
-        $$S = \int_{\gamma} \nabla C(\boldsymbol{r}) \cdot d\boldsymbol{r}$$
-        
-        where $\gamma$ represents a path in state space. The minimal action principle states that optimal transitions follow paths that minimize this integral.
-        
-        ### Error Correction Through Non-Collapsing Interpolation
-        
-        Our error correction mechanism uses the calculated gradients and interpolated states:
-        
-        $$|\psi_{corrected}\rangle = (1-\alpha) \cdot |\psi_{original}\rangle + \alpha \cdot |\psi_{interpolated}\rangle$$
-        
-        where $\alpha$ is determined by the confidence level of the interpolation. This approach preserves quantum coherence because:
-        
-        1. It operates on the parameter space rather than performing projective measurements
-        2. It maintains superposition through the linear combination of states
-        3. It respects the Hilbert space structure and state normalization
-        
-        ### Tertiary Layer Integration with Tensor Networks
-        
-        The tertiary monitoring layer integrates with tensor networks through the mapping:
-        
-        $$T_{network} = \sum_{i,j} T_{ij} \otimes H_{ij} \otimes B_{ij}$$
-        
-        where:
-        - $T_{ij}$ represents tensor connections
-        - $H_{ij}$ is the cache tensor
-        - $B_{ij}$ represents boundary conditions
-        
-        The Chebyshev interpolation system adds an additional monitoring tensor $M_{ijk}$ that tracks state space coherence without disturbing the primary computation.
-        """)
+
 
 def render_state_space_monitor():
     """Main function to render the state space monitor component"""
@@ -513,10 +443,41 @@ def render_state_space_monitor():
     
     # Description
     st.markdown("""
-    This component implements state space monitoring in our holographic environment using
-    Chebyshev interpolation techniques. It provides real-time tracking of coherence and
-    enables dynamic adjustment through a three-point interpolation method that preserves
-    quantum states without causing collapse.
+    ## Holographic State Space Monitoring System
+    
+    Our state space monitoring implementation creates a dynamic observation and interpolation framework for 
+    quantum and tensor states in holographic environments. Unlike conventional monitoring approaches that 
+    risk causing quantum state collapse through measurement, our system leverages Chebyshev polynomial 
+    interpolation to create a non-invasive monitoring system with minimal observational impact.
+    
+    ### Coherence Preservation Through Optimal Interpolation
+    
+    The system employs three-point Chebyshev interpolation as its mathematical foundation. Chebyshev polynomials 
+    are uniquely suited for this task because they minimize the maximum error across the interpolation range 
+    (the minimax property), creating a mathematically optimal approximation between known states.
+    
+    This approach allows us to:
+    
+    **1. Monitor State Spaces Without Causing Collapse**  
+    By observing the gradient field around quantum states rather than the states themselves, the system 
+    preserves quantum coherence while still enabling precise tracking of state evolution.
+    
+    **2. Create Dynamic Node Networks with Automatic Recovery**  
+    The system can create new observation nodes at any position through interpolation, filling gaps in 
+    the observation network and enabling resilient monitoring even when some nodes become unavailable.
+    
+    **3. Identify Natural Convergence Points**  
+    By analyzing the gradient field, the system automatically discovers points where multiple gradients 
+    naturally converge - these represent stable attractor states in the quantum tensor environment.
+    
+    **4. Correct Quantum State Errors Without Causing Decoherence**  
+    Through careful gradient-guided interpolation, the system can nudge quantum states back toward 
+    optimal coherence without disrupting their quantum properties.
+    
+    **5. Visualize Complex Quantum Tensor Gradients**  
+    The 3D visualization below shows the current state of the quantum tensor environment, including 
+    static nodes (original states), dynamic nodes (interpolated states), gradient vectors (directions 
+    of maximum change), and convergence points (natural attractors in the gradient field).
     """)
     
     # Create control panel
@@ -530,7 +491,59 @@ def render_state_space_monitor():
     st.plotly_chart(fig, use_container_width=True)
     
     # Display mathematical principles
-    render_mathematical_principles()
+    with st.expander("📐 Mathematical Principles", expanded=False):
+        st.markdown("""
+        ### Mathematical Foundations of State Space Monitoring
+        
+        Our system uses several advanced mathematical concepts to monitor holographic state spaces:
+        
+        #### 1. Chebyshev Polynomial Interpolation
+        
+        Chebyshev polynomials of the first kind are defined as:
+        
+        $$T_n(x) = \\cos(n \\arccos(x))$$
+        
+        These polynomials provide optimal interpolation properties due to their minimax error characteristics. 
+        For three-point interpolation, we use:
+        
+        $$p(x) = \\sum_{i=0}^{2} f(x_i) \\cdot L_i(x)$$
+        
+        Where $L_i(x)$ are the Chebyshev-Lagrange basis polynomials.
+        
+        #### 2. Gradient Field Calculation
+        
+        The gradient field at a position $\\mathbf{p}$ is calculated as:
+        
+        $$\\nabla f(\\mathbf{p}) = \\sum_{i=1}^{k} w_i \\cdot \\frac{\\partial f}{\\partial \\mathbf{p}_i}(\\mathbf{p})$$
+        
+        Where $w_i$ are weights based on node coherence and distance.
+        
+        #### 3. Coherence Metrics
+        
+        Coherence is calculated using the purity of the quantum state:
+        
+        $$\\gamma(\\rho) = \\text{Tr}(\\rho^2)$$
+        
+        For pure states, $\\gamma = 1$, while mixed states have $\\gamma < 1$.
+        
+        #### 4. Convergence Point Detection
+        
+        Convergence points are detected by analyzing the gradient field divergence:
+        
+        $$\\nabla \\cdot \\mathbf{v}(\\mathbf{p}) < -\\tau$$
+        
+        Where $\\mathbf{v}$ is the gradient vector field and $\\tau$ is a threshold value.
+        
+        #### 5. Error Correction via Gradient Descent
+        
+        The error correction applies a correction vector proportional to the gradient:
+        
+        $$\\rho_{\\text{corrected}} = \\rho + \\alpha \\cdot \\nabla \\gamma(\\rho)$$
+        
+        Where $\\alpha$ is a small step size chosen to optimize coherence.
+        """)
+        
+        st.markdown("---")
     
     # System overview
     st.subheader("System Performance Impact")
