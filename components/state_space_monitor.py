@@ -18,7 +18,12 @@ from utils.chebyshev_interpolator import ChebyshevInterpolator
 # Initialize the interpolator in session state if not already present
 def get_interpolator():
     if 'chebyshev_interpolator' not in st.session_state:
-        st.session_state.chebyshev_interpolator = ChebyshevInterpolator(dimension=3, order=3)
+        # Initialize with predictive capabilities enabled
+        st.session_state.chebyshev_interpolator = ChebyshevInterpolator(
+            dimension=3, 
+            order=3,
+            enable_prediction=True  # Enable predictive features
+        )
         
         # Add some initial nodes (we'll replace this with real data in a real app)
         # For demo purposes only
@@ -274,6 +279,66 @@ def create_state_space_visualization(interpolator):
                     hoverinfo='none'
                 ))
     
+    # Add predicted states - new feature for predictive pre-interpolation
+    predicted_states = viz_data.get('predicted_states', [])
+    if predicted_states:
+        for pred in predicted_states:
+            # Draw arrow from source to predicted position
+            src_pos = pred['source_position']
+            tgt_pos = pred['target_position']
+            confidence = pred['confidence']
+            coherence = pred['coherence']
+            time_steps = pred['time_steps']
+            
+            # Arrow body
+            fig.add_trace(go.Scatter3d(
+                x=[src_pos[0], tgt_pos[0]],
+                y=[src_pos[1], tgt_pos[1]],
+                z=[src_pos[2], tgt_pos[2]],
+                mode='lines',
+                line=dict(
+                    color=f'rgba(0, 200, 255, {0.3 + 0.5 * confidence:.2f})',
+                    width=2
+                ),
+                name='Prediction' if pred == predicted_states[0] else None,
+                showlegend=pred == predicted_states[0],
+                hovertemplate=(
+                    "Predicted State<br>" +
+                    f"Time Steps: {time_steps}<br>" +
+                    f"Confidence: {confidence:.3f}<br>" +
+                    f"Predicted Coherence: {coherence:.3f}<br>" +
+                    "<extra></extra>"
+                )
+            ))
+            
+            # Target point (predicted state)
+            fig.add_trace(go.Scatter3d(
+                x=[tgt_pos[0]],
+                y=[tgt_pos[1]],
+                z=[tgt_pos[2]],
+                mode='markers',
+                marker=dict(
+                    size=8,
+                    color=coherence,
+                    colorscale='Blues',
+                    opacity=0.7 * confidence,  # More transparent for less confident predictions
+                    symbol='circle-open',
+                    line=dict(
+                        color='rgba(0, 180, 255, 0.8)',
+                        width=2
+                    )
+                ),
+                showlegend=False,
+                hovertemplate=(
+                    "Predicted State<br>" +
+                    f"Node: {pred['source_node']}<br>" +
+                    f"Time Steps: {time_steps}<br>" +
+                    f"Confidence: {confidence:.3f}<br>" +
+                    f"Predicted Coherence: {coherence:.3f}<br>" +
+                    "<extra></extra>"
+                )
+            ))
+    
     # Update layout
     fig.update_layout(
         title=dict(
@@ -424,6 +489,57 @@ def create_control_panel():
                 st.sidebar.markdown(f"Position: ({pos[0]:.2f}, {pos[1]:.2f}, {pos[2]:.2f})")
         else:
             st.sidebar.info("No convergence points found")
+    
+    # State prediction controls
+    st.sidebar.markdown("### Predictive Interpolation")
+    
+    # Toggle for prediction feature
+    enable_prediction = st.sidebar.checkbox(
+        "Enable Predictive Pre-Interpolation", 
+        value=True,
+        help="When enabled, the system uses temporal patterns to predict future states"
+    )
+    
+    # Update interpolator configuration
+    interpolator.enable_prediction = enable_prediction
+    
+    # Prediction controls (only show if enabled)
+    if enable_prediction:
+        # Show prediction settings
+        time_steps = st.sidebar.slider(
+            "Prediction Horizon", 
+            min_value=1, 
+            max_value=10, 
+            value=3,
+            help="Number of time steps to predict into the future"
+        )
+        
+        # Update prediction horizon
+        interpolator.prediction_horizon = time_steps
+        
+        # Button to generate predictions for selected node
+        if selected_node and st.sidebar.button("Generate Predictions"):
+            # Generate predictions for the selected node
+            for t in range(1, time_steps + 1):
+                predicted_state, confidence = interpolator.predict_future_state(selected_node, time_steps=t)
+                if predicted_state is not None:
+                    st.sidebar.success(f"Generated prediction for t+{t} (confidence: {confidence:.2f})")
+                else:
+                    st.sidebar.warning(f"Could not generate prediction for t+{t}")
+    
+    # Apply adaptive error correction (combines prediction with historical patterns)
+    if selected_node and st.sidebar.button("Apply Adaptive Error Correction"):
+        success, improvement, details = interpolator.adaptive_error_correction(selected_node)
+        if success:
+            st.sidebar.success(f"Coherence improved by {improvement:.3f}")
+            # Show method weights
+            if 'method_weights' in details:
+                weights = details['method_weights']
+                st.sidebar.markdown("**Correction methods used:**")
+                for method, weight in weights.items():
+                    st.sidebar.markdown(f"- {method.capitalize()}: {weight*100:.1f}%")
+        else:
+            st.sidebar.warning("Correction did not improve coherence")
 
     # Metrics overview
     st.sidebar.markdown("### System Metrics")

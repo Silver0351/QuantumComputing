@@ -63,17 +63,19 @@ class ChebyshevInterpolator:
         self.predicted_states = {}  # Currently predicted future states
         self.prediction_horizon = 10  # How many time steps to predict ahead
         self.log_directory = "quantum_states/error_logs"
+        
+        # Create log directory if it doesn't exist
+        os.makedirs(self.log_directory, exist_ok=True)
+        
         self.confidence_thresholds = {
             'low': 0.5,
             'medium': 0.75,
             'high': 0.9
         }
         
-        # Ensure log directory exists
-        os.makedirs(self.log_directory, exist_ok=True)
-        
-        # Load historical data if available
-        self._load_historical_data()
+        # Load historical data for adaptive learning if available
+        if self.enable_prediction:
+            self._load_historical_data()
         
     def add_node(self, node_id: str, position: np.ndarray, state: np.ndarray) -> bool:
         """
@@ -100,6 +102,11 @@ class ChebyshevInterpolator:
         
         # Update connections with nearby nodes for gradient calculation
         self._update_connections(node_id)
+        
+        # If prediction is enabled, update node history and evaluate predictions
+        if hasattr(self, 'enable_prediction') and self.enable_prediction:
+            self.update_node_history(node_id)
+            self.evaluate_prediction_accuracy(node_id)
         
         return True
         
