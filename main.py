@@ -125,6 +125,7 @@ def main():
             st.session_state.active_tab = "Hash Decomposition"
         if st.sidebar.button("🎯 State Space Monitor", key="nav_state_space"):
             st.session_state.active_tab = "State Space Monitor"
+            st.sidebar.info("Now with predictive pre-interpolation and adaptive learning!")
         if st.sidebar.button("🔄 Serial Framework", key="nav_serial"):
             st.session_state.active_tab = "Serial Framework"
         if st.sidebar.button("📊 Static Tensor Network", key="nav_tensor"):
