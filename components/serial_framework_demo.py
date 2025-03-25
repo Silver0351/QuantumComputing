@@ -501,32 +501,28 @@ def create_quantum_classical_comparison():
     fig.add_trace(quantum_surface)
     fig.add_trace(classical_surface)
     
-    # Add annotations for each side
-    fig.add_annotation(
-        x=-0.5,
-        y=0,
-        z=1.5,
-        text="Quantum Framework<br>(Probabilistic)",
-        showarrow=True,
-        arrowhead=2,
-        arrowcolor="#ffffff",
-        arrowsize=1,
-        arrowwidth=2,
-        font=dict(color="#ffffff", size=12)
-    )
+    # Add text labels directly using 3D scatter instead of annotations
+    # Left side label - Quantum Framework
+    fig.add_trace(go.Scatter3d(
+        x=[-0.5],
+        y=[0],
+        z=[1.5],
+        mode='text',
+        text=["Quantum Framework<br>(Probabilistic)"],
+        textfont=dict(color="#ffffff", size=12),
+        showlegend=False
+    ))
     
-    fig.add_annotation(
-        x=3,
-        y=0,
-        z=1.5,
-        text="Serial Framework<br>(Deterministic)",
-        showarrow=True,
-        arrowhead=2,
-        arrowcolor="#ffffff",
-        arrowsize=1,
-        arrowwidth=2,
-        font=dict(color="#ffffff", size=12)
-    )
+    # Right side label - Serial Framework
+    fig.add_trace(go.Scatter3d(
+        x=[3],
+        y=[0],
+        z=[1.5],
+        mode='text',
+        text=["Serial Framework<br>(Deterministic)"],
+        textfont=dict(color="#ffffff", size=12),
+        showlegend=False
+    ))
     
     # Add connecting arrows to show transformation
     for i in range(5):
@@ -540,15 +536,16 @@ def create_quantum_classical_comparison():
             showlegend=False
         ))
     
-    # Add a transformation label
-    fig.add_annotation(
-        x=1.5,
-        y=0,
-        z=1.0,
-        text="Adaptation<br>Process",
-        showarrow=False,
-        font=dict(color="#ffffff", size=12)
-    )
+    # Add a transformation label using 3d scatter text
+    fig.add_trace(go.Scatter3d(
+        x=[1.5],
+        y=[0],
+        z=[1.0],
+        mode='text',
+        text=["Adaptation<br>Process"],
+        textfont=dict(color="#ffffff", size=12),
+        showlegend=False
+    ))
     
     # Update layout
     fig.update_layout(
