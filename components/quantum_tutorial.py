@@ -1519,30 +1519,164 @@ def render_quantum_tutorial():
         * Information flows along fold lines (tensor indices)
         """)
         
-        # Display both visualizations side by side
-        st.markdown("### Quantum & Tensor Representation Examples")
+        # Create an integrated visualization approach based on the reference image
+        st.markdown("### Tensor Origami System")
         
-        col1, col2 = st.columns(2)
+        # Use the reference image as inspiration for a unified visualization
+        st.image("assets/fractal_spin_network.png", caption="Fractal Spin Network: Inspiration for our Tensor Origami System")
         
-        with col1:
-            # Display reference image
-            st.image("assets/fractal_spin_network.png")
-            st.markdown("""
-            **Fractal Spin Network**: Multi-dimensional quantum data encoding patterns showing state connections and interactions
-            """)
+        # Add an interactive element to demonstrate the folding concept
+        st.markdown("#### Interactive Demonstration: 2D to 3D Folding Process")
+        fold_percent = st.slider("Folding Progress", 0, 100, 50, help="Adjust to visualize the folding process from 2D to 3D")
+        
+        # Create a simple demonstration of the folding process based on slider
+        import plotly.graph_objects as go
+        import numpy as np
+        
+        def create_folding_demo(fold_percent):
+            # Base parameters for the folding demo
+            fold_factor = fold_percent / 100.0
+            grid_size = 4
             
-            st.markdown("""
-            This visualization demonstrates:
-            - Geometric encoding of multi-dimensional data
-            - Network connections between quantum states
-            - Complex interaction patterns in quantum networks
-            """)
+            # Create a figure
+            fig = go.Figure()
             
-        with col2:
-            # Display tensor origami visualization
-            origami_fig = create_tensor_origami()
-            st.plotly_chart(origami_fig, use_container_width=True)
-            st.markdown("**Tensor Origami System**: 2D to 3D transformation showing how folding creates dimensional relationships")
+            # Create the base 2D grid points
+            x_grid, y_grid = np.meshgrid(np.linspace(0, grid_size, grid_size+1), 
+                                          np.linspace(0, grid_size, grid_size+1))
+            x_flat = x_grid.flatten()
+            y_flat = y_grid.flatten()
+            
+            # Calculate folded z-coordinates based on fold pattern and slider
+            # Using a simplex pattern that creates a fold along diagonals
+            z_fold = np.zeros_like(x_flat)
+            max_height = 2.0
+            
+            for i in range(len(x_flat)):
+                x, y = x_flat[i], y_flat[i]
+                # Calculate folding height based on position pattern
+                fold_height = max_height * (1 - abs((x/grid_size - y/grid_size)))
+                # Apply the fold percentage
+                z_fold[i] = fold_height * fold_factor
+            
+            # Color points based on height
+            colors = [f'rgb({int(50+150*z/max_height)}, {int(100+100*z/max_height)}, {int(200)})'
+                     for z in z_fold]
+            
+            # Plot points in 3D
+            fig.add_trace(go.Scatter3d(
+                x=x_flat, y=y_flat, z=z_fold,
+                mode='markers',
+                marker=dict(
+                    size=8,
+                    color=colors,
+                    opacity=0.8
+                ),
+                name='Folding Points'
+            ))
+            
+            # Add grid lines showing the folding pattern
+            for i in range(grid_size + 1):
+                # Horizontal grid lines
+                x_line = x_grid[i]
+                y_line = y_grid[i]
+                z_line = np.zeros(grid_size + 1)
+                for j in range(grid_size + 1):
+                    idx = i * (grid_size + 1) + j
+                    z_line[j] = z_fold[idx]
+                
+                fig.add_trace(go.Scatter3d(
+                    x=x_line, y=y_line, z=z_line,
+                    mode='lines',
+                    line=dict(color='rgba(100, 100, 100, 0.8)', width=3),
+                    showlegend=False
+                ))
+                
+                # Vertical grid lines
+                x_line = x_grid[:,i]
+                y_line = y_grid[:,i]
+                z_line = np.zeros(grid_size + 1)
+                for j in range(grid_size + 1):
+                    idx = j * (grid_size + 1) + i
+                    z_line[j] = z_fold[idx]
+                
+                fig.add_trace(go.Scatter3d(
+                    x=x_line, y=y_line, z=z_line,
+                    mode='lines',
+                    line=dict(color='rgba(100, 100, 100, 0.8)', width=3),
+                    showlegend=False
+                ))
+            
+            # Add diagonal fold line
+            fig.add_trace(go.Scatter3d(
+                x=[0, grid_size],
+                y=[0, grid_size],
+                z=[0, 0],
+                mode='lines',
+                line=dict(color='rgba(255, 0, 0, 0.9)', width=4),
+                name='Primary Fold Line'
+            ))
+            
+            # Add information flow arrows where tensor operations happen
+            if fold_factor > 0.3:
+                # Only show these when folded enough to be visible
+                for i in range(1, grid_size, 2):
+                    for j in range(1, grid_size, 2):
+                        idx = i * (grid_size + 1) + j
+                        x_start, y_start, z_start = x_flat[idx], y_flat[idx], z_fold[idx]
+                        
+                        # Create an information flow arrow
+                        arrow_length = 0.3 + 0.3 * fold_factor
+                        
+                        fig.add_trace(go.Scatter3d(
+                            x=[x_start, x_start],
+                            y=[y_start, y_start],
+                            z=[z_start, z_start + arrow_length],
+                            mode='lines',
+                            line=dict(color='rgba(0, 255, 0, 0.8)', width=5),
+                            showlegend=(i==1 and j==1),
+                            name='Information Flow'
+                        ))
+            
+            # Configure layout
+            fig.update_layout(
+                title=f"Origami Folding Process: {fold_percent}% Complete",
+                scene=dict(
+                    xaxis_title="X (Matrix Dimension)",
+                    yaxis_title="Y (Matrix Dimension)",
+                    zaxis_title="Z (Tensor Dimension)",
+                    aspectmode='cube',
+                ),
+                margin=dict(l=0, r=0, b=0, t=30),
+                scene_camera=dict(
+                    eye=dict(x=1.5, y=1.5, z=1.2),
+                    up=dict(x=0, y=0, z=1)
+                ),
+                height=500
+            )
+            
+            return fig
+        
+        # Display the folding demonstration
+        folding_fig = create_folding_demo(fold_percent)
+        st.plotly_chart(folding_fig, use_container_width=True)
+        
+        # Explanation of the connection between the image and tensor origami concepts
+        st.markdown("""
+        The fractal spin network shown above serves as the foundation for our tensor origami system, illustrating:
+        
+        1. **2D to 3D Transformation**: Just as the fractal pattern shows transformations across dimensions,
+           our tensor origami system folds 2D matrices into higher-dimensional tensor structures
+        
+        2. **Information Pathways**: The network connections visible in the fractal represent the fold lines
+           in our origami system that define information flow paths
+        
+        3. **Node Intersections**: Where lines meet in the fractal network, computational nodes form in our
+           tensor system, creating interconnection points for data processing
+        
+        4. **Geometric Encoding**: The geometric patterns showcase how multi-dimensional data can be
+           represented through carefully designed spatial relationships
+        """)
         
         with st.expander("How is origami related to our tensor system?"):
             st.markdown("""
