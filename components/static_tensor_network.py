@@ -1519,21 +1519,34 @@ def render_static_tensor_network():
             # Get stats safely
             stats = cache.get_cache_statistics()
             
-            # Calculate system health score (weighted average of key metrics)
+            # Calculate system health score based on real-world mathematical expectations
             try:
+                # Core performance ratios
                 path_hit = stats.get("path_hit_ratio", 0.5)
-                node_hit = stats.get("node_hit_count", 0) / max(1, stats.get("total_node_requests", 1))
+                node_hit = stats.get("node_hit_ratio", stats.get("node_hit_count", 0) / max(1, stats.get("total_node_requests", 1)))
+                babel_cache_rate = stats.get("babel_cache_rate", 0.3)
+                
+                # Enhanced mathematical metrics
                 confidence = stats.get("average_confidence", 0.5)
                 checkpoint_efficiency = stats.get("checkpoint_efficiency", 0.5)
                 network_stability = stats.get("network_stability", 0.5)
+                convergence_density = stats.get("convergence_density", 0.4)
+                error_correction_rate = stats.get("error_correction_rate", 0.5)
                 
-                # Calculate weighted health score
+                # System resource utilization
+                memory_usage = stats.get("memory_usage", 0)
+                memory_efficiency = min(1.0, 50.0 / max(1.0, memory_usage)) if memory_usage > 0 else 0.7
+                
+                # Calculate weighted health score with real-world mathematical significance
                 health_score = (
-                    path_hit * 0.25 +
-                    node_hit * 0.2 +
-                    confidence * 0.2 +
-                    checkpoint_efficiency * 0.15 +
-                    network_stability * 0.2
+                    path_hit * 0.15 +                 # Path cache efficiency
+                    node_hit * 0.10 +                 # Node cache efficiency
+                    babel_cache_rate * 0.10 +         # Library of Babel integration efficiency
+                    confidence * 0.15 +               # Path reliability
+                    checkpoint_efficiency * 0.15 +    # Log(n) access efficiency
+                    network_stability * 0.15 +        # Gradient field stability
+                    convergence_density * 0.10 +      # Optimal convergence point distribution
+                    error_correction_rate * 0.10      # Error correction capability
                 )
                 
                 # Display health score with color-coded gauge
@@ -1593,13 +1606,16 @@ def render_static_tensor_network():
                 # System assessment and recommendations
                 st.markdown("### Performance Analysis and Recommendations")
                 
-                # Find strongest and weakest areas
+                # Find strongest and weakest areas with comprehensive metrics
                 metrics = {
                     "Path Hit Ratio": path_hit,
                     "Node Hit Ratio": node_hit,
+                    "Babel Cache Rate": babel_cache_rate,
                     "Average Confidence": confidence,
                     "Checkpoint Efficiency": checkpoint_efficiency,
-                    "Network Stability": network_stability
+                    "Network Stability": network_stability,
+                    "Convergence Density": convergence_density,
+                    "Error Correction Rate": error_correction_rate
                 }
                 
                 # Sort metrics by value
@@ -1650,6 +1666,21 @@ def render_static_tensor_network():
                         recommendations.append(
                             "**Improve Gradient Field Stability**: Increase the number of convergence points "
                             "and implement gradient smoothing in regions with high turbulence."
+                        )
+                    elif area == "Babel Cache Rate" and value < 0.7:
+                        recommendations.append(
+                            "**Optimize Babel Hash Cache**: Improve the hash generation algorithm and "
+                            "increase the dimensionality of the hash space for better cache hit rates."
+                        )
+                    elif area == "Convergence Density" and value < 0.7:
+                        recommendations.append(
+                            "**Improve Convergence Point Distribution**: Add more convergence points in "
+                            "high-gradient regions and optimize their distribution using adaptive placement."
+                        )
+                    elif area == "Error Correction Rate" and value < 0.7:
+                        recommendations.append(
+                            "**Enhance Error Correction**: Implement more aggressive error detection "
+                            "and use higher-order Chebyshev polynomials for error correction."
                         )
                 
                 if not recommendations:
