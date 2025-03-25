@@ -33,6 +33,7 @@ from components.state_space_monitor import render_state_space_monitor  # Add sta
 from components.serial_framework_demo import render_serial_framework_demo  # Add serial framework demo component
 from components.static_tensor_network import render_static_tensor_network  # Add static tensor network component
 from components.quantum_tutorial import render_quantum_tutorial  # Add playful quantum tutorial component
+from components.byzantine_network_visualizer import render_byzantine_network  # Add Byzantine fault-tolerant network
 # AI assistant removed per user request
 
 
@@ -134,6 +135,9 @@ def main():
             st.session_state.active_tab = "Serial Framework"
         if st.sidebar.button("📊 Static Tensor Network", key="nav_tensor"):
             st.session_state.active_tab = "Static Tensor Network"
+        if st.sidebar.button("🔀 Byzantine Network", key="nav_byzantine"):
+            st.session_state.active_tab = "Byzantine Network"
+            st.sidebar.info("NEW! Byzantine fault-tolerant Chebyshev interpolation system")
 
         # System & Analysis section
         st.sidebar.markdown("### System & Analysis")
@@ -223,6 +227,8 @@ def main():
             render_serial_framework_demo()
         elif st.session_state.active_tab == "Static Tensor Network":
             render_static_tensor_network()
+        elif st.session_state.active_tab == "Byzantine Network":
+            render_byzantine_network()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
