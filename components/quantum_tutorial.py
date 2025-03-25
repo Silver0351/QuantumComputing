@@ -150,63 +150,72 @@ def create_bloch_sphere_metaphor():
     
     return fig
 
-def create_superposition_animation():
-    """Create a superposition animation using water wave metaphor"""
-    # Create figure and axis
-    fig, ax = plt.subplots(figsize=(10, 6))
+def create_superposition_waves_static():
+    """Create static wave visualization instead of animation to avoid BytesIO issues"""
+    # Create a static representation of waves
+    x = np.linspace(0, 10, 1000)
+    
+    # Generate multiple frames and combine them
+    fig, axs = plt.subplots(3, 1, figsize=(10, 8))
     plt.close()  # Close the figure to prevent display
     
-    # Create empty line objects
-    line1, = ax.plot([], [], lw=2, color='#3498db')
-    line2, = ax.plot([], [], lw=2, color='#e74c3c')
-    line3, = ax.plot([], [], lw=3, color='#2ecc71')
+    # Frame 1 - Initial waves
+    # First wave - |0⟩
+    y1_1 = np.sin(x) * 0.8
+    # Second wave - |1⟩
+    y2_1 = 0.5 * np.sin(2 * x)
+    # Combined wave - |ψ⟩ (superposition)
+    y3_1 = y1_1 + y2_1
     
-    # Set up the plot
-    ax.set_xlim(0, 10)
-    ax.set_ylim(-2.5, 2.5)
-    ax.set_xlabel('Space')
-    ax.set_ylabel('Amplitude')
-    ax.set_title('Quantum Superposition: Wave Metaphor')
-    ax.grid(True)
+    # Frame 2 - Intermediate phase
+    # First wave - |0⟩  
+    y1_2 = np.sin(x - 0.5) * 0.9
+    # Second wave - |1⟩
+    y2_2 = 0.5 * np.sin(2 * x - 0.7) * 0.8
+    # Combined wave - |ψ⟩ (superposition)
+    y3_2 = y1_2 + y2_2
     
-    # Add legend
-    ax.legend(['Wave 1 (|0⟩)', 'Wave 2 (|1⟩)', 'Combined Wave (|ψ⟩)'])
+    # Frame 3 - Different phase
+    # First wave - |0⟩
+    y1_3 = np.sin(x - 1.0)
+    # Second wave - |1⟩
+    y2_3 = 0.5 * np.sin(2 * x - 1.4) * 0.7
+    # Combined wave - |ψ⟩ (superposition)
+    y3_3 = y1_3 + y2_3
     
-    # Function to initialize the animation
-    def init():
-        line1.set_data([], [])
-        line2.set_data([], [])
-        line3.set_data([], [])
-        return line1, line2, line3
+    # Plot waves on separate subplots
+    axs[0].plot(x, y1_1, color='#3498db', linewidth=2)
+    axs[0].plot(x, y2_1, color='#e74c3c', linewidth=2)
+    axs[0].plot(x, y3_1, color='#2ecc71', linewidth=3)
+    axs[0].set_title('Wave Phase 1')
+    axs[0].set_ylabel('Amplitude')
+    axs[0].grid(True)
+    axs[0].legend(['Wave 1 (|0⟩)', 'Wave 2 (|1⟩)', 'Combined (|ψ⟩)'])
     
-    # Function to update the animation in each frame
-    def animate(i):
-        x = np.linspace(0, 10, 1000)
-        # First wave - |0⟩
-        y1 = np.sin(x - 0.01 * i) * np.cos(0.02 * i)
-        # Second wave - |1⟩
-        y2 = 0.5 * np.sin(2 * x - 0.02 * i) * np.sin(0.01 * i + np.pi/4)
-        # Combined wave - |ψ⟩ (superposition)
-        y3 = y1 + y2
-        
-        line1.set_data(x, y1)
-        line2.set_data(x, y2)
-        line3.set_data(x, y3)
-        return line1, line2, line3
+    axs[1].plot(x, y1_2, color='#3498db', linewidth=2)
+    axs[1].plot(x, y2_2, color='#e74c3c', linewidth=2)
+    axs[1].plot(x, y3_2, color='#2ecc71', linewidth=3)
+    axs[1].set_title('Wave Phase 2')
+    axs[1].set_ylabel('Amplitude')
+    axs[1].grid(True)
     
-    # Create animation
-    anim = animation.FuncAnimation(fig, animate, init_func=init,
-                                  frames=100, interval=50, blit=True)
+    axs[2].plot(x, y1_3, color='#3498db', linewidth=2)
+    axs[2].plot(x, y2_3, color='#e74c3c', linewidth=2)
+    axs[2].plot(x, y3_3, color='#2ecc71', linewidth=3)
+    axs[2].set_title('Wave Phase 3')
+    axs[2].set_xlabel('Space')
+    axs[2].set_ylabel('Amplitude')
+    axs[2].grid(True)
     
-    # Save animation to buffer
+    # Save to buffer
     buffer = BytesIO()
-    anim.save(buffer, writer='pillow', fps=10)
+    plt.savefig(buffer, format='png')
     buffer.seek(0)
     
-    # Convert to base64 for embedding
-    animation_base64 = base64.b64encode(buffer.read()).decode('utf-8')
+    # Convert to base64
+    image_base64 = base64.b64encode(buffer.read()).decode('utf-8')
     
-    return animation_base64
+    return image_base64
 
 def create_entanglement_metaphor():
     """Create a visualization for quantum entanglement using a dance metaphor"""
@@ -733,11 +742,11 @@ def render_quantum_tutorial():
         * Measuring gives |0⟩ with probability |α|² or |1⟩ with probability |β|²
         """)
         
-        # Create wave animation
-        animation_base64 = create_superposition_animation()
+        # Create static wave visualization
+        image_base64 = create_superposition_waves_static()
         st.markdown(f"""
         <figure style='text-align: center;'>
-            <img src="data:image/gif;base64,{animation_base64}" alt="Wave Superposition Animation" style="max-width: 100%;">
+            <img src="data:image/png;base64,{image_base64}" alt="Wave Superposition Visualization" style="max-width: 100%;">
             <figcaption>Quantum superposition as interfering waves</figcaption>
         </figure>
         """, unsafe_allow_html=True)
