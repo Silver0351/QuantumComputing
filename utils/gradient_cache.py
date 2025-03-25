@@ -652,14 +652,55 @@ class GradientCache:
     
     def get_cache_statistics(self) -> Dict[str, Any]:
         """
-        Get comprehensive cache statistics.
+        Get comprehensive cache statistics with enhanced performance metrics.
         
         Returns:
-            Dictionary of statistics
+            Dictionary of statistics including new reliability metrics
         """
         with self._lock:
             # Update average path length and confidence
             self._update_path_stats()
+            
+            # Calculate new metrics
+            checkpoint_efficiency = 0.0
+            network_stability = 0.0
+            
+            # Calculate checkpoint efficiency based on coverage of the network
+            if self.nodes:
+                checkpoints = [node for node in self.nodes.values() if node.is_checkpoint]
+                if checkpoints:
+                    # Calculate average confidence of checkpoint nodes
+                    avg_checkpoint_confidence = sum(node.confidence for node in checkpoints) / len(checkpoints)
+                    
+                    # Calculate coverage based on distance between checkpoints
+                    if len(checkpoints) > 1:
+                        # Simplified calculation based on nearest checkpoint distances
+                        avg_min_distance = 0.0
+                        for node in self.nodes.values():
+                            if not node.is_checkpoint:
+                                distances = [np.linalg.norm(node.position - cp.position) for cp in checkpoints]
+                                avg_min_distance += min(distances)
+                        
+                        avg_min_distance /= max(1, len(self.nodes) - len(checkpoints))
+                        max_distance = np.sqrt(3)  # Maximum distance in a normalized 3D cube
+                        distance_ratio = 1.0 - (avg_min_distance / max_distance)
+                        
+                        # Combine measures for checkpoint efficiency
+                        checkpoint_efficiency = 0.7 * avg_checkpoint_confidence + 0.3 * distance_ratio
+                    else:
+                        checkpoint_efficiency = avg_checkpoint_confidence
+                
+                # Calculate network stability based on convergence points and path confidence
+                convergence_points = [node for node in self.nodes.values() if node.is_convergence_point]
+                if convergence_points:
+                    # Average convergence value of convergence points
+                    avg_convergence = sum(node.convergence_value for node in convergence_points) / len(convergence_points)
+                    
+                    # Combine with path confidence for network stability
+                    path_confidence = self.stats.get("average_confidence", 0.8)
+                    network_stability = 0.6 * avg_convergence + 0.4 * path_confidence
+                else:
+                    network_stability = self.stats.get("average_confidence", 0.8) * 0.8  # Penalty for no convergence points
             
             # Add current cache sizes
             stats = dict(self.stats)  # Create a copy
@@ -670,6 +711,8 @@ class GradientCache:
                 "path_hit_ratio": stats["path_hit_count"] / max(1, stats["total_path_requests"]),
                 "node_hit_ratio": stats["node_hit_count"] / max(1, stats["total_node_requests"]),
                 "babel_indices_count": len(self.babel_indices),
+                "checkpoint_efficiency": checkpoint_efficiency,
+                "network_stability": network_stability,
             })
             
             return stats
