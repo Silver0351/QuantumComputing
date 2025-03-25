@@ -1519,22 +1519,20 @@ def render_quantum_tutorial():
         * Information flows along fold lines (tensor indices)
         """)
         
-        # Display reference visuals beside tensor origami visualization
-        st.markdown("### Quantum & Fractal Representation Examples")
+        # Display both visualizations side by side
+        st.markdown("### Quantum & Tensor Representation Examples")
         
         col1, col2 = st.columns(2)
         
         with col1:
-            # Display user-provided reference images
+            # Display reference image
             st.image("assets/fractal_spin_network.png")
             st.markdown("""
-            **Left**: Fractal Crystalline Structure - Multi-dimensional data encoding patterns
-            
-            **Right**: Quantum Spin Network Mapping - State connections and interactions
+            **Fractal Spin Network**: Multi-dimensional quantum data encoding patterns showing state connections and interactions
             """)
             
             st.markdown("""
-            These visualizations demonstrate:
+            This visualization demonstrates:
             - Geometric encoding of multi-dimensional data
             - Network connections between quantum states
             - Complex interaction patterns in quantum networks
