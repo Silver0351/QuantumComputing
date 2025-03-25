@@ -1064,8 +1064,9 @@ def render_quantum_holographic_processing():
         st.plotly_chart(recon_fig, use_container_width=True)
         
         st.markdown("""
-        The visualization clearly demonstrates that even with just 30% of the holographic medium,
-        the system can reconstruct a quantum state with over 80% fidelity to the original. This remarkable
+        The visualization demonstrates the holographic property that larger fragments produce higher fidelity 
+        reconstructions. With a 70% fragment, we achieve over 90% similarity to the original state, while even
+        with just a 30% fragment, we can still reconstruct with about 60% fidelity. This remarkable
         property is central to quantum holographic computing and enables several critical capabilities:
         
         1. **Fault-Tolerant Computing**: The system can continue to function effectively even if
