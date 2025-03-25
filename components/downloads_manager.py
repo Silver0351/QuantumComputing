@@ -16,9 +16,9 @@ def create_python_package():
     """Creates a self-initializing Python package for ESP32 tonal compression benchmarking with Quantum-Tonal Binary Encoding"""
     try:
         buffer = io.BytesIO()
-        # Update to latest build version with complete AI Assistant removal
-        build_version = "3.6.0" 
-        build_date = "March 23, 2025"
+        # Update to latest build version with Serial Framework improvements
+        build_version = "4.1.0" 
+        build_date = "March 25, 2025"
         with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
             # Add ESP32 benchmark and diagnostic files
             zf.writestr("LilyGoTester.ino", """
@@ -4116,7 +4116,7 @@ def render_downloads_section():
             st.download_button(
                 "Download Python Package",
                 data=st.session_state.scan_results['packages']['python'],
-                file_name="multi_dim_tonal_benchmark_v3.6.0.py",
+                file_name="multi_dim_tonal_benchmark_v4.1.0.py",
                 mime="application/x-python",
                 key="python_download",
                 use_container_width=True
@@ -4137,7 +4137,7 @@ def render_downloads_section():
             st.download_button(
                 "Download Windows Package",
                 data=st.session_state.scan_results['packages']['windows'],
-                file_name="multi_dim_tonal_benchmark_v3.6.0.bat",
+                file_name="multi_dim_tonal_benchmark_v4.1.0.bat",
                 mime="application/x-bat",
                 key="windows_download",
                 use_container_width=True
@@ -4158,7 +4158,7 @@ def render_downloads_section():
             st.download_button(
                 "Download ISO Image",
                 data=st.session_state.scan_results['packages']['iso'],
-                file_name="multi_dim_tonal_benchmark_v3.6.0.iso",
+                file_name="multi_dim_tonal_benchmark_v4.1.0.iso",
                 mime="application/x-iso9660-image",
                 key="iso_download",
                 use_container_width=True
