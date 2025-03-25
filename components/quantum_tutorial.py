@@ -496,7 +496,7 @@ def create_gradient_network_metaphor():
         y=checkpoint_y,
         z=checkpoint_z,
         mode='markers+text',
-        marker=dict(size=10, color=[p[1] for p in checkpoints], symbol='star'),
+        marker=dict(size=10, color=[p[1] for p in checkpoints], symbol='diamond'),
         text=[p[2] for p in checkpoints],
         name="Checkpoints"
     ))
@@ -628,7 +628,7 @@ def create_library_metaphor():
         y=[p[1] for p in search_path],
         mode='lines+markers',
         line=dict(color='#3498db', width=3),
-        marker=dict(size=8, symbol='star'),
+        marker=dict(size=8, symbol='circle'),
         name='Babel Hash Path',
         showlegend=True
     ))
