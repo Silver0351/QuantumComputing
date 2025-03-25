@@ -32,7 +32,9 @@ class MetricsManager:
             self.cursor = self.conn.cursor()
         except Exception as e:
             logger.error(f"Database connection failed: {str(e)}")
-            raise
+            # Don't raise, just set conn and cursor to None
+            self.conn = None
+            self.cursor = None
 
     def get_quantum_metrics(self) -> Dict:
         """Get quantum-specific performance metrics"""
