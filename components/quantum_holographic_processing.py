@@ -331,8 +331,7 @@ def create_holographic_film_visualization(holographic_state: QuantumHolographicS
         colorscale='Viridis',  # Use a perceptually uniform colorscale
         showscale=True,
         colorbar=dict(
-            title="Amplitude",
-            titleside="right"
+            title="Amplitude"
         )
     ))
     
@@ -350,7 +349,6 @@ def create_holographic_film_visualization(holographic_state: QuantumHolographicS
         ),
         colorbar=dict(
             title="Phase",
-            titleside="right",
             x=1.1,
             len=0.8
         ),
