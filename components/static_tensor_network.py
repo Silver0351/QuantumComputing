@@ -652,7 +652,7 @@ def create_babel_integration_visualization(cache):
 
 def create_node_statistics_table(cache):
     """
-    Create a table of node statistics
+    Create a table of node statistics with enhanced error handling
     
     Args:
         cache: GradientCache instance
@@ -663,25 +663,40 @@ def create_node_statistics_table(cache):
     # Collect node statistics
     data = []
     
-    for node_hash, node in cache.nodes.items():
-        if node.is_checkpoint or node.is_convergence_point:
-            row = {
-                "Hash": node_hash[:8] + "...",
-                "Type": "Checkpoint" if node.is_checkpoint else "Regular",
-                "Convergence": f"{node.convergence_value:.3f}" if node.is_convergence_point else "N/A",
-                "Visits": node.visited_count,
-                "Neighbors": len(node.neighbors),
-                "Babel Indices": len(node.babel_indices)
-            }
-            data.append(row)
+    try:
+        for node_hash, node in cache.nodes.items():
+            if node.is_checkpoint or node.is_convergence_point:
+                # Use getattr with default fallback for safety
+                visited_count = getattr(node, 'visited_count', 0)
+                
+                row = {
+                    "Hash": node_hash[:8] + "...",
+                    "Type": "Checkpoint" if node.is_checkpoint else "Regular",
+                    "Convergence": f"{node.convergence_value:.3f}" if node.is_convergence_point else "N/A",
+                    "Visits": visited_count,
+                    "Neighbors": len(getattr(node, 'neighbors', [])),
+                    "Babel Indices": len(getattr(node, 'babel_indices', []))
+                }
+                data.append(row)
+        
+        # Create DataFrame (with error handling for empty data)
+        if not data:
+            # Return empty DataFrame with correct columns if no data
+            return pd.DataFrame(columns=["Hash", "Type", "Convergence", "Visits", "Neighbors", "Babel Indices"])
+        
+        df = pd.DataFrame(data)
+        
+        # Sort by visits (with error handling)
+        if "Visits" in df.columns:
+            df = df.sort_values("Visits", ascending=False)
+        
+        return df.head(10)  # Show top 10
     
-    # Create DataFrame
-    df = pd.DataFrame(data)
-    
-    # Sort by visits
-    df = df.sort_values("Visits", ascending=False)
-    
-    return df.head(10)  # Show top 10
+    except Exception as e:
+        # Fallback in case of any error
+        st.warning(f"Error displaying node statistics: {str(e)}")
+        # Return minimal dataframe rather than failing
+        return pd.DataFrame({"Hash": ["N/A"], "Type": ["N/A"], "Visits": [0]})
 
 
 def render_static_tensor_network():
