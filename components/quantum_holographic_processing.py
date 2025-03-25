@@ -1020,7 +1020,7 @@ def render_quantum_holographic_processing():
                     node_count=MAX_NODES,
                     recursion_depth=RECURSION_DEPTH
                 )
-                st.experimental_rerun()
+                st.rerun()
     
     with col2:
         st.metric(
