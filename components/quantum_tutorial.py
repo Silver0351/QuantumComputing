@@ -600,6 +600,247 @@ def create_gradient_network_metaphor():
     
     return fig
 
+def create_tensor_origami():
+    """Create an interactive origami-based visualization for tensor folding metaphor"""
+    # Create figure
+    fig = go.Figure()
+    
+    # Define the 2D folding pattern (unfolded state)
+    # This represents a 2D origami pattern that folds into a 3D tensor structure
+    
+    # Base square grid
+    grid_size = 5
+    x_flat = []
+    y_flat = []
+    z_flat = []
+    colors_flat = []
+    
+    # Create the 2D folding pattern with crease lines
+    for i in range(grid_size + 1):
+        for j in range(grid_size + 1):
+            x_flat.append(i)
+            y_flat.append(j)
+            z_flat.append(0)
+            # Color the vertices based on their position (tensor indices)
+            colors_flat.append(f'rgb({30+40*i}, {100+25*j}, {180})')
+    
+    # Add the 2D pattern (flat sheet)
+    fig.add_trace(go.Scatter3d(
+        x=x_flat,
+        y=y_flat, 
+        z=z_flat,
+        mode='markers',
+        marker=dict(
+            size=6,
+            color=colors_flat,
+            opacity=0.8
+        ),
+        name='2D Folding Pattern'
+    ))
+    
+    # Create grid lines for the 2D pattern (creases)
+    for i in range(grid_size + 1):
+        # Horizontal lines
+        x_line = [0, grid_size]
+        y_line = [i, i]
+        z_line = [0, 0]
+        fig.add_trace(go.Scatter3d(
+            x=x_line, 
+            y=y_line, 
+            z=z_line,
+            mode='lines',
+            line=dict(color='rgba(100, 100, 100, 0.4)', width=2, dash='dot'),
+            showlegend=False
+        ))
+        
+        # Vertical lines
+        x_line = [i, i]
+        y_line = [0, grid_size]
+        z_line = [0, 0]
+        fig.add_trace(go.Scatter3d(
+            x=x_line, 
+            y=y_line, 
+            z=z_line,
+            mode='lines',
+            line=dict(color='rgba(100, 100, 100, 0.4)', width=2, dash='dot'),
+            showlegend=False
+        ))
+    
+    # Add diagonal fold lines that indicate how it would fold up
+    fig.add_trace(go.Scatter3d(
+        x=[0, grid_size],
+        y=[0, grid_size],
+        z=[0, 0],
+        mode='lines',
+        line=dict(color='rgba(255, 0, 0, 0.7)', width=3),
+        name='Primary Fold Line'
+    ))
+    
+    fig.add_trace(go.Scatter3d(
+        x=[0, grid_size],
+        y=[grid_size, 0],
+        z=[0, 0],
+        mode='lines',
+        line=dict(color='rgba(0, 0, 255, 0.7)', width=3),
+        name='Secondary Fold Line'
+    ))
+    
+    # Now create the partially folded 3D version
+    # This shows the same pattern but folded into 3D space
+    x_folded = []
+    y_folded = []
+    z_folded = []
+    colors_folded = []
+    
+    # Create a mapping between 2D points and their 3D folded positions
+    # This mimics the folding process from 2D to 3D
+    fold_height = 2.5  # Maximum height of the fold
+    
+    for i in range(grid_size + 1):
+        for j in range(grid_size + 1):
+            # Calculate fold height based on position
+            # This creates a tent-like 3D structure from the 2D sheet
+            fold_factor = 1 - abs((i - j) / grid_size)
+            fold_z = fold_height * fold_factor * (1 - abs(i/grid_size - 0.5) - abs(j/grid_size - 0.5))
+            
+            # Apply a transformation that creates a 3D tensor structure
+            x_folded.append(i)
+            y_folded.append(j)
+            z_folded.append(fold_z)
+            colors_folded.append(f'rgb({30+40*i}, {100+25*j}, {180+40*int(fold_z)})')
+    
+    # Add the 3D folded structure
+    fig.add_trace(go.Scatter3d(
+        x=x_folded,
+        y=y_folded, 
+        z=z_folded,
+        mode='markers',
+        marker=dict(
+            size=6,
+            color=colors_folded,
+            opacity=0.8
+        ),
+        name='3D Tensor Structure'
+    ))
+    
+    # Connect points in the 3D structure to show the folded grid
+    for i in range(grid_size + 1):
+        # Horizontal folded lines
+        x_points = []
+        y_points = []
+        z_points = []
+        for j in range(grid_size + 1):
+            idx = i * (grid_size + 1) + j
+            x_points.append(x_folded[idx])
+            y_points.append(y_folded[idx])
+            z_points.append(z_folded[idx])
+        
+        fig.add_trace(go.Scatter3d(
+            x=x_points, 
+            y=y_points, 
+            z=z_points,
+            mode='lines',
+            line=dict(color='rgba(100, 100, 100, 0.4)', width=1),
+            showlegend=False
+        ))
+        
+        # Vertical folded lines
+        x_points = []
+        y_points = []
+        z_points = []
+        for j in range(grid_size + 1):
+            idx = j * (grid_size + 1) + i
+            x_points.append(x_folded[idx])
+            y_points.append(y_folded[idx])
+            z_points.append(z_folded[idx])
+        
+        fig.add_trace(go.Scatter3d(
+            x=x_points, 
+            y=y_points, 
+            z=z_points,
+            mode='lines',
+            line=dict(color='rgba(100, 100, 100, 0.4)', width=1),
+            showlegend=False
+        ))
+    
+    # Add arrows to show information flow in the tensor network
+    arrow_scale = 0.7
+    for i in range(1, grid_size, 2):
+        for j in range(1, grid_size, 2):
+            # Get 3D coordinates for this point
+            idx = i * (grid_size + 1) + j
+            x_start, y_start, z_start = x_folded[idx], y_folded[idx], z_folded[idx]
+            
+            # Create arrows in different directions to show tensor connections
+            for direction in [(1, 0), (0, 1), (1, 1), (-1, 1)]:
+                dx, dy = direction
+                end_i, end_j = i + dx, j + dy
+                
+                # Skip if out of bounds
+                if end_i < 0 or end_i > grid_size or end_j < 0 or end_j > grid_size:
+                    continue
+                
+                end_idx = end_i * (grid_size + 1) + end_j
+                x_end, y_end, z_end = x_folded[end_idx], y_folded[end_idx], z_folded[end_idx]
+                
+                # Create an arrow
+                fig.add_trace(go.Scatter3d(
+                    x=[x_start, x_start + arrow_scale*(x_end-x_start)],
+                    y=[y_start, y_start + arrow_scale*(y_end-y_start)],
+                    z=[z_start, z_start + arrow_scale*(z_end-z_start)],
+                    mode='lines',
+                    line=dict(
+                        color='rgba(255, 165, 0, 0.8)',
+                        width=4
+                    ),
+                    showlegend=False
+                ))
+    
+    # Add annotations to explain the relation between 2D and 3D
+    fig.add_trace(go.Scatter3d(
+        x=[grid_size/2],
+        y=[grid_size/2],
+        z=[0],
+        mode='text',
+        text=["2D Matrix Representation"],
+        textfont=dict(size=12),
+        showlegend=False
+    ))
+    
+    fig.add_trace(go.Scatter3d(
+        x=[grid_size/2],
+        y=[grid_size/2],
+        z=[fold_height*0.7],
+        mode='text',
+        text=["3D Tensor Network"],
+        textfont=dict(size=12),
+        showlegend=False
+    ))
+    
+    # Set up the layout
+    fig.update_layout(
+        title="Tensor Origami: 2D to 3D Transformation",
+        scene=dict(
+            xaxis_title="X Dimension",
+            yaxis_title="Y Dimension",
+            zaxis_title="Z Dimension (Folded Space)",
+            aspectmode='cube',
+        ),
+        legend=dict(
+            yanchor="top",
+            y=0.99,
+            xanchor="left",
+            x=0.01
+        ),
+        margin=dict(l=0, r=0, b=0, t=30),
+        scene_camera=dict(
+            eye=dict(x=1.5, y=1.5, z=1.2),
+            up=dict(x=0, y=0, z=1)
+        )
+    )
+    
+    return fig
+
 def create_library_metaphor():
     """Create a visualization for the Library of Babel using a library metaphor"""
     # Create a hexagonal library structure
@@ -966,13 +1207,14 @@ def render_quantum_tutorial():
     """, unsafe_allow_html=True)
     
     # Tutorial sections in tabs
-    tutorial_tab1, tutorial_tab2, tutorial_tab3, tutorial_tab4, tutorial_tab5, tutorial_tab6 = st.tabs([
+    tutorial_tab1, tutorial_tab2, tutorial_tab3, tutorial_tab4, tutorial_tab5, tutorial_tab6, tutorial_tab7 = st.tabs([
         "🌎 Quantum States: The Globe Traveler", 
         "🌊 Superposition: Ripples in a Pond",
         "💃 Entanglement: The Synchronized Dance",
         "🏞️ Gradient Networks: Mountain Trails",
         "📚 Library of Babel: Infinite Knowledge",
-        "🧵 String Tensors: Polynomial Gradients"
+        "🧵 String Tensors: Polynomial Gradients",
+        "📐 Tensor Origami: 2D to 3D Mapping"
     ])
     
     # Tab 1: Quantum States as Globe Exploration
@@ -1243,6 +1485,75 @@ def render_quantum_tutorial():
             
             Together, these create a robust system that handles both predictable and unexpected tensor evolution!
             """)
+            
+    # Tab 7: Tensor Origami - 2D to 3D Mapping
+    with tutorial_tab7:
+        st.markdown("""
+        ## Tensor Origami: 2D to 3D Mapping
+        
+        Origami (paper folding) provides a perfect metaphor for how holographic tensor environments work:
+        
+        * A **flat sheet of paper** represents a 2D matrix/tensor
+        * **Folding the paper** transforms it into a 3D structure
+        * **Fold lines** (creases) define how dimensions connect
+        * **Fold patterns** determine the resulting 3D structure
+        
+        In our holographic tensor environment:
+        
+        * **2D matrices** are "folded" into higher-dimensional tensors
+        * **Folding operations** create relationships between dimensions
+        * **Crease patterns** define information pathways
+        * **Fold intersections** create information nodes
+        
+        This transformation allows us to:
+        
+        * Represent complex multi-dimensional data in simpler formats
+        * Create mappings between different dimensional representations
+        * Preserve relationships even when the format changes
+        * Transform data between 2D and 3D representations efficiently
+        
+        #### Mathematical representation:
+        * 2D matrix entries become coordinates in the unfolded state
+        * Fold operations are tensor transformations
+        * The folded state shows tensor rank and interconnections
+        * Information flows along fold lines (tensor indices)
+        """)
+        
+        # Display tensor origami visualization
+        origami_fig = create_tensor_origami()
+        st.plotly_chart(origami_fig, use_container_width=True)
+        
+        with st.expander("How is origami related to our tensor system?"):
+            st.markdown("""
+            In our tensor network and holographic encoding:
+            
+            1. **Dimensional Transformation**: Just as origami transforms 2D paper into 3D structures, our system transforms lower-dimensional data representations into higher-dimensional tensor spaces
+            
+            2. **Preserved Relationships**: The fold lines preserve relationships between points in 2D and 3D space - similarly our system maintains data relationships across dimensional transformations
+            
+            3. **Information Pathways**: The creases in origami become information flow channels in our tensor network
+            
+            4. **Node Creation**: Where fold lines intersect, we create computational nodes in our tensor network
+            
+            5. **Reversible Transformations**: Just as origami can be folded and unfolded, our system can transform data between different dimensional representations without information loss
+            """)
+            
+        with st.expander("Why does this dimensional mapping matter?"):
+            st.markdown("""
+            The origami-like dimensional mapping provides crucial benefits:
+            
+            1. **Computational Efficiency**: Many algorithms work more efficiently in specific dimensional representations
+            
+            2. **Data Compression**: Higher-dimensional relationships can be encoded in lower-dimensional formats
+            
+            3. **Information Density**: The folded structure stores more information in less space
+            
+            4. **Pattern Recognition**: Complex patterns in higher dimensions become visible in the folded structure
+            
+            5. **Gradient Propagation**: Information and gradients flow naturally along the fold lines of our tensor network
+            
+            This approach allows our system to optimize both storage and computation by choosing the most appropriate dimensional representation for each task!
+            """)
     
     # Final section - Putting it all together
     st.markdown("""
@@ -1263,6 +1574,8 @@ def render_quantum_tutorial():
     5. **Library of Babel** (Infinite Library): We use content-addressable hashing for efficient storage and retrieval
     
     6. **String Tensors** (Polynomial Gradients): We represent tensors as interconnected polynomial functions with error correction
+    
+    7. **Tensor Origami** (2D to 3D Mapping): We transform between dimensional representations using origami-inspired folding patterns
     
     Together, these create a powerful system that navigates the complexity of quantum-inspired algorithms with unprecedented efficiency!
     """)
