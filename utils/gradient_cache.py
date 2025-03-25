@@ -552,7 +552,7 @@ class GradientCache:
                         state_sum += state
                     count += 1
             
-            if count > 0:
+            if count > 0 and state_sum is not None:
                 return state_sum / count
             
             return None
@@ -1358,7 +1358,7 @@ class GradientCache:
         
         return time_periods
     
-    def _find_distributed_nodes(self, count: int, exclude: Set[str] = None) -> List[str]:
+    def _find_distributed_nodes(self, count: int, exclude: Optional[Set[str]] = None) -> List[str]:
         """
         Find well-distributed nodes across the state space.
         
@@ -1372,7 +1372,8 @@ class GradientCache:
         if count <= 0 or not self.nodes:
             return []
         
-        exclude = exclude or set()
+        if exclude is None:
+            exclude = set()
         
         # Get all node positions and hashes
         positions = []
