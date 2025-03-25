@@ -275,13 +275,17 @@ class QuantumHolographicState:
     
     def _calculate_entropy(self, state: np.ndarray) -> float:
         """
-        Calculate the von Neumann entropy of a quantum state
+        Calculate the normalized von Neumann entropy of a quantum state
         
         The von Neumann entropy for a pure quantum state should theoretically be zero,
         but we calculate it using the eigenvalues of the density matrix to account for
         mixed states that may arise from decoherence or partial measurements.
         
         S(ρ) = -Tr(ρ log ρ) where ρ is the density matrix
+        
+        We normalize this by dividing by log2(d) so the result is between 0 and 1,
+        where 0 indicates a pure state and 1 indicates a maximally mixed state.
+        This normalization makes it easier to compare with other metrics.
         """
         # Calculate probabilities (measurement outcomes)
         probabilities = np.abs(state) ** 2
@@ -292,9 +296,18 @@ class QuantumHolographicState:
         # Avoid log(0) errors by filtering out zero probabilities
         probabilities = probabilities[probabilities > 1e-10]
         
-        # For a pure state with perfect coherence, entropy should be 0
-        # For a maximally mixed state, entropy should be log(d) where d is state dimension
-        return -np.sum(probabilities * np.log2(probabilities))
+        # Calculate raw entropy
+        raw_entropy = -np.sum(probabilities * np.log2(probabilities))
+        
+        # Normalize to [0,1] by dividing by log2(d) where d is dimension
+        # This makes a maximally mixed state have entropy 1.0
+        max_entropy = np.log2(len(state))
+        if max_entropy > 0:
+            normalized_entropy = raw_entropy / max_entropy
+        else:
+            normalized_entropy = 0.0
+            
+        return normalized_entropy
     
     def _calculate_similarity(self, state1: np.ndarray, state2: np.ndarray) -> float:
         """
@@ -561,26 +574,57 @@ def create_quantum_classical_bridge_visualization(holographic_state: QuantumHolo
     op_names = list(all_results.keys())
     metrics = ["average_amplitude", "phase_coherence", "entropy", "similarity_to_primary"]
     
-    # Prepare data for plotting
+    # Prepare data for plotting with distinct colors and improved styling
+    # Define standard, distinguishable colors for the metrics
+    metric_colors = {
+        "average_amplitude": "rgba(33, 150, 243, 0.8)",   # Blue
+        "phase_coherence": "rgba(76, 175, 80, 0.8)",      # Green
+        "entropy": "rgba(156, 39, 176, 0.8)",             # Purple
+        "similarity_to_primary": "rgba(233, 30, 99, 0.8)"  # Pink
+    }
+    
+    # Custom names for better understanding
+    metric_display_names = {
+        "average_amplitude": "Average Amplitude",
+        "phase_coherence": "Phase Coherence",
+        "entropy": "Normalized Entropy",
+        "similarity_to_primary": "Similarity To Primary"
+    }
+    
     for metric in metrics:
         values = [all_results[op][metric] for op in op_names]
         
-        # Add bar for each metric
+        # Add bar for each metric with consistent colors
         fig.add_trace(go.Bar(
             x=op_names,
             y=values,
-            name=metric.replace("_", " ").title(),
+            name=metric_display_names[metric],
+            marker_color=metric_colors[metric],
             text=[f"{v:.3f}" for v in values],
             textposition="auto"
         ))
     
-    # Layout
+    # Enhanced layout with better spacing and fixed Y-axis range
     fig.update_layout(
         title="Quantum-Classical Bridge: Results by Operation Type",
         xaxis_title="Quantum Operation",
-        yaxis_title="Metric Value",
+        yaxis_title="Metric Value (Normalized 0-1 Scale)",
         barmode="group",
-        height=500
+        height=550,
+        bargap=0.2,
+        bargroupgap=0.1,
+        yaxis=dict(
+            range=[0, 1.05],  # Fix y-axis to 0-1 range with a small margin
+            tickformat=".2f"   # Show 2 decimal places
+        ),
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.02,
+            xanchor="right",
+            x=1
+        ),
+        margin=dict(t=80, b=60, l=60, r=20)
     )
     
     return fig
