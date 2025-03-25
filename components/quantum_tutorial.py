@@ -1519,9 +1519,32 @@ def render_quantum_tutorial():
         * Information flows along fold lines (tensor indices)
         """)
         
-        # Display tensor origami visualization
-        origami_fig = create_tensor_origami()
-        st.plotly_chart(origami_fig, use_container_width=True)
+        # Display reference visuals beside tensor origami visualization
+        st.markdown("### Quantum & Fractal Representation Examples")
+        
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            # Display user-provided reference images
+            st.image("assets/fractal_spin_network.png")
+            st.markdown("""
+            **Left**: Fractal Crystalline Structure - Multi-dimensional data encoding patterns
+            
+            **Right**: Quantum Spin Network Mapping - State connections and interactions
+            """)
+            
+            st.markdown("""
+            These visualizations demonstrate:
+            - Geometric encoding of multi-dimensional data
+            - Network connections between quantum states
+            - Complex interaction patterns in quantum networks
+            """)
+            
+        with col2:
+            # Display tensor origami visualization
+            origami_fig = create_tensor_origami()
+            st.plotly_chart(origami_fig, use_container_width=True)
+            st.markdown("**Tensor Origami System**: 2D to 3D transformation showing how folding creates dimensional relationships")
         
         with st.expander("How is origami related to our tensor system?"):
             st.markdown("""
