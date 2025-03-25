@@ -34,6 +34,7 @@ from components.serial_framework_demo import render_serial_framework_demo  # Add
 from components.static_tensor_network import render_static_tensor_network  # Add static tensor network component
 from components.quantum_tutorial import render_quantum_tutorial  # Add playful quantum tutorial component
 from components.byzantine_network_visualizer import render_byzantine_network  # Add Byzantine fault-tolerant network
+from components.quantum_holographic_processing import render_quantum_holographic_processing  # Add quantum holographic processing
 # AI assistant removed per user request
 
 
@@ -138,6 +139,9 @@ def main():
         if st.sidebar.button("🔀 Byzantine Network", key="nav_byzantine"):
             st.session_state.active_tab = "Byzantine Network"
             st.sidebar.info("NEW! Byzantine fault-tolerant Chebyshev interpolation system")
+        if st.sidebar.button("🌌 Quantum Holographic", key="nav_holographic_quantum"):
+            st.session_state.active_tab = "Quantum Holographic"
+            st.sidebar.info("NEW! Quantum holographic processing bridging quantum and classical computing")
 
         # System & Analysis section
         st.sidebar.markdown("### System & Analysis")
@@ -229,6 +233,8 @@ def main():
             render_static_tensor_network()
         elif st.session_state.active_tab == "Byzantine Network":
             render_byzantine_network()
+        elif st.session_state.active_tab == "Quantum Holographic":
+            render_quantum_holographic_processing()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
