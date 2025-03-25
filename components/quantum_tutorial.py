@@ -1,0 +1,905 @@
+"""
+Playful Onboarding Tutorial Component with Interactive Quantum Metaphors
+
+This component provides an engaging, metaphor-driven introduction to quantum computing concepts.
+It uses familiar, everyday metaphors to build intuition for abstract quantum principles.
+"""
+
+import streamlit as st
+import numpy as np
+import plotly.graph_objects as go
+import plotly.express as px
+import matplotlib.pyplot as plt
+from matplotlib import animation
+from matplotlib import colors
+import time
+import random
+from typing import Dict, List, Tuple, Any, Optional
+import base64
+from io import BytesIO
+
+# Helper functions for visualizations
+def get_gradient_color(value, min_val=0, max_val=1, 
+                      start_color=(0, 0, 255), end_color=(255, 0, 0)):
+    """Get color from gradient based on value"""
+    if value <= min_val:
+        return start_color
+    if value >= max_val:
+        return end_color
+    
+    # Calculate interpolation factor
+    factor = (value - min_val) / (max_val - min_val)
+    
+    # Interpolate each color component
+    r = int(start_color[0] + factor * (end_color[0] - start_color[0]))
+    g = int(start_color[1] + factor * (end_color[1] - start_color[1]))
+    b = int(start_color[2] + factor * (end_color[2] - start_color[2]))
+    
+    return (r, g, b)
+
+def rgb_to_hex(rgb):
+    """Convert RGB tuple to hex string"""
+    return f'#{rgb[0]:02x}{rgb[1]:02x}{rgb[2]:02x}'
+
+def create_bloch_sphere_metaphor():
+    """Create a Bloch sphere visualization with everyday metaphor elements"""
+    # Create figure
+    fig = go.Figure()
+    
+    # Create a unit sphere
+    u, v = np.mgrid[0:2*np.pi:20j, 0:np.pi:10j]
+    x = np.cos(u) * np.sin(v)
+    y = np.sin(u) * np.sin(v)
+    z = np.cos(v)
+    
+    # Add sphere
+    fig.add_trace(go.Surface(
+        x=x, y=y, z=z,
+        colorscale=[[0, 'rgba(200, 200, 255, 0.3)'], [1, 'rgba(200, 200, 255, 0.3)']],
+        showscale=False,
+        hoverinfo='none'
+    ))
+    
+    # Add metaphor elements - Earth poles and compass points
+    # North and South poles (quantum basis states |0⟩ and |1⟩)
+    fig.add_trace(go.Scatter3d(
+        x=[0, 0], y=[0, 0], z=[1, -1],
+        mode='markers+text',
+        marker=dict(size=10, color=['#3498db', '#e74c3c']),
+        text=['North (|0⟩)', 'South (|1⟩)'],
+        textposition='bottom center',
+        showlegend=False
+    ))
+    
+    # Equator points (superposition examples)
+    equator_points = [
+        (1, 0, 0, 'East (|+⟩)', '#2ecc71'),
+        (-1, 0, 0, 'West (|-⟩)', '#2ecc71'),
+        (0, 1, 0, 'Front (|i+⟩)', '#9b59b6'),
+        (0, -1, 0, 'Back (|i-⟩)', '#9b59b6')
+    ]
+    
+    fig.add_trace(go.Scatter3d(
+        x=[p[0] for p in equator_points],
+        y=[p[1] for p in equator_points],
+        z=[p[2] for p in equator_points],
+        mode='markers+text',
+        marker=dict(size=8, color=[p[4] for p in equator_points]),
+        text=[p[3] for p in equator_points],
+        textposition='bottom center',
+        showlegend=False
+    ))
+    
+    # Add axes
+    axes_length = 1.3
+    axes = [
+        ([0, axes_length], [0, 0], [0, 0], 'X', '#e74c3c'),
+        ([0, 0], [0, axes_length], [0, 0], 'Y', '#3498db'),
+        ([0, 0], [0, 0], [0, axes_length], 'Z', '#2ecc71')
+    ]
+    
+    for axis in axes:
+        fig.add_trace(go.Scatter3d(
+            x=axis[0], y=axis[1], z=axis[2],
+            mode='lines+text',
+            line=dict(color=axis[4], width=4),
+            text=[None, axis[3]],
+            textposition='top center',
+            showlegend=False
+        ))
+    
+    # Add a sample qubit state as a 'traveler' on the sphere
+    theta, phi = np.pi/4, np.pi/3
+    x_pos = np.sin(theta) * np.cos(phi)
+    y_pos = np.sin(theta) * np.sin(phi)
+    z_pos = np.cos(theta)
+    
+    fig.add_trace(go.Scatter3d(
+        x=[x_pos], y=[y_pos], z=[z_pos],
+        mode='markers+text',
+        marker=dict(size=12, color='#f1c40f', symbol='diamond'),
+        text=['Traveler (Qubit)'],
+        textposition='top center',
+        showlegend=False
+    ))
+    
+    # Add arrow from origin to point
+    fig.add_trace(go.Scatter3d(
+        x=[0, x_pos], y=[0, y_pos], z=[0, z_pos],
+        mode='lines',
+        line=dict(color='#f1c40f', width=5),
+        showlegend=False
+    ))
+    
+    # Layout
+    fig.update_layout(
+        title="The Quantum Globe: Where Your Qubit Can Be Anywhere",
+        width=700,
+        height=700,
+        scene=dict(
+            xaxis_title="X",
+            yaxis_title="Y",
+            zaxis_title="Z",
+            aspectmode='cube',
+            camera=dict(
+                eye=dict(x=1.5, y=1.5, z=1.2)
+            )
+        ),
+        margin=dict(l=0, r=0, b=0, t=30)
+    )
+    
+    return fig
+
+def create_superposition_animation():
+    """Create a superposition animation using water wave metaphor"""
+    # Create figure and axis
+    fig, ax = plt.subplots(figsize=(10, 6))
+    plt.close()  # Close the figure to prevent display
+    
+    # Create empty line objects
+    line1, = ax.plot([], [], lw=2, color='#3498db')
+    line2, = ax.plot([], [], lw=2, color='#e74c3c')
+    line3, = ax.plot([], [], lw=3, color='#2ecc71')
+    
+    # Set up the plot
+    ax.set_xlim(0, 10)
+    ax.set_ylim(-2.5, 2.5)
+    ax.set_xlabel('Space')
+    ax.set_ylabel('Amplitude')
+    ax.set_title('Quantum Superposition: Wave Metaphor')
+    ax.grid(True)
+    
+    # Add legend
+    ax.legend(['Wave 1 (|0⟩)', 'Wave 2 (|1⟩)', 'Combined Wave (|ψ⟩)'])
+    
+    # Function to initialize the animation
+    def init():
+        line1.set_data([], [])
+        line2.set_data([], [])
+        line3.set_data([], [])
+        return line1, line2, line3
+    
+    # Function to update the animation in each frame
+    def animate(i):
+        x = np.linspace(0, 10, 1000)
+        # First wave - |0⟩
+        y1 = np.sin(x - 0.01 * i) * np.cos(0.02 * i)
+        # Second wave - |1⟩
+        y2 = 0.5 * np.sin(2 * x - 0.02 * i) * np.sin(0.01 * i + np.pi/4)
+        # Combined wave - |ψ⟩ (superposition)
+        y3 = y1 + y2
+        
+        line1.set_data(x, y1)
+        line2.set_data(x, y2)
+        line3.set_data(x, y3)
+        return line1, line2, line3
+    
+    # Create animation
+    anim = animation.FuncAnimation(fig, animate, init_func=init,
+                                  frames=100, interval=50, blit=True)
+    
+    # Save animation to buffer
+    buffer = BytesIO()
+    anim.save(buffer, writer='pillow', fps=10)
+    buffer.seek(0)
+    
+    # Convert to base64 for embedding
+    animation_base64 = base64.b64encode(buffer.read()).decode('utf-8')
+    
+    return animation_base64
+
+def create_entanglement_metaphor():
+    """Create a visualization for quantum entanglement using a dance metaphor"""
+    # Creating a figure for synchronized dancers
+    fig = go.Figure()
+    
+    # Time points
+    t = np.linspace(0, 2*np.pi, 30)
+    
+    # Create two dancers (entangled qubits) that move in synchronized patterns
+    # When one spins clockwise, the other spins counter-clockwise
+    x1 = 4 * np.cos(t)
+    y1 = 4 * np.sin(t)
+    
+    x2 = 4 * np.cos(t + np.pi)  # 180 degrees out of phase
+    y2 = 4 * np.sin(t + np.pi)
+    
+    # Create color gradient that changes with position
+    colors1 = [rgb_to_hex(get_gradient_color((i % 15)/15, 
+                                             start_color=(41, 128, 185), 
+                                             end_color=(231, 76, 60))) 
+              for i in range(len(t))]
+    
+    colors2 = [rgb_to_hex(get_gradient_color((i % 15)/15, 
+                                             start_color=(231, 76, 60), 
+                                             end_color=(41, 128, 185))) 
+              for i in range(len(t))]
+    
+    # Add first dancer trace with arrows showing direction
+    for i in range(len(t)-1):
+        fig.add_trace(go.Scatter(
+            x=[x1[i], x1[i+1]], 
+            y=[y1[i], y1[i+1]],
+            mode='lines',
+            line=dict(width=5, color=colors1[i]),
+            showlegend=False
+        ))
+        
+        # Add arrow at every 3rd point
+        if i % 3 == 0:
+            angle = np.arctan2(y1[i+1] - y1[i], x1[i+1] - x1[i])
+            arrow_x = x1[i+1] - 0.4 * np.cos(angle - np.pi/6)
+            arrow_y = y1[i+1] - 0.4 * np.sin(angle - np.pi/6)
+            
+            fig.add_trace(go.Scatter(
+                x=[arrow_x, x1[i+1]], 
+                y=[arrow_y, y1[i+1]],
+                mode='lines',
+                line=dict(width=5, color=colors1[i]),
+                showlegend=False
+            ))
+    
+    # Add second dancer trace with arrows
+    for i in range(len(t)-1):
+        fig.add_trace(go.Scatter(
+            x=[x2[i], x2[i+1]], 
+            y=[y2[i], y2[i+1]],
+            mode='lines',
+            line=dict(width=5, color=colors2[i]),
+            showlegend=False
+        ))
+        
+        # Add arrow at every 3rd point
+        if i % 3 == 0:
+            angle = np.arctan2(y2[i+1] - y2[i], x2[i+1] - x2[i])
+            arrow_x = x2[i+1] - 0.4 * np.cos(angle - np.pi/6)
+            arrow_y = y2[i+1] - 0.4 * np.sin(angle - np.pi/6)
+            
+            fig.add_trace(go.Scatter(
+                x=[arrow_x, x2[i+1]], 
+                y=[arrow_y, y2[i+1]],
+                mode='lines',
+                line=dict(width=5, color=colors2[i]),
+                showlegend=False
+            ))
+    
+    # Add dancers as markers
+    fig.add_trace(go.Scatter(
+        x=[x1[-1]], y=[y1[-1]],
+        mode='markers+text',
+        marker=dict(size=15, color='#3498db', symbol='circle'),
+        text=['Dancer A'],
+        textposition='top center',
+        name='Qubit A'
+    ))
+    
+    fig.add_trace(go.Scatter(
+        x=[x2[-1]], y=[y2[-1]],
+        mode='markers+text',
+        marker=dict(size=15, color='#e74c3c', symbol='circle'),
+        text=['Dancer B'],
+        textposition='top center',
+        name='Qubit B'
+    ))
+    
+    # Add invisible connecting line to show relationship
+    fig.add_trace(go.Scatter(
+        x=[x1[-1], x2[-1]], 
+        y=[y1[-1], y2[-1]],
+        mode='lines',
+        line=dict(dash='dash', color='rgba(0,0,0,0.5)'),
+        name='Entanglement'
+    ))
+    
+    # Update layout
+    fig.update_layout(
+        title="Quantum Entanglement: The Synchronized Dance",
+        width=700,
+        height=500,
+        xaxis=dict(
+            range=[-6, 6],
+            showticklabels=False,
+            showgrid=False,
+            zeroline=False
+        ),
+        yaxis=dict(
+            range=[-6, 6],
+            showticklabels=False,
+            showgrid=False,
+            zeroline=False
+        ),
+        plot_bgcolor='rgba(240,240,240,0.8)',
+        margin=dict(l=20, r=20, t=50, b=20)
+    )
+    
+    return fig
+
+def create_gradient_network_metaphor():
+    """Create a gradient network metaphor using a hiking trail analogy"""
+    # Create a mountain landscape with trails (gradient paths)
+    
+    # Generate terrain data
+    n = 100
+    x = np.linspace(-5, 5, n)
+    y = np.linspace(-5, 5, n)
+    X, Y = np.meshgrid(x, y)
+    
+    # Create a complex terrain with multiple peaks and valleys
+    Z = (
+        3 * np.exp(-0.2 * (X**2 + Y**2)) - 
+        2 * np.exp(-0.5 * ((X-2)**2 + (Y-2)**2)) +
+        1.5 * np.exp(-0.7 * ((X+2)**2 + (Y-1)**2)) -
+        1 * np.exp(-0.9 * ((X-1)**2 + (Y+2)**2))
+    )
+    
+    # Create the terrain visualization
+    fig = go.Figure()
+    
+    # Add terrain surface
+    fig.add_trace(go.Surface(
+        z=Z,
+        x=X,
+        y=Y,
+        colorscale='Viridis',
+        lighting=dict(
+            ambient=0.8,
+            diffuse=0.9,
+            roughness=0.6,
+            specular=0.4
+        ),
+        contours=dict(
+            z=dict(
+                show=True,
+                usecolormap=True,
+                highlightcolor="white",
+                project=dict(z=True)
+            )
+        ),
+        name='Terrain'
+    ))
+    
+    # Generate a few hiking trails (gradient paths)
+    trails = [
+        # Each trail is: starting point (x, y), color, name
+        ((-3, -3), "#e74c3c", "Steep Trail (Fast Path)"),
+        ((-2, 2), "#3498db", "Scenic Route (Cached Path)"),
+        ((3, -2), "#2ecc71", "Explorer's Path (New Path)")
+    ]
+    
+    # Create trails
+    for start_point, color, name in trails:
+        # Generate trail
+        start_x, start_y = start_point
+        trail_x, trail_y = [start_x], [start_y]
+        
+        # Simple gradient descent to find path
+        for _ in range(15):
+            # Get current position
+            x_pos, y_pos = trail_x[-1], trail_y[-1]
+            
+            # Skip if outside bounds
+            if (x_pos <= -5 or x_pos >= 5 or y_pos <= -5 or y_pos >= 5):
+                break
+                
+            # Find indices in grid
+            x_idx = int((x_pos + 5) / 10 * (n-1))
+            y_idx = int((y_pos + 5) / 10 * (n-1))
+            
+            # Calculate gradient
+            if 0 < x_idx < n-1 and 0 < y_idx < n-1:
+                dx = (Z[y_idx, x_idx+1] - Z[y_idx, x_idx-1]) / 2
+                dy = (Z[y_idx+1, x_idx] - Z[y_idx-1, x_idx]) / 2
+            else:
+                # Edge case, just move in a predetermined direction
+                dx, dy = 0.1, 0.1
+            
+            # Normalize gradient
+            magnitude = np.sqrt(dx**2 + dy**2)
+            if magnitude > 0:
+                dx, dy = dx/magnitude, dy/magnitude
+            
+            # Move downhill (negative gradient) with some random variation
+            next_x = x_pos - 0.5 * dx + 0.05 * np.random.randn()
+            next_y = y_pos - 0.5 * dy + 0.05 * np.random.randn()
+            
+            trail_x.append(next_x)
+            trail_y.append(next_y)
+        
+        # Get z coordinates for the trail
+        trail_z = []
+        for i in range(len(trail_x)):
+            x_idx = int((trail_x[i] + 5) / 10 * (n-1))
+            y_idx = int((trail_y[i] + 5) / 10 * (n-1))
+            x_idx = max(0, min(x_idx, n-1))
+            y_idx = max(0, min(y_idx, n-1))
+            trail_z.append(Z[y_idx, x_idx] + 0.05)  # Slightly above surface
+        
+        # Add trail to figure
+        fig.add_trace(go.Scatter3d(
+            x=trail_x,
+            y=trail_y,
+            z=trail_z,
+            mode='lines',
+            line=dict(color=color, width=5),
+            name=name
+        ))
+        
+        # Add hiker (starting point)
+        fig.add_trace(go.Scatter3d(
+            x=[trail_x[0]],
+            y=[trail_y[0]],
+            z=[trail_z[0] + 0.2],  # Slightly above trail
+            mode='markers',
+            marker=dict(size=8, color=color, symbol='circle'),
+            name=f"Start: {name}"
+        ))
+        
+        # Add destination (ending point)
+        fig.add_trace(go.Scatter3d(
+            x=[trail_x[-1]],
+            y=[trail_y[-1]],
+            z=[trail_z[-1] + 0.2],  # Slightly above trail
+            mode='markers',
+            marker=dict(size=8, color=color, symbol='diamond'),
+            name=f"End: {name}"
+        ))
+    
+    # Add checkpoints (strategic resting points on the trail)
+    checkpoints = [
+        ((-1, 0), "#f39c12", "Checkpoint Alpha"),
+        ((0, 1), "#9b59b6", "Checkpoint Beta"),
+        ((1, -1), "#1abc9c", "Checkpoint Gamma")
+    ]
+    
+    checkpoint_x = [p[0][0] for p in checkpoints]
+    checkpoint_y = [p[0][1] for p in checkpoints]
+    checkpoint_z = []
+    
+    for i in range(len(checkpoint_x)):
+        x_idx = int((checkpoint_x[i] + 5) / 10 * (n-1))
+        y_idx = int((checkpoint_y[i] + 5) / 10 * (n-1))
+        x_idx = max(0, min(x_idx, n-1))
+        y_idx = max(0, min(y_idx, n-1))
+        checkpoint_z.append(Z[y_idx, x_idx] + 0.2)  # Slightly above surface
+    
+    fig.add_trace(go.Scatter3d(
+        x=checkpoint_x,
+        y=checkpoint_y,
+        z=checkpoint_z,
+        mode='markers+text',
+        marker=dict(size=10, color=[p[1] for p in checkpoints], symbol='star'),
+        text=[p[2] for p in checkpoints],
+        name="Checkpoints"
+    ))
+    
+    # Update layout
+    fig.update_layout(
+        title="The Gradient Network: Hiking Through Quantum State Space",
+        width=800,
+        height=700,
+        scene=dict(
+            xaxis_title="X",
+            yaxis_title="Y",
+            zaxis_title="Altitude",
+            aspectratio=dict(x=1, y=1, z=0.5),
+            camera=dict(
+                eye=dict(x=1.5, y=-1.5, z=1.2)
+            )
+        ),
+        margin=dict(l=0, r=0, b=0, t=30)
+    )
+    
+    return fig
+
+def create_library_metaphor():
+    """Create a visualization for the Library of Babel using a library metaphor"""
+    # Create a hexagonal library structure
+    
+    # Create hexagon coordinates
+    def hexagon(r, center_x=0, center_y=0):
+        """Return x, y coordinates of hexagon with radius r"""
+        angles = np.linspace(0, 2*np.pi, 7)[:-1]  # 6 points, excluding the duplicate
+        x = center_x + r * np.cos(angles)
+        y = center_y + r * np.sin(angles)
+        return x, y
+    
+    # Create figure
+    fig = go.Figure()
+    
+    # Add central hexagon (special reading room)
+    x0, y0 = hexagon(0.5)
+    fig.add_trace(go.Scatter(
+        x=x0, y=y0,
+        fill='toself',
+        fillcolor='rgba(52, 152, 219, 0.5)',
+        line=dict(color='rgba(52, 152, 219, 1)', width=2),
+        name='Central Reading Room',
+        text=['Central Reading Room'],
+        showlegend=True
+    ))
+    
+    # Add first ring of hexagons (main library sections)
+    centers = []
+    labels = ['History', 'Science', 'Art', 'Math', 'Philosophy', 'Literature']
+    colors = ['#e74c3c', '#2ecc71', '#f39c12', '#9b59b6', '#1abc9c', '#e67e22']
+    
+    for i in range(6):
+        angle = i * np.pi/3
+        center_x = 1.5 * np.cos(angle)
+        center_y = 1.5 * np.sin(angle)
+        centers.append((center_x, center_y))
+        
+        x, y = hexagon(0.5, center_x, center_y)
+        fig.add_trace(go.Scatter(
+            x=x, y=y,
+            fill='toself',
+            fillcolor=f'rgba({int(colors[i][1:3], 16)}, {int(colors[i][3:5], 16)}, {int(colors[i][5:7], 16)}, 0.5)',
+            line=dict(color=colors[i], width=2),
+            name=labels[i],
+            text=[labels[i]],
+            showlegend=True
+        ))
+    
+    # Add connecting paths between rooms
+    # Central to each outer room
+    for i, (center_x, center_y) in enumerate(centers):
+        fig.add_trace(go.Scatter(
+            x=[0, center_x], y=[0, center_y],
+            mode='lines',
+            line=dict(color='rgba(0, 0, 0, 0.5)', width=2, dash='dash'),
+            showlegend=False
+        ))
+    
+    # Add connecting paths between adjacent outer rooms
+    for i in range(6):
+        x1, y1 = centers[i]
+        x2, y2 = centers[(i+1)%6]
+        fig.add_trace(go.Scatter(
+            x=[x1, x2], y=[y1, y2],
+            mode='lines',
+            line=dict(color='rgba(0, 0, 0, 0.3)', width=1, dash='dash'),
+            showlegend=False
+        ))
+    
+    # Add books as small markers in each section
+    for i, (center_x, center_y) in enumerate(centers):
+        # Generate random book positions within each hexagon
+        n_books = 15
+        r_values = 0.4 * np.random.random(n_books)
+        theta_values = 2 * np.pi * np.random.random(n_books)
+        
+        book_x = center_x + r_values * np.cos(theta_values)
+        book_y = center_y + r_values * np.sin(theta_values)
+        
+        fig.add_trace(go.Scatter(
+            x=book_x, y=book_y,
+            mode='markers',
+            marker=dict(
+                size=6,
+                color=colors[i],
+                symbol='square',
+                line=dict(width=1, color='#333333')
+            ),
+            name=f'Books: {labels[i]}',
+            showlegend=False
+        ))
+    
+    # Add a special "search path" through the library
+    search_path = [
+        (0, 0),  # Start at central room
+        centers[2],  # Art
+        centers[5],  # Literature
+        centers[0],  # History
+        centers[3],  # Math
+        (0, 0)   # Back to central room
+    ]
+    
+    fig.add_trace(go.Scatter(
+        x=[p[0] for p in search_path],
+        y=[p[1] for p in search_path],
+        mode='lines+markers',
+        line=dict(color='#3498db', width=3),
+        marker=dict(size=8, symbol='star'),
+        name='Babel Hash Path',
+        showlegend=True
+    ))
+    
+    # Update layout
+    fig.update_layout(
+        title="The Library of Babel: Content-Addressable Hash System",
+        width=800,
+        height=600,
+        plot_bgcolor='rgba(240, 240, 240, 0.8)',
+        xaxis=dict(
+            range=[-2.5, 2.5],
+            showticklabels=False,
+            showgrid=False,
+            zeroline=False
+        ),
+        yaxis=dict(
+            range=[-2.5, 2.5],
+            showticklabels=False,
+            showgrid=False,
+            zeroline=False,
+            scaleanchor="x",
+            scaleratio=1
+        ),
+        margin=dict(l=20, r=20, t=50, b=20)
+    )
+    
+    return fig
+
+def render_quantum_tutorial():
+    """Main function to render the quantum tutorial component"""
+    st.markdown("<h1 style='text-align: center;'>🔍 Quantum Computing Through Metaphors</h1>", unsafe_allow_html=True)
+    
+    st.markdown("""
+    <div style='background-color: #f0f5ff; padding: 15px; border-radius: 10px; border-left: 5px solid #3498db;'>
+    <h3 style='margin-top: 0;'>Welcome to Your Quantum Journey!</h3>
+    <p>
+    Abstract quantum concepts can be challenging to understand, but everyday metaphors can help build intuition.
+    This interactive tutorial uses familiar concepts to explain the strange, wonderful world of quantum computing.
+    </p>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    # Tutorial sections in tabs
+    tutorial_tab1, tutorial_tab2, tutorial_tab3, tutorial_tab4, tutorial_tab5 = st.tabs([
+        "🌎 Quantum States: The Globe Traveler", 
+        "🌊 Superposition: Ripples in a Pond",
+        "💃 Entanglement: The Synchronized Dance",
+        "🏞️ Gradient Networks: Mountain Trails",
+        "📚 Library of Babel: Infinite Knowledge"
+    ])
+    
+    # Tab 1: Quantum States as Globe Exploration
+    with tutorial_tab1:
+        st.markdown("""
+        ## Quantum States: The Globe Traveler
+        
+        Imagine our qubit as a traveler on a globe (the Bloch sphere). 
+        
+        * **North Pole** represents state |0⟩ (classical bit 0)
+        * **South Pole** represents state |1⟩ (classical bit 1)
+        * **Anywhere else** on the globe represents a **quantum superposition**
+        
+        Unlike a classical bit that can only be at the North or South poles, 
+        our quantum traveler can be anywhere on the globe's surface!
+        
+        The **exact position** is defined by two coordinates:
+        * **Latitude** (θ, theta): How far from North pole (0 to π)
+        * **Longitude** (φ, phi): Position around the equator (0 to 2π)
+        
+        #### Try to visualize:
+        * North Pole = Pure |0⟩ state
+        * South Pole = Pure |1⟩ state
+        * Equator = Equal superposition of |0⟩ and |1⟩ (with different phases)
+        """)
+        
+        # Display the Bloch sphere visualization
+        bloch_fig = create_bloch_sphere_metaphor()
+        st.plotly_chart(bloch_fig, use_container_width=True)
+        
+        with st.expander("Why is this useful to understand?"):
+            st.markdown("""
+            When we work with quantum states in our gradient network and holographic system:
+            
+            1. **Position matters**: The position of a quantum state on this sphere determines its properties
+            2. **Paths matter**: Moving between states follows paths on this sphere
+            3. **Geometric understanding**: Many quantum algorithms can be understood as specific motions on this sphere
+            
+            Our system uses this geometric understanding to create optimized "roadmaps" through quantum state space!
+            """)
+    
+    # Tab 2: Superposition as Wave Interference
+    with tutorial_tab2:
+        st.markdown("""
+        ## Superposition: Ripples in a Pond
+        
+        Think of quantum superposition like overlapping ripples in a pond.
+        
+        * When you drop two stones in water, their waves combine
+        * Where waves meet, they can **add together** (constructive interference) or **cancel out** (destructive interference)
+        * The combined wave pattern contains information about **both** original waves
+        
+        Similarly, a qubit in superposition is like a combined wave pattern:
+        * It exists in a combination of states |0⟩ and |1⟩ simultaneously
+        * The "amplitude" of each state determines the probability of measuring that result
+        * When we observe (measure) the qubit, the wave function "collapses" to just one state
+        
+        #### The Mathematical Reality:
+        * A qubit in superposition is described as: α|0⟩ + β|1⟩
+        * Where probabilities |α|² + |β|² = 1
+        * Measuring gives |0⟩ with probability |α|² or |1⟩ with probability |β|²
+        """)
+        
+        # Create wave animation
+        animation_base64 = create_superposition_animation()
+        st.markdown(f"""
+        <figure style='text-align: center;'>
+            <img src="data:image/gif;base64,{animation_base64}" alt="Wave Superposition Animation" style="max-width: 100%;">
+            <figcaption>Quantum superposition as interfering waves</figcaption>
+        </figure>
+        """, unsafe_allow_html=True)
+        
+        with st.expander("How do we use superposition in our system?"):
+            st.markdown("""
+            In our static tensor gradient network:
+            
+            1. **Parallel Processing**: Superposition allows calculations to consider multiple paths simultaneously
+            2. **Quantum Advantage**: Searching through all possible paths happens in parallel through superposition
+            3. **Efficient Representation**: Our system uses superposition principles to represent complex gradient spaces
+            
+            When one wave (blue) represents |0⟩ and another wave (red) represents |1⟩, their combined wave (green) represents a superposition of both!
+            """)
+            
+            st.success("Practical Takeaway: When our system talks about 'quantum state superposition', it means the system exists in multiple states at once, allowing for more efficient exploration of the solution space.")
+    
+    # Tab 3: Entanglement as Synchronized Dancing
+    with tutorial_tab3:
+        st.markdown("""
+        ## Entanglement: The Synchronized Dance
+        
+        Quantum entanglement is like two dancers performing a perfectly synchronized routine.
+        
+        * Two dancers (qubits) become "entangled" through special preparation
+        * No matter how far apart they move, their actions remain perfectly coordinated
+        * If one dancer spins clockwise, the other immediately spins counter-clockwise
+        * This happens instantly, with no visible communication between them
+        
+        This "spooky action at a distance" (as Einstein called it) is a fundamental feature of quantum mechanics:
+        
+        * Entangled qubits share a single quantum state
+        * Measuring one immediately affects the other, regardless of distance
+        * The "knowledge" transfers faster than the speed of light
+        * Yet, amazingly, no useful information can be transmitted this way
+        
+        #### In mathematical terms:
+        * Entangled qubits cannot be described independently
+        * Their joint state cannot be factored into individual states
+        * Example of an entangled state: |ψ⟩ = (|00⟩ + |11⟩)/√2
+        """)
+        
+        # Display entanglement visualization
+        entanglement_fig = create_entanglement_metaphor()
+        st.plotly_chart(entanglement_fig, use_container_width=True)
+        
+        with st.expander("How does entanglement help our system?"):
+            st.markdown("""
+            In our holographic system and gradient networks:
+            
+            1. **Information Linking**: Entanglement allows distinct parts of our tensor network to maintain correlations
+            2. **Efficient Updates**: When one part of the network changes, entangled sections update automatically
+            3. **Error Correlation**: Errors in one section help identify potential errors in entangled sections
+            
+            The metaphor of synchronized dancers helps visualize how changes in one part of our system propagate to other parts without explicit updating.
+            """)
+    
+    # Tab 4: Gradient Networks as Mountain Trails
+    with tutorial_tab4:
+        st.markdown("""
+        ## Gradient Networks: Mountain Trails
+        
+        Our static tensor gradient network is like an optimized hiking trail system through mountains.
+        
+        * **Terrain** represents the complex quantum state space
+        * **Hikers** are like data requests moving through the system
+        * **Trails** are optimized paths (gradients) between important locations
+        * **Checkpoints** are strategic locations that provide shortcuts
+        
+        In traditional systems, to get from point A to B:
+        * You must visit all points in between (like walking every step of the path)
+        * This is slow and requires O(n) operations
+        
+        In our gradient network system:
+        * We maintain a "trail map" of the optimal paths
+        * Checkpoints allow hikers to "teleport" to known locations
+        * This creates logarithmic O(log n) access to any point
+        * Frequently used trails become better maintained (cached)
+        
+        #### The mathematical insights:
+        * Gradient field maps the direction of steepest descent/ascent at each point
+        * Chebyshev polynomials optimize interpolation between checkpoints
+        * Strategic checkpoint placement minimizes overall travel distance
+        """)
+        
+        # Display gradient network visualization
+        gradient_fig = create_gradient_network_metaphor()
+        st.plotly_chart(gradient_fig, use_container_width=True)
+        
+        with st.expander("How does this translate to our actual system?"):
+            st.markdown("""
+            Our static tensor gradient network:
+            
+            1. **Gradient Mapping**: Creates a mathematical "map" of the fastest paths through tensor space
+            2. **Cached Paths**: Remembers frequently used routes to avoid recalculation
+            3. **Strategic Checkpoints**: Places mathematical reference points at key locations
+            4. **Chebyshev Optimization**: Uses advanced mathematics to interpolate between known points
+            
+            Just as a hiker doesn't need to explore the entire mountain to reach the peak, our system doesn't need to process the entire tensor space to find optimal paths!
+            """)
+    
+    # Tab 5: Library of Babel Metaphor
+    with tutorial_tab5:
+        st.markdown("""
+        ## Library of Babel: Infinite Knowledge
+        
+        Our hash-based storage system works like Jorge Luis Borges' Library of Babel:
+        
+        * The library contains every possible book
+        * Instead of searching by title, we search by content
+        * Given any page, we can immediately find its exact location
+        * The location is a direct function of the content itself
+        
+        This is content-addressable storage:
+        
+        * Data is retrieved based on what it contains, not where it's stored
+        * Each piece of data has a unique "hash" (like coordinates in the library)
+        * Finding data becomes O(1) - instant retrieval regardless of library size
+        * Similar content has similar coordinates (semantic locality)
+        
+        #### The mathematical foundation:
+        * Content hashing creates a unique fingerprint for each piece of data
+        * Locality-sensitive hashing ensures similar content has similar fingerprints
+        * Holographic encoding spreads information across the system for resilience
+        """)
+        
+        # Display Library of Babel visualization
+        library_fig = create_library_metaphor()
+        st.plotly_chart(library_fig, use_container_width=True)
+        
+        with st.expander("How does this apply to our tensor gradient system?"):
+            st.markdown("""
+            In our Library of Babel integration:
+            
+            1. **Content Addressing**: States are identified by their content, not by arbitrary IDs
+            2. **Hash Pathways**: Similar states have similar hashes, creating natural "neighborhoods"
+            3. **O(1) Retrieval**: States can be retrieved instantly regardless of system size
+            4. **Semantic Coherence**: The hash structure maintains relationships between related states
+            
+            This creates an efficient lookup system that fundamentally understands the relationships between quantum states!
+            """)
+    
+    # Final section - Putting it all together
+    st.markdown("""
+    ---
+    
+    ## Putting It All Together
+    
+    These metaphors combine to explain how our system works:
+    
+    1. **Quantum States** (Globe Traveler): Our system manages quantum states positioned on the Bloch sphere
+    
+    2. **Superposition** (Wave Interference): We use superposition principles for efficient parallel processing
+    
+    3. **Entanglement** (Synchronized Dance): Parts of our system maintain correlations through entanglement-like properties
+    
+    4. **Gradient Networks** (Mountain Trails): We create optimized paths through the state space with strategic checkpoints
+    
+    5. **Library of Babel** (Infinite Library): We use content-addressable hashing for efficient storage and retrieval
+    
+    Together, these create a powerful system that navigates the complexity of quantum-inspired algorithms with unprecedented efficiency!
+    """)
+    
+    # Call to action
+    st.success("Now that you understand the metaphors, explore the actual system components to see these principles in action!")

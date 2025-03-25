@@ -32,6 +32,7 @@ from components.engine_performance import render_engine_performance_metrics  # A
 from components.state_space_monitor import render_state_space_monitor  # Add state space monitor component
 from components.serial_framework_demo import render_serial_framework_demo  # Add serial framework demo component
 from components.static_tensor_network import render_static_tensor_network  # Add static tensor network component
+from components.quantum_tutorial import render_quantum_tutorial  # Add playful quantum tutorial component
 # AI assistant removed per user request
 
 
@@ -103,6 +104,9 @@ def main():
         st.sidebar.markdown("### Main Sections")
         if st.sidebar.button("🏠 Home", key="nav_home"):
             st.session_state.active_tab = "Home"
+        if st.sidebar.button("🧪 Quantum Tutorial", key="nav_tutorial"):
+            st.session_state.active_tab = "Quantum Tutorial"
+            st.sidebar.info("NEW! Learn quantum concepts through everyday metaphors!")
         if st.sidebar.button("🎯 Quantum Visualization", key="nav_vis"):
             st.session_state.active_tab = "Quantum Visualization"
         if st.sidebar.button("💫 Coherence Superiority", key="nav_coherence"):
@@ -171,6 +175,8 @@ def main():
         # Render active tab content
         if st.session_state.active_tab == "Home":
             render_home()
+        elif st.session_state.active_tab == "Quantum Tutorial":
+            render_quantum_tutorial()
         elif st.session_state.active_tab == "Quantum Visualization":
             render_quantum_states_section()
         elif st.session_state.active_tab == "Coherence Superiority":
