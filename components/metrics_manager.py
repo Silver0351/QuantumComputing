@@ -2,7 +2,7 @@
 import logging
 import time
 import json
-from typing import Dict, Optional
+from typing import Dict, Optional, List, Tuple, Any
 from datetime import datetime
 
 import psutil
@@ -20,13 +20,19 @@ class MetricsManager:
         self.db_url = self._get_database_url()
         self._init_db_connection()
 
-    def _get_database_url(self) -> str:
+    def _get_database_url(self) -> Optional[str]:
         """Get database URL from environment"""
         import os
         return os.environ.get('DATABASE_URL')
 
     def _init_db_connection(self):
         """Initialize database connection"""
+        if self.db_url is None:
+            logger.warning("No DATABASE_URL environment variable found")
+            self.conn = None
+            self.cursor = None
+            return
+            
         try:
             self.conn = psycopg2.connect(self.db_url)
             self.cursor = self.conn.cursor()
@@ -118,8 +124,40 @@ class MetricsManager:
             logger.error(f"Error getting system metrics: {e}")
             return {}
 
+    def _ensure_connection(self) -> bool:
+        """Ensure database connection is active, reconnect if needed"""
+        if self.conn is None or self.cursor is None:
+            try:
+                self._init_db_connection()
+                return self.conn is not None and self.cursor is not None
+            except Exception as e:
+                logger.error(f"Failed to reconnect to database: {e}")
+                return False
+                
+        # Check if connection is still alive
+        try:
+            self.cursor.execute("SELECT 1")
+            return True
+        except Exception:
+            # Connection is dead, try to reconnect
+            try:
+                self.conn.close()  # Close the dead connection
+            except:
+                pass  # Ignore errors when closing
+                
+            try:
+                self._init_db_connection()
+                return self.conn is not None and self.cursor is not None
+            except Exception as e:
+                logger.error(f"Failed to reconnect to database: {e}")
+                return False
+    
     def store_metrics_history(self, metrics: Dict):
         """Store metrics in database"""
+        if not self._ensure_connection() or self.cursor is None or self.conn is None:
+            logger.error("Cannot store metrics: No database connection")
+            return
+            
         try:
             self.cursor.execute("""
                 INSERT INTO system_metrics_history 
@@ -136,7 +174,11 @@ class MetricsManager:
             self.conn.commit()
         except Exception as e:
             logger.error(f"Error storing metrics history: {e}")
-            self.conn.rollback()
+            try:
+                if self.conn:
+                    self.conn.rollback()
+            except:
+                pass  # Ignore rollback errors
 
     def get_metrics_summary(self) -> Dict:
         """Get summarized metrics for dashboard display"""
@@ -183,6 +225,10 @@ class MetricsManager:
 
     def get_historical_metrics(self, hours: int = 1) -> Dict:
         """Get historical metrics for trending"""
+        if not self._ensure_connection() or self.cursor is None:
+            logger.error("Cannot get historical metrics: No database connection")
+            return {}
+            
         try:
             self.cursor.execute("""
                 SELECT timestamp, cpu_percent, memory_percent, quantum_metrics
