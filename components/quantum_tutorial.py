@@ -150,72 +150,152 @@ def create_bloch_sphere_metaphor():
     
     return fig
 
-def create_superposition_waves_static():
-    """Create static wave visualization instead of animation to avoid BytesIO issues"""
-    # Create a static representation of waves
-    x = np.linspace(0, 10, 1000)
+def create_superposition_waves_plotly():
+    """Create superposition wave visualization using Plotly"""
+    # Create data points
+    x = np.linspace(0, 10, 500)
     
-    # Generate multiple frames and combine them
-    fig, axs = plt.subplots(3, 1, figsize=(10, 8))
-    plt.close()  # Close the figure to prevent display
+    # Three different phases for visualization
+    phases = [0, 0.7, 1.4]
     
-    # Frame 1 - Initial waves
-    # First wave - |0⟩
-    y1_1 = np.sin(x) * 0.8
-    # Second wave - |1⟩
-    y2_1 = 0.5 * np.sin(2 * x)
-    # Combined wave - |ψ⟩ (superposition)
-    y3_1 = y1_1 + y2_1
+    # Create subplots
+    fig = go.Figure()
     
-    # Frame 2 - Intermediate phase
-    # First wave - |0⟩  
-    y1_2 = np.sin(x - 0.5) * 0.9
-    # Second wave - |1⟩
-    y2_2 = 0.5 * np.sin(2 * x - 0.7) * 0.8
-    # Combined wave - |ψ⟩ (superposition)
-    y3_2 = y1_2 + y2_2
+    # Add first wave (|0⟩ state)
+    y1 = np.sin(x) * 0.8
+    fig.add_trace(go.Scatter(
+        x=x, y=y1,
+        mode='lines',
+        line=dict(color='#3498db', width=3),
+        name='Wave 1 (|0⟩ state)'
+    ))
     
-    # Frame 3 - Different phase
-    # First wave - |0⟩
-    y1_3 = np.sin(x - 1.0)
-    # Second wave - |1⟩
-    y2_3 = 0.5 * np.sin(2 * x - 1.4) * 0.7
-    # Combined wave - |ψ⟩ (superposition)
-    y3_3 = y1_3 + y2_3
+    # Add second wave (|1⟩ state)
+    y2 = 0.5 * np.sin(2 * x)
+    fig.add_trace(go.Scatter(
+        x=x, y=y2,
+        mode='lines',
+        line=dict(color='#e74c3c', width=3),
+        name='Wave 2 (|1⟩ state)'
+    ))
     
-    # Plot waves on separate subplots
-    axs[0].plot(x, y1_1, color='#3498db', linewidth=2)
-    axs[0].plot(x, y2_1, color='#e74c3c', linewidth=2)
-    axs[0].plot(x, y3_1, color='#2ecc71', linewidth=3)
-    axs[0].set_title('Wave Phase 1')
-    axs[0].set_ylabel('Amplitude')
-    axs[0].grid(True)
-    axs[0].legend(['Wave 1 (|0⟩)', 'Wave 2 (|1⟩)', 'Combined (|ψ⟩)'])
+    # Add combined wave (superposition state)
+    y3 = y1 + y2
+    fig.add_trace(go.Scatter(
+        x=x, y=y3,
+        mode='lines',
+        line=dict(color='#2ecc71', width=4),
+        name='Combined (Superposition)'
+    ))
     
-    axs[1].plot(x, y1_2, color='#3498db', linewidth=2)
-    axs[1].plot(x, y2_2, color='#e74c3c', linewidth=2)
-    axs[1].plot(x, y3_2, color='#2ecc71', linewidth=3)
-    axs[1].set_title('Wave Phase 2')
-    axs[1].set_ylabel('Amplitude')
-    axs[1].grid(True)
+    # Add constructive interference highlight
+    constructive_x = [3.5, 3.5, 4.0, 4.0]  
+    constructive_y = [-2, 2, 2, -2]
+    fig.add_trace(go.Scatter(
+        x=constructive_x, 
+        y=constructive_y,
+        fill="toself",
+        fillcolor="rgba(46, 204, 113, 0.2)",
+        line=dict(color="rgba(46, 204, 113, 0.8)"),
+        name="Constructive interference",
+        hoverinfo="skip"
+    ))
     
-    axs[2].plot(x, y1_3, color='#3498db', linewidth=2)
-    axs[2].plot(x, y2_3, color='#e74c3c', linewidth=2)
-    axs[2].plot(x, y3_3, color='#2ecc71', linewidth=3)
-    axs[2].set_title('Wave Phase 3')
-    axs[2].set_xlabel('Space')
-    axs[2].set_ylabel('Amplitude')
-    axs[2].grid(True)
+    # Add destructive interference highlight
+    destructive_x = [7.7, 7.7, 8.2, 8.2]
+    destructive_y = [-2, 2, 2, -2]  
+    fig.add_trace(go.Scatter(
+        x=destructive_x, 
+        y=destructive_y,
+        fill="toself",
+        fillcolor="rgba(231, 76, 60, 0.2)",
+        line=dict(color="rgba(231, 76, 60, 0.8)"),
+        name="Destructive interference",
+        hoverinfo="skip"
+    ))
     
-    # Save to buffer
-    buffer = BytesIO()
-    plt.savefig(buffer, format='png')
-    buffer.seek(0)
+    # Add annotations
+    fig.add_annotation(
+        x=3.75, y=1.7,
+        text="Constructive<br>Interference",
+        showarrow=True,
+        arrowhead=2,
+        arrowsize=1,
+        arrowwidth=2,
+        arrowcolor="#2ecc71",
+        font=dict(size=12, color="#2ecc71")
+    )
     
-    # Convert to base64
-    image_base64 = base64.b64encode(buffer.read()).decode('utf-8')
+    fig.add_annotation(
+        x=7.95, y=-0.3,
+        text="Destructive<br>Interference",
+        showarrow=True,
+        arrowhead=2,
+        arrowsize=1,
+        arrowwidth=2,
+        arrowcolor="#e74c3c",
+        font=dict(size=12, color="#e74c3c")
+    )
     
-    return image_base64
+    # Add probability visualization
+    prob_x = [1.5, 1.5, 2.0, 2.0]
+    prob_y = [-2, 2, 2, -2]
+    fig.add_trace(go.Scatter(
+        x=prob_x, 
+        y=prob_y,
+        fill="toself",
+        fillcolor="rgba(155, 89, 182, 0.2)",
+        line=dict(color="rgba(155, 89, 182, 0.8)"),
+        name="Probability region",
+        hoverinfo="skip"
+    ))
+    
+    fig.add_annotation(
+        x=1.75, y=0,
+        text="Probability = |amplitude|²",
+        showarrow=True,
+        arrowhead=2,
+        arrowsize=1,
+        arrowwidth=2,
+        arrowcolor="#9b59b6",
+        font=dict(size=12, color="#9b59b6")
+    )
+    
+    # Update layout
+    fig.update_layout(
+        title="Quantum Superposition: Wave Metaphor",
+        xaxis_title="Space",
+        yaxis_title="Amplitude",
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.02,
+            xanchor="center",
+            x=0.5
+        ),
+        autosize=False,
+        width=800,
+        height=500,
+        margin=dict(l=50, r=50, t=80, b=50),
+        plot_bgcolor='rgba(240, 240, 240, 0.8)'
+    )
+    
+    fig.update_xaxes(
+        gridcolor='rgba(200, 200, 200, 0.3)',
+        zeroline=True,
+        zerolinecolor='rgba(0, 0, 0, 0.3)',
+        zerolinewidth=1.5
+    )
+    
+    fig.update_yaxes(
+        gridcolor='rgba(200, 200, 200, 0.3)',
+        zeroline=True,
+        zerolinecolor='rgba(0, 0, 0, 0.3)',
+        zerolinewidth=1.5,
+        range=[-2, 2]
+    )
+    
+    return fig
 
 def create_entanglement_metaphor():
     """Create a visualization for quantum entanglement using a dance metaphor"""
@@ -742,14 +822,9 @@ def render_quantum_tutorial():
         * Measuring gives |0⟩ with probability |α|² or |1⟩ with probability |β|²
         """)
         
-        # Create static wave visualization
-        image_base64 = create_superposition_waves_static()
-        st.markdown(f"""
-        <figure style='text-align: center;'>
-            <img src="data:image/png;base64,{image_base64}" alt="Wave Superposition Visualization" style="max-width: 100%;">
-            <figcaption>Quantum superposition as interfering waves</figcaption>
-        </figure>
-        """, unsafe_allow_html=True)
+        # Create Plotly wave visualization
+        superposition_fig = create_superposition_waves_plotly()
+        st.plotly_chart(superposition_fig, use_container_width=True)
         
         with st.expander("How do we use superposition in our system?"):
             st.markdown("""
