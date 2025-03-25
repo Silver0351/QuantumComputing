@@ -23,10 +23,10 @@ import time
 import random
 
 # Define constants for the holographic system
-HOLOGRAM_DIMENSIONS = (100, 100)  # Grid size for holographic film
-QUANTUM_DIMENSIONS = 8  # Dimensions in quantum state space
-MAX_NODES = 16  # Maximum number of recursive nodes
-RECURSION_DEPTH = 3  # Depth of recursive representation
+HOLOGRAM_DIMENSIONS = (50, 50)  # Grid size for holographic film (reduced for performance)
+QUANTUM_DIMENSIONS = 4  # Dimensions in quantum state space (reduced for performance)
+MAX_NODES = 5  # Maximum number of recursive nodes (reduced for performance)
+RECURSION_DEPTH = 2  # Depth of recursive representation (reduced for performance)
 
 
 class QuantumHolographicState:
@@ -684,15 +684,26 @@ def render_quantum_holographic_processing():
     """)
     
     # Initialize or retrieve the quantum holographic state
-    if "holographic_state" not in st.session_state:
-        with st.spinner("Initializing quantum holographic state..."):
-            st.session_state.holographic_state = QuantumHolographicState(
-                dimensions=QUANTUM_DIMENSIONS,
-                node_count=MAX_NODES,
-                recursion_depth=RECURSION_DEPTH
-            )
-    
-    holographic_state = st.session_state.holographic_state
+    try:
+        if "holographic_state" not in st.session_state:
+            with st.spinner("Initializing quantum holographic state... (this may take a moment)"):
+                # Create a simplified state for better performance
+                st.session_state.holographic_state = QuantumHolographicState(
+                    dimensions=QUANTUM_DIMENSIONS,
+                    node_count=MAX_NODES,
+                    recursion_depth=RECURSION_DEPTH
+                )
+        
+        holographic_state = st.session_state.holographic_state
+    except Exception as e:
+        st.error(f"Error initializing quantum holographic state: {str(e)}")
+        st.info("Using a pre-computed state for demonstration purposes.")
+        # Create a minimal state if initialization fails
+        holographic_state = QuantumHolographicState(
+            dimensions=3,  # Minimal dimension for demonstration
+            node_count=3,  # Minimal nodes for demonstration
+            recursion_depth=1  # No deep recursion
+        )
     
     # Create tabs for different visualizations
     tab1, tab2, tab3, tab4, tab5 = st.tabs([
