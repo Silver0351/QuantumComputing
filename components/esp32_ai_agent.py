@@ -1097,15 +1097,61 @@ def render_system_synergy():
     """Render the System Synergy section explaining how our system optimizations make this possible"""
     st.header("✨ System Synergy: The Full Potential")
     
-    st.markdown("""
-    ### How Our System Makes AI on ESP32 S3 Possible
+    # Create columns for the main content and download section
+    col1, col2 = st.columns([3, 1])
     
-    What truly sets our portable AI agent apart is the unprecedented synergy between our core theoretical 
-    frameworks and their practical implementation on the ESP32 S3 microcontroller. While conventional 
-    approaches would struggle to run even basic AI capabilities on such a limited platform, our system 
-    achieves remarkable performance by leveraging the mathematical foundations and computational optimizations 
-    developed through our quantum-inspired research.
-    """)
+    with col1:
+        st.markdown("""
+        ### How Our System Makes AI on ESP32 S3 Possible
+        
+        What truly sets our portable AI agent apart is the unprecedented synergy between our core theoretical 
+        frameworks and their practical implementation on the ESP32 S3 microcontroller. While conventional 
+        approaches would struggle to run even basic AI capabilities on such a limited platform, our system 
+        achieves remarkable performance by leveraging the mathematical foundations and computational optimizations 
+        developed through our quantum-inspired research.
+        """)
+    
+    with col2:
+        st.markdown("### Implementation Files")
+        
+        # Read the sketch file
+        with open("embedded_ai_agent.ino", "r") as f:
+            sketch_content = f.read()
+        
+        # Read the model file
+        with open("ai_agent_model.bin", "r") as f:
+            model_content = f.read()
+            
+        # Read the embeddings file
+        with open("quantum_embeddings.bin", "r") as f:
+            embeddings_content = f.read()
+        
+        # Create download buttons
+        st.download_button(
+            label="📥 Download Arduino Sketch",
+            data=sketch_content,
+            file_name="embedded_ai_agent.ino",
+            mime="text/plain"
+        )
+        
+        st.download_button(
+            label="📥 Download AI Model",
+            data=model_content,
+            file_name="ai_agent_model.bin",
+            mime="application/octet-stream"
+        )
+        
+        st.download_button(
+            label="📥 Download Embeddings",
+            data=embeddings_content,
+            file_name="quantum_embeddings.bin",
+            mime="application/octet-stream"
+        )
+        
+        st.markdown("""
+        *Place model files in the /ai/models directory 
+        on your ESP32 S3 SD card.*
+        """)
     
     col1, col2 = st.columns(2)
     

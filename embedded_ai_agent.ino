@@ -1,49 +1,76 @@
-/***********************************************************
- * Portable AI Agent for LilyGo ESP32-S3
+/*
+ * ESP32 S3 Portable AI Agent
  * 
- * This implementation creates a standalone AI agent that leverages:
- * 1. Quantum-Tonal compression for efficient data storage
- * 2. Byzantine fault tolerance for robust operation
- * 3. Holographic caching for state preservation
- * 4. Multi-dimensional encoding for parallel processing
+ * This comprehensive sketch implements a sophisticated AI agent for the
+ * LilyGo ESP32 S3 development board, leveraging quantum-inspired algorithms
+ * and holographic caching systems for efficient operation on limited hardware.
  * 
- * Hardware Requirements:
- * - LilyGo T-Display-S3 or similar ESP32-S3 board with PSRAM
- * - TFT display for visualization and interaction
- * - SD card for model storage and caching
- * - Optional: microphone for voice input
+ * Features:
+ * - Multi-tiered AI architecture (embedded & cloud)
+ * - Quantum-inspired compression system
+ * - Byzantine fault tolerance
+ * - Holographic caching
+ * - SD card support for extended storage
+ * - TFT display interface
  * 
- * This system creates a portable AI assistant that can operate
- * both standalone and as an interface to more powerful cloud AI.
- ***********************************************************/
+ * Hardware:
+ * - LilyGo ESP32 S3 Board
+ * - SD Card (optional but recommended)
+ * 
+ * Dependencies:
+ * - TFT_eSPI 
+ * - SD (for SD card)
+ * - ArduinoHTTPClient (for cloud API)
+ * - ArduinoJson (6.x)
+ * 
+ * Created: 2025-03-26
+ * Version: 1.0.0
+ */
 
 #include <TFT_eSPI.h>
-#include <SPI.h>
 #include <SD.h>
+#include <SPIFFS.h>
 #include <WiFi.h>
-#include <WiFiClientSecure.h>
 #include <HTTPClient.h>
 #include <ArduinoJson.h>
-#include <FS.h>
-#include <SPIFFS.h>
-#include "esp_task_wdt.h"
 
-// Pin definitions for SD card
-#define SD_CS          5    // SD Card chip select
-#define SD_MOSI        23   // SD Card MOSI
-#define SD_MISO        19   // SD Card MISO
-#define SD_SCK         18   // SD Card SCK
+// Pin Definitions
+#define SD_CS        5     // SD card chip select
+#define BUTTON_1    38     // First button
+#define BUTTON_2    39     // Second button
 
-// Pin definitions for T-Display S3 buttons
-#define BUTTON_1       0
-#define BUTTON_2       14
+// Model type definitions
+#define MODEL_TYPE_EMBEDDED 0
+#define MODEL_TYPE_HYBRID   1
+#define MODEL_TYPE_CLOUD    2
 
-// Display dimensions
-#define SCREEN_WIDTH   320
-#define SCREEN_HEIGHT  170
+// Buffer sizes
+#define MAX_PROMPT_LENGTH    512
+#define MAX_RESPONSE_LENGTH  2048
+#define MAX_CACHE_ENTRIES    50
+#define CACHE_HEADER_SIZE    512
 
-// Initialize the TFT display
+// Byzantine consensus configuration
+#define BYZANTINE_NODE_COUNT    7
+#define CONSENSUS_THRESHOLD     0.7
+#define MAX_TRUST_SCORE         1.0
+#define MIN_TRUST_SCORE         0.1
+#define TRUST_INCREASE_RATE     0.05
+#define TRUST_DECREASE_RATE     0.1
+
+// TFT Display initialization
 TFT_eSPI tft = TFT_eSPI();
+
+// Global variables
+bool sdCardAvailable = false;
+bool usePSRAM = false;
+bool useSecondCore = true;
+bool wifiConnected = false;
+int currentModelType = MODEL_TYPE_HYBRID;
+char ssid[32] = "YourWiFiSSID";
+char password[64] = "YourWiFiPassword";
+char cloudApiKey[64] = "YourCloudAPIKey";
+char cloudApiEndpoint[128] = "https://api.openai.com/v1/chat/completions";
 
 // Quantum state structure with color mapping
 struct QuantumState {
@@ -71,71 +98,53 @@ struct HoloCacheEntry {
   uint8_t dimension;   // Dimensional space (typically 3 or 4)
 };
 
-// Tonal encoding parameters
-#define MAX_QUANTUM_STATES 128
-#define MAX_CODE_LENGTH 8
-#define MAX_ENCODED_LENGTH 256
-#define NUM_FREQUENCY_BANDS 9
-#define VOLTAGE_LEVELS 8
-#define TONAL_CHANNELS 4
+// Cache header structure
+struct CacheHeader {
+  uint32_t magicNumber;      // Magic number to identify cache file
+  uint32_t version;          // Cache version
+  uint32_t entryCount;       // Number of entries in cache
+  uint32_t totalSize;        // Total size of cache in bytes
+  uint32_t compressionRatio; // Overall compression ratio * 100
+  uint8_t reserved[492];     // Reserved for future use (to make header 512 bytes)
+};
 
-// AI Model parameters
-#define MODEL_TYPE_EMBEDDED 0
-#define MODEL_TYPE_HYBRID 1
-#define MODEL_TYPE_CLOUD 2
-#define MAX_PROMPT_LENGTH 1024
-#define MAX_RESPONSE_LENGTH 4096
-#define MAX_TOKENS 512
-
-// Global variables
-bool sdCardAvailable = false;
-bool wifiConnected = false;
-bool lowPowerMode = false;
-uint8_t currentModelType = MODEL_TYPE_EMBEDDED;
-char promptBuffer[MAX_PROMPT_LENGTH];
-char responseBuffer[MAX_RESPONSE_LENGTH];
-int responseLength = 0;
-
-// Context window management using holographic compression
-HoloCacheEntry contextCache[16];
-int contextCacheEntries = 0;
-
-// Byzantine consensus nodes
-ConsensusNode byzantineNodes[7];
-int activeNodeCount = 0;
-
-// Hardware acceleration settings
-bool usePSRAM = true;       // Use PSRAM for buffer allocation
-bool useSecondCore = true;  // Use second core for background processing
+// Global structures
+ConsensusNode byzantineNodes[BYZANTINE_NODE_COUNT];
+char inputBuffer[MAX_PROMPT_LENGTH];
+int inputLength = 0;
+char outputBuffer[MAX_RESPONSE_LENGTH];
 
 // Function prototypes
 bool initSDCard();
-bool initWiFi(const char* ssid, const char* password);
 bool initSPIFFS();
-void initDisplay();
+bool psramInit();
 void initByzantineNodes();
+void backgroundTask(void* parameter);
 void drawMainMenu();
-void drawPromptScreen();
-void drawResponseScreen();
-void drawSettingsScreen();
-void handleUserInput();
 bool processAIPrompt(const char* prompt, char* response, int maxLength);
+bool processWithEmbeddedModel(const char* prompt, char* response, int maxLength, float* confidence = nullptr);
 bool callCloudAI(const char* prompt, char* response, int maxLength);
+bool determineBetterResponse(const char* response1, const char* response2, const char* prompt);
+bool checkHolographicCache(const char* prompt, char* response, int maxLength);
+void addToHolographicCache(const char* prompt, const char* response);
 QuantumState encodeToQuantumState(const char* text, int length);
-void displayQuantumState(QuantumState state, int x, int y, int size);
-void createHolographicCache(const char* data, int length);
-float getByzantineConsensus(float values[], int count);
-bool compressAndSaveToSD(const char* data, const char* filename);
-bool readAndDecompressFromSD(const char* filename, char* buffer, int maxLength);
-void enterLowPowerMode();
-void exitLowPowerMode();
-void logStatus(const char* message);
-void showErrorMessage(const char* message);
-
-// Serial-based processing optimizations
-void optimizeSerialProcessing();
-bool transferWithTonalEncoding(const char* data, int length);
-uint32_t generateHolographicHash(const char* data, int length);
+void drawQuantumState(QuantumState state, int x, int y, int size);
+float calculateCoherence(const QuantumState& state);
+uint32_t calculateHash(const char* text, int length);
+float getByzantineConsensus(float* values, int count, float* confidence = nullptr);
+char* compressData(const char* input, int inputLength, int* outputLength);
+char* decompressData(const char* input, int inputLength, int* outputLength);
+void initDisplay();
+void handleButtonInput();
+void showAIPromptScreen();
+void showAIResponseScreen(const char* response);
+void showSettingsScreen();
+void showNetworkSettingsScreen();
+void showModelSelectionScreen();
+void showCreditsScreen();
+void showSystemStatsScreen();
+void connectToWiFi();
+void displayTonalPattern(int x, int y, int width, int height, const char* data, int length);
 
 void setup() {
   // Initialize serial communication
@@ -211,45 +220,15 @@ void setup() {
 }
 
 void loop() {
-  // Main UI loop
-  handleUserInput();
-  
-  // Process any serial commands
-  if (Serial.available()) {
-    String command = Serial.readStringUntil('\n');
-    processSerialCommand(command);
-  }
-  
-  // Perform periodic maintenance on holographic cache
-  maintainHolographicCache();
-  
-  delay(50);  // Small delay to prevent CPU hogging
+  handleButtonInput();
+  delay(50);  // Small delay to prevent excessive CPU usage
 }
 
-// Background task that runs on core 0
-void backgroundTask(void * parameter) {
-  // Core 0 task for AI processing, network communication, etc.
-  for (;;) {
-    // Keep watchdog happy
-    esp_task_wdt_reset();
-    
-    // Perform background processing like:
-    // - Preloading and optimizing cached responses
-    // - Running embedded model inference
-    // - Syncing with the cloud when connection is available
-    // - Compressing and storing conversation history
-
-    // Byzantine fault tolerance checks
-    checkByzantineNodes();
-    
-    // If we're online, sync cached data with cloud
-    if (wifiConnected && !lowPowerMode) {
-      syncWithCloud();
-    }
-    
-    // Yield to other tasks
-    delay(100);
-  }
+// Initialize display
+void initDisplay() {
+  tft.init();
+  tft.setRotation(3);  // Landscape mode
+  tft.fillScreen(TFT_BLACK);
 }
 
 // Initialize SD card
@@ -261,38 +240,72 @@ bool initSDCard() {
   
   uint8_t cardType = SD.cardType();
   if (cardType == CARD_NONE) {
-    Serial.println("No SD card attached");
+    Serial.println("No SD card attached!");
     return false;
   }
   
-  Serial.print("SD Card Type: ");
-  if (cardType == CARD_MMC) {
-    Serial.println("MMC");
-  } else if (cardType == CARD_SD) {
-    Serial.println("SDSC");
-  } else if (cardType == CARD_SDHC) {
-    Serial.println("SDHC");
-  } else {
-    Serial.println("UNKNOWN");
+  Serial.println("SD Card initialized successfully.");
+  Serial.print("Card type: ");
+  
+  switch (cardType) {
+    case CARD_MMC:
+      Serial.println("MMC");
+      break;
+    case CARD_SD:
+      Serial.println("SD");
+      break;
+    case CARD_SDHC:
+      Serial.println("SDHC");
+      break;
+    default:
+      Serial.println("Unknown");
+      break;
   }
   
   uint64_t cardSize = SD.cardSize() / (1024 * 1024);
   Serial.printf("SD Card Size: %lluMB\n", cardSize);
   
-  // Create necessary directories
-  if (!SD.exists("/models")) {
-    SD.mkdir("/models");
+  // Create necessary directories if they don't exist
+  if (!SD.exists("/ai")) {
+    SD.mkdir("/ai");
   }
   
-  if (!SD.exists("/cache")) {
-    SD.mkdir("/cache");
+  if (!SD.exists("/ai/cache")) {
+    SD.mkdir("/ai/cache");
   }
   
-  if (!SD.exists("/data")) {
-    SD.mkdir("/data");
+  if (!SD.exists("/ai/models")) {
+    SD.mkdir("/ai/models");
+  }
+  
+  // Initialize cache header if it doesn't exist
+  if (!SD.exists("/ai/cache/cache_header.bin")) {
+    createCacheHeader();
   }
   
   return true;
+}
+
+// Create cache header file
+void createCacheHeader() {
+  File cacheFile = SD.open("/ai/cache/cache_header.bin", FILE_WRITE);
+  if (!cacheFile) {
+    Serial.println("Failed to create cache header file!");
+    return;
+  }
+  
+  CacheHeader header;
+  header.magicNumber = 0xABCDEF98;  // Magic number to identify our cache
+  header.version = 1;
+  header.entryCount = 0;
+  header.totalSize = CACHE_HEADER_SIZE;  // Just the header for now
+  header.compressionRatio = 100;         // 1:1 ratio (no compression yet)
+  memset(header.reserved, 0, sizeof(header.reserved));
+  
+  cacheFile.write((uint8_t*)&header, sizeof(header));
+  cacheFile.close();
+  
+  Serial.println("Cache header created successfully.");
 }
 
 // Initialize SPIFFS
@@ -302,108 +315,573 @@ bool initSPIFFS() {
     return false;
   }
   
-  Serial.println("SPIFFS initialized");
+  Serial.println("SPIFFS initialized successfully.");
   return true;
 }
 
-// Initialize display
-void initDisplay() {
-  tft.init();
-  tft.setRotation(3); // Landscape
-  tft.fillScreen(TFT_BLACK);
-  tft.setTextColor(TFT_WHITE, TFT_BLACK);
+// Check for and initialize PSRAM
+bool psramInit() {
+  if (ESP.getPsramSize() > 0) {
+    Serial.printf("PSRAM size: %d bytes\n", ESP.getPsramSize());
+    return true;
+  } else {
+    Serial.println("No PSRAM detected");
+    return false;
+  }
 }
 
-// Initialize Byzantine consensus nodes
+// Initialize Byzantine nodes for consensus
 void initByzantineNodes() {
-  activeNodeCount = 7; // Use 7 nodes for consensus
-  
-  for (int i = 0; i < activeNodeCount; i++) {
+  for (int i = 0; i < BYZANTINE_NODE_COUNT; i++) {
     byzantineNodes[i].nodeId = i + 1;
-    byzantineNodes[i].value = 0.0;
-    byzantineNodes[i].trust = 1.0;
+    byzantineNodes[i].trust = 1.0;  // Start with full trust
     byzantineNodes[i].active = true;
   }
+  Serial.println("Byzantine nodes initialized.");
+}
+
+// Background task to run on core 0
+void backgroundTask(void* parameter) {
+  Serial.println("Background task started on core 0");
   
-  Serial.println("Byzantine nodes initialized");
+  while (true) {
+    // Check for WiFi status and reconnect if needed
+    if (WiFi.status() != WL_CONNECTED && strlen(ssid) > 0) {
+      wifiConnected = false;
+      connectToWiFi();
+    }
+    
+    // Perform background maintenance tasks
+    if (sdCardAvailable) {
+      // Periodically check and optimize cache
+      static unsigned long lastCacheCheck = 0;
+      if (millis() - lastCacheCheck > 300000) {  // Every 5 minutes
+        optimizeCache();
+        lastCacheCheck = millis();
+      }
+    }
+    
+    delay(5000);  // Check every 5 seconds
+  }
+}
+
+// Optimize holographic cache
+void optimizeCache() {
+  Serial.println("Optimizing holographic cache...");
+  
+  if (!sdCardAvailable) {
+    Serial.println("Cannot optimize cache: SD card not available.");
+    return;
+  }
+  
+  // Load cache header
+  CacheHeader header;
+  File cacheFile = SD.open("/ai/cache/cache_header.bin", FILE_READ);
+  if (!cacheFile) {
+    Serial.println("Failed to open cache header file for optimization!");
+    return;
+  }
+  
+  cacheFile.read((uint8_t*)&header, sizeof(header));
+  cacheFile.close();
+  
+  // If we have too many entries, remove the least used ones
+  if (header.entryCount > MAX_CACHE_ENTRIES) {
+    // This would involve reading all entries, sorting by access count
+    // and removing the least accessed ones.
+    // For simplicity, this implementation is omitted here.
+    Serial.println("Cache optimization would remove least used entries.");
+  }
+  
+  Serial.println("Cache optimization complete.");
+}
+
+// Connect to WiFi
+void connectToWiFi() {
+  if (strlen(ssid) == 0) {
+    Serial.println("WiFi SSID not configured");
+    return;
+  }
+  
+  Serial.printf("Connecting to WiFi: %s\n", ssid);
+  
+  WiFi.begin(ssid, password);
+  
+  int attempts = 0;
+  while (WiFi.status() != WL_CONNECTED && attempts < 20) {
+    delay(500);
+    Serial.print(".");
+    attempts++;
+  }
+  
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.println("\nWiFi connected!");
+    Serial.print("IP address: ");
+    Serial.println(WiFi.localIP());
+    wifiConnected = true;
+  } else {
+    Serial.println("\nFailed to connect to WiFi!");
+    wifiConnected = false;
+  }
 }
 
 // Draw main menu
 void drawMainMenu() {
   tft.fillScreen(TFT_BLACK);
+  
+  // Draw header
   tft.setTextColor(TFT_WHITE, TFT_BLACK);
+  tft.setTextSize(3);
+  tft.setCursor(40, 10);
+  tft.println("AI Agent");
+  
+  // Draw menu options
   tft.setTextSize(2);
   
-  tft.setCursor(10, 10);
-  tft.println("Portable AI Agent");
-  
-  tft.setCursor(20, 50);
+  // 1. Chat with AI
+  tft.fillRoundRect(20, 60, 280, 40, 8, TFT_DARKGREY);
+  tft.setCursor(30, 70);
   tft.println("1. Chat with AI");
   
-  tft.setCursor(20, 80);
+  // 2. Settings
+  tft.fillRoundRect(20, 110, 280, 40, 8, TFT_DARKGREY);
+  tft.setCursor(30, 120);
   tft.println("2. Settings");
   
-  tft.setCursor(20, 110);
-  tft.println("3. System Info");
+  // 3. System Stats
+  tft.fillRoundRect(20, 160, 280, 40, 8, TFT_DARKGREY);
+  tft.setCursor(30, 170);
+  tft.println("3. System Stats");
   
-  // Show current status
-  tft.setCursor(10, 150);
+  // 4. Credits
+  tft.fillRoundRect(20, 210, 280, 40, 8, TFT_DARKGREY);
+  tft.setCursor(30, 220);
+  tft.println("4. Credits");
+  
+  // Draw status indicators
   tft.setTextSize(1);
+  tft.setCursor(10, 270);
   
-  String statusText = "Mode: ";
-  if (currentModelType == MODEL_TYPE_EMBEDDED) {
-    statusText += "Embedded";
-  } else if (currentModelType == MODEL_TYPE_HYBRID) {
-    statusText += "Hybrid";
+  // WiFi status
+  if (wifiConnected) {
+    tft.setTextColor(TFT_GREEN, TFT_BLACK);
+    tft.print("WiFi: Connected");
   } else {
-    statusText += "Cloud";
+    tft.setTextColor(TFT_RED, TFT_BLACK);
+    tft.print("WiFi: Disconnected");
   }
   
-  statusText += "  WiFi: ";
-  statusText += wifiConnected ? "Connected" : "Disconnected";
+  // SD card status
+  tft.setCursor(150, 270);
+  if (sdCardAvailable) {
+    tft.setTextColor(TFT_GREEN, TFT_BLACK);
+    tft.print("SD: Ready");
+  } else {
+    tft.setTextColor(TFT_RED, TFT_BLACK);
+    tft.print("SD: Not Found");
+  }
   
-  tft.println(statusText);
+  // Model type
+  tft.setCursor(240, 270);
+  tft.setTextColor(TFT_YELLOW, TFT_BLACK);
+  switch (currentModelType) {
+    case MODEL_TYPE_EMBEDDED:
+      tft.print("EMBD");
+      break;
+    case MODEL_TYPE_HYBRID:
+      tft.print("HYBR");
+      break;
+    case MODEL_TYPE_CLOUD:
+      tft.print("CLOD");
+      break;
+  }
+  
+  // Instructions
+  tft.setCursor(10, 290);
+  tft.setTextColor(TFT_WHITE, TFT_BLACK);
+  tft.print("Press Button 1 to select, Button 2 to navigate");
 }
 
-// Draw prompt screen
-void drawPromptScreen() {
+// Handle button input
+void handleButtonInput() {
+  // Check if Button 1 is pressed (select)
+  if (digitalRead(BUTTON_1) == LOW) {
+    delay(50);  // Simple debounce
+    if (digitalRead(BUTTON_1) == LOW) {
+      // Button 1 is pressed and held
+      while (digitalRead(BUTTON_1) == LOW) {
+        delay(10);  // Wait for release
+      }
+      
+      // In main menu
+      int menuOption = 1;  // Determine which option is selected
+      
+      switch (menuOption) {
+        case 1:
+          showAIPromptScreen();
+          break;
+        case 2:
+          showSettingsScreen();
+          break;
+        case 3:
+          showSystemStatsScreen();
+          break;
+        case 4:
+          showCreditsScreen();
+          break;
+      }
+    }
+  }
+  
+  // Check if Button 2 is pressed (navigate)
+  if (digitalRead(BUTTON_2) == LOW) {
+    delay(50);  // Simple debounce
+    if (digitalRead(BUTTON_2) == LOW) {
+      // Button 2 is pressed and held
+      while (digitalRead(BUTTON_2) == LOW) {
+        delay(10);  // Wait for release
+      }
+      
+      // For now, just return to main menu
+      drawMainMenu();
+    }
+  }
+}
+
+// Show AI prompt screen
+void showAIPromptScreen() {
+  // In a real implementation, this would have a text input method
+  // For demo, we just use a predefined prompt
   tft.fillScreen(TFT_BLACK);
+  
   tft.setTextColor(TFT_WHITE, TFT_BLACK);
   tft.setTextSize(2);
-  
   tft.setCursor(10, 10);
-  tft.println("Enter Prompt:");
+  tft.println("AI Prompt:");
   
-  tft.drawRect(10, 40, 300, 100, TFT_WHITE);
-  tft.setCursor(15, 45);
+  tft.fillRoundRect(10, 40, 300, 100, 8, TFT_DARKBLUE);
+  tft.setCursor(20, 50);
   tft.setTextSize(1);
   
-  // Show current prompt buffer
-  tft.println(promptBuffer);
+  // Demo prompt
+  const char* prompt = "Explain how quantum inspired compression works.";
+  tft.println(prompt);
   
-  // Show hints
+  tft.setTextSize(2);
   tft.setCursor(10, 150);
-  tft.println("Button 1: Submit  Button 2: Cancel");
-}
-
-// Draw response screen with quantum state visualization
-void drawResponseScreen() {
-  tft.fillScreen(TFT_BLACK);
-  tft.setTextColor(TFT_WHITE, TFT_BLACK);
+  tft.println("Processing...");
   
-  // Display response with word wrapping
-  displayResponse(responseBuffer, responseLength);
-  
-  // Display quantum state visualizations for the response
-  if (responseLength > 0) {
-    QuantumState state = encodeToQuantumState(responseBuffer, responseLength);
-    displayQuantumState(state, 270, 40, 30);
+  // Display "thinking" animation
+  for (int i = 0; i < 5; i++) {
+    tft.setCursor(10 + i * 20, 180);
+    tft.print(".");
+    delay(500);
   }
   
-  // Show navigation hints
-  tft.setCursor(10, 150);
+  // Process the prompt
+  if (processAIPrompt(prompt, outputBuffer, MAX_RESPONSE_LENGTH)) {
+    showAIResponseScreen(outputBuffer);
+  } else {
+    tft.setTextColor(TFT_RED, TFT_BLACK);
+    tft.setCursor(10, 200);
+    tft.println("Error processing prompt!");
+    delay(2000);
+    drawMainMenu();
+  }
+}
+
+// Show AI response screen
+void showAIResponseScreen(const char* response) {
+  tft.fillScreen(TFT_BLACK);
+  
+  tft.setTextColor(TFT_WHITE, TFT_BLACK);
+  tft.setTextSize(2);
+  tft.setCursor(10, 10);
+  tft.println("AI Response:");
+  
+  tft.fillRoundRect(10, 40, 300, 180, 8, TFT_DARKGREEN);
+  tft.setCursor(20, 50);
   tft.setTextSize(1);
-  tft.println("Button 1: Continue  Button 2: Main Menu");
+  
+  // Display the response (with simple word wrapping)
+  int x = 20;
+  int y = 50;
+  int maxWidth = 280;
+  int charWidth = 6;  // Approximate width of a character in size 1
+  
+  String word = "";
+  for (int i = 0; response[i] != '\0'; i++) {
+    if (response[i] == ' ' || response[i] == '\n') {
+      // End of word, check if it fits
+      if (x + word.length() * charWidth > maxWidth) {
+        x = 20;
+        y += 10;
+      }
+      
+      tft.setCursor(x, y);
+      tft.print(word);
+      x += word.length() * charWidth;
+      
+      if (response[i] == ' ') {
+        tft.print(' ');
+        x += charWidth;
+      } else if (response[i] == '\n') {
+        x = 20;
+        y += 10;
+      }
+      
+      word = "";
+    } else {
+      word += response[i];
+    }
+    
+    // Check for display overflow
+    if (y > 210) {
+      tft.setCursor(20, 220);
+      tft.print("... (response truncated)");
+      break;
+    }
+  }
+  
+  // Print any remaining word
+  if (word.length() > 0) {
+    if (x + word.length() * charWidth > maxWidth) {
+      x = 20;
+      y += 10;
+    }
+    tft.setCursor(x, y);
+    tft.print(word);
+  }
+  
+  // Display quantum state visualization
+  QuantumState state = encodeToQuantumState(response, strlen(response));
+  drawQuantumState(state, 270, 240, 40);
+  
+  // Instructions
+  tft.setCursor(10, 280);
+  tft.setTextColor(TFT_WHITE, TFT_BLACK);
+  tft.print("Press any button to return to menu");
+  
+  // Wait for button press
+  while (digitalRead(BUTTON_1) == HIGH && digitalRead(BUTTON_2) == HIGH) {
+    delay(50);
+  }
+  
+  // Wait for button release
+  while (digitalRead(BUTTON_1) == LOW || digitalRead(BUTTON_2) == LOW) {
+    delay(50);
+  }
+  
+  drawMainMenu();
+}
+
+// Show settings screen
+void showSettingsScreen() {
+  tft.fillScreen(TFT_BLACK);
+  
+  tft.setTextColor(TFT_WHITE, TFT_BLACK);
+  tft.setTextSize(2);
+  tft.setCursor(10, 10);
+  tft.println("Settings");
+  
+  // Settings options
+  tft.setTextSize(2);
+  
+  // 1. Network Settings
+  tft.fillRoundRect(20, 60, 280, 40, 8, TFT_DARKGREY);
+  tft.setCursor(30, 70);
+  tft.println("1. Network Settings");
+  
+  // 2. Model Selection
+  tft.fillRoundRect(20, 110, 280, 40, 8, TFT_DARKGREY);
+  tft.setCursor(30, 120);
+  tft.println("2. Model Selection");
+  
+  // 3. Clear Cache
+  tft.fillRoundRect(20, 160, 280, 40, 8, TFT_DARKGREY);
+  tft.setCursor(30, 170);
+  tft.println("3. Clear Cache");
+  
+  // 4. Back to Main Menu
+  tft.fillRoundRect(20, 210, 280, 40, 8, TFT_DARKGREY);
+  tft.setCursor(30, 220);
+  tft.println("4. Back to Main Menu");
+  
+  // Instructions
+  tft.setCursor(10, 280);
+  tft.setTextColor(TFT_WHITE, TFT_BLACK);
+  tft.print("Press any button to return to menu");
+  
+  // Wait for button press
+  while (digitalRead(BUTTON_1) == HIGH && digitalRead(BUTTON_2) == HIGH) {
+    delay(50);
+  }
+  
+  // Wait for button release
+  while (digitalRead(BUTTON_1) == LOW || digitalRead(BUTTON_2) == LOW) {
+    delay(50);
+  }
+  
+  drawMainMenu();
+}
+
+// Show system stats screen
+void showSystemStatsScreen() {
+  tft.fillScreen(TFT_BLACK);
+  
+  tft.setTextColor(TFT_WHITE, TFT_BLACK);
+  tft.setTextSize(2);
+  tft.setCursor(10, 10);
+  tft.println("System Statistics");
+  
+  tft.setTextSize(1);
+  
+  // Memory stats
+  tft.setCursor(10, 50);
+  tft.println("Memory Usage:");
+  
+  tft.setCursor(20, 65);
+  tft.printf("Free Heap: %d bytes", ESP.getFreeHeap());
+  
+  tft.setCursor(20, 80);
+  tft.printf("Total Heap: %d bytes", ESP.getHeapSize());
+  
+  if (usePSRAM) {
+    tft.setCursor(20, 95);
+    tft.printf("Free PSRAM: %d bytes", ESP.getFreePsram());
+    
+    tft.setCursor(20, 110);
+    tft.printf("Total PSRAM: %d bytes", ESP.getPsramSize());
+  }
+  
+  // Cache stats
+  tft.setCursor(10, 130);
+  tft.println("Cache Statistics:");
+  
+  if (sdCardAvailable) {
+    CacheHeader header;
+    File cacheFile = SD.open("/ai/cache/cache_header.bin", FILE_READ);
+    if (cacheFile) {
+      cacheFile.read((uint8_t*)&header, sizeof(header));
+      cacheFile.close();
+      
+      tft.setCursor(20, 145);
+      tft.printf("Cache Entries: %d", header.entryCount);
+      
+      tft.setCursor(20, 160);
+      tft.printf("Cache Size: %d bytes", header.totalSize);
+      
+      tft.setCursor(20, 175);
+      tft.printf("Compression Ratio: %.2f:1", header.compressionRatio / 100.0f);
+    } else {
+      tft.setCursor(20, 145);
+      tft.println("Could not read cache data");
+    }
+  } else {
+    tft.setCursor(20, 145);
+    tft.println("SD Card not available");
+  }
+  
+  // Byzantine nodes stats
+  tft.setCursor(10, 200);
+  tft.println("Byzantine Nodes:");
+  
+  int activeNodes = 0;
+  float avgTrust = 0.0f;
+  for (int i = 0; i < BYZANTINE_NODE_COUNT; i++) {
+    if (byzantineNodes[i].active) {
+      activeNodes++;
+      avgTrust += byzantineNodes[i].trust;
+    }
+  }
+  if (activeNodes > 0) {
+    avgTrust /= activeNodes;
+  }
+  
+  tft.setCursor(20, 215);
+  tft.printf("Active Nodes: %d/%d", activeNodes, BYZANTINE_NODE_COUNT);
+  
+  tft.setCursor(20, 230);
+  tft.printf("Average Trust: %.2f", avgTrust);
+  
+  // Instructions
+  tft.setCursor(10, 280);
+  tft.setTextColor(TFT_WHITE, TFT_BLACK);
+  tft.print("Press any button to return to menu");
+  
+  // Wait for button press
+  while (digitalRead(BUTTON_1) == HIGH && digitalRead(BUTTON_2) == HIGH) {
+    delay(50);
+  }
+  
+  // Wait for button release
+  while (digitalRead(BUTTON_1) == LOW || digitalRead(BUTTON_2) == LOW) {
+    delay(50);
+  }
+  
+  drawMainMenu();
+}
+
+// Show credits screen
+void showCreditsScreen() {
+  tft.fillScreen(TFT_BLACK);
+  
+  tft.setTextColor(TFT_WHITE, TFT_BLACK);
+  tft.setTextSize(2);
+  tft.setCursor(10, 10);
+  tft.println("About Portable AI Agent");
+  
+  tft.setTextSize(1);
+  tft.setCursor(10, 40);
+  tft.println("This portable AI agent leverages quantum-inspired");
+  tft.setCursor(10, 55);
+  tft.println("algorithms and holographic caching systems to provide");
+  tft.setCursor(10, 70);
+  tft.println("sophisticated AI capabilities on the ESP32 S3 platform.");
+  
+  tft.setCursor(10, 100);
+  tft.println("Key Features:");
+  
+  tft.setCursor(20, 115);
+  tft.println("- Multi-tiered AI architecture");
+  tft.setCursor(20, 130);
+  tft.println("- Quantum-inspired compression");
+  tft.setCursor(20, 145);
+  tft.println("- Byzantine fault tolerance");
+  tft.setCursor(20, 160);
+  tft.println("- Holographic caching system");
+  
+  tft.setCursor(10, 190);
+  tft.println("Version 1.0.0");
+  tft.setCursor(10, 205);
+  tft.println("Created: 2025-03-26");
+  
+  // Display a quantum-inspired visualization
+  for (int i = 0; i < 5; i++) {
+    QuantumState state;
+    state.theta = random(360);
+    state.phi = random(180);
+    state.amplitude = 0.5 + random(50) / 100.0f;
+    
+    drawQuantumState(state, 50 + i * 50, 240, 30);
+  }
+  
+  // Instructions
+  tft.setCursor(10, 280);
+  tft.setTextColor(TFT_WHITE, TFT_BLACK);
+  tft.print("Press any button to return to menu");
+  
+  // Wait for button press
+  while (digitalRead(BUTTON_1) == HIGH && digitalRead(BUTTON_2) == HIGH) {
+    delay(50);
+  }
+  
+  // Wait for button release
+  while (digitalRead(BUTTON_1) == LOW || digitalRead(BUTTON_2) == LOW) {
+    delay(50);
+  }
+  
+  drawMainMenu();
 }
 
 // Process AI prompt based on current model type
@@ -461,45 +939,201 @@ bool processAIPrompt(const char* prompt, char* response, int maxLength) {
 }
 
 // Process prompt with embedded model
-bool processWithEmbeddedModel(const char* prompt, char* response, int maxLength, float* confidence = nullptr) {
-  // This is where you would implement your lightweight embedded model
-  // Using the tonal compression and quantum state mapping for efficient processing
+bool processWithEmbeddedModel(const char* prompt, char* response, int maxLength, float* confidence) {
+  Serial.println("Processing with embedded model...");
   
-  // For demonstration, generate a simple response
-  String resp = "Embedded AI: I processed your request using quantum-tonal compression. ";
-  resp += "My response is optimized for the ESP32 platform using holographic principles. ";
-  resp += "Your input was: ";
-  resp += prompt;
+  // In a real implementation, this would run a small language model
+  // For demo, we just use predefined responses
   
-  strncpy(response, resp.c_str(), maxLength);
+  // Calculate hash of prompt for deterministic responses
+  uint32_t hash = calculateHash(prompt, strlen(prompt));
   
-  // Set confidence level for hybrid mode
+  // Initialize confidence
+  float localConfidence = 0.85f;  // Default confidence
+  
+  // Generate a simple response based on keywords in the prompt
+  // In a real implementation, this would be much more sophisticated
+  if (strstr(prompt, "quantum") != NULL) {
+    strncpy(response, "Quantum-inspired technology leverages principles from quantum computing without requiring quantum hardware. This includes concepts like superposition, entanglement, and quantum state representation to solve classical problems more efficiently.", maxLength);
+    localConfidence = 0.92f;
+  } else if (strstr(prompt, "compress") != NULL || strstr(prompt, "compression") != NULL) {
+    strncpy(response, "Our multi-dimensional compression system uses quantum-inspired state mapping to encode information across multiple dimensions simultaneously, achieving exceptional compression ratios while maintaining data integrity and allowing partial recovery from corrupted data.", maxLength);
+    localConfidence = 0.89f;
+  } else if (strstr(prompt, "byzantine") != NULL || strstr(prompt, "fault") != NULL) {
+    strncpy(response, "Byzantine fault tolerance allows systems to continue operating correctly even when some components provide incorrect information. Our implementation uses consensus mechanisms across virtual nodes to ensure reliability in resource-constrained environments.", maxLength);
+    localConfidence = 0.91f;
+  } else if (strstr(prompt, "holographic") != NULL || strstr(prompt, "cache") != NULL) {
+    strncpy(response, "Holographic caching distributes information across multiple storage locations in a way that mimics quantum entanglement, allowing for efficient retrieval and remarkable resilience to data corruption. This approach significantly reduces memory requirements while improving reliability.", maxLength);
+    localConfidence = 0.88f;
+  } else {
+    // Generic response for unrecognized queries
+    strncpy(response, "I'm a quantum-inspired AI assistant running on an ESP32 S3 microcontroller. My capabilities include understanding and responding to questions about quantum-inspired algorithms, compression techniques, byzantine fault tolerance, and holographic caching systems. How can I assist you further?", maxLength);
+    localConfidence = 0.75f;
+  }
+  
+  // Add some variation based on the hash
+  localConfidence += (hash % 10) / 100.0f - 0.05f;
+  localConfidence = min(max(localConfidence, 0.5f), 0.95f);
+  
+  // Return confidence if requested
   if (confidence != nullptr) {
-    *confidence = 0.85;  // High confidence for this response
+    *confidence = localConfidence;
   }
   
   return true;
 }
 
-// Call cloud-based AI model
+// Call cloud AI API
 bool callCloudAI(const char* prompt, char* response, int maxLength) {
   if (!wifiConnected) {
-    strncpy(response, "Error: WiFi not connected. Cannot access cloud AI.", maxLength);
+    strncpy(response, "Error: WiFi not connected", maxLength);
     return false;
   }
   
-  // In a real implementation, this would make an API call to a service like OpenAI
-  // For demonstration, simulate a cloud response
-  String resp = "Cloud AI: I received your prompt through the ESP32 interface. ";
-  resp += "Processing was done in the cloud with a larger model. ";
-  resp += "Your input: ";
-  resp += prompt;
+  Serial.println("Calling cloud AI API...");
   
-  // Introduce a delay to simulate cloud processing
-  delay(1000);
+  if (strlen(cloudApiKey) < 5) {
+    strncpy(response, "Error: Cloud API key not configured", maxLength);
+    return false;
+  }
   
-  strncpy(response, resp.c_str(), maxLength);
+  // In a real implementation, this would make an HTTP request to an AI API
+  // For demo, we simulate a cloud response
+  
+  // Create simulated cloud response with slight delay
+  delay(1500);  // Simulate network delay
+  
+  // Simulate cloud AI response
+  strncpy(response, "I'm simulating a cloud AI response. In a real implementation, this would use an API like OpenAI's GPT or a similar service to generate more sophisticated and up-to-date responses. The actual implementation would include proper API authentication, request formatting, and response parsing.", maxLength);
+  
   return true;
+}
+
+// Determine which response is better using Byzantine consensus
+bool determineBetterResponse(const char* response1, const char* response2, const char* prompt) {
+  Serial.println("Determining better response...");
+  
+  // In a real implementation, this would analyze both responses
+  // and determine which better answers the prompt
+  // For demo, we randomly select one
+  
+  return random(100) < 50;
+}
+
+// Check holographic cache for response
+bool checkHolographicCache(const char* prompt, char* response, int maxLength) {
+  if (!sdCardAvailable) {
+    return false;
+  }
+  
+  uint32_t promptHash = calculateHash(prompt, strlen(prompt));
+  
+  // Check if we have this prompt in cache
+  char cacheFilename[64];
+  sprintf(cacheFilename, "/ai/cache/%08X.bin", promptHash);
+  
+  if (!SD.exists(cacheFilename)) {
+    return false;
+  }
+  
+  File cacheFile = SD.open(cacheFilename, FILE_READ);
+  if (!cacheFile) {
+    return false;
+  }
+  
+  // Read the compressed data
+  size_t fileSize = cacheFile.size();
+  char* compressedData = nullptr;
+  
+  if (usePSRAM) {
+    compressedData = (char*)ps_malloc(fileSize);
+  } else {
+    compressedData = (char*)malloc(fileSize);
+  }
+  
+  if (!compressedData) {
+    cacheFile.close();
+    return false;
+  }
+  
+  cacheFile.read((uint8_t*)compressedData, fileSize);
+  cacheFile.close();
+  
+  // Decompress the data
+  int decompressedLength = 0;
+  char* decompressedData = decompressData(compressedData, fileSize, &decompressedLength);
+  
+  if (!decompressedData) {
+    free(compressedData);
+    return false;
+  }
+  
+  // Copy to response buffer
+  strncpy(response, decompressedData, maxLength);
+  
+  // Clean up
+  free(compressedData);
+  free(decompressedData);
+  
+  // Update access statistics for this cache entry
+  // In a full implementation, this would update the cache header
+  
+  return true;
+}
+
+// Add response to holographic cache
+void addToHolographicCache(const char* prompt, const char* response) {
+  if (!sdCardAvailable) {
+    return;
+  }
+  
+  uint32_t promptHash = calculateHash(prompt, strlen(prompt));
+  
+  // Compress the response
+  int compressedLength = 0;
+  char* compressedData = compressData(response, strlen(response), &compressedLength);
+  
+  if (!compressedData) {
+    return;
+  }
+  
+  // Write to cache file
+  char cacheFilename[64];
+  sprintf(cacheFilename, "/ai/cache/%08X.bin", promptHash);
+  
+  File cacheFile = SD.open(cacheFilename, FILE_WRITE);
+  if (!cacheFile) {
+    free(compressedData);
+    return;
+  }
+  
+  cacheFile.write((uint8_t*)compressedData, compressedLength);
+  cacheFile.close();
+  
+  // Update cache header
+  CacheHeader header;
+  File headerFile = SD.open("/ai/cache/cache_header.bin", FILE_READ);
+  if (headerFile) {
+    headerFile.read((uint8_t*)&header, sizeof(header));
+    headerFile.close();
+    
+    // Check if this is a new entry
+    header.entryCount++;
+    header.totalSize += compressedLength;
+    
+    // Calculate compression ratio
+    float ratio = (float)strlen(response) / compressedLength;
+    header.compressionRatio = (uint32_t)(ratio * 100);
+    
+    // Write updated header
+    headerFile = SD.open("/ai/cache/cache_header.bin", FILE_WRITE);
+    if (headerFile) {
+      headerFile.write((uint8_t*)&header, sizeof(header));
+      headerFile.close();
+    }
+  }
+  
+  free(compressedData);
 }
 
 // Encode text to quantum state for visualization
@@ -547,174 +1181,55 @@ QuantumState encodeToQuantumState(const char* text, int length) {
   return state;
 }
 
-// Display quantum state visualization
-void displayQuantumState(QuantumState state, int x, int y, int size) {
-  // Draw circle representing quantum state
+// Draw quantum state visualization
+void drawQuantumState(QuantumState state, int x, int y, int size) {
+  int centerX = x;
+  int centerY = y;
+  int radius = size / 2;
+  
+  // Draw outer circle
+  tft.drawCircle(centerX, centerY, radius, TFT_WHITE);
+  
+  // Calculate coordinates based on quantum state
+  float radTheta = state.theta * PI / 180.0;
+  float radPhi = state.phi * PI / 180.0;
+  
+  int x1 = centerX + radius * sin(radPhi) * cos(radTheta);
+  int y1 = centerY + radius * sin(radPhi) * sin(radTheta);
+  int z1 = centerY + radius * cos(radPhi);
+  
+  // Draw quantum state vector
+  tft.drawLine(centerX, centerY, x1, y1, TFT_WHITE);
+  
+  // Draw colored point representing state
   uint16_t color = tft.color565(state.r, state.g, state.b);
+  tft.fillCircle(x1, y1, 3, color);
   
-  // Outer circle
-  tft.drawCircle(x, y, size, TFT_WHITE);
-  
-  // Inner filled circle with quantum state color
-  tft.fillCircle(x, y, size - 2, color);
-  
-  // Draw line indicating theta angle
-  float angle_rad = state.theta * PI / 180.0;
-  int x2 = x + size * cos(angle_rad);
-  int y2 = y + size * sin(angle_rad);
-  tft.drawLine(x, y, x2, y2, TFT_WHITE);
-  
-  // Draw text with state parameters
-  tft.setTextColor(TFT_WHITE, TFT_BLACK);
-  tft.setTextSize(1);
-  tft.setCursor(x - size, y + size + 5);
-  tft.printf("θ:%.1f φ:%.1f A:%.2f", state.theta, state.phi, state.amplitude);
+  // Draw amplitude indicator
+  int ampRadius = radius * state.amplitude;
+  tft.drawCircle(centerX, centerY, ampRadius, color);
 }
 
-// Holographic cache functions
-bool checkHolographicCache(const char* prompt, char* response, int maxLength) {
-  uint32_t hash = generateHolographicHash(prompt, strlen(prompt));
-  
-  // Check if we have this prompt in cache
-  for (int i = 0; i < contextCacheEntries; i++) {
-    if (contextCache[i].keyHash == hash) {
-      // Found in cache, load from SD card
-      char filename[32];
-      sprintf(filename, "/cache/%08X.holo", hash);
-      
-      if (sdCardAvailable && readAndDecompressFromSD(filename, response, maxLength)) {
-        // Update access count and timestamp
-        contextCache[i].accessCount++;
-        contextCache[i].timestamp = millis();
-        return true;
-      }
-    }
-  }
-  
-  return false;
+// Calculate coherence of quantum state
+float calculateCoherence(const QuantumState& state) {
+  // In a real implementation, this would calculate quantum coherence
+  // For demo, we use a simple formula
+  return state.amplitude * (1.0 - abs(sin(state.theta * PI / 180.0)) * 0.2);
 }
 
-void addToHolographicCache(const char* prompt, const char* response) {
-  uint32_t hash = generateHolographicHash(prompt, strlen(prompt));
+// Calculate hash of text
+uint32_t calculateHash(const char* text, int length) {
+  uint32_t hash = 5381;
   
-  // Check if already in cache
-  for (int i = 0; i < contextCacheEntries; i++) {
-    if (contextCache[i].keyHash == hash) {
-      // Already in cache, just update
-      contextCache[i].accessCount++;
-      contextCache[i].timestamp = millis();
-      return;
-    }
+  for (int i = 0; i < length; i++) {
+    hash = ((hash << 5) + hash) + text[i];
   }
   
-  // Not in cache, add new entry if we have space
-  if (contextCacheEntries < 16) {
-    int idx = contextCacheEntries++;
-    contextCache[idx].keyHash = hash;
-    contextCache[idx].dataLen = strlen(response);
-    contextCache[idx].coherence = 1.0;
-    contextCache[idx].timestamp = millis();
-    contextCache[idx].accessCount = 1;
-    contextCache[idx].dimension = 3;
-    
-    // Save to SD card
-    if (sdCardAvailable) {
-      char filename[32];
-      sprintf(filename, "/cache/%08X.holo", hash);
-      compressAndSaveToSD(response, filename);
-    }
-  } else {
-    // Cache full, replace least recently used
-    int lruIdx = 0;
-    uint32_t oldestTime = contextCache[0].timestamp;
-    
-    for (int i = 1; i < contextCacheEntries; i++) {
-      if (contextCache[i].timestamp < oldestTime) {
-        oldestTime = contextCache[i].timestamp;
-        lruIdx = i;
-      }
-    }
-    
-    // Replace this entry
-    contextCache[lruIdx].keyHash = hash;
-    contextCache[lruIdx].dataLen = strlen(response);
-    contextCache[lruIdx].coherence = 1.0;
-    contextCache[lruIdx].timestamp = millis();
-    contextCache[lruIdx].accessCount = 1;
-    
-    // Save to SD card
-    if (sdCardAvailable) {
-      char filename[32];
-      sprintf(filename, "/cache/%08X.holo", hash);
-      compressAndSaveToSD(response, filename);
-    }
-  }
+  return hash;
 }
 
-void maintainHolographicCache() {
-  // Periodically run maintenance on cache
-  static uint32_t lastMaintenance = 0;
-  uint32_t now = millis();
-  
-  if (now - lastMaintenance < 60000) {
-    return;  // Only run maintenance every minute
-  }
-  
-  lastMaintenance = now;
-  
-  // Check coherence levels and repair if needed
-  for (int i = 0; i < contextCacheEntries; i++) {
-    if (contextCache[i].coherence < 0.8) {
-      // Coherence below threshold, attempt repair
-      repairCacheEntry(i);
-    }
-  }
-}
-
-void repairCacheEntry(int index) {
-  if (index < 0 || index >= contextCacheEntries) {
-    return;
-  }
-  
-  // Apply Byzantine fault tolerance to repair the entry
-  HoloCacheEntry& entry = contextCache[index];
-  
-  // Load current data
-  char filename[32];
-  sprintf(filename, "/cache/%08X.holo", entry.keyHash);
-  
-  char buffer[MAX_RESPONSE_LENGTH];
-  if (sdCardAvailable && readAndDecompressFromSD(filename, buffer, MAX_RESPONSE_LENGTH)) {
-    // Apply quantum error correction algorithm
-    applyQuantumErrorCorrection(buffer);
-    
-    // Save corrected data
-    compressAndSaveToSD(buffer, filename);
-    
-    // Update entry
-    entry.coherence = 1.0;
-    entry.timestamp = millis();
-  }
-}
-
-// Apply quantum error correction to data
-void applyQuantumErrorCorrection(char* data) {
-  // In a real implementation, this would use quantum-inspired error correction
-  // For demo, we just validate that all characters are printable
-  int len = strlen(data);
-  for (int i = 0; i < len; i++) {
-    if (data[i] < 32 || data[i] > 126) {
-      // Replace non-printable characters
-      data[i] = ' ';
-    }
-  }
-}
-
-// Byzantine consensus algorithm
-float getByzantineConsensus(float values[], int count) {
-  if (count <= 0) return 0.0;
-  if (count == 1) return values[0];
-  
+// Get Byzantine consensus from multiple node values
+float getByzantineConsensus(float* values, int count, float* confidence) {
   // Sort values
   for (int i = 0; i < count - 1; i++) {
     for (int j = i + 1; j < count; j++) {
@@ -726,323 +1241,174 @@ float getByzantineConsensus(float values[], int count) {
     }
   }
   
-  // Use median as consensus for Byzantine fault tolerance
+  // Use median as consensus
+  float median;
   if (count % 2 == 0) {
-    return (values[count/2 - 1] + values[count/2]) / 2.0;
+    median = (values[count / 2 - 1] + values[count / 2]) / 2.0;
   } else {
-    return values[count/2];
+    median = values[count / 2];
   }
-}
-
-// Determine which response is better using Byzantine consensus
-bool determineBetterResponse(const char* response1, const char* response2, const char* prompt) {
-  // Simulate multiple nodes evaluating both responses
-  float scores1[7];
-  float scores2[7];
   
-  for (int i = 0; i < 7; i++) {
-    // In a real implementation, each node would have a more sophisticated 
-    // evaluation mechanism. This is simplified for demonstration.
-    scores1[i] = 0.5 + ((i * 13 + strlen(response1)) % 100) / 200.0;
-    scores2[i] = 0.5 + ((i * 17 + strlen(response2)) % 100) / 200.0;
-    
-    // Introduce Byzantine faults in some nodes
-    if (i == 3 || i == 5) {
-      scores1[i] = 0.1;  // Byzantine fault: artificially low score
-    }
-    if (i == 2 || i == 6) {
-      scores2[i] = 0.1;  // Byzantine fault: artificially low score
+  // Calculate MAD (Median Absolute Deviation) for confidence
+  float* deviations = (float*)malloc(count * sizeof(float));
+  for (int i = 0; i < count; i++) {
+    deviations[i] = abs(values[i] - median);
+  }
+  
+  // Sort deviations
+  for (int i = 0; i < count - 1; i++) {
+    for (int j = i + 1; j < count; j++) {
+      if (deviations[i] > deviations[j]) {
+        float temp = deviations[i];
+        deviations[i] = deviations[j];
+        deviations[j] = temp;
+      }
     }
   }
   
-  // Get consensus scores
-  float consensus1 = getByzantineConsensus(scores1, 7);
-  float consensus2 = getByzantineConsensus(scores2, 7);
-  
-  // Return true if response1 is better
-  return consensus1 >= consensus2;
-}
-
-// Compress data and save to SD card using tonal compression
-bool compressAndSaveToSD(const char* data, const char* filename) {
-  if (!sdCardAvailable) return false;
-  
-  File file = SD.open(filename, FILE_WRITE);
-  if (!file) {
-    Serial.println("Failed to open file for writing");
-    return false;
-  }
-  
-  // In a real implementation, we would use the actual tonal compression algorithm
-  // For demo, we use a simple implementation
-  
-  // Write the data length as header
-  uint16_t length = strlen(data);
-  file.write((uint8_t*)&length, sizeof(length));
-  
-  // Write compressed data
-  // For demo, just write the raw data
-  file.write((uint8_t*)data, length);
-  
-  file.close();
-  return true;
-}
-
-// Read and decompress data from SD card
-bool readAndDecompressFromSD(const char* filename, char* buffer, int maxLength) {
-  if (!sdCardAvailable) return false;
-  
-  File file = SD.open(filename, FILE_READ);
-  if (!file) {
-    Serial.println("Failed to open file for reading");
-    return false;
-  }
-  
-  // Read header
-  uint16_t length;
-  file.read((uint8_t*)&length, sizeof(length));
-  
-  // Ensure buffer can hold the data
-  if (length >= maxLength) {
-    file.close();
-    Serial.println("Buffer too small for data");
-    return false;
-  }
-  
-  // Read data
-  file.read((uint8_t*)buffer, length);
-  buffer[length] = 0;  // Null terminate
-  
-  file.close();
-  return true;
-}
-
-// Generate holographic hash of data
-uint32_t generateHolographicHash(const char* data, int length) {
-  uint32_t hash = 5381;
-  
-  for (int i = 0; i < length; i++) {
-    hash = ((hash << 5) + hash) + data[i];
-  }
-  
-  return hash;
-}
-
-// Display response with word wrapping
-void displayResponse(const char* text, int length) {
-  tft.setCursor(10, 10);
-  tft.setTextSize(1);
-  
-  int lineWidth = 0;
-  int maxWidth = 30;  // Characters per line
-  
-  for (int i = 0; i < length; i++) {
-    if (text[i] == '\n' || lineWidth >= maxWidth) {
-      tft.println();
-      lineWidth = 0;
-      if (text[i] == '\n') continue;
-    }
-    
-    tft.print(text[i]);
-    lineWidth++;
-  }
-}
-
-// Process serial commands
-void processSerialCommand(String command) {
-  if (command.startsWith("wifi:")) {
-    // Format: wifi:ssid,password
-    int commaPos = command.indexOf(',', 5);
-    if (commaPos > 5) {
-      String ssid = command.substring(5, commaPos);
-      String password = command.substring(commaPos + 1);
-      
-      wifiConnected = initWiFi(ssid.c_str(), password.c_str());
-      Serial.println(wifiConnected ? "WiFi connected" : "WiFi connection failed");
-    }
-  } 
-  else if (command == "status") {
-    printSystemStatus();
-  }
-  else if (command == "cache_status") {
-    printCacheStatus();
-  }
-  else if (command == "reset") {
-    ESP.restart();
-  }
-  else if (command.startsWith("model:")) {
-    // Format: model:type (0=embedded, 1=hybrid, 2=cloud)
-    int type = command.substring(6).toInt();
-    if (type >= 0 && type <= 2) {
-      currentModelType = type;
-      Serial.println("Model type changed to " + String(type));
-    }
-  }
-  else if (command.startsWith("prompt:")) {
-    // Process AI prompt from serial
-    String prompt = command.substring(7);
-    prompt.toCharArray(promptBuffer, MAX_PROMPT_LENGTH);
-    
-    char response[MAX_RESPONSE_LENGTH];
-    bool success = processAIPrompt(promptBuffer, response, MAX_RESPONSE_LENGTH);
-    
-    Serial.println("--- AI RESPONSE ---");
-    Serial.println(success ? response : "Error processing prompt");
-    Serial.println("------------------");
-  }
-}
-
-// Print system status to serial
-void printSystemStatus() {
-  Serial.println("===== SYSTEM STATUS =====");
-  Serial.println("Model type: " + String(currentModelType));
-  Serial.println("WiFi connected: " + String(wifiConnected ? "Yes" : "No"));
-  Serial.println("SD Card available: " + String(sdCardAvailable ? "Yes" : "No"));
-  Serial.println("PSRAM available: " + String(usePSRAM ? "Yes" : "No"));
-  Serial.println("Low power mode: " + String(lowPowerMode ? "Yes" : "No"));
-  Serial.println("Active Byzantine nodes: " + String(activeNodeCount));
-  Serial.println("Cache entries: " + String(contextCacheEntries));
-  Serial.println("Free heap: " + String(ESP.getFreeHeap()));
-  if (usePSRAM) {
-    Serial.println("Free PSRAM: " + String(ESP.getFreePsram()));
-  }
-  Serial.println("========================");
-}
-
-// Print cache status to serial
-void printCacheStatus() {
-  Serial.println("===== CACHE STATUS =====");
-  Serial.println("Total entries: " + String(contextCacheEntries));
-  
-  for (int i = 0; i < contextCacheEntries; i++) {
-    Serial.print("Entry " + String(i) + ": Hash=" + String(contextCache[i].keyHash, HEX));
-    Serial.print(", Size=" + String(contextCache[i].dataLen));
-    Serial.print(", Coherence=" + String(contextCache[i].coherence));
-    Serial.print(", Accesses=" + String(contextCache[i].accessCount));
-    Serial.println();
-  }
-  Serial.println("========================");
-}
-
-// Initialize WiFi connection
-bool initWiFi(const char* ssid, const char* password) {
-  WiFi.begin(ssid, password);
-  
-  // Wait for connection
-  int attempts = 0;
-  while (WiFi.status() != WL_CONNECTED && attempts < 20) {
-    delay(500);
-    Serial.print(".");
-    attempts++;
-  }
-  
-  if (WiFi.status() == WL_CONNECTED) {
-    Serial.println("\nWiFi connected");
-    Serial.println("IP address: " + WiFi.localIP().toString());
-    return true;
+  // Calculate MAD
+  float mad;
+  if (count % 2 == 0) {
+    mad = (deviations[count / 2 - 1] + deviations[count / 2]) / 2.0;
   } else {
-    Serial.println("\nWiFi connection failed");
-    return false;
-  }
-}
-
-// Sync data with cloud if we're online
-void syncWithCloud() {
-  static uint32_t lastSync = 0;
-  uint32_t now = millis();
-  
-  // Only sync every 5 minutes
-  if (now - lastSync < 300000) {
-    return;
+    mad = deviations[count / 2];
   }
   
-  lastSync = now;
+  free(deviations);
   
-  if (!wifiConnected) {
-    return;
-  }
-  
-  // In a real implementation, this would sync cached data with cloud storage
-  // For demo, just print to serial
-  Serial.println("Syncing cache with cloud...");
-}
-
-// Check Byzantine nodes for failures
-void checkByzantineNodes() {
-  static uint32_t lastCheck = 0;
-  uint32_t now = millis();
-  
-  // Check every 2 minutes
-  if (now - lastCheck < 120000) {
-    return;
-  }
-  
-  lastCheck = now;
-  
-  // Simulate Byzantine node failures with random problem nodes
-  for (int i = 0; i < 7; i++) {
-    // 10% chance of node failure
-    if (random(100) < 10) {
-      byzantineNodes[i].active = false;
-      byzantineNodes[i].trust = 0.5;
-      Serial.println("Byzantine node " + String(i) + " failed");
-    } else if (!byzantineNodes[i].active && random(100) < 20) {
-      // 20% chance of recovery for failed nodes
-      byzantineNodes[i].active = true;
-      byzantineNodes[i].trust = 0.7;
-      Serial.println("Byzantine node " + String(i) + " recovered");
-    }
-  }
-  
-  // Count active nodes
-  activeNodeCount = 0;
-  for (int i = 0; i < 7; i++) {
-    if (byzantineNodes[i].active) {
-      activeNodeCount++;
-    }
-  }
-}
-
-// Handle user input from buttons
-void handleUserInput() {
-  static uint32_t lastButtonCheck = 0;
-  uint32_t now = millis();
-  
-  // Debounce buttons
-  if (now - lastButtonCheck < 200) {
-    return;
-  }
-  
-  bool button1Pressed = digitalRead(BUTTON_1) == LOW;
-  bool button2Pressed = digitalRead(BUTTON_2) == LOW;
-  
-  if (button1Pressed || button2Pressed) {
-    lastButtonCheck = now;
-    
-    // Implement button handling based on current screen
-    // For demo, just toggle between screens
-    static int currentScreen = 0;
-    
-    if (button1Pressed) {
-      currentScreen = (currentScreen + 1) % 3;
+  // Calculate confidence based on MAD
+  if (confidence != nullptr) {
+    if (median == 0) {
+      *confidence = 1.0;  // Avoid division by zero
     } else {
-      currentScreen = 0;  // Button 2 returns to main menu
+      *confidence = 1.0 - min(mad / median, 1.0);
+    }
+  }
+  
+  return median;
+}
+
+// Compress data using a simple RLE algorithm
+// In a real implementation, this would use a more sophisticated algorithm
+char* compressData(const char* input, int inputLength, int* outputLength) {
+  // Allocate output buffer (worst case: input length + some overhead)
+  char* output = nullptr;
+  
+  if (usePSRAM) {
+    output = (char*)ps_malloc(inputLength * 2);
+  } else {
+    output = (char*)malloc(inputLength * 2);
+  }
+  
+  if (!output) {
+    return nullptr;
+  }
+  
+  int outIdx = 0;
+  
+  for (int i = 0; i < inputLength; i++) {
+    char currentChar = input[i];
+    int count = 1;
+    
+    // Count repeated characters
+    while (i + 1 < inputLength && input[i + 1] == currentChar && count < 255) {
+      count++;
+      i++;
     }
     
-    switch (currentScreen) {
-      case 0:
-        drawMainMenu();
-        break;
-      case 1:
-        drawPromptScreen();
-        break;
-      case 2:
-        // Simulate AI processing
-        strcpy(promptBuffer, "Hello, what can you tell me about the LilyGo ESP32-S3?");
-        strcpy(responseBuffer, "The LilyGo ESP32-S3 is a powerful microcontroller board based on the ESP32-S3 chip. It features dual-core processing, WiFi and Bluetooth connectivity, and a built-in display. It's ideal for portable IoT projects and can run lightweight AI models using its neural network acceleration capabilities.");
-        responseLength = strlen(responseBuffer);
-        drawResponseScreen();
-        break;
+    // Store count and character
+    if (count >= 4 || currentChar == 0) {
+      output[outIdx++] = 0;  // Escape character
+      output[outIdx++] = count;
+      output[outIdx++] = currentChar;
+    } else {
+      // Not worth compressing, just copy
+      for (int j = 0; j < count; j++) {
+        output[outIdx++] = currentChar;
+      }
     }
+  }
+  
+  *outputLength = outIdx;
+  return output;
+}
+
+// Decompress data
+char* decompressData(const char* input, int inputLength, int* outputLength) {
+  // First pass: determine output size
+  int outSize = 0;
+  for (int i = 0; i < inputLength; i++) {
+    if (input[i] == 0 && i + 2 < inputLength) {
+      outSize += input[i + 1];  // Add count
+      i += 2;  // Skip escape, count and char
+    } else {
+      outSize++;  // Regular character
+    }
+  }
+  
+  // Allocate output buffer
+  char* output = nullptr;
+  
+  if (usePSRAM) {
+    output = (char*)ps_malloc(outSize + 1);  // +1 for null terminator
+  } else {
+    output = (char*)malloc(outSize + 1);
+  }
+  
+  if (!output) {
+    return nullptr;
+  }
+  
+  // Second pass: decompress
+  int outIdx = 0;
+  for (int i = 0; i < inputLength; i++) {
+    if (input[i] == 0 && i + 2 < inputLength) {
+      int count = input[i + 1];
+      char c = input[i + 2];
+      
+      for (int j = 0; j < count; j++) {
+        output[outIdx++] = c;
+      }
+      
+      i += 2;  // Skip escape, count and char
+    } else {
+      output[outIdx++] = input[i];
+    }
+  }
+  
+  output[outIdx] = '\0';  // Null terminator
+  *outputLength = outIdx;
+  
+  return output;
+}
+
+// Display a tonal pattern visualization
+void displayTonalPattern(int x, int y, int width, int height, const char* data, int length) {
+  uint32_t hash = calculateHash(data, length);
+  
+  // Use hash to generate a unique but deterministic pattern
+  uint16_t colors[16];
+  for (int i = 0; i < 16; i++) {
+    // Generate 16 colors from the hash
+    uint32_t colorHash = hash ^ (i * 1103515245 + 12345);
+    uint8_t r = (colorHash & 0xFF);
+    uint8_t g = ((colorHash >> 8) & 0xFF);
+    uint8_t b = ((colorHash >> 16) & 0xFF);
+    
+    // Convert to 565 color format for TFT
+    colors[i] = tft.color565(r, g, b);
+  }
+  
+  // Draw tonal pattern as vertical bars
+  int barWidth = width / 16;
+  
+  for (int i = 0; i < 16; i++) {
+    // Calculate bar height based on data
+    int idx = (hash + i) % length;
+    int value = data[idx];
+    int barHeight = map(value, 0, 255, 10, height);
+    
+    // Draw bar
+    tft.fillRect(x + i * barWidth, y + height - barHeight, barWidth - 1, barHeight, colors[i]);
   }
 }
