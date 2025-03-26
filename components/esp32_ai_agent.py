@@ -936,9 +936,79 @@ bool checkHolographicCache(const char* prompt, char* response, int maxLength) {
     - Embedded model binary files (for SD card)
     - Detailed technical documentation
     - Benchmark comparison data
-    
-    All files can be downloaded from the "Downloads" section in the navigation menu.
     """)
+    
+    # Add direct download buttons
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        # ESP32 AI Agent Arduino Sketch
+        st.markdown("### Arduino Sketch")
+        with open("embedded_ai_agent.ino", "r") as f:
+            arduino_code = f.read()
+        
+        st.download_button(
+            label="Download ESP32 AI Agent Sketch",
+            data=arduino_code,
+            file_name="embedded_ai_agent.ino",
+            mime="text/x-arduino",
+            help="Complete Arduino sketch for the ESP32 S3 AI Agent implementation"
+        )
+        
+        # Documentation PDF
+        st.markdown("### Technical Documentation")
+        
+        # Create a placeholder PDF document if actual documentation isn't available
+        doc_content = """
+        ESP32 S3 AI Agent - Technical Documentation
+        
+        This document provides technical details about implementing an AI agent on 
+        the LilyGo ESP32 S3 platform using quantum-inspired compression, Byzantine 
+        fault tolerance, and holographic caching.
+        
+        For full implementation, refer to the source code and binary model files.
+        """
+        
+        st.download_button(
+            label="Download Technical Documentation",
+            data=doc_content,
+            file_name="esp32_ai_agent_documentation.txt",
+            mime="text/plain",
+            help="Technical documentation for the ESP32 S3 AI Agent implementation"
+        )
+        
+    with col2:
+        # Binary model file
+        st.markdown("### Model Binary Files")
+        try:
+            with open("ai_agent_model.bin", "rb") as f:
+                model_binary = f.read()
+                
+            st.download_button(
+                label="Download AI Agent Model Binary",
+                data=model_binary,
+                file_name="ai_agent_model.bin",
+                mime="application/octet-stream",
+                help="Binary model file for the ESP32 S3 AI Agent (place on SD card)"
+            )
+        except:
+            st.warning("AI Agent Model binary file not available. Please use the binary files from the Downloads section.")
+        
+        # Quantum embeddings file
+        st.markdown("### Quantum Embeddings")
+        try:
+            with open("quantum_embeddings.bin", "rb") as f:
+                embeddings_binary = f.read()
+                
+            st.download_button(
+                label="Download Quantum Embeddings Binary",
+                data=embeddings_binary,
+                file_name="quantum_embeddings.bin",
+                mime="application/octet-stream",
+                help="Quantum embeddings binary file for the AI Agent (place on SD card)"
+            )
+        except:
+            st.warning("Quantum embeddings binary file not available. Please use the binary files from the Downloads section.")
     
     # Final notes
     st.markdown("## Technical Considerations")
