@@ -1,0 +1,47 @@
+E:\embedded_ai_agent\embedded_ai_agent.ino: In function 'float getByzantineConsensus(float*, int, float*)':
+E:\embedded_ai_agent\embedded_ai_agent.ino:1284:30: error: no matching function for call to 'min(float, double)'
+ 1284 |       *confidence = 1.0 - min(mad / median, 1.0);
+      |                           ~~~^~~~~~~~~~~~~~~~~~~
+In file included from C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2405/xtensa-esp-elf/include/c++/13.2.0/algorithm:61,
+                 from C:\Users\rarni\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.1.3\cores\esp32/Arduino.h:191,
+                 from C:\Users\rarni\AppData\Local\arduino\sketches\C809B9629438E175EF3F7D08E906D09E\sketch\embedded_ai_agent.ino.cpp:1:
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2405/xtensa-esp-elf/include/c++/13.2.0/bits/stl_algo.h:5785:5: note: candidate: 'template<class _Tp, class _Compare> constexpr _Tp std::min(initializer_list<_Tp>, _Compare)'
+ 5785 |     min(initializer_list<_Tp> __l, _Compare __comp)
+      |     ^~~
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2405/xtensa-esp-elf/include/c++/13.2.0/bits/stl_algo.h:5785:5: note:   template argument deduction/substitution failed:
+E:\embedded_ai_agent\embedded_ai_agent.ino:1284:30: note:   mismatched types 'std::initializer_list<_Tp>' and 'float'
+ 1284 |       *confidence = 1.0 - min(mad / median, 1.0);
+      |                           ~~~^~~~~~~~~~~~~~~~~~~
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2405/xtensa-esp-elf/include/c++/13.2.0/bits/stl_algo.h:5775:5: note: candidate: 'template<class _Tp> constexpr _Tp std::min(initializer_list<_Tp>)'
+ 5775 |     min(initializer_list<_Tp> __l)
+      |     ^~~
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2405/xtensa-esp-elf/include/c++/13.2.0/bits/stl_algo.h:5775:5: note:   template argument deduction/substitution failed:
+E:\embedded_ai_agent\embedded_ai_agent.ino:1284:30: note:   mismatched types 'std::initializer_list<_Tp>' and 'float'
+ 1284 |       *confidence = 1.0 - min(mad / median, 1.0);
+      |                           ~~~^~~~~~~~~~~~~~~~~~~
+In file included from C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2405/xtensa-esp-elf/include/c++/13.2.0/bits/specfun.h:43,
+                 from C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2405/xtensa-esp-elf/include/c++/13.2.0/cmath:3699,
+                 from C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2405/xtensa-esp-elf/include/c++/13.2.0/math.h:36,
+                 from C:\Users\rarni\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.1.3\cores\esp32/esp32-hal.h:30,
+                 from C:\Users\rarni\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.1.3\cores\esp32/Arduino.h:45:
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2405/xtensa-esp-elf/include/c++/13.2.0/bits/stl_algobase.h:281:5: note: candidate: 'template<class _Tp, class _Compare> constexpr const _Tp& std::min(const _Tp&, const _Tp&, _Compare)'
+  281 |     min(const _Tp& __a, const _Tp& __b, _Compare __comp)
+      |     ^~~
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2405/xtensa-esp-elf/include/c++/13.2.0/bits/stl_algobase.h:281:5: note:   template argument deduction/substitution failed:
+E:\embedded_ai_agent\embedded_ai_agent.ino:1284:30: note:   deduced conflicting types for parameter 'const _Tp' ('float' and 'double')
+ 1284 |       *confidence = 1.0 - min(mad / median, 1.0);
+      |                           ~~~^~~~~~~~~~~~~~~~~~~
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2405/xtensa-esp-elf/include/c++/13.2.0/bits/stl_algobase.h:233:5: note: candidate: 'template<class _Tp> constexpr const _Tp& std::min(const _Tp&, const _Tp&)'
+  233 |     min(const _Tp& __a, const _Tp& __b)
+      |     ^~~
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2405/xtensa-esp-elf/include/c++/13.2.0/bits/stl_algobase.h:233:5: note:   template argument deduction/substitution failed:
+E:\embedded_ai_agent\embedded_ai_agent.ino:1284:30: note:   deduced conflicting types for parameter 'const _Tp' ('float' and 'double')
+ 1284 |       *confidence = 1.0 - min(mad / median, 1.0);
+      |                           ~~~^~~~~~~~~~~~~~~~~~~
+Multiple libraries were found for "SD.h"
+  Used: C:\Users\rarni\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.1.3\libraries\SD
+  Not used: C:\Users\rarni\AppData\Local\Arduino15\libraries\SD
+  Not used: C:\Users\rarni\Documents\Arduino\lib\libraries\SD
+exit status 1
+
+Compilation error: no matching function for call to 'min(float, double)'

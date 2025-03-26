@@ -559,7 +559,7 @@ void showAIPromptScreen() {
   tft.setCursor(10, 10);
   tft.println("AI Prompt:");
   
-  tft.fillRoundRect(10, 40, 300, 100, 8, TFT_DARKBLUE);
+  tft.fillRoundRect(10, 40, 300, 100, 8, TFT_DARKCYAN);
   tft.setCursor(20, 50);
   tft.setTextSize(1);
   
@@ -1281,7 +1281,8 @@ float getByzantineConsensus(float* values, int count, float* confidence) {
     if (median == 0) {
       *confidence = 1.0;  // Avoid division by zero
     } else {
-      *confidence = 1.0 - min(mad / median, 1.0);
+      float ratio = mad / median;
+      *confidence = 1.0 - (ratio > 1.0f ? 1.0f : ratio);
     }
   }
   
