@@ -16,7 +16,7 @@ def create_python_package():
     """Creates a self-initializing Python package for ESP32 tonal compression benchmarking with Quantum-Tonal Binary Encoding and AI Agent"""
     try:
         buffer = io.BytesIO()
-        # Update to latest build version with improved visualization metrics and AI Agent
+        # Update to latest build version with ESP32 S3 AI Agent implementation
         build_version = "4.3.0" 
         build_date = "March 26, 2025"
         with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
