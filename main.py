@@ -35,6 +35,7 @@ from components.static_tensor_network import render_static_tensor_network  # Add
 from components.quantum_tutorial import render_quantum_tutorial  # Add playful quantum tutorial component
 from components.byzantine_network_visualizer import render_byzantine_network  # Add Byzantine fault-tolerant network
 from components.quantum_holographic_processing import render_quantum_holographic_processing  # Add quantum holographic processing
+from components.esp32_ai_agent import render_esp32_ai_agent  # Add ESP32 S3 AI Agent component
 # AI assistant removed per user request
 
 
@@ -142,6 +143,9 @@ def main():
         if st.sidebar.button("🌌 Quantum Holographic", key="nav_holographic_quantum"):
             st.session_state.active_tab = "Quantum Holographic"
             st.sidebar.info("NEW! Quantum holographic processing bridging quantum and classical computing")
+        if st.sidebar.button("🤖 ESP32 AI Agent", key="nav_esp32_ai"):
+            st.session_state.active_tab = "ESP32 AI Agent"
+            st.sidebar.info("NEW! Portable AI agent implementation for LilyGo ESP32 S3!")
 
         # System & Analysis section
         st.sidebar.markdown("### System & Analysis")
@@ -235,6 +239,8 @@ def main():
             render_byzantine_network()
         elif st.session_state.active_tab == "Quantum Holographic":
             render_quantum_holographic_processing()
+        elif st.session_state.active_tab == "ESP32 AI Agent":
+            render_esp32_ai_agent()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
