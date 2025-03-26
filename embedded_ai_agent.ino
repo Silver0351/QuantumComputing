@@ -117,7 +117,7 @@ char outputBuffer[MAX_RESPONSE_LENGTH];
 // Function prototypes
 bool initSDCard();
 bool initSPIFFS();
-bool psramInit();
+bool checkPsramAvailable();
 void initByzantineNodes();
 void backgroundTask(void* parameter);
 void drawMainMenu();
@@ -186,7 +186,7 @@ void setup() {
   }
   
   // Check for and initialize PSRAM
-  if (psramInit()) {
+  if (checkPsramAvailable()) {
     tft.setCursor(10, 130);
     tft.setTextColor(TFT_GREEN);
     tft.println("PSRAM Available");
@@ -319,8 +319,8 @@ bool initSPIFFS() {
   return true;
 }
 
-// Check for and initialize PSRAM
-bool psramInit() {
+// Check if PSRAM is available
+bool checkPsramAvailable() {
   if (ESP.getPsramSize() > 0) {
     Serial.printf("PSRAM size: %d bytes\n", ESP.getPsramSize());
     return true;

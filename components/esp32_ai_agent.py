@@ -379,8 +379,8 @@ void setup() {
     tft.println("SD Card Failed!");
   }
   
-  // Check for and initialize PSRAM
-  if (psramInit()) {
+  // Check for PSRAM availability
+  if (checkPsramAvailable()) {
     tft.setCursor(10, 130);
     tft.setTextColor(TFT_GREEN);
     tft.println("PSRAM Available");
