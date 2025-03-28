@@ -25,16 +25,171 @@ def render_vortex_math_framework():
     resilience to decoherence.
     """)
     
-    # Display the Vortex Math images
+    # Create custom Vortex Math visuals instead of using external images
     col1, col2 = st.columns([1, 1])
     
     with col1:
-        st.image("attached_assets/image_1743204703978.png", use_container_width=True,
-                caption="Vortex Math Infinite Doubling Circuit with Fibonacci Sequence")
+        # Create a vortex doubling circuit visual
+        fig1 = go.Figure()
+        
+        # Create the circle with 9 nodes
+        theta = np.linspace(0, 2*np.pi, 9, endpoint=False)
+        x = np.cos(theta)
+        y = np.sin(theta)
+        
+        # Add the circle
+        fig1.add_trace(go.Scatter(
+            x=x, y=y,
+            mode='markers+lines+text',
+            marker=dict(
+                color=['#FF0000', '#FF7700', '#FFDD00', '#00CC00', '#0099FF', 
+                      '#6600FF', '#CC00FF', '#FF0077', '#FF0000'],
+                size=18,
+                line=dict(color='white', width=1)
+            ),
+            text=['9', '1', '2', '3', '4', '5', '6', '7', '8'],
+            textposition="top center",
+            textfont=dict(color='white', size=14),
+            line=dict(color='white', width=1),
+            name='Vortex Circle'
+        ))
+        
+        # Add doubling lines
+        doubling_pairs = [(1, 2), (2, 4), (4, 8), (8, 7), (7, 5), (5, 1)]
+        for p1, p2 in doubling_pairs:
+            idx1 = [i for i, t in enumerate(['9', '1', '2', '3', '4', '5', '6', '7', '8']) if int(t) == p1][0]
+            idx2 = [i for i, t in enumerate(['9', '1', '2', '3', '4', '5', '6', '7', '8']) if int(t) == p2][0]
+            
+            fig1.add_trace(go.Scatter(
+                x=[x[idx1], x[idx2]],
+                y=[y[idx1], y[idx2]],
+                mode='lines',
+                line=dict(color='gold', width=2, dash='dot'),
+                name=f'Double {p1}->{p2}'
+            ))
+        
+        # Add the center connection
+        for i in range(9):
+            fig1.add_trace(go.Scatter(
+                x=[0, x[i]],
+                y=[0, y[i]],
+                mode='lines',
+                line=dict(color='white', width=0.5),
+                opacity=0.3,
+                showlegend=False
+            ))
+        
+        # Add center point
+        fig1.add_trace(go.Scatter(
+            x=[0], y=[0],
+            mode='markers+text',
+            marker=dict(color='#FF0000', size=22),
+            text=['9'],
+            textposition="middle center",
+            textfont=dict(color='white', size=16)
+        ))
+        
+        # Update layout
+        fig1.update_layout(
+            title="Vortex Math Infinite Doubling Circuit",
+            showlegend=False,
+            plot_bgcolor='#0E1117',
+            paper_bgcolor='#0E1117',
+            xaxis=dict(
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False,
+                range=[-1.2, 1.2]
+            ),
+            yaxis=dict(
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False,
+                range=[-1.2, 1.2],
+                scaleanchor="x",
+                scaleratio=1
+            ),
+            height=400,
+            margin=dict(l=20, r=20, t=40, b=20)
+        )
+        
+        st.plotly_chart(fig1, use_container_width=True)
+        st.caption("Vortex Math Infinite Doubling Circuit with Fibonacci Sequence")
     
     with col2:
-        st.image("attached_assets/image_1743204872447.png", use_container_width=True,
-                caption="Concentric Wave Patterns in Vortex Math Structure")
+        # Create concentric wave patterns visual
+        fig2 = go.Figure()
+        
+        # Create several concentric circles
+        for i, radius in enumerate([0.2, 0.4, 0.6, 0.8, 1.0]):
+            theta = np.linspace(0, 2*np.pi, 100)
+            # Add some wave-like perturbation
+            if i > 0:  # Skip the innermost circle
+                perturb = 0.03 * np.sin(9*theta) + 0.02 * np.sin(18*theta)
+                radius_perturbed = radius + perturb
+            else:
+                radius_perturbed = radius
+                
+            x = radius_perturbed * np.cos(theta)
+            y = radius_perturbed * np.sin(theta)
+            
+            color = ['#FF0000', '#FFAA00', '#00CC00', '#0099FF', '#CC00FF'][i]
+            
+            fig2.add_trace(go.Scatter(
+                x=x, y=y,
+                mode='lines',
+                line=dict(color=color, width=2),
+                opacity=0.7,
+                name=f'Wave {i+1}'
+            ))
+        
+        # Add radial lines
+        for angle in np.linspace(0, 2*np.pi, 9, endpoint=False):
+            x = [0, 1.1*np.cos(angle)]
+            y = [0, 1.1*np.sin(angle)]
+            
+            fig2.add_trace(go.Scatter(
+                x=x, y=y,
+                mode='lines',
+                line=dict(color='white', width=0.5),
+                opacity=0.3,
+                showlegend=False
+            ))
+        
+        # Add center point
+        fig2.add_trace(go.Scatter(
+            x=[0], y=[0],
+            mode='markers',
+            marker=dict(color='#FF0000', size=15),
+            showlegend=False
+        ))
+        
+        # Update layout
+        fig2.update_layout(
+            title="Concentric Wave Patterns",
+            showlegend=False,
+            plot_bgcolor='#0E1117',
+            paper_bgcolor='#0E1117',
+            xaxis=dict(
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False,
+                range=[-1.2, 1.2]
+            ),
+            yaxis=dict(
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False,
+                range=[-1.2, 1.2],
+                scaleanchor="x",
+                scaleratio=1
+            ),
+            height=400,
+            margin=dict(l=20, r=20, t=40, b=20)
+        )
+        
+        st.plotly_chart(fig2, use_container_width=True)
+        st.caption("Concentric Wave Patterns in Vortex Math Structure")
     
     # Add explanation of vortex math in quantum computing
     st.markdown("""
@@ -52,9 +207,119 @@ def render_vortex_math_framework():
        allowing the system to maintain coherence even under environmental perturbation.
     """)
     
-    # Display the fractal diamond pattern
-    st.image("attached_assets/image_1743204917024.png", use_container_width=True,
-            caption="Fractal Diamond Resonance Pathways for Quantum Information Flow")
+    # Create a fractal diamond pattern dynamically
+    st.subheader("Fractal Diamond Resonance Pathways")
+    
+    # Create a fractal diamond visualization
+    fig_diamond = go.Figure()
+    
+    # Set up the diamond structure
+    levels = 4
+    base_size = 1.0
+    colors = ['#FF0000', '#FF9900', '#FFCC00', '#00CC00', '#0099FF', '#6600FF', '#9900FF', '#FF0099']
+    
+    # Create the base diamond
+    for level in range(levels):
+        size = base_size * (0.8 ** level)
+        opacity = 0.8 - (level * 0.15)
+        
+        # Diamond vertices (top, right, bottom, left, top)
+        x = [0, size, 0, -size, 0]
+        y = [size, 0, -size, 0, size]
+        
+        # Add the diamond
+        fig_diamond.add_trace(go.Scatter(
+            x=x, y=y,
+            mode='lines',
+            line=dict(color=colors[level % len(colors)], width=2),
+            opacity=opacity,
+            fill='toself',
+            fillcolor=colors[level % len(colors)],
+            name=f'Level {level+1}'
+        ))
+        
+        # Add inner structure (fractal lines)
+        if level > 0:
+            # Add resonance pathways
+            prev_size = base_size * (0.8 ** (level-1))
+            
+            # Connect corners with inner diamond corners
+            for i in range(4):
+                x_connection = [x[i], 0]
+                y_connection = [y[i], 0]
+                
+                fig_diamond.add_trace(go.Scatter(
+                    x=x_connection, y=y_connection,
+                    mode='lines',
+                    line=dict(color='white', width=1, dash='dot'),
+                    opacity=0.5,
+                    showlegend=False
+                ))
+    
+    # Add intersecting lines to create the fractal pattern
+    for angle in [0, np.pi/6, np.pi/3, np.pi/2, 2*np.pi/3, 5*np.pi/6]:
+        length = base_size * 1.2
+        x_line = [-length * np.cos(angle), length * np.cos(angle)]
+        y_line = [-length * np.sin(angle), length * np.sin(angle)]
+        
+        fig_diamond.add_trace(go.Scatter(
+            x=x_line, y=y_line,
+            mode='lines',
+            line=dict(color='white', width=0.5),
+            opacity=0.3,
+            showlegend=False
+        ))
+    
+    # Add intersection nodes
+    node_positions = []
+    for i in np.linspace(0.2, 0.8, 4):
+        for angle in np.linspace(0, 2*np.pi, 9, endpoint=False):
+            x_pos = i * base_size * np.cos(angle)
+            y_pos = i * base_size * np.sin(angle)
+            node_positions.append((x_pos, y_pos))
+    
+    # Extract x and y coordinates
+    x_nodes = [pos[0] for pos in node_positions]
+    y_nodes = [pos[1] for pos in node_positions]
+    
+    # Add nodes
+    fig_diamond.add_trace(go.Scatter(
+        x=x_nodes, y=y_nodes,
+        mode='markers',
+        marker=dict(
+            color='white',
+            size=4,
+            opacity=0.7
+        ),
+        showlegend=False
+    ))
+    
+    # Update layout
+    fig_diamond.update_layout(
+        title="Fractal Diamond Resonance Pathways for Quantum Information Flow",
+        showlegend=False,
+        plot_bgcolor='#0E1117',
+        paper_bgcolor='#0E1117',
+        xaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False,
+            range=[-base_size*1.2, base_size*1.2]
+        ),
+        yaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False,
+            range=[-base_size*1.2, base_size*1.2],
+            scaleanchor="x",
+            scaleratio=1
+        ),
+        height=500,
+        margin=dict(l=20, r=20, t=60, b=20)
+    )
+    
+    st.plotly_chart(fig_diamond, use_container_width=True)
+    st.caption("Fractal Diamond Resonance Pathways for Quantum Information Flow")
     
     # Create the interactive visualization
     st.subheader("Interactive Vortex Math Quantum Encoding Visualization")
@@ -137,113 +402,259 @@ def render_vortex_math_framework():
 
 def create_vortex_encoding_visualization():
     """Create an interactive visualization of the vortex encoding system"""
-    # Create a polar plot for the vortex structure
-    fig, ax = plt.subplots(figsize=(10, 10), subplot_kw={'projection': 'polar'})
-    fig.patch.set_facecolor('#0E1117')
-    ax.set_facecolor('#0E1117')
-    
-    # Set up the basic structure
-    ax.grid(False)
+    # Use Plotly for better interactive visualization
+    fig = go.Figure()
     
     # Define the 9-point vortex positions
-    angles = np.linspace(0, 2*np.pi, 9, endpoint=False)
-    radii = [1] * 9  # Constant radius for the outer ring
+    n_points = 9
+    angles = np.linspace(0, 2*np.pi, n_points, endpoint=False)
     
-    # Define the number sequence in vortex math (1,2,4,8,7,5)
+    # Shifted angles for text placement
+    text_angles = angles.copy()
+    
+    # Create points for the outer ring
+    x_outer = np.cos(angles)
+    y_outer = np.sin(angles)
+    
+    # Define the number sequence in vortex math
     vortex_sequence = [9, 1, 2, 3, 4, 5, 6, 7, 8]
     
     # Colors for each number in the sequence
     colors = ['#FF0000', '#FF7700', '#FFDD00', '#00CC00', '#0099FF', 
               '#6600FF', '#CC00FF', '#FF0077', '#FF0000']
     
+    # Add the center point (represents 9)
+    fig.add_trace(go.Scatter(
+        x=[0], y=[0],
+        mode='markers+text',
+        marker=dict(
+            color='#FF0000',
+            size=30,
+            line=dict(color='white', width=2)
+        ),
+        text=['9'],
+        textposition="middle center",
+        textfont=dict(color='white', size=18),
+        name='Center',
+        hoverinfo='text',
+        hovertext=['Central 9-Node']
+    ))
+    
+    # Add the outer ring of numbers
+    fig.add_trace(go.Scatter(
+        x=x_outer, y=y_outer,
+        mode='markers+text',
+        marker=dict(
+            color=colors,
+            size=25,
+            line=dict(color='white', width=1)
+        ),
+        text=[str(num) for num in vortex_sequence],
+        textposition="middle center",
+        textfont=dict(color='white', size=16),
+        name='Outer Ring',
+        hoverinfo='text',
+        hovertext=[f'Node {num}' for num in vortex_sequence]
+    ))
+    
+    # Add radial lines (9-axis backbone)
+    for i, (angle, color) in enumerate(zip(angles, colors)):
+        x_line = [0, np.cos(angle)]
+        y_line = [0, np.sin(angle)]
+        fig.add_trace(go.Scatter(
+            x=x_line, y=y_line,
+            mode='lines',
+            line=dict(color=color, width=1.5, dash='solid'),
+            opacity=0.6,
+            showlegend=False,
+            hoverinfo='none'
+        ))
+    
+    # Add inner sheathing rings
+    num_sheaths = 3
+    for sheath in range(1, num_sheaths + 1):
+        radius = 0.7 - (sheath * 0.15)  # Decreasing radius for inner rings
+        x_inner = radius * np.cos(angles)
+        y_inner = radius * np.sin(angles)
+        
+        # Add points for the inner sheath
+        fig.add_trace(go.Scatter(
+            x=x_inner, y=y_inner,
+            mode='markers',
+            marker=dict(
+                color=colors,
+                size=20 - (sheath * 3),
+                line=dict(color='white', width=0.5)
+            ),
+            opacity=0.7,
+            name=f'Sheath {sheath}',
+            hoverinfo='text',
+            hovertext=[f'Sheath {sheath} Node {i+1}' for i in range(n_points)]
+        ))
+        
+        # Add circular connections within the sheath
+        for i in range(n_points):
+            next_i = (i + 1) % n_points
+            fig.add_trace(go.Scatter(
+                x=[x_inner[i], x_inner[next_i]],
+                y=[y_inner[i], y_inner[next_i]],
+                mode='lines',
+                line=dict(color=colors[i], width=1, dash='dot'),
+                opacity=0.3,
+                showlegend=False,
+                hoverinfo='none'
+            ))
+    
+    # Add Fibonacci spiral
+    t = np.linspace(0, 4*np.pi, 500)
+    a = 0.1  # Spiral tightness
+    b = 0.2  # Growth rate
+    r_spiral = a * np.exp(b * t)
+    x_spiral = r_spiral * np.cos(t)
+    y_spiral = r_spiral * np.sin(t)
+    
+    fig.add_trace(go.Scatter(
+        x=x_spiral, y=y_spiral,
+        mode='lines',
+        line=dict(color='white', width=2),
+        opacity=0.7,
+        name='Fibonacci Flow',
+        hoverinfo='text',
+        hovertext=['Quantum Information Flow Path']
+    ))
+    
+    # Add circles for grid
+    theta = np.linspace(0, 2*np.pi, 100)
+    for radius in [0.2, 0.4, 0.6, 0.8, 1.0]:
+        x_circle = radius * np.cos(theta)
+        y_circle = radius * np.sin(theta)
+        fig.add_trace(go.Scatter(
+            x=x_circle, y=y_circle,
+            mode='lines',
+            line=dict(color='white', width=0.5, dash='dash'),
+            opacity=0.2,
+            showlegend=False,
+            hoverinfo='none'
+        ))
+    
+    # Add wave patterns
+    for i, color in enumerate(colors[:3]):  # Using just 3 colors to avoid cluttering
+        # Different phase and frequency for each wave
+        phase = i * np.pi / 4
+        freq = 6 + i * 3
+        
+        theta = np.linspace(0, 2*np.pi, 200)
+        r_wave = 0.3 + 0.05 * np.sin(freq * theta + phase)
+        x_wave = r_wave * np.cos(theta)
+        y_wave = r_wave * np.sin(theta)
+        
+        fig.add_trace(go.Scatter(
+            x=x_wave, y=y_wave,
+            mode='lines',
+            line=dict(color=color, width=1),
+            opacity=0.4,
+            name=f'Wave Function {i+1}',
+            hoverinfo='text',
+            hovertext=[f'Quantum Wave Function {i+1}']
+        ))
+    
+    # Add annotations
+    fig.add_annotation(
+        x=0, y=1.1,
+        text="9-Axis Backbone",
+        showarrow=False,
+        font=dict(color="white", size=14),
+        align="center"
+    )
+    
+    fig.add_annotation(
+        x=0.6, y=0.6,
+        text="Fibonacci Sheathing",
+        showarrow=False,
+        font=dict(color="white", size=12),
+        align="center"
+    )
+    
+    fig.add_annotation(
+        x=-0.7, y=-0.7,
+        text="Wave Function Harmonics",
+        showarrow=False,
+        font=dict(color="white", size=12),
+        align="center"
+    )
+    
+    # Update layout
+    fig.update_layout(
+        title={
+            'text': 'Quantum Vortex Encoding System with Sheathed Wave Modulation',
+            'y': 0.95,
+            'x': 0.5,
+            'xanchor': 'center',
+            'yanchor': 'top',
+            'font': dict(color='white', size=20)
+        },
+        showlegend=False,
+        plot_bgcolor='#0E1117',
+        paper_bgcolor='#0E1117',
+        xaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False,
+            range=[-1.2, 1.2]
+        ),
+        yaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False,
+            range=[-1.2, 1.2],
+            scaleanchor="x",
+            scaleratio=1
+        ),
+        width=800,
+        height=800,
+        margin=dict(l=20, r=20, t=60, b=20),
+        hovermode='closest'
+    )
+    
+    st.plotly_chart(fig, use_container_width=True)
+    
+    # Add a static version with matplotlib for reference
+    st.markdown("### Static Reference Diagram")
+    
+    fig_static, ax = plt.subplots(figsize=(8, 8), subplot_kw={'projection': 'polar'})
+    fig_static.patch.set_facecolor('#0E1117')
+    ax.set_facecolor('#0E1117')
+    
+    # Set up the basic structure
+    ax.grid(False)
+    
     # Plot the outer ring of numbers
-    for i, (angle, radius, number, color) in enumerate(zip(angles, radii, vortex_sequence, colors)):
+    for i, (angle, number, color) in enumerate(zip(angles, vortex_sequence, colors)):
         # Plot the point
-        ax.scatter(angle, radius, s=300, color=color, edgecolor='white', linewidth=1, zorder=10, alpha=0.8)
+        ax.scatter(angle, 1, s=200, color=color, edgecolor='white', linewidth=1, zorder=10, alpha=0.8)
         
         # Add the number
-        ax.text(angle, radius, str(number), ha='center', va='center', color='white', 
-                fontsize=14, fontweight='bold', zorder=11)
+        ax.text(angle, 1, str(number), ha='center', va='center', color='white', 
+                fontsize=12, fontweight='bold', zorder=11)
         
-        # Connect to the center with a line (9-axis connections)
-        ax.plot([angle, angle], [0, radius], color=color, alpha=0.4, linewidth=1, zorder=5)
+        # Connect to the center with a line
+        ax.plot([angle, angle], [0, 1], color=color, alpha=0.4, linewidth=1, zorder=5)
     
     # Add the central 9
-    ax.scatter(0, 0, s=500, color='#FF0000', edgecolor='white', linewidth=2, zorder=12, alpha=0.9)
-    ax.text(0, 0, '9', ha='center', va='center', color='white', fontsize=16, fontweight='bold', zorder=13)
+    ax.scatter(0, 0, s=300, color='#FF0000', edgecolor='white', linewidth=2, zorder=12, alpha=0.9)
+    ax.text(0, 0, '9', ha='center', va='center', color='white', fontsize=14, fontweight='bold', zorder=13)
     
-    # Add inner rings (sheathing)
-    num_sheaths = 3
-    for i in range(1, num_sheaths+1):
-        inner_radius = 1 - (i * 0.2)
-        for j, angle in enumerate(angles):
-            # Use modular arithmetic to determine the correct number in the sequence for inner sheath
-            sheath_number = vortex_sequence[(j * (i+1)) % 9]
-            color = colors[vortex_sequence.index(sheath_number)]
-            ax.scatter(angle, inner_radius, s=200-(i*50), color=color, edgecolor='white', 
-                      linewidth=0.5, zorder=9-i, alpha=0.7)
-            
-            # Connect to adjacent points in the same sheath (circular connections)
-            next_angle = angles[(j+1) % 9]
-            ax.plot([angle, next_angle], [inner_radius, inner_radius], color=color, 
-                   alpha=0.3, linewidth=1, zorder=4-i)
-            
-            # Connect to the corresponding point in the next sheath (radial connections)
-            if i < num_sheaths:
-                outer_angle = angles[(j + i) % 9]  # Twist the connection for visual effect
-                outer_radius = 1 - ((i-1) * 0.2) if i > 1 else 1
-                ax.plot([angle, outer_angle], [inner_radius, outer_radius], color=color, 
-                       alpha=0.2, linewidth=0.5, zorder=3)
-    
-    # Add wave patterns in the background (representing quantum wave functions)
-    theta = np.linspace(0, 2*np.pi, 500)
-    for i, color in enumerate(colors):
-        # Create wave-like pattern with phase shift
-        wave = 0.4 + 0.05 * np.sin(theta*9 + i*np.pi/4.5) + 0.03 * np.sin(theta*18 + i*np.pi/9)
-        ax.plot(theta, wave, color=color, alpha=0.3, linewidth=1, zorder=1)
-    
-    # Add Fibonacci spiral (representing quantum information flow)
-    a = 0.1  # spiral tightness
-    theta_spiral = np.linspace(0, 6*np.pi, 1000)
-    r_spiral = a * np.exp(0.3 * theta_spiral)
-    ax.plot(theta_spiral, r_spiral, color='white', alpha=0.4, linewidth=1.5, zorder=2)
-    
-    # Add color gradient fill around the spiral to represent energy field
-    for i in range(len(theta_spiral)-1):
-        alpha = 0.005  # Very subtle transparency
-        r = r_spiral[i]
-        if r < 0.9:  # Only draw within bounds
-            circle = Circle((0, 0), r, transform=ax.transData._b, fill=True, 
-                          color=colors[i % len(colors)], alpha=alpha, zorder=0)
-            ax.add_patch(circle)
-    
-    # Add annotations for key features
-    ax.text(0, 1.3, "9-Axis Backbone", ha='center', va='center', color='white', 
-            fontsize=12, fontweight='bold', zorder=15)
-    ax.text(np.pi/2, 0.5, "Fibonacci\nSheathing", ha='center', va='center', color='white', 
-            fontsize=10, fontweight='bold', rotation=90, zorder=15)
-    ax.text(np.pi, 1.3, "Wave Function\nHarmonics", ha='center', va='center', color='white', 
-            fontsize=10, fontweight='bold', zorder=15)
-    
-    # Remove tick labels for cleaner appearance
+    # Remove tick labels
     ax.set_yticklabels([])
     ax.set_xticklabels([])
     
     # Remove spines
     ax.spines['polar'].set_visible(False)
     
-    # Add a subtle circular grid
-    for r in [0.2, 0.4, 0.6, 0.8, 1.0]:
-        circle = Circle((0, 0), r, transform=ax.transData._b, fill=False, 
-                       edgecolor='white', alpha=0.1, linestyle='--', zorder=0)
-        ax.add_patch(circle)
-    
     # Title
-    ax.set_title('Quantum Vortex Encoding System with Sheathed Wave Modulation', 
-                color='white', fontsize=14, pad=20)
+    ax.set_title('9-Point Vortex Structure', color='white', fontsize=14, pad=20)
     
-    # Show the plot
-    st.pyplot(fig)
+    st.pyplot(fig_static)
     
     # Add explanation text for the visualization
     st.markdown("""
