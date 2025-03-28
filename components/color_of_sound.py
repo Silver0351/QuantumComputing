@@ -24,7 +24,7 @@ def render_color_of_sound_visualization():
     """)
     
     # Display the Color of Sound image
-    st.image("attached_assets/image_1743202026216.png", use_column_width=True, 
+    st.image("attached_assets/image_1743202026216.png", use_container_width=True, 
              caption="The Color of Sound: Musical frequencies mapped to colors and wavelengths")
     
     col1, col2 = st.columns([3, 2])
