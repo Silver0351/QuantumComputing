@@ -1972,8 +1972,8 @@ processing through two main architectures:
 def create_windows_package():
     """Creates a Windows package for ESP32 tonal compression benchmarking with Quantum-Tonal Binary Encoding"""
     # Update to latest build version with improved visualization metrics
-    build_version = "4.2.0" 
-    build_date = "March 25, 2025"
+    build_version = "4.3.0" 
+    build_date = "March 28, 2025"
     try:
         buffer = io.BytesIO()
         with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
@@ -5020,8 +5020,8 @@ streamlit run main.py
 def create_iso_package():
     """Creates a bootable ISO image with enhanced quantum platform"""
     # Update to latest build version with improved visualization metrics
-    build_version = "4.2.0" 
-    build_date = "March 25, 2025"
+    build_version = "4.3.0" 
+    build_date = "March 28, 2025"
     try:
         buffer = io.BytesIO()
         with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
