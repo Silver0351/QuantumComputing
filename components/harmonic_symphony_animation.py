@@ -179,8 +179,7 @@ def render_atomic_model_visualization():
     """)
     
     # Generate the atomic model animation
-    anim_html = generate_atomic_model_animation()
-    st.components.v1.html(anim_html, height=600)
+    generate_atomic_model_animation()
     
     st.markdown("""
     *The visualization shows quantum nodes as orbiting particles that simultaneously emit and process wave patterns. 
@@ -420,9 +419,8 @@ def render_harmonic_multiplexing():
     coherent structure - this is the essence of the harmonic symphony in our quantum topology.
     """)
     
-    # Generate animated visualization
-    anim_html = generate_harmonic_multiplexing_animation()
-    st.components.v1.html(anim_html, height=500)
+    # Generate visualization
+    generate_harmonic_multiplexing_animation()
     
     st.markdown("""
     *The animation shows how multiple sine waves of varying frequencies combine to create a complex but harmonious pattern. 
@@ -548,9 +546,8 @@ def render_turbulence_resilience():
     by chaotic patterns, illustrating the resilience of topologically protected quantum states.
     """)
     
-    # Generate the turbulence animation
-    anim_html = generate_turbulence_resilience_animation()
-    st.components.v1.html(anim_html, height=600)
+    # Generate the turbulence visualization
+    generate_turbulence_resilience_animation()
     
     st.markdown("""
     *The animation transitions between ordered tesseract grid structures and chaotic turbulence patterns. The persistence 
