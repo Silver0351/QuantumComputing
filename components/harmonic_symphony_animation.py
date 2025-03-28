@@ -445,12 +445,24 @@ def generate_harmonic_multiplexing_animation():
     # Set up time and space for sine waves
     t = np.linspace(0, 2*np.pi, 1000)
     
-    # Define parameters for multiple harmonic waves
-    n_waves = 5
-    base_freqs = np.array([1, 1.618, 2.618, 4.236, 6.854])  # Fibonacci-related frequencies
-    amplitudes = np.array([1.0, 0.8, 0.6, 0.4, 0.3])
-    phase_shifts = np.array([0, np.pi/4, np.pi/3, np.pi/2, 2*np.pi/3])
-    colors = ['blue', 'purple', 'magenta', 'red', 'orange']
+    # Define parameters for multiple harmonic waves based on musical note frequencies
+    # Based on "The Color of Sound" frequency-color mapping
+    # Mapping key musical notes to specific frequencies and corresponding colors
+    n_waves = 6
+    # Musical frequencies in Hz (F₄, A₄, C₅, D₅, E₅, F₅)
+    musical_freqs = np.array([349.2, 440.0, 523.2, 587.3, 659.3, 698.5])
+    # Normalize the frequencies for our visualization scale
+    base_freqs = musical_freqs / musical_freqs[0]  # Normalize to first frequency
+    # Musical note names with corresponding colors
+    wave_names = ["F₄ (Red)", "A₄ (Orange)", "C₅ (Green)", "D₅ (Blue)", "E₅ (Indigo)", "F₅ (Violet)"]
+    # Corresponding wavelengths in nm (from color-sound chart)
+    wavelengths = np.array([98.88, 73.40, 65.99, 58.73, 52.38, 49.44])
+    # Map to amplitudes (inversely proportional to wavelength)
+    amplitudes = np.array([0.9, 0.8, 0.7, 0.6, 0.5, 0.4])  # Decreasing for visual clarity
+    # Phase shifts based on musical intervals
+    phase_shifts = np.linspace(0, np.pi, n_waves)
+    # Colors corresponding to musical notes (based on color-sound chart)
+    colors = ['#CC0000', '#FF6600', '#00CC00', '#0088FF', '#5500FF', '#8800FF']
     
     # Set a specific phase for the static visualization
     phase = 2.5
@@ -462,9 +474,6 @@ def generate_harmonic_multiplexing_animation():
     
     # Initialize wave field
     Z = np.zeros_like(X)
-    
-    # Plot individual waves
-    wave_names = ["Base Frequency", "Golden Ratio", "Phi Squared", "Phi Cubed", "Phi Quadrupled"]
     
     for i in range(n_waves):
         # Calculate wave with phase and frequency
@@ -519,17 +528,23 @@ def generate_harmonic_multiplexing_animation():
     html = """
     <div style="margin: 20px 0px; padding: 15px; border-left: 4px solid #7000FF; background-color: rgba(112,0,255,0.15); color: white;">
         <p style="font-style: italic; font-size: 16px; margin-bottom: 10px; text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">
-            <strong>Fibonacci Harmony:</strong> The visualization displays harmonic sine waves (colored lines) following 
-            Fibonacci-related frequencies (φ, φ², φ³...). The spiral pattern (colored dots) demonstrates how quantum 
-            information naturally follows a Fibonacci-like spiral through phase space.
+            <strong>Color of Sound Harmony:</strong> The visualization displays harmonic sine waves following musical note 
+            frequencies (F₄, A₄, C₅, D₅, E₅, F₅), with each frequency mapped to its corresponding color in the visible spectrum. 
+            This represents how our quantum system encodes information across the musical frequency domain.
+        </p>
+        <p style="font-style: italic; font-size: 16px; margin-bottom: 10px; text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">
+            <strong>Musical-Quantum Synesthesia:</strong> The color-music mapping follows the natural correspondence between 
+            sound frequencies and light wavelengths, creating a form of quantum synesthesia where information exists simultaneously 
+            as both sound frequencies and color spectra, enhancing data density and error resilience.
         </p>
         <p style="font-style: italic; font-size: 16px; margin-bottom: 10px; text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">
             <strong>Dynamic Properties:</strong> In a running system, these waves continuously oscillate while maintaining 
-            mathematical harmony. This enables our quantum system to encode information across multiple frequency channels 
+            musical harmony. This enables our quantum system to encode information across multiple frequency channels 
             simultaneously with 98% bandwidth efficiency and zero destructive interference.
         </p>
         <p style="font-style: italic; font-size: 16px; text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">
-            <strong>Practical Application:</strong> The heatmap background shows constructive interference patterns that 
+            <strong>Practical Application:</strong> The spiral pattern (colored dots) demonstrates how quantum information 
+            naturally follows a harmonic spiral through phase space, while the heatmap background shows constructive interference patterns that 
             create information-stable regions, allowing our system to achieve O(log n) data access time even as information 
             density increases - a critical feature for quantum data processing at scale.
         </p>

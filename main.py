@@ -38,6 +38,7 @@ from components.quantum_holographic_processing import render_quantum_holographic
 from components.esp32_ai_agent import render_esp32_ai_agent  # Add ESP32 S3 AI Agent component
 from components.quantum_gravity import render_quantum_gravity  # Add Quantum Gravity component
 from components.quantum_topology_matrix import render_quantum_topology_matrix  # Add Quantum Topology Matrix component
+from components.color_of_sound import render_color_of_sound  # Add Color of Sound component
 # AI assistant removed per user request
 
 
@@ -154,6 +155,9 @@ def main():
         if st.sidebar.button("🎵 Quantum Topology Matrix", key="nav_quantum_topology"):
             st.session_state.active_tab = "Quantum Topology Matrix"
             st.sidebar.info("NEW! Explore the harmonic symphony of Majorana fermions in topological quantum computing!")
+        if st.sidebar.button("🌈 Color of Sound", key="nav_color_sound"):
+            st.session_state.active_tab = "Color of Sound"
+            st.sidebar.info("NEW! Explore how musical frequencies map to colors in our quantum encoding system!")
 
         # System & Analysis section
         st.sidebar.markdown("### System & Analysis")
@@ -253,6 +257,8 @@ def main():
             render_quantum_gravity()
         elif st.session_state.active_tab == "Quantum Topology Matrix":
             render_quantum_topology_matrix()
+        elif st.session_state.active_tab == "Color of Sound":
+            render_color_of_sound()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
