@@ -373,6 +373,23 @@ def render_vortex_math_framework():
        capacity growing exponentially with only linear growth in physical components.
     """)
     
+    # Add reference images section
+    st.markdown("## Original Reference Visuals")
+    
+    col1, col2, col3 = st.columns([1, 1, 1])
+    
+    with col1:
+        st.image("attached_assets/image_1743204703978.png", use_container_width=True,
+                caption="Vortex Math Infinite Doubling Circuit")
+    
+    with col2:
+        st.image("attached_assets/image_1743204872447.png", use_container_width=True,
+                caption="Concentric Wave Patterns")
+    
+    with col3:
+        st.image("attached_assets/image_1743204917024.png", use_container_width=True,
+                caption="Fractal Diamond Resonance Pathways")
+    
     # Add mathematical formulation
     st.markdown("""
     ## Mathematical Foundations
