@@ -526,9 +526,60 @@ def render_quantum_computing_model():
     making it an ideal mathematical framework for quantum gravity simulation.
     """)
     
-    # Simple tensor network diagram
-    st.image("https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/MERA_tensor_network.svg/1200px-MERA_tensor_network.svg.png", 
-             caption="Multi-scale Entanglement Renormalization Ansatz (MERA) Tensor Network", width=500)
+    # Create a simple diagram representing MERA tensor network structure
+    fig, ax = plt.subplots(figsize=(8, 6))
+    
+    # Level structure for MERA
+    levels = 4
+    
+    # Node positions
+    positions = {}
+    nodes = []
+    edges = []
+    
+    # Generate a tree-like structure with additional horizontal connections
+    for level in range(levels):
+        nodes_at_level = 2**(level)
+        for i in range(nodes_at_level):
+            node_id = f"L{level}_{i}"
+            nodes.append(node_id)
+            x_pos = i * (8.0 / nodes_at_level) + (4.0 / nodes_at_level)
+            y_pos = 4 - level
+            positions[node_id] = (x_pos, y_pos)
+            
+            # Connect to parent nodes (except for top level)
+            if level > 0:
+                parent_id = f"L{level-1}_{i//2}"
+                edges.append((parent_id, node_id))
+            
+            # Add horizontal connections (except at the bottom level)
+            if level < levels-1 and i % 2 == 0 and i+1 < nodes_at_level:
+                horizontal_edge = (node_id, f"L{level}_{i+1}")
+                edges.append(horizontal_edge)
+    
+    # Create directed graph
+    G = nx.DiGraph()
+    G.add_nodes_from(nodes)
+    G.add_edges_from(edges)
+    
+    # Draw the graph
+    nx.draw_networkx(G, positions, 
+                     node_color='skyblue',
+                     node_size=500,
+                     arrowsize=15,
+                     width=2,
+                     edge_color='navy',
+                     font_size=10,
+                     font_weight='bold',
+                     with_labels=False)
+    
+    # Set plot parameters
+    plt.title("Multi-scale Entanglement Renormalization Ansatz (MERA)")
+    plt.axis('off')
+    plt.tight_layout()
+    
+    # Display the diagram
+    st.pyplot(fig)
 
 def render_experimental_predictions():
     """Render the experimental predictions section"""
