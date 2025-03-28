@@ -675,4 +675,3 @@ def run_topology_simulation(nodes, coherence, noise, data_bits):
     In a true Majorana topological system, the information would be encoded in the non-local properties 
     of the system, making it even more robust against local disturbances than demonstrated here.
     """)
-"""
