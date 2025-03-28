@@ -29,9 +29,10 @@ def render_harmonic_animation():
     """)
     
     # Create tabs for different visualization aspects
-    tab1, tab2, tab3 = st.tabs([
+    tab1, tab2, tab3, tab4 = st.tabs([
         "Node Distribution Animation", 
         "Harmonic Multiplexing", 
+        "Atomic Model Analogy",
         "Turbulence Resilience"
     ])
     
@@ -42,6 +43,9 @@ def render_harmonic_animation():
         render_harmonic_multiplexing()
     
     with tab3:
+        render_atomic_model_visualization()
+    
+    with tab4:
         render_turbulence_resilience()
 
 def render_node_distribution_animation():
@@ -171,6 +175,274 @@ def generate_node_distribution_animation():
         }
         setInterval(updateImage, 100);
         updateImage();
+    </script>
+    ''' % str(images)
+    
+    return html
+
+def render_atomic_model_visualization():
+    """Render the atomic model analogy visualization"""
+    st.subheader("Quantum Nodes as Atomic DJ-Mixers")
+    
+    st.markdown("""
+    ## Atomic Model Analogy for Quantum Harmonic Mixing
+    
+    This visualization demonstrates how quantum nodes behave similar to electrons orbiting an atomic nucleus, 
+    while simultaneously acting as "DJs" that mix and harmonize signals. Just as electrons exist in specific 
+    orbitals and energy states, our quantum nodes operate at specific harmonic frequencies that allow them 
+    to encode and process information.
+    
+    The animation shows nodes (electrons) orbiting at different distances and speeds around 
+    central points (nuclei), while emitting and processing harmonic wave patterns.
+    """)
+    
+    # Generate the atomic model animation
+    anim_html = generate_atomic_model_animation()
+    st.components.v1.html(anim_html, height=600)
+    
+    st.markdown("""
+    *The visualization shows quantum nodes as orbiting particles that simultaneously emit and process wave patterns. 
+    The orbital tracks represent quantum pathways, while the color shifts represent frequency modulation and 
+    harmonic mixing occurring at each node. Notice how signals flow along the orbital tracks while maintaining 
+    coherent patterns despite the complex motion.*
+    
+    *This atomic DJ-mixer model helps conceptualize how quantum nodes can:*
+    
+    1. *Maintain stable orbital patterns (quantum coherence)*
+    2. *Process multiple harmonic frequencies simultaneously (quantum multiplexing)*
+    3. *Mix and modulate signals with minimal energy (quantum efficiency)*
+    4. *Transmit encoded information through orbital pathways (quantum routing)*
+    """)
+
+def generate_atomic_model_animation():
+    """Generate an animated visualization of the atomic DJ-mixer model"""
+    # Parameters for the animation
+    n_frames = 60
+    images = []
+    
+    # Create figure
+    fig = plt.figure(figsize=(10, 8))
+    fig.patch.set_facecolor('black')
+    
+    # Function to create frame
+    def create_atomic_frame(frame):
+        ax = fig.add_subplot(111, projection='3d')
+        ax.set_facecolor('black')
+        
+        # Set viewing angle
+        ax.view_init(elev=20, azim=frame*3)
+        
+        # Create nuclei (central points)
+        n_nuclei = 3
+        nuclei_positions = np.array([
+            [0, 0, 0],
+            [4, 3, 2],
+            [-3, 2, 4]
+        ])
+        
+        # Create electrons (orbiting nodes) for each nucleus
+        for i in range(n_nuclei):
+            nucleus_pos = nuclei_positions[i]
+            
+            # Draw nucleus
+            ax.scatter(*nucleus_pos, color='cyan', s=100, alpha=0.8, edgecolor='white')
+            
+            # Create electron orbital shells
+            n_shells = 3
+            for shell in range(1, n_shells+1):
+                # Number of electrons in this shell
+                n_electrons = shell * 4
+                
+                # Create electron positions in this shell
+                shell_radius = shell * 1.5
+                
+                # Base orbital period - different for each shell
+                orbital_period = 20 / shell
+                
+                # Create electron positions
+                for e in range(n_electrons):
+                    # Calculate orbital position
+                    angle = 2 * np.pi * e / n_electrons
+                    # Add time-based rotation
+                    orbit_angle = angle + frame * (2 * np.pi / orbital_period)
+                    
+                    # Use spherical coordinates for 3D orbital
+                    theta = orbit_angle
+                    phi = e * np.pi / (n_electrons - 1) if n_electrons > 1 else 0
+                    
+                    # Calculate position
+                    x = nucleus_pos[0] + shell_radius * np.sin(phi) * np.cos(theta)
+                    y = nucleus_pos[1] + shell_radius * np.sin(phi) * np.sin(theta)
+                    z = nucleus_pos[2] + shell_radius * np.cos(phi)
+                    
+                    # Draw electron
+                    energy_level = 0.5 + 0.5 * np.sin(frame * 0.1 + e)
+                    color = plt.cm.plasma(energy_level)
+                    ax.scatter(x, y, z, color=color, s=20, alpha=0.9)
+                    
+                    # Draw orbital track
+                    track_points = 50
+                    track_thetas = np.linspace(0, 2*np.pi, track_points)
+                    track_x = nucleus_pos[0] + shell_radius * np.sin(phi) * np.cos(track_thetas)
+                    track_y = nucleus_pos[1] + shell_radius * np.sin(phi) * np.sin(track_thetas)
+                    track_z = nucleus_pos[2] + shell_radius * np.cos(phi) * np.ones_like(track_thetas)
+                    
+                    # Color based on energy level
+                    track_colors = plt.cm.viridis(np.linspace(0, 1, track_points))
+                    
+                    # Draw track segments with color gradient
+                    for j in range(track_points-1):
+                        ax.plot([track_x[j], track_x[j+1]], 
+                               [track_y[j], track_y[j+1]], 
+                               [track_z[j], track_z[j+1]], 
+                               color=track_colors[j], alpha=0.3, linewidth=1)
+                    
+                    # Draw harmonic waves emanating from electrons (DJ mixing visual)
+                    if e % 4 == 0:  # Only some electrons emit visible waves
+                        wave_length = 20
+                        wave_x = np.linspace(x, x + np.cos(theta) * wave_length, 20)
+                        wave_y = np.linspace(y, y + np.sin(theta) * wave_length, 20)
+                        wave_z = np.linspace(z, z + np.cos(phi) * wave_length * 0.5, 20)
+                        
+                        # Add sine wave pattern
+                        wave_amp = 0.3 * shell_radius
+                        wave_freq = shell  # Higher shells have higher frequencies
+                        
+                        # Create perpendicular vectors for the wave oscillation
+                        perp_x = -np.sin(theta)
+                        perp_y = np.cos(theta)
+                        perp_z = 0
+                        
+                        # Normalize
+                        norm = np.sqrt(perp_x**2 + perp_y**2 + perp_z**2)
+                        perp_x, perp_y, perp_z = perp_x/norm, perp_y/norm, perp_z/norm
+                        
+                        # Apply wave pattern
+                        for k in range(len(wave_x)):
+                            # Oscillation phase depends on distance and time
+                            phase = k/2 - frame * 0.5
+                            
+                            # Apply sine wave in perpendicular direction
+                            wave_x[k] += perp_x * wave_amp * np.sin(wave_freq * phase)
+                            wave_y[k] += perp_y * wave_amp * np.sin(wave_freq * phase)
+                            wave_z[k] += perp_z * wave_amp * np.sin(wave_freq * phase)
+                        
+                        # Draw wave
+                        wave_color = plt.cm.plasma(energy_level)
+                        ax.plot(wave_x, wave_y, wave_z, color=wave_color, alpha=0.7, linewidth=2)
+        
+        # Draw "DJ mixing" connections between nuclei
+        for i in range(n_nuclei):
+            for j in range(i+1, n_nuclei):
+                # Get positions of the two nuclei
+                pos1 = nuclei_positions[i]
+                pos2 = nuclei_positions[j]
+                
+                # Draw a curved connection representing energy/information exchange
+                curve_points = 20
+                t = np.linspace(0, 1, curve_points)
+                
+                # Create a curved path with some oscillation
+                freq = 2 + np.sin(frame * 0.1)  # Varying frequency
+                amp = 0.5 + 0.2 * np.sin(frame * 0.05)  # Varying amplitude
+                
+                # Generate curve with sine wave pattern
+                curve_x = pos1[0] + (pos2[0] - pos1[0]) * t + amp * np.sin(freq * np.pi * t)
+                curve_y = pos1[1] + (pos2[1] - pos1[1]) * t + amp * np.sin(freq * np.pi * t + np.pi/3)
+                curve_z = pos1[2] + (pos2[2] - pos1[2]) * t + amp * np.sin(freq * np.pi * t + 2*np.pi/3)
+                
+                # Create color gradient along the curve
+                curve_colors = []
+                for k in range(curve_points-1):
+                    # Time-varying color
+                    phase = k/curve_points + frame * 0.02
+                    hue = (phase % 1.0)
+                    # Convert HSV to RGB
+                    color = plt.cm.hsv(hue)
+                    curve_colors.append(color)
+                
+                # Draw curve segments with color gradient
+                for k in range(curve_points-1):
+                    ax.plot([curve_x[k], curve_x[k+1]], 
+                           [curve_y[k], curve_y[k+1]], 
+                           [curve_z[k], curve_z[k+1]], 
+                           color=curve_colors[k], alpha=0.7, linewidth=2)
+        
+        # Add some background "music notes" as small particles
+        n_particles = 100
+        particle_x = np.random.uniform(-8, 8, n_particles)
+        particle_y = np.random.uniform(-8, 8, n_particles)
+        particle_z = np.random.uniform(-8, 8, n_particles)
+        
+        # Distance from origin
+        distances = np.sqrt(particle_x**2 + particle_y**2 + particle_z**2)
+        
+        # Only show particles beyond certain distance
+        mask = distances > 5
+        particle_x = particle_x[mask]
+        particle_y = particle_y[mask]
+        particle_z = particle_z[mask]
+        
+        # Color particles based on position (musical note frequency)
+        particle_colors = []
+        for x, y, z in zip(particle_x, particle_y, particle_z):
+            # Use position to determine color (note frequency)
+            freq = (x + y + z) / 20 + frame * 0.01
+            hue = freq % 1.0
+            color = plt.cm.hsv(hue)
+            particle_colors.append(color)
+        
+        # Draw particles
+        ax.scatter(particle_x, particle_y, particle_z, c=particle_colors, s=2, alpha=0.5)
+        
+        # Set plot properties
+        ax.set_xlim(-8, 8)
+        ax.set_ylim(-8, 8)
+        ax.set_zlim(-8, 8)
+        
+        # Remove axis details for cleaner look
+        ax.set_xticklabels([])
+        ax.set_yticklabels([])
+        ax.set_zticklabels([])
+        
+        ax.set_title('Quantum Nodes as Atomic DJ-Mixers', color='white', fontsize=14)
+        
+        # Add text explanation
+        ax.text2D(0.02, 0.02, f"Frame: {frame} - Harmonic Mixing in Progress", 
+                 color='white', fontsize=10, transform=ax.transAxes)
+    
+    # Generate frames
+    for frame in range(n_frames):
+        plt.clf()
+        create_atomic_frame(frame)
+        
+        # Save frame to buffer
+        img_buf = io.BytesIO()
+        plt.savefig(img_buf, format='png', dpi=80, facecolor='black')
+        img_buf.seek(0)
+        
+        # Add to images list for HTML animation
+        images.append(base64.b64encode(img_buf.read()).decode('utf-8'))
+    
+    # Close figure
+    plt.close(fig)
+    
+    # Create HTML with animation
+    html = '''
+    <div style="width:100%; text-align:center; background-color: black; padding: 20px;">
+        <img id="atomic_animation" style="width:100%; max-width:700px; height:auto;" />
+    </div>
+    <script>
+        var atomic_frames = %s;
+        var a = 0;
+        var atomic_frameCount = atomic_frames.length;
+        var atomicElement = document.getElementById('atomic_animation');
+        function updateAtomicImage() {
+            atomicElement.src = 'data:image/png;base64,' + atomic_frames[a];
+            a = (a + 1) %% atomic_frameCount;
+        }
+        setInterval(updateAtomicImage, 100);
+        updateAtomicImage();
     </script>
     ''' % str(images)
     
