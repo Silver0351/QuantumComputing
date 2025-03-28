@@ -72,6 +72,9 @@ def render_node_distribution_animation():
 
 def generate_node_distribution_animation():
     """Generate an animated visualization of node distribution"""
+    # Instead of animations, just create a static 3D scatter plot
+    # that represents the concept
+    
     # Create a figure
     fig = plt.figure(figsize=(10, 8))
     ax = fig.add_subplot(111, projection='3d')
@@ -94,89 +97,68 @@ def generate_node_distribution_animation():
     phases = np.random.uniform(0, 2 * np.pi, n_nodes)
     amplitudes = np.random.uniform(10, 30, n_nodes)
     
-    # Function to update the animation
-    def update(frame):
-        ax.clear()
-        
-        # Calculate new positions based on harmonic oscillations
-        dx = amplitudes * np.sin(frequencies * frame + phases)
-        dy = amplitudes * np.cos(frequencies * frame + phases)
-        dz = amplitudes * np.sin(frequencies * frame * 0.5 + phases)
-        
-        # Update positions with oscillations
-        x_new = x + dx
-        y_new = y + dy
-        z_new = z + dz
-        
-        # Plot the nodes with updated positions
-        ax.scatter(x_new, y_new, z_new, c=colors, alpha=0.8, s=50)
-        
-        # Add connecting lines between nearby nodes
-        for i in range(n_nodes):
-            # Connect to the 3 nearest nodes
-            distances = np.sqrt((x_new - x_new[i])**2 + (y_new - y_new[i])**2 + (z_new - z_new[i])**2)
-            nearest_indices = np.argsort(distances)[1:4]  # Skip self
-            
-            for j in nearest_indices:
-                # Draw a line with color gradient
-                ax.plot([x_new[i], x_new[j]], [y_new[i], y_new[j]], [z_new[i], z_new[j]], 
-                       color='gray', alpha=0.3, linewidth=1)
-        
-        ax.set_xlabel('width')
-        ax.set_ylabel('length')
-        ax.set_zlabel('height')
-        ax.set_title(f'Harmonic Node Distribution (frame {frame})')
-        ax.set_xlim(0, 1000)
-        ax.set_ylim(0, 1000)
-        ax.set_zlim(0, 1000)
-        
-        # Add a legend
-        from matplotlib.lines import Line2D
-        legend_elements = [
-            Line2D([0], [0], marker='o', color='w', label='Anchor Nodes', 
-                  markerfacecolor='red', markersize=10),
-            Line2D([0], [0], marker='o', color='w', label='Quantum Nodes', 
-                  markerfacecolor='blue', markersize=10)
-        ]
-        ax.legend(handles=legend_elements, loc='upper right')
+    # Calculate positions with a specific frame value to create a static visualization
+    frame = 5.0  # A specific frame value that creates a nice distribution
     
-    # Create animation
-    anim = FuncAnimation(fig, update, frames=np.arange(0, 4*np.pi, 0.2), interval=100)
+    # Calculate positions based on harmonic oscillations
+    dx = amplitudes * np.sin(frequencies * frame + phases)
+    dy = amplitudes * np.cos(frequencies * frame + phases)
+    dz = amplitudes * np.sin(frequencies * frame * 0.5 + phases)
     
-    # Save animation as HTML
-    buffer = io.BytesIO()
-    plt.close()
-    anim.save(buffer, writer='pillow', fps=10)
-    buffer.seek(0)
+    # Update positions with oscillations
+    x_new = x + dx
+    y_new = y + dy
+    z_new = z + dz
     
-    # Convert to a series of images for HTML animation
-    images = []
-    for frame in range(0, 60):
-        update(frame * 0.2)
-        img_buf = io.BytesIO()
-        plt.savefig(img_buf, format='png', dpi=80)
-        img_buf.seek(0)
-        images.append(base64.b64encode(img_buf.read()).decode('utf-8'))
-        plt.close()
+    # Plot the nodes with updated positions
+    ax.scatter(x_new, y_new, z_new, c=colors, alpha=0.8, s=50)
     
-    # Create HTML with animation
-    html = '''
-    <div style="width:100%; text-align:center;">
-        <img id="animation" style="width:100%; max-width:600px; height:auto;" />
+    # Add connecting lines between nearby nodes
+    for i in range(n_nodes):
+        # Connect to the 3 nearest nodes
+        distances = np.sqrt((x_new - x_new[i])**2 + (y_new - y_new[i])**2 + (z_new - z_new[i])**2)
+        nearest_indices = np.argsort(distances)[1:4]  # Skip self
+        
+        for j in nearest_indices:
+            # Draw a line with color gradient
+            ax.plot([x_new[i], x_new[j]], [y_new[i], y_new[j]], [z_new[i], z_new[j]], 
+                   color='gray', alpha=0.3, linewidth=1)
+    
+    ax.set_xlabel('width')
+    ax.set_ylabel('length')
+    ax.set_zlabel('height')
+    ax.set_title('Harmonic Node Distribution')
+    ax.set_xlim(0, 1000)
+    ax.set_ylim(0, 1000)
+    ax.set_zlim(0, 1000)
+    
+    # Add a legend
+    from matplotlib.lines import Line2D
+    legend_elements = [
+        Line2D([0], [0], marker='o', color='w', label='Anchor Nodes', 
+              markerfacecolor='red', markersize=10),
+        Line2D([0], [0], marker='o', color='w', label='Quantum Nodes', 
+              markerfacecolor='blue', markersize=10)
+    ]
+    ax.legend(handles=legend_elements, loc='upper right')
+    
+    # Instead of animation, show an interactive 3D plot
+    st.pyplot(fig)
+    
+    # Add explanation as HTML
+    html = """
+    <div style="margin: 20px 0px; padding: 10px; border-left: 3px solid #0078FF; background-color: rgba(0,120,255,0.1);">
+        <p style="font-style: italic;">
+            The visualization shows anchor nodes (red) and quantum state nodes (blue) forming a coherent 
+            network in 3D space. In the actual system, these nodes oscillate at different harmonic frequencies,
+            creating a dynamic distribution that modulates the quantum environment.
+        </p>
+        <p style="font-style: italic;">
+            While we're showing a static snapshot here, imagine these nodes gently oscillating in harmonic patterns,
+            maintaining their relative positions while subtly moving to process and encode quantum information.
+        </p>
     </div>
-    <script>
-        var frames = %s;
-        var i = 0;
-        var frameCount = frames.length;
-        var animElement = document.getElementById('animation');
-        function updateImage() {
-            animElement.src = 'data:image/png;base64,' + frames[i];
-            i = (i + 1) %% frameCount;
-        }
-        setInterval(updateImage, 100);
-        updateImage();
-    </script>
-    ''' % str(images)
+    """
     
     return html
 
@@ -215,236 +197,213 @@ def render_atomic_model_visualization():
     """)
 
 def generate_atomic_model_animation():
-    """Generate an animated visualization of the atomic DJ-mixer model"""
-    # Parameters for the animation
-    n_frames = 60
-    images = []
+    """Generate a static visualization of the atomic DJ-mixer model"""
+    # Create a single static visualization instead of animation
     
     # Create figure
     fig = plt.figure(figsize=(10, 8))
     fig.patch.set_facecolor('black')
     
-    # Function to create frame
-    def create_atomic_frame(frame):
-        ax = fig.add_subplot(111, projection='3d')
-        ax.set_facecolor('black')
+    # Create axes for 3D plot
+    ax = fig.add_subplot(111, projection='3d')
+    ax.set_facecolor('black')
+    
+    # Set viewing angle
+    ax.view_init(elev=20, azim=45)
+    
+    # Create nuclei (central points)
+    n_nuclei = 3
+    nuclei_positions = np.array([
+        [0, 0, 0],
+        [4, 3, 2],
+        [-3, 2, 4]
+    ])
+    
+    # Create electrons (orbiting nodes) for each nucleus
+    for i in range(n_nuclei):
+        nucleus_pos = nuclei_positions[i]
         
-        # Set viewing angle
-        ax.view_init(elev=20, azim=frame*3)
+        # Draw nucleus
+        ax.scatter(*nucleus_pos, color='cyan', s=100, alpha=0.8, edgecolor='white')
         
-        # Create nuclei (central points)
-        n_nuclei = 3
-        nuclei_positions = np.array([
-            [0, 0, 0],
-            [4, 3, 2],
-            [-3, 2, 4]
-        ])
-        
-        # Create electrons (orbiting nodes) for each nucleus
-        for i in range(n_nuclei):
-            nucleus_pos = nuclei_positions[i]
+        # Create electron orbital shells
+        n_shells = 3
+        for shell in range(1, n_shells+1):
+            # Number of electrons in this shell
+            n_electrons = shell * 4
             
-            # Draw nucleus
-            ax.scatter(*nucleus_pos, color='cyan', s=100, alpha=0.8, edgecolor='white')
+            # Create electron positions in this shell
+            shell_radius = shell * 1.5
             
-            # Create electron orbital shells
-            n_shells = 3
-            for shell in range(1, n_shells+1):
-                # Number of electrons in this shell
-                n_electrons = shell * 4
+            # Create electron positions
+            for e in range(n_electrons):
+                # Calculate orbital position
+                angle = 2 * np.pi * e / n_electrons
+                # Add some variation (as if captured at a specific moment)
+                orbit_angle = angle + (e % 3) * np.pi / 4
                 
-                # Create electron positions in this shell
-                shell_radius = shell * 1.5
+                # Use spherical coordinates for 3D orbital
+                theta = orbit_angle
+                phi = e * np.pi / (n_electrons - 1) if n_electrons > 1 else 0
                 
-                # Base orbital period - different for each shell
-                orbital_period = 20 / shell
+                # Calculate position
+                x = nucleus_pos[0] + shell_radius * np.sin(phi) * np.cos(theta)
+                y = nucleus_pos[1] + shell_radius * np.sin(phi) * np.sin(theta)
+                z = nucleus_pos[2] + shell_radius * np.cos(phi)
                 
-                # Create electron positions
-                for e in range(n_electrons):
-                    # Calculate orbital position
-                    angle = 2 * np.pi * e / n_electrons
-                    # Add time-based rotation
-                    orbit_angle = angle + frame * (2 * np.pi / orbital_period)
+                # Draw electron
+                energy_level = 0.5 + 0.5 * np.sin(e * 0.5)
+                color = plt.cm.plasma(energy_level)
+                ax.scatter(x, y, z, color=color, s=20, alpha=0.9)
+                
+                # Draw orbital track
+                track_points = 50
+                track_thetas = np.linspace(0, 2*np.pi, track_points)
+                track_x = nucleus_pos[0] + shell_radius * np.sin(phi) * np.cos(track_thetas)
+                track_y = nucleus_pos[1] + shell_radius * np.sin(phi) * np.sin(track_thetas)
+                track_z = nucleus_pos[2] + shell_radius * np.cos(phi) * np.ones_like(track_thetas)
+                
+                # Color based on energy level
+                track_colors = plt.cm.viridis(np.linspace(0, 1, track_points))
+                
+                # Draw track segments with color gradient
+                for j in range(track_points-1):
+                    ax.plot([track_x[j], track_x[j+1]], 
+                           [track_y[j], track_y[j+1]], 
+                           [track_z[j], track_z[j+1]], 
+                           color=track_colors[j], alpha=0.3, linewidth=1)
+                
+                # Draw harmonic waves emanating from electrons (DJ mixing visual)
+                if e % 4 == 0:  # Only some electrons emit visible waves
+                    wave_length = 20
+                    wave_x = np.linspace(x, x + np.cos(theta) * wave_length, 20)
+                    wave_y = np.linspace(y, y + np.sin(theta) * wave_length, 20)
+                    wave_z = np.linspace(z, z + np.cos(phi) * wave_length * 0.5, 20)
                     
-                    # Use spherical coordinates for 3D orbital
-                    theta = orbit_angle
-                    phi = e * np.pi / (n_electrons - 1) if n_electrons > 1 else 0
+                    # Add sine wave pattern
+                    wave_amp = 0.3 * shell_radius
+                    wave_freq = shell  # Higher shells have higher frequencies
                     
-                    # Calculate position
-                    x = nucleus_pos[0] + shell_radius * np.sin(phi) * np.cos(theta)
-                    y = nucleus_pos[1] + shell_radius * np.sin(phi) * np.sin(theta)
-                    z = nucleus_pos[2] + shell_radius * np.cos(phi)
+                    # Create perpendicular vectors for the wave oscillation
+                    perp_x = -np.sin(theta)
+                    perp_y = np.cos(theta)
+                    perp_z = 0
                     
-                    # Draw electron
-                    energy_level = 0.5 + 0.5 * np.sin(frame * 0.1 + e)
-                    color = plt.cm.plasma(energy_level)
-                    ax.scatter(x, y, z, color=color, s=20, alpha=0.9)
+                    # Normalize
+                    norm = np.sqrt(perp_x**2 + perp_y**2 + perp_z**2)
+                    perp_x, perp_y, perp_z = perp_x/norm, perp_y/norm, perp_z/norm
                     
-                    # Draw orbital track
-                    track_points = 50
-                    track_thetas = np.linspace(0, 2*np.pi, track_points)
-                    track_x = nucleus_pos[0] + shell_radius * np.sin(phi) * np.cos(track_thetas)
-                    track_y = nucleus_pos[1] + shell_radius * np.sin(phi) * np.sin(track_thetas)
-                    track_z = nucleus_pos[2] + shell_radius * np.cos(phi) * np.ones_like(track_thetas)
-                    
-                    # Color based on energy level
-                    track_colors = plt.cm.viridis(np.linspace(0, 1, track_points))
-                    
-                    # Draw track segments with color gradient
-                    for j in range(track_points-1):
-                        ax.plot([track_x[j], track_x[j+1]], 
-                               [track_y[j], track_y[j+1]], 
-                               [track_z[j], track_z[j+1]], 
-                               color=track_colors[j], alpha=0.3, linewidth=1)
-                    
-                    # Draw harmonic waves emanating from electrons (DJ mixing visual)
-                    if e % 4 == 0:  # Only some electrons emit visible waves
-                        wave_length = 20
-                        wave_x = np.linspace(x, x + np.cos(theta) * wave_length, 20)
-                        wave_y = np.linspace(y, y + np.sin(theta) * wave_length, 20)
-                        wave_z = np.linspace(z, z + np.cos(phi) * wave_length * 0.5, 20)
+                    # Apply wave pattern
+                    for k in range(len(wave_x)):
+                        # Oscillation phase depends on distance
+                        phase = k/2
                         
-                        # Add sine wave pattern
-                        wave_amp = 0.3 * shell_radius
-                        wave_freq = shell  # Higher shells have higher frequencies
-                        
-                        # Create perpendicular vectors for the wave oscillation
-                        perp_x = -np.sin(theta)
-                        perp_y = np.cos(theta)
-                        perp_z = 0
-                        
-                        # Normalize
-                        norm = np.sqrt(perp_x**2 + perp_y**2 + perp_z**2)
-                        perp_x, perp_y, perp_z = perp_x/norm, perp_y/norm, perp_z/norm
-                        
-                        # Apply wave pattern
-                        for k in range(len(wave_x)):
-                            # Oscillation phase depends on distance and time
-                            phase = k/2 - frame * 0.5
-                            
-                            # Apply sine wave in perpendicular direction
-                            wave_x[k] += perp_x * wave_amp * np.sin(wave_freq * phase)
-                            wave_y[k] += perp_y * wave_amp * np.sin(wave_freq * phase)
-                            wave_z[k] += perp_z * wave_amp * np.sin(wave_freq * phase)
-                        
-                        # Draw wave
-                        wave_color = plt.cm.plasma(energy_level)
-                        ax.plot(wave_x, wave_y, wave_z, color=wave_color, alpha=0.7, linewidth=2)
-        
-        # Draw "DJ mixing" connections between nuclei
-        for i in range(n_nuclei):
-            for j in range(i+1, n_nuclei):
-                # Get positions of the two nuclei
-                pos1 = nuclei_positions[i]
-                pos2 = nuclei_positions[j]
-                
-                # Draw a curved connection representing energy/information exchange
-                curve_points = 20
-                t = np.linspace(0, 1, curve_points)
-                
-                # Create a curved path with some oscillation
-                freq = 2 + np.sin(frame * 0.1)  # Varying frequency
-                amp = 0.5 + 0.2 * np.sin(frame * 0.05)  # Varying amplitude
-                
-                # Generate curve with sine wave pattern
-                curve_x = pos1[0] + (pos2[0] - pos1[0]) * t + amp * np.sin(freq * np.pi * t)
-                curve_y = pos1[1] + (pos2[1] - pos1[1]) * t + amp * np.sin(freq * np.pi * t + np.pi/3)
-                curve_z = pos1[2] + (pos2[2] - pos1[2]) * t + amp * np.sin(freq * np.pi * t + 2*np.pi/3)
-                
-                # Create color gradient along the curve
-                curve_colors = []
-                for k in range(curve_points-1):
-                    # Time-varying color
-                    phase = k/curve_points + frame * 0.02
-                    hue = (phase % 1.0)
-                    # Convert HSV to RGB
-                    color = plt.cm.hsv(hue)
-                    curve_colors.append(color)
-                
-                # Draw curve segments with color gradient
-                for k in range(curve_points-1):
-                    ax.plot([curve_x[k], curve_x[k+1]], 
-                           [curve_y[k], curve_y[k+1]], 
-                           [curve_z[k], curve_z[k+1]], 
-                           color=curve_colors[k], alpha=0.7, linewidth=2)
-        
-        # Add some background "music notes" as small particles
-        n_particles = 100
-        particle_x = np.random.uniform(-8, 8, n_particles)
-        particle_y = np.random.uniform(-8, 8, n_particles)
-        particle_z = np.random.uniform(-8, 8, n_particles)
-        
-        # Distance from origin
-        distances = np.sqrt(particle_x**2 + particle_y**2 + particle_z**2)
-        
-        # Only show particles beyond certain distance
-        mask = distances > 5
-        particle_x = particle_x[mask]
-        particle_y = particle_y[mask]
-        particle_z = particle_z[mask]
-        
-        # Color particles based on position (musical note frequency)
-        particle_colors = []
-        for x, y, z in zip(particle_x, particle_y, particle_z):
-            # Use position to determine color (note frequency)
-            freq = (x + y + z) / 20 + frame * 0.01
-            hue = freq % 1.0
-            color = plt.cm.hsv(hue)
-            particle_colors.append(color)
-        
-        # Draw particles
-        ax.scatter(particle_x, particle_y, particle_z, c=particle_colors, s=2, alpha=0.5)
-        
-        # Set plot properties
-        ax.set_xlim(-8, 8)
-        ax.set_ylim(-8, 8)
-        ax.set_zlim(-8, 8)
-        
-        # Remove axis details for cleaner look
-        ax.set_xticklabels([])
-        ax.set_yticklabels([])
-        ax.set_zticklabels([])
-        
-        ax.set_title('Quantum Nodes as Atomic DJ-Mixers', color='white', fontsize=14)
-        
-        # Add text explanation
-        ax.text2D(0.02, 0.02, f"Frame: {frame} - Harmonic Mixing in Progress", 
-                 color='white', fontsize=10, transform=ax.transAxes)
+                        # Apply sine wave in perpendicular direction
+                        wave_x[k] += perp_x * wave_amp * np.sin(wave_freq * phase)
+                        wave_y[k] += perp_y * wave_amp * np.sin(wave_freq * phase)
+                        wave_z[k] += perp_z * wave_amp * np.sin(wave_freq * phase)
+                    
+                    # Draw wave
+                    wave_color = plt.cm.plasma(energy_level)
+                    ax.plot(wave_x, wave_y, wave_z, color=wave_color, alpha=0.7, linewidth=2)
     
-    # Generate frames
-    for frame in range(n_frames):
-        plt.clf()
-        create_atomic_frame(frame)
-        
-        # Save frame to buffer
-        img_buf = io.BytesIO()
-        plt.savefig(img_buf, format='png', dpi=80, facecolor='black')
-        img_buf.seek(0)
-        
-        # Add to images list for HTML animation
-        images.append(base64.b64encode(img_buf.read()).decode('utf-8'))
+    # Draw "DJ mixing" connections between nuclei
+    for i in range(n_nuclei):
+        for j in range(i+1, n_nuclei):
+            # Get positions of the two nuclei
+            pos1 = nuclei_positions[i]
+            pos2 = nuclei_positions[j]
+            
+            # Draw a curved connection representing energy/information exchange
+            curve_points = 20
+            t = np.linspace(0, 1, curve_points)
+            
+            # Create a curved path with some oscillation
+            freq = 2
+            amp = 0.5
+            
+            # Generate curve with sine wave pattern
+            curve_x = pos1[0] + (pos2[0] - pos1[0]) * t + amp * np.sin(freq * np.pi * t)
+            curve_y = pos1[1] + (pos2[1] - pos1[1]) * t + amp * np.sin(freq * np.pi * t + np.pi/3)
+            curve_z = pos1[2] + (pos2[2] - pos1[2]) * t + amp * np.sin(freq * np.pi * t + 2*np.pi/3)
+            
+            # Create color gradient along the curve
+            curve_colors = []
+            for k in range(curve_points-1):
+                # Position-based color
+                phase = k/curve_points
+                hue = (phase % 1.0)
+                # Convert HSV to RGB
+                color = plt.cm.hsv(hue)
+                curve_colors.append(color)
+            
+            # Draw curve segments with color gradient
+            for k in range(curve_points-1):
+                ax.plot([curve_x[k], curve_x[k+1]], 
+                       [curve_y[k], curve_y[k+1]], 
+                       [curve_z[k], curve_z[k+1]], 
+                       color=curve_colors[k], alpha=0.7, linewidth=2)
     
-    # Close figure
-    plt.close(fig)
+    # Add some background "music notes" as small particles
+    n_particles = 100
+    particle_x = np.random.uniform(-8, 8, n_particles)
+    particle_y = np.random.uniform(-8, 8, n_particles)
+    particle_z = np.random.uniform(-8, 8, n_particles)
     
-    # Create HTML with animation
-    html = '''
-    <div style="width:100%; text-align:center; background-color: black; padding: 20px;">
-        <img id="atomic_animation" style="width:100%; max-width:700px; height:auto;" />
+    # Distance from origin
+    distances = np.sqrt(particle_x**2 + particle_y**2 + particle_z**2)
+    
+    # Only show particles beyond certain distance
+    mask = distances > 5
+    particle_x = particle_x[mask]
+    particle_y = particle_y[mask]
+    particle_z = particle_z[mask]
+    
+    # Color particles based on position (musical note frequency)
+    particle_colors = []
+    for x, y, z in zip(particle_x, particle_y, particle_z):
+        # Use position to determine color (note frequency)
+        freq = (x + y + z) / 20
+        hue = freq % 1.0
+        color = plt.cm.hsv(hue)
+        particle_colors.append(color)
+    
+    # Draw particles
+    ax.scatter(particle_x, particle_y, particle_z, c=particle_colors, s=2, alpha=0.5)
+    
+    # Set plot properties
+    ax.set_xlim(-8, 8)
+    ax.set_ylim(-8, 8)
+    ax.set_zlim(-8, 8)
+    
+    # Remove axis details for cleaner look
+    ax.set_xticklabels([])
+    ax.set_yticklabels([])
+    ax.set_zticklabels([])
+    
+    ax.set_title('Quantum Nodes as Atomic DJ-Mixers', color='white', fontsize=14)
+    
+    # Show the plot
+    st.pyplot(fig)
+    
+    # Add explanation as HTML with black background
+    html = """
+    <div style="margin: 20px 0px; padding: 20px; background-color: black; color: white; border-radius: 5px;">
+        <p style="font-style: italic; color: #cccccc;">
+            The visualization shows quantum nodes (colored particles) orbiting around central points (cyan spheres) 
+            like electrons in an atom. Each node operates at specific frequency, represented by the particle colors.
+        </p>
+        <p style="font-style: italic; color: #cccccc;">
+            The wave patterns emanating from some nodes represent how these quantum nodes act as "DJ mixers" - 
+            processing, combining and routing harmonic signals across the quantum network.
+        </p>
+        <p style="font-style: italic; color: #cccccc;">
+            In a dynamic system, these nodes would be continuously orbiting, with signals flowing between them 
+            in colorful harmonic patterns. The orbital tracks (colored rings) represent the pathways through which 
+            quantum information travels.
+        </p>
     </div>
-    <script>
-        var atomic_frames = %s;
-        var a = 0;
-        var atomic_frameCount = atomic_frames.length;
-        var atomicElement = document.getElementById('atomic_animation');
-        function updateAtomicImage() {
-            atomicElement.src = 'data:image/png;base64,' + atomic_frames[a];
-            a = (a + 1) %% atomic_frameCount;
-        }
-        setInterval(updateAtomicImage, 100);
-        updateAtomicImage();
-    </script>
-    ''' % str(images)
+    """
     
     return html
 
@@ -475,8 +434,10 @@ def render_harmonic_multiplexing():
     """)
 
 def generate_harmonic_multiplexing_animation():
-    """Generate an animated visualization of harmonic sine wave multiplexing"""
-    # Create a figure for the animation
+    """Generate a static visualization of harmonic sine wave multiplexing"""
+    # Create a static visualization instead of animation
+    
+    # Create a figure
     fig, ax = plt.subplots(figsize=(12, 6))
     
     # Set up time and space for sine waves
@@ -489,100 +450,87 @@ def generate_harmonic_multiplexing_animation():
     phase_shifts = np.array([0, np.pi/4, np.pi/3, np.pi/2, 2*np.pi/3])
     colors = ['blue', 'purple', 'magenta', 'red', 'orange']
     
-    # Create a time-evolving spiral pattern
-    def update(frame):
-        ax.clear()
-        
-        # Update phase for animation
-        animation_phase = frame * 0.1
-        
-        # Create a mesh grid for 2D visualization
-        x = np.linspace(0, 4*np.pi, 200)
-        y = np.linspace(-2, 2, 200)
-        X, Y = np.meshgrid(x, y)
-        
-        # Initialize wave field
-        Z = np.zeros_like(X)
-        
-        # Plot individual waves
-        for i in range(n_waves):
-            # Calculate wave with phase and frequency
-            wave = amplitudes[i] * np.sin(base_freqs[i] * (X - animation_phase) + phase_shifts[i])
-            
-            # Offset each wave for clarity in the plot
-            offset = i * 0.5 - 1
-            
-            # Add to the visualization
-            ax.plot(x, wave + offset, color=colors[i], alpha=0.7, 
-                   label=f"f={base_freqs[i]:.2f}Hz")
-            
-            # Add to the combined wave field
-            Z += wave
-        
-        # Create a spiral pattern overlaid on the wave field
-        # Fibonacci spiral parameters
-        a = 0.1
-        theta = np.linspace(0, 8*np.pi, 1000)
-        radius = a * np.exp(0.3 * theta)
-        x_spiral = radius * np.cos(theta + animation_phase)
-        y_spiral = radius * np.sin(theta + animation_phase)
-        
-        # Scale and shift the spiral to overlay on our wave visualization
-        x_spiral = x_spiral * 2 + 2*np.pi
-        y_spiral = y_spiral * 1.5
-        
-        # Plot the spiral with color indicating phase
-        points = ax.scatter(x_spiral, y_spiral, c=theta, cmap='hsv', 
-                           s=15, alpha=0.8, zorder=3)
-        
-        # Add combined wave visualization in the background
-        intensity = np.abs(Z)
-        background = ax.imshow(intensity, extent=[0, 4*np.pi, -2, 2], 
-                              origin='lower', cmap='viridis', alpha=0.3,
-                              aspect='auto')
-        
-        # Set plot properties
-        ax.set_xlim(0, 4*np.pi)
-        ax.set_ylim(-2, 2)
-        ax.set_title('Harmonic Sine Multiplexing with Fibonacci Spiral')
-        ax.set_xlabel('Phase Space')
-        ax.set_ylabel('Amplitude')
-        ax.legend(loc='upper right')
-        
-        # Add text explanation
-        # ax.text(0.5, -1.8, f"Time: {frame*0.1:.1f}s | Combined Harmonic Waves with Fibonacci Pattern", 
-        #         ha='center', fontsize=10)
-        
-        fig.tight_layout()
+    # Set a specific phase for the static visualization
+    phase = 2.5
     
-    # Create a series of images for HTML animation
-    images = []
-    for frame in range(60):
-        update(frame)
-        img_buf = io.BytesIO()
-        plt.savefig(img_buf, format='png', dpi=80)
-        img_buf.seek(0)
-        images.append(base64.b64encode(img_buf.read()).decode('utf-8'))
-        plt.close(fig)
+    # Create a mesh grid for 2D visualization
+    x = np.linspace(0, 4*np.pi, 200)
+    y = np.linspace(-2, 2, 200)
+    X, Y = np.meshgrid(x, y)
     
-    # Create HTML with animation
-    html = '''
-    <div style="width:100%; text-align:center;">
-        <img id="multiplex_animation" style="width:100%; max-width:800px; height:auto;" />
+    # Initialize wave field
+    Z = np.zeros_like(X)
+    
+    # Plot individual waves
+    for i in range(n_waves):
+        # Calculate wave with phase and frequency
+        wave = amplitudes[i] * np.sin(base_freqs[i] * (X - phase) + phase_shifts[i])
+        
+        # Offset each wave for clarity in the plot
+        offset = i * 0.5 - 1
+        
+        # Add to the visualization
+        ax.plot(x, wave + offset, color=colors[i], alpha=0.7, 
+               label=f"f={base_freqs[i]:.2f}Hz")
+        
+        # Add to the combined wave field
+        Z += wave
+    
+    # Create a spiral pattern overlaid on the wave field
+    # Fibonacci spiral parameters
+    a = 0.1
+    theta = np.linspace(0, 8*np.pi, 1000)
+    radius = a * np.exp(0.3 * theta)
+    x_spiral = radius * np.cos(theta + phase)
+    y_spiral = radius * np.sin(theta + phase)
+    
+    # Scale and shift the spiral to overlay on our wave visualization
+    x_spiral = x_spiral * 2 + 2*np.pi
+    y_spiral = y_spiral * 1.5
+    
+    # Plot the spiral with color indicating phase
+    points = ax.scatter(x_spiral, y_spiral, c=theta, cmap='hsv', 
+                       s=15, alpha=0.8, zorder=3)
+    
+    # Add combined wave visualization in the background
+    intensity = np.abs(Z)
+    background = ax.imshow(intensity, extent=[0, 4*np.pi, -2, 2], 
+                          origin='lower', cmap='viridis', alpha=0.3,
+                          aspect='auto')
+    
+    # Set plot properties
+    ax.set_xlim(0, 4*np.pi)
+    ax.set_ylim(-2, 2)
+    ax.set_title('Harmonic Sine Multiplexing with Fibonacci Spiral')
+    ax.set_xlabel('Phase Space')
+    ax.set_ylabel('Amplitude')
+    ax.legend(loc='upper right')
+    
+    fig.tight_layout()
+    
+    # Show the plot
+    st.pyplot(fig)
+    
+    # Add explanation as HTML
+    html = """
+    <div style="margin: 20px 0px; padding: 10px; border-left: 3px solid #7000FF; background-color: rgba(112,0,255,0.1);">
+        <p style="font-style: italic;">
+            The visualization shows multiple harmonic sine waves (colored lines) at Fibonacci-related frequencies,
+            creating a complex but coherent interference pattern. The spiral pattern (colored dots) represents how
+            quantum information follows a Fibonacci-like spiral through phase space.
+        </p>
+        <p style="font-style: italic;">
+            In a dynamic system, these waves would be continuously oscillating, and the spiral would rotate through
+            the wave field, creating complex but mathematically harmonious interference patterns. This is how quantum
+            information can be encoded in multiple frequency channels simultaneously without destructive interference.
+        </p>
+        <p style="font-style: italic;">
+            The background intensity (colored heatmap) shows how the combined waves create reinforced patterns
+            in certain regions - these are the areas where quantum information would be most stable and resistant
+            to noise in the system.
+        </p>
     </div>
-    <script>
-        var multiplex_frames = %s;
-        var j = 0;
-        var multiplex_frameCount = multiplex_frames.length;
-        var multiplexElement = document.getElementById('multiplex_animation');
-        function updateMultiplexImage() {
-            multiplexElement.src = 'data:image/png;base64,' + multiplex_frames[j];
-            j = (j + 1) %% multiplex_frameCount;
-        }
-        setInterval(updateMultiplexImage, 100);
-        updateMultiplexImage();
-    </script>
-    ''' % str(images)
+    """
     
     return html
 
@@ -614,18 +562,31 @@ def render_turbulence_resilience():
     """)
 
 def generate_turbulence_resilience_animation():
-    """Generate an animated visualization of turbulence resilience"""
-    # Parameters for the animation
-    n_frames = 60
-    images = []
+    """Generate a static visualization of turbulence resilience"""
+    # Create a static visualization
     
     # Setup figure
     fig = plt.figure(figsize=(10, 8))
+    fig.patch.set_facecolor('black')
     
-    # Function to create tesseract grid
-    def create_tesseract_frame(turbulence_level):
-        ax = fig.add_subplot(111, projection='3d')
-        
+    # Create two subplots for ordered vs turbulent states
+    ax1 = fig.add_subplot(121, projection='3d')
+    ax2 = fig.add_subplot(122, projection='3d')
+    
+    # Set background colors
+    ax1.set_facecolor('black')
+    ax2.set_facecolor('black')
+    
+    # Set titles
+    ax1.set_title('Ordered State (Low Turbulence)', color='white')
+    ax2.set_title('Turbulent State (High Coherence)', color='white')
+    
+    # Set viewing angles
+    ax1.view_init(elev=30, azim=30)
+    ax2.view_init(elev=30, azim=30)
+    
+    # Create tesseract in both subplots with different turbulence levels
+    for ax, turbulence_level in zip([ax1, ax2], [0.05, 0.6]):
         # Create tesseract vertices (4D hypercube projected to 3D)
         vertices = []
         for x in [-1, 1]:
@@ -640,6 +601,7 @@ def generate_turbulence_resilience_animation():
         
         # Add turbulence to vertices
         if turbulence_level > 0:
+            np.random.seed(42)  # For reproducibility
             turbulence = np.random.normal(0, turbulence_level, vertices.shape)
             vertices += turbulence
         
@@ -655,21 +617,26 @@ def generate_turbulence_resilience_animation():
         # Plot edges
         for edge in edges:
             i, j = edge
+            # Use consistent colors for visual comparison
+            np.random.seed(edge[0] + edge[1])
             color = 'blue' if np.random.rand() < 0.5 else 'red'
-            alpha = 1.0 - 0.7 * turbulence_level  # Lines fade with turbulence
-            line, = ax.plot([vertices[i, 0], vertices[j, 0]],
-                          [vertices[i, 1], vertices[j, 1]],
-                          [vertices[i, 2], vertices[j, 2]],
-                          color=color, alpha=alpha, linewidth=2)
+            alpha = 1.0 - 0.5 * turbulence_level  # Lines fade with turbulence
+            ax.plot([vertices[i, 0], vertices[j, 0]],
+                    [vertices[i, 1], vertices[j, 1]],
+                    [vertices[i, 2], vertices[j, 2]],
+                    color=color, alpha=alpha, linewidth=2)
         
         # Plot vertices
+        np.random.seed(42)
+        vertex_colors = ['white' if np.random.rand() < 0.7 else 'cyan' for _ in range(len(vertices))]
         ax.scatter(vertices[:, 0], vertices[:, 1], vertices[:, 2], 
-                  c=['white' if np.random.rand() < 0.7 else 'cyan'], s=30, alpha=0.8)
+                  c=vertex_colors, s=30, alpha=0.8)
         
         # Add turbulent background if turbulence is high
         if turbulence_level > 0.3:
             # Create turbulent field particles
-            n_particles = int(turbulence_level * 1000)
+            n_particles = int(turbulence_level * 500)
+            np.random.seed(42)
             x_field = np.random.uniform(-2, 2, n_particles)
             y_field = np.random.uniform(-2, 2, n_particles)
             z_field = np.random.uniform(-2, 2, n_particles)
@@ -680,14 +647,16 @@ def generate_turbulence_resilience_animation():
             c_field[:, 2] = 0.7 + 0.3 * (y_field + 2) / 4  # Blue channel
             
             # Size based on position
+            np.random.seed(42)
             sizes = 5 + 10 * np.random.rand(n_particles)
             
             # Scatter plot of field particles
             ax.scatter(x_field, y_field, z_field, c=c_field, s=sizes, alpha=0.1)
             
             # Add some flowing curves to represent turbulent energy
-            for _ in range(20):
-                # Create a random curve
+            for i in range(10):
+                # Create a random curve with fixed seed for reproducibility
+                np.random.seed(i)
                 curve_x = np.linspace(-2, 2, 100)
                 curve_y = np.sin(curve_x * np.random.uniform(1, 3) + np.random.uniform(0, 2*np.pi))
                 curve_z = np.cos(curve_x * np.random.uniform(1, 3) + np.random.uniform(0, 2*np.pi))
@@ -707,60 +676,44 @@ def generate_turbulence_resilience_animation():
         ax.set_xlim(-2, 2)
         ax.set_ylim(-2, 2)
         ax.set_zlim(-2, 2)
-        ax.set_title(f'Turbulence Level: {turbulence_level:.2f}')
         
         # Remove axis ticks for cleaner look
         ax.set_xticks([])
         ax.set_yticks([])
         ax.set_zticks([])
-        
-        # Set background color for better contrast
-        ax.set_facecolor('black')
-        fig.patch.set_facecolor('black')
-        
-        # Set viewing angle
-        ax.view_init(elev=30, azim=frame * 3)  # Rotate view
     
-    # Create turbulence patterns that cycle from ordered to chaotic and back
-    for frame in range(n_frames):
-        # Calculate turbulence level (cycle between 0 and 0.8)
-        turbulence_level = 0.8 * abs(np.sin(frame / n_frames * np.pi * 2))
-        
-        # Clear previous frame
-        plt.clf()
-        
-        # Create frame with tesseract and turbulence
-        create_tesseract_frame(turbulence_level)
-        
-        # Save frame to buffer
-        img_buf = io.BytesIO()
-        plt.savefig(img_buf, format='png', dpi=80, facecolor='black')
-        img_buf.seek(0)
-        
-        # Add to images list for HTML animation
-        images.append(base64.b64encode(img_buf.read()).decode('utf-8'))
+    # Add text below the plots to explain the concept
+    plt.figtext(0.25, 0.02, "Ordered State: High Coherence\nLow Environmental Noise", 
+               ha="center", va="bottom", color="white", fontsize=9)
+    plt.figtext(0.75, 0.02, "Turbulent State: Maintained Coherence\nDespite High Environmental Noise", 
+               ha="center", va="bottom", color="white", fontsize=9)
     
-    # Close figure to avoid duplicate plots
-    plt.close(fig)
+    # Adjust layout
+    plt.tight_layout()
+    plt.subplots_adjust(bottom=0.1)
     
-    # Create HTML with animation
-    html = '''
-    <div style="width:100%; text-align:center; background-color: black; padding: 20px;">
-        <img id="turbulence_animation" style="width:100%; max-width:700px; height:auto;" />
+    # Show the plot
+    st.pyplot(fig)
+    
+    # Add explanation as HTML with black background
+    html = """
+    <div style="margin: 20px 0px; padding: 20px; background-color: black; color: white; border-radius: 5px;">
+        <p style="font-style: italic; color: #cccccc;">
+            The side-by-side visualization compares quantum coherence in ordered versus turbulent states. Note how the 
+            geometric structure (tesseract grid) maintains its fundamental organization even in highly chaotic environments.
+        </p>
+        <p style="font-style: italic; color: #cccccc;">
+            This demonstrates the key concept of topological protection through the Hohmann transfer orbit mechanism. 
+            Even as the environment becomes increasingly chaotic (right image), the red-blue grid structure persists, 
+            though slightly distorted. This represents how quantum information encoded in the system's topology remains 
+            coherent despite environmental noise.
+        </p>
+        <p style="font-style: italic; color: #cccccc;">
+            In the physical quantum system, this topological protection enables information to be preserved through 
+            geometric phase relationships that are inherently resistant to local perturbations.
+        </p>
     </div>
-    <script>
-        var turbulence_frames = %s;
-        var k = 0;
-        var turbulence_frameCount = turbulence_frames.length;
-        var turbulenceElement = document.getElementById('turbulence_animation');
-        function updateTurbulenceImage() {
-            turbulenceElement.src = 'data:image/png;base64,' + turbulence_frames[k];
-            k = (k + 1) %% turbulence_frameCount;
-        }
-        setInterval(updateTurbulenceImage, 100);
-        updateTurbulenceImage();
-    </script>
-    ''' % str(images)
+    """
     
     return html
 
