@@ -39,6 +39,7 @@ from components.esp32_ai_agent import render_esp32_ai_agent  # Add ESP32 S3 AI A
 from components.quantum_gravity import render_quantum_gravity  # Add Quantum Gravity component
 from components.quantum_topology_matrix import render_quantum_topology_matrix  # Add Quantum Topology Matrix component
 from components.color_of_sound import render_color_of_sound  # Add Color of Sound component
+from components.vortex_math_framework import render_vortex_math  # Add Vortex Math Framework component
 # AI assistant removed per user request
 
 
@@ -158,6 +159,9 @@ def main():
         if st.sidebar.button("🌈 Color of Sound", key="nav_color_sound"):
             st.session_state.active_tab = "Color of Sound"
             st.sidebar.info("NEW! Explore how musical frequencies map to colors in our quantum encoding system!")
+        if st.sidebar.button("🌀 Vortex Math Framework", key="nav_vortex_math"):
+            st.session_state.active_tab = "Vortex Math Framework"
+            st.sidebar.info("NEW! Discover how vortex mathematics creates stable quantum coherence through sheathed multiplexing!")
 
         # System & Analysis section
         st.sidebar.markdown("### System & Analysis")
@@ -259,6 +263,8 @@ def main():
             render_quantum_topology_matrix()
         elif st.session_state.active_tab == "Color of Sound":
             render_color_of_sound()
+        elif st.session_state.active_tab == "Vortex Math Framework":
+            render_vortex_math()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
