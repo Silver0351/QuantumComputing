@@ -24,11 +24,12 @@ def render_quantum_topology_matrix():
     """)
     
     # Tabs for different sections
-    tab1, tab2, tab3, tab4, tab5 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
         "Concept Overview", 
         "Nodal Distribution Matrix", 
         "Harmonic Oscillation", 
         "Harmonic Symphony Concept",
+        "Animated Visualization",
         "Simulation"
     ])
     
@@ -45,6 +46,10 @@ def render_quantum_topology_matrix():
         render_harmonic_symphony_concept()
         
     with tab5:
+        from components.harmonic_symphony_animation import render_harmonic_animation
+        render_harmonic_animation()
+        
+    with tab6:
         render_simulation()
 
 def render_concept_overview():
