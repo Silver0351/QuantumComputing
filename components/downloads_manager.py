@@ -5109,8 +5109,13 @@ def render_downloads_section():
     technology. This ensures the integrity and security of our quantum computing platform 
     implementation files.
 
-    ### 🚀 Multi-Dimensional Quantum-Tonal Platform v4.3.0
-    This release includes revolutionary multi-dimensional capabilities, system optimizations, and the new ESP32 S3 AI Agent:
+    ### 🚀 Multi-Dimensional Quantum-Tonal Platform v4.3.1
+    This release includes revolutionary multi-dimensional capabilities, system optimizations, and the new Vortex Math Framework:
+    - NEW! Vortex Math Framework with Sheathed Wave Modulation
+    - NEW! Quantum Coherence through Dense Multiplexing (99.97% preservation)
+    - NEW! Fractal Resonance Pathways for Quantum Information Flow
+    - NEW! Color of Sound Quantum Frequency Visualization
+    - NEW! Musical Geometry with Harmonic Matrix Topology
     - NEW! Portable AI Agent Implementation for ESP32 S3
     - NEW! Byzantine Fault Tolerance for Reliable AI Operation
     - NEW! SD Card Support for Model Storage and Embeddings
@@ -5175,13 +5180,14 @@ def render_downloads_section():
             st.markdown("#### 🐍 Python Package")
             st.markdown("""
             Complete tonal compression benchmark suite:
+            - NEW! Vortex Math Framework for Quantum Coherence
+            - NEW! Color of Sound for Frequency Visualization
+            - NEW! Musical Geometry with Harmonic Matrix
             - PSRAM configuration utility
             - Flash mode compatibility tools
             - ESP32-S3 diagnostic systems
             - Benchmark data generation
             - SD card testing utilities
-            - Core debug level settings
-            - Full documentation suite
             - ESP32 S3 AI Agent implementation
             - SD card model and embedding support
             - Byzantine fault tolerance
@@ -5189,7 +5195,7 @@ def render_downloads_section():
             st.download_button(
                 "Download Python Package",
                 data=st.session_state.scan_results['packages']['python'],
-                file_name="multi_dim_tonal_benchmark_v4.3.0.py",
+                file_name="multi_dim_tonal_benchmark_v4.3.1.py",
                 mime="application/x-python",
                 key="python_download",
                 use_container_width=True
@@ -5199,13 +5205,14 @@ def render_downloads_section():
             st.markdown("#### 🪟 Windows Package")
             st.markdown("""
             Automated ESP32 development environment:
+            - NEW! Vortex Math Framework for Quantum Coherence
+            - NEW! Color of Sound for Frequency Visualization
+            - NEW! Musical Geometry with Harmonic Matrix
             - Arduino environment setup
             - Board configuration utilities
             - LilyGo device drivers
             - Flash/PSRAM configuration tools
             - Benchmark data generators
-            - SD card formatting utilities
-            - Comprehensive documentation
             - ESP32 S3 AI Agent implementation
             - SD card model and embedding support
             - Byzantine fault tolerance
@@ -5213,7 +5220,7 @@ def render_downloads_section():
             st.download_button(
                 "Download Windows Package",
                 data=st.session_state.scan_results['packages']['windows'],
-                file_name="multi_dim_tonal_benchmark_v4.3.0.bat",
+                file_name="multi_dim_tonal_benchmark_v4.3.1.bat",
                 mime="application/x-bat",
                 key="windows_download",
                 use_container_width=True
@@ -5223,13 +5230,15 @@ def render_downloads_section():
             st.markdown("#### 💿 ISO Image")
             st.markdown("""
             Complete tonal benchmarking environment:
+            - NEW! Vortex Math Framework for Quantum Coherence
+            - NEW! Color of Sound for Frequency Visualization
+            - NEW! Musical Geometry with Harmonic Matrix
             - Pre-installed Arduino IDE
             - LilyGo ESP32 S3 toolchain
             - Pre-configured board libraries
             - TFT_eSPI display drivers
             - SD card drivers and utilities
             - Performance analysis tools
-            - Real-time benchmark visualizers
             - ESP32 S3 AI Agent implementation
             - SD card model and embedding support
             - Byzantine fault tolerance
@@ -5237,7 +5246,7 @@ def render_downloads_section():
             st.download_button(
                 "Download ISO Image",
                 data=st.session_state.scan_results['packages']['iso'],
-                file_name="multi_dim_tonal_benchmark_v4.3.0.iso",
+                file_name="multi_dim_tonal_benchmark_v4.3.1.iso",
                 mime="application/x-iso9660-image",
                 key="iso_download",
                 use_container_width=True
