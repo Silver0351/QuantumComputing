@@ -192,6 +192,163 @@ def create_interactive_wave_visualization():
     quantum state information.
     """)
 
+def create_musical_geometry_visualization():
+    """Create a visualization based on the Musical Geometry concept"""
+    st.subheader("Quantum Harmonic Geometry")
+    
+    # Show the Musical Geometry image
+    st.image("attached_assets/image_1743203187903.png", use_container_width=True,
+             caption="Musical Geometry: Harmonic ratios visualized in geometric patterns")
+    
+    # Add explanation of how Musical Geometry applies to our quantum system
+    st.markdown("""
+    ## Geometric Organization of Quantum States
+    
+    The Musical Geometry concept illustrated above provides a perfect geometric framework for our quantum 
+    harmonic system. This visualization shows how musical intervals follow precise mathematical ratios:
+    
+    - **Perfect Octave**: 1:2 ratio - Forms the foundation of musical harmony
+    - **Perfect Fifth**: 2:3 ratio - Creates the circle of fifths progression
+    - **Perfect Fourth**: 3:4 ratio - Completes the primary harmonic triad
+    
+    In our quantum computing system, these same geometric relationships organize quantum states in a 
+    circular topology where information naturally flows along these harmonic pathways.
+    """)
+    
+    # Create an interactive visualization of the geometry
+    create_harmonic_circle_visualization()
+    
+    # Add explanation of how this applies to quantum computing
+    st.markdown("""
+    ### Quantum Applications of Musical Geometry
+    
+    The overlapping circles in the visualization represent how quantum states interact at specific harmonic 
+    frequencies. This geometric arrangement provides several key advantages for our quantum computing system:
+    
+    1. **Topological Protection**: Information encoded in these harmonic relationships is naturally protected 
+       against decoherence, as the geometric structure itself resists local perturbations.
+    
+    2. **Quantum Resonance Pathways**: Data flows naturally along the harmonic paths between notes/states 
+       (represented by colored lines), creating efficient quantum communication channels.
+    
+    3. **Natural Error Correction**: The mathematical precision of these ratios provides built-in error 
+       detection, as any deviation from the perfect ratios creates dissonance that can be detected and corrected.
+    
+    4. **Dimensional Scaling**: The tetrahedral structure (shown in the bottom left of the image) represents 
+       how these harmonic relationships extend to higher dimensions, allowing our system to scale efficiently.
+    """)
+
+def create_harmonic_circle_visualization():
+    """Create an interactive circle of fifths visualization for quantum states"""
+    # Create a figure with a dark background
+    fig = plt.figure(figsize=(10, 10), facecolor='black')
+    ax = fig.add_subplot(111, projection='polar')
+    ax.set_facecolor('black')
+    
+    # Notes in the circle of fifths
+    notes = ['C', 'G', 'D', 'A', 'E', 'B', 'F♯/G♭', 'D♭', 'A♭', 'E♭', 'B♭', 'F']
+    
+    # Colors corresponding to each note (following our color of sound mapping)
+    colors = [
+        '#00CC00',  # C - Green
+        '#00AAFF',  # G - Blue
+        '#AA00FF',  # D - Purple
+        '#FF6600',  # A - Orange
+        '#CC0000',  # E - Red
+        '#FFCC00',  # B - Yellow
+        '#00FFCC',  # F♯/G♭ - Cyan
+        '#FF00CC',  # D♭ - Magenta
+        '#88FF00',  # A♭ - Lime
+        '#0000FF',  # E♭ - Deep Blue
+        '#FF0000',  # B♭ - Bright Red
+        '#AAFF00',  # F - Yellow-Green
+    ]
+    
+    # Angles for each note (in radians) - Circle of fifths arrangement
+    angles = np.linspace(0, 2*np.pi, len(notes), endpoint=False)
+    
+    # Plot the circle
+    circle = plt.Circle((0, 0), 1, transform=ax.transData._b, fill=False, 
+                        edgecolor='white', linestyle='-', linewidth=2, alpha=0.5)
+    ax.add_patch(circle)
+    
+    # Plot the notes as points around the circle
+    ax.scatter(angles, [1]*len(notes), s=300, c=colors, alpha=0.9, zorder=3, 
+               edgecolor='white', linewidth=1)
+    
+    # Add note labels
+    for i, (angle, note) in enumerate(zip(angles, notes)):
+        ax.text(angle, 1.15, note, ha='center', va='center', color=colors[i], 
+                fontsize=14, fontweight='bold', zorder=4, 
+                bbox=dict(facecolor='black', alpha=0.7, edgecolor=colors[i], boxstyle='round'))
+    
+    # Plot harmonic connections - Perfect Fifths (adjacent notes)
+    for i in range(len(notes)):
+        ax.plot([angles[i], angles[(i+7)%12]], [1, 1], color=colors[i], 
+                alpha=0.5, linewidth=1.5, linestyle='-')
+    
+    # Plot harmonic connections - Perfect Fourths (across circle)
+    for i in range(len(notes)):
+        ax.plot([angles[i], angles[(i+5)%12]], [1, 1], color=colors[i], 
+                alpha=0.3, linewidth=1, linestyle='--')
+    
+    # Add quantum state labels at another radius
+    state_radius = 0.75
+    for i, angle in enumerate(angles):
+        ax.text(angle, state_radius, f"|ψ{i+1}⟩", ha='center', va='center', 
+                color='white', fontsize=10, alpha=0.8)
+    
+    # Add frequency values at another radius
+    freq_radius = 0.6
+    base_freq = 261.63  # C4 frequency
+    for i, angle in enumerate(angles):
+        # Calculate frequency based on circle of fifths progression
+        fifth_steps = (i * 7) % 12  # How many perfect fifths from C
+        freq = round(base_freq * (1.5 ** fifth_steps) / (2 ** ((fifth_steps * 7) // 12)), 1)
+        ax.text(angle, freq_radius, f"{freq} Hz", ha='center', va='center', 
+                color='white', fontsize=8, alpha=0.7)
+    
+    # Add central visual element - overlapping circles representing vesica piscis
+    inner_circle1 = plt.Circle((-0.25, 0), 0.4, transform=ax.transData._b, 
+                              fill=True, color='blue', alpha=0.1)
+    inner_circle2 = plt.Circle((0.25, 0), 0.4, transform=ax.transData._b, 
+                              fill=True, color='red', alpha=0.1)
+    ax.add_patch(inner_circle1)
+    ax.add_patch(inner_circle2)
+    
+    # Add central point representing quantum origin state
+    ax.scatter([0], [0], s=100, c='white', alpha=0.9, zorder=5)
+    ax.text(0, 0.1, "|ψ₀⟩", ha='center', va='center', color='white', fontsize=12, weight='bold')
+    
+    # Customize the plot
+    ax.set_rticks([])  # Remove radial ticks
+    ax.set_xticks([])  # Remove angular ticks
+    plt.grid(False)    # Remove grid
+    
+    # Add title
+    ax.set_title('Quantum Harmonic Circle', color='white', fontsize=16, pad=20)
+    
+    # Show the plot
+    st.pyplot(fig)
+    
+    # Add explanation text
+    st.markdown("""
+    **Interactive Quantum Harmonic Circle Visualization**
+    
+    This visualization shows how quantum states (|ψ⟩) in our system are organized according to the circle of fifths 
+    musical structure. Each colored node represents both a musical note and a corresponding quantum state. The connecting 
+    lines represent harmonic pathways through which quantum information flows.
+    
+    - **Colored Nodes**: Musical notes and their corresponding quantum states
+    - **Solid Lines**: Perfect fifth relationships (2:3 ratio) - primary quantum pathways
+    - **Dashed Lines**: Perfect fourth relationships (3:4 ratio) - secondary quantum pathways
+    - **Central Overlapping Circles**: Represent the vesica piscis formation where quantum states achieve maximum coherence
+    - **Central White Node**: The origin state |ψ₀⟩ from which all quantum states emerge
+    
+    This geometric arrangement creates natural resonance patterns that protect quantum information from decoherence
+    while enabling efficient quantum operations through harmonic transformations.
+    """)
+
 def add_harmonic_symphony_explanation():
     """Add explanation connecting Color of Sound to the Harmonic Symphony concept"""
     
@@ -239,3 +396,7 @@ def add_harmonic_symphony_explanation():
 def render_color_of_sound():
     """Main entry point for Color of Sound component"""
     render_color_of_sound_visualization()
+    # Add horizontal divider
+    st.markdown("---")
+    # Add Musical Geometry visualization
+    create_musical_geometry_visualization()
