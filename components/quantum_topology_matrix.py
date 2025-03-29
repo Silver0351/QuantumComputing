@@ -667,47 +667,111 @@ def generate_harmonic_symphony_visualization(base_freq, harm_type, noise_level):
 
 def render_simulation():
     """Render the simulation section"""
-    st.header("Majorana Topology Simulation")
+    st.header("Advanced Topological Quantum Framework")
     
-    st.markdown("""
-    ### Majorana Fermions: The Topological Quantum Particles
+    tab1, tab2 = st.tabs(["Majorana Topology Simulation", "Klein's Quartic Topology"])
     
-    **Majorana fermions** are exotic particles that are their own antiparticles. In the context of quantum computing, 
-    Majorana zero modes (MZMs) are quasiparticle excitations that appear at the boundaries of topological superconductors.
+    with tab1:
+        st.subheader("Majorana Fermions: The Topological Quantum Particles")
+        
+        st.markdown("""
+        **Majorana fermions** are exotic particles that are their own antiparticles. In the context of quantum computing, 
+        Majorana zero modes (MZMs) are quasiparticle excitations that appear at the boundaries of topological superconductors.
+        
+        These MZMs have several remarkable properties that make them ideal for our framework:
+        
+        1. **Topological Protection**: They're protected by the topology of the system, making them highly resistant to local perturbations
+        2. **Non-Abelian Statistics**: When braided around each other, they follow non-Abelian statistics, allowing for topological quantum computation
+        3. **Delocalized Nature**: Information encoded in MZMs is spread out, making it naturally fault-tolerant
+        4. **Quantum Memory**: They can serve as stable quantum memory, maintaining coherence for extended periods
+        
+        In our framework, the nodes in the distribution matrix can represent locations where Majorana zero modes might exist, and 
+        the harmonic oscillations represent ways to manipulate and measure these exotic quantum states.
+        """)
+        
+        st.markdown("""
+        ### Simulation Interface
+        
+        Below is a simplified simulation of how information might propagate through the topological Majorana system. This 
+        demonstration shows how quantum data encoded using frequency shift keying moves through the nodal network, following 
+        paths defined by the distribution matrix.
+        """)
+        
+        # Create simulation settings
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            nodes = st.slider("Number of Nodes", 5, 20, 12, key="sim_nodes")
+            coherence = st.slider("Coherence Level", 0.1, 1.0, 0.8, key="sim_coherence")
+        
+        with col2:
+            noise = st.slider("Environmental Noise", 0.0, 1.0, 0.3, key="sim_noise")
+            data_bits = st.text_input("Data to Encode (binary)", "1010110101", key="sim_data")
+        
+        # Run simulation button
+        if st.button("Run Simulation", key="run_sim"):
+            run_topology_simulation(nodes, coherence, noise, data_bits)
     
-    These MZMs have several remarkable properties that make them ideal for our framework:
-    
-    1. **Topological Protection**: They're protected by the topology of the system, making them highly resistant to local perturbations
-    2. **Non-Abelian Statistics**: When braided around each other, they follow non-Abelian statistics, allowing for topological quantum computation
-    3. **Delocalized Nature**: Information encoded in MZMs is spread out, making it naturally fault-tolerant
-    4. **Quantum Memory**: They can serve as stable quantum memory, maintaining coherence for extended periods
-    
-    In our framework, the nodes in the distribution matrix can represent locations where Majorana zero modes might exist, and 
-    the harmonic oscillations represent ways to manipulate and measure these exotic quantum states.
-    """)
-    
-    st.markdown("""
-    ### Simulation Interface
-    
-    Below is a simplified simulation of how information might propagate through the topological Majorana system. This 
-    demonstration shows how quantum data encoded using frequency shift keying moves through the nodal network, following 
-    paths defined by the distribution matrix.
-    """)
-    
-    # Create simulation settings
-    col1, col2 = st.columns(2)
-    
-    with col1:
-        nodes = st.slider("Number of Nodes", 5, 20, 12, key="sim_nodes")
-        coherence = st.slider("Coherence Level", 0.1, 1.0, 0.8, key="sim_coherence")
-    
-    with col2:
-        noise = st.slider("Environmental Noise", 0.0, 1.0, 0.3, key="sim_noise")
-        data_bits = st.text_input("Data to Encode (binary)", "1010110101", key="sim_data")
-    
-    # Run simulation button
-    if st.button("Run Simulation", key="run_sim"):
-        run_topology_simulation(nodes, coherence, noise, data_bits)
+    with tab2:
+        st.subheader("Klein's Quartic Topology")
+        
+        st.markdown("""
+        ### Multidimensional Mapping with Klein's Quartic
+        
+        The **Klein's quartic** is a compact Riemann surface of genus 3 with the highest possible order automorphism group for this genus. 
+        This complex mathematical structure provides an ideal framework for our multidimensional holographic quantum topology.
+        
+        Key features of our Klein's quartic implementation:
+        
+        1. **Nodal Distribution Schemas**: We distribute nodes throughout the topological structure according to logarithmic patterns
+        2. **Facet Azimuth Access**: Information access occurs through strategic facet points, creating a multidimensional interface
+        3. **Sound Laser Integration**: Each facet contains sound laser entry points that initialize multidimensional coding sequences
+        4. **Geometric Optimization**: Different geometric structures (tetrahedron, octahedron, spherical faceted designs) optimize for specific functions
+        
+        This advanced topology creates a densely packed, logarithmically designed multidimensional holographic array that can encode and process 
+        quantum information with unprecedented coherence and fault tolerance.
+        """)
+        
+        # Create Kleins quartic simulation settings
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            topology_type = st.selectbox(
+                "Geometric Structure",
+                ["Klein's Quartic", "Octahedron", "Tetrahedron", "Spherical Faceted"],
+                index=0,
+                key="topology_type"
+            )
+            
+            facet_count = st.slider(
+                "Facet Points", 
+                min_value=4, 
+                max_value=24, 
+                value=8, 
+                step=4,
+                key="facet_count"
+            )
+        
+        with col2:
+            node_density = st.slider(
+                "Node Density",
+                min_value=1,
+                max_value=10,
+                value=5,
+                key="node_density"
+            )
+            
+            dimension_count = st.slider(
+                "Dimensional Layers",
+                min_value=2,
+                max_value=7,
+                value=3,
+                key="dimension_count"
+            )
+        
+        # Visualize button
+        if st.button("Visualize Topology", key="viz_topology"):
+            visualize_kleins_quartic_topology(topology_type, facet_count, node_density, dimension_count)
 
 def run_topology_simulation(nodes, coherence, noise, data_bits):
     """Run a simulation of the quantum topology system"""
