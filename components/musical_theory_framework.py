@@ -126,115 +126,148 @@ def render_chromatic_scale_section():
 
 def create_chromatic_scale_visualization():
     """Create a visual representation of the chromatic scale"""
-    # Create figure
-    fig = go.Figure()
-    
-    # Define the 12 notes in the chromatic scale
-    notes = ['C', 'C♯/D♭', 'D', 'D♯/E♭', 'E', 'F', 'F♯/G♭', 'G', 'G♯/A♭', 'A', 'A♯/B♭', 'B']
-    
-    # Define colors for each note
-    colors = [
-        '#FF0000',  # C - Red
-        '#FF4000',  # C♯/D♭ - Orange-Red
-        '#FF8000',  # D - Orange
-        '#FFBF00',  # D♯/E♭ - Yellow
-        '#DFFF00',  # E - Yellow-Green
-        '#00FF00',  # F - Green
-        '#00FFBF',  # F♯/G♭ - Turquoise
-        '#00BFFF',  # G - Cyan
-        '#0080FF',  # G♯/A♭ - Light Blue
-        '#0000FF',  # A - Blue
-        '#4000FF',  # A♯/B♭ - Indigo
-        '#8000FF'   # B - Violet
-    ]
-    
-    # Create a circular layout for the chromatic scale
-    radius = 1
-    angles = np.linspace(0, 2*np.pi, len(notes), endpoint=False)
-    
-    # Calculate positions
-    x = radius * np.cos(angles)
-    y = radius * np.sin(angles)
-    
-    # Add notes as points on the circle
-    fig.add_trace(go.Scatter(
-        x=x, y=y,
-        mode='markers+text',
-        marker=dict(
-            color=colors,
-            size=18,
-            line=dict(color='white', width=1)
-        ),
-        text=notes,
-        textposition="top center",
-        textfont=dict(color='white', size=12),
-        name='Chromatic Scale'
-    ))
-    
-    # Add a circle
-    theta = np.linspace(0, 2*np.pi, 100)
-    x_circle = radius * np.cos(theta)
-    y_circle = radius * np.sin(theta)
-    
-    fig.add_trace(go.Scatter(
-        x=x_circle, y=y_circle,
-        mode='lines',
-        line=dict(color='white', width=1),
-        name='Circle'
-    ))
-    
-    # Add lines between semitones
-    for i in range(len(notes)):
+    try:
+        # Create figure
+        fig = go.Figure()
+        
+        # Define the 12 notes in the chromatic scale
+        notes = ['C', 'C♯/D♭', 'D', 'D♯/E♭', 'E', 'F', 'F♯/G♭', 'G', 'G♯/A♭', 'A', 'A♯/B♭', 'B']
+        
+        # Define colors for each note
+        colors = [
+            '#FF0000',  # C - Red
+            '#FF4000',  # C♯/D♭ - Orange-Red
+            '#FF8000',  # D - Orange
+            '#FFBF00',  # D♯/E♭ - Yellow
+            '#DFFF00',  # E - Yellow-Green
+            '#00FF00',  # F - Green
+            '#00FFBF',  # F♯/G♭ - Turquoise
+            '#00BFFF',  # G - Cyan
+            '#0080FF',  # G♯/A♭ - Light Blue
+            '#0000FF',  # A - Blue
+            '#4000FF',  # A♯/B♭ - Indigo
+            '#8000FF'   # B - Violet
+        ]
+        
+        # Create a circular layout for the chromatic scale
+        radius = 1
+        num_notes = len(notes)
+        angles_list = [2*np.pi*i/num_notes for i in range(num_notes)]  # Manually create angles
+        
+        # Calculate positions
+        x_list = [radius * np.cos(angle) for angle in angles_list]
+        y_list = [radius * np.sin(angle) for angle in angles_list]
+        
+        # Add notes as points on the circle
         fig.add_trace(go.Scatter(
-            x=[0, x[i]],
-            y=[0, y[i]],
-            mode='lines',
-            line=dict(color=colors[i], width=1),
-            opacity=0.7,
-            showlegend=False
+            x=x_list, y=y_list,
+            mode='markers+text',
+            marker=dict(
+                color=colors,
+                size=18,
+                line=dict(color='white', width=1)
+            ),
+            text=notes,
+            textposition="top center",
+            textfont=dict(color='white', size=12),
+            name='Chromatic Scale'
         ))
-    
-    # Add quantum state labels
-    radius_quantum = 0.7
-    x_quantum = radius_quantum * np.cos(angles)
-    y_quantum = radius_quantum * np.sin(angles)
-    
-    quantum_states = [f"|ψ{i+1}⟩" for i in range(len(notes))]
-    
-    fig.add_trace(go.Scatter(
-        x=x_quantum, y=y_quantum,
-        mode='text',
-        text=quantum_states,
-        textposition="middle center",
-        textfont=dict(color='white', size=10),
-        name='Quantum States'
-    ))
-    
-    # Update layout
-    fig.update_layout(
-        title="Chromatic Scale Quantum State Mapping",
-        showlegend=False,
-        plot_bgcolor='rgba(0,0,0,0)',
-        paper_bgcolor='rgba(0,0,0,0)',
-        xaxis=dict(
-            showgrid=False,
-            zeroline=False,
-            showticklabels=False,
-            range=[-1.2, 1.2]
-        ),
-        yaxis=dict(
-            showgrid=False,
-            zeroline=False,
-            showticklabels=False,
-            range=[-1.2, 1.2],
-            scaleanchor="x",
-            scaleratio=1
-        ),
-        height=400,
-        margin=dict(l=20, r=20, t=40, b=20)
-    )
-    
-    st.plotly_chart(fig, use_container_width=True)
+        
+        # Add a circle
+        theta_count = 100
+        theta_list = [2*np.pi*i/theta_count for i in range(theta_count)]  # Manual theta values
+        x_circle = [radius * np.cos(t) for t in theta_list]
+        y_circle = [radius * np.sin(t) for t in theta_list]
+        
+        fig.add_trace(go.Scatter(
+            x=x_circle, y=y_circle,
+            mode='lines',
+            line=dict(color='white', width=1),
+            name='Circle'
+        ))
+        
+        # Add lines between semitones
+        for i in range(len(notes)):
+            fig.add_trace(go.Scatter(
+                x=[0, x_list[i]],
+                y=[0, y_list[i]],
+                mode='lines',
+                line=dict(color=colors[i], width=1),
+                opacity=0.7,
+                showlegend=False
+            ))
+        
+        # Add quantum state labels
+        radius_quantum = 0.7
+        x_quantum = [radius_quantum * np.cos(angle) for angle in angles_list]
+        y_quantum = [radius_quantum * np.sin(angle) for angle in angles_list]
+        
+        quantum_states = [f"|ψ{i+1}⟩" for i in range(len(notes))]
+        
+        fig.add_trace(go.Scatter(
+            x=x_quantum, y=y_quantum,
+            mode='text',
+            text=quantum_states,
+            textposition="middle center",
+            textfont=dict(color='white', size=10),
+            name='Quantum States'
+        ))
+        
+        # Update layout
+        fig.update_layout(
+            title="Chromatic Scale Quantum State Mapping",
+            showlegend=False,
+            plot_bgcolor='rgba(0,0,0,0)',
+            paper_bgcolor='rgba(0,0,0,0)',
+            xaxis=dict(
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False,
+                range=[-1.2, 1.2]
+            ),
+            yaxis=dict(
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False,
+                range=[-1.2, 1.2],
+                scaleanchor="x",
+                scaleratio=1
+            ),
+            height=400,
+            margin=dict(l=20, r=20, t=40, b=20)
+        )
+        
+        st.plotly_chart(fig, use_container_width=True)
+    except Exception as e:
+        st.error(f"Error in chromatic scale visualization: {type(e).__name__}: {str(e)}")
+        
+        # Fallback content
+        st.info("Displaying alternative content instead.")
+        
+        # Display text explanation with a table as fallback
+        st.markdown("""
+        ### Chromatic Scale Quantum State Mapping
+        
+        The chromatic scale creates a circular pattern of 12 tones that map directly to quantum states:
+        """)
+        
+        # Create a simple table as fallback
+        data = [
+            {"Note": "C", "Quantum State": "|ψ₁⟩", "Color": "Red"},
+            {"Note": "C♯/D♭", "Quantum State": "|ψ₂⟩", "Color": "Orange-Red"},
+            {"Note": "D", "Quantum State": "|ψ₃⟩", "Color": "Orange"},
+            {"Note": "D♯/E♭", "Quantum State": "|ψ₄⟩", "Color": "Yellow"},
+            {"Note": "E", "Quantum State": "|ψ₅⟩", "Color": "Yellow-Green"},
+            {"Note": "F", "Quantum State": "|ψ₆⟩", "Color": "Green"},
+            {"Note": "F♯/G♭", "Quantum State": "|ψ₇⟩", "Color": "Turquoise"},
+            {"Note": "G", "Quantum State": "|ψ₈⟩", "Color": "Cyan"},
+            {"Note": "G♯/A♭", "Quantum State": "|ψ₉⟩", "Color": "Light Blue"},
+            {"Note": "A", "Quantum State": "|ψ₁₀⟩", "Color": "Blue"},
+            {"Note": "A♯/B♭", "Quantum State": "|ψ₁₁⟩", "Color": "Indigo"},
+            {"Note": "B", "Quantum State": "|ψ₁₂⟩", "Color": "Violet"}
+        ]
+        
+        st.table(data)
 
 def render_equal_temperament_section():
     """Render the equal temperament section"""
@@ -296,111 +329,143 @@ def render_equal_temperament_section():
 
 def create_equal_temperament_visualization():
     """Create a visualization of equal temperament using Plotly instead of matplotlib"""
-    # Create figure
-    fig = go.Figure()
-    
-    # Reference frequency (A4 = 440 Hz)
-    ref_freq = 440
-    
-    # Generate frequencies for one octave (12 semitones) in equal temperament
-    semitones = np.arange(-12, 13)  # From one octave below to one octave above
-    frequencies = ref_freq * np.power(2, semitones/12)
-    
-    # Generate note names
-    note_names = []
-    base_notes = ['A', 'A♯/B♭', 'B', 'C', 'C♯/D♭', 'D', 'D♯/E♭', 'E', 'F', 'F♯/G♭', 'G', 'G♯/A♭']
-    
-    for i in range(len(semitones)):
-        octave = 4 + (semitones[i] + 9) // 12  # A4 is our reference
-        note_index = (semitones[i] + 9) % 12  # A is index 0
-        note_names.append(f"{base_notes[note_index]}{octave}")
-    
-    # Main frequency line
-    fig.add_trace(go.Scatter(
-        x=semitones,
-        y=frequencies,
-        mode='lines+markers',
-        line=dict(color='cyan', width=2),
-        marker=dict(size=8, color='cyan'),
-        name='Frequencies'
-    ))
-    
-    # Add note labels
-    for i, (st, freq, name) in enumerate(zip(semitones, frequencies, note_names)):
+    try:
+        # Create figure
+        fig = go.Figure()
+        
+        # Reference frequency (A4 = 440 Hz)
+        ref_freq = 440
+        
+        # Generate frequencies for one octave (12 semitones) in equal temperament
+        semitones = np.arange(-12, 13).tolist()  # Convert to Python list
+        frequencies = [ref_freq * (2 ** (st/12)) for st in semitones]  # Calculate using Python native types
+        
+        # Generate note names
+        note_names = []
+        base_notes = ['A', 'A♯/B♭', 'B', 'C', 'C♯/D♭', 'D', 'D♯/E♭', 'E', 'F', 'F♯/G♭', 'G', 'G♯/A♭']
+        
+        for i in range(len(semitones)):
+            octave = 4 + (semitones[i] + 9) // 12  # A4 is our reference
+            note_index = (semitones[i] + 9) % 12  # A is index 0
+            note_names.append(f"{base_notes[note_index]}{octave}")
+        
+        # Main frequency line
+        fig.add_trace(go.Scatter(
+            x=semitones,
+            y=frequencies,
+            mode='lines+markers',
+            line=dict(color='cyan', width=2),
+            marker=dict(size=8, color='cyan'),
+            name='Frequencies'
+        ))
+        
+        # Add note labels
+        for i, (st, freq, name) in enumerate(zip(semitones, frequencies, note_names)):
+            fig.add_annotation(
+                x=st,
+                y=freq + 30,
+                text=name,
+                showarrow=False,
+                font=dict(color='white', size=10)
+            )
+        
+        # Find reference index (A4)
+        ref_index = semitones.index(0)
+        
+        # Highlight A4 (reference note)
+        fig.add_trace(go.Scatter(
+            x=[0],
+            y=[frequencies[ref_index]],
+            mode='markers',
+            marker=dict(
+                size=15,
+                color='yellow',
+                line=dict(color='white', width=1)
+            ),
+            name='A4 = 440 Hz'
+        ))
+        
+        # Add a reference annotation
         fig.add_annotation(
-            x=st,
-            y=freq + 30,
-            text=name,
+            x=0,
+            y=frequencies[ref_index] - 30,
+            text=f"A4 = {ref_freq} Hz",
             showarrow=False,
-            font=dict(color='white', size=10)
+            font=dict(color='yellow', size=12, family="Arial Black")
         )
-    
-    # Highlight A4 (reference note)
-    ref_index = np.where(semitones == 0)[0][0]
-    fig.add_trace(go.Scatter(
-        x=[0],
-        y=[frequencies[ref_index]],
-        mode='markers',
-        marker=dict(
-            size=15,
-            color='yellow',
-            line=dict(color='white', width=1)
-        ),
-        name='A4 = 440 Hz'
-    ))
-    
-    # Add a reference annotation
-    fig.add_annotation(
-        x=0,
-        y=frequencies[ref_index] - 30,
-        text=f"A4 = {ref_freq} Hz",
-        showarrow=False,
-        font=dict(color='yellow', size=12, family="Arial Black")
-    )
-    
-    # Add area fill to show exponential growth
-    fig.add_trace(go.Scatter(
-        x=semitones,
-        y=frequencies,
-        fill='tozeroy',
-        fillcolor='rgba(0, 255, 255, 0.1)',
-        line=dict(width=0),
-        showlegend=False
-    ))
-    
-    # Add explanation text
-    fig.add_annotation(
-        x=-11,
-        y=max(frequencies) * 0.9,
-        text="Equal temperament creates an exponential<br>relationship between note positions and frequencies",
-        showarrow=False,
-        font=dict(color='white', size=11),
-        align="left",
-        xanchor="left"
-    )
-    
-    # Update layout
-    fig.update_layout(
-        title="Equal Temperament: Exponential Frequency Relationship",
-        xaxis=dict(
-            title=dict(text="Semitones from A4", font=dict(color='white')),
-            tickfont=dict(color='white'),
-            gridcolor='rgba(255, 255, 255, 0.1)',
-            zerolinecolor='rgba(255, 255, 255, 0.2)'
-        ),
-        yaxis=dict(
-            title=dict(text="Frequency (Hz)", font=dict(color='white')),
-            tickfont=dict(color='white'),
-            gridcolor='rgba(255, 255, 255, 0.1)',
-            zerolinecolor='rgba(255, 255, 255, 0.2)'
-        ),
-        plot_bgcolor='rgba(0, 0, 0, 0)',
-        paper_bgcolor='rgba(0, 0, 0, 0)',
-        showlegend=False,
-        height=500
-    )
-    
-    st.plotly_chart(fig, use_container_width=True)
+        
+        # Add area fill to show exponential growth
+        fig.add_trace(go.Scatter(
+            x=semitones,
+            y=frequencies,
+            fill='tozeroy',
+            fillcolor='rgba(0, 255, 255, 0.1)',
+            line=dict(width=0),
+            showlegend=False
+        ))
+        
+        # Add explanation text
+        fig.add_annotation(
+            x=-11,
+            y=max(frequencies) * 0.9,
+            text="Equal temperament creates an exponential<br>relationship between note positions and frequencies",
+            showarrow=False,
+            font=dict(color='white', size=11),
+            align="left",
+            xanchor="left"
+        )
+        
+        # Update layout
+        fig.update_layout(
+            title="Equal Temperament: Exponential Frequency Relationship",
+            xaxis=dict(
+                title=dict(text="Semitones from A4", font=dict(color='white')),
+                tickfont=dict(color='white'),
+                gridcolor='rgba(255, 255, 255, 0.1)',
+                zerolinecolor='rgba(255, 255, 255, 0.2)'
+            ),
+            yaxis=dict(
+                title=dict(text="Frequency (Hz)", font=dict(color='white')),
+                tickfont=dict(color='white'),
+                gridcolor='rgba(255, 255, 255, 0.1)',
+                zerolinecolor='rgba(255, 255, 255, 0.2)'
+            ),
+            plot_bgcolor='rgba(0, 0, 0, 0)',
+            paper_bgcolor='rgba(0, 0, 0, 0)',
+            showlegend=False,
+            height=500
+        )
+        
+        st.plotly_chart(fig, use_container_width=True)
+    except Exception as e:
+        st.error(f"Error in equal temperament visualization: {type(e).__name__}: {str(e)}")
+        st.info("Displaying alternative content instead.")
+        
+        # Display text explanation as fallback
+        st.markdown("""
+        ### Equal Temperament Visualization
+        
+        Equal temperament creates an exponential relationship between note positions and frequencies.
+        Each semitone is calculated using the formula: 
+        
+        $$f_n = f_0 \times 2^{n/12}$$
+        
+        Where:
+        - A4 (440Hz) is the reference frequency
+        - Each octave up doubles the frequency
+        - Each octave down halves the frequency
+        """)
+        
+        # Small code snippet showing the calculation
+        st.code("""
+        # Equal temperament calculation
+        reference_frequency = 440  # A4
+        semitones_from_a4 = -3     # F#4
+        
+        # Calculate frequency
+        frequency = reference_frequency * (2 ** (semitones_from_a4/12))
+        # Result: ~369.99 Hz
+        """)
 
 def render_circle_of_fifths_section():
     """Render the circle of fifths section"""
@@ -462,172 +527,204 @@ def render_circle_of_fifths_section():
 
 def create_circle_of_fifths_visualization():
     """Create a visual representation of the circle of fifths"""
-    # Create figure
-    fig = go.Figure()
-    
-    # Define the notes in the circle of fifths
-    notes = ['C', 'G', 'D', 'A', 'E', 'B', 'F♯/G♭', 'D♭', 'A♭', 'E♭', 'B♭', 'F']
-    
-    # Define colors for each note - using a gradient around the color wheel
-    colors = [
-        '#FF0000',  # C - Red
-        '#FF8000',  # G - Orange
-        '#FFFF00',  # D - Yellow
-        '#80FF00',  # A - Lime
-        '#00FF00',  # E - Green
-        '#00FF80',  # B - Spring Green
-        '#00FFFF',  # F♯/G♭ - Cyan
-        '#0080FF',  # D♭ - Light Blue
-        '#0000FF',  # A♭ - Blue
-        '#8000FF',  # E♭ - Purple
-        '#FF00FF',  # B♭ - Magenta
-        '#FF0080'   # F - Rose
-    ]
-    
-    # Create a circular layout
-    radius = 1
-    angles = np.linspace(0, 2*np.pi, len(notes), endpoint=False)
-    
-    # Calculate positions
-    x = radius * np.cos(angles)
-    y = radius * np.sin(angles)
-    
-    # Add notes as points on the circle
-    fig.add_trace(go.Scatter(
-        x=x, y=y,
-        mode='markers+text',
-        marker=dict(
-            color=colors,
-            size=22,
-            line=dict(color='white', width=1)
-        ),
-        text=notes,
-        textposition="top center",
-        textfont=dict(color='white', size=14),
-        name='Circle of Fifths'
-    ))
-    
-    # Add a circle
-    theta = np.linspace(0, 2*np.pi, 100)
-    x_circle = radius * np.cos(theta)
-    y_circle = radius * np.sin(theta)
-    
-    fig.add_trace(go.Scatter(
-        x=x_circle, y=y_circle,
-        mode='lines',
-        line=dict(color='white', width=1),
-        name='Circle'
-    ))
-    
-    # Add connecting lines for consecutive fifths
-    for i in range(len(notes)):
-        next_i = (i + 1) % len(notes)
+    try:
+        # Create figure
+        fig = go.Figure()
+        
+        # Define the notes in the circle of fifths
+        notes = ['C', 'G', 'D', 'A', 'E', 'B', 'F♯/G♭', 'D♭', 'A♭', 'E♭', 'B♭', 'F']
+        
+        # Define colors for each note - using a gradient around the color wheel
+        colors = [
+            '#FF0000',  # C - Red
+            '#FF8000',  # G - Orange
+            '#FFFF00',  # D - Yellow
+            '#80FF00',  # A - Lime
+            '#00FF00',  # E - Green
+            '#00FF80',  # B - Spring Green
+            '#00FFFF',  # F♯/G♭ - Cyan
+            '#0080FF',  # D♭ - Light Blue
+            '#0000FF',  # A♭ - Blue
+            '#8000FF',  # E♭ - Purple
+            '#FF00FF',  # B♭ - Magenta
+            '#FF0080'   # F - Rose
+        ]
+        
+        # Create a circular layout
+        radius = 1
+        num_notes = len(notes)
+        angles_list = [2*np.pi*i/num_notes for i in range(num_notes)]  # Manually create angles
+        
+        # Calculate positions
+        x_list = [radius * np.cos(angle) for angle in angles_list]
+        y_list = [radius * np.sin(angle) for angle in angles_list]
+        
+        # Add notes as points on the circle
         fig.add_trace(go.Scatter(
-            x=[x[i], x[next_i]],
-            y=[y[i], y[next_i]],
+            x=x_list, y=y_list,
+            mode='markers+text',
+            marker=dict(
+                color=colors,
+                size=22,
+                line=dict(color='white', width=1)
+            ),
+            text=notes,
+            textposition="top center",
+            textfont=dict(color='white', size=14),
+            name='Circle of Fifths'
+        ))
+        
+        # Add a circle
+        theta_count = 100
+        theta_list = [2*np.pi*i/theta_count for i in range(theta_count)]  # Manual theta values
+        x_circle = [radius * np.cos(t) for t in theta_list]
+        y_circle = [radius * np.sin(t) for t in theta_list]
+        
+        fig.add_trace(go.Scatter(
+            x=x_circle, y=y_circle,
             mode='lines',
-            line=dict(color='rgba(255,255,255,0.3)', width=1),
-            showlegend=False
+            line=dict(color='white', width=1),
+            name='Circle'
         ))
-    
-    # Add radius lines
-    for i in range(len(notes)):
+        
+        # Add connecting lines for consecutive fifths
+        for i in range(len(notes)):
+            next_i = (i + 1) % len(notes)
+            fig.add_trace(go.Scatter(
+                x=[x_list[i], x_list[next_i]],
+                y=[y_list[i], y_list[next_i]],
+                mode='lines',
+                line=dict(color='rgba(255,255,255,0.3)', width=1),
+                showlegend=False
+            ))
+        
+        # Add radius lines
+        for i in range(len(notes)):
+            fig.add_trace(go.Scatter(
+                x=[0, x_list[i]],
+                y=[0, y_list[i]],
+                mode='lines',
+                line=dict(color=colors[i], width=1),
+                opacity=0.5,
+                showlegend=False
+            ))
+        
+        # Add central point
         fig.add_trace(go.Scatter(
-            x=[0, x[i]],
-            y=[0, y[i]],
-            mode='lines',
-            line=dict(color=colors[i], width=1),
-            opacity=0.5,
+            x=[0], y=[0],
+            mode='markers',
+            marker=dict(color='white', size=10),
             showlegend=False
         ))
-    
-    # Add central point
-    fig.add_trace(go.Scatter(
-        x=[0], y=[0],
-        mode='markers',
-        marker=dict(color='white', size=10),
-        showlegend=False
-    ))
-    
-    # Add key information inside the circle
-    key_info_radius = 0.6
-    
-    # Add major keys
-    for i in range(len(notes)):
-        x_key = key_info_radius * np.cos(angles[i])
-        y_key = key_info_radius * np.sin(angles[i])
-        fig.add_trace(go.Scatter(
-            x=[x_key], y=[y_key],
-            mode='text',
-            text=[f"{notes[i]} Major"],
-            textposition="middle center",
-            textfont=dict(color=colors[i], size=8),
-            showlegend=False
-        ))
-    
-    # Add minor keys at a smaller radius
-    minor_radius = 0.3
-    minor_notes = []
-    
-    for note in notes:
-        # Find the relative minor (3 semitones or a minor third below the major)
-        if '♯' in note or '♭' in note:
-            # Handle sharps and flats
-            continue  # Simplified for this example
-        elif note == 'A':
-            minor_notes.append('F♯m')
-        elif note == 'B':
-            minor_notes.append('G♯m')
-        elif note == 'C':
-            minor_notes.append('Am')
-        elif note == 'D':
-            minor_notes.append('Bm')
-        elif note == 'E':
-            minor_notes.append('C♯m')
-        elif note == 'F':
-            minor_notes.append('Dm')
-        elif note == 'G':
-            minor_notes.append('Em')
-    
-    # Only add the unambiguous minor keys
-    for i, minor in enumerate(minor_notes):
-        angle = angles[i]
-        x_minor = minor_radius * np.cos(angle)
-        y_minor = minor_radius * np.sin(angle)
-        fig.add_trace(go.Scatter(
-            x=[x_minor], y=[y_minor],
-            mode='text',
-            text=[minor],
-            textposition="middle center",
-            textfont=dict(color='rgba(255,255,255,0.7)', size=8),
-            showlegend=False
-        ))
-    
-    # Update layout
-    fig.update_layout(
-        title="Circle of Fifths for Quantum Harmonic Relationships",
-        showlegend=False,
-        plot_bgcolor='rgba(0,0,0,0)',
-        paper_bgcolor='rgba(0,0,0,0)',
-        xaxis=dict(
-            showgrid=False,
-            zeroline=False,
-            showticklabels=False,
-            range=[-1.2, 1.2]
-        ),
-        yaxis=dict(
-            showgrid=False,
-            zeroline=False,
-            showticklabels=False,
-            range=[-1.2, 1.2],
-            scaleanchor="x",
-            scaleratio=1
-        ),
-        height=500,
-        margin=dict(l=20, r=20, t=40, b=20)
-    )
-    
-    st.plotly_chart(fig, use_container_width=True)
+        
+        # Add key information inside the circle
+        key_info_radius = 0.6
+        
+        # Add major keys
+        for i in range(len(notes)):
+            x_key = key_info_radius * np.cos(angles_list[i])
+            y_key = key_info_radius * np.sin(angles_list[i])
+            fig.add_trace(go.Scatter(
+                x=[x_key], y=[y_key],
+                mode='text',
+                text=[f"{notes[i]} Major"],
+                textposition="middle center",
+                textfont=dict(color=colors[i], size=8),
+                showlegend=False
+            ))
+        
+        # Add minor keys at a smaller radius
+        minor_radius = 0.3
+        minor_notes = []
+        
+        for note in notes:
+            # Find the relative minor (3 semitones or a minor third below the major)
+            if '♯' in note or '♭' in note:
+                # Handle sharps and flats
+                continue  # Simplified for this example
+            elif note == 'A':
+                minor_notes.append('F♯m')
+            elif note == 'B':
+                minor_notes.append('G♯m')
+            elif note == 'C':
+                minor_notes.append('Am')
+            elif note == 'D':
+                minor_notes.append('Bm')
+            elif note == 'E':
+                minor_notes.append('C♯m')
+            elif note == 'F':
+                minor_notes.append('Dm')
+            elif note == 'G':
+                minor_notes.append('Em')
+        
+        # Only add the unambiguous minor keys
+        for i, minor in enumerate(minor_notes):
+            if i < len(angles_list):  # Safety check
+                angle = angles_list[i]
+                x_minor = minor_radius * np.cos(angle)
+                y_minor = minor_radius * np.sin(angle)
+                fig.add_trace(go.Scatter(
+                    x=[x_minor], y=[y_minor],
+                    mode='text',
+                    text=[minor],
+                    textposition="middle center",
+                    textfont=dict(color='rgba(255,255,255,0.7)', size=8),
+                    showlegend=False
+                ))
+        
+        # Update layout
+        fig.update_layout(
+            title="Circle of Fifths for Quantum Harmonic Relationships",
+            showlegend=False,
+            plot_bgcolor='rgba(0,0,0,0)',
+            paper_bgcolor='rgba(0,0,0,0)',
+            xaxis=dict(
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False,
+                range=[-1.2, 1.2]
+            ),
+            yaxis=dict(
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False,
+                range=[-1.2, 1.2],
+                scaleanchor="x",
+                scaleratio=1
+            ),
+            height=500,
+            margin=dict(l=20, r=20, t=40, b=20)
+        )
+        
+        st.plotly_chart(fig, use_container_width=True)
+    except Exception as e:
+        st.error(f"Error in circle of fifths visualization: {type(e).__name__}: {str(e)}")
+        st.info("Displaying alternative content instead.")
+        
+        # Create a simple table as fallback
+        st.markdown("""
+        ### Circle of Fifths: Harmonic Relationships
+        
+        The Circle of Fifths arranges the 12 tones in order of perfect fifth intervals:
+        
+        | Note | Relationship | Harmonic Ratio |
+        |------|--------------|----------------|
+        | C    | Tonic        | 1:1            |
+        | G    | Perfect Fifth| 3:2            |
+        | D    | Major Second | 9:8            |
+        | A    | Major Sixth  | 27:16          |
+        | E    | Major Third  | 81:64          |
+        | B    | Major Seventh| 243:128        |
+        | F♯   | Augmented Fourth | 729:512    |
+        | D♭   | Minor Second | 256:243        |
+        | A♭   | Minor Sixth  | 128:81         |
+        | E♭   | Minor Third  | 32:27          |
+        | B♭   | Minor Seventh| 16:9           |
+        | F    | Perfect Fourth| 4:3           |
+        
+        In our quantum system, these harmonic relationships define the strength and character
+        of interactions between quantum states.
+        """)
 
 def render_quantum_harmonic_oscillator():
     """Render the quantum harmonic oscillator section"""
@@ -710,148 +807,170 @@ def render_quantum_harmonic_oscillator():
 def create_harmonic_oscillator_visualization():
     """Create a visualization of the multidimensional harmonic oscillator"""
     try:
-        # Create a 3D figure
+        # Create a simplified 2D representation of the quantum harmonic oscillator
         fig = go.Figure()
         
-        # Create a torus to represent the multidimensional harmonic oscillator
-        # The major circle represents the chromatic scale
-        # The minor circle represents energy levels
-        
-        # Parameters
-        R = 1.5  # Major radius (chromatic scale)
-        r = 0.5  # Minor radius (energy levels)
+        # Create a polar plot as an alternative to 3D representation
+        # Define the points for the chromatic scale
         n_major = 12  # Number of points around major circle (12 tones)
         n_minor = 5   # Number of energy levels
         
-        # Generate the torus points
-        u = np.linspace(0, 2*np.pi, n_major, endpoint=False)
-        v = np.linspace(0, 2*np.pi, n_minor)
-        u_grid, v_grid = np.meshgrid(u, v)
+        # Create the angles for the chromatic scale (in degrees for Plotly)
+        theta_deg = [i * 360 / n_major for i in range(n_major)]
         
-        # Calculate torus coordinates
-        x = (R + r * np.cos(v_grid)) * np.cos(u_grid)
-        y = (R + r * np.cos(v_grid)) * np.sin(u_grid)
-        z = r * np.sin(v_grid)
+        # Different energy levels as concentric circles
+        r_values = [0.2, 0.4, 0.6, 0.8, 1.0]  # Different energy levels
         
-        # Define colors based on position
-        colors = np.zeros(x.shape + (3,))
-        for i in range(n_major):
-            # Calculate hue based on chromatic position
-            hue = i / n_major
-            for j in range(n_minor):
-                # Convert HSV to RGB (simplified)
-                h = hue * 6
-                c = 1
-                x_val = c * (1 - abs(h % 2 - 1))
-                
-                if h < 1:
-                    rgb = [c, x_val, 0]
-                elif h < 2:
-                    rgb = [x_val, c, 0]
-                elif h < 3:
-                    rgb = [0, c, x_val]
-                elif h < 4:
-                    rgb = [0, x_val, c]
-                elif h < 5:
-                    rgb = [x_val, 0, c]
-                else:
-                    rgb = [c, 0, x_val]
-                
-                # Scale by energy level
-                energy_scale = 0.5 + 0.5 * (j / (n_minor - 1))
-                colors[j, i] = [c * energy_scale for c in rgb]
-        
-        # Add torus as a surface
-        fig.add_trace(go.Surface(
-            x=x, y=y, z=z,
-            surfacecolor=colors.sum(axis=2) / 3,  # Simplified color mapping
-            colorscale='Viridis',
-            opacity=0.8,
-            showscale=False
-        ))
-        
-        # Add orbital paths for quantum states
-        # These represent the wave functions of the harmonic oscillator
-        for i in range(0, n_major, 2):  # Add a few orbital paths
-            t = np.linspace(0, 2*np.pi, 100)
-            
-            # Create a path that oscillates around the torus
-            freq_mod = (i % 3) + 1  # Frequency modifier for variety
-            phase = 2 * np.pi * i / n_major  # Phase offset based on position
-            
-            # Parametric equations for the path
-            x_path = (R + r * np.cos(freq_mod * t + phase)) * np.cos(t + i * 2*np.pi/n_major)
-            y_path = (R + r * np.cos(freq_mod * t + phase)) * np.sin(t + i * 2*np.pi/n_major)
-            z_path = r * np.sin(freq_mod * t + phase)
-            
-            # Add the path
-            fig.add_trace(go.Scatter3d(
-                x=x_path, y=y_path, z=z_path,
+        # Add concentric circles for energy levels
+        for r_val in r_values:
+            # Add each energy level circle
+            fig.add_trace(go.Scatterpolar(
+                r=[r_val] * len(theta_deg),
+                theta=theta_deg,
                 mode='lines',
-                line=dict(
-                    color=f'rgb({int(255*colors[0,i,0])}, {int(255*colors[0,i,1])}, {int(255*colors[0,i,2])})',
-                    width=3
-                ),
-                opacity=0.7,
-                name=f'Orbital {i}'
-            ))
-        
-        # Add chromatic scale labels around the torus
-        notes = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B']
-        for i, note in enumerate(notes):
-            angle = 2 * np.pi * i / n_major
-            x_label = (R + r) * np.cos(angle)
-            y_label = (R + r) * np.sin(angle)
-            z_label = 0
-            
-            fig.add_trace(go.Scatter3d(
-                x=[x_label], y=[y_label], z=[z_label],
-                mode='markers+text',
-                marker=dict(size=0),
-                text=[note],
-                textposition="middle center",
-                textfont=dict(color='white', size=10),
+                line=dict(color='cyan', width=1),
                 showlegend=False
             ))
         
-        # Update layout for good visualization
+        # Add radial lines connecting energy levels
+        for angle in theta_deg:
+            fig.add_trace(go.Scatterpolar(
+                r=[0, 1.0],
+                theta=[angle, angle],
+                mode='lines',
+                line=dict(color='white', width=0.5),
+                opacity=0.3,
+                showlegend=False
+            ))
+        
+        # Add note labels for the chromatic scale
+        notes = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B']
+        r_labels = [1.1] * len(notes)
+        
+        fig.add_trace(go.Scatterpolar(
+            r=r_labels,
+            theta=theta_deg,
+            mode='text',
+            text=notes,
+            textposition="middle center",
+            textfont=dict(color='white', size=12),
+            showlegend=False
+        ))
+        
+        # Add orbital paths representing wave functions for a few quantum states
+        # Each orbit represents a different energy state and phase
+        colors = ['#FF0000', '#00FF00', '#0000FF', '#FFFF00', '#FF00FF', '#00FFFF']
+        
+        import math  # Import math for sine calculations
+        
+        for i in range(3):  # Create 3 different orbitals
+            # Create a wavy orbital path
+            n_points = 100
+            theta_orbit = [j * 360 / n_points for j in range(n_points)]
+            
+            # Calculate radius with wave pattern (represents quantum orbital)
+            freq = (i + 1) * 2  # Different frequencies for different energy states
+            phase = i * 30      # Phase offset
+            amplitude = 0.15    # Amplitude of oscillation
+            base_r = 0.3 + i * 0.2  # Base radius increases with energy level
+            
+            # Generate radius values with a sine wave pattern
+            r_orbit = []
+            for t in theta_orbit:
+                r_orbit.append(base_r + amplitude * 
+                              math.sin(math.radians(freq * t + phase)))
+            
+            # Add the orbital path
+            fig.add_trace(go.Scatterpolar(
+                r=r_orbit,
+                theta=theta_orbit,
+                mode='lines',
+                line=dict(color=colors[i], width=2),
+                name=f'Quantum State {i+1}',
+                opacity=0.8
+            ))
+        
+        # Add energy level labels
+        energy_labels = ["E₀", "E₁", "E₂", "E₃", "E₄"]
+        for i, r_val in enumerate(r_values):
+            fig.add_trace(go.Scatterpolar(
+                r=[r_val],
+                theta=[45],  # Place label at 45 degrees
+                mode='text',
+                text=[energy_labels[i]],
+                textposition="middle center",
+                textfont=dict(color='yellow', size=10),
+                showlegend=False
+            ))
+        
+        # Update layout
         fig.update_layout(
-            title="Quantum Harmonic Oscillator Torus",
-            scene=dict(
-                xaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
-                yaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
-                zaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
-                aspectmode='data'
+            title="Quantum Harmonic Oscillator (2D Representation)",
+            polar=dict(
+                radialaxis=dict(
+                    visible=False,
+                    range=[0, 1.2]
+                ),
+                angularaxis=dict(
+                    visible=True,
+                    showticklabels=False,
+                    direction="clockwise"
+                )
             ),
-            margin=dict(l=0, r=0, b=0, t=40),
-            scene_camera=dict(
-                eye=dict(x=1.5, y=1.5, z=1.2)
-            )
+            showlegend=True,
+            legend=dict(
+                x=0.7,
+                y=0.9,
+                bgcolor="rgba(0,0,0,0.1)",
+                font=dict(color="white")
+            ),
+            paper_bgcolor='rgba(0,0,0,0)'
         )
         
-        # Display the figure safely, handling any numpy data types
-        try:
-            # Convert any numpy data types to Python native types if needed
-            fig.update_layout(
-                title="Quantum Harmonic Oscillator Torus",
-                scene=dict(
-                    xaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
-                    yaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
-                    zaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
-                    aspectmode='data'
-                ),
-                margin=dict(l=0, r=0, b=0, t=40),
-                scene_camera=dict(
-                    eye=dict(x=1.5, y=1.5, z=1.2)
-                )
-            )
-            st.plotly_chart(fig, use_container_width=True)
-        except Exception as viz_error:
-            st.error(f"Error displaying visualization: {type(viz_error).__name__}: {str(viz_error)}")
+        st.plotly_chart(fig, use_container_width=True)
         
-        st.caption("Visualization of a multidimensional quantum harmonic oscillator based on the chromatic scale. The torus represents the combined space of pitch classes (major circle) and energy levels (minor circle). Colored paths show quantum wave functions traversing this harmonic space.")
+        # Add a small explanation
+        st.caption("""
+        Visualization shows the quantum harmonic oscillator with chromatic tones (C, C♯, etc.) arranged in a 
+        circle. Concentric rings represent energy levels (E₀-E₄), and colored waves represent quantum states.
+        """)
+        
     except Exception as e:
         st.error(f"Error in harmonic oscillator visualization: {type(e).__name__}: {str(e)}")
+        
+        # Show text explanation as a fallback
+        st.markdown("""
+        ### Quantum Harmonic Oscillator
+        
+        The multidimensional harmonic oscillator in our system combines the chromatic scale (12 tones)
+        with multiple energy levels to create a structure where:
+        
+        - The major circle represents the 12 chromatic tones
+        - Concentric circles represent different energy levels
+        - Quantum states follow orbital paths around this circular structure
+        - Information is encoded in both the position and momentum components
+        
+        This structure enables:
+        - Multiple overlapping data streams
+        - Robust quantum error correction
+        - Efficient quantum information encoding
+        """)
+        
+        # Add a simple diagram as a fallback
+        st.code("""
+            Energy
+            ^
+            |                  /\\      /\\
+            |                 /  \\    /  \\
+            |    /\\      /\\ /    \\  /    \\
+            |   /  \\    /  \\      \\/
+            |  /    \\  /    \\
+            | /      \\/      \\
+            +-----------------------> Chromatic Position
+            C   D    E    F    G    A    B    C
+            
+            Quantum Harmonic Oscillator - Wave Functions for Multiple Energy Levels
+        """)
 
 def render_platonic_solids_integration():
     """Render the Platonic Solids Integration section"""
@@ -1032,6 +1151,20 @@ def render_knot_theory_integration():
         The integration of knot theory with musical principles enables our quantum system to achieve 
         laminar-turbulent cohesive designs, where quantum information flows can be precisely controlled 
         through the strategic placement of nodes and the implementation of specific knot-based patterns.
+        """)
+        
+        # Display the Shape Hybrid Matrix for more complex knot patterns
+        st.subheader("Shape Hybrid Matrix for Advanced Nodal Patterns")
+        st.image("assets/knot_math/hybrid_matrix/hybrid_matrix.png", caption="Pierre Baudin's 162 Shape Hybrid Matrix showing complex knot pattern combinations")
+        
+        st.markdown("""
+        This Shape Hybrid Matrix by Pierre Baudin demonstrates how basic knot patterns can be combined in ratios (1:1, 1:2, 1:3, etc.) 
+        to create increasingly complex structures. In our quantum system, these hybrid patterns enable us to:
+        
+        1. **Control Turbulence Granularity**: Fine-tune the degree of turbulence in quantum information flow
+        2. **Create Adaptive Node Structures**: Develop nodes that can dynamically shift between patterns
+        3. **Implement Pattern-Based Quantum Gates**: Design quantum operations based on knot transformations
+        4. **Establish Multi-Level Entanglement Networks**: Create hierarchical entanglement structures
         """)
 
 def render_musical_theory():
