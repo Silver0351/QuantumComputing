@@ -6,10 +6,8 @@ harmonic quantum oscillator design.
 """
 import streamlit as st
 import numpy as np
-import matplotlib.pyplot as plt
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
-import pandas as pd
 import math
 
 def render_musical_theory_framework():
@@ -24,6 +22,9 @@ def render_musical_theory_framework():
     
     By implementing chromatic scales, equal temperament, and the circle of fifths, we can create a quantum system
     that leverages the inherent mathematical patterns in music to enhance data processing and storage capabilities.
+    
+    > This framework builds upon concepts from the **Quantum Topology Matrix**, **Color of Sound**, and **Vortex Math Framework** 
+    > to create an optimized system through musical theory strategies.
     """)
     
     # Create tabs for different aspects of the musical theory framework
@@ -282,9 +283,9 @@ def render_equal_temperament_section():
         """)
 
 def create_equal_temperament_visualization():
-    """Create a visualization of equal temperament"""
+    """Create a visualization of equal temperament using Plotly instead of matplotlib"""
     # Create figure
-    fig = plt.figure(figsize=(10, 6))
+    fig = go.Figure()
     
     # Reference frequency (A4 = 440 Hz)
     ref_freq = 440
@@ -302,44 +303,94 @@ def create_equal_temperament_visualization():
         note_index = (semitones[i] + 9) % 12  # A is index 0
         note_names.append(f"{base_notes[note_index]}{octave}")
     
-    # Plot frequencies with exponential trend
-    plt.plot(semitones, frequencies, 'o-', color='cyan', markersize=8)
+    # Main frequency line
+    fig.add_trace(go.Scatter(
+        x=semitones,
+        y=frequencies,
+        mode='lines+markers',
+        line=dict(color='cyan', width=2),
+        marker=dict(size=8, color='cyan'),
+        name='Frequencies'
+    ))
     
-    # Add note names as labels
+    # Add note labels
     for i, (st, freq, name) in enumerate(zip(semitones, frequencies, note_names)):
-        plt.text(st, freq + 20, name, ha='center', va='bottom', color='white', fontsize=8)
-    
-    # Shade the area under the curve
-    plt.fill_between(semitones, 0, frequencies, color='cyan', alpha=0.1)
+        fig.add_annotation(
+            x=st,
+            y=freq + 30,
+            text=name,
+            showarrow=False,
+            font=dict(color='white', size=10)
+        )
     
     # Highlight A4 (reference note)
     ref_index = np.where(semitones == 0)[0][0]
-    plt.scatter([0], [frequencies[ref_index]], s=120, color='yellow', edgecolor='white', zorder=5)
-    plt.text(0, frequencies[ref_index] - 30, f"A4 = {ref_freq} Hz", ha='center', va='top', 
-             color='yellow', fontsize=10, weight='bold')
+    fig.add_trace(go.Scatter(
+        x=[0],
+        y=[frequencies[ref_index]],
+        mode='markers',
+        marker=dict(
+            size=15,
+            color='yellow',
+            line=dict(color='white', width=1)
+        ),
+        name='A4 = 440 Hz'
+    ))
     
-    # Customize the plot appearance
-    plt.grid(True, alpha=0.3)
-    plt.xlabel('Semitones from A4', color='white')
-    plt.ylabel('Frequency (Hz)', color='white')
-    plt.title('Equal Temperament: Exponential Frequency Relationship', color='white', fontsize=14)
+    # Add a reference annotation
+    fig.add_annotation(
+        x=0,
+        y=frequencies[ref_index] - 30,
+        text=f"A4 = {ref_freq} Hz",
+        showarrow=False,
+        font=dict(color='yellow', size=12, family="Arial Black")
+    )
     
-    # Make it look nice in dark mode
-    plt.gca().set_facecolor('black')
-    plt.gcf().set_facecolor('black')
-    plt.gca().spines['bottom'].set_color('white')
-    plt.gca().spines['top'].set_color('white')
-    plt.gca().spines['left'].set_color('white')
-    plt.gca().spines['right'].set_color('white')
-    plt.gca().tick_params(axis='x', colors='white')
-    plt.gca().tick_params(axis='y', colors='white')
+    # Add area fill to show exponential growth
+    fig.add_trace(go.Scatter(
+        x=semitones,
+        y=frequencies,
+        fill='tozeroy',
+        fillcolor='rgba(0, 255, 255, 0.1)',
+        line=dict(width=0),
+        showlegend=False
+    ))
     
-    # Add explanation text on the plot
-    plt.text(0.02, 0.95, "Equal temperament creates an exponential\nrelationship between note positions and frequencies",
-             transform=plt.gca().transAxes, color='white', fontsize=9, ha='left', va='top', alpha=0.8)
+    # Add explanation text
+    fig.add_annotation(
+        x=-11,
+        y=max(frequencies) * 0.9,
+        text="Equal temperament creates an exponential<br>relationship between note positions and frequencies",
+        showarrow=False,
+        font=dict(color='white', size=11),
+        align="left",
+        xanchor="left"
+    )
     
-    plt.tight_layout()
-    st.pyplot(fig)
+    # Update layout
+    fig.update_layout(
+        title="Equal Temperament: Exponential Frequency Relationship",
+        xaxis=dict(
+            title="Semitones from A4",
+            titlefont=dict(color='white'),
+            tickfont=dict(color='white'),
+            gridcolor='rgba(255, 255, 255, 0.1)',
+            zerolinecolor='rgba(255, 255, 255, 0.2)'
+        ),
+        yaxis=dict(
+            title="Frequency (Hz)",
+            titlefont=dict(color='white'),
+            tickfont=dict(color='white'),
+            gridcolor='rgba(255, 255, 255, 0.1)',
+            zerolinecolor='rgba(255, 255, 255, 0.2)'
+        ),
+        plot_bgcolor='rgba(0, 0, 0, 0)',
+        paper_bgcolor='rgba(0, 0, 0, 0)',
+        showlegend=False,
+        height=500
+    )
+    
+    st.plotly_chart(fig, use_container_width=True)
 
 def render_circle_of_fifths_section():
     """Render the circle of fifths section"""
