@@ -38,6 +38,7 @@ dependencies = [
     "pyarrow>=19.0.1",
     "fastparquet>=2024.11.0",
     "slack-machine>=0.40.0",
+    "cairosvg>=2.7.1",
 ]
 
 [[tool.uv.index]]

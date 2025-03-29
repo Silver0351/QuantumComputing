@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="600" height="600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="#f8f9fa"/>
+  
+  <!-- Circle of fifths as a background -->
+  <circle cx="300" cy="300" r="200" fill="none" stroke="#ccc" stroke-width="1"/>
+  
+  <!-- Title -->
+  <text x="300" y="50" font-family="Arial" font-size="20" text-anchor="middle" font-weight="bold">Music Theory Tree: C Major Scale, Triads, &amp; Relative Modes</text>
+  
+  <!-- Center node: C -->
+  <circle cx="300" cy="300" r="30" fill="#ff9e9e" stroke="#d95f5f" stroke-width="2"/>
+  <text x="300" y="305" font-family="Arial" font-size="18" text-anchor="middle" font-weight="bold">C</text>
+  
+  <!-- Major Scale Notes - First level -->
+  <!-- D -->
+  <circle cx="375" cy="225" r="25" fill="#ffd09e" stroke="#d9965f" stroke-width="2"/>
+  <text x="375" y="230" font-family="Arial" font-size="16" text-anchor="middle" font-weight="bold">D</text>
+  <line x1="325" y1="280" x2="360" y2="240" stroke="#666" stroke-width="2"/>
+  
+  <!-- E -->
+  <circle cx="425" cy="300" r="25" fill="#fffb9e" stroke="#d9d85f" stroke-width="2"/>
+  <text x="425" y="305" font-family="Arial" font-size="16" text-anchor="middle" font-weight="bold">E</text>
+  <line x1="330" y1="300" x2="400" y2="300" stroke="#666" stroke-width="2"/>
+  
+  <!-- F -->
+  <circle cx="375" cy="375" r="25" fill="#c3ff9e" stroke="#8cd95f" stroke-width="2"/>
+  <text x="375" y="380" font-family="Arial" font-size="16" text-anchor="middle" font-weight="bold">F</text>
+  <line x1="325" y1="320" x2="360" y2="360" stroke="#666" stroke-width="2"/>
+  
+  <!-- G -->
+  <circle cx="225" cy="375" r="25" fill="#9effef" stroke="#5fd9cb" stroke-width="2"/>
+  <text x="225" y="380" font-family="Arial" font-size="16" text-anchor="middle" font-weight="bold">G</text>
+  <line x1="275" y1="320" x2="240" y2="360" stroke="#666" stroke-width="2"/>
+  
+  <!-- A -->
+  <circle cx="175" cy="300" r="25" fill="#9eb3ff" stroke="#5f7ad9" stroke-width="2"/>
+  <text x="175" y="305" font-family="Arial" font-size="16" text-anchor="middle" font-weight="bold">A</text>
+  <line x1="270" y1="300" x2="200" y2="300" stroke="#666" stroke-width="2"/>
+  
+  <!-- B -->
+  <circle cx="225" cy="225" r="25" fill="#de9eff" stroke="#a65fd9" stroke-width="2"/>
+  <text x="225" y="230" font-family="Arial" font-size="16" text-anchor="middle" font-weight="bold">B</text>
+  <line x1="275" y1="280" x2="240" y2="240" stroke="#666" stroke-width="2"/>
+  
+  <!-- Triads - Second level -->
+  <!-- C Major (C-E-G) -->
+  <circle cx="470" cy="180" r="20" fill="#a1d8a1" stroke="#5fb25f" stroke-width="2"/>
+  <text x="470" y="185" font-family="Arial" font-size="12" text-anchor="middle" font-weight="bold">C Major</text>
+  <line x1="395" y1="215" x2="455" y2="190" stroke="#888" stroke-width="1.5" stroke-dasharray="5,3"/>
+  
+  <!-- D Minor (D-F-A) -->
+  <circle cx="470" cy="420" r="20" fill="#d8a1a1" stroke="#b25f5f" stroke-width="2"/>
+  <text x="470" y="425" font-family="Arial" font-size="12" text-anchor="middle" font-weight="bold">D Minor</text>
+  <line x1="395" y1="385" x2="455" y2="410" stroke="#888" stroke-width="1.5" stroke-dasharray="5,3"/>
+  
+  <!-- E Minor (E-G-B) -->
+  <circle cx="350" cy="480" r="20" fill="#d8a1a1" stroke="#b25f5f" stroke-width="2"/>
+  <text x="350" y="485" font-family="Arial" font-size="12" text-anchor="middle" font-weight="bold">E Minor</text>
+  <line x1="245" y1="390" x2="340" y2="465" stroke="#888" stroke-width="1.5" stroke-dasharray="5,3"/>
+  
+  <!-- F Major (F-A-C) -->
+  <circle cx="130" cy="480" r="20" fill="#a1d8a1" stroke="#5fb25f" stroke-width="2"/>
+  <text x="130" y="485" font-family="Arial" font-size="12" text-anchor="middle" font-weight="bold">F Major</text>
+  <line x1="160" y1="320" x2="140" y2="460" stroke="#888" stroke-width="1.5" stroke-dasharray="5,3"/>
+  
+  <!-- G Major (G-B-D) -->
+  <circle cx="130" cy="180" r="20" fill="#a1d8a1" stroke="#5fb25f" stroke-width="2"/>
+  <text x="130" y="185" font-family="Arial" font-size="12" text-anchor="middle" font-weight="bold">G Major</text>
+  <line x1="210" y1="210" x2="145" y2="190" stroke="#888" stroke-width="1.5" stroke-dasharray="5,3"/>
+  
+  <!-- A Minor (A-C-E) -->
+  <circle cx="250" cy="120" r="20" fill="#d8a1a1" stroke="#b25f5f" stroke-width="2"/>
+  <text x="250" y="125" font-family="Arial" font-size="12" text-anchor="middle" font-weight="bold">A Minor</text>
+  <line x1="240" y1="205" x2="250" y2="140" stroke="#888" stroke-width="1.5" stroke-dasharray="5,3"/>
+  
+  <!-- B Diminished (B-D-F) -->
+  <circle cx="350" cy="120" r="20" fill="#d8c6a1" stroke="#b29a5f" stroke-width="2"/>
+  <text x="350" y="125" font-family="Arial" font-size="12" text-anchor="middle" font-weight="bold">B Dim</text>
+  <line x1="390" y1="210" x2="360" y2="135" stroke="#888" stroke-width="1.5" stroke-dasharray="5,3"/>
+  
+  <!-- Modes - Third level -->
+  <g font-family="Arial" font-size="10" text-anchor="middle">
+    <!-- Ionian (C) -->
+    <circle cx="520" cy="100" r="15" fill="#ffc6c6" stroke="#d97070" stroke-width="1.5"/>
+    <text x="520" y="103" font-weight="bold">Ionian</text>
+    <line x1="485" y1="170" x2="515" y2="115" stroke="#aaa" stroke-width="1" stroke-dasharray="3,2"/>
+    
+    <!-- Dorian (D) -->
+    <circle cx="550" cy="300" r="15" fill="#ffe4c6" stroke="#d9a770" stroke-width="1.5"/>
+    <text x="550" y="303" font-weight="bold">Dorian</text>
+    <line x1="485" y1="410" x2="540" y2="315" stroke="#aaa" stroke-width="1" stroke-dasharray="3,2"/>
+    
+    <!-- Phrygian (E) -->
+    <circle cx="450" cy="500" r="15" fill="#fff8c6" stroke="#d9d070" stroke-width="1.5"/>
+    <text x="450" y="503" font-weight="bold">Phrygian</text>
+    <line x1="365" y1="465" x2="440" y2="490" stroke="#aaa" stroke-width="1" stroke-dasharray="3,2"/>
+    
+    <!-- Lydian (F) -->
+    <circle cx="240" cy="540" r="15" fill="#d6ffc6" stroke="#93d970" stroke-width="1.5"/>
+    <text x="240" y="543" font-weight="bold">Lydian</text>
+    <line x1="145" y1="495" x2="230" y2="530" stroke="#aaa" stroke-width="1" stroke-dasharray="3,2"/>
+    
+    <!-- Mixolydian (G) -->
+    <circle cx="50" cy="300" r="15" fill="#c6fff5" stroke="#70d9cb" stroke-width="1.5"/>
+    <text x="50" y="303" font-weight="bold">Mixo</text>
+    <line x1="115" y1="190" x2="65" y2="290" stroke="#aaa" stroke-width="1" stroke-dasharray="3,2"/>
+    
+    <!-- Aeolian (A) -->
+    <circle cx="150" cy="100" r="15" fill="#c6d4ff" stroke="#7088d9" stroke-width="1.5"/>
+    <text x="150" y="103" font-weight="bold">Aeolian</text>
+    <line x1="235" y1="115" x2="165" y2="105" stroke="#aaa" stroke-width="1" stroke-dasharray="3,2"/>
+    
+    <!-- Locrian (B) -->
+    <circle cx="350" cy="50" r="15" fill="#e6c6ff" stroke="#a770d9" stroke-width="1.5"/>
+    <text x="350" y="53" font-weight="bold">Locrian</text>
+    <line x1="350" y1="105" x2="350" y2="65" stroke="#aaa" stroke-width="1" stroke-dasharray="3,2"/>
+  </g>
+  
+  <!-- Legend -->
+  <g transform="translate(450, 550)">
+    <rect x="0" y="0" width="140" height="85" fill="white" stroke="#ccc" stroke-width="1" rx="5" ry="5"/>
+    
+    <circle cx="15" cy="15" r="8" fill="#ff9e9e" stroke="#d95f5f" stroke-width="2"/>
+    <text x="35" y="19" font-family="Arial" font-size="12">Root Note</text>
+    
+    <circle cx="15" cy="35" r="8" fill="#ffd09e" stroke="#d9965f" stroke-width="2"/>
+    <text x="35" y="39" font-family="Arial" font-size="12">Scale Notes</text>
+    
+    <circle cx="15" cy="55" r="8" fill="#a1d8a1" stroke="#5fb25f" stroke-width="2"/>
+    <text x="35" y="59" font-family="Arial" font-size="12">Major Triads</text>
+    
+    <circle cx="15" cy="75" r="8" fill="#d8a1a1" stroke="#b25f5f" stroke-width="2"/>
+    <text x="35" y="79" font-family="Arial" font-size="12">Minor Triads</text>
+  </g>
+  
+  <!-- Circle of Fifths Connection lines (subtle) -->
+  <g stroke="#ddd" stroke-width="1" stroke-dasharray="2,4" fill="none">
+    <path d="M 300,270 A 30,30 0 0,1 330,300"/>
+    <path d="M 330,300 A 30,30 0 0,1 300,330"/>
+    <path d="M 300,330 A 30,30 0 0,1 270,300"/>
+    <path d="M 270,300 A 30,30 0 0,1 300,270"/>
+    
+    <!-- Connect through circle of fifths: C-G-D-A-E-B-F#-C# -->
+    <path d="M 325,285 Q 350,220 300,150 Q 250,220 275,285" stroke-dasharray="3,3"/>
+  </g>
+</svg>
