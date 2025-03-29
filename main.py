@@ -40,6 +40,7 @@ from components.quantum_gravity import render_quantum_gravity  # Add Quantum Gra
 from components.quantum_topology_matrix import render_quantum_topology_matrix  # Add Quantum Topology Matrix component
 from components.color_of_sound import render_color_of_sound  # Add Color of Sound component
 from components.vortex_math_framework import render_vortex_math  # Add Vortex Math Framework component
+from components.musical_theory_framework import render_musical_theory_framework  # Add Musical Theory Framework component
 # AI assistant removed per user request
 
 
@@ -162,6 +163,9 @@ def main():
         if st.sidebar.button("🌀 Vortex Math Framework", key="nav_vortex_math"):
             st.session_state.active_tab = "Vortex Math Framework"
             st.sidebar.info("NEW! Discover how vortex mathematics creates stable quantum coherence through sheathed multiplexing!")
+        if st.sidebar.button("🎼 Musical Theory Framework", key="nav_musical_theory"):
+            st.session_state.active_tab = "Musical Theory Framework"
+            st.sidebar.info("NEW! Explore musical theory with chromatic scales and equal temperament for quantum harmonic oscillators!")
 
         # System & Analysis section
         st.sidebar.markdown("### System & Analysis")
@@ -265,6 +269,8 @@ def main():
             render_color_of_sound()
         elif st.session_state.active_tab == "Vortex Math Framework":
             render_vortex_math()
+        elif st.session_state.active_tab == "Musical Theory Framework":
+            render_musical_theory_framework()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
