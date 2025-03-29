@@ -371,15 +371,13 @@ def create_equal_temperament_visualization():
     fig.update_layout(
         title="Equal Temperament: Exponential Frequency Relationship",
         xaxis=dict(
-            title="Semitones from A4",
-            titlefont=dict(color='white'),
+            title=dict(text="Semitones from A4", font=dict(color='white')),
             tickfont=dict(color='white'),
             gridcolor='rgba(255, 255, 255, 0.1)',
             zerolinecolor='rgba(255, 255, 255, 0.2)'
         ),
         yaxis=dict(
-            title="Frequency (Hz)",
-            titlefont=dict(color='white'),
+            title=dict(text="Frequency (Hz)", font=dict(color='white')),
             tickfont=dict(color='white'),
             gridcolor='rgba(255, 255, 255, 0.1)',
             zerolinecolor='rgba(255, 255, 255, 0.2)'
