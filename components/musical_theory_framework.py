@@ -28,13 +28,14 @@ def render_musical_theory_framework():
     """)
     
     # Create tabs for different aspects of the musical theory framework
-    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
         "Chromatic Scale", 
         "Equal Temperament", 
         "Circle of Fifths", 
         "Quantum Harmonic Oscillator",
         "Platonic Solids Integration", 
-        "Torus Topology"
+        "Torus Topology",
+        "Knot Theory Integration"
     ])
     
     with tab1:
@@ -54,6 +55,9 @@ def render_musical_theory_framework():
         
     with tab6:
         render_torus_topology()
+        
+    with tab7:
+        render_knot_theory_integration()
 
 def render_chromatic_scale_section():
     """Render the chromatic scale section"""
@@ -825,12 +829,25 @@ def create_harmonic_oscillator_visualization():
             )
         )
         
-        # Check for wrong attribute
-        if hasattr(fig, 'plotly_chart'):
-            st.error("fig object has a plotly_chart attribute - this shouldn't happen")
-        
-        # Convert any numpy.int64 values to int
-        st.plotly_chart(fig, use_container_width=True)
+        # Display the figure safely, handling any numpy data types
+        try:
+            # Convert any numpy data types to Python native types if needed
+            fig.update_layout(
+                title="Quantum Harmonic Oscillator Torus",
+                scene=dict(
+                    xaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
+                    yaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
+                    zaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
+                    aspectmode='data'
+                ),
+                margin=dict(l=0, r=0, b=0, t=40),
+                scene_camera=dict(
+                    eye=dict(x=1.5, y=1.5, z=1.2)
+                )
+            )
+            st.plotly_chart(fig, use_container_width=True)
+        except Exception as viz_error:
+            st.error(f"Error displaying visualization: {type(viz_error).__name__}: {str(viz_error)}")
         
         st.caption("Visualization of a multidimensional quantum harmonic oscillator based on the chromatic scale. The torus represents the combined space of pitch classes (major circle) and energy levels (minor circle). Colored paths show quantum wave functions traversing this harmonic space.")
     except Exception as e:
@@ -940,6 +957,81 @@ def render_torus_topology():
         
         This integration creates a quantum system with unprecedented 
         coherence, information density, and computational potential.
+        """)
+
+def render_knot_theory_integration():
+    """Render the Knot Theory Integration section"""
+    st.header("Knot Theory Integration for Quantum Harmonic Systems")
+    
+    col1, col2 = st.columns([3, 2])
+    
+    with col1:
+        st.markdown("""
+        ### Knot Theory as a Framework for Controlling Turbulence in Quantum Systems
+        
+        **Knot theory** provides a powerful mathematical framework for understanding, modeling, and controlling 
+        turbulence in our quantum harmonic system, allowing for a transition between laminar and turbulent states.
+        
+        **Key advantages in quantum architecture:**
+        
+        1. **Topological Stability**: Knots have inherent topological stability that can be leveraged to create 
+           robust quantum states resistant to decoherence and environmental noise.
+           
+        2. **Dynamic Node Distribution**: Different knot patterns create distinct node distribution schemas that
+           can be mapped to our musical theory framework to modulate between order and chaos:
+           - **Figure Eight Knot**: Creates stable resonance patterns corresponding to octave relationships
+           - **Reef Knot**: Establishes balanced force distribution across the network
+           - **Bowline**: Forms adaptive loops that can respond to quantum state changes
+           - **Sheet Bend**: Connects disparate quantum systems with different "diameters" (frequency ranges)
+           
+        3. **Controlled Turbulence**: By implementing specific knot structures in our quantum network, we can
+           precisely control the flow of quantum information, transitioning between laminar (ordered) and 
+           turbulent (chaotic but coherent) states.
+           
+        4. **String Tension Dynamics**: The mathematical properties of knot theory allow us to model string
+           tension and vibration in a way that maps directly to musical frequency relationships.
+        """)
+        
+        st.markdown("""
+        ### Implementation in Our Quantum System
+        
+        Our quantum framework implements knot theory for:
+        
+        - **Information Flow Control**: Knot patterns determine how quantum information flows through the system
+        - **Dynamic Stability Structures**: Different knots create varying levels of stability and coherence
+        - **Topological Quantum Gates**: Knot transformations serve as the basis for robust quantum gate operations
+        - **Coherent Turbulence Management**: Controlled transition between order and chaos for optimized processing
+        
+        The integration of knot theory with our musical framework creates a powerful system for modeling complex
+        quantum behaviors that would be impossible with conventional approaches.
+        """)
+    
+    with col2:
+        # Display knot theory image
+        st.image("assets/knot_math/useful_knots.png", caption="Various Knot Patterns for Quantum Node Distribution")
+        
+        st.markdown("""
+        ### Knot-Music Integration Model
+        
+        Each knot type in our system corresponds to specific musical relationships:
+        
+        | Knot Type | Musical Relationship | Quantum Function |
+        |-----------|----------------------|------------------|
+        | Reef | Perfect Octave (2:1) | Stabilizes matching harmonics |
+        | Bowline | Perfect Fifth (3:2) | Creates primary entanglement |
+        | Figure Eight | Major Third (5:4) | Forms triadic relationships |
+        | Sheet Bend | Minor Third (6:5) | Establishes emotional resonance |
+        | Timber Hitch | Tritone (√2:1) | Creates tension/resolution patterns |
+        | Turk's Head | Complementary tones | Forms closed processing loops |
+        
+        These relationships create a dynamic system where musical theory and knot theory 
+        work together to control quantum information flow and turbulence.
+        """)
+        
+        st.success("""
+        The integration of knot theory with musical principles enables our quantum system to achieve 
+        laminar-turbulent cohesive designs, where quantum information flows can be precisely controlled 
+        through the strategic placement of nodes and the implementation of specific knot-based patterns.
         """)
 
 def render_musical_theory():
