@@ -771,7 +771,11 @@ def render_simulation():
         
         # Visualize button
         if st.button("Visualize Topology", key="viz_topology"):
-            visualize_kleins_quartic_topology(topology_type, facet_count, node_density, dimension_count)
+            try:
+                visualize_kleins_quartic_topology(topology_type, facet_count, node_density, dimension_count)
+            except Exception as e:
+                st.error(f"Error visualizing topology: {str(e)}")
+                st.info("Try adjusting parameters or selecting a different topology type.")
 
 def run_topology_simulation(nodes, coherence, noise, data_bits):
     """Run a simulation of the quantum topology system"""
