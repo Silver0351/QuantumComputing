@@ -774,4 +774,3 @@ def create_harmonic_oscillator_visualization():
 def render_musical_theory():
     """Main function to render the Musical Theory Framework component"""
     render_musical_theory_framework()
-"""
