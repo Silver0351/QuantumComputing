@@ -28,11 +28,13 @@ def render_musical_theory_framework():
     """)
     
     # Create tabs for different aspects of the musical theory framework
-    tab1, tab2, tab3, tab4 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
         "Chromatic Scale", 
         "Equal Temperament", 
         "Circle of Fifths", 
-        "Quantum Harmonic Oscillator"
+        "Quantum Harmonic Oscillator",
+        "Platonic Solids Integration", 
+        "Torus Topology"
     ])
     
     with tab1:
@@ -46,6 +48,12 @@ def render_musical_theory_framework():
         
     with tab4:
         render_quantum_harmonic_oscillator()
+        
+    with tab5:
+        render_platonic_solids_integration()
+        
+    with tab6:
+        render_torus_topology()
 
 def render_chromatic_scale_section():
     """Render the chromatic scale section"""
@@ -827,6 +835,112 @@ def create_harmonic_oscillator_visualization():
         st.caption("Visualization of a multidimensional quantum harmonic oscillator based on the chromatic scale. The torus represents the combined space of pitch classes (major circle) and energy levels (minor circle). Colored paths show quantum wave functions traversing this harmonic space.")
     except Exception as e:
         st.error(f"Error in harmonic oscillator visualization: {type(e).__name__}: {str(e)}")
+
+def render_platonic_solids_integration():
+    """Render the Platonic Solids Integration section"""
+    st.header("Platonic Solids Integration in Quantum Harmonic Systems")
+    
+    col1, col2 = st.columns([3, 2])
+    
+    with col1:
+        st.markdown("""
+        ### Platonic Solids as Quantum Node Distribution Architecture
+        
+        The five **Platonic solids** (tetrahedron, cube, octahedron, dodecahedron, and icosahedron) provide ideal 
+        geometric frameworks for organizing quantum nodes in our musical theory-based system.
+        
+        **Key advantages in our quantum architecture:**
+        
+        1. **Perfect Symmetry**: Each Platonic solid exhibits perfect symmetrical properties, creating balanced 
+           distribution of quantum nodes and minimizing energy disparities.
+           
+        2. **Frequency-Shape Correspondence**: Each shape corresponds to specific harmonic relationships that 
+           can be mapped to our musical theory framework:
+           - **Tetrahedron (4 vertices)**: Perfect fourths/fifths relationships
+           - **Cube (8 vertices)**: Whole tone scale structure 
+           - **Octahedron (6 vertices)**: Tritone relationships
+           - **Dodecahedron (20 vertices)**: Chromatic scale relationships
+           - **Icosahedron (12 vertices)**: Direct mapping to the 12 tones of the chromatic scale
+           
+        3. **Multi-dimensional Data Organization**: By organizing quantum information along the vertices, edges, 
+           and faces of these solids, we create a multi-layered storage and processing framework.
+           
+        4. **Natural Harmonics**: The geometric relationships inherent in these solids naturally align with 
+           musical intervals and harmonic relationships, enhancing quantum coherence.
+        """)
+    
+    with col2:
+        # Display Platonic solids image
+        st.image("assets/platonic_solids/platonic_solids.png", caption="Platonic Solids in Quantum Node Architecture")
+        
+        st.markdown("""
+        ### Implementation in Our Quantum System
+        
+        Our quantum framework implements Platonic solids for:
+        
+        - **Node Placement**: Quantum nodes are positioned at vertices following musical intervals
+        - **Information Pathways**: Data flows along edges with distance proportional to harmonic relationships
+        - **Resonance Chambers**: Faces create resonance chambers for quantum information amplification
+        - **Harmonic Stabilization**: The natural frequency relationships stabilize quantum states
+        """)
+
+def render_torus_topology():
+    """Render the Torus Topology section"""
+    st.header("Torus Topology for Quantum Harmonic Systems")
+    
+    col1, col2 = st.columns([3, 2])
+    
+    with col1:
+        st.markdown("""
+        ### Torus-Based Structures for Quantum Node Plasma Architecture
+        
+        The **torus topology** creates an ideal structure for organizing quantum nodes in a continuous, 
+        cyclic framework that perfectly aligns with musical theory principles.
+        
+        **Key advantages for quantum computing:**
+        
+        1. **Continuous Cyclic Mappings**: The torus allows for both the circular nature of the chromatic scale
+           and the progressive nature of octaves to be represented simultaneously.
+           
+        2. **Klein Bottle Extensions**: By extending the torus to a Klein bottle topology, we enable non-local
+           quantum connections that follow musical relationships across dimensions.
+           
+        3. **Nodal Plasma Architecture**: Quantum information flows through the torus structure like plasma,
+           following the natural pathways defined by musical intervals and harmonic relationships.
+           
+        4. **Self-Reinforcing Resonance**: The cyclic nature of the torus creates self-reinforcing resonance
+           patterns that stabilize quantum states and enhance coherence.
+        """)
+        
+        st.markdown("""
+        ### Implementation in Our Quantum System
+        
+        Our quantum framework implements torus topology for:
+        
+        - **Circular-Linear Integration**: Merging the circular nature of the chromatic scale with the linear progression of octaves
+        - **Non-Local Connections**: Creating quantum entanglement between harmonically related but spatially distant nodes
+        - **Resonance Amplification**: Leveraging the closed-loop structure to amplify quantum signals along harmonic pathways
+        - **Dimensionality Expansion**: Enabling higher-dimensional quantum operations through toroidal transformations
+        """)
+    
+    with col2:
+        # Display torus topology image
+        st.image("assets/platonic_solids/torus_topology.png", caption="Torus Topology in Quantum Harmonic Systems")
+        
+        st.markdown("""
+        ### Torus-Platonic Integration
+        
+        The ultimate power of our approach comes from the integration of:
+        
+        - **Chromatic Scale** (12-tone organization)
+        - **Equal Temperament** (mathematical precision)
+        - **Circle of Fifths** (harmonic relationships)
+        - **Platonic Solids** (symmetrical node distribution)
+        - **Torus Topology** (continuous cyclic pathways)
+        
+        This integration creates a quantum system with unprecedented 
+        coherence, information density, and computational potential.
+        """)
 
 def render_musical_theory():
     """Main function to render the Musical Theory Framework component"""
