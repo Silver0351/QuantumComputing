@@ -697,128 +697,136 @@ def render_quantum_harmonic_oscillator():
 
 def create_harmonic_oscillator_visualization():
     """Create a visualization of the multidimensional harmonic oscillator"""
-    # Create a 3D figure
-    fig = go.Figure()
-    
-    # Create a torus to represent the multidimensional harmonic oscillator
-    # The major circle represents the chromatic scale
-    # The minor circle represents energy levels
-    
-    # Parameters
-    R = 1.5  # Major radius (chromatic scale)
-    r = 0.5  # Minor radius (energy levels)
-    n_major = 12  # Number of points around major circle (12 tones)
-    n_minor = 5   # Number of energy levels
-    
-    # Generate the torus points
-    u = np.linspace(0, 2*np.pi, n_major, endpoint=False)
-    v = np.linspace(0, 2*np.pi, n_minor)
-    u_grid, v_grid = np.meshgrid(u, v)
-    
-    # Calculate torus coordinates
-    x = (R + r * np.cos(v_grid)) * np.cos(u_grid)
-    y = (R + r * np.cos(v_grid)) * np.sin(u_grid)
-    z = r * np.sin(v_grid)
-    
-    # Define colors based on position
-    colors = np.zeros(x.shape + (3,))
-    for i in range(n_major):
-        # Calculate hue based on chromatic position
-        hue = i / n_major
-        for j in range(n_minor):
-            # Convert HSV to RGB (simplified)
-            h = hue * 6
-            c = 1
-            x_val = c * (1 - abs(h % 2 - 1))
+    try:
+        # Create a 3D figure
+        fig = go.Figure()
+        
+        # Create a torus to represent the multidimensional harmonic oscillator
+        # The major circle represents the chromatic scale
+        # The minor circle represents energy levels
+        
+        # Parameters
+        R = 1.5  # Major radius (chromatic scale)
+        r = 0.5  # Minor radius (energy levels)
+        n_major = 12  # Number of points around major circle (12 tones)
+        n_minor = 5   # Number of energy levels
+        
+        # Generate the torus points
+        u = np.linspace(0, 2*np.pi, n_major, endpoint=False)
+        v = np.linspace(0, 2*np.pi, n_minor)
+        u_grid, v_grid = np.meshgrid(u, v)
+        
+        # Calculate torus coordinates
+        x = (R + r * np.cos(v_grid)) * np.cos(u_grid)
+        y = (R + r * np.cos(v_grid)) * np.sin(u_grid)
+        z = r * np.sin(v_grid)
+        
+        # Define colors based on position
+        colors = np.zeros(x.shape + (3,))
+        for i in range(n_major):
+            # Calculate hue based on chromatic position
+            hue = i / n_major
+            for j in range(n_minor):
+                # Convert HSV to RGB (simplified)
+                h = hue * 6
+                c = 1
+                x_val = c * (1 - abs(h % 2 - 1))
+                
+                if h < 1:
+                    rgb = [c, x_val, 0]
+                elif h < 2:
+                    rgb = [x_val, c, 0]
+                elif h < 3:
+                    rgb = [0, c, x_val]
+                elif h < 4:
+                    rgb = [0, x_val, c]
+                elif h < 5:
+                    rgb = [x_val, 0, c]
+                else:
+                    rgb = [c, 0, x_val]
+                
+                # Scale by energy level
+                energy_scale = 0.5 + 0.5 * (j / (n_minor - 1))
+                colors[j, i] = [c * energy_scale for c in rgb]
+        
+        # Add torus as a surface
+        fig.add_trace(go.Surface(
+            x=x, y=y, z=z,
+            surfacecolor=colors.sum(axis=2) / 3,  # Simplified color mapping
+            colorscale='Viridis',
+            opacity=0.8,
+            showscale=False
+        ))
+        
+        # Add orbital paths for quantum states
+        # These represent the wave functions of the harmonic oscillator
+        for i in range(0, n_major, 2):  # Add a few orbital paths
+            t = np.linspace(0, 2*np.pi, 100)
             
-            if h < 1:
-                rgb = [c, x_val, 0]
-            elif h < 2:
-                rgb = [x_val, c, 0]
-            elif h < 3:
-                rgb = [0, c, x_val]
-            elif h < 4:
-                rgb = [0, x_val, c]
-            elif h < 5:
-                rgb = [x_val, 0, c]
-            else:
-                rgb = [c, 0, x_val]
+            # Create a path that oscillates around the torus
+            freq_mod = (i % 3) + 1  # Frequency modifier for variety
+            phase = 2 * np.pi * i / n_major  # Phase offset based on position
             
-            # Scale by energy level
-            energy_scale = 0.5 + 0.5 * (j / (n_minor - 1))
-            colors[j, i] = [c * energy_scale for c in rgb]
-    
-    # Add torus as a surface
-    fig.add_trace(go.Surface(
-        x=x, y=y, z=z,
-        surfacecolor=colors.sum(axis=2) / 3,  # Simplified color mapping
-        colorscale='Viridis',
-        opacity=0.8,
-        showscale=False
-    ))
-    
-    # Add orbital paths for quantum states
-    # These represent the wave functions of the harmonic oscillator
-    for i in range(0, n_major, 2):  # Add a few orbital paths
-        t = np.linspace(0, 2*np.pi, 100)
+            # Parametric equations for the path
+            x_path = (R + r * np.cos(freq_mod * t + phase)) * np.cos(t + i * 2*np.pi/n_major)
+            y_path = (R + r * np.cos(freq_mod * t + phase)) * np.sin(t + i * 2*np.pi/n_major)
+            z_path = r * np.sin(freq_mod * t + phase)
+            
+            # Add the path
+            fig.add_trace(go.Scatter3d(
+                x=x_path, y=y_path, z=z_path,
+                mode='lines',
+                line=dict(
+                    color=f'rgb({int(255*colors[0,i,0])}, {int(255*colors[0,i,1])}, {int(255*colors[0,i,2])})',
+                    width=3
+                ),
+                opacity=0.7,
+                name=f'Orbital {i}'
+            ))
         
-        # Create a path that oscillates around the torus
-        freq_mod = (i % 3) + 1  # Frequency modifier for variety
-        phase = 2 * np.pi * i / n_major  # Phase offset based on position
+        # Add chromatic scale labels around the torus
+        notes = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B']
+        for i, note in enumerate(notes):
+            angle = 2 * np.pi * i / n_major
+            x_label = (R + r) * np.cos(angle)
+            y_label = (R + r) * np.sin(angle)
+            z_label = 0
+            
+            fig.add_trace(go.Scatter3d(
+                x=[x_label], y=[y_label], z=[z_label],
+                mode='markers+text',
+                marker=dict(size=0),
+                text=[note],
+                textposition="middle center",
+                textfont=dict(color='white', size=10),
+                showlegend=False
+            ))
         
-        # Parametric equations for the path
-        x_path = (R + r * np.cos(freq_mod * t + phase)) * np.cos(t + i * 2*np.pi/n_major)
-        y_path = (R + r * np.cos(freq_mod * t + phase)) * np.sin(t + i * 2*np.pi/n_major)
-        z_path = r * np.sin(freq_mod * t + phase)
-        
-        # Add the path
-        fig.add_trace(go.Scatter3d(
-            x=x_path, y=y_path, z=z_path,
-            mode='lines',
-            line=dict(
-                color=f'rgb({int(255*colors[0,i,0])}, {int(255*colors[0,i,1])}, {int(255*colors[0,i,2])})',
-                width=3
+        # Update layout for good visualization
+        fig.update_layout(
+            title="Quantum Harmonic Oscillator Torus",
+            scene=dict(
+                xaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
+                yaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
+                zaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
+                aspectmode='data'
             ),
-            opacity=0.7,
-            name=f'Orbital {i}'
-        ))
-    
-    # Add chromatic scale labels around the torus
-    notes = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B']
-    for i, note in enumerate(notes):
-        angle = 2 * np.pi * i / n_major
-        x_label = (R + r) * np.cos(angle)
-        y_label = (R + r) * np.sin(angle)
-        z_label = 0
-        
-        fig.add_trace(go.Scatter3d(
-            x=[x_label], y=[y_label], z=[z_label],
-            mode='markers+text',
-            marker=dict(size=0),
-            text=[note],
-            textposition="middle center",
-            textfont=dict(color='white', size=10),
-            showlegend=False
-        ))
-    
-    # Update layout for good visualization
-    fig.update_layout(
-        title="Quantum Harmonic Oscillator Torus",
-        scene=dict(
-            xaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
-            yaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
-            zaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
-            aspectmode='data'
-        ),
-        margin=dict(l=0, r=0, b=0, t=40),
-        scene_camera=dict(
-            eye=dict(x=1.5, y=1.5, z=1.2)
+            margin=dict(l=0, r=0, b=0, t=40),
+            scene_camera=dict(
+                eye=dict(x=1.5, y=1.5, z=1.2)
+            )
         )
-    )
-    
-    st.plotly_chart(fig, use_container_width=True)
-    
-    st.caption("Visualization of a multidimensional quantum harmonic oscillator based on the chromatic scale. The torus represents the combined space of pitch classes (major circle) and energy levels (minor circle). Colored paths show quantum wave functions traversing this harmonic space.")
+        
+        # Check for wrong attribute
+        if hasattr(fig, 'plotly_chart'):
+            st.error("fig object has a plotly_chart attribute - this shouldn't happen")
+        
+        # Convert any numpy.int64 values to int
+        st.plotly_chart(fig, use_container_width=True)
+        
+        st.caption("Visualization of a multidimensional quantum harmonic oscillator based on the chromatic scale. The torus represents the combined space of pitch classes (major circle) and energy levels (minor circle). Colored paths show quantum wave functions traversing this harmonic space.")
+    except Exception as e:
+        st.error(f"Error in harmonic oscillator visualization: {type(e).__name__}: {str(e)}")
 
 def render_musical_theory():
     """Main function to render the Musical Theory Framework component"""
