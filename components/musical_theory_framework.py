@@ -39,29 +39,63 @@ def render_musical_theory_framework():
             "Knot Theory Integration"
         ])
         
+        # Wrapped each tab in its own try-except block for better error isolation
         with tab1:
-            render_chromatic_scale_section()
+            try:
+                render_chromatic_scale_section()
+            except Exception as e:
+                st.error(f"Error in Chromatic Scale section: {type(e).__name__}: {str(e)}")
+                st.info("There was an error rendering this section. We're working to fix it.")
             
         with tab2:
-            render_equal_temperament_section()
+            try:
+                render_equal_temperament_section()
+            except Exception as e:
+                st.error(f"Error in Equal Temperament section: {type(e).__name__}: {str(e)}")
+                st.info("There was an error rendering this section. We're working to fix it.")
             
         with tab3:
-            render_circle_of_fifths_section()
+            try:
+                render_circle_of_fifths_section()
+            except Exception as e:
+                st.error(f"Error in Circle of Fifths section: {type(e).__name__}: {str(e)}")
+                st.info("There was an error rendering this section. We're working to fix it.")
             
         with tab4:
-            render_quantum_harmonic_oscillator()
+            try:
+                render_quantum_harmonic_oscillator()
+            except Exception as e:
+                st.error(f"Error in Quantum Harmonic Oscillator section: {type(e).__name__}: {str(e)}")
+                st.info("There was an error rendering this section. We're working to fix it.")
             
         with tab5:
-            render_platonic_solids_integration()
+            try:
+                render_platonic_solids_integration()
+            except Exception as e:
+                st.error(f"Error in Platonic Solids Integration section: {type(e).__name__}: {str(e)}")
+                st.info("There was an error rendering this section. We're working to fix it.")
             
         with tab6:
-            render_torus_topology()
+            try:
+                render_torus_topology()
+            except Exception as e:
+                st.error(f"Error in Torus Topology section: {type(e).__name__}: {str(e)}")
+                st.info("There was an error rendering this section. We're working to fix it.")
             
         with tab7:
-            render_knot_theory_integration()
+            try:
+                render_knot_theory_integration()
+            except Exception as e:
+                st.error(f"Error in Knot Theory Integration section: {type(e).__name__}: {str(e)}")
+                st.info("There was an error rendering this section. We're working to fix it.")
+                
     except Exception as e:
+        import traceback
+        error_details = traceback.format_exc()
         st.error(f"Error in musical theory framework: {type(e).__name__}: {str(e)}")
         st.info("There was an error rendering the Musical Theory Framework component. We're working to fix it.")
+        # More detailed error logging for debugging
+        st.error(f"Detailed error information:\n```\n{error_details}\n```")
 
 def render_chromatic_scale_section():
     """Render the chromatic scale section"""
