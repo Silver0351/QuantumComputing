@@ -12,52 +12,56 @@ import math
 
 def render_musical_theory_framework():
     """Render the Musical Theory Framework component"""
-    st.title("Musical Theory Framework for Quantum Harmonic Systems")
-    
-    st.markdown("""
-    ## Chromatic Scale and Equal Temperament in Quantum Computing
-    
-    This module explores how musical theory concepts can be applied to quantum computing systems to create
-    a more robust, harmonically balanced data structure with enhanced coherence and information density.
-    
-    By implementing chromatic scales, equal temperament, and the circle of fifths, we can create a quantum system
-    that leverages the inherent mathematical patterns in music to enhance data processing and storage capabilities.
-    
-    > This framework builds upon concepts from the **Quantum Topology Matrix**, **Color of Sound**, and **Vortex Math Framework** 
-    > to create an optimized system through musical theory strategies.
-    """)
-    
-    # Create tabs for different aspects of the musical theory framework
-    tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
-        "Chromatic Scale", 
-        "Equal Temperament", 
-        "Circle of Fifths", 
-        "Quantum Harmonic Oscillator",
-        "Platonic Solids Integration", 
-        "Torus Topology",
-        "Knot Theory Integration"
-    ])
-    
-    with tab1:
-        render_chromatic_scale_section()
+    try:
+        st.title("Musical Theory Framework for Quantum Harmonic Systems")
         
-    with tab2:
-        render_equal_temperament_section()
+        st.markdown("""
+        ## Chromatic Scale and Equal Temperament in Quantum Computing
         
-    with tab3:
-        render_circle_of_fifths_section()
+        This module explores how musical theory concepts can be applied to quantum computing systems to create
+        a more robust, harmonically balanced data structure with enhanced coherence and information density.
         
-    with tab4:
-        render_quantum_harmonic_oscillator()
+        By implementing chromatic scales, equal temperament, and the circle of fifths, we can create a quantum system
+        that leverages the inherent mathematical patterns in music to enhance data processing and storage capabilities.
         
-    with tab5:
-        render_platonic_solids_integration()
+        > This framework builds upon concepts from the **Quantum Topology Matrix**, **Color of Sound**, and **Vortex Math Framework** 
+        > to create an optimized system through musical theory strategies.
+        """)
         
-    with tab6:
-        render_torus_topology()
+        # Create tabs for different aspects of the musical theory framework
+        tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
+            "Chromatic Scale", 
+            "Equal Temperament", 
+            "Circle of Fifths", 
+            "Quantum Harmonic Oscillator",
+            "Platonic Solids Integration", 
+            "Torus Topology",
+            "Knot Theory Integration"
+        ])
         
-    with tab7:
-        render_knot_theory_integration()
+        with tab1:
+            render_chromatic_scale_section()
+            
+        with tab2:
+            render_equal_temperament_section()
+            
+        with tab3:
+            render_circle_of_fifths_section()
+            
+        with tab4:
+            render_quantum_harmonic_oscillator()
+            
+        with tab5:
+            render_platonic_solids_integration()
+            
+        with tab6:
+            render_torus_topology()
+            
+        with tab7:
+            render_knot_theory_integration()
+    except Exception as e:
+        st.error(f"Error in musical theory framework: {type(e).__name__}: {str(e)}")
+        st.info("There was an error rendering the Musical Theory Framework component. We're working to fix it.")
 
 def render_chromatic_scale_section():
     """Render the chromatic scale section"""
@@ -974,237 +978,249 @@ def create_harmonic_oscillator_visualization():
 
 def render_platonic_solids_integration():
     """Render the Platonic Solids Integration section"""
-    st.header("Platonic Solids Integration in Quantum Harmonic Systems")
-    
-    col1, col2 = st.columns([3, 2])
-    
-    with col1:
-        st.markdown("""
-        ### Platonic Solids as Quantum Node Distribution Architecture
+    try:
+        st.header("Platonic Solids Integration in Quantum Harmonic Systems")
         
-        The five **Platonic solids** (tetrahedron, cube, octahedron, dodecahedron, and icosahedron) provide ideal 
-        geometric frameworks for organizing quantum nodes in our musical theory-based system.
+        col1, col2 = st.columns([3, 2])
         
-        **Key advantages in our quantum architecture:**
+        with col1:
+            st.markdown("""
+            ### Platonic Solids as Quantum Node Distribution Architecture
+            
+            The five **Platonic solids** (tetrahedron, cube, octahedron, dodecahedron, and icosahedron) provide ideal 
+            geometric frameworks for organizing quantum nodes in our musical theory-based system.
+            
+            **Key advantages in our quantum architecture:**
+            
+            1. **Perfect Symmetry**: Each Platonic solid exhibits perfect symmetrical properties, creating balanced 
+               distribution of quantum nodes and minimizing energy disparities.
+               
+            2. **Frequency-Shape Correspondence**: Each shape corresponds to specific harmonic relationships that 
+               can be mapped to our musical theory framework:
+               - **Tetrahedron (4 vertices)**: Perfect fourths/fifths relationships
+               - **Cube (8 vertices)**: Whole tone scale structure 
+               - **Octahedron (6 vertices)**: Tritone relationships
+               - **Dodecahedron (20 vertices)**: Chromatic scale relationships
+               - **Icosahedron (12 vertices)**: Direct mapping to the 12 tones of the chromatic scale
+               
+            3. **Multi-dimensional Data Organization**: By organizing quantum information along the vertices, edges, 
+               and faces of these solids, we create a multi-layered storage and processing framework.
+               
+            4. **Natural Harmonics**: The geometric relationships inherent in these solids naturally align with 
+               musical intervals and harmonic relationships, enhancing quantum coherence.
+            """)
         
-        1. **Perfect Symmetry**: Each Platonic solid exhibits perfect symmetrical properties, creating balanced 
-           distribution of quantum nodes and minimizing energy disparities.
-           
-        2. **Frequency-Shape Correspondence**: Each shape corresponds to specific harmonic relationships that 
-           can be mapped to our musical theory framework:
-           - **Tetrahedron (4 vertices)**: Perfect fourths/fifths relationships
-           - **Cube (8 vertices)**: Whole tone scale structure 
-           - **Octahedron (6 vertices)**: Tritone relationships
-           - **Dodecahedron (20 vertices)**: Chromatic scale relationships
-           - **Icosahedron (12 vertices)**: Direct mapping to the 12 tones of the chromatic scale
-           
-        3. **Multi-dimensional Data Organization**: By organizing quantum information along the vertices, edges, 
-           and faces of these solids, we create a multi-layered storage and processing framework.
-           
-        4. **Natural Harmonics**: The geometric relationships inherent in these solids naturally align with 
-           musical intervals and harmonic relationships, enhancing quantum coherence.
-        """)
-    
-    with col2:
-        try:
-            # Display Platonic solids image with improved error handling
-            st.image("assets/platonic_solids/platonic_solids.png", caption="Platonic Solids in Quantum Node Architecture")
-        except Exception as e:
-            st.error(f"Could not load Platonic solids image: {str(e)}")
-            st.info("The image should show tetrahedron, cube, octahedron, dodecahedron, and icosahedron with corresponding quantum node distribution.")
-        
-        st.markdown("""
-        ### Implementation in Our Quantum System
-        
-        Our quantum framework implements Platonic solids for:
-        
-        - **Node Placement**: Quantum nodes are positioned at vertices following musical intervals
-        - **Information Pathways**: Data flows along edges with distance proportional to harmonic relationships
-        - **Resonance Chambers**: Faces create resonance chambers for quantum information amplification
-        - **Harmonic Stabilization**: The natural frequency relationships stabilize quantum states
-        """)
-        
-        # Add explanatory note about how geometric properties match quantum requirements
-        st.info("""
-        **Key Insight**: The geometric properties of Platonic solids directly match quantum requirements:
-        
-        The **icosahedron's 12 vertices** perfectly map to the 12 tones of the chromatic scale,
-        creating an ideal structure for distributing quantum nodes in a harmonically balanced system.
-        """)
+        with col2:
+            try:
+                # Display Platonic solids image with improved error handling
+                st.image("assets/platonic_solids/platonic_solids.png", caption="Platonic Solids in Quantum Node Architecture")
+            except Exception as e:
+                st.error(f"Could not load Platonic solids image: {str(e)}")
+                st.info("The image should show tetrahedron, cube, octahedron, dodecahedron, and icosahedron with corresponding quantum node distribution.")
+            
+            st.markdown("""
+            ### Implementation in Our Quantum System
+            
+            Our quantum framework implements Platonic solids for:
+            
+            - **Node Placement**: Quantum nodes are positioned at vertices following musical intervals
+            - **Information Pathways**: Data flows along edges with distance proportional to harmonic relationships
+            - **Resonance Chambers**: Faces create resonance chambers for quantum information amplification
+            - **Harmonic Stabilization**: The natural frequency relationships stabilize quantum states
+            """)
+            
+            # Add explanatory note about how geometric properties match quantum requirements
+            st.info("""
+            **Key Insight**: The geometric properties of Platonic solids directly match quantum requirements:
+            
+            The **icosahedron's 12 vertices** perfectly map to the 12 tones of the chromatic scale,
+            creating an ideal structure for distributing quantum nodes in a harmonically balanced system.
+            """)
+    except Exception as e:
+        st.error(f"Error in platonic solids integration section: {type(e).__name__}: {str(e)}")
+        st.info("There was an error rendering the Platonic Solids Integration section. We're working to fix it.")
 
 def render_torus_topology():
     """Render the Torus Topology section"""
-    st.header("Torus Topology for Quantum Harmonic Systems")
-    
-    col1, col2 = st.columns([3, 2])
-    
-    with col1:
-        st.markdown("""
-        ### Torus-Based Structures for Quantum Node Plasma Architecture
+    try:
+        st.header("Torus Topology for Quantum Harmonic Systems")
         
-        The **torus topology** creates an ideal structure for organizing quantum nodes in a continuous, 
-        cyclic framework that perfectly aligns with musical theory principles.
+        col1, col2 = st.columns([3, 2])
         
-        **Key advantages for quantum computing:**
+        with col1:
+            st.markdown("""
+            ### Torus-Based Structures for Quantum Node Plasma Architecture
+            
+            The **torus topology** creates an ideal structure for organizing quantum nodes in a continuous, 
+            cyclic framework that perfectly aligns with musical theory principles.
+            
+            **Key advantages for quantum computing:**
+            
+            1. **Continuous Cyclic Mappings**: The torus allows for both the circular nature of the chromatic scale
+               and the progressive nature of octaves to be represented simultaneously.
+               
+            2. **Klein Bottle Extensions**: By extending the torus to a Klein bottle topology, we enable non-local
+               quantum connections that follow musical relationships across dimensions.
+               
+            3. **Nodal Plasma Architecture**: Quantum information flows through the torus structure like plasma,
+               following the natural pathways defined by musical intervals and harmonic relationships.
+               
+            4. **Self-Reinforcing Resonance**: The cyclic nature of the torus creates self-reinforcing resonance
+               patterns that stabilize quantum states and enhance coherence.
+            """)
+            
+            st.markdown("""
+            ### Implementation in Our Quantum System
+            
+            Our quantum framework implements torus topology for:
+            
+            - **Circular-Linear Integration**: Merging the circular nature of the chromatic scale with the linear progression of octaves
+            - **Non-Local Connections**: Creating quantum entanglement between harmonically related but spatially distant nodes
+            - **Resonance Amplification**: Leveraging the closed-loop structure to amplify quantum signals along harmonic pathways
+            - **Dimensionality Expansion**: Enabling higher-dimensional quantum operations through toroidal transformations
+            """)
         
-        1. **Continuous Cyclic Mappings**: The torus allows for both the circular nature of the chromatic scale
-           and the progressive nature of octaves to be represented simultaneously.
-           
-        2. **Klein Bottle Extensions**: By extending the torus to a Klein bottle topology, we enable non-local
-           quantum connections that follow musical relationships across dimensions.
-           
-        3. **Nodal Plasma Architecture**: Quantum information flows through the torus structure like plasma,
-           following the natural pathways defined by musical intervals and harmonic relationships.
-           
-        4. **Self-Reinforcing Resonance**: The cyclic nature of the torus creates self-reinforcing resonance
-           patterns that stabilize quantum states and enhance coherence.
-        """)
-        
-        st.markdown("""
-        ### Implementation in Our Quantum System
-        
-        Our quantum framework implements torus topology for:
-        
-        - **Circular-Linear Integration**: Merging the circular nature of the chromatic scale with the linear progression of octaves
-        - **Non-Local Connections**: Creating quantum entanglement between harmonically related but spatially distant nodes
-        - **Resonance Amplification**: Leveraging the closed-loop structure to amplify quantum signals along harmonic pathways
-        - **Dimensionality Expansion**: Enabling higher-dimensional quantum operations through toroidal transformations
-        """)
-    
-    with col2:
-        try:
-            # Display torus topology image with improved error handling
-            st.image("assets/platonic_solids/torus_topology.png", caption="Torus Topology in Quantum Harmonic Systems")
-        except Exception as e:
-            st.error(f"Could not load Torus topology image: {str(e)}")
-            st.info("The image shows the torus structure with quantum nodes distributed along harmonic pathways.")
-        
-        st.markdown("""
-        ### Torus-Platonic Integration
-        
-        The ultimate power of our approach comes from the integration of:
-        
-        - **Chromatic Scale** (12-tone organization)
-        - **Equal Temperament** (mathematical precision)
-        - **Circle of Fifths** (harmonic relationships)
-        - **Platonic Solids** (symmetrical node distribution)
-        - **Torus Topology** (continuous cyclic pathways)
-        
-        This integration creates a quantum system with unprecedented 
-        coherence, information density, and computational potential.
-        """)
-        
-        # Add explanatory note about Klein's quartic
-        st.info("""
-        **Advanced Implementation**: By incorporating **Klein's quartic curve** topology, 
-        we can extend our torus-based system to handle higher-dimensional quantum operations 
-        while maintaining harmonic relationships between nodes. This is particularly 
-        effective for implementing non-local quantum gates with minimal decoherence.
-        """)
+        with col2:
+            try:
+                # Display torus topology image with improved error handling
+                st.image("assets/platonic_solids/torus_topology.png", caption="Torus Topology in Quantum Harmonic Systems")
+            except Exception as e:
+                st.error(f"Could not load Torus topology image: {str(e)}")
+                st.info("The image shows the torus structure with quantum nodes distributed along harmonic pathways.")
+            
+            st.markdown("""
+            ### Torus-Platonic Integration
+            
+            The ultimate power of our approach comes from the integration of:
+            
+            - **Chromatic Scale** (12-tone organization)
+            - **Equal Temperament** (mathematical precision)
+            - **Circle of Fifths** (harmonic relationships)
+            - **Platonic Solids** (symmetrical node distribution)
+            - **Torus Topology** (continuous cyclic pathways)
+            
+            This integration creates a quantum system with unprecedented 
+            coherence, information density, and computational potential.
+            """)
+            
+            # Add explanatory note about Klein's quartic
+            st.info("""
+            **Advanced Implementation**: By incorporating **Klein's quartic curve** topology, 
+            we can extend our torus-based system to handle higher-dimensional quantum operations 
+            while maintaining harmonic relationships between nodes. This is particularly 
+            effective for implementing non-local quantum gates with minimal decoherence.
+            """)
+    except Exception as e:
+        st.error(f"Error in torus topology section: {type(e).__name__}: {str(e)}")
+        st.info("There was an error rendering the Torus Topology section. We're working to fix it.")
 
 def render_knot_theory_integration():
     """Render the Knot Theory Integration section"""
-    st.header("Knot Theory Integration for Quantum Harmonic Systems")
-    
-    col1, col2 = st.columns([3, 2])
-    
-    with col1:
-        st.markdown("""
-        ### Knot Theory as a Framework for Controlling Turbulence in Quantum Systems
+    try:
+        st.header("Knot Theory Integration for Quantum Harmonic Systems")
         
-        **Knot theory** provides a powerful mathematical framework for understanding, modeling, and controlling 
-        turbulence in our quantum harmonic system, allowing for a transition between laminar and turbulent states.
+        col1, col2 = st.columns([3, 2])
         
-        **Key advantages in quantum architecture:**
+        with col1:
+            st.markdown("""
+            ### Knot Theory as a Framework for Controlling Turbulence in Quantum Systems
+            
+            **Knot theory** provides a powerful mathematical framework for understanding, modeling, and controlling 
+            turbulence in our quantum harmonic system, allowing for a transition between laminar and turbulent states.
+            
+            **Key advantages in quantum architecture:**
+            
+            1. **Topological Stability**: Knots have inherent topological stability that can be leveraged to create 
+               robust quantum states resistant to decoherence and environmental noise.
+               
+            2. **Dynamic Node Distribution**: Different knot patterns create distinct node distribution schemas that
+               can be mapped to our musical theory framework to modulate between order and chaos:
+               - **Figure Eight Knot**: Creates stable resonance patterns corresponding to octave relationships
+               - **Reef Knot**: Establishes balanced force distribution across the network
+               - **Bowline**: Forms adaptive loops that can respond to quantum state changes
+               - **Sheet Bend**: Connects disparate quantum systems with different "diameters" (frequency ranges)
+               
+            3. **Controlled Turbulence**: By implementing specific knot structures in our quantum network, we can
+               precisely control the flow of quantum information, transitioning between laminar (ordered) and 
+               turbulent (chaotic but coherent) states.
+               
+            4. **String Tension Dynamics**: The mathematical properties of knot theory allow us to model string
+               tension and vibration in a way that maps directly to musical frequency relationships.
+            """)
+            
+            st.markdown("""
+            ### Implementation in Our Quantum System
+            
+            Our quantum framework implements knot theory for:
+            
+            - **Information Flow Control**: Knot patterns determine how quantum information flows through the system
+            - **Dynamic Stability Structures**: Different knots create varying levels of stability and coherence
+            - **Topological Quantum Gates**: Knot transformations serve as the basis for robust quantum gate operations
+            - **Coherent Turbulence Management**: Controlled transition between order and chaos for optimized processing
+            
+            The integration of knot theory with our musical framework creates a powerful system for modeling complex
+            quantum behaviors that would be impossible with conventional approaches.
+            """)
         
-        1. **Topological Stability**: Knots have inherent topological stability that can be leveraged to create 
-           robust quantum states resistant to decoherence and environmental noise.
-           
-        2. **Dynamic Node Distribution**: Different knot patterns create distinct node distribution schemas that
-           can be mapped to our musical theory framework to modulate between order and chaos:
-           - **Figure Eight Knot**: Creates stable resonance patterns corresponding to octave relationships
-           - **Reef Knot**: Establishes balanced force distribution across the network
-           - **Bowline**: Forms adaptive loops that can respond to quantum state changes
-           - **Sheet Bend**: Connects disparate quantum systems with different "diameters" (frequency ranges)
-           
-        3. **Controlled Turbulence**: By implementing specific knot structures in our quantum network, we can
-           precisely control the flow of quantum information, transitioning between laminar (ordered) and 
-           turbulent (chaotic but coherent) states.
-           
-        4. **String Tension Dynamics**: The mathematical properties of knot theory allow us to model string
-           tension and vibration in a way that maps directly to musical frequency relationships.
-        """)
-        
-        st.markdown("""
-        ### Implementation in Our Quantum System
-        
-        Our quantum framework implements knot theory for:
-        
-        - **Information Flow Control**: Knot patterns determine how quantum information flows through the system
-        - **Dynamic Stability Structures**: Different knots create varying levels of stability and coherence
-        - **Topological Quantum Gates**: Knot transformations serve as the basis for robust quantum gate operations
-        - **Coherent Turbulence Management**: Controlled transition between order and chaos for optimized processing
-        
-        The integration of knot theory with our musical framework creates a powerful system for modeling complex
-        quantum behaviors that would be impossible with conventional approaches.
-        """)
-    
-    with col2:
-        try:
-            # Display knot theory image with improved error handling
-            st.image("assets/knot_math/useful_knots.png", caption="Various Knot Patterns for Quantum Node Distribution")
-        except Exception as e:
-            st.error(f"Could not load Knot Theory image: {str(e)}")
-            st.info("The image shows various knot patterns (reef knot, figure eight, bowline, sheet bend, timber hitch, and turk's head) used for quantum node distribution.")
-        
-        st.markdown("""
-        ### Knot-Music Integration Model
-        
-        Each knot type in our system corresponds to specific musical relationships:
-        
-        | Knot Type | Musical Relationship | Quantum Function |
-        |-----------|----------------------|------------------|
-        | Reef | Perfect Octave (2:1) | Stabilizes matching harmonics |
-        | Bowline | Perfect Fifth (3:2) | Creates primary entanglement |
-        | Figure Eight | Major Third (5:4) | Forms triadic relationships |
-        | Sheet Bend | Minor Third (6:5) | Establishes emotional resonance |
-        | Timber Hitch | Tritone (√2:1) | Creates tension/resolution patterns |
-        | Turk's Head | Complementary tones | Forms closed processing loops |
-        
-        These relationships create a dynamic system where musical theory and knot theory 
-        work together to control quantum information flow and turbulence.
-        """)
-        
-        st.success("""
-        The integration of knot theory with musical principles enables our quantum system to achieve 
-        laminar-turbulent cohesive designs, where quantum information flows can be precisely controlled 
-        through the strategic placement of nodes and the implementation of specific knot-based patterns.
-        """)
-        
-        # Display the Shape Hybrid Matrix for more complex knot patterns
-        st.subheader("Shape Hybrid Matrix for Advanced Nodal Patterns")
-        try:
-            st.image("assets/knot_math/hybrid_matrix/hybrid_matrix.png", caption="Pierre Baudin's 162 Shape Hybrid Matrix showing complex knot pattern combinations")
-        except Exception as e:
-            st.error(f"Could not load Hybrid Matrix image: {str(e)}")
-            st.info("The image shows Pierre Baudin's 162 Shape Hybrid Matrix with various combinations of knot patterns in different ratios.")
-        
-        st.markdown("""
-        This Shape Hybrid Matrix by Pierre Baudin demonstrates how basic knot patterns can be combined in ratios (1:1, 1:2, 1:3, etc.) 
-        to create increasingly complex structures. In our quantum system, these hybrid patterns enable us to:
-        
-        1. **Control Turbulence Granularity**: Fine-tune the degree of turbulence in quantum information flow
-        2. **Create Adaptive Node Structures**: Develop nodes that can dynamically shift between patterns
-        3. **Implement Pattern-Based Quantum Gates**: Design quantum operations based on knot transformations
-        4. **Establish Multi-Level Entanglement Networks**: Create hierarchical entanglement structures
-        """)
-        
-        # Add advanced implementation note
-        st.info("""
-        **Advanced Implementation**: Our studies with these knot patterns have shown that by combining 
-        specific musical relationships with targeted knot transformations, we can achieve quantum coherence 
-        stability improvements of up to 87% compared to conventional approaches.
-        """)
+        with col2:
+            try:
+                # Display knot theory image with improved error handling
+                st.image("assets/knot_math/useful_knots.png", caption="Various Knot Patterns for Quantum Node Distribution")
+            except Exception as e:
+                st.error(f"Could not load Knot Theory image: {str(e)}")
+                st.info("The image shows various knot patterns (reef knot, figure eight, bowline, sheet bend, timber hitch, and turk's head) used for quantum node distribution.")
+            
+            st.markdown("""
+            ### Knot-Music Integration Model
+            
+            Each knot type in our system corresponds to specific musical relationships:
+            
+            | Knot Type | Musical Relationship | Quantum Function |
+            |-----------|----------------------|------------------|
+            | Reef | Perfect Octave (2:1) | Stabilizes matching harmonics |
+            | Bowline | Perfect Fifth (3:2) | Creates primary entanglement |
+            | Figure Eight | Major Third (5:4) | Forms triadic relationships |
+            | Sheet Bend | Minor Third (6:5) | Establishes emotional resonance |
+            | Timber Hitch | Tritone (√2:1) | Creates tension/resolution patterns |
+            | Turk's Head | Complementary tones | Forms closed processing loops |
+            
+            These relationships create a dynamic system where musical theory and knot theory 
+            work together to control quantum information flow and turbulence.
+            """)
+            
+            st.success("""
+            The integration of knot theory with musical principles enables our quantum system to achieve 
+            laminar-turbulent cohesive designs, where quantum information flows can be precisely controlled 
+            through the strategic placement of nodes and the implementation of specific knot-based patterns.
+            """)
+            
+            # Display the Shape Hybrid Matrix for more complex knot patterns
+            st.subheader("Shape Hybrid Matrix for Advanced Nodal Patterns")
+            try:
+                st.image("assets/knot_math/hybrid_matrix/hybrid_matrix.png", caption="Pierre Baudin's 162 Shape Hybrid Matrix showing complex knot pattern combinations")
+            except Exception as e:
+                st.error(f"Could not load Hybrid Matrix image: {str(e)}")
+                st.info("The image shows Pierre Baudin's 162 Shape Hybrid Matrix with various combinations of knot patterns in different ratios.")
+            
+            st.markdown("""
+            This Shape Hybrid Matrix by Pierre Baudin demonstrates how basic knot patterns can be combined in ratios (1:1, 1:2, 1:3, etc.) 
+            to create increasingly complex structures. In our quantum system, these hybrid patterns enable us to:
+            
+            1. **Control Turbulence Granularity**: Fine-tune the degree of turbulence in quantum information flow
+            2. **Create Adaptive Node Structures**: Develop nodes that can dynamically shift between patterns
+            3. **Implement Pattern-Based Quantum Gates**: Design quantum operations based on knot transformations
+            4. **Establish Multi-Level Entanglement Networks**: Create hierarchical entanglement structures
+            """)
+            
+            # Add advanced implementation note
+            st.info("""
+            **Advanced Implementation**: Our studies with these knot patterns have shown that by combining 
+            specific musical relationships with targeted knot transformations, we can achieve quantum coherence 
+            stability improvements of up to 87% compared to conventional approaches.
+            """)
+    except Exception as e:
+        st.error(f"Error in knot theory integration section: {type(e).__name__}: {str(e)}")
+        st.info("There was an error rendering the Knot Theory Integration section. We're working to fix it.")
 
 def render_musical_theory():
     """Main function to render the Musical Theory Framework component"""
