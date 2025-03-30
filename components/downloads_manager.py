@@ -5109,8 +5109,10 @@ def render_downloads_section():
     technology. This ensures the integrity and security of our quantum computing platform 
     implementation files.
 
-    ### 🚀 Multi-Dimensional Quantum-Tonal Platform v4.3.1
+    ### 🚀 Multi-Dimensional Quantum-Tonal Platform v4.3.2
     This release includes revolutionary multi-dimensional capabilities, system optimizations, and the new Vortex Math Framework:
+    - NEW! Enhanced Klein's Quartic Visualization with Proper Node Containment
+    - NEW! Music Theory Tree with Number Base System Mapping (Base-7, Base-12, Base-5, Base-3, Hybrid)
     - NEW! Vortex Math Framework with Sheathed Wave Modulation
     - NEW! Quantum Coherence through Dense Multiplexing (99.97% preservation)
     - NEW! Fractal Resonance Pathways for Quantum Information Flow
@@ -5180,6 +5182,8 @@ def render_downloads_section():
             st.markdown("#### 🐍 Python Package")
             st.markdown("""
             Complete tonal compression benchmark suite:
+            - NEW! Enhanced Klein's Quartic Visualization with Node Containment
+            - NEW! Music Theory Tree with Number Base System Mapping
             - NEW! Vortex Math Framework for Quantum Coherence
             - NEW! Color of Sound for Frequency Visualization
             - NEW! Musical Geometry with Harmonic Matrix
@@ -5195,7 +5199,7 @@ def render_downloads_section():
             st.download_button(
                 "Download Python Package",
                 data=st.session_state.scan_results['packages']['python'],
-                file_name="multi_dim_tonal_benchmark_v4.3.1.py",
+                file_name="multi_dim_tonal_benchmark_v4.3.2.py",
                 mime="application/x-python",
                 key="python_download",
                 use_container_width=True
@@ -5205,6 +5209,8 @@ def render_downloads_section():
             st.markdown("#### 🪟 Windows Package")
             st.markdown("""
             Automated ESP32 development environment:
+            - NEW! Enhanced Klein's Quartic Visualization with Node Containment
+            - NEW! Music Theory Tree with Number Base System Mapping
             - NEW! Vortex Math Framework for Quantum Coherence
             - NEW! Color of Sound for Frequency Visualization
             - NEW! Musical Geometry with Harmonic Matrix
@@ -5220,7 +5226,7 @@ def render_downloads_section():
             st.download_button(
                 "Download Windows Package",
                 data=st.session_state.scan_results['packages']['windows'],
-                file_name="multi_dim_tonal_benchmark_v4.3.1.bat",
+                file_name="multi_dim_tonal_benchmark_v4.3.2.bat",
                 mime="application/x-bat",
                 key="windows_download",
                 use_container_width=True
@@ -5230,6 +5236,8 @@ def render_downloads_section():
             st.markdown("#### 💿 ISO Image")
             st.markdown("""
             Complete tonal benchmarking environment:
+            - NEW! Enhanced Klein's Quartic Visualization with Node Containment
+            - NEW! Music Theory Tree with Number Base System Mapping
             - NEW! Vortex Math Framework for Quantum Coherence
             - NEW! Color of Sound for Frequency Visualization
             - NEW! Musical Geometry with Harmonic Matrix
@@ -5246,7 +5254,7 @@ def render_downloads_section():
             st.download_button(
                 "Download ISO Image",
                 data=st.session_state.scan_results['packages']['iso'],
-                file_name="multi_dim_tonal_benchmark_v4.3.1.iso",
+                file_name="multi_dim_tonal_benchmark_v4.3.2.iso",
                 mime="application/x-iso9660-image",
                 key="iso_download",
                 use_container_width=True
