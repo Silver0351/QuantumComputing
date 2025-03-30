@@ -44,6 +44,7 @@ from components.musical_theory_framework import render_musical_theory_framework 
 from components.numerological_matrix import render_numerological_matrix  # Add Numerological Matrix component
 from components.base11_harmonic_transitions import render_base11_harmonic_transitions  # Add Harmonic Serial Translation component
 from components.dynamic_flux_gating import render_dynamic_flux_gating  # Add Dynamic Flux Gating component
+from components.development_roadmap import render_development_roadmap  # Add Development Roadmap component
 # AI assistant removed per user request
 
 
@@ -299,6 +300,9 @@ def main():
             st.session_state.active_tab = "UFO Design"
         if st.sidebar.button("🚀 Engine Performance", key="nav_engine_perf"):
             st.session_state.active_tab = "Engine Performance"
+        if st.sidebar.button("🛣️ Development Roadmap", key="nav_roadmap"):
+            st.session_state.active_tab = "Development Roadmap"
+            st.sidebar.info("NEW! Explore our development roadmap with current implementations and future directions!")
         if st.sidebar.button("⬇️ Downloads", key="nav_downloads"):
             st.session_state.active_tab = "Downloads"
 
@@ -389,6 +393,8 @@ def main():
             render_base11_harmonic_transitions()
         elif st.session_state.active_tab == "Dynamic Flux Gating":
             render_dynamic_flux_gating()
+        elif st.session_state.active_tab == "Development Roadmap":
+            render_development_roadmap()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
