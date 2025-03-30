@@ -16,7 +16,7 @@ def create_python_package():
     """Creates a self-initializing Python package for ESP32 tonal compression benchmarking with Quantum-Tonal Binary Encoding and AI Agent"""
     try:
         buffer = io.BytesIO()
-        # Update to latest build version with ESP32 S3 AI Agent implementation
+        # Update to latest build version with ESP32 S3 AI Agent implementation and hierarchical neural network
         build_version = "4.3.6" 
         build_date = "March 30, 2025"
         with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
@@ -5110,7 +5110,10 @@ def render_downloads_section():
     implementation files.
 
     ### 🚀 Multi-Dimensional Quantum-Tonal Platform v4.3.6
-    This release includes the new Numerological Matrix, enhanced multi-dimensional capabilities, and system optimizations:
+    This release includes the new Hierarchical Neural Network, Numerological Matrix, enhanced multi-dimensional capabilities, and system optimizations:
+    - NEW! 5-Layer Hierarchical Framework for Dimensional Translation
+    - NEW! 7-Layer Neural Network Model for Harmonic Serial Translation
+    - NEW! Convergent Multiplexing for Blendable Harmonic Sequences
     - NEW! Numerological Matrix with Pythagorean and Chaldean Integration
     - NEW! 42% Improved Coherence with Dual Numerological Node Distribution
     - NEW! Harmonic Standing Wave Networks with Strategic Weighting
@@ -5186,6 +5189,9 @@ def render_downloads_section():
             st.markdown("#### 🐍 Python Package")
             st.markdown("""
             Complete tonal compression benchmark suite:
+            - NEW! 5-Layer Hierarchical Framework for Dimensional Translation
+            - NEW! 7-Layer Neural Network for Harmonic Serial Translation
+            - NEW! Convergent Multiplexing for Blendable Harmonic Sequences
             - NEW! Enhanced Klein's Quartic Visualization with Node Containment
             - NEW! Music Theory Tree with Number Base System Mapping
             - NEW! Vortex Math Framework for Quantum Coherence
@@ -5203,7 +5209,7 @@ def render_downloads_section():
             st.download_button(
                 "Download Python Package",
                 data=st.session_state.scan_results['packages']['python'],
-                file_name="multi_dim_tonal_benchmark_v4.3.5.py",
+                file_name="multi_dim_tonal_benchmark_v4.3.6.py",
                 mime="application/x-python",
                 key="python_download",
                 use_container_width=True
@@ -5213,6 +5219,9 @@ def render_downloads_section():
             st.markdown("#### 🪟 Windows Package")
             st.markdown("""
             Automated ESP32 development environment:
+            - NEW! 5-Layer Hierarchical Framework for Dimensional Translation
+            - NEW! 7-Layer Neural Network for Harmonic Serial Translation
+            - NEW! Convergent Multiplexing for Blendable Harmonic Sequences
             - NEW! Enhanced Klein's Quartic Visualization with Node Containment
             - NEW! Music Theory Tree with Number Base System Mapping
             - NEW! Vortex Math Framework for Quantum Coherence
@@ -5230,7 +5239,7 @@ def render_downloads_section():
             st.download_button(
                 "Download Windows Package",
                 data=st.session_state.scan_results['packages']['windows'],
-                file_name="multi_dim_tonal_benchmark_v4.3.5.bat",
+                file_name="multi_dim_tonal_benchmark_v4.3.6.bat",
                 mime="application/x-bat",
                 key="windows_download",
                 use_container_width=True
@@ -5240,6 +5249,9 @@ def render_downloads_section():
             st.markdown("#### 💿 ISO Image")
             st.markdown("""
             Complete tonal benchmarking environment:
+            - NEW! 5-Layer Hierarchical Framework for Dimensional Translation
+            - NEW! 7-Layer Neural Network for Harmonic Serial Translation
+            - NEW! Convergent Multiplexing for Blendable Harmonic Sequences
             - NEW! Enhanced Klein's Quartic Visualization with Node Containment
             - NEW! Music Theory Tree with Number Base System Mapping
             - NEW! Vortex Math Framework for Quantum Coherence
@@ -5258,7 +5270,7 @@ def render_downloads_section():
             st.download_button(
                 "Download ISO Image",
                 data=st.session_state.scan_results['packages']['iso'],
-                file_name="multi_dim_tonal_benchmark_v4.3.5.iso",
+                file_name="multi_dim_tonal_benchmark_v4.3.6.iso",
                 mime="application/x-iso9660-image",
                 key="iso_download",
                 use_container_width=True
