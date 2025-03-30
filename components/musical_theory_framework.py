@@ -171,6 +171,69 @@ def render_chromatic_scale_section():
         | A♯/B♭| \|ψ₁₁⟩        | Indigo |
         | B    | \|ψ₁₂⟩        | Violet |
         """)
+    
+    # Add the Sound vs Color Ratios harmonic relationship diagram
+    st.header("Harmonic Relationships in Chromatic Scale")
+    
+    col3, col4 = st.columns([2, 3])
+    
+    with col3:
+        st.markdown("""
+        ### Sound-Color Harmonic Relationships
+        
+        The diagram on the right illustrates the profound geometric relationships between sound intervals and color ratios, 
+        revealing how musical theory directly maps to quantum topology in our framework.
+        
+        **Key Insights:**
+        
+        1. **Tritone as Dividing Element**: The tritone (diminished 5th) functions as the central balancing element in the harmonic spectrum, 
+        dividing the octave precisely in half and creating mirror relationships between major and minor scales.
+        
+        2. **Reflective Symmetry**: Notice how intervals like the Perfect 5th/4th and Major 6th/Minor 3rd exist as 
+        reflections of one another across the tritone axis. This mathematical symmetry is fundamental to our quantum topology matrix.
+        
+        3. **Geometric Encoding**: The diagram shows how geometry maps the "total and perfect correspondence between intervals and tone" - 
+        precisely what our Klein's quartic visualization implements through topological surfaces.
+        
+        4. **Wave Ratios**: The chart maps the actual wavelength ratios of harmonic waves, which directly corresponds to the 
+        frequency relationships we use to encode quantum information in our system.
+        """)
+    
+    with col4:
+        try:
+            # Display the harmonic relationship diagram
+            import os
+            from PIL import Image
+            
+            # Path to the image in the attached_assets directory
+            image_path = "attached_assets/image_1743328629179.png"
+            
+            # Check if the image exists
+            if os.path.exists(image_path):
+                image = Image.open(image_path)
+                st.image(image, caption="Sound vs Color Ratios: Geometric Harmonic Relationships", use_column_width=True)
+            else:
+                st.error("Image not found: Sound vs Color Ratios diagram")
+        except Exception as e:
+            st.error(f"Error displaying Sound vs Color Ratios diagram: {str(e)}")
+    
+    st.markdown("""
+    ### Quantum Implications
+    
+    This harmonic relationship diagram provides the mathematical foundation for our quantum encoding system:
+    
+    - **Polar Force Mappings**: The diagram shows how geometry unveils "all possible harmonic relationships within the spectrum...and any manifestation of polar force" - 
+    directly applicable to our quantum state vector representations.
+    
+    - **Tritone Reflections**: The tritone relationships shown enable our system to implement sophisticated error correction through reflection symmetry, 
+    where errors in one part of the spectrum can be identified by checking its tritone reflection.
+    
+    - **Doppler Effect Encoding**: The note that "every spectrum possesses five characteristics of the Doppler Effect" where "the tone moves away from its fundamental, 
+    then moves back towards it again" provides a model for our phase-shifting quantum operations.
+    
+    - **Perfect Geometry**: The precise geometric relationships illustrated in this diagram inform our node placement in the Klein's quartic and torus topologies, 
+    ensuring that quantum information flows according to these natural harmonic principles.
+    """)
 
 def create_chromatic_scale_visualization():
     """Create a visual representation of the chromatic scale"""
