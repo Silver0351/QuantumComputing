@@ -17,8 +17,8 @@ def create_python_package():
     try:
         buffer = io.BytesIO()
         # Update to latest build version with ESP32 S3 AI Agent implementation
-        build_version = "4.3.0" 
-        build_date = "March 26, 2025"
+        build_version = "4.3.5" 
+        build_date = "March 30, 2025"
         with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
             # Add ESP32 benchmark and diagnostic files
             zf.writestr("LilyGoTester.ino", """
@@ -1972,8 +1972,8 @@ processing through two main architectures:
 def create_windows_package():
     """Creates a Windows package for ESP32 tonal compression benchmarking with Quantum-Tonal Binary Encoding"""
     # Update to latest build version with improved visualization metrics
-    build_version = "4.3.0" 
-    build_date = "March 28, 2025"
+    build_version = "4.3.5" 
+    build_date = "March 30, 2025"
     try:
         buffer = io.BytesIO()
         with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
@@ -5020,8 +5020,8 @@ streamlit run main.py
 def create_iso_package():
     """Creates a bootable ISO image with enhanced quantum platform"""
     # Update to latest build version with improved visualization metrics
-    build_version = "4.3.0" 
-    build_date = "March 28, 2025"
+    build_version = "4.3.5" 
+    build_date = "March 30, 2025"
     try:
         buffer = io.BytesIO()
         with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
@@ -5109,7 +5109,7 @@ def render_downloads_section():
     technology. This ensures the integrity and security of our quantum computing platform 
     implementation files.
 
-    ### 🚀 Multi-Dimensional Quantum-Tonal Platform v4.3.2
+    ### 🚀 Multi-Dimensional Quantum-Tonal Platform v4.3.5
     This release includes revolutionary multi-dimensional capabilities, system optimizations, and the new Vortex Math Framework:
     - NEW! Enhanced Klein's Quartic Visualization with Proper Node Containment
     - NEW! Music Theory Tree with Number Base System Mapping (Base-7, Base-12, Base-5, Base-3, Hybrid)
@@ -5199,7 +5199,7 @@ def render_downloads_section():
             st.download_button(
                 "Download Python Package",
                 data=st.session_state.scan_results['packages']['python'],
-                file_name="multi_dim_tonal_benchmark_v4.3.2.py",
+                file_name="multi_dim_tonal_benchmark_v4.3.5.py",
                 mime="application/x-python",
                 key="python_download",
                 use_container_width=True
@@ -5226,7 +5226,7 @@ def render_downloads_section():
             st.download_button(
                 "Download Windows Package",
                 data=st.session_state.scan_results['packages']['windows'],
-                file_name="multi_dim_tonal_benchmark_v4.3.2.bat",
+                file_name="multi_dim_tonal_benchmark_v4.3.5.bat",
                 mime="application/x-bat",
                 key="windows_download",
                 use_container_width=True
@@ -5254,7 +5254,7 @@ def render_downloads_section():
             st.download_button(
                 "Download ISO Image",
                 data=st.session_state.scan_results['packages']['iso'],
-                file_name="multi_dim_tonal_benchmark_v4.3.2.iso",
+                file_name="multi_dim_tonal_benchmark_v4.3.5.iso",
                 mime="application/x-iso9660-image",
                 key="iso_download",
                 use_container_width=True
