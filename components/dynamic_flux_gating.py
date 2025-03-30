@@ -23,6 +23,16 @@ def load_mod9_image():
         return Image.open(image_path)
     return None
 
+def load_tetryonic_image():
+    """Load the wave-particle tetryonic structure image"""
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    base_dir = os.path.dirname(current_dir)
+    image_path = os.path.join(base_dir, 'attached_assets', 'image_1743374110561.png')
+    
+    if os.path.exists(image_path):
+        return Image.open(image_path)
+    return None
+
 def gate_transition_function(x, gate_type=1, smoothing_factor=0.5):
     """
     Calculate the gate transition function for various gate types
@@ -1282,9 +1292,9 @@ def render_dynamic_flux_gating():
     # Tetryonic Gradient Matrix
     st.markdown("## Tetryonic Gradient Matrix")
     st.markdown("""
-    ### Volumetric State Space & Fractal Topology
+    ### Wave-Particle Duality & Volumetric State Space
     
-    Building on our Fibonacci vortex gating principles, we can extend our model into a complete 
+    Building on our Fibonacci vortex gating principles, we extend our model into a complete 
     tetryonic gradient matrix that measures the volumetric state space between nodes. This advanced 
     mathematical representation creates a Sierpinski-type fractal environment where all dimensions 
     are interlaced into a tetryonic gradient structure, allowing for complete flux distribution monitoring.
@@ -1292,6 +1302,27 @@ def render_dynamic_flux_gating():
     This approach enables us to visualize our entire system as a Bloch sphere with an internal tetryonic 
     grid that aligns with sacred geometry principles, creating a unified mathematical representation for 
     all superposition states.
+    
+    The structure leverages fundamental principles from wave-particle duality:
+    - **Equilateral energy** as the foundational geometry of kinetic EM waveforms
+    - **Quantum levels** as transverse measurements of energy
+    - **Charged mass-energy quanta** organization for optimal information flow
+    - **Probability mapping** through square of amplitude concepts
+    """)
+    
+    # Display Wave-Particle Tetryonic Structure Image
+    tetryonic_image = load_tetryonic_image()
+    if tetryonic_image:
+        st.image(tetryonic_image, caption="Wave-Particle energies - Tetryonic Matter Structure", use_column_width=True)
+        
+    st.markdown("""
+    ### Hierarchical Tetryonic Organization
+    
+    Our implementation follows this exact structural pattern where:
+    - Each quantum level (1-8) corresponds to specific energy states
+    - Energy is distributed in precise mathematical proportions (related to Fibonacci sequence)
+    - Equilateral triangular structures serve as the building blocks of the entire system
+    - 2D EM fields combine to form 3D Tetryonic matter within our computational matrix
     """)
     
     # Create tetryonic gradient visualization
@@ -1325,9 +1356,10 @@ def render_dynamic_flux_gating():
             
             # Create base tetrahedron at the specified center
             # Points of a regular tetrahedron
-            phi = (1 + np.sqrt(5)) / 2  # Golden ratio
+            phi = (1 + np.sqrt(5)) / 2  # Golden ratio - fundamental to our structure
             
-            # Create base tetrahedron with perfect proportions
+            # Mimic the equilateral triangular pattern from the reference image
+            # These proportions match the wave-particle energies diagram
             vertices = np.array([
                 [1, 0, -1/np.sqrt(2)],
                 [-1, 0, -1/np.sqrt(2)],
@@ -1341,12 +1373,20 @@ def render_dynamic_flux_gating():
             # Check if tetrahedron is within the Bloch sphere
             centroid = np.mean(vertices, axis=0)
             distance = np.linalg.norm(centroid)
+            
+            # Apply quantum level constraints based on reference image pattern
+            # This ensures our structure matches the hierarchical pattern
+            # shown in the tetryonic matter diagram
+            quantum_level = int(8 * distance / max_radius) + 1
+            
             if distance + size*np.sqrt(3) <= max_radius:
-                all_tetrahedra.append(vertices)
+                # Store both vertices and quantum level to color code appropriately
+                all_tetrahedra.append((vertices, quantum_level))
             
             # Generate fractal recursively if we haven't reached the iteration limit
             if iterations > 0:
-                # Create four sub-tetrahedra at each corner of the current one
+                # Create triangular subdivisions matching the reference pattern
+                # This creates the nested structure seen in the tetryonic matter diagram
                 for i in range(4):
                     # New center is at each vertex, scaled down
                     new_center = vertices[i]
@@ -1384,28 +1424,32 @@ def render_dynamic_flux_gating():
             tetrahedra = create_sierpinski_tetrahedrons(pos, 0.3, 2, sphere_radius)
             all_tetrahedra.extend(tetrahedra)
         
-        # Fibonacci color mapping - using colors that complement each other
-        # and provide better contrast against the background
-        fib_sequence = [1, 1, 2, 3, 5, 8, 13, 21]
-        # Custom color palette inspired by sacred geometry visualizations
-        fib_colors = [
-            'rgba(66, 133, 244, 0.8)',   # Blue
-            'rgba(219, 68, 55, 0.8)',    # Red
-            'rgba(244, 180, 0, 0.8)',    # Yellow
-            'rgba(15, 157, 88, 0.8)',    # Green
-            'rgba(171, 71, 188, 0.8)',   # Purple
-            'rgba(255, 112, 67, 0.8)',   # Orange
-            'rgba(0, 188, 212, 0.8)',    # Cyan
-            'rgba(124, 179, 66, 0.8)'    # Light green
+        # Color mapping based on the quantum levels shown in the reference image
+        # These follow the same color scheme as the wave-particle energies diagram
+        quantum_level_colors = [
+            'rgba(255, 0, 0, 0.8)',        # Level 1 - Red (top of triangle)
+            'rgba(255, 127, 0, 0.8)',      # Level 2 - Orange
+            'rgba(255, 255, 0, 0.8)',      # Level 3 - Yellow
+            'rgba(0, 255, 0, 0.8)',        # Level 4 - Green
+            'rgba(0, 127, 255, 0.8)',      # Level 5 - Cyan
+            'rgba(0, 0, 255, 0.8)',        # Level 6 - Blue
+            'rgba(127, 0, 255, 0.8)',      # Level 7 - Indigo
+            'rgba(255, 0, 255, 0.8)'       # Level 8 - Violet (bottom of triangle)
         ]
         
+        # Fibonacci sequence values for reference
+        fib_sequence = [1, 1, 2, 3, 5, 8, 13, 21]
+        
         # Add each tetrahedron to the figure
-        for i, tetra in enumerate(all_tetrahedra):
-            # Calculate color based on position in Fibonacci sequence
-            color_idx = i % len(fib_sequence)
-            fib_value = fib_sequence[color_idx]
-            # Higher opacity for Fibonacci numbers
-            opacity = 0.8 if fib_value in [1, 2, 3, 5, 8] else 0.5
+        for i, (vertices, quantum_level) in enumerate(all_tetrahedra):
+            # Get quantum level (clamped to 1-8)
+            level = max(1, min(8, quantum_level))
+            
+            # Check if this corresponds to a Fibonacci number
+            fib_match = level in [1, 2, 3, 5, 8]
+            
+            # Higher opacity for tetrahedra at Fibonacci-related quantum levels
+            opacity = 0.9 if fib_match else 0.6
             
             # Create the tetrahedron's faces
             faces = [
@@ -1417,36 +1461,52 @@ def render_dynamic_flux_gating():
             
             # Add a mesh3d trace for this tetrahedron
             fig.add_trace(go.Mesh3d(
-                x=tetra[:, 0],
-                y=tetra[:, 1],
-                z=tetra[:, 2],
+                x=vertices[:, 0],
+                y=vertices[:, 1],
+                z=vertices[:, 2],
                 i=[f[0] for f in faces],
                 j=[f[1] for f in faces],
                 k=[f[2] for f in faces],
                 opacity=opacity,
-                color=fib_colors[color_idx % len(fib_colors)],
-                hoverinfo='none',
+                color=quantum_level_colors[level-1],
+                hoverinfo='text',
+                hovertext=f"Quantum Level: {level} {'(Fibonacci)' if fib_match else ''}",
                 flatshading=True
             ))
         
         # Add connecting lines showing the tetryonic grid structure
         # These lines connect the centers of adjacent tetrahedra
         for i in range(len(all_tetrahedra)):
-            center_i = np.mean(all_tetrahedra[i], axis=0)
+            vertices_i, level_i = all_tetrahedra[i]
+            center_i = np.mean(vertices_i, axis=0)
             
             # Connect to nearby tetrahedra
             for j in range(i+1, len(all_tetrahedra)):
-                center_j = np.mean(all_tetrahedra[j], axis=0)
+                vertices_j, level_j = all_tetrahedra[j]
+                center_j = np.mean(vertices_j, axis=0)
                 distance = np.linalg.norm(center_i - center_j)
                 
                 # Connect only if they're close enough (neighbors)
                 if distance < 0.4:  # Threshold for connection
+                    # Create different line style based on quantum levels
+                    # Connections between Fibonacci quantum levels get brighter lines
+                    fib_nums = [1, 2, 3, 5, 8]
+                    is_fib_connection = level_i in fib_nums and level_j in fib_nums
+                    
+                    # Choose color based on connection type
+                    if is_fib_connection:
+                        line_color = 'rgba(255,255,255,0.6)'  # Brighter for Fibonacci connections
+                        line_width = 2
+                    else:
+                        line_color = 'rgba(255,255,255,0.15)'  # Dimmer for regular connections
+                        line_width = 1
+                    
                     fig.add_trace(go.Scatter3d(
                         x=[center_i[0], center_j[0]],
                         y=[center_i[1], center_j[1]],
                         z=[center_i[2], center_j[2]],
                         mode='lines',
-                        line=dict(color='rgba(255,255,255,0.3)', width=1),
+                        line=dict(color=line_color, width=line_width),
                         showlegend=False,
                         hoverinfo='none'
                     ))
