@@ -42,6 +42,7 @@ from components.color_of_sound import render_color_of_sound  # Add Color of Soun
 from components.vortex_math_framework import render_vortex_math  # Add Vortex Math Framework component
 from components.musical_theory_framework import render_musical_theory_framework  # Add Musical Theory Framework component
 from components.numerological_matrix import render_numerological_matrix  # Add Numerological Matrix component
+from components.base11_harmonic_transitions import render_base11_harmonic_transitions  # Add Harmonic Serial Translation component
 # AI assistant removed per user request
 
 
@@ -170,6 +171,9 @@ def main():
         if st.sidebar.button("🔢 Numerological Matrix", key="nav_numerological"):
             st.session_state.active_tab = "Numerological Matrix"
             st.sidebar.info("NEW! Explore the integration of Pythagorean and Chaldean numerology into our quantum structure!")
+        if st.sidebar.button("🔄 Harmonic Serial Translation", key="nav_base11"):
+            st.session_state.active_tab = "Harmonic Serial Translation"
+            st.sidebar.info("NEW! Explore serial transitions for blending harmonic states using base-11 encoding patterns!")
 
         # System & Analysis section
         st.sidebar.markdown("### System & Analysis")
@@ -277,6 +281,8 @@ def main():
             render_musical_theory_framework()
         elif st.session_state.active_tab == "Numerological Matrix":
             render_numerological_matrix()
+        elif st.session_state.active_tab == "Harmonic Serial Translation":
+            render_base11_harmonic_transitions()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
