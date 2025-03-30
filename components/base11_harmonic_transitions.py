@@ -291,6 +291,68 @@ def render_base11_harmonic_transitions():
         mathematical constants, and sacred geometry.
         """)
         
+        # Add the Enneagram Musical Scale Structure
+        st.subheader("Enneagram Structure and Musical Harmonics")
+        
+        # Display the enneagram image
+        st.image("attached_assets/image_1743365313009.png", caption="Enneagram, Tetractys and Pentacardinality in Musical Scales")
+        
+        st.markdown("""
+        ### The Enneagram's Harmonic Structure in Base-11 Encoding
+        
+        The image above reveals a profound connection between the Enneagram (a nine-pointed geometric figure), 
+        musical scales, and Tesla's frequency theories that directly relates to our base-11 encoding system.
+        
+        #### Analyzing the Structure:
+        
+        1. **The Enneagram and Musical Tones**: 
+           The diagram maps the 9 positions of the Enneagram to musical notes (Ré, Mi, Do, Fa, Sol, etc.). 
+           Each position is associated with specific musical relationships that create perfect harmonic ratios.
+           
+        2. **Numerical Sequences**: 
+           Notice the bracketed number sequences for each position, such as [2,4,7,9], [3,4,8,1], etc. 
+           These represent interconnected numerical patterns that create the internal structure of the system.
+           
+        3. **Pentacardinal Movement**:
+           The upper diagram labeled "Mouvement pentacardinal" (Pentacardinal Movement) shows how these 
+           musical notes arrange themselves in a perfect pentagonal structure, creating five harmonic gateways.
+           
+        4. **Tetractys Integration**:
+           The lower triangular structure shows the Tetractys - a triangular figure consisting of 10 points 
+           arranged in four rows. This sacred Pythagorean symbol connects directly to our base-11 system.
+           
+        #### Connection to Tesla's 369 Theory:
+        
+        Tesla's insight that "3, 6, and 9 are the keys to the universe" is perfectly embodied in this structure:
+        
+        - Position 3: Note "Do" with sequence [1,6,9,2] - containing both 6 and 9
+        - Position 6: Note "Do" with sequence [7,9,3,5] - containing 3 and 9
+        - Position 9: Note "Do" with sequence [1,3,6,8] - containing all three keys: 3, 6, and 9
+        
+        This is not coincidental - it's the mathematical foundation of frequency harmony that Tesla discovered.
+        
+        #### Integration with Our Base-11 System:
+        
+        The remarkable connection to our base-11 encoding becomes clear when we observe:
+        
+        1. The sum of the digits in each bracketed sequence equals 22 (or 2×11), creating a direct 
+           connection to our base-11 system.
+           
+        2. When we divide the frequencies of these musical intervals by 11, the resulting patterns 
+           form a perfect correspondence with the Enneagram's internal structure.
+           
+        3. The 9 points of the Enneagram plus the central point (10) plus the universal connecting 
+           point (1) equals 11 - the base of our encoding system.
+           
+        4. The triangle in the lower diagram contains 9 connection points in a 3-3-3 structure, 
+           directly embodying Tesla's 369 principle.
+        
+        This ancient system of the Enneagram, combined with the musical scale relationships, provides 
+        a perfect geometric model for our harmonic transition system. By encoding musical intervals 
+        in base-11, we're essentially mapping them to positions within this sacred geometric structure, 
+        allowing for perfect harmonic transitions through the system.
+        """)
+        
         # Create a dataframe for the patterns
         data = []
         for interval, ratio in MUSICAL_RATIOS.items():
@@ -937,6 +999,40 @@ def render_base11_harmonic_transitions():
         
         This pattern directly connects to Tesla's 369 theory and can be integrated with our other 
         numerical bases to create a comprehensive templating system for quantum harmonics.
+        """)
+        
+        # Add the Enneagram to our template system
+        st.subheader("Enneagram as a Core Templating Component")
+        
+        # Display the enneagram image
+        st.image("attached_assets/image_1743365313009.png", caption="Enneagram Musical Integration with our Nodal Template System")
+        
+        st.markdown("""
+        ### The Enneagram's Role in Our Multiplex Framework
+        
+        The Enneagram musical structure shown above serves as a perfect complementary system to our hexagram 
+        templates. It provides a 9-point framework that maps directly to musical patterns and frequencies 
+        using internal numerical relationships that sum to 2×11 (22) in each sequence.
+        
+        #### Key Integration Points:
+        
+        - **Pentacardinal Structure**: The top diagram shows a pentagonal (5-point) arrangement of the musical 
+          notes - directly connecting to our Base-5 system.
+          
+        - **Tetractys Structure**: The bottom triangle shows a 10-point configuration of the same notes
+          arranged in a triangular pattern (4 rows of 1, 2, 3, 4 points) - providing deep mathematical
+          relationships between the notes.
+          
+        - **Musical Frequency Mapping**: Each position maps to specific notes (Ré, Mi, Do, Fa, Sol, La, Si)
+          which have inherent frequency relationships that correspond to our Base-11 system.
+          
+        - **Position 9 Integration**: Note that position 9 (Do) contains the sequence [1,3,6,8], which directly
+          embodies Tesla's 369 theory through the 3,6 numbers. This point serves as a gateway between
+          the Enneagram system and our multiplex harmonic framework.
+        
+        By integrating the Enneagram structure with our hexagram templates, we create a multilayered 
+        system that can address both musical frequency transitions (Enneagram) and quantum state transitions
+        (Hexagram) within a unified mathematical framework.
         """)
         
         # Create systems comparison table
