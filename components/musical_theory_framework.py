@@ -29,11 +29,12 @@ def render_musical_theory_framework():
         """)
         
         # Create tabs for different aspects of the musical theory framework
-        tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
+        tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
             "Chromatic Scale", 
             "Equal Temperament", 
             "Circle of Fifths", 
             "Quantum Harmonic Oscillator",
+            "Music Theory Tree",
             "Platonic Solids Integration", 
             "Torus Topology",
             "Knot Theory Integration"
@@ -67,22 +68,31 @@ def render_musical_theory_framework():
             except Exception as e:
                 st.error(f"Error in Quantum Harmonic Oscillator section: {type(e).__name__}: {str(e)}")
                 st.info("There was an error rendering this section. We're working to fix it.")
-            
+                
         with tab5:
+            try:
+                # Import here to avoid circular imports
+                from components.music_theory_tree import render_music_theory_tree_section
+                render_music_theory_tree_section()
+            except Exception as e:
+                st.error(f"Error in Music Theory Tree section: {type(e).__name__}: {str(e)}")
+                st.info("There was an error rendering this section. We're working to fix it.")
+            
+        with tab6:
             try:
                 render_platonic_solids_integration()
             except Exception as e:
                 st.error(f"Error in Platonic Solids Integration section: {type(e).__name__}: {str(e)}")
                 st.info("There was an error rendering this section. We're working to fix it.")
             
-        with tab6:
+        with tab7:
             try:
                 render_torus_topology()
             except Exception as e:
                 st.error(f"Error in Torus Topology section: {type(e).__name__}: {str(e)}")
                 st.info("There was an error rendering this section. We're working to fix it.")
             
-        with tab7:
+        with tab8:
             try:
                 render_knot_theory_integration()
             except Exception as e:
