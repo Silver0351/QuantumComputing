@@ -42,82 +42,136 @@ def render_roadmap_overview():
     Below is our comprehensive development timeline from inception to planned future enhancements.
     """)
     
-    # Create milestones data
+    # Create a simplified timeline display with HTML/CSS instead of Plotly
+    st.markdown("""
+    <style>
+    .timeline-container {
+        margin: 20px 0;
+        position: relative;
+        width: 100%;
+    }
+    .timeline-line {
+        position: absolute;
+        top: 30px;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: #ccc;
+        z-index: 1;
+    }
+    .timeline-item {
+        padding: 15px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        position: relative;
+        z-index: 2;
+    }
+    .timeline-item h4 {
+        margin: 0 0 5px 0;
+        font-size: 16px;
+    }
+    .timeline-item p {
+        margin: 0;
+        font-size: 14px;
+    }
+    .timeline-date {
+        font-weight: bold;
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+    .completed {
+        background-color: rgba(0, 204, 150, 0.2);
+        border-left: 5px solid #00CC96;
+    }
+    .current {
+        background-color: rgba(99, 110, 250, 0.2);
+        border-left: 5px solid #636EFA;
+    }
+    .future {
+        background-color: rgba(239, 85, 59, 0.2);
+        border-left: 5px solid #EF553B;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+    
+    # Define milestone data in a simpler format
     milestones = [
-        {"Task": "Base Architecture", "Start": "2024-09", "End": "2024-12", "Category": "Completed", "Description": "Core system design and initial implementation"},
-        {"Task": "Mathematical Framework Integration", "Start": "2024-11", "End": "2025-01", "Category": "Completed", "Description": "Integration of vortex mathematics, numerology, and harmonic systems"},
-        {"Task": "Holographic Storage Development", "Start": "2025-01", "End": "2025-03", "Category": "Completed", "Description": "Algorithmic hologram design with 3D tessellation"},
-        {"Task": "ESP32 Hardware Integration", "Start": "2025-02", "End": "2025-03", "Category": "Completed", "Description": "Embedded system implementation with tonal compression"},
-        {"Task": "Byzantine Network Enhancement", "Start": "2025-02", "End": "2025-04", "Category": "Current", "Description": "Fault-tolerant protocols with Chebyshev polynomials"},
-        {"Task": "Golden Ratio Stability Enhancement", "Start": "2025-03", "End": "2025-06", "Category": "Current", "Description": "Improving stability through tandem data streaming"},
-        {"Task": "Computational Efficiency Optimization", "Start": "2025-05", "End": "2025-09", "Category": "Future", "Description": "Using predictive harmonic routing for optimization"},
-        {"Task": "Self-Adaptive Parameter Optimization", "Start": "2025-06", "End": "2025-09", "Category": "Future", "Description": "Adaptive optimization through gradient systems"},
-        {"Task": "Cross-Base Integration Framework", "Start": "2025-08", "End": "2025-12", "Category": "Future", "Description": "Optimization through conversion tables between number bases"},
-        {"Task": "Advanced Feedback Architecture Design", "Start": "2025-10", "End": "2026-01", "Category": "Future", "Description": "Network feedback nodes for topological monitoring"}
+        {
+            "task": "Base Architecture", 
+            "date": "Q3-Q4 2024", 
+            "status": "completed", 
+            "description": "Core system design and initial implementation of the Quantum Harmonic Symphony Platform."
+        },
+        {
+            "task": "Mathematical Framework Integration", 
+            "date": "Q4 2024 - Q1 2025", 
+            "status": "completed", 
+            "description": "Integration of vortex mathematics, numerology, and harmonic systems into a unified framework."
+        },
+        {
+            "task": "Holographic Storage Development", 
+            "date": "Q1 2025", 
+            "status": "completed", 
+            "description": "Implementation of algorithmic hologram design with 3D tessellation for fault-tolerant storage."
+        },
+        {
+            "task": "ESP32 Hardware Integration", 
+            "date": "Q1 2025", 
+            "status": "completed", 
+            "description": "Embedded system implementation with tonal compression, achieving 400% serial transfer speedup."
+        },
+        {
+            "task": "Byzantine Network Enhancement", 
+            "date": "Q1-Q2 2025", 
+            "status": "current", 
+            "description": "Development of fault-tolerant protocols with Chebyshev polynomials for enhanced network stability."
+        },
+        {
+            "task": "Golden Ratio Stability Enhancement", 
+            "date": "Q1-Q2 2025", 
+            "status": "current", 
+            "description": "Improving stability through tandem data streaming with redundant mirroring for error correction."
+        },
+        {
+            "task": "Computational Efficiency Optimization", 
+            "date": "Q2-Q3 2025", 
+            "status": "future", 
+            "description": "Implementation of predictive harmonic routing for preemptive adaptation and self-optimization."
+        },
+        {
+            "task": "Self-Adaptive Parameter Optimization", 
+            "date": "Q2-Q3 2025", 
+            "status": "future", 
+            "description": "Development of thermal-inspired gradient descent with red/blue zones for computational optimization."
+        },
+        {
+            "task": "Cross-Base Integration Framework", 
+            "date": "Q3-Q4 2025", 
+            "status": "future", 
+            "description": "Creating conversion tables between number bases for seamless transitions and operation delegation."
+        },
+        {
+            "task": "Advanced Feedback Architecture Design", 
+            "date": "Q4 2025 - Q1 2026", 
+            "status": "future", 
+            "description": "Development of network feedback nodes for granular topological monitoring and system optimization."
+        }
     ]
     
-    # Convert to DataFrame
-    df = pd.DataFrame(milestones)
+    # Display timeline
+    timeline_html = '<div class="timeline-container"><div class="timeline-line"></div>'
     
-    # Convert date strings to datetime for better formatting
-    df["Start"] = pd.to_datetime(df["Start"])
-    df["End"] = pd.to_datetime(df["End"])
+    for milestone in milestones:
+        timeline_html += f"""
+        <div class="timeline-item {milestone['status']}">
+            <div class="timeline-date">{milestone['date']}</div>
+            <h4>{milestone['task']}</h4>
+            <p>{milestone['description']}</p>
+        </div>
+        """
     
-    # Convert to string format for display
-    df["Start_str"] = df["Start"].dt.strftime('%Y-%m')
-    df["End_str"] = df["End"].dt.strftime('%Y-%m')
-    
-    # Calculate milestone duration in days - using numpy for compatibility
-    df["Duration"] = np.array((df["End"] - df["Start"]).dt.days)
-    
-    # Create a Gantt chart with Plotly
-    fig = px.timeline(
-        df, 
-        x_start="Start", 
-        x_end="End", 
-        y="Task",
-        color="Category",
-        color_discrete_map={
-            "Completed": "#00CC96",
-            "Current": "#636EFA",
-            "Future": "#EF553B"
-        },
-        hover_data={"Description": True, "Duration": True, "Start_str": True, "End_str": True, "Start": False, "End": False}
-    )
-    
-    # Customize the layout
-    fig.update_layout(
-        title="Quantum Harmonic Symphony Development Timeline",
-        xaxis_title="Timeline",
-        yaxis_title="Development Phase",
-        legend_title="Status",
-        height=500,
-        xaxis=dict(
-            title_font=dict(size=14),
-            tickfont=dict(size=12),
-            gridcolor='rgba(230, 230, 230, 0.5)'
-        ),
-        yaxis=dict(
-            title_font=dict(size=14),
-            tickfont=dict(size=12)
-        ),
-        font=dict(
-            family="Arial, sans-serif",
-            size=12
-        ),
-        plot_bgcolor='rgba(240, 240, 240, 0.5)',
-        hoverlabel=dict(
-            bgcolor="white",
-            font_size=12,
-            font_family="Arial"
-        )
-    )
-    
-    # Add today marker
-    today = pd.to_datetime(datetime.now().strftime('%Y-%m-%d'))
-    fig.add_vline(x=today, line_width=2, line_color="black", line_dash="dash", annotation_text="Today", annotation_position="top right")
-    
-    st.plotly_chart(fig, use_container_width=True)
+    timeline_html += '</div>'
+    st.markdown(timeline_html, unsafe_allow_html=True)
     
     # Key Phases explanation
     st.subheader("Key Development Phases")
