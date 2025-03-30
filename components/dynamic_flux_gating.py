@@ -1323,12 +1323,12 @@ def render_dynamic_flux_gating():
     # Display Wave-Particle Tetryonic Structure Image
     tetryonic_image = load_tetryonic_image()
     if tetryonic_image:
-        st.image(tetryonic_image, caption="Wave-Particle energies - Tetryonic Matter Structure", use_column_width=True)
+        st.image(tetryonic_image, caption="Wave-Particle energies - Tetryonic Matter Structure", use_container_width=True)
         
     # Display Standing Wave Matter Geometry Image
     standing_wave_image = load_standing_wave_image()
     if standing_wave_image:
-        st.image(standing_wave_image, caption="Standing Wave Matter Geometry - E-M Field Interactions", use_column_width=True)
+        st.image(standing_wave_image, caption="Standing Wave Matter Geometry - E-M Field Interactions", use_container_width=True)
     
     st.markdown("""
     ### Standing Wave Matter Interactions
