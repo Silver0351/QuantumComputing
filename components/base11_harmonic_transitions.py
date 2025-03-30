@@ -1867,8 +1867,7 @@ def render_base11_harmonic_transitions():
             
         with col2:
             # Display neural network processing simulation
-            import numpy as np
-            
+            # Using already imported numpy at the top of the file
             # Simulate neural network processing with some random data
             np.random.seed(42)  # For reproducible results
             
