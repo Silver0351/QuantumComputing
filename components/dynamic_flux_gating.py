@@ -33,6 +33,16 @@ def load_tetryonic_image():
         return Image.open(image_path)
     return None
 
+def load_standing_wave_image():
+    """Load the standing wave matter geometry image"""
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    base_dir = os.path.dirname(current_dir)
+    image_path = os.path.join(base_dir, 'attached_assets', 'image_1743374752841.png')
+    
+    if os.path.exists(image_path):
+        return Image.open(image_path)
+    return None
+
 def gate_transition_function(x, gate_type=1, smoothing_factor=0.5):
     """
     Calculate the gate transition function for various gate types
@@ -1292,7 +1302,7 @@ def render_dynamic_flux_gating():
     # Tetryonic Gradient Matrix
     st.markdown("## Tetryonic Gradient Matrix")
     st.markdown("""
-    ### Wave-Particle Duality & Volumetric State Space
+    ### Wave-Particle Duality & Standing Wave Matter Geometry
     
     Building on our Fibonacci vortex gating principles, we extend our model into a complete 
     tetryonic gradient matrix that measures the volumetric state space between nodes. This advanced 
@@ -1315,7 +1325,29 @@ def render_dynamic_flux_gating():
     if tetryonic_image:
         st.image(tetryonic_image, caption="Wave-Particle energies - Tetryonic Matter Structure", use_column_width=True)
         
+    # Display Standing Wave Matter Geometry Image
+    standing_wave_image = load_standing_wave_image()
+    if standing_wave_image:
+        st.image(standing_wave_image, caption="Standing Wave Matter Geometry - E-M Field Interactions", use_column_width=True)
+    
     st.markdown("""
+    ### Standing Wave Matter Interactions
+    
+    The tetryonic structure is fundamentally based on standing wave dynamics, where:
+    
+    1. **E-M Field Interactions**: As the electric field (E) propagates outward, it interacts with 
+       magnetic field dipoles (M) at each apex, creating standing waves that form stable geometric patterns.
+       
+    2. **Energy Storage**: These interactions allow matter to store electromagnetic mass-energies 
+       in a 3D tetrahedral geometry, as shown in the diagram.
+       
+    3. **Tetryonic Formula**: The central equation 4π[ε₀μ₀][mΩv²] provides the mathematical foundation 
+       for the tetryonic structure, connecting electromagnetic constants with mass and velocity in a 
+       precise geometric relationship.
+       
+    4. **Energy Propagation**: All mass-energy propagates at the natural velocity of light, creating linear 
+       momenta relationships that define the harmonics of the system.
+    
     ### Hierarchical Tetryonic Organization
     
     Our implementation follows this exact structural pattern where:
@@ -1511,6 +1543,55 @@ def render_dynamic_flux_gating():
                         hoverinfo='none'
                     ))
         
+        # Add E-M field interactions at the vertices of tetrahedra
+        # Based on the standing wave matter geometry
+        # These represent the interaction between E field and M field dipoles
+        em_interactions = []
+        for i, (vertices, level) in enumerate(all_tetrahedra):
+            # Only show E-M interactions for key quantum levels (1,2,3,5,8)
+            if level in [1, 2, 3, 5, 8]:
+                for v in range(4):  # 4 vertices per tetrahedron
+                    # Store vertex with its quantum level
+                    em_interactions.append((vertices[v], level))
+        
+        # Add dipole vectors at the key vertices
+        for vertex, level in em_interactions:
+            # Calculate direction (outward from center)
+            dir_vector = vertex / np.linalg.norm(vertex) * 0.1
+            
+            # Different colors for E and M fields
+            e_field_color = 'rgba(255,0,0,0.7)'  # Red for E field
+            m_field_color = 'rgba(0,0,255,0.7)'  # Blue for M field
+            
+            # Add E-field vector (outward)
+            fig.add_trace(go.Scatter3d(
+                x=[vertex[0], vertex[0] + dir_vector[0]],
+                y=[vertex[1], vertex[1] + dir_vector[1]],
+                z=[vertex[2], vertex[2] + dir_vector[2]],
+                mode='lines',
+                line=dict(color=e_field_color, width=3),
+                showlegend=False,
+                hoverinfo='text',
+                hovertext=f"E-field at level {level}"
+            ))
+            
+            # Add M-field vector (perpendicular to E-field, using cross product)
+            # Create perpendicular vector using cross product with up vector
+            up_vector = np.array([0, 0, 1])
+            perp_vector = np.cross(dir_vector, up_vector)
+            perp_vector = perp_vector / np.linalg.norm(perp_vector) * 0.08
+            
+            fig.add_trace(go.Scatter3d(
+                x=[vertex[0], vertex[0] + perp_vector[0]],
+                y=[vertex[1], vertex[1] + perp_vector[1]],
+                z=[vertex[2], vertex[2] + perp_vector[2]],
+                mode='lines',
+                line=dict(color=m_field_color, width=3),
+                showlegend=False,
+                hoverinfo='text',
+                hovertext=f"M-field at level {level}"
+            ))
+        
         # Place gate nodes at strategic positions based on the tetryonic structure
         # These positions correspond to the main vertices in the tetryonic grid
         # as shown in the visualization image
@@ -1626,23 +1707,33 @@ def render_dynamic_flux_gating():
     
     The tetryonic gradient matrix is built on several key mathematical principles:
     
-    1. **Sierpinski Fractals**: The self-similar tetrahedral structure follows the pattern shown in the 
+    1. **Standing Wave Geometry (4π[ε₀μ₀][mΩv²])**: The core mathematical formula describes the relationship 
+       between electromagnetic fields, mass, and velocity in the tetryonic structure. This tetryonic equation 
+       demonstrates how charged fascia's E-field propagating outward interacts with M-field dipoles at each 
+       apex, creating stable standing wave patterns that define the geometry of matter.
+       
+    2. **Sierpinski Fractals**: The self-similar tetrahedral structure follows the pattern shown in the 
        fractal diagram, with each sub-tetrahedron representing a harmonically related state. This creates
        infinite recursion potential while maintaining mathematical coherence.
        
-    2. **Volumetric State Measurement**: Rather than just measuring the amplitude at each gate individually,
+    3. **Volumetric State Measurement**: Rather than just measuring the amplitude at each gate individually,
        this representation quantifies the volume of the state space occupied by any given superposition,
        providing a more complete picture of the system's behavior.
        
-    3. **Bloch Sphere Integration**: By embedding our tetryonic structure within a Bloch sphere framework,
+    4. **Bloch Sphere Integration**: By embedding our tetryonic structure within a Bloch sphere framework,
        we're adopting the same mathematical formalism used in quantum mechanics to represent pure quantum 
        states. This allows us to leverage the mathematical tools of quantum mechanics in our classical system.
        
-    4. **Fibonacci Transition Pathways**: The tetryonic structure highlights special transition points where
+    5. **Fibonacci Transition Pathways**: The tetryonic structure highlights special transition points where
        Fibonacci number ratios appear. These create natural "information highways" through the state space,
        where information flows with minimal energy requirements.
        
-    5. **Golden Ratio Optimization**: The entire structure inherently encodes the golden ratio through its
+    6. **E-M Field Dynamics**: At each vertex of our tetrahedral structure, we model the interaction between 
+       electric (E) and magnetic (M) fields. These interactions create standing wave patterns that define the 
+       stable energy states of our system, mirroring the process through which 2D EM fields combine to form 
+       3D tetryonic matter.
+       
+    7. **Golden Ratio Optimization**: The entire structure inherently encodes the golden ratio through its
        Fibonacci relationships, creating naturally stable configurations throughout the state space.
     """)
     
