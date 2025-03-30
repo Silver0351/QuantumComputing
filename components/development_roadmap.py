@@ -110,7 +110,7 @@ def render_roadmap_overview():
     )
     
     # Add today marker
-    today = datetime.now()
+    today = pd.to_datetime(datetime.now().strftime('%Y-%m-%d'))
     fig.add_vline(x=today, line_width=2, line_color="black", line_dash="dash", annotation_text="Today", annotation_position="top right")
     
     st.plotly_chart(fig, use_container_width=True)
