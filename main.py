@@ -94,9 +94,9 @@ def render_home():
     # Main visualization - could be replaced with an actual visualization
     col_viz1, col_viz2 = st.columns([1, 1])
     with col_viz1:
-        st.image("attached_assets/image_1743365313009.png", caption="Integrated Vortex-Harmonic Architecture", use_column_width=True)
+        st.image("attached_assets/image_1743365313009.png", caption="Integrated Vortex-Harmonic Architecture", use_container_width=True)
     with col_viz2:
-        st.image("attached_assets/image_1743364023809.png", caption="5-Layer Hierarchical Framework", use_column_width=True)
+        st.image("attached_assets/image_1743364023809.png", caption="5-Layer Hierarchical Framework", use_container_width=True)
 
     # Technological capabilities section
     st.markdown("""
