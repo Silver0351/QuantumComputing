@@ -1797,11 +1797,19 @@ def render_dynamic_flux_gating():
     
     st.info(wave_desc)
     
-    # Create a visualization frame to show the real-time animation
+    # Create visualization options
     st.subheader("Ferrofluid Tetryonic Visualization")
     
-    # Add code for dynamic visualization based on parameters
+    # Add a visualization selector
+    view_option = st.radio(
+        "Select visualization type:",
+        ["3D Ferrofluid Model", "2D Standing Wave Pattern"],
+        horizontal=True
+    )
+    
+    # Function for 3D visualization
     def create_dynamic_ferrofluid_visualization():
+        """3D ferrofluid visualization responding to harmonic parameters"""
         """Generate a dynamic ferrofluid-like visualization responding to harmonic parameters"""
         # Create an empty figure
         fig = go.Figure()
@@ -2188,27 +2196,441 @@ def render_dynamic_flux_gating():
         
         return fig
     
-    # Display the ferrofluid visualization
-    st.plotly_chart(create_dynamic_ferrofluid_visualization(), use_container_width=True)
+    # Create 2D standing wave visualization
+    def create_2d_standing_wave_visualization():
+        """2D visualization of standing wave patterns and their relation to ferrofluid/tetryonic structure"""
+        # Create figure
+        fig = go.Figure()
+        
+        # Get current parameter values
+        freq = base_frequency
+        ratio = harmonic_ratio
+        res = resonance_factor
+        mag = magnetic_influence
+        
+        # Create a circular boundary (representing a 2D slice of our sphere)
+        # This is similar to the structure in the reference image
+        theta = np.linspace(0, 2*np.pi, 100)
+        x_circle = np.cos(theta)
+        y_circle = np.sin(theta)
+        
+        # Add circle boundary
+        fig.add_trace(go.Scatter(
+            x=x_circle, 
+            y=y_circle,
+            mode='lines',
+            line=dict(color='rgba(150,150,200,0.3)', width=1),
+            fill='toself',
+            fillcolor='rgba(50,50,80,0.1)',
+            hoverinfo='none'
+        ))
+        
+        # Create seed points (nodes) where standing waves meet
+        # Number based on parameters (more at higher frequencies)
+        num_seed_points = int(8 + freq * 2 + mag * 3)
+        seed_points = []
+        
+        # Create more organized seed points using resonance patterns
+        # For resonant standing waves, nodes appear at specific angular intervals
+        for i in range(num_seed_points):
+            # Angular position
+            if wave_type == "Standing Wave":
+                # Regular angular spacing with slight perturbation
+                angular_pos = i * (2*np.pi / num_seed_points) + np.sin(i * ratio) * 0.2
+            elif wave_type == "Fibonacci Spiral":
+                # Fibonacci spiral pattern
+                angular_pos = i * (2*np.pi / 1.618)
+            elif wave_type == "Tetryonic Resonance":
+                # Tetryonic pattern - groups of 3
+                group = i // 3
+                pos_in_group = i % 3
+                angular_pos = group * (2*np.pi / (num_seed_points//3 + 1)) + pos_in_group * (2*np.pi/9)
+            else:  # Golden Ratio Harmonic
+                # Golden ratio spacing
+                golden_ratio = 1.618033988749895
+                angular_pos = i * (2*np.pi / golden_ratio)
+            
+            # Radial position (some nodes closer to center, some at edge)
+            if wave_type == "Standing Wave":
+                # Sinusoidal radial variation
+                radial_pos = 0.3 + 0.65 * abs(np.sin(i * ratio))
+            elif wave_type == "Fibonacci Spiral":
+                # Spiral pattern
+                radial_pos = 0.3 + (i / num_seed_points) * 0.6
+            elif wave_type == "Tetryonic Resonance":
+                # Tetryonic pattern - triangular arrangements
+                # These variables are already defined for this wave type
+                radial_pos = 0.4 + 0.3 * (pos_in_group == 0)  # Outer point if pos_in_group == 0
+                if pos_in_group > 0:
+                    radial_pos += np.sin(group * ratio) * 0.2  # Vary inner points
+            else:  # Golden Ratio
+                # More complex pattern using golden ratio constant
+                golden_ratio = 1.618033988749895  # Define here as well for clarity
+                radial_pos = 0.4 + 0.5 * abs(np.cos(i * np.pi / golden_ratio))
+            
+            # Convert to cartesian coordinates
+            x = radial_pos * np.cos(angular_pos)
+            y = radial_pos * np.sin(angular_pos)
+            
+            # Add seed point
+            seed_points.append((x, y))
+        
+        # Add seed points as nodes (intersection of standing waves)
+        x_seeds = [p[0] for p in seed_points]
+        y_seeds = [p[1] for p in seed_points]
+        
+        # Create node colors based on position
+        node_colors = []
+        for i, (x, y) in enumerate(seed_points):
+            # Color based on position and wave type
+            if wave_type == "Standing Wave":
+                h = (np.sin(x * freq) + np.cos(y * freq)) / 2
+            elif wave_type == "Fibonacci Spiral":
+                h = ((i / num_seed_points) + np.sqrt(x**2 + y**2)) / 2
+            elif wave_type == "Tetryonic Resonance":
+                h = (i % 3) / 3 + np.sin(np.sqrt(x**2 + y**2) * np.pi) / 3
+            else:  # Golden Ratio
+                h = (np.sin(x * ratio) + np.cos(y / ratio)) / 2
+            
+            # Normalize
+            h = (h + 1) / 2  # Convert from [-1,1] to [0,1]
+            
+            # Create color from h value (similar to the 3D visualization)
+            r = min(1.0, max(0.0, h * 2))
+            g = min(1.0, max(0.0, 1.0 - abs(h - 0.5) * 2))
+            b = min(1.0, max(0.0, (1.0 - h) * 2))
+            
+            node_colors.append(f'rgba({int(r*255)},{int(g*255)},{int(b*255)},0.8)')
+        
+        # Add nodes
+        fig.add_trace(go.Scatter(
+            x=x_seeds,
+            y=y_seeds,
+            mode='markers',
+            marker=dict(
+                size=10,
+                color=node_colors,
+                symbol='circle',
+                line=dict(color='white', width=1)
+            ),
+            hoverinfo='text',
+            hovertext=['Node ' + str(i+1) for i in range(len(seed_points))]
+        ))
+        
+        # Add E-M field vectors at seed points
+        for i, (x, y) in enumerate(seed_points):
+            # E-field vector (outward from center)
+            angle = np.arctan2(y, x)
+            
+            # E-field magnitude based on distance from center
+            e_mag = 0.15 + 0.1 * np.sqrt(x**2 + y**2)
+            
+            e_dx = e_mag * np.cos(angle)
+            e_dy = e_mag * np.sin(angle)
+            
+            # M-field vector (perpendicular to E-field)
+            m_dx = e_mag * 0.8 * np.cos(angle + np.pi/2)
+            m_dy = e_mag * 0.8 * np.sin(angle + np.pi/2)
+            
+            # Add E-field vector (red)
+            fig.add_trace(go.Scatter(
+                x=[x, x + e_dx],
+                y=[y, y + e_dy],
+                mode='lines',
+                line=dict(color='rgba(255,0,0,0.8)', width=2),
+                showlegend=i == 0,
+                name='E-field'
+            ))
+            
+            # Add M-field vector (blue)
+            fig.add_trace(go.Scatter(
+                x=[x, x + m_dx],
+                y=[y, y + m_dy],
+                mode='lines',
+                line=dict(color='rgba(0,0,255,0.8)', width=2),
+                showlegend=i == 0,
+                name='M-field' 
+            ))
+        
+        # Create particle clusters for each seed point (similar to ferrofluid spikes)
+        all_clusters = []
+        
+        for i, (seed_x, seed_y) in enumerate(seed_points):
+            # Number of particles in this cluster
+            num_particles = np.random.randint(5, 12)
+            
+            # Direction from center to seed
+            angle = np.arctan2(seed_y, seed_x)
+            
+            # Create cluster along the E-field direction
+            particles = []
+            
+            # Tip particle (furthest out)
+            tip_x = seed_x + np.cos(angle) * (0.08 + 0.1 * mag)
+            tip_y = seed_y + np.sin(angle) * (0.08 + 0.1 * mag)
+            
+            # Add tip to particles
+            particles.append((tip_x, tip_y, 'tip'))
+            
+            # Add more particles toward the seed point
+            for j in range(num_particles-1):
+                # Position interpolated between tip and seed, with some randomness
+                t = (j+1) / num_particles  # interpolation parameter
+                
+                # More particles closer to the seed
+                t = t**0.7
+                
+                px = tip_x * (1-t) + seed_x * t + np.random.normal(0, 0.02)
+                py = tip_y * (1-t) + seed_y * t + np.random.normal(0, 0.02)
+                
+                # Add particle
+                particles.append((px, py, 'normal'))
+            
+            # Add cluster to all clusters
+            all_clusters.append({
+                'seed': (seed_x, seed_y),
+                'particles': particles
+            })
+        
+        # Add all particles
+        all_particle_x = []
+        all_particle_y = []
+        all_particle_colors = []
+        all_particle_sizes = []
+        
+        for cluster in all_clusters:
+            seed_x, seed_y = cluster['seed']
+            
+            for px, py, ptype in cluster['particles']:
+                all_particle_x.append(px)
+                all_particle_y.append(py)
+                
+                # Color based on position and type
+                dist = np.sqrt((px - seed_x)**2 + (py - seed_y)**2)
+                angle = np.arctan2(py, px)
+                
+                # Hue based on angle and distance
+                if wave_type == "Standing Wave":
+                    h = (np.sin(angle * ratio) + np.cos(dist * freq)) / 2
+                elif wave_type == "Fibonacci Spiral":
+                    h = ((angle / (2*np.pi)) + dist) / 2
+                elif wave_type == "Tetryonic Resonance":
+                    h = (dist * 2 + np.sin(angle * 3)) / 3
+                else:  # Golden Ratio
+                    golden_ratio = 1.618033988749895
+                    h = (angle / (2*np.pi) * golden_ratio) % 1.0
+                
+                # Normalize
+                h = (h + 1) / 2  # Convert from [-1,1] to [0,1]
+                
+                # Create color
+                r = min(1.0, max(0.0, h * 2))
+                g = min(1.0, max(0.0, 1.0 - abs(h - 0.5) * 2))
+                b = min(1.0, max(0.0, (1.0 - h) * 2))
+                
+                color = f'rgba({int(r*255)},{int(g*255)},{int(b*255)},0.8)'
+                all_particle_colors.append(color)
+                
+                # Size based on type
+                size = 8 if ptype == 'tip' else 6
+                all_particle_sizes.append(size)
+        
+        # Add particles
+        fig.add_trace(go.Scatter(
+            x=all_particle_x,
+            y=all_particle_y,
+            mode='markers',
+            marker=dict(
+                size=all_particle_sizes,
+                color=all_particle_colors,
+                line=dict(color='white', width=0.5)
+            ),
+            name='Particles',
+            showlegend=False,
+            hoverinfo='none'
+        ))
+        
+        # Add connections between particles to show spike formation
+        # We'll connect each particle to its seed and tip
+        for cluster_idx, cluster in enumerate(all_clusters):
+            seed_x, seed_y = cluster['seed']
+            particles = cluster['particles']
+            
+            # Find tip
+            tip_x, tip_y, _ = particles[0]  # First particle is the tip
+            
+            # Connect each particle to either seed or tip
+            for px, py, ptype in particles[1:]:  # Skip tip
+                # Decide whether to connect to seed or tip
+                connect_to_tip = np.random.random() < 0.7  # 70% to tip
+                
+                if connect_to_tip:
+                    # Connect to tip
+                    fig.add_trace(go.Scatter(
+                        x=[px, tip_x],
+                        y=[py, tip_y],
+                        mode='lines',
+                        line=dict(
+                            color='rgba(255,255,255,0.3)',
+                            width=1
+                        ),
+                        showlegend=False,
+                        hoverinfo='none'
+                    ))
+                else:
+                    # Connect to seed
+                    fig.add_trace(go.Scatter(
+                        x=[px, seed_x],
+                        y=[py, seed_y],
+                        mode='lines',
+                        line=dict(
+                            color='rgba(255,255,255,0.2)',
+                            width=0.5
+                        ),
+                        showlegend=False,
+                        hoverinfo='none'
+                    ))
+        
+        # Add standing wave patterns
+        # For visualization, we'll show wave fronts as concentric circles and radial lines
+        
+        # 1. Radial standing waves
+        num_radials = int(freq * 2)
+        for i in range(num_radials):
+            angle = i * (2*np.pi / num_radials)
+            
+            # Create a dashed line from center outward
+            r_vals = np.linspace(0, 1, 100)
+            x_vals = r_vals * np.cos(angle)
+            y_vals = r_vals * np.sin(angle)
+            
+            # Add radial wave line
+            fig.add_trace(go.Scatter(
+                x=x_vals,
+                y=y_vals,
+                mode='lines',
+                line=dict(
+                    color='rgba(100,100,255,0.2)',
+                    width=1,
+                    dash='dot'
+                ),
+                showlegend=i==0,
+                name='Radial Waves',
+                hoverinfo='none'
+            ))
+        
+        # 2. Circular standing waves
+        num_circles = int(freq * 1.5)
+        for i in range(1, num_circles + 1):
+            radius = i / (num_circles + 1)
+            
+            # Create circle points
+            theta = np.linspace(0, 2*np.pi, 100)
+            x_circ = radius * np.cos(theta)
+            y_circ = radius * np.sin(theta)
+            
+            # Add circular wave
+            fig.add_trace(go.Scatter(
+                x=x_circ,
+                y=y_circ,
+                mode='lines',
+                line=dict(
+                    color='rgba(100,255,100,0.2)',
+                    width=1,
+                    dash='dot'
+                ),
+                showlegend=i==1,
+                name='Circular Waves',
+                hoverinfo='none'
+            ))
+        
+        # Update layout
+        fig.update_layout(
+            title="2D Tetryonic Standing Wave Pattern",
+            paper_bgcolor='rgba(0,0,0,1)',
+            plot_bgcolor='rgba(0,0,0,1)',
+            xaxis=dict(
+                showticklabels=False,
+                showgrid=False,
+                zeroline=False,
+                showline=False,
+                range=[-1.2, 1.2]
+            ),
+            yaxis=dict(
+                showticklabels=False,
+                showgrid=False,
+                zeroline=False,
+                showline=False,
+                range=[-1.2, 1.2],
+                scaleanchor="x",
+                scaleratio=1
+            ),
+            width=800,
+            height=800,
+            margin=dict(l=0, r=0, t=50, b=0),
+            legend=dict(
+                x=1,
+                y=1,
+                bgcolor="rgba(0,0,0,0.5)",
+                bordercolor="rgba(255,255,255,0.2)"
+            )
+        )
+        
+        return fig
+    
+    # Display the appropriate visualization based on user selection
+    if view_option == "3D Ferrofluid Model":
+        st.plotly_chart(create_dynamic_ferrofluid_visualization(), use_container_width=True)
+    else:  # 2D Standing Wave Pattern
+        st.plotly_chart(create_2d_standing_wave_visualization(), use_container_width=True)
     
     # Explanation of the visualization
-    st.markdown("""
-    ### How It Works
-    
-    The ferrofluid-like visualization responds to harmonic parameters just like a real ferrofluid 
-    responds to magnetic fields. Key aspects of this visualization:
-    
-    1. **Particles** represent energy quanta that arrange themselves according to harmonic resonances
-    
-    2. **Connections** form between particles in harmonic resonance, creating fluid-like threads
-    
-    3. **E-M Field Vectors** show the direction of electric and magnetic field influence
-    
-    4. **Colors** represent the harmonic state of each particle and connection
-    
-    5. **Motion** (in a fully animated version) would show how the structure morphs in response to 
-       changing harmonic parameters
-    """)
+    if view_option == "3D Ferrofluid Model":
+        st.markdown("""
+        ### How It Works: 3D Ferrofluid Model
+        
+        The ferrofluid-like visualization responds to harmonic parameters just like a real ferrofluid 
+        responds to magnetic fields. Key aspects of this visualization:
+        
+        1. **Particles** represent energy quanta that arrange themselves according to harmonic resonances
+        
+        2. **Connections** form between particles in harmonic resonance, creating fluid-like threads
+        
+        3. **E-M Field Vectors** show the direction of electric and magnetic field influence
+        
+        4. **Colors** represent the harmonic state of each particle and connection
+        
+        5. **Ferrofluid Spikes** form along the E-M field lines, just as real ferrofluid forms spikes 
+           in response to magnetic fields
+        
+        6. **Motion** (in a fully animated version) would show how the structure morphs in response to 
+           changing harmonic parameters
+        """)
+    else:
+        st.markdown("""
+        ### How It Works: 2D Standing Wave Pattern
+        
+        The 2D visualization illustrates the standing wave patterns that form within the tetryonic system.
+        Key aspects of this representation:
+        
+        1. **Standing Waves** are shown as dashed circular and radial lines, representing the wave 
+           interference patterns that create stable nodes
+        
+        2. **Node Points** (larger colored dots) occur at the intersections of standing waves, representing
+           stable energy states where constructive interference creates energy maxima
+        
+        3. **E-M Field Vectors** (red and blue arrows) show the electric and magnetic field directions at each node,
+           demonstrating the perpendicular relationship between these fields
+        
+        4. **Particle Clusters** form around nodes, showing how matter organizes itself in response to the 
+           underlying standing wave patterns
+        
+        5. **Spike Formations** extending from nodes demonstrate how the standing wave patterns create
+           directional structures similar to ferrofluid spikes
+        
+        This 2D representation makes it easier to visualize the relationship between standing waves and the 
+        resulting matter distributions in the tetryonic structure.
+        """)
     
     # Note about animation
     st.info("""
