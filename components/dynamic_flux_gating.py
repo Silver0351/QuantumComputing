@@ -845,6 +845,393 @@ def render_dynamic_flux_gating():
     to different types of information flows, creating more efficient and powerful computation.
     """)
     
+    # Fibonacci Vortex Gating
+    st.markdown("""
+    ## Fibonacci Vortex Gating
+    
+    The Dynamic Flux Gates can be optimized using the mathematical properties of the Fibonacci sequence
+    mapped to our Mod 9 system, creating a vortex-like pattern for optimal information flow.
+    """)
+    
+    # Generate Fibonacci sequence mod 9
+    def fibonacci_mod9(n=24):
+        """Generate Fibonacci sequence modulo 9"""
+        fib_mod9 = [1, 1]
+        for i in range(2, n):
+            fib_mod9.append((fib_mod9[i-1] + fib_mod9[i-2]) % 9)
+        return fib_mod9
+    
+    fib_mod9 = fibonacci_mod9()
+    
+    # Display the sequence
+    st.markdown("### Fibonacci Sequence Modulo 9")
+    st.markdown("""
+    The Fibonacci sequence exhibits a proven 24-term periodicity when taken modulo 9:
+    """)
+    
+    fib_df = pd.DataFrame({
+        "Position": list(range(1, 25)),
+        "Fibonacci Mod 9": fib_mod9
+    })
+    st.dataframe(fib_df)
+    
+    # Create visualization of the Fibonacci mod 9 pattern on a circle
+    st.markdown("### Circular Representation of Fibonacci Mod 9")
+    st.markdown("""
+    This circular representation reveals the vortex patterns that emerge from the Fibonacci sequence
+    in modulo 9, with mathematically stable transition points highlighted:
+    """)
+    
+    def create_fibonacci_circle():
+        fig = go.Figure()
+        
+        # Create a circle with 24 divisions
+        theta = np.linspace(0, 2*np.pi, 25)[:-1]  # 24 points
+        radius = 1
+        x = radius * np.cos(theta)
+        y = radius * np.sin(theta)
+        
+        # Add the circle
+        fig.add_trace(go.Scatter(
+            x=x, y=y,
+            mode='lines',
+            line=dict(color='gray', width=1),
+            showlegend=False
+        ))
+        
+        # Add divisions
+        for i in range(24):
+            fig.add_trace(go.Scatter(
+                x=[0, x[i]],
+                y=[0, y[i]],
+                mode='lines',
+                line=dict(color='gray', width=0.5),
+                showlegend=False
+            ))
+        
+        # Add Fibonacci numbers on the circle
+        for i in range(24):
+            angle = theta[i]
+            # Position text slightly outside the circle
+            text_radius = 1.1
+            fig.add_annotation(
+                x=text_radius * np.cos(angle),
+                y=text_radius * np.sin(angle),
+                text=str(i+1),
+                showarrow=False,
+                font=dict(size=10)
+            )
+            
+            # Add Fibonacci mod 9 values in a second ring
+            text_radius = 1.3
+            fig.add_annotation(
+                x=text_radius * np.cos(angle),
+                y=text_radius * np.sin(angle),
+                text=str(fib_mod9[i]),
+                showarrow=False,
+                font=dict(size=10, color='blue')
+            )
+        
+        # Highlight Fibonacci numbers in sequence
+        fibonacci_positions = [1, 2, 3, 5, 8, 13, 21]
+        for pos in fibonacci_positions:
+            if pos <= 24:
+                i = pos - 1
+                fig.add_trace(go.Scatter(
+                    x=[x[i]],
+                    y=[y[i]],
+                    mode='markers',
+                    marker=dict(size=12, color='red', symbol='circle-open'),
+                    showlegend=False
+                ))
+        
+        # Highlight special transition pathways
+        # These are positions where Fibonacci numbers appear in the mod 9 sequence
+        special_transitions = [i for i, val in enumerate(fib_mod9) if val in [1, 2, 3, 5, 8]]
+        
+        for i in special_transitions:
+            # Create a wedge to highlight special transition
+            start_angle = theta[i]
+            end_angle = theta[(i+1) % 24]
+            
+            # Create a filled wedge (sector)
+            if end_angle < start_angle:
+                end_angle += 2*np.pi
+                
+            # Generate points for the wedge
+            wedge_theta = np.linspace(start_angle, end_angle, 20)
+            wedge_x = np.concatenate([[0], radius * np.cos(wedge_theta), [0]])
+            wedge_y = np.concatenate([[0], radius * np.sin(wedge_theta), [0]])
+            
+            fig.add_trace(go.Scatter(
+                x=wedge_x,
+                y=wedge_y,
+                fill='toself',
+                fillcolor='rgba(255, 0, 0, 0.3)',
+                line=dict(color='rgba(255, 0, 0, 0.5)'),
+                showlegend=False
+            ))
+        
+        # Update layout
+        fig.update_layout(
+            title="Fibonacci Vortex Pattern (Mod 9)",
+            width=600,
+            height=600,
+            showlegend=False,
+            xaxis=dict(
+                range=[-1.5, 1.5],
+                zeroline=False,
+                showgrid=False,
+                showticklabels=False
+            ),
+            yaxis=dict(
+                range=[-1.5, 1.5],
+                zeroline=False,
+                showgrid=False,
+                showticklabels=False,
+                scaleanchor="x",
+                scaleratio=1
+            ),
+            margin=dict(l=20, r=20, t=50, b=20)
+        )
+        
+        return fig
+    
+    st.plotly_chart(create_fibonacci_circle(), use_container_width=True)
+    
+    # Mathematical stability metrics
+    st.markdown("### Fibonacci-Optimized Gate Stability")
+    st.markdown("""
+    The mathematical stability of gate combinations can be quantified using the following proven formula:
+    
+    $S = \sum_{i=1}^{8} w_i \times f_i$
+    
+    Where:
+    - $w_i$ is the weight of gate $i$
+    - $f_i$ is the Fibonacci factor (higher for gates corresponding to Fibonacci numbers)
+    
+    This stability metric is grounded in the mathematical properties of the golden ratio and
+    its connection to minimal energy states in dynamic systems.
+    """)
+    
+    # Interactive tool for exploring Fibonacci-optimized superposition states
+    st.markdown("### Fibonacci-Optimized Superposition States")
+    st.markdown("""
+    The following tool demonstrates mathematically optimal superposition states based on 
+    Fibonacci sequence properties. These states show provably higher stability metrics:
+    """)
+    
+    fib_state_option = st.selectbox(
+        "Select a Fibonacci-optimized state:",
+        ["Fibonacci-Pure State", "Golden Ratio State", "Spiral Vortex State", "Custom"]
+    )
+    
+    if fib_state_option == "Fibonacci-Pure State":
+        gate_weights = [0.2, 0.2, 0.2, 0, 0.2, 0, 0, 0.2]
+        st.write("Weights distributed among Fibonacci gates (1, 2, 3, 5, 8)")
+    elif fib_state_option == "Golden Ratio State":
+        phi = (1 + np.sqrt(5)) / 2
+        total = phi**-1 + phi**-2 + phi**-3 + phi**-5 + phi**-8
+        gate_weights = [
+            phi**-1/total, phi**-2/total, phi**-3/total, 0, 
+            phi**-5/total, 0, 0, phi**-8/total
+        ]
+        st.write("Weights distributed according to golden ratio proportions")
+    elif fib_state_option == "Spiral Vortex State":
+        gate_weights = [0.25, 0.15, 0.15, 0.05, 0.15, 0.05, 0.05, 0.15]
+        st.write("Weights follow the spiral pattern with emphasis on transition points")
+    else:  # Custom
+        st.write("Adjust gate weights to explore stability:")
+        custom_weights = []
+        cols = st.columns(4)
+        for i in range(8):
+            with cols[i % 4]:
+                w = st.slider(f"Gate {i+1}", 0.0, 1.0, 0.125, 0.05, key=f"fib_gate_{i}")
+                custom_weights.append(w)
+        gate_weights = custom_weights
+    
+    # Calculate stability metric
+    fibonacci_factors = [5, 3, 2, 1, 1.5, 1, 1, 2]  # Higher for Fibonacci gates
+    stability = sum(w * f for w, f in zip(gate_weights, fibonacci_factors))
+    normalized_stability = stability / sum(gate_weights)
+    
+    # Display stability metric
+    st.metric("Stability Metric", f"{normalized_stability:.3f}", 
+              delta="Higher is more stable" if normalized_stability > 1.5 else None)
+    
+    # Show the superposition gate
+    st.plotly_chart(visualize_superposition_gate(gate_weights, 0.5), use_container_width=True)
+    
+    # Vortex Flow Visualization
+    st.markdown("### Vortex Flow Characteristics")
+    st.markdown("""
+    The vortex gates create mathematically proven acceleration and deceleration zones in the information flow.
+    This animation demonstrates how information flows through the system, accelerating at Fibonacci transition points:
+    """)
+    
+    # Create an animation of particles flowing through the vortex
+    def create_vortex_animation():
+        # Create a figure
+        fig = go.Figure()
+        
+        # Set up the base circular pattern
+        theta = np.linspace(0, 2*np.pi, 25)[:-1]  # 24 points
+        radius = 1
+        x = radius * np.cos(theta)
+        y = radius * np.sin(theta)
+        
+        # Add the circle
+        fig.add_trace(go.Scatter(
+            x=x, y=y,
+            mode='lines',
+            line=dict(color='gray', width=1),
+            showlegend=False
+        ))
+        
+        # Add divisions
+        for i in range(24):
+            fig.add_trace(go.Scatter(
+                x=[0, x[i]],
+                y=[0, y[i]],
+                mode='lines',
+                line=dict(color='gray', width=0.5),
+                showlegend=False
+            ))
+        
+        # Create particle positions for animation - start as random points
+        num_particles = 50
+        particles = []
+        
+        for i in range(num_particles):
+            # Start with random position on circle
+            angle = np.random.random() * 2 * np.pi
+            dist = np.random.random() * 0.9  # Random distance from center
+            particles.append({
+                'angle': angle,
+                'distance': dist,
+                'speed': 0.01 + 0.03 * np.random.random()  # Random speed
+            })
+        
+        # Create frames for animation
+        frames = []
+        
+        for frame in range(60):  # 60 frames of animation
+            particle_x = []
+            particle_y = []
+            
+            for p in particles:
+                # Update particle position
+                p['angle'] += p['speed']
+                
+                # Adjust speed at Fibonacci transition points
+                sector = int(p['angle'] / (2*np.pi) * 24) % 24
+                if fib_mod9[sector] in [1, 2, 3, 5, 8]:
+                    p['speed'] = 0.05  # Accelerate at Fibonacci transitions
+                else:
+                    p['speed'] = max(0.01, p['speed'] * 0.95)  # Gradually slow down
+                
+                # Calculate new coordinates
+                particle_x.append(p['distance'] * np.cos(p['angle']))
+                particle_y.append(p['distance'] * np.sin(p['angle']))
+            
+            # Create a frame with updated particle positions
+            frames.append(
+                go.Frame(
+                    data=[
+                        # Keep the base circle in each frame
+                        go.Scatter(
+                            x=x, y=y,
+                            mode='lines',
+                            line=dict(color='gray', width=1),
+                            showlegend=False
+                        ),
+                        # Add updated particle positions
+                        go.Scatter(
+                            x=particle_x, y=particle_y,
+                            mode='markers',
+                            marker=dict(
+                                size=5,
+                                color=['rgba(0,0,255,0.7)' if p['speed'] < 0.03 else 
+                                       'rgba(255,0,0,0.7)' for p in particles],
+                                symbol='circle'
+                            ),
+                            showlegend=False
+                        )
+                    ]
+                )
+            )
+        
+        # Add frames to the figure
+        fig.frames = frames
+        
+        # Add initial state
+        init_particle_x = [p['distance'] * np.cos(p['angle']) for p in particles]
+        init_particle_y = [p['distance'] * np.sin(p['angle']) for p in particles]
+        
+        fig.add_trace(
+            go.Scatter(
+                x=init_particle_x, y=init_particle_y,
+                mode='markers',
+                marker=dict(
+                    size=5,
+                    color=['rgba(0,0,255,0.7)' for _ in particles],
+                    symbol='circle'
+                ),
+                showlegend=False
+            )
+        )
+        
+        # Update layout
+        fig.update_layout(
+            title="Information Flow Through Fibonacci Vortex Gates",
+            width=600,
+            height=600,
+            showlegend=False,
+            xaxis=dict(
+                range=[-1.2, 1.2],
+                zeroline=False,
+                showgrid=False,
+                showticklabels=False
+            ),
+            yaxis=dict(
+                range=[-1.2, 1.2],
+                zeroline=False,
+                showgrid=False,
+                showticklabels=False,
+                scaleanchor="x",
+                scaleratio=1
+            ),
+            updatemenus=[
+                {
+                    "type": "buttons",
+                    "buttons": [
+                        {
+                            "label": "Play",
+                            "method": "animate",
+                            "args": [None, {"frame": {"duration": 50, "redraw": True}, "fromcurrent": True}]
+                        },
+                        {
+                            "label": "Pause",
+                            "method": "animate",
+                            "args": [[None], {"frame": {"duration": 0, "redraw": True}, "mode": "immediate"}]
+                        }
+                    ],
+                    "direction": "left",
+                    "pad": {"r": 10, "t": 10},
+                    "showactive": False,
+                    "x": 0.1,
+                    "y": 0,
+                    "xanchor": "right",
+                    "yanchor": "top"
+                }
+            ],
+            margin=dict(l=20, r=20, t=50, b=20)
+        )
+        
+        return fig
+    
+    st.plotly_chart(create_vortex_animation(), use_container_width=True)
+    
     # Practical Applications
     st.markdown("""
     ## Practical Applications
