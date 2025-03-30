@@ -1433,12 +1433,12 @@ def render_standing_wave_harmonic_coherence():
             from PIL import Image
             
             # Path to the image in the attached_assets directory
-            image_path = "attached_assets/image_1743330909339.png"
+            image_path = "attached_assets/image_1743329152581.png"
             
             # Check if the image exists
             if os.path.exists(image_path):
                 image = Image.open(image_path)
-                st.image(image, caption="Standing Wave Harmonics", use_container_width=True)
+                st.image(image, caption="Standing Wave Patterns with Node/Antinode Distribution", use_container_width=True)
             else:
                 st.error("Image not found: Standing Wave Patterns image")
                 
@@ -1446,10 +1446,10 @@ def render_standing_wave_harmonic_coherence():
             st.markdown("""
             ### Node Distributions
             
-            As shown in the information box above:
-            - Standing waves form at specific frequencies that are integral multiples of the fundamental frequency
-            - When two waves of equal amplitude and frequency travel in opposite directions, they create nodes and antinodes
-            - The table shows how pipe length, wavelength, and frequency are related in standing wave systems
+            In the visualization above:
+            - The red points represent **nodes** (zero amplitude)
+            - The blue regions show **antinodes** (maximum amplitude)
+            - The patterns demonstrate how multiple standing waves create complex interference patterns
             
             These standing wave patterns correspond directly to our quantum topology node distributions.
             """)
@@ -1547,28 +1547,30 @@ def render_standing_wave_harmonic_coherence():
     
     with col6:
         try:
-            # Display the Wave Multiplexing Diagram
+            # Display the Wave Multiplexing Diagram with the updated image
             import os
             from PIL import Image
             
             # Path to the image in the attached_assets directory
-            image_path = "attached_assets/image_1743330219883.png"
+            image_path = "attached_assets/image_1743330909339.png"
             
             # Check if the image exists
             if os.path.exists(image_path):
                 image = Image.open(image_path)
-                st.image(image, caption="Wave Multiplexing Techniques in Quantum Systems", use_container_width=True)
+                st.image(image, caption="Standing Wave Harmonics", use_container_width=True)
             else:
-                st.error("Image not found: Wave Multiplexing image")
+                st.error("Image not found: Standing Wave Harmonics image")
                 
             # Additional explanation
             st.markdown("""
-            ### Multiplexing Hierarchy
+            ### Standing Wave Harmonics
             
-            The diagram illustrates how different multiplexing techniques can be combined hierarchically to create
-            an exponentially expanding information capacity, with each layer building upon the previous one.
+            As shown in the information box above:
+            - Standing waves form at specific frequencies that are integral multiples of the fundamental frequency
+            - When two waves of equal amplitude and frequency travel in opposite directions, they create nodes and antinodes
+            - The table shows how pipe length, wavelength, and frequency are related in standing wave systems
             
-            This multi-dimensional approach is key to our quantum system's exceptional information density.
+            These mathematical relationships enable our multiplexing techniques to work with precision.
             """)
         except Exception as e:
             st.error(f"Error displaying Wave Multiplexing image: {str(e)}")
