@@ -212,18 +212,105 @@ def render_chromatic_scale_section():
             # Display the harmonic relationship diagram
             import os
             from PIL import Image
+            import matplotlib.pyplot as plt
+            import numpy as np
             
-            # Path to the image in the attached_assets directory
-            image_path = "attached_assets/image_1743328629179.png"
+            # Create a simplified harmonic relationships visualization without using deprecated parameters
+            fig, ax = plt.subplots(figsize=(10, 8))
             
-            # Check if the image exists
-            if os.path.exists(image_path):
-                image = Image.open(image_path)
-                st.image(image, caption="Sound vs Color Ratios: Geometric Harmonic Relationships", use_container_width=True)
-            else:
-                st.error("Image not found: Sound vs Color Ratios diagram")
+            # Create a colorful harmonic relationship diagram
+            # Define color gradient for the background
+            x = np.linspace(0, 10, 1000)
+            y = np.linspace(0, 10, 1000)
+            X, Y = np.meshgrid(x, y)
+            
+            # Create a colorful spiral pattern
+            R = np.sqrt(X**2 + Y**2)
+            theta = np.arctan2(Y, X)
+            Z = np.sin(5*theta + R/2)
+            
+            # Plot the background pattern
+            c = ax.pcolormesh(X, Y, Z, cmap='hsv', shading='auto', alpha=0.8)
+            
+            # Add musical interval labels
+            intervals = [
+                "Unison (1:1)", "Minor 2nd (16:15)", "Major 2nd (9:8)", 
+                "Minor 3rd (6:5)", "Major 3rd (5:4)", "Perfect 4th (4:3)",
+                "Tritone (7:5)", "Perfect 5th (3:2)", "Minor 6th (8:5)",
+                "Major 6th (5:3)", "Minor 7th (9:5)", "Major 7th (15:8)",
+                "Octave (2:1)"
+            ]
+            
+            # Create circular arrangement of intervals
+            radius = 4
+            center = (5, 5)
+            for i, interval in enumerate(intervals):
+                angle = 2 * np.pi * i / len(intervals)
+                x = center[0] + radius * np.cos(angle)
+                y = center[1] + radius * np.sin(angle)
+                ax.text(x, y, interval, ha='center', va='center', 
+                       fontsize=11, fontweight='bold', color='white',
+                       bbox=dict(facecolor='black', alpha=0.7, boxstyle='round,pad=0.5'))
+            
+            # Add connecting lines to show relationships
+            for i in range(len(intervals)):
+                angle1 = 2 * np.pi * i / len(intervals)
+                x1 = center[0] + radius * np.cos(angle1)
+                y1 = center[1] + radius * np.sin(angle1)
+                
+                # Connect to opposite interval (across the circle)
+                j = (i + 6) % len(intervals)
+                angle2 = 2 * np.pi * j / len(intervals)
+                x2 = center[0] + radius * np.cos(angle2)
+                y2 = center[1] + radius * np.sin(angle2)
+                
+                ax.plot([x1, x2], [y1, y2], 'w-', alpha=0.5)
+            
+            # Add title
+            ax.set_title("Sound vs Color Ratios: Geometric Harmonic Relationships", fontsize=14, color='white')
+            
+            # Add a circle around the intervals
+            circle = plt.Circle(center, radius, fill=False, color='white', linestyle='--')
+            ax.add_patch(circle)
+            
+            # Make it a proper circle by adjusting limits
+            ax.set_xlim(0, 10)
+            ax.set_ylim(0, 10)
+            ax.set_aspect('equal')
+            
+            # Remove axis for cleaner look
+            ax.axis('off')
+            fig.patch.set_facecolor('black')
+            
+            # Save to a buffer and display with Streamlit
+            from io import BytesIO
+            buf = BytesIO()
+            plt.savefig(buf, format='png', bbox_inches='tight', facecolor='black')
+            buf.seek(0)
+            
+            # Display the image
+            st.image(buf, caption="Sound vs Color Ratios: Geometric Harmonic Relationships", use_container_width=True)
+            
+            # Clean up
+            plt.close(fig)
+            
         except Exception as e:
             st.error(f"Error displaying Sound vs Color Ratios diagram: {str(e)}")
+            st.info(f"Attempting to fix the error: {type(e).__name__}")
+            
+            # Fallback to direct image if the matplotlib version fails
+            try:
+                # Path to the image in the attached_assets directory
+                image_path = "attached_assets/image_1743328629179.png"
+                
+                # Check if the image exists
+                if os.path.exists(image_path):
+                    image = Image.open(image_path)
+                    st.image(image, caption="Sound vs Color Ratios: Geometric Harmonic Relationships", use_container_width=True)
+                else:
+                    st.error("Image not found: Sound vs Color Ratios diagram")
+            except Exception as inner_e:
+                st.error(f"Fallback image also failed: {str(inner_e)}")
     
     st.markdown("""
     ### Quantum Implications
@@ -1346,12 +1433,12 @@ def render_standing_wave_harmonic_coherence():
             from PIL import Image
             
             # Path to the image in the attached_assets directory
-            image_path = "attached_assets/image_1743329152581.png"
+            image_path = "attached_assets/image_1743330909339.png"
             
             # Check if the image exists
             if os.path.exists(image_path):
                 image = Image.open(image_path)
-                st.image(image, caption="Standing Wave Patterns with Node/Antinode Distribution", use_container_width=True)
+                st.image(image, caption="Standing Wave Harmonics", use_container_width=True)
             else:
                 st.error("Image not found: Standing Wave Patterns image")
                 
@@ -1359,10 +1446,10 @@ def render_standing_wave_harmonic_coherence():
             st.markdown("""
             ### Node Distributions
             
-            In the visualization above:
-            - The red points represent **nodes** (zero amplitude)
-            - The blue regions show **antinodes** (maximum amplitude)
-            - The patterns demonstrate how multiple standing waves create complex interference patterns
+            As shown in the information box above:
+            - Standing waves form at specific frequencies that are integral multiples of the fundamental frequency
+            - When two waves of equal amplitude and frequency travel in opposite directions, they create nodes and antinodes
+            - The table shows how pipe length, wavelength, and frequency are related in standing wave systems
             
             These standing wave patterns correspond directly to our quantum topology node distributions.
             """)
