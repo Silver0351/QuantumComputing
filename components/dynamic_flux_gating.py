@@ -851,6 +851,14 @@ def render_dynamic_flux_gating():
     
     The Dynamic Flux Gates can be optimized using the mathematical properties of the Fibonacci sequence
     mapped to our Mod 9 system, creating a vortex-like pattern for optimal information flow.
+    
+    The Fibonacci sequence (1, 1, 2, 3, 5, 8, 13, 21, 34...) forms the mathematical foundation of our vortex 
+    gating system. When we apply modular arithmetic with modulus 9 to this sequence, a remarkable pattern emerges: 
+    the sequence repeats exactly every 24 terms. This is not coincidental but is a proven mathematical property 
+    of the Fibonacci sequence under modulo 9 operations. The resulting pattern contains intrinsic mathematical 
+    relationships that align perfectly with our 24-division circular model. This alignment creates a natural 
+    mathematical framework for organizing our gate transition patterns, allowing us to predict which gate 
+    combinations will exhibit resonant behavior in our system.
     """)
     
     # Generate Fibonacci sequence mod 9
@@ -878,8 +886,15 @@ def render_dynamic_flux_gating():
     # Create visualization of the Fibonacci mod 9 pattern on a circle
     st.markdown("### Circular Representation of Fibonacci Mod 9")
     st.markdown("""
-    This circular representation reveals the vortex patterns that emerge from the Fibonacci sequence
-    in modulo 9, with mathematically stable transition points highlighted:
+    This circular visualization represents the 24-term Fibonacci mod 9 sequence arranged on a circle, 
+    revealing geometric patterns that wouldn't be apparent in a linear representation. Specific segments 
+    along this circle, particularly those where Fibonacci numbers appear in the modulo 9 sequence, form 
+    natural "transition pathways" with special mathematical properties. These pathways act as acceleration 
+    zones where information can flow more efficiently between states. When mapped to our gate system, these 
+    transition pathways indicate optimal routes for morphing between different gate configurations, minimizing 
+    computational cost and maximizing transformation coherence. The red highlighted segments in our visualization 
+    correspond to these mathematically significant transition points, showing where the system naturally wants 
+    to flow based on the underlying mathematics of the Fibonacci sequence.
     """)
     
     def create_fibonacci_circle():
@@ -1002,7 +1017,12 @@ def render_dynamic_flux_gating():
     # Mathematical stability metrics
     st.markdown("### Fibonacci-Optimized Gate Stability")
     st.markdown("""
-    The mathematical stability of gate combinations can be quantified using the following proven formula:
+    The stability of our gate superpositions can be quantified using metrics derived from the golden ratio (φ ≈ 1.618), 
+    which is intimately connected to the Fibonacci sequence. As the ratio of consecutive Fibonacci numbers converges 
+    to φ, systems structured according to these proportions exhibit minimal energy states - a property proven in 
+    various fields including physics and quantum mechanics.
+    
+    Our stability metric can be mathematically expressed as:
     
     $S = \sum_{i=1}^{8} w_i \times f_i$
     
@@ -1010,15 +1030,31 @@ def render_dynamic_flux_gating():
     - $w_i$ is the weight of gate $i$
     - $f_i$ is the Fibonacci factor (higher for gates corresponding to Fibonacci numbers)
     
-    This stability metric is grounded in the mathematical properties of the golden ratio and
-    its connection to minimal energy states in dynamic systems.
+    Gates corresponding to Fibonacci numbers (1, 2, 3, 5, 8) receive higher weighting factors in this calculation, 
+    reflecting their greater contribution to system stability according to the mathematical principles of the 
+    golden ratio. This metric effectively measures how closely a superposition state conforms to these naturally 
+    stable configurations derived from foundational mathematical properties.
     """)
     
     # Interactive tool for exploring Fibonacci-optimized superposition states
     st.markdown("### Fibonacci-Optimized Superposition States")
     st.markdown("""
-    The following tool demonstrates mathematically optimal superposition states based on 
-    Fibonacci sequence properties. These states show provably higher stability metrics:
+    The interactive tool below demonstrates several pre-configured superposition states that exemplify 
+    different approaches to optimizing gate combinations based on Fibonacci principles. 
+    
+    The "Fibonacci-Pure State" distributes weights exclusively among gates corresponding to Fibonacci 
+    numbers (1, 2, 3, 5, 8), creating a configuration that mathematically aligns with the natural resonance 
+    patterns of the Fibonacci sequence. 
+    
+    The "Golden Ratio State" takes this concept further by distributing weights according to inverse powers 
+    of the golden ratio (φ), with each weight proportional to φ^-n where n is the corresponding Fibonacci number. 
+    This creates a distribution pattern that follows the exponential decay properties inherent in golden ratio systems. 
+    
+    The "Spiral Vortex State" implements weights based on the spiral pattern visible in the circular representation, 
+    concentrating energy at the transition points identified through our Fibonacci mod 9 analysis. 
+    
+    These states aren't arbitrary but derive from mathematical principles that predict optimal energy distribution 
+    in dynamic systems:
     """)
     
     fib_state_option = st.selectbox(
@@ -1065,8 +1101,19 @@ def render_dynamic_flux_gating():
     # Vortex Flow Visualization
     st.markdown("### Vortex Flow Characteristics")
     st.markdown("""
-    The vortex gates create mathematically proven acceleration and deceleration zones in the information flow.
-    This animation demonstrates how information flows through the system, accelerating at Fibonacci transition points:
+    The animated visualization below demonstrates how information flows through the Fibonacci vortex gate system, 
+    illustrating the acceleration and deceleration patterns that emerge from the mathematical structure. Particles 
+    in the system follow trajectories influenced by the underlying Fibonacci mod 9 pattern, accelerating at the 
+    special transition points where Fibonacci numbers appear in the sequence.
+    
+    This behavior isn't simply programmed but emerges naturally from the mathematical properties of the system. 
+    The animation shows how these mathematical properties translate into practical information flow dynamics, 
+    with red particles indicating acceleration zones where information processing speeds up according to the 
+    Fibonacci-based patterns. Blue particles indicate zones where processing naturally slows down for more 
+    thorough analysis.
+    
+    This visual representation helps illustrate how the abstract mathematical concepts concretely affect the 
+    operational behavior of our gate system in processing information:
     """)
     
     # Create an animation of particles flowing through the vortex
