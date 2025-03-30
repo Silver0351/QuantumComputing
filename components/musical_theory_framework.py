@@ -209,108 +209,97 @@ def render_chromatic_scale_section():
     
     with col4:
         try:
-            # Display the harmonic relationship diagram
+            # Use the original image directly to avoid any Streamlit parameter warnings
             import os
             from PIL import Image
-            import matplotlib.pyplot as plt
-            import numpy as np
             
-            # Create a simplified harmonic relationships visualization without using deprecated parameters
-            fig, ax = plt.subplots(figsize=(10, 8))
+            # Path to the image in the attached_assets directory
+            image_path = "attached_assets/image_1743328629179.png"
             
-            # Create a colorful harmonic relationship diagram
-            # Define color gradient for the background
-            x = np.linspace(0, 10, 1000)
-            y = np.linspace(0, 10, 1000)
-            X, Y = np.meshgrid(x, y)
-            
-            # Create a colorful spiral pattern
-            R = np.sqrt(X**2 + Y**2)
-            theta = np.arctan2(Y, X)
-            Z = np.sin(5*theta + R/2)
-            
-            # Plot the background pattern
-            c = ax.pcolormesh(X, Y, Z, cmap='hsv', shading='auto', alpha=0.8)
-            
-            # Add musical interval labels
-            intervals = [
-                "Unison (1:1)", "Minor 2nd (16:15)", "Major 2nd (9:8)", 
-                "Minor 3rd (6:5)", "Major 3rd (5:4)", "Perfect 4th (4:3)",
-                "Tritone (7:5)", "Perfect 5th (3:2)", "Minor 6th (8:5)",
-                "Major 6th (5:3)", "Minor 7th (9:5)", "Major 7th (15:8)",
-                "Octave (2:1)"
-            ]
-            
-            # Create circular arrangement of intervals
-            radius = 4
-            center = (5, 5)
-            for i, interval in enumerate(intervals):
-                angle = 2 * np.pi * i / len(intervals)
-                x = center[0] + radius * np.cos(angle)
-                y = center[1] + radius * np.sin(angle)
-                ax.text(x, y, interval, ha='center', va='center', 
-                       fontsize=11, fontweight='bold', color='white',
-                       bbox=dict(facecolor='black', alpha=0.7, boxstyle='round,pad=0.5'))
-            
-            # Add connecting lines to show relationships
-            for i in range(len(intervals)):
-                angle1 = 2 * np.pi * i / len(intervals)
-                x1 = center[0] + radius * np.cos(angle1)
-                y1 = center[1] + radius * np.sin(angle1)
+            # Check if the image exists
+            if os.path.exists(image_path):
+                image = Image.open(image_path)
+                # Use use_container_width parameter which is the recommended replacement for use_column_width
+                st.image(image, caption="Sound vs Color Ratios: Geometric Harmonic Relationships", use_container_width=True)
+            else:
+                st.error("Image not found: Sound vs Color Ratios diagram")
                 
-                # Connect to opposite interval (across the circle)
-                j = (i + 6) % len(intervals)
-                angle2 = 2 * np.pi * j / len(intervals)
-                x2 = center[0] + radius * np.cos(angle2)
-                y2 = center[1] + radius * np.sin(angle2)
-                
-                ax.plot([x1, x2], [y1, y2], 'w-', alpha=0.5)
-            
-            # Add title
-            ax.set_title("Sound vs Color Ratios: Geometric Harmonic Relationships", fontsize=14, color='white')
-            
-            # Add a circle around the intervals
-            circle = plt.Circle(center, radius, fill=False, color='white', linestyle='--')
-            ax.add_patch(circle)
-            
-            # Make it a proper circle by adjusting limits
-            ax.set_xlim(0, 10)
-            ax.set_ylim(0, 10)
-            ax.set_aspect('equal')
-            
-            # Remove axis for cleaner look
-            ax.axis('off')
-            fig.patch.set_facecolor('black')
-            
-            # Save to a buffer and display with Streamlit
-            from io import BytesIO
-            buf = BytesIO()
-            plt.savefig(buf, format='png', bbox_inches='tight', facecolor='black')
-            buf.seek(0)
-            
-            # Display the image
-            st.image(buf, caption="Sound vs Color Ratios: Geometric Harmonic Relationships", use_container_width=True)
-            
-            # Clean up
-            plt.close(fig)
-            
         except Exception as e:
             st.error(f"Error displaying Sound vs Color Ratios diagram: {str(e)}")
-            st.info(f"Attempting to fix the error: {type(e).__name__}")
             
-            # Fallback to direct image if the matplotlib version fails
+            # Create a simple colorful diagram as a fallback
             try:
-                # Path to the image in the attached_assets directory
-                image_path = "attached_assets/image_1743328629179.png"
+                # Simple fallback
+                import numpy as np
+                import matplotlib.pyplot as plt
+                from io import BytesIO
                 
-                # Check if the image exists
-                if os.path.exists(image_path):
-                    image = Image.open(image_path)
-                    st.image(image, caption="Sound vs Color Ratios: Geometric Harmonic Relationships", use_container_width=True)
-                else:
-                    st.error("Image not found: Sound vs Color Ratios diagram")
+                # Create a simplified version of the harmonic relationships visualization
+                fig, ax = plt.subplots(figsize=(8, 6))
+                
+                # Define the intervals in a circle
+                intervals = [
+                    "Unison (1:1)", "Minor 2nd (16:15)", "Major 2nd (9:8)", 
+                    "Minor 3rd (6:5)", "Major 3rd (5:4)", "Perfect 4th (4:3)",
+                    "Tritone (7:5)", "Perfect 5th (3:2)", "Minor 6th (8:5)",
+                    "Major 6th (5:3)", "Minor 7th (9:5)", "Major 7th (15:8)",
+                    "Octave (2:1)"
+                ]
+                
+                # Create a circle of intervals
+                n = len(intervals)
+                angles = np.linspace(0, 2*np.pi, n, endpoint=False)
+                colors = plt.cm.hsv(np.linspace(0, 1, n))
+                
+                # Plot each interval as a point with connections
+                for i, (interval, angle, color) in enumerate(zip(intervals, angles, colors)):
+                    x = np.cos(angle)
+                    y = np.sin(angle)
+                    ax.plot(x, y, 'o', color=color, markersize=10)
+                    ax.text(1.1*x, 1.1*y, interval, ha='center', va='center', 
+                           color='white', fontsize=8, 
+                           bbox=dict(facecolor='black', alpha=0.7))
+                
+                # Connect opposite intervals
+                for i in range(n//2):
+                    x1, y1 = np.cos(angles[i]), np.sin(angles[i])
+                    x2, y2 = np.cos(angles[i+n//2]), np.sin(angles[i+n//2])
+                    ax.plot([x1, x2], [y1, y2], 'w-', alpha=0.3)
+                
+                # Set plot properties
+                ax.set_aspect('equal')
+                ax.set_xlim(-1.5, 1.5)
+                ax.set_ylim(-1.5, 1.5)
+                ax.set_axis_off()
+                ax.set_title("Sound vs Color Ratios: Harmonic Relationships", color='white')
+                fig.patch.set_facecolor('black')
+                
+                # Save to buffer and display
+                buf = BytesIO()
+                plt.savefig(buf, format='png', bbox_inches='tight', facecolor='black')
+                buf.seek(0)
+                plt.close(fig)
+                
+                # Display image using the correct parameter
+                st.image(buf, caption="Sound vs Color Ratios (Simplified)", use_container_width=True)
+                
             except Exception as inner_e:
-                st.error(f"Fallback image also failed: {str(inner_e)}")
+                # Last resort fallback - just show text explanation
+                st.error(f"Fallback visualization also failed: {str(inner_e)}")
+                st.info("Showing text description instead of visual")
+                
+                st.markdown("""
+                **Sound vs Color Ratios: Key Relationships**
+                
+                - **Unison (1:1)** → Red
+                - **Perfect 5th (3:2)** → Yellow
+                - **Perfect 4th (4:3)** → Green
+                - **Major 3rd (5:4)** → Cyan
+                - **Minor 3rd (6:5)** → Blue
+                - **Tritone (7:5)** → Violet
+                
+                The relationship between these intervals creates a circular pattern that maps to both the color spectrum and quantum states.
+                """)
     
     st.markdown("""
     ### Quantum Implications
