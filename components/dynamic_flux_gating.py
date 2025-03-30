@@ -1840,19 +1840,59 @@ def render_dynamic_flux_gating():
             hoverinfo='none'
         ))
         
-        # Create ferrofluid-like particles
-        # Number of particles depends on surface tension (higher = fewer particles)
-        num_particles = int(300 / surf)
+        # Create ferrofluid-like particles in a more structured way
+        # Reduced number of particles for clearer visualization
+        # Base number depends on surface tension (higher = fewer particles)
+        base_num_particles = int(150 / surf)
         
         # Create particles with positions determined by harmonic parameters
         particles = []
-        for i in range(num_particles):
-            # Base position - random within sphere
-            theta_p = np.random.random() * 2 * np.pi
-            phi_p = np.random.random() * np.pi
-            r = np.random.random() * 0.9  # Stay within sphere
+        
+        # For better structure, we'll create particles in a few concentrated regions
+        # This mimics how ferrofluids form spikes and structures around magnetic fields
+        
+        # First, create a set of "seed" points that will attract particles
+        num_seeds = int(mag * 2) + 3  # More seeds with stronger magnetic field
+        seed_points = []
+        
+        golden_phi = 1.618033988749895  # Golden ratio for optimal distribution
+        
+        # Create seed points using fibonacci sphere for even distribution
+        for i in range(num_seeds):
+            # Use fibonacci lattice for even distribution on sphere
+            y = 1 - (i / (num_seeds - 1)) * 2  # y goes from 1 to -1
+            radius = np.sqrt(1 - y * y)  # radius at y
             
-            # Calculate harmonic influence
+            theta = golden_phi * i * np.pi  # golden ratio increment
+            
+            # Calculate seed position
+            x = np.cos(theta) * radius * 0.8  # 80% of sphere radius
+            z = np.sin(theta) * radius * 0.8
+            
+            # Add seed
+            seed_points.append(np.array([x, y, z]))
+        
+        # Now create particles attracted to these seeds
+        for i in range(base_num_particles):
+            # Randomly select which seed this particle is attracted to
+            seed_idx = np.random.randint(0, len(seed_points))
+            seed_pos = seed_points[seed_idx]
+            
+            # Base position - random within sphere but biased toward the seed
+            # Use gaussian distribution centered on seed
+            pos = seed_pos + np.random.normal(0, 0.3, 3)  
+            
+            # Ensure within sphere
+            pos_magnitude = np.linalg.norm(pos)
+            if pos_magnitude > 0.9:  # Keep within 90% of sphere
+                pos = pos / pos_magnitude * 0.9
+                
+            # Convert to spherical coordinates for harmonic calculations
+            r = np.linalg.norm(pos)
+            phi_p = np.arccos(pos[1] / r)  # phi is angle from y-axis
+            theta_p = np.arctan2(pos[2], pos[0])  # theta is angle in xz plane
+            
+            # Calculate harmonic influence based on wave type
             if wave_type == "Standing Wave":
                 # Standing wave pattern - sine waves in 3D
                 harmonic = np.sin(freq * phi_p) * np.cos(ratio * theta_p * res)
@@ -1860,32 +1900,30 @@ def render_dynamic_flux_gating():
                 # Fibonacci spiral pattern
                 harmonic = r * np.exp(theta_p / (ratio * 3.0)) / 3.0
             elif wave_type == "Tetryonic Resonance":
-                # Tetryonic resonance pattern
-                harmonic = np.sin(freq * phi_p * ratio) * np.sin(freq * theta_p)
+                # Tetryonic resonance pattern - tetrahedral symmetry
+                harmonic = np.sin(freq * phi_p * ratio) * np.sin(freq * theta_p) * np.cos(freq * r * ratio)
             else:  # Golden Ratio Harmonic
                 # Golden ratio harmonic
-                golden_phi = 1.618033988749895
                 harmonic = np.sin(freq * phi_p * golden_phi) * np.cos(freq * theta_p / golden_phi)
             
-            # Adjust radius based on harmonic influence and magnetic field
-            r_adjusted = r * (1 + harmonic * mag * 0.2)
+            # Apply magnetic influence to create spikes in ferrofluid
+            # Stronger influence pulls particles outward from the center
+            r_adjusted = r * (1 + harmonic * mag * 0.3)
             r_adjusted = min(0.95, max(0.1, r_adjusted))  # Constrain within sphere
             
-            # Calculate position
-            x = r_adjusted * np.sin(phi_p) * np.cos(theta_p)
-            y = r_adjusted * np.sin(phi_p) * np.sin(theta_p)
-            z = r_adjusted * np.cos(phi_p)
+            # Adjust position based on new radius while preserving direction
+            if r > 0:  # Avoid division by zero
+                pos = pos * (r_adjusted / r)
             
             # Add slight wobble based on viscosity (lower = more wobble)
-            wobble = (1.0 / visc) * 0.05
-            x += np.random.normal(0, wobble)
-            y += np.random.normal(0, wobble)
-            z += np.random.normal(0, wobble)
+            wobble = (1.0 / visc) * 0.02
+            pos += np.random.normal(0, wobble, 3)
             
             # Store particle position and harmonic value for coloring
             particles.append({
-                'pos': [x, y, z],
-                'harmonic': harmonic
+                'pos': pos.tolist(),
+                'harmonic': harmonic,
+                'seed_idx': seed_idx  # Which seed it belongs to, for better connections
             })
         
         # Add particles to visualization
@@ -1920,34 +1958,108 @@ def render_dynamic_flux_gating():
             hoverinfo='none'
         ))
         
-        # Add connections between nearby particles (ferrofluid threads)
-        # Only connect particles that are close to each other
+        # Add connections between particles to form ferrofluid-like spikes
+        # Connections are more likely between particles from the same seed (cluster)
         max_distance = 0.3 * surf  # Surface tension affects connection distance
         connections = []
         
-        for i in range(len(particles)):
-            for j in range(i+1, len(particles)):
-                p1 = particles[i]['pos']
-                p2 = particles[j]['pos']
+        # First, create connections within each seed cluster to form the basic spike structures
+        for seed_idx in range(len(seed_points)):
+            # Get particles belonging to this seed
+            seed_particles = [i for i, p in enumerate(particles) if p.get('seed_idx') == seed_idx]
+            
+            if len(seed_particles) > 1:
+                # Find the "tip" particle - the one furthest from center along the seed direction
+                seed_dir = seed_points[seed_idx] / np.linalg.norm(seed_points[seed_idx])
                 
-                # Calculate distance
-                distance = np.sqrt(sum((p1[k] - p2[k])**2 for k in range(3)))
+                # Project each particle position onto the seed direction to find the furthest
+                projections = []
+                for i in seed_particles:
+                    pos = np.array(particles[i]['pos'])
+                    proj = np.dot(pos, seed_dir)
+                    projections.append((i, proj))
                 
-                if distance < max_distance:
-                    # Calculate connection strength based on distance and harmonics
-                    h1 = particles[i]['harmonic']
-                    h2 = particles[j]['harmonic']
+                # Sort by projection value
+                projections.sort(key=lambda x: x[1], reverse=True)
+                
+                # The first one is the tip
+                tip_idx = projections[0][0]
+                
+                # Connect particles to form a spike, with most connections going to/from the tip
+                for i, proj in projections[1:]:  # Skip the tip itself
+                    # Connect to the tip
+                    p1 = particles[i]['pos']
+                    p2 = particles[tip_idx]['pos']
                     
-                    # Stronger connection if harmonic values are similar
-                    harmonic_similarity = 1.0 - abs(h1 - h2)
+                    # Calculate distance
+                    distance = np.sqrt(sum((p1[k] - p2[k])**2 for k in range(3)))
                     
-                    # Add connection if harmonics are similar enough
-                    if harmonic_similarity > 0.7:
+                    if distance < max_distance * 1.5:  # Allow longer connections to tip
+                        # Calculate connection strength based on distance and harmonics
+                        h1 = particles[i]['harmonic']
+                        h2 = particles[tip_idx]['harmonic']
+                        
+                        # Stronger connection if harmonic values are similar
+                        harmonic_similarity = 1.0 - abs(h1 - h2)
+                        
+                        # Add connection to tip with high strength
                         connections.append({
                             'points': [p1, p2],
-                            'strength': harmonic_similarity,
+                            'strength': max(harmonic_similarity, 0.8),  # Minimum strength for tip connections
                             'harmonic': (h1 + h2) / 2
                         })
+                
+                # Add some connections between non-tip particles too, but with lower probability
+                for idx1, i in enumerate(seed_particles):
+                    for j in seed_particles[idx1+1:]:
+                        if i != tip_idx and j != tip_idx:  # Skip connections involving tip
+                            p1 = particles[i]['pos']
+                            p2 = particles[j]['pos']
+                            
+                            # Calculate distance
+                            distance = np.sqrt(sum((p1[k] - p2[k])**2 for k in range(3)))
+                            
+                            # Only connect if very close
+                            if distance < max_distance * 0.7:
+                                # Calculate connection strength
+                                h1 = particles[i]['harmonic']
+                                h2 = particles[j]['harmonic']
+                                
+                                harmonic_similarity = 1.0 - abs(h1 - h2)
+                                
+                                if harmonic_similarity > 0.8 and np.random.random() < 0.5:  # 50% chance
+                                    connections.append({
+                                        'points': [p1, p2],
+                                        'strength': harmonic_similarity * 0.8,  # Weaker than tip connections
+                                        'harmonic': (h1 + h2) / 2
+                                    })
+        
+        # Add some connections between different seed clusters, but very selectively
+        # This creates "bridges" between nearby spikes
+        for i in range(len(particles)):
+            for j in range(i+1, len(particles)):
+                if particles[i].get('seed_idx') != particles[j].get('seed_idx'):
+                    p1 = particles[i]['pos']
+                    p2 = particles[j]['pos']
+                    
+                    # Calculate distance
+                    distance = np.sqrt(sum((p1[k] - p2[k])**2 for k in range(3)))
+                    
+                    # Tighter distance requirement for inter-cluster connections
+                    if distance < max_distance * 0.5:
+                        # Calculate connection strength
+                        h1 = particles[i]['harmonic']
+                        h2 = particles[j]['harmonic']
+                        
+                        harmonic_similarity = 1.0 - abs(h1 - h2)
+                        
+                        # Only connect if very harmonically similar and with low probability
+                        if harmonic_similarity > 0.9 and np.random.random() < 0.2:  # 20% chance
+                            connections.append({
+                                'points': [p1, p2],
+                                'strength': harmonic_similarity * 0.7,  # Even weaker bridge connections
+                                'harmonic': (h1 + h2) / 2
+                            })
         
         # Add connection lines
         for conn in connections:
@@ -1976,45 +2088,62 @@ def render_dynamic_flux_gating():
                 hoverinfo='none'
             ))
         
-        # Add E-M field influence vectors at key points
-        # Number of field vectors depends on magnetic influence
-        num_vectors = int(mag * 5)
-        
-        for i in range(num_vectors):
-            # Position vector at harmonically significant points
-            theta_v = i * (2 * np.pi / num_vectors)
-            phi_v = np.pi / 2  # Equator
+        # Add E-M field influence vectors at seed points (magnetic field nodes)
+        # These represent the electromagnets that would shape the ferrofluid
+        for i, seed_pos in enumerate(seed_points):
+            # E-field vector (outward from center)
+            # Direction from center to seed
+            e_dir = seed_pos / np.linalg.norm(seed_pos) * 0.25
             
-            # Position
-            x = 0.9 * np.sin(phi_v) * np.cos(theta_v)
-            y = 0.9 * np.sin(phi_v) * np.sin(theta_v)
-            z = 0.9 * np.cos(phi_v)
+            # Position at seed point
+            x, y, z = seed_pos
             
-            # E-field vector (outward)
-            e_dir = np.array([x, y, z]) / np.sqrt(x**2 + y**2 + z**2) * 0.2
+            # M-field vector (perpendicular to E-field, using cross product)
+            # This creates the characteristic ferrofluid spike shape
+            up_vector = np.array([0, 1, 0])  # Using Y-axis as reference
+            m_dir = np.cross(e_dir, up_vector)
+            if np.linalg.norm(m_dir) > 0:
+                m_dir = m_dir / np.linalg.norm(m_dir) * 0.18
+            else:
+                # Fallback if vectors are parallel
+                m_dir = np.cross(e_dir, np.array([1, 0, 0])) 
+                m_dir = m_dir / np.linalg.norm(m_dir) * 0.18
             
-            # M-field vector (perpendicular)
-            m_dir = np.cross(e_dir, np.array([0, 0, 1]))
-            m_dir = m_dir / np.sqrt(sum(m_dir**2)) * 0.15
-            
-            # Add E-field vector
+            # Add E-field vector (red)
             fig.add_trace(go.Scatter3d(
                 x=[x, x + e_dir[0]],
                 y=[y, y + e_dir[1]],
                 z=[z, z + e_dir[2]],
                 mode='lines',
-                line=dict(color='rgba(255,0,0,0.7)', width=3),
-                hoverinfo='none'
+                line=dict(color='rgba(255,0,0,0.8)', width=4),
+                hoverinfo='text',
+                hovertext=f"E-field {i+1}"
             ))
             
-            # Add M-field vector
+            # Add M-field vector (blue)
             fig.add_trace(go.Scatter3d(
                 x=[x, x + m_dir[0]],
                 y=[y, y + m_dir[1]],
                 z=[z, z + m_dir[2]],
                 mode='lines',
-                line=dict(color='rgba(0,0,255,0.7)', width=3),
-                hoverinfo='none'
+                line=dict(color='rgba(0,0,255,0.8)', width=4),
+                hoverinfo='text',
+                hovertext=f"M-field {i+1}"
+            ))
+            
+            # Add small sphere at base of vectors to show field origin point
+            fig.add_trace(go.Scatter3d(
+                x=[x],
+                y=[y],
+                z=[z],
+                mode='markers',
+                marker=dict(
+                    size=5,
+                    color='rgba(255,255,255,0.9)',
+                    symbol='circle'
+                ),
+                hoverinfo='text',
+                hovertext=f"Field node {i+1}"
             ))
         
         # Update layout
