@@ -1292,12 +1292,16 @@ def visualize_kleins_quartic(facet_count, node_density, dimension_count):
     phi = np.linspace(0, 2*np.pi, n_points)
     THETA, PHI = np.meshgrid(theta, phi)
     
-    # Klein's quartic approximation in 3D
+    # Klein's quartic approximation in 3D with expanded scale to contain all nodes
     # Using the fundamental domain in hyperbolic space mapped to 3D
-    r = 2 + np.sin(7*THETA) * np.sin(3*PHI) * 0.5
+    # Increase the base radius to 3 and the variation amplitude to better contain nodes
+    r = 3 + np.sin(7*THETA) * np.sin(3*PHI) * 0.8
     x = r * np.cos(THETA) * np.sin(PHI)
     y = r * np.sin(THETA) * np.sin(PHI)
     z = r * np.cos(PHI)
+    
+    # Calculate the maximum radius of the surface for node containment checking
+    max_radius = 3.8  # Maximum possible radius based on our equation
     
     # Create facet points - positioned according to musical principles
     # For facet_count = 7, we use the 7 modes of the major scale
@@ -1336,16 +1340,18 @@ def visualize_kleins_quartic(facet_count, node_density, dimension_count):
         # Use the 7 modes positions directly
         for pos in mode_positions_7:
             # Scale the positions to match Klein's quartic dimensions
-            facet_x.append(pos[0] * 2.5)
-            facet_y.append(pos[1] * 2.5)
-            facet_z.append(pos[2] * 2.5)
+            # Use a smaller scale factor to ensure facets stay within the surface
+            facet_x.append(pos[0] * 2.0)
+            facet_y.append(pos[1] * 2.0)
+            facet_z.append(pos[2] * 2.0)
     elif facet_count == 12:
         # Use the 12 chromatic positions directly
         for pos in chromatic_positions_12:
             # Scale the positions to match Klein's quartic dimensions
-            facet_x.append(pos[0] * 2.5)
-            facet_y.append(pos[1] * 2.5)
-            facet_z.append(pos[2] * 2.5)
+            # Use a smaller scale factor to ensure facets stay within the surface
+            facet_x.append(pos[0] * 2.0)
+            facet_y.append(pos[1] * 2.0)
+            facet_z.append(pos[2] * 2.0)
     else:
         # For other facet counts, distribute using the Klein's quartic surface
         # but still maintain musical relationships where possible
@@ -1389,7 +1395,8 @@ def visualize_kleins_quartic(facet_count, node_density, dimension_count):
                 
                 # Calculate distance using logarithmic scaling (like musical octaves)
                 # log2(frequency ratio) gives the octave ratio in music
-                distance = np.log2(1 + h/5) * 0.3 * d
+                # Reduce the maximum distance to keep nodes inside the surface
+                distance = np.log2(1 + h/5) * 0.2 * d  # Reduced from 0.3 to 0.2
                 
                 # Direction follows musical phase relationships
                 # In equal temperament, the angles between adjacent semitones are equal
@@ -1405,6 +1412,15 @@ def visualize_kleins_quartic(facet_count, node_density, dimension_count):
                 nx = facet_x[facet] + distance * np.cos(theta_offset) * np.sin(phi_offset)
                 ny = facet_y[facet] + distance * np.sin(theta_offset) * np.sin(phi_offset)
                 nz = facet_z[facet] + distance * np.cos(phi_offset)
+                
+                # Check if node is outside the Klein's quartic boundary and adjust if needed
+                node_radius = np.sqrt(nx**2 + ny**2 + nz**2)
+                if node_radius > max_radius:
+                    # Scale the node position to be within the boundary
+                    scaling_factor = max_radius / node_radius * 0.95  # 5% safety margin
+                    nx *= scaling_factor
+                    ny *= scaling_factor
+                    nz *= scaling_factor
                 
                 nodes_x.append(nx)
                 nodes_y.append(ny)
