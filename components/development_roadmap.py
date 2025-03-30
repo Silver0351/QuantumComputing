@@ -63,8 +63,12 @@ def render_roadmap_overview():
     df["Start"] = pd.to_datetime(df["Start"])
     df["End"] = pd.to_datetime(df["End"])
     
-    # Calculate milestone duration in days
-    df["Duration"] = (df["End"] - df["Start"]).dt.days
+    # Convert to string format for display
+    df["Start_str"] = df["Start"].dt.strftime('%Y-%m')
+    df["End_str"] = df["End"].dt.strftime('%Y-%m')
+    
+    # Calculate milestone duration in days - using numpy for compatibility
+    df["Duration"] = np.array((df["End"] - df["Start"]).dt.days)
     
     # Create a Gantt chart with Plotly
     fig = px.timeline(
@@ -78,7 +82,7 @@ def render_roadmap_overview():
             "Current": "#636EFA",
             "Future": "#EF553B"
         },
-        hover_data={"Description": True, "Duration": True, "Start": False, "End": False}
+        hover_data={"Description": True, "Duration": True, "Start_str": True, "End_str": True, "Start": False, "End": False}
     )
     
     # Customize the layout
