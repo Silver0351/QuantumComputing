@@ -368,6 +368,10 @@ def render_equal_temperament_section():
 def create_equal_temperament_visualization():
     """Create a visualization of equal temperament using Plotly instead of matplotlib"""
     try:
+        import numpy as np
+        import plotly.graph_objects as go
+        import streamlit as st
+        
         # Create figure
         fig = go.Figure()
         
@@ -375,7 +379,7 @@ def create_equal_temperament_visualization():
         ref_freq = 440
         
         # Generate frequencies for one octave (12 semitones) in equal temperament
-        semitones = np.arange(-12, 13).tolist()  # Convert to Python list
+        semitones = list(range(-12, 13))  # Use list() constructor instead of np.arange().tolist()
         frequencies = [ref_freq * (2 ** (st/12)) for st in semitones]  # Calculate using Python native types
         
         # Generate note names
@@ -429,7 +433,7 @@ def create_equal_temperament_visualization():
             y=frequencies[ref_index] - 30,
             text=f"A4 = {ref_freq} Hz",
             showarrow=False,
-            font=dict(color='yellow', size=12, family="Arial Black")
+            font=dict(color='yellow', size=12)
         )
         
         # Add area fill to show exponential growth
@@ -476,8 +480,11 @@ def create_equal_temperament_visualization():
         
         st.plotly_chart(fig, use_container_width=True)
     except Exception as e:
+        import traceback
+        error_details = traceback.format_exc()
         st.error(f"Error in equal temperament visualization: {type(e).__name__}: {str(e)}")
         st.info("Displaying alternative content instead.")
+        st.error(f"Detailed error information:\n```\n{error_details}\n```")
         
         # Display text explanation as fallback
         st.markdown("""
