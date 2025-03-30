@@ -1299,59 +1299,113 @@ def render_dynamic_flux_gating():
         # Create a figure for the 3D visualization
         fig = go.Figure()
         
-        # Generate the Sierpinski tetrahedron fractal (3 iterations)
-        def generate_tetrahedron_vertices(iterations=3, scale=1.0):
-            # Initial tetrahedron vertices
+        # Create Bloch sphere first (semi-transparent)
+        theta = np.linspace(0, 2*np.pi, 36)
+        phi = np.linspace(0, np.pi, 18)
+        
+        # Create sphere coordinates - radius 1.0
+        sphere_radius = 1.0
+        x_sphere = sphere_radius * np.outer(np.cos(theta), np.sin(phi))
+        y_sphere = sphere_radius * np.outer(np.sin(theta), np.sin(phi))
+        z_sphere = sphere_radius * np.outer(np.ones(36), np.cos(phi))
+        
+        # Add Bloch sphere
+        fig.add_trace(go.Surface(
+            x=x_sphere, y=y_sphere, z=z_sphere,
+            colorscale=[[0, 'rgba(100,100,150,0.15)'], [1, 'rgba(150,150,200,0.25)']],
+            showscale=False,
+            hoverinfo='none'
+        ))
+        
+        # Generate multiple interlocking Sierpinski-like structures that fill the sphere
+        
+        # Function to create tetrahedral structures aligned with Fibonacci principles
+        def create_sierpinski_tetrahedrons(center, size, iterations, max_radius):
+            all_tetrahedra = []
+            
+            # Create base tetrahedron at the specified center
+            # Points of a regular tetrahedron
+            phi = (1 + np.sqrt(5)) / 2  # Golden ratio
+            
+            # Create base tetrahedron with perfect proportions
             vertices = np.array([
-                [0, 0, 0],  # Base vertex 1
-                [1, 0, 0],  # Base vertex 2
-                [0.5, np.sqrt(3)/2, 0],  # Base vertex 3
-                [0.5, np.sqrt(3)/6, np.sqrt(6)/3]  # Top vertex
-            ]) * scale
+                [1, 0, -1/np.sqrt(2)],
+                [-1, 0, -1/np.sqrt(2)],
+                [0, 1, 1/np.sqrt(2)],
+                [0, -1, 1/np.sqrt(2)]
+            ]) * size
             
-            # Center at origin
+            # Move to specified center
+            vertices = vertices + np.array(center)
+            
+            # Check if tetrahedron is within the Bloch sphere
             centroid = np.mean(vertices, axis=0)
-            vertices = vertices - centroid
+            distance = np.linalg.norm(centroid)
+            if distance + size*np.sqrt(3) <= max_radius:
+                all_tetrahedra.append(vertices)
             
-            # Scale for better visualization
-            vertices = vertices * 2
-            
-            # Generate fractal
-            all_tetrahedra = [vertices]
-            
-            for _ in range(iterations):
-                new_tetrahedra = []
-                for tetra in all_tetrahedra:
-                    # For each existing tetrahedron, create 4 smaller ones
-                    # at each vertex, scaled by 0.5
-                    for i in range(4):
-                        # Calculate midpoints for scaling
-                        midpoints = []
-                        for j in range(4):
-                            if i != j:
-                                midpoints.append((tetra[i] + tetra[j]) / 2)
-                        
-                        # Create new tetrahedron vertices
-                        new_tetra = np.array([tetra[i], midpoints[0], midpoints[1], midpoints[2]])
-                        new_tetrahedra.append(new_tetra)
+            # Generate fractal recursively if we haven't reached the iteration limit
+            if iterations > 0:
+                # Create four sub-tetrahedra at each corner of the current one
+                for i in range(4):
+                    # New center is at each vertex, scaled down
+                    new_center = vertices[i]
+                    new_size = size * 0.5  # Scale factor
+                    
+                    # Recursively create sub-tetrahedra
+                    sub_tetrahedra = create_sierpinski_tetrahedrons(
+                        new_center, new_size, iterations-1, max_radius)
+                    all_tetrahedra.extend(sub_tetrahedra)
                 
-                all_tetrahedra = new_tetrahedra
+                # Create a central tetrahedron as well
+                central_size = size * 0.5
+                sub_tetrahedra = create_sierpinski_tetrahedrons(
+                    centroid, central_size, iterations-1, max_radius)
+                all_tetrahedra.extend(sub_tetrahedra)
             
             return all_tetrahedra
         
-        # Generate the tetrahedra
-        tetrahedra = generate_tetrahedron_vertices(iterations=2, scale=1.0)
+        # Create multiple starting tetrahedra to fill the sphere
+        # We'll create them along key directions (octants of the sphere)
+        starting_positions = [
+            [0, 0, 0],              # Center
+            [0.4, 0.4, 0.4],        # Octant 1 (+,+,+)
+            [0.4, 0.4, -0.4],       # Octant 2 (+,+,-)
+            [0.4, -0.4, 0.4],       # Octant 3 (+,-,+)
+            [0.4, -0.4, -0.4],      # Octant 4 (+,-,-)
+            [-0.4, 0.4, 0.4],       # Octant 5 (-,+,+)
+            [-0.4, 0.4, -0.4],      # Octant 6 (-,+,-)
+            [-0.4, -0.4, 0.4],      # Octant 7 (-,-,+)
+            [-0.4, -0.4, -0.4],     # Octant 8 (-,-,-)
+        ]
         
-        # Fibonacci color mapping
+        all_tetrahedra = []
+        for pos in starting_positions:
+            tetrahedra = create_sierpinski_tetrahedrons(pos, 0.3, 2, sphere_radius)
+            all_tetrahedra.extend(tetrahedra)
+        
+        # Fibonacci color mapping - using colors that complement each other
+        # and provide better contrast against the background
         fib_sequence = [1, 1, 2, 3, 5, 8, 13, 21]
-        fib_colors = px.colors.sequential.Viridis
+        # Custom color palette inspired by sacred geometry visualizations
+        fib_colors = [
+            'rgba(66, 133, 244, 0.8)',   # Blue
+            'rgba(219, 68, 55, 0.8)',    # Red
+            'rgba(244, 180, 0, 0.8)',    # Yellow
+            'rgba(15, 157, 88, 0.8)',    # Green
+            'rgba(171, 71, 188, 0.8)',   # Purple
+            'rgba(255, 112, 67, 0.8)',   # Orange
+            'rgba(0, 188, 212, 0.8)',    # Cyan
+            'rgba(124, 179, 66, 0.8)'    # Light green
+        ]
         
         # Add each tetrahedron to the figure
-        for i, tetra in enumerate(tetrahedra):
+        for i, tetra in enumerate(all_tetrahedra):
             # Calculate color based on position in Fibonacci sequence
             color_idx = i % len(fib_sequence)
             fib_value = fib_sequence[color_idx]
-            opacity = 0.6 if fib_value in [1, 2, 3, 5, 8] else 0.3
+            # Higher opacity for Fibonacci numbers
+            opacity = 0.8 if fib_value in [1, 2, 3, 5, 8] else 0.5
             
             # Create the tetrahedron's faces
             faces = [
@@ -1371,117 +1425,129 @@ def render_dynamic_flux_gating():
                 k=[f[2] for f in faces],
                 opacity=opacity,
                 color=fib_colors[color_idx % len(fib_colors)],
-                hoverinfo='none'
+                hoverinfo='none',
+                flatshading=True
             ))
         
-        # Create a semi-transparent sphere to represent the Bloch sphere
-        theta = np.linspace(0, 2*np.pi, 36)
-        phi = np.linspace(0, np.pi, 18)
+        # Add connecting lines showing the tetryonic grid structure
+        # These lines connect the centers of adjacent tetrahedra
+        for i in range(len(all_tetrahedra)):
+            center_i = np.mean(all_tetrahedra[i], axis=0)
+            
+            # Connect to nearby tetrahedra
+            for j in range(i+1, len(all_tetrahedra)):
+                center_j = np.mean(all_tetrahedra[j], axis=0)
+                distance = np.linalg.norm(center_i - center_j)
+                
+                # Connect only if they're close enough (neighbors)
+                if distance < 0.4:  # Threshold for connection
+                    fig.add_trace(go.Scatter3d(
+                        x=[center_i[0], center_j[0]],
+                        y=[center_i[1], center_j[1]],
+                        z=[center_i[2], center_j[2]],
+                        mode='lines',
+                        line=dict(color='rgba(255,255,255,0.3)', width=1),
+                        showlegend=False,
+                        hoverinfo='none'
+                    ))
         
-        # Create sphere coordinates
-        x_sphere = 1.5 * np.outer(np.cos(theta), np.sin(phi))
-        y_sphere = 1.5 * np.outer(np.sin(theta), np.sin(phi))
-        z_sphere = 1.5 * np.outer(np.ones(36), np.cos(phi))
+        # Label the axes of the Bloch sphere - moved slightly outward
+        gate_labels = [
+            {"pos": [1.15, 0, 0], "text": "Gate 1", "color": "rgba(66, 133, 244, 0.9)"},
+            {"pos": [0, 0, 1.15], "text": "Gate 2", "color": "rgba(15, 157, 88, 0.9)"},
+            {"pos": [0, 1.15, 0], "text": "Gate 3", "color": "rgba(244, 180, 0, 0.9)"},
+            {"pos": [-0.7, 0.7, 0.7], "text": "Gate 4", "color": "rgba(219, 68, 55, 0.9)"},
+            {"pos": [-1.15, 0, 0], "text": "Gate 5", "color": "rgba(171, 71, 188, 0.9)"},
+            {"pos": [0, 0, -1.15], "text": "Gate 6", "color": "rgba(255, 112, 67, 0.9)"},
+            {"pos": [0, -1.15, 0], "text": "Gate 7", "color": "rgba(0, 188, 212, 0.9)"},
+            {"pos": [0.7, -0.7, -0.7], "text": "Gate 8", "color": "rgba(124, 179, 66, 0.9)"}
+        ]
         
-        # Add Bloch sphere
-        fig.add_trace(go.Surface(
-            x=x_sphere, y=y_sphere, z=z_sphere,
-            colorscale=[[0, 'rgba(200,200,255,0.1)'], [1, 'rgba(200,200,255,0.3)']],
-            showscale=False,
-            hoverinfo='none'
-        ))
+        for gate in gate_labels:
+            fig.add_trace(go.Scatter3d(
+                x=[gate["pos"][0]],
+                y=[gate["pos"][1]],
+                z=[gate["pos"][2]],
+                mode='markers+text',
+                marker=dict(
+                    size=4,
+                    color=gate["color"],
+                    symbol='circle'
+                ),
+                text=[gate["text"]],
+                textposition='middle center',
+                textfont=dict(
+                    size=10,
+                    color=gate["color"]
+                ),
+                showlegend=False
+            ))
         
-        # Label the axes of the Bloch sphere
-        # Positive X - associated with Gate 1
-        fig.add_trace(go.Scatter3d(
-            x=[1.7], y=[0], z=[0],
-            mode='text',
-            text=['Gate 1'],
-            textposition='middle center',
-            textfont=dict(size=10, color='rgba(50,50,150,0.8)'),
-            showlegend=False
-        ))
-        # Negative X - associated with Gate 5
-        fig.add_trace(go.Scatter3d(
-            x=[-1.7], y=[0], z=[0],
-            mode='text',
-            text=['Gate 5'],
-            textposition='middle center',
-            textfont=dict(size=10, color='rgba(50,50,150,0.8)'),
-            showlegend=False
-        ))
-        # Positive Y - associated with Gate 3
-        fig.add_trace(go.Scatter3d(
-            x=[0], y=[1.7], z=[0],
-            mode='text',
-            text=['Gate 3'],
-            textposition='middle center',
-            textfont=dict(size=10, color='rgba(50,50,150,0.8)'),
-            showlegend=False
-        ))
-        # Negative Y - associated with Gate 7
-        fig.add_trace(go.Scatter3d(
-            x=[0], y=[-1.7], z=[0],
-            mode='text',
-            text=['Gate 7'],
-            textposition='middle center',
-            textfont=dict(size=10, color='rgba(50,50,150,0.8)'),
-            showlegend=False
-        ))
-        # Positive Z - associated with Gate 2
-        fig.add_trace(go.Scatter3d(
-            x=[0], y=[0], z=[1.7],
-            mode='text',
-            text=['Gate 2'],
-            textposition='middle center',
-            textfont=dict(size=10, color='rgba(50,50,150,0.8)'),
-            showlegend=False
-        ))
-        # Negative Z - associated with Gate 8
-        fig.add_trace(go.Scatter3d(
-            x=[0], y=[0], z=[-1.7],
-            mode='text',
-            text=['Gate 8'],
-            textposition='middle center',
-            textfont=dict(size=10, color='rgba(50,50,150,0.8)'),
-            showlegend=False
-        ))
-        
-        # Add a few key Fibonacci transition points inside the sphere
+        # Add key Fibonacci transition points inside the sphere
         fib_points = [
-            {'label': 'F(1,1)', 'pos': [0.5, 0.5, 0.5], 'color': 'rgba(255,100,100,0.8)'},
-            {'label': 'F(1,2)', 'pos': [-0.5, 0.5, 0.5], 'color': 'rgba(100,255,100,0.8)'},
-            {'label': 'F(2,3)', 'pos': [0.5, -0.5, 0.5], 'color': 'rgba(100,100,255,0.8)'},
-            {'label': 'F(3,5)', 'pos': [0.5, 0.5, -0.5], 'color': 'rgba(255,255,100,0.8)'},
-            {'label': 'F(5,8)', 'pos': [-0.5, -0.5, -0.5], 'color': 'rgba(255,100,255,0.8)'}
+            {'label': 'F(1,1)', 'pos': [0.5, 0.5, 0.5], 'color': 'rgba(255,255,255,0.9)'},
+            {'label': 'F(1,2)', 'pos': [-0.5, 0.5, 0.5], 'color': 'rgba(255,255,255,0.9)'},
+            {'label': 'F(2,3)', 'pos': [0.5, -0.5, 0.5], 'color': 'rgba(255,255,255,0.9)'},
+            {'label': 'F(3,5)', 'pos': [0.5, 0.5, -0.5], 'color': 'rgba(255,255,255,0.9)'},
+            {'label': 'F(5,8)', 'pos': [-0.5, -0.5, -0.5], 'color': 'rgba(255,255,255,0.9)'}
         ]
         
         for point in fib_points:
             fig.add_trace(go.Scatter3d(
-                x=[point['pos'][0]], y=[point['pos'][1]], z=[point['pos'][2]],
+                x=[point['pos'][0]],
+                y=[point['pos'][1]],
+                z=[point['pos'][2]],
                 mode='markers+text',
-                marker=dict(size=6, color=point['color']),
+                marker=dict(
+                    size=8,
+                    color=point['color'],
+                    symbol='diamond'
+                ),
                 text=[point['label']],
                 textposition='middle right',
-                textfont=dict(size=9, color=point['color']),
+                textfont=dict(
+                    size=9,
+                    color=point['color']
+                ),
                 showlegend=False
             ))
         
         # Update layout for better 3D view
         fig.update_layout(
             title="Tetryonic Gradient Matrix with Bloch Sphere",
+            paper_bgcolor='rgba(0,0,0,1)',
+            plot_bgcolor='rgba(0,0,0,1)',
             width=800,
             height=800,
             scene=dict(
-                xaxis=dict(showticklabels=False, title='', showgrid=False, zeroline=False),
-                yaxis=dict(showticklabels=False, title='', showgrid=False, zeroline=False),
-                zaxis=dict(showticklabels=False, title='', showgrid=False, zeroline=False),
+                xaxis=dict(
+                    showticklabels=False,
+                    title='',
+                    showgrid=False,
+                    zeroline=False,
+                    showbackground=False
+                ),
+                yaxis=dict(
+                    showticklabels=False,
+                    title='',
+                    showgrid=False,
+                    zeroline=False,
+                    showbackground=False
+                ),
+                zaxis=dict(
+                    showticklabels=False,
+                    title='',
+                    showgrid=False,
+                    zeroline=False,
+                    showbackground=False
+                ),
                 aspectmode='cube',
                 camera=dict(
                     up=dict(x=0, y=0, z=1),
                     center=dict(x=0, y=0, z=0),
-                    eye=dict(x=1.5, y=1.5, z=1.5)
-                )
+                    eye=dict(x=1.25, y=1.25, z=1.25)
+                ),
+                bgcolor='rgba(0,0,0,1)'
             ),
             margin=dict(l=0, r=0, t=50, b=0)
         )
