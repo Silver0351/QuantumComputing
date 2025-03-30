@@ -1451,16 +1451,18 @@ def render_dynamic_flux_gating():
                         hoverinfo='none'
                     ))
         
-        # Label the axes of the Bloch sphere - moved slightly outward
+        # Place gate nodes at strategic positions based on the tetryonic structure
+        # These positions correspond to the main vertices in the tetryonic grid
+        # as shown in the visualization image
         gate_labels = [
-            {"pos": [1.15, 0, 0], "text": "Gate 1", "color": "rgba(66, 133, 244, 0.9)"},
-            {"pos": [0, 0, 1.15], "text": "Gate 2", "color": "rgba(15, 157, 88, 0.9)"},
-            {"pos": [0, 1.15, 0], "text": "Gate 3", "color": "rgba(244, 180, 0, 0.9)"},
-            {"pos": [-0.7, 0.7, 0.7], "text": "Gate 4", "color": "rgba(219, 68, 55, 0.9)"},
-            {"pos": [-1.15, 0, 0], "text": "Gate 5", "color": "rgba(171, 71, 188, 0.9)"},
-            {"pos": [0, 0, -1.15], "text": "Gate 6", "color": "rgba(255, 112, 67, 0.9)"},
-            {"pos": [0, -1.15, 0], "text": "Gate 7", "color": "rgba(0, 188, 212, 0.9)"},
-            {"pos": [0.7, -0.7, -0.7], "text": "Gate 8", "color": "rgba(124, 179, 66, 0.9)"}
+            {"pos": [0, -1.05, 0], "text": "Gate 1", "color": "rgba(66, 133, 244, 0.9)"},
+            {"pos": [0, 1.05, 0], "text": "Gate 2", "color": "rgba(15, 157, 88, 0.9)"},
+            {"pos": [1.05, 0, 0], "text": "Gate 3", "color": "rgba(244, 180, 0, 0.9)"},
+            {"pos": [0.75, 0.75, 0], "text": "Gate 4", "color": "rgba(219, 68, 55, 0.9)"},
+            {"pos": [-1.05, 0, 0], "text": "Gate 5", "color": "rgba(171, 71, 188, 0.9)"},
+            {"pos": [0, 0, 1.05], "text": "Gate 6", "color": "rgba(255, 112, 67, 0.9)"},
+            {"pos": [0, 0, -1.05], "text": "Gate 7", "color": "rgba(0, 188, 212, 0.9)"},
+            {"pos": [-0.75, -0.75, 0], "text": "Gate 8", "color": "rgba(124, 179, 66, 0.9)"}
         ]
         
         for gate in gate_labels:
@@ -1484,12 +1486,13 @@ def render_dynamic_flux_gating():
             ))
         
         # Add key Fibonacci transition points inside the sphere
+        # These points mark key Fibonacci ratio junctions where harmonics naturally align
         fib_points = [
-            {'label': 'F(1,1)', 'pos': [0.5, 0.5, 0.5], 'color': 'rgba(255,255,255,0.9)'},
-            {'label': 'F(1,2)', 'pos': [-0.5, 0.5, 0.5], 'color': 'rgba(255,255,255,0.9)'},
-            {'label': 'F(2,3)', 'pos': [0.5, -0.5, 0.5], 'color': 'rgba(255,255,255,0.9)'},
-            {'label': 'F(3,5)', 'pos': [0.5, 0.5, -0.5], 'color': 'rgba(255,255,255,0.9)'},
-            {'label': 'F(5,8)', 'pos': [-0.5, -0.5, -0.5], 'color': 'rgba(255,255,255,0.9)'}
+            {'label': 'F(1,1)', 'pos': [0.4, 0.4, 0.4], 'color': 'rgba(255,255,255,0.9)'},
+            {'label': 'F(1,2)', 'pos': [-0.4, 0.4, 0.4], 'color': 'rgba(255,255,255,0.9)'},
+            {'label': 'F(2,3)', 'pos': [0.4, -0.4, 0.4], 'color': 'rgba(255,255,255,0.9)'},
+            {'label': 'F(3,5)', 'pos': [0.4, 0.4, -0.4], 'color': 'rgba(255,255,255,0.9)'},
+            {'label': 'F(5,8)', 'pos': [-0.4, -0.4, -0.4], 'color': 'rgba(255,255,255,0.9)'}
         ]
         
         for point in fib_points:
