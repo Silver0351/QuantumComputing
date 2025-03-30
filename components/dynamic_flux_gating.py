@@ -36,22 +36,22 @@ def gate_transition_function(x, gate_type=1, smoothing_factor=0.5):
         Transformed value
     """
     # Base transition functions corresponding to different Mod 9 patterns
-    if gate_type == 1:  # Identity-like
-        return x
-    elif gate_type == 2:  # Square root-like
-        return x**0.5
-    elif gate_type == 3:  # Trigonometric
-        return 0.5 * (1 - np.cos(np.pi * x))
+    if gate_type == 1:  # Regular octagon - sequential connections
+        return x  # Identity function
+    elif gate_type == 2:  # 2-fold symmetry pattern
+        return x**0.5  # Square root function
+    elif gate_type == 3:  # Triangular pattern
+        return np.sin(np.pi * x)  # Sinusoidal function
     elif gate_type == 4:  # Star pattern - high interconnectivity
-        return np.sin(np.pi * x / 2)**2
-    elif gate_type == 5:  # Complex pattern with emergent behavior
-        return x**smoothing_factor * (1 - x**(1-smoothing_factor))
-    elif gate_type == 6:  # Triangular pattern
-        return np.sin(np.pi * x)
-    elif gate_type == 7:  # Inverse of gate 2
-        return x**2
-    elif gate_type == 8:  # Inverse of gate 1
-        return 1 - x
+        return 0.5 * (1 - np.cos(2 * np.pi * x))  # Raised cosine
+    elif gate_type == 5:  # Complex pattern (complementary to gate 4)
+        return np.sin(np.pi * x / 2)**2  # Squared sine
+    elif gate_type == 6:  # Triangular pattern (complementary to gate 3)
+        return x**smoothing_factor * (1 - x**(1-smoothing_factor))  # Parameterized bell curve
+    elif gate_type == 7:  # 2-fold symmetry (complementary to gate 2)
+        return x**2  # Square function
+    elif gate_type == 8:  # Octagon (complementary to gate 1)
+        return 1 - x  # Inverse function
     
     # Default
     return x
@@ -670,7 +670,7 @@ def render_dynamic_flux_gating():
     
     mod9_image = load_mod9_image()
     if mod9_image:
-        st.image(mod9_image, caption="Mod 9 Multiplication Patterns", use_column_width=True)
+        st.image(mod9_image, caption="Mod 9 Multiplication Patterns", use_container_width=True)
     
     st.markdown("""
     Each pattern (numbered 1-8) represents a different internal connection structure when 
