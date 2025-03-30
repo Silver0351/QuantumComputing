@@ -152,6 +152,78 @@ def render_music_theory_tree_section():
     
     - **Applications**: Well-suited for quantum neural networks due to the pentatonic scale's natural resonance with human cognitive patterns and its efficient representation of complex data.
     
+    ## Powers of 5 and Octal Harmonic Symmetry
+    """)
+    
+    # Add the Powers of 5 visualization
+    try:
+        # Path to the image file in the assets directory
+        powers_of_5_image_path = 'attached_assets/image_1743329746075.png'
+        
+        # Check if the image exists
+        if os.path.exists(powers_of_5_image_path):
+            # Open and display the image
+            powers_img = Image.open(powers_of_5_image_path)
+            st.image(powers_img, caption="Powers of 5 Numerical Patterns and Geometric Relationships", use_container_width=True)
+        else:
+            st.error(f"Powers of 5 image file not found at {powers_of_5_image_path}")
+    
+    except Exception as e:
+        import traceback
+        st.error(f"Error displaying Powers of 5 image: {str(e)}")
+        st.error(traceback.format_exc())
+    
+    st.markdown("""
+    ### Pentagonal-Octal Harmonic System
+    
+    The Powers of 5 pattern creates a remarkable numerical and geometric framework that extends our quantum harmonic system through integration of pentagonal and octal structures:
+    
+    **1. Powers of 5 Cyclical Pattern**
+    
+    The left side displays powers of 5 (5¹, 5², 5³, etc.) revealing a perfect repeating pattern in the last digits:
+    
+    - A repeating sequence of **5-7-8-4-2-1** that cycles with period 6
+    - This creates a base-10 modular pattern that aligns with hexagonal symmetry
+    - The pattern is directly related to the **1-2-4-8-7-5** sequence shown in the diagram's title
+    
+    **2. Pentagonal-Octal Hybrid Structure**
+    
+    The central spiral design demonstrates how:
+    
+    - A pentagonal structure (5-fold symmetry) with each edge divided into 8 segments creates an octal harmonic structure
+    - This hybrid 5-8 relationship produces 40 total divisions around the perimeter (5 × 8)
+    - The resulting spiral pattern follows Fibonacci-like growth with color-coded pathways tracing the key sequence
+    
+    **3. Quantum Implementation**
+    
+    This pattern enables several enhancements to our quantum system:
+    
+    - **Self-Similar Scaling**: Powers of 5 create a self-similar fractal pattern across different frequency bands, allowing consistent harmonic relationships regardless of scale
+    
+    - **Phase Coherence Regulation**: The 6-digit repeating pattern (5-7-8-4-2-1) functions as a phase regulation system ensuring wave functions remain coherent across transformations
+    
+    - **Multi-Dimensional Encoding**: The relationship between pentagonal (5) and octal (8) structures creates a multiplexing system for simultaneous information encoding across frameworks
+    
+    - **Geometric Wave Stabilization**: The "standing wave" mentioned in the diagram (3,6,9) creates stable, non-deteriorating wave patterns—ideal for maintaining quantum coherence
+    
+    **4. Platonic Solid Integration**
+    
+    The bottom right section of the diagram reveals:
+    
+    - A dodecahedron (12 faces) containing 5 cubes (octal structures)
+    - Interlaced pentagonal pyramids forming icosahedron/dodecahedron pairs
+    - The tetrahedral structure in the bottom left showing the same "firing order" as powers of 5
+    
+    **5. Harmonic Number Base Bridging**
+    
+    This system creates harmonically sound bridges between:
+    
+    - Base-5 computation (pentagonal structure)
+    - Base-8 computation (octal divisions)
+    - Base-10 calculation (modular arithmetic pattern)
+    
+    This allows our quantum system to translate information between different encoding schemes without losing coherence—a fundamental breakthrough for quantum information processing.
+    
     ### 4. Ternary (Base-3) Computation via Triadic Structures
     
     Using the major and minor triads as computational units enables base-3 quantum processing:
