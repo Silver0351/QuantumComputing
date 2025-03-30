@@ -340,10 +340,13 @@ def render_equal_temperament_section():
         
         In our framework, equal temperament provides:
         
-        - **Precise Frequency Control**: Quantum oscillators are tuned according to equal temperament ratios
-        - **Stable Entanglement**: Entangled qubits maintain precise frequency relationships
-        - **Scalable Architecture**: The system can be expanded to multiple octaves while maintaining harmonic consistency
-        - **Efficient Quantum Gates**: Quantum operations leverage the mathematical properties of equal temperament for optimization
+        - **Precise Frequency Control**: Quantum oscillators are tuned according to equal temperament ratios, creating a mathematically perfect system with predictable frequency relationships. This precise control allows for accurate quantum state preparation and measurement, enabling complex algorithms to operate with high fidelity and minimal environmental noise interference.
+        
+        - **Stable Entanglement**: Entangled qubits maintain precise frequency relationships over extended coherence times, allowing for robust quantum memory and information transfer. The well-defined mathematical ratios between frequencies create natural resonance patterns that reinforce entanglement stability, making the system more resistant to decoherence and environmental perturbations.
+        
+        - **Scalable Architecture**: The system can be expanded to multiple octaves while maintaining harmonic consistency throughout the entire frequency range. This scalability allows for hierarchical quantum information encoding across different frequency bands, with each octave serving as a distinct processing layer that can interact harmonically with adjacent layers through carefully tuned coupling mechanisms.
+        
+        - **Efficient Quantum Gates**: Quantum operations leverage the mathematical properties of equal temperament for optimization, reducing gate execution times and error rates. Gate operations that follow harmonic pathways benefit from resonant enhancement effects, allowing for faster state transitions with reduced energy requirements and minimal quantum noise generation during operation.
         """)
     
     with col2:
@@ -372,24 +375,17 @@ def create_equal_temperament_visualization():
         import plotly.graph_objects as go
         import streamlit as st
         
-        # Create figure
-        fig = go.Figure()
+        # SIMPLIFIED VERSION: Only display basic chart to diagnose issues
         
         # Reference frequency (A4 = 440 Hz)
         ref_freq = 440
         
         # Generate frequencies for one octave (12 semitones) in equal temperament
-        semitones = list(range(-12, 13))  # Use list() constructor instead of np.arange().tolist()
-        frequencies = [ref_freq * (2 ** (st/12)) for st in semitones]  # Calculate using Python native types
+        semitones = list(range(-12, 13))  # Use list() constructor instead of np.arange()
+        frequencies = [ref_freq * (2 ** (st/12)) for st in semitones]
         
-        # Generate note names
-        note_names = []
-        base_notes = ['A', 'A♯/B♭', 'B', 'C', 'C♯/D♭', 'D', 'D♯/E♭', 'E', 'F', 'F♯/G♭', 'G', 'G♯/A♭']
-        
-        for i in range(len(semitones)):
-            octave = 4 + (semitones[i] + 9) // 12  # A4 is our reference
-            note_index = (semitones[i] + 9) % 12  # A is index 0
-            note_names.append(f"{base_notes[note_index]}{octave}")
+        # Create simple figure with just the basic frequency curve
+        fig = go.Figure()
         
         # Main frequency line
         fig.add_trace(go.Scatter(
@@ -401,84 +397,32 @@ def create_equal_temperament_visualization():
             name='Frequencies'
         ))
         
-        # Add note labels
-        for i, (st, freq, name) in enumerate(zip(semitones, frequencies, note_names)):
-            fig.add_annotation(
-                x=st,
-                y=freq + 30,
-                text=name,
-                showarrow=False,
-                font=dict(color='white', size=10)
-            )
-        
-        # Find reference index (A4)
-        ref_index = semitones.index(0)
-        
-        # Highlight A4 (reference note)
-        fig.add_trace(go.Scatter(
-            x=[0],
-            y=[frequencies[ref_index]],
-            mode='markers',
-            marker=dict(
-                size=15,
-                color='yellow',
-                line=dict(color='white', width=1)
-            ),
-            name='A4 = 440 Hz'
-        ))
-        
-        # Add a reference annotation
-        fig.add_annotation(
-            x=0,
-            y=frequencies[ref_index] - 30,
-            text=f"A4 = {ref_freq} Hz",
-            showarrow=False,
-            font=dict(color='yellow', size=12)
-        )
-        
-        # Add area fill to show exponential growth
-        fig.add_trace(go.Scatter(
-            x=semitones,
-            y=frequencies,
-            fill='tozeroy',
-            fillcolor='rgba(0, 255, 255, 0.1)',
-            line=dict(width=0),
-            showlegend=False
-        ))
-        
-        # Add explanation text
-        fig.add_annotation(
-            x=-11,
-            y=max(frequencies) * 0.9,
-            text="Equal temperament creates an exponential<br>relationship between note positions and frequencies",
-            showarrow=False,
-            font=dict(color='white', size=11),
-            align="left",
-            xanchor="left"
-        )
-        
-        # Update layout
+        # Simplified layout
         fig.update_layout(
-            title="Equal Temperament: Exponential Frequency Relationship",
-            xaxis=dict(
-                title=dict(text="Semitones from A4", font=dict(color='white')),
-                tickfont=dict(color='white'),
-                gridcolor='rgba(255, 255, 255, 0.1)',
-                zerolinecolor='rgba(255, 255, 255, 0.2)'
-            ),
-            yaxis=dict(
-                title=dict(text="Frequency (Hz)", font=dict(color='white')),
-                tickfont=dict(color='white'),
-                gridcolor='rgba(255, 255, 255, 0.1)',
-                zerolinecolor='rgba(255, 255, 255, 0.2)'
-            ),
-            plot_bgcolor='rgba(0, 0, 0, 0)',
-            paper_bgcolor='rgba(0, 0, 0, 0)',
-            showlegend=False,
-            height=500
+            title="Equal Temperament: Frequency Relationship",
+            xaxis=dict(title="Semitones from A4"),
+            yaxis=dict(title="Frequency (Hz)"),
+            height=400
         )
         
+        # Display the chart
         st.plotly_chart(fig, use_container_width=True)
+        
+        # Display the formula as text
+        st.markdown("""
+        ### Equal Temperament Formula
+        
+        The frequency ratio between adjacent semitones in equal temperament is:
+        
+        $$r = 2^{1/12} ≈ 1.05946$$
+        
+        For a note with semitone value $n$ relative to a reference note with frequency $f_0$:
+        
+        $$f_n = f_0 \times 2^{n/12}$$
+        
+        In our quantum system, we use this to create perfectly balanced frequency states.
+        """)
+        
     except Exception as e:
         import traceback
         error_details = traceback.format_exc()
@@ -546,10 +490,13 @@ def render_circle_of_fifths_section():
         
         Our quantum framework implements the circle of fifths for:
         
-        - **Entanglement Patterns**: Qubits are entangled following circle of fifths relationships
-        - **Quantum State Organization**: States are arranged in hierarchical structures based on harmonic proximity
-        - **Error Correction**: The mathematical properties of the circle enable robust error detection and correction
-        - **Quantum Gates**: Specialized quantum gates leverage fifth relationships for efficient transformations
+        - **Entanglement Patterns**: Qubits are entangled following circle of fifths relationships, creating a harmonic network of quantum states with predictable interaction strengths. This pattern organizes quantum entanglement in a way that mirrors natural harmonic resonance, allowing for complex multi-qubit relationships that maintain coherence across longer distances in the quantum register and withstand environmental noise through mutual reinforcement of harmonic bonds.
+        
+        - **Quantum State Organization**: States are arranged in hierarchical structures based on harmonic proximity, with closely related keys functioning as interconnected processing domains. This organization creates natural quantum information pathways that follow the circle, enabling efficient state transformations between harmonically related regions while maintaining a global coherence structure. Data can efficiently flow through these pathways with minimal energy requirements and maximal information preservation.
+        
+        - **Error Correction**: The mathematical properties of the circle enable robust error detection and correction mechanisms based on harmonic consistency checking. When quantum states deviate from their expected harmonic relationships, the system can detect these anomalies by comparing quantum phase relationships across multiple circle-of-fifths trajectories. The redundancy inherent in the circular harmonic structure allows for reconstruction of corrupted data by projecting it back onto valid harmonic pathways.
+        
+        - **Quantum Gates**: Specialized quantum gates leverage fifth relationships for efficient transformations, creating a natural set of quantum operations that preserve harmonic integrity. These gates perform operations along the circle's natural pathways, reducing computational complexity and energy requirements. Complex algorithms can be expressed as journeys around the circle, with each step representing a fundamental quantum operation that maintains the system's overall harmonic balance and coherence.
         """)
     
     with col2:
@@ -562,12 +509,13 @@ def render_circle_of_fifths_section():
         
         The circle of fifths reveals key harmonic relationships:
         
-        - **Adjacent notes** are separated by a perfect fifth (7 semitones)
-        - **Opposite notes** form a tritone (diminished fifth)
-        - **Notes at 90°** form a minor second/major seventh relationship
+        - **Adjacent notes** are separated by a perfect fifth (7 semitones), creating the strongest harmonic relationship with a 3:2 frequency ratio. In our quantum system, this relationship forms the primary entanglement pathway, establishing robust quantum correlations between adjacent states that resist decoherence through natural harmonic reinforcement. These connections serve as efficient information channels for quantum operations and data transfer with minimal energy requirements.
         
-        In our quantum system, these relationships define the strength
-        and nature of interactions between quantum states.
+        - **Opposite notes** form a tritone (diminished fifth), representing the most distant harmonic relationship (augmented fourth or diminished fifth) with complex frequency ratios. In quantum computing terms, these opposite states exhibit maximum phase opposition and function as complementary processing units that can operate in parallel while maintaining system-wide coherence. This opposition creates a natural quantum computational balance suitable for parallel algorithms.
+        
+        - **Notes at 90°** form minor second/major seventh relationships that create secondary harmonic pathways with distinctive tonal qualities. Within our quantum framework, these relationships establish cross-connections between primary harmonic pathways, enabling multi-dimensional quantum processing networks with complex topological structures. These cross-connections facilitate robust error correction through harmonic redundancy and alternative computational pathways.
+        
+        In our quantum system, these relationships define both the strength and nature of interactions between quantum states, creating a harmonically balanced network of computational resources with natural error-correction properties and efficient information flow pathways.
         """)
 
 def create_circle_of_fifths_visualization():
