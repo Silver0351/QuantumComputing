@@ -1738,43 +1738,356 @@ def render_dynamic_flux_gating():
     """)
     
     # Interactive components for exploring the tetryonic matrix
-    st.markdown("### Explore the Tetryonic State Space")
+    st.markdown("### Interactive Ferrofluid Harmonic Visualization")
     
-    tetryonic_state_option = st.selectbox(
-        "Select a tetryonic state configuration:",
-        ["Balanced Tetryon", "Fibonacci-Weighted Tetryon", "Golden Spiral Tetryon", "Custom"]
+    st.write("""
+    The tetryonic structure below behaves like a ferrofluid, morphing in response to various
+    harmonic characteristics. Adjust the parameters to see how different harmonic inputs
+    affect the fluid-like behavior of the tetryonic gradient matrix.
+    """)
+    
+    # Two columns for controls
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        # Primary harmonic controls
+        st.subheader("Harmonic Parameters")
+        base_frequency = st.slider("Base Frequency", 0.1, 5.0, 1.0, 0.1, key="base_frequency")
+        harmonic_ratio = st.slider("Harmonic Ratio (Golden = 1.618)", 1.0, 2.0, 1.618, 0.001, key="harmonic_ratio")
+        resonance_factor = st.slider("Resonance Factor", 0.1, 10.0, 3.0, 0.1, key="resonance_factor")
+        
+    with col2:
+        # Fluid dynamic controls
+        st.subheader("Ferrofluid Dynamics")
+        viscosity = st.slider("Viscosity", 0.1, 5.0, 1.0, 0.1, key="viscosity")
+        surface_tension = st.slider("Surface Tension", 0.1, 5.0, 1.0, 0.1, key="surface_tension")
+        magnetic_influence = st.slider("Magnetic Field Strength", 0.0, 10.0, 5.0, 0.1, key="magnetic_influence")
+    
+    # Additional wave characteristics
+    st.subheader("Wave Characteristics")
+    wave_type = st.selectbox(
+        "Wave Pattern",
+        ["Standing Wave", "Fibonacci Spiral", "Tetryonic Resonance", "Golden Ratio Harmonic"]
     )
     
-    # Display different state configurations
-    if tetryonic_state_option == "Balanced Tetryon":
-        st.write("""
-        The Balanced Tetryon distributes energy equally across all tetrahedral nodes, 
-        creating a highly stable but less dynamic configuration.
-        """)
-        state_desc = "Balance factor: 1.000 | Transition potential: Moderate | Energy distribution: Uniform"
-    elif tetryonic_state_option == "Fibonacci-Weighted Tetryon":
-        st.write("""
-        The Fibonacci-Weighted Tetryon concentrates energy at nodes corresponding to 
-        Fibonacci sequence values, optimizing for natural information flow pathways.
-        """)
-        state_desc = "Balance factor: 1.618 | Transition potential: High | Energy distribution: Fibonacci-weighted"
-    elif tetryonic_state_option == "Golden Spiral Tetryon":
-        st.write("""
-        The Golden Spiral Tetryon arranges energy in a spiral pattern following the 
-        golden ratio, creating a dynamic configuration that excels at fluid transitions.
-        """)
-        state_desc = "Balance factor: 1.414 | Transition potential: Very High | Energy distribution: Spiral gradient"
-    else:  # Custom
-        st.write("""
-        Create your own tetryonic energy distribution by adjusting the weights for 
-        different dimensional components.
-        """)
-        st.slider("Fractal Depth", 1, 5, 3, 1, key="fractal_depth")
-        st.slider("Fibonacci Influence", 0.0, 1.0, 0.5, 0.1, key="fib_influence")
-        st.slider("Tetryonic Balance", 0.0, 1.0, 0.5, 0.1, key="tetryonic_balance")
-        state_desc = "Custom configuration with user-defined parameters"
+    # Animation speed
+    animation_speed = st.slider("Animation Speed", 0.1, 2.0, 1.0, 0.1, key="animation_speed")
     
-    st.info(state_desc)
+    # Display description of the current setup
+    if wave_type == "Standing Wave":
+        wave_desc = """
+        This pattern creates stable standing waves where energy is distributed following the tetryonic
+        equation. E-M field interactions form stationary patterns at resonant frequencies.
+        """
+    elif wave_type == "Fibonacci Spiral":
+        wave_desc = """
+        Energy follows a logarithmic spiral pattern defined by the Fibonacci sequence, creating a 
+        dynamic flow that concentrates at key Fibonacci transition points.
+        """
+    elif wave_type == "Tetryonic Resonance":
+        wave_desc = """
+        Harmonic resonance occurs at specific tetryonic junctions, creating fluid-like oscillations
+        that amplify along the E-M field interaction pathways.
+        """
+    else:  # Golden Ratio Harmonic
+        wave_desc = """
+        The golden ratio (φ = 1.618...) governs the harmonic distribution, resulting in a natural
+        balance between order and chaos in the ferrofluid-like behavior.
+        """
+    
+    st.info(wave_desc)
+    
+    # Create a visualization frame to show the real-time animation
+    st.subheader("Ferrofluid Tetryonic Visualization")
+    
+    # Add code for dynamic visualization based on parameters
+    def create_dynamic_ferrofluid_visualization():
+        """Generate a dynamic ferrofluid-like visualization responding to harmonic parameters"""
+        # Create an empty figure
+        fig = go.Figure()
+        
+        # Get current parameter values
+        freq = base_frequency
+        ratio = harmonic_ratio
+        res = resonance_factor
+        visc = viscosity
+        surf = surface_tension
+        mag = magnetic_influence
+        
+        # Time parameter for animation (simulated - in real app this would be dynamic)
+        time_param = 0
+
+        # Calculate time-based phase for animation
+        # In the full implementation, this would be based on actual time
+        # For the prototype, we'll use a fixed value
+        phase = time_param * animation_speed
+        
+        # Create Bloch sphere (semi-transparent)
+        theta = np.linspace(0, 2*np.pi, 36)
+        phi = np.linspace(0, np.pi, 18)
+        
+        # Create sphere coordinates - radius 1.0
+        sphere_radius = 1.0
+        x_sphere = sphere_radius * np.outer(np.cos(theta), np.sin(phi))
+        y_sphere = sphere_radius * np.outer(np.sin(theta), np.sin(phi))
+        z_sphere = sphere_radius * np.outer(np.ones(36), np.cos(phi))
+        
+        # Add Bloch sphere
+        fig.add_trace(go.Surface(
+            x=x_sphere, y=y_sphere, z=z_sphere,
+            colorscale=[[0, 'rgba(100,100,150,0.15)'], [1, 'rgba(150,150,200,0.25)']],
+            showscale=False,
+            hoverinfo='none'
+        ))
+        
+        # Create ferrofluid-like particles
+        # Number of particles depends on surface tension (higher = fewer particles)
+        num_particles = int(300 / surf)
+        
+        # Create particles with positions determined by harmonic parameters
+        particles = []
+        for i in range(num_particles):
+            # Base position - random within sphere
+            theta_p = np.random.random() * 2 * np.pi
+            phi_p = np.random.random() * np.pi
+            r = np.random.random() * 0.9  # Stay within sphere
+            
+            # Calculate harmonic influence
+            if wave_type == "Standing Wave":
+                # Standing wave pattern - sine waves in 3D
+                harmonic = np.sin(freq * phi_p) * np.cos(ratio * theta_p * res)
+            elif wave_type == "Fibonacci Spiral":
+                # Fibonacci spiral pattern
+                harmonic = r * np.exp(theta_p / (ratio * 3.0)) / 3.0
+            elif wave_type == "Tetryonic Resonance":
+                # Tetryonic resonance pattern
+                harmonic = np.sin(freq * phi_p * ratio) * np.sin(freq * theta_p)
+            else:  # Golden Ratio Harmonic
+                # Golden ratio harmonic
+                golden_phi = 1.618033988749895
+                harmonic = np.sin(freq * phi_p * golden_phi) * np.cos(freq * theta_p / golden_phi)
+            
+            # Adjust radius based on harmonic influence and magnetic field
+            r_adjusted = r * (1 + harmonic * mag * 0.2)
+            r_adjusted = min(0.95, max(0.1, r_adjusted))  # Constrain within sphere
+            
+            # Calculate position
+            x = r_adjusted * np.sin(phi_p) * np.cos(theta_p)
+            y = r_adjusted * np.sin(phi_p) * np.sin(theta_p)
+            z = r_adjusted * np.cos(phi_p)
+            
+            # Add slight wobble based on viscosity (lower = more wobble)
+            wobble = (1.0 / visc) * 0.05
+            x += np.random.normal(0, wobble)
+            y += np.random.normal(0, wobble)
+            z += np.random.normal(0, wobble)
+            
+            # Store particle position and harmonic value for coloring
+            particles.append({
+                'pos': [x, y, z],
+                'harmonic': harmonic
+            })
+        
+        # Add particles to visualization
+        positions = np.array([p['pos'] for p in particles])
+        harmonics = np.array([p['harmonic'] for p in particles])
+        
+        # Normalize harmonics for coloring
+        min_harm = min(harmonics)
+        max_harm = max(harmonics)
+        norm_harmonics = (harmonics - min_harm) / (max_harm - min_harm + 1e-10)
+        
+        # Generate colors based on harmonics
+        colors = []
+        for h in norm_harmonics:
+            # Create color gradient from blue to red based on harmonic value
+            r = min(1.0, max(0.0, h * 2))
+            g = min(1.0, max(0.0, 1.0 - abs(h - 0.5) * 2))
+            b = min(1.0, max(0.0, (1.0 - h) * 2))
+            colors.append(f'rgba({int(r*255)},{int(g*255)},{int(b*255)},0.7)')
+        
+        # Add particle trace
+        fig.add_trace(go.Scatter3d(
+            x=positions[:, 0],
+            y=positions[:, 1],
+            z=positions[:, 2],
+            mode='markers',
+            marker=dict(
+                size=6,
+                color=colors,
+                symbol='circle'
+            ),
+            hoverinfo='none'
+        ))
+        
+        # Add connections between nearby particles (ferrofluid threads)
+        # Only connect particles that are close to each other
+        max_distance = 0.3 * surf  # Surface tension affects connection distance
+        connections = []
+        
+        for i in range(len(particles)):
+            for j in range(i+1, len(particles)):
+                p1 = particles[i]['pos']
+                p2 = particles[j]['pos']
+                
+                # Calculate distance
+                distance = np.sqrt(sum((p1[k] - p2[k])**2 for k in range(3)))
+                
+                if distance < max_distance:
+                    # Calculate connection strength based on distance and harmonics
+                    h1 = particles[i]['harmonic']
+                    h2 = particles[j]['harmonic']
+                    
+                    # Stronger connection if harmonic values are similar
+                    harmonic_similarity = 1.0 - abs(h1 - h2)
+                    
+                    # Add connection if harmonics are similar enough
+                    if harmonic_similarity > 0.7:
+                        connections.append({
+                            'points': [p1, p2],
+                            'strength': harmonic_similarity,
+                            'harmonic': (h1 + h2) / 2
+                        })
+        
+        # Add connection lines
+        for conn in connections:
+            p1, p2 = conn['points']
+            # Color based on harmonic value
+            h = (conn['harmonic'] - min_harm) / (max_harm - min_harm + 1e-10)
+            
+            # Create color from harmonic value
+            r = min(1.0, max(0.0, h * 2))
+            g = min(1.0, max(0.0, 1.0 - abs(h - 0.5) * 2))
+            b = min(1.0, max(0.0, (1.0 - h) * 2))
+            
+            # Line width based on connection strength
+            width = conn['strength'] * 3
+            
+            # Add the connection line
+            fig.add_trace(go.Scatter3d(
+                x=[p1[0], p2[0]],
+                y=[p1[1], p2[1]],
+                z=[p1[2], p2[2]],
+                mode='lines',
+                line=dict(
+                    color=f'rgba({int(r*255)},{int(g*255)},{int(b*255)},0.5)',
+                    width=width
+                ),
+                hoverinfo='none'
+            ))
+        
+        # Add E-M field influence vectors at key points
+        # Number of field vectors depends on magnetic influence
+        num_vectors = int(mag * 5)
+        
+        for i in range(num_vectors):
+            # Position vector at harmonically significant points
+            theta_v = i * (2 * np.pi / num_vectors)
+            phi_v = np.pi / 2  # Equator
+            
+            # Position
+            x = 0.9 * np.sin(phi_v) * np.cos(theta_v)
+            y = 0.9 * np.sin(phi_v) * np.sin(theta_v)
+            z = 0.9 * np.cos(phi_v)
+            
+            # E-field vector (outward)
+            e_dir = np.array([x, y, z]) / np.sqrt(x**2 + y**2 + z**2) * 0.2
+            
+            # M-field vector (perpendicular)
+            m_dir = np.cross(e_dir, np.array([0, 0, 1]))
+            m_dir = m_dir / np.sqrt(sum(m_dir**2)) * 0.15
+            
+            # Add E-field vector
+            fig.add_trace(go.Scatter3d(
+                x=[x, x + e_dir[0]],
+                y=[y, y + e_dir[1]],
+                z=[z, z + e_dir[2]],
+                mode='lines',
+                line=dict(color='rgba(255,0,0,0.7)', width=3),
+                hoverinfo='none'
+            ))
+            
+            # Add M-field vector
+            fig.add_trace(go.Scatter3d(
+                x=[x, x + m_dir[0]],
+                y=[y, y + m_dir[1]],
+                z=[z, z + m_dir[2]],
+                mode='lines',
+                line=dict(color='rgba(0,0,255,0.7)', width=3),
+                hoverinfo='none'
+            ))
+        
+        # Update layout
+        fig.update_layout(
+            title="Ferrofluid Tetryonic Matrix",
+            paper_bgcolor='rgba(0,0,0,1)',
+            plot_bgcolor='rgba(0,0,0,1)',
+            width=800,
+            height=800,
+            scene=dict(
+                xaxis=dict(
+                    showticklabels=False,
+                    title='',
+                    showgrid=False,
+                    zeroline=False,
+                    showbackground=False
+                ),
+                yaxis=dict(
+                    showticklabels=False,
+                    title='',
+                    showgrid=False,
+                    zeroline=False,
+                    showbackground=False
+                ),
+                zaxis=dict(
+                    showticklabels=False,
+                    title='',
+                    showgrid=False,
+                    zeroline=False,
+                    showbackground=False
+                ),
+                aspectmode='cube',
+                camera=dict(
+                    up=dict(x=0, y=0, z=1),
+                    center=dict(x=0, y=0, z=0),
+                    eye=dict(x=1.25, y=1.25, z=1.25)
+                ),
+                bgcolor='rgba(0,0,0,1)'
+            ),
+            margin=dict(l=0, r=0, t=50, b=0)
+        )
+        
+        return fig
+    
+    # Display the ferrofluid visualization
+    st.plotly_chart(create_dynamic_ferrofluid_visualization(), use_container_width=True)
+    
+    # Explanation of the visualization
+    st.markdown("""
+    ### How It Works
+    
+    The ferrofluid-like visualization responds to harmonic parameters just like a real ferrofluid 
+    responds to magnetic fields. Key aspects of this visualization:
+    
+    1. **Particles** represent energy quanta that arrange themselves according to harmonic resonances
+    
+    2. **Connections** form between particles in harmonic resonance, creating fluid-like threads
+    
+    3. **E-M Field Vectors** show the direction of electric and magnetic field influence
+    
+    4. **Colors** represent the harmonic state of each particle and connection
+    
+    5. **Motion** (in a fully animated version) would show how the structure morphs in response to 
+       changing harmonic parameters
+    """)
+    
+    # Note about animation
+    st.info("""
+    Note: In a complete implementation, this visualization would be fully animated, with 
+    particles flowing and reshaping in real-time as parameters change. The current version 
+    provides a static snapshot of the ferrofluid-like behavior.
+    """)
+    
     
     # Practical applications
     st.markdown("""
