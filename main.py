@@ -41,6 +41,7 @@ from components.quantum_topology_matrix import render_quantum_topology_matrix  #
 from components.color_of_sound import render_color_of_sound  # Add Color of Sound component
 from components.vortex_math_framework import render_vortex_math  # Add Vortex Math Framework component
 from components.musical_theory_framework import render_musical_theory_framework  # Add Musical Theory Framework component
+from components.numerological_matrix import render_numerological_matrix  # Add Numerological Matrix component
 # AI assistant removed per user request
 
 
@@ -166,6 +167,9 @@ def main():
         if st.sidebar.button("🎼 Musical Theory Framework", key="nav_musical_theory"):
             st.session_state.active_tab = "Musical Theory Framework"
             st.sidebar.info("NEW! Explore musical theory with chromatic scales and equal temperament for quantum harmonic oscillators!")
+        if st.sidebar.button("🔢 Numerological Matrix", key="nav_numerological"):
+            st.session_state.active_tab = "Numerological Matrix"
+            st.sidebar.info("NEW! Explore the integration of Pythagorean and Chaldean numerology into our quantum structure!")
 
         # System & Analysis section
         st.sidebar.markdown("### System & Analysis")
@@ -271,6 +275,8 @@ def main():
             render_vortex_math()
         elif st.session_state.active_tab == "Musical Theory Framework":
             render_musical_theory_framework()
+        elif st.session_state.active_tab == "Numerological Matrix":
+            render_numerological_matrix()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
