@@ -211,7 +211,7 @@ def render_chromatic_scale_section():
             # Check if the image exists
             if os.path.exists(image_path):
                 image = Image.open(image_path)
-                st.image(image, caption="Sound vs Color Ratios: Geometric Harmonic Relationships", use_column_width=True)
+                st.image(image, caption="Sound vs Color Ratios: Geometric Harmonic Relationships", use_container_width=True)
             else:
                 st.error("Image not found: Sound vs Color Ratios diagram")
         except Exception as e:
