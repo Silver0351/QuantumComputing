@@ -401,7 +401,201 @@ def render_base11_harmonic_transitions():
         )
         
         st.plotly_chart(fig, use_container_width=True)
-    
+        
+        # Add hierarchical information and neural network visualization
+        st.subheader("Hierarchical Neural Network Structure for Harmonic Translations")
+        
+        st.markdown("""
+        ### 5-Layer Hierarchical Framework
+        
+        The harmonic serial translation system naturally evolves toward a hierarchical structure,
+        enabling effective harmonic priming of nodes for higher-dimensional translations. This structure
+        is foundational to our neural network approach for processing harmonic transitions.
+        
+        #### The 5 Layers of Harmonic Serial Translation:
+        
+        1. **Foundation Layer**: Tesla's 3-6-9 principle forms the mathematical foundation
+        2. **Enneagram Layer**: The Enneagram structure maps musical intervals to geometric positions
+        3. **Pattern Template Layer**: Incorporates numerical systems with pattern frameworks
+        4. **Transition Matrix Layer**: Creates blendable sequences between harmonic states
+        5. **Dimensional Translation Layer**: Enables higher-order harmonic translations
+        """)
+        
+        # Display the hierarchical structure image
+        st.image("attached_assets/image_1743364023809.png", caption="5-Layer Hierarchical Framework for Harmonic Translation")
+        
+        st.markdown("""
+        ### Neural Network Approach for Dimensional Hierarchies
+        
+        A neural network architecture provides an ideal computational model for implementing
+        our harmonic translation system, particularly for interpreting dimensional hierarchies
+        and node translation interpolations.
+        
+        #### 7-Layer Neural Network Architecture:
+        
+        1. **Input Layer**: Receives initial harmonic state parameters
+        2. **Encoding Layer**: Converts input to base-11 encoded values
+        3. **Pattern Recognition Layer**: Identifies decimal patterns and correspondences
+        4. **Transition Matrix Layer**: Computes optimal transition paths
+        5. **Harmonic Blending Layer**: Creates smooth interpolations between states
+        6. **Dimensional Translation Layer**: Converts between different dimensional representations
+        7. **Output Layer**: Produces final harmonically translated values
+        
+        This neural network approach allows for effective convergent multiplexing of different
+        harmonic bases, enabling the creation of optimized serial transition paths between
+        all harmonic states and algorithms.
+        """)
+        
+        # Create a neural network visualization using plotly
+        # Define the network structure
+        layers = [4, 8, 12, 16, 12, 8, 4]  # Nodes per layer
+        layer_names = ["Input", "Encoding", "Pattern Recognition", 
+                      "Transition Matrix", "Harmonic Blending", 
+                      "Dimensional Translation", "Output"]
+        
+        # Create a figure with custom size
+        nn_fig = go.Figure()
+        
+        # Calculate coordinates for each node
+        x_positions = []
+        y_positions = []
+        node_colors = []
+        node_sizes = []
+        node_texts = []
+        layer_widths = [1, 1.2, 1.5, 2, 1.5, 1.2, 1]  # Relative widths
+        
+        max_nodes = max(layers)
+        
+        # Generate positions for each node
+        for i, (layer_size, width, name) in enumerate(zip(layers, layer_widths, layer_names)):
+            x_pos = np.ones(layer_size) * i
+            x_positions.extend(x_pos)
+            
+            # Distribute nodes vertically
+            if layer_size == 1:
+                y_pos = [0]
+            else:
+                y_pos = np.linspace(-width, width, layer_size)
+            
+            y_positions.extend(y_pos)
+            
+            # Set colors based on Tesla's 3-6-9 principle
+            colors = ['rgba(51, 102, 255, 0.8)' if (j+1) % 3 == 0 else
+                      'rgba(255, 102, 0, 0.8)' if (j+1) % 6 == 0 else
+                      'rgba(153, 0, 204, 0.8)' if (j+1) % 9 == 0 else
+                      'rgba(80, 80, 80, 0.6)' for j in range(layer_size)]
+            node_colors.extend(colors)
+            
+            # Set node sizes based on layer importance
+            importance = [1.2, 1.5, 1.8, 2.0, 1.8, 1.5, 1.2]
+            sizes = [15 * importance[i]] * layer_size
+            node_sizes.extend(sizes)
+            
+            # Node text labels
+            texts = [f"{name}<br>Node {j+1}" for j in range(layer_size)]
+            node_texts.extend(texts)
+        
+        # Create edges between layers
+        edge_x = []
+        edge_y = []
+        edge_colors = []
+        
+        # Connect each node to all nodes in next layer
+        for i in range(len(layers)-1):
+            layer1_size = layers[i]
+            layer2_size = layers[i+1]
+            
+            # Get start positions
+            start_idx = sum(layers[:i])
+            end_idx = start_idx + layer1_size
+            
+            # Get end positions
+            next_start_idx = sum(layers[:i+1])
+            next_end_idx = next_start_idx + layer2_size
+            
+            # Connect each node in current layer to each in next layer
+            for j in range(start_idx, end_idx):
+                for k in range(next_start_idx, next_end_idx):
+                    edge_x.extend([x_positions[j], x_positions[k], None])
+                    edge_y.extend([y_positions[j], y_positions[k], None])
+                    
+                    # Color based on Tesla's principles
+                    if (j % 3 == 0) or (k % 3 == 0):
+                        edge_colors.append('rgba(51, 102, 255, 0.2)')
+                    elif (j % 6 == 0) or (k % 6 == 0):
+                        edge_colors.append('rgba(255, 102, 0, 0.2)')
+                    elif (j % 9 == 0) or (k % 9 == 0):
+                        edge_colors.append('rgba(153, 0, 204, 0.2)')
+                    else:
+                        edge_colors.append('rgba(150, 150, 150, 0.1)')
+        
+        # Create the edges trace
+        edge_trace = go.Scatter(
+            x=edge_x, y=edge_y,
+            line=dict(width=0.5, color='rgba(150, 150, 150, 0.2)'),
+            hoverinfo='none',
+            mode='lines',
+            showlegend=False
+        )
+        
+        # Create the nodes trace
+        node_trace = go.Scatter(
+            x=x_positions, y=y_positions,
+            mode='markers+text',
+            marker=dict(
+                size=node_sizes,
+                color=node_colors,
+                line=dict(width=1, color='rgba(50, 50, 50, 0.8)')
+            ),
+            text=node_texts,
+            hoverinfo='text',
+            showlegend=False
+        )
+        
+        # Add traces to figure
+        nn_fig.add_trace(edge_trace)
+        nn_fig.add_trace(node_trace)
+        
+        # Update layout
+        nn_fig.update_layout(
+            title="Neural Network for Harmonic Serial Translation",
+            showlegend=False,
+            hovermode='closest',
+            margin=dict(b=0, t=40, l=0, r=0),
+            xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
+            yaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
+            height=600,
+            width=800
+        )
+        
+        # Add layer labels
+        for i, name in enumerate(layer_names):
+            nn_fig.add_annotation(
+                x=i, y=-2.5,
+                text=name,
+                showarrow=False,
+                font=dict(size=12)
+            )
+        
+        st.plotly_chart(nn_fig, use_container_width=True)
+        
+        st.markdown("""
+        ### Convergent Multiplexing for Blendable Sequences
+        
+        The neural network architecture enables **convergent multiplexing** - a technique for combining
+        multiple harmonic bases to create optimized transition paths. This allows for:
+        
+        1. **Serial Transitions**: Creating step-by-step pathways between any two harmonic states
+        2. **Dynamic Optimization**: Automatically selecting the most harmonious transition path
+        3. **Parallel Processing**: Computing multiple potential paths simultaneously
+        4. **Dimensional Translation**: Converting between different harmonic representations
+        
+        The power of this approach is that it leverages the mathematical patterns emergent from the
+        base-11 encoding system, particularly the decimal patterns observed when musical ratios
+        are divided by 11. These patterns form the mathematical "highways" that connect different
+        harmonic states in the most efficient and harmonious ways.
+        """)
+        
     # Tab 2: Serial Transition Paths
     with tab2:
         st.header("Serial Transition Paths Between Intervals")
