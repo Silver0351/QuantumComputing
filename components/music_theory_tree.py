@@ -22,7 +22,7 @@ def render_music_theory_tree_image():
         if os.path.exists(image_path):
             # Open and display the image
             img = Image.open(image_path)
-            st.image(img, caption="Music Theory Tree: C Major Scale, Triads, & Relative Modes", use_column_width=True)
+            st.image(img, caption="Music Theory Tree: C Major Scale, Triads, & Relative Modes", use_container_width=True)
             return True
         else:
             st.error(f"Image file not found at {image_path}")
