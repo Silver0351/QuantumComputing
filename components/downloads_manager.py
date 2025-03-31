@@ -18,7 +18,7 @@ def create_python_package():
         buffer = io.BytesIO()
         # Update to latest build version with ESP32 S3 AI Agent implementation, hierarchical neural network,
         # Tetryonic Gradient Matrix for volumetric state space monitoring, and Quantum Harmonic Symphony Platform
-        build_version = "4.3.8" 
+        build_version = "4.5.2" 
         build_date = "March 31, 2025"
         with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
             # Add ESP32 benchmark and diagnostic files
