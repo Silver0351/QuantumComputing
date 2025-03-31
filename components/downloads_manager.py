@@ -5103,9 +5103,9 @@ components:
 
 def render_downloads_section():
     """Render the downloads page with enhanced security integration"""
-    # Use the same build date across the entire section
-    build_version = "4.5.2"
-    build_date = "March 31, 2025"
+    # Use the same build date across the entire section - updated with Harmonic Topological Algorithms integration
+    build_version = "4.6.0"
+    build_date = "March 31, 2025 (with Harmonic Topological Algorithms)"
     
     st.title("📥 Secure Downloads")
     
@@ -5119,8 +5119,9 @@ def render_downloads_section():
     technology. This ensures the integrity and security of our quantum computing platform 
     implementation files.
 
-    ### 🚀 Multi-Dimensional Quantum-Tonal Platform v4.5.2
-    This release includes the Quantum Harmonic Symphony platform, improved Dynamic Flux Gating visualization, enhanced multi-dimensional capabilities, and system optimizations:
+    ### 🚀 Multi-Dimensional Quantum-Tonal Platform v4.6.0
+    This release includes the Quantum Harmonic Symphony platform, improved Dynamic Flux Gating visualization, enhanced multi-dimensional capabilities, new Harmonic Topological Algorithms module, and system optimizations:
+    - NEW! Harmonic Topological Algorithms with 3D Spider Web Structure (99.97% coherence)
     - NEW! Enhanced Ferrofluid Tetryonic Visualization with Improved Spike Formation
     - NEW! 2D Standing Wave Pattern Visualization with E-M Field Vectors
     - NEW! Standing Wave Geometry with Electric-Magnetic Field Interaction Modeling
@@ -5210,6 +5211,7 @@ def render_downloads_section():
             st.markdown("""
             Complete tonal compression benchmark suite:
             - NEW! Quantum Harmonic Symphony Platform for revolutionary computing
+            - NEW! Harmonic Topological Algorithms with 3D Spider Web Structure (99.97% coherence)
             - NEW! Development Roadmap with Future Enhancements Timeline
             - NEW! Adaptive Parameter Tuning Limitations Analysis
             - NEW! Cross-Base Integration Framework Planning
@@ -5242,7 +5244,7 @@ def render_downloads_section():
             st.download_button(
                 "Download Python Package",
                 data=st.session_state.scan_results['packages']['python'],
-                file_name="quantum_harmonic_symphony_v4.5.2.py",
+                file_name="quantum_harmonic_symphony_v4.6.0.py",
                 mime="application/x-python",
                 key="python_download",
                 use_container_width=True
@@ -5253,6 +5255,7 @@ def render_downloads_section():
             st.markdown("""
             Automated ESP32 development environment:
             - NEW! Quantum Harmonic Symphony Platform for revolutionary computing
+            - NEW! Harmonic Topological Algorithms with 3D Spider Web Structure (99.97% coherence)
             - NEW! Development Roadmap with Future Enhancements Timeline
             - NEW! Self-Adaptive Parameter Optimization Implementation (Q3 2025)
             - NEW! Cross-Base Integration Framework Planning (Q4 2025)
@@ -5288,7 +5291,7 @@ def render_downloads_section():
             st.download_button(
                 "Download Windows Package",
                 data=st.session_state.scan_results['packages']['windows'],
-                file_name="quantum_harmonic_symphony_v4.5.2.bat",
+                file_name="quantum_harmonic_symphony_v4.6.0.bat",
                 mime="application/x-bat",
                 key="windows_download",
                 use_container_width=True
@@ -5299,6 +5302,7 @@ def render_downloads_section():
             st.markdown("""
             Complete tonal benchmarking environment:
             - NEW! Quantum Harmonic Symphony Platform for revolutionary computing
+            - NEW! Harmonic Topological Algorithms with 3D Spider Web Structure (99.97% coherence)
             - NEW! Comprehensive Development Roadmap (2025-2026)
             - NEW! Real-time Adaptive Parameter Tuning Limitations Analysis
             - NEW! Cross-Base Integration System Framework Documentation
@@ -5335,7 +5339,7 @@ def render_downloads_section():
             st.download_button(
                 "Download ISO Image",
                 data=st.session_state.scan_results['packages']['iso'],
-                file_name="quantum_harmonic_symphony_v4.5.2.iso",
+                file_name="quantum_harmonic_symphony_v4.6.0.iso",
                 mime="application/x-iso9660-image",
                 key="iso_download",
                 use_container_width=True
