@@ -538,31 +538,33 @@ def render_tandem_streaming():
             line=dict(color='#00FF00', width=2)  # Green
         ))
         
-        # Simulate an error in the primary signal
-        error_start = 250
-        error_end = 280
+        # Simulate an error in the primary signal - adjust position to match reference image
+        # Move error towards middle-bottom part of the wave
+        error_start = 280
+        error_end = 310
         error_primary = primary.copy()
-        error_primary[error_start:error_end] = error_primary[error_start:error_end] * (1 + np.linspace(0, 0.5, error_end-error_start))
+        error_primary[error_start:error_end] = error_primary[error_start:error_end] * (1 + np.linspace(0, 0.8, error_end-error_start))
         
-        # Add primary with error
+        # Add primary with error - make the red more pronounced
         fig.add_trace(go.Scatter(
             x=times[error_start:error_end],
             y=error_primary[error_start:error_end],
             mode='lines',
             name='Error in Primary',
-            line=dict(color='#FF0000', width=3)  # Red
+            line=dict(color='#FF0000', width=3)  # Bright red
         ))
         
-        # Add reconstruction line
+        # Add reconstruction line - position it near the error
         reconstruction = primary.copy()
         reconstruction[error_start:error_end] = secondary[error_start:error_end] * 0.95
         
+        # Make the purple line more visible with a distinct dash pattern
         fig.add_trace(go.Scatter(
             x=times[error_start:error_end],
             y=reconstruction[error_start:error_end],
             mode='lines',
             name='Reconstructed Signal',
-            line=dict(color='#FF00FF', width=2, dash='dash')  # Magenta/purple with dash
+            line=dict(color='#FF00FF', width=2.5, dash='dash')  # Brighter magenta/purple with dash
         ))
         
         # Update layout with dark theme to match the provided image
