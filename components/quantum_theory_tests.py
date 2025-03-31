@@ -238,46 +238,60 @@ def time_dilation_test(high_entanglement_value=0.9, low_entanglement_value=0.2, 
     Returns:
         Dictionary containing time dilation results and visualization data
     """
-    # Initialize temporal engine
-    temporal_engine = TemporalEngine()
+    # Local temporal engine for this test only
+    temporal_engine = None
     
-    # Create two regions with different entanglement values
-    high_mass_state = initialize_entangled_state(high_entanglement_value)
-    low_mass_state = initialize_entangled_state(low_entanglement_value)
-    
-    # Initialize states in temporal engine
-    temporal_engine.initialize_state("high_mass", high_mass_state)
-    temporal_engine.initialize_state("low_mass", low_mass_state)
-    
-    # Track oscillation rates in both regions
-    high_mass_oscillations = []
-    low_mass_oscillations = []
-    
-    # Run simulation for specified cycles
-    for cycle in range(observation_cycles):
-        # Evolve both states
-        high_mass_state = temporal_engine.evolve_state("high_mass", time_step=0.01)
-        low_mass_state = temporal_engine.evolve_state("low_mass", time_step=0.01)
+    try:
+        # Initialize temporal engine
+        temporal_engine = TemporalEngine()
         
-        # Measure oscillation phase in each region
-        high_mass_phase = measure_phase(temporal_engine.quantum_states["high_mass"])
-        low_mass_phase = measure_phase(temporal_engine.quantum_states["low_mass"])
+        # Create two regions with different entanglement values
+        high_mass_state = initialize_entangled_state(high_entanglement_value)
+        low_mass_state = initialize_entangled_state(low_entanglement_value)
         
-        high_mass_oscillations.append(high_mass_phase)
-        low_mass_oscillations.append(low_mass_phase)
-    
-    # Calculate relative time dilation factor
-    time_dilation_factor = calculate_time_dilation(high_mass_oscillations, low_mass_oscillations)
-    
-    # Compare with general relativity prediction
-    gr_prediction = calculate_gr_time_dilation(high_entanglement_value, low_entanglement_value)
-    
-    return {
-        "time_dilation_factor": time_dilation_factor,
-        "gr_prediction": gr_prediction,
-        "high_mass_oscillations": high_mass_oscillations,
-        "low_mass_oscillations": low_mass_oscillations
-    }
+        # Initialize states in temporal engine
+        temporal_engine.initialize_state("high_mass", high_mass_state)
+        temporal_engine.initialize_state("low_mass", low_mass_state)
+        
+        # Track oscillation rates in both regions
+        high_mass_oscillations = []
+        low_mass_oscillations = []
+        
+        # Run simulation for specified cycles
+        for cycle in range(observation_cycles):
+            # Evolve both states
+            high_mass_state = temporal_engine.evolve_state("high_mass", time_step=0.01)
+            low_mass_state = temporal_engine.evolve_state("low_mass", time_step=0.01)
+            
+            # Measure oscillation phase in each region
+            high_mass_phase = measure_phase(temporal_engine.quantum_states["high_mass"])
+            low_mass_phase = measure_phase(temporal_engine.quantum_states["low_mass"])
+            
+            high_mass_oscillations.append(high_mass_phase)
+            low_mass_oscillations.append(low_mass_phase)
+        
+        # Calculate relative time dilation factor
+        time_dilation_factor = calculate_time_dilation(high_mass_oscillations, low_mass_oscillations)
+        
+        # Compare with general relativity prediction
+        gr_prediction = calculate_gr_time_dilation(high_entanglement_value, low_entanglement_value)
+        
+        return {
+            "time_dilation_factor": time_dilation_factor,
+            "gr_prediction": gr_prediction,
+            "high_mass_oscillations": high_mass_oscillations,
+            "low_mass_oscillations": low_mass_oscillations
+        }
+        
+    finally:
+        # Clean up quantum states to prevent dimension conflicts between tests
+        if temporal_engine is not None and hasattr(temporal_engine, 'quantum_states'):
+            # Clear all states
+            temporal_engine.quantum_states.clear()
+            
+            # Force garbage collection to release quantum objects
+            import gc
+            gc.collect()
 
 # Helper functions for particle decay test
 def configure_dirac_hamiltonian(velocity):
@@ -415,47 +429,61 @@ def particle_decay_test(rest_velocity=0.01, high_velocity=0.99, num_particles=50
     Returns:
         Dictionary containing decay results and visualization data
     """
-    # Configure modified Dirac Hamiltonians
-    rest_hamiltonian = configure_dirac_hamiltonian(rest_velocity)
-    relativistic_hamiltonian = configure_dirac_hamiltonian(high_velocity)
+    # Variables that need cleanup
+    rest_hamiltonian = None
+    relativistic_hamiltonian = None
     
-    # Simulate decay for particles at rest
-    rest_decay_times = []
-    for i in range(num_particles):
-        # Initialize particle in standard state
-        particle_state = initialize_particle_state()
+    try:
+        # Configure modified Dirac Hamiltonians
+        rest_hamiltonian = configure_dirac_hamiltonian(rest_velocity)
+        relativistic_hamiltonian = configure_dirac_hamiltonian(high_velocity)
         
-        # Evolve until decay
-        decay_time = simulate_until_decay(particle_state, rest_hamiltonian)
-        rest_decay_times.append(decay_time)
-    
-    # Simulate decay for relativistic particles
-    relativistic_decay_times = []
-    for i in range(num_particles):
-        # Initialize particle in standard state
-        particle_state = initialize_particle_state()
+        # Simulate decay for particles at rest
+        rest_decay_times = []
+        for i in range(num_particles):
+            # Initialize particle in standard state
+            particle_state = initialize_particle_state()
+            
+            # Evolve until decay
+            decay_time = simulate_until_decay(particle_state, rest_hamiltonian)
+            rest_decay_times.append(decay_time)
         
-        # Evolve until decay
-        decay_time = simulate_until_decay(particle_state, relativistic_hamiltonian)
-        relativistic_decay_times.append(decay_time)
-    
-    # Calculate average decay times and time dilation factor
-    avg_rest_decay = np.mean(rest_decay_times)
-    avg_relativistic_decay = np.mean(relativistic_decay_times)
-    observed_time_dilation = avg_relativistic_decay / avg_rest_decay
-    
-    # Calculate predicted time dilation from special relativity
-    gamma = 1 / np.sqrt(1 - high_velocity**2)
-    predicted_time_dilation = gamma
-    
-    return {
-        "avg_rest_decay": avg_rest_decay,
-        "avg_relativistic_decay": avg_relativistic_decay,
-        "observed_time_dilation": observed_time_dilation,
-        "predicted_time_dilation": predicted_time_dilation,
-        "rest_decay_distribution": rest_decay_times,
-        "relativistic_decay_distribution": relativistic_decay_times
-    }
+        # Simulate decay for relativistic particles
+        relativistic_decay_times = []
+        for i in range(num_particles):
+            # Initialize particle in standard state
+            particle_state = initialize_particle_state()
+            
+            # Evolve until decay
+            decay_time = simulate_until_decay(particle_state, relativistic_hamiltonian)
+            relativistic_decay_times.append(decay_time)
+        
+        # Calculate average decay times and time dilation factor
+        avg_rest_decay = np.mean(rest_decay_times)
+        avg_relativistic_decay = np.mean(relativistic_decay_times)
+        observed_time_dilation = avg_relativistic_decay / avg_rest_decay
+        
+        # Calculate predicted time dilation from special relativity
+        gamma = 1 / np.sqrt(1 - high_velocity**2)
+        predicted_time_dilation = gamma
+        
+        return {
+            "avg_rest_decay": avg_rest_decay,
+            "avg_relativistic_decay": avg_relativistic_decay,
+            "observed_time_dilation": observed_time_dilation,
+            "predicted_time_dilation": predicted_time_dilation,
+            "rest_decay_distribution": rest_decay_times,
+            "relativistic_decay_distribution": relativistic_decay_times
+        }
+        
+    finally:
+        # Force cleanup of quantum objects to prevent dimension conflicts between tests
+        rest_hamiltonian = None
+        relativistic_hamiltonian = None
+        
+        # Force garbage collection to release quantum objects
+        import gc
+        gc.collect()
 
 # Helper functions for light bending test
 def configure_boundary_for_mass(mass):
@@ -581,39 +609,53 @@ def light_bending_test(mass=1.0, impact_parameters=None):
     Returns:
         Dictionary containing light bending results and visualization data
     """
-    if impact_parameters is None:
-        impact_parameters = [2.0, 3.0, 5.0, 8.0, 12.0]
+    # Variables that need cleanup
+    boundary_config = None
+    bulk_geometry = None
     
-    # Configure holographic boundary to encode mass
-    boundary_config = configure_boundary_for_mass(mass)
-    
-    # Initialize bulk geometry from boundary
-    bulk_geometry = generate_bulk_from_boundary(boundary_config)
-    
-    # Results container
-    deflection_angles = []
-    light_paths = []
-    
-    # For each impact parameter
-    for impact in impact_parameters:
-        # Simulate light path through bulk
-        path, deflection = simulate_light_path(bulk_geometry, impact_parameter=impact)
+    try:
+        if impact_parameters is None:
+            impact_parameters = [2.0, 3.0, 5.0, 8.0, 12.0]
         
-        light_paths.append(path)
-        deflection_angles.append(deflection)
-    
-    # Calculate predicted deflection from general relativity
-    # In GR, deflection angle θ = 4GM/bc² in radians (G=c=1 in natural units)
-    gr_predictions = [4 * mass / impact * 180 / np.pi for impact in impact_parameters]
-    
-    return {
-        "impact_parameters": impact_parameters,
-        "deflection_angles": deflection_angles,
-        "gr_predictions": gr_predictions,
-        "light_paths": light_paths,
-        "mass": mass,
-        "bulk_geometry": bulk_geometry
-    }
+        # Configure holographic boundary to encode mass
+        boundary_config = configure_boundary_for_mass(mass)
+        
+        # Initialize bulk geometry from boundary
+        bulk_geometry = generate_bulk_from_boundary(boundary_config)
+        
+        # Results container
+        deflection_angles = []
+        light_paths = []
+        
+        # For each impact parameter
+        for impact in impact_parameters:
+            # Simulate light path through bulk
+            path, deflection = simulate_light_path(bulk_geometry, impact_parameter=impact)
+            
+            light_paths.append(path)
+            deflection_angles.append(deflection)
+        
+        # Calculate predicted deflection from general relativity
+        # In GR, deflection angle θ = 4GM/bc² in radians (G=c=1 in natural units)
+        gr_predictions = [4 * mass / impact * 180 / np.pi for impact in impact_parameters]
+        
+        return {
+            "impact_parameters": impact_parameters,
+            "deflection_angles": deflection_angles,
+            "gr_predictions": gr_predictions,
+            "light_paths": light_paths,
+            "mass": mass,
+            "bulk_geometry": bulk_geometry
+        }
+        
+    finally:
+        # Clean up resources to prevent memory issues between tests
+        boundary_config = None
+        bulk_geometry = None
+        
+        # Force garbage collection
+        import gc
+        gc.collect()
 
 # Main component function to render tests interface
 def render_quantum_theory_tests():
@@ -641,6 +683,10 @@ def render_quantum_theory_tests():
     3. **Bridge quantum mechanics and gravity** in a way relativity doesn't, by revealing how boundary dynamics influence gravity and particle behavior
     """)
     
+    # Create a session state to store which tab was clicked
+    if 'active_test' not in st.session_state:
+        st.session_state['active_test'] = None
+    
     # Create tabs for different tests
     tabs = st.tabs([
         "Time Dilation Test", 
@@ -649,13 +695,32 @@ def render_quantum_theory_tests():
         "Results Analysis"
     ])
     
+    # Create a placeholder for error messages
+    error_placeholder = st.empty()
+    
+    # Create separate containers for each test to ensure state isolation
     with tabs[0]:
+        # Ensure we clear any state from other tests
+        if st.session_state.get('active_test') != 'time_dilation':
+            # Clear any previous test state
+            if 'time_dilation_results' in st.session_state:
+                del st.session_state['time_dilation_results']
         render_time_dilation_test()
     
     with tabs[1]:
+        # Ensure we clear any state from other tests
+        if st.session_state.get('active_test') != 'particle_decay':
+            # Clear any previous test state
+            if 'particle_decay_results' in st.session_state:
+                del st.session_state['particle_decay_results']
         render_particle_decay_test()
     
     with tabs[2]:
+        # Ensure we clear any state from other tests
+        if st.session_state.get('active_test') != 'light_bending':
+            # Clear any previous test state
+            if 'light_bending_results' in st.session_state:
+                del st.session_state['light_bending_results']
         render_light_bending_test()
     
     with tabs[3]:
@@ -663,6 +728,9 @@ def render_quantum_theory_tests():
 
 def render_time_dilation_test():
     """Render the time dilation test interface"""
+    
+    # Set the active test to time dilation
+    st.session_state['active_test'] = 'time_dilation'
     
     st.header("Time Dilation Test")
     st.markdown("""
@@ -678,97 +746,115 @@ def render_time_dilation_test():
     col1, col2 = st.columns(2)
     with col1:
         high_entanglement = st.slider("High Entanglement Value", 0.5, 0.99, 0.9, 
-                                     help="Higher values represent stronger gravitational fields")
+                                     help="Higher values represent stronger gravitational fields",
+                                     key="time_dilation_high_entanglement")
         low_entanglement = st.slider("Low Entanglement Value", 0.01, 0.49, 0.2,
-                                    help="Lower values represent weaker gravitational fields")
+                                    help="Lower values represent weaker gravitational fields",
+                                    key="time_dilation_low_entanglement")
     
     with col2:
         cycles = st.slider("Observation Cycles", 10, 500, 100,
-                          help="More cycles provide better statistical accuracy")
+                          help="More cycles provide better statistical accuracy",
+                          key="time_dilation_cycles")
     
     # Run test button
-    if st.button("Run Time Dilation Test"):
+    if st.button("Run Time Dilation Test", key="run_time_dilation"):
         with st.spinner("Running time dilation simulation..."):
             # Add slight delay to make the spinner visible
             time.sleep(0.5)
             
-            # Run the simulation
-            results = time_dilation_test(
-                high_entanglement_value=high_entanglement,
-                low_entanglement_value=low_entanglement,
-                observation_cycles=cycles
+            try:
+                # Run the simulation
+                results = time_dilation_test(
+                    high_entanglement_value=high_entanglement,
+                    low_entanglement_value=low_entanglement,
+                    observation_cycles=cycles
+                )
+                
+                # Store results in session state
+                st.session_state['time_dilation_results'] = results
+                
+            except Exception as e:
+                st.error(f"Error in time dilation simulation: {str(e)}")
+                return
+    
+    # Display results if they exist
+    if 'time_dilation_results' in st.session_state:
+        results = st.session_state['time_dilation_results']
+        
+        # Display success message
+        st.success(f"Simulation complete! Time dilation factor: {results['time_dilation_factor']:.4f}")
+        
+        # Compare with general relativity
+        deviation = ((results['time_dilation_factor'] - results['gr_prediction'])/results['gr_prediction'])*100
+        
+        st.markdown("### Simulation Results")
+        
+        metrics_col1, metrics_col2 = st.columns(2)
+        with metrics_col1:
+            st.metric(
+                "Observed Time Dilation Factor", 
+                f"{results['time_dilation_factor']:.4f}"
             )
             
-            # Display results
-            st.success(f"Simulation complete! Time dilation factor: {results['time_dilation_factor']:.4f}")
+            st.metric(
+                "General Relativity Prediction", 
+                f"{results['gr_prediction']:.4f}"
+            )
+        
+        with metrics_col2:
+            st.metric(
+                "Deviation from GR", 
+                f"{deviation:.2f}%",
+                delta_color="normal"
+            )
             
-            # Compare with general relativity
-            deviation = ((results['time_dilation_factor'] - results['gr_prediction'])/results['gr_prediction'])*100
+            # Theoretical explanation
+            agreement_quality = "excellent" if abs(deviation) < 5 else "good" if abs(deviation) < 10 else "moderate"
             
-            st.markdown("### Simulation Results")
-            
-            metrics_col1, metrics_col2 = st.columns(2)
-            with metrics_col1:
-                st.metric(
-                    "Observed Time Dilation Factor", 
-                    f"{results['time_dilation_factor']:.4f}"
-                )
-                
-                st.metric(
-                    "General Relativity Prediction", 
-                    f"{results['gr_prediction']:.4f}"
-                )
-            
-            with metrics_col2:
-                st.metric(
-                    "Deviation from GR", 
-                    f"{deviation:.2f}%",
-                    delta_color="normal"
-                )
-                
-                # Theoretical explanation
-                agreement_quality = "excellent" if abs(deviation) < 5 else "good" if abs(deviation) < 10 else "moderate"
-                
-                st.info(f"""
-                The {agreement_quality} agreement between our quantum model and GR predictions 
-                suggests that quantum entanglement provides a viable mechanism for phenomena 
-                traditionally attributed to gravitational time dilation.
-                """)
-            
-            # Plot oscillations
-            st.markdown("### Quantum Oscillation Comparison")
-            fig, ax = plt.subplots(figsize=(10, 6))
-            
-            # Plot oscillation data
-            high_mass_xs = np.unwrap(results["high_mass_oscillations"])
-            low_mass_xs = np.unwrap(results["low_mass_oscillations"])
-            
-            ax.plot(high_mass_xs, label="High Mass Region")
-            ax.plot(low_mass_xs, label="Low Mass Region")
-            ax.set_xlabel("Cycle")
-            ax.set_ylabel("Oscillation Phase")
-            ax.set_title("Quantum Oscillations in Different Gravitational Potentials")
-            ax.legend()
-            ax.grid(True, alpha=0.3)
-            
-            st.pyplot(fig)
-            
-            st.markdown("""
-            ### Interpretation
-            
-            In our quantum gravity framework, the apparent "time dilation" emerges from quantum 
-            oscillation rates being affected by different entanglement levels. This provides an 
-            alternative explanation to conventional time dilation:
-            
-            - **Conventional View**: Gravitational potential directly affects the flow of time
-            - **Our Framework**: Entanglement affects quantum oscillation rates, creating the appearance of time dilation
-            
-            This result is consistent with GPS satellite clock corrections and other observations
-            traditionally explained by gravitational time dilation, but without requiring actual time dilation.
+            st.info(f"""
+            The {agreement_quality} agreement between our quantum model and GR predictions 
+            suggests that quantum entanglement provides a viable mechanism for phenomena 
+            traditionally attributed to gravitational time dilation.
             """)
+        
+        # Plot oscillations
+        st.markdown("### Quantum Oscillation Comparison")
+        fig, ax = plt.subplots(figsize=(10, 6))
+        
+        # Plot oscillation data
+        high_mass_xs = np.unwrap(results["high_mass_oscillations"])
+        low_mass_xs = np.unwrap(results["low_mass_oscillations"])
+        
+        ax.plot(high_mass_xs, label="High Mass Region")
+        ax.plot(low_mass_xs, label="Low Mass Region")
+        ax.set_xlabel("Cycle")
+        ax.set_ylabel("Oscillation Phase")
+        ax.set_title("Quantum Oscillations in Different Gravitational Potentials")
+        ax.legend()
+        ax.grid(True, alpha=0.3)
+        
+        st.pyplot(fig)
+        
+        st.markdown("""
+        ### Interpretation
+        
+        In our quantum gravity framework, the apparent "time dilation" emerges from quantum 
+        oscillation rates being affected by different entanglement levels. This provides an 
+        alternative explanation to conventional time dilation:
+        
+        - **Conventional View**: Gravitational potential directly affects the flow of time
+        - **Our Framework**: Entanglement affects quantum oscillation rates, creating the appearance of time dilation
+        
+        This result is consistent with GPS satellite clock corrections and other observations
+        traditionally explained by gravitational time dilation, but without requiring actual time dilation.
+        """)
 
 def render_particle_decay_test():
     """Render the particle decay test interface"""
+    
+    # Set the active test to particle decay
+    st.session_state['active_test'] = 'particle_decay'
     
     st.header("Particle Decay Test")
     st.markdown("""
@@ -784,102 +870,120 @@ def render_particle_decay_test():
     col1, col2 = st.columns(2)
     with col1:
         rest_velocity = st.slider("Rest Velocity (v/c)", 0.01, 0.1, 0.01, 
-                                help="Velocity of 'stationary' particles as fraction of light speed")
+                                help="Velocity of 'stationary' particles as fraction of light speed",
+                                key="particle_decay_rest_velocity")
         high_velocity = st.slider("High Velocity (v/c)", 0.8, 0.999, 0.99,
-                                help="Velocity of 'moving' particles as fraction of light speed")
+                                help="Velocity of 'moving' particles as fraction of light speed",
+                                key="particle_decay_high_velocity")
     
     with col2:
         num_particles = st.slider("Number of Particles", 10, 100, 50,
-                                help="More particles provide better statistical accuracy")
+                                help="More particles provide better statistical accuracy",
+                                key="particle_decay_num_particles")
     
     # Calculate predicted time dilation factor
     gamma = 1 / np.sqrt(1 - high_velocity**2)
     
     # Run test button
-    if st.button("Run Particle Decay Test"):
+    if st.button("Run Particle Decay Test", key="run_particle_decay"):
         with st.spinner("Running particle decay simulation..."):
             # Add slight delay to make the spinner visible
             time.sleep(0.5)
             
-            # Run the simulation
-            results = particle_decay_test(
-                rest_velocity=rest_velocity,
-                high_velocity=high_velocity,
-                num_particles=num_particles
+            try:
+                # Run the simulation
+                results = particle_decay_test(
+                    rest_velocity=rest_velocity,
+                    high_velocity=high_velocity,
+                    num_particles=num_particles
+                )
+                
+                # Store results in session state
+                st.session_state['particle_decay_results'] = results
+                
+            except Exception as e:
+                st.error(f"Error in particle decay simulation: {str(e)}")
+                return
+    
+    # Display results if they exist
+    if 'particle_decay_results' in st.session_state:
+        results = st.session_state['particle_decay_results']
+        
+        # Display success message
+        st.success(f"Simulation complete! Lifetime dilation factor: {results['observed_time_dilation']:.4f}")
+        
+        # Compare with special relativity
+        deviation = ((results['observed_time_dilation'] - results['predicted_time_dilation'])/results['predicted_time_dilation'])*100
+        
+        st.markdown("### Simulation Results")
+        
+        metrics_col1, metrics_col2 = st.columns(2)
+        with metrics_col1:
+            st.metric(
+                "Average Rest Lifetime", 
+                f"{results['avg_rest_decay']:.2f} units"
             )
             
-            # Display results
-            st.success(f"Simulation complete! Lifetime dilation factor: {results['observed_time_dilation']:.4f}")
+            st.metric(
+                "Average Relativistic Lifetime", 
+                f"{results['avg_relativistic_decay']:.2f} units"
+            )
+        
+        with metrics_col2:
+            st.metric(
+                "Observed Dilation Factor", 
+                f"{results['observed_time_dilation']:.4f}"
+            )
             
-            # Compare with special relativity
-            deviation = ((results['observed_time_dilation'] - results['predicted_time_dilation'])/results['predicted_time_dilation'])*100
-            
-            st.markdown("### Simulation Results")
-            
-            metrics_col1, metrics_col2 = st.columns(2)
-            with metrics_col1:
-                st.metric(
-                    "Average Rest Lifetime", 
-                    f"{results['avg_rest_decay']:.2f} units"
-                )
-                
-                st.metric(
-                    "Average Relativistic Lifetime", 
-                    f"{results['avg_relativistic_decay']:.2f} units"
-                )
-            
-            with metrics_col2:
-                st.metric(
-                    "Observed Dilation Factor", 
-                    f"{results['observed_time_dilation']:.4f}"
-                )
-                
-                st.metric(
-                    "Predicted Dilation (γ = 1/√(1-v²))", 
-                    f"{results['predicted_time_dilation']:.4f}",
-                    f"{deviation:.2f}%",
-                    delta_color="normal"
-                )
-            
-            # Plot decay distributions
-            st.markdown("### Decay Time Distributions")
-            
-            fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
-            
-            # Plot histograms of decay times
-            ax1.hist(results["rest_decay_distribution"], bins=15, alpha=0.7, color='blue')
-            ax1.set_xlabel("Decay Time")
-            ax1.set_ylabel("Number of Particles")
-            ax1.set_title(f"'Stationary' Particles (v = {rest_velocity}c)")
-            ax1.grid(True, alpha=0.3)
-            
-            ax2.hist(results["relativistic_decay_distribution"], bins=15, alpha=0.7, color='red')
-            ax2.set_xlabel("Decay Time")
-            ax2.set_ylabel("Number of Particles")
-            ax2.set_title(f"Relativistic Particles (v = {high_velocity}c)")
-            ax2.grid(True, alpha=0.3)
-            
-            plt.tight_layout()
-            st.pyplot(fig)
-            
-            # Theoretical interpretation
-            agreement_quality = "excellent" if abs(deviation) < 5 else "good" if abs(deviation) < 10 else "moderate"
-            
-            st.markdown(f"""
-            ### Interpretation
-            
-            Our modified Dirac equation produces {agreement_quality} agreement with special relativistic predictions
-            for particle decay rates, but through a different mechanism:
-            
-            - **Conventional View**: Moving particles experience time dilation, causing slower decay
-            - **Our Framework**: Quantum state evolution is affected by velocity, modifying decay rates without time dilation
-            
-            This result is consistent with muon lifetime measurements in cosmic rays and particle accelerators,
-            but provides an alternative explanation based on quantum evolution rather than time dilation.
-            """)
+            st.metric(
+                "Predicted Dilation (γ = 1/√(1-v²))", 
+                f"{results['predicted_time_dilation']:.4f}",
+                f"{deviation:.2f}%",
+                delta_color="normal"
+            )
+        
+        # Plot decay distributions
+        st.markdown("### Decay Time Distributions")
+        
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+        
+        # Plot histograms of decay times
+        ax1.hist(results["rest_decay_distribution"], bins=15, alpha=0.7, color='blue')
+        ax1.set_xlabel("Decay Time")
+        ax1.set_ylabel("Number of Particles")
+        ax1.set_title(f"'Stationary' Particles (v = {rest_velocity}c)")
+        ax1.grid(True, alpha=0.3)
+        
+        ax2.hist(results["relativistic_decay_distribution"], bins=15, alpha=0.7, color='red')
+        ax2.set_xlabel("Decay Time")
+        ax2.set_ylabel("Number of Particles")
+        ax2.set_title(f"Relativistic Particles (v = {high_velocity}c)")
+        ax2.grid(True, alpha=0.3)
+        
+        plt.tight_layout()
+        st.pyplot(fig)
+        
+        # Theoretical interpretation
+        agreement_quality = "excellent" if abs(deviation) < 5 else "good" if abs(deviation) < 10 else "moderate"
+        
+        st.markdown(f"""
+        ### Interpretation
+        
+        Our modified Dirac equation produces {agreement_quality} agreement with special relativistic predictions
+        for particle decay rates, but through a different mechanism:
+        
+        - **Conventional View**: Moving particles experience time dilation, causing slower decay
+        - **Our Framework**: Quantum state evolution is affected by velocity, modifying decay rates without time dilation
+        
+        This result is consistent with muon lifetime measurements in cosmic rays and particle accelerators,
+        but provides an alternative explanation based on quantum evolution rather than time dilation.
+        """)
 
 def render_light_bending_test():
     """Render the light bending test interface"""
+    
+    # Set the active test to light bending
+    st.session_state['active_test'] = 'light_bending'
     
     st.header("Light Bending Test")
     st.markdown("""
@@ -895,123 +999,141 @@ def render_light_bending_test():
     col1, col2 = st.columns(2)
     with col1:
         mass = st.slider("Mass (normalized units)", 0.1, 3.0, 1.0, 
-                        help="Mass of the central object")
+                        help="Mass of the central object",
+                        key="light_bending_mass")
         
     with col2:
         impact_range = st.slider("Impact Parameter Range", 2.0, 15.0, (2.0, 12.0),
-                               help="Range of distances from light path to central mass")
+                               help="Range of distances from light path to central mass",
+                               key="light_bending_impact_range")
     
     # Generate impact parameters
     num_paths = 5
     impact_parameters = np.linspace(impact_range[0], impact_range[1], num_paths)
     
     # Run test button
-    if st.button("Run Light Bending Test"):
+    if st.button("Run Light Bending Test", key="run_light_bending"):
         with st.spinner("Running light bending simulation..."):
             # Add slight delay to make the spinner visible
             time.sleep(0.5)
             
-            # Run the simulation
-            results = light_bending_test(
-                mass=mass,
-                impact_parameters=impact_parameters
-            )
-            
-            # Display results
-            st.success(f"Simulation complete! Light bending calculated for mass = {mass:.1f} units")
-            
-            # Plot light paths
-            st.markdown("### Simulated Light Paths")
-            
-            fig = plt.figure(figsize=(10, 10))
-            ax = fig.add_subplot(111)
-            
-            # Plot central mass
-            circle = plt.Circle((0, 0), 2*mass, color='black', fill=True)
-            ax.add_artist(circle)
-            
-            # Plot light paths
-            cmap = plt.cm.plasma
-            for i, path in enumerate(results["light_paths"]):
-                color = cmap(i / len(results["light_paths"]))
-                ax.plot(path["x"], path["y"], '-', color=color, linewidth=2, 
-                       label=f"b = {path['impact_parameter']:.1f}")
-            
-            # Set plot properties
-            ax.set_xlim(-20, 20)
-            ax.set_ylim(-20, 20)
-            ax.set_aspect('equal')
-            ax.grid(True, alpha=0.3)
-            ax.set_xlabel("x")
-            ax.set_ylabel("y")
-            ax.set_title(f"Light Paths Around Mass = {mass} units")
-            ax.legend(loc='upper right')
-            
-            st.pyplot(fig)
-            
-            # Comparison table
-            st.markdown("### Deflection Angle Comparison")
-            
-            # Create comparison dataframe
-            comparison_data = {
-                "Impact Parameter": results["impact_parameters"],
-                "Quantum Model Deflection (°)": results["deflection_angles"],
-                "GR Prediction (°)": results["gr_predictions"],
-                "Difference (%)": [
-                    100 * (qm - gr) / gr 
-                    for qm, gr in zip(results["deflection_angles"], results["gr_predictions"])
-                ]
-            }
-            
-            comparison_df = pd.DataFrame(comparison_data)
-            
-            # Format the dataframe
-            for col in ["Impact Parameter", "Quantum Model Deflection (°)", "GR Prediction (°)", "Difference (%)"]:
-                comparison_df[col] = comparison_df[col].map(lambda x: f"{x:.4f}")
-            
-            st.table(comparison_df)
-            
-            # Visualize curvature in bulk
-            st.markdown("### Spacetime Curvature from Boundary Entanglement")
-            
-            fig = plt.figure(figsize=(10, 8))
-            ax = fig.add_subplot(111, projection='3d')
-            
-            # Extract bulk geometry
-            X = results["bulk_geometry"]["X"]
-            Y = results["bulk_geometry"]["Y"]
-            g_tt = results["bulk_geometry"]["g_tt"]
-            
-            # Plot surface
-            surf = ax.plot_surface(X, Y, 1-g_tt, cmap='viridis', alpha=0.8,
-                                linewidth=0, antialiased=True)
-            
-            # Set plot properties
-            ax.set_xlabel("x")
-            ax.set_ylabel("y")
-            ax.set_zlabel("Curvature")
-            ax.set_title("Spacetime Curvature in Bulk from Boundary Entanglement")
-            
-            # Add colorbar
-            cbar = fig.colorbar(surf, ax=ax, shrink=0.5, aspect=5)
-            cbar.set_label('Curvature Strength')
-            
-            st.pyplot(fig)
-            
-            # Theoretical interpretation
-            st.markdown("""
-            ### Interpretation
-            
-            The simulation results show that our holographic quantum gravity model reproduces
-            the light bending effects predicted by general relativity, but through a different mechanism:
-            
-            - **General Relativity**: Light follows geodesics in curved spacetime
-            - **Our Framework**: Light paths emerge from boundary entanglement patterns projected into the bulk
-            
-            This result is consistent with astronomical observations of gravitational lensing,
-            but provides an alternative explanation based on quantum entanglement rather than
-            spacetime curvature.
-            """)
+            try:
+                # Run the simulation
+                results = light_bending_test(
+                    mass=mass,
+                    impact_parameters=impact_parameters
+                )
+                
+                # Store results in session state
+                st.session_state['light_bending_results'] = results
+                
+            except Exception as e:
+                st.error(f"Error in light bending simulation: {str(e)}")
+                return
+    
+    # Display results if they exist
+    if 'light_bending_results' in st.session_state:
+        results = st.session_state['light_bending_results']
+        
+        # Re-extract mass and impact parameters for display (in case we're showing stored results)
+        mass = results["mass"]
+        impact_parameters = results["impact_parameters"]
+        
+        # Display success message
+        st.success(f"Simulation complete! Light bending calculated for mass = {mass:.1f} units")
+        
+        # Plot light paths
+        st.markdown("### Simulated Light Paths")
+        
+        fig = plt.figure(figsize=(10, 10))
+        ax = fig.add_subplot(111)
+        
+        # Plot central mass
+        circle = plt.Circle((0, 0), 2*mass, color='black', fill=True)
+        ax.add_artist(circle)
+        
+        # Plot light paths
+        cmap = plt.cm.plasma
+        for i, path in enumerate(results["light_paths"]):
+            color = cmap(i / len(results["light_paths"]))
+            ax.plot(path["x"], path["y"], '-', color=color, linewidth=2, 
+                   label=f"b = {path['impact_parameter']:.1f}")
+        
+        # Set plot properties
+        ax.set_xlim(-20, 20)
+        ax.set_ylim(-20, 20)
+        ax.set_aspect('equal')
+        ax.grid(True, alpha=0.3)
+        ax.set_xlabel("x")
+        ax.set_ylabel("y")
+        ax.set_title(f"Light Paths Around Mass = {mass} units")
+        ax.legend(loc='upper right')
+        
+        st.pyplot(fig)
+        
+        # Comparison table
+        st.markdown("### Deflection Angle Comparison")
+        
+        # Create comparison dataframe
+        comparison_data = {
+            "Impact Parameter": results["impact_parameters"],
+            "Quantum Model Deflection (°)": results["deflection_angles"],
+            "GR Prediction (°)": results["gr_predictions"],
+            "Difference (%)": [
+                100 * (qm - gr) / gr 
+                for qm, gr in zip(results["deflection_angles"], results["gr_predictions"])
+            ]
+        }
+        
+        comparison_df = pd.DataFrame(comparison_data)
+        
+        # Format the dataframe
+        for col in ["Impact Parameter", "Quantum Model Deflection (°)", "GR Prediction (°)", "Difference (%)"]:
+            comparison_df[col] = comparison_df[col].map(lambda x: f"{x:.4f}")
+        
+        st.table(comparison_df)
+        
+        # Visualize curvature in bulk
+        st.markdown("### Spacetime Curvature from Boundary Entanglement")
+        
+        fig = plt.figure(figsize=(10, 8))
+        ax = fig.add_subplot(111, projection='3d')
+        
+        # Extract bulk geometry
+        X = results["bulk_geometry"]["X"]
+        Y = results["bulk_geometry"]["Y"]
+        g_tt = results["bulk_geometry"]["g_tt"]
+        
+        # Plot surface
+        surf = ax.plot_surface(X, Y, 1-g_tt, cmap='viridis', alpha=0.8,
+                            linewidth=0, antialiased=True)
+        
+        # Set plot properties
+        ax.set_xlabel("x")
+        ax.set_ylabel("y")
+        ax.set_zlabel("Curvature")
+        ax.set_title("Spacetime Curvature in Bulk from Boundary Entanglement")
+        
+        # Add colorbar
+        cbar = fig.colorbar(surf, ax=ax, shrink=0.5, aspect=5)
+        cbar.set_label('Curvature Strength')
+        
+        st.pyplot(fig)
+        
+        # Theoretical interpretation
+        st.markdown("""
+        ### Interpretation
+        
+        The simulation results show that our holographic quantum gravity model reproduces
+        the light bending effects predicted by general relativity, but through a different mechanism:
+        
+        - **General Relativity**: Light follows geodesics in curved spacetime
+        - **Our Framework**: Light paths emerge from boundary entanglement patterns projected into the bulk
+        
+        This result is consistent with astronomical observations of gravitational lensing,
+        but provides an alternative explanation based on quantum entanglement rather than
+        spacetime curvature.
+        """)
 
 def render_results_analysis():
     """Render the combined results analysis and significance"""
