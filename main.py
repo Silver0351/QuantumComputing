@@ -46,6 +46,7 @@ from components.base11_harmonic_transitions import render_base11_harmonic_transi
 from components.dynamic_flux_gating import render_dynamic_flux_gating  # Add Dynamic Flux Gating component
 from components.flux_optimization import render_flux_optimization  # Add Flux Optimization component
 from components.development_roadmap import render_development_roadmap  # Add Development Roadmap component
+from components.quantum_theory_tests import render_quantum_theory_tests  # Add Quantum Theory Tests component
 # AI assistant removed per user request
 
 
@@ -283,6 +284,9 @@ def main():
         if st.sidebar.button("⚡ Flux Optimization", key="nav_flux_opt"):
             st.session_state.active_tab = "Flux Optimization"
             st.sidebar.info("NEW! Explore advanced optimization techniques to enhance flux performance and stability!")
+        if st.sidebar.button("🧪 Theory Tests", key="nav_theory_tests"):
+            st.session_state.active_tab = "Theory Tests"
+            st.sidebar.info("NEW! Explore simulations of our theory against relativistic phenomena!")
 
         # System & Analysis section
         st.sidebar.markdown("### System & Analysis")
@@ -401,6 +405,8 @@ def main():
             render_flux_optimization()
         elif st.session_state.active_tab == "Development Roadmap":
             render_development_roadmap()
+        elif st.session_state.active_tab == "Theory Tests":
+            render_quantum_theory_tests()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
