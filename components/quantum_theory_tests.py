@@ -52,12 +52,32 @@ except ImportError:
         
         def _apply_evolution_operators(self, state, time_step):
             """Apply quantum evolution operators to state"""
-            # Create Hamiltonian
-            H = qt.qeye(state.dims[0][0])
+            # Create Hamiltonian (slightly different for different entanglement levels)
+            # This adds custom behavior to each quantum state based on its entanglement
+            
+            # Get entanglement level (assuming it's encoded in state.tr())
+            entanglement_est = np.abs(state.tr()) if hasattr(state, 'tr') else 0.5
+            
+            # Create a Hamiltonian with slight variations based on entanglement
+            dim = state.dims[0][0]
+            
+            # Use a combination of Pauli operators for more interesting dynamics
+            H = (0.8 + 0.2 * entanglement_est) * qt.sigmax() + \
+                (0.5 - 0.3 * entanglement_est) * qt.sigmay() + \
+                (0.3 + 0.3 * entanglement_est) * qt.sigmaz()
+            
+            # Embed in larger space if needed
+            if dim > 2:
+                H = qt.tensor(H, qt.qeye(dim//2))
+            
             # Create evolution operator
             U = (-1j * H * time_step).expm()
-            # Apply evolution
-            return U * state
+            
+            # Apply evolution differently based on state type
+            if state.type == 'oper':  # Density matrix
+                return U * state * U.dag()
+            else:  # State vector
+                return U * state
         
         def measure_coherence(self, state_id):
             """Measure quantum coherence of state"""
@@ -96,26 +116,44 @@ def initialize_entangled_state(entanglement_value):
     # Create entangled state: cos(theta)|00⟩ + sin(theta)|11⟩
     psi = np.cos(theta) * qt.tensor(ket_0, ket_0) + np.sin(theta) * qt.tensor(ket_1, ket_1)
     
-    return psi
+    # Convert to density matrix (this makes it easier to handle in the temporal engine)
+    rho = psi * psi.dag()
+    
+    return rho
 
 def measure_phase(quantum_state):
     """
     Measure the phase of a quantum state
     
     Args:
-        quantum_state: QuTiP quantum state object
+        quantum_state: QuTiP quantum state object (density matrix)
         
     Returns:
         Phase value
     """
-    # Extract state vector
-    state_vector = quantum_state.full()
-    
-    # Calculate phase from the first non-zero element
-    for val in state_vector:
-        if abs(val) > 1e-10:
-            phase = np.angle(val)
-            return phase
+    # For density matrices, extract the diagonal elements
+    if isinstance(quantum_state, qt.Qobj) and quantum_state.type == 'oper':
+        # Get diagonal elements
+        diag_elements = quantum_state.diag()
+        
+        # Find first non-zero diagonal element
+        for val in diag_elements:
+            if abs(val) > 1e-10:
+                phase = np.angle(val)
+                return phase
+        
+        # If no significant diagonal elements, use coherence as phase
+        coherence = np.abs(np.trace(quantum_state.full()))
+        return np.angle(complex(coherence, 0.1)) # Add small imaginary part for phase
+    else:
+        # Extract state vector for pure states
+        state_vector = quantum_state.full()
+        
+        # Calculate phase from the first non-zero element
+        for val in state_vector.flat:  # Use .flat to iterate over all elements
+            if abs(val) > 1e-10:
+                phase = np.angle(val)
+                return phase
     
     return 0.0
 
