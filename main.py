@@ -48,6 +48,7 @@ from components.flux_optimization import render_flux_optimization  # Add Flux Op
 from components.development_roadmap import render_development_roadmap  # Add Development Roadmap component
 from components.quantum_theory_tests import render_quantum_theory_tests  # Add Quantum Theory Tests component
 from components.harmonic_topological_algorithms import render_harmonic_topological_algorithms  # Add Harmonic Topological Algorithms component
+from components.bloch_sphere_entanglement import render_elliptical_bloch_entanglement  # Add Bloch Sphere Entanglement Network component
 # AI assistant removed per user request
 
 
@@ -291,6 +292,9 @@ def main():
         if st.sidebar.button("🌐 Harmonic Topological Algorithms", key="nav_harmonic_topo"):
             st.session_state.active_tab = "Harmonic Topological Algorithms"
             st.sidebar.info("NEW! Optimize quantum-classical bridging through perspective-dependent patterns and geodesic pathways!")
+        if st.sidebar.button("🔄 Bloch Sphere Entanglement", key="nav_bloch_entanglement"):
+            st.session_state.active_tab = "Bloch Sphere Entanglement"
+            st.sidebar.info("NEW! Explore elliptical focal point topology with compressible Bloch spheres for dynamic quantum routing!")
 
         # System & Analysis section
         st.sidebar.markdown("### System & Analysis")
@@ -413,6 +417,8 @@ def main():
             render_quantum_theory_tests()
         elif st.session_state.active_tab == "Harmonic Topological Algorithms":
             render_harmonic_topological_algorithms()
+        elif st.session_state.active_tab == "Bloch Sphere Entanglement":
+            render_elliptical_bloch_entanglement()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
