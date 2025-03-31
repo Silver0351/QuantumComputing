@@ -5104,7 +5104,7 @@ components:
 def render_downloads_section():
     """Render the downloads page with enhanced security integration"""
     # Use the same build date across the entire section
-    build_version = "4.3.8"
+    build_version = "4.5.2"
     build_date = "March 31, 2025"
     
     st.title("📥 Secure Downloads")
@@ -5119,7 +5119,7 @@ def render_downloads_section():
     technology. This ensures the integrity and security of our quantum computing platform 
     implementation files.
 
-    ### 🚀 Multi-Dimensional Quantum-Tonal Platform v4.3.8
+    ### 🚀 Multi-Dimensional Quantum-Tonal Platform v4.5.2
     This release includes the Quantum Harmonic Symphony platform, improved Dynamic Flux Gating visualization, enhanced multi-dimensional capabilities, and system optimizations:
     - NEW! Enhanced Ferrofluid Tetryonic Visualization with Improved Spike Formation
     - NEW! 2D Standing Wave Pattern Visualization with E-M Field Vectors
@@ -5242,7 +5242,7 @@ def render_downloads_section():
             st.download_button(
                 "Download Python Package",
                 data=st.session_state.scan_results['packages']['python'],
-                file_name="quantum_harmonic_symphony_v4.3.8.py",
+                file_name="quantum_harmonic_symphony_v4.5.2.py",
                 mime="application/x-python",
                 key="python_download",
                 use_container_width=True
@@ -5288,7 +5288,7 @@ def render_downloads_section():
             st.download_button(
                 "Download Windows Package",
                 data=st.session_state.scan_results['packages']['windows'],
-                file_name="quantum_harmonic_symphony_v4.3.8.bat",
+                file_name="quantum_harmonic_symphony_v4.5.2.bat",
                 mime="application/x-bat",
                 key="windows_download",
                 use_container_width=True
@@ -5335,7 +5335,7 @@ def render_downloads_section():
             st.download_button(
                 "Download ISO Image",
                 data=st.session_state.scan_results['packages']['iso'],
-                file_name="quantum_harmonic_symphony_v4.3.8.iso",
+                file_name="quantum_harmonic_symphony_v4.5.2.iso",
                 mime="application/x-iso9660-image",
                 key="iso_download",
                 use_container_width=True
