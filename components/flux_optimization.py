@@ -567,8 +567,14 @@ def render_tandem_streaming():
         
         # Update layout with dark theme to match the provided image
         fig.update_layout(
-            title="Phi-Proportioned Tandem Streams with Error Correction",
-            title_font=dict(size=16),
+            title={
+                'text': "Tandem Streaming Model",
+                'y': 0.95,
+                'x': 0.5,
+                'xanchor': 'center',
+                'yanchor': 'top'
+            },
+            title_font=dict(size=22),
             xaxis_title="Time",
             yaxis_title="Signal Amplitude",
             paper_bgcolor='#111111',  # Dark background
@@ -584,15 +590,30 @@ def render_tandem_streaming():
                 gridcolor='#333333',   # Darker grid lines
                 zerolinecolor='#333333' # Darker zero line
             ),
+            # Position the legend at the top right, avoiding overlap with the plot
             legend=dict(
                 orientation="v",
-                y=1,
-                x=1,
-                xanchor="right",
-                bgcolor='rgba(0,0,0,0)'  # Transparent legend background
+                y=0.98,
+                x=0.85,
+                xanchor="center",
+                yanchor="top",
+                bgcolor='rgba(0,0,0,0)',  # Transparent legend background
+                font=dict(size=12)
             ),
-            margin=dict(l=10, r=10, t=40, b=10),
-            height=450
+            margin=dict(l=10, r=10, t=60, b=10),
+            height=500,
+            # Add subtitle for the plot
+            annotations=[
+                dict(
+                    text="Phi-Proportioned Tandem Streams with Error Correction",
+                    xref="paper",
+                    yref="paper",
+                    x=0.5,
+                    y=0.87,
+                    showarrow=False,
+                    font=dict(size=14)
+                )
+            ]
         )
         
         st.plotly_chart(fig, use_container_width=True)
