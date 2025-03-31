@@ -507,7 +507,7 @@ def render_tandem_streaming():
         # Visual representation of tandem streaming
         st.subheader("Tandem Streaming Model")
         
-        # Create a visual representation of the tandem streaming system
+        # Create a visual representation of the tandem streaming system with dark theme
         fig = go.Figure()
         
         # Time axis
@@ -526,7 +526,7 @@ def render_tandem_streaming():
             y=primary,
             mode='lines',
             name='Primary Stream',
-            line=dict(color='blue', width=2)
+            line=dict(color='#0000FF', width=2)  # Blue
         ))
         
         # Add mirrored signal
@@ -534,8 +534,8 @@ def render_tandem_streaming():
             x=times,
             y=secondary,
             mode='lines',
-            name='Phi-Mirrored Stream',
-            line=dict(color='green', width=2)
+            name='Mirror Stream',
+            line=dict(color='#00FF00', width=2)  # Green
         ))
         
         # Simulate an error in the primary signal
@@ -550,7 +550,7 @@ def render_tandem_streaming():
             y=error_primary[error_start:error_end],
             mode='lines',
             name='Error in Primary',
-            line=dict(color='red', width=3)
+            line=dict(color='#FF0000', width=3)  # Red
         ))
         
         # Add reconstruction line
@@ -562,21 +562,34 @@ def render_tandem_streaming():
             y=reconstruction[error_start:error_end],
             mode='lines',
             name='Reconstructed Signal',
-            line=dict(color='purple', width=3, dash='dot')
+            line=dict(color='#FF00FF', width=2, dash='dash')  # Magenta/purple with dash
         ))
         
-        # Update layout
+        # Update layout with dark theme to match the provided image
         fig.update_layout(
             title="Phi-Proportioned Tandem Streams with Error Correction",
-            title_font=dict(size=14),
+            title_font=dict(size=16),
             xaxis_title="Time",
             yaxis_title="Signal Amplitude",
+            paper_bgcolor='#111111',  # Dark background
+            plot_bgcolor='#111111',   # Dark background
+            font=dict(
+                color='white'         # White text
+            ),
+            xaxis=dict(
+                gridcolor='#333333',   # Darker grid lines
+                zerolinecolor='#333333' # Darker zero line
+            ),
+            yaxis=dict(
+                gridcolor='#333333',   # Darker grid lines
+                zerolinecolor='#333333' # Darker zero line
+            ),
             legend=dict(
-                orientation="h",
-                yanchor="bottom",
-                y=1.02,
+                orientation="v",
+                y=1,
+                x=1,
                 xanchor="right",
-                x=1
+                bgcolor='rgba(0,0,0,0)'  # Transparent legend background
             ),
             margin=dict(l=10, r=10, t=40, b=10),
             height=450
