@@ -44,6 +44,7 @@ from components.musical_theory_framework import render_musical_theory_framework 
 from components.numerological_matrix import render_numerological_matrix  # Add Numerological Matrix component
 from components.base11_harmonic_transitions import render_base11_harmonic_transitions  # Add Harmonic Serial Translation component
 from components.dynamic_flux_gating import render_dynamic_flux_gating  # Add Dynamic Flux Gating component
+from components.flux_optimization import render_flux_optimization  # Add Flux Optimization component
 from components.development_roadmap import render_development_roadmap  # Add Development Roadmap component
 # AI assistant removed per user request
 
@@ -279,6 +280,9 @@ def main():
         if st.sidebar.button("🌊 Dynamic Flux Gating", key="nav_flux"):
             st.session_state.active_tab = "Dynamic Flux Gating"
             st.sidebar.info("NEW! Explore quantum-inspired superposition gates with harmonic flow transitions!")
+        if st.sidebar.button("⚡ Flux Optimization", key="nav_flux_opt"):
+            st.session_state.active_tab = "Flux Optimization"
+            st.sidebar.info("NEW! Explore advanced optimization techniques to enhance flux performance and stability!")
 
         # System & Analysis section
         st.sidebar.markdown("### System & Analysis")
@@ -393,6 +397,8 @@ def main():
             render_base11_harmonic_transitions()
         elif st.session_state.active_tab == "Dynamic Flux Gating":
             render_dynamic_flux_gating()
+        elif st.session_state.active_tab == "Flux Optimization":
+            render_flux_optimization()
         elif st.session_state.active_tab == "Development Roadmap":
             render_development_roadmap()
 
