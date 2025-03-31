@@ -285,8 +285,10 @@ def render_gradient_optimization():
             colorscale=colors,
             showscale=True,
             colorbar=dict(
-                title="Computational<br>Intensity",
-                titleside="right"
+                title=dict(
+                    text="Computational<br>Intensity",
+                    side="right"
+                )
             )
         ))
         
@@ -888,9 +890,11 @@ def render_topological_monitoring():
                 color=node_values,
                 colorbar=dict(
                     thickness=15,
-                    title='Node Health',
-                    xanchor='left',
-                    titleside='right'
+                    title=dict(
+                        text='Node Health',
+                        side='right'
+                    ),
+                    xanchor='left'
                 )
             )
         )
