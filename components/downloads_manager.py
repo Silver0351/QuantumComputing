@@ -5103,7 +5103,14 @@ components:
 
 def render_downloads_section():
     """Render the downloads page with enhanced security integration"""
+    # Use the same build date across the entire section
+    build_version = "4.3.8"
+    build_date = "March 31, 2025"
+    
     st.title("📥 Secure Downloads")
+    
+    # Display build information prominently
+    st.subheader(f"🚀 Version {build_version} | Build Date: {build_date}")
 
     st.markdown("""
     ### 🛡️ Enhanced Security Verification (Powered by OPSWAT)
@@ -5199,7 +5206,7 @@ def render_downloads_section():
         col1, col2, col3 = st.columns(3)
 
         with col1:
-            st.markdown("#### 🐍 Python Package")
+            st.markdown(f"#### 🐍 Python Package (Build: {build_date})")
             st.markdown("""
             Complete tonal compression benchmark suite:
             - NEW! Quantum Harmonic Symphony Platform for revolutionary computing
@@ -5242,7 +5249,7 @@ def render_downloads_section():
             )
 
         with col2:
-            st.markdown("#### 🪟 Windows Package")
+            st.markdown(f"#### 🪟 Windows Package (Build: {build_date})")
             st.markdown("""
             Automated ESP32 development environment:
             - NEW! Quantum Harmonic Symphony Platform for revolutionary computing
@@ -5288,7 +5295,7 @@ def render_downloads_section():
             )
 
         with col3:
-            st.markdown("#### 💿 ISO Image")
+            st.markdown(f"#### 💿 ISO Image (Build: {build_date})")
             st.markdown("""
             Complete tonal benchmarking environment:
             - NEW! Quantum Harmonic Symphony Platform for revolutionary computing
