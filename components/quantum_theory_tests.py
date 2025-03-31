@@ -52,32 +52,54 @@ except ImportError:
         
         def _apply_evolution_operators(self, state, time_step):
             """Apply quantum evolution operators to state"""
-            # Create Hamiltonian (slightly different for different entanglement levels)
-            # This adds custom behavior to each quantum state based on its entanglement
+            # This method can handle both single qubit and entangled two-qubit systems
             
-            # Get entanglement level (assuming it's encoded in state.tr())
+            # Get entanglement level
             entanglement_est = np.abs(state.tr()) if hasattr(state, 'tr') else 0.5
             
-            # Create a Hamiltonian with slight variations based on entanglement
-            dim = state.dims[0][0]
+            # Handle different tensor shapes
+            dims = state.dims
             
-            # Use a combination of Pauli operators for more interesting dynamics
-            H = (0.8 + 0.2 * entanglement_est) * qt.sigmax() + \
-                (0.5 - 0.3 * entanglement_est) * qt.sigmay() + \
-                (0.3 + 0.3 * entanglement_est) * qt.sigmaz()
-            
-            # Embed in larger space if needed
-            if dim > 2:
-                H = qt.tensor(H, qt.qeye(dim//2))
-            
-            # Create evolution operator
-            U = (-1j * H * time_step).expm()
-            
-            # Apply evolution differently based on state type
-            if state.type == 'oper':  # Density matrix
+            # Check if we have a two-qubit system (special handling for the entangled state)
+            if len(dims[0]) == 2 and dims[0][0] == 2 and dims[0][1] == 2:
+                # This is a two-qubit system (our entangled state)
+                
+                # Create appropriate Hamiltonians for 2-qubit system
+                H1 = (0.8 + 0.2 * entanglement_est) * qt.sigmax() + \
+                     (0.5 - 0.3 * entanglement_est) * qt.sigmay()
+                
+                H2 = (0.3 + 0.3 * entanglement_est) * qt.sigmaz() + \
+                     (0.4 - 0.1 * entanglement_est) * qt.sigmax()
+                
+                # Combined Hamiltonian for 2-qubit system
+                H_combined = qt.tensor(H1, qt.qeye(2)) + qt.tensor(qt.qeye(2), H2)
+                
+                # Create evolution operator for combined system
+                U = (-1j * H_combined * time_step).expm()
+                
+                # Apply evolution to density matrix
                 return U * state * U.dag()
-            else:  # State vector
-                return U * state
+            
+            else:
+                # Single qubit system
+                # Basic Hamiltonian for a single qubit
+                H = (0.8 + 0.2 * entanglement_est) * qt.sigmax() + \
+                    (0.5 - 0.3 * entanglement_est) * qt.sigmay() + \
+                    (0.3 + 0.3 * entanglement_est) * qt.sigmaz()
+                
+                # Ensure correct dimensions if needed
+                dim = dims[0][0] if dims[0] else 2
+                if dim > 2 and dim != H.dims[0][0]:
+                    H = qt.tensor(H, qt.qeye(dim//2))
+                
+                # Evolution operator
+                U = (-1j * H * time_step).expm()
+                
+                # Evolution based on state type
+                if state.type == 'oper':  # Density matrix
+                    return U * state * U.dag()
+                else:  # State vector
+                    return U * state
         
         def measure_coherence(self, state_id):
             """Measure quantum coherence of state"""
