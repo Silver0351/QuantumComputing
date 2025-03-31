@@ -47,6 +47,7 @@ from components.dynamic_flux_gating import render_dynamic_flux_gating  # Add Dyn
 from components.flux_optimization import render_flux_optimization  # Add Flux Optimization component
 from components.development_roadmap import render_development_roadmap  # Add Development Roadmap component
 from components.quantum_theory_tests import render_quantum_theory_tests  # Add Quantum Theory Tests component
+from components.harmonic_topological_algorithms import render_harmonic_topological_algorithms  # Add Harmonic Topological Algorithms component
 # AI assistant removed per user request
 
 
@@ -287,6 +288,9 @@ def main():
         if st.sidebar.button("🧪 Theory Tests", key="nav_theory_tests"):
             st.session_state.active_tab = "Theory Tests"
             st.sidebar.info("NEW! Explore simulations of our theory against relativistic phenomena!")
+        if st.sidebar.button("🌐 Harmonic Topological Algorithms", key="nav_harmonic_topo"):
+            st.session_state.active_tab = "Harmonic Topological Algorithms"
+            st.sidebar.info("NEW! Optimize quantum-classical bridging through perspective-dependent patterns and geodesic pathways!")
 
         # System & Analysis section
         st.sidebar.markdown("### System & Analysis")
@@ -407,6 +411,8 @@ def main():
             render_development_roadmap()
         elif st.session_state.active_tab == "Theory Tests":
             render_quantum_theory_tests()
+        elif st.session_state.active_tab == "Harmonic Topological Algorithms":
+            render_harmonic_topological_algorithms()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
