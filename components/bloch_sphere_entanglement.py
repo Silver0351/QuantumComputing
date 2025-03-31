@@ -799,20 +799,44 @@ def render_elliptical_bloch_entanglement():
             
         # Animation option
         if st.button("Generate Pressure Wave Animation (may take a moment)"):
-            with st.spinner("Generating animation..."):
-                anim = network.animate_pressure_wave(duration=3.0, fps=6)
+            with st.spinner("Generating frames for animation..."):
+                # Create a container for the animation
+                animation_container = st.empty()
                 
-                # Save animation to HTML using a temporary file
-                import tempfile
-                with tempfile.NamedTemporaryFile(suffix='.html', delete=False) as temp:
-                    anim.save(temp.name, writer='html')
+                # Parameters
+                duration = 3.0
+                fps = 6
+                num_frames = int(duration * fps)
+                
+                # Create a progress bar
+                progress_bar = st.progress(0)
+                
+                # Display frames sequentially for a smoother animation experience
+                for frame in range(num_frames):
+                    # Calculate time
+                    t = frame / fps
                     
-                    # Read the saved HTML
-                    with open(temp.name, 'r') as f:
-                        html = f.read()
+                    # Apply pressure wave for this time step
+                    network.apply_pressure_wave(t)
+                    
+                    # Plot the current state
+                    fig, ax = network.plot_network(figsize=(8, 6))
+                    
+                    # Update the figure in the container
+                    animation_container.pyplot(fig)
+                    
+                    # Update progress
+                    progress_bar.progress((frame + 1) / num_frames)
+                    
+                    # Clear the figure to avoid memory issues
+                    import matplotlib.pyplot as plt
+                    plt.close(fig)
                 
-                # Display the animation
-                st.components.v1.html(html, height=600)
+                # Remove the progress bar when done
+                progress_bar.empty()
+                
+                # Display completion message
+                st.success("Animation complete! You can replay by clicking the button again.")
     
     # Create network for analysis tabs
     network = BlochSphereNetwork().create_mesh_network(dims=(3, 3, 2))
