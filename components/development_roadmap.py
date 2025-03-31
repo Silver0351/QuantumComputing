@@ -265,43 +265,38 @@ def render_accomplishments():
     with significant breakthroughs in several key areas:
     """)
     
-    # Create accomplishments with detailed descriptions
+    # Create accomplishments with detailed descriptions - without dates
     accomplishments = [
         {
             "title": "Comprehensive System Analysis",
-            "date": "December 2024",
             "description": "Conducted extensive analysis of all system components, validating theoretical applications within the mathematical framework. This established proof-of-concept for harmonic integration between different numerical systems.",
             "impact": "Validated the theoretical foundation of the entire platform, confirming mathematical consistency across all components."
         },
         {
             "title": "System Architecture Integration",
-            "date": "January 2025",
             "description": "Developed detailed architectural overview showing integration of quantum principles, musical theory, and numerological systems across six functional layers: Physical Implementation, Data Organization, Processing, Mathematical Foundation, Integration, and Interface.",
             "impact": "Created a unified framework connecting previously disparate mathematical and computational approaches."
         },
         {
             "title": "Integrated Framework Development",
-            "date": "February 2025",
             "description": "Created extensive integration framework demonstrating how all platform components interconnect, with 31 distinct components working together across the architecture.",
             "impact": "Enabled seamless data flow between components, achieving 98% parallel processing efficiency."
         },
         {
             "title": "ESP32 Hardware Implementation",
-            "date": "March 2025",
             "description": "Successfully implemented tonal compression algorithms on ESP32 S3 hardware, achieving 400% serial transfer speedup compared to conventional methods. Developed a complete embedded AI agent with Byzantine consensus mechanisms.",
             "impact": "Demonstrated real-world application of theoretical concepts in physical hardware."
         },
         {
             "title": "Algorithmic Hologram Design",
-            "date": "March 2025",
             "description": "Implemented 3D tessellation-based holographic storage with fault-tolerance allowing full data reconstruction from 20% of fragments. This breakthrough enables the 5.0 PB/cm² storage density.",
             "impact": "Revolutionized data storage capabilities while maintaining quantum-inspired data integrity."
         }
     ]
     
-    # Display accomplishments
+    # Display accomplishments without dates
     for i, accomplishment in enumerate(accomplishments):
-        with st.expander(f"{accomplishment['date']} | {accomplishment['title']}", expanded=i<2):
+        with st.expander(f"{accomplishment['title']}", expanded=i<2):
             col1, col2 = st.columns([3, 1])
             with col1:
                 st.markdown(f"**Description:**  \n{accomplishment['description']}")
