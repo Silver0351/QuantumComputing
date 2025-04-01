@@ -882,6 +882,275 @@ class UnifiedFieldModel:
             'subsection_size': f"{quarter_size} x {quarter_size} x {quarter_size}",
             'holographic_quality': "Strong" if correlation > 0.7 else "Medium" if correlation > 0.4 else "Weak"
         }
+        
+    def identify_flux_lines(self):
+        """
+        Identify stable impedance flux lines in the computational space.
+        
+        These flux lines represent stable energy states in the impedance field
+        where computational states can reside, similar to electron orbitals in atoms.
+        
+        Returns:
+            tuple: (flux_line_centers, flux_line_radii, flux_line_strengths)
+        """
+        # Calculate the impedance gradient
+        grad_x, grad_y, grad_z = self.calculate_gradient()
+        gradient_magnitude = np.sqrt(np.abs(grad_x)**2 + np.abs(grad_y)**2 + np.abs(grad_z)**2)
+        
+        # Flux lines occur at local minima of gradient magnitude (where the flow stabilizes)
+        # Use a 3D filter to find local minima
+        local_min = np.ones((self.resolution, self.resolution, self.resolution), dtype=bool)
+        
+        for i in range(1, self.resolution-1):
+            for j in range(1, self.resolution-1):
+                for k in range(1, self.resolution-1):
+                    # Check if point is a local minimum in gradient magnitude
+                    neighborhood = gradient_magnitude[i-1:i+2, j-1:j+2, k-1:k+2]
+                    if gradient_magnitude[i,j,k] > np.min(neighborhood):
+                        local_min[i,j,k] = False
+        
+        # Get coordinates of local minima (potential flux lines)
+        flux_centers = np.where(local_min)
+        
+        # Calculate the strength and radius of each flux line based on:
+        # - Curvature (higher curvature = stronger confinement)
+        # - Phase coherence (more coherent phase = more stable flux line)
+        # - Impedance value (lower impedance = stronger flux)
+        
+        # Initialize arrays to store flux line properties
+        n_flux_lines = len(flux_centers[0])
+        flux_strengths = np.zeros(n_flux_lines)
+        flux_radii = np.zeros(n_flux_lines)
+        
+        # Calculate flux line properties
+        for i in range(n_flux_lines):
+            x, y, z = flux_centers[0][i], flux_centers[1][i], flux_centers[2][i]
+            
+            # Calculate radius based on gradient fall-off (how quickly gradient increases)
+            # Larger radius = more stable flux line
+            radius = 0.0
+            for r in range(1, 4):  # Check up to 3 cells away
+                if (x+r < self.resolution and y+r < self.resolution and z+r < self.resolution and
+                    x-r >= 0 and y-r >= 0 and z-r >= 0):
+                    # Calculate average gradient at distance r
+                    points = [
+                        (x+r,y,z), (x-r,y,z), (x,y+r,z), (x,y-r,z), (x,y,z+r), (x,y,z-r)
+                    ]
+                    grad_avg = np.mean([gradient_magnitude[px,py,pz] for px,py,pz in points])
+                    
+                    # If gradient becomes significant, we've found the radius
+                    if grad_avg > 2.0 * gradient_magnitude[x,y,z]:
+                        radius = r * (self.grid[1] - self.grid[0])  # Convert to actual distance
+                        break
+            
+            # If we didn't find a radius, use a default
+            if radius == 0.0:
+                radius = 2.0 * (self.grid[1] - self.grid[0])
+            
+            # Calculate flux line strength based on:
+            # - Inverse of impedance (lower impedance = stronger flux)
+            # - Curvature (higher curvature = stronger confinement)
+            impedance = np.abs(self.Z[x,y,z])
+            curvature = self.curvature[x,y,z]
+            
+            # Strength formula: higher curvature and lower impedance = stronger flux
+            strength = curvature / (impedance + 1e-10)
+            
+            # Store values
+            flux_strengths[i] = float(strength)  # Ensure it's a float
+            flux_radii[i] = float(radius)  # Ensure it's a float
+        
+        # Store flux line information in model
+        self.flux_centers = flux_centers
+        self.flux_strengths = flux_strengths
+        self.flux_radii = flux_radii
+        
+        return flux_centers, flux_radii, flux_strengths
+        
+    def calculate_quantum_jumps(self):
+        """
+        Calculate potential quantum jumps between flux lines based on 
+        tunneling probabilities.
+        
+        This models how computational states can "quantum tunnel" between
+        flux lines without following classical gradient paths, similar to
+        electrons jumping between orbitals.
+        
+        Returns:
+            tuple: (jump_from_indices, jump_to_indices, jump_probabilities)
+        """
+        # Ensure flux lines have been identified
+        if not hasattr(self, 'flux_centers'):
+            self.identify_flux_lines()
+        
+        # Get real-space coordinates of flux centers
+        x = self.grid[self.flux_centers[0]]
+        y = self.grid[self.flux_centers[1]]
+        z = self.grid[self.flux_centers[2]]
+        
+        # Initialize arrays for jump information
+        n_flux_lines = len(x)
+        jump_from = []
+        jump_to = []
+        jump_probs = []
+        
+        # Calculate jump probabilities between flux lines
+        for i in range(n_flux_lines):
+            for j in range(i+1, n_flux_lines):
+                # Calculate distance between flux centers
+                dist = np.sqrt((x[i]-x[j])**2 + (y[i]-y[j])**2 + (z[i]-z[j])**2)
+                
+                # Get properties of the two flux lines
+                strength_i = self.flux_strengths[i]
+                strength_j = self.flux_strengths[j]
+                radius_i = self.flux_radii[i]
+                radius_j = self.flux_radii[j]
+                
+                # Calculate energy difference (based on strength)
+                energy_diff = np.abs(strength_j - strength_i)
+                
+                # Calculate barrier properties
+                barrier_width = dist - (radius_i + radius_j)
+                if barrier_width <= 0:
+                    # Flux lines overlap, no tunneling needed
+                    continue
+                    
+                # Calculate tunneling probability using WKB approximation
+                # P ≈ exp(-2 * barrier_width * sqrt(2m * energy_diff) / ħ)
+                # We use simplified constants for our model
+                tunneling_factor = 5.0  # Controls tunneling rate
+                prob = np.exp(-tunneling_factor * barrier_width * np.sqrt(energy_diff))
+                
+                # Probabilities must be real and between 0-1
+                prob = float(min(1.0, max(0.0, prob)))
+                
+                # Only add significant jumps
+                if prob > 0.01:  # 1% minimum probability
+                    jump_from.append(i)
+                    jump_to.append(j)
+                    jump_probs.append(prob)
+        
+        # Store jump information in model
+        self.jump_from = jump_from
+        self.jump_to = jump_to
+        self.jump_probs = jump_probs
+        
+        return jump_from, jump_to, jump_probs
+    
+    def visualize_quantum_jumps(self):
+        """
+        Visualize the quantum jumps between flux lines in the impedance field.
+        
+        This shows how computational states can "teleport" between
+        flux lines, creating a weaving pattern similar to the loom schema.
+        
+        Returns:
+            plotly.graph_objects.Figure: 3D visualization of quantum jumps
+        """
+        try:
+            # Ensure quantum jumps have been calculated
+            if not hasattr(self, 'jump_from'):
+                self.calculate_quantum_jumps()
+            
+            # Create figure
+            fig = go.Figure()
+            
+            # Add flux lines as spheres
+            x = self.grid[self.flux_centers[0]]
+            y = self.grid[self.flux_centers[1]]
+            z = self.grid[self.flux_centers[2]]
+            
+            # Ensure all values are Python floats for JSON serialization
+            x_list = [float(val) for val in x]
+            y_list = [float(val) for val in y]
+            z_list = [float(val) for val in z]
+            strengths = [float(val) for val in self.flux_strengths]
+            radii = [float(val) * 3 for val in self.flux_radii]  # Scale for visibility
+            
+            # Add flux lines as spheres
+            fig.add_trace(go.Scatter3d(
+                x=x_list, y=y_list, z=z_list,
+                mode='markers',
+                marker=dict(
+                    size=radii,
+                    color=strengths,
+                    colorscale='Viridis',
+                    opacity=0.6,
+                    line=dict(width=1, color='rgb(40,40,40)')
+                ),
+                name='Flux Lines'
+            ))
+            
+            # Add quantum jumps as dotted lines
+            for i in range(len(self.jump_from)):
+                from_idx = self.jump_from[i]
+                to_idx = self.jump_to[i]
+                prob = self.jump_probs[i]
+                
+                # Create a dotted line effect with multiple points
+                line_x = []
+                line_y = []
+                line_z = []
+                
+                # Create dots along the line
+                for t in np.linspace(0, 1, 20):
+                    # Skip some points to create dotted effect
+                    if t % 0.2 < 0.1:
+                        continue
+                        
+                    # Interpolate position
+                    line_x.append(float(x_list[from_idx] * (1-t) + x_list[to_idx] * t))
+                    line_y.append(float(y_list[from_idx] * (1-t) + y_list[to_idx] * t))
+                    line_z.append(float(z_list[from_idx] * (1-t) + z_list[to_idx] * t))
+                
+                # Calculate color based on probability
+                # Higher probability = brighter
+                red = min(255, int(prob * 255))
+                green = min(200, int(prob * 150))
+                blue = min(255, int(prob * 255))
+                color = f'rgba({red},{green},{blue},{prob})'
+                
+                # Add the jump line
+                fig.add_trace(go.Scatter3d(
+                    x=line_x, y=line_y, z=line_z,
+                    mode='markers',
+                    marker=dict(
+                        size=3,
+                        color=color,
+                    ),
+                    line=dict(
+                        width=2,
+                        color=color,
+                        dash='dot'
+                    ),
+                    name=f'Jump Prob: {prob:.2f}',
+                    showlegend=False
+                ))
+            
+            # Update layout
+            fig.update_layout(
+                title="Quantum Flux Line Jumps in Impedance Field",
+                scene=dict(
+                    xaxis_title="X",
+                    yaxis_title="Y",
+                    zaxis_title="Z"
+                ),
+                width=800,
+                height=700
+            )
+            
+            return fig
+            
+        except Exception as e:
+            # Create a simple fallback figure if there's an error
+            fallback_fig = go.Figure()
+            fallback_fig.add_annotation(
+                text=f"Error rendering quantum jumps visualization: {str(e)}",
+                xref="paper", yref="paper",
+                x=0.5, y=0.5,
+                showarrow=False
+            )
+            return fallback_fig
 
 def render_unified_field_model():
     """Render the Unified Field Computational Model tab in the Streamlit app."""
@@ -1005,7 +1274,7 @@ def render_unified_field_model():
         model.simulation_results = {}  # Use a dict to avoid type errors
     
     # Main control tabs with enhanced content
-    tabs = st.tabs(["Mathematical Foundation", "Simulation Center", "Wormhole Dynamics", "Holographic Properties", "Byzantine Network"])
+    tabs = st.tabs(["Mathematical Foundation", "Simulation Center", "Wormhole Dynamics", "Quantum Flux Jumps", "Holographic Properties", "Byzantine Network"])
     
     with tabs[0]:
         st.header("Mathematical Foundation")
@@ -1409,6 +1678,123 @@ def render_unified_field_model():
             """)
     
     with tabs[3]:
+        st.header("Quantum Flux Jumps")
+        
+        # Description of Quantum Flux Jumps concept
+        st.markdown("""
+        ### Quantum-Inspired Flux Line Jumps
+        
+        This revolutionary extension to our computational model introduces a dual-navigation system:
+        
+        1. **Continuous Gradient Flow** (classical approach): Following impedance gradients through continuous paths
+        2. **Quantum Flux Line Jumps** (quantum approach): Direct jumps between stable flux lines through tunneling
+        
+        This is analogous to how electrons can make quantum jumps between atomic orbitals without traversing
+        the space between them. In our computational space, stable flux lines form "computational orbitals"
+        where computational states can reside, and quantum tunneling enables direct jumps between these flux lines.
+        
+        This creates a weaving pattern of computational pathways, connecting back to the loom schema from 
+        other sections of our framework.
+        """)
+        
+        # Add an image to help explain the concept
+        st.image("attached_assets/image_1743533664709.png", caption="Dual-Navigation System: Gradient Flow and Quantum Jumps", use_container_width=True)
+        
+        # Button to analyze flux lines and quantum jumps
+        flux_col1, flux_col2 = st.columns([1, 2])
+        
+        with flux_col1:
+            if not hasattr(model, 'flux_centers'):
+                if st.button("Analyze Flux Lines & Jumps", key="analyze_flux_jumps"):
+                    with st.spinner("Identifying flux lines and calculating quantum jumps..."):
+                        model.identify_flux_lines()
+                        model.calculate_quantum_jumps()
+            else:
+                st.success("✅ Flux analysis completed")
+                st.metric("Status", "Ready")
+        
+        with flux_col2:
+            st.info("""
+            **Flux Line Analysis Parameters**
+            - Stability Criteria: Local minima in gradient magnitude
+            - Radius Calculation: Based on gradient fall-off
+            - Tunneling Model: WKB approximation for barrier penetration
+            - Jump Threshold: Minimum 1% tunneling probability
+            """)
+        
+        # Display flux line and quantum jump analysis if available
+        if hasattr(model, 'flux_centers'):
+            # Visualize flux lines and quantum jumps
+            st.subheader("Flux Lines & Quantum Jumps Visualization")
+            
+            # Display quantum jumps visualization
+            jumps_fig = model.visualize_quantum_jumps()
+            st.plotly_chart(jumps_fig, use_container_width=True)
+            
+            # Add explanation
+            st.markdown("""
+            #### Understanding the Visualization
+            
+            In this visualization:
+            - **Spheres** represent stable flux lines in the impedance field (computational orbitals)
+            - **Colors** indicate the strength of each flux line (brighter = stronger)
+            - **Size** represents the radius of stability for each flux line
+            - **Dotted lines** show possible quantum jumps between flux lines
+            - **Line brightness** indicates jump probability (brighter = more likely)
+            
+            Notice how the quantum jumps create a weaving pattern of connections between flux lines,
+            allowing computational states to "teleport" between stable positions without following
+            the continuous gradient flow paths.
+            """)
+            
+            # Statistics about flux lines and jumps
+            st.subheader("Flux Line & Jump Statistics")
+            
+            # Statistics in a visually appealing layout
+            flux_stat_cols = st.columns(4)
+            
+            with flux_stat_cols[0]:
+                st.metric("Flux Line Count", len(model.flux_centers[0]),
+                         help="Number of stable flux lines identified")
+            with flux_stat_cols[1]:
+                if hasattr(model, 'jump_probs') and len(model.jump_probs) > 0:
+                    avg_prob = sum(model.jump_probs) / len(model.jump_probs)
+                else:
+                    avg_prob = 0.0
+                st.metric("Average Jump Probability", f"{avg_prob:.4f}",
+                         help="Average probability of quantum jumps between flux lines")
+            with flux_stat_cols[2]:
+                if hasattr(model, 'jump_probs') and len(model.jump_probs) > 0:
+                    max_prob = max(model.jump_probs)
+                else:
+                    max_prob = 0.0
+                st.metric("Max Jump Probability", f"{max_prob:.4f}",
+                         help="Maximum probability of quantum jumps")
+            with flux_stat_cols[3]:
+                if hasattr(model, 'jump_from'):
+                    jump_count = len(model.jump_from)
+                else:
+                    jump_count = 0
+                st.metric("Viable Jump Paths", jump_count,
+                         help="Number of viable quantum jump paths")
+            
+            # Theoretical implications
+            st.markdown("""
+            #### Theoretical Implications
+            
+            This dual-navigation system has profound implications for computational efficiency:
+            
+            1. **Computational Shortcuts**: Quantum jumps provide direct paths between distant states
+            2. **Probabilistic Computing**: Jump probabilities create a natural form of probabilistic computing
+            3. **Geometric Algorithm Design**: Algorithms can be designed to leverage both continuous flows and discrete jumps
+            4. **Beyond Hohmann Transfers**: Some computational state transfers can bypass the need for complete Hohmann orbits
+            
+            In practical terms, this allows computational problems to be solved in ways that combine both
+            classical continuous optimization and quantum-inspired discrete operations, creating a more
+            flexible and efficient computational framework.
+            """)
+    
+    with tabs[4]:
         st.header("Holographic Properties")
         
         # Enhanced explanation of holographic principles
@@ -1529,7 +1915,7 @@ def render_unified_field_model():
                 Redesigning the holographic encoding functions is recommended.
                 """)
     
-    with tabs[4]:
+    with tabs[5]:
         st.header("Byzantine Network Integration")
         
         # Enhanced explanation of Byzantine fault tolerance integration
