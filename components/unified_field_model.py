@@ -606,12 +606,16 @@ class UnifiedFieldModel:
         grad_x, grad_y, grad_z = self.calculate_gradient()
         gradient_magnitude = np.sqrt(np.abs(grad_x)**2 + np.abs(grad_y)**2 + np.abs(grad_z)**2)
         
-        # Calculate phase coherence at wormhole boundaries
-        phase_coherence = np.abs(np.angle(self.Z[self.wormhole_coords]))
+        # Calculate phase coherence at wormhole boundaries - ensure we use real values
+        # Convert complex numbers to their magnitudes to avoid using complex numbers in calculations
+        phase_angles = np.angle(self.Z[self.wormhole_coords])
+        phase_coherence = np.abs(phase_angles)
         
         # Calculate "computational surface tension" at wormhole boundaries
         # This is a measure of how strongly the computational state is drawn through wormholes
-        surface_tension = phase_coherence * gradient_magnitude[self.wormhole_coords]
+        # Ensure we're using real values by explicitly converting gradient_magnitude to real
+        grad_mag_real = np.abs(gradient_magnitude[self.wormhole_coords])
+        surface_tension = phase_coherence * grad_mag_real
         
         # Calculate capillary channel width (inverse of curvature)
         channel_width = 1.0 / (self.curvature[self.wormhole_coords] + 1e-10)
@@ -644,13 +648,16 @@ class UnifiedFieldModel:
             self.calculate_curvature_tensor()
         
         # Calculate divergence of gradient field (identifies converging/diverging flows)
+        # Use real values only to avoid casting warnings with complex numbers
         divg = np.zeros_like(self.Z, dtype=float)
         for i in range(1, self.resolution-1):
             for j in range(1, self.resolution-1):
                 for k in range(1, self.resolution-1):
-                    divg[i,j,k] = (grad_x[i+1,j,k] - grad_x[i-1,j,k]) / (2 * (self.grid[1] - self.grid[0])) + \
-                                 (grad_y[i,j+1,k] - grad_y[i,j-1,k]) / (2 * (self.grid[1] - self.grid[0])) + \
-                                 (grad_z[i,j,k+1] - grad_z[i,j,k-1]) / (2 * (self.grid[1] - self.grid[0]))
+                    # Take real parts of complex values to avoid warnings
+                    dx = np.real(grad_x[i+1,j,k] - grad_x[i-1,j,k]) / (2 * (self.grid[1] - self.grid[0]))
+                    dy = np.real(grad_y[i,j+1,k] - grad_y[i,j-1,k]) / (2 * (self.grid[1] - self.grid[0]))
+                    dz = np.real(grad_z[i,j,k+1] - grad_z[i,j,k-1]) / (2 * (self.grid[1] - self.grid[0]))
+                    divg[i,j,k] = dx + dy + dz
         
         # Capillary channels have:
         # 1. High curvature (narrow channels)
@@ -752,7 +759,8 @@ class UnifiedFieldModel:
                             grad_y_i /= grad_mag
                             grad_z_i /= grad_mag
                             
-                            alignment = dir_x*grad_x_i + dir_y*grad_y_i + dir_z*grad_z_i
+                            # Ensure alignment is a real number by taking real parts
+                            alignment = np.real(dir_x*grad_x_i + dir_y*grad_y_i + dir_z*grad_z_i)
                             
                             # Only add connection if gradient aligns with direction
                             if alignment > 0.5:  # At least 60° alignment
@@ -761,14 +769,24 @@ class UnifiedFieldModel:
         
         # Add connections as lines
         for k, (i, j) in enumerate(connections):
-            strength = connection_strengths[k]
+            # Ensure we have a real number for the opacity value (take magnitude if complex)
+            strength_val = connection_strengths[k]
+            # Handle complex numbers by taking the magnitude
+            if isinstance(strength_val, complex):
+                opacity = abs(strength_val)
+            else:
+                opacity = float(strength_val)
+            
+            # Ensure opacity is between 0 and 1
+            opacity = max(0.1, min(0.9, opacity))
+            
             fig.add_trace(go.Scatter3d(
                 x=[x[i], x[j]],
                 y=[y[i], y[j]],
                 z=[z[i], z[j]],
                 mode='lines',
                 line=dict(
-                    color=f'rgba(30, 200, 250, {strength})',
+                    color=f'rgba(30, 200, 250, {opacity:.2f})',
                     width=2
                 ),
                 showlegend=False
