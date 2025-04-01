@@ -544,7 +544,7 @@ def create_tensor_structure_visualization(nodes, connections):
                     size=sizes,
                     color=color,
                     opacity=0.8,
-                    line=dict(width=1, color='#FFFFFF')
+                    line=dict(width=1, color='rgb(255,255,255)')
                 ),
                 text=text,
                 hoverinfo='text',
@@ -1531,7 +1531,7 @@ def render_implementation_strategy():
                     size=30,
                     color=props['color'],
                     opacity=0.8,
-                    line=dict(width=1, color='white')
+                    line=dict(width=1, color='rgb(255,255,255)')
                 ),
                 text=domain,
                 hoverinfo='text',
@@ -1698,13 +1698,14 @@ def render_implementation_strategy():
         fig = go.Figure()
         
         # Add bars
-        for system, color in [('Current System', 'rgba(31, 119, 180, 0.7)'), 
-                             ('Enhanced System', 'rgba(44, 160, 44, 0.7)')]:
+        for system, color, opacity in [('Current System', 'rgb(31, 119, 180)', 0.7), 
+                                      ('Enhanced System', 'rgb(44, 160, 44)', 0.7)]:
             fig.add_trace(go.Bar(
                 x=performance_melted[performance_melted['System'] == system]['Metric'],
                 y=performance_melted[performance_melted['System'] == system]['Value'],
                 name=system,
-                marker_color=color
+                marker_color=color,
+                opacity=opacity
             ))
         
         # Update layout
