@@ -1013,6 +1013,244 @@ class UnifiedFieldModel:
         
         return flux_centers, flux_radii, flux_strengths
         
+    def generate_cross_section_xy(self):
+        """
+        Generate XY plane cross-section of the impedance field gradient.
+        
+        This cross-section shows bidirectional quantum flux pathways with
+        stable flux centers appearing as bright spots.
+        
+        Returns:
+            matplotlib.figure.Figure: The XY plane visualization
+        """
+        import numpy as np
+        import matplotlib.pyplot as plt
+        from matplotlib.colors import LinearSegmentedColormap
+        
+        # Create a figure with dark background
+        plt.figure(figsize=(6, 6), facecolor='#13151f')
+        ax = plt.axes()
+        ax.set_facecolor('#13151f')
+        
+        # Create a grid for the XY plane
+        x = np.linspace(-1, 1, 100)
+        y = np.linspace(-1, 1, 100)
+        X, Y = np.meshgrid(x, y)
+        
+        # Set Z to 0 for XY plane
+        Z = np.zeros_like(X)
+        
+        # Calculate gradient field (simplified for demonstration)
+        # This creates a field that shows the flux centers
+        gradient = np.zeros_like(X)
+        
+        # Add flux centers from our model
+        for i in range(len(self.flux_centers[0])):
+            cx, cy, cz = self.flux_centers[0][i], self.flux_centers[1][i], self.flux_centers[2][i]
+            # Only consider centers close to the z=0 plane
+            if abs(cz) < 0.3:
+                # Calculate distance from each point to this center (in XY plane)
+                distance = np.sqrt((X - cx)**2 + (Y - cy)**2)
+                # Add a Gaussian peak for each center
+                strength = self.flux_strengths[i]
+                gradient += strength * np.exp(-5 * distance**2)
+        
+        # Create custom colormap (dark blue to bright blue/white)
+        colors = [(0.05, 0.05, 0.2), (0.1, 0.1, 0.5), (0.2, 0.2, 0.8), (0.5, 0.5, 1.0), (1, 1, 1)]
+        cmap = LinearSegmentedColormap.from_list("FluxBlue", colors)
+        
+        # Plot the contour of the gradient
+        contour = plt.contourf(X, Y, gradient, 25, cmap=cmap, alpha=0.8)
+        
+        # Add bidirectional flux pathways as streamlines
+        U = -np.gradient(gradient, axis=1)  # X direction gradient
+        V = -np.gradient(gradient, axis=0)  # Y direction gradient
+        
+        # Normalize the vectors for better visualization
+        magnitude = np.sqrt(U**2 + V**2)
+        magnitude_nonzero = np.where(magnitude > 1e-10, magnitude, 1e-10)
+        U = U / magnitude_nonzero
+        V = V / magnitude_nonzero
+        
+        # Plot streamlines with varying colors
+        strm = plt.streamplot(X, Y, U, V, density=1.5, color='white', linewidth=0.5, arrowsize=0.8, alpha=0.6)
+        
+        # Clean up appearance
+        plt.axis('off')
+        plt.tight_layout()
+        
+        # Save the figure to a BytesIO object
+        from io import BytesIO
+        buf = BytesIO()
+        plt.savefig(buf, format='png', dpi=100, bbox_inches='tight', pad_inches=0)
+        plt.close()
+        buf.seek(0)
+        
+        return buf
+        
+    def generate_cross_section_xz(self):
+        """
+        Generate XZ plane cross-section of the impedance field gradient.
+        
+        This cross-section shows radiating flux lines and reveals
+        central paths for quantum jumps.
+        
+        Returns:
+            matplotlib.figure.Figure: The XZ plane visualization
+        """
+        import numpy as np
+        import matplotlib.pyplot as plt
+        from matplotlib.colors import LinearSegmentedColormap
+        
+        # Create a figure with dark background
+        plt.figure(figsize=(6, 6), facecolor='#13151f')
+        ax = plt.axes()
+        ax.set_facecolor('#13151f')
+        
+        # Create a grid for the XZ plane
+        x = np.linspace(-1, 1, 100)
+        z = np.linspace(-1, 1, 100)
+        X, Z = np.meshgrid(x, z)
+        
+        # Set Y to 0 for XZ plane
+        Y = np.zeros_like(X)
+        
+        # Calculate gradient field
+        gradient = np.zeros_like(X)
+        
+        # Add flux centers from our model
+        for i in range(len(self.flux_centers[0])):
+            cx, cy, cz = self.flux_centers[0][i], self.flux_centers[1][i], self.flux_centers[2][i]
+            # Only consider centers close to the y=0 plane
+            if abs(cy) < 0.3:
+                # Calculate distance from each point to this center (in XZ plane)
+                distance = np.sqrt((X - cx)**2 + (Z - cz)**2)
+                # Add a Gaussian peak for each center
+                strength = self.flux_strengths[i]
+                gradient += strength * np.exp(-5 * distance**2)
+                
+        # Add central radiating pattern
+        # This creates a central source effect with radiating flux lines
+        central_gradient = np.sqrt(X**2 + Z**2)
+        central_effect = 0.7 * np.exp(-2 * central_gradient**2) + 0.3 * (1 - central_gradient)
+        central_effect = np.clip(central_effect, 0, 1)
+        gradient = 0.6 * gradient + 0.4 * central_effect
+        
+        # Create custom colormap (dark blue to bright blue/white)
+        colors = [(0.05, 0.05, 0.2), (0.1, 0.1, 0.5), (0.2, 0.2, 0.8), (0.5, 0.5, 1.0), (1, 1, 1)]
+        cmap = LinearSegmentedColormap.from_list("FluxBlue", colors)
+        
+        # Plot the contour of the gradient
+        contour = plt.contourf(X, Z, gradient, 25, cmap=cmap, alpha=0.8)
+        
+        # Add radiating flux lines as streamlines
+        U = -np.gradient(gradient, axis=1)  # X direction gradient
+        V = -np.gradient(gradient, axis=0)  # Z direction gradient
+        
+        # Normalize the vectors for better visualization
+        magnitude = np.sqrt(U**2 + V**2)
+        magnitude_nonzero = np.where(magnitude > 1e-10, magnitude, 1e-10)
+        U = U / magnitude_nonzero
+        V = V / magnitude_nonzero
+        
+        # Plot streamlines with varying colors
+        strm = plt.streamplot(X, Z, U, V, density=1.2, color='white', linewidth=0.5, arrowsize=0.8, alpha=0.6)
+        
+        # Clean up appearance
+        plt.axis('off')
+        plt.tight_layout()
+        
+        # Save the figure to a BytesIO object
+        from io import BytesIO
+        buf = BytesIO()
+        plt.savefig(buf, format='png', dpi=100, bbox_inches='tight', pad_inches=0)
+        plt.close()
+        buf.seek(0)
+        
+        return buf
+        
+    def generate_cross_section_yz(self):
+        """
+        Generate YZ plane cross-section of the impedance field gradient.
+        
+        This cross-section shows curved flux lines and depicts
+        orbital paths for computational states.
+        
+        Returns:
+            matplotlib.figure.Figure: The YZ plane visualization
+        """
+        import numpy as np
+        import matplotlib.pyplot as plt
+        from matplotlib.colors import LinearSegmentedColormap
+        
+        # Create a figure with dark background
+        plt.figure(figsize=(6, 6), facecolor='#13151f')
+        ax = plt.axes()
+        ax.set_facecolor('#13151f')
+        
+        # Create a grid for the YZ plane
+        y = np.linspace(-1, 1, 100)
+        z = np.linspace(-1, 1, 100)
+        Y, Z = np.meshgrid(y, z)
+        
+        # Set X to 0 for YZ plane
+        X = np.zeros_like(Y)
+        
+        # Calculate gradient field
+        gradient = np.zeros_like(Y)
+        
+        # Add flux centers from our model
+        for i in range(len(self.flux_centers[0])):
+            cx, cy, cz = self.flux_centers[0][i], self.flux_centers[1][i], self.flux_centers[2][i]
+            # Only consider centers close to the x=0 plane
+            if abs(cx) < 0.3:
+                # Calculate distance from each point to this center (in YZ plane)
+                distance = np.sqrt((Y - cy)**2 + (Z - cz)**2)
+                # Add a Gaussian peak for each center
+                strength = self.flux_strengths[i]
+                gradient += strength * np.exp(-5 * distance**2)
+        
+        # Add orbital-like curved pattern
+        # Create curved flux lines resembling orbital paths
+        theta = np.arctan2(Z, Y)
+        radius = np.sqrt(Y**2 + Z**2)
+        orbital_pattern = 0.5 * np.sin(5 * theta) * np.exp(-2 * (radius - 0.5)**2)
+        gradient = 0.7 * gradient + 0.3 * (orbital_pattern + 0.5)
+        gradient = np.clip(gradient, 0, 1)
+        
+        # Create custom colormap (dark blue to bright blue/white)
+        colors = [(0.05, 0.05, 0.2), (0.1, 0.1, 0.5), (0.2, 0.2, 0.8), (0.5, 0.5, 1.0), (1, 1, 1)]
+        cmap = LinearSegmentedColormap.from_list("FluxBlue", colors)
+        
+        # Plot the contour of the gradient
+        contour = plt.contourf(Y, Z, gradient, 25, cmap=cmap, alpha=0.8)
+        
+        # Add curved flux lines as streamlines
+        U = -np.gradient(gradient, axis=1)  # Y direction gradient
+        V = -np.gradient(gradient, axis=0)  # Z direction gradient
+        
+        # Normalize the vectors for better visualization
+        magnitude = np.sqrt(U**2 + V**2)
+        magnitude_nonzero = np.where(magnitude > 1e-10, magnitude, 1e-10)
+        U = U / magnitude_nonzero
+        V = V / magnitude_nonzero
+        
+        # Plot streamlines with varying colors
+        strm = plt.streamplot(Y, Z, U, V, density=1.5, color='white', linewidth=0.5, arrowsize=0.8, alpha=0.6)
+        
+        # Clean up appearance
+        plt.axis('off')
+        plt.tight_layout()
+        
+        # Save the figure to a BytesIO object
+        from io import BytesIO
+        buf = BytesIO()
+        plt.savefig(buf, format='png', dpi=100, bbox_inches='tight', pad_inches=0)
+        plt.close()
+        buf.seek(0)
+        
+        return buf
+        
     def calculate_quantum_jumps(self):
         """
         Calculate potential quantum jumps between flux lines based on 
@@ -2324,14 +2562,14 @@ def render_unified_field_model():
             # Add 2D cross-section visualizations of flux gradient fields
             st.subheader("Impedance Field Gradient Cross-Sections")
             
-            # Enhanced visualization with proper images for cross-sections
+            # Generate actual visualizations for each cross-section
             st.markdown("### Cross-Sectional Planes of the Impedance Field")
             st.write("The impedance field can be visualized through three orthogonal cross-sectional planes:")
             
-            # Create image placeholders for each cross-sectional plane
-            xy_plane_image = "attached_assets/image_1743352093845.png" # Replace with actual XY plane image
-            xz_plane_image = "attached_assets/image_1743352126428.png" # Replace with actual XZ plane image
-            yz_plane_image = "attached_assets/image_1743352150671.png" # Replace with actual YZ plane image
+            # Generate the cross-section visualizations
+            xy_plane_image = model.generate_cross_section_xy()
+            xz_plane_image = model.generate_cross_section_xz()
+            yz_plane_image = model.generate_cross_section_yz()
             
             # Create three columns for the cross-sectional planes
             plane_cols = st.columns(3)
@@ -2340,19 +2578,8 @@ def render_unified_field_model():
                 st.markdown('<div style="text-align: center; padding: 15px; border-radius: 10px; background-color: rgba(40, 40, 80, 0.1);">', unsafe_allow_html=True)
                 st.markdown("#### XY Plane (Vertical Gradient)")
                 
-                # Add simplified image placeholder
-                st.markdown("""
-                <div style="background-color: rgba(100, 100, 250, 0.1); 
-                            border-radius: 8px; 
-                            height: 180px; 
-                            display: flex; 
-                            align-items: center; 
-                            justify-content: center;
-                            margin: 10px 0;
-                            text-align: center;">
-                    <p style="margin: 0;">XY Plane Visualization<br>(Vertical Gradient)</p>
-                </div>
-                """, unsafe_allow_html=True)
+                # Display the actual XY plane image
+                st.image(xy_plane_image, use_column_width=True)
                 
                 st.markdown("Shows bidirectional quantum flux pathways")
                 st.markdown('<p style="font-size: 0.9em; color: #555;">Stable flux centers appear as bright spots</p>', unsafe_allow_html=True)
@@ -2362,19 +2589,8 @@ def render_unified_field_model():
                 st.markdown('<div style="text-align: center; padding: 15px; border-radius: 10px; background-color: rgba(40, 40, 80, 0.1);">', unsafe_allow_html=True)
                 st.markdown("#### XZ Plane (Central Gradient)")
                 
-                # Add simplified image placeholder
-                st.markdown("""
-                <div style="background-color: rgba(100, 100, 250, 0.1); 
-                            border-radius: 8px; 
-                            height: 180px; 
-                            display: flex; 
-                            align-items: center; 
-                            justify-content: center;
-                            margin: 10px 0;
-                            text-align: center;">
-                    <p style="margin: 0;">XZ Plane Visualization<br>(Central Gradient)</p>
-                </div>
-                """, unsafe_allow_html=True)
+                # Display the actual XZ plane image
+                st.image(xz_plane_image, use_column_width=True)
                 
                 st.markdown("Shows radiating flux lines")
                 st.markdown('<p style="font-size: 0.9em; color: #555;">Reveals central paths for quantum jumps</p>', unsafe_allow_html=True)
@@ -2384,19 +2600,8 @@ def render_unified_field_model():
                 st.markdown('<div style="text-align: center; padding: 15px; border-radius: 10px; background-color: rgba(40, 40, 80, 0.1);">', unsafe_allow_html=True)
                 st.markdown("#### YZ Plane (Radial Gradient)")
                 
-                # Add simplified image placeholder
-                st.markdown("""
-                <div style="background-color: rgba(100, 100, 250, 0.1); 
-                            border-radius: 8px; 
-                            height: 180px; 
-                            display: flex; 
-                            align-items: center; 
-                            justify-content: center;
-                            margin: 10px 0;
-                            text-align: center;">
-                    <p style="margin: 0;">YZ Plane Visualization<br>(Radial Gradient)</p>
-                </div>
-                """, unsafe_allow_html=True)
+                # Display the actual YZ plane image
+                st.image(yz_plane_image, use_column_width=True)
                 
                 st.markdown("Shows curved flux lines")
                 st.markdown('<p style="font-size: 0.9em; color: #555;">Depicts orbital paths for computational states</p>', unsafe_allow_html=True)
