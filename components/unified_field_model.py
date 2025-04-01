@@ -2559,58 +2559,17 @@ def render_unified_field_model():
             jumps_fig = model.visualize_quantum_jumps()
             st.plotly_chart(jumps_fig, use_container_width=True)
             
-            # Add 2D cross-section visualizations of flux gradient fields
-            st.subheader("Impedance Field Gradient Cross-Sections")
-            
-            # Generate actual visualizations for each cross-section
-            st.markdown("### Cross-Sectional Planes of the Impedance Field")
-            st.write("The impedance field can be visualized through three orthogonal cross-sectional planes:")
-            
-            # Generate the cross-section visualizations
-            xy_plane_image = model.generate_cross_section_xy()
-            xz_plane_image = model.generate_cross_section_xz()
-            yz_plane_image = model.generate_cross_section_yz()
-            
-            # Create three columns for the cross-sectional planes
-            plane_cols = st.columns(3)
-            
-            with plane_cols[0]:
-                st.markdown('<div style="text-align: center; padding: 15px; border-radius: 10px; background-color: rgba(40, 40, 80, 0.1);">', unsafe_allow_html=True)
-                st.markdown("#### XY Plane (Vertical Gradient)")
-                
-                # Display the actual XY plane image
-                st.image(xy_plane_image, use_column_width=True)
-                
-                st.markdown("Shows bidirectional quantum flux pathways")
-                st.markdown('<p style="font-size: 0.9em; color: #555;">Stable flux centers appear as bright spots</p>', unsafe_allow_html=True)
-                st.markdown('</div>', unsafe_allow_html=True)
-            
-            with plane_cols[1]:
-                st.markdown('<div style="text-align: center; padding: 15px; border-radius: 10px; background-color: rgba(40, 40, 80, 0.1);">', unsafe_allow_html=True)
-                st.markdown("#### XZ Plane (Central Gradient)")
-                
-                # Display the actual XZ plane image
-                st.image(xz_plane_image, use_column_width=True)
-                
-                st.markdown("Shows radiating flux lines")
-                st.markdown('<p style="font-size: 0.9em; color: #555;">Reveals central paths for quantum jumps</p>', unsafe_allow_html=True)
-                st.markdown('</div>', unsafe_allow_html=True)
-            
-            with plane_cols[2]:
-                st.markdown('<div style="text-align: center; padding: 15px; border-radius: 10px; background-color: rgba(40, 40, 80, 0.1);">', unsafe_allow_html=True)
-                st.markdown("#### YZ Plane (Radial Gradient)")
-                
-                # Display the actual YZ plane image
-                st.image(yz_plane_image, use_column_width=True)
-                
-                st.markdown("Shows curved flux lines")
-                st.markdown('<p style="font-size: 0.9em; color: #555;">Depicts orbital paths for computational states</p>', unsafe_allow_html=True)
-                st.markdown('</div>', unsafe_allow_html=True)
-            
+            # Explanation of navigation approaches without cross-sections
             st.markdown("""
-            These cross-sectional views reveal how computational states can navigate through the impedance field:
-            1. Following gradient flows along continuous paths (classical approach)
-            2. Taking quantum jumps between stable flux lines (quantum-inspired approach)
+            ### Dual Navigation Approach
+            
+            Computational states can navigate through the impedance field using two complementary approaches:
+            
+            1. **Classical Path Following**: Following gradient flows along continuous paths
+            2. **Quantum-Inspired Jumps**: Taking direct jumps between stable flux lines
+            
+            This dual-navigation system combines the reliability of continuous gradient descent with 
+            the efficiency of quantum-inspired teleportation between stable states.
             """)
             
             # Add explanation
