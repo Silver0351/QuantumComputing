@@ -830,10 +830,13 @@ class UnifiedFieldModel:
         
         # Calculate holographic reconstruction quality
         # (correlation between recovered and full spectra)
-        correlation = np.corrcoef(
+        correlation_matrix = np.corrcoef(
             recovered_fft_norm.flatten(),
             full_fft_norm.flatten()
-        )[0,1]
+        )
+        
+        # Ensure the correlation is a real number
+        correlation = float(np.real(correlation_matrix[0,1]))
         
         return {
             'correlation': correlation,
