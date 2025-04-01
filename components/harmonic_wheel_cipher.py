@@ -195,20 +195,35 @@ def calculate_frequency(base_freq, position1, position2, mode1="A", mode2="A"):
                 remaining -= 1
         return ratio
 
-def generate_standing_wave(position1, position2, samples=1000):
-    """Generate standing wave pattern between two positions"""
-    # Calculate frequency ratio between the positions
-    pos1_data = CAMELOT_WHEEL.get(get_key_by_position(position1, "A"))
-    pos2_data = CAMELOT_WHEEL.get(get_key_by_position(position2, "A"))
+def generate_standing_wave(position1, position2, mode1="A", mode2="A", samples=1000):
+    """Generate standing wave pattern between two positions with specific modes"""
+    # Get key names for the given positions and modes
+    key1 = get_key_by_position(position1, mode1)
+    key2 = get_key_by_position(position2, mode2)
     
-    if not pos1_data or not pos2_data:
+    # Ensure keys were found
+    if not key1 or not key2:
         return None, None
     
-    # Use position to calculate frequencies (simplified model)
-    freq1 = 220 * (2 ** ((position1 - 1) / 12))  # A3 as reference
-    freq2 = 220 * (2 ** ((position2 - 1) / 12))
+    # Use position and mode to calculate frequencies
+    # A3 (220Hz) as the reference frequency
+    base_freq = 220
     
-    # Generate time points
+    # Calculate frequency for the first position
+    freq1_offset = (position1 - 1) / 12
+    # Minor keys (mode B) are 3 semitones lower than their relative major
+    if mode1 == "B":
+        freq1_offset -= 3/12
+    freq1 = base_freq * (2 ** freq1_offset)
+    
+    # Calculate frequency for the second position
+    freq2_offset = (position2 - 1) / 12
+    # Minor keys (mode B) are 3 semitones lower than their relative major
+    if mode2 == "B":
+        freq2_offset -= 3/12
+    freq2 = base_freq * (2 ** freq2_offset)
+    
+    # Generate time points (2 seconds of audio)
     t = np.linspace(0, 2, samples)
     
     # Generate two traveling waves with calculated frequencies
@@ -568,8 +583,8 @@ def render_harmonic_wheel_cipher():
             mode2 = st.radio("Second Mode", options=["A (Major)", "B (Minor)"], horizontal=True, key="mode2")
             mode2 = mode2[0]  # Extract just A or B
         
-        # Generate standing wave pattern
-        t, wave = generate_standing_wave(pos1, pos2)
+        # Generate standing wave pattern with both position and mode information
+        t, wave = generate_standing_wave(pos1, pos2, mode1, mode2)
         
         # Calculate the key names
         key1 = get_key_by_position(pos1, mode1)
