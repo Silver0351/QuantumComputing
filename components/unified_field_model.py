@@ -1179,7 +1179,7 @@ def render_unified_field_model():
     
     with col2:
         # Display conceptual diagram of the unified field model
-        st.image("attached_assets/image_1743533613000.png", caption="Unified Field Conceptual Diagram", use_container_width=True)
+        st.image("attached_assets/image_1743536278091.png", caption="Unified Field Conceptual Diagram", use_container_width=True)
     
     # Initialize model but don't run simulations
     if 'unified_model' not in st.session_state:
