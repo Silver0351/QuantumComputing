@@ -1336,8 +1336,15 @@ def render_unified_field_model():
             This ensures global system integrity is maintained even when operating on local subsystems.
             """)
             
-            # Add image of mathematical concepts
-            st.image("attached_assets/image_1743533651897.png", caption="Mathematical Principles: Holographic & Byzantine Integration", use_container_width=True)
+            # Mathematical principles section enhanced with formatted text instead of image
+            st.markdown("""
+            <div style="padding: 15px; border: 1px solid #ddd; border-radius: 5px; background-color: rgba(100, 100, 200, 0.1);">
+                <h4 style="text-align: center;">Mathematical Principles: Holographic & Byzantine Integration</h4>
+                <p style="text-align: center; font-style: italic;">
+                    Where mathematics meets computational resilience
+                </p>
+            </div>
+            """, unsafe_allow_html=True)
         
         # Validation section
         st.subheader("Mathematical Validation")
@@ -1698,7 +1705,15 @@ def render_unified_field_model():
         """)
         
         # Add an image to help explain the concept
-        st.image("attached_assets/image_1743533262260.png", caption="Dual-Navigation System: Impedance Field with Flux Lines", use_container_width=True)
+        # Enhanced formatted text instead of image
+        st.markdown("""
+        <div style="padding: 15px; border: 1px solid #ddd; border-radius: 5px; background-color: rgba(70, 150, 200, 0.1);">
+            <h4 style="text-align: center;">Dual-Navigation System: Impedance Field with Flux Lines</h4>
+            <p style="text-align: center; font-style: italic;">
+                Two complementary navigation approaches for optimal computational traversal
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
         
         # Mathematical Foundation Section
         st.subheader("Mathematical Foundation")
@@ -2102,7 +2117,15 @@ def render_unified_field_model():
         
         with byzantine_col2:
             # Add diagram showing Byzantine consensus
-            st.image("attached_assets/image_1743533651897.png", caption="Byzantine Consensus in Impedance Networks", use_container_width=True)
+            # Byzantine consensus formatted text instead of image
+            st.markdown("""
+            <div style="padding: 15px; border: 1px solid #ddd; border-radius: 5px; background-color: rgba(150, 70, 150, 0.1);">
+                <h4 style="text-align: center;">Byzantine Consensus in Impedance Networks</h4>
+                <p style="text-align: center; font-style: italic;">
+                    Ensuring computational integrity through distributed consensus
+                </p>
+            </div>
+            """, unsafe_allow_html=True)
             
             # Add explanation of the Byzantine algorithm
             st.markdown("""
