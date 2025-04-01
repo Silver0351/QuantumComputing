@@ -1094,6 +1094,9 @@ class UnifiedFieldModel:
             plotly.graph_objects.Figure: 3D visualization of quantum jumps
         """
         try:
+            # Import numpy locally to avoid unbound variable errors
+            import numpy
+            
             # Ensure quantum jumps have been calculated
             if not hasattr(self, 'jump_from'):
                 self.calculate_quantum_jumps()
@@ -1101,7 +1104,57 @@ class UnifiedFieldModel:
             # Create figure
             fig = go.Figure()
             
-            # Add flux lines as spheres
+            # First create a visualization of the impedance field as a background
+            # using a 3D volume with opacity to show regions of interest
+            # Create a reduced resolution grid for visualization
+            vis_res = 15  # Lower resolution for better performance
+            x_grid = numpy.linspace(-1, 1, vis_res)
+            y_grid = numpy.linspace(-1, 1, vis_res)
+            z_grid = numpy.linspace(-1, 1, vis_res)
+            
+            # Create coordinate arrays for the scalar field
+            X, Y, Z = numpy.meshgrid(x_grid, y_grid, z_grid, indexing='ij')
+            
+            # Calculate impedance field values (use magnitude of Z)
+            impedance_vals = numpy.zeros((vis_res, vis_res, vis_res))
+            
+            # Use linear interpolation from the model's Z field
+            for i in range(vis_res):
+                for j in range(vis_res):
+                    for k in range(vis_res):
+                        # Map to original resolution space
+                        orig_i = int((i / vis_res) * self.resolution)
+                        orig_j = int((j / vis_res) * self.resolution)
+                        orig_k = int((k / vis_res) * self.resolution)
+                        
+                        # Ensure valid indices
+                        orig_i = min(max(0, orig_i), self.resolution-1)
+                        orig_j = min(max(0, orig_j), self.resolution-1)
+                        orig_k = min(max(0, orig_k), self.resolution-1)
+                        
+                        # Use the magnitude of impedance
+                        impedance_vals[i, j, k] = float(numpy.abs(self.Z[orig_i, orig_j, orig_k]))
+            
+            # Create a threshold mask for visualizing only the key impedance regions
+            # This creates "flux tubes" visible in the impedance field
+            threshold = 0.5  # Only show high impedance regions
+            mask = impedance_vals > threshold
+            
+            # Add volume visualization of impedance field
+            fig.add_trace(go.Volume(
+                x=X.flatten(),
+                y=Y.flatten(),
+                z=Z.flatten(),
+                value=impedance_vals.flatten(),
+                isomin=threshold,
+                isomax=numpy.max(impedance_vals),
+                opacity=0.2,  # Mostly transparent
+                surface_count=15,  # Number of isosurfaces
+                colorscale='Plasma',  # Purplish colorscale
+                caps=dict(x_show=False, y_show=False, z_show=False)  # Hide caps
+            ))
+            
+            # Add flux lines as spheres with improved visuals
             x = self.grid[self.flux_centers[0]]
             y = self.grid[self.flux_centers[1]]
             z = self.grid[self.flux_centers[2]]
@@ -1111,7 +1164,7 @@ class UnifiedFieldModel:
             y_list = [float(val) for val in y]
             z_list = [float(val) for val in z]
             strengths = [float(val) for val in self.flux_strengths]
-            radii = [float(val) * 3 for val in self.flux_radii]  # Scale for visibility
+            radii = [float(val) * 5 for val in self.flux_radii]  # Increased scale for better visibility
             
             # Add flux lines as spheres
             fig.add_trace(go.Scatter3d(
@@ -1121,74 +1174,147 @@ class UnifiedFieldModel:
                     size=radii,
                     color=strengths,
                     colorscale='Viridis',
-                    opacity=0.6,
-                    line=dict(width=1, color='rgb(40,40,40)')
+                    opacity=0.8,  # More opaque for better visibility
+                    line=dict(width=2, color='rgb(80,80,120)')  # Thicker outline
                 ),
-                name='Flux Lines'
+                name='Stable Flux Lines',
+                text=[f"Flux line {i}<br>Strength: {s:.2f}<br>Radius: {r:.2f}" 
+                     for i, (s, r) in enumerate(zip(strengths, self.flux_radii))],
+                hoverinfo='text'
             ))
             
-            # Add quantum jumps as dotted lines
+            # Add quantum jumps as advanced path tubes with arc effect
             for i in range(len(self.jump_from)):
                 from_idx = self.jump_from[i]
                 to_idx = self.jump_to[i]
                 prob = self.jump_probs[i]
                 
-                # Create a dotted line effect with multiple points
+                # Create an arc effect to visualize quantum tunneling
+                # This makes the path bend slightly upward to show "tunneling" through space
+                x0, y0, z0 = x_list[from_idx], y_list[from_idx], z_list[from_idx]
+                x1, y1, z1 = x_list[to_idx], y_list[to_idx], z_list[to_idx]
+                
+                # Calculate mid-point with elevation
+                mid_x = (x0 + x1) / 2
+                mid_y = (y0 + y1) / 2
+                mid_z = (z0 + z1) / 2
+                
+                # Arc height is proportional to distance and inverse to probability
+                # (higher probability = more direct path)
+                dist = numpy.sqrt((x1-x0)**2 + (y1-y0)**2 + (z1-z0)**2)
+                arc_height = 0.2 * dist * (1 - prob * 0.8)
+                
+                # Create control points for a Bezier curve (elevated midpoint)
+                ctrl_x = mid_x 
+                ctrl_y = mid_y
+                ctrl_z = mid_z + arc_height
+                
+                # More points for smoother curve
                 line_x = []
                 line_y = []
                 line_z = []
                 
-                # Create dots along the line
-                for t in np.linspace(0, 1, 20):
-                    # Skip some points to create dotted effect
-                    if t % 0.2 < 0.1:
+                # Create a curved path using quadratic Bezier
+                for t in numpy.linspace(0, 1, 30):
+                    # Quadratic Bezier curve formula
+                    # B(t) = (1-t)²P₀ + 2(1-t)tP₁ + t²P₂
+                    # where P₀ is start, P₁ is control point, P₂ is end
+                    bez_x = (1-t)**2 * x0 + 2*(1-t)*t * ctrl_x + t**2 * x1
+                    bez_y = (1-t)**2 * y0 + 2*(1-t)*t * ctrl_y + t**2 * y1
+                    bez_z = (1-t)**2 * z0 + 2*(1-t)*t * ctrl_z + t**2 * z1
+                    
+                    # Skip some points to create dotted or dashed effect based on probability
+                    # Higher probability = more solid line
+                    if prob < 0.5 and t % 0.1 < 0.05:
                         continue
                         
-                    # Interpolate position
-                    line_x.append(float(x_list[from_idx] * (1-t) + x_list[to_idx] * t))
-                    line_y.append(float(y_list[from_idx] * (1-t) + y_list[to_idx] * t))
-                    line_z.append(float(z_list[from_idx] * (1-t) + z_list[to_idx] * t))
+                    line_x.append(float(bez_x))
+                    line_y.append(float(bez_y))
+                    line_z.append(float(bez_z))
+                
+                # Calculate width based on probability (higher prob = wider tube)
+                line_width = 3 + prob * 4
                 
                 # Calculate color based on probability
-                # Higher probability = brighter
-                red = min(255, int(prob * 255))
-                green = min(200, int(prob * 150))
-                blue = min(255, int(prob * 255))
-                color = f'rgba({red},{green},{blue},{prob})'
+                # Higher probability = brighter and more solid
+                opacity = 0.3 + prob * 0.7  # Higher probability = more opaque
+                hue = int(240 - prob * 140)  # Purple (240) to blue-green (100)
                 
-                # Add the jump line
+                # Convert HSL to RGB (approximation)
+                # For simplicity we're using predefined colors
+                if prob > 0.7:
+                    color = f'rgba(180, 100, 255, {opacity})'  # Purple for high prob
+                elif prob > 0.4:
+                    color = f'rgba(100, 140, 255, {opacity})'  # Blue for medium prob
+                else:
+                    color = f'rgba(100, 200, 255, {opacity})'  # Light blue for low prob
+                
+                # Add the jump path (tube-like appearance)
                 fig.add_trace(go.Scatter3d(
                     x=line_x, y=line_y, z=line_z,
+                    mode='lines',
+                    line=dict(
+                        width=line_width,
+                        color=color,
+                    ),
+                    name=f'Quantum Jump: {prob:.2f}',
+                    showlegend=(i < 5),  # Only show legend for first few jumps to avoid clutter
+                    hoverinfo='name',
+                ))
+                
+                # Add small marker at the midpoint to emphasize tunneling point
+                fig.add_trace(go.Scatter3d(
+                    x=[ctrl_x], y=[ctrl_y], z=[ctrl_z],
                     mode='markers',
                     marker=dict(
-                        size=3,
+                        size=5,
                         color=color,
+                        symbol='diamond',
                     ),
-                    line=dict(
-                        width=2,
-                        color=color,
-                        dash='dot'
-                    ),
-                    name=f'Jump Prob: {prob:.2f}',
+                    opacity=opacity,
                     showlegend=False
                 ))
             
-            # Update layout
+            # Update layout with improved styling
             fig.update_layout(
-                title="Quantum Flux Line Jumps in Impedance Field",
+                title={
+                    'text': "Quantum Flux Jumps in Impedance Field",
+                    'y':0.95,
+                    'x':0.5,
+                    'xanchor': 'center',
+                    'yanchor': 'top',
+                    'font': {'size': 24}
+                },
                 scene=dict(
                     xaxis_title="X",
                     yaxis_title="Y",
-                    zaxis_title="Z"
+                    zaxis_title="Z",
+                    aspectmode='cube',  # Preserve aspect ratio
+                    camera=dict(
+                        eye=dict(x=1.8, y=1.8, z=1.2)  # Adjusted camera angle
+                    ),
+                    xaxis=dict(range=[-1, 1]),
+                    yaxis=dict(range=[-1, 1]),
+                    zaxis=dict(range=[-1, 1]),
                 ),
-                width=800,
-                height=700
+                width=900,
+                height=800,
+                legend=dict(
+                    title="Jump Components",
+                    orientation="h",
+                    yanchor="bottom",
+                    y=-0.15,
+                    xanchor="center",
+                    x=0.5
+                ),
+                margin=dict(l=0, r=0, b=0, t=50)
             )
             
             return fig
             
         except Exception as e:
             # Create a simple fallback figure if there's an error
+            print(f"Error in visualize_quantum_jumps: {str(e)}")
             fallback_fig = go.Figure()
             fallback_fig.add_annotation(
                 text=f"Error rendering quantum jumps visualization: {str(e)}",
