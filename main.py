@@ -50,6 +50,7 @@ from components.quantum_theory_tests import render_quantum_theory_tests  # Add Q
 from components.harmonic_topological_algorithms import render_harmonic_topological_algorithms  # Add Harmonic Topological Algorithms component
 from components.bloch_sphere_entanglement import render_elliptical_bloch_entanglement  # Add Bloch Sphere Entanglement Network component
 from components.harmonic_wheel_cipher import render_harmonic_wheel_cipher  # Add Harmonic Wheel Cipher component
+from components.multibase_orchestration import render_multibase_orchestration  # Add Multi-base Autonomous Orchestration component
 # AI assistant removed per user request
 
 
@@ -299,6 +300,9 @@ def main():
         if st.sidebar.button("🎡 Harmonic Wheel Cipher", key="nav_harmonic_wheel"):
             st.session_state.active_tab = "Harmonic Wheel Cipher"
             st.sidebar.info("NEW! Advanced harmonic wheel system for quantum standing wave combinations and cipher functionality!")
+        if st.sidebar.button("🔄 Multi-base Orchestration", key="nav_multibase"):
+            st.session_state.active_tab = "Multi-base Orchestration"
+            st.sidebar.info("NEW! Autonomous orchestration system for zero-point energy optimized number base routing!")
 
         # System & Analysis section
         st.sidebar.markdown("### System & Analysis")
@@ -425,6 +429,8 @@ def main():
             render_elliptical_bloch_entanglement()
         elif st.session_state.active_tab == "Harmonic Wheel Cipher":
             render_harmonic_wheel_cipher()
+        elif st.session_state.active_tab == "Multi-base Orchestration":
+            render_multibase_orchestration()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
