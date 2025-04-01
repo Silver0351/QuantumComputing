@@ -1178,8 +1178,25 @@ def render_unified_field_model():
         """)
     
     with col2:
-        # Display conceptual diagram of the unified field model
-        st.image("attached_assets/image_1743536278091.png", caption="Unified Field Conceptual Diagram", use_container_width=True)
+        # Create a styled header instead of using an image
+        st.markdown("""
+        <div style="padding: 15px; border: 1px solid #ddd; border-radius: 8px; background-color: rgba(50, 150, 200, 0.1);">
+            <h3 style="text-align: center; color: #1E88E5;">Unified Field Conceptual Framework</h3>
+            <p style="text-align: center; font-style: italic; padding: 10px;">
+                Our unified field model leverages two complementary phenomena for efficient computational flow:
+            </p>
+            <ol style="margin-left: 20px;">
+                <li><strong>Computational Wormholes</strong>: Regions where information tunnels between distant states</li>
+                <li><strong>Computational Capillary Networks</strong>: Pathways that naturally draw information flow</li>
+            </ol>
+            <p style="text-align: center; font-size: 0.9em; margin-top: 10px;">
+                Unlike traditional optimization approaches, these phenomena emerge naturally from the impedance field properties, creating a self-organizing computational environment.
+            </p>
+            <p style="text-align: center; font-size: 0.8em; color: #666; margin-top: 10px;">
+                — Unified Field Conceptual Diagram —
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
     
     # Initialize model but don't run simulations
     if 'unified_model' not in st.session_state:
