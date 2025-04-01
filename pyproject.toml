@@ -39,6 +39,7 @@ dependencies = [
     "fastparquet>=2024.11.0",
     "slack-machine>=0.40.0",
     "cairosvg>=2.7.1",
+    "beautifulsoup4>=4.13.3",
 ]
 
 [[tool.uv.index]]
