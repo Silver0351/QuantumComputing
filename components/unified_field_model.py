@@ -1698,7 +1698,7 @@ def render_unified_field_model():
         """)
         
         # Add an image to help explain the concept
-        st.image("attached_assets/image_1743533664709.png", caption="Dual-Navigation System: Gradient Flow and Quantum Jumps", use_container_width=True)
+        st.image("attached_assets/image_1743533262260.png", caption="Dual-Navigation System: Impedance Field with Flux Lines", use_container_width=True)
         
         # Mathematical Foundation Section
         st.subheader("Mathematical Foundation")
@@ -2102,7 +2102,7 @@ def render_unified_field_model():
         
         with byzantine_col2:
             # Add diagram showing Byzantine consensus
-            st.image("attached_assets/image_1743533664709.png", caption="Byzantine Consensus in Impedance Networks", use_container_width=True)
+            st.image("attached_assets/image_1743533651897.png", caption="Byzantine Consensus in Impedance Networks", use_container_width=True)
             
             # Add explanation of the Byzantine algorithm
             st.markdown("""
@@ -2181,7 +2181,7 @@ def render_unified_field_model():
     
     with integration_col1:
         # Add diagram showing system integration
-        st.image("attached_assets/image_1743533664709.png", caption="Unified Field Integration with AI Symphony Conductor", use_container_width=True)
+        st.image("attached_assets/image_1743533613000.png", caption="Unified Field Integration with AI Symphony Conductor", use_container_width=True)
     
     with integration_col2:
         st.markdown("""
