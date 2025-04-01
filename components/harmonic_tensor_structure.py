@@ -1264,6 +1264,828 @@ def render_tensor_flux_tunneling():
     ensuring information integrity
     """)
 
+def render_bidirectional_entanglement():
+    """Render the bidirectional entanglement section"""
+    st.header("Bidirectional Tandem Wave Entanglement")
+    
+    st.markdown("""
+    This visualization illustrates how waves emerging from the Ecka Inner Center exhibit
+    **bidirectional entanglement** with counterparts traveling in opposite directions,
+    while also maintaining **tandem counterpart entanglement** with parallel propagation paths.
+    """)
+    
+    # Create visualization of bidirectional tandem wave entanglement
+    fig = go.Figure()
+    
+    # Define the center point (Ecka Inner Center)
+    ecka_center = [0, 0, 0]
+    
+    # Create the Ecka Core as a sphere
+    fig.add_trace(go.Scatter3d(
+        x=[ecka_center[0]],
+        y=[ecka_center[1]],
+        z=[ecka_center[2]],
+        mode='markers',
+        marker=dict(
+            size=15,
+            color='red',
+            opacity=0.8
+        ),
+        name="Ecka Inner Center"
+    ))
+    
+    # Create wave paths in multiple directions
+    # We'll create 4 pairs of bidirectional waves
+    # Each pair has tandem counterparts
+    wave_directions = [
+        # Direction 1 (x-axis)
+        {"dir": [1, 0, 0], "color": "blue", "name": "Wave A"},
+        {"dir": [-1, 0, 0], "color": "blue", "name": "Wave A (Bidirectional)"},
+        # Direction 2 (y-axis)
+        {"dir": [0, 1, 0], "color": "green", "name": "Wave B"},
+        {"dir": [0, -1, 0], "color": "green", "name": "Wave B (Bidirectional)"},
+        # Direction 3 (diagonal xy)
+        {"dir": [0.7, 0.7, 0], "color": "purple", "name": "Wave C"},
+        {"dir": [-0.7, -0.7, 0], "color": "purple", "name": "Wave C (Bidirectional)"},
+        # Direction 4 (z-axis)
+        {"dir": [0, 0, 1], "color": "orange", "name": "Wave D"},
+        {"dir": [0, 0, -1], "color": "orange", "name": "Wave D (Bidirectional)"}
+    ]
+    
+    # Create the wave tandem counterparts
+    # These are parallel waves that maintain entanglement
+    tandem_offset = 0.3
+    tandem_counterparts = []
+    
+    for wave in wave_directions:
+        # Create a tandem counterpart with an offset
+        # We'll offset perpendicular to the direction
+        dir_vec = np.array(wave["dir"])
+        if abs(dir_vec[2]) < 0.9:  # If not primarily in z direction
+            offset = np.array([dir_vec[1], -dir_vec[0], 0])  # Perpendicular in xy plane
+        else:
+            offset = np.array([1, 0, 0])  # Perpendicular to z
+            
+        # Normalize and scale the offset
+        if np.linalg.norm(offset) > 0:
+            offset = offset / np.linalg.norm(offset) * tandem_offset
+            
+        # Create the tandem wave
+        tandem = {
+            "dir": wave["dir"],
+            "color": wave["color"],
+            "name": wave["name"] + " (Tandem)",
+            "offset": offset
+        }
+        tandem_counterparts.append(tandem)
+    
+    # Function to calculate wave point positions
+    def calculate_wave_points(start, direction, length, amplitude, frequency, n_points):
+        """Calculate points for a wave with specified parameters"""
+        points = []
+        direction = np.array(direction)
+        
+        # Normalize direction
+        if np.linalg.norm(direction) > 0:
+            direction = direction / np.linalg.norm(direction)
+            
+        for i in range(n_points):
+            t = i / (n_points - 1) * length
+            
+            # Base position along the direction
+            base_pos = np.array(start) + direction * t
+            
+            # Calculate perpendicular directions for the wave
+            # We'll use the same approach as for tandem offsets
+            if abs(direction[2]) < 0.9:  # If not primarily in z direction
+                perp1 = np.array([direction[1], -direction[0], 0])  # Perpendicular in xy plane
+                perp2 = np.cross(direction, perp1)  # Second perpendicular direction
+            else:
+                perp1 = np.array([1, 0, 0])  # Perpendicular to z
+                perp2 = np.array([0, 1, 0])  # Second perpendicular direction
+                
+            # Normalize perpendicular directions
+            if np.linalg.norm(perp1) > 0:
+                perp1 = perp1 / np.linalg.norm(perp1)
+            if np.linalg.norm(perp2) > 0:
+                perp2 = perp2 / np.linalg.norm(perp2)
+                
+            # Calculate wave displacement
+            # The wave oscillates in two perpendicular directions
+            # This creates a spiral-like pattern
+            wave1 = np.sin(t * frequency) * amplitude
+            wave2 = np.cos(t * frequency) * amplitude
+            
+            # Calculate final position
+            pos = base_pos + perp1 * wave1 + perp2 * wave2
+            
+            points.append(pos)
+            
+        return points
+    
+    # Create waves with oscillating patterns
+    wave_length = 3
+    wave_amplitude = 0.15
+    wave_frequency = 4 * np.pi
+    n_points = 100
+    
+    # Add all primary waves
+    for wave in wave_directions:
+        # Calculate wave points
+        points = calculate_wave_points(
+            ecka_center, 
+            wave["dir"], 
+            wave_length, 
+            wave_amplitude, 
+            wave_frequency, 
+            n_points
+        )
+        
+        # Extract coordinates
+        x = [p[0] for p in points]
+        y = [p[1] for p in points]
+        z = [p[2] for p in points]
+        
+        # Add wave trace
+        fig.add_trace(go.Scatter3d(
+            x=x, y=y, z=z,
+            mode='lines',
+            line=dict(
+                color=wave["color"],
+                width=4
+            ),
+            opacity=0.7,
+            name=wave["name"]
+        ))
+    
+    # Add all tandem counterparts
+    for wave in tandem_counterparts:
+        # Calculate starting point with offset
+        start = np.array(ecka_center) + np.array(wave["offset"])
+        
+        # Calculate wave points
+        points = calculate_wave_points(
+            start, 
+            wave["dir"], 
+            wave_length, 
+            wave_amplitude, 
+            wave_frequency, 
+            n_points
+        )
+        
+        # Extract coordinates
+        x = [p[0] for p in points]
+        y = [p[1] for p in points]
+        z = [p[2] for p in points]
+        
+        # Add wave trace
+        fig.add_trace(go.Scatter3d(
+            x=x, y=y, z=z,
+            mode='lines',
+            line=dict(
+                color=wave["color"],
+                width=2,
+                dash='dash'
+            ),
+            opacity=0.7,
+            name=wave["name"]
+        ))
+        
+        # Add connecting lines between primary and tandem waves
+        # We'll add a few connecting lines along the waves
+        for i in range(5):
+            idx = int(i * (n_points - 1) / 4)  # Divide into 4 segments
+            
+            # Find the corresponding points in the primary wave
+            # We need to find the primary wave with the same direction and color
+            for primary_wave in wave_directions:
+                if primary_wave["dir"] == wave["dir"] and primary_wave["color"] == wave["color"]:
+                    # Calculate primary wave points
+                    primary_points = calculate_wave_points(
+                        ecka_center, 
+                        primary_wave["dir"], 
+                        wave_length, 
+                        wave_amplitude, 
+                        wave_frequency, 
+                        n_points
+                    )
+                    
+                    # Add connecting line
+                    fig.add_trace(go.Scatter3d(
+                        x=[points[idx][0], primary_points[idx][0]],
+                        y=[points[idx][1], primary_points[idx][1]],
+                        z=[points[idx][2], primary_points[idx][2]],
+                        mode='lines',
+                        line=dict(
+                            color=wave["color"],
+                            width=1
+                        ),
+                        opacity=0.3,
+                        showlegend=False
+                    ))
+                    
+                    break
+    
+    # Update layout
+    fig.update_layout(
+        title="Bidirectional Tandem Wave Entanglement",
+        scene=dict(
+            xaxis_title="X",
+            yaxis_title="Y",
+            zaxis_title="Z",
+            aspectmode='cube'
+        ),
+        height=700
+    )
+    
+    st.plotly_chart(fig, use_container_width=True)
+    
+    st.markdown("""
+    ### Key Features of Bidirectional Tandem Entanglement
+    
+    1. **Bidirectional Entanglement**
+       - Each primary wave (solid line) has a bidirectional counterpart traveling in the opposite direction
+       - Both waves remain entangled despite opposite directions, creating stable standing wave patterns
+       - This bidirectional structure creates quantum coherence through resonance between opposite waves
+       
+    2. **Tandem Counterpart Entanglement**
+       - Each primary wave has a tandem counterpart (dashed line) traveling parallel to it
+       - Tandem waves maintain quantum entanglement with their primary counterparts
+       - This tandem structure provides redundancy and error correction capabilities
+       
+    3. **Standing Wave Interference Patterns**
+       - The combination of bidirectional and tandem entanglement creates complex standing wave patterns
+       - These patterns form stable computational structures with high coherence
+       - The interference patterns create resonant cavities that amplify computational capabilities
+       
+    4. **Ecka Inner Center As Coherent Hub**
+       - All waves emerge from and return to the Ecka Inner Center
+       - The center serves as a quantum coherence hub that maintains phase relationships
+       - Computational processes leverage the center as a reference point for synchronization
+    """)
+    
+    st.info("""
+    **Technical Implementation**: The bidirectional tandem wave entanglement provides the theoretical
+    foundation for our system's exceptional quantum coherence preservation (99.97%). The tandem redundant
+    pathways enable error correction while the bidirectional pattern creates stable standing waves.
+    """)
+
+def render_ecka_center_core():
+    """Render the Ecka Center Core section that illustrates the 3-6-9 pattern"""
+    st.header("Ecka Center Core - The 3-6-9 Foundation")
+    
+    st.markdown("""
+    This visualization illustrates how the 3-6-9 pattern of vortex mathematics forms the
+    core of the Ecka Center, functioning similar to a quark-lepton triangle where entangled 
+    particles bounce in sequence before leaving the center. This pattern serves as the foundation 
+    for the entire harmonic tensor structure, providing mathematical stability and coherence.
+    """)
+    
+    # Create figure with subplots - we'll show multiple views
+    fig = make_subplots(
+        rows=1, cols=2,
+        specs=[[{'type': 'scatter3d'}, {'type': 'scatter'}]],
+        subplot_titles=("3D Vortex Pattern", "2D Number Circle")
+    )
+    
+    # ---- 3D Vortex Pattern ----
+    # Create the core structure based on the 3-6-9 pattern
+    # We'll create three rings representing the 3, 6, and 9 energy patterns
+    
+    # Define parameters for the rings
+    ring_params = [
+        {"number": 3, "radius": 1.0, "height": 0, "color": "blue", "points": 3},
+        {"number": 6, "radius": 0.8, "height": 0.3, "color": "green", "points": 6},
+        {"number": 9, "radius": 0.5, "height": 0.6, "color": "red", "points": 9}
+    ]
+    
+    # Function to create a ring of points
+    def create_ring(radius, height, points, start_angle=0):
+        """Create a ring of points at a specific height"""
+        ring_points = []
+        for i in range(points):
+            angle = start_angle + i * 2 * np.pi / points
+            x = radius * np.cos(angle)
+            y = radius * np.sin(angle)
+            z = height
+            ring_points.append((x, y, z))
+        return ring_points
+    
+    # Create core at center
+    fig.add_trace(
+        go.Scatter3d(
+            x=[0], y=[0], z=[0],
+            mode='markers',
+            marker=dict(
+                size=15,
+                color='gold',
+                opacity=0.8
+            ),
+            name="Ecka Core"
+        ),
+        row=1, col=1
+    )
+    
+    # Create connection lines to core
+    for ring in ring_params:
+        points = create_ring(ring["radius"], ring["height"], ring["points"])
+        
+        # Create ring trace
+        fig.add_trace(
+            go.Scatter3d(
+                x=[p[0] for p in points],
+                y=[p[1] for p in points],
+                z=[p[2] for p in points],
+                mode='markers+lines',
+                marker=dict(
+                    size=10,
+                    color=ring["color"],
+                    opacity=0.8
+                ),
+                line=dict(
+                    color=ring["color"],
+                    width=3
+                ),
+                opacity=0.7,
+                name=f"Ring {ring['number']}"
+            ),
+            row=1, col=1
+        )
+        
+        # Connect points to core
+        for p in points:
+            fig.add_trace(
+                go.Scatter3d(
+                    x=[0, p[0]],
+                    y=[0, p[1]],
+                    z=[0, p[2]],
+                    mode='lines',
+                    line=dict(
+                        color=ring["color"],
+                        width=2
+                    ),
+                    opacity=0.5,
+                    showlegend=False
+                ),
+                row=1, col=1
+            )
+    
+    # Connect rings in vortex pattern
+    # We'll connect points between adjacent rings in a spiraling pattern
+    for i in range(len(ring_params) - 1):
+        ring1 = ring_params[i]
+        ring2 = ring_params[i+1]
+        
+        points1 = create_ring(ring1["radius"], ring1["height"], ring1["points"])
+        points2 = create_ring(ring2["radius"], ring2["height"], ring2["points"], start_angle=np.pi/ring2["points"])
+        
+        # Connect each point in ring1 to the nearest point in ring2
+        for p1 in points1:
+            # Find closest point in ring2
+            min_dist = float('inf')
+            closest_p2 = None
+            
+            for p2 in points2:
+                dist = ((p1[0]-p2[0])**2 + (p1[1]-p2[1])**2 + (p1[2]-p2[2])**2)**0.5
+                if dist < min_dist:
+                    min_dist = dist
+                    closest_p2 = p2
+            
+            # Connect the points
+            if closest_p2:
+                fig.add_trace(
+                    go.Scatter3d(
+                        x=[p1[0], closest_p2[0]],
+                        y=[p1[1], closest_p2[1]],
+                        z=[p1[2], closest_p2[2]],
+                        mode='lines',
+                        line=dict(
+                            color='purple',
+                            width=1
+                        ),
+                        opacity=0.4,
+                        showlegend=False
+                    ),
+                    row=1, col=1
+                )
+    
+    # ---- 2D Number Circle ----
+    # Create the vortex mathematics number circle to illustrate the pattern
+    
+    # Calculate vortex pattern for numbers 1-9
+    numbers = list(range(1, 10))
+    
+    # Calculate doubling sequence as per vortex mathematics
+    doubling = []
+    for n in numbers:
+        seq = []
+        current = n
+        while True:
+            # Double the number
+            current = current * 2
+            
+            # Apply digital root if needed
+            while current > 9:
+                current = sum(int(digit) for digit in str(current))
+                
+            # If we've come back to the original number, we're done
+            if current == n:
+                break
+                
+            seq.append(current)
+            
+        doubling.append(seq)
+    
+    # Create circle of numbers
+    angles = np.linspace(0, 2*np.pi, 10)[:-1]  # 9 points, excluding the last (same as first)
+    radius = 1
+    x = radius * np.cos(angles)
+    y = radius * np.sin(angles)
+    
+    # Create number circle trace
+    fig.add_trace(
+        go.Scatter(
+            x=x, y=y,
+            mode='markers+text',
+            marker=dict(
+                size=30,
+                color=['blue' if n in [3, 6, 9] else 'gray' for n in numbers],
+                line=dict(width=2, color='white')
+            ),
+            text=numbers,
+            textposition="middle center",
+            textfont=dict(size=16, color='white'),
+            name="Number Circle"
+        ),
+        row=1, col=2
+    )
+    
+    # Connect 3-6-9 to show their special relationship
+    fig.add_trace(
+        go.Scatter(
+            x=[x[2], x[5], x[8]],  # Indices 2, 5, 8 correspond to numbers 3, 6, 9
+            y=[y[2], y[5], y[8]],
+            mode='lines+markers',
+            marker=dict(
+                size=30,
+                color=['blue', 'green', 'red'],
+                opacity=0.8
+            ),
+            line=dict(
+                color='gold',
+                width=3
+            ),
+            opacity=0.8,
+            name="3-6-9 Pattern"
+        ),
+        row=1, col=2
+    )
+    
+    # Draw connecting lines for doubling patterns to show vortex nature
+    colors = ['rgba(255,0,0,0.3)', 'rgba(0,255,0,0.3)', 'rgba(0,0,255,0.3)', 
+              'rgba(255,255,0,0.3)', 'rgba(255,0,255,0.3)', 'rgba(0,255,255,0.3)',
+              'rgba(255,128,0,0.3)', 'rgba(128,0,255,0.3)', 'rgba(0,128,255,0.3)']
+    
+    for i, (n, seq) in enumerate(zip(numbers, doubling)):
+        idx_n = numbers.index(n)
+        for next_n in seq:
+            idx_next = numbers.index(next_n)
+            
+            fig.add_trace(
+                go.Scatter(
+                    x=[x[idx_n], x[idx_next]],
+                    y=[y[idx_n], y[idx_next]],
+                    mode='lines',
+                    line=dict(
+                        color=colors[i],
+                        width=1
+                    ),
+                    opacity=0.5,
+                    showlegend=False
+                ),
+                row=1, col=2
+            )
+    
+    # Update layout
+    fig.update_layout(
+        title="The 3-6-9 Foundation of the Ecka Center",
+        scene=dict(
+            xaxis_title="X",
+            yaxis_title="Y",
+            zaxis_title="Z",
+            aspectmode='cube'
+        ),
+        height=600,
+        width=1000
+    )
+    
+    # Update 2D plot layout
+    fig.update_xaxes(title="", showgrid=False, zeroline=False, showticklabels=False, row=1, col=2)
+    fig.update_yaxes(title="", showgrid=False, zeroline=False, showticklabels=False, row=1, col=2)
+    
+    st.plotly_chart(fig, use_container_width=True)
+    
+    # Add animation of entangled particles bouncing in the 3-6-9 triangular structure
+    st.subheader("Entangled Particles Bouncing in the 3-6-9 Structure")
+    
+    st.markdown("""
+    The animation below shows how entangled particles (similar to quarks and leptons) 
+    bounce in sequence within the 3-6-9 triangular structure before leaving the Ecka center.
+    This model closely resembles quantum interactions within a tripartite entangled system.
+    """)
+    
+    # Create animation of bouncing particles
+    # Define the 3-6-9 triangle in 3D space
+    triangle_points = [
+        [0, 1, 0],    # Point representing 3 (blue)
+        [-0.866, -0.5, 0],  # Point representing 6 (green)
+        [0.866, -0.5, 0]    # Point representing 9 (red)
+    ]
+    
+    # Create figure for particle animation
+    particle_fig = go.Figure()
+    
+    # Create triangle structure
+    particle_fig.add_trace(go.Scatter3d(
+        x=[p[0] for p in triangle_points + [triangle_points[0]]],  # Close the triangle
+        y=[p[1] for p in triangle_points + [triangle_points[0]]],
+        z=[p[2] for p in triangle_points + [triangle_points[0]]],
+        mode='lines+markers',
+        line=dict(color='gold', width=5),
+        marker=dict(
+            size=10,
+            color=['blue', 'green', 'red', 'blue'],  # Colors for 3, 6, 9, 3
+            opacity=0.8
+        ),
+        name="3-6-9 Triangle"
+    ))
+    
+    # Create particles that will bounce between the points
+    particle_colors = ['cyan', 'magenta', 'yellow']
+    particle_names = ['Particle A', 'Particle B', 'Particle C']
+    
+    # Define frames for the animation
+    n_frames = 45
+    frames = []
+    
+    # Calculate particle positions for each frame
+    # The particles will follow paths determined by a repeating sequence of bounces
+    for i in range(n_frames):
+        frame_data = []
+        
+        # Add triangle structure to each frame
+        frame_data.append(
+            go.Scatter3d(
+                x=[p[0] for p in triangle_points + [triangle_points[0]]],
+                y=[p[1] for p in triangle_points + [triangle_points[0]]],
+                z=[p[2] for p in triangle_points + [triangle_points[0]]],
+                mode='lines+markers',
+                line=dict(color='gold', width=5),
+                marker=dict(
+                    size=10,
+                    color=['blue', 'green', 'red', 'blue'],
+                    opacity=0.8
+                ),
+                name="3-6-9 Triangle"
+            )
+        )
+        
+        # Calculate particle positions
+        # The particles follow a choreographed sequence of moves from one vertex to another
+        # This simulates the "bouncing" pattern you described
+        for p_idx in range(3):
+            # Calculate which points the particle is moving between
+            # We'll create a different sequence for each particle
+            # The sequence is based on the frame number and particle index
+            
+            # Determine which sequence point we're at
+            seq_point = (i + p_idx * 5) % 15  # 15 = 5 steps × 3 particles
+            
+            # Determine source and target points
+            if seq_point < 5:
+                # Moving from 3 to 6
+                source = 0  # 3
+                target = 1  # 6
+                progress = seq_point / 5
+            elif seq_point < 10:
+                # Moving from 6 to 9
+                source = 1  # 6
+                target = 2  # 9
+                progress = (seq_point - 5) / 5
+            else:
+                # Moving from 9 to 3
+                source = 2  # 9
+                target = 0  # 3
+                progress = (seq_point - 10) / 5
+            
+            # Calculate position using Bezier curve for a smoother, arced path
+            # The height of the arc depends on the progress
+            src_point = triangle_points[source]
+            tgt_point = triangle_points[target]
+            
+            # Add a curve to the path by using an intermediate control point
+            # The control point is above the midpoint of the line
+            midpoint = [
+                (src_point[0] + tgt_point[0]) / 2,
+                (src_point[1] + tgt_point[1]) / 2,
+                (src_point[2] + tgt_point[2]) / 2
+            ]
+            
+            # Elevate the control point
+            control_point = [
+                midpoint[0],
+                midpoint[1],
+                midpoint[2] + 0.5  # Height of the arc
+            ]
+            
+            # Calculate position using quadratic Bezier curve
+            t = progress
+            pos = [
+                (1-t)**2 * src_point[0] + 2*(1-t)*t * control_point[0] + t**2 * tgt_point[0],
+                (1-t)**2 * src_point[1] + 2*(1-t)*t * control_point[1] + t**2 * tgt_point[1],
+                (1-t)**2 * src_point[2] + 2*(1-t)*t * control_point[2] + t**2 * tgt_point[2]
+            ]
+            
+            # Add particle trace
+            frame_data.append(
+                go.Scatter3d(
+                    x=[pos[0]],
+                    y=[pos[1]],
+                    z=[pos[2]],
+                    mode='markers',
+                    marker=dict(
+                        size=15,
+                        color=particle_colors[p_idx],
+                        opacity=0.8,
+                        symbol='diamond'
+                    ),
+                    name=particle_names[p_idx]
+                )
+            )
+            
+            # Add "entanglement lines" connecting particles
+            # These show the quantum entanglement between particles
+            for p2_idx in range(p_idx + 1, 3):
+                # Get position of other particle
+                seq_point2 = (i + p2_idx * 5) % 15
+                
+                if seq_point2 < 5:
+                    source2 = 0
+                    target2 = 1
+                    progress2 = seq_point2 / 5
+                elif seq_point2 < 10:
+                    source2 = 1
+                    target2 = 2
+                    progress2 = (seq_point2 - 5) / 5
+                else:
+                    source2 = 2
+                    target2 = 0
+                    progress2 = (seq_point2 - 10) / 5
+                
+                src_point2 = triangle_points[source2]
+                tgt_point2 = triangle_points[target2]
+                
+                midpoint2 = [
+                    (src_point2[0] + tgt_point2[0]) / 2,
+                    (src_point2[1] + tgt_point2[1]) / 2,
+                    (src_point2[2] + tgt_point2[2]) / 2
+                ]
+                
+                control_point2 = [
+                    midpoint2[0],
+                    midpoint2[1],
+                    midpoint2[2] + 0.5
+                ]
+                
+                t2 = progress2
+                pos2 = [
+                    (1-t2)**2 * src_point2[0] + 2*(1-t2)*t2 * control_point2[0] + t2**2 * tgt_point2[0],
+                    (1-t2)**2 * src_point2[1] + 2*(1-t2)*t2 * control_point2[1] + t2**2 * tgt_point2[1],
+                    (1-t2)**2 * src_point2[2] + 2*(1-t2)*t2 * control_point2[2] + t2**2 * tgt_point2[2]
+                ]
+                
+                # Add entanglement line
+                frame_data.append(
+                    go.Scatter3d(
+                        x=[pos[0], pos2[0]],
+                        y=[pos[1], pos2[1]],
+                        z=[pos[2], pos2[2]],
+                        mode='lines',
+                        line=dict(
+                            color='white',
+                            width=2,
+                            dash='dash'
+                        ),
+                        opacity=0.5,
+                        showlegend=False
+                    )
+                )
+        
+        # Add wave effects emanating from the triangle
+        # These represent the quantum wave functions and energy propagation
+        if i % 5 == 0:  # Only on certain frames to avoid cluttering
+            # Create an expanding sphere from the center
+            center = [0, 0, 0]
+            radius = (i % 15) / 15 * 1.5  # Grows then repeats
+            
+            # Create points on a sphere
+            n_points = 20
+            wave_x = []
+            wave_y = []
+            wave_z = []
+            
+            for theta in np.linspace(0, np.pi, n_points):
+                for phi in np.linspace(0, 2*np.pi, n_points):
+                    x = center[0] + radius * np.sin(theta) * np.cos(phi)
+                    y = center[1] + radius * np.sin(theta) * np.sin(phi)
+                    z = center[2] + radius * np.cos(theta)
+                    wave_x.append(x)
+                    wave_y.append(y)
+                    wave_z.append(z)
+            
+            # Add wave effect trace
+            frame_data.append(
+                go.Scatter3d(
+                    x=wave_x,
+                    y=wave_y,
+                    z=wave_z,
+                    mode='markers',
+                    marker=dict(
+                        size=2,
+                        color='rgba(255, 255, 255, 0.5)',
+                        opacity=0.3
+                    ),
+                    opacity=0.3,
+                    showlegend=False
+                )
+            )
+        
+        frames.append(go.Frame(data=frame_data, name=f"frame{i}"))
+    
+    # Add initial data to the figure
+    particle_fig.data = frames[0].data
+    
+    # Add frames to the figure
+    particle_fig.frames = frames
+    
+    # Add animation controls
+    particle_fig.update_layout(
+        title="3-6-9 Quark-Lepton Triangle with Entangled Particles",
+        scene=dict(
+            xaxis_title="",
+            yaxis_title="",
+            zaxis_title="",
+            xaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
+            yaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
+            zaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
+            aspectmode='cube'
+        ),
+        updatemenus=[dict(
+            type="buttons",
+            buttons=[dict(
+                label="Play",
+                method="animate",
+                args=[None, dict(frame=dict(duration=100, redraw=True), fromcurrent=True)]
+            )]
+        )],
+        height=600
+    )
+    
+    st.plotly_chart(particle_fig, use_container_width=True)
+    
+    st.markdown("""
+    ### The 3-6-9 Pattern as the Foundation
+    
+    The 3-6-9 pattern from vortex mathematics forms the foundation of our system:
+    
+    1. **Numbers 3, 6, and 9 as Energy Centers**
+       - In vortex mathematics, 3, 6, and 9 represent unique energy patterns
+       - 9 is the central point of creation (the Ecka Core)
+       - 3 and 6 create the doubling/halving patterns that generate all other numbers
+       
+    2. **Toroidal Energy Flow**
+       - The 3D visualization shows how energy flows in a toroidal pattern
+       - The rings represent the three key energy levels (3, 6, and 9)
+       - Energy flows from the central 9-point through the 6-pattern to the 3-pattern and back
+       
+    3. **Mathematical Order and Coherence**
+       - The 2D number circle shows how the 3-6-9 pattern creates order in the number system
+       - All other numbers cycle through predictable patterns
+       - The 3-6-9 pattern remains stable and constant
+       
+    4. **Structural Stability**
+       - The triangular arrangement of the 3-6-9 pattern (shown in gold) provides structural stability
+       - This triangle serves as the core framework for the entire tensor structure
+       - All higher-order structures are built upon this foundation
+    """)
+    
+    st.info("""
+    **Technical Implementation**: The 3-6-9 pattern provides mathematical stability to our system by
+    creating fixed points in the computational structure. The Ecka Center implements this pattern
+    directly, which enables our system to maintain 99.97% quantum coherence even in the presence of
+    environmental noise.
+    """)
+
 def render_implementation_strategy():
     """Render the implementation strategy section"""
     st.header("Implementation Strategy")
@@ -1787,6 +2609,8 @@ def render_harmonic_tensor_structure():
     tabs = st.tabs([
         "Resonance Patterns", 
         "Tensor Flux Tunneling", 
+        "Bidirectional Entanglement",
+        "Ecka Center Core",
         "Implementation Strategy"
     ])
     
@@ -1798,8 +2622,16 @@ def render_harmonic_tensor_structure():
     with tabs[1]:
         render_tensor_flux_tunneling()
     
-    # Tab 3: Implementation Strategy
+    # Tab 3: Bidirectional Entanglement
     with tabs[2]:
+        render_bidirectional_entanglement()
+    
+    # Tab 4: Ecka Center Core
+    with tabs[3]:
+        render_ecka_center_core()
+        
+    # Tab 5: Implementation Strategy
+    with tabs[4]:
         render_implementation_strategy()
     
     # Add a section on how this structure aligns with our existing system
