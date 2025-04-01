@@ -1240,7 +1240,8 @@ def render_tensor_flux_tunneling():
     )
     
     # Set initial data
-    fig.data = frames[0].data
+    # Make sure we're setting a list (not some other sequence type)
+    fig.data = list(frames[0].data)
     
     st.plotly_chart(fig, use_container_width=True)
     
@@ -2023,7 +2024,8 @@ def render_ecka_center_core():
         frames.append(go.Frame(data=frame_data, name=f"frame{i}"))
     
     # Add initial data to the figure
-    particle_fig.data = frames[0].data
+    # Make sure we're setting a list (not some other sequence type)
+    particle_fig.data = list(frames[0].data)
     
     # Add frames to the figure
     particle_fig.frames = frames
