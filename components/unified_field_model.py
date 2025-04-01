@@ -2326,27 +2326,13 @@ def render_unified_field_model():
             
             # Explanation of the 2D visualizations
             st.markdown("""
-            The images below show 2D cross-sections of the impedance field gradient, with flux lines and flow direction.
-            These cross-sections provide a clearer view of how the quantum jumps traverse through the impedance field gradient.
+            The comprehensive multi-view image below shows 2D cross-sections of the impedance field gradient from different perspectives.
+            These cross-sectional views provide a clearer understanding of how quantum jumps traverse through the impedance field.
             """)
             
-            # Create a 3-column layout for the cross-section images
-            cross_cols = st.columns(3)
-            
-            with cross_cols[0]:
-                st.markdown("#### XY Plane (Vertical Gradient)")
-                st.image("attached_assets/image_1743542730998.png", use_container_width=True, 
-                         caption="Vertical gradient field showing bidirectional quantum flux pathways")
-                
-            with cross_cols[1]:
-                st.markdown("#### XZ Plane (Central Gradient)")
-                st.image("attached_assets/image_1743542730998.png", use_container_width=True,
-                         caption="Central gradient field with radiating flux lines")
-                
-            with cross_cols[2]:  
-                st.markdown("#### YZ Plane (Radial Gradient)")
-                st.image("attached_assets/image_1743542730998.png", use_container_width=True,
-                         caption="Radial gradient field with curved flux lines")
+            # Display a single updated cross-section image that shows all perspectives
+            st.image("attached_assets/image_1743542867854.png", use_container_width=True,
+                    caption="Cross-sectional views of the impedance field gradient showing flux lines and quantum pathways")
             
             # Add explanation
             st.markdown("""
