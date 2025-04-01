@@ -490,7 +490,7 @@ class UnifiedFieldModel:
                     mode='lines',
                     line=dict(
                         width=2,
-                        color='rgba(0,0,200,0.4)'
+                        color='rgba(0,0,200,0.4)'  # Using a fixed color string
                     ),
                     showlegend=False
                 ))
@@ -777,8 +777,8 @@ class UnifiedFieldModel:
             else:
                 opacity = float(strength_val)
             
-            # Ensure opacity is between 0 and 1
-            opacity = max(0.1, min(0.9, opacity))
+            # Ensure opacity is between 0 and 1 and is a pure float (not complex)
+            opacity = float(max(0.1, min(0.9, opacity)))
             
             fig.add_trace(go.Scatter3d(
                 x=[x[i], x[j]],
