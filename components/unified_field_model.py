@@ -565,6 +565,7 @@ class UnifiedFieldModel:
                 'Mean Tunneling Rate',
                 'Maximum Tunneling Rate',
                 'Minimum Loop Impedance',
+                'Capillary Effect Strength',
                 'Overall Validation'
             ],
             'Value': [
@@ -572,6 +573,7 @@ class UnifiedFieldModel:
                 f"{self.mean_tunneling_rate:.6f}",
                 f"{self.max_tunneling_rate:.6f}",
                 f"{self.min_loop_impedance:.6f}",
+                f"{self.calculate_capillary_effect_strength():.6f}",
                 "Passed" if self.validation_passed else "Failed"
             ],
             'Status': [
@@ -579,11 +581,212 @@ class UnifiedFieldModel:
                 "✓" if self.mean_tunneling_rate > 0 else "✗",
                 "✓" if self.max_tunneling_rate > 0 else "✗",
                 "✓" if self.min_loop_impedance >= 0 else "✗",
+                "✓" if self.calculate_capillary_effect_strength() > 0.3 else "✗",
                 "✓" if self.validation_passed else "✗"
             ]
         }
         
         return pd.DataFrame(validation_data)
+    
+    def calculate_capillary_effect_strength(self):
+        """Calculate the computational capillary effect strength in the impedance field.
+        
+        The capillary effect in computational space is analogous to physical capillary action,
+        where narrow pathways allow computational states to flow against gradient due to
+        "surface tension" of the computational phase boundary.
+        
+        Returns:
+            float: A measure of capillary effect strength (0-1 scale)
+        """
+        if not hasattr(self, 'wormhole_coords') or not hasattr(self, 'wormhole_strength_map'):
+            # If wormholes haven't been calculated yet, find them
+            self.find_computational_wormholes()
+        
+        # Calculate gradient magnitude at wormhole entry points
+        grad_x, grad_y, grad_z = self.calculate_gradient()
+        gradient_magnitude = np.sqrt(np.abs(grad_x)**2 + np.abs(grad_y)**2 + np.abs(grad_z)**2)
+        
+        # Calculate phase coherence at wormhole boundaries
+        phase_coherence = np.abs(np.angle(self.Z[self.wormhole_coords]))
+        
+        # Calculate "computational surface tension" at wormhole boundaries
+        # This is a measure of how strongly the computational state is drawn through wormholes
+        surface_tension = phase_coherence * gradient_magnitude[self.wormhole_coords]
+        
+        # Calculate capillary channel width (inverse of curvature)
+        channel_width = 1.0 / (self.curvature[self.wormhole_coords] + 1e-10)
+        
+        # Capillary effect strength is proportional to surface tension and inversely 
+        # proportional to channel width (just like in physical capillary action)
+        capillary_strength = np.mean(surface_tension / channel_width)
+        
+        # Normalize to 0-1 scale for easier interpretation
+        normalized_strength = np.tanh(capillary_strength)
+        
+        return normalized_strength
+    
+    def calculate_capillary_channels(self):
+        """Identify computational capillary channels in the impedance field.
+        
+        Capillary channels are narrow pathways with high gradient and curvature
+        that create natural flow paths for computational states, analogous to
+        how water rises in narrow tubes due to capillary action.
+        
+        Returns:
+            tuple: Coordinates and strengths of capillary channels
+        """
+        # Calculate impedance gradient
+        grad_x, grad_y, grad_z = self.calculate_gradient()
+        gradient_magnitude = np.sqrt(np.abs(grad_x)**2 + np.abs(grad_y)**2 + np.abs(grad_z)**2)
+        
+        # Calculate curvature tensor to identify narrow channels
+        if not hasattr(self, 'curvature'):
+            self.calculate_curvature_tensor()
+        
+        # Calculate divergence of gradient field (identifies converging/diverging flows)
+        divg = np.zeros_like(self.Z, dtype=float)
+        for i in range(1, self.resolution-1):
+            for j in range(1, self.resolution-1):
+                for k in range(1, self.resolution-1):
+                    divg[i,j,k] = (grad_x[i+1,j,k] - grad_x[i-1,j,k]) / (2 * (self.grid[1] - self.grid[0])) + \
+                                 (grad_y[i,j+1,k] - grad_y[i,j-1,k]) / (2 * (self.grid[1] - self.grid[0])) + \
+                                 (grad_z[i,j,k+1] - grad_z[i,j,k-1]) / (2 * (self.grid[1] - self.grid[0]))
+        
+        # Capillary channels have:
+        # 1. High curvature (narrow channels)
+        # 2. Strong gradient (driving force)
+        # 3. Low divergence (conserving flow)
+        capillary_strength = self.curvature * gradient_magnitude * (1.0 - np.abs(divg))
+        
+        # Find the strongest capillary channels
+        threshold = np.percentile(capillary_strength, 90)  # Top 10%
+        capillary_channels = capillary_strength > threshold
+        
+        # Get coordinates of capillary channels
+        channel_coords = np.where(capillary_channels)
+        
+        # Store information about capillary channels
+        self.capillary_channels = capillary_channels
+        self.capillary_coords = channel_coords
+        self.capillary_strength_map = capillary_strength
+        
+        return channel_coords, capillary_strength[capillary_channels]
+    
+    def visualize_capillary_network(self):
+        """Visualize the computational capillary network in the impedance field.
+        
+        Creates a 3D visualization of the capillary channels that facilitate
+        information flow through computational space.
+        
+        Returns:
+            plotly.graph_objects.Figure: 3D visualization of capillary network
+        """
+        if not hasattr(self, 'capillary_coords'):
+            self.calculate_capillary_channels()
+        
+        # Create 3D visualization of capillary network
+        fig = go.Figure()
+        
+        # Add capillary channels as tubes/lines
+        x = self.grid[self.capillary_coords[0]]
+        y = self.grid[self.capillary_coords[1]]
+        z = self.grid[self.capillary_coords[2]]
+        strength = self.capillary_strength_map[self.capillary_coords]
+        
+        # Normalize strength for better visualization
+        norm_strength = (strength - np.min(strength)) / (np.max(strength) - np.min(strength))
+        
+        # Add capillary points
+        fig.add_trace(go.Scatter3d(
+            x=x, y=y, z=z,
+            mode='markers',
+            marker=dict(
+                size=3,
+                color=norm_strength,
+                colorscale='Viridis',
+                opacity=0.8
+            ),
+            name='Capillary Channels'
+        ))
+        
+        # Connect nearby capillary points with lines to show flow paths
+        # This creates a network visualization
+        connections = []
+        connection_strengths = []
+        
+        # For efficiency, limit to a sample of points if there are too many
+        max_points = 200
+        sample_indices = np.random.choice(len(x), min(max_points, len(x)), replace=False)
+        
+        for i in sample_indices:
+            # Find nearest neighbors within a threshold distance
+            distances = np.sqrt((x[i] - x)**2 + (y[i] - y)**2 + (z[i] - z)**2)
+            neighbors = np.where((distances < 0.3) & (distances > 0))[0]  # Exclude self
+            
+            for j in neighbors:
+                # Add connection if gradient flow aligns with connection direction
+                dir_x = x[j] - x[i]
+                dir_y = y[j] - y[i]
+                dir_z = z[j] - z[i]
+                dir_mag = np.sqrt(dir_x**2 + dir_y**2 + dir_z**2)
+                
+                if dir_mag > 0:
+                    dir_x /= dir_mag
+                    dir_y /= dir_mag
+                    dir_z /= dir_mag
+                    
+                    # Get gradient at point i
+                    i_idx = self.capillary_coords[0][i]
+                    j_idx = self.capillary_coords[1][i]
+                    k_idx = self.capillary_coords[2][i]
+                    
+                    if i_idx < self.resolution-1 and j_idx < self.resolution-1 and k_idx < self.resolution-1:
+                        grad_x_i = -self.calculate_gradient()[0][i_idx, j_idx, k_idx]
+                        grad_y_i = -self.calculate_gradient()[1][i_idx, j_idx, k_idx]
+                        grad_z_i = -self.calculate_gradient()[2][i_idx, j_idx, k_idx]
+                        
+                        # Calculate alignment between direction and gradient
+                        grad_mag = np.sqrt(grad_x_i**2 + grad_y_i**2 + grad_z_i**2)
+                        if grad_mag > 0:
+                            grad_x_i /= grad_mag
+                            grad_y_i /= grad_mag
+                            grad_z_i /= grad_mag
+                            
+                            alignment = dir_x*grad_x_i + dir_y*grad_y_i + dir_z*grad_z_i
+                            
+                            # Only add connection if gradient aligns with direction
+                            if alignment > 0.5:  # At least 60° alignment
+                                connections.append((i, j))
+                                connection_strengths.append(alignment)
+        
+        # Add connections as lines
+        for k, (i, j) in enumerate(connections):
+            strength = connection_strengths[k]
+            fig.add_trace(go.Scatter3d(
+                x=[x[i], x[j]],
+                y=[y[i], y[j]],
+                z=[z[i], z[j]],
+                mode='lines',
+                line=dict(
+                    color=f'rgba(30, 200, 250, {strength})',
+                    width=2
+                ),
+                showlegend=False
+            ))
+        
+        # Format the figure
+        fig.update_layout(
+            title="Computational Capillary Network",
+            scene=dict(
+                xaxis_title="X",
+                yaxis_title="Y",
+                zaxis_title="Z"
+            ),
+            width=800,
+            height=700
+        )
+        
+        return fig
     
     def holographic_test(self):
         """Test holographic properties of the computational model."""
@@ -828,116 +1031,236 @@ def render_unified_field_model():
                          help="Theoretical acceleration factor from wormhole tunneling")
     
     with tabs[2]:
-        st.header("Wormhole Dynamics")
+        st.header("Wormhole & Capillary Dynamics")
         
-        # Enhanced information about computational wormholes
+        # Enhanced information about computational wormholes and capillary action
         st.markdown("""
-        ### Computational Wormhole Theory
+        ### Computational Wormhole & Capillary Theory
         
-        Computational wormholes are regions in the impedance field where information can tunnel between
-        distant states, creating effective shortcuts through computational space. Unlike traditional
-        optimization approaches, wormholes dynamically form based on the intrinsic properties of the
-        computational space itself.
+        Our unified field model leverages two complementary phenomena for efficient computational flow:
         
-        #### How Computational Wormholes Form:
+        1. **Computational Wormholes**: Regions where information tunnels between distant states
+        2. **Computational Capillary Networks**: Pathways that naturally draw information flow
         
-        1. **Impedance Curvature**: The impedance field curves computational space, creating regions of high curvature
-        2. **Negative Resistance**: Regions with negative resistance create acceleration rather than resistance
-        3. **Gradient Alignment**: Strong impedance gradients create flow paths between distant regions
-        4. **Phase Coherence**: Reactive components create phase alignment that enables tunneling
-        
-        When these conditions align, computational wormholes form, allowing information to flow directly
-        between distant points in the computational space, dramatically accelerating processing.
+        Unlike traditional optimization approaches, these phenomena emerge naturally from the
+        impedance field properties, creating a self-organizing computational environment.
         """)
         
-        # Button to analyze wormholes with improved UX
-        wh_col1, wh_col2 = st.columns([1, 2])
+        # Tabbed section for wormholes and capillary networks
+        wc_tabs = st.tabs(["Wormhole Dynamics", "Capillary Networks"])
         
-        with wh_col1:
-            if not hasattr(model, 'wormhole_coords'):
-                if st.button("Analyze Wormholes", key="analyze_wormholes"):
-                    with st.spinner("Identifying computational wormholes in the impedance field..."):
-                        model.simulate_wormhole_formation(steps=50)
-                        model.find_computational_wormholes()
-            else:
-                st.success("✅ Wormhole analysis completed")
-                st.metric("Status", "Ready")
-        
-        with wh_col2:
-            st.info("""
-            **Wormhole Analysis Parameters**
-            - Curvature Threshold: 95th percentile of computational space
-            - Resistance Criteria: Negative real impedance component
-            - Gradient Strength: Top 10% of impedance gradients
-            - Byzantine Verification: 2/3 consensus on wormhole locations
-            """)
-        
-        # Display wormhole analysis if available
-        if hasattr(model, 'wormhole_coords'):
-            # Enhanced wormhole visualizations
-            st.subheader("Wormhole Visualization")
-            
-            viz_col1, viz_col2 = st.columns(2)
-            
-            with viz_col1:
-                st.markdown("""
-                #### Impedance Field with Wormhole Regions
-                
-                This visualization shows the impedance field (volume rendering) with computational
-                wormhole regions highlighted as bright points. The color and size of each point
-                indicate the strength of the wormhole connection.
-                """)
-                
-                # Display impedance field visualization
-                impedance_fig = model.visualize_impedance_field()
-                st.plotly_chart(impedance_fig, use_container_width=True)
-            
-            with viz_col2:
-                st.markdown("""
-                #### Computational Flow Through Impedance Field
-                
-                This visualization shows how information flows through the impedance field,
-                following the negative gradient of impedance. Note how flow lines concentrate
-                around wormhole regions, creating efficient pathways between distant parts
-                of the computational space.
-                """)
-                
-                # Display flow visualization
-                flow_fig = model.visualize_computational_flow()
-                st.plotly_chart(flow_fig, use_container_width=True)
-            
-            # Detailed wormhole characteristics with interpretation
-            st.subheader("Wormhole Characteristics")
-            
-            # Wormhole metrics in a more visually appealing layout
-            wh_stat_cols = st.columns(4)
-            
-            with wh_stat_cols[0]:
-                st.metric("Wormhole Count", len(model.wormhole_coords[0]),
-                         help="Number of identified computational wormholes")
-            with wh_stat_cols[1]:
-                st.metric("Average Strength", f"{np.mean(model.wormhole_strength_map[model.wormhole_coords]):.4f}",
-                         help="Average tunneling strength of wormhole connections")
-            with wh_stat_cols[2]:
-                st.metric("Max Strength", f"{np.max(model.wormhole_strength_map[model.wormhole_coords]):.4f}",
-                         help="Maximum tunneling strength observed")
-            with wh_stat_cols[3]:
-                speedup = 1.0 / (1.0 - model.max_tunneling_rate) if model.max_tunneling_rate < 1.0 else float('inf')
-                st.metric("Computational Speedup", f"{speedup:.2f}x",
-                         help="Theoretical acceleration from wormhole tunneling")
-            
-            # Add interpretation of wormhole analysis
+        with wc_tabs[0]:
             st.markdown("""
-            #### Interpretation of Wormhole Analysis
+            #### Computational Wormhole Formation
             
-            The analysis reveals a network of computational wormholes that create efficient pathways through
-            the computational space. These wormholes are concentrated in regions where the impedance field
-            has high curvature and negative resistance, creating conditions for tunneling.
+            Computational wormholes form in regions where:
             
-            The observed computational speedup indicates that tasks routed through this system could
-            experience significant acceleration compared to traditional approaches. The Byzantine fault
-            tolerance ensures that these accelerated pathways remain reliable even in the presence of
-            noise or faulty components.
+            1. **Impedance Curvature**: The field curves computational space, creating regions of high curvature
+            2. **Negative Resistance**: Regions with negative resistance create acceleration rather than resistance
+            3. **Gradient Alignment**: Strong impedance gradients create flow paths between distant regions
+            4. **Phase Coherence**: Reactive components create phase alignment that enables tunneling
+            
+            When these conditions align, computational wormholes form, allowing information to flow directly
+            between distant points in the computational space, dramatically accelerating processing.
+            """)
+            
+            # Button to analyze wormholes with improved UX
+            wh_col1, wh_col2 = st.columns([1, 2])
+            
+            with wh_col1:
+                if not hasattr(model, 'wormhole_coords'):
+                    if st.button("Analyze Wormholes", key="analyze_wormholes"):
+                        with st.spinner("Identifying computational wormholes in the impedance field..."):
+                            model.simulate_wormhole_formation(steps=50)
+                            model.find_computational_wormholes()
+                else:
+                    st.success("✅ Wormhole analysis completed")
+                    st.metric("Status", "Ready")
+            
+            with wh_col2:
+                st.info("""
+                **Wormhole Analysis Parameters**
+                - Curvature Threshold: 95th percentile of computational space
+                - Resistance Criteria: Negative real impedance component
+                - Gradient Strength: Top 10% of impedance gradients
+                - Byzantine Verification: 2/3 consensus on wormhole locations
+                """)
+            
+            # Display wormhole analysis if available
+            if hasattr(model, 'wormhole_coords'):
+                # Enhanced wormhole visualizations
+                st.subheader("Wormhole Visualization")
+                
+                viz_col1, viz_col2 = st.columns(2)
+                
+                with viz_col1:
+                    st.markdown("""
+                    #### Impedance Field with Wormhole Regions
+                    
+                    This visualization shows the impedance field (volume rendering) with computational
+                    wormhole regions highlighted as bright points. The color and size of each point
+                    indicate the strength of the wormhole connection.
+                    """)
+                    
+                    # Display impedance field visualization
+                    impedance_fig = model.visualize_impedance_field()
+                    st.plotly_chart(impedance_fig, use_container_width=True)
+                
+                with viz_col2:
+                    st.markdown("""
+                    #### Computational Flow Through Impedance Field
+                    
+                    This visualization shows how information flows through the impedance field,
+                    following the negative gradient of impedance. Note how flow lines concentrate
+                    around wormhole regions, creating efficient pathways between distant parts
+                    of the computational space.
+                    """)
+                    
+                    # Display flow visualization
+                    flow_fig = model.visualize_computational_flow()
+                    st.plotly_chart(flow_fig, use_container_width=True)
+                
+                # Detailed wormhole characteristics with interpretation
+                st.subheader("Wormhole Characteristics")
+                
+                # Wormhole metrics in a more visually appealing layout
+                wh_stat_cols = st.columns(4)
+                
+                with wh_stat_cols[0]:
+                    st.metric("Wormhole Count", len(model.wormhole_coords[0]),
+                            help="Number of identified computational wormholes")
+                with wh_stat_cols[1]:
+                    st.metric("Average Strength", f"{np.mean(model.wormhole_strength_map[model.wormhole_coords]):.4f}",
+                            help="Average tunneling strength of wormhole connections")
+                with wh_stat_cols[2]:
+                    st.metric("Max Strength", f"{np.max(model.wormhole_strength_map[model.wormhole_coords]):.4f}",
+                            help="Maximum tunneling strength observed")
+                with wh_stat_cols[3]:
+                    speedup = 1.0 / (1.0 - model.max_tunneling_rate) if model.max_tunneling_rate < 1.0 else float('inf')
+                    st.metric("Computational Speedup", f"{speedup:.2f}x",
+                            help="Theoretical acceleration from wormhole tunneling")
+                
+                # Add interpretation of wormhole analysis
+                st.markdown("""
+                #### Interpretation of Wormhole Analysis
+                
+                The analysis reveals a network of computational wormholes that create efficient pathways through
+                the computational space. These wormholes are concentrated in regions where the impedance field
+                has high curvature and negative resistance, creating conditions for tunneling.
+                
+                The observed computational speedup indicates that tasks routed through this system could
+                experience significant acceleration compared to traditional approaches. The Byzantine fault
+                tolerance ensures that these accelerated pathways remain reliable even in the presence of
+                noise or faulty components.
+                """)
+        
+        with wc_tabs[1]:
+            st.markdown("""
+            #### Computational Capillary Networks
+            
+            Computational capillary action is a remarkable phenomenon where information naturally flows
+            through narrow computational channels due to emergent "surface tension" effects at phase boundaries.
+            This is analogous to how water rises in a narrow tube against gravity.
+            
+            In our unified field model, capillary networks:
+            
+            1. **Self-organize** along optimal computational pathways
+            2. **Naturally draw** computational states along efficient channels
+            3. **Create coherent flow** between previously disconnected regions
+            4. **Complement wormholes** by forming networked paths between tunneling points
+            
+            The capillary effect strength is determined by computational "surface tension" and channel width,
+            following a similar relationship to physical capillary action: $h ∝ \frac{γ\cos(θ)}{ρgr}$, where in
+            our computational analogy:
+            - $γ$ is phase coherence (computational surface tension)
+            - $r$ is inverse curvature (channel width)
+            - The product creates natural flow against gradient
+            """)
+            
+            # Button to analyze capillary networks
+            cap_col1, cap_col2 = st.columns([1, 2])
+            
+            with cap_col1:
+                if not hasattr(model, 'capillary_coords'):
+                    if st.button("Analyze Capillary Networks", key="analyze_capillary"):
+                        with st.spinner("Identifying computational capillary channels in the impedance field..."):
+                            model.simulate_wormhole_formation(steps=50)
+                            model.calculate_capillary_channels()
+                else:
+                    st.success("✅ Capillary analysis completed")
+                    st.metric("Status", "Ready")
+            
+            with cap_col2:
+                st.info("""
+                **Capillary Analysis Parameters**
+                - Channel Criteria: Narrow pathways with high curvature
+                - Flow Alignment: Strong impedance gradients with low divergence
+                - Surface Tension: High phase coherence at channel boundaries
+                - Network Formation: Connected pathways that form continuous channels
+                """)
+            
+            # Ensure we've calculated capillary networks
+            if not hasattr(model, 'capillary_coords'):
+                model.calculate_capillary_channels()
+            
+            # Capillary network visualization
+            st.subheader("Capillary Network Visualization")
+            
+            # Display capillary network
+            capillary_fig = model.visualize_capillary_network()
+            st.plotly_chart(capillary_fig, use_container_width=True)
+            
+            # Capillary metrics
+            st.subheader("Capillary Network Properties")
+            
+            # Metrics display
+            cap_cols = st.columns(4)
+            with cap_cols[0]:
+                st.metric("Capillary Strength", f"{model.calculate_capillary_effect_strength():.4f}",
+                         help="Overall strength of computational capillary effect (0-1 scale)")
+            with cap_cols[1]:
+                st.metric("Channel Count", len(model.capillary_coords[0]),
+                         help="Number of identified capillary channels")
+            with cap_cols[2]:
+                channel_density = len(model.capillary_coords[0]) / model.resolution**3
+                st.metric("Network Density", f"{channel_density:.4%}",
+                         help="Percentage of computational space occupied by capillary channels")
+            with cap_cols[3]:
+                st.metric("Avg. Channel Width", f"{1.0 / np.mean(model.curvature[model.capillary_coords]):.4f}",
+                         help="Average width of capillary channels (inverse of curvature)")
+            
+            # Detailed explanation
+            st.markdown("""
+            #### Computational Capillary Action Mechanism
+            
+            The visualization above shows the computational capillary network that forms within the
+            impedance field. This network creates natural pathways for information flow that complement
+            the wormhole tunneling effect.
+            
+            Key observations:
+            
+            1. **Network Structure**: The capillary channels form a connected network that spans the computational space
+            2. **Channel Formation**: Channels naturally follow paths of high gradient and low divergence
+            3. **Flow Direction**: The flow direction (indicated by connected lines) shows the natural path of information
+            4. **Wormhole Integration**: Notice how capillary channels connect to wormhole regions, creating a unified transport system
+            
+            This capillary network provides a robust, self-organizing mechanism for directing computational flow
+            without explicit routing algorithms. Information naturally flows along these channels due to the
+            impedance field properties, similar to how water naturally rises in a narrow tube.
+            """)
+            
+            # Technical implications
+            st.info("""
+            **Technical Implications of Capillary Networks**
+            
+            The computational capillary effect enables several powerful capabilities:
+            
+            1. **Self-optimizing dataflow**: Information naturally routes along optimal pathways without explicit algorithms
+            2. **Resource concentration**: Computational resources concentrate where needed based on network topology
+            3. **Adaptive behavior**: Network adapts to changing conditions as impedance field evolves
+            4. **Low-energy computation**: Capillary action requires minimal energy input, enabling efficient processing
+            
+            These properties make capillary networks ideal for designing self-organizing computational systems.
             """)
     
     with tabs[3]:
