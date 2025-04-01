@@ -51,6 +51,7 @@ from components.harmonic_topological_algorithms import render_harmonic_topologic
 from components.bloch_sphere_entanglement import render_elliptical_bloch_entanglement  # Add Bloch Sphere Entanglement Network component
 from components.harmonic_wheel_cipher import render_harmonic_wheel_cipher  # Add Harmonic Wheel Cipher component
 from components.multibase_orchestration import render_multibase_orchestration  # Add Multi-base Autonomous Orchestration component
+from components.quantum_hybrid_integration import render_quantum_hybrid_integration  # Add Quantum-Hybrid Computing Integration component
 # AI assistant removed per user request
 
 
@@ -185,6 +186,11 @@ def render_home():
     
     6. **Interface Layer** – Quantum visualization tools provide intuitive representations of multi-dimensional 
        states, with mathematically optimized projection algorithms.
+       
+    Our latest development extends this architecture with **Quantum-Hybrid Integration** capabilities, creating a 
+    bridge between classical computing and actual quantum hardware. This integration leverages our existing 
+    tonal communication methods and translation frameworks to establish a seamless pathway for deploying computation 
+    across both paradigms.
     """)
     
     # Practical applications section
@@ -209,7 +215,7 @@ def render_home():
     st.info("""
     **Development Roadmap**: Our ongoing research will deliver self-adaptive parameter optimization (Q3 2025), 
     cross-base integration (Q4 2025), golden ratio stability enhancement (Q2 2025), computational efficiency 
-    optimization (Q3 2025), and advanced feedback architecture (Q1 2026).
+    optimization (Q3 2025), advanced feedback architecture (Q1 2026), and quantum-hybrid computing integration (Q1-Q3 2026).
     """)
 
 def main():
@@ -327,6 +333,9 @@ def main():
         if st.sidebar.button("🛣️ Development Roadmap", key="nav_roadmap"):
             st.session_state.active_tab = "Development Roadmap"
             st.sidebar.info("NEW! Explore our development roadmap with current implementations and future directions!")
+        if st.sidebar.button("🔄 Quantum-Hybrid Integration", key="nav_quantum_hybrid"):
+            st.session_state.active_tab = "Quantum-Hybrid Integration"
+            st.sidebar.info("NEW! Explore the bridge between classical and quantum computing paradigms!")
         if st.sidebar.button("⬇️ Downloads", key="nav_downloads"):
             st.session_state.active_tab = "Downloads"
 
@@ -431,6 +440,8 @@ def main():
             render_harmonic_wheel_cipher()
         elif st.session_state.active_tab == "Multi-base Orchestration":
             render_multibase_orchestration()
+        elif st.session_state.active_tab == "Quantum-Hybrid Integration":
+            render_quantum_hybrid_integration()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
