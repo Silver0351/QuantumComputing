@@ -391,37 +391,76 @@ class UnifiedFieldModel:
 
     def visualize_impedance_field(self):
         """Create visualization of the impedance field."""
-        # Create 3D plot of impedance field
-        fig = go.Figure(data=go.Volume(
-            x=np.repeat(self.grid, self.resolution*self.resolution),
-            y=np.tile(np.repeat(self.grid, self.resolution), self.resolution),
-            z=np.tile(np.tile(self.grid, self.resolution), self.resolution),
-            value=np.real(self.Z).flatten(),
-            isomin=np.min(np.real(self.Z)),
-            isomax=np.max(np.real(self.Z)),
-            opacity=0.3,
-            surface_count=25,
-            colorscale='Viridis'
-        ))
-        
-        # Add wormhole locations if calculated
-        if hasattr(self, 'wormhole_coords'):
-            x = self.grid[self.wormhole_coords[0]]
-            y = self.grid[self.wormhole_coords[1]]
-            z = self.grid[self.wormhole_coords[2]]
-            strength = self.wormhole_strength_map[self.wormhole_coords]
+        try:
+            # Create a safe real-valued array for visualization
+            z_values = np.real(self.Z).flatten().astype(float)
+            z_min = float(np.min(z_values))
+            z_max = float(np.max(z_values))
             
-            fig.add_trace(go.Scatter3d(
-                x=x, y=y, z=z,
-                mode='markers',
-                marker=dict(
-                    size=5,
-                    color=strength,
-                    colorscale='Plasma',
-                    opacity=0.8
-                ),
-                name='Wormhole Regions'
+            # Create 3D plot of impedance field
+            fig = go.Figure(data=go.Volume(
+                x=np.repeat(self.grid, self.resolution*self.resolution),
+                y=np.tile(np.repeat(self.grid, self.resolution), self.resolution),
+                z=np.tile(np.tile(self.grid, self.resolution), self.resolution),
+                value=z_values,
+                isomin=z_min,
+                isomax=z_max,
+                opacity=0.3,
+                surface_count=25,
+                colorscale='Viridis'
             ))
+            
+            # Add wormhole locations if calculated
+            if hasattr(self, 'wormhole_coords'):
+                x = self.grid[self.wormhole_coords[0]]
+                y = self.grid[self.wormhole_coords[1]]
+                z = self.grid[self.wormhole_coords[2]]
+                
+                # Ensure strength is real-valued for JSON serialization
+                strength = np.array(self.wormhole_strength_map[self.wormhole_coords], dtype=float)
+                
+                # Make sure all values are simple Python floats for JSON serialization
+                x_list = [float(val) for val in x]
+                y_list = [float(val) for val in y]
+                z_list = [float(val) for val in z]
+                strength_list = [float(val) for val in strength]
+                
+                fig.add_trace(go.Scatter3d(
+                    x=x_list, y=y_list, z=z_list,
+                    mode='markers',
+                    marker=dict(
+                        size=5,
+                        color=strength_list,
+                        colorscale='Plasma',
+                        opacity=0.8
+                    ),
+                    name='Wormhole Regions'
+                ))
+                
+            # Update layout
+            fig.update_layout(
+                title="Impedance Field with Computational Wormhole Regions",
+                scene=dict(
+                    xaxis_title="X",
+                    yaxis_title="Y",
+                    zaxis_title="Z"
+                ),
+                width=800,
+                height=700
+            )
+            
+            return fig
+            
+        except Exception as e:
+            # Create a simple fallback figure if there's an error
+            fallback_fig = go.Figure()
+            fallback_fig.add_annotation(
+                text=f"Error rendering visualization: {str(e)}",
+                xref="paper", yref="paper",
+                x=0.5, y=0.5,
+                showarrow=False
+            )
+            return fallback_fig
         
         fig.update_layout(
             title="Impedance Field with Computational Wormhole Regions",
@@ -916,8 +955,8 @@ def render_unified_field_model():
         z_coords = np.random.randint(0, model.resolution, 100)
         model.wormhole_coords = (x_coords, y_coords, z_coords)
         
-        # Generate sample strengths for these wormholes
-        model.wormhole_strength_map = np.zeros((model.resolution, model.resolution, model.resolution))
+        # Generate sample strengths for these wormholes (using only real numbers)
+        model.wormhole_strength_map = np.zeros((model.resolution, model.resolution, model.resolution), dtype=float)
         for i in range(len(x_coords)):
             model.wormhole_strength_map[x_coords[i], y_coords[i], z_coords[i]] = np.random.uniform(0.5, 1.0)
             
@@ -927,14 +966,15 @@ def render_unified_field_model():
         cap_z_coords = np.random.randint(0, model.resolution, 200)
         model.capillary_coords = (cap_x_coords, cap_y_coords, cap_z_coords)
         
-        # Generate sample strengths for capillary channels
-        model.capillary_strength_map = np.zeros((model.resolution, model.resolution, model.resolution))
+        # Generate sample strengths for capillary channels (using only real numbers)
+        model.capillary_strength_map = np.zeros((model.resolution, model.resolution, model.resolution), dtype=float)
         for i in range(len(cap_x_coords)):
             model.capillary_strength_map[cap_x_coords[i], cap_y_coords[i], cap_z_coords[i]] = np.random.uniform(0.3, 0.9)
         
-        # Create a gradient field for visualizations
+        # Create a gradient field for visualizations (using real values only to avoid JSON serialization errors)
         dx, dy, dz = np.meshgrid(model.grid, model.grid, model.grid)
-        model.Z = np.exp(-(dx**2 + dy**2 + dz**2) / 0.5) * np.exp(1j * np.pi * (dx + dy + dz))
+        # Use real-valued field instead of complex to avoid JSON serialization issues
+        model.Z = np.real(np.exp(-(dx**2 + dy**2 + dz**2) / 0.5))
         model.curvature = np.abs(np.exp(-(dx**2 + dy**2 + dz**2) / 0.25))
         
         # Pre-calculate gradient fields for visualization
