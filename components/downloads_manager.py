@@ -5109,9 +5109,9 @@ components:
 
 def render_downloads_section():
     """Render the downloads page with enhanced security integration"""
-    # Use the same build date across the entire section - updated with AI-Driven Symphony Conductor
-    build_version = "5.0.0"
-    build_date = "April 1, 2025 (with AI-Driven Symphony Conductor)"
+    # Use the same build date across the entire section - updated with latest features
+    build_version = "5.1.0"
+    build_date = "April 2, 2025 (with Dual Navigation System & Quantum Flux Jumps)"
     
     st.title("📥 Secure Downloads")
     
@@ -5125,8 +5125,11 @@ def render_downloads_section():
     technology. This ensures the integrity and security of our quantum computing platform 
     implementation files.
 
-    ### 🚀 Multi-Dimensional Quantum-Tonal Platform v5.0.0
-    This release includes the AI-Driven Symphony Conductor for Quantum-Hybrid Computing Integration, advanced three-tiered architecture with tandem Hohmann transfer orbit optimization, Multi-base Autonomous Orchestration system, Quantum Harmonic Symphony platform, improved Dynamic Flux Gating visualization, enhanced multi-dimensional capabilities, Harmonic Topological Algorithms module, and system optimizations:
+    ### 🚀 Multi-Dimensional Quantum-Tonal Platform v5.1.0
+    This release includes our new Dual Navigation System with Quantum Flux Jumps, enhanced Impedance Field Environment, Quantum-Hybrid Computing Integration with AI-Driven Symphony Conductor, advanced three-tiered architecture with tandem Hohmann transfer orbit optimization, Multi-base Autonomous Orchestration system, improved Byzantine fault tolerance, and significant system optimizations:
+    - NEW! Dual Navigation System with Quantum Flux Jump Visualization
+    - NEW! Enhanced Impedance Field with Flux Line Structure and Optimal Rendering
+    - NEW! Quantum Jump Probability Calculator with Interactive Visualization
     - NEW! AI-Driven Symphony Conductor for Quantum-Hybrid Computing Integration
     - NEW! Advanced Three-Tiered Architecture with Tandem Hohmann Transfer Orbit Optimization
     - NEW! Multi-base Autonomous Orchestration System with Zero-Point Energy Gradient Routing
@@ -5220,6 +5223,9 @@ def render_downloads_section():
             st.markdown(f"#### 🐍 Python Package (Build: {build_date})")
             st.markdown("""
             Complete tonal compression benchmark suite:
+            - NEW! Dual Navigation System with Quantum Flux Jumps 
+            - NEW! Enhanced Impedance Field Environment for Flux Line Visualization
+            - NEW! Quantum Jump Probability Calculator with Visualization
             - NEW! AI-Driven Symphony Conductor for Quantum-Hybrid Computing Integration
             - NEW! Advanced Three-Tiered Architecture with Tandem Hohmann Transfer Orbit Optimization
             - NEW! Multi-base Autonomous Orchestration System with Zero-Point Energy Gradient Routing
@@ -5258,7 +5264,7 @@ def render_downloads_section():
             st.download_button(
                 "Download Python Package",
                 data=st.session_state.scan_results['packages']['python'],
-                file_name="quantum_harmonic_symphony_v5.0.0.py",
+                file_name="quantum_harmonic_symphony_v5.1.0.py",
                 mime="application/x-python",
                 key="python_download",
                 use_container_width=True
@@ -5268,6 +5274,9 @@ def render_downloads_section():
             st.markdown(f"#### 🪟 Windows Package (Build: {build_date})")
             st.markdown("""
             Automated ESP32 development environment:
+            - NEW! Dual Navigation System with Quantum Flux Jumps 
+            - NEW! Enhanced Impedance Field Environment for Flux Line Visualization
+            - NEW! Quantum Jump Probability Calculator with Visualization
             - NEW! AI-Driven Symphony Conductor for Quantum-Hybrid Computing Integration
             - NEW! Advanced Three-Tiered Architecture with Tandem Hohmann Transfer Orbit Optimization
             - NEW! Multi-base Autonomous Orchestration System with Zero-Point Energy Gradient Routing
@@ -5309,7 +5318,7 @@ def render_downloads_section():
             st.download_button(
                 "Download Windows Package",
                 data=st.session_state.scan_results['packages']['windows'],
-                file_name="quantum_harmonic_symphony_v5.0.0.bat",
+                file_name="quantum_harmonic_symphony_v5.1.0.bat",
                 mime="application/x-bat",
                 key="windows_download",
                 use_container_width=True
@@ -5319,6 +5328,9 @@ def render_downloads_section():
             st.markdown(f"#### 💿 ISO Image (Build: {build_date})")
             st.markdown("""
             Complete tonal benchmarking environment:
+            - NEW! Dual Navigation System with Quantum Flux Jumps 
+            - NEW! Enhanced Impedance Field Environment for Flux Line Visualization
+            - NEW! Quantum Jump Probability Calculator with Visualization
             - NEW! AI-Driven Symphony Conductor for Quantum-Hybrid Computing Integration
             - NEW! Advanced Three-Tiered Architecture with Tandem Hohmann Transfer Orbit Optimization
             - NEW! Multi-base Autonomous Orchestration System with Zero-Point Energy Gradient Routing
@@ -5361,7 +5373,7 @@ def render_downloads_section():
             st.download_button(
                 "Download ISO Image",
                 data=st.session_state.scan_results['packages']['iso'],
-                file_name="quantum_harmonic_symphony_v5.0.0.iso",
+                file_name="quantum_harmonic_symphony_v5.1.0.iso",
                 mime="application/x-iso9660-image",
                 key="iso_download",
                 use_container_width=True
