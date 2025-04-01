@@ -2335,17 +2335,17 @@ def render_unified_field_model():
             
             with cross_cols[0]:
                 st.markdown("#### XY Plane (Vertical Gradient)")
-                st.image("attached_assets/image_1743541005474.png", use_container_width=True, 
+                st.image("attached_assets/image_1743542730998.png", use_container_width=True, 
                          caption="Vertical gradient field showing bidirectional quantum flux pathways")
                 
             with cross_cols[1]:
                 st.markdown("#### XZ Plane (Central Gradient)")
-                st.image("attached_assets/image_1743540763001.png", use_container_width=True,
+                st.image("attached_assets/image_1743542730998.png", use_container_width=True,
                          caption="Central gradient field with radiating flux lines")
                 
             with cross_cols[2]:  
                 st.markdown("#### YZ Plane (Radial Gradient)")
-                st.image("attached_assets/image_1743540534826.png", use_container_width=True,
+                st.image("attached_assets/image_1743542730998.png", use_container_width=True,
                          caption="Radial gradient field with curved flux lines")
             
             # Add explanation
