@@ -559,36 +559,6 @@ def render_future_directions():
             "potential": "Self-evolving computational systems with 40-60% lower power consumption"
         },
         {
-            "title": "Advanced Multi-Base Metamorphosis",
-            "timeframe": "Q1-Q3 2027",
-            "description": """
-            Building upon our successful Multi-base Autonomous Orchestration system, developing even more advanced 
-            mathematical frameworks that can dynamically shift between different number bases mid-calculation,
-            creating a fluid computational environment that adapts to problem characteristics in real-time.
-            
-            **Key Research Questions:**
-            - Can calculations remain coherent during continuous fluid base transitions?
-            - What mathematical properties emerge from adaptive multi-base calculations?
-            - How can we optimize transition boundaries for even greater efficiency?
-            - Can we implement quantum-inspired superposition of multiple bases simultaneously?
-            """,
-            "potential": "Revolutionary approach to complex calculations with 80-95% efficiency improvements over conventional base-10 systems"
-        },
-        {
-            "title": "Autonomous Harmonic Orchestration",
-            "timeframe": "Q2 2027-Q1 2028",
-            "description": """
-            Creating a self-evolving system that can autonomously discover new harmonic patterns and computational 
-            optimizations, effectively "composing" its own computational symphonies based on problem domains.
-            
-            **Key Research Questions:**
-            - How can the system discover novel harmonic relationships?
-            - What feedback mechanisms enable autonomous learning?
-            - Can the system develop its own mathematical abstractions?
-            """,
-            "potential": "Self-evolving system that continuously improves without human intervention"
-        },
-        {
             "title": "Interdimensional Data Transport",
             "timeframe": "Q3 2027-Q2 2028",
             "description": """
@@ -661,16 +631,16 @@ def render_future_directions():
     G.add_edge("Quantum Harmonic Symphony Platform", "Harmonic Synchronicity")
     
     # Connect related areas
-    G.add_edge("Cross-Base Integration", "Advanced Multi-Base Metamorphosis")
+    G.add_edge("Cross-Base Integration", "Neuromorphic Harmonic Processing")
     G.add_edge("Gradient Optimization", "Neuromorphic Harmonic Processing")
     G.add_edge("Tandem Data Streaming", "Advanced Holographic Memory Architectures")
-    G.add_edge("Topological Monitoring", "Autonomous Harmonic Orchestration")
+    G.add_edge("Topological Monitoring", "Interdimensional Data Transport")
     G.add_edge("Harmonic Synchronicity", "Quantum-Hybrid Computing Integration")
-    G.add_edge("Neuromorphic Harmonic Processing", "Autonomous Harmonic Orchestration")
-    G.add_edge("Advanced Multi-Base Metamorphosis", "Quantum-Hybrid Computing Integration")
-    G.add_edge("Autonomous Harmonic Orchestration", "Interdimensional Data Transport")
+    G.add_edge("Neuromorphic Harmonic Processing", "Interdimensional Data Transport")
+    G.add_edge("Quantum-Hybrid Computing Integration", "Interdimensional Data Transport")
     G.add_edge("Interdimensional Data Transport", "Unified Field Computational Model")
     G.add_edge("Quantum-Hybrid Computing Integration", "Unified Field Computational Model")
+    G.add_edge("Advanced Holographic Memory Architectures", "Unified Field Computational Model")
     
     # Use NetworkX spring layout
     pos = nx.spring_layout(G, seed=42)
