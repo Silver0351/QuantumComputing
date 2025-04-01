@@ -2331,7 +2331,7 @@ def render_unified_field_model():
             """)
             
             # Display a single updated cross-section image that shows all perspectives
-            st.image("attached_assets/image_1743542867854.png", use_container_width=True,
+            st.image("attached_assets/image_1743542980002.png", use_container_width=True,
                     caption="Cross-sectional views of the impedance field gradient showing flux lines and quantum pathways")
             
             # Add explanation
