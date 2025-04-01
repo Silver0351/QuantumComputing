@@ -877,6 +877,10 @@ def render_unified_field_model():
     if 'unified_model' not in st.session_state:
         with st.spinner("Initializing Unified Field Model..."):
             st.session_state.unified_model = UnifiedFieldModel()
+            # Pre-run simulations to have visualizations ready
+            st.session_state.unified_model.simulate_wormhole_formation(steps=30)
+            st.session_state.unified_model.find_computational_wormholes()
+            st.session_state.unified_model.calculate_capillary_channels()
     
     model = st.session_state.unified_model
     
