@@ -2324,15 +2324,36 @@ def render_unified_field_model():
             # Add 2D cross-section visualizations of flux gradient fields
             st.subheader("Impedance Field Gradient Cross-Sections")
             
-            # Explanation of the 2D visualizations
+            # Replace image-based cross-sections with text description and clean visualization
             st.markdown("""
-            The comprehensive multi-view image below shows 2D cross-sections of the impedance field gradient from different perspectives.
-            These cross-sectional views provide a clearer understanding of how quantum jumps traverse through the impedance field.
-            """)
+            ### Cross-Sectional Planes of the Impedance Field
             
-            # Display a single updated cross-section image that shows all perspectives
-            st.image("attached_assets/image_1743542980002.png", use_container_width=True,
-                    caption="Cross-sectional views of the impedance field gradient showing flux lines and quantum pathways")
+            The impedance field can be visualized through three orthogonal cross-sectional planes:
+            
+            <div style="display: flex; justify-content: space-between; margin: 20px 0;">
+                <div style="flex: 1; text-align: center; padding: 15px; margin: 0 10px; border-radius: 10px; background-color: rgba(100, 100, 250, 0.1);">
+                    <h4>XY Plane (Vertical Gradient)</h4>
+                    <p>Shows bidirectional quantum flux pathways</p>
+                    <p style="font-size: 0.9em; color: #555;">Stable flux centers appear as bright spots</p>
+                </div>
+                
+                <div style="flex: 1; text-align: center; padding: 15px; margin: 0 10px; border-radius: 10px; background-color: rgba(100, 100, 250, 0.1);">
+                    <h4>XZ Plane (Central Gradient)</h4>
+                    <p>Shows radiating flux lines</p>
+                    <p style="font-size: 0.9em; color: #555;">Reveals central paths for quantum jumps</p>
+                </div>
+                
+                <div style="flex: 1; text-align: center; padding: 15px; margin: 0 10px; border-radius: 10px; background-color: rgba(100, 100, 250, 0.1);">
+                    <h4>YZ Plane (Radial Gradient)</h4>
+                    <p>Shows curved flux lines</p>
+                    <p style="font-size: 0.9em; color: #555;">Depicts orbital paths for computational states</p>
+                </div>
+            </div>
+            
+            These cross-sectional views reveal how computational states can navigate through the impedance field:
+            1. Following gradient flows along continuous paths (classical approach)
+            2. Taking quantum jumps between stable flux lines (quantum-inspired approach)
+            """, unsafe_allow_html=True)
             
             # Add explanation
             st.markdown("""
