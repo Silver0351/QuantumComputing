@@ -2324,36 +2324,39 @@ def render_unified_field_model():
             # Add 2D cross-section visualizations of flux gradient fields
             st.subheader("Impedance Field Gradient Cross-Sections")
             
-            # Replace image-based cross-sections with text description and clean visualization
+            # Replace image-based cross-sections with a simpler text description and Streamlit columns
+            st.markdown("### Cross-Sectional Planes of the Impedance Field")
+            st.write("The impedance field can be visualized through three orthogonal cross-sectional planes:")
+            
+            # Create three columns for the cross-sectional planes
+            plane_cols = st.columns(3)
+            
+            with plane_cols[0]:
+                st.markdown('<div style="text-align: center; padding: 15px; border-radius: 10px; background-color: rgba(100, 100, 250, 0.1);">', unsafe_allow_html=True)
+                st.markdown("#### XY Plane (Vertical Gradient)")
+                st.markdown("Shows bidirectional quantum flux pathways")
+                st.markdown('<p style="font-size: 0.9em; color: #555;">Stable flux centers appear as bright spots</p>', unsafe_allow_html=True)
+                st.markdown('</div>', unsafe_allow_html=True)
+            
+            with plane_cols[1]:
+                st.markdown('<div style="text-align: center; padding: 15px; border-radius: 10px; background-color: rgba(100, 100, 250, 0.1);">', unsafe_allow_html=True)
+                st.markdown("#### XZ Plane (Central Gradient)")
+                st.markdown("Shows radiating flux lines")
+                st.markdown('<p style="font-size: 0.9em; color: #555;">Reveals central paths for quantum jumps</p>', unsafe_allow_html=True)
+                st.markdown('</div>', unsafe_allow_html=True)
+            
+            with plane_cols[2]:
+                st.markdown('<div style="text-align: center; padding: 15px; border-radius: 10px; background-color: rgba(100, 100, 250, 0.1);">', unsafe_allow_html=True)
+                st.markdown("#### YZ Plane (Radial Gradient)")
+                st.markdown("Shows curved flux lines")
+                st.markdown('<p style="font-size: 0.9em; color: #555;">Depicts orbital paths for computational states</p>', unsafe_allow_html=True)
+                st.markdown('</div>', unsafe_allow_html=True)
+            
             st.markdown("""
-            ### Cross-Sectional Planes of the Impedance Field
-            
-            The impedance field can be visualized through three orthogonal cross-sectional planes:
-            
-            <div style="display: flex; justify-content: space-between; margin: 20px 0;">
-                <div style="flex: 1; text-align: center; padding: 15px; margin: 0 10px; border-radius: 10px; background-color: rgba(100, 100, 250, 0.1);">
-                    <h4>XY Plane (Vertical Gradient)</h4>
-                    <p>Shows bidirectional quantum flux pathways</p>
-                    <p style="font-size: 0.9em; color: #555;">Stable flux centers appear as bright spots</p>
-                </div>
-                
-                <div style="flex: 1; text-align: center; padding: 15px; margin: 0 10px; border-radius: 10px; background-color: rgba(100, 100, 250, 0.1);">
-                    <h4>XZ Plane (Central Gradient)</h4>
-                    <p>Shows radiating flux lines</p>
-                    <p style="font-size: 0.9em; color: #555;">Reveals central paths for quantum jumps</p>
-                </div>
-                
-                <div style="flex: 1; text-align: center; padding: 15px; margin: 0 10px; border-radius: 10px; background-color: rgba(100, 100, 250, 0.1);">
-                    <h4>YZ Plane (Radial Gradient)</h4>
-                    <p>Shows curved flux lines</p>
-                    <p style="font-size: 0.9em; color: #555;">Depicts orbital paths for computational states</p>
-                </div>
-            </div>
-            
             These cross-sectional views reveal how computational states can navigate through the impedance field:
             1. Following gradient flows along continuous paths (classical approach)
             2. Taking quantum jumps between stable flux lines (quantum-inspired approach)
-            """, unsafe_allow_html=True)
+            """)
             
             # Add explanation
             st.markdown("""
