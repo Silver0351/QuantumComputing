@@ -361,7 +361,7 @@ def render_harmonic_wheel_cipher():
         - **Volumetric Wave Multiplexing**: Combining tensor string vibrations into unified patterns
         """)
     with col2:
-        st.image("attached_assets/image_1743512903058.png", caption="Volumetric Wave Multiplex Pattern", use_column_width=True)
+        st.image("attached_assets/image_1743512903058.png", caption="Volumetric Wave Multiplex Pattern", use_container_width=True)
     
     st.markdown("""
     ### Volumetric Tensor String Harmonic Multiplexing
@@ -976,7 +976,7 @@ def render_harmonic_wheel_cipher():
         """)
         
         # Display the pattern image prominently
-        st.image("attached_assets/image_1743512903058.png", caption="Volumetric Modulated Wave Multiplex Pattern", use_column_width=True)
+        st.image("attached_assets/image_1743512903058.png", caption="Volumetric Modulated Wave Multiplex Pattern", use_container_width=True)
         
         st.markdown("""
         ### Theoretical Foundation
