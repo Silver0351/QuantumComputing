@@ -230,7 +230,7 @@ def render_home():
     
     # Future roadmap teaser
     st.info("""
-    **Development Roadmap**: Our current implementation includes our Zero-Energy Impedance Oscillation Unified Field Computational Model (April 2025), 
+    **Development Roadmap**: Our current implementation includes our Zero-Energy Impedance Oscillation Unified Field Computational Model with Quantum Flux Jump Dual-Navigation (April 2025), 
     AI-Driven Symphony Conductor for Quantum-Hybrid Integration (Q1 2025), and future work on Cross-Base Integration Optimization (Q4 2025), 
     Adaptive Gradient Optimization System (Q3 2025), Tandem Data Streaming with Redundant Mirroring (Q2 2025), Network Feedback Nodes (Q1 2026), 
     and Preemptive Harmonic Synchronicity (Q3 2025). Future research will extend into Advanced Holographic Memory Architectures, 
@@ -357,7 +357,7 @@ def main():
             st.sidebar.info("NEW! Explore the bridge between classical and quantum computing paradigms with tandem Hohmann transfer orbit optimization and AI-driven symphony conductor orchestration!")
         if st.sidebar.button("🌌 Unified Field Model", key="nav_unified_field"):
             st.session_state.active_tab = "Unified Field Model"
-            st.sidebar.info("NEW! Explore the Zero-Energy Impedance Oscillation framework with computational wormholes and holographic Byzantine-tolerant networks!")
+            st.sidebar.info("NEW! Explore the Zero-Energy Impedance Oscillation framework with computational wormholes, quantum flux jumps, and holographic Byzantine-tolerant networks!")
         if st.sidebar.button("⬇️ Downloads", key="nav_downloads"):
             st.session_state.active_tab = "Downloads"
 
