@@ -1178,9 +1178,9 @@ def render_tensor_flux_tunneling():
                 mode='lines',
                 line=dict(
                     color=domains[source]['color'],
-                    width=5,
-                    opacity=0.5
+                    width=5
                 ),
+                opacity=0.5,
                 name=f"{source.capitalize()} to {target.capitalize()}"
             )
             
