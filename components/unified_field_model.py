@@ -1496,18 +1496,18 @@ class UnifiedFieldModel:
                 
                 # Calculate color based on probability with improved color scheme
                 # Higher probability = brighter and more vibrant
-                opacity = 0.4 + prob * 0.6  # Higher probability = more opaque
+                opacity = float(min(1.0, max(0.0, 0.4 + prob * 0.6)))  # Higher probability = more opaque
                 
                 # Use a better color scheme to highlight different probability ranges
                 if prob > 0.7:
                     # High probability jumps - magenta/purple
-                    color = f'rgba(220, 60, 240, {opacity})'
+                    color = f'rgba(220, 60, 240, {opacity:.2f})'
                 elif prob > 0.4:
                     # Medium probability jumps - blue
-                    color = f'rgba(80, 120, 240, {opacity})'
+                    color = f'rgba(80, 120, 240, {opacity:.2f})'
                 else:
                     # Low probability jumps - cyan
-                    color = f'rgba(40, 180, 240, {opacity})'
+                    color = f'rgba(40, 180, 240, {opacity:.2f})'
                 
                 # Add the jump path (tube-like appearance with glow effect)
                 fig.add_trace(go.Scatter3d(
@@ -1537,7 +1537,7 @@ class UnifiedFieldModel:
                                 symbol='diamond',
                                 line=dict(color='white', width=1)
                             ),
-                            opacity=opacity + 0.1,
+                            opacity=min(1.0, float(opacity + 0.1)),
                             showlegend=False
                         ))
                 else:
@@ -1558,7 +1558,7 @@ class UnifiedFieldModel:
                             symbol='diamond',
                             line=dict(color='white', width=1)
                         ),
-                        opacity=opacity + 0.1,
+                        opacity=min(1.0, float(opacity + 0.1)),
                         showlegend=False
                     ))
             
@@ -2391,6 +2391,33 @@ def render_unified_field_model():
             # Display quantum jumps visualization
             jumps_fig = model.visualize_quantum_jumps()
             st.plotly_chart(jumps_fig, use_container_width=True)
+            
+            # Add 2D cross-section visualizations of flux gradient fields
+            st.subheader("Impedance Field Gradient Cross-Sections")
+            
+            # Explanation of the 2D visualizations
+            st.markdown("""
+            The images below show 2D cross-sections of the impedance field gradient, with flux lines and flow direction.
+            These cross-sections provide a clearer view of how the quantum jumps traverse through the impedance field gradient.
+            """)
+            
+            # Create a 3-column layout for the cross-section images
+            cross_cols = st.columns(3)
+            
+            with cross_cols[0]:
+                st.markdown("#### XY Plane (Vertical Gradient)")
+                st.image("attached_assets/image_1743541005474.png", use_column_width=True, 
+                         caption="Vertical gradient field showing bidirectional quantum flux pathways")
+                
+            with cross_cols[1]:
+                st.markdown("#### XZ Plane (Central Gradient)")
+                st.image("attached_assets/image_1743540763001.png", use_column_width=True,
+                         caption="Central gradient field with radiating flux lines")
+                
+            with cross_cols[2]:  
+                st.markdown("#### YZ Plane (Radial Gradient)")
+                st.image("attached_assets/image_1743540534826.png", use_column_width=True,
+                         caption="Radial gradient field with curved flux lines")
             
             # Add explanation
             st.markdown("""
