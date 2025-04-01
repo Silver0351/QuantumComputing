@@ -1175,16 +1175,13 @@ class UnifiedFieldModel:
                         core_strength = 0.9 * numpy.exp(-2.5 * r)
                         
                         # Create radiating tubes from the core
-                        # Calculate the angles here if not done already
-                        if 'theta' not in locals() or 'phi' not in locals():
-                            theta = numpy.arctan2(y, x)  # Azimuthal angle
-                            phi = numpy.arccos(z / (r + 1e-10))  # Polar angle
-                            
-                        # Create a smoothly varying field with no spikes
-                        # Remove directional sine/cosine functions that create the spike pattern
-                        tube_strength = 0.3 * numpy.exp(-1.5 * r) * (
-                            0.9 + 0.1 * numpy.sin(theta)**2
-                        ) if r > 0.1 else 0
+                        # Calculate the angles for smoother field
+                        theta = numpy.arctan2(y, x)  # Azimuthal angle
+                        phi = numpy.arccos(z / (r + 1e-10))  # Polar angle
+                        
+                        # Create a completely smooth field with no directional spikes
+                        # Use a simple radial function without angular components
+                        tube_strength = 0.3 * numpy.exp(-1.5 * r) if r > 0.1 else 0
                         
                         # Combine effects
                         impedance_vals[i, j, k] = float(base_impedance + core_strength + tube_strength)
@@ -1204,16 +1201,16 @@ class UnifiedFieldModel:
             # This creates a layered shell effect showing the impedance gradient
             isovalues = [0.5, 0.65, 0.8, 0.95]
             
-            # Add the main impedance field volume with a wider range (expands the rendered volume)
+            # Add a more comprehensive impedance field volume with wide parameters
             fig.add_trace(go.Volume(
                 x=X.flatten(),
                 y=Y.flatten(),
                 z=Z.flatten(),
                 value=impedance_vals.flatten(),
-                isomin=0.25,  # Lower threshold to show more of the field
-                isomax=0.98,  # Higher max to include more of the field
-                opacity=0.2,  # Slightly more opaque
-                surface_count=25,  # More isosurfaces for smoother field
+                isomin=0.15,  # Much lower threshold to show more of the field
+                isomax=0.85,  # Lower maximum to get more uniform distribution
+                opacity=0.3,  # More opaque for better visibility
+                surface_count=30,  # More isosurfaces for smoother field
                 colorscale='Plasma',  # Purplish colorscale
                 showscale=True,  # Show color scale
                 colorbar=dict(
@@ -1223,7 +1220,8 @@ class UnifiedFieldModel:
                     y=0.8,
                     x=0.95,
                 ),
-                caps=dict(x_show=False, y_show=False, z_show=False)  # Hide caps
+                caps=dict(x_show=False, y_show=False, z_show=False),  # Hide caps
+                hoverinfo="none"  # Reduce clutter
             ))
             
             # Add flux lines as spheres with improved visuals
