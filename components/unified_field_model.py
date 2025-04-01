@@ -1180,8 +1180,9 @@ class UnifiedFieldModel:
                             theta = numpy.arctan2(y, x)  # Azimuthal angle
                             phi = numpy.arccos(z / (r + 1e-10))  # Polar angle
                             
-                        tube_strength = 0.5 * numpy.exp(-1.5 * r) * (
-                            0.5 + 0.5 * numpy.sin(8 * theta)**2 * numpy.cos(6 * phi)**2
+                        # Smoother tube patterns without sharp spikes
+                        tube_strength = 0.3 * numpy.exp(-1.5 * r) * (
+                            0.7 + 0.3 * numpy.sin(4 * theta)**2 * numpy.cos(3 * phi)**2
                         ) if r > 0.1 else 0
                         
                         # Combine effects
@@ -2406,17 +2407,17 @@ def render_unified_field_model():
             
             with cross_cols[0]:
                 st.markdown("#### XY Plane (Vertical Gradient)")
-                st.image("attached_assets/image_1743541005474.png", use_column_width=True, 
+                st.image("attached_assets/image_1743541005474.png", use_container_width=True, 
                          caption="Vertical gradient field showing bidirectional quantum flux pathways")
                 
             with cross_cols[1]:
                 st.markdown("#### XZ Plane (Central Gradient)")
-                st.image("attached_assets/image_1743540763001.png", use_column_width=True,
+                st.image("attached_assets/image_1743540763001.png", use_container_width=True,
                          caption="Central gradient field with radiating flux lines")
                 
             with cross_cols[2]:  
                 st.markdown("#### YZ Plane (Radial Gradient)")
-                st.image("attached_assets/image_1743540534826.png", use_column_width=True,
+                st.image("attached_assets/image_1743540534826.png", use_container_width=True,
                          caption="Radial gradient field with curved flux lines")
             
             # Add explanation
