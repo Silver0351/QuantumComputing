@@ -342,28 +342,47 @@ def render_harmonic_wheel_cipher():
     """Render the Harmonic Wheel Cipher component"""
     st.title("Harmonic Wheel Cipher System")
     
+    # Display the volumetric wave pattern reference image
+    col1, col2 = st.columns([2, 1])
+    with col1:
+        st.markdown("""
+        ## Advanced Harmonic Wheel for Quantum Standing Wave Patterns
+        
+        This system creates a mathematical foundation for smooth harmonic translations and preemptive 
+        harmonic multiplexing in our quantum topology matrix. By arranging quantum states in a cipher wheel 
+        structure, we can facilitate zero-energy transitions between states while maintaining robust coherence.
+        
+        The wheel structure incorporates:
+        - **Music Theory Principles**: Based on the Camelot mixing system and circle of fifths
+        - **Vortex Patterns**: Using golden ratio relationships between harmonic positions
+        - **Standing Wave Combinations**: Creating stable nodes for quantum information processing
+        - **Hohmann Transfer Orbits**: Zero-energy paths between harmonic states
+        - **Cipher Functionality**: Encoding/decoding capability for quantum state preparation
+        - **Volumetric Wave Multiplexing**: Combining tensor string vibrations into unified patterns
+        """)
+    with col2:
+        st.image("attached_assets/image_1743512903058.png", caption="Volumetric Wave Multiplex Pattern", use_column_width=True)
+    
     st.markdown("""
-    ## Advanced Harmonic Wheel for Quantum Standing Wave Patterns
+    ### Volumetric Tensor String Harmonic Multiplexing
     
-    This system creates a mathematical foundation for smooth harmonic translations and preemptive 
-    harmonic multiplexing in our quantum topology matrix. By arranging quantum states in a cipher wheel 
-    structure, we can facilitate zero-energy transitions between states while maintaining robust coherence.
+    The pattern shown represents a volumetric state space created through tensor string harmonic multiplexing,
+    where multiple standing wave tensor strings combine into a unified gradient pattern. This approach allows us to:
     
-    The wheel structure incorporates:
-    - **Music Theory Principles**: Based on the Camelot mixing system and circle of fifths
-    - **Vortex Patterns**: Using golden ratio relationships between harmonic positions
-    - **Standing Wave Combinations**: Creating stable nodes for quantum information processing
-    - **Hohmann Transfer Orbits**: Zero-energy paths between harmonic states
-    - **Cipher Functionality**: Encoding/decoding capability for quantum state preparation
+    1. **Combine Tensor Vibrations** - Multiple tensor string vibrations merge into a single coherent pattern
+    2. **Create Standing Wave State Spaces** - Establish stable resonant cavities through harmonic interference
+    3. **Support Dynamic Multiplex Operations** - Enable real-time manipulation of the harmonic structure
+    4. **Enhance Coherence Preservation** - Maintain quantum state integrity through synchronized oscillation
     """)
     
     # Create tabs for different wheel functionalities
-    tab1, tab2, tab3, tab4, tab5 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
         "Harmonic Wheel Visualization", 
         "Standing Wave Patterns", 
         "Harmonic Transfer Orbits",
         "Cipher Encoding/Decoding",
-        "Quantum Integration"
+        "Quantum Integration",
+        "Tensor Wave Multiplex"
     ])
     
     with tab1:
@@ -943,6 +962,90 @@ def render_harmonic_wheel_cipher():
         By bridging musical theory with quantum information science, this system creates a powerful
         new paradigm for quantum computing that leverages the inherent mathematical patterns in music
         to enhance quantum processing capabilities.
+        """)
+        
+    with tab6:
+        st.subheader("Tensor Wave Multiplex")
+        
+        st.markdown("""
+        ### Volumetric Modulated Wave Multiplex
+        
+        The tensor wave multiplex approach creates a volumetric state space that combines all tensor vibrations 
+        into a unified pattern or gradient. This represents a significant advancement in how we visualize and manipulate 
+        quantum information in our system.
+        """)
+        
+        # Display the pattern image prominently
+        st.image("attached_assets/image_1743512903058.png", caption="Volumetric Modulated Wave Multiplex Pattern", use_column_width=True)
+        
+        st.markdown("""
+        ### Theoretical Foundation
+        
+        The pattern shown above demonstrates a complex interference pattern with concentric ripples that illustrates 
+        the harmonic interplay of multiple wave functions in a unified field. This approach allows us to:
+        
+        1. **Combine Multiple Tensor String Vibrations** - The pattern represents the superposition of multiple tensor 
+           string vibrations combined into a single coherent wave pattern.
+           
+        2. **Create Standing Wave State Spaces** - Through constructive and destructive interference, we establish stable 
+           resonant cavities that can store and process quantum information.
+           
+        3. **Enable Multi-Dimensional Representation** - The volumetric nature of this representation allows us to model 
+           complex multi-dimensional quantum states more effectively than traditional approaches.
+        """)
+        
+        # Create explanation of the relationship with the harmonic wheel
+        st.markdown("""
+        ### Connection to the Harmonic Wheel Cipher
+        
+        The volumetric wave multiplex approach extends our harmonic wheel cipher system in several important ways:
+        
+        1. **Harmonic Wheel as a 2D Projection** - The harmonic wheel can be understood as a 2D projection or slice of 
+           the volumetric state space, providing a simplified interface for interaction.
+           
+        2. **Nested Harmonic Relationships** - The concentric patterns in the volumetric representation correspond to the 
+           nested harmonic relationships on the wheel, following the same mathematical principles at different scales.
+           
+        3. **Enhanced Standing Wave Visualization** - While the harmonic wheel shows relationships between specific positions, 
+           the volumetric approach visualizes the complete interference pattern of all potential standing waves simultaneously.
+        """)
+        
+        # Add technical implementation details
+        st.markdown("""
+        ### Technical Implementation
+        
+        Implementing this volumetric approach involves:
+        
+        1. **Tensor String Calculation** - Computing the vibration patterns for each tensor string based on its 
+           position in the harmonic wheel.
+           
+        2. **Superposition Engine** - Creating a mathematical engine that combines multiple tensor strings into a 
+           coherent pattern while preserving their individual properties.
+           
+        3. **Interference Pattern Mapping** - Mapping the interference patterns to identify nodes, antinodes, and 
+           stable standing wave formations in the volumetric space.
+           
+        4. **Dynamic Adjustment** - Enabling real-time manipulation of the tensor strings to observe changes in the 
+           volumetric pattern, supporting interactive exploration of the harmonic state space.
+        """)
+        
+        # Add practical applications
+        st.markdown("""
+        ### Practical Applications
+        
+        The volumetric modulated wave multiplex approach enables several advanced capabilities:
+        
+        1. **Higher-Dimensional Quantum Operations** - Perform operations that leverage the full volumetric space rather 
+           than being limited to planar representations.
+           
+        2. **Multi-Channel Information Encoding** - Encode information across multiple harmonic dimensions simultaneously, 
+           dramatically increasing information density.
+           
+        3. **Advanced Pattern Recognition** - Identify complex harmonic relationships and patterns that wouldn't be 
+           visible in simpler representations.
+           
+        4. **Coherence Optimization** - Visualize and optimize coherence preservation across the entire harmonic system 
+           rather than just between individual points.
         """)
 
 def find_matching_chords(chord_name):
