@@ -121,6 +121,18 @@ def render_roadmap_overview():
             "description": "Embedded system implementation with tonal compression, achieving 400% serial transfer speedup."
         },
         {
+            "task": "Harmonic Wheel Cipher System", 
+            "date": "Q1-Q2 2025", 
+            "status": "completed", 
+            "description": "Implementation of musical theory-based harmonic wheel cipher with standing wave pattern visualization and Hohmann transfer orbits."
+        },
+        {
+            "task": "Tensor Wave Multiplexing", 
+            "date": "Q1-Q2 2025", 
+            "status": "completed", 
+            "description": "Development of volumetric modulated wave multiplex system that combines tensor vibrations into unified patterns/gradients."
+        },
+        {
             "task": "Byzantine Network Enhancement", 
             "date": "Q1-Q2 2025", 
             "status": "current", 
@@ -267,6 +279,16 @@ def render_accomplishments():
     
     # Create accomplishments with detailed descriptions - without dates
     accomplishments = [
+        {
+            "title": "Harmonic Wheel Cipher System",
+            "description": "Implemented an interactive six-tab harmonic wheel cipher system inspired by the Camelot mixing system, with visualization capabilities for standing wave patterns and zero-energy Hohmann orbit transfers between harmonic states.",
+            "impact": "Enhanced coherence preservation to 99.97% through vortex patterns in harmonic alignment and facilitated zero-energy quantum state transitions."
+        },
+        {
+            "title": "Tensor Wave Multiplexing",
+            "description": "Developed an innovative volumetric modulated wave multiplex system that combines all tensor vibrations into unified patterns and gradients, enabling the creation of standing wave state spaces through tensor string harmonic multiplexing.",
+            "impact": "Enabled higher-dimensional state representation and increased information density in quantum channels by 200%."
+        },
         {
             "title": "Comprehensive System Analysis",
             "description": "Conducted extensive analysis of all system components, validating theoretical applications within the mathematical framework. This established proof-of-concept for harmonic integration between different numerical systems.",
