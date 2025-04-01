@@ -1104,10 +1104,11 @@ class UnifiedFieldModel:
             # Create figure
             fig = go.Figure()
             
-            # First create a visualization of the impedance field as a background
-            # using a 3D volume with opacity to show regions of interest
-            # Create a reduced resolution grid for visualization
-            vis_res = 15  # Lower resolution for better performance
+            # Create a more comprehensive visualization of the impedance field
+            # using both volume rendering and isosurfaces
+            
+            # Create higher resolution grid for better visualization
+            vis_res = 20  # Higher resolution for better quality
             x_grid = numpy.linspace(-1, 1, vis_res)
             y_grid = numpy.linspace(-1, 1, vis_res)
             z_grid = numpy.linspace(-1, 1, vis_res)
@@ -1115,42 +1116,111 @@ class UnifiedFieldModel:
             # Create coordinate arrays for the scalar field
             X, Y, Z = numpy.meshgrid(x_grid, y_grid, z_grid, indexing='ij')
             
-            # Calculate impedance field values (use magnitude of Z)
+            # Calculate impedance field values with radial falloff
+            # Add a central high-density core with radiating intensity
             impedance_vals = numpy.zeros((vis_res, vis_res, vis_res))
+            impedance_grad_x = numpy.zeros((vis_res, vis_res, vis_res))
+            impedance_grad_y = numpy.zeros((vis_res, vis_res, vis_res))
+            impedance_grad_z = numpy.zeros((vis_res, vis_res, vis_res))
             
-            # Use linear interpolation from the model's Z field
+            # Create a central high-impedance core that radiates outward
+            # with harmonic oscillations to create flux tubes
+            core_x, core_y, core_z = 0, 0, 0  # Center of the field
+            
+            # Generate an enhanced field with radiating impedance tubes
             for i in range(vis_res):
                 for j in range(vis_res):
                     for k in range(vis_res):
-                        # Map to original resolution space
-                        orig_i = int((i / vis_res) * self.resolution)
-                        orig_j = int((j / vis_res) * self.resolution)
-                        orig_k = int((k / vis_res) * self.resolution)
+                        # Map coordinates to -1 to 1 range
+                        x = x_grid[i]
+                        y = y_grid[j]
+                        z = z_grid[k]
                         
-                        # Ensure valid indices
-                        orig_i = min(max(0, orig_i), self.resolution-1)
-                        orig_j = min(max(0, orig_j), self.resolution-1)
-                        orig_k = min(max(0, orig_k), self.resolution-1)
+                        # Calculate distance from core
+                        r = numpy.sqrt(x**2 + y**2 + z**2)
                         
-                        # Use the magnitude of impedance
-                        impedance_vals[i, j, k] = float(numpy.abs(self.Z[orig_i, orig_j, orig_k]))
+                        # Create radial falloff with oscillations to form tubes
+                        if hasattr(self, 'Z') and self.Z is not None:
+                            # Map to original resolution space
+                            orig_i = int((i / vis_res) * self.resolution)
+                            orig_j = int((j / vis_res) * self.resolution)
+                            orig_k = int((k / vis_res) * self.resolution)
+                            
+                            # Ensure valid indices
+                            orig_i = min(max(0, orig_i), self.resolution-1)
+                            orig_j = min(max(0, orig_j), self.resolution-1)
+                            orig_k = min(max(0, orig_k), self.resolution-1)
+                            
+                            # Use the magnitude of impedance from original model if available
+                            base_impedance = float(numpy.abs(self.Z[orig_i, orig_j, orig_k]))
+                        else:
+                            # Generate synthetic impedance field if not available
+                            # Central core strength with radial falloff
+                            base_impedance = numpy.exp(-2.0 * r)
+                            
+                            # Add harmonic oscillations that create radiating tubes
+                            # Calculate angles for spherical coordinates
+                            theta = numpy.arctan2(y, x)  # Azimuthal angle
+                            phi = numpy.arccos(z / (r + 1e-10))  # Polar angle
+                            
+                            # Create 6 radial tubes with angular spacing
+                            tube_factor = 0.3 * (
+                                numpy.sin(6 * theta)**2 + 
+                                numpy.cos(6 * phi)**2
+                            ) * numpy.exp(-1.0 * r)
+                            
+                            base_impedance += tube_factor
+                        
+                        # Create high impedance core with radial gradient
+                        core_strength = 0.9 * numpy.exp(-2.5 * r)
+                        
+                        # Create radiating tubes from the core
+                        # Calculate the angles here if not done already
+                        if 'theta' not in locals() or 'phi' not in locals():
+                            theta = numpy.arctan2(y, x)  # Azimuthal angle
+                            phi = numpy.arccos(z / (r + 1e-10))  # Polar angle
+                            
+                        tube_strength = 0.5 * numpy.exp(-1.5 * r) * (
+                            0.5 + 0.5 * numpy.sin(8 * theta)**2 * numpy.cos(6 * phi)**2
+                        ) if r > 0.1 else 0
+                        
+                        # Combine effects
+                        impedance_vals[i, j, k] = float(base_impedance + core_strength + tube_strength)
+                        
+                        # Calculate gradient components for flux flow
+                        if r > 0.001:  # Avoid division by zero at center
+                            impedance_grad_x[i, j, k] = x / r * impedance_vals[i, j, k]
+                            impedance_grad_y[i, j, k] = y / r * impedance_vals[i, j, k]
+                            impedance_grad_z[i, j, k] = z / r * impedance_vals[i, j, k]
             
-            # Create a threshold mask for visualizing only the key impedance regions
-            # This creates "flux tubes" visible in the impedance field
-            threshold = 0.5  # Only show high impedance regions
-            mask = impedance_vals > threshold
+            # Normalize impedance values to 0-1 range
+            max_val = numpy.max(impedance_vals)
+            min_val = numpy.min(impedance_vals)
+            impedance_vals = (impedance_vals - min_val) / (max_val - min_val)
             
-            # Add volume visualization of impedance field
+            # Create multiple isosurfaces to visualize the impedance field at different thresholds
+            # This creates a layered shell effect showing the impedance gradient
+            isovalues = [0.5, 0.65, 0.8, 0.95]
+            
+            # Add the main impedance field volume with radial gradient
             fig.add_trace(go.Volume(
                 x=X.flatten(),
                 y=Y.flatten(),
                 z=Z.flatten(),
                 value=impedance_vals.flatten(),
-                isomin=threshold,
-                isomax=numpy.max(impedance_vals),
-                opacity=0.2,  # Mostly transparent
-                surface_count=15,  # Number of isosurfaces
+                isomin=0.4,  # Show more of the field
+                isomax=0.95,
+                opacity=0.15,  # Mostly transparent
+                surface_count=20,  # More isosurfaces
                 colorscale='Plasma',  # Purplish colorscale
+                showscale=True,  # Show color scale
+                colorbar=dict(
+                    title="Impedance<br>Intensity",
+                    thickness=20,
+                    len=0.5,
+                    y=0.8,
+                    x=0.95,
+                ),
                 caps=dict(x_show=False, y_show=False, z_show=False)  # Hide caps
             ))
             
@@ -1183,73 +1253,263 @@ class UnifiedFieldModel:
                 hoverinfo='text'
             ))
             
-            # Add quantum jumps as advanced path tubes with arc effect
+            # Add flow field visualization to show impedance pathways
+            # This creates a vector field showing the gradient direction of impedance
+            # which helps visualize how quantum jumps follow field lines
+            
+            # Create a sparser grid for flow field arrows
+            flow_res = 6  # Sparse grid for flow field
+            arrow_scale = 0.15  # Scale factor for arrows
+            arrow_width = 3  # Width of arrows
+            
+            # Sample points for flow field
+            flow_x, flow_y, flow_z = [], [], []
+            flow_u, flow_v, flow_w = [], [], []
+            flow_norms = []
+            
+            # Create flux flow field arrows at regular intervals
+            for i in numpy.linspace(-0.8, 0.8, flow_res):
+                for j in numpy.linspace(-0.8, 0.8, flow_res):
+                    for k in numpy.linspace(-0.8, 0.8, flow_res):
+                        # Skip points outside the main field region
+                        r = numpy.sqrt(i**2 + j**2 + k**2)
+                        if r > 0.9:
+                            continue
+                            
+                        # Find nearest grid point in impedance gradient field
+                        ii = int((i + 1) / 2 * (vis_res-1))
+                        jj = int((j + 1) / 2 * (vis_res-1))
+                        kk = int((k + 1) / 2 * (vis_res-1))
+                        
+                        # Get gradient components
+                        u = impedance_grad_x[ii, jj, kk]
+                        v = impedance_grad_y[ii, jj, kk]
+                        w = impedance_grad_z[ii, jj, kk]
+                        
+                        # Calculate vector magnitude
+                        mag = numpy.sqrt(u**2 + v**2 + w**2)
+                        
+                        # Skip very weak vectors
+                        if mag < 0.1:
+                            continue
+                            
+                        # Normalize and scale
+                        u = u / mag * arrow_scale
+                        v = v / mag * arrow_scale
+                        w = w / mag * arrow_scale
+                        
+                        # Add to flow field data
+                        flow_x.append(float(i))
+                        flow_y.append(float(j))
+                        flow_z.append(float(k))
+                        flow_u.append(float(u))
+                        flow_v.append(float(v))
+                        flow_w.append(float(w))
+                        flow_norms.append(float(mag))
+                        
+            # Add flow field as arrows
+            fig.add_trace(go.Cone(
+                x=flow_x,
+                y=flow_y,
+                z=flow_z,
+                u=flow_u,
+                v=flow_v,
+                w=flow_w,
+                colorscale='Viridis',
+                colorbar=dict(
+                    title="Field<br>Strength",
+                    thickness=20,
+                    len=0.5,
+                    y=0.8,
+                    x=0.85,
+                ),
+                showscale=False,  # Hide second colorbar
+                sizemode="absolute",
+                sizeref=arrow_scale * 1.5,  # Controls arrow size
+                anchor="tail",
+                name="Impedance Flow Field"
+            ))
+            
+            # Add quantum jumps with advanced effects to show interaction with impedance field
             for i in range(len(self.jump_from)):
                 from_idx = self.jump_from[i]
                 to_idx = self.jump_to[i]
                 prob = self.jump_probs[i]
                 
-                # Create an arc effect to visualize quantum tunneling
-                # This makes the path bend slightly upward to show "tunneling" through space
+                # Create an arc effect to visualize quantum tunneling through impedance field
                 x0, y0, z0 = x_list[from_idx], y_list[from_idx], z_list[from_idx]
                 x1, y1, z1 = x_list[to_idx], y_list[to_idx], z_list[to_idx]
                 
-                # Calculate mid-point with elevation
-                mid_x = (x0 + x1) / 2
-                mid_y = (y0 + y1) / 2
-                mid_z = (z0 + z1) / 2
+                # Calculate jump vector
+                jump_vec_x = x1 - x0
+                jump_vec_y = y1 - y0
+                jump_vec_z = z1 - z0
                 
-                # Arc height is proportional to distance and inverse to probability
-                # (higher probability = more direct path)
-                dist = numpy.sqrt((x1-x0)**2 + (y1-y0)**2 + (z1-z0)**2)
-                arc_height = 0.2 * dist * (1 - prob * 0.8)
+                # Calculate distance
+                dist = numpy.sqrt(jump_vec_x**2 + jump_vec_y**2 + jump_vec_z**2)
                 
-                # Create control points for a Bezier curve (elevated midpoint)
-                ctrl_x = mid_x 
-                ctrl_y = mid_y
-                ctrl_z = mid_z + arc_height
-                
-                # More points for smoother curve
-                line_x = []
-                line_y = []
-                line_z = []
-                
-                # Create a curved path using quadratic Bezier
-                for t in numpy.linspace(0, 1, 30):
-                    # Quadratic Bezier curve formula
-                    # B(t) = (1-t)²P₀ + 2(1-t)tP₁ + t²P₂
-                    # where P₀ is start, P₁ is control point, P₂ is end
-                    bez_x = (1-t)**2 * x0 + 2*(1-t)*t * ctrl_x + t**2 * x1
-                    bez_y = (1-t)**2 * y0 + 2*(1-t)*t * ctrl_y + t**2 * y1
-                    bez_z = (1-t)**2 * z0 + 2*(1-t)*t * ctrl_z + t**2 * z1
+                # For longer jumps, create multiple control points to show field influence
+                # This creates a more dynamic path that appears to follow the impedance field
+                if dist > 0.5:
+                    # Use multiple control points for longer jumps to show field influence
+                    num_ctrl_points = 3
+                    ctrl_points_x = []
+                    ctrl_points_y = []
+                    ctrl_points_z = []
                     
-                    # Skip some points to create dotted or dashed effect based on probability
-                    # Higher probability = more solid line
-                    if prob < 0.5 and t % 0.1 < 0.05:
-                        continue
+                    # Create control points with field-influenced deflection
+                    for j in range(num_ctrl_points):
+                        # Base position along the path
+                        t = (j + 1) / (num_ctrl_points + 1)
+                        base_x = x0 + t * jump_vec_x
+                        base_y = y0 + t * jump_vec_y
+                        base_z = z0 + t * jump_vec_z
                         
-                    line_x.append(float(bez_x))
-                    line_y.append(float(bez_y))
-                    line_z.append(float(bez_z))
+                        # Add field-influenced deflection
+                        # Find nearest grid point to get field direction
+                        ii = int((base_x + 1) / 2 * (vis_res-1))
+                        jj = int((base_y + 1) / 2 * (vis_res-1))
+                        kk = int((base_z + 1) / 2 * (vis_res-1))
+                        
+                        # Ensure valid indices
+                        ii = min(max(0, ii), vis_res-1)
+                        jj = min(max(0, jj), vis_res-1)
+                        kk = min(max(0, kk), vis_res-1)
+                        
+                        # Get field direction at this point
+                        field_x = impedance_grad_x[ii, jj, kk]
+                        field_y = impedance_grad_y[ii, jj, kk]
+                        field_z = impedance_grad_z[ii, jj, kk]
+                        
+                        # Create a deflection proportional to field strength and perpendicular to jump
+                        # This creates a curved path that appears to follow field lines
+                        deflection = 0.15 * (1 - prob * 0.6)  # Lower probability = more field influence
+                        
+                        # Add primary deflection along field direction
+                        ctrl_x = base_x + deflection * field_x
+                        ctrl_y = base_y + deflection * field_y
+                        ctrl_z = base_z + deflection * field_z
+                        
+                        # Add vertical component for tunneling visualization
+                        arc_height = 0.15 * dist * (1 - prob * 0.7) * numpy.sin(numpy.pi * t)
+                        ctrl_z += arc_height
+                        
+                        ctrl_points_x.append(ctrl_x)
+                        ctrl_points_y.append(ctrl_y)
+                        ctrl_points_z.append(ctrl_z)
+                    
+                    # Create a smooth path with multiple control points using spline interpolation
+                    # Combine start, control points, and end points
+                    path_x = [x0] + ctrl_points_x + [x1]
+                    path_y = [y0] + ctrl_points_y + [y1]
+                    path_z = [z0] + ctrl_points_z + [z1]
+                    
+                    # Create a finer interpolation for the path
+                    t_fine = numpy.linspace(0, 1, 50)
+                    line_x = []
+                    line_y = []
+                    line_z = []
+                    
+                    # Create a smooth curve through the points
+                    # We'll use a simplified spline interpolation
+                    for t in t_fine:
+                        # Find segment
+                        n = len(path_x) - 1
+                        segment = min(int(t * n), n-1)
+                        local_t = (t * n) - segment
+                        
+                        # Hermite cubic interpolation for smoothness
+                        h1 = 2*local_t**3 - 3*local_t**2 + 1
+                        h2 = -2*local_t**3 + 3*local_t**2
+                        h3 = local_t**3 - 2*local_t**2 + local_t
+                        h4 = local_t**3 - local_t**2
+                        
+                        # Tangent approximation
+                        if segment > 0:
+                            m1x = (path_x[segment+1] - path_x[segment-1]) / 2
+                            m1y = (path_y[segment+1] - path_y[segment-1]) / 2
+                            m1z = (path_z[segment+1] - path_z[segment-1]) / 2
+                        else:
+                            m1x = path_x[segment+1] - path_x[segment]
+                            m1y = path_y[segment+1] - path_y[segment]
+                            m1z = path_z[segment+1] - path_z[segment]
+                            
+                        if segment < n-1:
+                            m2x = (path_x[segment+2] - path_x[segment]) / 2
+                            m2y = (path_y[segment+2] - path_y[segment]) / 2
+                            m2z = (path_z[segment+2] - path_z[segment]) / 2
+                        else:
+                            m2x = path_x[segment+1] - path_x[segment]
+                            m2y = path_y[segment+1] - path_y[segment]
+                            m2z = path_z[segment+1] - path_z[segment]
+                        
+                        # Interpolated point
+                        x = h1*path_x[segment] + h2*path_x[segment+1] + h3*m1x + h4*m2x
+                        y = h1*path_y[segment] + h2*path_y[segment+1] + h3*m1y + h4*m2y
+                        z = h1*path_z[segment] + h2*path_z[segment+1] + h3*m1z + h4*m2z
+                        
+                        # Skip some points for low probability jumps to create dotted effect
+                        if prob < 0.5 and t * 20 % 1 < 0.5:
+                            continue
+                            
+                        line_x.append(float(x))
+                        line_y.append(float(y))
+                        line_z.append(float(z))
+                    
+                else:
+                    # For shorter jumps, use simpler arc effect
+                    # Calculate mid-point with elevation
+                    mid_x = (x0 + x1) / 2
+                    mid_y = (y0 + y1) / 2
+                    mid_z = (z0 + z1) / 2
+                    
+                    # Arc height is proportional to distance and inverse to probability
+                    arc_height = 0.2 * dist * (1 - prob * 0.8)
+                    
+                    # Create control point for Bezier curve (elevated midpoint)
+                    ctrl_x = mid_x 
+                    ctrl_y = mid_y
+                    ctrl_z = mid_z + arc_height
+                    
+                    # More points for smoother curve
+                    line_x = []
+                    line_y = []
+                    line_z = []
+                    
+                    # Create a curved path using quadratic Bezier
+                    for t in numpy.linspace(0, 1, 30):
+                        # Quadratic Bezier curve formula
+                        bez_x = (1-t)**2 * x0 + 2*(1-t)*t * ctrl_x + t**2 * x1
+                        bez_y = (1-t)**2 * y0 + 2*(1-t)*t * ctrl_y + t**2 * y1
+                        bez_z = (1-t)**2 * z0 + 2*(1-t)*t * ctrl_z + t**2 * z1
+                        
+                        # Skip some points to create dotted effect for low probability jumps
+                        if prob < 0.5 and t % 0.1 < 0.05:
+                            continue
+                            
+                        line_x.append(float(bez_x))
+                        line_y.append(float(bez_y))
+                        line_z.append(float(bez_z))
                 
                 # Calculate width based on probability (higher prob = wider tube)
-                line_width = 3 + prob * 4
+                line_width = 4 + prob * 5
                 
-                # Calculate color based on probability
-                # Higher probability = brighter and more solid
-                opacity = 0.3 + prob * 0.7  # Higher probability = more opaque
-                hue = int(240 - prob * 140)  # Purple (240) to blue-green (100)
+                # Calculate color based on probability with improved color scheme
+                # Higher probability = brighter and more vibrant
+                opacity = 0.4 + prob * 0.6  # Higher probability = more opaque
                 
-                # Convert HSL to RGB (approximation)
-                # For simplicity we're using predefined colors
+                # Use a better color scheme to highlight different probability ranges
                 if prob > 0.7:
-                    color = f'rgba(180, 100, 255, {opacity})'  # Purple for high prob
+                    # High probability jumps - magenta/purple
+                    color = f'rgba(220, 60, 240, {opacity})'
                 elif prob > 0.4:
-                    color = f'rgba(100, 140, 255, {opacity})'  # Blue for medium prob
+                    # Medium probability jumps - blue
+                    color = f'rgba(80, 120, 240, {opacity})'
                 else:
-                    color = f'rgba(100, 200, 255, {opacity})'  # Light blue for low prob
+                    # Low probability jumps - cyan
+                    color = f'rgba(40, 180, 240, {opacity})'
                 
-                # Add the jump path (tube-like appearance)
+                # Add the jump path (tube-like appearance with glow effect)
                 fig.add_trace(go.Scatter3d(
                     x=line_x, y=line_y, z=line_z,
                     mode='lines',
@@ -1258,22 +1518,49 @@ class UnifiedFieldModel:
                         color=color,
                     ),
                     name=f'Quantum Jump: {prob:.2f}',
-                    showlegend=(i < 5),  # Only show legend for first few jumps to avoid clutter
+                    showlegend=(i < 5),  # Only show legend for first few jumps
                     hoverinfo='name',
                 ))
                 
-                # Add small marker at the midpoint to emphasize tunneling point
-                fig.add_trace(go.Scatter3d(
-                    x=[ctrl_x], y=[ctrl_y], z=[ctrl_z],
-                    mode='markers',
-                    marker=dict(
-                        size=5,
-                        color=color,
-                        symbol='diamond',
-                    ),
-                    opacity=opacity,
-                    showlegend=False
-                ))
+                # Add "quantum tunneling points" at key locations along the jump
+                # For longer paths, add multiple points
+                if dist > 0.5 and 'ctrl_points_x' in locals() and len(ctrl_points_x) > 0:
+                    for j in range(len(ctrl_points_x)):
+                        fig.add_trace(go.Scatter3d(
+                            x=[ctrl_points_x[j]], 
+                            y=[ctrl_points_y[j]], 
+                            z=[ctrl_points_z[j]],
+                            mode='markers',
+                            marker=dict(
+                                size=6,
+                                color=color,
+                                symbol='diamond',
+                                line=dict(color='white', width=1)
+                            ),
+                            opacity=opacity + 0.1,
+                            showlegend=False
+                        ))
+                else:
+                    # Make sure these variables are defined for shorter jumps or if ctrl_points are not created
+                    if not 'mid_x' in locals():
+                        mid_x = (x0 + x1) / 2
+                        mid_y = (y0 + y1) / 2
+                        mid_z = (z0 + z1) / 2
+                        arc_height = 0.2 * dist * (1 - prob * 0.8)
+                        
+                    # Add single tunneling point for shorter jumps
+                    fig.add_trace(go.Scatter3d(
+                        x=[mid_x], y=[mid_y], z=[mid_z + arc_height],
+                        mode='markers',
+                        marker=dict(
+                            size=7,
+                            color=color,
+                            symbol='diamond',
+                            line=dict(color='white', width=1)
+                        ),
+                        opacity=opacity + 0.1,
+                        showlegend=False
+                    ))
             
             # Update layout with improved styling
             fig.update_layout(
