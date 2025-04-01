@@ -1180,9 +1180,10 @@ class UnifiedFieldModel:
                             theta = numpy.arctan2(y, x)  # Azimuthal angle
                             phi = numpy.arccos(z / (r + 1e-10))  # Polar angle
                             
-                        # Smoother tube patterns without sharp spikes
+                        # Create a smoothly varying field with no spikes
+                        # Remove directional sine/cosine functions that create the spike pattern
                         tube_strength = 0.3 * numpy.exp(-1.5 * r) * (
-                            0.7 + 0.3 * numpy.sin(4 * theta)**2 * numpy.cos(3 * phi)**2
+                            0.9 + 0.1 * numpy.sin(theta)**2
                         ) if r > 0.1 else 0
                         
                         # Combine effects
@@ -1203,16 +1204,16 @@ class UnifiedFieldModel:
             # This creates a layered shell effect showing the impedance gradient
             isovalues = [0.5, 0.65, 0.8, 0.95]
             
-            # Add the main impedance field volume with radial gradient
+            # Add the main impedance field volume with a wider range (expands the rendered volume)
             fig.add_trace(go.Volume(
                 x=X.flatten(),
                 y=Y.flatten(),
                 z=Z.flatten(),
                 value=impedance_vals.flatten(),
-                isomin=0.4,  # Show more of the field
-                isomax=0.95,
-                opacity=0.15,  # Mostly transparent
-                surface_count=20,  # More isosurfaces
+                isomin=0.25,  # Lower threshold to show more of the field
+                isomax=0.98,  # Higher max to include more of the field
+                opacity=0.2,  # Slightly more opaque
+                surface_count=25,  # More isosurfaces for smoother field
                 colorscale='Plasma',  # Purplish colorscale
                 showscale=True,  # Show color scale
                 colorbar=dict(
