@@ -871,7 +871,7 @@ def render_unified_field_model():
     
     with col2:
         # Display conceptual diagram of the unified field model
-        st.image("attached_assets/image_1743528497356.png", caption="Unified Field Conceptual Diagram", use_container_width=True)
+        st.image("attached_assets/image_1743533613000.png", caption="Unified Field Conceptual Diagram", use_container_width=True)
     
     # Initialize model
     if 'unified_model' not in st.session_state:
@@ -944,7 +944,7 @@ def render_unified_field_model():
             """)
             
             # Add image of mathematical concepts
-            st.image("attached_assets/image_1743529636837.png", caption="Mathematical Principles: Impedance Networks & Wormhole Formation", use_container_width=True)
+            st.image("attached_assets/image_1743533651897.png", caption="Mathematical Principles: Holographic & Byzantine Integration", use_container_width=True)
         
         # Validation section
         st.subheader("Mathematical Validation")
@@ -1464,7 +1464,7 @@ def render_unified_field_model():
         
         with byzantine_col2:
             # Add diagram showing Byzantine consensus
-            st.image("attached_assets/image_1743528497356.png", caption="Byzantine Consensus in Impedance Networks", use_container_width=True)
+            st.image("attached_assets/image_1743533664709.png", caption="Byzantine Consensus in Impedance Networks", use_container_width=True)
             
             # Add explanation of the Byzantine algorithm
             st.markdown("""
@@ -1492,7 +1492,7 @@ def render_unified_field_model():
     
     with integration_col1:
         # Add diagram showing system integration
-        st.image("attached_assets/image_1743529636837.png", caption="Unified Field Integration with AI Symphony Conductor", use_container_width=True)
+        st.image("attached_assets/image_1743533664709.png", caption="Unified Field Integration with AI Symphony Conductor", use_container_width=True)
     
     with integration_col2:
         st.markdown("""
