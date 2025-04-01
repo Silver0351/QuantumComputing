@@ -584,7 +584,8 @@ def create_tensor_structure_visualization(nodes, connections):
     edge_trace = go.Scatter3d(
         x=edge_x, y=edge_y, z=edge_z,
         mode='lines',
-        line=dict(color='rgba(150,150,150,0.2)', width=1),
+        line=dict(color='rgb(150,150,150)', width=1),
+        opacity=0.2,
         hoverinfo='none',
         name='Connections'
     )
@@ -596,7 +597,8 @@ def create_tensor_structure_visualization(nodes, connections):
         corridor_trace = go.Scatter3d(
             x=corridor_x, y=corridor_y, z=corridor_z,
             mode='lines',
-            line=dict(color='rgba(0,255,0,0.7)', width=4),
+            line=dict(color='rgb(0,255,0)', width=4),
+            opacity=0.7,
             hoverinfo='text',
             hovertext='Ecka Corridor: High-bandwidth transfer path',
             name='Ecka Corridors'
@@ -1581,7 +1583,8 @@ def render_implementation_strategy():
                             x=[props1['pos'][0], props2['pos'][0]],
                             y=[props1['pos'][1], props2['pos'][1]],
                             mode='lines',
-                            line=dict(color='rgba(150,150,150,0.5)', width=1),
+                            line=dict(color='rgb(150,150,150)', width=1),
+                            opacity=0.5,
                             hoverinfo='none',
                             showlegend=False
                         ))
