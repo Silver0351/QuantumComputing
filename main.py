@@ -190,7 +190,9 @@ def render_home():
     Our latest development extends this architecture with **Quantum-Hybrid Integration** capabilities, creating a 
     bridge between classical computing and actual quantum hardware. This integration leverages our existing 
     tonal communication methods and translation frameworks to establish a seamless pathway for deploying computation 
-    across both paradigms.
+    across both paradigms. The innovative tandem Hohmann transfer orbit multiplex approach creates "computational 
+    entanglement" between quantum and classical systems, allowing optimizations to propagate bidirectionally and 
+    enabling synchronized algorithmic evolution across both computing environments.
     """)
     
     # Practical applications section
@@ -335,7 +337,7 @@ def main():
             st.sidebar.info("NEW! Explore our development roadmap with current implementations and future directions!")
         if st.sidebar.button("🔄 Quantum-Hybrid Integration", key="nav_quantum_hybrid"):
             st.session_state.active_tab = "Quantum-Hybrid Integration"
-            st.sidebar.info("NEW! Explore the bridge between classical and quantum computing paradigms!")
+            st.sidebar.info("NEW! Explore the bridge between classical and quantum computing paradigms with tandem Hohmann transfer orbit optimization!")
         if st.sidebar.button("⬇️ Downloads", key="nav_downloads"):
             st.session_state.active_tab = "Downloads"
 
