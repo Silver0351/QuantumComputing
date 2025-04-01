@@ -1174,14 +1174,13 @@ class UnifiedFieldModel:
                         # Create high impedance core with radial gradient
                         core_strength = 0.9 * numpy.exp(-2.5 * r)
                         
-                        # Create radiating tubes from the core
-                        # Calculate the angles for smoother field
-                        theta = numpy.arctan2(y, x)  # Azimuthal angle
-                        phi = numpy.arccos(z / (r + 1e-10))  # Polar angle
+                        # Create a completely smooth spherical field
+                        # No angular components that could create spikes
+                        tube_strength = 0.4 * numpy.exp(-r) if r > 0.05 else 0.2
                         
-                        # Create a completely smooth field with no directional spikes
-                        # Use a simple radial function without angular components
-                        tube_strength = 0.3 * numpy.exp(-1.5 * r) if r > 0.1 else 0
+                        # Apply a gentle spherical smoothing factor to avoid sharp transitions
+                        smoothing_factor = numpy.exp(-r * 0.8)
+                        tube_strength *= smoothing_factor
                         
                         # Combine effects
                         impedance_vals[i, j, k] = float(base_impedance + core_strength + tube_strength)
@@ -1201,16 +1200,16 @@ class UnifiedFieldModel:
             # This creates a layered shell effect showing the impedance gradient
             isovalues = [0.5, 0.65, 0.8, 0.95]
             
-            # Add a more comprehensive impedance field volume with wide parameters
+            # Add a maximally expanded impedance field volume that encompasses everything
             fig.add_trace(go.Volume(
                 x=X.flatten(),
                 y=Y.flatten(),
                 z=Z.flatten(),
                 value=impedance_vals.flatten(),
-                isomin=0.15,  # Much lower threshold to show more of the field
-                isomax=0.85,  # Lower maximum to get more uniform distribution
-                opacity=0.3,  # More opaque for better visibility
-                surface_count=30,  # More isosurfaces for smoother field
+                isomin=0.05,  # Extremely low threshold to show most of the field volume
+                isomax=0.75,  # Lower maximum for a more uniform, expanded field
+                opacity=0.35,  # Slightly more opaque for better visibility
+                surface_count=35,  # More isosurfaces for a smoother gradient
                 colorscale='Plasma',  # Purplish colorscale
                 showscale=True,  # Show color scale
                 colorbar=dict(
@@ -1257,78 +1256,8 @@ class UnifiedFieldModel:
             # This creates a vector field showing the gradient direction of impedance
             # which helps visualize how quantum jumps follow field lines
             
-            # Create a sparser grid for flow field arrows
-            flow_res = 6  # Sparse grid for flow field
-            arrow_scale = 0.15  # Scale factor for arrows
-            arrow_width = 3  # Width of arrows
-            
-            # Sample points for flow field
-            flow_x, flow_y, flow_z = [], [], []
-            flow_u, flow_v, flow_w = [], [], []
-            flow_norms = []
-            
-            # Create flux flow field arrows at regular intervals
-            for i in numpy.linspace(-0.8, 0.8, flow_res):
-                for j in numpy.linspace(-0.8, 0.8, flow_res):
-                    for k in numpy.linspace(-0.8, 0.8, flow_res):
-                        # Skip points outside the main field region
-                        r = numpy.sqrt(i**2 + j**2 + k**2)
-                        if r > 0.9:
-                            continue
-                            
-                        # Find nearest grid point in impedance gradient field
-                        ii = int((i + 1) / 2 * (vis_res-1))
-                        jj = int((j + 1) / 2 * (vis_res-1))
-                        kk = int((k + 1) / 2 * (vis_res-1))
-                        
-                        # Get gradient components
-                        u = impedance_grad_x[ii, jj, kk]
-                        v = impedance_grad_y[ii, jj, kk]
-                        w = impedance_grad_z[ii, jj, kk]
-                        
-                        # Calculate vector magnitude
-                        mag = numpy.sqrt(u**2 + v**2 + w**2)
-                        
-                        # Skip very weak vectors
-                        if mag < 0.1:
-                            continue
-                            
-                        # Normalize and scale
-                        u = u / mag * arrow_scale
-                        v = v / mag * arrow_scale
-                        w = w / mag * arrow_scale
-                        
-                        # Add to flow field data
-                        flow_x.append(float(i))
-                        flow_y.append(float(j))
-                        flow_z.append(float(k))
-                        flow_u.append(float(u))
-                        flow_v.append(float(v))
-                        flow_w.append(float(w))
-                        flow_norms.append(float(mag))
-                        
-            # Add flow field as arrows
-            fig.add_trace(go.Cone(
-                x=flow_x,
-                y=flow_y,
-                z=flow_z,
-                u=flow_u,
-                v=flow_v,
-                w=flow_w,
-                colorscale='Viridis',
-                colorbar=dict(
-                    title="Field<br>Strength",
-                    thickness=20,
-                    len=0.5,
-                    y=0.8,
-                    x=0.85,
-                ),
-                showscale=False,  # Hide second colorbar
-                sizemode="absolute",
-                sizeref=arrow_scale * 1.5,  # Controls arrow size
-                anchor="tail",
-                name="Impedance Flow Field"
-            ))
+            # We're omitting the flow field arrows (cones) to avoid rendering issues
+            # Gradient calculation is still used for jump path curvature
             
             # Add quantum jumps with advanced effects to show interaction with impedance field
             for i in range(len(self.jump_from)):
