@@ -810,8 +810,8 @@ Root:      3  6  9  3  6  9  3  6  9  3  6  9  3  6  9  3  6  9  3  6  9  3  6  
         st.markdown("""
         ### Base-11 Harmonic Transition Pathways
         
-        The structure implements base-11 transition pathways between nodes, creating "Hohmann
-        transfer orbits" that enable stable, coherent transitions between different harmonic states.
+        The structure implements base-11 transition pathways between nodes, creating 'Hohmann
+        transfer orbits' that enable stable, coherent transitions between different harmonic states.
         """)
         
         # Create visualization of base-11 transition patterns
