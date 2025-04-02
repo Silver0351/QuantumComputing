@@ -810,8 +810,11 @@ Root:      3  6  9  3  6  9  3  6  9  3  6  9  3  6  9  3  6  9  3  6  9  3  6  
         st.markdown("""
         ### Base-11 Harmonic Transition Pathways
         
-        The structure implements base-11 transition pathways between nodes, creating 'Hohmann
-        transfer orbits' that enable stable, coherent transitions between different harmonic states.
+        The structure implements base-11 transition pathways between nodes, creating special
+        transfer orbits that enable stable, coherent transitions between different harmonic states.
+        """)
+        ### Base-11 Harmonic Transition Pathways
+        
         """)
         
         # Create visualization of base-11 transition patterns
@@ -2555,7 +2558,7 @@ def render_harmonic_tensor_structure():
        throughout the network structure.
        
     2. **Base-11 Harmonic Transition System**
-       The corridor pathways implement our base-11 transition system, creating Hohmann transfer
+       The corridor pathways implement our base-11 transition system, creating special transfer
        orbits between domains that minimize energy expenditure while maximizing information transfer.
        
     3. **Dual Numerological Matrix**
