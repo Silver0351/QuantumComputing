@@ -411,7 +411,7 @@ def render_current_implementations():
             This implementation includes comprehensive mathematical proofs and performance optimizations, ensuring
             calculations are pre-computed and cached for optimal system performance while maintaining mathematical validity.
             """,
-            "status": "completed"
+            "status": "100% complete"
         },
         {
             "title": "AI-Driven Symphony Conductor for Quantum-Hybrid Integration",
@@ -529,8 +529,45 @@ def render_current_implementations():
             st.markdown(f"**Target Completion:** {implementation['target']}")
         
         with col2:
-            # Calculate a random progress percentage between 15% and 65%
-            progress_pct = 15 + (i * 12)
+            # Extract progress percentage from status field
+            status_text = implementation.get('status', '').lower()
+            progress_pct = 0
+            
+            # Handle different status format variations
+            if "complete" in status_text and "%" in status_text:
+                # Extract percentage from strings like "70% complete"
+                progress_pct = int(status_text.split('%')[0].strip())
+            elif "complete" in status_text and "%" not in status_text:
+                # For status like "completed"
+                progress_pct = 100
+            elif "prototype" in status_text and "initial" in status_text:
+                # For initial prototype stages
+                progress_pct = 45
+            elif "prototype" in status_text:
+                # For general prototype implementation
+                progress_pct = 60
+            elif "core algorithms" in status_text:
+                # For core algorithm implementation
+                progress_pct = 55
+            elif "beginning" in status_text or "design" in status_text:
+                # For early stages
+                progress_pct = 20
+            elif "theoretical" in status_text:
+                # For theoretical models complete
+                progress_pct = 30
+            elif "implementation" in status_text:
+                # For implementation phase without specific percentage
+                progress_pct = 40
+            elif status_text == "current":
+                # For current status
+                progress_pct = 65
+            elif status_text == "future":
+                # For future status
+                progress_pct = 10
+            else:
+                # Fallback: use the old calculation method
+                progress_pct = 15 + (i * 12)
+                
             st.progress(progress_pct/100, text=f"Progress: {progress_pct}%")
         
         st.markdown(implementation["description"])
