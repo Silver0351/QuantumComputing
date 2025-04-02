@@ -133,18 +133,24 @@ def render_integrated_tensor_vortex():
         
         # Content from the original component, streamlined for integration
         with sub_tabs[0]:
-            st.markdown("""
-            ### Vortex Mathematics Pattern
+            col1, col2 = st.columns([1, 1])
             
-            The harmonic tensor structure is built upon the 3-6-9 vortex mathematics pattern discovered by Nikola Tesla.
-            This pattern creates a mathematically stable foundation for all tensor operations.
+            with col1:
+                st.markdown("""
+                ### Vortex Mathematics Pattern
+                
+                The harmonic tensor structure is built upon the 3-6-9 vortex mathematics pattern discovered by Nikola Tesla.
+                This pattern creates a mathematically stable foundation for all tensor operations.
+                
+                - The pattern reveals that all numbers reduce to a 24-position cycle
+                - Numbers 3, 6, and 9 form the framework of reality
+                - All other numbers oscillate in predictable patterns
+                
+                The 3-6-9 pattern creates a perfectly balanced energy flow through the tensor structure, enabling mathematical stability and coherence preservation at all levels of the system.
+                """)
             
-            - The pattern reveals that all numbers reduce to a 24-position cycle
-            - Numbers 3, 6, and 9 form the framework of reality
-            - All other numbers oscillate in predictable patterns
-            
-            The 3-6-9 pattern creates a perfectly balanced energy flow through the tensor structure, enabling mathematical stability and coherence preservation at all levels of the system.
-            """)
+            with col2:
+                st.image("attached_assets/image_1743570020314.png", caption="Harmonic Tensor Structure with Ecka Center")
         
         with sub_tabs[1]:
             st.markdown("""
