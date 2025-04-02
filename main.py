@@ -54,6 +54,7 @@ from components.multibase_orchestration import render_multibase_orchestration  #
 from components.quantum_hybrid_integration import render_quantum_hybrid_integration  # Add Quantum-Hybrid Computing Integration component
 from components.unified_field_model import render_unified_field_model  # Add Unified Field Computational Model component
 from components.harmonic_tensor_structure import render_harmonic_tensor_structure  # Add Harmonic Tensor Structure component
+from components.vortex_mathematics import render_vortex_mathematics  # Add detailed 3-6-9 Vortex Mathematics component
 # AI assistant removed per user request
 
 
@@ -372,7 +373,9 @@ def main():
             
         if st.sidebar.button("🧩 Harmonic Tensor Structure", key="nav_harmonic_tensor"):
             st.session_state.active_tab = "Harmonic Tensor Structure"
-            st.sidebar.info("NEW! Self-similar harmonically resonant structure for enhanced tensor flux tunneling with recursive scaling!")
+        if st.sidebar.button("🔮 3-6-9 Vortex Mathematics", key="nav_vortex_math"):
+            st.session_state.active_tab = "Vortex Mathematics"
+            st.sidebar.info("NEW! In-depth exploration of Tesla's 3-6-9 pattern and quantum implications!")
         if st.sidebar.button("⬇️ Downloads", key="nav_downloads"):
             st.session_state.active_tab = "Downloads"
 
@@ -483,6 +486,8 @@ def main():
             render_unified_field_model()
         elif st.session_state.active_tab == "Harmonic Tensor Structure":
             render_harmonic_tensor_structure()
+        elif st.session_state.active_tab == "Vortex Mathematics":
+            render_vortex_mathematics()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
