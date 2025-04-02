@@ -780,3 +780,30 @@ def render_future_directions():
     research domains creates a synergistic effect, where advances in one area accelerate progress 
     in others.
     """)
+    
+    # Impact metrics for future research
+    st.subheader("Projected Impact Metrics")
+    
+    impact_metrics = {
+        "System Metric": ["Coherence Preservation", "Integration Level", "Processing Efficiency", "Computational Density", "Energy Efficiency"],
+        "Current Value": ["99.982%", "99.98%", "97.3%", "4.2 PB/cm²", "0.12 mW/TFLOP"],
+        "Projected Improvement": ["+0.017%", "+0.01%", "+2.5%", "+140%", "-25%"],
+        "Research Domain": ["Quantum-Hybrid Integration", "Cross-Base Integration", "Gradient Optimization", "Holographic Memory", "Neuromorphic Processing"]
+    }
+    
+    impact_df = pd.DataFrame(impact_metrics)
+    
+    # Add colored highlights for improvements
+    def highlight_improvements(val):
+        if "+" in str(val):
+            return 'background-color: rgba(0, 204, 150, 0.2)'
+        elif "-" in str(val) and "Energy" in impact_df["System Metric"][impact_df.index[impact_df["Projected Improvement"] == val][0]]:
+            return 'background-color: rgba(0, 204, 150, 0.2)'
+        else:
+            return ''
+    
+    st.dataframe(
+        impact_df.style.applymap(highlight_improvements, subset=['Projected Improvement']),
+        use_container_width=True,
+        height=225
+    )
