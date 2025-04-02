@@ -699,24 +699,26 @@ def render_resonance_patterns():
         theta = np.linspace(0, 2*np.pi, 24, endpoint=False)
         r = 4
         
-        # Plot connecting lines
+        # Create the circular path first
+        x_circle = r * np.cos(theta)
+        y_circle = r * np.sin(theta)
+        ax.plot(x_circle, y_circle, 'b-', alpha=0.7, linewidth=2)
+        
+        # Prepare 3-6-9 sequence that repeats
+        sequence = [3, 6, 9, 3, 6, 9, 3, 6, 9, 3, 6, 9, 3, 6, 9, 3, 6, 9, 3, 6, 9, 3, 6, 9]
+        
+        # Plot vortex numbers at points around the circle
         for i in range(24):
-            vortex = vortex_pattern(3*(i+1))
-            next_vortex = vortex_pattern(3*((i+1)%24 + 1))
+            x, y = r * np.cos(theta[i]), r * np.sin(theta[i])
             
-            x1, y1 = r * np.cos(theta[i]), r * np.sin(theta[i])
-            x2, y2 = r * np.cos(theta[(i+1)%24]), r * np.sin(theta[(i+1)%24])
-            
-            ax.plot([x1, x2], [y1, y2], 'b-', alpha=0.5)
-            
-            # Plot vortex numbers
-            ax.text(1.1*x1, 1.1*y1, str(vortex), 
-                   fontsize=12, ha='center', va='center',
-                   bbox=dict(facecolor='white', alpha=0.7, edgecolor='none'))
+            # Plot the number
+            ax.text(1.1*x, 1.1*y, str(sequence[i]), 
+                   fontsize=12, ha='center', va='center', 
+                   bbox=dict(facecolor='white', alpha=0.8, edgecolor='none', boxstyle='circle'))
         
         # Plot core
-        ax.add_patch(plt.Circle((0, 0), 0.5, color='red', alpha=0.7))
-        ax.text(0, 0, "3-6-9", fontsize=10, ha='center', va='center', color='white')
+        ax.add_patch(plt.Circle((0, 0), 0.8, color='red', alpha=0.7))
+        ax.text(0, 0, "3-6-9", fontsize=12, ha='center', va='center', color='white')
         
         # Clean up plot
         ax.set_aspect('equal')
