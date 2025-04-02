@@ -84,8 +84,19 @@ def render_integrated_tensor_vortex():
             """)
             
         with col2:
-            st.image("attached_assets/image_1743567269196.png", caption="Integrated Tensor-Vortex System")
-            st.image("attached_assets/image_1743567293984.png", caption="Energy Flow Through Harmonic Shells")
+            st.markdown("""
+            #### Coherence Maximization
+            
+            The combined system achieves exceptional coherence preservation through:
+            
+            1. **Mathematical Resonance**: The tensor nodes resonate at frequencies determined by the 3-6-9 pattern
+            
+            2. **Standing Wave Stability**: The 3-6-9-6-3 infinity loop creates stable standing waves in the tensor structure
+            
+            3. **Self-Similar Scaling**: The golden ratio scaling ensures that operations remain mathematically consistent across all scales
+            
+            4. **24-Position Symmetry**: The 24-position pattern creates perfect mathematical balance in all operations
+            """)
         
         st.markdown("""
         #### Operational Integration
