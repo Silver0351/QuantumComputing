@@ -21,7 +21,12 @@ import math
 PHI = (1 + 5 ** 0.5) / 2  # Golden ratio
 
 def render_harmonic_tensor_structure():
-    """Render the harmonic tensor structure section"""
+    """
+    Primary implementation of the harmonic tensor structure section.
+    
+    This is the main function that renders the harmonic tensor structure
+    section in the application. It's imported and called by main.py.
+    """
     st.header("Self-Similar Harmonic Tensor Structure")
     
     st.markdown("""
@@ -1553,8 +1558,13 @@ def show_tensor_structure():
         creating perfect mathematical self-similarity through the formula: $S(L) = φ^L \\cdot S(0)$
         """)
 
-def render_harmonic_tensor_structure():
-    """Master function to render the complete harmonic tensor structure section"""
+# This is the second implementation of render_harmonic_tensor_structure,
+# which appears to duplicate functionality from the first implementation.
+# To fix this duplication, we're renaming this function but keeping it for reference.
+# The main.py file imports and uses the first implementation.
+
+def render_harmonic_tensor_structure_v2():
+    """Master function to render the complete harmonic tensor structure section (alternate version)"""
     st.title("Quantum Harmonic Tensor Structure")
     
     # Add an overview

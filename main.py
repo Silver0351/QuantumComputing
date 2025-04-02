@@ -55,6 +55,7 @@ from components.quantum_hybrid_integration import render_quantum_hybrid_integrat
 from components.unified_field_model import render_unified_field_model  # Add Unified Field Computational Model component
 from components.harmonic_tensor_structure import render_harmonic_tensor_structure  # Add Harmonic Tensor Structure component
 from components.vortex_mathematics import render_vortex_mathematics  # Add detailed 3-6-9 Vortex Mathematics component
+from components.vortex_mathematics_expanded import render_vortex_mathematics_expanded  # Add expanded vortex mathematics explanations
 # AI assistant removed per user request
 
 
@@ -375,7 +376,10 @@ def main():
             st.session_state.active_tab = "Harmonic Tensor Structure"
         if st.sidebar.button("🔮 3-6-9 Vortex Mathematics", key="nav_tesla_369"):
             st.session_state.active_tab = "Vortex Mathematics"
-            st.sidebar.info("NEW! In-depth exploration of Tesla's 3-6-9 pattern and quantum implications!")
+            st.sidebar.info("In-depth exploration of Tesla's 3-6-9 pattern and quantum implications!")
+        if st.sidebar.button("🔄 Expanded Vortex Mathematics", key="nav_expanded_vortex"):
+            st.session_state.active_tab = "Expanded Vortex Mathematics"
+            st.sidebar.info("NEW! Enhanced explanation of the 3-6-9-6-3 infinity loop system with interactive demonstrations!")
         if st.sidebar.button("⬇️ Downloads", key="nav_downloads"):
             st.session_state.active_tab = "Downloads"
 
@@ -488,6 +492,8 @@ def main():
             render_harmonic_tensor_structure()
         elif st.session_state.active_tab == "Vortex Mathematics":
             render_vortex_mathematics()
+        elif st.session_state.active_tab == "Expanded Vortex Mathematics":
+            render_vortex_mathematics_expanded()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
