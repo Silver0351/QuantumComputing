@@ -20,8 +20,8 @@ def create_python_package():
         # Tetryonic Gradient Matrix for volumetric state space monitoring, Quantum Harmonic Symphony Platform,
         # and Holistic Entanglement Model with 99.997% coherence preservation, AI-Driven Symphony Conductor,
         # Three-tiered architecture for Quantum-Hybrid Computing Integration with Tandem Hohmann Transfer Orbit optimization
-        build_version = "5.0.0" 
-        build_date = "April 1, 2025 (with AI-Driven Symphony Conductor)"
+        build_version = "5.2.0" 
+        build_date = "April 2, 2025 (with Cross-Base Integration, Tandem Data Streaming, and Adaptive Gradient Optimization)"
         with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
             # Add ESP32 benchmark and diagnostic files
             zf.writestr("LilyGoTester.ino", """
@@ -1976,9 +1976,9 @@ def create_windows_package():
     """Creates a Windows package for ESP32 tonal compression benchmarking with Quantum-Tonal Binary Encoding"""
     # Update to latest build version with improved visualization metrics and Quantum Harmonic Symphony Platform
     # Now includes Holistic Entanglement Model with 99.997% coherence preservation, Harmonic Topological Algorithms,
-    # Multi-base Autonomous Orchestration, and AI-Driven Symphony Conductor for Quantum-Hybrid Computing Integration
-    build_version = "5.0.0" 
-    build_date = "April 01, 2025 (with AI-Driven Symphony Conductor)"
+    # Multi-base Autonomous Orchestration, and Cross-Base Integration, Tandem Data Streaming, and Adaptive Gradient Optimization for Quantum-Hybrid Computing Integration
+    build_version = "5.2.0" 
+    build_date = "April 02, 2025 (with Cross-Base Integration, Tandem Data Streaming, and Adaptive Gradient Optimization)"
     try:
         buffer = io.BytesIO()
         with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
@@ -5026,9 +5026,9 @@ def create_iso_package():
     """Creates a bootable ISO image with enhanced quantum platform"""
     # Update to latest build version with improved visualization metrics and Quantum Harmonic Symphony Platform
     # Now includes Holistic Entanglement Model with 99.997% coherence preservation, Harmonic Topological Algorithms,
-    # Multi-base Autonomous Orchestration, and AI-Driven Symphony Conductor for Quantum-Hybrid Computing Integration
-    build_version = "5.0.0" 
-    build_date = "April 01, 2025 (with AI-Driven Symphony Conductor)"
+    # Multi-base Autonomous Orchestration, and Cross-Base Integration, Tandem Data Streaming, and Adaptive Gradient Optimization for Quantum-Hybrid Computing Integration
+    build_version = "5.2.0" 
+    build_date = "April 02, 2025 (with Cross-Base Integration, Tandem Data Streaming, and Adaptive Gradient Optimization)"
     try:
         buffer = io.BytesIO()
         with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
@@ -5110,8 +5110,8 @@ components:
 def render_downloads_section():
     """Render the downloads page with enhanced security integration"""
     # Use the same build date across the entire section - updated with latest features
-    build_version = "5.1.0"
-    build_date = "April 2, 2025 (with Dual Navigation System & Quantum Flux Jumps)"
+    build_version = "5.2.0"
+    build_date = "April 2, 2025 (with Cross-Base Integration, Tandem Data Streaming, and Adaptive Gradient Optimization)"
     
     st.title("📥 Secure Downloads")
     
