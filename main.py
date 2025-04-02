@@ -311,6 +311,11 @@ def main():
             st.sidebar.info("NEW! Explore how musical frequencies map to colors in our quantum encoding system!")
         if st.sidebar.button("📐 Vortex Math Analysis", key="nav_vortex_math_framework"):
             st.session_state.active_tab = "Vortex Math Framework"
+        if st.sidebar.button("🔢 Vortex Mathematics", key="nav_vortex_math"):
+            st.session_state.active_tab = "Vortex Mathematics"
+            st.sidebar.info("Explore the foundational 3-6-9 vortex mathematics principles with interactive demonstrations!")
+        if st.sidebar.button("🔄 Expanded Vortex Mathematics", key="nav_vortex_math_expanded"):
+            st.session_state.active_tab = "Expanded Vortex Mathematics"
             st.sidebar.info("NEW! Discover how vortex mathematics creates stable quantum coherence through sheathed multiplexing!")
         if st.sidebar.button("🎼 Musical Theory Framework", key="nav_musical_theory"):
             st.session_state.active_tab = "Musical Theory Framework"
