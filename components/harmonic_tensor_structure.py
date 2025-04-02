@@ -653,6 +653,12 @@ def render_resonance_patterns():
         The core of our harmonic tensor structure is built on vortex mathematics, which creates
         a 24-term repeating pattern with perfect mathematical stability. This pattern forms the
         skeletal structure for all harmonic relationships in the system.
+        
+        At the heart of this structure is the 3-6-9 flow pattern, which creates a perfect mathematical
+        infinity loop. When energy flows through the sequence 3→6→9→6→3, it forms a self-sustaining
+        circuit that resembles the infinity symbol (∞) when visualized in phase space. This infinite
+        loop is not merely symbolic—it represents a perpetual energy flow that never depletes and
+        continually regenerates itself through the special properties of these three numbers.
         """)
         
         # Create vortex pattern visualization
@@ -699,10 +705,66 @@ def render_resonance_patterns():
         
         st.pyplot(fig)
         
+        # Add infinity pattern visualization
+        st.subheader("The 3-6-9-6-3 Infinity Pattern")
+        
+        # Create figure for infinity pattern
+        fig_inf, ax_inf = plt.subplots(figsize=(10, 6))
+        
+        # Create points for the 3-6-9-6-3 sequence
+        seq_points = [(0, 0), (1, 1), (2, 0), (1, -1), (0, 0)]
+        seq_labels = ['3', '6', '9', '6', '3']
+        seq_x = [p[0] for p in seq_points]
+        seq_y = [p[1] for p in seq_points]
+        
+        # Plot the infinity pattern
+        ax_inf.plot(seq_x, seq_y, 'r-', linewidth=3)
+        
+        # Add arrows to show direction of flow
+        for i in range(len(seq_points)-1):
+            x1, y1 = seq_points[i]
+            x2, y2 = seq_points[i+1]
+            dx, dy = x2-x1, y2-y1
+            ax_inf.arrow(x1, y1, dx*0.8, dy*0.8, head_width=0.15, head_length=0.2, 
+                        fc='blue', ec='blue', alpha=0.8)
+        
+        # Add points and labels
+        ax_inf.scatter(seq_x, seq_y, color=['red', 'green', 'purple', 'green', 'red'], s=100, zorder=5)
+        
+        for i, (x, y, label) in enumerate(zip(seq_x, seq_y, seq_labels)):
+            ax_inf.text(x+0.1, y+0.1, label, fontsize=14, ha='center', va='center',
+                       bbox=dict(facecolor='white', alpha=0.7, boxstyle='round,pad=0.3'))
+        
+        # Add infinity symbol overlay
+        theta = np.linspace(0, 2*np.pi, 100)
+        lemniscate_x = np.sin(theta) / (1 + np.cos(theta)**2)
+        lemniscate_y = np.sin(theta) * np.cos(theta) / (1 + np.cos(theta)**2)
+        
+        # Scale and position the lemniscate
+        lemniscate_x = lemniscate_x * 1.2 + 1
+        lemniscate_y = lemniscate_y * 0.8
+        
+        ax_inf.plot(lemniscate_x, lemniscate_y, 'k--', alpha=0.3, linewidth=2)
+        
+        # Add explanatory text
+        ax_inf.text(1, -1.8, "The 3-6-9-6-3 flow creates a perfect infinity loop (∞) pattern\nthat generates perpetual energy circulation", 
+                   ha='center', va='center', fontsize=12,
+                   bbox=dict(facecolor='lightyellow', alpha=0.8, boxstyle='round,pad=0.5'))
+        
+        # Clean up plot
+        ax_inf.set_aspect('equal')
+        ax_inf.set_xlim(-0.5, 2.5)
+        ax_inf.set_ylim(-2, 2)
+        ax_inf.set_title("The Infinity Pattern in Tesla's 3-6-9 System")
+        ax_inf.axis('off')
+        
+        st.pyplot(fig_inf)
+        
         st.markdown("""
         This 24-term pattern creates a perfect mathematical framework for our tensor structure:
         
-        - The 3-6-9 sequence forms the core of the system (in the Ecka Inner Center)
+        - The 3-6-9-6-3 sequence forms the core infinity loop of the system (in the Ecka Inner Center)
+        - This infinity loop creates perpetual energy circulation without loss or degradation
         - Each complete cycle corresponds to one "harmonic shell" in the structure
         - The digital root persistence ensures mathematical stability during transformations
         - The pattern naturally aligns with our musical frequency ratios when divided by 11
