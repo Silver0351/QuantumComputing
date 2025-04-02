@@ -56,6 +56,7 @@ from components.unified_field_model import render_unified_field_model  # Add Uni
 from components.harmonic_tensor_structure import render_harmonic_tensor_structure  # Add Harmonic Tensor Structure component
 from components.vortex_mathematics import render_vortex_mathematics  # Add detailed 3-6-9 Vortex Mathematics component
 from components.vortex_mathematics_expanded import render_vortex_mathematics_expanded  # Add expanded vortex mathematics explanations
+from components.integrated_tensor_vortex import render_integrated_tensor_vortex  # New integrated tensor-vortex component
 # AI assistant removed per user request
 
 
@@ -308,7 +309,7 @@ def main():
         if st.sidebar.button("🌈 Color of Sound", key="nav_color_sound"):
             st.session_state.active_tab = "Color of Sound"
             st.sidebar.info("NEW! Explore how musical frequencies map to colors in our quantum encoding system!")
-        if st.sidebar.button("🌀 Vortex Math Framework", key="nav_vortex_math"):
+        if st.sidebar.button("📐 Vortex Math Analysis", key="nav_vortex_math_framework"):
             st.session_state.active_tab = "Vortex Math Framework"
             st.sidebar.info("NEW! Discover how vortex mathematics creates stable quantum coherence through sheathed multiplexing!")
         if st.sidebar.button("🎼 Musical Theory Framework", key="nav_musical_theory"):
@@ -372,14 +373,9 @@ def main():
             st.session_state.active_tab = "Unified Field Model"
             st.sidebar.info("NEW! Explore the Zero-Energy Impedance Oscillation framework with computational wormholes, quantum flux jumps, and holographic Byzantine-tolerant networks!")
             
-        if st.sidebar.button("🧩 Harmonic Tensor Structure", key="nav_harmonic_tensor"):
-            st.session_state.active_tab = "Harmonic Tensor Structure"
-        if st.sidebar.button("🔮 3-6-9 Vortex Mathematics", key="nav_tesla_369"):
-            st.session_state.active_tab = "Vortex Mathematics"
-            st.sidebar.info("In-depth exploration of Tesla's 3-6-9 pattern and quantum implications!")
-        if st.sidebar.button("🔄 Expanded Vortex Mathematics", key="nav_expanded_vortex"):
-            st.session_state.active_tab = "Expanded Vortex Mathematics"
-            st.sidebar.info("NEW! Enhanced explanation of the 3-6-9-6-3 infinity loop system with interactive demonstrations!")
+        if st.sidebar.button("🌀 Integrated Tensor-Vortex Mathematics", key="nav_integrated_tensor_vortex"):
+            st.session_state.active_tab = "Integrated Tensor-Vortex Mathematics"
+            st.sidebar.info("NEW! Unified view of Harmonic Tensor Structure and 3-6-9 Vortex Mathematics with interactive demonstrations!")
         if st.sidebar.button("⬇️ Downloads", key="nav_downloads"):
             st.session_state.active_tab = "Downloads"
 
@@ -494,6 +490,8 @@ def main():
             render_vortex_mathematics()
         elif st.session_state.active_tab == "Expanded Vortex Mathematics":
             render_vortex_mathematics_expanded()
+        elif st.session_state.active_tab == "Integrated Tensor-Vortex Mathematics":
+            render_integrated_tensor_vortex()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
