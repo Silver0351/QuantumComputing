@@ -373,7 +373,7 @@ def main():
             
         if st.sidebar.button("🧩 Harmonic Tensor Structure", key="nav_harmonic_tensor"):
             st.session_state.active_tab = "Harmonic Tensor Structure"
-        if st.sidebar.button("🔮 3-6-9 Vortex Mathematics", key="nav_vortex_math"):
+        if st.sidebar.button("🔮 3-6-9 Vortex Mathematics", key="nav_tesla_369"):
             st.session_state.active_tab = "Vortex Mathematics"
             st.sidebar.info("NEW! In-depth exploration of Tesla's 3-6-9 pattern and quantum implications!")
         if st.sidebar.button("⬇️ Downloads", key="nav_downloads"):
