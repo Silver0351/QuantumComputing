@@ -1273,6 +1273,8 @@ def render_bidirectional_entanglement():
     This visualization illustrates how waves emerging from the Ecka Inner Center exhibit
     **bidirectional entanglement** with counterparts traveling in opposite directions,
     while also maintaining **tandem counterpart entanglement** with parallel propagation paths.
+    
+    *Note: This is a simplified representation of a complex quantum process.*
     """)
     
     # Create visualization of bidirectional tandem wave entanglement
@@ -1537,9 +1539,11 @@ def render_ecka_center_core():
     
     st.markdown("""
     This visualization illustrates how the 3-6-9 pattern of vortex mathematics forms the
-    core of the Ecka Center, functioning similar to a quark-lepton triangle where entangled 
-    particles bounce in sequence before leaving the center. This pattern serves as the foundation 
-    for the entire harmonic tensor structure, providing mathematical stability and coherence.
+    core of the Ecka Center. This pattern serves as the foundation for the entire harmonic
+    tensor structure, providing mathematical stability and coherence through its inherent
+    structural properties.
+    
+    *Note: This visualization focuses on the mathematical structure rather than the dynamic processes.*
     """)
     
     # Create figure with subplots - we'll show multiple views
@@ -1786,274 +1790,17 @@ def render_ecka_center_core():
     
     st.plotly_chart(fig, use_container_width=True)
     
-    # Add animation of entangled particles bouncing in the 3-6-9 triangular structure
-    st.subheader("Entangled Particles Bouncing in the 3-6-9 Structure")
-    
     st.markdown("""
-    The animation below shows how entangled particles (similar to quarks and leptons) 
-    bounce in sequence within the 3-6-9 triangular structure before leaving the Ecka center.
-    This model closely resembles quantum interactions within a tripartite entangled system.
+    ### The Mathematical Structure's Role
+    
+    The 3-6-9 pattern creates a stable mathematical foundation that supports:
+    
+    1. **Data Integrity** - The balanced triangular structure ensures mathematical harmony
+    2. **Coherent Energy Flow** - Energy flows along balanced pathways maintaining phase coherence
+    3. **Computational Stability** - Calculations remain accurate through the natural balance of the system
     """)
     
-    # Create animation of bouncing particles
-    # Define the 3-6-9 triangle in 3D space
-    triangle_points = [
-        [0, 1, 0],    # Point representing 3 (blue)
-        [-0.866, -0.5, 0],  # Point representing 6 (green)
-        [0.866, -0.5, 0]    # Point representing 9 (red)
-    ]
-    
-    # Create figure for particle animation
-    particle_fig = go.Figure()
-    
-    # Create triangle structure
-    particle_fig.add_trace(go.Scatter3d(
-        x=[p[0] for p in triangle_points + [triangle_points[0]]],  # Close the triangle
-        y=[p[1] for p in triangle_points + [triangle_points[0]]],
-        z=[p[2] for p in triangle_points + [triangle_points[0]]],
-        mode='lines+markers',
-        line=dict(color='gold', width=5),
-        marker=dict(
-            size=10,
-            color=['blue', 'green', 'red', 'blue'],  # Colors for 3, 6, 9, 3
-            opacity=0.8
-        ),
-        name="3-6-9 Triangle"
-    ))
-    
-    # Create particles that will bounce between the points
-    particle_colors = ['cyan', 'magenta', 'yellow']
-    particle_names = ['Particle A', 'Particle B', 'Particle C']
-    
-    # Define frames for the animation
-    n_frames = 45
-    frames = []
-    
-    # Calculate particle positions for each frame
-    # The particles will follow paths determined by a repeating sequence of bounces
-    for i in range(n_frames):
-        frame_data = []
-        
-        # Add triangle structure to each frame
-        frame_data.append(
-            go.Scatter3d(
-                x=[p[0] for p in triangle_points + [triangle_points[0]]],
-                y=[p[1] for p in triangle_points + [triangle_points[0]]],
-                z=[p[2] for p in triangle_points + [triangle_points[0]]],
-                mode='lines+markers',
-                line=dict(color='gold', width=5),
-                marker=dict(
-                    size=10,
-                    color=['blue', 'green', 'red', 'blue'],
-                    opacity=0.8
-                ),
-                name="3-6-9 Triangle"
-            )
-        )
-        
-        # Calculate particle positions
-        # The particles follow a choreographed sequence of moves from one vertex to another
-        # This simulates the "bouncing" pattern you described
-        for p_idx in range(3):
-            # Calculate which points the particle is moving between
-            # We'll create a different sequence for each particle
-            # The sequence is based on the frame number and particle index
-            
-            # Determine which sequence point we're at
-            seq_point = (i + p_idx * 5) % 15  # 15 = 5 steps × 3 particles
-            
-            # Determine source and target points
-            if seq_point < 5:
-                # Moving from 3 to 6
-                source = 0  # 3
-                target = 1  # 6
-                progress = seq_point / 5
-            elif seq_point < 10:
-                # Moving from 6 to 9
-                source = 1  # 6
-                target = 2  # 9
-                progress = (seq_point - 5) / 5
-            else:
-                # Moving from 9 to 3
-                source = 2  # 9
-                target = 0  # 3
-                progress = (seq_point - 10) / 5
-            
-            # Calculate position using Bezier curve for a smoother, arced path
-            # The height of the arc depends on the progress
-            src_point = triangle_points[source]
-            tgt_point = triangle_points[target]
-            
-            # Add a curve to the path by using an intermediate control point
-            # The control point is above the midpoint of the line
-            midpoint = [
-                (src_point[0] + tgt_point[0]) / 2,
-                (src_point[1] + tgt_point[1]) / 2,
-                (src_point[2] + tgt_point[2]) / 2
-            ]
-            
-            # Elevate the control point
-            control_point = [
-                midpoint[0],
-                midpoint[1],
-                midpoint[2] + 0.5  # Height of the arc
-            ]
-            
-            # Calculate position using quadratic Bezier curve
-            t = progress
-            pos = [
-                (1-t)**2 * src_point[0] + 2*(1-t)*t * control_point[0] + t**2 * tgt_point[0],
-                (1-t)**2 * src_point[1] + 2*(1-t)*t * control_point[1] + t**2 * tgt_point[1],
-                (1-t)**2 * src_point[2] + 2*(1-t)*t * control_point[2] + t**2 * tgt_point[2]
-            ]
-            
-            # Add particle trace
-            frame_data.append(
-                go.Scatter3d(
-                    x=[pos[0]],
-                    y=[pos[1]],
-                    z=[pos[2]],
-                    mode='markers',
-                    marker=dict(
-                        size=15,
-                        color=particle_colors[p_idx],
-                        opacity=0.8,
-                        symbol='diamond'
-                    ),
-                    name=particle_names[p_idx]
-                )
-            )
-            
-            # Add "entanglement lines" connecting particles
-            # These show the quantum entanglement between particles
-            for p2_idx in range(p_idx + 1, 3):
-                # Get position of other particle
-                seq_point2 = (i + p2_idx * 5) % 15
-                
-                if seq_point2 < 5:
-                    source2 = 0
-                    target2 = 1
-                    progress2 = seq_point2 / 5
-                elif seq_point2 < 10:
-                    source2 = 1
-                    target2 = 2
-                    progress2 = (seq_point2 - 5) / 5
-                else:
-                    source2 = 2
-                    target2 = 0
-                    progress2 = (seq_point2 - 10) / 5
-                
-                src_point2 = triangle_points[source2]
-                tgt_point2 = triangle_points[target2]
-                
-                midpoint2 = [
-                    (src_point2[0] + tgt_point2[0]) / 2,
-                    (src_point2[1] + tgt_point2[1]) / 2,
-                    (src_point2[2] + tgt_point2[2]) / 2
-                ]
-                
-                control_point2 = [
-                    midpoint2[0],
-                    midpoint2[1],
-                    midpoint2[2] + 0.5
-                ]
-                
-                t2 = progress2
-                pos2 = [
-                    (1-t2)**2 * src_point2[0] + 2*(1-t2)*t2 * control_point2[0] + t2**2 * tgt_point2[0],
-                    (1-t2)**2 * src_point2[1] + 2*(1-t2)*t2 * control_point2[1] + t2**2 * tgt_point2[1],
-                    (1-t2)**2 * src_point2[2] + 2*(1-t2)*t2 * control_point2[2] + t2**2 * tgt_point2[2]
-                ]
-                
-                # Add entanglement line
-                frame_data.append(
-                    go.Scatter3d(
-                        x=[pos[0], pos2[0]],
-                        y=[pos[1], pos2[1]],
-                        z=[pos[2], pos2[2]],
-                        mode='lines',
-                        line=dict(
-                            color='white',
-                            width=2,
-                            dash='dash'
-                        ),
-                        opacity=0.5,
-                        showlegend=False
-                    )
-                )
-        
-        # Add wave effects emanating from the triangle
-        # These represent the quantum wave functions and energy propagation
-        if i % 5 == 0:  # Only on certain frames to avoid cluttering
-            # Create an expanding sphere from the center
-            center = [0, 0, 0]
-            radius = (i % 15) / 15 * 1.5  # Grows then repeats
-            
-            # Create points on a sphere
-            n_points = 20
-            wave_x = []
-            wave_y = []
-            wave_z = []
-            
-            for theta in np.linspace(0, np.pi, n_points):
-                for phi in np.linspace(0, 2*np.pi, n_points):
-                    x = center[0] + radius * np.sin(theta) * np.cos(phi)
-                    y = center[1] + radius * np.sin(theta) * np.sin(phi)
-                    z = center[2] + radius * np.cos(theta)
-                    wave_x.append(x)
-                    wave_y.append(y)
-                    wave_z.append(z)
-            
-            # Add wave effect trace
-            frame_data.append(
-                go.Scatter3d(
-                    x=wave_x,
-                    y=wave_y,
-                    z=wave_z,
-                    mode='markers',
-                    marker=dict(
-                        size=2,
-                        color='rgba(255, 255, 255, 0.5)',
-                        opacity=0.3
-                    ),
-                    opacity=0.3,
-                    showlegend=False
-                )
-            )
-        
-        frames.append(go.Frame(data=frame_data, name=f"frame{i}"))
-    
-    # Add initial data to the figure
-    # Make sure we're setting a list (not some other sequence type)
-    particle_fig.data = list(frames[0].data)
-    
-    # Add frames to the figure
-    particle_fig.frames = frames
-    
-    # Add animation controls
-    particle_fig.update_layout(
-        title="3-6-9 Quark-Lepton Triangle with Entangled Particles",
-        scene=dict(
-            xaxis_title="",
-            yaxis_title="",
-            zaxis_title="",
-            xaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
-            yaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
-            zaxis=dict(showticklabels=False, showgrid=False, zeroline=False),
-            aspectmode='cube'
-        ),
-        updatemenus=[dict(
-            type="buttons",
-            buttons=[dict(
-                label="Play",
-                method="animate",
-                args=[None, dict(frame=dict(duration=100, redraw=True), fromcurrent=True)]
-            )]
-        )],
-        height=600
-    )
-    
-    st.plotly_chart(particle_fig, use_container_width=True)
+
     
     st.markdown("""
     ### The 3-6-9 Pattern as the Foundation
