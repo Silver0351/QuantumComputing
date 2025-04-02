@@ -84,8 +84,8 @@ def render_integrated_tensor_vortex():
             """)
             
         with col2:
-            st.image("attached_assets/image_1743563340894.png", caption="Integrated Tensor-Vortex System")
-            st.image("attached_assets/image_1743563380217.png", caption="Energy Flow Through Harmonic Shells")
+            st.image("attached_assets/image_1743567269196.png", caption="Integrated Tensor-Vortex System")
+            st.image("attached_assets/image_1743567293984.png", caption="Energy Flow Through Harmonic Shells")
         
         st.markdown("""
         #### Operational Integration
@@ -132,7 +132,7 @@ def render_integrated_tensor_vortex():
             - Numbers 3, 6, and 9 form the framework of reality
             - All other numbers oscillate in predictable patterns
             """)
-            st.image("attached_assets/image_1743563340894.png", caption="Vortex Mathematics Pattern Diagram")
+            st.image("attached_assets/image_1743568084787.png", caption="Vortex Mathematics Pattern")
         
         with sub_tabs[1]:
             st.markdown("""
@@ -210,8 +210,7 @@ def render_integrated_tensor_vortex():
             """)
             
         with col2:
-            st.image("attached_assets/image_1743563340894.png", caption="Vortex Mathematics Pattern")
-            st.image("attached_assets/image_1743560868608.png", caption="Digital Root Patterns")
+            st.image("attached_assets/image_1743568084787.png", caption="Vortex Mathematics Pattern")
     
     # Tab 4: Expanded Vortex Analysis - Embed the expanded vortex mathematics component
     with tabs[3]:
@@ -247,8 +246,7 @@ def render_integrated_tensor_vortex():
             """)
             
         with col2:
-            st.image("attached_assets/image_1743567280498.png", caption="Vortex Mathematics Pattern Diagram")
-            st.image("attached_assets/image_1743567306159.png", caption="Energy Flow Visualization")
+            st.image("attached_assets/image_1743568084787.png", caption="Vortex Mathematics Pattern")
             
         # Interactive demonstration
         st.markdown("## Interactive Digital Root Calculator")
