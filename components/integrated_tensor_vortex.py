@@ -184,8 +184,21 @@ def render_integrated_tensor_vortex():
             - This creates perfect mathematical harmony across all scales
             - The fractal pattern maintains self-similarity at every level
             - Digital root persistence ensures mathematical stability
+            
+            ### Mathematical Implications
+            
+            The golden ratio scaling creates several important mathematical properties:
+            
+            1. **Harmonic Coherence**: Each harmonic shell maintains precise mathematical relationships with adjacent shells
+            
+            2. **Scale Invariance**: Mathematical operations remain consistent regardless of which scale they operate at
+            
+            3. **Resonant Frequency Matching**: The structure naturally resonates with musical harmonic ratios
+            
+            4. **Stable Energy Transfer**: Energy can be transferred between scales with minimal loss
+            
+            This fractally-scaled structure enables the system to maintain exceptional coherence across all computational domains.
             """)
-            st.image("attached_assets/image_1743560868608.png", caption="Fractal Scaling Visualization")
     
     # Tab 3: Vortex Mathematics - Embed the original vortex mathematics component
     with tabs[2]:
