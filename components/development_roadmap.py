@@ -339,7 +339,8 @@ def render_accomplishments():
             with col1:
                 st.markdown(f"**Description:**  \n{accomplishment['description']}")
             with col2:
-                st.markdown(f"**Impact:**  \n{accomplishment['impact']}")
+                impact_text = accomplishment.get('impact', 'No impact data available')
+                st.markdown(f"**Impact:**  \n{impact_text}")
     
     # Key metrics achieved
     st.subheader("Key Metrics Achieved")
@@ -536,9 +537,11 @@ def render_current_implementations():
         
         subcol1, subcol2 = st.columns(2)
         with subcol1:
-            st.info(f"**Expected Impact:** {implementation['impact']}")
+            impact_text = implementation.get('impact', 'No impact data available')
+            st.info(f"**Expected Impact:** {impact_text}")
         with subcol2:
-            st.warning(f"**Current Status:** {implementation['status']}")
+            status_text = implementation.get('status', 'Status unknown')
+            st.warning(f"**Current Status:** {status_text}")
         
         st.divider()
     
@@ -653,7 +656,8 @@ def render_future_directions():
     for area in research_areas:
         with st.expander(f"{area['title']} | {area['timeframe']}"):
             st.markdown(area["description"])
-            st.success(f"**Potential Impact:** {area['potential']}")
+            potential_text = area.get('potential', 'Impact assessment pending')
+            st.success(f"**Potential Impact:** {potential_text}")
     
     # Visualization of interconnected research
     st.subheader("Interconnected Research Domains")
