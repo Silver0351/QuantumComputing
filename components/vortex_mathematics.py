@@ -40,13 +40,13 @@ def render_vortex_mathematics():
     within numbers.
     """)
     
-    # Create tabs for different aspects of vortex mathematics
+    # Create tabs for different aspects of vortex mathematics with unique key
     tabs = st.tabs([
         "Doubling Pattern",
         "Tripling Pattern",
         "Number 9 Properties",
         "The Unified System"
-    ])
+    ], key="vortex_mathematics_tabs")
     
     # Tab 1: Doubling Pattern
     with tabs[0]:

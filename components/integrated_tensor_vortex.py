@@ -42,13 +42,13 @@ def render_integrated_tensor_vortex():
     of our Quantum Harmonic Symphony platform.
     """)
     
-    # Create tabs for the different components
+    # Create tabs for the different components with unique keys
     tabs = st.tabs([
         "Overview & Integration",
         "Harmonic Tensor Structure", 
         "Vortex Mathematics",
         "Expanded Vortex Analysis"
-    ])
+    ], key="integrated_tensor_vortex_main_tabs")
     
     # Tab 1: Overview & Integration - Show how the components work together
     with tabs[0]:
@@ -112,13 +112,13 @@ def render_integrated_tensor_vortex():
         classical computing paradigms within a unified mathematical architecture.
         """)
         
-        # Create sub-tabs for different aspects of the harmonic structure
+        # Create sub-tabs for different aspects of the harmonic structure with unique keys
         sub_tabs = st.tabs([
             "Vortex Mathematics",
             "Base-11 Transitions",
             "Domain Integration",
             "Fractal Scaling"
-        ])
+        ], key="tensor_structure_subtabs")
         
         # Content from the original component, streamlined for integration
         with sub_tabs[0]:
@@ -253,7 +253,7 @@ def render_integrated_tensor_vortex():
         # Interactive demonstration
         st.markdown("## Interactive Digital Root Calculator")
         
-        user_input = st.number_input("Enter a number to see its digital root:", min_value=1, value=24)
+        user_input = st.number_input("Enter a number to see its digital root:", min_value=1, value=24, key="integrated_digital_root_calculator")
         
         # Calculate digital root
         def digital_root(n):

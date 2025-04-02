@@ -83,7 +83,7 @@ def render_vortex_mathematics_expanded():
     # Create interactive demonstration
     st.markdown("## Interactive Digital Root Calculator")
     
-    user_input = st.number_input("Enter a number to see its digital root:", min_value=1, value=24)
+    user_input = st.number_input("Enter a number to see its digital root:", min_value=1, value=24, key="expanded_vortex_input")
     
     # Calculate digital root
     def digital_root(n):
