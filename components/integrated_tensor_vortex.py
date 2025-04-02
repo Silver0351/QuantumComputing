@@ -142,8 +142,9 @@ def render_integrated_tensor_vortex():
             - The pattern reveals that all numbers reduce to a 24-position cycle
             - Numbers 3, 6, and 9 form the framework of reality
             - All other numbers oscillate in predictable patterns
+            
+            The 3-6-9 pattern creates a perfectly balanced energy flow through the tensor structure, enabling mathematical stability and coherence preservation at all levels of the system.
             """)
-            st.image("attached_assets/image_1743568084787.png", caption="Vortex Mathematics Pattern")
         
         with sub_tabs[1]:
             st.markdown("""
