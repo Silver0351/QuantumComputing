@@ -704,33 +704,40 @@ def render_resonance_patterns():
         a perfectly balanced mathematical structure.
         """)
         
-        # Display the digital root table instead of trying to render the complex visualization
-        st.caption("The digital roots of numbers in the vortex mathematics pattern always follow the 3-6-9 sequence:")
+        # Create a more polished visualization matching the provided image
+        st.markdown("The digital roots of numbers in the vortex mathematics pattern always follow the 3-6-9 sequence:")
         
-        # Create a markdown representation of the pattern
-        st.code("""
-        Position:  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
-        Root:      3  6  9  3  6  9  3  6  9  3  6  9  3  6  9  3  6  9  3  6  9  3  6  9
-        """, language=None)
-        
-        # Display a simple text-based representation of the core concept
+        # Style the table with dark background and proper alignment
         st.markdown("""
-        ```
-                      3
-                  9       6
-               3             3
-               
-            6                   9
-            
-            9                   6
-            
-               6             3
-                  3       9
-                      6
-        ```
+        <div style="background-color: #1E2130; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+            <div style="font-family: monospace; white-space: pre; color: #E0E0E0;">
+Position:  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+Root:      3  6  9  3  6  9  3  6  9  3  6  9  3  6  9  3  6  9  3  6  9  3  6  9
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
         
+        # Display a more properly aligned circular representation
+        st.markdown("""
+        <div style="background-color: #1E2130; padding: 30px; border-radius: 8px; font-family: monospace; white-space: pre; color: #E0E0E0; text-align: center;">
+3
+
+        9       6
+    3               3
+    
+6                       9
+
+9                       6
+
+    6               3
+        3       9
+            6
+        </div>
+        """, unsafe_allow_html=True)
+        
+        st.markdown("""
         At the center of this structure is the 3-6-9 core, which serves as the mathematical singularity
-        point from which all operations begin and end, creating a perfect cyclical system.
+        point from which all operations begin and end, creating a perfect cyclical system.""")
         """)
         
         # Add infinity pattern visualization
