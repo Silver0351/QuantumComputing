@@ -132,7 +132,7 @@ def render_integrated_tensor_vortex():
             - Numbers 3, 6, and 9 form the framework of reality
             - All other numbers oscillate in predictable patterns
             """)
-            st.image("attached_assets/image_1743563697163.png", caption="Vortex Mathematics Pattern Diagram")
+            st.image("attached_assets/image_1743563340894.png", caption="Vortex Mathematics Pattern Diagram")
         
         with sub_tabs[1]:
             st.markdown("""
@@ -173,7 +173,7 @@ def render_integrated_tensor_vortex():
             - The fractal pattern maintains self-similarity at every level
             - Digital root persistence ensures mathematical stability
             """)
-            st.image("attached_assets/image_1743561383220.png", caption="Fractal Scaling Visualization")
+            st.image("attached_assets/image_1743560868608.png", caption="Fractal Scaling Visualization")
     
     # Tab 3: Vortex Mathematics - Embed the original vortex mathematics component
     with tabs[2]:
@@ -210,8 +210,8 @@ def render_integrated_tensor_vortex():
             """)
             
         with col2:
-            st.image("attached_assets/image_1743563697163.png", caption="Vortex Mathematics Pattern")
-            st.image("attached_assets/image_1743561725054.png", caption="Digital Root Patterns")
+            st.image("attached_assets/image_1743563340894.png", caption="Vortex Mathematics Pattern")
+            st.image("attached_assets/image_1743560868608.png", caption="Digital Root Patterns")
     
     # Tab 4: Expanded Vortex Analysis - Embed the expanded vortex mathematics component
     with tabs[3]:
@@ -247,8 +247,8 @@ def render_integrated_tensor_vortex():
             """)
             
         with col2:
-            st.image("attached_assets/image_1743563697163.png", caption="Vortex Mathematics Pattern Diagram")
-            st.image("attached_assets/image_1743563380217.png", caption="Energy Flow Visualization")
+            st.image("attached_assets/image_1743567280498.png", caption="Vortex Mathematics Pattern Diagram")
+            st.image("attached_assets/image_1743567306159.png", caption="Energy Flow Visualization")
             
         # Interactive demonstration
         st.markdown("## Interactive Digital Root Calculator")
