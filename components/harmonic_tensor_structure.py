@@ -42,7 +42,7 @@ def render_harmonic_tensor_structure():
         "Base-11 Transitions",
         "Domain Integration",
         "Fractal Scaling"
-    ], key="harmonic_structure_main_tabs")
+    ])
     
     # Tab 1: Vortex Mathematics
     with tabs[0]:
@@ -1011,7 +1011,7 @@ def render_harmonic_tensor_visualization():
         "Mathematical Relationships",
         "Domain Integration",
         "Computational Flow"
-    ], key="harmonic_visualization_tabs")
+    ])
     
     # Tab 1: System Overview
     with tabs[0]:
@@ -1145,7 +1145,7 @@ def show_tensor_structure():
         "Base-11 Transitions",
         "Domain Integration",
         "Fractal Scaling"
-    ], key="tensor_structure_tabs")
+    ])
     
     # Tab 1: Vortex Mathematics
     with tabs[0]:
