@@ -57,6 +57,7 @@ from components.harmonic_tensor_structure import render_harmonic_tensor_structur
 from components.vortex_mathematics import render_vortex_mathematics  # Add detailed 3-6-9 Vortex Mathematics component
 from components.vortex_mathematics_expanded import render_vortex_mathematics_expanded  # Add expanded vortex mathematics explanations
 from components.integrated_tensor_vortex import render_integrated_tensor_vortex  # New integrated tensor-vortex component
+from components.system_verification import render_system_verification  # System verification and mathematical validation
 # AI assistant removed per user request
 
 
@@ -350,6 +351,9 @@ def main():
 
         # System & Analysis section
         st.sidebar.markdown("### System & Analysis")
+        if st.sidebar.button("🔍 System Verification", key="nav_system_verification"):
+            st.session_state.active_tab = "System Verification"
+            st.sidebar.info("NEW! Mathematical validation of system integration!")
         if st.sidebar.button("🔧 System Architecture", key="nav_arch"):
             st.session_state.active_tab = "System Architecture"
         if st.sidebar.button("💻 Virtual Machine", key="nav_vm"):
@@ -497,6 +501,8 @@ def main():
             render_vortex_mathematics_expanded()
         elif st.session_state.active_tab == "Integrated Tensor-Vortex Mathematics":
             render_integrated_tensor_vortex()
+        elif st.session_state.active_tab == "System Verification":
+            render_system_verification()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
