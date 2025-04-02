@@ -813,9 +813,6 @@ Root:      3  6  9  3  6  9  3  6  9  3  6  9  3  6  9  3  6  9  3  6  9  3  6  
         The structure implements base-11 transition pathways between nodes, creating special
         transfer orbits that enable stable, coherent transitions between different harmonic states.
         """)
-        ### Base-11 Harmonic Transition Pathways
-        
-        """)
         
         # Create visualization of base-11 transition patterns
         # First, calculate some transition patterns
