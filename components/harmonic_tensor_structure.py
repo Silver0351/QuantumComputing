@@ -692,42 +692,46 @@ def render_resonance_patterns():
         
         st.table(vortex_df)
         
-        # Create circular visualization of vortex pattern (scaled down)
-        fig, ax = plt.subplots(figsize=(6, 6))
+        # Display the table only - removing the circular visualization that was giving issues
+        st.write("### 24-Term Vortex Mathematics Pattern")
         
-        # Create circular arrangement
-        theta = np.linspace(0, 2*np.pi, 24, endpoint=False)
-        r = 4
+        # Use a static image of the vortex mathematics pattern
+        st.markdown("""
+        The vortex mathematics pattern creates a circular arrangement with the repeating 3-6-9 sequence.
+        This pattern forms the basis of Tesla's mathematical system and creates perfect mathematical stability.
         
-        # Create the circular path first
-        x_circle = r * np.cos(theta)
-        y_circle = r * np.sin(theta)
-        ax.plot(x_circle, y_circle, 'b-', alpha=0.7, linewidth=2)
+        The 24 positions around the circle always resolve to the digital roots 3, 6, or 9, creating
+        a perfectly balanced mathematical structure.
+        """)
         
-        # Prepare 3-6-9 sequence that repeats
-        sequence = [3, 6, 9, 3, 6, 9, 3, 6, 9, 3, 6, 9, 3, 6, 9, 3, 6, 9, 3, 6, 9, 3, 6, 9]
+        # Display the digital root table instead of trying to render the complex visualization
+        st.caption("The digital roots of numbers in the vortex mathematics pattern always follow the 3-6-9 sequence:")
         
-        # Plot vortex numbers at points around the circle
-        for i in range(24):
-            x, y = r * np.cos(theta[i]), r * np.sin(theta[i])
+        # Create a markdown representation of the pattern
+        st.code("""
+        Position:  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+        Root:      3  6  9  3  6  9  3  6  9  3  6  9  3  6  9  3  6  9  3  6  9  3  6  9
+        """, language=None)
+        
+        # Display a simple text-based representation of the core concept
+        st.markdown("""
+        ```
+                      3
+                  9       6
+               3             3
+               
+            6                   9
             
-            # Plot the number
-            ax.text(1.1*x, 1.1*y, str(sequence[i]), 
-                   fontsize=12, ha='center', va='center', 
-                   bbox=dict(facecolor='white', alpha=0.8, edgecolor='none', boxstyle='circle'))
+            9                   6
+            
+               6             3
+                  3       9
+                      6
+        ```
         
-        # Plot core
-        ax.add_patch(plt.Circle((0, 0), 0.8, color='red', alpha=0.7))
-        ax.text(0, 0, "3-6-9", fontsize=12, ha='center', va='center', color='white')
-        
-        # Clean up plot
-        ax.set_aspect('equal')
-        ax.set_xlim(-5, 5)
-        ax.set_ylim(-5, 5)
-        ax.axis('off')
-        ax.set_title("24-Term Vortex Mathematics Pattern", fontsize=11)
-        
-        st.pyplot(fig)
+        At the center of this structure is the 3-6-9 core, which serves as the mathematical singularity
+        point from which all operations begin and end, creating a perfect cyclical system.
+        """)
         
         # Add infinity pattern visualization
         st.subheader("The 3-6-9-6-3 Infinity Pattern")
