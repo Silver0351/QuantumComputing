@@ -329,8 +329,8 @@ def render_global_resonance_network():
             """)
             
             st.latex(r'''
-            \text{For digital root } d(n) \text{ of position index } n\text{:} \\
-            d(n) \in \{3, 6, 9\} \implies \text{optimal node position}
+            \text{For digital root } d(n) \text{ of position index } n\text{:}\\
+            d(n) \in \{3, 6, 9\} \Rightarrow \text{optimal node position}
             ''')
             
         elif proof_selection == "Frequency Harmonic Coherence":
@@ -381,7 +381,7 @@ def render_global_resonance_network():
             """)
             
             st.latex(r'''
-            f_n = f_0 \cdot \phi^{F_n \mod 11} \implies \max(\text{coherence})
+            f_n = f_0 \cdot \phi^{F_n \mod 11} \Rightarrow \max(\text{coherence})
             ''')
             
         elif proof_selection == "Digital Root Persistence":
@@ -439,7 +439,7 @@ def render_global_resonance_network():
             """)
             
             st.latex(r'''
-            \forall s \text{ where } d(s) \in \{3,6,9\}: \\
+            \forall s \text{ where } d(s) \in \{3,6,9\}: \quad
             d(s \cdot a + e) \in \{3,6,9\} \text{ for any } a \in \mathbb{Z}^+
             ''')
             
