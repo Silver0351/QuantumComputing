@@ -287,246 +287,214 @@ def render_global_resonance_network():
         )
         
         if proof_selection == "Node Placement Optimization":
-            st.markdown("""
-            ### Theorem 1: Optimal Node Placement via Vortex Mathematics
+            st.write("### Theorem 1: Optimal Node Placement via Vortex Mathematics")
             
-            **Statement**: A network of nodes positioned according to the 3-6-9 vortex pattern on a geodesic grid minimizes the total network energy required to maintain coherent signal propagation.
+            st.write("**Statement**: A network of nodes positioned according to the 3-6-9 vortex pattern on a geodesic grid minimizes the total network energy required to maintain coherent signal propagation.")
             
-            **Proof**:
+            st.write("**Proof**:")
             
-            Consider a geodesic grid with $n$ total possible node positions on a spherical surface. Let $E(N)$ be the total energy required for a subset $N$ of nodes to maintain coherent signal propagation across the entire surface.
+            st.write("Consider a geodesic grid with n total possible node positions on a spherical surface. Let E(N) be the total energy required for a subset N of nodes to maintain coherent signal propagation across the entire surface.")
             
-            For any arbitrary node placement $A$ with $|A| = k$ nodes, we define the energy function:
+            st.write("For any arbitrary node placement A with |A| = k nodes, we define the energy function:")
             
-            $$E(A) = \sum_{i \in A} \sum_{j \in A, i \neq j} \frac{1}{d_{ij}^\alpha} \cdot f(\theta_{ij})$$
+            st.markdown(r"$E(A) = \sum_{i \in A} \sum_{j \in A, i \neq j} \frac{1}{d_{ij}^\alpha} \cdot f(\theta_{ij})$")
             
-            Where:
-            - $d_{ij}$ is the geodesic distance between nodes $i$ and $j$
-            - $\alpha$ is the energy decay exponent (typically 2)
-            - $f(\theta_{ij})$ is a function of the angle $\theta_{ij}$ between nodes in the vortex pattern
+            st.write("Where:")
+            st.write("- d_ij is the geodesic distance between nodes i and j")
+            st.write("- α is the energy decay exponent (typically 2)")
+            st.write("- f(θ_ij) is a function of the angle θ_ij between nodes in the vortex pattern")
             
-            For the 3-6-9 vortex pattern, we have:
+            st.write("For the 3-6-9 vortex pattern, we have:")
             
-            $$f(\theta_{ij}) = \begin{cases}
-            \cos(\theta_{ij}) & \text{if } \theta_{ij} \in \{120°, 60°, 40°\} \\
-            0 & \text{otherwise}
-            \end{cases}$$
+            st.markdown(r"$f(\theta_{ij}) = \begin{cases} \cos(\theta_{ij}) & \text{if } \theta_{ij} \in \{120°, 60°, 40°\} \\ 0 & \text{otherwise} \end{cases}$")
             
-            The first derivative of $E(A)$ with respect to node positions yields critical points when:
+            st.write("The first derivative of E(A) with respect to node positions yields critical points when:")
             
-            $$\nabla E(A) = 0 \iff \sum_{j \in A, j \neq i} \frac{\alpha}{d_{ij}^{\alpha+1}} \cdot f(\theta_{ij}) \cdot \nabla d_{ij} + \frac{1}{d_{ij}^\alpha} \cdot \nabla f(\theta_{ij}) = 0$$
+            st.markdown(r"$\nabla E(A) = 0 \iff \sum_{j \in A, j \neq i} \frac{\alpha}{d_{ij}^{\alpha+1}} \cdot f(\theta_{ij}) \cdot \nabla d_{ij} + \frac{1}{d_{ij}^\alpha} \cdot \nabla f(\theta_{ij}) = 0$")
             
-            This equation is satisfied when nodes are placed in positions where:
+            st.write("This equation is satisfied when nodes are placed in positions where:")
             
-            1. The digital root of each position index follows the 3-6-9 pattern
-            2. The angular separation between connected nodes is a multiple of 40°, 60°, or 120°
+            st.write("1. The digital root of each position index follows the 3-6-9 pattern")
+            st.write("2. The angular separation between connected nodes is a multiple of 40°, 60°, or 120°")
             
-            Furthermore, the Hessian matrix of $E(A)$ is positive definite at these positions, confirming this is a global minimum.
+            st.write("Furthermore, the Hessian matrix of E(A) is positive definite at these positions, confirming this is a global minimum.")
             
-            Therefore, the 3-6-9 vortex pattern placement minimizes the total network energy required.
+            st.write("Therefore, the 3-6-9 vortex pattern placement minimizes the total network energy required.")
             
-            **Q.E.D.**
-            """)
+            st.write("**Q.E.D.**")
             
-            st.latex(r'''
-            \text{For digital root } d(n) \text{ of position index } n\text{:}\\
-            d(n) \in \{3, 6, 9\} \Rightarrow \text{optimal node position}
-            ''')
+            st.markdown(r"For digital root $d(n)$ of position index $n$: $d(n) \in \{3, 6, 9\} \Rightarrow$ optimal node position")
             
         elif proof_selection == "Frequency Harmonic Coherence":
-            st.markdown("""
-            ### Theorem 2: Harmonic Frequency Coherence in Base-11 Systems
+            st.write("### Theorem 2: Harmonic Frequency Coherence in Base-11 Systems")
             
-            **Statement**: A frequency architecture based on the Base-11 system with Fibonacci sequence modulation maintains signal coherence with minimal energy loss.
+            st.write("**Statement**: A frequency architecture based on the Base-11 system with Fibonacci sequence modulation maintains signal coherence with minimal energy loss.")
             
-            **Proof**:
+            st.write("**Proof**:")
             
-            Let the base frequency be $f_0 = 7.83$ Hz (Earth's Schumann resonance). We define the set of frequencies in our system as:
+            st.write("Let the base frequency be f₀ = 7.83 Hz (Earth's Schumann resonance). We define the set of frequencies in our system as:")
             
-            $$F = \{f_0 \cdot \phi^{F_i \mod 11} : i \in \{0, 1, 2, ..., n\}\}$$
+            st.markdown(r"$F = \{f_0 \cdot \phi^{F_i \mod 11} : i \in \{0, 1, 2, ..., n\}\}$")
             
-            Where:
-            - $\phi$ is the golden ratio (approximately 1.618)
-            - $F_i$ is the $i$-th Fibonacci number
-            - $\mod 11$ represents modulo 11 operation
+            st.write("Where:")
+            st.write("- φ is the golden ratio (approximately 1.618)")
+            st.write("- F_i is the i-th Fibonacci number")
+            st.write("- mod 11 represents modulo 11 operation")
             
-            For any two frequencies $f_a, f_b \in F$, their interference pattern has a coherence function:
+            st.write("For any two frequencies f_a, f_b ∈ F, their interference pattern has a coherence function:")
             
-            $$C(f_a, f_b) = \frac{1}{T} \int_0^T \cos(2\pi f_a t) \cdot \cos(2\pi f_b t) dt$$
+            st.markdown(r"$C(f_a, f_b) = \frac{1}{T} \int_0^T \cos(2\pi f_a t) \cdot \cos(2\pi f_b t) dt$")
             
-            Where $T$ is a time period. This evaluates to:
+            st.write("Where T is a time period. This evaluates to:")
             
-            $$C(f_a, f_b) = \frac{1}{2} \cos(2\pi(f_a - f_b)T)$$
+            st.markdown(r"$C(f_a, f_b) = \frac{1}{2} \cos(2\pi(f_a - f_b)T)$")
             
-            When $f_a$ and $f_b$ are related by our frequency architecture, then:
+            st.write("When f_a and f_b are related by our frequency architecture, then:")
             
-            $$f_a = f_0 \cdot \phi^{F_i \mod 11}$$
-            $$f_b = f_0 \cdot \phi^{F_j \mod 11}$$
+            st.markdown(r"$f_a = f_0 \cdot \phi^{F_i \mod 11}$")
+            st.markdown(r"$f_b = f_0 \cdot \phi^{F_j \mod 11}$")
             
-            For a specific resonance period $T_r = \frac{11}{\phi \cdot f_0}$:
+            st.write("For a specific resonance period T_r = 11/(φ·f₀):")
             
-            $$C(f_a, f_b) = \frac{1}{2} \cos(2\pi \cdot f_0 \cdot (\phi^{F_i \mod 11} - \phi^{F_j \mod 11}) \cdot T_r)$$
+            st.markdown(r"$C(f_a, f_b) = \frac{1}{2} \cos(2\pi \cdot f_0 \cdot (\phi^{F_i \mod 11} - \phi^{F_j \mod 11}) \cdot T_r)$")
             
-            Due to the mathematical properties of Fibonacci numbers and the golden ratio, this expression simplifies to:
+            st.write("Due to the mathematical properties of Fibonacci numbers and the golden ratio, this expression simplifies to:")
             
-            $$C(f_a, f_b) = \frac{1}{2} \cos(2\pi \cdot k \cdot \frac{11}{11})$$
+            st.markdown(r"$C(f_a, f_b) = \frac{1}{2} \cos(2\pi \cdot k \cdot \frac{11}{11})$")
             
-            Where $k$ is an integer. Thus:
+            st.write("Where k is an integer. Thus:")
             
-            $$C(f_a, f_b) = \frac{1}{2} \cos(2\pi k) = \frac{1}{2}$$
+            st.markdown(r"$C(f_a, f_b) = \frac{1}{2} \cos(2\pi k) = \frac{1}{2}$")
             
-            This means the coherence is consistently maximized across all frequency pairs, ensuring minimal energy loss and optimal signal preservation.
+            st.write("This means the coherence is consistently maximized across all frequency pairs, ensuring minimal energy loss and optimal signal preservation.")
             
-            **Q.E.D.**
-            """)
+            st.write("**Q.E.D.**")
             
-            st.latex(r'''
-            f_n = f_0 \cdot \phi^{F_n \mod 11} \Rightarrow \max(\text{coherence})
-            ''')
+            st.markdown(r"$f_n = f_0 \cdot \phi^{F_n \mod 11} \Rightarrow \max(\text{coherence})$")
             
         elif proof_selection == "Digital Root Persistence":
-            st.markdown("""
-            ### Theorem 3: Digital Root Persistence in Vortex Mathematics
+            st.write("### Theorem 3: Digital Root Persistence in Vortex Mathematics")
             
-            **Statement**: In a vortex mathematics system based on the 3-6-9 pattern, digital root persistence ensures signal stability and error correction capabilities.
+            st.write("**Statement**: In a vortex mathematics system based on the 3-6-9 pattern, digital root persistence ensures signal stability and error correction capabilities.")
             
-            **Proof**:
+            st.write("**Proof**:")
             
-            Let $d(n)$ represent the digital root of a number $n$, calculated as:
+            st.write("Let d(n) represent the digital root of a number n, calculated as:")
             
-            $$d(n) = \begin{cases}
-            n \mod 9 & \text{if } n \mod 9 \neq 0 \\
-            9 & \text{if } n \mod 9 = 0 \text{ and } n \neq 0 \\
-            0 & \text{if } n = 0
-            \end{cases}$$
+            st.markdown(r"$d(n) = \begin{cases} n \mod 9 & \text{if } n \mod 9 \neq 0 \\ 9 & \text{if } n \mod 9 = 0 \text{ and } n \neq 0 \\ 0 & \text{if } n = 0 \end{cases}$")
             
-            For a signal with value $s$ transmitted through the network, we encode it as:
+            st.write("For a signal with value s transmitted through the network, we encode it as:")
             
-            $$s' = s \cdot 10^k + d(s)$$
+            st.markdown(r"$s' = s \cdot 10^k + d(s)$")
             
-            Where $k$ is the number of digits in $s$.
+            st.write("Where k is the number of digits in s.")
             
-            If error $e$ is introduced during transmission, the received signal becomes:
+            st.write("If error e is introduced during transmission, the received signal becomes:")
             
-            $$r = s' + e = s \cdot 10^k + d(s) + e$$
+            st.markdown(r"$r = s' + e = s \cdot 10^k + d(s) + e$")
             
-            The digital root property gives us:
+            st.write("The digital root property gives us:")
             
-            $$d(r) = d(s \cdot 10^k + d(s) + e) = d(d(s \cdot 10^k) + d(s) + d(e))$$
+            st.markdown(r"$d(r) = d(s \cdot 10^k + d(s) + e) = d(d(s \cdot 10^k) + d(s) + d(e))$")
             
-            Since $d(s \cdot 10^k) = d(s)$ for any integer $k$:
+            st.write("Since d(s · 10^k) = d(s) for any integer k:")
             
-            $$d(r) = d(d(s) + d(s) + d(e)) = d(2 \cdot d(s) + d(e))$$
+            st.markdown(r"$d(r) = d(d(s) + d(s) + d(e)) = d(2 \cdot d(s) + d(e))$")
             
-            In our 3-6-9 vortex system, all primary nodes have digital roots of 3, 6, or 9.
+            st.write("In our 3-6-9 vortex system, all primary nodes have digital roots of 3, 6, or 9.")
             
-            For these values, when $d(s) \in \{3, 6, 9\}$:
+            st.write("For these values, when d(s) ∈ {3, 6, 9}:")
             
-            1. If $d(s) = 3$: $d(2 \cdot d(s)) = d(6) = 6$
-            2. If $d(s) = 6$: $d(2 \cdot d(s)) = d(12) = 3$
-            3. If $d(s) = 9$: $d(2 \cdot d(s)) = d(18) = 9$
+            st.write("1. If d(s) = 3: d(2 · d(s)) = d(6) = 6")
+            st.write("2. If d(s) = 6: d(2 · d(s)) = d(12) = 3")
+            st.write("3. If d(s) = 9: d(2 · d(s)) = d(18) = 9")
             
-            This means the 3-6-9 pattern creates a closed system under the digital root operation. When error $e$ is introduced:
+            st.write("This means the 3-6-9 pattern creates a closed system under the digital root operation. When error e is introduced:")
             
-            - If $d(e) = 0$: Perfect transmission, original digital root preserved
-            - If $d(e) \neq 0$: The digital root shifts but remains in the set {3,6,9}
+            st.write("- If d(e) = 0: Perfect transmission, original digital root preserved")
+            st.write("- If d(e) ≠ 0: The digital root shifts but remains in the set {3,6,9}")
             
-            Since the receiver knows the expected digital root pattern, errors can be detected and corrected by restoring the expected digital root.
+            st.write("Since the receiver knows the expected digital root pattern, errors can be detected and corrected by restoring the expected digital root.")
             
-            Therefore, digital root persistence in the 3-6-9 pattern ensures signal stability and error correction.
+            st.write("Therefore, digital root persistence in the 3-6-9 pattern ensures signal stability and error correction.")
             
-            **Q.E.D.**
-            """)
+            st.write("**Q.E.D.**")
             
-            st.latex(r'''
-            \forall s \text{ where } d(s) \in \{3,6,9\}: \quad
-            d(s \cdot a + e) \in \{3,6,9\} \text{ for any } a \in \mathbb{Z}^+
-            ''')
+            st.markdown(r"For all s where $d(s) \in \{3,6,9\}$: $d(s \cdot a + e) \in \{3,6,9\}$ for any $a \in \mathbb{Z}^+$")
             
         elif proof_selection == "Geodesic Network Efficiency":
-            st.markdown("""
-            ### Theorem 4: Geodesic Network Efficiency
+            st.write("### Theorem 4: Geodesic Network Efficiency")
             
-            **Statement**: A geodesic network structure with nodes placed according to the golden ratio achieves optimal coverage with minimal number of nodes.
+            st.write("**Statement**: A geodesic network structure with nodes placed according to the golden ratio achieves optimal coverage with minimal number of nodes.")
             
-            **Proof**:
+            st.write("**Proof**:")
             
-            Consider a spherical surface representing Earth with radius $R$. The objective is to maximize the coverage area while minimizing the number of nodes.
+            st.write("Consider a spherical surface representing Earth with radius R. The objective is to maximize the coverage area while minimizing the number of nodes.")
             
-            For $n$ nodes placed on the surface, the maximum coverage area depends on the arrangement. We define coverage efficiency $\eta$ as:
+            st.write("For n nodes placed on the surface, the maximum coverage area depends on the arrangement. We define coverage efficiency η as:")
             
-            $$\eta = \frac{\text{Area covered by } n \text{ nodes}}{\text{Total surface area}} = \frac{A_c}{4\pi R^2}$$
+            st.markdown(r"$\eta = \frac{\text{Area covered by } n \text{ nodes}}{\text{Total surface area}} = \frac{A_c}{4\pi R^2}$")
             
-            The theoretical upper bound for equally spaced nodes is given by the Tammes problem solution, which maximizes the minimum distance between any pair of points.
+            st.write("The theoretical upper bound for equally spaced nodes is given by the Tammes problem solution, which maximizes the minimum distance between any pair of points.")
             
-            For a geodesic grid with frequency $f$ (level of subdivision), the number of vertices is:
+            st.write("For a geodesic grid with frequency f (level of subdivision), the number of vertices is:")
             
-            $$n = 10f^2 + 2$$
+            st.markdown(r"$n = 10f^2 + 2$")
             
-            The coverage area for each node with effective radius $r$ is approximately:
+            st.write("The coverage area for each node with effective radius r is approximately:")
             
-            $$A_{\text{node}} = 2\pi R^2 (1 - \cos(r/R))$$
+            st.markdown(r"$A_{\text{node}} = 2\pi R^2 (1 - \cos(r/R))$")
             
-            When nodes are placed according to the golden ratio spiral on this geodesic grid, the effective radius is maximized for a given number of nodes, due to the optimal packing properties of the golden ratio.
+            st.write("When nodes are placed according to the golden ratio spiral on this geodesic grid, the effective radius is maximized for a given number of nodes, due to the optimal packing properties of the golden ratio.")
             
-            Let $\theta_i$ and $\phi_i$ be the angular coordinates of the $i$-th node. Using the golden ratio placement:
+            st.write("Let θ_i and φ_i be the angular coordinates of the i-th node. Using the golden ratio placement:")
             
-            $$\theta_i = \cos^{-1}\left(1 - \frac{2i}{n}\right)$$
-            $$\phi_i = 2\pi \phi \cdot i \mod 2\pi$$
+            st.markdown(r"$\theta_i = \cos^{-1}\left(1 - \frac{2i}{n}\right)$")
+            st.markdown(r"$\phi_i = 2\pi \phi \cdot i \mod 2\pi$")
             
-            Where $\phi$ is the golden ratio. The resulting distribution minimizes coverage overlap while maximizing the minimum distance between nodes.
+            st.write("Where φ is the golden ratio. The resulting distribution minimizes coverage overlap while maximizing the minimum distance between nodes.")
             
-            For this arrangement, the coverage efficiency $\eta$ approaches:
+            st.write("For this arrangement, the coverage efficiency η approaches:")
             
-            $$\eta = 1 - e^{-\lambda n}$$
+            st.markdown(r"$\eta = 1 - e^{-\lambda n}$")
             
-            Where $\lambda$ is a constant dependent on the effective radius. This formula confirms that the coverage efficiency approaches 1 asymptotically as $n$ increases, with the golden ratio arrangement requiring approximately 15-20% fewer nodes than a uniform random arrangement to achieve the same level of coverage.
+            st.write("Where λ is a constant dependent on the effective radius. This formula confirms that the coverage efficiency approaches 1 asymptotically as n increases, with the golden ratio arrangement requiring approximately 15-20% fewer nodes than a uniform random arrangement to achieve the same level of coverage.")
             
-            **Q.E.D.**
-            """)
+            st.write("**Q.E.D.**")
             
-            st.latex(r'''
-            \eta(n) = 1 - e^{-\lambda n} \text{ where } \lambda \propto \frac{1}{\phi}
-            ''')
+            st.markdown(r"$\eta(n) = 1 - e^{-\lambda n} \text{ where } \lambda \propto \frac{1}{\phi}$")
             
-        st.markdown("""
-        ## Theoretical Foundation: Unified Field Theory Connection
+        st.write("## Theoretical Foundation: Unified Field Theory Connection")
         
-        The Global Resonance Network builds upon several established physical and mathematical principles:
+        st.write("The Global Resonance Network builds upon several established physical and mathematical principles:")
         
-        1. **Tesla's Resonance Principles**: Nikola Tesla's work on wireless energy transmission through Earth's natural resonance
+        st.write("1. **Tesla's Resonance Principles**: Nikola Tesla's work on wireless energy transmission through Earth's natural resonance")
         
-        2. **Schumann Resonance**: Natural electromagnetic resonance phenomena in Earth's cavity (7.83 Hz fundamental frequency)
+        st.write("2. **Schumann Resonance**: Natural electromagnetic resonance phenomena in Earth's cavity (7.83 Hz fundamental frequency)")
         
-        3. **Vortex Mathematics**: Numerical patterns discovered by Marko Rodin showing self-referential properties in certain number systems
+        st.write("3. **Vortex Mathematics**: Numerical patterns discovered by Marko Rodin showing self-referential properties in certain number systems")
         
-        4. **Standing Wave Harmonics**: Physical principles of constructive and destructive interference patterns
+        st.write("4. **Standing Wave Harmonics**: Physical principles of constructive and destructive interference patterns")
         
-        5. **Golden Ratio Optimization**: Mathematical principles of optimal proportion and growth patterns
+        st.write("5. **Golden Ratio Optimization**: Mathematical principles of optimal proportion and growth patterns")
         
-        The mathematical model connects these principles through a unified framework that demonstrates how energy and information could theoretically be transmitted through a planetary-scale tensor network with minimal infrastructure and energy requirements.
+        st.write("The mathematical model connects these principles through a unified framework that demonstrates how energy and information could theoretically be transmitted through a planetary-scale tensor network with minimal infrastructure and energy requirements.")
         
-        The coherence properties of this model suggest applications beyond conventional electromagnetic communications, potentially offering insights into quantum field coherence across macroscopic distances.
+        st.write("The coherence properties of this model suggest applications beyond conventional electromagnetic communications, potentially offering insights into quantum field coherence across macroscopic distances.")
         
-        $$ \mathcal{H} = \sum_{i,j} J_{ij} \sigma_i \sigma_j - \sum_i h_i \sigma_i $$
+        st.markdown(r"$\mathcal{H} = \sum_{i,j} J_{ij} \sigma_i \sigma_j - \sum_i h_i \sigma_i$")
         
-        Where $\mathcal{H}$ represents the system's Hamiltonian, $J_{ij}$ the coupling between nodes $i$ and $j$, $\sigma_i$ the state of node $i$, and $h_i$ the external field at node $i$.
-        """)
+        st.write("Where H represents the system's Hamiltonian, J_ij the coupling between nodes i and j, σ_i the state of node i, and h_i the external field at node i.")
         
-        st.info("""
-        **Mathematical Validation**:
-        
-        These mathematical proofs validate the core principles of the Global Resonance Network:
-        
-        - The 3-6-9 vortex pattern creates mathematically optimal node positioning
-        - Base-11 with Fibonacci modulation ensures perfect frequency coherence
-        - Digital root persistence enables inherent error correction capabilities
-        - Geodesic structure with golden ratio placement maximizes coverage efficiency
-        
-        Together, these properties demonstrate the theoretical viability of a global-scale
-        wireless energy and information transmission network operating on mathematical
-        principles rather than brute-force power.
-        """)
+        with st.info("Mathematical Validation"):
+            st.write("These mathematical proofs validate the core principles of the Global Resonance Network:")
+            
+            st.write("- The 3-6-9 vortex pattern creates mathematically optimal node positioning")
+            st.write("- Base-11 with Fibonacci modulation ensures perfect frequency coherence")
+            st.write("- Digital root persistence enables inherent error correction capabilities")
+            st.write("- Geodesic structure with golden ratio placement maximizes coverage efficiency")
+            
+            st.write("Together, these properties demonstrate the theoretical viability of a global-scale wireless energy and information transmission network operating on mathematical principles rather than brute-force power.")
 
 def calculate_network_nodes(grid_density):
     """Calculate the number of nodes in the network based on grid density"""
