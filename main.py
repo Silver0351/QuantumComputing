@@ -57,6 +57,7 @@ from components.harmonic_tensor_structure import render_harmonic_tensor_structur
 from components.vortex_mathematics import render_vortex_mathematics  # Add detailed 3-6-9 Vortex Mathematics component
 from components.vortex_mathematics_expanded import render_vortex_mathematics_expanded  # Add expanded vortex mathematics explanations
 from components.integrated_tensor_vortex import render_integrated_tensor_vortex  # New integrated tensor-vortex component
+from components.global_resonance_network import render_global_resonance_network  # Global resonance network model
 from components.system_verification import render_system_verification  # System verification and mathematical validation
 from components.tandem_data_streaming import render_tandem_data_streaming  # Tandem data streaming with redundant mirroring
 from components.cross_base_integration import render_cross_base_integration  # Cross-base integration optimization
@@ -412,6 +413,9 @@ def main():
         if st.sidebar.button("🌈 Color of Sound", key="nav_color_sound"):
             st.session_state.active_tab = "Color of Sound"
             st.sidebar.info("NEW! Explore how musical frequencies map to colors in our quantum encoding system!")
+        if st.sidebar.button("🌐 Global Resonance Network", key="nav_global_resonance"):
+            st.session_state.active_tab = "Global Resonance Network"
+            st.sidebar.info("NEW! Explore a planetary-scale harmonic resonance network based on our mathematical principles!")
         if st.sidebar.button("📐 Vortex Math Analysis", key="nav_vortex_math_framework"):
             st.session_state.active_tab = "Vortex Math Framework"
         if st.sidebar.button("🔢 Vortex Mathematics", key="nav_vortex_math"):
@@ -576,6 +580,8 @@ def main():
             render_quantum_topology_matrix()
         elif st.session_state.active_tab == "Color of Sound":
             render_color_of_sound()
+        elif st.session_state.active_tab == "Global Resonance Network":
+            render_global_resonance_network()
         elif st.session_state.active_tab == "Vortex Math Framework":
             render_vortex_math()
         elif st.session_state.active_tab == "Musical Theory Framework":
