@@ -1069,7 +1069,7 @@ def generate_implementation_visualization(implementation_scale, phase_implementa
                 mode='lines',
                 line=dict(color='rgba(255, 0, 0, 0.6)', width=5),
                 name='Primary Connections',
-                showlegend=(i==0 and j==1)  # Only show legend once
+                showlegend=bool(i==0 and j==1)  # Only show legend once
             ))
     
     # Add secondary nodes if applicable
@@ -1097,7 +1097,7 @@ def generate_implementation_visualization(implementation_scale, phase_implementa
                     mode='lines',
                     line=dict(color='rgba(255, 165, 0, 0.4)', width=3),
                     name='Primary-Secondary Connections',
-                    showlegend=(i==0 and idx==closest_indices[0])  # Only show legend once
+                    showlegend=bool(i==0 and idx==closest_indices[0])  # Convert to boolean to fix numpy.bool_ issue
                 ))
     
     # Add passive nodes if applicable
@@ -1127,7 +1127,7 @@ def generate_implementation_visualization(implementation_scale, phase_implementa
                         mode='lines',
                         line=dict(color='rgba(0, 0, 255, 0.2)', width=1),
                         name='Passive Structure Network',
-                        showlegend=(i==0 and idx==closest_indices[0])  # Only show legend once
+                        showlegend=bool(i==0 and idx==closest_indices[0])  # Only show legend once
                     ))
     
     # Update layout
