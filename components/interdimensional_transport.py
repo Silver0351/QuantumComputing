@@ -354,11 +354,16 @@ def render_theoretical_foundation():
     # Add flux lines through the wormhole
     for i in range(6):
         phi = i * np.pi/3
-        r_line = 0.8 * r  # Slightly inside the wormhole
+        r_line = 0.8 * r[0]  # Use only the first row of r to match dimensions
         x_line = r_line * np.cos(theta_grid[0] + phi)
         y_line = r_line * np.sin(theta_grid[0] + phi)
-        z_line = z  # Create a specific z-line variable to avoid shape mismatch
-        ax.plot(x_line, y_line, z_line, color='cyan', linestyle='-', linewidth=1.0, alpha=0.6)
+        
+        # Ensure z_line matches the dimensions of x_line and y_line
+        z_line = z  # z is already a 1D array with 60 elements
+        
+        # Verify all arrays have the same shape before plotting
+        if len(x_line) == len(y_line) == len(z_line):
+            ax.plot(x_line, y_line, z_line, color='cyan', linestyle='-', linewidth=1.0, alpha=0.6)
     
     # Add data packets traveling through the wormhole
     packet_positions = [-2.5, -1.2, 0, 1.3, 2.4]
