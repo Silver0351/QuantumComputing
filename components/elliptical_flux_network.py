@@ -700,7 +700,7 @@ def render_simulation_results():
                     showticklabels=False,
                     showgrid=False,
                     zeroline=False,
-                    scaleanchor=f"x{(i-1)*2+j}",
+                    scaleanchor="x",  # Fixed dynamic indexing that caused scalar variable error
                     scaleratio=1,
                     row=i, col=j
                 )
