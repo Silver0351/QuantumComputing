@@ -22,8 +22,8 @@ def create_python_package():
         # Three-tiered architecture for Quantum-Hybrid Computing Integration with Tandem Hohmann Transfer Orbit optimization,
         # Cross-Base Integration framework (99.98% integration level), Tandem Data Streaming with 3-6-9-6-3 Mirroring,
         # and Adaptive Gradient Optimization with φ-Scaled Multi-Shell Architecture
-        build_version = "5.2.0" 
-        build_date = "April 2, 2025 (with Cross-Base Integration, Tandem Data Streaming, and Adaptive Gradient Optimization)"
+        build_version = "5.4.0" 
+        build_date = "April 4, 2025 (with Elliptical Flux Network, Enhanced Visualization, and Improved Quantum Coherence)"
         with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
             # Add ESP32 benchmark and diagnostic files
             zf.writestr("LilyGoTester.ino", """
@@ -5112,8 +5112,8 @@ components:
 def render_downloads_section():
     """Render the downloads page with enhanced security integration"""
     # Use the same build date across the entire section - updated with latest features
-    build_version = "5.3.0"
-    build_date = "April 3, 2025 (with Complete System Architecture Component Catalog, Component Integration Framework, and System Coherence Enhancement)"
+    build_version = "5.4.0"
+    build_date = "April 4, 2025 (with Elliptical Flux Network, Enhanced Visualization, and Improved Quantum Coherence)"
     
     st.title("📥 Secure Downloads")
     
@@ -5127,7 +5127,7 @@ def render_downloads_section():
     technology. This ensures the integrity and security of our quantum computing platform 
     implementation files.
 
-    ### 🚀 Multi-Dimensional Quantum-Tonal Platform v5.3.0
+    ### 🚀 Multi-Dimensional Quantum-Tonal Platform v5.4.0
     This release includes our new Complete System Architecture Component Catalog with 50 integrated components across 6 functional domains, Component Integration Framework with enhanced mathematical coherence (99.982% coherence preservation), and System Verification Framework with rigorous mathematical validation. This builds on our existing Cross-Base Integration (99.98% integration level), Tandem Data Streaming with 3-6-9-6-3 Mirroring, Adaptive Gradient Optimization with φ-Scaled Multi-Shell Architecture, and our Quantum-Hybrid Computing Integration:
     - NEW! Complete System Architecture Component Catalog with 50 components in 6 functional domains
     - NEW! Component Integration Framework showing key interconnection points and data flows
@@ -5226,6 +5226,7 @@ def render_downloads_section():
             st.markdown(f"#### 🐍 Python Package (Build: {build_date})")
             st.markdown("""
             Complete Quantum Harmonic Symphony Platform:
+            - NEW! Elliptical Flux Network with Enhanced Visualizations
             - NEW! Complete System Architecture Component Catalog (50 components in 6 domains)
             - NEW! Component Integration Framework with data flow visualization
             - NEW! System Verification Framework with mathematical validation
@@ -5268,7 +5269,7 @@ def render_downloads_section():
             st.download_button(
                 "Download Python Package",
                 data=st.session_state.scan_results['packages']['python'],
-                file_name="quantum_harmonic_symphony_v5.3.0.py",
+                file_name="quantum_harmonic_symphony_v5.4.0.py",
                 mime="application/x-python",
                 key="python_download",
                 use_container_width=True
@@ -5278,6 +5279,7 @@ def render_downloads_section():
             st.markdown(f"#### 🪟 Windows Package (Build: {build_date})")
             st.markdown("""
             Automated ESP32 development environment:
+            - NEW! Elliptical Flux Network with Enhanced Visualizations
             - NEW! Complete System Architecture Component Catalog (50 components in 6 domains)
             - NEW! Component Integration Framework with interactive diagrams
             - NEW! System Verification Framework with test suites
@@ -5318,7 +5320,7 @@ def render_downloads_section():
             st.download_button(
                 "Download Windows Package",
                 data=st.session_state.scan_results['packages']['windows'],
-                file_name="quantum_harmonic_symphony_v5.3.0.bat",
+                file_name="quantum_harmonic_symphony_v5.4.0.bat",
                 mime="application/x-bat",
                 key="windows_download",
                 use_container_width=True
@@ -5328,6 +5330,7 @@ def render_downloads_section():
             st.markdown(f"#### 💿 ISO Image (Build: {build_date})")
             st.markdown("""
             Complete tonal benchmarking environment:
+            - NEW! Elliptical Flux Network with Enhanced Visualizations
             - NEW! Complete System Architecture Component Catalog (50 components in 6 domains)
             - NEW! Component Integration Framework with comprehensive documentation
             - NEW! System Verification Framework with mathematical validation
@@ -5372,7 +5375,7 @@ def render_downloads_section():
             st.download_button(
                 "Download ISO Image",
                 data=st.session_state.scan_results['packages']['iso'],
-                file_name="quantum_harmonic_symphony_v5.3.0.iso",
+                file_name="quantum_harmonic_symphony_v5.4.0.iso",
                 mime="application/x-iso9660-image",
                 key="iso_download",
                 use_container_width=True
@@ -5950,7 +5953,8 @@ def add_core_files(zf):
             'components/krebs_engine.py': os.path.join(current_dir, 'krebs_engine.py'),
             'components/plasma_system.py': os.path.join(current_dir, 'plasma_system.py'),
             'components/pixie_stick_analysis.py': os.path.join(current_dir, 'pixie_stick_analysis.py'),
-            'components/layout_template.py': os.path.join(current_dir, 'layout_template.py')
+            'components/layout_template.py': os.path.join(current_dir, 'layout_template.py'),
+            'components/elliptical_flux_network.py': os.path.join(current_dir, 'elliptical_flux_network.py')
         }
 
         # Add each core file to the zip
