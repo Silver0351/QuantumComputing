@@ -1,0 +1,101 @@
+# This is a rewrite of main.py
+"""Main application entry point with consolidated layout"""
+import streamlit as st
+
+# Must be first Streamlit command
+st.set_page_config(
+    page_title="Quantum Computing Educational Platform",
+    page_icon="🌌",
+    layout="wide"
+)
+
+from components.bloch_visualizer import render_quantum_states_section 
+from components.coherence_superiority import render_coherence_superiority_content
+from components.quantum_compression import render_compression_demo
+from components.holographic_calc import render_holographic_calc
+from components.secret_state_analysis import render_virtual_machine
+from components.network_architecture import render_network_architecture
+from components.plasma_state import render_advanced_concepts, render_experimental_validation, render_tesla_gravity_integration
+from components.downloads_manager import render_downloads_section
+from components.metrics_manager import MetricsManager
+from components.hash_decomposition import render_hash_decomposition_theory
+from components.pixie_stick_analysis import render_pixie_stick_analysis
+from components.multilingual_matrix import render_multilingual_translation
+from components.krebs_engine import render_krebs_engine_analysis
+from components.plasma_system import render_plasma_system
+from components.holographic_storage import render_holographic_storage
+from components.system_verification import render_system_verification
+from components.nodal_plasma_flux import render_nodal_plasma_flux
+from components.interdimensional_transport import render_interdimensional_transport
+from components.hatori_tensor_axioms import render_hatori_axioms
+from components.algorithmic_hologram_design import render_algorithmic_hologram
+from components.optical_computing import render_optical_computing
+from components.tonal_compression_builder import render_tonal_builder
+from components.tonal_binary_visualizer import render_tonal_binary_visualizer
+from components.ufo_design import render_ufo_design  # Add UFO design component
+from components.engine_performance import render_engine_performance_metrics  # Add engine performance metrics
+from components.state_space_monitor import render_state_space_monitor  # Add state space monitor component
+from components.serial_framework_demo import render_serial_framework_demo  # Add serial framework demo component
+from components.static_tensor_network import render_static_tensor_network  # Add static tensor network component
+from components.quantum_tutorial import render_quantum_tutorial  # Add playful quantum tutorial component
+from components.byzantine_network_visualizer import render_byzantine_network  # Add Byzantine fault-tolerant network
+from components.quantum_holographic_processing import render_quantum_holographic_processing  # Add quantum holographic processing
+from components.esp32_ai_agent import render_esp32_ai_agent  # Add ESP32 S3 AI Agent component
+from components.quantum_gravity import render_quantum_gravity  # Add Quantum Gravity component
+from components.quantum_topology_matrix import render_quantum_topology_matrix  # Add Quantum Topology Matrix component
+from components.color_of_sound import render_color_of_sound  # Add Color of Sound component
+from components.vortex_math_framework import render_vortex_math  # Add Vortex Math Framework component
+from components.musical_theory_framework import render_musical_theory_framework  # Add Musical Theory Framework component
+from components.numerological_matrix import render_numerological_matrix  # Add Numerological Matrix component
+from components.base11_harmonic_transitions import render_base11_harmonic_transitions  # Add Harmonic Serial Translation component
+from components.dynamic_flux_gating import render_dynamic_flux_gating  # Add Dynamic Flux Gating component
+from components.flux_optimization import render_flux_optimization  # Add Flux Optimization component
+from components.development_roadmap import render_development_roadmap  # Add Development Roadmap component
+from components.quantum_theory_tests import render_quantum_theory_tests  # Add Quantum Theory Tests component
+from components.harmonic_topological_algorithms import render_harmonic_topological_algorithms  # Add Harmonic Topological Algorithms component
+from components.bloch_sphere_entanglement import render_elliptical_bloch_entanglement  # Add Bloch Sphere Entanglement Network component
+from components.harmonic_wheel_cipher import render_harmonic_wheel_cipher  # Add Harmonic Wheel Cipher component
+from components.multibase_orchestration import render_multibase_orchestration  # Add Multi-base Autonomous Orchestration component
+from components.quantum_hybrid_integration import render_quantum_hybrid_integration  # Add Quantum-Hybrid Computing Integration component
+from components.unified_field_model import render_unified_field_model  # Add Unified Field Computational Model component
+from components.harmonic_tensor_structure import render_harmonic_tensor_structure  # Add Harmonic Tensor Structure component
+from components.vortex_mathematics import render_vortex_mathematics  # Add detailed 3-6-9 Vortex Mathematics component
+from components.vortex_mathematics_expanded import render_vortex_mathematics_expanded  # Add expanded vortex mathematics explanations
+from components.integrated_tensor_vortex import render_integrated_tensor_vortex  # New integrated tensor-vortex component
+from components.global_resonance_network import render_global_resonance_network  # Global resonance network model
+from components.system_verification import render_system_verification  # System verification and mathematical validation
+from components.tandem_data_streaming import render_tandem_data_streaming  # Tandem data streaming with redundant mirroring
+from components.cross_base_integration import render_cross_base_integration  # Cross-base integration optimization
+from components.adaptive_gradient_optimization import render_adaptive_gradient_optimization  # Adaptive gradient optimization
+# AI assistant removed per user request
+
+
+# Initialize session state if needed
+if 'active_tab' not in st.session_state:
+    st.session_state.active_tab = 'Home'  # Changed default to 'Home'
+if 'metrics_manager' not in st.session_state:
+    st.session_state.metrics_manager = MetricsManager()
+
+def render_home():
+    """Render enhanced home tab content"""
+    st.title("🌌 Quantum Harmonic Symphony Platform")
+
+    # Introduction section with technology reveal style
+    st.write("""
+    ## Introducing Quantum Harmonic Symphony
+    
+    A revolutionary quantum-inspired computational framework that transcends conventional 
+    boundaries between mathematics, music, and quantum mechanics. The Quantum Harmonic Symphony represents 
+    a paradigm shift in how we approach complex computational problems through the harmonious integration 
+    of numerical systems, fractal mathematics, and quantum principles.
+    """)
+
+    # Key technology pillars
+    st.write("""
+    ### Core Mathematical Foundations
+    
+    Our platform is built upon six revolutionary mathematical frameworks working in perfect harmony:
+    """)
+    
+    with st.expander("**Vortex Mathematics Engine**", expanded=True):
+        st.write("""

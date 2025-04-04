@@ -1,0 +1,460 @@
+"""Main application entry point with consolidated layout"""
+import streamlit as st
+
+# Must be first Streamlit command
+st.set_page_config(
+    page_title="Quantum Computing Educational Platform",
+    page_icon="🌌",
+    layout="wide"
+)
+
+from components.bloch_visualizer import render_quantum_states_section 
+from components.coherence_superiority import render_coherence_superiority_content
+from components.quantum_compression import render_compression_demo
+from components.holographic_calc import render_holographic_calc
+from components.secret_state_analysis import render_virtual_machine
+from components.network_architecture import render_network_architecture
+from components.plasma_state import render_advanced_concepts, render_experimental_validation, render_tesla_gravity_integration
+from components.downloads_manager import render_downloads_section
+from components.metrics_manager import MetricsManager
+from components.hash_decomposition import render_hash_decomposition_theory
+from components.pixie_stick_analysis import render_pixie_stick_analysis
+from components.multilingual_matrix import render_multilingual_translation
+from components.krebs_engine import render_krebs_engine_analysis
+from components.plasma_system import render_plasma_system
+from components.holographic_storage import render_holographic_storage
+from components.system_verification import render_system_verification
+from components.nodal_plasma_flux import render_nodal_plasma_flux
+from components.interdimensional_transport import render_interdimensional_transport
+from components.hatori_tensor_axioms import render_hatori_axioms
+from components.algorithmic_hologram_design import render_algorithmic_hologram
+from components.optical_computing import render_optical_computing
+from components.tonal_compression_builder import render_tonal_builder
+from components.tonal_binary_visualizer import render_tonal_binary_visualizer
+from components.ufo_design import render_ufo_design  # Add UFO design component
+from components.engine_performance import render_engine_performance_metrics  # Add engine performance metrics
+from components.state_space_monitor import render_state_space_monitor  # Add state space monitor component
+from components.serial_framework_demo import render_serial_framework_demo  # Add serial framework demo component
+from components.static_tensor_network import render_static_tensor_network  # Add static tensor network component
+from components.quantum_tutorial import render_quantum_tutorial  # Add playful quantum tutorial component
+from components.byzantine_network_visualizer import render_byzantine_network  # Add Byzantine fault-tolerant network
+from components.quantum_holographic_processing import render_quantum_holographic_processing  # Add quantum holographic processing
+from components.esp32_ai_agent import render_esp32_ai_agent  # Add ESP32 S3 AI Agent component
+from components.quantum_gravity import render_quantum_gravity  # Add Quantum Gravity component
+from components.quantum_topology_matrix import render_quantum_topology_matrix  # Add Quantum Topology Matrix component
+from components.color_of_sound import render_color_of_sound  # Add Color of Sound component
+from components.vortex_math_framework import render_vortex_math  # Add Vortex Math Framework component
+from components.musical_theory_framework import render_musical_theory_framework  # Add Musical Theory Framework component
+from components.numerological_matrix import render_numerological_matrix  # Add Numerological Matrix component
+from components.base11_harmonic_transitions import render_base11_harmonic_transitions  # Add Harmonic Serial Translation component
+from components.dynamic_flux_gating import render_dynamic_flux_gating  # Add Dynamic Flux Gating component
+from components.flux_optimization import render_flux_optimization  # Add Flux Optimization component
+from components.development_roadmap import render_development_roadmap  # Add Development Roadmap component
+from components.quantum_theory_tests import render_quantum_theory_tests  # Add Quantum Theory Tests component
+from components.harmonic_topological_algorithms import render_harmonic_topological_algorithms  # Add Harmonic Topological Algorithms component
+from components.bloch_sphere_entanglement import render_elliptical_bloch_entanglement  # Add Bloch Sphere Entanglement Network component
+from components.harmonic_wheel_cipher import render_harmonic_wheel_cipher  # Add Harmonic Wheel Cipher component
+from components.multibase_orchestration import render_multibase_orchestration  # Add Multi-base Autonomous Orchestration component
+from components.quantum_hybrid_integration import render_quantum_hybrid_integration  # Add Quantum-Hybrid Computing Integration component
+from components.unified_field_model import render_unified_field_model  # Add Unified Field Computational Model component
+from components.harmonic_tensor_structure import render_harmonic_tensor_structure  # Add Harmonic Tensor Structure component
+from components.vortex_mathematics import render_vortex_mathematics  # Add detailed 3-6-9 Vortex Mathematics component
+from components.vortex_mathematics_expanded import render_vortex_mathematics_expanded  # Add expanded vortex mathematics explanations
+from components.integrated_tensor_vortex import render_integrated_tensor_vortex  # New integrated tensor-vortex component
+from components.global_resonance_network import render_global_resonance_network  # Global resonance network model
+from components.tandem_data_streaming import render_tandem_data_streaming  # Tandem data streaming with redundant mirroring
+from components.cross_base_integration import render_cross_base_integration  # Cross-base integration optimization
+from components.adaptive_gradient_optimization import render_adaptive_gradient_optimization  # Adaptive gradient optimization
+
+
+# Initialize session state if needed
+if 'active_tab' not in st.session_state:
+    st.session_state.active_tab = 'Home'  # Changed default to 'Home'
+if 'metrics_manager' not in st.session_state:
+    st.session_state.metrics_manager = MetricsManager()
+
+def render_home():
+    """Render enhanced home tab content"""
+    st.title("🌌 Quantum Harmonic Symphony Platform")
+
+    # Introduction section with technology reveal style
+    st.write("""
+    ## Introducing Quantum Harmonic Symphony
+    
+    A revolutionary quantum-inspired computational framework that transcends conventional 
+    boundaries between mathematics, music, and quantum mechanics. The Quantum Harmonic Symphony represents 
+    a paradigm shift in how we approach complex computational problems through the harmonious integration 
+    of numerical systems, fractal mathematics, and quantum principles.
+    """)
+
+    # Key technology pillars
+    st.write("""
+    ### Core Mathematical Foundations
+    
+    Our platform is built upon six revolutionary mathematical frameworks working in perfect harmony:
+    """)
+    
+    with st.expander("**Vortex Mathematics Engine**", expanded=True):
+        st.write("""
+        The foundational numerical system based on the digitally rooted patterns of 1-9. This mathematics 
+        reveals intrinsic patterns in number sequences, particularly focusing on the special 
+        properties of 3, 6, and 9 within toroidal flows of energy and information.
+        """)
+    
+    with st.expander("**Harmonic Tensor Structure**"):
+        st.write("""
+        A mathematical framework that models multi-dimensional data relationships through 
+        harmonically balanced tensor networks, enabling complex problem solving through 
+        resonant pattern optimization across dimensional boundaries.
+        """)
+    
+    with st.expander("**Byzantine Fault-Tolerant Quantum Network**"):
+        st.write("""
+        A revolutionary approach to distributed computing that combines Byzantine consensus 
+        protocols with quantum-inspired mathematics, creating self-healing networks capable 
+        of maintaining integrity even when significant portions of the system are compromised.
+        """)
+    
+    with st.expander("**Quantum-Classical Bridge Architecture**"):
+        st.write("""
+        Our proprietary system for creating interfaces between quantum mathematical principles 
+        and classical computing paradigms, allowing unprecedented data transformation capabilities 
+        through harmonic resonance patterns.
+        """)
+    
+    with st.expander("**Zero-Point Field Computational Matrix**"):
+        st.write("""
+        Leveraging principles inspired by quantum vacuum fluctuations and zero-point energy 
+        to create computational systems that operate at the theoretical minimum energy requirements, 
+        achieving remarkable efficiency through standing wave harmonic patterns.
+        """)
+    
+    with st.expander("**Integrated Tensor-Vortex System**"):
+        st.write("""
+        The culmination of our mathematical innovations, combining vortex mathematics with 
+        harmonic tensor structures to create a unified computational framework for complex 
+        problem-solving across multiple domains simultaneously.
+        """)
+
+    st.write("---")
+
+    # Latest enhancements section
+    st.subheader("🔬 Latest System Enhancements")
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        st.info("### Nodal Plasma Flux Integration 🆕")
+        st.write("""
+        Integrating quantum plasma physics with our harmonic node distribution and flux tunnel network 
+        to create a stable plasma grid for enhanced computational capabilities.
+        """)
+        if st.button("Explore Nodal Plasma Flux", key="home_plasma"):
+            st.session_state.active_tab = "Nodal Plasma Flux"
+    
+    with col2:
+        st.info("### Interdimensional Data Transport 🆕")
+        st.write("""
+        Leveraging topological wormhole optimization to create stable, energy-efficient data transport 
+        pathways through our system's harmonic frameworks.
+        """)
+        if st.button("Explore Interdimensional Transport", key="home_transport"):
+            st.session_state.active_tab = "Interdimensional Transport"
+
+    st.write("---")
+
+    # System metrics summary
+    st.subheader("📊 System Performance Metrics")
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        st.metric(label="Node Coherence", value="97.3%", delta="2.1%")
+    with col2:
+        st.metric(label="Transport Efficiency", value="89.6%", delta="4.7%")
+    with col3:
+        st.metric(label="Energy Optimization", value="99.2%", delta="0.8%")
+
+def main():
+    """Main application entry point"""
+    try:
+        # Sidebar navigation
+        st.sidebar.title("🌌 Navigation")
+
+        # Main navigation section
+        st.sidebar.markdown("### Main Sections")
+        if st.sidebar.button("🏠 Home", key="nav_home"):
+            st.session_state.active_tab = "Home"
+        if st.sidebar.button("🧪 Quantum Tutorial", key="nav_tutorial"):
+            st.session_state.active_tab = "Quantum Tutorial"
+            st.sidebar.info("NEW! Learn quantum concepts through everyday metaphors!")
+        if st.sidebar.button("🎯 Quantum Visualization", key="nav_vis"):
+            st.session_state.active_tab = "Quantum Visualization"
+        if st.sidebar.button("💫 Coherence Superiority", key="nav_coherence"):
+            st.session_state.active_tab = "Coherence Superiority"
+        if st.sidebar.button("📊 Quantum Compression", key="nav_compression"):
+            st.session_state.active_tab = "Quantum Compression"
+        if st.sidebar.button("🔧 Tonal Builder", key="nav_tonal"):
+            st.session_state.active_tab = "Tonal Builder"
+        if st.sidebar.button("🔢 Tonal Binary Encoder", key="nav_tonal_binary"):
+            st.session_state.active_tab = "Tonal Binary Encoder"
+        if st.sidebar.button("🔬 Nodal Plasma Flux", key="nav_plasma_flux"):
+            st.session_state.active_tab = "Nodal Plasma Flux"
+        if st.sidebar.button("🌌 Interdimensional Transport", key="nav_interdimensional"):
+            st.session_state.active_tab = "Interdimensional Transport"
+        if st.sidebar.button("💎 Holographic Storage", key="nav_holographic"):
+            st.session_state.active_tab = "Holographic Storage"
+        if st.sidebar.button("🎨 Algorithmic Hologram Design", key="nav_alg_hologram"):
+            st.session_state.active_tab = "Algorithmic Hologram Design"
+        if st.sidebar.button("💻 Optical Computing", key="nav_optical"):
+            st.session_state.active_tab = "Optical Computing"
+        if st.sidebar.button("🔮 Hatori Tensor Axioms", key="nav_hatori"):
+            st.session_state.active_tab = "Hatori Tensor Axioms"
+        if st.sidebar.button("🔐 Hash Decomposition", key="nav_hash"):
+            st.session_state.active_tab = "Hash Decomposition"
+        if st.sidebar.button("🎯 State Space Monitor", key="nav_state_space"):
+            st.session_state.active_tab = "State Space Monitor"
+            st.sidebar.info("Now with predictive pre-interpolation and adaptive learning!")
+        if st.sidebar.button("🔄 Serial Framework", key="nav_serial"):
+            st.session_state.active_tab = "Serial Framework"
+        if st.sidebar.button("📊 Static Tensor Network", key="nav_tensor"):
+            st.session_state.active_tab = "Static Tensor Network"
+        if st.sidebar.button("🔀 Byzantine Network", key="nav_byzantine"):
+            st.session_state.active_tab = "Byzantine Network"
+            st.sidebar.info("NEW! Byzantine fault-tolerant Chebyshev interpolation system")
+        if st.sidebar.button("🌌 Quantum Holographic", key="nav_holographic_quantum"):
+            st.session_state.active_tab = "Quantum Holographic"
+            st.sidebar.info("NEW! Quantum holographic processing bridging quantum and classical computing")
+        if st.sidebar.button("🤖 ESP32 AI Agent", key="nav_esp32_ai"):
+            st.session_state.active_tab = "ESP32 AI Agent"
+            st.sidebar.info("NEW! Portable AI agent implementation for LilyGo ESP32 S3!")
+        if st.sidebar.button("🔭 Quantum Gravity", key="nav_quantum_gravity"):
+            st.session_state.active_tab = "Quantum Gravity"
+            st.sidebar.info("NEW! Explore the connection between quantum mechanics and gravity!")
+        if st.sidebar.button("🎵 Quantum Topology Matrix", key="nav_quantum_topology"):
+            st.session_state.active_tab = "Quantum Topology Matrix"
+            st.sidebar.info("NEW! Explore the harmonic symphony of Majorana fermions in topological quantum computing!")
+        if st.sidebar.button("🌈 Color of Sound", key="nav_color_sound"):
+            st.session_state.active_tab = "Color of Sound"
+            st.sidebar.info("NEW! Explore how musical frequencies map to colors in our quantum encoding system!")
+        if st.sidebar.button("🌐 Global Resonance Network", key="nav_global_resonance"):
+            st.session_state.active_tab = "Global Resonance Network"
+            st.sidebar.info("NEW! Explore a planetary-scale harmonic resonance network based on our mathematical principles!")
+        if st.sidebar.button("📐 Vortex Math Analysis", key="nav_vortex_math_framework"):
+            st.session_state.active_tab = "Vortex Math Framework"
+        if st.sidebar.button("🔢 Vortex Mathematics", key="nav_vortex_math"):
+            st.session_state.active_tab = "Vortex Mathematics"
+            st.sidebar.info("Explore the foundational 3-6-9 vortex mathematics principles with interactive demonstrations!")
+        if st.sidebar.button("🔄 Expanded Vortex Mathematics", key="nav_vortex_math_expanded"):
+            st.session_state.active_tab = "Expanded Vortex Mathematics"
+            st.sidebar.info("NEW! Discover how vortex mathematics creates stable quantum coherence through sheathed multiplexing!")
+        if st.sidebar.button("🎼 Musical Theory Framework", key="nav_musical_theory"):
+            st.session_state.active_tab = "Musical Theory Framework"
+            st.sidebar.info("NEW! Explore musical theory with chromatic scales and equal temperament for quantum harmonic oscillators!")
+        if st.sidebar.button("🔢 Numerological Matrix", key="nav_numerological"):
+            st.session_state.active_tab = "Numerological Matrix"
+            st.sidebar.info("NEW! Explore the integration of Pythagorean and Chaldean numerology into our quantum structure!")
+        if st.sidebar.button("🔄 Harmonic Serial Translation", key="nav_base11"):
+            st.session_state.active_tab = "Harmonic Serial Translation"
+            st.sidebar.info("NEW! Explore serial transitions for blending harmonic states using base-11 encoding patterns!")
+        if st.sidebar.button("🌊 Dynamic Flux Gating", key="nav_flux"):
+            st.session_state.active_tab = "Dynamic Flux Gating"
+            st.sidebar.info("NEW! Explore quantum-inspired superposition gates with harmonic flow transitions!")
+        if st.sidebar.button("⚡ Flux Optimization", key="nav_flux_opt"):
+            st.session_state.active_tab = "Flux Optimization"
+            st.sidebar.info("NEW! Explore advanced optimization techniques to enhance flux performance and stability!")
+        if st.sidebar.button("🧪 Theory Tests", key="nav_theory_tests"):
+            st.session_state.active_tab = "Theory Tests"
+            st.sidebar.info("NEW! Explore simulations of our theory against relativistic phenomena!")
+        if st.sidebar.button("🌐 Harmonic Topological Algorithms", key="nav_harmonic_topo"):
+            st.session_state.active_tab = "Harmonic Topological Algorithms"
+            st.sidebar.info("NEW! Optimize quantum-classical bridging through perspective-dependent patterns and geodesic pathways!")
+        if st.sidebar.button("🔄 Bloch Sphere Entanglement", key="nav_bloch_entanglement"):
+            st.session_state.active_tab = "Bloch Sphere Entanglement"
+            st.sidebar.info("NEW! Explore elliptical focal point topology with compressible Bloch spheres for dynamic quantum routing!")
+        if st.sidebar.button("🎡 Harmonic Wheel Cipher", key="nav_harmonic_wheel"):
+            st.session_state.active_tab = "Harmonic Wheel Cipher"
+            st.sidebar.info("NEW! Advanced harmonic wheel system for quantum standing wave combinations and cipher functionality!")
+        if st.sidebar.button("🔄 Multi-base Orchestration", key="nav_multibase"):
+            st.session_state.active_tab = "Multi-base Orchestration"
+            st.sidebar.info("NEW! Autonomous orchestration system for zero-point energy optimized number base routing!")
+
+        # System & Analysis section
+        st.sidebar.markdown("### System & Analysis")
+        if st.sidebar.button("🌠 Nodal Plasma Flux", key="nav_nodal_plasma_flux"):
+            st.session_state.active_tab = "Nodal Plasma Flux"
+            st.sidebar.info("NEW! Quantum plasma computing framework with harmonic node distribution integration!")
+        if st.sidebar.button("🔍 System Verification", key="nav_system_verification"):
+            st.session_state.active_tab = "System Verification"
+            st.sidebar.info("NEW! Mathematical validation of system integration!")
+        if st.sidebar.button("🔄 Tandem Data Streaming", key="nav_tandem_streaming"):
+            st.session_state.active_tab = "Tandem Data Streaming"
+            st.sidebar.info("NEW! Perfect redundant mirroring through 3-6-9-6-3 pattern!")
+        if st.sidebar.button("🔀 Cross-Base Integration", key="nav_cross_base"):
+            st.session_state.active_tab = "Cross-Base Integration"
+            st.sidebar.info("NEW! Seamless integration between all mathematical domains!")
+        if st.sidebar.button("⚡ Adaptive Gradient Optimization", key="nav_adaptive_gradient"):
+            st.session_state.active_tab = "Adaptive Gradient Optimization"
+            st.sidebar.info("NEW! Self-optimizing gradient system with golden ratio scaling!")
+        if st.sidebar.button("🔧 System Architecture", key="nav_arch"):
+            st.session_state.active_tab = "System Architecture"
+        if st.sidebar.button("💻 Virtual Machine", key="nav_vm"):
+            st.session_state.active_tab = "Virtual Machine"
+        if st.sidebar.button("🌐 Network Architecture", key="nav_network"):
+            st.session_state.active_tab = "Network Architecture"
+        if st.sidebar.button("📈 Pixie Stick Analysis", key="nav_pixie"):
+            st.session_state.active_tab = "Pixie Stick Analysis"
+        if st.sidebar.button("🌍 Multilingual Translation", key="nav_translation"):
+            st.session_state.active_tab = "Multilingual Translation"
+        if st.sidebar.button("🧪 Krebs Engine", key="nav_krebs"):
+            st.session_state.active_tab = "Krebs Engine"
+        if st.sidebar.button("🚀 Triple Hybrid Engine", key="nav_hybrid"):
+            st.session_state.active_tab = "Triple Hybrid Engine"
+        if st.sidebar.button("🛸 UFO Design", key="nav_ufo"):
+            st.session_state.active_tab = "UFO Design"
+        if st.sidebar.button("🚀 Engine Performance", key="nav_engine_perf"):
+            st.session_state.active_tab = "Engine Performance"
+        if st.sidebar.button("🛣️ Development Roadmap", key="nav_roadmap"):
+            st.session_state.active_tab = "Development Roadmap"
+            st.sidebar.info("NEW! Explore our development roadmap with current implementations and future directions!")
+        if st.sidebar.button("🔄 Quantum-Hybrid Integration", key="nav_quantum_hybrid"):
+            st.session_state.active_tab = "Quantum-Hybrid Integration"
+            st.sidebar.info("NEW! Explore the bridge between classical and quantum computing paradigms with tandem Hohmann transfer orbit optimization and AI-driven symphony conductor orchestration!")
+        if st.sidebar.button("🌌 Unified Field Model", key="nav_unified_field"):
+            st.session_state.active_tab = "Unified Field Model"
+            st.sidebar.info("NEW! Explore the Zero-Energy Impedance Oscillation framework with computational wormholes, quantum flux jumps, and holographic Byzantine-tolerant networks!")
+            
+        if st.sidebar.button("🌀 Integrated Tensor-Vortex Mathematics", key="nav_integrated_tensor_vortex"):
+            st.session_state.active_tab = "Integrated Tensor-Vortex Mathematics"
+            st.sidebar.info("NEW! Unified view of Harmonic Tensor Structure and 3-6-9 Vortex Mathematics with interactive demonstrations!")
+        if st.sidebar.button("⬇️ Downloads", key="nav_downloads"):
+            st.session_state.active_tab = "Downloads"
+
+        # Display system metrics in sidebar
+        st.sidebar.markdown("### 📊 System Metrics")
+        metrics_manager = st.session_state.metrics_manager
+        metrics_summary = metrics_manager.get_metrics_summary() if hasattr(metrics_manager, 'get_metrics_summary') else None
+
+        if metrics_summary:
+            for metric_name, metric_data in metrics_summary.items():
+                if metric_name != 'last_update':
+                    st.sidebar.metric(
+                        metric_name,
+                        metric_data['value'],
+                        help=f"Status: {metric_data['status']}"
+                    )
+
+        # Render active tab content
+        if st.session_state.active_tab == "Home":
+            render_home()
+        elif st.session_state.active_tab == "Quantum Tutorial":
+            render_quantum_tutorial()
+        elif st.session_state.active_tab == "Quantum Visualization":
+            render_quantum_states_section()
+        elif st.session_state.active_tab == "Coherence Superiority":
+            render_coherence_superiority_content()
+        elif st.session_state.active_tab == "Quantum Compression":
+            render_compression_demo()
+        elif st.session_state.active_tab == "Holographic Storage":
+            render_holographic_storage()
+        elif st.session_state.active_tab == "Algorithmic Hologram Design":
+            render_algorithmic_hologram()
+        elif st.session_state.active_tab == "Optical Computing":
+            render_optical_computing()
+        elif st.session_state.active_tab == "Hatori Tensor Axioms":
+            render_hatori_axioms()
+        elif st.session_state.active_tab == "Hash Decomposition":
+            render_hash_decomposition_theory()
+        elif st.session_state.active_tab == "System Architecture":
+            render_holographic_calc()
+        elif st.session_state.active_tab == "Virtual Machine":
+            render_virtual_machine()
+        elif st.session_state.active_tab == "Network Architecture":
+            render_network_architecture()
+        elif st.session_state.active_tab == "Pixie Stick Analysis":
+            render_pixie_stick_analysis()
+        elif st.session_state.active_tab == "Multilingual Translation":
+            render_multilingual_translation()
+        elif st.session_state.active_tab == "Krebs Engine":
+            render_krebs_engine_analysis()
+        elif st.session_state.active_tab == "Triple Hybrid Engine":
+            render_plasma_system()
+        elif st.session_state.active_tab == "Downloads":
+            render_downloads_section()
+        elif st.session_state.active_tab == "Tonal Builder":
+            render_tonal_builder()
+        elif st.session_state.active_tab == "Tonal Binary Encoder":
+            render_tonal_binary_visualizer()
+        elif st.session_state.active_tab == "UFO Design":
+            render_ufo_design()
+        elif st.session_state.active_tab == "Engine Performance":
+            render_engine_performance_metrics()
+        elif st.session_state.active_tab == "State Space Monitor":
+            render_state_space_monitor()
+        elif st.session_state.active_tab == "Serial Framework":
+            render_serial_framework_demo()
+        elif st.session_state.active_tab == "Static Tensor Network":
+            render_static_tensor_network()
+        elif st.session_state.active_tab == "Byzantine Network":
+            render_byzantine_network()
+        elif st.session_state.active_tab == "Quantum Holographic":
+            render_quantum_holographic_processing()
+        elif st.session_state.active_tab == "ESP32 AI Agent":
+            render_esp32_ai_agent()
+        elif st.session_state.active_tab == "Quantum Gravity":
+            render_quantum_gravity()
+        elif st.session_state.active_tab == "Quantum Topology Matrix":
+            render_quantum_topology_matrix()
+        elif st.session_state.active_tab == "Color of Sound":
+            render_color_of_sound()
+        elif st.session_state.active_tab == "Global Resonance Network":
+            render_global_resonance_network()
+        elif st.session_state.active_tab == "Vortex Math Framework":
+            render_vortex_math()
+        elif st.session_state.active_tab == "Vortex Mathematics":
+            render_vortex_mathematics()
+        elif st.session_state.active_tab == "Expanded Vortex Mathematics":
+            render_vortex_mathematics_expanded()
+        elif st.session_state.active_tab == "Musical Theory Framework":
+            render_musical_theory_framework()
+        elif st.session_state.active_tab == "Numerological Matrix":
+            render_numerological_matrix()
+        elif st.session_state.active_tab == "Harmonic Serial Translation":
+            render_base11_harmonic_transitions()
+        elif st.session_state.active_tab == "Dynamic Flux Gating":
+            render_dynamic_flux_gating()
+        elif st.session_state.active_tab == "Flux Optimization":
+            render_flux_optimization()
+        elif st.session_state.active_tab == "Development Roadmap":
+            render_development_roadmap()
+        elif st.session_state.active_tab == "Theory Tests":
+            render_quantum_theory_tests()
+        elif st.session_state.active_tab == "Harmonic Topological Algorithms":
+            render_harmonic_topological_algorithms()
+        elif st.session_state.active_tab == "Bloch Sphere Entanglement":
+            render_elliptical_bloch_entanglement()
+        elif st.session_state.active_tab == "Harmonic Wheel Cipher":
+            render_harmonic_wheel_cipher()
+        elif st.session_state.active_tab == "Multi-base Orchestration":
+            render_multibase_orchestration()
+        elif st.session_state.active_tab == "Quantum-Hybrid Integration":
+            render_quantum_hybrid_integration()
+        elif st.session_state.active_tab == "Unified Field Model":
+            render_unified_field_model()
+        elif st.session_state.active_tab == "Integrated Tensor-Vortex Mathematics":
+            render_integrated_tensor_vortex()
+        elif st.session_state.active_tab == "Nodal Plasma Flux":
+            render_nodal_plasma_flux()
+        elif st.session_state.active_tab == "Interdimensional Transport":
+            render_interdimensional_transport()
+        elif st.session_state.active_tab == "System Verification":
+            render_system_verification()
+        elif st.session_state.active_tab == "Tandem Data Streaming":
+            render_tandem_data_streaming()
+        elif st.session_state.active_tab == "Cross-Base Integration":
+            render_cross_base_integration()
+        elif st.session_state.active_tab == "Adaptive Gradient Optimization":
+            render_adaptive_gradient_optimization()
+
+    except Exception as e:
+        st.error(f"An error occurred while rendering the application: {str(e)}")
+
+if __name__ == "__main__":
+    main()
