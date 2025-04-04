@@ -1822,15 +1822,13 @@ class EllipticalFluxIntegration:""", language="python")
         #### Interface Definition
         
         The following interface definitions ensure proper integration with existing components:
-        """
+        """)
         
         st.code("""
 # Interface definitions for elliptical flux network integration
 
 # Interface with Harmonic Tensor Structure
 class TensorIntegrationInterface:""", language="python")
-    """Interface for integrating elliptical flux chains with tensor structure"""
-    
     def register_tensor(self, tensor):
         """Register an enhanced tensor with the structure"""
         pass
