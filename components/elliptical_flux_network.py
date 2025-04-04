@@ -687,23 +687,24 @@ def render_simulation_results():
             width=700
         )
         
-        # Update axes to be square and without labels
-        for i in range(1, 3):
-            for j in range(1, 3):
-                fig.update_xaxes(
-                    showticklabels=False,
-                    showgrid=False,
-                    zeroline=False,
-                    row=i, col=j
-                )
-                fig.update_yaxes(
-                    showticklabels=False,
-                    showgrid=False,
-                    zeroline=False,
-                    scaleanchor="x",  # Fixed dynamic indexing that caused scalar variable error
-                    scaleratio=1,
-                    row=i, col=j
-                )
+        # Update all axes together without using dynamic indexing
+        fig.update_xaxes(
+            showticklabels=False,
+            showgrid=False,
+            zeroline=False
+        )
+        fig.update_yaxes(
+            showticklabels=False,
+            showgrid=False,
+            zeroline=False,
+            scaleratio=1
+        )
+        
+        # Set specific scale anchors for each subplot individually
+        fig.update_yaxes(scaleanchor="x1", row=1, col=1)
+        fig.update_yaxes(scaleanchor="x2", row=1, col=2)
+        fig.update_yaxes(scaleanchor="x3", row=2, col=1)
+        fig.update_yaxes(scaleanchor="x4", row=2, col=2)
         
         # Display the superposition visualization
         st.plotly_chart(fig)
