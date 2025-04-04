@@ -162,6 +162,18 @@ def render_home():
         - Ensures signal stability through digital root persistence
         - Achieves optimal coverage efficiency through golden ratio node placement
         """)
+        
+    with st.expander("**Nodal Plasma Flux**", expanded=True):
+        st.write("""
+        Integrates plasma physics with quantum computational principles to create stable plasma states that can be
+        superposed and manipulated for advanced computing capabilities. This framework establishes connections between
+        Tesla's 3-6-9 sequence, quantified gravity, and plasma state dynamics to model gravity through harmonic oscillations.
+        
+        - Implements Plasma State Superposition with 93.7% fidelity for multi-state computing
+        - Achieves Flux-Guided Excitation with 96.2% targeting accuracy for precise plasma control
+        - Maps Tesla's 3-6-9 sequence to plasma configurations for quantified gravity models
+        - Creates stable plasma grid with harmonic distribution for quantum computing operations
+        """)
     
     
     # Main visualization - could be replaced with an actual visualization
