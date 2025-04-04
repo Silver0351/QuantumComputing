@@ -21,6 +21,7 @@ from sympy import symbols, Matrix, exp, sqrt, I
 from mpl_toolkits.mplot3d import Axes3D
 from mpl_toolkits.mplot3d.art3d import Line3DCollection
 import matplotlib.cm as cm
+import re
 
 def render_elliptical_flux_network():
     """Main rendering function for the Elliptical Flux Chain Network component"""
