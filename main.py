@@ -14,7 +14,7 @@ from components.quantum_compression import render_compression_demo
 from components.holographic_calc import render_holographic_calc
 from components.secret_state_analysis import render_virtual_machine
 from components.network_architecture import render_network_architecture
-from components.plasma_state import render_advanced_concepts, render_experimental_validation
+from components.plasma_state import render_advanced_concepts, render_experimental_validation, render_tesla_gravity_integration
 from components.downloads_manager import render_downloads_section
 from components.metrics_manager import MetricsManager
 from components.hash_decomposition import render_hash_decomposition_theory
@@ -1310,6 +1310,7 @@ def main():
             # Create tabs for different aspects of the plasma system
             plasma_tabs = st.tabs([
                 "Advanced Concepts", 
+                "Tesla's 3-6-9 & Quantified Gravity",
                 "Experimental Validation"
             ])
             
@@ -1317,6 +1318,9 @@ def main():
                 render_advanced_concepts()
                 
             with plasma_tabs[1]:
+                render_tesla_gravity_integration()
+                
+            with plasma_tabs[2]:
                 render_experimental_validation()
 
     except Exception as e:
