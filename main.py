@@ -145,7 +145,28 @@ def render_home():
     
     col1, col2 = st.columns(2)
     with col1:
-        st.info("### Nodal Plasma Flux Integration 🆕")
+        st.info("### Elliptical Flux Chain Network 🆕")
+        st.write("""
+        Revolutionary network where each node exists in superposition with all other nodes through 
+        elliptical flux chains, creating enhanced holographic properties and redundant communication pathways.
+        """)
+        if st.button("Explore Elliptical Flux Network", key="home_elliptical"):
+            st.session_state.active_tab = "Elliptical Flux Network"
+    
+    with col2:
+        st.info("### Preemptive Harmonic Fold System 🆕")
+        st.write("""
+        Innovative system where harmonics preemptively determine topological folds, creating a buffer zone 
+        for flux stability and enabling autonomous real-time control of harmonic oscillations.
+        """)
+        if st.button("Explore Preemptive Harmonic Folds", key="home_preemptive"):
+            st.session_state.active_tab = "Preemptive Harmonic Fold System"
+            
+    st.write("---")
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        st.info("### Nodal Plasma Flux Integration")
         st.write("""
         Integrating quantum plasma physics with our harmonic node distribution and flux tunnel network 
         to create a stable plasma grid for enhanced computational capabilities.
@@ -154,7 +175,7 @@ def render_home():
             st.session_state.active_tab = "Nodal Plasma Flux"
     
     with col2:
-        st.info("### Interdimensional Data Transport 🆕")
+        st.info("### Interdimensional Data Transport")
         st.write("""
         Leveraging topological wormhole optimization to create stable, energy-efficient data transport 
         pathways through our system's harmonic frameworks.
