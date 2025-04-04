@@ -1727,7 +1727,7 @@ def render_system_integration():
         """)
         
         st.code("""
-# Elliptical Flux Integration with Core System
+# Elliptical Flux Integration with Core System""", language="python")
 class EllipticalFluxIntegration:
     def __init__(self, core_system, golden_ratio=1.618033988749895):
         self.core = core_system
@@ -1825,7 +1825,7 @@ class EllipticalFluxIntegration:
         """)
         
         st.code("""
-# Interface definitions for elliptical flux network integration
+# Interface definitions for elliptical flux network integration""", language="python")
 
 # Interface with Harmonic Tensor Structure
 class TensorIntegrationInterface:
@@ -1904,7 +1904,7 @@ class EllipticalFluxInterface:
         """)
         
         st.code("""
-# Configuration parameters for elliptical flux network integration
+# Configuration parameters for elliptical flux network integration""", language="python")
 
 ELLIPTICAL_FLUX_CONFIG = {
     # Basic parameters
