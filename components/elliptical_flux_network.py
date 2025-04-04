@@ -794,8 +794,10 @@ def render_simulation_results():
                 adjusted_end_x = end_x - 0.15 * unit_x
                 adjusted_end_y = end_y - 0.15 * unit_y
                 
-                # Flow-dependent color
-                flow_color = f'rgba(50, {int(150 + 100 * flow_val/max_flow)}, 250, {0.4 + 0.6 * flow_val/max_flow})'
+                # Flow-dependent color with validated bounds
+                g_value = max(0, min(255, int(150 + 100 * flow_val/max_flow)))
+                opacity = max(0.4, min(1.0, 0.4 + 0.6 * flow_val/max_flow))
+                flow_color = f'rgba(50, {g_value}, 250, {opacity})'
                 
                 # Add the arrow
                 arrow = {
