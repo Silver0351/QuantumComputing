@@ -184,8 +184,11 @@ def render_conceptual_framework():
             ellipse_x = center_x + a * np.cos(t) * np.cos(angle) - b * np.sin(t) * np.sin(angle)
             ellipse_y = center_y + a * np.cos(t) * np.sin(angle) + b * np.sin(t) * np.cos(angle)
             
-            # Add elliptical path
-            color = f'rgba({50+i*15}, {100+j*10}, {200-i*10}, 0.6)'
+            # Add elliptical path with validated color values
+            r = max(0, min(255, 50+i*15))
+            g = max(0, min(255, 100+j*10))
+            b = max(0, min(255, 200-i*10))
+            color = f'rgba({r}, {g}, {b}, 0.6)'
             fig.add_trace(go.Scatter(
                 x=ellipse_x,
                 y=ellipse_y,
@@ -481,9 +484,10 @@ def render_simulation_results():
                     
                     # Color based on position in network (angle)
                     angle_norm = ((np.arctan2(center_y, center_x) + np.pi) / (2 * np.pi)) % 1.0
-                    r = int(150 + 100 * np.sin(angle_norm * 2 * np.pi))
-                    g = int(100 + 150 * np.sin(angle_norm * 2 * np.pi + 2*np.pi/3))
-                    b = int(200 + 50 * np.sin(angle_norm * 2 * np.pi + 4*np.pi/3))
+                    # Ensure color values are in valid range (0-255)
+                    r = max(0, min(255, int(150 + 100 * np.sin(angle_norm * 2 * np.pi))))
+                    g = max(0, min(255, int(100 + 150 * np.sin(angle_norm * 2 * np.pi + 2*np.pi/3))))
+                    b = max(0, min(255, int(200 + 50 * np.sin(angle_norm * 2 * np.pi + 4*np.pi/3))))
                     
                     color = f'rgba({r}, {g}, {b}, {opacity})'
                     
