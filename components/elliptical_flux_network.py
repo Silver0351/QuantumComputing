@@ -216,7 +216,7 @@ def render_conceptual_framework():
             showgrid=False,
             zeroline=False,
             showticklabels=False,
-            scaleanchor="x",
+            scaleanchor="x1",  # Changed from "x" to "x1" to avoid scalar variable error
             scaleratio=1
         ),
         width=700,
@@ -517,7 +517,7 @@ def render_simulation_results():
                 showgrid=False,
                 zeroline=False,
                 showticklabels=False,
-                scaleanchor="x",
+                scaleanchor="x1",  # Changed from "x" to "x1" to avoid scalar variable error
                 scaleratio=1
             ),
             width=700,
@@ -856,7 +856,7 @@ def render_simulation_results():
                 showgrid=False,
                 zeroline=False,
                 showticklabels=False,
-                scaleanchor="x",
+                scaleanchor="x1",  # Changed from "x" to "x1" to avoid scalar variable error
                 scaleratio=1
             ),
             width=700,
