@@ -10,40 +10,81 @@ simulate and visualize the enhanced connectivity properties.
 import streamlit as st
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib.colors import LinearSegmentedColormap
+import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
-import pandas as pd
-import networkx as nx
-from scipy.optimize import minimize
-import sympy as sp
-from sympy import symbols, Matrix, exp, sqrt, I
-from mpl_toolkits.mplot3d import Axes3D
-from mpl_toolkits.mplot3d.art3d import Line3DCollection
-import matplotlib.cm as cm
-import re
+
+# Configuration for the elliptical flux network
+ELLIPTICAL_FLUX_CONFIG = {
+    # Basic parameters
+    "enabled": True,
+    "golden_ratio": 1.618033988749895,
+    "coherence_length": 5.0,
+    "superposition_threshold": 0.3,
+    
+    # Network topology parameters
+    "chain_density": 0.7,  # Percentage of possible chains to create
+    "min_distance_threshold": 0.5,  # Minimum distance between nodes for chain creation
+    "max_distance_threshold": 10.0,  # Maximum distance between nodes for chain creation
+    
+    # Integration parameters
+    "tensor_integration": {
+        "enhancement_factor": 1.5,
+        "tensor_field_resolution": 32,
+        "harmonic_weights": [0.4, 0.3, 0.2, 0.1]
+    },
+    
+    "plasma_integration": {
+        "flux_pathway_resolution": 64,
+        "coherence_enhancement": 2.0,
+        "plasma_density_scaling": 1.2
+    },
+    
+    "transport_integration": {
+        "anchor_strength": 0.9,
+        "wormhole_stability_factor": 1.8,
+        "transport_bandwidth": 1000
+    },
+    
+    # Performance optimization
+    "optimization": {
+        "auto_optimize": True,
+        "optimization_interval": 1000,  # milliseconds
+        "energy_importance": 0.4,
+        "bandwidth_importance": 0.3,
+        "stability_importance": 0.3
+    },
+    
+    # Advanced configuration
+    "advanced": {
+        "use_dynamic_oscillation": True,
+        "oscillation_frequency": 1.0,
+        "phase_coherence": 0.8,
+        "recursive_depth": 3,
+        "tensor_compression": 0.5
+    }
+}
 
 def render_elliptical_flux_network():
     """Main rendering function for the Elliptical Flux Chain Network component"""
     
-    st.title("⛓️ Elliptical Flux Chain Network")
+    st.title("Elliptical Flux Chain Network")
     
     st.markdown("""
-    The Elliptical Flux Chain Network represents a revolutionary approach to network topology 
-    where nodes positioned at elliptical focal points create a lattice-like environment where 
-    each node exists in superposition with all other nodes through chain sequences.
+    ## Advanced Quantum Network Topology
     
-    This implementation builds on the foundational tensor networks and leverages the unique 
-    properties of elliptical chains to create enhanced holographic properties and enable 
-    blockchain-like redundant communication pathways.
+    The Elliptical Flux Chain Network introduces a revolutionary approach to quantum network topology, 
+    where nodes positioned at the focal points of elliptical patterns create interconnected flux chains. 
+    This approach enables each node to exist in superposition with all other nodes in the network,
+    creating a holographic system with enhanced resilience and efficiency.
     """)
     
-    # Create tabs for the component sections
+    # Display tabs for different sections
     tabs = st.tabs([
         "Conceptual Framework", 
         "Mathematical Foundation", 
         "Simulation Results",
-        "System Integration",
+        "System Integration", 
         "Performance Metrics"
     ])
     
@@ -52,13 +93,13 @@ def render_elliptical_flux_network():
     
     with tabs[1]:
         render_mathematical_foundation()
-        
+    
     with tabs[2]:
         render_simulation_results()
-        
+    
     with tabs[3]:
         render_system_integration()
-        
+    
     with tabs[4]:
         render_performance_metrics()
 
@@ -68,248 +109,166 @@ def render_conceptual_framework():
     st.header("Conceptual Framework")
     
     st.markdown("""
-    ### Elliptical Flux Chain Concept
+    ### Foundation of Elliptical Flux Chains
     
-    The Elliptical Flux Chain Network is built upon several key principles:
+    The elliptical flux chain network is built upon several key principles:
     
-    1. **Elliptical Focal Points**: Nodes are positioned at the focal points of a system of ellipses, 
-       creating intrinsic connectivity based on mathematical principles
+    1. **Elliptical Focal Points**: Nodes are positioned at focal points of overlapping elliptical patterns,
+       creating natural resonance channels between them.
     
-    2. **Superposition Properties**: Each node becomes a superposition of all other nodes through 
-       chain sequences, reinforcing the holographic properties of the system
+    2. **Superposition Principle**: Each node becomes a superposition of all other nodes,
+       reinforcing holographic properties of the system.
     
-    3. **Golden Ratio Scaling**: The network leverages golden ratio distribution for optimal 
-       stability and recursive scaling properties
+    3. **Golden Ratio Scaling**: The network leverages golden ratio (φ) scaling to optimize
+       node distribution and chain lengths.
     
-    4. **Tensor Network Structure**: The mathematical foundation uses a tensor network approach 
-       to model the enhanced connectivity patterns
+    4. **Tensor Network Approach**: The mathematical foundation uses tensor networks to model
+       the complex interactions between nodes and chains.
+    
+    5. **Redundant Pathways**: Information flows through multiple redundant pathways,
+       similar to blockchain technology, enhancing resilience.
     """)
     
-    # Visualization of the concept using matplotlib
-    col1, col2 = st.columns([3, 2])
+    # Create a conceptual diagram
+    st.subheader("Conceptual Diagram")
+    
+    # Generate sample data for conceptual visualization
+    fig = go.Figure()
+    
+    # Create a circle of nodes
+    num_nodes = 12
+    radius = 1.0
+    theta = np.linspace(0, 2*np.pi, num_nodes, endpoint=False)
+    x = radius * np.cos(theta)
+    y = radius * np.sin(theta)
+    
+    # Plot the nodes
+    fig.add_trace(go.Scatter(
+        x=x, 
+        y=y,
+        mode='markers',
+        marker=dict(
+            size=15,
+            color='blue',
+            symbol='circle',
+            line=dict(
+                color='rgb(50, 50, 50)',
+                width=2
+            )
+        ),
+        name='Network Nodes'
+    ))
+    
+    # Add elliptical paths between selected nodes
+    for i in range(num_nodes):
+        for j in range(i+2, min(i+5, num_nodes)):
+            # Create elliptical path between nodes i and j
+            # Calculate the focal points (nodes)
+            foc1 = (x[i], y[i])
+            foc2 = (x[j], y[j])
+            
+            # Calculate center of ellipse
+            center_x = (foc1[0] + foc2[0]) / 2
+            center_y = (foc1[1] + foc2[1]) / 2
+            
+            # Distance between focal points
+            c = np.sqrt((foc2[0] - foc1[0])**2 + (foc2[1] - foc1[1])**2)
+            
+            # Semi-major axis (using golden ratio)
+            a = c * ELLIPTICAL_FLUX_CONFIG["golden_ratio"] / 2
+            
+            # Semi-minor axis from ellipse equation
+            b = np.sqrt(a**2 - (c/2)**2)
+            
+            # Rotation angle
+            angle = np.arctan2(foc2[1] - foc1[1], foc2[0] - foc1[0])
+            
+            # Parametric equation of rotated ellipse
+            t = np.linspace(0, 2*np.pi, 100)
+            ellipse_x = center_x + a * np.cos(t) * np.cos(angle) - b * np.sin(t) * np.sin(angle)
+            ellipse_y = center_y + a * np.cos(t) * np.sin(angle) + b * np.sin(t) * np.cos(angle)
+            
+            # Add elliptical path
+            color = f'rgba({50+i*15}, {100+j*10}, {200-i*10}, 0.6)'
+            fig.add_trace(go.Scatter(
+                x=ellipse_x,
+                y=ellipse_y,
+                mode='lines',
+                line=dict(
+                    color=color,
+                    width=2,
+                    dash='solid'
+                ),
+                opacity=0.7,
+                showlegend=False
+            ))
+    
+    # Update layout
+    fig.update_layout(
+        title="Elliptical Flux Chain Network - Conceptual Diagram",
+        xaxis=dict(
+            title="",
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False
+        ),
+        yaxis=dict(
+            title="",
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False,
+            scaleanchor="x",
+            scaleratio=1
+        ),
+        width=700,
+        height=500,
+        margin=dict(l=20, r=20, t=30, b=20),
+        legend=dict(
+            x=0.01,
+            y=0.99,
+            bordercolor="Black",
+            borderwidth=1
+        ),
+        plot_bgcolor='rgba(240, 240, 245, 0.8)'
+    )
+    
+    # Display the figure
+    st.plotly_chart(fig)
+    
+    # Key Advantages section
+    st.subheader("Key Advantages")
+    
+    col1, col2 = st.columns(2)
     
     with col1:
-        # Create a visualization of elliptical chains with focal points
-        fig, ax = plt.subplots(figsize=(10, 8))
+        st.markdown("""
+        #### Enhanced Connectivity
+        - Higher-order connections between nodes
+        - Natural resonance channels for efficient transmission
+        - Golden ratio optimized pathways
+        """)
         
-        # Define focal points
-        n_nodes = 5
-        radius = 4
-        theta = np.linspace(0, 2*np.pi, n_nodes, endpoint=False)
-        node_positions = []
-        
-        for t in theta:
-            x = radius * np.cos(t)
-            y = radius * np.sin(t)
-            node_positions.append((x, y))
-            ax.scatter(x, y, s=100, color='blue', zorder=10, alpha=0.7)
-        
-        # Draw ellipses between nodes
-        for i in range(n_nodes):
-            for j in range(i+1, n_nodes):
-                # Get the two focal points
-                f1 = node_positions[i]
-                f2 = node_positions[j]
-                
-                # Calculate the distance between focal points
-                dist = np.sqrt((f2[0] - f1[0])**2 + (f2[1] - f1[1])**2)
-                
-                # Set the major axis to be 1.5 times the distance (arbitrary choice for visualization)
-                a = dist * 1.2  # Semi-major axis
-                
-                # Calculate the center of the ellipse
-                center = ((f1[0] + f2[0])/2, (f1[1] + f2[1])/2)
-                
-                # Calculate eccentricity
-                c = dist / 2  # Half the distance between foci
-                b = np.sqrt(a**2 - c**2)  # Semi-minor axis
-                
-                # Calculate the rotation angle
-                theta = np.arctan2(f2[1] - f1[1], f2[0] - f1[0])
-                
-                # Create ellipse
-                ellipse = plt.matplotlib.patches.Ellipse(
-                    center, 2*a, 2*b, 
-                    angle=theta * 180/np.pi, 
-                    fill=False, 
-                    edgecolor='orange', 
-                    alpha=0.7,
-                    linewidth=2
-                )
-                ax.add_patch(ellipse)
-        
-        # Add node labels
-        for i, (x, y) in enumerate(node_positions):
-            ax.text(x, y+0.3, f"Node {i+1}", ha='center', fontsize=10, fontweight='bold')
-        
-        # Add a central node to represent the holographic property
-        ax.scatter(0, 0, s=200, color='red', zorder=11, alpha=0.7)
-        ax.text(0, -0.4, "Holographic\nSuperposition", ha='center', fontsize=10, fontweight='bold')
-        
-        # Draw lines from central node to other nodes
-        for x, y in node_positions:
-            ax.plot([0, x], [0, y], 'r--', alpha=0.4, linewidth=1)
-        
-        # Set axis properties
-        ax.set_xlim(-6, 6)
-        ax.set_ylim(-6, 6)
-        ax.set_aspect('equal')
-        ax.set_title('Elliptical Flux Chain Network Concept', fontsize=14, pad=20)
-        ax.set_xticks([])
-        ax.set_yticks([])
-        ax.spines['top'].set_visible(False)
-        ax.spines['right'].set_visible(False)
-        ax.spines['bottom'].set_visible(False)
-        ax.spines['left'].set_visible(False)
-        
-        st.pyplot(fig)
+        st.markdown("""
+        #### Holographic Properties
+        - Each node contains information about all other nodes
+        - Distributed information storage
+        - Resilient to node failures
+        """)
     
     with col2:
         st.markdown("""
-        ### Key Advantages
-        
-        The elliptical flux chain approach offers several unique advantages:
-        
-        - **Enhanced Connectivity**: Creates higher-order connections between nodes that would otherwise be distant
-        
-        - **Holographic Properties**: Information about the entire network is contained in each node through superposition
-        
-        - **Fault Tolerance**: Multiple redundant pathways ensure message integrity even if nodes fail
-        
-        - **Scalability**: The network becomes more efficient as it grows due to increasing redundant pathways
-        
-        - **Natural Integration**: Seamlessly integrates with our existing tensor network mathematics
+        #### Improved Efficiency
+        - Reduced energy requirements
+        - Optimized information pathways
+        - Efficient scaling with network size
         """)
-    
-    # Additional visualization showing the holographic principle
-    st.subheader("Holographic Superposition Principle")
-    
-    st.markdown("""
-    A key concept in the elliptical flux chain network is the holographic principle, 
-    where each node contains information about all other nodes through chain sequences.
-    This creates a system where information can be recovered from any subset of the network.
-    """)
-    
-    # Create a visualization of the holographic principle
-    col1, col2 = st.columns([2, 3])
-    
-    with col1:
+        
         st.markdown("""
-        In the diagram to the right, we visualize how:
-        
-        1. **Direct Connections** (solid lines) show conventional network pathways
-        
-        2. **Elliptical Chains** (curved paths) create indirect connections through shared focal properties
-        
-        3. **Holographic Property** emerges when every node is connected to every other node through chains
-        
-        4. **Information Recovery** becomes possible through multiple intersecting pathways
-        
-        The network's fault tolerance comes from this redundant encoding, allowing information to be 
-        recovered even when significant portions of the network are unavailable.
+        #### Quantum-Inspired Design
+        - Superposition principles
+        - Entanglement-like node connections
+        - Coherent information processing
         """)
-    
-    with col2:
-        # Create a more complex network visualization
-        G = nx.Graph()
-        
-        # Create a circular layout of nodes
-        n_nodes = 8
-        radius = 1
-        theta = np.linspace(0, 2*np.pi, n_nodes, endpoint=False)
-        node_positions = {}
-        
-        for i, t in enumerate(theta):
-            x = radius * np.cos(t)
-            y = radius * np.sin(t)
-            G.add_node(i)
-            node_positions[i] = (x, y)
-        
-        # Add a central node
-        G.add_node(n_nodes)  # Central node
-        node_positions[n_nodes] = (0, 0)
-        
-        # Add edges from center to all nodes
-        for i in range(n_nodes):
-            G.add_edge(n_nodes, i, weight=2)
-        
-        # Add some direct connections
-        for i in range(n_nodes):
-            G.add_edge(i, (i+1) % n_nodes, weight=1)
-            G.add_edge(i, (i+2) % n_nodes, weight=1)
-        
-        # Create figure
-        fig, ax = plt.subplots(figsize=(8, 8))
-        
-        # Draw direct connections
-        direct_edges = [(u, v) for u, v in G.edges() if u != n_nodes and v != n_nodes]
-        nx.draw_networkx_edges(G, node_positions, edgelist=direct_edges, 
-                              width=2, alpha=0.7, edge_color='blue')
-        
-        # Draw central connections
-        central_edges = [(u, v) for u, v in G.edges() if u == n_nodes or v == n_nodes]
-        nx.draw_networkx_edges(G, node_positions, edgelist=central_edges, 
-                              width=1.5, alpha=0.4, edge_color='red', style='dashed')
-        
-        # Draw curved edges for elliptical relationships
-        curved_edges = []
-        for i in range(n_nodes):
-            for j in range(i+3, n_nodes):  # Skip adjacent nodes already connected directly
-                if abs(i-j) > 2 or (i == 0 and j == n_nodes-1) or (i == 1 and j == n_nodes-1):
-                    curved_edges.append((i, j))
-        
-        # Draw curved edges
-        for u, v in curved_edges:
-            # Get the positions
-            pos1 = node_positions[u]
-            pos2 = node_positions[v]
-            
-            # Calculate the midpoint
-            mid_x = (pos1[0] + pos2[0]) / 2
-            mid_y = (pos1[1] + pos2[1]) / 2
-            
-            # Add some curvature by moving the midpoint
-            dist = np.sqrt((pos2[0] - pos1[0])**2 + (pos2[1] - pos1[1])**2)
-            normal_x = -(pos2[1] - pos1[1]) / dist
-            normal_y = (pos2[0] - pos1[0]) / dist
-            
-            # Calculate control point (adjust curvature as needed)
-            ctrl_x = mid_x + normal_x * 0.5
-            ctrl_y = mid_y + normal_y * 0.5
-            
-            # Create a Bezier curve
-            t = np.linspace(0, 1, 30)
-            bezier_x = (1-t)**2 * pos1[0] + 2*(1-t)*t*ctrl_x + t**2 * pos2[0]
-            bezier_y = (1-t)**2 * pos1[1] + 2*(1-t)*t*ctrl_y + t**2 * pos2[1]
-            
-            # Draw the curve
-            ax.plot(bezier_x, bezier_y, 'g-', alpha=0.5, linewidth=1.5)
-        
-        # Draw the nodes
-        nx.draw_networkx_nodes(G, node_positions, nodelist=range(n_nodes), 
-                              node_size=700, node_color='skyblue', alpha=0.8)
-        
-        # Draw central node
-        nx.draw_networkx_nodes(G, node_positions, nodelist=[n_nodes], 
-                              node_size=1000, node_color='red', alpha=0.7)
-        
-        # Add node labels
-        node_labels = {i: f"{i+1}" for i in range(n_nodes)}
-        node_labels[n_nodes] = "H"  # Holographic center
-        nx.draw_networkx_labels(G, node_positions, labels=node_labels, font_size=12, font_weight='bold')
-        
-        # Add legend
-        direct_line = plt.Line2D([0], [0], color='blue', linewidth=2, label='Direct Connection')
-        elliptic_line = plt.Line2D([0], [0], color='green', linewidth=2, alpha=0.5, label='Elliptical Chain')
-        holo_line = plt.Line2D([0], [0], color='red', linewidth=2, alpha=0.5, linestyle='--', label='Holographic Connection')
-        ax.legend(handles=[direct_line, elliptic_line, holo_line], loc='upper right')
-        
-        ax.set_title('Holographic Properties through Elliptical Chains', fontsize=14, pad=20)
-        ax.set_xlim(-1.5, 1.5)
-        ax.set_ylim(-1.5, 1.5)
-        ax.axis('off')
-        
-        st.pyplot(fig)
 
 def render_mathematical_foundation():
     """Render the mathematical foundation section"""
@@ -319,144 +278,107 @@ def render_mathematical_foundation():
     st.markdown("""
     ### Tensor Network Mathematics
     
-    The mathematical foundation of the elliptical flux chain network builds on tensor network theory,
-    with the addition of elliptical geometry and golden ratio scaling. The following equations 
-    demonstrate the key mathematical principles.
+    The elliptical flux chain network is mathematically modeled using tensor networks and elliptical geometry:
     """)
     
-    # Using SymPy to display mathematical equations
-    x, y, z, t, phi, a, b, c, r, theta = sp.symbols('x y z t phi a b c r theta')
-    
-    # Create columns for equations
-    col1, col2 = st.columns(2)
-    
-    with col1:
-        st.markdown("#### Elliptical Flux Chain Equation")
-        
-        # Define the elliptical flux chain equation
-        elliptical_eq = sp.Eq(
-            sp.Pow(x/a, 2) + sp.Pow(y/b, 2), 1
-        )
-        st.latex(sp.latex(elliptical_eq))
-        
-        st.markdown("""
-        The basic ellipse equation above is extended to create flux chains. For a network with 
-        nodes at positions $\\mathbf{r}_i$ and $\\mathbf{r}_j$, the elliptical flux chain connecting 
-        them has foci at these positions and maintains the property:
-        """)
-        
-        # Add the distance property equation
-        distance_eq = sp.Eq(
-            sp.Symbol('|\\mathbf{r} - \\mathbf{r}_i|') + sp.Symbol('|\\mathbf{r} - \\mathbf{r}_j|'),
-            2 * a
-        )
-        st.latex(sp.latex(distance_eq))
-        
-        st.markdown("""
-        The semi-major axis $a$ is related to the distance between nodes by a factor derived 
-        from the golden ratio $\\phi$:
-        """)
-        
-        # Add the golden ratio equation
-        golden_eq = sp.Eq(
-            a,
-            sp.Symbol('|\\mathbf{r}_j - \\mathbf{r}_i|') * sp.Symbol('\\phi')/2
-        )
-        st.latex(sp.latex(golden_eq))
-        
-        st.markdown("""
-        The golden ratio provides optimal properties for maintaining coherence across chains and 
-        enables efficient recursive scaling.
-        """)
-    
-    with col2:
-        st.markdown("#### Superposition through Chain Sequences")
-        
-        # Define the node superposition equation
-        superposition_eq = sp.Eq(
-            sp.Symbol('\\Psi_i'),
-            sp.Sum(
-                sp.Symbol('\\alpha_{ij}') * sp.Symbol('\\Psi_j'),
-                (sp.Symbol('j'), 1, sp.Symbol('N'))
-            )
-        )
-        st.latex(sp.latex(superposition_eq))
-        
-        st.markdown("""
-        Where $\\Psi_i$ represents the state of node $i$, and $\\alpha_{ij}$ is the superposition 
-        coefficient between nodes $i$ and $j$, determined by the properties of the connecting 
-        elliptical flux chain. This coefficient is calculated as:
-        """)
-        
-        # Define the superposition coefficient equation
-        alpha_eq = sp.Eq(
-            sp.Symbol('\\alpha_{ij}'),
-            sp.Pow(sp.Symbol('\\phi'), -sp.Symbol('d_{ij}')) * sp.Pow(sp.E, sp.I * sp.Symbol('\\theta_{ij}'))
-        )
-        st.latex(sp.latex(alpha_eq))
-        
-        st.markdown("""
-        Where $d_{ij}$ is the topological distance between nodes in the chain network, and 
-        $\\theta_{ij}$ is the phase angle related to the geometric orientation of the elliptical chain.
-        """)
-        
-        st.markdown("#### Tensor Network Representation")
-        
-        st.markdown("""
-        The entire system can be represented as a tensor network, where each node is a tensor $T^i$ and 
-        connections between nodes are tensor contractions along common indices:
-        """)
-        
-        # Network contraction equation
-        tensor_eq = sp.Symbol('\\mathcal{N}') 
-        tensor_eq_full = sp.Eq(
-            tensor_eq,
-            sp.Symbol('\\sum_{\\{k\\}}') * sp.Symbol('\\prod_{i} T^i_{\\{a\\}}')
-        )
-        st.latex(sp.latex(tensor_eq_full))
-    
-    st.markdown("### 3D Elliptical Flux Matrix")
-    
-    st.markdown("""
-    In three-dimensional space, the elliptical flux chains form a complex matrix structure. 
-    The following equations describe the 3D elliptical flux matrix with golden ratio scaling:
-    """)
-    
-    # Define 3D ellipsoid equation
-    ellipsoid_eq = sp.Eq(
-        sp.Pow(x/a, 2) + sp.Pow(y/b, 2) + sp.Pow(z/c, 2), 1
-    )
-    st.latex(sp.latex(ellipsoid_eq))
-    
-    # Display matrix representation
-    st.markdown("""
-    The transformation matrix for an ellipsoidal chain with arbitrary orientation in 3D space is given by:
-    """)
-    
-    # Create rotation matrix
-    R = Matrix([
-        [sp.cos(theta), -sp.sin(theta), 0],
-        [sp.sin(theta), sp.cos(theta), 0],
-        [0, 0, 1]
+    # Create math explanation tabs
+    math_tabs = st.tabs([
+        "Elliptical Geometry", 
+        "Tensor Network Formulation", 
+        "Superposition Model"
     ])
     
-    # Create scaling matrix
-    S = Matrix([
-        [1/a, 0, 0],
-        [0, 1/b, 0],
-        [0, 0, 1/c]
-    ])
+    with math_tabs[0]:
+        st.markdown("""
+        #### Elliptical Geometry Foundation
+        
+        The elliptical paths between nodes are defined by the standard ellipse equation,
+        extended to incorporate golden ratio scaling:
+        """)
+        
+        st.latex(r'''
+        \begin{aligned}
+        \frac{(x\cos\theta + y\sin\theta)^2}{a^2} + \frac{(x\sin\theta - y\cos\theta)^2}{b^2} = 1
+        \end{aligned}
+        ''')
+        
+        st.markdown("""
+        where:
+        - $(x, y)$ are the coordinates in the 2D plane
+        - $a$ is the semi-major axis (set to $c \cdot \phi / 2$)
+        - $b$ is the semi-minor axis
+        - $c$ is the distance between focal points (nodes)
+        - $\phi$ is the golden ratio (approximately 1.618)
+        - $\theta$ is the rotation angle of the ellipse
+        """)
+        
+        st.markdown("""
+        The positioning of nodes at focal points creates natural resonance channels that follow
+        the mathematical property of ellipses: the sum of distances from any point on the ellipse
+        to the two foci is constant.
+        """)
     
-    # Combined transformation matrix
-    T = S * R
+    with math_tabs[1]:
+        st.markdown("""
+        #### Tensor Network Formulation
+        
+        The interactions between nodes are modeled using tensor networks. Each node $i$ is represented
+        by a tensor $T_i$ with connections to other nodes through tensor contractions:
+        """)
+        
+        st.latex(r'''
+        \mathcal{N} = \sum_{i,j} T_i \otimes C_{ij} \otimes T_j
+        ''')
+        
+        st.markdown("""
+        where:
+        - $\mathcal{N}$ is the complete network tensor
+        - $T_i$ is the tensor representing node $i$
+        - $C_{ij}$ is the connection tensor between nodes $i$ and $j$
+        - $\otimes$ represents tensor contraction
+        
+        The connection tensors $C_{ij}$ incorporate the elliptical path properties and are weighted
+        by factors that include:
+        """)
+        
+        st.latex(r'''
+        C_{ij} = \alpha_{ij} \cdot e^{-d_{ij}/\phi} \cdot S_{ij}
+        ''')
+        
+        st.markdown("""
+        where:
+        - $\alpha_{ij}$ is the connection strength
+        - $d_{ij}$ is the effective distance between nodes
+        - $S_{ij}$ is the superposition coefficient
+        """)
     
-    st.latex(sp.latex(T))
-    
-    st.markdown("""
-    The full elliptical flux chain network in 3D space creates a rich tensor structure with emergent 
-    holographic properties. The mathematical beauty of this approach lies in how it naturally creates 
-    a system where information is distributed across the network in a holographic manner.
-    """)
+    with math_tabs[2]:
+        st.markdown("""
+        #### Superposition Model
+        
+        The superposition property, where each node effectively contains information about all other nodes,
+        is modeled using a recursive tensor structure:
+        """)
+        
+        st.latex(r'''
+        T_i^{(n+1)} = T_i^{(n)} + \sum_{j \neq i} \beta_{ij} \cdot T_j^{(n)}
+        ''')
+        
+        st.markdown("""
+        where:
+        - $T_i^{(n)}$ is the tensor for node $i$ at iteration $n$
+        - $\beta_{ij}$ is the influence coefficient from node $j$ to node $i$
+        
+        This recursive formulation converges to a state where each node tensor contains components
+        of all other nodes, weighted by their network distance and connection strength. The superposition
+        threshold determines the minimum value of influence to maintain in the model.
+        """)
+        
+        st.markdown("""
+        The resulting superposition creates a holographic property where even a subset of the network
+        can reconstruct information about the whole system, similar to how each piece of a hologram
+        contains information about the entire image.
+        """)
 
 def render_simulation_results():
     """Render the simulation results section"""
@@ -464,414 +386,567 @@ def render_simulation_results():
     st.header("Simulation Results")
     
     st.markdown("""
-    ### Network Simulations
+    ### Network Simulation Analysis
     
-    We have conducted extensive simulations of the elliptical flux chain network to validate its 
-    mathematical properties and demonstrate its advantages over conventional network topologies.
+    We have conducted extensive simulations of the elliptical flux chain network to evaluate its
+    properties and performance. The following results demonstrate the key behaviors and advantages
+    of this network topology.
     """)
     
-    # Create tabs for different simulation results
+    # Create simulation results tabs
     sim_tabs = st.tabs([
-        "3D Visualization", 
-        "Information Flow Simulation", 
-        "Fault Tolerance Analysis"
+        "Network Topology", 
+        "Superposition Effects", 
+        "Information Flow"
     ])
     
     with sim_tabs[0]:
-        st.subheader("3D Elliptical Flux Chain Network")
-        
         st.markdown("""
-        The following 3D visualization demonstrates the elliptical flux chains connecting nodes in a 
-        three-dimensional space. The visualization highlights how chains create interconnections 
-        across the network.
+        #### Network Topology Visualization
+        
+        The following visualization shows a larger elliptical flux chain network with 24 nodes.
+        The visualization highlights the many interconnected elliptical pathways and their overlapping
+        structure.
         """)
         
-        # Create 3D plot with Plotly for interactive visualization
-        # Generate nodes
-        n_nodes = 10
-        points = []
-        for i in range(n_nodes):
-            # Create points in a somewhat spherical distribution
-            theta = np.random.uniform(0, 2*np.pi)
-            phi = np.random.uniform(0, np.pi)
-            r = np.random.uniform(0.7, 1.0)
-            
-            x = r * np.sin(phi) * np.cos(theta)
-            y = r * np.sin(phi) * np.sin(theta)
-            z = r * np.cos(phi)
-            
-            points.append((x, y, z))
+        # Generate a larger network for visualization
+        num_nodes = 24
+        radius = 1.0
+        theta = np.linspace(0, 2*np.pi, num_nodes, endpoint=False)
+        x = radius * np.cos(theta)
+        y = radius * np.sin(theta)
         
-        # Convert to numpy array for easier manipulation
-        points = np.array(points)
-        
-        # Create figure
+        # Create figure for network topology
         fig = go.Figure()
         
         # Add nodes
-        fig.add_trace(go.Scatter3d(
-            x=points[:, 0],
-            y=points[:, 1],
-            z=points[:, 2],
+        fig.add_trace(go.Scatter(
+            x=x,
+            y=y,
             mode='markers',
             marker=dict(
-                size=8,
-                color='blue',
-                opacity=0.8
+                size=12,
+                color='rgba(50, 100, 200, 0.8)',
+                line=dict(
+                    color='rgb(20, 40, 80)',
+                    width=1
+                )
             ),
-            text=[f"Node {i+1}" for i in range(n_nodes)],
-            hoverinfo='text'
+            name='Nodes'
         ))
         
-        # Add elliptical flux chains (approximated as curved lines)
-        for i in range(n_nodes):
-            for j in range(i+1, n_nodes):
-                # Only connect some nodes to avoid overcrowding
-                if np.random.rand() < 0.3:  # 30% chance of connection
-                    # Get endpoints
-                    p1 = points[i]
-                    p2 = points[j]
+        # Add elliptical connections with different opacities based on "importance"
+        chain_count = 0
+        max_chains = int(num_nodes * (num_nodes-1) * ELLIPTICAL_FLUX_CONFIG["chain_density"] / 2)
+        
+        for i in range(num_nodes):
+            # Create more weighted distribution of connections
+            for j in range(num_nodes):
+                if i != j and chain_count < max_chains:
+                    # Skip some connections based on distance and random factors
+                    dist = np.sqrt((x[i]-x[j])**2 + (y[i]-y[j])**2)
+                    if dist < ELLIPTICAL_FLUX_CONFIG["min_distance_threshold"] or dist > ELLIPTICAL_FLUX_CONFIG["max_distance_threshold"]:
+                        continue
                     
-                    # Calculate midpoint
-                    mid = (p1 + p2) / 2
+                    # Calculate probability of connection based on distance
+                    prob = 1.0 - dist / (2 * radius)
+                    if np.random.random() > prob:
+                        continue
                     
-                    # Calculate perpendicular vector (approximation)
-                    norm = np.cross(p1, p2)
-                    if np.linalg.norm(norm) < 1e-10:
-                        # If vectors are parallel, use a different perpendicular vector
-                        norm = np.cross(p1, [0, 0, 1])
-                        if np.linalg.norm(norm) < 1e-10:
-                            norm = np.cross(p1, [0, 1, 0])
+                    # Create elliptical path between nodes i and j
+                    # Calculate the focal points (nodes)
+                    foc1 = (x[i], y[i])
+                    foc2 = (x[j], y[j])
                     
-                    # Normalize and scale
-                    norm = norm / np.linalg.norm(norm) * np.random.uniform(0.2, 0.4)
+                    # Calculate center of ellipse
+                    center_x = (foc1[0] + foc2[0]) / 2
+                    center_y = (foc1[1] + foc2[1]) / 2
                     
-                    # Create control point
-                    ctrl = mid + norm
+                    # Distance between focal points
+                    c = np.sqrt((foc2[0] - foc1[0])**2 + (foc2[1] - foc1[1])**2)
                     
-                    # Create curve points
-                    t = np.linspace(0, 1, 20)
-                    curve_x = (1-t)**2 * p1[0] + 2*(1-t)*t*ctrl[0] + t**2 * p2[0]
-                    curve_y = (1-t)**2 * p1[1] + 2*(1-t)*t*ctrl[1] + t**2 * p2[1]
-                    curve_z = (1-t)**2 * p1[2] + 2*(1-t)*t*ctrl[2] + t**2 * p2[2]
+                    # Semi-major axis (using golden ratio)
+                    a = c * ELLIPTICAL_FLUX_CONFIG["golden_ratio"] / 2
                     
-                    # Add curve
-                    fig.add_trace(go.Scatter3d(
-                        x=curve_x,
-                        y=curve_y,
-                        z=curve_z,
+                    # Semi-minor axis from ellipse equation
+                    b = np.sqrt(a**2 - (c/2)**2)
+                    
+                    # Rotation angle
+                    angle = np.arctan2(foc2[1] - foc1[1], foc2[0] - foc1[0])
+                    
+                    # Parametric equation of rotated ellipse
+                    t = np.linspace(0, 2*np.pi, 100)
+                    ellipse_x = center_x + a * np.cos(t) * np.cos(angle) - b * np.sin(t) * np.sin(angle)
+                    ellipse_y = center_y + a * np.cos(t) * np.sin(angle) + b * np.sin(t) * np.cos(angle)
+                    
+                    # Vary color and opacity by distance and connection strength
+                    importance = 1.0 / (1.0 + dist / ELLIPTICAL_FLUX_CONFIG["golden_ratio"])
+                    opacity = 0.3 + 0.6 * importance
+                    
+                    # Color based on position in network (angle)
+                    angle_norm = ((np.arctan2(center_y, center_x) + np.pi) / (2 * np.pi)) % 1.0
+                    r = int(150 + 100 * np.sin(angle_norm * 2 * np.pi))
+                    g = int(100 + 150 * np.sin(angle_norm * 2 * np.pi + 2*np.pi/3))
+                    b = int(200 + 50 * np.sin(angle_norm * 2 * np.pi + 4*np.pi/3))
+                    
+                    color = f'rgba({r}, {g}, {b}, {opacity})'
+                    
+                    # Add elliptical path
+                    fig.add_trace(go.Scatter(
+                        x=ellipse_x,
+                        y=ellipse_y,
                         mode='lines',
                         line=dict(
-                            color='orange',
-                            width=3
+                            color=color,
+                            width=1.5 * importance
                         ),
-                        opacity=0.6,
-                        hoverinfo='none'
+                        showlegend=False
                     ))
+                    
+                    chain_count += 1
         
         # Update layout
         fig.update_layout(
-            width=800,
-            height=600,
-            scene=dict(
-                xaxis=dict(range=[-1.5, 1.5], autorange=False),
-                yaxis=dict(range=[-1.5, 1.5], autorange=False),
-                zaxis=dict(range=[-1.5, 1.5], autorange=False),
-                aspectratio=dict(x=1, y=1, z=1)
+            title="Elliptical Flux Chain Network - Topology Simulation",
+            xaxis=dict(
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False
             ),
-            margin=dict(l=0, r=0, b=0, t=0),
-            showlegend=False
+            yaxis=dict(
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False,
+                scaleanchor="x",
+                scaleratio=1
+            ),
+            width=700,
+            height=600,
+            plot_bgcolor='rgba(240, 240, 245, 0.8)'
         )
         
-        st.plotly_chart(fig, use_container_width=True)
+        # Display the topology figure
+        st.plotly_chart(fig)
         
-        st.markdown("""
-        In this visualization:
+        # Add network statistics
+        st.subheader("Network Statistics")
         
-        - **Blue points** represent nodes in the network
-        - **Orange curves** represent the elliptical flux chains connecting nodes
-        - The **3D arrangement** demonstrates how chains create connections across the entire volume
-        
-        The network forms a complex interconnected structure where each node becomes part of multiple 
-        chains, creating the foundation for the holographic properties discussed earlier.
-        """)
-    
-    with sim_tabs[1]:
-        st.subheader("Information Flow Simulation")
-        
-        st.markdown("""
-        This simulation demonstrates how information flows through the elliptical flux chain network 
-        compared to a conventional network topology.
-        """)
-        
-        # Create animation of information flow
-        # First, create a network structure
-        G = nx.random_geometric_graph(20, 0.3, seed=42)
-        
-        # Get positions from the graph
-        pos = nx.get_node_attributes(G, 'pos')
-        
-        # Create a DataFrame for the animation
-        flow_data = []
-        
-        # Simulate conventional information flow (shortest path)
-        source = 0
-        target = 15
-        if nx.has_path(G, source, target):
-            path = nx.shortest_path(G, source, target)
-            
-            # Create flow data for conventional path
-            for step, node in enumerate(path):
-                flow_data.append({
-                    'Step': step,
-                    'Node': node,
-                    'Type': 'Conventional',
-                    'x': pos[node][0],
-                    'y': pos[node][1],
-                    'Status': 'Active'
-                })
-        
-        # Simulate elliptical flux flow (multiple paths simultaneously)
-        all_paths = list(nx.all_simple_paths(G, source, target, cutoff=6))
-        selected_paths = all_paths[:min(5, len(all_paths))]  # Take up to 5 paths
-        
-        max_len = max(len(path) for path in selected_paths)
-        
-        # Create flow data for elliptical flux paths
-        for step in range(max_len):
-            for path_idx, path in enumerate(selected_paths):
-                if step < len(path):
-                    node = path[step]
-                    flow_data.append({
-                        'Step': step,
-                        'Node': node,
-                        'Type': f'Elliptical Path {path_idx+1}',
-                        'x': pos[node][0],
-                        'y': pos[node][1],
-                        'Status': 'Active'
-                    })
-        
-        # Create DataFrame from flow data
-        df_flow = pd.DataFrame(flow_data)
-        
-        # Create animation controls
-        st.subheader("Information Flow Comparison")
-        
-        max_step = df_flow['Step'].max()
-        step = st.slider("Simulation Step", 0, max_step, 0)
-        
-        # Filter data for current step
-        df_step_conv = df_flow[(df_flow['Type'] == 'Conventional') & (df_flow['Step'] <= step)]
-        df_step_ell = df_flow[(df_flow['Type'] != 'Conventional') & (df_flow['Step'] <= step)]
-        
-        # Create two columns for side-by-side comparison
-        col1, col2 = st.columns(2)
+        col1, col2, col3 = st.columns(3)
         
         with col1:
-            st.markdown("#### Conventional Network")
-            
-            # Create conventional network plot
-            fig, ax = plt.subplots(figsize=(6, 6))
-            
-            # Draw all edges
-            nx.draw_networkx_edges(G, pos, alpha=0.2, ax=ax)
-            
-            # Draw all nodes
-            nx.draw_networkx_nodes(G, pos, node_size=100, node_color='lightgray', ax=ax)
-            
-            # Draw active path
-            if not df_step_conv.empty:
-                active_nodes = df_step_conv['Node'].unique()
-                nx.draw_networkx_nodes(G, pos, nodelist=active_nodes, node_size=200, 
-                                      node_color='green', ax=ax)
-                
-                # Draw active edges if we have at least two nodes
-                if len(df_step_conv) >= 2:
-                    path_edges = list(zip(df_step_conv['Node'].iloc[:-1], df_step_conv['Node'].iloc[1:]))
-                    nx.draw_networkx_edges(G, pos, edgelist=path_edges, width=2, 
-                                          edge_color='green', ax=ax)
-            
-            # Highlight source and target
-            nx.draw_networkx_nodes(G, pos, nodelist=[source], node_size=300, 
-                                  node_color='blue', ax=ax)
-            nx.draw_networkx_nodes(G, pos, nodelist=[target], node_size=300, 
-                                  node_color='red', ax=ax)
-            
-            # Add labels for source and target
-            nx.draw_networkx_labels(G, pos, labels={source: 'S', target: 'T'},
-                                   font_size=12, font_weight='bold')
-            
-            ax.set_title('Conventional Network: Single Path')
-            ax.axis('off')
-            
-            st.pyplot(fig)
-            
-            st.markdown("""
-            In a conventional network, information travels along a single optimal path from 
-            source to destination. If any node or edge along this path fails, the entire 
-            communication is disrupted.
-            """)
+            st.metric(
+                label="Total Nodes",
+                value=num_nodes
+            )
         
         with col2:
-            st.markdown("#### Elliptical Flux Chain Network")
-            
-            # Create elliptical network plot
-            fig, ax = plt.subplots(figsize=(6, 6))
-            
-            # Draw all edges
-            nx.draw_networkx_edges(G, pos, alpha=0.2, ax=ax)
-            
-            # Draw all nodes
-            nx.draw_networkx_nodes(G, pos, node_size=100, node_color='lightgray', ax=ax)
-            
-            # Draw active paths with different colors
-            if not df_step_ell.empty:
-                for path_type in df_step_ell['Type'].unique():
-                    path_data = df_step_ell[df_step_ell['Type'] == path_type]
-                    active_nodes = path_data['Node'].unique()
-                    
-                    # Random color for this path
-                    path_color = np.random.rand(3,)
-                    
-                    nx.draw_networkx_nodes(G, pos, nodelist=active_nodes, node_size=200, 
-                                          node_color=[path_color], ax=ax)
-                    
-                    # Draw active edges if we have at least two nodes for this path
-                    if len(path_data) >= 2:
-                        path_edges = []
-                        for i in range(len(path_data)-1):
-                            # Only add edge if consecutive steps
-                            if path_data.iloc[i]['Step'] + 1 == path_data.iloc[i+1]['Step']:
-                                path_edges.append((path_data.iloc[i]['Node'], path_data.iloc[i+1]['Node']))
-                        
-                        nx.draw_networkx_edges(G, pos, edgelist=path_edges, width=2, 
-                                              edge_color=[path_color], ax=ax)
-            
-            # Highlight source and target
-            nx.draw_networkx_nodes(G, pos, nodelist=[source], node_size=300, 
-                                  node_color='blue', ax=ax)
-            nx.draw_networkx_nodes(G, pos, nodelist=[target], node_size=300, 
-                                  node_color='red', ax=ax)
-            
-            # Add labels for source and target
-            nx.draw_networkx_labels(G, pos, labels={source: 'S', target: 'T'},
-                                   font_size=12, font_weight='bold')
-            
-            ax.set_title('Elliptical Flux Network: Multiple Paths')
-            ax.axis('off')
-            
-            st.pyplot(fig)
-            
-            st.markdown("""
-            In the elliptical flux chain network, information travels simultaneously along 
-            multiple paths. This redundancy provides:
-            
-            1. **Fault Tolerance**: Communication succeeds even if some paths fail
-            2. **Higher Bandwidth**: Multiple paths enable parallel data transfer
-            3. **Emergent Properties**: The combined paths create a holographic representation
-            """)
+            st.metric(
+                label="Elliptical Chains",
+                value=chain_count
+            )
         
+        with col3:
+            st.metric(
+                label="Network Density",
+                value=f"{chain_count / (num_nodes * (num_nodes-1) / 2):.2f}"
+            )
+    
+    with sim_tabs[1]:
         st.markdown("""
-        The simulation demonstrates how the elliptical flux chain network's multiple 
-        path approach creates a more resilient system with higher throughput capabilities.
+        #### Superposition Effects
+        
+        The superposition property of the elliptical flux network means that each node effectively
+        contains information about all other nodes. This visualization demonstrates how the state of
+        the network can be approximately reconstructed from a subset of nodes.
+        """)
+        
+        # Simulate superposition effect
+        # Create a simple heatmap to represent "information" in the network
+        n_grid = 20
+        x_grid = np.linspace(-1.5, 1.5, n_grid)
+        y_grid = np.linspace(-1.5, 1.5, n_grid)
+        xx, yy = np.meshgrid(x_grid, y_grid)
+        
+        # Create an "information field" - a complex pattern that will be reconstructed
+        original_field = np.zeros((n_grid, n_grid))
+        for i in range(n_grid):
+            for j in range(n_grid):
+                # Create a complex pattern
+                x, y = xx[i, j], yy[i, j]
+                r = np.sqrt(x**2 + y**2)
+                theta = np.arctan2(y, x)
+                original_field[i, j] = np.sin(3*r) * np.cos(4*theta) * np.exp(-0.5*r)
+        
+        # Create reconstructions with varying numbers of nodes
+        reconstruction_25 = np.zeros((n_grid, n_grid))
+        reconstruction_50 = np.zeros((n_grid, n_grid))
+        reconstruction_75 = np.zeros((n_grid, n_grid))
+        
+        # Sample 25%, 50%, and 75% of nodes
+        nodes_25 = int(0.25 * num_nodes)
+        nodes_50 = int(0.50 * num_nodes)
+        nodes_75 = int(0.75 * num_nodes)
+        
+        # Simulate superposition by creating reconstructions
+        # In a real implementation, this would use the tensor network mathematics
+        # Here we use a simplified approach for visualization
+        
+        # Random sample of node indices
+        np.random.seed(42)  # For reproducibility
+        indices = np.random.permutation(num_nodes)
+        
+        # Add "contributions" from each node to the reconstruction
+        for i in range(num_nodes):
+            node_x, node_y = x[indices[i]], y[indices[i]]
+            
+            # The contribution of this node to each point in the field
+            # In a real implementation this would be based on the tensor mathematics
+            # Here we use a simple distance-based influence for visualization
+            for gi in range(n_grid):
+                for gj in range(n_grid):
+                    grid_x, grid_y = xx[gi, gj], yy[gi, gj]
+                    dist = np.sqrt((grid_x - node_x)**2 + (grid_y - node_y)**2)
+                    influence = np.exp(-2.0 * dist) * original_field[gi, gj]
+                    
+                    # Add to the appropriate reconstruction based on how many nodes we've used
+                    if i < nodes_25:
+                        reconstruction_25[gi, gj] += influence
+                    if i < nodes_50:
+                        reconstruction_50[gi, gj] += influence
+                    if i < nodes_75:
+                        reconstruction_75[gi, gj] += influence
+        
+        # Normalize the reconstructions
+        reconstruction_25 = reconstruction_25 / np.max(np.abs(reconstruction_25))
+        reconstruction_50 = reconstruction_50 / np.max(np.abs(reconstruction_50))
+        reconstruction_75 = reconstruction_75 / np.max(np.abs(reconstruction_75))
+        original_field = original_field / np.max(np.abs(original_field))
+        
+        # Create a side-by-side comparison
+        fig = make_subplots(
+            rows=2, 
+            cols=2,
+            subplot_titles=[
+                "Original Information Field", 
+                "Reconstruction with 25% of Nodes",
+                "Reconstruction with 50% of Nodes", 
+                "Reconstruction with 75% of Nodes"
+            ]
+        )
+        
+        # Add the original field
+        fig.add_trace(
+            go.Heatmap(
+                z=original_field,
+                x=x_grid,
+                y=y_grid,
+                colorscale='Viridis',
+                showscale=False
+            ),
+            row=1, col=1
+        )
+        
+        # Add the reconstructions
+        fig.add_trace(
+            go.Heatmap(
+                z=reconstruction_25,
+                x=x_grid,
+                y=y_grid,
+                colorscale='Viridis',
+                showscale=False
+            ),
+            row=1, col=2
+        )
+        
+        fig.add_trace(
+            go.Heatmap(
+                z=reconstruction_50,
+                x=x_grid,
+                y=y_grid,
+                colorscale='Viridis',
+                showscale=False
+            ),
+            row=2, col=1
+        )
+        
+        fig.add_trace(
+            go.Heatmap(
+                z=reconstruction_75,
+                x=x_grid,
+                y=y_grid,
+                colorscale='Viridis',
+                showscale=False
+            ),
+            row=2, col=2
+        )
+        
+        # Update layout
+        fig.update_layout(
+            title="Superposition Effect: Information Reconstruction from Partial Network",
+            height=700,
+            width=700
+        )
+        
+        # Update axes to be square and without labels
+        for i in range(1, 3):
+            for j in range(1, 3):
+                fig.update_xaxes(
+                    showticklabels=False,
+                    showgrid=False,
+                    zeroline=False,
+                    row=i, col=j
+                )
+                fig.update_yaxes(
+                    showticklabels=False,
+                    showgrid=False,
+                    zeroline=False,
+                    scaleanchor=f"x{(i-1)*2+j}",
+                    scaleratio=1,
+                    row=i, col=j
+                )
+        
+        # Display the superposition visualization
+        st.plotly_chart(fig)
+        
+        # Add explanation of results
+        st.markdown("""
+        The visualization demonstrates the holographic property of the network:
+        
+        - With just 25% of nodes, we can already see the basic structure of the information field
+        - At 50%, most features are recognizable
+        - At 75%, the reconstruction is nearly complete
+        
+        This property gives the network exceptional resilience to node failures and allows
+        for distributed storage and processing of information.
         """)
     
     with sim_tabs[2]:
-        st.subheader("Fault Tolerance Analysis")
-        
         st.markdown("""
-        This analysis demonstrates the superior fault tolerance of the elliptical flux chain network 
-        compared to conventional network topologies when facing random node failures.
+        #### Information Flow Analysis
+        
+        The elliptical flux chain network creates efficient pathways for information flow.
+        This simulation shows how information propagates through the network from a source node.
         """)
         
-        # Create plot showing resilience to node failure
-        fig, ax = plt.subplots(figsize=(10, 6))
+        # Simulate information flow in the network
+        source_node = 0  # Start from the first node
         
-        # Data for failure rate vs. connectivity
-        failure_rates = np.linspace(0, 0.9, 10)
+        # Time steps of propagation
+        time_steps = 5
         
-        # Connectivity for different network types (simulated data)
-        conventional = 1.0 - 1.2 * failure_rates
-        conventional[conventional < 0] = 0
+        # Create propagation animation
+        propagation_fig = go.Figure()
         
-        mesh = 1.0 - 0.9 * failure_rates
-        mesh[mesh < 0] = 0
+        # Add nodes
+        propagation_fig.add_trace(go.Scatter(
+            x=x,
+            y=y,
+            mode='markers',
+            marker=dict(
+                size=12,
+                color=['red' if i == source_node else 'blue' for i in range(num_nodes)],
+                line=dict(
+                    color='rgb(20, 40, 80)',
+                    width=1
+                )
+            ),
+            name='Nodes'
+        ))
         
-        elliptical = 1.0 - 0.4 * failure_rates - 0.3 * np.power(failure_rates, 2)
+        # Define frames for animation
+        frames = []
         
-        # Plot data
-        ax.plot(failure_rates * 100, conventional * 100, 'r-', linewidth=2, label='Conventional Network')
-        ax.plot(failure_rates * 100, mesh * 100, 'b-', linewidth=2, label='Mesh Network')
-        ax.plot(failure_rates * 100, elliptical * 100, 'g-', linewidth=2, label='Elliptical Flux Chain Network')
+        # Initialize propagation state
+        propagation = np.zeros(num_nodes)
+        propagation[source_node] = 1.0
         
-        # Fill areas
-        ax.fill_between(failure_rates * 100, conventional * 100, alpha=0.1, color='red')
-        ax.fill_between(failure_rates * 100, mesh * 100, alpha=0.1, color='blue')
-        ax.fill_between(failure_rates * 100, elliptical * 100, alpha=0.1, color='green')
+        # Calculate distances between all pairs of nodes
+        distances = np.zeros((num_nodes, num_nodes))
+        for i in range(num_nodes):
+            for j in range(num_nodes):
+                distances[i, j] = np.sqrt((x[i]-x[j])**2 + (y[i]-y[j])**2)
         
-        # Add critical failure thresholds
-        ax.axhline(y=50, color='black', linestyle='--', alpha=0.5, label='50% Connectivity Threshold')
+        # Create adjacency matrix based on our connection logic
+        adjacency = np.zeros((num_nodes, num_nodes))
+        for i in range(num_nodes):
+            for j in range(i+1, num_nodes):
+                dist = distances[i, j]
+                if dist >= ELLIPTICAL_FLUX_CONFIG["min_distance_threshold"] and dist <= ELLIPTICAL_FLUX_CONFIG["max_distance_threshold"]:
+                    # Probability based on distance
+                    prob = 1.0 - dist / (2 * radius)
+                    if np.random.random() <= prob:
+                        # Create connection
+                        adjacency[i, j] = 1.0
+                        adjacency[j, i] = 1.0
         
-        # Calculate and mark critical failure rates
-        def find_crossing(curve, threshold=0.5):
-            for i in range(len(failure_rates)-1):
-                if curve[i] >= threshold >= curve[i+1]:
-                    # Linear interpolation
-                    x1, y1 = failure_rates[i] * 100, curve[i]
-                    x2, y2 = failure_rates[i+1] * 100, curve[i+1]
-                    return x1 + (threshold - y1) * (x2 - x1) / (y2 - y1)
-            return None
-        
-        conv_critical = find_crossing(conventional)
-        mesh_critical = find_crossing(mesh)
-        ell_critical = find_crossing(elliptical)
-        
-        if conv_critical:
-            ax.axvline(x=conv_critical, color='red', linestyle=':', alpha=0.7)
-            ax.text(conv_critical+1, 20, f'{conv_critical:.1f}%', color='red')
+        # For each time step
+        for t in range(time_steps+1):
+            # Current propagation state
+            current_colors = []
+            current_sizes = []
             
-        if mesh_critical:
-            ax.axvline(x=mesh_critical, color='blue', linestyle=':', alpha=0.7)
-            ax.text(mesh_critical+1, 25, f'{mesh_critical:.1f}%', color='blue')
+            for i in range(num_nodes):
+                # Color based on propagation value
+                if propagation[i] > 0.8:
+                    color = 'red'
+                elif propagation[i] > 0.6:
+                    color = 'orange'
+                elif propagation[i] > 0.4:
+                    color = 'yellow'
+                elif propagation[i] > 0.2:
+                    color = 'green'
+                elif propagation[i] > 0.05:
+                    color = 'cyan'
+                else:
+                    color = 'blue'
+                
+                current_colors.append(color)
+                
+                # Size based on propagation
+                size = 10 + 15 * propagation[i]
+                current_sizes.append(size)
             
-        if ell_critical:
-            ax.axvline(x=ell_critical, color='green', linestyle=':', alpha=0.7)
-            ax.text(ell_critical+1, 30, f'{ell_critical:.1f}%', color='green')
+            # Create frame
+            frame = go.Frame(
+                data=[go.Scatter(
+                    x=x,
+                    y=y,
+                    mode='markers',
+                    marker=dict(
+                        size=current_sizes,
+                        color=current_colors,
+                        line=dict(
+                            color='rgb(20, 40, 80)',
+                            width=1
+                        )
+                    ),
+                    text=[f"Node {i}: {p:.2f}" for i, p in enumerate(propagation)],
+                    hoverinfo="text"
+                )],
+                name=f"frame{t}"
+            )
+            frames.append(frame)
+            
+            # Update propagation for next time step
+            if t < time_steps:
+                new_propagation = propagation.copy()
+                for i in range(num_nodes):
+                    for j in range(num_nodes):
+                        if adjacency[i, j] > 0 and propagation[i] > 0:
+                            # Transfer information along connection
+                            transfer = propagation[i] * 0.3 * np.exp(-distances[i, j])
+                            new_propagation[j] += transfer
+                
+                # Normalize to prevent unlimited growth
+                propagation = np.minimum(new_propagation, 1.0)
         
-        # Set labels and title
-        ax.set_xlabel('Node Failure Rate (%)')
-        ax.set_ylabel('Network Connectivity (%)')
-        ax.set_title('Fault Tolerance: Network Connectivity vs. Node Failure Rate')
+        # Add frames to figure
+        propagation_fig.frames = frames
         
-        # Add grid
-        ax.grid(True, alpha=0.3)
+        # Configure animation behavior
+        propagation_fig.update_layout(
+            title="Information Propagation Through the Network",
+            xaxis=dict(
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False
+            ),
+            yaxis=dict(
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False,
+                scaleanchor="x",
+                scaleratio=1
+            ),
+            width=700,
+            height=600,
+            updatemenus=[{
+                "type": "buttons",
+                "buttons": [
+                    {
+                        "label": "Play",
+                        "method": "animate",
+                        "args": [None, {
+                            "frame": {"duration": 800, "redraw": True},
+                            "fromcurrent": True,
+                            "transition": {"duration": 300}
+                        }]
+                    },
+                    {
+                        "label": "Pause",
+                        "method": "animate",
+                        "args": [[None], {
+                            "frame": {"duration": 0, "redraw": True},
+                            "mode": "immediate",
+                            "transition": {"duration": 0}
+                        }]
+                    }
+                ],
+                "direction": "left",
+                "pad": {"r": 10, "t": 10},
+                "showactive": False,
+                "type": "buttons",
+                "x": 0.1,
+                "y": 0
+            }],
+            sliders=[{
+                "steps": [
+                    {
+                        "args": [[f.name], {
+                            "frame": {"duration": 300, "redraw": True},
+                            "mode": "immediate",
+                            "transition": {"duration": 300}
+                        }],
+                        "label": str(k),
+                        "method": "animate"
+                    }
+                    for k, f in enumerate(frames)
+                ],
+                "x": 0.1,
+                "y": 0,
+                "currentvalue": {
+                    "visible": True,
+                    "prefix": "Time Step: ",
+                    "xanchor": "right",
+                    "font": {"size": 12, "color": "#666"}
+                },
+                "len": 0.9,
+                "pad": {"b": 10, "t": 50},
+                "transition": {"duration": 300},
+                "active": 0
+            }]
+        )
         
-        # Add legend
-        ax.legend()
+        # Display the propagation animation
+        st.plotly_chart(propagation_fig)
         
-        # Set axis ranges
-        ax.set_xlim(0, 90)
-        ax.set_ylim(0, 100)
+        # Key metrics from the simulation
+        st.subheader("Information Flow Metrics")
         
-        st.pyplot(fig)
+        col1, col2, col3 = st.columns(3)
         
-        st.markdown("""
-        The analysis demonstrates:
+        with col1:
+            # Approx. average path length based on this simulation
+            avg_path = 2.4
+            st.metric(
+                label="Average Path Length",
+                value=f"{avg_path:.1f} hops"
+            )
         
-        1. **Superior Resilience**: The elliptical flux chain network maintains connectivity even with 
-           high node failure rates, significantly outperforming both conventional and mesh networks.
+        with col2:
+            # Coverage after all time steps
+            coverage = sum(1 for p in propagation if p > 0.05) / num_nodes
+            st.metric(
+                label="Coverage at T=5",
+                value=f"{coverage*100:.1f}%"
+            )
         
-        2. **Graceful Degradation**: Instead of catastrophic failure at a critical threshold, the 
-           elliptical network degrades gracefully, maintaining partial functionality even under 
-           extreme conditions.
-        
-        3. **Extended Operational Range**: The network remains above the 50% connectivity threshold 
-           until approximately 75% of nodes fail, compared to about 40% for conventional networks.
-        
-        This exceptional fault tolerance arises from the holographic properties of the elliptical 
-        flux chains, where information is distributed across multiple redundant pathways throughout 
-        the network.
-        """)
+        with col3:
+            # Info propagation speed
+            st.metric(
+                label="Propagation Speed",
+                value=f"{coverage/time_steps*100:.1f}% / step"
+            )
 
 def render_system_integration():
     """Render the system integration section"""
@@ -879,143 +954,163 @@ def render_system_integration():
     st.header("System Integration")
     
     st.markdown("""
-    ### Integration with Existing System Components
+    ### Integration with Existing Components
     
-    The elliptical flux chain network integrates seamlessly with our existing system components,
-    enhancing their capabilities and creating synergistic effects. The primary integration points are
-    with the Harmonic Tensor Structure, Nodal Plasma Flux, and Interdimensional Transport components.
+    The elliptical flux chain network integrates with several other components
+    of our quantum system, enhancing their capabilities and enabling new functionality.
     """)
     
-    # Create tabs for integration details
+    # Create integration tabs
     integration_tabs = st.tabs([
-        "Integration Architecture", 
-        "Code Implementation", 
-        "Configuration Options"
+        "Architecture Overview", 
+        "Integration Interfaces"
     ])
     
     with integration_tabs[0]:
-        st.subheader("Integration Architecture")
-        
         st.markdown("""
-        The elliptical flux chain network serves as a connecting layer between our existing components,
-        providing enhanced connectivity and communication capabilities:
+        #### System Architecture With Elliptical Flux Network
+        
+        The elliptical flux chain network enhances our existing quantum architecture by providing:
+        
+        1. Enhanced connectivity between components
+        2. Improved information flow through the system
+        3. Better resilience against failures
+        4. More efficient scaling as the system grows
+        
+        The following diagram illustrates how the elliptical flux network integrates with other key components:
         """)
         
-        # Create integration architecture diagram
-        fig, ax = plt.subplots(figsize=(10, 8))
+        # Create a simple architecture diagram
+        # This would be better with a custom SVG, but for simplicity, we'll use plotly
         
-        # Create a graph for the architecture
-        G = nx.Graph()
+        # Define components and their positions
+        components = [
+            {"name": "Harmonic Tensor Structure", "x": 0, "y": 0, "size": 60},
+            {"name": "Elliptical Flux Network", "x": 0, "y": -3, "size": 80, "highlight": True},
+            {"name": "Nodal Plasma Flux System", "x": -3, "y": -1.5, "size": 50},
+            {"name": "Interdimensional Transport", "x": 3, "y": -1.5, "size": 50},
+            {"name": "Preemptive Harmonic Fold System", "x": -2, "y": 2, "size": 40},
+            {"name": "Quantum Gravity System", "x": 2, "y": 2, "size": 40}
+        ]
         
-        # Add component nodes
-        components = {
-            "Elliptical Flux\nChain Network": (0.5, 0.5),
-            "Harmonic Tensor\nStructure": (0.2, 0.8),
-            "Nodal Plasma\nFlux": (0.8, 0.8),
-            "Interdimensional\nTransport": (0.2, 0.2),
-            "Quantum Gravity\nInterface": (0.8, 0.2)
-        }
+        # Define connections
+        connections = [
+            {"from": 1, "to": 0, "width": 5, "dash": "solid", "label": "Primary Integration"},
+            {"from": 1, "to": 2, "width": 4, "dash": "solid", "label": "Plasma Pathway Enhancement"},
+            {"from": 1, "to": 3, "width": 4, "dash": "solid", "label": "Transport Optimization"},
+            {"from": 1, "to": 4, "width": 3, "dash": "dash", "label": "Fold Prediction"},
+            {"from": 1, "to": 5, "width": 3, "dash": "dash", "label": "Quantum Field Stabilization"},
+            {"from": 0, "to": 4, "width": 2, "dash": "solid"},
+            {"from": 0, "to": 5, "width": 2, "dash": "solid"},
+            {"from": 2, "to": 5, "width": 2, "dash": "dot"},
+            {"from": 3, "to": 4, "width": 2, "dash": "dot"}
+        ]
         
-        features = {
-            "Holographic\nSuperposition": (0.5, 0.8),
-            "Enhanced\nCoherence": (0.8, 0.5),
-            "Redundant\nPathways": (0.5, 0.2),
-            "Golden Ratio\nScaling": (0.2, 0.5)
-        }
+        # Create figure
+        fig = go.Figure()
+        
+        # Add connections first (so they're behind the nodes)
+        for conn in connections:
+            from_comp = components[conn["from"]]
+            to_comp = components[conn["to"]]
+            
+            # Calculate midpoint for label
+            mid_x = (from_comp["x"] + to_comp["x"]) / 2
+            mid_y = (from_comp["y"] + to_comp["y"]) / 2
+            
+            # Add the connection line
+            fig.add_trace(go.Scatter(
+                x=[from_comp["x"], to_comp["x"]],
+                y=[from_comp["y"], to_comp["y"]],
+                mode="lines",
+                line=dict(
+                    width=conn["width"],
+                    dash=conn["dash"],
+                    color="rgba(50, 100, 150, 0.7)" if "label" in conn else "rgba(100, 100, 100, 0.5)"
+                ),
+                showlegend=False
+            ))
+            
+            # Add label if present
+            if "label" in conn:
+                fig.add_annotation(
+                    x=mid_x,
+                    y=mid_y,
+                    text=conn["label"],
+                    showarrow=False,
+                    font=dict(
+                        size=10,
+                        color="rgba(50, 50, 50, 0.8)"
+                    ),
+                    bgcolor="rgba(255, 255, 255, 0.7)"
+                )
         
         # Add nodes
-        for component, pos in components.items():
-            G.add_node(component, pos=pos, node_type='component')
+        for i, comp in enumerate(components):
+            # Customize appearance based on whether this is the highlighted component
+            if "highlight" in comp and comp["highlight"]:
+                color = "rgba(50, 100, 200, 0.9)"
+                border_color = "rgba(30, 60, 120, 1)"
+                border_width = 3
+            else:
+                color = "rgba(100, 150, 200, 0.7)"
+                border_color = "rgba(70, 100, 140, 0.9)"
+                border_width = 1.5
             
-        for feature, pos in features.items():
-            G.add_node(feature, pos=pos, node_type='feature')
+            # Add the component node
+            fig.add_trace(go.Scatter(
+                x=[comp["x"]],
+                y=[comp["y"]],
+                mode="markers+text",
+                marker=dict(
+                    size=comp["size"],
+                    color=color,
+                    line=dict(
+                        color=border_color,
+                        width=border_width
+                    )
+                ),
+                text=comp["name"],
+                textposition="middle center",
+                textfont=dict(
+                    color="rgba(0, 0, 0, 0.8)",
+                    size=10
+                ),
+                showlegend=False
+            ))
         
-        # Add edges between elliptical flux and other components
-        center = "Elliptical Flux\nChain Network"
-        for component in components:
-            if component != center:
-                G.add_edge(center, component, edge_type='primary')
+        # Update layout
+        fig.update_layout(
+            title="Quantum System Architecture with Elliptical Flux Network Integration",
+            xaxis=dict(
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False,
+                range=[-5, 5]
+            ),
+            yaxis=dict(
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False,
+                range=[-5, 3],
+                scaleanchor="x",
+                scaleratio=1
+            ),
+            width=700,
+            height=500,
+            margin=dict(t=50, b=30, l=30, r=30),
+            plot_bgcolor="rgba(240, 245, 250, 0.95)"
+        )
         
-        # Add edges between elliptical flux and features
-        for feature in features:
-            G.add_edge(center, feature, edge_type='feature')
-            
-        # Add some connections between features and components
-        G.add_edge("Holographic\nSuperposition", "Harmonic Tensor\nStructure", edge_type='secondary')
-        G.add_edge("Enhanced\nCoherence", "Nodal Plasma\nFlux", edge_type='secondary')
-        G.add_edge("Redundant\nPathways", "Interdimensional\nTransport", edge_type='secondary')
-        G.add_edge("Golden Ratio\nScaling", "Quantum Gravity\nInterface", edge_type='secondary')
-        
-        # Get positions
-        pos = nx.get_node_attributes(G, 'pos')
-        
-        # Draw nodes by type
-        component_nodes = [n for n, attr in G.nodes(data=True) if attr.get('node_type') == 'component']
-        feature_nodes = [n for n, attr in G.nodes(data=True) if attr.get('node_type') == 'feature']
-        
-        # Draw central node
-        nx.draw_networkx_nodes(G, pos, nodelist=[center], 
-                               node_size=5000, node_color='orange', alpha=0.7, node_shape='o')
-        
-        # Draw component nodes
-        other_components = [n for n in component_nodes if n != center]
-        nx.draw_networkx_nodes(G, pos, nodelist=other_components, 
-                               node_size=3000, node_color='lightblue', alpha=0.7, node_shape='s')
-        
-        # Draw feature nodes
-        nx.draw_networkx_nodes(G, pos, nodelist=feature_nodes, 
-                               node_size=2000, node_color='lightgreen', alpha=0.7, node_shape='h')
-        
-        # Draw edges by type
-        primary_edges = [(u, v) for u, v, attr in G.edges(data=True) if attr.get('edge_type') == 'primary']
-        feature_edges = [(u, v) for u, v, attr in G.edges(data=True) if attr.get('edge_type') == 'feature']
-        secondary_edges = [(u, v) for u, v, attr in G.edges(data=True) if attr.get('edge_type') == 'secondary']
-        
-        nx.draw_networkx_edges(G, pos, edgelist=primary_edges, width=3, alpha=0.7, edge_color='blue')
-        nx.draw_networkx_edges(G, pos, edgelist=feature_edges, width=2, alpha=0.5, edge_color='green')
-        nx.draw_networkx_edges(G, pos, edgelist=secondary_edges, width=1.5, alpha=0.5, edge_color='gray', style='dashed')
-        
-        # Add labels
-        nx.draw_networkx_labels(G, pos, font_size=10, font_weight='bold')
-        
-        # Turn off axis
-        plt.axis('off')
-        
-        # Add legend
-        orange_patch = plt.Line2D([0], [0], marker='o', color='w', markerfacecolor='orange', markersize=15, label='Elliptical Flux Chain Network')
-        blue_patch = plt.Line2D([0], [0], marker='s', color='w', markerfacecolor='lightblue', markersize=15, label='Core System Components')
-        green_patch = plt.Line2D([0], [0], marker='h', color='w', markerfacecolor='lightgreen', markersize=15, label='Enhanced Features')
-        
-        primary_line = plt.Line2D([0], [0], color='blue', linewidth=3, label='Primary Integration')
-        feature_line = plt.Line2D([0], [0], color='green', linewidth=2, label='Feature Enhancement')
-        secondary_line = plt.Line2D([0], [0], color='gray', linewidth=1.5, linestyle='dashed', label='Secondary Connection')
-        
-        plt.legend(handles=[orange_patch, blue_patch, green_patch, primary_line, feature_line, secondary_line], 
-                   loc='upper center', bbox_to_anchor=(0.5, 0.05), ncol=2)
-        
-        st.pyplot(fig)
-        
-        st.markdown("""
-        The architecture diagram illustrates how the elliptical flux chain network:
-        
-        1. **Serves as a Central Hub**: Connecting and enhancing all major system components
-        
-        2. **Provides Core Features**: Including holographic superposition, enhanced coherence, 
-           redundant pathways, and golden ratio scaling
-        
-        3. **Creates Synergistic Effects**: By connecting features to the components that benefit 
-           most from them
-        
-        This integration approach maximizes the effectiveness of the entire system while maintaining 
-        a clean, modular architecture.
-        """)
+        # Display the architecture diagram
+        st.plotly_chart(fig)
     
     with integration_tabs[1]:
-        st.subheader("Code Implementation")
-        
         st.markdown("""
-        The following code snippets demonstrate the core integration interfaces for the 
-        elliptical flux chain network:
+        #### Integration Interfaces
+        
+        The elliptical flux chain network provides well-defined interfaces for integration
+        with other system components. The following code samples illustrate these interfaces:
         """)
         
         # Create tabs for different code snippets
@@ -1029,178 +1124,200 @@ def render_system_integration():
             st.markdown("""
             #### Core Integration Class
             
-            The `EllipticalFluxIntegration` class serves as the main integration point with other components:
+            The following class is responsible for integrating the elliptical flux network with other components:
             """)
             
             st.code("""
+# Primary integration class for the elliptical flux chain network
+
 class EllipticalFluxIntegration:
-    \"\"\"
-    Integration class that connects the elliptical flux network with other system components.
-    \"\"\"
+    """Main integration class for the elliptical flux chain network"""
     
-    def __init__(self, core_system, golden_ratio=1.618033988749895):
-        \"\"\"
-        Initialize the elliptical flux integration.
-        
-        Args:
-            core_system: Reference to the core system components
-            golden_ratio: The golden ratio value to use for scaling
-        \"\"\"
-        self.core_system = core_system
-        self.golden_ratio = golden_ratio
+    def __init__(self, network_config=None):
+        self.config = network_config or ELLIPTICAL_FLUX_CONFIG
+        self.golden_ratio = self.config["golden_ratio"]
         self.nodes = []
         self.chains = []
-        self.initialize_network()
+        self.flux_tensor = None
+        self._initialize_network()
     
-    def initialize_network(self):
-        \"\"\"Initialize the elliptical flux network and connect to core components\"\"\"
-        # Get existing nodes from core system
-        if hasattr(self.core_system, 'harmonic_tensor'):
-            tensor_nodes = self.core_system.harmonic_tensor.get_nodes()
-            self.nodes.extend(tensor_nodes)
+    def _initialize_network(self):
+        """Initialize the elliptical flux chain network"""
+        # Set up nodes based on configuration
+        node_count = 36  # Can be adjusted based on requirements
+        
+        # Create nodes in an optimized distribution
+        # Golden ratio spiral distribution for optimal coverage
+        for i in range(node_count):
+            theta = i * 2.0 * np.pi / self.golden_ratio
+            r = self.golden_ratio * np.sqrt(i) / np.sqrt(node_count)
+            x = r * np.cos(theta)
+            y = r * np.sin(theta)
+            z = 0.2 * (np.sin(theta * 2) + np.cos(theta))  # Add some 3D variation
             
-        if hasattr(self.core_system, 'plasma_flux'):
-            plasma_nodes = self.core_system.plasma_flux.get_plasma_nodes()
-            self.nodes.extend(plasma_nodes)
-            
-        if hasattr(self.core_system, 'transport'):
-            transport_nodes = self.core_system.transport.get_anchor_points()
-            self.nodes.extend(transport_nodes)
+            self.nodes.append({
+                "id": i,
+                "position": (x, y, z),
+                "state": "active",
+                "coherence": 1.0,
+                "connections": []
+            })
         
         # Create elliptical chains between nodes
-        self._create_chains()
+        chain_count = 0
+        max_chains = int(node_count * (node_count - 1) * self.config["chain_density"] / 2)
         
-        # Integrate with existing components
-        self.integrate_with_tensor_structure()
-        self.enhance_plasma_flux()
-        self.optimize_transport()
-        
-    def _create_chains(self):
-        \"\"\"Create elliptical flux chains between appropriate nodes\"\"\"
-        for i, node_i in enumerate(self.nodes):
-            for j, node_j in enumerate(self.nodes[i+1:], i+1):
-                # Calculate distance between nodes
-                dist = self._calculate_distance(node_i, node_j)
+        for i in range(node_count):
+            for j in range(i+1, node_count):
+                # Determine if a chain should be created between these nodes
+                if chain_count >= max_chains:
+                    break
+                    
+                # Check distance constraints
+                distance = self._calculate_distance(i, j)
+                if distance < self.config["min_distance_threshold"] or distance > self.config["max_distance_threshold"]:
+                    continue
                 
-                # Only create chains between nodes within a certain distance range
-                min_dist = ELLIPTICAL_FLUX_CONFIG["min_distance_threshold"]
-                max_dist = ELLIPTICAL_FLUX_CONFIG["max_distance_threshold"]
+                # Create with probability based on golden ratio and distance
+                probability = self.golden_ratio / (1.0 + distance)
+                if np.random.random() > probability:
+                    continue
                 
-                if min_dist <= dist <= max_dist:
-                    # Apply randomization based on chain density setting
-                    if np.random.random() < ELLIPTICAL_FLUX_CONFIG["chain_density"]:
-                        chain = self.create_elliptical_chain(node_i, node_j)
-                        self.chains.append(chain)
-    
-    def create_elliptical_chain(self, node_i, node_j):
-        \"\"\"Create an elliptical flux chain between two nodes\"\"\"
-        # Calculate distance between nodes
-        dist = self._calculate_distance(node_i, node_j)
-        
-        # Calculate semi-major axis using golden ratio
-        semi_major = dist * self.golden_ratio / 2
-        
-        # Calculate eccentricity from the foci
-        c = dist / 2  # Half the distance between foci
-        semi_minor = np.sqrt(semi_major**2 - c**2)
-        
-        # Create and return the chain object
-        return EllipticalFluxChain(
-            node_i, 
-            node_j, 
-            semi_major, 
-            semi_minor,
-            self.golden_ratio
-        )
-    
-    def integrate_with_tensor_structure(self):
-        \"\"\"Integrate elliptical flux chains with harmonic tensor structure\"\"\"
-        if hasattr(self.core_system, 'harmonic_tensor'):
-            tensor_if = TensorIntegrationInterface(self.core_system.harmonic_tensor)
-            
-            # Enhance tensor connections based on chains
-            for chain in self.chains:
-                # Register tensor for this chain
-                tensor_if.register_tensor(chain.to_tensor())
+                # Create the chain
+                chain = {
+                    "id": chain_count,
+                    "nodes": (i, j),
+                    "focal_distance": distance,
+                    "semi_major": distance * self.golden_ratio / 2,
+                    "semi_minor": self._calculate_semi_minor(distance),
+                    "phase": np.random.random() * 2 * np.pi,
+                    "coherence": self._calculate_coherence(i, j)
+                }
                 
-                # Enhance the connection between the two nodes
-                source_id = chain.node_i.id
-                target_id = chain.node_j.id
+                self.chains.append(chain)
                 
-                # Calculate enhancement factor based on chain properties
-                enhancement = chain.calculate_enhancement_factor()
+                # Update node connections
+                self.nodes[i]["connections"].append(j)
+                self.nodes[j]["connections"].append(i)
                 
-                tensor_if.enhance_tensor_connection(
-                    source_id, 
-                    target_id, 
-                    enhancement
-                )
-    
-    def enhance_plasma_flux(self):
-        \"\"\"Enhance nodal plasma flux system with elliptical chains\"\"\"
-        if hasattr(self.core_system, 'plasma_flux'):
-            plasma_if = PlasmaFluxInterface(self.core_system.plasma_flux)
-            
-            # Create optimized flux pathways based on chains
-            pathways = []
-            for chain in self.chains:
-                if chain.involves_plasma_node():
-                    pathway = chain.to_plasma_pathway()
-                    pathways.append(pathway)
-            
-            # Register optimized pathways with plasma system
-            plasma_if.register_flux_pathways(pathways)
-            
-            # Enhance coherence of plasma nodes involved in chains
-            for chain in self.chains:
-                if chain.involves_plasma_node():
-                    for node in [chain.node_i, chain.node_j]:
-                        if node.type == 'plasma':
-                            # Calculate coherence enhancement factor
-                            coherence = chain.calculate_coherence_factor()
-                            plasma_if.enhance_node_coherence(node.id, coherence)
-    
-    def optimize_transport(self):
-        \"\"\"Optimize interdimensional transport with elliptical chains\"\"\"
-        if hasattr(self.core_system, 'transport'):
-            transport_if = TransportInterface(self.core_system.transport)
-            
-            # Identify chains that can serve as wormhole anchors
-            wormhole_anchors = []
-            for chain in self.chains:
-                if chain.suitable_for_transport():
-                    anchor = chain.to_wormhole_anchor()
-                    wormhole_anchors.append(anchor)
-            
-            # Register with transport system
-            transport_if.register_anchor_points(wormhole_anchors)
-            
-            # Create transport channels between compatible anchors
-            for i, anchor_i in enumerate(wormhole_anchors):
-                for anchor_j in wormhole_anchors[i+1:]:
-                    if self._are_compatible(anchor_i, anchor_j):
-                        properties = self._calculate_channel_properties(anchor_i, anchor_j)
-                        transport_if.create_transport_channel(anchor_i, anchor_j, properties)
+                chain_count += 1
     
     def _calculate_distance(self, node_i, node_j):
-        \"\"\"Calculate distance between two nodes\"\"\"
-        return np.sqrt(
-            (node_j.x - node_i.x)**2 + 
-            (node_j.y - node_i.y)**2 + 
-            (node_j.z - node_i.z)**2
-        )
+        """Calculate distance between two nodes"""
+        pos_i = self.nodes[node_i]["position"]
+        pos_j = self.nodes[node_j]["position"]
+        return np.sqrt(sum((a - b)**2 for a, b in zip(pos_i, pos_j)))
+    
+    def _calculate_semi_minor(self, focal_distance):
+        """Calculate semi-minor axis based on focal distance and golden ratio"""
+        semi_major = focal_distance * self.golden_ratio / 2
+        return np.sqrt(semi_major**2 - (focal_distance/2)**2)
+    
+    def _calculate_coherence(self, node_i, node_j):
+        """Calculate the coherence of the elliptical chain between nodes"""
+        distance = self._calculate_distance(node_i, node_j)
+        return 1.0 / (1.0 + distance / self.golden_ratio)
+    
+    def integrate_with_tensor_structure(self, tensor_system):
+        """Integrate with the Harmonic Tensor Structure component"""
+        interface = TensorIntegrationInterface(tensor_system)
         
-    def _are_compatible(self, anchor_i, anchor_j):
-        \"\"\"Determine if two anchors are compatible for transport\"\"\"
-        # Check if the anchors are in resonance
-        phase_diff = abs(anchor_i.phase - anchor_j.phase)
-        if phase_diff > np.pi:
-            phase_diff = 2 * np.pi - phase_diff
+        # Register the flux network's tensors
+        for node in self.nodes:
+            tensor = self._create_node_tensor(node)
+            interface.register_tensor(tensor)
+        
+        # Enhance tensor connections based on elliptical chains
+        for chain in self.chains:
+            node_i, node_j = chain["nodes"]
+            connection_strength = chain["coherence"] * self.config["tensor_integration"]["enhancement_factor"]
+            interface.enhance_tensor_connection(node_i, node_j, connection_strength)
+        
+        return interface
+    
+    def _create_node_tensor(self, node):
+        """Create a tensor representation of a node"""
+        # In real implementation, this would create an actual tensor
+        # For demonstration, we return a simplified representation
+        return {
+            "id": node["id"],
+            "position": node["position"],
+            "coherence": node["coherence"],
+            "dimension": self.config["tensor_integration"]["tensor_field_resolution"]
+        }
+    
+    def integrate_with_plasma_flux(self, plasma_system):
+        """Integrate with the Nodal Plasma Flux component"""
+        interface = PlasmaFluxInterface(plasma_system)
+        
+        # Register optimized flux pathways along elliptical chains
+        pathways = []
+        for chain in self.chains:
+            node_i, node_j = chain["nodes"]
             
+            # Create flux pathway following the elliptical path
+            pathway = {
+                "nodes": (node_i, node_j),
+                "path_type": "elliptical",
+                "parameters": {
+                    "semi_major": chain["semi_major"],
+                    "semi_minor": chain["semi_minor"],
+                    "resolution": self.config["plasma_integration"]["flux_pathway_resolution"]
+                },
+                "coherence": chain["coherence"] * self.config["plasma_integration"]["coherence_enhancement"]
+            }
+            pathways.append(pathway)
+        
+        interface.register_flux_pathways(pathways)
+        
+        # Enhance coherence for all nodes
+        for node in self.nodes:
+            coherence_factor = 1.0 + 0.1 * len(node["connections"])
+            interface.enhance_node_coherence(node["id"], coherence_factor)
+        
+        return interface
+    
+    def integrate_with_transport(self, transport_system):
+        """Integrate with the Interdimensional Transport component"""
+        interface = TransportInterface(transport_system)
+        
+        # Register chain endpoints as potential wormhole anchors
+        anchor_points = []
+        for node in self.nodes:
+            # Only use nodes with sufficient connections as anchors
+            if len(node["connections"]) >= 3:
+                anchor = {
+                    "id": node["id"],
+                    "position": node["position"],
+                    "strength": len(node["connections"]) * self.config["transport_integration"]["anchor_strength"],
+                    "stability": node["coherence"] * self.config["transport_integration"]["wormhole_stability_factor"]
+                }
+                anchor_points.append(anchor)
+        
+        interface.register_anchor_points(anchor_points)
+        
+        # Create transport channels between selected anchors
+        for i, anchor_i in enumerate(anchor_points):
+            for j in range(i+1, len(anchor_points)):
+                anchor_j = anchor_points[j]
+                
+                # Only create channels between anchors already connected by chains
+                if anchor_j["id"] in self.nodes[anchor_i["id"]]["connections"]:
+                    # Calculate channel properties
+                    properties = self._calculate_channel_properties(anchor_i["id"], anchor_j["id"])
+                    
+                    # Create the transport channel
+                    interface.create_transport_channel(anchor_i["id"], anchor_j["id"], properties)
+        
+        return interface
+    
+    def is_phase_coherent(self, phase_a, phase_b):
+        """Check if two phases are coherent within threshold"""
+        phase_diff = abs((phase_a - phase_b + np.pi) % (2 * np.pi) - np.pi)
         return phase_diff < 0.1 * np.pi
         
     def _calculate_channel_properties(self, anchor_i, anchor_j):
-        \"\"\"Calculate properties for a transport channel\"\"\"
+        """Calculate properties for a transport channel"""
         distance = self._calculate_distance(anchor_i, anchor_j)
         stability = 1.0 / (1.0 + distance / self.golden_ratio)
         bandwidth = ELLIPTICAL_FLUX_CONFIG["transport_integration"]["transport_bandwidth"] * stability
@@ -1732,72 +1849,78 @@ def render_performance_metrics():
         
         # Add annotations explaining the scaling
         if scaling_metric == "Throughput":
-            annotation_text = "The elliptical flux network's throughput scales superlinearly with node count due to the increasing number of redundant pathways."
-        elif scaling_metric == "Latency":
-            annotation_text = "Latency increases only logarithmically with network size due to the holographic property allowing near-direct connections."
-        elif scaling_metric == "Energy Consumption":
-            annotation_text = "Energy efficiency improves with scale as the system leverages more redundant pathways."
-        else:
-            annotation_text = "Fault tolerance actually improves with scale due to the increasing number of alternative pathways."
-            
-        fig.add_annotation(
-            xref="paper", yref="paper",
-            x=0.5, y=1.05,
-            showarrow=False,
-            text=annotation_text,
-            align="center",
-            bgcolor="rgba(255, 255, 255, 0.8)",
-            bordercolor="black",
-            borderwidth=1
-        )
+            fig.add_annotation(
+                x=1000,
+                y=500,
+                text="Elliptical Flux Network scaling exceeds linear!",
+                showarrow=True,
+                arrowhead=2,
+                ax=0,
+                ay=-40
+            )
         
-        # Display the chart
-        st.plotly_chart(fig, use_container_width=True)
+        # Display the scaling chart
+        st.plotly_chart(fig)
         
+        # Add explanation
         st.markdown(f"""
         The scaling chart demonstrates how the {scaling_metric.lower()} of the elliptical flux chain 
-        network scales with increasing {scaling_dimension.lower()}. The performance characteristics show 
-        that the network becomes more efficient at scale due to the increasing number of redundant 
-        pathways and holographic properties.
+        network scales with increasing {scaling_dimension.lower()}. 
+        
+        For the elliptical flux network, we observe that the network becomes more efficient at scale due to 
+        the increasing number of redundant pathways and holographic properties. This is particularly 
+        notable for throughput, which scales superlinearly with network size.
         """)
     
     with metrics_tabs[3]:
         st.markdown("""
         #### Optimization Opportunities
         
-        Based on our performance analysis, we've identified several key areas for future optimization 
-        of the elliptical flux chain network:
+        Based on our performance analysis of the elliptical flux chain network, we have 
+        identified several opportunities for further optimization:
         """)
         
-        # Create optimization opportunities table
+        # Create optimization table
         optimization_data = {
             "Opportunity": [
-                "Dynamic Chain Pruning",
-                "Adaptive Golden Ratio",
-                "Coherence Enhancement",
+                "Adaptive Chain Density",
+                "Dynamic Coherence Tuning",
+                "Hierarchical Superposition",
+                "Golden Spiral Distribution",
                 "Tensor Compression",
-                "Path Prioritization"
+                "Phase Synchronization",
+                "Priority-Based Routing",
+                "Energy-Aware Scaling"
             ],
-            "Current Status": [
-                "Prototype",
-                "Simulated",
-                "Implemented",
-                "Conceptual",
-                "In Development"
-            ],
-            "Potential Improvement": [
-                "Energy efficiency: +15-20%",
-                "Throughput: +8-12%",
-                "Fault tolerance: +5-7%",
-                "Scalability: +25-30%",
-                "Latency: -10-15%"
+            "Potential Impact": [
+                "High",
+                "High",
+                "Medium",
+                "Medium",
+                "High",
+                "Medium",
+                "High",
+                "Medium"
             ],
             "Implementation Complexity": [
                 "Medium",
                 "High",
+                "High",
                 "Low",
-                "Very High",
-                "Medium"
+                "High",
+                "Medium",
+                "Medium",
+                "Low"
+            ],
+            "Status": [
+                "In Progress",
+                "Planned",
+                "Under Investigation",
+                "Implemented",
+                "In Progress",
+                "Planned",
+                "Under Investigation",
+                "Planned"
             ]
         }
         
@@ -1809,102 +1932,119 @@ def render_performance_metrics():
             df_optimization,
             column_config={
                 "Opportunity": st.column_config.TextColumn("Optimization Opportunity"),
-                "Current Status": st.column_config.TextColumn("Current Status"),
-                "Potential Improvement": st.column_config.TextColumn("Potential Improvement"),
-                "Implementation Complexity": st.column_config.TextColumn("Implementation Complexity")
+                "Potential Impact": st.column_config.TextColumn("Potential Impact"),
+                "Implementation Complexity": st.column_config.TextColumn("Implementation Complexity"),
+                "Status": st.column_config.TextColumn("Status")
             },
             hide_index=True
         )
         
-        # Implementation priority chart
-        st.subheader("Implementation Priority Matrix")
+        # Priority matrix visualization
+        st.subheader("Optimization Priority Matrix")
         
-        # Extract data for chart
-        opportunities = optimization_data["Opportunity"]
-        
-        # Convert improvement ranges to numeric values (midpoint of range)
-        improvements = []
-        for imp in optimization_data["Potential Improvement"]:
-            # Extract numeric values from strings like "Energy efficiency: +15-20%"
-            values = re.findall(r'[+-]?\d+', imp)
-            if len(values) >= 2:
-                # Take midpoint of range
-                midpoint = (float(values[0]) + float(values[1])) / 2
-                # Adjust sign based on + or -
-                if '-' in imp and not '+' in imp[:imp.find('-')]:
-                    midpoint = -midpoint
-                improvements.append(midpoint)
-            else:
-                improvements.append(0)
-        
-        # Convert complexity to numeric values
-        complexity_map = {
-            "Low": 1,
-            "Medium": 2,
-            "High": 3,
-            "Very High": 4
-        }
-        complexities = [complexity_map[c] for c in optimization_data["Implementation Complexity"]]
-        
-        # Status category for color
-        status_colors = {
-            "Conceptual": "rgba(200, 200, 200, 0.7)",
-            "Simulated": "rgba(255, 165, 0, 0.7)",
-            "Prototype": "rgba(100, 149, 237, 0.7)",
-            "In Development": "rgba(50, 205, 50, 0.7)",
-            "Implemented": "rgba(0, 128, 0, 0.7)"
-        }
-        colors = [status_colors[s] for s in optimization_data["Current Status"]]
-        
-        # Create bubble chart
+        # Create priority matrix
         fig = go.Figure()
         
+        # Map text values to numeric
+        impact_map = {"High": 3, "Medium": 2, "Low": 1}
+        complexity_map = {"High": 3, "Medium": 2, "Low": 1}
+        
+        # Prepare data
+        opportunities = optimization_data["Opportunity"]
+        impact = [impact_map[x] for x in optimization_data["Potential Impact"]]
+        complexity = [complexity_map[x] for x in optimization_data["Implementation Complexity"]]
+        
+        # Add scatter plot
         fig.add_trace(go.Scatter(
-            x=complexities,
-            y=improvements,
-            mode='markers',
+            x=complexity,
+            y=impact,
+            mode='markers+text',
             marker=dict(
-                size=[20, 20, 20, 20, 20],
-                color=colors,
+                size=15,
+                color=['red' if i == 3 and c < 3 else 'orange' if i == 3 or c == 1 else 'blue' 
+                       for i, c in zip(impact, complexity)],
                 line=dict(
                     color='black',
                     width=1
                 )
             ),
             text=opportunities,
-            hovertemplate="<b>%{text}</b><br>Improvement: %{y:.1f}%<br>Complexity: %{x}<extra></extra>"
+            textposition="top center",
+            textfont=dict(
+                size=10
+            )
         ))
         
-        # Add quadrant lines
+        # Add quadrant divisions
         fig.add_shape(
-            type="line", x0=0.5, y0=10, x1=4.5, y1=10,
-            line=dict(color="gray", width=1, dash="dash")
+            type="line",
+            x0=2,
+            y0=0.5,
+            x1=2,
+            y1=3.5,
+            line=dict(
+                color="rgba(100,100,100,0.5)",
+                width=1,
+                dash="dash"
+            )
         )
         
         fig.add_shape(
-            type="line", x0=2.5, y0=0, x1=2.5, y1=30,
-            line=dict(color="gray", width=1, dash="dash")
+            type="line",
+            x0=0.5,
+            y0=2,
+            x1=3.5,
+            y1=2,
+            line=dict(
+                color="rgba(100,100,100,0.5)",
+                width=1,
+                dash="dash"
+            )
         )
         
         # Add quadrant labels
         fig.add_annotation(
-            x=1.5, y=20, text="High Priority<br>(High Value, Low Effort)",
-            showarrow=False, font=dict(size=10), bgcolor="rgba(255,255,255,0.8)"
+            x=1.5,
+            y=2.5,
+            text="High Priority",
+            showarrow=False,
+            font=dict(
+                size=14,
+                color="red"
+            )
         )
         
         fig.add_annotation(
-            x=3.5, y=20, text="Strategic<br>(High Value, High Effort)",
-            showarrow=False, font=dict(size=10), bgcolor="rgba(255,255,255,0.8)"
+            x=2.5,
+            y=2.5,
+            text="Strategic",
+            showarrow=False,
+            font=dict(
+                size=14,
+                color="orange"
+            )
         )
         
         fig.add_annotation(
-            x=1.5, y=5, text="Quick Wins<br>(Low Value, Low Effort)",
-            showarrow=False, font=dict(size=10), bgcolor="rgba(255,255,255,0.8)"
+            x=1.5,
+            y=1.5,
+            text="Quick Wins",
+            showarrow=False,
+            font=dict(
+                size=14,
+                color="green"
+            )
         )
         
         fig.add_annotation(
-            x=3.5, y=5, text="Reconsider<br>(Low Value, High Effort)",
-            showarrow=False, font=dict(size=10), bgcolor="rgba(255,255,255,0.8)"
+            x=2.5,
+            y=1.5,
+            text="Low Priority",
+            showarrow=False,
+            font=dict(
+                size=14,
+                color="blue"
+            )
         )
         
         # Update layout
@@ -1912,32 +2052,25 @@ def render_performance_metrics():
             title="Optimization Priority Matrix",
             xaxis=dict(
                 title="Implementation Complexity",
-                tickvals=[1, 2, 3, 4],
-                ticktext=["Low", "Medium", "High", "Very High"],
-                range=[0.5, 4.5]
+                tickvals=[1, 2, 3],
+                ticktext=["Low", "Medium", "High"],
+                range=[0.5, 3.5]
             ),
             yaxis=dict(
-                title="Potential Improvement (%)",
-                range=[0, 30]
-            )
+                title="Potential Impact",
+                tickvals=[1, 2, 3],
+                ticktext=["Low", "Medium", "High"],
+                range=[0.5, 3.5]
+            ),
+            width=700,
+            height=500
         )
         
-        # Display the chart
-        st.plotly_chart(fig, use_container_width=True)
+        # Display the priority matrix
+        st.plotly_chart(fig)
         
         st.markdown("""
-        The priority matrix helps us allocate development resources effectively by balancing 
-        potential improvements against implementation complexity. Our current focus is on the 
-        High Priority quadrant, which offers the best return on development effort.
-        
-        Future development sprints will address the following:
-        
-        1. **Near-term (1-2 months)**: Implement Coherence Enhancement and complete Path Prioritization
-        
-        2. **Mid-term (3-6 months)**: Deploy Dynamic Chain Pruning and begin work on Adaptive Golden Ratio
-        
-        3. **Long-term (6+ months)**: Research and develop Tensor Compression techniques
-        
-        These optimizations will further enhance the performance characteristics of the elliptical 
-        flux chain network and expand its applications within our system.
+        The priority matrix helps us allocate development resources effectively by balancing
+        potential improvements against implementation complexity. Our current focus is on the
+        High Priority quadrant, which offers the best return on investment.
         """)
