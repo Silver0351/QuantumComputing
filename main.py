@@ -65,7 +65,7 @@ from components.global_resonance_network import render_global_resonance_network 
 from components.tandem_data_streaming import render_tandem_data_streaming  # Tandem data streaming with redundant mirroring
 from components.cross_base_integration import render_cross_base_integration  # Cross-base integration optimization
 from components.adaptive_gradient_optimization import render_adaptive_gradient_optimization  # Adaptive gradient optimization
-# Removed elliptical flux network import
+from components.elliptical_flux_network import render_elliptical_flux_network  # Elliptical Flux Chain Network
 from components.preemptive_harmonic_fold_system import render_preemptive_harmonic_fold_system  # Preemptive Harmonic Fold System
 
 
@@ -143,14 +143,24 @@ def render_home():
     # Latest enhancements section
     st.subheader("🔬 Latest System Enhancements")
     
-    # Now showing only Preemptive Harmonic Fold System
-    st.info("### Preemptive Harmonic Fold System 🆕")
-    st.write("""
-    Innovative system where harmonics preemptively determine topological folds, creating a buffer zone 
-    for flux stability and enabling autonomous real-time control of harmonic oscillations.
-    """)
-    if st.button("Explore Preemptive Harmonic Folds", key="home_preemptive"):
-        st.session_state.active_tab = "Preemptive Harmonic Fold System"
+    col1, col2 = st.columns(2)
+    with col1:
+        st.info("### Elliptical Flux Chain Network 🆕")
+        st.write("""
+        Revolutionary network where each node exists in superposition with all other nodes through 
+        elliptical flux chains, creating enhanced holographic properties and redundant communication pathways.
+        """)
+        if st.button("Explore Elliptical Flux Network", key="home_elliptical"):
+            st.session_state.active_tab = "Elliptical Flux Network"
+    
+    with col2:
+        st.info("### Preemptive Harmonic Fold System 🆕")
+        st.write("""
+        Innovative system where harmonics preemptively determine topological folds, creating a buffer zone 
+        for flux stability and enabling autonomous real-time control of harmonic oscillations.
+        """)
+        if st.button("Explore Preemptive Harmonic Folds", key="home_preemptive"):
+            st.session_state.active_tab = "Preemptive Harmonic Fold System"
             
     st.write("---")
     
@@ -250,7 +260,9 @@ def main():
         if st.sidebar.button("🌐 Global Resonance Network", key="nav_global_resonance"):
             st.session_state.active_tab = "Global Resonance Network"
             st.sidebar.info("NEW! Explore a planetary-scale harmonic resonance network based on our mathematical principles!")
-        # Removed Elliptical Flux Network button
+        if st.sidebar.button("⛓️ Elliptical Flux Network", key="nav_elliptical_flux"):
+            st.session_state.active_tab = "Elliptical Flux Network"
+            st.sidebar.info("NEW! Advanced holographic connectivity through elliptical flux chains with superposition properties!")
         if st.sidebar.button("🔮 Preemptive Harmonic Fold System", key="nav_preemptive_harmonic"):
             st.session_state.active_tab = "Preemptive Harmonic Fold System"
             st.sidebar.info("NEW! Harmonics preemptively determining folds for enhanced topological flux stability and autonomous control!")
@@ -469,7 +481,8 @@ def main():
             render_cross_base_integration()
         elif st.session_state.active_tab == "Adaptive Gradient Optimization":
             render_adaptive_gradient_optimization()
-        # Removed Elliptical Flux Network tab
+        elif st.session_state.active_tab == "Elliptical Flux Network":
+            render_elliptical_flux_network()
         elif st.session_state.active_tab == "Preemptive Harmonic Fold System":
             render_preemptive_harmonic_fold_system()
 
