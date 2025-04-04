@@ -14,7 +14,7 @@ from components.quantum_compression import render_compression_demo
 from components.holographic_calc import render_holographic_calc
 from components.secret_state_analysis import render_virtual_machine
 from components.network_architecture import render_network_architecture
-from components.nodal_plasma_flux import render_nodal_plasma_flux
+from components.plasma_state import render_advanced_concepts, render_experimental_validation
 from components.downloads_manager import render_downloads_section
 from components.metrics_manager import MetricsManager
 from components.hash_decomposition import render_hash_decomposition_theory
@@ -1296,7 +1296,28 @@ def main():
         elif st.session_state.active_tab == "Adaptive Gradient Optimization":
             render_adaptive_gradient_optimization()
         elif st.session_state.active_tab == "Nodal Plasma Flux":
-            render_nodal_plasma_flux()
+            # Create a container for Nodal Plasma Flux section
+            st.title("Nodal Plasma Flux Integration System")
+            
+            st.markdown("""
+            ## Advanced Plasma Computing Concepts
+            
+            This module explores the theoretical and practical integration of plasma physics
+            with our harmonic node distribution and flux tunnel network, enabling enhanced
+            quantum computing capabilities through plasma state management.
+            """)
+            
+            # Create tabs for different aspects of the plasma system
+            plasma_tabs = st.tabs([
+                "Advanced Concepts", 
+                "Experimental Validation"
+            ])
+            
+            with plasma_tabs[0]:
+                render_advanced_concepts()
+                
+            with plasma_tabs[1]:
+                render_experimental_validation()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
