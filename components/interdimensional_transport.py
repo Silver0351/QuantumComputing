@@ -23,6 +23,180 @@ from mpl_toolkits.mplot3d import Axes3D
 def render_interdimensional_transport():
     """Render the Interdimensional Data Transport component"""
     
+    # Define function for new elliptical network integration
+    def render_elliptical_integration():
+        """Render the Elliptical Network Integration section"""
+        
+        st.header("Elliptical Network Integration")
+        
+        st.markdown("""
+        ### Integration of Elliptical Network with Interdimensional Transport
+        
+        The elliptical network concept creates a powerful synergy with our interdimensional transport 
+        framework, providing crucial mechanisms for stable node entanglement and coherent information 
+        transfer across dimensional boundaries.
+        
+        #### Key Integration Principles:
+        
+        1. **Elliptical Focal Points as Portal Anchors**: The dual focal points of elliptical geometries
+           serve as natural anchors for interdimensional portals, with precise resonant properties
+           
+        2. **Folding Mechanisms for Dimensional Transcendence**: The natural folding dynamics of elliptical
+           networks facilitate the spacetime folding needed for dimensional transport
+           
+        3. **Resonant Node Superposition**: The superposition of nodes through elliptical folding creates
+           stable quantum channels for information transfer
+           
+        4. **Predictive Coherence Maintenance**: Using coherence prediction to maintain stability during
+           transport processes
+        """)
+        
+        # Create visualization of elliptical integration
+        st.subheader("Visualization: Elliptical Network Integration with Wormhole Transport")
+        
+        # Create a figure
+        fig = plt.figure(figsize=(10, 8))
+        ax = fig.add_subplot(111, projection='3d')
+        
+        # Parameters for ellipses
+        a, b = 3.0, 2.0  # semi-major and semi-minor axes
+        c = np.sqrt(a**2 - b**2)  # focal distance
+        n_ellipses = 3
+        n_points = 100
+        
+        # Create a wormhole tunnel connecting two elliptical networks
+        # Wormhole parameters
+        z_range = np.linspace(-4, 4, 80)
+        theta_range = np.linspace(0, 2*np.pi, 30)
+        z_grid, theta_grid = np.meshgrid(z_range, theta_range)
+        
+        # Wormhole shape with throat at z=0
+        r_wormhole = 1.5 - np.exp(-z_grid**2)
+        
+        # Convert to Cartesian coordinates with offset
+        x_wormhole = r_wormhole * np.cos(theta_grid) + 6
+        y_wormhole = r_wormhole * np.sin(theta_grid)
+        
+        # Create the wormhole surface with blue-purple colormap
+        colors = [(0.1, 0.1, 0.6), (0.2, 0.2, 0.8), (0.4, 0.0, 0.9), (0.7, 0.0, 0.7), (0.9, 0.1, 0.2)]
+        wormhole_cmap = LinearSegmentedColormap.from_list('wormhole', colors, N=100)
+        wormhole = ax.plot_surface(x_wormhole, y_wormhole, z_grid, cmap=wormhole_cmap, alpha=0.7, 
+                                    linewidth=0, antialiased=True, rstride=1, cstride=1)
+        
+        # Generate elliptical networks on both sides of the wormhole
+        for side, x_offset in [("Source", 0), ("Target", 12)]:
+            for i in range(n_ellipses):
+                # Parameter for ellipse
+                t = np.linspace(0, 2*np.pi, n_points)
+                
+                # Generate ellipse
+                x = a * np.cos(t) + x_offset
+                y = b * np.sin(t)
+                z = np.zeros_like(t) + (i - 1) * 2
+                
+                # Plot ellipse
+                ax.plot(x, y, z, 'g-' if side == "Source" else 'm-', alpha=0.6)
+                
+                # Add focal points
+                f1_x = -c + x_offset
+                f1_y = 0
+                f2_x = c + x_offset
+                f2_y = 0
+                
+                ax.scatter([f1_x, f2_x], [f1_y, f2_y], [z[0], z[0]], 
+                           c='r' if side == "Source" else 'cyan', s=100, alpha=0.8)
+        
+        # Add connection lines between focal points and wormhole entrances
+        # Source side
+        ax.plot([c, 4.5], [0, 0], [0, 0], 'y--', alpha=0.7, linewidth=2)
+        ax.plot([-c, 4.5], [0, 0], [0, 0], 'y--', alpha=0.7, linewidth=2)
+        
+        # Target side
+        ax.plot([12-c, 7.5], [0, 0], [0, 0], 'y--', alpha=0.7, linewidth=2)
+        ax.plot([12+c, 7.5], [0, 0], [0, 0], 'y--', alpha=0.7, linewidth=2)
+        
+        # Add data packets traveling through the system
+        packet_positions = np.linspace(1, 11, 5)
+        for pos in packet_positions:
+            if pos < 4.5:  # In source elliptical network
+                phi = np.random.random() * 2*np.pi
+                r_packet = 0.2
+                x_packet = pos
+                y_packet = r_packet * np.sin(phi)
+                z_packet = r_packet * np.cos(phi)
+                ax.scatter([x_packet], [y_packet], [z_packet], color='blue', s=100, alpha=0.9)
+            elif pos > 7.5:  # In target elliptical network
+                phi = np.random.random() * 2*np.pi
+                r_packet = 0.2
+                x_packet = pos
+                y_packet = r_packet * np.sin(phi)
+                z_packet = r_packet * np.cos(phi)
+                ax.scatter([x_packet], [y_packet], [z_packet], color='purple', s=100, alpha=0.9)
+            else:  # In wormhole
+                z_pos = (pos - 6) * 2
+                r_wh = 1.5 - np.exp(-z_pos**2)
+                phi = np.random.random() * 2*np.pi
+                x_packet = 6 + r_wh * 0.7 * np.cos(phi)
+                y_packet = r_wh * 0.7 * np.sin(phi)
+                ax.scatter([x_packet], [y_packet], [z_pos], color='white', s=100, alpha=0.9)
+        
+        # Label and set view
+        ax.set_xlabel('X')
+        ax.set_ylabel('Y')
+        ax.set_zlabel('Z')
+        ax.set_title('Elliptical Networks Integrated with Wormhole Transport')
+        ax.view_init(elev=20, azim=-50)
+        
+        # Remove tick labels for cleaner look
+        ax.set_xticklabels([])
+        ax.set_yticklabels([])
+        ax.set_zticklabels([])
+        
+        st.pyplot(fig)
+        
+        st.markdown("""
+        ### Mathematical Framework for Integrated Transport
+        
+        The integration of elliptical network topology with wormhole transport can be described mathematically as:
+        """)
+        
+        st.latex(r'''
+        \mathcal{T}(\mathbf{r}, t) = \mathcal{E}_1(\mathbf{r}, t) \otimes \mathcal{W}(\mathbf{r}, t) \otimes \mathcal{E}_2(\mathbf{r}, t)
+        ''')
+        
+        st.markdown("""
+        Where:
+        - $\\mathcal{T}$ is the complete transport system
+        - $\\mathcal{E}_1$ and $\\mathcal{E}_2$ are elliptical networks at source and destination
+        - $\\mathcal{W}$ is the wormhole transport function
+        - $\\otimes$ represents topological composition
+        
+        The resonance between focal points and wormhole entrances is critical for stable transport:
+        """)
+        
+        st.latex(r'''
+        f_{\text{resonance}}(\mathbf{r}_F, \mathbf{r}_W) = \frac{c}{2\pi} \sqrt{\frac{G_q}{|\mathbf{r}_F - \mathbf{r}_W|^3}}
+        ''')
+        
+        st.markdown("""
+        Where:
+        - $\\mathbf{r}_F$ is the position of an elliptical focal point
+        - $\\mathbf{r}_W$ is the position of a wormhole entrance/exit
+        - $G_q$ is the quantized gravitational constant
+        
+        #### Advantages of Integrated Transport
+        
+        1. **Enhanced Stability**: Elliptical network focal points stabilize wormhole entrances
+        2. **Efficient Routing**: Natural geodesics through elliptical pathways minimize energy requirements
+        3. **Coherent Information Transfer**: Node superposition maintains quantum coherence during transport
+        4. **Adaptive Topology**: The system dynamically adjusts to optimize transport conditions
+        
+        This integrated approach creates a comprehensive framework for interdimensional data transport
+        that leverages the unique properties of both elliptical networks and wormhole topologies.
+        """)
+    
+    # Main rendering starts here
+    
     st.title("🌌 Interdimensional Data Transport: Topological Wormhole Optimization")
     
     # Introduction to the concept
@@ -58,6 +232,10 @@ def render_interdimensional_transport():
         render_simulation_results()
     
     with tabs[3]:
+        # Add elliptical network integration section
+        render_elliptical_integration()
+        
+        # Then render the original system integration
         render_system_integration()
     
     with tabs[4]:
@@ -179,7 +357,8 @@ def render_theoretical_foundation():
         r_line = 0.8 * r  # Slightly inside the wormhole
         x_line = r_line * np.cos(theta_grid[0] + phi)
         y_line = r_line * np.sin(theta_grid[0] + phi)
-        ax.plot(x_line, y_line, z, color='cyan', linestyle='-', linewidth=1.0, alpha=0.6)
+        z_line = z  # Create a specific z-line variable to avoid shape mismatch
+        ax.plot(x_line, y_line, z_line, color='cyan', linestyle='-', linewidth=1.0, alpha=0.6)
     
     # Add data packets traveling through the wormhole
     packet_positions = [-2.5, -1.2, 0, 1.3, 2.4]
