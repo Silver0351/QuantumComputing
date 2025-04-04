@@ -14,6 +14,7 @@ from components.quantum_compression import render_compression_demo
 from components.holographic_calc import render_holographic_calc
 from components.secret_state_analysis import render_virtual_machine
 from components.network_architecture import render_network_architecture
+from components.nodal_plasma_flux import render_nodal_plasma_flux
 from components.downloads_manager import render_downloads_section
 from components.metrics_manager import MetricsManager
 from components.hash_decomposition import render_hash_decomposition_theory
@@ -1122,6 +1123,9 @@ def main():
 
         # System & Analysis section
         st.sidebar.markdown("### System & Analysis")
+        if st.sidebar.button("🌠 Nodal Plasma Flux", key="nav_nodal_plasma_flux"):
+            st.session_state.active_tab = "Nodal Plasma Flux"
+            st.sidebar.info("NEW! Quantum plasma computing framework with harmonic node distribution integration!")
         if st.sidebar.button("🔍 System Verification", key="nav_system_verification"):
             st.session_state.active_tab = "System Verification"
             st.sidebar.info("NEW! Mathematical validation of system integration!")
@@ -1291,6 +1295,8 @@ def main():
             render_cross_base_integration()
         elif st.session_state.active_tab == "Adaptive Gradient Optimization":
             render_adaptive_gradient_optimization()
+        elif st.session_state.active_tab == "Nodal Plasma Flux":
+            render_nodal_plasma_flux()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
