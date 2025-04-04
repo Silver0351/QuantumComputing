@@ -223,19 +223,10 @@ def render_mathematical_foundation():
     # Display preemptive notification matrix equation
     st.markdown("""
     For a network of $n$ nodes, the preemptive notification matrix $P$ determines how each node
-    informs others about upcoming changes:
+    informs others about upcoming changes. Each element of this matrix is defined as:
     """)
     
-    # Create a matrix representation with fixed size for display
-    i, j = sp.symbols('i j')
-    n_fixed = 4  # Fixed size for display
-    P_ij = sp.Function('P')(i, j)  # Use a function notation instead of matrix symbol
-    notification_eq = sp.Eq(
-        P_ij,
-        sp.Function('c')(i, j) * sp.Function('tau')(sp.Function('d')(i, j))
-    )
-    
-    st.latex(sp.latex(notification_eq))
+    st.latex(r"P(i,j) = c(i,j) \cdot \tau(d(i,j))")
     
     st.markdown("""
     Where $c(i,j)$ is the coupling strength between nodes $i$ and $j$, $d(i,j)$ is their distance,
