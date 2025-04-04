@@ -1128,9 +1128,8 @@ def render_system_integration():
             """)
             
             st.code("""
-# Primary integration class for the elliptical flux chain network""", language="python")
-            
-            st.code("""
+# Primary integration class for the elliptical flux chain network
+
 
 class EllipticalFluxIntegration:
     """Main integration class for the elliptical flux chain network"""
