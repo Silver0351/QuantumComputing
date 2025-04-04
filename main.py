@@ -65,6 +65,7 @@ from components.global_resonance_network import render_global_resonance_network 
 from components.tandem_data_streaming import render_tandem_data_streaming  # Tandem data streaming with redundant mirroring
 from components.cross_base_integration import render_cross_base_integration  # Cross-base integration optimization
 from components.adaptive_gradient_optimization import render_adaptive_gradient_optimization  # Adaptive gradient optimization
+from components.elliptical_flux_network import render_elliptical_flux_network  # Elliptical Flux Chain Network
 
 
 # Initialize session state if needed
@@ -237,6 +238,9 @@ def main():
         if st.sidebar.button("🌐 Global Resonance Network", key="nav_global_resonance"):
             st.session_state.active_tab = "Global Resonance Network"
             st.sidebar.info("NEW! Explore a planetary-scale harmonic resonance network based on our mathematical principles!")
+        if st.sidebar.button("⛓️ Elliptical Flux Network", key="nav_elliptical_flux"):
+            st.session_state.active_tab = "Elliptical Flux Network"
+            st.sidebar.info("NEW! Advanced holographic connectivity through elliptical flux chains with superposition properties!")
         if st.sidebar.button("📐 Vortex Math Analysis", key="nav_vortex_math_framework"):
             st.session_state.active_tab = "Vortex Math Framework"
         if st.sidebar.button("🔢 Vortex Mathematics", key="nav_vortex_math"):
@@ -452,6 +456,8 @@ def main():
             render_cross_base_integration()
         elif st.session_state.active_tab == "Adaptive Gradient Optimization":
             render_adaptive_gradient_optimization()
+        elif st.session_state.active_tab == "Elliptical Flux Network":
+            render_elliptical_flux_network()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
