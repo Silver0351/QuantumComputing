@@ -226,12 +226,12 @@ def render_mathematical_foundation():
     informs others about upcoming changes:
     """)
     
-    # Create a matrix representation
-    n = sp.Symbol('n')
+    # Create a matrix representation with fixed size for display
     i, j = sp.symbols('i j')
-    P_matrix = sp.Matrix(sp.MatrixSymbol('P', n, n))
+    n_fixed = 4  # Fixed size for display
+    P_ij = sp.Function('P')(i, j)  # Use a function notation instead of matrix symbol
     notification_eq = sp.Eq(
-        P_matrix[i, j],
+        P_ij,
         sp.Function('c')(i, j) * sp.Function('tau')(sp.Function('d')(i, j))
     )
     
