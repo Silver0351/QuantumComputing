@@ -286,12 +286,12 @@ class ImprovedTandemTunnelingModel:
         # Create a colorscale for energy levels with higher contrast
         max_energy = max(circle['energy_level'] for circle in self.data['circles'])
         
-        # Create legend groups with more distinct colors
+        # Create legend groups with more distinct colors for dark background
         energy_levels = [
-            {"name": "High Energy", "min": 0.75, "max": 1.0, "color": "rgba(220, 20, 60, 0.95)"},  # Crimson
-            {"name": "Medium-High Energy", "min": 0.5, "max": 0.75, "color": "rgba(255, 140, 0, 0.95)"},  # Dark Orange
-            {"name": "Medium Energy", "min": 0.25, "max": 0.5, "color": "rgba(0, 128, 0, 0.95)"},  # Green
-            {"name": "Low Energy", "min": 0.0, "max": 0.25, "color": "rgba(0, 0, 205, 0.95)"}  # Medium Blue
+            {"name": "Very High Energy", "min": 0.75, "max": 1.0, "color": "rgba(255, 50, 50, 0.95)"},      # Bright Red
+            {"name": "High Energy", "min": 0.5, "max": 0.75, "color": "rgba(255, 165, 0, 0.95)"},         # Orange
+            {"name": "Medium Energy", "min": 0.25, "max": 0.5, "color": "rgba(50, 220, 50, 0.95)"},       # Bright Green
+            {"name": "Low Energy", "min": 0.0, "max": 0.25, "color": "rgba(30, 144, 255, 0.95)"}          # Dodger Blue
         ]
         
         # Add legend items
@@ -554,14 +554,15 @@ class ImprovedTandemTunnelingModel:
                 'x':0.5,
                 'xanchor': 'center',
                 'yanchor': 'top',
-                'font': dict(size=24)
+                'font': dict(size=24, color='rgba(240, 240, 240, 0.95)')
             },
             height=675,
             width=880,
-            plot_bgcolor='rgba(240, 245, 250, 1)',  # Slightly bluer background
-            paper_bgcolor='rgba(255, 255, 255, 1)',
+            plot_bgcolor='rgba(10, 10, 15, 0.95)',  # Dark background for contrast
+            paper_bgcolor='rgba(5, 5, 10, 1)',      # Black paper background
+            font=dict(color='rgba(240, 240, 240, 0.9)'),  # Light text for dark background
             legend=dict(
-                title=dict(text="<b>Visualization Legend</b>", font=dict(size=14)),
+                title=dict(text="<b>Visualization Legend</b>", font=dict(size=14, color='rgba(240, 240, 240, 0.95)')),
                 orientation="h",
                 yanchor="bottom",
                 y=-0.2,
@@ -1384,18 +1385,24 @@ class ImprovedTandemTunnelingModel:
             )
         )
             
-        # Update layout with enhanced styling
+        # Update layout with enhanced styling and black background
         fig.update_xaxes(
             range=[-1.25, 1.25], 
             showticklabels=False, 
-            showgrid=False, 
-            zeroline=False
+            showgrid=True,
+            gridcolor='rgba(50, 50, 50, 0.2)',
+            zeroline=True,
+            zerolinecolor='rgba(70, 70, 70, 0.4)',
+            zerolinewidth=1
         )
         fig.update_yaxes(
             range=[-1.25, 1.25], 
             showticklabels=False,
-            showgrid=False, 
-            zeroline=False,
+            showgrid=True,
+            gridcolor='rgba(50, 50, 50, 0.2)',
+            zeroline=True,
+            zerolinecolor='rgba(70, 70, 70, 0.4)',
+            zerolinewidth=1,
             scaleanchor="x",
             scaleratio=1
         )
@@ -1406,35 +1413,37 @@ class ImprovedTandemTunnelingModel:
                 'x':0.5,
                 'xanchor': 'center',
                 'yanchor': 'top',
-                'font': dict(size=24)
+                'font': dict(size=24, color='rgba(240, 240, 240, 0.95)')
             },
             height=675,
             width=880,
-            plot_bgcolor='rgba(240, 245, 250, 1)',  # Slightly bluer background
-            paper_bgcolor='rgba(255, 255, 255, 1)',
+            plot_bgcolor='rgba(10, 10, 15, 0.95)',  # Dark background for contrast
+            paper_bgcolor='rgba(5, 5, 10, 1)',      # Black paper background
+            font=dict(color='rgba(240, 240, 240, 0.9)'),  # Light text for dark background
             legend=dict(
-                title=dict(text="<b>Energy Transfer Legend</b>", font=dict(size=14)),
+                title=dict(text="<b>Energy Transfer Legend</b>", font=dict(size=14, color='rgba(240, 240, 240, 0.95)')),
                 orientation="h",
                 yanchor="bottom",
                 y=-0.2,
                 xanchor="center",
                 x=0.5,
-                bgcolor="rgba(255, 255, 255, 0.9)",
-                bordercolor="rgba(0, 0, 0, 0.3)",
+                bgcolor="rgba(20, 20, 25, 0.8)",
+                bordercolor="rgba(100, 100, 100, 0.4)",
                 borderwidth=1,
                 groupclick="toggleitem",
-                font=dict(size=11)
+                font=dict(size=11, color='rgba(240, 240, 240, 0.9)')
             ),
             hoverlabel=dict(
-                bgcolor="white",
+                bgcolor="rgba(40, 40, 45, 0.95)",
                 font_size=14,
                 font_family="Arial",
-                bordercolor="rgba(0, 0, 0, 0.3)"
+                font_color="rgba(240, 240, 240, 0.95)",
+                bordercolor="rgba(100, 100, 100, 0.5)"
             ),
             margin=dict(l=20, r=20, t=90, b=90)
         )
         
-        # Add annotations explaining the energy transfer principles
+        # Add annotations explaining the energy transfer principles with dark theme
         fig.add_annotation(
             x=-0.5,
             y=-1.1,
@@ -1442,11 +1451,11 @@ class ImprovedTandemTunnelingModel:
             yref="paper",
             text="<b>Energy Flow:</b> Higher to lower energy, influenced by radius and fractal level",
             showarrow=False,
-            font=dict(size=12, color="rgba(50, 50, 50, 1)"),
-            bordercolor="rgba(0, 0, 0, 0.3)",
+            font=dict(size=12, color="rgba(220, 220, 220, 0.95)"),
+            bordercolor="rgba(100, 100, 100, 0.4)",
             borderwidth=1,
             borderpad=4,
-            bgcolor="rgba(255, 255, 255, 0.7)",
+            bgcolor="rgba(30, 30, 40, 0.8)",
             opacity=0.9,
             align="left"
         )
@@ -1458,11 +1467,11 @@ class ImprovedTandemTunnelingModel:
             yref="paper",
             text="<b>Transfer Efficiency:</b> Enhanced by Apollonian gasket's perfect space-filling",
             showarrow=False,
-            font=dict(size=12, color="rgba(50, 50, 50, 1)"),
-            bordercolor="rgba(0, 0, 0, 0.3)",
+            font=dict(size=12, color="rgba(220, 220, 220, 0.95)"),
+            bordercolor="rgba(100, 100, 100, 0.4)",
             borderwidth=1,
             borderpad=4,
-            bgcolor="rgba(255, 255, 255, 0.7)",
+            bgcolor="rgba(30, 30, 40, 0.8)",
             opacity=0.9,
             align="right"
         )
