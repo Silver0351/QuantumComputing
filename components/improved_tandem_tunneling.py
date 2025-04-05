@@ -1064,24 +1064,70 @@ class ImprovedTandemTunnelingModel:
         if fig is None:
             fig = go.Figure()
         
-        # Create legend items for energy levels
+        # Create legend items for energy levels with improved contrast
         energy_levels = [
-            {"name": "High Energy Transfer", "min": 0.75, "max": 1.0, "color": "rgba(255, 0, 102, 0.8)"},
-            {"name": "Medium-High Energy", "min": 0.5, "max": 0.75, "color": "rgba(255, 51, 0, 0.8)"},
-            {"name": "Medium Energy", "min": 0.25, "max": 0.5, "color": "rgba(255, 153, 0, 0.8)"},
-            {"name": "Low Energy", "min": 0.0, "max": 0.25, "color": "rgba(153, 51, 255, 0.8)"}
+            {"name": "High Energy Transfer", "min": 0.75, "max": 1.0, "color": "rgba(220, 20, 60, 0.95)"},  # Crimson
+            {"name": "Medium-High Energy", "min": 0.5, "max": 0.75, "color": "rgba(255, 140, 0, 0.95)"},   # Dark Orange
+            {"name": "Medium Energy", "min": 0.25, "max": 0.5, "color": "rgba(0, 128, 0, 0.95)"},          # Green
+            {"name": "Low Energy", "min": 0.0, "max": 0.25, "color": "rgba(0, 0, 205, 0.95)"}              # Medium Blue
         ]
         
-        # Add legend items
+        # Add legend items for energy levels
         for level in energy_levels:
             fig.add_trace(
                 go.Scatter(
                     x=[None],
                     y=[None],
                     mode='markers',
-                    marker=dict(size=10, color=level["color"]),
+                    marker=dict(size=12, color=level["color"]),
                     name=level["name"],
-                    showlegend=True
+                    showlegend=True,
+                    legendgroup="energy_levels"
+                )
+            )
+            
+        # Add legend items for transfer intensity
+        transfer_intensity = [
+            {"name": "Strong Transfer", "color": "rgba(255, 69, 0, 0.9)", "width": 3.5},  # OrangeRed
+            {"name": "Medium Transfer", "color": "rgba(255, 69, 0, 0.7)", "width": 2.5},
+            {"name": "Weak Transfer", "color": "rgba(255, 69, 0, 0.5)", "width": 1.5}
+        ]
+        
+        # Add transfer intensity legend
+        for intensity in transfer_intensity:
+            fig.add_trace(
+                go.Scatter(
+                    x=[None],
+                    y=[None],
+                    mode='lines',
+                    line=dict(
+                        color=intensity["color"],
+                        width=intensity["width"]
+                    ),
+                    name=intensity["name"],
+                    showlegend=True,
+                    legendgroup="transfer_intensity"
+                )
+            )
+            
+        # First draw a background grid to highlight the fractal nature
+        theta = np.linspace(0, 2*np.pi, 361)  # 1-degree intervals
+        for radius in [0.25, 0.5, 0.75, 1.0]:
+            grid_x = radius * np.cos(theta)
+            grid_y = radius * np.sin(theta)
+            
+            fig.add_trace(
+                go.Scatter(
+                    x=grid_x,
+                    y=grid_y,
+                    mode='lines',
+                    line=dict(
+                        color='rgba(200, 200, 220, 0.2)',
+                        width=1,
+                        dash='dot'
+                    ),
+                    hoverinfo='skip',
+                    showlegend=False
                 )
             )
             
@@ -1131,6 +1177,30 @@ class ImprovedTandemTunnelingModel:
         final_energy = energy_history[-1]
         max_energy = max(final_energy) if max(final_energy) > 0 else 1.0
         
+        # Group circles by fractal level (approximated by radius)
+        sorted_circles = sorted(circles, key=lambda c: c['radius'], reverse=True)
+        max_radius = max(circle['radius'] for circle in circles)
+        
+        # Define fractal level thresholds
+        level_thresholds = [0.6 * max_radius, 0.25 * max_radius]
+        
+        # Sort circles by radius (largest first) to ensure proper layering for fractal visualization
+        circles_by_level = {
+            1: [],  # Outer (largest) circles
+            2: [],  # Middle circles
+            3: []   # Inner (smallest) circles
+        }
+        
+        # Classify each circle by fractal level
+        for i, circle in enumerate(circles):
+            r = circle['radius']
+            if r > level_thresholds[0]:
+                circles_by_level[1].append((i, circle))
+            elif r > level_thresholds[1]:
+                circles_by_level[2].append((i, circle))
+            else:
+                circles_by_level[3].append((i, circle))
+        
         # Visualize energy transfer paths first (under the circles)
         for i in range(len(circles)):
             for j in range(i+1, len(circles)):
@@ -1175,79 +1245,154 @@ class ImprovedTandemTunnelingModel:
                     )
         
         # Visualize the circles with their final energy levels
-        for i, circle in enumerate(circles):
-            x, y, r = circle['x'], circle['y'], circle['radius']
-            
-            # Normalize energy for color mapping
-            norm_energy = final_energy[i] / max_energy
-            
-            # Find the appropriate energy level category
-            for level in energy_levels:
-                if level["min"] <= norm_energy <= level["max"]:
-                    color = level["color"]
-                    energy_category = level["name"]
-                    break
-            else:
-                color = energy_levels[-1]["color"]  # Default to low energy
-                energy_category = energy_levels[-1]["name"]
-            
-            # Generate circle points for plotting
-            theta = np.linspace(0, 2*np.pi, 100)
-            circle_x = x + r * np.cos(theta)
-            circle_y = y + r * np.sin(theta)
-            
-            # Add the circle
+        # Start with the largest circles first for proper layering
+        for level in [1, 2, 3]:  # Outer to inner
+            for i, circle in circles_by_level[level]:
+                x, y, r = circle['x'], circle['y'], circle['radius']
+                
+                # Determine styling based on fractal level
+                if level == 1:  # Outer (largest) level
+                    border_width = 2.6
+                    opacity_boost = 0.1  # Outer circles more transparent to see inner structure
+                elif level == 2:  # Middle level
+                    border_width = 2.2
+                    opacity_boost = 0.0  # Standard opacity
+                else:  # Inner (smallest) level
+                    border_width = 1.8
+                    opacity_boost = -0.1  # Inner circles more opaque for visibility
+                
+                # Normalize energy for color mapping
+                norm_energy = final_energy[i] / max_energy
+                
+                # Find the appropriate energy level category
+                for energy_level in energy_levels:
+                    if energy_level["min"] <= norm_energy <= energy_level["max"]:
+                        color = energy_level["color"]
+                        energy_category = energy_level["name"]
+                        break
+                else:
+                    color = energy_levels[-1]["color"]  # Default to low energy
+                    energy_category = energy_levels[-1]["name"]
+                
+                # Adjust fill opacity based on fractal level
+                fill_opacity = max(0.1, min(0.6, 0.35 + opacity_boost))
+                fill_color = color.replace("0.95", str(fill_opacity))
+                
+                # Special styling for energy source
+                is_source = (i == start_idx)
+                if is_source:
+                    # Energy source gets enhanced border
+                    border_width += 0.8
+                    # And a more vibrant fill
+                    fill_opacity = min(0.7, fill_opacity + 0.15)
+                    fill_color = color.replace("0.95", str(fill_opacity))
+                
+                # Generate circle points for plotting
+                theta = np.linspace(0, 2*np.pi, 100)
+                circle_x = x + r * np.cos(theta)
+                circle_y = y + r * np.sin(theta)
+                
+                # Add the circle with enhanced styling
+                fig.add_trace(
+                    go.Scatter(
+                        x=circle_x, 
+                        y=circle_y,
+                        mode='lines',
+                        line=dict(
+                            color=color,
+                            width=border_width
+                        ),
+                        fill='toself',
+                        fillcolor=fill_color,
+                        hoverinfo='text',
+                        hovertext=(
+                            f"<b>{energy_category}</b><br>"
+                            f"<b>Fractal Level:</b> {level}<br>"
+                            f"<b>Energy Value:</b> {final_energy[i]:.4f}<br>"
+                            f"<b>Normalized Energy:</b> {norm_energy:.3f}<br>"
+                            f"<b>Initial Energy:</b> {(1.0 if i == start_idx else 0.0)}<br>"
+                            f"<b>Radius:</b> {r:.3f}"
+                        ),
+                        showlegend=False
+                    )
+                )
+                
+                # If this is the energy source, add a label at the bottom
+                if is_source:
+                    fig.add_annotation(
+                        x=x,
+                        y=y - r - 0.05,
+                        text="Energy Source",
+                        showarrow=False,
+                        font=dict(
+                            size=12,
+                            color="rgba(255, 69, 0, 0.9)"
+                        ),
+                        bgcolor="rgba(255, 255, 255, 0.7)",
+                        bordercolor="rgba(255, 69, 0, 0.6)",
+                        borderwidth=1,
+                        borderpad=3,
+                        opacity=0.9
+                    )
+        
+        # Add a glowing star marker for the initial energy source
+        start_circle = circles[start_idx]
+        
+        # Add multiple layers for glow effect
+        for size_factor, opacity in [(1.8, 0.2), (1.4, 0.4), (1.0, 0.9)]:
             fig.add_trace(
                 go.Scatter(
-                    x=circle_x, 
-                    y=circle_y,
-                    mode='lines',
-                    line=dict(color=color, width=2.5),
-                    fill='toself',
-                    fillcolor=color.replace("0.8", "0.3"),
-                    hoverinfo='text',
-                    hovertext=(
-                        f"<b>{energy_category}</b><br>"
-                        f"<b>Energy Value:</b> {final_energy[i]:.4f}<br>"
-                        f"<b>Normalized Energy:</b> {norm_energy:.3f}<br>"
-                        f"<b>Initial Energy:</b> {(1.0 if i == start_idx else 0.0)}<br>"
-                        f"<b>Radius:</b> {r:.3f}"
+                    x=[start_circle['x']],
+                    y=[start_circle['y']],
+                    mode='markers',
+                    marker=dict(
+                        symbol='star',
+                        size=18 * size_factor,
+                        color=f'rgba(255, 200, 0, {opacity})',
+                        line=dict(
+                            color='rgba(255, 255, 255, 0.8)', 
+                            width=1 if size_factor == 1.0 else 0
+                        )
                     ),
-                    showlegend=False
+                    name="Energy Source" if size_factor == 1.0 else None,
+                    hoverinfo='text',
+                    hovertext="Initial Energy Source",
+                    showlegend=size_factor == 1.0
                 )
             )
         
-        # Mark the starting energy point
-        start_circle = circles[start_idx]
+        # Add coordinate axes for reference
         fig.add_trace(
             go.Scatter(
-                x=[start_circle['x']],
-                y=[start_circle['y']],
-                mode='markers',
-                marker=dict(
-                    symbol='star',
-                    size=18,
-                    color='yellow',
-                    line=dict(
-                        color='black',
-                        width=1
-                    )
-                ),
-                name="Energy Source",
-                hoverinfo='text',
-                hovertext="Initial Energy Source"
+                x=[-1.05, 1.05],
+                y=[0, 0],
+                mode='lines',
+                line=dict(color='rgba(50, 50, 50, 0.4)', width=1, dash='dash'),
+                hoverinfo='skip',
+                showlegend=False
             )
         )
         
-        # Update layout with a more professional look
+        fig.add_trace(
+            go.Scatter(
+                x=[0, 0],
+                y=[-1.05, 1.05],
+                mode='lines',
+                line=dict(color='rgba(50, 50, 50, 0.4)', width=1, dash='dash'),
+                hoverinfo='skip',
+                showlegend=False
+            )
+        )
+            
+        # Update layout with enhanced styling
         fig.update_xaxes(
-            range=[-1.2, 1.2], 
+            range=[-1.25, 1.25], 
             showticklabels=False, 
             showgrid=False, 
             zeroline=False
         )
         fig.update_yaxes(
-            range=[-1.2, 1.2], 
+            range=[-1.25, 1.25], 
             showticklabels=False,
             showgrid=False, 
             zeroline=False,
@@ -1256,50 +1401,70 @@ class ImprovedTandemTunnelingModel:
         )
         fig.update_layout(
             title={
-                'text': "Energy Transfer Simulation",
-                'y':0.95,
+                'text': "Fractal Energy Transfer Network",
+                'y':0.98,
                 'x':0.5,
                 'xanchor': 'center',
                 'yanchor': 'top',
                 'font': dict(size=24)
             },
-            height=650,
-            width=850,
-            plot_bgcolor='rgba(240, 240, 248, 0.95)',
+            height=675,
+            width=880,
+            plot_bgcolor='rgba(240, 245, 250, 1)',  # Slightly bluer background
             paper_bgcolor='rgba(255, 255, 255, 1)',
             legend=dict(
-                title="Energy Levels",
+                title=dict(text="<b>Energy Transfer Legend</b>", font=dict(size=14)),
                 orientation="h",
                 yanchor="bottom",
-                y=-0.15,
+                y=-0.2,
                 xanchor="center",
                 x=0.5,
-                bgcolor="rgba(255, 255, 255, 0.8)",
+                bgcolor="rgba(255, 255, 255, 0.9)",
                 bordercolor="rgba(0, 0, 0, 0.3)",
-                borderwidth=1
+                borderwidth=1,
+                groupclick="toggleitem",
+                font=dict(size=11)
             ),
             hoverlabel=dict(
                 bgcolor="white",
                 font_size=14,
-                font_family="Arial"
+                font_family="Arial",
+                bordercolor="rgba(0, 0, 0, 0.3)"
             ),
-            margin=dict(l=20, r=20, t=80, b=80)
+            margin=dict(l=20, r=20, t=90, b=90)
         )
         
-        # Add an annotation explaining the visualization
+        # Add annotations explaining the energy transfer principles
         fig.add_annotation(
-            x=0,
-            y=-1.05,
+            x=-0.5,
+            y=-1.1,
             xref="paper",
             yref="paper",
-            text="Line brightness shows energy transfer strength; star indicates initial energy source",
+            text="<b>Energy Flow:</b> Higher to lower energy, influenced by radius and fractal level",
             showarrow=False,
-            font=dict(size=12),
+            font=dict(size=12, color="rgba(50, 50, 50, 1)"),
             bordercolor="rgba(0, 0, 0, 0.3)",
             borderwidth=1,
             borderpad=4,
             bgcolor="rgba(255, 255, 255, 0.7)",
-            opacity=0.8
+            opacity=0.9,
+            align="left"
+        )
+        
+        fig.add_annotation(
+            x=0.5,
+            y=-1.1,
+            xref="paper",
+            yref="paper",
+            text="<b>Transfer Efficiency:</b> Enhanced by Apollonian gasket's perfect space-filling",
+            showarrow=False,
+            font=dict(size=12, color="rgba(50, 50, 50, 1)"),
+            bordercolor="rgba(0, 0, 0, 0.3)",
+            borderwidth=1,
+            borderpad=4,
+            bgcolor="rgba(255, 255, 255, 0.7)",
+            opacity=0.9,
+            align="right"
         )
         
         return fig
