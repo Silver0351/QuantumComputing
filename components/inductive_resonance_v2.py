@@ -871,7 +871,7 @@ def visualize_tesla_connection(theme='dark'):
     ionosphere_height = 2.0
     earth_radius = 3.0
     
-    # Draw Earth
+    # Draw Earth - full semi-circle
     theta = np.linspace(0, np.pi, 100)
     x_earth = earth_radius * np.cos(theta)
     y_earth = earth_radius * np.sin(theta) - earth_radius
@@ -889,14 +889,17 @@ def visualize_tesla_connection(theme='dark'):
     wave_y1 = 0.2 * np.sin(10 * wave_x) + ionosphere_height
     wave_y2 = 0.2 * np.sin(10 * wave_x - np.pi) - earth_radius
     
+    # Force dark theme for better visibility
+    bg_color = 'rgba(10, 10, 15, 0.95)'  # Dark background
+    
     # Add Earth
     fig.add_trace(
         go.Scatter(
             x=x_earth, 
             y=y_earth,
             fill='toself',
-            fillcolor='rgba(0, 0, 128, 0.3)',
-            line=dict(color='blue'),
+            fillcolor='rgba(0, 0, 128, 0.4)',
+            line=dict(color='blue', width=2),
             name="Earth"
         ),
         row=1, col=1
@@ -907,7 +910,7 @@ def visualize_tesla_connection(theme='dark'):
         go.Scatter(
             x=tower_x, 
             y=tower_y,
-            line=dict(color='brown', width=4),
+            line=dict(color='red', width=3),
             name="Wardenclyffe Tower"
         ),
         row=1, col=1
@@ -929,7 +932,7 @@ def visualize_tesla_connection(theme='dark'):
         go.Scatter(
             x=wave_x, 
             y=wave_y1,
-            line=dict(color='red'),
+            line=dict(color='red', width=2),
             name="Surface Waves"
         ),
         row=1, col=1
@@ -939,7 +942,7 @@ def visualize_tesla_connection(theme='dark'):
         go.Scatter(
             x=wave_x, 
             y=wave_y2,
-            line=dict(color='red'),
+            line=dict(color='red', width=2),
             showlegend=False
         ),
         row=1, col=1
@@ -952,20 +955,20 @@ def visualize_tesla_connection(theme='dark'):
     node_x = earth_radius * np.cos(node_angles)
     node_y = earth_radius * np.sin(node_angles) - earth_radius
     
-    # Add Earth
+    # Add Earth for second plot
     fig.add_trace(
         go.Scatter(
             x=x_earth, 
             y=y_earth,
             fill='toself',
-            fillcolor='rgba(0, 0, 128, 0.3)',
-            line=dict(color='blue'),
+            fillcolor='rgba(0, 0, 128, 0.4)',
+            line=dict(color='blue', width=2),
             showlegend=False
         ),
         row=1, col=2
     )
     
-    # Add ionosphere
+    # Add ionosphere for second plot
     fig.add_trace(
         go.Scatter(
             x=x_ionosphere, 
@@ -982,28 +985,30 @@ def visualize_tesla_connection(theme='dark'):
             x=node_x, 
             y=node_y,
             mode='markers',
-            marker=dict(size=10, color='white', line=dict(color='black', width=2)),
+            marker=dict(size=8, color='white', line=dict(color='black', width=1)),
             name="Network Nodes"
         ),
         row=1, col=2
     )
     
     # Add connections between nodes
+    connection_added = False
     for i in range(num_nodes-1):
         for j in range(i+1, num_nodes):
-            opacity = 0.7 - 0.5 * abs(i - j) / num_nodes  # Fade with distance
+            opacity = 0.8 - 0.4 * abs(i - j) / num_nodes  # Fade with distance
             
             fig.add_trace(
                 go.Scatter(
                     x=[node_x[i], node_x[j]], 
                     y=[node_y[i], node_y[j]],
                     mode='lines',
-                    line=dict(color=f'rgba(255, 165, 0, {opacity})', width=2),
-                    showlegend=False if i > 0 or j > 1 else True,
-                    name="Inductive Coupling" if i == 0 and j == 1 else None
+                    line=dict(color=f'rgba(255, 165, 0, {opacity})', width=1.5),
+                    showlegend=not connection_added,
+                    name="Inductive Coupling" if not connection_added else None
                 ),
                 row=1, col=2
             )
+            connection_added = True
     
     # Annotations to explain the concepts
     fig.add_annotation(
@@ -1014,6 +1019,10 @@ def visualize_tesla_connection(theme='dark'):
         arrowhead=1,
         ax=0,
         ay=-30,
+        font=dict(color="white", size=10),
+        bgcolor="rgba(0,0,0,0.5)",
+        bordercolor="white",
+        borderwidth=1,
         row=1, col=1
     )
     
@@ -1025,6 +1034,10 @@ def visualize_tesla_connection(theme='dark'):
         arrowhead=1,
         ax=-30,
         ay=30,
+        font=dict(color="white", size=10),
+        bgcolor="rgba(0,0,0,0.5)",
+        bordercolor="white",
+        borderwidth=1,
         row=1, col=1
     )
     
@@ -1036,6 +1049,10 @@ def visualize_tesla_connection(theme='dark'):
         arrowhead=1,
         ax=-50,
         ay=0,
+        font=dict(color="white", size=10),
+        bgcolor="rgba(0,0,0,0.5)",
+        bordercolor="white",
+        borderwidth=1,
         row=1, col=2
     )
     
@@ -1044,8 +1061,19 @@ def visualize_tesla_connection(theme='dark'):
         title="Tesla's Planetary Power Distribution & Modern Inductive Network Implementation",
         height=600,
         width=1000,
-        template='plotly_dark' if theme == 'dark' else 'plotly_white',
-        showlegend=True
+        template='plotly_dark',  # Force dark theme
+        plot_bgcolor=bg_color,
+        paper_bgcolor=bg_color,
+        font=dict(color='white'),
+        showlegend=True,
+        legend=dict(
+            x=1.05,
+            y=1,
+            orientation='v',
+            bgcolor='rgba(0,0,0,0.5)',
+            bordercolor='white',
+            borderwidth=1
+        )
     )
     
     # Update axes to be equal scale and hide ticks
