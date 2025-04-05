@@ -568,22 +568,23 @@ class ImprovedTandemTunnelingModel:
                 y=-0.2,
                 xanchor="center",
                 x=0.5,
-                bgcolor="rgba(255, 255, 255, 0.9)",
-                bordercolor="rgba(0, 0, 0, 0.3)",
+                bgcolor="rgba(20, 20, 25, 0.8)",
+                bordercolor="rgba(100, 100, 100, 0.4)",
                 borderwidth=1,
                 groupclick="toggleitem",
-                font=dict(size=11)
+                font=dict(size=11, color='rgba(240, 240, 240, 0.9)')
             ),
             hoverlabel=dict(
-                bgcolor="white",
+                bgcolor="rgba(40, 40, 45, 0.95)",
                 font_size=14,
                 font_family="Arial",
-                bordercolor="rgba(0, 0, 0, 0.3)"
+                font_color="rgba(240, 240, 240, 0.95)",
+                bordercolor="rgba(100, 100, 100, 0.5)"
             ),
             margin=dict(l=20, r=20, t=90, b=90)
         )
         
-        # Add annotations explaining the fractal structure and energy distribution
+        # Add annotations explaining the fractal structure and energy distribution with dark theme
         fig.add_annotation(
             x=-0.5,
             y=-1.1,
@@ -591,11 +592,11 @@ class ImprovedTandemTunnelingModel:
             yref="paper", 
             text="<b>Fractal Properties:</b> Perfect space-filling, multi-scale resonance, natural redundancy",
             showarrow=False,
-            font=dict(size=12, color="rgba(50, 50, 50, 1)"),
-            bordercolor="rgba(0, 0, 0, 0.3)",
+            font=dict(size=12, color="rgba(220, 220, 220, 0.95)"),
+            bordercolor="rgba(100, 100, 100, 0.4)",
             borderwidth=1,
             borderpad=4,
-            bgcolor="rgba(255, 255, 255, 0.7)",
+            bgcolor="rgba(30, 30, 40, 0.8)",
             opacity=0.9,
             align="left"
         )
@@ -607,11 +608,11 @@ class ImprovedTandemTunnelingModel:
             yref="paper",
             text="<b>Energy Distribution:</b> Smaller circles have higher energy density, with fractal scaling",
             showarrow=False,
-            font=dict(size=12, color="rgba(50, 50, 50, 1)"),
-            bordercolor="rgba(0, 0, 0, 0.3)",
+            font=dict(size=12, color="rgba(220, 220, 220, 0.95)"),
+            bordercolor="rgba(100, 100, 100, 0.4)",
             borderwidth=1,
             borderpad=4,
-            bgcolor="rgba(255, 255, 255, 0.7)",
+            bgcolor="rgba(30, 30, 40, 0.8)",
             opacity=0.9,
             align="right"
         )
@@ -986,30 +987,32 @@ class ImprovedTandemTunnelingModel:
                 'x':0.5,
                 'xanchor': 'center',
                 'yanchor': 'top',
-                'font': dict(size=24)
+                font: dict(size=24, color="rgba(240, 240, 240, 0.95)")
             },
             height=675,
             width=880,
-            plot_bgcolor='rgba(240, 245, 250, 1)',  # Slightly bluer background
-            paper_bgcolor='rgba(255, 255, 255, 1)',
+            plot_bgcolor='rgba(10, 10, 15, 0.95)',  # Dark background for contrast
+            paper_bgcolor='rgba(5, 5, 10, 1)',      # Black paper background
+            font=dict(color="rgba(240, 240, 240, 0.9)"),  # Light text for dark background
             legend=dict(
-                title=dict(text="<b>Byzantine Network Elements</b>", font=dict(size=14)),
+                title=dict(text="<b>Byzantine Network Elements</b>", font=dict(size=14, color='rgba(220, 220, 220, 0.95)')),
                 orientation="h",
                 yanchor="bottom",
                 y=-0.2,
                 xanchor="center",
                 x=0.5,
-                bgcolor="rgba(255, 255, 255, 0.9)",
-                bordercolor="rgba(0, 0, 0, 0.3)",
+                bgcolor="rgba(30, 30, 40, 0.8)",
+                bordercolor="rgba(100, 100, 100, 0.4)",
                 borderwidth=1,
                 groupclick="toggleitem",
-                font=dict(size=11)
+                font=dict(size=11, color='rgba(240, 240, 240, 0.9)')
             ),
             hoverlabel=dict(
-                bgcolor="white",
+                bgcolor="rgba(40, 40, 45, 0.95)",
                 font_size=14,
                 font_family="Arial",
-                bordercolor="rgba(0, 0, 0, 0.3)"
+                font_color="rgba(240, 240, 240, 0.95)",
+                bordercolor="rgba(100, 100, 100, 0.5)"
             ),
             margin=dict(l=20, r=20, t=90, b=90)
         )
@@ -1022,11 +1025,11 @@ class ImprovedTandemTunnelingModel:
             yref="paper",
             text="<b>Fault Tolerance:</b> Network requires 3f+1 nodes to tolerate f Byzantine failures",
             showarrow=False,
-            font=dict(size=12, color="rgba(50, 50, 50, 1)"),
-            bordercolor="rgba(0, 0, 0, 0.3)",
+            font=dict(size=12, color="rgba(220, 220, 220, 0.95)"),
+            bordercolor="rgba(100, 100, 100, 0.4)",
             borderwidth=1,
             borderpad=4,
-            bgcolor="rgba(255, 255, 255, 0.7)",
+            bgcolor="rgba(30, 30, 40, 0.8)",
             opacity=0.9,
             align="left"
         )
@@ -1038,11 +1041,11 @@ class ImprovedTandemTunnelingModel:
             yref="paper",
             text="<b>Consensus Structure:</b> Apollonian gasket naturally provides redundant contact paths",
             showarrow=False,
-            font=dict(size=12, color="rgba(50, 50, 50, 1)"),
-            bordercolor="rgba(0, 0, 0, 0.3)",
+            font=dict(size=12, color="rgba(220, 220, 220, 0.95)"),
+            bordercolor="rgba(100, 100, 100, 0.4)",
             borderwidth=1,
             borderpad=4,
-            bgcolor="rgba(255, 255, 255, 0.7)",
+            bgcolor="rgba(30, 30, 40, 0.8)",
             opacity=0.9,
             align="right"
         )
@@ -1327,10 +1330,10 @@ class ImprovedTandemTunnelingModel:
                         showarrow=False,
                         font=dict(
                             size=12,
-                            color="rgba(255, 69, 0, 0.9)"
+                            color="rgba(255, 165, 0, 0.95)"
                         ),
-                        bgcolor="rgba(255, 255, 255, 0.7)",
-                        bordercolor="rgba(255, 69, 0, 0.6)",
+                        bgcolor="rgba(30, 30, 40, 0.8)",
+                        bordercolor="rgba(255, 140, 0, 0.6)",
                         borderwidth=1,
                         borderpad=3,
                         opacity=0.9
