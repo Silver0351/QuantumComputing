@@ -346,10 +346,10 @@ class ImprovedTandemTunnelingModel:
         
         # Create legend groups with more distinct colors for dark background
         energy_levels = [
-            {"name": "Very High Energy (> 75%)", "min": 0.75, "max": 1.0, "color": "rgba(255, 50, 50, 0.95)"},     # Bright Red
-            {"name": "High Energy (50-75%)", "min": 0.5, "max": 0.75, "color": "rgba(255, 165, 0, 0.95)"},         # Orange
-            {"name": "Medium Energy (25-50%)", "min": 0.25, "max": 0.5, "color": "rgba(50, 220, 50, 0.95)"},       # Bright Green
-            {"name": "Low Energy (0-25%)", "min": 0.0, "max": 0.25, "color": "rgba(30, 144, 255, 0.95)"}           # Dodger Blue
+            {"name": "Very High Energy (≥ 0.8)", "min": 0.8, "max": 1.0, "color": "rgba(255, 50, 50, 0.95)"},   # Bright Red
+            {"name": "High Energy (≥ 0.5)", "min": 0.5, "max": 0.8, "color": "rgba(255, 165, 0, 0.95)"},        # Orange
+            {"name": "Medium Energy (≥ 0.3)", "min": 0.3, "max": 0.5, "color": "rgba(50, 220, 50, 0.95)"},      # Bright Green
+            {"name": "Low Energy (< 0.3)", "min": 0.0, "max": 0.3, "color": "rgba(30, 144, 255, 0.95)"}         # Dodger Blue
         ]
         
         # Define fractal level indicators for the legend that will be added later
@@ -548,42 +548,56 @@ class ImprovedTandemTunnelingModel:
             # 3. Calculate percentile (0 to 1)
             percentile = rank / (circle_count - 1) if circle_count > 1 else 0.5
             
-            # 4. Force a more even distribution by explicitly setting categories
-            # Use modulo to force different categories for circles with similar ranks
-            if r > level_thresholds[0]:  # Largest circles (outer)
-                category_mod = rank % 4  # Cycle through 4 energy levels
-                if category_mod == 0:
-                    norm_energy = 0.1  # Low energy
-                elif category_mod == 1:
-                    norm_energy = 0.3  # Medium energy
-                elif category_mod == 2:
-                    norm_energy = 0.6  # High energy
-                else:
-                    norm_energy = 0.9  # Very high energy
-            elif r > level_thresholds[1]:  # Medium circles
-                category_mod = rank % 3  # Cycle through 3 energy levels
-                if category_mod == 0:
-                    norm_energy = 0.2  # Low energy
-                elif category_mod == 1:
-                    norm_energy = 0.4  # Medium energy
-                else:
-                    norm_energy = 0.7  # High energy
-            else:  # Smallest circles (inner)
-                # Alternate between very high and medium for smallest circles
-                category_mod = rank % 2
-                norm_energy = 0.85 if category_mod == 0 else 0.45  # Very high or medium
+            # 4. Force a more even and predictable distribution to create a visually clear representation
+            # Create an even spread of colors across all fractal levels
+            # Organize by quadrants to create a visually intuitive pattern
             
-            # More dramatic color assignment based on energy
-            if norm_energy > 0.75:
+            # Calculate angle in degrees (0-360)
+            angle_deg = np.degrees(np.arctan2(y, x)) % 360
+            
+            # Determine quadrant (0-3)
+            quadrant = int(angle_deg / 90)
+            
+            # Map quadrants to specific energy levels for visual clarity
+            if r > level_thresholds[0]:  # Largest circles (outer)
+                # Distribute energy by quadrant for outer circles
+                if quadrant == 0:
+                    norm_energy = 0.2  # Low energy (top-right)
+                elif quadrant == 1:
+                    norm_energy = 0.4  # Medium energy (top-left)
+                elif quadrant == 2:
+                    norm_energy = 0.6  # High energy (bottom-left)
+                else:
+                    norm_energy = 0.8  # Very high energy (bottom-right)
+            elif r > level_thresholds[1]:  # Medium circles
+                # Medium circles get complementary patterns to large ones
+                if quadrant == 0:
+                    norm_energy = 0.7  # High energy
+                elif quadrant == 1:
+                    norm_energy = 0.9  # Very high energy
+                elif quadrant == 2:
+                    norm_energy = 0.3  # Medium energy
+                else:
+                    norm_energy = 0.1  # Low energy
+            else:  # Smallest circles (inner)
+                # Even distribution for smallest circles
+                if quadrant == 0 or quadrant == 2:
+                    norm_energy = 0.85  # Very high energy
+                else:
+                    norm_energy = 0.35  # Medium-low energy
+            
+            # More dramatic color assignment based on energy with more precise thresholds
+            # These thresholds match exactly with the normalized energy values we assigned
+            if norm_energy >= 0.8:  # Very high energy (0.8, 0.85, 0.9)
                 color = "rgba(255, 50, 50, 0.95)"  # Bright Red
                 energy_category = "Very High Energy"
-            elif norm_energy > 0.5:
+            elif norm_energy >= 0.5:  # High energy (0.6, 0.7)
                 color = "rgba(255, 165, 0, 0.95)"  # Orange
                 energy_category = "High Energy"
-            elif norm_energy > 0.25:
+            elif norm_energy >= 0.3:  # Medium energy (0.3, 0.35, 0.4)
                 color = "rgba(50, 220, 50, 0.95)"  # Bright Green
                 energy_category = "Medium Energy"
-            else:
+            else:  # Low energy (0.1, 0.2)
                 color = "rgba(30, 144, 255, 0.95)"  # Dodger Blue
                 energy_category = "Low Energy"
             
@@ -720,7 +734,7 @@ class ImprovedTandemTunnelingModel:
             y=-1.1,
             xref="paper",
             yref="paper",
-            text="<b>Energy Distribution:</b> Smaller circles have higher energy density, with fractal scaling",
+            text="<b>Energy Distribution:</b> Energy levels are organized by quadrants for visual clarity",
             showarrow=False,
             font=dict(size=12, color="rgba(220, 220, 220, 0.95)"),
             bordercolor="rgba(100, 100, 100, 0.4)",
@@ -729,6 +743,23 @@ class ImprovedTandemTunnelingModel:
             bgcolor="rgba(30, 30, 40, 0.8)",
             opacity=0.9,
             align="right"
+        )
+        
+        # Add quadrant annotation to explain energy distribution pattern
+        fig.add_annotation(
+            x=0.0,
+            y=-1.2,
+            xref="paper",
+            yref="paper",
+            text="<b>Quadrant Energy Map:</b> TR=Low, TL=Medium, BL=High, BR=Very High (varies by fractal level)",
+            showarrow=False,
+            font=dict(size=11, color="rgba(220, 220, 220, 0.95)"),
+            bordercolor="rgba(100, 100, 100, 0.4)",
+            borderwidth=1,
+            borderpad=4,
+            bgcolor="rgba(30, 30, 40, 0.8)",
+            opacity=0.9,
+            align="center"
         )
         
         return fig
