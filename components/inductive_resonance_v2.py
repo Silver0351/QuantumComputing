@@ -683,7 +683,7 @@ def visualize_energy_efficiency(model, theme='dark'):
         colorscale='Viridis',
         colorbar=dict(
             title="Efficiency",
-            titleside="right",
+            # titleside is not a valid property, removed
             tickvals=[0, 0.25, 0.5, 0.75, 1.0],
             ticktext=["0%", "25%", "50%", "75%", "100%"]
         ),
@@ -835,7 +835,7 @@ def visualize_information_capacity(model, theme='dark'):
         colorscale='Viridis',
         colorbar=dict(
             title="log₁₀(bits/s)",
-            titleside="right",
+            # titleside is not a valid property, removed
             tickvals=np.linspace(np.min(log_capacity[log_capacity > 0]), np.max(log_capacity), 5),
             ticktext=[f"{10**val:.1e}" for val in np.linspace(np.min(log_capacity[log_capacity > 0]), np.max(log_capacity), 5)]
         ),
@@ -1358,10 +1358,7 @@ def render_inductive_resonance_v2():
             x=node_labels,
             y=node_labels,
             colorscale='Plasma',
-            colorbar=dict(
-                title="Coupling Strength",
-                titleside="right"
-            ),
+            colorbar=dict(title="Coupling Strength"),
             text=[[f"{val:.2f}" for val in row] for row in coupling_matrix],
             hoverinfo="text+x+y"
         ))
