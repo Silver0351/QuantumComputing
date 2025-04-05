@@ -67,7 +67,7 @@ from components.cross_base_integration import render_cross_base_integration  # C
 from components.adaptive_gradient_optimization import render_adaptive_gradient_optimization  # Adaptive gradient optimization
 from components.elliptical_flux_network import render_elliptical_flux_network  # Elliptical Flux Chain Network
 from components.preemptive_harmonic_fold_system import render_preemptive_harmonic_fold_system  # Preemptive Harmonic Fold System
-from components.inductive_resonance_simulation import render_inductive_resonance_simulation  # Inductive Resonance Simulation
+# Import for Inductive Resonance Simulation removed
 from components.improved_tandem_tunneling import render_improved_tandem_tunneling  # Improved Tandem Inductive Tunneling
 from components.apollonian_inductive_network import render_apollonian_inductive_network  # Apollonian Gasket Inductive Network
 
@@ -168,15 +168,7 @@ def render_home():
     st.write("---")
     
     col1, col2 = st.columns(2)
-    with col1:
-        st.info("### Inductive Resonance Simulation 🆕")
-        st.write("""
-        Mathematical validation of the inductive properties in our toroidal architecture, 
-        demonstrating applications for wireless energy and information transfer at both lab and planetary scales.
-        """)
-        if st.button("Explore Inductive Resonance Simulation", key="home_inductive"):
-            st.session_state.active_tab = "Inductive Resonance Simulation"
-    
+    # Removed Inductive Resonance Simulation info box
     with col2:
         st.info("### Improved Tandem Inductive Tunneling 🔄 NEW!")
         st.write("""
@@ -367,9 +359,7 @@ def main():
         if st.sidebar.button("🔀 Cross-Base Integration", key="nav_cross_base"):
             st.session_state.active_tab = "Cross-Base Integration"
             st.sidebar.info("NEW! Seamless integration between all mathematical domains!")
-        if st.sidebar.button("🧲 Inductive Resonance Simulation", key="nav_inductive_resonance"):
-            st.session_state.active_tab = "Inductive Resonance Simulation"
-            st.sidebar.info("NEW! Mathematical validation of inductive properties at lab and planetary scales!")
+        # Removed Inductive Resonance Simulation button
         if st.sidebar.button("🔄 Improved Tandem Tunneling", key="nav_improved_tunneling"):
             st.session_state.active_tab = "Improved Tandem Tunneling"
             st.sidebar.info("NEW! Enhanced tandem inductive tunneling using Apollonian gasket structure for superior Byzantine fault tolerance!")
@@ -542,8 +532,7 @@ def main():
             render_elliptical_flux_network()
         elif st.session_state.active_tab == "Preemptive Harmonic Fold System":
             render_preemptive_harmonic_fold_system()
-        elif st.session_state.active_tab == "Inductive Resonance Simulation":
-            render_inductive_resonance_simulation()
+        # Removed Inductive Resonance Simulation tab handler
         elif st.session_state.active_tab == "Improved Tandem Tunneling":
             # Render the improved tandem inductive tunneling simulation with Apollonian gasket
             from components.inductive_resonance_simulation import InductiveResonanceModel
