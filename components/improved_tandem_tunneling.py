@@ -294,7 +294,9 @@ class ImprovedTandemTunnelingModel:
             {"name": "Low Energy", "min": 0.0, "max": 0.25, "color": "rgba(30, 144, 255, 0.95)"}          # Dodger Blue
         ]
         
-        # Add legend items
+        # Define fractal level indicators for the legend that will be added later
+        
+        # Add legend items for energy levels
         for level in energy_levels:
             fig.add_trace(
                 go.Scatter(
@@ -309,9 +311,9 @@ class ImprovedTandemTunnelingModel:
         
         # Add fractal level indicator to legend
         fractal_levels = [
-            {"name": "Level 1 (Outer)", "color": "rgba(100, 100, 100, 0.9)", "size": 14},
-            {"name": "Level 2", "color": "rgba(100, 100, 100, 0.9)", "size": 10},
-            {"name": "Level 3 (Inner)", "color": "rgba(100, 100, 100, 0.9)", "size": 6}
+            {"name": "Level 1 (Outer)", "color": "rgba(180, 180, 220, 0.9)", "size": 14},
+            {"name": "Level 2", "color": "rgba(180, 180, 220, 0.9)", "size": 10},
+            {"name": "Level 3 (Inner)", "color": "rgba(180, 180, 220, 0.9)", "size": 6}
         ]
         
         # Add fractal level legend
@@ -323,8 +325,8 @@ class ImprovedTandemTunnelingModel:
                     mode='markers',
                     marker=dict(
                         size=level["size"], 
-                        color="white",
-                        line=dict(color=level["color"], width=2)
+                        color="rgba(220, 220, 240, 0.2)",
+                        line=dict(color=level["color"], width=2.5)
                     ),
                     name=level["name"],
                     showlegend=True,
@@ -403,11 +405,11 @@ class ImprovedTandemTunnelingModel:
             else:
                 connections_by_level["tertiary"].append(connection)
         
-        # Draw connections with level-appropriate styling
+        # Draw connections with level-appropriate styling for dark background
         connection_styles = {
-            "primary": {"color": "rgba(100, 100, 100, 0.5)", "width": 1.8},
-            "secondary": {"color": "rgba(100, 100, 100, 0.35)", "width": 1.3},
-            "tertiary": {"color": "rgba(100, 100, 100, 0.2)", "width": 0.8}
+            "primary": {"color": "rgba(180, 180, 220, 0.5)", "width": 1.8},
+            "secondary": {"color": "rgba(150, 150, 200, 0.35)", "width": 1.3},
+            "tertiary": {"color": "rgba(120, 120, 180, 0.2)", "width": 0.8}
         }
         
         # Set max connections per level to avoid clutter but still show fractal structure
@@ -515,7 +517,7 @@ class ImprovedTandemTunnelingModel:
                 x=[-1.05, 1.05],
                 y=[0, 0],
                 mode='lines',
-                line=dict(color='rgba(50, 50, 50, 0.4)', width=1, dash='dash'),
+                line=dict(color='rgba(150, 150, 150, 0.4)', width=1, dash='dash'),
                 hoverinfo='skip',
                 showlegend=False
             )
@@ -526,7 +528,7 @@ class ImprovedTandemTunnelingModel:
                 x=[0, 0],
                 y=[-1.05, 1.05],
                 mode='lines',
-                line=dict(color='rgba(50, 50, 50, 0.4)', width=1, dash='dash'),
+                line=dict(color='rgba(150, 150, 150, 0.4)', width=1, dash='dash'),
                 hoverinfo='skip',
                 showlegend=False
             )
@@ -948,7 +950,7 @@ class ImprovedTandemTunnelingModel:
                 x=[-1.05, 1.05],
                 y=[0, 0],
                 mode='lines',
-                line=dict(color='rgba(50, 50, 50, 0.4)', width=1, dash='dash'),
+                line=dict(color='rgba(150, 150, 150, 0.4)', width=1, dash='dash'),
                 hoverinfo='skip',
                 showlegend=False
             )
@@ -959,7 +961,7 @@ class ImprovedTandemTunnelingModel:
                 x=[0, 0],
                 y=[-1.05, 1.05],
                 mode='lines',
-                line=dict(color='rgba(50, 50, 50, 0.4)', width=1, dash='dash'),
+                line=dict(color='rgba(150, 150, 150, 0.4)', width=1, dash='dash'),
                 hoverinfo='skip',
                 showlegend=False
             )
@@ -987,7 +989,7 @@ class ImprovedTandemTunnelingModel:
                 'x':0.5,
                 'xanchor': 'center',
                 'yanchor': 'top',
-                font: dict(size=24, color="rgba(240, 240, 240, 0.95)")
+                'font': dict(size=24, color="rgba(240, 240, 240, 0.95)")
             },
             height=675,
             width=880,
@@ -1371,7 +1373,7 @@ class ImprovedTandemTunnelingModel:
                 x=[-1.05, 1.05],
                 y=[0, 0],
                 mode='lines',
-                line=dict(color='rgba(50, 50, 50, 0.4)', width=1, dash='dash'),
+                line=dict(color='rgba(150, 150, 150, 0.4)', width=1, dash='dash'),
                 hoverinfo='skip',
                 showlegend=False
             )
@@ -1382,7 +1384,7 @@ class ImprovedTandemTunnelingModel:
                 x=[0, 0],
                 y=[-1.05, 1.05],
                 mode='lines',
-                line=dict(color='rgba(50, 50, 50, 0.4)', width=1, dash='dash'),
+                line=dict(color='rgba(150, 150, 150, 0.4)', width=1, dash='dash'),
                 hoverinfo='skip',
                 showlegend=False
             )
