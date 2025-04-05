@@ -68,7 +68,7 @@ from components.adaptive_gradient_optimization import render_adaptive_gradient_o
 from components.elliptical_flux_network import render_elliptical_flux_network  # Elliptical Flux Chain Network
 from components.preemptive_harmonic_fold_system import render_preemptive_harmonic_fold_system  # Preemptive Harmonic Fold System
 from components.inductive_resonance_simulation import render_inductive_resonance_simulation  # Inductive Resonance Simulation
-# Tandem Inductive Tunneling import removed temporarily during rebuild
+from components.improved_tandem_tunneling import render_improved_tandem_tunneling  # Improved Tandem Inductive Tunneling
 from components.apollonian_inductive_network import render_apollonian_inductive_network  # Apollonian Gasket Inductive Network
 
 
@@ -178,12 +178,13 @@ def render_home():
             st.session_state.active_tab = "Inductive Resonance Simulation"
     
     with col2:
-        st.info("### Tandem Inductive Tunneling - Coming Soon! 🚧")
+        st.info("### Improved Tandem Inductive Tunneling 🔄 NEW!")
         st.write("""
-        We're rebuilding our tandem inductive tunneling simulation with an improved 
-        Apollonian gasket model for enhanced Byzantine fault tolerance.
+        Enhanced tandem inductive tunneling using Apollonian gasket fractal structures for 
+        superior space-filling and Byzantine fault tolerance in energy transfer systems.
         """)
-        # Button removed while we rebuild the feature
+        if st.button("Explore Improved Tandem Tunneling", key="home_improved_tunneling"):
+            st.session_state.active_tab = "Improved Tandem Tunneling"
             
     st.write("---")
     
@@ -369,7 +370,9 @@ def main():
         if st.sidebar.button("🧲 Inductive Resonance Simulation", key="nav_inductive_resonance"):
             st.session_state.active_tab = "Inductive Resonance Simulation"
             st.sidebar.info("NEW! Mathematical validation of inductive properties at lab and planetary scales!")
-        # Tandem Inductive Tunneling button temporarily removed
+        if st.sidebar.button("🔄 Improved Tandem Tunneling", key="nav_improved_tunneling"):
+            st.session_state.active_tab = "Improved Tandem Tunneling"
+            st.sidebar.info("NEW! Enhanced tandem inductive tunneling using Apollonian gasket structure for superior Byzantine fault tolerance!")
         if st.sidebar.button("🔮 Apollonian Inductive Network", key="nav_apollonian_network"):
             st.session_state.active_tab = "Apollonian Inductive Network"
             st.sidebar.info("NEW! Enhanced planetary-scale inductive tunneling with Byzantine fault tolerance using Apollonian gasket structure!")
@@ -541,8 +544,11 @@ def main():
             render_preemptive_harmonic_fold_system()
         elif st.session_state.active_tab == "Inductive Resonance Simulation":
             render_inductive_resonance_simulation()
-        # Tandem Inductive Tunneling section has been temporarily removed 
-        # and will be rebuilt from scratch
+        elif st.session_state.active_tab == "Improved Tandem Tunneling":
+            # Render the improved tandem inductive tunneling simulation with Apollonian gasket
+            from components.inductive_resonance_simulation import InductiveResonanceModel
+            base_model = InductiveResonanceModel(scale="lab", nodes=9, base_frequency=7.83)
+            render_improved_tandem_tunneling(base_model)
         elif st.session_state.active_tab == "Apollonian Inductive Network":
             # Render the Apollonian gasket inductive network simulation
             render_apollonian_inductive_network()
