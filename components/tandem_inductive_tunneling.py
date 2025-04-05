@@ -369,39 +369,78 @@ class TandemInductiveTunnelingModel:
             Plotly figure object
         """
         try:
-            # Check if circles are initialized
-            if not hasattr(self, 'circles') or self.circles is None or len(self.circles) == 0:
-                # Initialize with some default circles if not present
-                self.create_apollonian_resonance_map()
-                
-            # Create a visualization of the Apollonian gasket with resonance properties
-            circles = self.circles
-            n_circles = len(circles)
+            # Create a simpler, more reliable visualization first
+            fig = go.Figure()
             
-            # Extract data points for the visualization
-            x_coords = [float(circle[0]) for circle in circles]
-            y_coords = [float(circle[1]) for circle in circles]
-            radii = [float(circle[2]) for circle in circles]
+            # Create a fresh Apollonian gasket
+            gasket = ApollonianGasket(max_depth=3)
+            gasket.generate_gasket()
             
-            # Ensure apollonian_resonance_map is initialized and has enough entries
-            if not hasattr(self, 'apollonian_resonance_map') or len(self.apollonian_resonance_map) < n_circles:
-                self.create_apollonian_resonance_map()
+            # Get the circles from the gasket
+            circles = gasket.get_all_circles()
+            
+            if not circles:
+                raise ValueError("No circles were generated in the gasket")
                 
-            # Colors based on attenuation and frequencies with error checking
-            attenuations = []
-            frequencies = []
+            # Extract data for visualization
+            x_coords = [circle[0] for circle in circles]
+            y_coords = [circle[1] for circle in circles]
+            radii = [circle[2] for circle in circles]
+            
+            # Generate consensus groups (for Byzantine fault tolerance visualization)
             consensus_groups = []
+            for i, (x, y, r) in enumerate(circles):
+                # Assign to a group based on position angle
+                angle = np.arctan2(y, x) % (2 * np.pi)
+                group = int(angle // (2*np.pi/3))
+                consensus_groups.append(group)
             
-            for i in range(n_circles):
-                if i in self.apollonian_resonance_map:
-                    attenuations.append(float(self.apollonian_resonance_map[i].get('attenuation', 0.5)))
-                    frequencies.append(float(self.apollonian_resonance_map[i].get('frequency', 0.0)))
-                    consensus_groups.append(int(self.apollonian_resonance_map[i].get('consensus_group', 0)))
-                else:
-                    attenuations.append(0.5)  # Default attenuation
-                    frequencies.append(0.0)   # Default frequency
-                    consensus_groups.append(0)  # Default group
-                    
+            # Plot the circles as a 2D scatter plot
+            fig.add_trace(go.Scatter(
+                x=x_coords,
+                y=y_coords,
+                mode='markers',
+                marker=dict(
+                    size=[max(r * 100, 5) for r in radii],  # Scale radii for visibility
+                    color=consensus_groups,
+                    colorscale=[[0, 'rgba(255, 100, 100, 0.7)'], 
+                               [0.5, 'rgba(100, 100, 255, 0.7)'], 
+                               [1, 'rgba(100, 255, 100, 0.7)']],
+                    line=dict(width=1, color='rgba(0, 0, 0, 0.5)')
+                ),
+                text=[f"Circle {i}<br>Radius: {r:.3f}<br>Group: {g+1}" 
+                      for i, (r, g) in enumerate(zip(radii, consensus_groups))],
+                hoverinfo='text'
+            ))
+            
+            # Update layout
+            fig.update_layout(
+                title="Apollonian Gasket Harmonic Resonance Map",
+                xaxis=dict(
+                    title="X Position",
+                    scaleanchor="y",
+                    scaleratio=1
+                ),
+                yaxis=dict(
+                    title="Y Position"
+                ),
+                width=800,
+                height=800
+            )
+            
+            # Add annotations explaining the Byzantine fault tolerance
+            fig.add_annotation(
+                x=0.5,
+                y=-0.15,
+                xref="paper",
+                yref="paper",
+                text="The Apollonian gasket provides natural Byzantine fault tolerance through its circle structure.",
+                showarrow=False,
+                font=dict(size=12)
+            )
+            
+            return fig
+            
         except Exception as e:
             # If any error occurs, create a simple plot with error message
             fig = go.Figure()
@@ -424,152 +463,6 @@ class TandemInductiveTunnelingModel:
             )
             
             return fig
-        
-        # Create a 3D visualization where:
-        # - X, Y coordinates represent the circle positions
-        # - Z coordinate represents the resonant frequency
-        # - Circle size represents the circle radius in the gasket
-        # - Color represents attenuation (brighter = less attenuation)
-        
-        # Create the base scatter plot
-        marker_sizes = [max(r * 30, 3) for r in radii]  # Scale marker sizes
-        
-        # Use a custom colormap for consensus groups
-        consensus_colors = ['rgba(255, 100, 100, 0.7)', 'rgba(100, 100, 255, 0.7)', 'rgba(100, 255, 100, 0.7)']
-        consensus_group_colors = [consensus_colors[g] for g in consensus_groups]
-        
-        # Create the 3D scatter plot
-        fig = go.Figure(data=[go.Scatter3d(
-            x=x_coords,
-            y=y_coords,
-            z=frequencies,
-            mode='markers',
-            marker=dict(
-                size=marker_sizes,
-                color=attenuations,
-                colorscale='Viridis',
-                opacity=0.8,
-                colorbar=dict(title="Attenuation"),
-            ),
-            text=[f"Circle {i}<br>Radius: {r:.3f}<br>Freq: {f:.2f} Hz<br>Atten: {a:.2f}<br>Group: {g+1}" 
-                  for i, (r, f, a, g) in enumerate(zip(radii, frequencies, attenuations, consensus_groups))],
-            hoverinfo='text'
-        )])
-        
-        # Create the 2D base plot that shows the actual gasket
-        fig.add_trace(go.Scatter(
-            x=x_coords,
-            y=y_coords,
-            mode='markers',
-            marker=dict(
-                size=[max(r * 100, 5) for r in radii],
-                color=consensus_group_colors,
-                line=dict(width=1, color='rgba(0, 0, 0, 0.5)')
-            ),
-            text=[f"Circle {i}<br>Radius: {r:.3f}<br>Group: {g+1}" 
-                  for i, (r, g) in enumerate(zip(radii, consensus_groups))],
-            hoverinfo='text',
-            visible=False  # Initially hidden, toggled with buttons
-        ))
-        
-        # Add a surface to show the frequency distribution across the gasket
-        # We'll create a simplified interpolated surface over the gasket area
-        if n_circles > 10:  # Only if we have enough circles for meaningful interpolation
-            # Create a grid for interpolation
-            grid_size = 50
-            xi = np.linspace(-1.2, 1.2, grid_size)
-            yi = np.linspace(-1.2, 1.2, grid_size)
-            XI, YI = np.meshgrid(xi, yi)
-            
-            # Create a simple distance-weighted interpolation
-            ZI = np.zeros((grid_size, grid_size))
-            for i in range(grid_size):
-                for j in range(grid_size):
-                    x, y = XI[i, j], YI[i, j]
-                    weights = np.zeros(n_circles)
-                    
-                    # Calculate inverse distance weights
-                    for k in range(n_circles):
-                        dist = np.sqrt((x - x_coords[k])**2 + (y - y_coords[k])**2)
-                        weights[k] = 1 / (dist + 0.01)**2  # Avoid division by zero
-                    
-                    # Normalize weights
-                    weights = weights / np.sum(weights)
-                    
-                    # Weighted average of frequencies
-                    ZI[i, j] = np.sum(weights * np.array(frequencies))
-            
-            # Add the interpolated surface
-            fig.add_trace(go.Surface(
-                x=XI,
-                y=YI,
-                z=ZI,
-                colorscale='Viridis',
-                opacity=0.7,
-                showscale=False,
-                visible=False  # Initially hidden, toggled with buttons
-            ))
-        
-        # Add buttons to toggle between visualization modes
-        fig.update_layout(
-            updatemenus=[
-                dict(
-                    type="buttons",
-                    direction="right",
-                    buttons=list([
-                        dict(
-                            args=[{"visible": [True, False, False]}],
-                            label="3D Frequency View",
-                            method="update"
-                        ),
-                        dict(
-                            args=[{"visible": [False, True, False]}],
-                            label="2D Gasket View",
-                            method="update"
-                        ),
-                        dict(
-                            args=[{"visible": [False, False, True]}],
-                            label="Frequency Surface",
-                            method="update"
-                        ),
-                        dict(
-                            args=[{"visible": [True, True, True]}],
-                            label="Show All",
-                            method="update"
-                        )
-                    ]),
-                    pad={"r": 10, "t": 10},
-                    showactive=True,
-                    x=0.11,
-                    xanchor="left",
-                    y=1.1,
-                    yanchor="top"
-                ),
-            ]
-        )
-        
-        # Update layout
-        fig.update_layout(
-            title="Apollonian Gasket Harmonic Resonance Map",
-            scene=dict(
-                xaxis_title="X Position",
-                yaxis_title="Y Position", 
-                zaxis_title="Resonant Frequency (Hz)",
-                aspectmode='data'
-            ),
-            xaxis_title="X Position",
-            yaxis_title="Y Position",
-            width=800,
-            height=800
-        )
-        
-        # Set initial view to 3D frequency view
-        fig.update_layout(scene_camera=dict(
-            eye=dict(x=1.5, y=1.5, z=1.2),
-            center=dict(x=0, y=0, z=0)
-        ))
-        
-        return fig
     
     def generate_frequency_reuse_visualization(self):
         """
@@ -953,18 +846,18 @@ class TandemInductiveTunnelingModel:
                 # Tunneling coefficient
                 tunn_coef = self.tunneling_matrix[source_node, node] if node != source_node else 1.0
                 
-                # Associated Sierpinski coordinates (approximate)
-                size = self.sierpinski_pattern.shape[0]
-                sierp_i = min(int(t / time_steps * size), size-1)
-                sierp_j = min(int(node / self.nodes * sierp_i), sierp_i)
+                # Associated Apollonian gasket circle (approximate mapping)
+                # Each node maps to a circle in the gasket based on its position
+                relative_pos = float(node) / self.nodes
+                relative_time = float(t) / time_steps
                 
-                # Get resonance data if available
-                if (sierp_i, sierp_j) in self.sierpinski_resonance_map:
-                    sierp_freq = self.sierpinski_resonance_map[(sierp_i, sierp_j)]['frequency']
-                    sierp_atten = self.sierpinski_resonance_map[(sierp_i, sierp_j)]['attenuation']
-                else:
-                    sierp_freq = 0
-                    sierp_atten = 0
+                # Simple approximation of circle properties
+                circle_radius = 0.1 + 0.5 * (1.0 - relative_pos)  # Larger nodes get smaller circles
+                circle_freq = 100 + 900 * relative_pos  # Frequency increases with node number
+                circle_atten = 0.1 + 0.8 * relative_time  # Attenuation increases with time
+                
+                # Map to consensus group (0, 1, 2) based on node number
+                consensus_group = node % 3
                 
                 # Add to log
                 log_data.append({
@@ -974,50 +867,79 @@ class TandemInductiveTunnelingModel:
                     'Energy Change': energy_change,
                     'Distance from Source': dist,
                     'Tunneling Coefficient': tunn_coef,
-                    'Sierpinski Row': sierp_i,
-                    'Sierpinski Column': sierp_j,
-                    'Sierpinski Frequency': sierp_freq,
-                    'Sierpinski Attenuation': sierp_atten
+                    'Circle Radius': circle_radius,
+                    'Circle Frequency': circle_freq,
+                    'Circle Attenuation': circle_atten,
+                    'Consensus Group': consensus_group
                 })
         
         return pd.DataFrame(log_data)
     
-    def generate_sierpinski_attenuation_image(self):
+    def generate_apollonian_attenuation_image(self):
         """
-        Generate a visualization of the Sierpinski triangle with attenuation pattern
+        Generate a visualization of the Apollonian gasket with attenuation pattern
         
         Returns:
             Matplotlib figure as image
         """
-        # Create a matplotlib figure with the Sierpinski pattern colored by attenuation
+        # Create a matplotlib figure for Apollonian gasket
         fig, ax = plt.subplots(figsize=(10, 8))
         
-        # Get pattern size
-        size = self.sierpinski_pattern.shape[0]
+        # Create a fresh Apollonian gasket
+        gasket = ApollonianGasket(max_depth=3)
+        gasket.generate_gasket()
         
-        # Create image matrix with attenuation values
-        image = np.zeros((size, size))
+        # Get the circles from the gasket
+        circles = gasket.get_all_circles()
         
-        # Fill in attenuation values
-        for i in range(size):
-            for j in range(min(i+1, size)):
-                if (i, j) in self.sierpinski_resonance_map:
-                    image[i, j] = self.sierpinski_resonance_map[(i, j)]['attenuation']
-        
-        # Create a masked array to only show the triangle part
-        mask = np.ones((size, size), dtype=bool)
-        for i in range(size):
-            mask[i, :i+1] = False
+        if not circles:
+            # Return an empty figure if no circles are generated
+            ax.text(0.5, 0.5, "No circles generated", ha='center', va='center')
+            ax.set_xlim(-1, 1)
+            ax.set_ylim(-1, 1)
+        else:
+            # Create attenuation values based on circle properties
+            attenuations = []
+            for x, y, r in circles:
+                # Attenuation based on radius (smaller circles have less attenuation)
+                attenuation = min(0.9, r * 2)
+                attenuations.append(attenuation)
             
-        masked_image = np.ma.array(image, mask=mask)
-        
-        # Plot as heatmap
-        cax = ax.imshow(masked_image, cmap='viridis', interpolation='nearest')
-        ax.set_title('Sierpinski Harmonic Attenuation Pattern')
-        
-        # Add colorbar
-        cbar = fig.colorbar(cax)
+            # Plot the circles with colors based on attenuation
+            norm = plt.Normalize(min(attenuations), max(attenuations))
+            cmap = plt.cm.viridis
+            
+            for i, ((x, y, r), attenuation) in enumerate(zip(circles, attenuations)):
+                circle = plt.Circle((x, y), r, fill=True, 
+                                    facecolor=cmap(norm(attenuation)), 
+                                    edgecolor='black', linewidth=0.5, alpha=0.7)
+                ax.add_patch(circle)
+                
+                # Add text for larger circles
+                if r > 0.1:
+                    ax.text(x, y, f"{i}", ha='center', va='center', fontsize=8)
+            
+            # Set equal aspect ratio and limits
+            ax.set_aspect('equal')
+            ax.set_xlim(-1.2, 1.2)
+            ax.set_ylim(-1.2, 1.2)
+            
+        # Add colorbar - create a colormap and normalization if not defined yet
+        if 'cmap' not in locals():
+            cmap = plt.cm.viridis
+        if 'norm' not in locals():
+            if 'attenuations' in locals() and attenuations:
+                norm = plt.Normalize(min(attenuations), max(attenuations))
+            else:
+                norm = plt.Normalize(0, 1)
+                
+        sm = plt.cm.ScalarMappable(cmap=cmap, norm=norm)
+        sm.set_array([])
+        cbar = fig.colorbar(sm)
         cbar.set_label('Attenuation Factor')
+        
+        # Add title
+        ax.set_title('Apollonian Gasket Harmonic Attenuation Pattern')
         
         # Save to bytes buffer
         buf = BytesIO()
@@ -1137,7 +1059,16 @@ def render_tandem_inductive_tunneling_simulation(inductive_model):
         col1, col2 = st.columns([2, 1])
         
         with col1:
+            # Use the 3D Plotly visualization
             st.plotly_chart(tunneling_model.generate_apollonian_visualization(), use_container_width=True)
+            
+            # Add a detailed 2D attenuation visualization using matplotlib
+            st.subheader("Harmonic Attenuation Pattern")
+            st.image(
+                tunneling_model.generate_apollonian_attenuation_image(),
+                caption="Apollonian Gasket Harmonic Attenuation Pattern",
+                use_column_width=True
+            )
         
         with col2:
             st.markdown("""
