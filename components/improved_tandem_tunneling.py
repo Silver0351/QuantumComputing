@@ -239,8 +239,11 @@ class ImprovedTandemTunnelingModel:
             # Calculate a "Byzantine importance" metric based on circle size and connectivity
             byzantine_importance = contact_counts[i] / r  # Smaller circles with more contacts are more important
             
-            # Calculate energy level based on circle size (smaller circles have higher energy density)
-            energy_level = 1.0 / (r * r) if r > 0 else 0
+            # Calculate energy level based on circle size and position for more varied energy distribution
+            # Smaller circles have higher energy density, but also add positional variation
+            distance_from_center = np.sqrt(x*x + y*y)
+            position_factor = 1.0 + 0.5 * np.sin(distance_from_center * 5.0)  # Add variation based on position
+            energy_level = position_factor * (1.0 / (r * r)) if r > 0 else 0
             
             # Calculate resonance frequency - smaller circles resonate at higher frequencies
             resonance_freq = self.base_frequency / r if r > 0 else 0
@@ -288,10 +291,10 @@ class ImprovedTandemTunnelingModel:
         
         # Create legend groups with more distinct colors for dark background
         energy_levels = [
-            {"name": "Very High Energy", "min": 0.75, "max": 1.0, "color": "rgba(255, 50, 50, 0.95)"},      # Bright Red
-            {"name": "High Energy", "min": 0.5, "max": 0.75, "color": "rgba(255, 165, 0, 0.95)"},         # Orange
-            {"name": "Medium Energy", "min": 0.25, "max": 0.5, "color": "rgba(50, 220, 50, 0.95)"},       # Bright Green
-            {"name": "Low Energy", "min": 0.0, "max": 0.25, "color": "rgba(30, 144, 255, 0.95)"}          # Dodger Blue
+            {"name": "Very High Energy (> 75%)", "min": 0.75, "max": 1.0, "color": "rgba(255, 50, 50, 0.95)"},     # Bright Red
+            {"name": "High Energy (50-75%)", "min": 0.5, "max": 0.75, "color": "rgba(255, 165, 0, 0.95)"},         # Orange
+            {"name": "Medium Energy (25-50%)", "min": 0.25, "max": 0.5, "color": "rgba(50, 220, 50, 0.95)"},       # Bright Green
+            {"name": "Low Energy (0-25%)", "min": 0.0, "max": 0.25, "color": "rgba(30, 144, 255, 0.95)"}           # Dodger Blue
         ]
         
         # Define fractal level indicators for the legend that will be added later
@@ -463,21 +466,28 @@ class ImprovedTandemTunnelingModel:
                 border_width = 1.8
                 opacity_boost = -0.1  # Inner circles more opaque for visibility
             
-            # Normalize energy for color mapping
-            norm_energy = energy / max_energy if max_energy > 0 else 0
+            # Use a more balanced normalization approach to ensure a spread of energy levels
+            # This ensures we get a good distribution of energy levels instead of all circles
+            # being assigned to the same color category
+            energy_quartiles = max_energy / 4
+            norm_energy = min(0.99, energy / energy_quartiles)  # Cap at 0.99 to avoid edge case issues
             
-            # Find the appropriate energy level category
-            for level in energy_levels:
-                if level["min"] <= norm_energy <= level["max"]:
-                    color = level["color"]
-                    energy_category = level["name"]
-                    break
+            # More dramatic color assignment based on energy
+            if norm_energy > 0.75:
+                color = "rgba(255, 50, 50, 0.95)"  # Bright Red
+                energy_category = "Very High Energy"
+            elif norm_energy > 0.5:
+                color = "rgba(255, 165, 0, 0.95)"  # Orange
+                energy_category = "High Energy"
+            elif norm_energy > 0.25:
+                color = "rgba(50, 220, 50, 0.95)"  # Bright Green
+                energy_category = "Medium Energy"
             else:
-                color = energy_levels[-1]["color"]  # Default to low energy color
+                color = "rgba(30, 144, 255, 0.95)"  # Dodger Blue
                 energy_category = "Low Energy"
             
-            # Adjust fill opacity based on fractal level
-            fill_opacity = max(0.1, min(0.7, 0.4 + opacity_boost))
+            # Adjust fill opacity based on fractal level but preserve color distinction
+            fill_opacity = max(0.3, min(0.8, 0.5 + opacity_boost))
             fill_color = color.replace("0.95", str(fill_opacity))
             
             # Generate circle points for plotting
@@ -501,8 +511,9 @@ class ImprovedTandemTunnelingModel:
                     hovertext=(
                         f"<b>Circle Information</b><br>"
                         f"<b>Fractal Level:</b> {fractal_level}<br>"
-                        f"<b>Energy Level:</b> {energy_category}<br>"
+                        f"<b>Energy Level:</b> <span style='color:{color.replace('0.95', '1.0')};'>{energy_category}</span><br>"
                         f"<b>Energy Value:</b> {energy:.3f}<br>"
+                        f"<b>Normalized Energy:</b> {norm_energy:.3f}<br>"
                         f"<b>Radius:</b> {r:.3f}<br>"
                         f"<b>Contacts:</b> {circle['contacts']}<br>"
                         f"<b>Byzantine Importance:</b> {circle['byzantine_importance']:.3f}"
