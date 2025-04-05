@@ -286,39 +286,30 @@ class ImprovedTandemTunnelingModel:
         # Create a colorscale for energy levels
         max_energy = max(circle['energy_level'] for circle in self.data['circles'])
         
-        # Add each circle to the visualization
-        for circle in self.data['circles']:
-            x, y, r = circle['x'], circle['y'], circle['radius']
-            energy = circle['energy_level']
-            
-            # Normalize energy for color mapping
-            norm_energy = energy / max_energy if max_energy > 0 else 0
-            
-            # Generate circle points for plotting
-            theta = np.linspace(0, 2*np.pi, 100)
-            circle_x = x + r * np.cos(theta)
-            circle_y = y + r * np.sin(theta)
-            
-            # Add the circle
+        # Create legend groups
+        energy_levels = [
+            {"name": "High Energy", "min": 0.75, "max": 1.0, "color": "rgba(255, 65, 54, 0.8)"},
+            {"name": "Medium-High Energy", "min": 0.5, "max": 0.75, "color": "rgba(255, 144, 14, 0.8)"},
+            {"name": "Medium Energy", "min": 0.25, "max": 0.5, "color": "rgba(44, 160, 44, 0.8)"},
+            {"name": "Low Energy", "min": 0.0, "max": 0.25, "color": "rgba(31, 119, 180, 0.8)"}
+        ]
+        
+        # Add legend items (invisible points with the right colors)
+        for level in energy_levels:
             fig.add_trace(
                 go.Scatter(
-                    x=circle_x, 
-                    y=circle_y,
-                    mode='lines',
-                    line=dict(
-                        color=px.colors.sample_colorscale('Viridis', [norm_energy])[0],
-                        width=2
-                    ),
-                    hoverinfo='text',
-                    hovertext=f"Radius: {r:.3f}<br>Energy: {energy:.3f}<br>Contacts: {circle['contacts']}<br>Byzantine Importance: {circle['byzantine_importance']:.3f}",
-                    showlegend=False
+                    x=[None],
+                    y=[None],
+                    mode='markers',
+                    marker=dict(size=10, color=level["color"]),
+                    name=level["name"],
+                    showlegend=True
                 )
             )
         
-        # Visualize key connections in the contact network
-        # Just show a subset of connections to avoid overcrowding
+        # Add connections first (so they appear under the circles)
         connections_shown = 0
-        max_connections = 50  # Limit the number of connections shown
+        max_connections = 75  # Increased for better visibility of network
         
         for connection in self.data['contact_network']:
             if connections_shown >= max_connections:
@@ -334,21 +325,123 @@ class ImprovedTandemTunnelingModel:
                     x=[x1, x2],
                     y=[y1, y2],
                     mode='lines',
-                    line=dict(color='rgba(100, 100, 100, 0.2)', width=1),
+                    line=dict(color='rgba(100, 100, 100, 0.3)', width=1),
+                    hoverinfo='skip',
                     showlegend=False
                 )
             )
             
             connections_shown += 1
+        
+        # Add each circle to the visualization
+        for circle in self.data['circles']:
+            x, y, r = circle['x'], circle['y'], circle['radius']
+            energy = circle['energy_level']
             
-        # Update layout
-        fig.update_xaxes(range=[-1.1, 1.1], showticklabels=False)
-        fig.update_yaxes(range=[-1.1, 1.1], showticklabels=False)
+            # Normalize energy for color mapping
+            norm_energy = energy / max_energy if max_energy > 0 else 0
+            
+            # Find the appropriate energy level category
+            for level in energy_levels:
+                if level["min"] <= norm_energy <= level["max"]:
+                    color = level["color"]
+                    energy_category = level["name"]
+                    break
+            else:
+                color = "rgba(31, 119, 180, 0.8)"  # Default color if not found
+                energy_category = "Unknown Energy"
+            
+            # Generate circle points for plotting
+            theta = np.linspace(0, 2*np.pi, 100)
+            circle_x = x + r * np.cos(theta)
+            circle_y = y + r * np.sin(theta)
+            
+            # Add the circle
+            fig.add_trace(
+                go.Scatter(
+                    x=circle_x, 
+                    y=circle_y,
+                    mode='lines',
+                    line=dict(
+                        color=color,
+                        width=2.5
+                    ),
+                    fill='toself',
+                    fillcolor=color.replace("0.8", "0.3"),  # Lighter fill
+                    hoverinfo='text',
+                    hovertext=(
+                        f"<b>Circle Information</b><br>"
+                        f"<b>Energy Level:</b> {energy_category}<br>"
+                        f"<b>Energy Value:</b> {energy:.3f}<br>"
+                        f"<b>Radius:</b> {r:.3f}<br>"
+                        f"<b>Contacts:</b> {circle['contacts']}<br>"
+                        f"<b>Byzantine Importance:</b> {circle['byzantine_importance']:.3f}"
+                    ),
+                    showlegend=False
+                )
+            )
+            
+        # Update layout with a more professional look
+        fig.update_xaxes(
+            range=[-1.2, 1.2], 
+            showticklabels=False, 
+            showgrid=False, 
+            zeroline=False
+        )
+        fig.update_yaxes(
+            range=[-1.2, 1.2], 
+            showticklabels=False,
+            showgrid=False, 
+            zeroline=False,
+            scaleanchor="x",
+            scaleratio=1
+        )
         fig.update_layout(
-            title="Apollonian Gasket Inductive Tunneling Network",
-            height=600,
-            width=800,
-            plot_bgcolor='rgba(240, 240, 240, 0.8)'
+            title={
+                'text': "Apollonian Gasket Network Structure",
+                'y':0.95,
+                'x':0.5,
+                'xanchor': 'center',
+                'yanchor': 'top',
+                'font': dict(size=24)
+            },
+            height=650,
+            width=850,
+            plot_bgcolor='rgba(240, 240, 248, 0.95)',
+            paper_bgcolor='rgba(255, 255, 255, 1)',
+            legend=dict(
+                title="Energy Levels",
+                orientation="h",
+                yanchor="bottom",
+                y=-0.15,
+                xanchor="center",
+                x=0.5,
+                bgcolor="rgba(255, 255, 255, 0.8)",
+                bordercolor="rgba(0, 0, 0, 0.3)",
+                borderwidth=1
+            ),
+            hoverlabel=dict(
+                bgcolor="white",
+                font_size=14,
+                font_family="Arial"
+            ),
+            margin=dict(l=20, r=20, t=80, b=80)
+        )
+        
+        # Add an annotation explaining the visualization
+        fig.add_annotation(
+            x=0,
+            y=-1.05,
+            xref="paper",
+            yref="paper",
+            text="Circle size represents resonance scale; color indicates energy level",
+            showarrow=False,
+            font=dict(size=12),
+            bordercolor="rgba(0, 0, 0, 0.3)",
+            borderwidth=1,
+            borderpad=4,
+            bgcolor="rgba(255, 255, 255, 0.7)",
+            opacity=0.8
         )
         
         return fig
@@ -368,10 +461,28 @@ class ImprovedTandemTunnelingModel:
             
         if fig is None:
             fig = go.Figure()
+        
+        # Create legend items for node roles
+        role_colors = {
+            "Coordinator Node": "rgba(0, 200, 0, 0.8)",
+            "Honest Participant": "rgba(0, 100, 200, 0.8)",
+            "Potentially Faulty Node": "rgba(200, 0, 0, 0.8)"
+        }
+        
+        # Add legend items
+        for role, color in role_colors.items():
+            fig.add_trace(
+                go.Scatter(
+                    x=[None],
+                    y=[None],
+                    mode='markers',
+                    marker=dict(size=10, color=color),
+                    name=role,
+                    showlegend=True
+                )
+            )
             
         # Create a simulation of Byzantine consensus
-        # We'll simulate a scenario where some nodes are faulty
-        
         # Identify circles based on Byzantine importance
         circles = self.data['circles']
         byzantine_importance = [c['byzantine_importance'] for c in circles]
@@ -391,19 +502,58 @@ class ImprovedTandemTunnelingModel:
         faulty_indices = set(sorted_indices[-faulty_count:])
         honest_indices = set(range(n_circles)) - coordinator_indices - faulty_indices
         
+        # First add lines showing consensus connections between nodes
+        # Connect coordinators to honest nodes, and honest nodes to each other
+        for i in range(n_circles):
+            if i in coordinator_indices or i in honest_indices:
+                circle_i = circles[i]
+                xi, yi = circle_i['x'], circle_i['y']
+                
+                for j in range(n_circles):
+                    if j != i and (j in coordinator_indices or j in honest_indices):
+                        circle_j = circles[j]
+                        xj, yj = circle_j['x'], circle_j['y']
+                        
+                        # Calculate connection likelihood based on Byzantine importance
+                        importance_i = circle_i['byzantine_importance']
+                        importance_j = circle_j['byzantine_importance']
+                        
+                        # Only show connections between important nodes
+                        if importance_i * importance_j > 0.2:
+                            # Higher importance = more solid line
+                            opacity = min(0.7, importance_i * importance_j * 2) 
+                            
+                            fig.add_trace(
+                                go.Scatter(
+                                    x=[xi, xj],
+                                    y=[yi, yj],
+                                    mode='lines',
+                                    line=dict(
+                                        color='rgba(100, 200, 100, {})'.format(opacity),
+                                        width=1.5,
+                                        dash='dot' if j in honest_indices and i in honest_indices else 'solid'
+                                    ),
+                                    hoverinfo='skip',
+                                    showlegend=False
+                                )
+                            )
+        
         # Visualize the circles with their roles
         for i, circle in enumerate(circles):
             x, y, r = circle['x'], circle['y'], circle['radius']
             
             # Determine the circle's role
             if i in coordinator_indices:
-                color = 'rgba(0, 200, 0, 0.7)'  # Green for coordinators
-                role = "Coordinator"
+                color = role_colors["Coordinator Node"]
+                fill_color = color.replace("0.8", "0.3")
+                role = "Coordinator Node"
             elif i in faulty_indices:
-                color = 'rgba(200, 0, 0, 0.7)'  # Red for faulty nodes
-                role = "Potentially Faulty"
+                color = role_colors["Potentially Faulty Node"]
+                fill_color = color.replace("0.8", "0.3")
+                role = "Potentially Faulty Node"
             else:
-                color = 'rgba(0, 100, 200, 0.7)'  # Blue for honest nodes
+                color = role_colors["Honest Participant"]
+                fill_color = color.replace("0.8", "0.3")
                 role = "Honest Participant"
             
             # Generate circle points for plotting
@@ -417,21 +567,81 @@ class ImprovedTandemTunnelingModel:
                     x=circle_x, 
                     y=circle_y,
                     mode='lines',
-                    line=dict(color=color, width=2),
+                    line=dict(color=color, width=2.5),
+                    fill='toself',
+                    fillcolor=fill_color,
                     hoverinfo='text',
-                    hovertext=f"Role: {role}<br>Byzantine Importance: {circle['byzantine_importance']:.3f}<br>Contacts: {circle['contacts']}",
+                    hovertext=(
+                        f"<b>{role}</b><br>"
+                        f"<b>Byzantine Importance:</b> {circle['byzantine_importance']:.3f}<br>"
+                        f"<b>Contacts:</b> {circle['contacts']}<br>"
+                        f"<b>Consensus Weight:</b> {(1.0 if i in coordinator_indices else 0.5 if i in honest_indices else 0.0):.1f}"
+                    ),
                     showlegend=False
                 )
             )
         
-        # Update layout
-        fig.update_xaxes(range=[-1.1, 1.1], showticklabels=False)
-        fig.update_yaxes(range=[-1.1, 1.1], showticklabels=False)
+        # Update layout with a more professional look
+        fig.update_xaxes(
+            range=[-1.2, 1.2], 
+            showticklabels=False, 
+            showgrid=False, 
+            zeroline=False
+        )
+        fig.update_yaxes(
+            range=[-1.2, 1.2], 
+            showticklabels=False,
+            showgrid=False, 
+            zeroline=False,
+            scaleanchor="x",
+            scaleratio=1
+        )
         fig.update_layout(
-            title="Byzantine Consensus Simulation in Apollonian Network",
-            height=600,
-            width=800,
-            plot_bgcolor='rgba(240, 240, 240, 0.8)'
+            title={
+                'text': "Byzantine Consensus Simulation",
+                'y':0.95,
+                'x':0.5,
+                'xanchor': 'center',
+                'yanchor': 'top',
+                'font': dict(size=24)
+            },
+            height=650,
+            width=850,
+            plot_bgcolor='rgba(240, 240, 248, 0.95)',
+            paper_bgcolor='rgba(255, 255, 255, 1)',
+            legend=dict(
+                title="Node Roles",
+                orientation="h",
+                yanchor="bottom",
+                y=-0.15,
+                xanchor="center",
+                x=0.5,
+                bgcolor="rgba(255, 255, 255, 0.8)",
+                bordercolor="rgba(0, 0, 0, 0.3)",
+                borderwidth=1
+            ),
+            hoverlabel=dict(
+                bgcolor="white",
+                font_size=14,
+                font_family="Arial"
+            ),
+            margin=dict(l=20, r=20, t=80, b=80)
+        )
+        
+        # Add an annotation explaining the visualization
+        fig.add_annotation(
+            x=0,
+            y=-1.05,
+            xref="paper",
+            yref="paper",
+            text="Green lines show consensus connections; dotted lines indicate secondary consensus paths",
+            showarrow=False,
+            font=dict(size=12),
+            bordercolor="rgba(0, 0, 0, 0.3)",
+            borderwidth=1,
+            borderpad=4,
+            bgcolor="rgba(255, 255, 255, 0.7)",
+            opacity=0.8
         )
         
         return fig
@@ -451,6 +661,27 @@ class ImprovedTandemTunnelingModel:
             
         if fig is None:
             fig = go.Figure()
+        
+        # Create legend items for energy levels
+        energy_levels = [
+            {"name": "High Energy Transfer", "min": 0.75, "max": 1.0, "color": "rgba(255, 0, 102, 0.8)"},
+            {"name": "Medium-High Energy", "min": 0.5, "max": 0.75, "color": "rgba(255, 51, 0, 0.8)"},
+            {"name": "Medium Energy", "min": 0.25, "max": 0.5, "color": "rgba(255, 153, 0, 0.8)"},
+            {"name": "Low Energy", "min": 0.0, "max": 0.25, "color": "rgba(153, 51, 255, 0.8)"}
+        ]
+        
+        # Add legend items
+        for level in energy_levels:
+            fig.add_trace(
+                go.Scatter(
+                    x=[None],
+                    y=[None],
+                    mode='markers',
+                    marker=dict(size=10, color=level["color"]),
+                    name=level["name"],
+                    showlegend=True
+                )
+            )
             
         # Create a simulation of energy transfer through the network
         # We'll use the coupling matrix to model energy flow
@@ -498,6 +729,49 @@ class ImprovedTandemTunnelingModel:
         final_energy = energy_history[-1]
         max_energy = max(final_energy) if max(final_energy) > 0 else 1.0
         
+        # Visualize energy transfer paths first (under the circles)
+        for i in range(len(circles)):
+            for j in range(i+1, len(circles)):
+                # Calculate energy transfer strength between these nodes
+                transfer_strength = normalized_matrix[i, j] + normalized_matrix[j, i]
+                
+                # Only show significant transfers
+                if transfer_strength > 0.1:
+                    ci = circles[i]
+                    cj = circles[j]
+                    xi, yi = ci['x'], ci['y']
+                    xj, yj = cj['x'], cj['y']
+                    
+                    # Line thickness based on transfer strength
+                    width = 1 + 3 * transfer_strength
+                    
+                    # Energy flow color based on total energy in the channel
+                    e_i_to_j = energy_history[-1][i] * normalized_matrix[i, j]
+                    e_j_to_i = energy_history[-1][j] * normalized_matrix[j, i]
+                    total_energy = e_i_to_j + e_j_to_i
+                    
+                    # Normalize for color scale
+                    norm_energy = min(1.0, total_energy * 5)
+                    
+                    # Gradient color for transfer
+                    color = px.colors.sample_colorscale('inferno', [norm_energy])[0]
+                    
+                    # Draw connection line
+                    fig.add_trace(
+                        go.Scatter(
+                            x=[xi, xj],
+                            y=[yi, yj],
+                            mode='lines',
+                            line=dict(
+                                color=color,
+                                width=width
+                            ),
+                            hoverinfo='text',
+                            hovertext=f"Energy Transfer: {total_energy:.4f}<br>Strength: {transfer_strength:.3f}",
+                            showlegend=False
+                        )
+                    )
+        
         # Visualize the circles with their final energy levels
         for i, circle in enumerate(circles):
             x, y, r = circle['x'], circle['y'], circle['radius']
@@ -505,8 +779,15 @@ class ImprovedTandemTunnelingModel:
             # Normalize energy for color mapping
             norm_energy = final_energy[i] / max_energy
             
-            # Map energy to a color
-            color = px.colors.sample_colorscale('Plasma', [norm_energy])[0]
+            # Find the appropriate energy level category
+            for level in energy_levels:
+                if level["min"] <= norm_energy <= level["max"]:
+                    color = level["color"]
+                    energy_category = level["name"]
+                    break
+            else:
+                color = energy_levels[-1]["color"]  # Default to low energy
+                energy_category = energy_levels[-1]["name"]
             
             # Generate circle points for plotting
             theta = np.linspace(0, 2*np.pi, 100)
@@ -519,21 +800,104 @@ class ImprovedTandemTunnelingModel:
                     x=circle_x, 
                     y=circle_y,
                     mode='lines',
-                    line=dict(color=color, width=2),
+                    line=dict(color=color, width=2.5),
+                    fill='toself',
+                    fillcolor=color.replace("0.8", "0.3"),
                     hoverinfo='text',
-                    hovertext=f"Energy: {final_energy[i]:.3f}<br>Normalized: {norm_energy:.3f}",
+                    hovertext=(
+                        f"<b>{energy_category}</b><br>"
+                        f"<b>Energy Value:</b> {final_energy[i]:.4f}<br>"
+                        f"<b>Normalized Energy:</b> {norm_energy:.3f}<br>"
+                        f"<b>Initial Energy:</b> {(1.0 if i == start_idx else 0.0)}<br>"
+                        f"<b>Radius:</b> {r:.3f}"
+                    ),
                     showlegend=False
                 )
             )
         
-        # Update layout
-        fig.update_xaxes(range=[-1.1, 1.1], showticklabels=False)
-        fig.update_yaxes(range=[-1.1, 1.1], showticklabels=False)
+        # Mark the starting energy point
+        start_circle = circles[start_idx]
+        fig.add_trace(
+            go.Scatter(
+                x=[start_circle['x']],
+                y=[start_circle['y']],
+                mode='markers',
+                marker=dict(
+                    symbol='star',
+                    size=18,
+                    color='yellow',
+                    line=dict(
+                        color='black',
+                        width=1
+                    )
+                ),
+                name="Energy Source",
+                hoverinfo='text',
+                hovertext="Initial Energy Source"
+            )
+        )
+        
+        # Update layout with a more professional look
+        fig.update_xaxes(
+            range=[-1.2, 1.2], 
+            showticklabels=False, 
+            showgrid=False, 
+            zeroline=False
+        )
+        fig.update_yaxes(
+            range=[-1.2, 1.2], 
+            showticklabels=False,
+            showgrid=False, 
+            zeroline=False,
+            scaleanchor="x",
+            scaleratio=1
+        )
         fig.update_layout(
-            title="Energy Transfer in Apollonian Inductive Network",
-            height=600,
-            width=800,
-            plot_bgcolor='rgba(240, 240, 240, 0.8)'
+            title={
+                'text': "Energy Transfer Simulation",
+                'y':0.95,
+                'x':0.5,
+                'xanchor': 'center',
+                'yanchor': 'top',
+                'font': dict(size=24)
+            },
+            height=650,
+            width=850,
+            plot_bgcolor='rgba(240, 240, 248, 0.95)',
+            paper_bgcolor='rgba(255, 255, 255, 1)',
+            legend=dict(
+                title="Energy Levels",
+                orientation="h",
+                yanchor="bottom",
+                y=-0.15,
+                xanchor="center",
+                x=0.5,
+                bgcolor="rgba(255, 255, 255, 0.8)",
+                bordercolor="rgba(0, 0, 0, 0.3)",
+                borderwidth=1
+            ),
+            hoverlabel=dict(
+                bgcolor="white",
+                font_size=14,
+                font_family="Arial"
+            ),
+            margin=dict(l=20, r=20, t=80, b=80)
+        )
+        
+        # Add an annotation explaining the visualization
+        fig.add_annotation(
+            x=0,
+            y=-1.05,
+            xref="paper",
+            yref="paper",
+            text="Line brightness shows energy transfer strength; star indicates initial energy source",
+            showarrow=False,
+            font=dict(size=12),
+            bordercolor="rgba(0, 0, 0, 0.3)",
+            borderwidth=1,
+            borderpad=4,
+            bgcolor="rgba(255, 255, 255, 0.7)",
+            opacity=0.8
         )
         
         return fig
