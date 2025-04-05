@@ -283,60 +283,183 @@ class ImprovedTandemTunnelingModel:
         if fig is None:
             fig = go.Figure()
         
-        # Create a colorscale for energy levels
+        # Create a colorscale for energy levels with higher contrast
         max_energy = max(circle['energy_level'] for circle in self.data['circles'])
         
-        # Create legend groups
+        # Create legend groups with more distinct colors
         energy_levels = [
-            {"name": "High Energy", "min": 0.75, "max": 1.0, "color": "rgba(255, 65, 54, 0.8)"},
-            {"name": "Medium-High Energy", "min": 0.5, "max": 0.75, "color": "rgba(255, 144, 14, 0.8)"},
-            {"name": "Medium Energy", "min": 0.25, "max": 0.5, "color": "rgba(44, 160, 44, 0.8)"},
-            {"name": "Low Energy", "min": 0.0, "max": 0.25, "color": "rgba(31, 119, 180, 0.8)"}
+            {"name": "High Energy", "min": 0.75, "max": 1.0, "color": "rgba(220, 20, 60, 0.95)"},  # Crimson
+            {"name": "Medium-High Energy", "min": 0.5, "max": 0.75, "color": "rgba(255, 140, 0, 0.95)"},  # Dark Orange
+            {"name": "Medium Energy", "min": 0.25, "max": 0.5, "color": "rgba(0, 128, 0, 0.95)"},  # Green
+            {"name": "Low Energy", "min": 0.0, "max": 0.25, "color": "rgba(0, 0, 205, 0.95)"}  # Medium Blue
         ]
         
-        # Add legend items (invisible points with the right colors)
+        # Add legend items
         for level in energy_levels:
             fig.add_trace(
                 go.Scatter(
                     x=[None],
                     y=[None],
                     mode='markers',
-                    marker=dict(size=10, color=level["color"]),
+                    marker=dict(size=12, color=level["color"]),
                     name=level["name"],
                     showlegend=True
                 )
             )
         
-        # Add connections first (so they appear under the circles)
-        connections_shown = 0
-        max_connections = 75  # Increased for better visibility of network
+        # Add fractal level indicator to legend
+        fractal_levels = [
+            {"name": "Level 1 (Outer)", "color": "rgba(100, 100, 100, 0.9)", "size": 14},
+            {"name": "Level 2", "color": "rgba(100, 100, 100, 0.9)", "size": 10},
+            {"name": "Level 3 (Inner)", "color": "rgba(100, 100, 100, 0.9)", "size": 6}
+        ]
         
-        for connection in self.data['contact_network']:
-            if connections_shown >= max_connections:
-                break
-                
-            c1, c2 = connection
-            x1, y1, _ = c1
-            x2, y2, _ = c2
-            
-            # Add a line connecting the circle centers
+        # Add fractal level legend
+        for level in fractal_levels:
             fig.add_trace(
                 go.Scatter(
-                    x=[x1, x2],
-                    y=[y1, y2],
+                    x=[None],
+                    y=[None],
+                    mode='markers',
+                    marker=dict(
+                        size=level["size"], 
+                        color="white",
+                        line=dict(color=level["color"], width=2)
+                    ),
+                    name=level["name"],
+                    showlegend=True,
+                    legendgroup="fractal_levels"
+                )
+            )
+            
+        # First draw a background grid to highlight the fractal nature
+        theta = np.linspace(0, 2*np.pi, 361)  # 1-degree intervals
+        for radius in [0.25, 0.5, 0.75, 1.0]:
+            grid_x = radius * np.cos(theta)
+            grid_y = radius * np.sin(theta)
+            
+            fig.add_trace(
+                go.Scatter(
+                    x=grid_x,
+                    y=grid_y,
                     mode='lines',
-                    line=dict(color='rgba(100, 100, 100, 0.3)', width=1),
+                    line=dict(
+                        color='rgba(200, 200, 220, 0.3)',
+                        width=1,
+                        dash='dot'
+                    ),
                     hoverinfo='skip',
                     showlegend=False
                 )
             )
-            
-            connections_shown += 1
         
-        # Add each circle to the visualization
-        for circle in self.data['circles']:
+        # Add radial grid lines
+        for angle in np.linspace(0, 2*np.pi, 13)[:-1]:  # 30-degree intervals, excluding duplicate
+            x_line = [0, np.cos(angle)]
+            y_line = [0, np.sin(angle)]
+            
+            fig.add_trace(
+                go.Scatter(
+                    x=x_line,
+                    y=y_line,
+                    mode='lines',
+                    line=dict(
+                        color='rgba(200, 200, 220, 0.3)',
+                        width=1,
+                        dash='dot'
+                    ),
+                    hoverinfo='skip',
+                    showlegend=False
+                )
+            )
+                
+        # Sort circles by radius (largest first) to ensure proper layering for fractal visualization
+        sorted_circles = sorted(self.data['circles'], key=lambda c: c['radius'], reverse=True)
+        
+        # Group circles by fractal level (approximated by radius)
+        max_radius = max(c['radius'] for c in sorted_circles)
+        
+        # Define fractal level thresholds
+        level_thresholds = [0.6 * max_radius, 0.25 * max_radius]
+        
+        # Prepare connections with enhanced styling
+        connections_by_level = {
+            "primary": [],   # Large-to-large circle connections
+            "secondary": [], # Large-to-medium circle connections
+            "tertiary": []   # Medium/small circle connections
+        }
+        
+        # Organize connections by level
+        for connection in self.data['contact_network']:
+            c1, c2 = connection
+            r1 = c1[2]  # Radius of first circle
+            r2 = c2[2]  # Radius of second circle
+            
+            # Categorize connection based on circle sizes
+            if r1 > level_thresholds[0] and r2 > level_thresholds[0]:
+                connections_by_level["primary"].append(connection)
+            elif r1 > level_thresholds[1] or r2 > level_thresholds[1]:
+                connections_by_level["secondary"].append(connection)
+            else:
+                connections_by_level["tertiary"].append(connection)
+        
+        # Draw connections with level-appropriate styling
+        connection_styles = {
+            "primary": {"color": "rgba(100, 100, 100, 0.5)", "width": 1.8},
+            "secondary": {"color": "rgba(100, 100, 100, 0.35)", "width": 1.3},
+            "tertiary": {"color": "rgba(100, 100, 100, 0.2)", "width": 0.8}
+        }
+        
+        # Set max connections per level to avoid clutter but still show fractal structure
+        max_connections = {
+            "primary": 20,   # Show most major connections
+            "secondary": 40,  # Show good portion of medium connections
+            "tertiary": 60   # Show some fine details
+        }
+        
+        # Draw connections by level
+        for level, connections in connections_by_level.items():
+            # Limit number of connections per level
+            connections = connections[:max_connections[level]]
+            
+            for connection in connections:
+                c1, c2 = connection
+                x1, y1, _ = c1
+                x2, y2, _ = c2
+                
+                # Add a line connecting the circle centers
+                fig.add_trace(
+                    go.Scatter(
+                        x=[x1, x2],
+                        y=[y1, y2],
+                        mode='lines',
+                        line=dict(
+                            color=connection_styles[level]["color"],
+                            width=connection_styles[level]["width"]
+                        ),
+                        hoverinfo='skip',
+                        showlegend=False
+                    )
+                )
+        
+        # Add each circle to the visualization with fractal level styling
+        for circle in sorted_circles:
             x, y, r = circle['x'], circle['y'], circle['radius']
             energy = circle['energy_level']
+            
+            # Determine fractal level based on radius
+            if r > level_thresholds[0]:
+                fractal_level = 1  # Outer (largest) level
+                border_width = 2.6
+                opacity_boost = 0.1  # Outer circles more transparent to see inner structure
+            elif r > level_thresholds[1]:
+                fractal_level = 2  # Middle level
+                border_width = 2.2
+                opacity_boost = 0.0  # Standard opacity
+            else:
+                fractal_level = 3  # Inner (smallest) level
+                border_width = 1.8
+                opacity_boost = -0.1  # Inner circles more opaque for visibility
             
             # Normalize energy for color mapping
             norm_energy = energy / max_energy if max_energy > 0 else 0
@@ -348,15 +471,19 @@ class ImprovedTandemTunnelingModel:
                     energy_category = level["name"]
                     break
             else:
-                color = "rgba(31, 119, 180, 0.8)"  # Default color if not found
-                energy_category = "Unknown Energy"
+                color = energy_levels[-1]["color"]  # Default to low energy color
+                energy_category = "Low Energy"
+            
+            # Adjust fill opacity based on fractal level
+            fill_opacity = max(0.1, min(0.7, 0.4 + opacity_boost))
+            fill_color = color.replace("0.95", str(fill_opacity))
             
             # Generate circle points for plotting
             theta = np.linspace(0, 2*np.pi, 100)
             circle_x = x + r * np.cos(theta)
             circle_y = y + r * np.sin(theta)
             
-            # Add the circle
+            # Add the circle with enhanced styling
             fig.add_trace(
                 go.Scatter(
                     x=circle_x, 
@@ -364,13 +491,14 @@ class ImprovedTandemTunnelingModel:
                     mode='lines',
                     line=dict(
                         color=color,
-                        width=2.5
+                        width=border_width
                     ),
                     fill='toself',
-                    fillcolor=color.replace("0.8", "0.3"),  # Lighter fill
+                    fillcolor=fill_color,
                     hoverinfo='text',
                     hovertext=(
                         f"<b>Circle Information</b><br>"
+                        f"<b>Fractal Level:</b> {fractal_level}<br>"
                         f"<b>Energy Level:</b> {energy_category}<br>"
                         f"<b>Energy Value:</b> {energy:.3f}<br>"
                         f"<b>Radius:</b> {r:.3f}<br>"
@@ -380,16 +508,39 @@ class ImprovedTandemTunnelingModel:
                     showlegend=False
                 )
             )
+        
+        # Add coordinate axes for reference
+        fig.add_trace(
+            go.Scatter(
+                x=[-1.05, 1.05],
+                y=[0, 0],
+                mode='lines',
+                line=dict(color='rgba(50, 50, 50, 0.4)', width=1, dash='dash'),
+                hoverinfo='skip',
+                showlegend=False
+            )
+        )
+        
+        fig.add_trace(
+            go.Scatter(
+                x=[0, 0],
+                y=[-1.05, 1.05],
+                mode='lines',
+                line=dict(color='rgba(50, 50, 50, 0.4)', width=1, dash='dash'),
+                hoverinfo='skip',
+                showlegend=False
+            )
+        )
             
-        # Update layout with a more professional look
+        # Update layout with enhanced styling
         fig.update_xaxes(
-            range=[-1.2, 1.2], 
+            range=[-1.25, 1.25], 
             showticklabels=False, 
             showgrid=False, 
             zeroline=False
         )
         fig.update_yaxes(
-            range=[-1.2, 1.2], 
+            range=[-1.25, 1.25], 
             showticklabels=False,
             showgrid=False, 
             zeroline=False,
@@ -398,50 +549,70 @@ class ImprovedTandemTunnelingModel:
         )
         fig.update_layout(
             title={
-                'text': "Apollonian Gasket Network Structure",
-                'y':0.95,
+                'text': "Apollonian Gasket Fractal Network",
+                'y':0.98,
                 'x':0.5,
                 'xanchor': 'center',
                 'yanchor': 'top',
                 'font': dict(size=24)
             },
-            height=650,
-            width=850,
-            plot_bgcolor='rgba(240, 240, 248, 0.95)',
+            height=675,
+            width=880,
+            plot_bgcolor='rgba(240, 245, 250, 1)',  # Slightly bluer background
             paper_bgcolor='rgba(255, 255, 255, 1)',
             legend=dict(
-                title="Energy Levels",
+                title=dict(text="<b>Visualization Legend</b>", font=dict(size=14)),
                 orientation="h",
                 yanchor="bottom",
-                y=-0.15,
+                y=-0.2,
                 xanchor="center",
                 x=0.5,
-                bgcolor="rgba(255, 255, 255, 0.8)",
+                bgcolor="rgba(255, 255, 255, 0.9)",
                 bordercolor="rgba(0, 0, 0, 0.3)",
-                borderwidth=1
+                borderwidth=1,
+                groupclick="toggleitem",
+                font=dict(size=11)
             ),
             hoverlabel=dict(
                 bgcolor="white",
                 font_size=14,
-                font_family="Arial"
+                font_family="Arial",
+                bordercolor="rgba(0, 0, 0, 0.3)"
             ),
-            margin=dict(l=20, r=20, t=80, b=80)
+            margin=dict(l=20, r=20, t=90, b=90)
         )
         
-        # Add an annotation explaining the visualization
+        # Add annotations explaining the fractal structure and energy distribution
         fig.add_annotation(
-            x=0,
-            y=-1.05,
+            x=-0.5,
+            y=-1.1,
             xref="paper",
-            yref="paper",
-            text="Circle size represents resonance scale; color indicates energy level",
+            yref="paper", 
+            text="<b>Fractal Properties:</b> Perfect space-filling, multi-scale resonance, natural redundancy",
             showarrow=False,
-            font=dict(size=12),
+            font=dict(size=12, color="rgba(50, 50, 50, 1)"),
             bordercolor="rgba(0, 0, 0, 0.3)",
             borderwidth=1,
             borderpad=4,
             bgcolor="rgba(255, 255, 255, 0.7)",
-            opacity=0.8
+            opacity=0.9,
+            align="left"
+        )
+        
+        fig.add_annotation(
+            x=0.5,
+            y=-1.1,
+            xref="paper",
+            yref="paper",
+            text="<b>Energy Distribution:</b> Smaller circles have higher energy density, with fractal scaling",
+            showarrow=False,
+            font=dict(size=12, color="rgba(50, 50, 50, 1)"),
+            bordercolor="rgba(0, 0, 0, 0.3)",
+            borderwidth=1,
+            borderpad=4,
+            bgcolor="rgba(255, 255, 255, 0.7)",
+            opacity=0.9,
+            align="right"
         )
         
         return fig
@@ -462,23 +633,70 @@ class ImprovedTandemTunnelingModel:
         if fig is None:
             fig = go.Figure()
         
-        # Create legend items for node roles
+        # Create legend items for node roles with improved contrast
         role_colors = {
-            "Coordinator Node": "rgba(0, 200, 0, 0.8)",
-            "Honest Participant": "rgba(0, 100, 200, 0.8)",
-            "Potentially Faulty Node": "rgba(200, 0, 0, 0.8)"
+            "Coordinator Node": "rgba(0, 180, 0, 1.0)",          # Vivid green
+            "Honest Participant": "rgba(30, 100, 220, 1.0)",     # Strong blue
+            "Potentially Faulty Node": "rgba(220, 20, 60, 1.0)"  # Crimson red
         }
         
-        # Add legend items
+        # Add legend items for node types
         for role, color in role_colors.items():
             fig.add_trace(
                 go.Scatter(
                     x=[None],
                     y=[None],
                     mode='markers',
-                    marker=dict(size=10, color=color),
+                    marker=dict(size=12, color=color),
                     name=role,
-                    showlegend=True
+                    showlegend=True,
+                    legendgroup="nodes"
+                )
+            )
+        
+        # Add legend items for connection types
+        connection_types = [
+            {"name": "Primary Consensus", "color": "rgba(0, 160, 0, 0.9)", "width": 2, "dash": "solid"},
+            {"name": "Secondary Consensus", "color": "rgba(0, 160, 0, 0.7)", "width": 1.5, "dash": "dash"},
+            {"name": "Fault Detection", "color": "rgba(200, 50, 50, 0.8)", "width": 1.5, "dash": "dot"}
+        ]
+        
+        # Add connection type legend
+        for conn in connection_types:
+            fig.add_trace(
+                go.Scatter(
+                    x=[None],
+                    y=[None],
+                    mode='lines',
+                    line=dict(
+                        color=conn["color"],
+                        width=conn["width"],
+                        dash=conn["dash"]
+                    ),
+                    name=conn["name"],
+                    showlegend=True,
+                    legendgroup="connections"
+                )
+            )
+            
+        # First draw a background grid to highlight the fractal nature
+        theta = np.linspace(0, 2*np.pi, 361)  # 1-degree intervals
+        for radius in [0.25, 0.5, 0.75, 1.0]:
+            grid_x = radius * np.cos(theta)
+            grid_y = radius * np.sin(theta)
+            
+            fig.add_trace(
+                go.Scatter(
+                    x=grid_x,
+                    y=grid_y,
+                    mode='lines',
+                    line=dict(
+                        color='rgba(200, 200, 220, 0.2)',
+                        width=1,
+                        dash='dot'
+                    ),
+                    hoverinfo='skip',
+                    showlegend=False
                 )
             )
             
@@ -502,94 +720,258 @@ class ImprovedTandemTunnelingModel:
         faulty_indices = set(sorted_indices[-faulty_count:])
         honest_indices = set(range(n_circles)) - coordinator_indices - faulty_indices
         
-        # First add lines showing consensus connections between nodes
-        # Connect coordinators to honest nodes, and honest nodes to each other
-        for i in range(n_circles):
-            if i in coordinator_indices or i in honest_indices:
-                circle_i = circles[i]
-                xi, yi = circle_i['x'], circle_i['y']
+        # Group circles by fractal level (approximated by radius)
+        sorted_circles = sorted(circles, key=lambda c: c['radius'], reverse=True)
+        max_radius = max(c['radius'] for c in sorted_circles)
+        
+        # Define fractal level thresholds
+        level_thresholds = [0.6 * max_radius, 0.25 * max_radius]
+        
+        # Map each circle to its fractal level
+        circle_levels = {}
+        for i, circle in enumerate(circles):
+            r = circle['radius']
+            if r > level_thresholds[0]:
+                circle_levels[i] = 1  # Outer (largest) level
+            elif r > level_thresholds[1]:
+                circle_levels[i] = 2  # Middle level
+            else:
+                circle_levels[i] = 3  # Inner (smallest) level
+        
+        # First add detection connections from honest to faulty nodes
+        for i in honest_indices:
+            circle_i = circles[i]
+            xi, yi = circle_i['x'], circle_i['y']
+            
+            for j in faulty_indices:
+                circle_j = circles[j]
+                xj, yj = circle_j['x'], circle_j['y']
                 
-                for j in range(n_circles):
-                    if j != i and (j in coordinator_indices or j in honest_indices):
-                        circle_j = circles[j]
-                        xj, yj = circle_j['x'], circle_j['y']
+                # Only connect if they're on the same fractal level or adjacent levels
+                if abs(circle_levels[i] - circle_levels[j]) <= 1:
+                    # Calculate distance to determine if they should be connected
+                    dx, dy = xi - xj, yi - yj
+                    distance = np.sqrt(dx*dx + dy*dy)
+                    
+                    # Only connect relatively close nodes
+                    if distance < 0.6:
+                        fig.add_trace(
+                            go.Scatter(
+                                x=[xi, xj],
+                                y=[yi, yj],
+                                mode='lines',
+                                line=dict(
+                                    color='rgba(200, 50, 50, 0.7)',
+                                    width=1.5,
+                                    dash='dot'
+                                ),
+                                hoverinfo='text',
+                                hovertext="Fault Detection Connection",
+                                showlegend=False
+                            )
+                        )
+        
+        # Add consensus connections with different styles based on node roles
+        connections_added = set()  # Track connections to avoid duplicates
+        
+        # First add coordinator-to-coordinator connections (strongest)
+        for i in coordinator_indices:
+            circle_i = circles[i]
+            xi, yi = circle_i['x'], circle_i['y']
+            
+            for j in coordinator_indices:
+                if i != j and (i, j) not in connections_added and (j, i) not in connections_added:
+                    circle_j = circles[j]
+                    xj, yj = circle_j['x'], circle_j['y']
+                    
+                    # Calculate connection likelihood based on Byzantine importance
+                    importance_i = circle_i['byzantine_importance']
+                    importance_j = circle_j['byzantine_importance']
+                    
+                    # Add the connection with distinct styling
+                    fig.add_trace(
+                        go.Scatter(
+                            x=[xi, xj],
+                            y=[yi, yj],
+                            mode='lines',
+                            line=dict(
+                                color=f'rgba(0, 180, 0, {min(1.0, importance_i * importance_j * 2.5)})',
+                                width=2.5,
+                                dash='solid'
+                            ),
+                            hoverinfo='text',
+                            hovertext=f"Primary Consensus: {importance_i * importance_j:.3f}",
+                            showlegend=False
+                        )
+                    )
+                    connections_added.add((i, j))
+        
+        # Add coordinator-to-honest connections (primary)
+        for i in coordinator_indices:
+            circle_i = circles[i]
+            xi, yi = circle_i['x'], circle_i['y']
+            
+            for j in honest_indices:
+                if (i, j) not in connections_added and (j, i) not in connections_added:
+                    circle_j = circles[j]
+                    xj, yj = circle_j['x'], circle_j['y']
+                    
+                    # Calculate connection likelihood based on Byzantine importance
+                    importance_i = circle_i['byzantine_importance']
+                    importance_j = circle_j['byzantine_importance']
+                    
+                    # Only show stronger connections to avoid visual clutter
+                    if importance_i * importance_j > 0.15:
+                        fig.add_trace(
+                            go.Scatter(
+                                x=[xi, xj],
+                                y=[yi, yj],
+                                mode='lines',
+                                line=dict(
+                                    color=f'rgba(0, 160, 0, {min(0.9, importance_i * importance_j * 2)})',
+                                    width=1.8,
+                                    dash='solid'
+                                ),
+                                hoverinfo='text',
+                                hovertext=f"Primary Consensus: {importance_i * importance_j:.3f}",
+                                showlegend=False
+                            )
+                        )
+                        connections_added.add((i, j))
+        
+        # Add honest-to-honest connections (secondary)
+        for i in honest_indices:
+            circle_i = circles[i]
+            xi, yi = circle_i['x'], circle_i['y']
+            
+            for j in honest_indices:
+                if i != j and (i, j) not in connections_added and (j, i) not in connections_added:
+                    circle_j = circles[j]
+                    xj, yj = circle_j['x'], circle_j['y']
+                    
+                    # Calculate connection likelihood based on Byzantine importance
+                    importance_i = circle_i['byzantine_importance']
+                    importance_j = circle_j['byzantine_importance']
+                    
+                    # Only connect if they're on the same fractal level or adjacent levels
+                    if abs(circle_levels[i] - circle_levels[j]) <= 1:
+                        # Calculate distance to determine if they should be connected
+                        dx, dy = xi - xj, yi - yj
+                        distance = np.sqrt(dx*dx + dy*dy)
                         
-                        # Calculate connection likelihood based on Byzantine importance
-                        importance_i = circle_i['byzantine_importance']
-                        importance_j = circle_j['byzantine_importance']
-                        
-                        # Only show connections between important nodes
-                        if importance_i * importance_j > 0.2:
-                            # Higher importance = more solid line
-                            opacity = min(0.7, importance_i * importance_j * 2) 
-                            
+                        # Only connect relatively close nodes with high importance
+                        if distance < 0.5 and importance_i * importance_j > 0.1:
                             fig.add_trace(
                                 go.Scatter(
                                     x=[xi, xj],
                                     y=[yi, yj],
                                     mode='lines',
                                     line=dict(
-                                        color='rgba(100, 200, 100, {})'.format(opacity),
+                                        color=f'rgba(80, 140, 200, {min(0.8, importance_i * importance_j * 2)})',
                                         width=1.5,
-                                        dash='dot' if j in honest_indices and i in honest_indices else 'solid'
+                                        dash='dash'
                                     ),
-                                    hoverinfo='skip',
+                                    hoverinfo='text',
+                                    hovertext=f"Secondary Consensus: {importance_i * importance_j:.3f}",
                                     showlegend=False
                                 )
                             )
+                            connections_added.add((i, j))
         
-        # Visualize the circles with their roles
+        # Visualize the circles with their roles and improved styling
         for i, circle in enumerate(circles):
             x, y, r = circle['x'], circle['y'], circle['radius']
+            
+            # Determine fractal level based on radius
+            if r > level_thresholds[0]:
+                border_width = 2.8
+                opacity_boost = 0.1  # Outer circles more transparent to see inner structure
+            elif r > level_thresholds[1]:
+                border_width = 2.4
+                opacity_boost = 0.0  # Standard opacity
+            else:
+                border_width = 2.0
+                opacity_boost = -0.1  # Inner circles more opaque for visibility
             
             # Determine the circle's role
             if i in coordinator_indices:
                 color = role_colors["Coordinator Node"]
-                fill_color = color.replace("0.8", "0.3")
+                fill_opacity = max(0.1, min(0.5, 0.3 + opacity_boost))
+                fill_color = color.replace("1.0", str(fill_opacity))
                 role = "Coordinator Node"
+                consensus_weight = 1.0
             elif i in faulty_indices:
                 color = role_colors["Potentially Faulty Node"]
-                fill_color = color.replace("0.8", "0.3")
+                fill_opacity = max(0.1, min(0.5, 0.3 + opacity_boost))
+                fill_color = color.replace("1.0", str(fill_opacity))
                 role = "Potentially Faulty Node"
+                consensus_weight = 0.0
             else:
                 color = role_colors["Honest Participant"]
-                fill_color = color.replace("0.8", "0.3")
+                fill_opacity = max(0.1, min(0.5, 0.3 + opacity_boost))
+                fill_color = color.replace("1.0", str(fill_opacity))
                 role = "Honest Participant"
+                consensus_weight = 0.5
             
             # Generate circle points for plotting
             theta = np.linspace(0, 2*np.pi, 100)
             circle_x = x + r * np.cos(theta)
             circle_y = y + r * np.sin(theta)
             
-            # Add the circle
+            # Add the circle with enhanced styling
             fig.add_trace(
                 go.Scatter(
                     x=circle_x, 
                     y=circle_y,
                     mode='lines',
-                    line=dict(color=color, width=2.5),
+                    line=dict(color=color, width=border_width),
                     fill='toself',
                     fillcolor=fill_color,
                     hoverinfo='text',
                     hovertext=(
                         f"<b>{role}</b><br>"
+                        f"<b>Fractal Level:</b> {circle_levels[i]}<br>"
                         f"<b>Byzantine Importance:</b> {circle['byzantine_importance']:.3f}<br>"
                         f"<b>Contacts:</b> {circle['contacts']}<br>"
-                        f"<b>Consensus Weight:</b> {(1.0 if i in coordinator_indices else 0.5 if i in honest_indices else 0.0):.1f}"
+                        f"<b>Consensus Weight:</b> {consensus_weight:.1f}<br>"
+                        f"<b>Radius:</b> {r:.3f}"
                     ),
                     showlegend=False
                 )
             )
+            
+        # Add coordinate axes for reference
+        fig.add_trace(
+            go.Scatter(
+                x=[-1.05, 1.05],
+                y=[0, 0],
+                mode='lines',
+                line=dict(color='rgba(50, 50, 50, 0.4)', width=1, dash='dash'),
+                hoverinfo='skip',
+                showlegend=False
+            )
+        )
         
-        # Update layout with a more professional look
+        fig.add_trace(
+            go.Scatter(
+                x=[0, 0],
+                y=[-1.05, 1.05],
+                mode='lines',
+                line=dict(color='rgba(50, 50, 50, 0.4)', width=1, dash='dash'),
+                hoverinfo='skip',
+                showlegend=False
+            )
+        )
+        
+        # Update layout with enhanced styling
         fig.update_xaxes(
-            range=[-1.2, 1.2], 
+            range=[-1.25, 1.25], 
             showticklabels=False, 
             showgrid=False, 
             zeroline=False
         )
         fig.update_yaxes(
-            range=[-1.2, 1.2], 
+            range=[-1.25, 1.25], 
             showticklabels=False,
             showgrid=False, 
             zeroline=False,
@@ -598,50 +980,70 @@ class ImprovedTandemTunnelingModel:
         )
         fig.update_layout(
             title={
-                'text': "Byzantine Consensus Simulation",
-                'y':0.95,
+                'text': "Byzantine Consensus in Fractal Network",
+                'y':0.98,
                 'x':0.5,
                 'xanchor': 'center',
                 'yanchor': 'top',
                 'font': dict(size=24)
             },
-            height=650,
-            width=850,
-            plot_bgcolor='rgba(240, 240, 248, 0.95)',
+            height=675,
+            width=880,
+            plot_bgcolor='rgba(240, 245, 250, 1)',  # Slightly bluer background
             paper_bgcolor='rgba(255, 255, 255, 1)',
             legend=dict(
-                title="Node Roles",
+                title=dict(text="<b>Byzantine Network Elements</b>", font=dict(size=14)),
                 orientation="h",
                 yanchor="bottom",
-                y=-0.15,
+                y=-0.2,
                 xanchor="center",
                 x=0.5,
-                bgcolor="rgba(255, 255, 255, 0.8)",
+                bgcolor="rgba(255, 255, 255, 0.9)",
                 bordercolor="rgba(0, 0, 0, 0.3)",
-                borderwidth=1
+                borderwidth=1,
+                groupclick="toggleitem",
+                font=dict(size=11)
             ),
             hoverlabel=dict(
                 bgcolor="white",
                 font_size=14,
-                font_family="Arial"
+                font_family="Arial",
+                bordercolor="rgba(0, 0, 0, 0.3)"
             ),
-            margin=dict(l=20, r=20, t=80, b=80)
+            margin=dict(l=20, r=20, t=90, b=90)
         )
         
-        # Add an annotation explaining the visualization
+        # Add annotations explaining the Byzantine fault tolerance characteristics
         fig.add_annotation(
-            x=0,
-            y=-1.05,
+            x=-0.5,
+            y=-1.1,
             xref="paper",
             yref="paper",
-            text="Green lines show consensus connections; dotted lines indicate secondary consensus paths",
+            text="<b>Fault Tolerance:</b> Network requires 3f+1 nodes to tolerate f Byzantine failures",
             showarrow=False,
-            font=dict(size=12),
+            font=dict(size=12, color="rgba(50, 50, 50, 1)"),
             bordercolor="rgba(0, 0, 0, 0.3)",
             borderwidth=1,
             borderpad=4,
             bgcolor="rgba(255, 255, 255, 0.7)",
-            opacity=0.8
+            opacity=0.9,
+            align="left"
+        )
+        
+        fig.add_annotation(
+            x=0.5,
+            y=-1.1,
+            xref="paper",
+            yref="paper",
+            text="<b>Consensus Structure:</b> Apollonian gasket naturally provides redundant contact paths",
+            showarrow=False,
+            font=dict(size=12, color="rgba(50, 50, 50, 1)"),
+            bordercolor="rgba(0, 0, 0, 0.3)",
+            borderwidth=1,
+            borderpad=4,
+            bgcolor="rgba(255, 255, 255, 0.7)",
+            opacity=0.9,
+            align="right"
         )
         
         return fig
