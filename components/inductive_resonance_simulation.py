@@ -331,11 +331,19 @@ class InductiveResonanceModel:
         # Base efficiency calculation
         if self.scale == 'lab':
             # Lab scale: Use basic coupled inductors model
-            k = np.abs(np.imag(Z)) / (
-                np.sqrt(np.abs(np.imag(self.impedance_matrix[source_node, source_node]))) * 
-                np.sqrt(np.abs(np.imag(self.impedance_matrix[target_node, target_node])))
-            )
-            efficiency = k**2 / ((1 + np.sqrt(1 - k**2))**2)
+            # Calculate coupling coefficient with protection against negative values
+            source_reactance = np.abs(np.imag(self.impedance_matrix[source_node, source_node]))
+            target_reactance = np.abs(np.imag(self.impedance_matrix[target_node, target_node]))
+            mutual_reactance = np.abs(np.imag(Z))
+            
+            # Ensure we have non-zero reactances to avoid division by zero
+            if source_reactance > 1e-10 and target_reactance > 1e-10:
+                k = mutual_reactance / (np.sqrt(source_reactance) * np.sqrt(target_reactance))
+                # Clamp k to valid range [0,1] for the formula to be valid
+                k = min(k, 0.99)  # Avoid numerical issues with k=1
+                efficiency = k**2 / ((1 + np.sqrt(1 - k**2))**2)
+            else:
+                efficiency = 0.0
         else:
             # Planetary scale: Use propagation model
             # Calculate theoretical path loss
@@ -444,7 +452,9 @@ class InductiveResonanceModel:
             degraded_efficiency[:, idx] = 0
         
         # Calculate degraded metrics
-        degraded_avg_efficiency = np.sum(degraded_efficiency) / (self.nodes * (self.nodes - num_failed - 1))
+        # Avoid division by zero with a safe denominator
+        denominator = max(1, self.nodes * (self.nodes - num_failed - 1))
+        degraded_avg_efficiency = np.sum(degraded_efficiency) / denominator
         
         # Calculate theoretical Byzantine threshold
         # System is Byzantine fault tolerant if it can function with up to (n-1)/3 failed nodes
@@ -808,12 +818,14 @@ def visualize_byzantine_fault_tolerance(model):
                   annotation_position="top right",
                   row=1, col=1)
     
-    # Fault tolerance status
+    # Fault tolerance status - convert boolean values to integers before plotting
+    fault_tolerance_int = [int(val) for val in fault_tolerance_statuses]
+    
     fig.add_trace(
         go.Bar(
-            x=failure_rates * 100,
-            y=fault_tolerance_statuses,
-            name='Fault Tolerance Probability',
+            x=failure_rates * 100,  # Convert to percentage
+            y=fault_tolerance_int,
+            name='Fault Tolerance Status',
             marker_color='purple'
         ),
         row=1, col=2
