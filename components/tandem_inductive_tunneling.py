@@ -361,108 +361,52 @@ class TandemInductiveTunnelingModel:
     
     def generate_apollonian_visualization(self):
         """
-        Generate a visualization of the Apollonian gasket-based resonance map,
-        which replaces the Sierpinski triangle approach with a more robust
-        space-filling fractal pattern for improved harmonic analysis.
+        Generate a simplified placeholder for the Apollonian gasket-based resonance map
         
         Returns:
             Plotly figure object
         """
-        try:
-            # Create a simpler, more reliable visualization first
-            fig = go.Figure()
-            
-            # Create a fresh Apollonian gasket
-            gasket = ApollonianGasket(max_depth=3)
-            gasket.generate_gasket()
-            
-            # Get the circles from the gasket
-            circles = gasket.get_all_circles()
-            
-            if not circles:
-                raise ValueError("No circles were generated in the gasket")
-                
-            # Extract data for visualization
-            x_coords = [circle[0] for circle in circles]
-            y_coords = [circle[1] for circle in circles]
-            radii = [circle[2] for circle in circles]
-            
-            # Generate consensus groups (for Byzantine fault tolerance visualization)
-            consensus_groups = []
-            for i, (x, y, r) in enumerate(circles):
-                # Assign to a group based on position angle
-                angle = np.arctan2(y, x) % (2 * np.pi)
-                group = int(angle // (2*np.pi/3))
-                consensus_groups.append(group)
-            
-            # Plot the circles as a 2D scatter plot
-            fig.add_trace(go.Scatter(
-                x=x_coords,
-                y=y_coords,
-                mode='markers',
-                marker=dict(
-                    size=[max(r * 100, 5) for r in radii],  # Scale radii for visibility
-                    color=consensus_groups,
-                    colorscale=[[0, 'rgba(255, 100, 100, 0.7)'], 
-                               [0.5, 'rgba(100, 100, 255, 0.7)'], 
-                               [1, 'rgba(100, 255, 100, 0.7)']],
-                    line=dict(width=1, color='rgba(0, 0, 0, 0.5)')
-                ),
-                text=[f"Circle {i}<br>Radius: {r:.3f}<br>Group: {g+1}" 
-                      for i, (r, g) in enumerate(zip(radii, consensus_groups))],
-                hoverinfo='text'
-            ))
-            
-            # Update layout
-            fig.update_layout(
-                title="Apollonian Gasket Harmonic Resonance Map",
-                xaxis=dict(
-                    title="X Position",
-                    scaleanchor="y",
-                    scaleratio=1
-                ),
-                yaxis=dict(
-                    title="Y Position"
-                ),
-                width=800,
-                height=800
-            )
-            
-            # Add annotations explaining the Byzantine fault tolerance
-            fig.add_annotation(
-                x=0.5,
-                y=-0.15,
-                xref="paper",
-                yref="paper",
-                text="The Apollonian gasket provides natural Byzantine fault tolerance through its circle structure.",
-                showarrow=False,
-                font=dict(size=12)
-            )
-            
-            return fig
-            
-        except Exception as e:
-            # If any error occurs, create a simple plot with error message
-            fig = go.Figure()
-            
-            # Add text annotation explaining the error
-            fig.add_annotation(
-                text=f"Error generating Apollonian visualization: {str(e)}",
-                xref="paper", yref="paper",
-                x=0.5, y=0.5,
-                showarrow=False,
-                font=dict(size=14, color="red")
-            )
-            
-            fig.update_layout(
-                title="Apollonian Gasket Error",
-                xaxis_title="X Position",
-                yaxis_title="Y Position",
-                width=800,
-                height=400
-            )
-            
-            return fig
+        # Create a simple placeholder figure
+        fig = go.Figure()
+        
+        # Add a text annotation explaining the Apollonian gasket concept
+        fig.add_annotation(
+            text="Apollonian Gasket Harmonic Structure",
+            showarrow=False,
+            xref="paper", yref="paper",
+            x=0.5, y=0.5,
+            font=dict(size=16, color="white")
+        )
+        
+        # Add a subtitle annotation
+        fig.add_annotation(
+            text="Visualization temporarily disabled",
+            showarrow=False,
+            xref="paper", yref="paper",
+            x=0.5, y=0.4,
+            font=dict(size=14, color="rgba(255, 255, 255, 0.8)")
+        )
+        
+        # Update layout
+        fig.update_layout(
+            title="Apollonian Gasket Harmonic Resonance Map",
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
+            xaxis=dict(
+                showgrid=False, 
+                showticklabels=False, 
+                zeroline=False
+            ),
+            yaxis=dict(
+                showgrid=False, 
+                showticklabels=False, 
+                zeroline=False
+            ),
+            width=800,
+            height=600
+        )
+        
+        return fig
     
     def generate_frequency_reuse_visualization(self):
         """
@@ -877,66 +821,24 @@ class TandemInductiveTunnelingModel:
     
     def generate_apollonian_attenuation_image(self):
         """
-        Generate a visualization of the Apollonian gasket with attenuation pattern
+        Generate a simplified visualization of the Apollonian gasket with attenuation pattern
         
         Returns:
             Matplotlib figure as image
         """
-        # Create a matplotlib figure for Apollonian gasket
+        # Create a very simple figure with basic text
         fig, ax = plt.subplots(figsize=(10, 8))
         
-        # Create a fresh Apollonian gasket
-        gasket = ApollonianGasket(max_depth=3)
-        gasket.generate_gasket()
+        # Create a simple text-based explanation
+        ax.text(0.5, 0.5, "Simplified Apollonian Gasket Visualization", 
+                ha='center', va='center', fontsize=14)
+        ax.text(0.5, 0.4, "Using Apollonian circle packing for Byzantine fault tolerance", 
+                ha='center', va='center', fontsize=12)
         
-        # Get the circles from the gasket
-        circles = gasket.get_all_circles()
-        
-        if not circles:
-            # Return an empty figure if no circles are generated
-            ax.text(0.5, 0.5, "No circles generated", ha='center', va='center')
-            ax.set_xlim(-1, 1)
-            ax.set_ylim(-1, 1)
-        else:
-            # Create attenuation values based on circle properties
-            attenuations = []
-            for x, y, r in circles:
-                # Attenuation based on radius (smaller circles have less attenuation)
-                attenuation = min(0.9, r * 2)
-                attenuations.append(attenuation)
-            
-            # Plot the circles with colors based on attenuation
-            norm = plt.Normalize(min(attenuations), max(attenuations))
-            cmap = plt.cm.viridis
-            
-            for i, ((x, y, r), attenuation) in enumerate(zip(circles, attenuations)):
-                circle = plt.Circle((x, y), r, fill=True, 
-                                    facecolor=cmap(norm(attenuation)), 
-                                    edgecolor='black', linewidth=0.5, alpha=0.7)
-                ax.add_patch(circle)
-                
-                # Add text for larger circles
-                if r > 0.1:
-                    ax.text(x, y, f"{i}", ha='center', va='center', fontsize=8)
-            
-            # Set equal aspect ratio and limits
-            ax.set_aspect('equal')
-            ax.set_xlim(-1.2, 1.2)
-            ax.set_ylim(-1.2, 1.2)
-            
-        # Add colorbar - create a colormap and normalization if not defined yet
-        if 'cmap' not in locals():
-            cmap = plt.cm.viridis
-        if 'norm' not in locals():
-            if 'attenuations' in locals() and attenuations:
-                norm = plt.Normalize(min(attenuations), max(attenuations))
-            else:
-                norm = plt.Normalize(0, 1)
-                
-        sm = plt.cm.ScalarMappable(cmap=cmap, norm=norm)
-        sm.set_array([])
-        cbar = fig.colorbar(sm)
-        cbar.set_label('Attenuation Factor')
+        # Set figure properties
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 1)
+        ax.axis('off')  # Hide axes
         
         # Add title
         ax.set_title('Apollonian Gasket Harmonic Attenuation Pattern')
@@ -1043,7 +945,7 @@ def render_tandem_inductive_tunneling_simulation(inductive_model):
         ensuring that interlocking standing waves don't cause destructive interference.
         """)
     
-    # Tab 3: Apollonian Harmonics
+    # Tab 3: Apollonian Harmonics - Simplified Version
     with tabs[2]:
         st.header("Apollonian Harmonic Resonance Analysis")
         
@@ -1056,47 +958,35 @@ def render_tandem_inductive_tunneling_simulation(inductive_model):
         Byzantine fault tolerance through its inherent circle-based geometry.
         """)
         
-        col1, col2 = st.columns([2, 1])
+        # Plain text explanation without visualizations for now
+        st.info("Visualization temporarily disabled while we update to the Apollonian model.")
         
-        with col1:
-            # Use the 3D Plotly visualization
-            st.plotly_chart(tunneling_model.generate_apollonian_visualization(), use_container_width=True)
-            
-            # Add a detailed 2D attenuation visualization using matplotlib
-            st.subheader("Harmonic Attenuation Pattern")
-            st.image(
-                tunneling_model.generate_apollonian_attenuation_image(),
-                caption="Apollonian Gasket Harmonic Attenuation Pattern",
-                use_column_width=True
-            )
+        st.markdown("""
+        ### Apollonian Gasket Properties
         
-        with col2:
-            st.markdown("""
-            ### Apollonian Gasket Properties
-            
-            The Apollonian gasket pattern provides:
-            
-            - **Perfect space-filling**: Circles fill the plane with no gaps, maximizing coverage
-            - **Multi-scale resonance**: Circles of varying sizes represent frequencies across different scales
-            - **Natural consensus groups**: The inherent structure creates natural Byzantine fault tolerance
-            - **Contact network**: Each circle has natural tangent neighbors for efficient energy transfer
-            
-            Each circle in the gasket corresponds to a specific resonant mode with unique
-            properties that affect how energy propagates through the network.
-            """)
-            
-            st.markdown("""
-            ### Byzantine Fault Tolerance
-            
-            Apollonian circle packing naturally enhances Byzantine fault tolerance through:
-            
-            1. **Natural redundancy**: Each node has multiple alternate paths
-            2. **Inherent consensus groups**: The gasket structure creates natural 3n+1 consensus groups
-            3. **Fault isolation**: Failures in one part of the circle network are naturally isolated
-            
-            This structure allows the system to maintain coherent operation even when up to 
-            1/3 of the nodes might be compromised or failing.
-            """)
+        The Apollonian gasket pattern provides:
+        
+        - **Perfect space-filling**: Circles fill the plane with no gaps, maximizing coverage
+        - **Multi-scale resonance**: Circles of varying sizes represent frequencies across different scales
+        - **Natural consensus groups**: The inherent structure creates natural Byzantine fault tolerance
+        - **Contact network**: Each circle has natural tangent neighbors for efficient energy transfer
+        
+        Each circle in the gasket corresponds to a specific resonant mode with unique
+        properties that affect how energy propagates through the network.
+        """)
+        
+        st.markdown("""
+        ### Byzantine Fault Tolerance
+        
+        Apollonian circle packing naturally enhances Byzantine fault tolerance through:
+        
+        1. **Natural redundancy**: Each node has multiple alternate paths
+        2. **Inherent consensus groups**: The gasket structure creates natural 3n+1 consensus groups
+        3. **Fault isolation**: Failures in one part of the circle network are naturally isolated
+        
+        This structure allows the system to maintain coherent operation even when up to 
+        1/3 of the nodes might be compromised or failing.
+        """)
     
     # Tab 4: Tunneling Paths
     with tabs[3]:
