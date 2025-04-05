@@ -68,6 +68,7 @@ from components.adaptive_gradient_optimization import render_adaptive_gradient_o
 from components.elliptical_flux_network import render_elliptical_flux_network  # Elliptical Flux Chain Network
 from components.preemptive_harmonic_fold_system import render_preemptive_harmonic_fold_system  # Preemptive Harmonic Fold System
 from components.inductive_resonance_simulation import render_inductive_resonance_simulation  # Inductive Resonance Simulation
+from components.tandem_inductive_tunneling import render_tandem_inductive_tunneling_simulation, TandemInductiveTunnelingModel  # Tandem Inductive Tunneling
 
 
 # Initialize session state if needed
@@ -176,6 +177,18 @@ def render_home():
             st.session_state.active_tab = "Inductive Resonance Simulation"
     
     with col2:
+        st.info("### Tandem Inductive Tunneling 🆕")
+        st.write("""
+        Explore how interlocking standing waves facilitate tandem inductive tunneling over
+        topological harmonic mediums using Sierpinski patterns and frequency reuse schemas.
+        """)
+        if st.button("Explore Tandem Inductive Tunneling", key="home_tunneling"):
+            st.session_state.active_tab = "Tandem Inductive Tunneling"
+            
+    st.write("---")
+    
+    col1, col2 = st.columns(2)
+    with col1:
         st.info("### Nodal Plasma Flux Integration")
         st.write("""
         Integrating quantum plasma physics with our harmonic node distribution and flux tunnel network 
@@ -344,6 +357,9 @@ def main():
         if st.sidebar.button("🧲 Inductive Resonance Simulation", key="nav_inductive_resonance"):
             st.session_state.active_tab = "Inductive Resonance Simulation"
             st.sidebar.info("NEW! Mathematical validation of inductive properties at lab and planetary scales!")
+        if st.sidebar.button("🔄 Tandem Inductive Tunneling", key="nav_tandem_tunneling"):
+            st.session_state.active_tab = "Tandem Inductive Tunneling"
+            st.sidebar.info("NEW! Explore how interlocking standing waves facilitate energy tunneling through harmonic mediums!")
         if st.sidebar.button("⚡ Adaptive Gradient Optimization", key="nav_adaptive_gradient"):
             st.session_state.active_tab = "Adaptive Gradient Optimization"
             st.sidebar.info("NEW! Self-optimizing gradient system with golden ratio scaling!")
@@ -512,6 +528,12 @@ def main():
             render_preemptive_harmonic_fold_system()
         elif st.session_state.active_tab == "Inductive Resonance Simulation":
             render_inductive_resonance_simulation()
+        elif st.session_state.active_tab == "Tandem Inductive Tunneling":
+            # Create inductive model first for the tunneling model to use
+            from components.inductive_resonance_simulation import InductiveResonanceModel
+            # Create a base model with default parameters to pass to tunneling model
+            base_model = InductiveResonanceModel(scale="lab", nodes=9, base_frequency=7.83)
+            render_tandem_inductive_tunneling_simulation(base_model)
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
