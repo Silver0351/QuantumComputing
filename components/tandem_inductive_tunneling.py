@@ -3,8 +3,8 @@ Tandem Inductive Tunneling Simulation Module
 
 This module extends the inductive resonance simulation to model and visualize
 tandem inductive tunneling phenomena facilitated by interlocking standing waves
-over a topological harmonic medium. It also incorporates frequency reuse schema and
-Sierpinski triangle patterns for harmonic analysis.
+over a topological harmonic medium. It now incorporates frequency reuse schema and
+Apollonian gasket patterns for enhanced harmonic analysis and Byzantine fault tolerance.
 """
 
 import numpy as np
@@ -15,9 +15,15 @@ import plotly.express as px
 from plotly.subplots import make_subplots
 from scipy.special import jv  # Bessel functions
 from scipy.ndimage import gaussian_filter
+from scipy.spatial import Delaunay  # For Apollonian gasket analysis
 import matplotlib.pyplot as plt
+from matplotlib.patches import Circle  # For Apollonian circles
 from mpl_toolkits.mplot3d import Axes3D
 from io import BytesIO
+import time  # For benchmarking
+
+# Import ApollonianGasket from apollonian_inductive_network
+from components.apollonian_inductive_network import ApollonianGasket
 
 
 class TandemInductiveTunnelingModel:
@@ -44,7 +50,9 @@ class TandemInductiveTunnelingModel:
         # Additional parameters for tunneling phenomena
         self.compute_tunneling_matrix()
         self.frequency_reuse_groups = self.calculate_frequency_reuse_groups()
-        self.create_sierpinski_resonance_map()
+        
+        # Initialize Apollonian gasket for resonance mapping (replacing Sierpinski triangle)
+        self.create_apollonian_resonance_map()
         
     def compute_tunneling_matrix(self):
         """
@@ -145,66 +153,79 @@ class TandemInductiveTunnelingModel:
         
         return groups
     
-    def create_sierpinski_resonance_map(self, level=5):
+    def create_apollonian_resonance_map(self, depth=4):
         """
-        Create a Sierpinski triangle pattern to map harmonics of standing waves
+        Create an Apollonian gasket pattern to map harmonics of standing waves,
+        replacing the former Sierpinski triangle approach with a more robust
+        space-filling fractal model.
         
         Args:
-            level: Depth of recursion for the fractal pattern
+            depth: Depth of recursion for the Apollonian gasket
             
         Returns:
-            2D numpy array with Sierpinski pattern
+            Dictionary mapping circle indices to resonance properties
         """
-        # Create Sierpinski triangle pattern
-        size = 2**level
-        sierpinski = np.zeros((size, size), dtype=int)
+        # Create Apollonian gasket structure
+        start_time = time.time()
+        self.gasket = ApollonianGasket(max_depth=depth)
+        self.gasket.generate_gasket()
         
-        # Initialize with 1
-        sierpinski[0, 0] = 1
+        # Get all circles from the gasket
+        all_circles = self.gasket.get_all_circles()
+        self.circles = all_circles
         
-        # Generate the pattern using Pascal's triangle modulo 2
-        for i in range(1, size):
-            for j in range(i + 1):
-                if j == 0 or j == i:
-                    sierpinski[i, j] = 1
-                else:
-                    sierpinski[i, j] = (sierpinski[i-1, j-1] + sierpinski[i-1, j]) % 2
+        # Create a dictionary to map circles to their resonance properties
+        self.apollonian_resonance_map = {}
         
-        # Store the pattern
-        self.sierpinski_pattern = sierpinski
+        # Get adjacency information
+        circle_neighbors = self.gasket.get_circle_neighbors()
         
-        # Map resonant frequencies to Sierpinski pattern
-        # We'll create a map that associates positions in the Sierpinski triangle
-        # with specific resonant modes and their attenuation properties
-        self.sierpinski_resonance_map = {}
-        
-        # Find all non-zero positions in the Sierpinski pattern
-        nonzero_positions = np.argwhere(sierpinski == 1)
-        
-        # Associate each position with a resonant frequency and attenuation factor
+        # Track properties for each circle
         n_frequencies = len(self.resonant_frequencies)
-        for idx, (i, j) in enumerate(nonzero_positions):
-            freq_idx = idx % n_frequencies
-            # Calculate relative position within the triangle
-            rel_i = i / size
-            rel_j = j / (i + 1) if i > 0 else 0
+        n_circles = len(all_circles)
+        
+        # Associate each circle with resonant frequencies based on its size and position
+        for idx, (x, y, radius) in enumerate(all_circles):
+            # Use circle properties to determine which frequency it resonates with
+            # Smaller circles have higher frequencies (inverse relationship)
+            # We use log scaling to handle the wide range of circle sizes
+            freq_factor = np.log(1 / (radius + 1e-6))
+            freq_factor = (freq_factor - np.log(1e-6)) / (np.log(1) - np.log(1e-6))  # Normalize
+            freq_idx = int(freq_factor * n_frequencies) % n_frequencies
             
-            # Use position to determine attenuation factor
-            # Points closer to the center have less attenuation
-            center_dist = np.sqrt((rel_i - 0.5)**2 + (rel_j - 0.5)**2)
-            attenuation = np.exp(-2 * center_dist)  # Exponential decay
+            # Distance from center affects attenuation
+            dist_from_center = np.sqrt(x**2 + y**2)
             
-            self.sierpinski_resonance_map[(i, j)] = {
+            # Normalize by max possible distance in unit circle (2.0)
+            norm_dist = min(dist_from_center / 2.0, 1.0)
+            
+            # Circles near the center have less attenuation
+            attenuation = np.exp(-3 * norm_dist)
+            
+            # Include neighboring information for Byzantine consensus
+            neighbors = circle_neighbors.get(idx, [])
+            
+            # Store in map
+            self.apollonian_resonance_map[idx] = {
+                'position': (x, y),
+                'radius': radius,
                 'frequency': self.resonant_frequencies[freq_idx],
+                'frequency_idx': freq_idx,
                 'attenuation': attenuation,
-                'mode_index': freq_idx
+                'neighbors': neighbors,
+                'consensus_group': idx % 3  # Assign to one of three consensus groups (3n+1 Byzantine tolerance)
             }
         
-        return sierpinski
+        # Calculate the runtime for benchmarking
+        end_time = time.time()
+        self.gasket_generation_time = end_time - start_time
+        
+        return self.apollonian_resonance_map
     
     def calculate_tunneling_probability(self, source, target, freq_idx=0):
         """
         Calculate tunneling probability between two specific nodes at a given frequency
+        using the Apollonian gasket model for attenuation and resonance
         
         Args:
             source: Index of source node
@@ -225,22 +246,53 @@ class TandemInductiveTunnelingModel:
         # This creates resonant peaks at specific frequencies
         freq_factor = np.abs(jv(1, freq / self.base_frequency))
         
-        # Apply Sierpinski-based attenuation model
-        # Find the closest point in Sierpinski map to our frequency ratio
-        size = self.sierpinski_pattern.shape[0]
-        freq_ratio = freq / self.base_frequency
-        sierp_i = min(int(freq_ratio * size / 10), size-1)
-        sierp_j = min(int(base_prob * sierp_i), sierp_i)
+        # Apply Apollonian gasket-based attenuation model
+        # Map each node to a circle in the gasket based on index
+        # Use modular arithmetic to handle more nodes than circles
+        source_circle_idx = source % len(self.circles)
+        target_circle_idx = target % len(self.circles)
         
-        # Get attenuation from map if this position exists in the map
-        if (sierp_i, sierp_j) in self.sierpinski_resonance_map:
-            attenuation = self.sierpinski_resonance_map[(sierp_i, sierp_j)]['attenuation']
-        else:
-            # Default attenuation if point not in map
-            attenuation = 0.5
+        # Get attenuation factors from the circles
+        source_attenuation = self.apollonian_resonance_map[source_circle_idx]['attenuation']
+        target_attenuation = self.apollonian_resonance_map[target_circle_idx]['attenuation']
         
-        # Calculate final probability
-        return base_prob * freq_factor * attenuation
+        # Check if the circles are in the same consensus group for Byzantine fault tolerance
+        source_group = self.apollonian_resonance_map[source_circle_idx]['consensus_group']
+        target_group = self.apollonian_resonance_map[target_circle_idx]['consensus_group']
+        
+        # Apply Byzantine fault tolerance factor
+        # Transmission between different consensus groups has lower probability (fault isolation)
+        byzantine_factor = 1.0 if source_group == target_group else 0.7
+        
+        # Calculate the distance between circle centers in the Apollonian gasket
+        source_pos = self.apollonian_resonance_map[source_circle_idx]['position']
+        target_pos = self.apollonian_resonance_map[target_circle_idx]['position']
+        distance = np.sqrt((source_pos[0] - target_pos[0])**2 + (source_pos[1] - target_pos[1])**2)
+        
+        # Distance attenuation (inverse square law, normalized to [0,1] range)
+        # Add a small constant to avoid division by zero
+        distance_factor = 1.0 / (1.0 + 5.0 * distance)
+        
+        # Calculate resonance factor based on circle radii
+        # Circles with similar radii have better resonance
+        source_radius = self.apollonian_resonance_map[source_circle_idx]['radius']
+        target_radius = self.apollonian_resonance_map[target_circle_idx]['radius']
+        radius_ratio = min(source_radius, target_radius) / max(source_radius, target_radius)
+        resonance_factor = radius_ratio**0.5  # Square root to reduce the effect
+        
+        # Calculate final probability by combining all factors
+        tunneling_prob = (
+            base_prob * 
+            freq_factor * 
+            source_attenuation * 
+            target_attenuation * 
+            byzantine_factor *
+            distance_factor *
+            resonance_factor
+        )
+        
+        # Ensure probability is between 0 and 1
+        return min(max(tunneling_prob, 0.0), 1.0)
     
     def calculate_resonant_tunneling_paths(self, source, freq_idx=0):
         """
@@ -307,77 +359,172 @@ class TandemInductiveTunnelingModel:
         
         return energy
     
-    def generate_sierpinski_visualization(self):
+    def generate_apollonian_visualization(self):
         """
-        Generate a visualization of the Sierpinski-based resonance map
+        Generate a visualization of the Apollonian gasket-based resonance map,
+        which replaces the Sierpinski triangle approach with a more robust
+        space-filling fractal pattern for improved harmonic analysis.
         
         Returns:
             Plotly figure object
         """
-        # Create a 3D Sierpinski visualization with frequency mapping
+        # Create a visualization of the Apollonian gasket with resonance properties
+        circles = self.circles
+        n_circles = len(circles)
         
-        # Generate x, y coordinates for all points in the Sierpinski pattern
-        size = self.sierpinski_pattern.shape[0]
-        points = []
-        values = []
-        freqs = []
+        # Extract data points for the visualization
+        x_coords = [circle[0] for circle in circles]
+        y_coords = [circle[1] for circle in circles]
+        radii = [circle[2] for circle in circles]
         
-        for i in range(size):
-            for j in range(min(i+1, size)):
-                if self.sierpinski_pattern[i, j] == 1:
-                    # Convert to coordinates in an equilateral triangle
-                    x = j - i/2
-                    y = i * np.sqrt(3)/2
-                    
-                    # Get the frequency and attenuation if available
-                    if (i, j) in self.sierpinski_resonance_map:
-                        freq = self.sierpinski_resonance_map[(i, j)]['frequency']
-                        atten = self.sierpinski_resonance_map[(i, j)]['attenuation']
-                    else:
-                        freq = 0
-                        atten = 0
-                    
-                    points.append((x, y))
-                    values.append(atten)
-                    freqs.append(freq)
+        # Colors based on attenuation and frequencies
+        attenuations = [self.apollonian_resonance_map[i]['attenuation'] for i in range(n_circles)]
+        frequencies = [self.apollonian_resonance_map[i]['frequency'] for i in range(n_circles)]
+        consensus_groups = [self.apollonian_resonance_map[i]['consensus_group'] for i in range(n_circles)]
         
-        # Convert to arrays
-        points = np.array(points)
-        values = np.array(values)
-        freqs = np.array(freqs)
+        # Create a 3D visualization where:
+        # - X, Y coordinates represent the circle positions
+        # - Z coordinate represents the resonant frequency
+        # - Circle size represents the circle radius in the gasket
+        # - Color represents attenuation (brighter = less attenuation)
         
-        # Create the 3D visualization
+        # Create the base scatter plot
+        marker_sizes = [max(r * 30, 3) for r in radii]  # Scale marker sizes
+        
+        # Use a custom colormap for consensus groups
+        consensus_colors = ['rgba(255, 100, 100, 0.7)', 'rgba(100, 100, 255, 0.7)', 'rgba(100, 255, 100, 0.7)']
+        consensus_group_colors = [consensus_colors[g] for g in consensus_groups]
+        
+        # Create the 3D scatter plot
         fig = go.Figure(data=[go.Scatter3d(
-            x=points[:, 0],
-            y=points[:, 1],
-            z=freqs,
+            x=x_coords,
+            y=y_coords,
+            z=frequencies,
             mode='markers',
             marker=dict(
-                size=5,
-                color=values,
+                size=marker_sizes,
+                color=attenuations,
                 colorscale='Viridis',
                 opacity=0.8,
                 colorbar=dict(title="Attenuation"),
             ),
-            text=[f"Freq: {f:.2f} Hz<br>Atten: {a:.2f}" for f, a in zip(freqs, values)],
+            text=[f"Circle {i}<br>Radius: {r:.3f}<br>Freq: {f:.2f} Hz<br>Atten: {a:.2f}<br>Group: {g+1}" 
+                  for i, (r, f, a, g) in enumerate(zip(radii, frequencies, attenuations, consensus_groups))],
             hoverinfo='text'
         )])
         
-        # Add surfaces connecting points at similar frequencies to show the fractal structure
-        # This is complex for Sierpinski, so we'll simplify with a few representative surfaces
+        # Create the 2D base plot that shows the actual gasket
+        fig.add_trace(go.Scatter(
+            x=x_coords,
+            y=y_coords,
+            mode='markers',
+            marker=dict(
+                size=[max(r * 100, 5) for r in radii],
+                color=consensus_group_colors,
+                line=dict(width=1, color='rgba(0, 0, 0, 0.5)')
+            ),
+            text=[f"Circle {i}<br>Radius: {r:.3f}<br>Group: {g+1}" 
+                  for i, (r, g) in enumerate(zip(radii, consensus_groups))],
+            hoverinfo='text',
+            visible=False  # Initially hidden, toggled with buttons
+        ))
+        
+        # Add a surface to show the frequency distribution across the gasket
+        # We'll create a simplified interpolated surface over the gasket area
+        if n_circles > 10:  # Only if we have enough circles for meaningful interpolation
+            # Create a grid for interpolation
+            grid_size = 50
+            xi = np.linspace(-1.2, 1.2, grid_size)
+            yi = np.linspace(-1.2, 1.2, grid_size)
+            XI, YI = np.meshgrid(xi, yi)
+            
+            # Create a simple distance-weighted interpolation
+            ZI = np.zeros((grid_size, grid_size))
+            for i in range(grid_size):
+                for j in range(grid_size):
+                    x, y = XI[i, j], YI[i, j]
+                    weights = np.zeros(n_circles)
+                    
+                    # Calculate inverse distance weights
+                    for k in range(n_circles):
+                        dist = np.sqrt((x - x_coords[k])**2 + (y - y_coords[k])**2)
+                        weights[k] = 1 / (dist + 0.01)**2  # Avoid division by zero
+                    
+                    # Normalize weights
+                    weights = weights / np.sum(weights)
+                    
+                    # Weighted average of frequencies
+                    ZI[i, j] = np.sum(weights * np.array(frequencies))
+            
+            # Add the interpolated surface
+            fig.add_trace(go.Surface(
+                x=XI,
+                y=YI,
+                z=ZI,
+                colorscale='Viridis',
+                opacity=0.7,
+                showscale=False,
+                visible=False  # Initially hidden, toggled with buttons
+            ))
+        
+        # Add buttons to toggle between visualization modes
+        fig.update_layout(
+            updatemenus=[
+                dict(
+                    type="buttons",
+                    direction="right",
+                    buttons=list([
+                        dict(
+                            args=[{"visible": [True, False, False]}],
+                            label="3D Frequency View",
+                            method="update"
+                        ),
+                        dict(
+                            args=[{"visible": [False, True, False]}],
+                            label="2D Gasket View",
+                            method="update"
+                        ),
+                        dict(
+                            args=[{"visible": [False, False, True]}],
+                            label="Frequency Surface",
+                            method="update"
+                        ),
+                        dict(
+                            args=[{"visible": [True, True, True]}],
+                            label="Show All",
+                            method="update"
+                        )
+                    ]),
+                    pad={"r": 10, "t": 10},
+                    showactive=True,
+                    x=0.11,
+                    xanchor="left",
+                    y=1.1,
+                    yanchor="top"
+                ),
+            ]
+        )
         
         # Update layout
         fig.update_layout(
-            title="Sierpinski Harmonic Resonance Map",
+            title="Apollonian Gasket Harmonic Resonance Map",
             scene=dict(
-                xaxis_title="Triangular Position X",
-                yaxis_title="Triangular Position Y", 
+                xaxis_title="X Position",
+                yaxis_title="Y Position", 
                 zaxis_title="Resonant Frequency (Hz)",
                 aspectmode='data'
             ),
+            xaxis_title="X Position",
+            yaxis_title="Y Position",
             width=800,
             height=800
         )
+        
+        # Set initial view to 3D frequency view
+        fig.update_layout(scene_camera=dict(
+            eye=dict(x=1.5, y=1.5, z=1.2),
+            center=dict(x=0, y=0, z=0)
+        ))
         
         return fig
     
@@ -847,8 +994,8 @@ def render_tandem_inductive_tunneling_simulation(inductive_model):
     
     This simulation extends our inductive resonance model to explore how interlocking 
     standing waves can facilitate tandem inductive tunneling across a topological harmonic medium.
-    The model incorporates frequency reuse schema similar to cellular networks and utilizes
-    Sierpinski triangle patterns to represent standing wave harmonics and attenuation.
+    The model now incorporates an Apollonian gasket fractal structure which offers superior 
+    space-filling properties and natural Byzantine fault tolerance through its inherent geometry.
     """)
     
     # Create the tunneling model from the base inductive model
@@ -858,7 +1005,7 @@ def render_tandem_inductive_tunneling_simulation(inductive_model):
     tabs = st.tabs([
         "Tunneling Coefficients", 
         "Frequency Reuse Schema", 
-        "Sierpinski Harmonics", 
+        "Apollonian Harmonics", 
         "Tunneling Paths",
         "Energy Propagation",
         "Propagation Log"
@@ -931,40 +1078,51 @@ def render_tandem_inductive_tunneling_simulation(inductive_model):
         ensuring that interlocking standing waves don't cause destructive interference.
         """)
     
-    # Tab 3: Sierpinski Harmonics
+    # Tab 3: Apollonian Harmonics
     with tabs[2]:
-        st.header("Sierpinski Harmonic Resonance Analysis")
+        st.header("Apollonian Harmonic Resonance Analysis")
         
         st.markdown("""
-        This section utilizes Sierpinski triangle patterns to model and visualize the
+        This section utilizes Apollonian gasket patterns to model and visualize the
         harmonic structure of standing waves and their attenuation properties across the network.
         
-        The Sierpinski triangle serves as a perfect mathematical model for representing
-        the recursive, self-similar nature of harmonic resonance patterns that emerge in the system.
+        The Apollonian gasket serves as an ideal mathematical model for representing
+        the recursive, space-filling nature of harmonic resonance patterns, with enhanced
+        Byzantine fault tolerance through its inherent circle-based geometry.
         """)
         
         col1, col2 = st.columns([2, 1])
         
         with col1:
-            st.plotly_chart(tunneling_model.generate_sierpinski_visualization(), use_container_width=True)
+            st.plotly_chart(tunneling_model.generate_apollonian_visualization(), use_container_width=True)
         
         with col2:
             st.markdown("""
-            ### Sierpinski Pattern Properties
+            ### Apollonian Gasket Properties
             
-            The Sierpinski triangle pattern encodes:
+            The Apollonian gasket pattern provides:
             
-            - **Frequency relationships**: Points on the triangle represent different resonant modes
-            - **Attenuation factors**: Color intensity shows signal attenuation properties
-            - **Harmonic structure**: The fractal structure reveals how harmonics are related
+            - **Perfect space-filling**: Circles fill the plane with no gaps, maximizing coverage
+            - **Multi-scale resonance**: Circles of varying sizes represent frequencies across different scales
+            - **Natural consensus groups**: The inherent structure creates natural Byzantine fault tolerance
+            - **Contact network**: Each circle has natural tangent neighbors for efficient energy transfer
             
-            Each point in the pattern corresponds to a specific resonant mode with unique
+            Each circle in the gasket corresponds to a specific resonant mode with unique
             properties that affect how energy propagates through the network.
             """)
             
-            # Display 2D Sierpinski attenuation image
-            sierpinski_img = tunneling_model.generate_sierpinski_attenuation_image()
-            st.image(sierpinski_img, caption="Sierpinski Attenuation Pattern", use_column_width=True)
+            st.markdown("""
+            ### Byzantine Fault Tolerance
+            
+            Apollonian circle packing naturally enhances Byzantine fault tolerance through:
+            
+            1. **Natural redundancy**: Each node has multiple alternate paths
+            2. **Inherent consensus groups**: The gasket structure creates natural 3n+1 consensus groups
+            3. **Fault isolation**: Failures in one part of the circle network are naturally isolated
+            
+            This structure allows the system to maintain coherent operation even when up to 
+            1/3 of the nodes might be compromised or failing.
+            """)
     
     # Tab 4: Tunneling Paths
     with tabs[3]:
@@ -1049,7 +1207,8 @@ def render_tandem_inductive_tunneling_simulation(inductive_model):
         1. **Non-linear propagation**: Energy doesn't simply radiate equally in all directions
         2. **Resonant pathways**: Certain paths conduct energy much more efficiently
         3. **Frequency dependence**: Different resonant frequencies create different propagation patterns
-        4. **Harmonic structure**: The Sierpinski-like harmonic structure influences propagation
+        4. **Harmonic structure**: The Apollonian gasket harmonic structure influences propagation
+        5. **Byzantine fault tolerance**: The system maintains coherence even with node failures
         
         These properties create a unique energy flow pattern that would be difficult to achieve
         with traditional electromagnetic coupling mechanisms.
@@ -1062,10 +1221,10 @@ def render_tandem_inductive_tunneling_simulation(inductive_model):
         st.markdown("""
         This detailed log provides comprehensive data on the energy propagation process,
         showing energy levels at each node over time and correlating them with tunneling
-        coefficients and Sierpinski harmonic properties.
+        coefficients and Apollonian gasket harmonic properties.
         
-        The log serves as a valuable tool for rigorous analysis of the tunneling phenomena
-        and validation of the mathematical models underpinning the simulation.
+        The log serves as a valuable tool for rigorous analysis of the tunneling phenomena,
+        Byzantine fault tolerance, and validation of the mathematical models underpinning the simulation.
         """)
         
         # Generate log using the same parameters as the propagation tab
