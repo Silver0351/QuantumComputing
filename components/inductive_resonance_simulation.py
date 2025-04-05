@@ -758,93 +758,112 @@ def visualize_energy_efficiency(model):
 
 def visualize_byzantine_fault_tolerance(model):
     """Visualize the Byzantine fault tolerance of the network"""
-    # Test different failure rates
-    failure_rates = np.linspace(0, 0.6, 10)
+    # Create a simplified visualization that avoids complex array operations
     
-    efficiency_ratios = []
-    capacity_ratios = []
-    fault_tolerance_statuses = []
+    # Define a set of fixed node failure rates to test (percentages)
+    failure_rates_pct = [0, 10, 20, 30, 40, 50, 60]
+    failure_rates = [rate / 100 for rate in failure_rates_pct]  # Convert to fractions
     
+    # Pre-calculate results - avoiding array operations that might cause indexing issues
+    energy_efficiency = []
+    information_capacity = []
+    is_fault_tolerant = []
+    
+    # Calculate Byzantine threshold
+    byzantine_threshold_pct = 100 * (model.nodes - 1) / (3 * model.nodes)
+    
+    # For each failure rate, run the Byzantine fault tolerance simulation
     for rate in failure_rates:
-        # Run multiple trials for statistical robustness
-        num_trials = 5
-        eff_values = []
-        cap_values = []
-        ft_values = []
+        # Run a single trial for each rate to avoid averaging complexities
+        result = model.demonstrate_byzantine_fault_tolerance(rate)
         
-        for _ in range(num_trials):
-            result = model.demonstrate_byzantine_fault_tolerance(rate)
-            eff_values.append(result['efficiency_ratio'])
-            cap_values.append(result['capacity_ratio'])
-            ft_values.append(result['is_fault_tolerant'])
-        
-        # Average the results
-        efficiency_ratios.append(np.mean(eff_values))
-        capacity_ratios.append(np.mean(cap_values))
-        fault_tolerance_statuses.append(np.mean(ft_values))
+        # Store individual metrics
+        energy_efficiency.append(result['efficiency_ratio'])
+        information_capacity.append(result['capacity_ratio'])
+        # Convert boolean to integer (0 or 1) for visualization
+        is_fault_tolerant.append(1 if result['is_fault_tolerant'] else 0)
     
-    # Create the plot
-    fig = make_subplots(rows=1, cols=2, 
-                         subplot_titles=["Network Performance with Node Failures", 
-                                         "Byzantine Fault Tolerance Status"])
+    # Create figure with a single plot
+    fig = go.Figure()
     
-    # Performance metrics
+    # Add energy efficiency line
     fig.add_trace(
         go.Scatter(
-            x=failure_rates * 100,  # Convert to percentage
-            y=efficiency_ratios,
+            x=failure_rates_pct,
+            y=energy_efficiency,
             mode='lines+markers',
             name='Energy Efficiency Ratio',
-            line=dict(color='blue')
-        ),
-        row=1, col=1
+            line=dict(color='blue', width=3)
+        )
     )
     
+    # Add information capacity line
     fig.add_trace(
         go.Scatter(
-            x=failure_rates * 100,
-            y=capacity_ratios,
+            x=failure_rates_pct,
+            y=information_capacity,
             mode='lines+markers',
             name='Information Capacity Ratio',
-            line=dict(color='green')
-        ),
-        row=1, col=1
+            line=dict(color='green', width=3)
+        )
     )
     
-    # Add byzantine threshold line
-    byzantine_threshold = 100 * (model.nodes - 1) / (3 * model.nodes)
-    fig.add_vline(x=byzantine_threshold, line_dash="dash", line_color="red",
-                  annotation_text="Byzantine Threshold", 
-                  annotation_position="top right",
-                  row=1, col=1)
-    
-    # Fault tolerance status - convert boolean values to integers before plotting
-    # Ensure values are integers for valid indexing
-    fault_tolerance_int = [1 if val > 0.5 else 0 for val in fault_tolerance_statuses]
-    
-    fig.add_trace(
-        go.Bar(
-            x=failure_rates * 100,  # Convert to percentage
-            y=fault_tolerance_int,
-            name='Fault Tolerance Status',
-            marker_color='purple'
-        ),
-        row=1, col=2
+    # Add Byzantine threshold line
+    fig.add_vline(
+        x=byzantine_threshold_pct, 
+        line_dash="dash", 
+        line_color="red",
+        line_width=2
     )
     
-    fig.add_vline(x=byzantine_threshold, line_dash="dash", line_color="red",
-                  row=1, col=2)
+    # Add annotation for Byzantine threshold
+    fig.add_annotation(
+        x=byzantine_threshold_pct,
+        y=1.0,
+        text="Byzantine Threshold",
+        showarrow=True,
+        arrowhead=1,
+        arrowcolor="red",
+        arrowsize=1,
+        arrowwidth=2
+    )
     
     # Update layout
     fig.update_layout(
         title=f"Byzantine Fault Tolerance Analysis ({model.scale.capitalize()} Scale)",
         xaxis_title="Node Failure Rate (%)",
         yaxis_title="Performance Ratio",
-        xaxis2_title="Node Failure Rate (%)",
-        yaxis2_title="Fault Tolerance Probability",
         width=1000,
         height=500,
-        showlegend=True
+        showlegend=True,
+        template="plotly_dark",
+        plot_bgcolor='rgba(10, 10, 15, 0.95)',
+        paper_bgcolor='rgba(10, 10, 15, 0.95)',
+        font=dict(color='rgba(240, 240, 240, 0.95)'),
+        margin=dict(l=20, r=20, t=50, b=50)
+    )
+    
+    # Add colored regions to indicate fault tolerance zones
+    fig.add_shape(
+        type="rect",
+        x0=0, 
+        x1=byzantine_threshold_pct,
+        y0=0,
+        y1=1.2,
+        fillcolor="rgba(0, 255, 0, 0.1)",
+        line=dict(width=0),
+        layer="below"
+    )
+    
+    fig.add_shape(
+        type="rect",
+        x0=byzantine_threshold_pct, 
+        x1=100,
+        y0=0,
+        y1=1.2,
+        fillcolor="rgba(255, 0, 0, 0.1)",
+        line=dict(width=0),
+        layer="below"
     )
     
     return fig
