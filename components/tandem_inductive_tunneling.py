@@ -368,19 +368,62 @@ class TandemInductiveTunnelingModel:
         Returns:
             Plotly figure object
         """
-        # Create a visualization of the Apollonian gasket with resonance properties
-        circles = self.circles
-        n_circles = len(circles)
-        
-        # Extract data points for the visualization
-        x_coords = [circle[0] for circle in circles]
-        y_coords = [circle[1] for circle in circles]
-        radii = [circle[2] for circle in circles]
-        
-        # Colors based on attenuation and frequencies
-        attenuations = [self.apollonian_resonance_map[i]['attenuation'] for i in range(n_circles)]
-        frequencies = [self.apollonian_resonance_map[i]['frequency'] for i in range(n_circles)]
-        consensus_groups = [self.apollonian_resonance_map[i]['consensus_group'] for i in range(n_circles)]
+        try:
+            # Check if circles are initialized
+            if not hasattr(self, 'circles') or self.circles is None or len(self.circles) == 0:
+                # Initialize with some default circles if not present
+                self.create_apollonian_resonance_map()
+                
+            # Create a visualization of the Apollonian gasket with resonance properties
+            circles = self.circles
+            n_circles = len(circles)
+            
+            # Extract data points for the visualization
+            x_coords = [float(circle[0]) for circle in circles]
+            y_coords = [float(circle[1]) for circle in circles]
+            radii = [float(circle[2]) for circle in circles]
+            
+            # Ensure apollonian_resonance_map is initialized and has enough entries
+            if not hasattr(self, 'apollonian_resonance_map') or len(self.apollonian_resonance_map) < n_circles:
+                self.create_apollonian_resonance_map()
+                
+            # Colors based on attenuation and frequencies with error checking
+            attenuations = []
+            frequencies = []
+            consensus_groups = []
+            
+            for i in range(n_circles):
+                if i in self.apollonian_resonance_map:
+                    attenuations.append(float(self.apollonian_resonance_map[i].get('attenuation', 0.5)))
+                    frequencies.append(float(self.apollonian_resonance_map[i].get('frequency', 0.0)))
+                    consensus_groups.append(int(self.apollonian_resonance_map[i].get('consensus_group', 0)))
+                else:
+                    attenuations.append(0.5)  # Default attenuation
+                    frequencies.append(0.0)   # Default frequency
+                    consensus_groups.append(0)  # Default group
+                    
+        except Exception as e:
+            # If any error occurs, create a simple plot with error message
+            fig = go.Figure()
+            
+            # Add text annotation explaining the error
+            fig.add_annotation(
+                text=f"Error generating Apollonian visualization: {str(e)}",
+                xref="paper", yref="paper",
+                x=0.5, y=0.5,
+                showarrow=False,
+                font=dict(size=14, color="red")
+            )
+            
+            fig.update_layout(
+                title="Apollonian Gasket Error",
+                xaxis_title="X Position",
+                yaxis_title="Y Position",
+                width=800,
+                height=400
+            )
+            
+            return fig
         
         # Create a 3D visualization where:
         # - X, Y coordinates represent the circle positions
