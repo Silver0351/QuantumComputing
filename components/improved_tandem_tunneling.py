@@ -239,11 +239,23 @@ class ImprovedTandemTunnelingModel:
             # Calculate a "Byzantine importance" metric based on circle size and connectivity
             byzantine_importance = contact_counts[i] / r  # Smaller circles with more contacts are more important
             
-            # Calculate energy level based on circle size and position for more varied energy distribution
-            # Smaller circles have higher energy density, but also add positional variation
+            # Calculate energy level based on circle size, position, and angle for more varied energy distribution
+            # This ensures a better distribution across all energy categories
             distance_from_center = np.sqrt(x*x + y*y)
-            position_factor = 1.0 + 0.5 * np.sin(distance_from_center * 5.0)  # Add variation based on position
-            energy_level = position_factor * (1.0 / (r * r)) if r > 0 else 0
+            angle = np.arctan2(y, x)  # Get angle in radians (-π to π)
+            
+            # Create angular variation (0 to 1) to ensure we get different energy levels
+            angular_factor = 0.5 + 0.5 * np.cos(angle * 3.0)
+            
+            # Create distance-based variation 
+            distance_factor = 0.5 + 0.5 * np.sin(distance_from_center * 6.0)
+            
+            # Combine factors with circle size (smaller circles get higher energy)
+            # We'll use a mix of these factors to ensure all energy levels are represented
+            size_factor = 1.0 / (r * r) if r > 0 else 0
+            
+            # Final energy calculation combines all factors
+            energy_level = (0.4 * size_factor + 0.3 * angular_factor + 0.3 * distance_factor) * (1.0 / r) if r > 0 else 0
             
             # Calculate resonance frequency - smaller circles resonate at higher frequencies
             resonance_freq = self.base_frequency / r if r > 0 else 0
@@ -466,11 +478,17 @@ class ImprovedTandemTunnelingModel:
                 border_width = 1.8
                 opacity_boost = -0.1  # Inner circles more opaque for visibility
             
-            # Use a more balanced normalization approach to ensure a spread of energy levels
-            # This ensures we get a good distribution of energy levels instead of all circles
-            # being assigned to the same color category
-            energy_quartiles = max_energy / 4
-            norm_energy = min(0.99, energy / energy_quartiles)  # Cap at 0.99 to avoid edge case issues
+            # Use a distribution approach that ensures we have representation in all categories
+            # Rather than strict normalization by maximum, we'll use quantile-based distribution
+            # that ensures we get samples in each energy level category
+            
+            # Get the percentile rank of this energy among all circles
+            # We'll artificially boost the spread to ensure good visual differentiation
+            energy_array = np.array([c['energy_level'] for c in self.data['circles']])
+            percentile = np.sum(energy_array <= energy) / len(energy_array)
+            
+            # Enhance the distribution to make it more even across categories
+            norm_energy = percentile * 0.8 + (energy / max_energy) * 0.2
             
             # More dramatic color assignment based on energy
             if norm_energy > 0.75:
