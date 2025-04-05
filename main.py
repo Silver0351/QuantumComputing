@@ -69,6 +69,7 @@ from components.elliptical_flux_network import render_elliptical_flux_network  #
 from components.preemptive_harmonic_fold_system import render_preemptive_harmonic_fold_system  # Preemptive Harmonic Fold System
 from components.inductive_resonance_simulation import render_inductive_resonance_simulation  # Inductive Resonance Simulation
 from components.tandem_inductive_tunneling import render_tandem_inductive_tunneling_simulation, TandemInductiveTunnelingModel  # Tandem Inductive Tunneling
+from components.apollonian_inductive_network import render_apollonian_inductive_network  # Apollonian Gasket Inductive Network
 
 
 # Initialize session state if needed
@@ -184,6 +185,18 @@ def render_home():
         """)
         if st.button("Explore Tandem Inductive Tunneling", key="home_tunneling"):
             st.session_state.active_tab = "Tandem Inductive Tunneling"
+            
+    st.write("---")
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        st.info("### Apollonian Inductive Network 🔮 NEW!")
+        st.write("""
+        Revolutionary upgrade to our inductive tunneling system using Apollonian gasket fractal structures
+        for enhanced planetary-scale energy transmission with superior Byzantine fault tolerance.
+        """)
+        if st.button("Explore Apollonian Inductive Network", key="home_apollonian"):
+            st.session_state.active_tab = "Apollonian Inductive Network"
             
     st.write("---")
     
@@ -360,6 +373,9 @@ def main():
         if st.sidebar.button("🔄 Tandem Inductive Tunneling", key="nav_tandem_tunneling"):
             st.session_state.active_tab = "Tandem Inductive Tunneling"
             st.sidebar.info("NEW! Explore how interlocking standing waves facilitate energy tunneling through harmonic mediums!")
+        if st.sidebar.button("🔮 Apollonian Inductive Network", key="nav_apollonian_network"):
+            st.session_state.active_tab = "Apollonian Inductive Network"
+            st.sidebar.info("NEW! Enhanced planetary-scale inductive tunneling with Byzantine fault tolerance using Apollonian gasket structure!")
         if st.sidebar.button("⚡ Adaptive Gradient Optimization", key="nav_adaptive_gradient"):
             st.session_state.active_tab = "Adaptive Gradient Optimization"
             st.sidebar.info("NEW! Self-optimizing gradient system with golden ratio scaling!")
@@ -534,6 +550,9 @@ def main():
             # Create a base model with default parameters to pass to tunneling model
             base_model = InductiveResonanceModel(scale="lab", nodes=9, base_frequency=7.83)
             render_tandem_inductive_tunneling_simulation(base_model)
+        elif st.session_state.active_tab == "Apollonian Inductive Network":
+            # Render the Apollonian gasket inductive network simulation
+            render_apollonian_inductive_network()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
