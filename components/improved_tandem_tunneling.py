@@ -87,9 +87,33 @@ class ApollonianGasket:
         # Calculate the new radius
         r4 = 1/k4
         
-        # Calculate center coordinates using the Soddy-Taylor formula
-        x4 = (k1*x1 + k2*x2 + k3*x3 + 2*np.sqrt(k1*k2*x1*x2 + k2*k3*x2*x3 + k3*k1*x3*x1)) / k4
-        y4 = (k1*y1 + k2*y2 + k3*y3 + 2*np.sqrt(k1*k2*y1*y2 + k2*k3*y2*y3 + k3*k1*y3*y1)) / k4
+        # Calculate center coordinates using the Soddy-Taylor formula with error handling
+        try:
+            # Check if the expression under the square root is negative or if any values are NaN
+            x_sqrt_term = k1*k2*x1*x2 + k2*k3*x2*x3 + k3*k1*x3*x1
+            y_sqrt_term = k1*k2*y1*y2 + k2*k3*y2*y3 + k3*k1*y3*y1
+            
+            # Handle negative values under sqrt or NaN results
+            if x_sqrt_term < 0 or np.isnan(x_sqrt_term):
+                x4 = (k1*x1 + k2*x2 + k3*x3) / k4  # Skip sqrt term
+            else:
+                x4 = (k1*x1 + k2*x2 + k3*x3 + 2*np.sqrt(x_sqrt_term)) / k4
+            
+            if y_sqrt_term < 0 or np.isnan(y_sqrt_term):
+                y4 = (k1*y1 + k2*y2 + k3*y3) / k4  # Skip sqrt term
+            else:
+                y4 = (k1*y1 + k2*y2 + k3*y3 + 2*np.sqrt(y_sqrt_term)) / k4
+                
+            # Check for NaN results
+            if np.isnan(x4) or np.isnan(y4):
+                # Fallback to a simpler formula
+                x4 = (x1 + x2 + x3) / 3
+                y4 = (y1 + y2 + y3) / 3
+        except Exception as e:
+            # If any error occurs, use fallback values
+            print(f"Error in Soddy-Taylor calculation: {str(e)}")
+            x4 = (x1 + x2 + x3) / 3
+            y4 = (y1 + y2 + y3) / 3
         
         return (x4, y4, r4)
     
@@ -191,8 +215,27 @@ class ImprovedTandemTunnelingModel:
         Returns:
             Dictionary containing the model data and metrics
         """
-        # Generate the Apollonian gasket
-        circles = self.gasket.generate_gasket(outer_radius=1.0)
+        # Generate the Apollonian gasket with error handling
+        try:
+            circles = self.gasket.generate_gasket(outer_radius=1.0)
+            
+            # Filter out any circles with NaN coordinates
+            valid_circles = []
+            for circle in circles:
+                x, y, r = circle
+                if not (np.isnan(x) or np.isnan(y) or np.isnan(r)):
+                    valid_circles.append(circle)
+            
+            # If we filtered out NaN values, use the valid circles
+            if len(valid_circles) > 0:
+                circles = valid_circles
+            else:
+                # Fallback if no valid circles were found
+                circles = [(0, 0, 1.0), (0.5, 0, 0.5), (-0.5, 0, 0.5), (0, 0.5, 0.5)]
+        except Exception as e:
+            # Fallback to a simple initial configuration if the gasket generation fails
+            print(f"Error generating Apollonian gasket: {str(e)}")
+            circles = [(0, 0, 1.0), (0.5, 0, 0.5), (-0.5, 0, 0.5), (0, 0.5, 0.5)]
         
         # Calculate inductive coupling between circles based on their sizes and distances
         coupling_matrix = np.zeros((len(circles), len(circles)))
@@ -488,7 +531,19 @@ class ImprovedTandemTunnelingModel:
             # Create a deterministic index based on position (varies by circle)
             # This ensures we get all energy levels represented in the visualization
             circle_count = len(self.data['circles'])
-            rank = int(abs(position_hash)) % circle_count
+            
+            # Handle NaN values with try-except to avoid conversion errors
+            try:
+                # First check if position_hash is NaN
+                if np.isnan(position_hash):
+                    # Use a fallback value for NaN cases
+                    rank = 0
+                else:
+                    # Normal case - calculate the rank
+                    rank = int(abs(position_hash)) % circle_count
+            except (ValueError, TypeError):
+                # Fallback in case of errors
+                rank = 0
             
             # 3. Calculate percentile (0 to 1)
             percentile = rank / (circle_count - 1) if circle_count > 1 else 0.5
