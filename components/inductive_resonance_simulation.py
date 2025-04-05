@@ -819,7 +819,8 @@ def visualize_byzantine_fault_tolerance(model):
                   row=1, col=1)
     
     # Fault tolerance status - convert boolean values to integers before plotting
-    fault_tolerance_int = [int(val) for val in fault_tolerance_statuses]
+    # Ensure values are integers for valid indexing
+    fault_tolerance_int = [1 if val > 0.5 else 0 for val in fault_tolerance_statuses]
     
     fig.add_trace(
         go.Bar(
