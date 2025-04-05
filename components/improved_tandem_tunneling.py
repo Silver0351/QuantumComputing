@@ -267,13 +267,12 @@ class ImprovedTandemTunnelingModel:
         
         return self.data
         
-    def visualize_model(self, fig=None, row=1, col=1):
+    def visualize_model(self, fig=None):
         """
         Visualize the Apollonian inductive tunneling model
         
         Args:
             fig: Existing figure to add the visualization to (optional)
-            row, col: Row and column position in the figure (for subplots)
             
         Returns:
             Plotly figure with the visualization
@@ -313,8 +312,7 @@ class ImprovedTandemTunnelingModel:
                     hoverinfo='text',
                     hovertext=f"Radius: {r:.3f}<br>Energy: {energy:.3f}<br>Contacts: {circle['contacts']}<br>Byzantine Importance: {circle['byzantine_importance']:.3f}",
                     showlegend=False
-                ),
-                row=row, col=col
+                )
             )
         
         # Visualize key connections in the contact network
@@ -338,15 +336,14 @@ class ImprovedTandemTunnelingModel:
                     mode='lines',
                     line=dict(color='rgba(100, 100, 100, 0.2)', width=1),
                     showlegend=False
-                ),
-                row=row, col=col
+                )
             )
             
             connections_shown += 1
             
         # Update layout
-        fig.update_xaxes(range=[-1.1, 1.1], showticklabels=False, row=row, col=col)
-        fig.update_yaxes(range=[-1.1, 1.1], showticklabels=False, row=row, col=col)
+        fig.update_xaxes(range=[-1.1, 1.1], showticklabels=False)
+        fig.update_yaxes(range=[-1.1, 1.1], showticklabels=False)
         fig.update_layout(
             title="Apollonian Gasket Inductive Tunneling Network",
             height=600,
@@ -356,13 +353,12 @@ class ImprovedTandemTunnelingModel:
         
         return fig
         
-    def visualize_byzantine_consensus(self, fig=None, row=1, col=1):
+    def visualize_byzantine_consensus(self, fig=None):
         """
         Visualize the Byzantine consensus capabilities of the model
         
         Args:
             fig: Existing figure to add the visualization to (optional)
-            row, col: Row and column position in the figure (for subplots)
             
         Returns:
             Plotly figure with the visualization
@@ -425,13 +421,12 @@ class ImprovedTandemTunnelingModel:
                     hoverinfo='text',
                     hovertext=f"Role: {role}<br>Byzantine Importance: {circle['byzantine_importance']:.3f}<br>Contacts: {circle['contacts']}",
                     showlegend=False
-                ),
-                row=row, col=col
+                )
             )
         
         # Update layout
-        fig.update_xaxes(range=[-1.1, 1.1], showticklabels=False, row=row, col=col)
-        fig.update_yaxes(range=[-1.1, 1.1], showticklabels=False, row=row, col=col)
+        fig.update_xaxes(range=[-1.1, 1.1], showticklabels=False)
+        fig.update_yaxes(range=[-1.1, 1.1], showticklabels=False)
         fig.update_layout(
             title="Byzantine Consensus Simulation in Apollonian Network",
             height=600,
@@ -441,13 +436,12 @@ class ImprovedTandemTunnelingModel:
         
         return fig
         
-    def visualize_energy_transfer(self, fig=None, row=1, col=1):
+    def visualize_energy_transfer(self, fig=None):
         """
         Visualize the energy transfer through the inductive tunneling network
         
         Args:
             fig: Existing figure to add the visualization to (optional)
-            row, col: Row and column position in the figure (for subplots)
             
         Returns:
             Plotly figure with the visualization
@@ -529,13 +523,12 @@ class ImprovedTandemTunnelingModel:
                     hoverinfo='text',
                     hovertext=f"Energy: {final_energy[i]:.3f}<br>Normalized: {norm_energy:.3f}",
                     showlegend=False
-                ),
-                row=row, col=col
+                )
             )
         
         # Update layout
-        fig.update_xaxes(range=[-1.1, 1.1], showticklabels=False, row=row, col=col)
-        fig.update_yaxes(range=[-1.1, 1.1], showticklabels=False, row=row, col=col)
+        fig.update_xaxes(range=[-1.1, 1.1], showticklabels=False)
+        fig.update_yaxes(range=[-1.1, 1.1], showticklabels=False)
         fig.update_layout(
             title="Energy Transfer in Apollonian Inductive Network",
             height=600,
