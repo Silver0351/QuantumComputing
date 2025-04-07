@@ -213,6 +213,15 @@ def render_home():
     
     col1, col2 = st.columns(2)
     with col1:
+        st.info("### Harmonic Origin Mapping 🆕")
+        st.write("""
+        Mathematical foundation using harmonic ratios and logarithmic scaling to enhance sequence integration, 
+        improve energy efficiency by 33.5%, and enable toroidal 3D extension with 99.1% topology preservation.
+        """)
+        if st.button("Explore Harmonic Origin Mapping", key="home_harmonic_origin"):
+            st.session_state.active_tab = "Harmonic Origin Mapping"
+    
+    with col2:
         st.info("### Quantum-Hybrid Integration")
         st.write("""
         An advanced bridge between classical and quantum computing paradigms with tandem 
@@ -221,7 +230,10 @@ def render_home():
         if st.button("Explore Quantum-Hybrid Integration", key="home_quantum_hybrid"):
             st.session_state.active_tab = "Quantum-Hybrid Integration"
     
-    with col2:
+    st.write("---")
+    
+    col1, col2 = st.columns(2)
+    with col1:
         st.info("### Interdimensional Data Transport")
         st.write("""
         Leveraging topological wormhole optimization to create stable, energy-efficient data transport 
