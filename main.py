@@ -70,7 +70,7 @@ from components.preemptive_harmonic_fold_system import render_preemptive_harmoni
 from components.inductive_resonance_v2 import render_inductive_resonance_v2  # New Inductive Resonance Simulation
 from components.improved_tandem_tunneling import render_improved_tandem_tunneling  # Improved Tandem Inductive Tunneling
 from components.tesla_369_hexagram_integration import render_tesla_369_hexagram_integration  # Tesla 369 Hexagram Integration
-# Removed sequence integration testing import as it's not fully compatible
+from components.harmonic_origin_mapping import render_harmonic_origin_mapping  # Harmonic Origin Mapping
 
 
 # Initialize session state if needed
@@ -326,7 +326,9 @@ def main():
         if st.sidebar.button("🔺 Tesla's 369 Hexagram Integration", key="nav_tesla_369"):
             st.session_state.active_tab = "Tesla's 369 Hexagram Integration"
             st.sidebar.info("NEW! Explore the integration of Tesla's 369 method with hexagram topology for stable energy flow!")
-        # Removed sequence integration testing as it's not fully compatible
+        if st.sidebar.button("🔍 Harmonic Origin Mapping", key="nav_harmonic_origin"):
+            st.session_state.active_tab = "Harmonic Origin Mapping"
+            st.sidebar.info("NEW! Explore the mathematical foundation of harmonic ratios for enhanced sequence integration!")
         if st.sidebar.button("🎼 Musical Theory Framework", key="nav_musical_theory"):
             st.session_state.active_tab = "Musical Theory Framework"
             st.sidebar.info("NEW! Explore musical theory with chromatic scales and equal temperament for quantum harmonic oscillators!")
@@ -554,6 +556,9 @@ def main():
         elif st.session_state.active_tab == "Tesla's 369 Hexagram Integration":
             # Render the Tesla 369 Hexagram Integration component
             render_tesla_369_hexagram_integration()
+        elif st.session_state.active_tab == "Harmonic Origin Mapping":
+            # Render the Harmonic Origin Mapping component
+            render_harmonic_origin_mapping()
         # Removed sequence integration testing component as it's not fully compatible
 
     except Exception as e:
