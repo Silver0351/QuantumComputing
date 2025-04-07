@@ -100,7 +100,7 @@ def draw_harmonic_chart(n_divisions=5):
     
     return fig
 
-def map_fibonacci_to_chart(n_terms=8):
+def map_fibonacci_to_chart(n_terms=12):
     """Map Fibonacci sequence to the harmonic chart"""
     # Generate Fibonacci sequence
     fibonacci = [1, 1]
@@ -127,23 +127,23 @@ def map_fibonacci_to_chart(n_terms=8):
             ax.axvline(x=val, color='lightgray', linestyle='-', alpha=0.2)
     
     # Plot Fibonacci spiral on the chart
+    # Start at a position that will show the spiral better
     x, y = 0, 0
-    ax.plot(x, y, 'ro', markersize=8)  # Origin
     
-    # Define spiral growth
+    # Define spiral growth with larger growth factor
     theta = 0
-    growth_factor = 0.1
+    growth_factor = 0.4  # Increased from 0.1 for better visibility
     
     points_x, points_y = [x], [y]
     
     # Generate spiral points
-    for ratio in golden_ratios:
-        # Convert ratio to angle on the chart
+    for i, ratio in enumerate(golden_ratios):
         # Use golden angle for spiral (approximated to work well with the chart)
         theta += 137.5 * (math.pi / 180)  # Golden angle in radians
         
-        # Calculate new point using golden ratio for distance
-        distance = growth_factor * ratio
+        # Calculate new point using Fibonacci number for distance scaling
+        # This creates a more pronounced spiral that's easier to visualize
+        distance = growth_factor * math.log(fibonacci[i+1])
         x = x + distance * math.cos(theta)
         y = y + distance * math.sin(theta)
         
@@ -151,26 +151,37 @@ def map_fibonacci_to_chart(n_terms=8):
         points_y.append(y)
     
     # Plot the spiral
-    ax.plot(points_x, points_y, 'b-', alpha=0.7)
+    ax.plot(points_x, points_y, 'b-', alpha=0.7, linewidth=2)
     ax.scatter(points_x, points_y, c='blue', s=100, alpha=0.7)
     
     # Add Fibonacci numbers as labels
     for i, (x, y) in enumerate(zip(points_x, points_y)):
         if i < len(fibonacci):
-            ax.text(x, y, str(fibonacci[i]), fontsize=9, ha='right', va='bottom')
+            ax.text(x, y, str(fibonacci[i]), fontsize=10, fontweight='bold', ha='right', va='bottom')
+    
+    # Mark the origin
+    ax.plot(0, 0, 'ro', markersize=10)
+    ax.text(0, 0, "Origin", fontsize=12, ha='center', va='top', color='red')
     
     # Set axis labels and title
     ax.set_xlabel("Harmonic Ratio X")
     ax.set_ylabel("Harmonic Ratio Y")
     ax.set_title("Fibonacci Sequence Mapped to Harmonic Origin Chart")
     
-    # Set limits with some padding
-    max_val = max(multiples)
-    ax.set_xlim(-max_val/2, max_val/2)
-    ax.set_ylim(-max_val/2, max_val/2)
+    # Set limits to show the spiral properly
+    max_x = max(abs(min(points_x)), max(points_x))
+    max_y = max(abs(min(points_y)), max(points_y))
+    margin = 1.2  # Add margin
+    ax.set_xlim(-max_x * margin, max_x * margin)
+    ax.set_ylim(-max_y * margin, max_y * margin)
     
     # Add grid
     ax.grid(True, linestyle='--', alpha=0.3)
+    
+    # Add annotation explaining the mapping
+    ax.text(0.02, 0.98, "The Fibonacci sequence forms a\nspiral based on the golden ratio,\nwhich aligns with the harmonic chart's\nlogarithmic nature", 
+            transform=ax.transAxes, fontsize=9, verticalalignment='top',
+            bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.5))
     
     return fig
 
@@ -190,56 +201,107 @@ def map_369_to_chart():
             ax.axhline(y=val, color='lightgray', linestyle='-', alpha=0.2)
             ax.axvline(x=val, color='lightgray', linestyle='-', alpha=0.2)
     
-    # 369 pattern nodes
+    # 369 pattern nodes - more visually distinct positions
     nodes = [(0, 0)]  # Origin
     
     # Add 3-6-9 pattern nodes at specific harmonic intersections
     # These positions represent key harmonic ratios related to 3, 6, and 9
+    # Using more distinct positions for better visualization
     nodes.extend([
-        (1/3, 1/3),    # 3:3 ratio point
-        (1/3, 2/3),    # 3:6 ratio point
-        (2/3, 1/3),    # 6:3 ratio point
-        (1/3, 1),      # 3:9 ratio point
-        (1, 1/3),      # 9:3 ratio point
-        (2/3, 2/3),    # 6:6 ratio point
+        (1/3, 1/3),     # 3:3 ratio point
+        (1/3, 2/3),     # 3:6 ratio point
+        (2/3, 1/3),     # 6:3 ratio point
+        (1/3, 1),       # 3:9 ratio point
+        (1, 1/3),       # 9:3 ratio point
+        (2/3, 2/3),     # 6:6 ratio point
     ])
     
     # Extract x and y coordinates
     x_coords = [p[0] for p in nodes]
     y_coords = [p[1] for p in nodes]
     
-    # Plot points
-    ax.scatter(x_coords, y_coords, c='purple', s=100, alpha=0.8)
-    
-    # Connect the nodes to form a hexagram
+    # Create more visually appealing plot
+    # First, draw connecting lines to show hexagram structure
     # Define edges for the hexagram
     edges = [
         (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 1),  # Outer hexagon
         (1, 0), (2, 0), (3, 0), (4, 0), (5, 0), (6, 0)   # Connect to center
     ]
     
-    # Draw the edges
+    # Draw the edges with thicker lines and better visibility
     for edge in edges:
         i, j = edge
-        ax.plot([x_coords[i], x_coords[j]], [y_coords[i], y_coords[j]], 'purple', alpha=0.6)
+        ax.plot([x_coords[i], x_coords[j]], [y_coords[i], y_coords[j]], 
+                color='purple', linewidth=2, alpha=0.6)
     
-    # Add labels
+    # Plot nodes with larger size and better visibility
+    # Origin node in red
+    ax.scatter([x_coords[0]], [y_coords[0]], c='red', s=200, alpha=0.9)
+    # Other nodes in gradient colors representing 3, 6 and 9
+    node_colors = ['#8a2be2', '#9932cc', '#9400d3', '#8a2be2', '#9932cc', '#9400d3']
+    ax.scatter(x_coords[1:], y_coords[1:], c=node_colors, s=150, alpha=0.9)
+    
+    # Add labels with better formatting
     labels = ['Origin', '3:3', '3:6', '6:3', '3:9', '9:3', '6:6']
     for i, (x, y) in enumerate(zip(x_coords, y_coords)):
-        ax.text(x, y, labels[i], fontsize=9, ha='right', va='bottom')
+        if i == 0:  # Origin label
+            ax.text(x, y, labels[i], fontsize=12, fontweight='bold', 
+                    ha='center', va='bottom', color='red')
+        else:  # Other labels
+            ax.text(x, y, labels[i], fontsize=10, fontweight='bold',
+                    ha='center', va='bottom', color='purple')
+    
+    # Add digital root information for key points
+    digital_roots = {
+        '3:3': '3+3=6', 
+        '3:6': '3+6=9',
+        '6:3': '6+3=9',
+        '3:9': '3+9=12→1+2=3',
+        '9:3': '9+3=12→1+2=3',
+        '6:6': '6+6=12→1+2=3'
+    }
+    
+    # Add digital root annotations
+    for i, (x, y) in enumerate(zip(x_coords[1:], y_coords[1:])):
+        label = labels[i+1]
+        if label in digital_roots:
+            ax.text(x, y-0.05, digital_roots[label], fontsize=8, 
+                    ha='center', va='top', color='blue',
+                    bbox=dict(boxstyle='round', facecolor='white', alpha=0.3))
+    
+    # Add harmonic flow arrows showing energy circulation
+    # Add curved arrows to show the flow pattern
+    ax.annotate('', xy=(x_coords[1], y_coords[1]), xytext=(x_coords[2], y_coords[2]),
+                arrowprops=dict(arrowstyle='->',
+                                connectionstyle='arc3,rad=-0.3',
+                                color='red', linewidth=1.5))
+    
+    ax.annotate('', xy=(x_coords[2], y_coords[2]), xytext=(x_coords[3], y_coords[3]),
+                arrowprops=dict(arrowstyle='->',
+                                connectionstyle='arc3,rad=-0.3',
+                                color='red', linewidth=1.5))
+    
+    ax.annotate('', xy=(x_coords[6], y_coords[6]), xytext=(x_coords[1], y_coords[1]),
+                arrowprops=dict(arrowstyle='->',
+                                connectionstyle='arc3,rad=-0.3',
+                                color='red', linewidth=1.5))
     
     # Set axis labels and title
-    ax.set_xlabel("Harmonic Ratio X")
-    ax.set_ylabel("Harmonic Ratio Y")
-    ax.set_title("Tesla's 369 Pattern Mapped to Harmonic Origin Chart")
+    ax.set_xlabel("Harmonic Ratio X", fontsize=12)
+    ax.set_ylabel("Harmonic Ratio Y", fontsize=12)
+    ax.set_title("Tesla's 369 Pattern Mapped to Harmonic Origin Chart", fontsize=14, fontweight='bold')
     
-    # Set limits with some padding
-    max_val = max(multiples)
-    ax.set_xlim(-0.1, max_val + 0.1)
-    ax.set_ylim(-0.1, max_val + 0.1)
+    # Set limits with some padding - focus only on the relevant area
+    ax.set_xlim(-0.1, 1.2)
+    ax.set_ylim(-0.1, 1.2)
     
     # Add grid
     ax.grid(True, linestyle='--', alpha=0.3)
+    
+    # Add annotation explaining the mapping
+    ax.text(0.02, 0.98, "Tesla's 369 pattern forms a\nhexagram with the origin at the center.\nEach node represents a specific\nharmonic ratio relating to 3, 6, and 9", 
+            transform=ax.transAxes, fontsize=9, verticalalignment='top',
+            bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.5))
     
     return fig
 
@@ -486,7 +548,7 @@ def render_harmonic_origin_mapping():
     a mathematical foundation that enhances the coherence, efficiency, and scalability of our entire framework.
     """)
     
-    st.image("attached_assets/image_1744067037632.png", caption="Original Harmonic Origin Chart", use_column_width=True)
+    st.image("attached_assets/image_1744067037632.png", caption="Original Harmonic Origin Chart", use_container_width=True)
     
     # Create tabs for different sections
     tab1, tab2, tab3, tab4, tab5 = st.tabs([
