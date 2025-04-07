@@ -867,7 +867,7 @@ class BaseNSystemAnalyzer:
         
         # Determine which base is most aligned with this sequence
         base_scores = {base: results[base]['alignment_score'] for base in results}
-        best_base = max(base_scores, key=base_scores.get)
+        best_base = max(base_scores.items(), key=lambda x: x[1])[0]
         best_score = base_scores[best_base]
         
         return {
