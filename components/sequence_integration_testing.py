@@ -401,7 +401,7 @@ def render_sequence_integration_testing():
         st.subheader("Sequence Alignment Across Base Systems")
         
         # Plot alignment scores
-        fig = basen_analyzer.plot_base_alignment(sequence_name, test_length)
+        fig, _ = basen_analyzer.plot_base_alignment(sequence_name, test_length)
         st.pyplot(fig)
         
         # Create a table of alignment scores
