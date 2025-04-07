@@ -166,11 +166,16 @@ def render_sequence_integration_testing():
         
         # Plot digital root distribution
         fig, ax = plt.subplots(figsize=(10, 6))
-        bars = ax.bar(dr_counts.keys(), dr_counts.values(), color='purple')
+        
+        # Convert dictionary keys and values to lists for proper 1-D array input
+        keys = list(dr_counts.keys())
+        values = list(dr_counts.values())
+        
+        bars = ax.bar(keys, values, color='purple')
         
         # Highlight 3, 6, 9 with different colors
         for i, bar in enumerate(bars):
-            if list(dr_counts.keys())[i] in [3, 6, 9]:
+            if keys[i] in [3, 6, 9]:
                 bar.set_color('gold')
         
         ax.set_xlabel("Digital Root")
