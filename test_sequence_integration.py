@@ -431,10 +431,22 @@ class HarmonicResonanceAnalyzer:
         frequencies = xf[mask]
         amplitudes = 2.0/n * np.abs(yf[mask])
         
+        # Make sure arrays are 1-dimensional
+        frequencies = np.asarray(frequencies).flatten()
+        amplitudes = np.asarray(amplitudes).flatten()
+        
         # Find peaks in the spectrum
-        peaks, _ = signal.find_peaks(amplitudes, height=0.05)
-        peak_freqs = frequencies[peaks]
-        peak_amps = amplitudes[peaks]
+        if len(amplitudes) > 0:
+            peaks, _ = signal.find_peaks(amplitudes, height=0.05)
+            if len(peaks) > 0:
+                peak_freqs = frequencies[peaks]
+                peak_amps = amplitudes[peaks]
+            else:
+                peak_freqs = np.array([])
+                peak_amps = np.array([])
+        else:
+            peak_freqs = np.array([])
+            peak_amps = np.array([])
         
         # Find harmonic relationships
         harmonic_relations = []
@@ -559,13 +571,22 @@ class HarmonicResonanceAnalyzer:
         ax1.grid(True)
         
         # Plot spectrum
-        ax2.plot(spectral['frequencies'], spectral['amplitudes'], 'b-', alpha=0.5)
-        ax2.plot(spectral['peak_frequencies'], spectral['peak_amplitudes'], 'ro')
+        freqs = np.asarray(spectral['frequencies']).flatten()
+        amps = np.asarray(spectral['amplitudes']).flatten()
+        ax2.plot(freqs, amps, 'b-', alpha=0.5)
         
-        for i, (freq, amp) in enumerate(zip(spectral['peak_frequencies'], spectral['peak_amplitudes'])):
-            ax2.annotate(f"{freq:.1f} Hz", xy=(freq, amp),
-                        xytext=(freq+10, amp+0.02),
-                        arrowprops=dict(facecolor='black', shrink=0.05))
+        # Make sure peak arrays are 1D
+        peak_freqs = np.asarray(spectral['peak_frequencies']).flatten()
+        peak_amps = np.asarray(spectral['peak_amplitudes']).flatten()
+        
+        if len(peak_freqs) > 0 and len(peak_amps) > 0:
+            ax2.plot(peak_freqs, peak_amps, 'ro')
+            
+            # Annotate peaks
+            for i, (freq, amp) in enumerate(zip(peak_freqs, peak_amps)):
+                ax2.annotate(f"{freq:.1f} Hz", xy=(freq, amp),
+                            xytext=(freq+10, amp+0.02),
+                            arrowprops=dict(facecolor='black', shrink=0.05))
         
         ax2.set_title(f"Frequency Spectrum - Harmonic Alignment: {result['alignment_score']:.1f}%")
         ax2.set_xlabel("Frequency (Hz)")

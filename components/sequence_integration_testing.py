@@ -406,64 +406,93 @@ def render_sequence_integration_testing():
         
         # Create a table of alignment scores
         alignment_scores = {}
-        for base_name, results in base_analysis.items():
-            alignment_scores[base_name] = results['alignment_score']
+        # Check if base_results exists in the structure
+        if 'base_results' in base_analysis and isinstance(base_analysis['base_results'], dict):
+            for base_name, results in base_analysis['base_results'].items():
+                if 'alignment_score' in results:
+                    alignment_scores[base_name] = results['alignment_score']
         
-        # Find the best and worst base systems
-        best_base = max(alignment_scores.items(), key=lambda x: x[1])
-        worst_base = min(alignment_scores.items(), key=lambda x: x[1])
-        
-        # Display metrics for best and worst bases
-        col1, col2 = st.columns(2)
-        with col1:
-            st.metric(
-                "Best Base System",
-                f"{best_base[0]}",
-                f"{best_base[1]:.1f}% Alignment"
-            )
-        with col2:
-            st.metric(
-                "Worst Base System",
-                f"{worst_base[0]}",
-                f"{worst_base[1]:.1f}% Alignment"
-            )
-        
-        # Display detailed results for each base system
-        st.subheader("Detailed Base System Analysis")
-        
-        # Create tabs for each base system
-        base_tabs = st.tabs([base_name for base_name in base_analysis.keys()])
-        
-        for i, base_name in enumerate(base_analysis.keys()):
-            with base_tabs[i]:
-                results = base_analysis[base_name]
-                
-                # Display alignment metrics
+        # Find the best and worst base systems, ensuring there are scores to compare
+        if alignment_scores:
+            best_base = max(alignment_scores.items(), key=lambda x: x[1])
+            worst_base = min(alignment_scores.items(), key=lambda x: x[1])
+            
+            # Display metrics for best and worst bases
+            col1, col2 = st.columns(2)
+            with col1:
                 st.metric(
-                    f"{base_name} Alignment",
-                    f"{results['alignment_score']:.1f}%"
+                    "Best Base System",
+                    f"{best_base[0]}",
+                    f"{best_base[1]:.1f}% Alignment"
                 )
-                
-                # Show pattern preservation metrics
-                col1, col2 = st.columns(2)
-                with col1:
-                    st.metric(
-                        "Digital Root Preservation",
-                        f"{results['dr_preservation']:.1f}%"
-                    )
-                with col2:
-                    st.metric(
-                        "Ratio Preservation",
-                        f"{results['ratio_preservation']:.1f}%"
-                    )
-                
-                # Display the sequence in this base
-                base_values = results['base_values']
-                base_df = pd.DataFrame({
-                    "Index": list(range(len(base_values))),
-                    f"Value in {base_name}": base_values
-                })
-                st.dataframe(base_df)
+            with col2:
+                st.metric(
+                    "Worst Base System",
+                    f"{worst_base[0]}",
+                    f"{worst_base[1]:.1f}% Alignment"
+                )
+        else:
+            st.warning("No alignment scores available for comparison.")
+        
+        # Check if we have base results to display
+        if 'base_results' in base_analysis and isinstance(base_analysis['base_results'], dict) and base_analysis['base_results']:
+            # Display detailed results for each base system
+            st.subheader("Detailed Base System Analysis")
+            
+            # Create tabs for each base system
+            base_tabs = st.tabs([base_name for base_name in base_analysis['base_results'].keys()])
+            
+            for i, base_name in enumerate(base_analysis['base_results'].keys()):
+                with base_tabs[i]:
+                    results = base_analysis['base_results'][base_name]
+                    
+                    # Display alignment metrics if available
+                    if 'alignment_score' in results:
+                        st.metric(
+                            f"{base_name} Alignment",
+                            f"{results['alignment_score']:.1f}%"
+                        )
+                    
+                    # Show pattern preservation metrics if available
+                    col1, col2 = st.columns(2)
+                    
+                    # Check for each metric before displaying
+                    with col1:
+                        if 'dr_preservation' in results:
+                            st.metric(
+                                "Digital Root Preservation",
+                                f"{results['dr_preservation']:.1f}%"
+                            )
+                        else:
+                            st.metric(
+                                "Digital Root Preservation",
+                                "N/A"
+                            )
+                    
+                    with col2:
+                        if 'ratio_preservation' in results:
+                            st.metric(
+                                "Ratio Preservation",
+                                f"{results['ratio_preservation']:.1f}%"
+                            )
+                        else:
+                            st.metric(
+                                "Ratio Preservation",
+                                "N/A"
+                            )
+                    
+                    # Display the sequence in this base if available
+                    if 'base_values' in results:
+                        base_values = results['base_values']
+                        base_df = pd.DataFrame({
+                            "Index": list(range(len(base_values))),
+                            f"Value in {base_name}": base_values
+                        })
+                        st.dataframe(base_df)
+                    else:
+                        st.warning(f"No detailed representation available for {base_name}")
+        else:
+            st.warning("No detailed base system analysis available.")
                 
     with tab5:
         st.header("Comprehensive Analysis Results")
