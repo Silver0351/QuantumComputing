@@ -70,7 +70,7 @@ from components.preemptive_harmonic_fold_system import render_preemptive_harmoni
 from components.inductive_resonance_v2 import render_inductive_resonance_v2  # New Inductive Resonance Simulation
 from components.improved_tandem_tunneling import render_improved_tandem_tunneling  # Improved Tandem Inductive Tunneling
 from components.tesla_369_hexagram_integration import render_tesla_369_hexagram_integration  # Tesla 369 Hexagram Integration
-from components.sequence_integration_testing import render_sequence_integration_testing  # Sequence Integration Testing
+# Removed sequence integration testing import as it's not fully compatible
 
 
 # Initialize session state if needed
@@ -326,9 +326,7 @@ def main():
         if st.sidebar.button("🔺 Tesla's 369 Hexagram Integration", key="nav_tesla_369"):
             st.session_state.active_tab = "Tesla's 369 Hexagram Integration"
             st.sidebar.info("NEW! Explore the integration of Tesla's 369 method with hexagram topology for stable energy flow!")
-        if st.sidebar.button("🔢 Sequence Integration Testing", key="nav_sequence_testing"):
-            st.session_state.active_tab = "Sequence Integration Testing"
-            st.sidebar.info("NEW! Test alternative integer sequences like Krystal and Lucas against our mathematical framework!")
+        # Removed sequence integration testing as it's not fully compatible
         if st.sidebar.button("🎼 Musical Theory Framework", key="nav_musical_theory"):
             st.session_state.active_tab = "Musical Theory Framework"
             st.sidebar.info("NEW! Explore musical theory with chromatic scales and equal temperament for quantum harmonic oscillators!")
@@ -556,9 +554,7 @@ def main():
         elif st.session_state.active_tab == "Tesla's 369 Hexagram Integration":
             # Render the Tesla 369 Hexagram Integration component
             render_tesla_369_hexagram_integration()
-        elif st.session_state.active_tab == "Sequence Integration Testing":
-            # Render the Sequence Integration Testing component
-            render_sequence_integration_testing()
+        # Removed sequence integration testing component as it's not fully compatible
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
