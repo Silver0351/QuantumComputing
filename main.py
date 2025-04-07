@@ -69,6 +69,7 @@ from components.elliptical_flux_network import render_elliptical_flux_network  #
 from components.preemptive_harmonic_fold_system import render_preemptive_harmonic_fold_system  # Preemptive Harmonic Fold System
 from components.inductive_resonance_v2 import render_inductive_resonance_v2  # New Inductive Resonance Simulation
 from components.improved_tandem_tunneling import render_improved_tandem_tunneling  # Improved Tandem Inductive Tunneling
+from components.tesla_369_hexagram_integration import render_tesla_369_hexagram_integration  # Tesla 369 Hexagram Integration
 
 
 # Initialize session state if needed
@@ -197,6 +198,15 @@ def render_home():
         """)
         if st.button("Explore Nodal Plasma Flux", key="home_plasma"):
             st.session_state.active_tab = "Nodal Plasma Flux"
+    
+    with col2:
+        st.info("### Tesla's 369 Hexagram Integration 🆕")
+        st.write("""
+        Revolutionary integration of Tesla's 369 method with hexagram topology, creating a stable 
+        energy flow system with enhanced coherence, efficient multiplexing, and natural error correction.
+        """)
+        if st.button("Explore Tesla's 369 Hexagram Integration", key="home_tesla_369"):
+            st.session_state.active_tab = "Tesla's 369 Hexagram Integration"
             
     st.write("---")
     
@@ -312,6 +322,9 @@ def main():
         if st.sidebar.button("🔄 Expanded Vortex Mathematics", key="nav_vortex_math_expanded"):
             st.session_state.active_tab = "Expanded Vortex Mathematics"
             st.sidebar.info("NEW! Discover how vortex mathematics creates stable quantum coherence through sheathed multiplexing!")
+        if st.sidebar.button("🔺 Tesla's 369 Hexagram Integration", key="nav_tesla_369"):
+            st.session_state.active_tab = "Tesla's 369 Hexagram Integration"
+            st.sidebar.info("NEW! Explore the integration of Tesla's 369 method with hexagram topology for stable energy flow!")
         if st.sidebar.button("🎼 Musical Theory Framework", key="nav_musical_theory"):
             st.session_state.active_tab = "Musical Theory Framework"
             st.sidebar.info("NEW! Explore musical theory with chromatic scales and equal temperament for quantum harmonic oscillators!")
@@ -536,6 +549,9 @@ def main():
             from components.inductive_resonance_simulation import InductiveResonanceModel
             base_model = InductiveResonanceModel(scale="lab", nodes=9, base_frequency=7.83)
             render_improved_tandem_tunneling(base_model)
+        elif st.session_state.active_tab == "Tesla's 369 Hexagram Integration":
+            # Render the Tesla 369 Hexagram Integration component
+            render_tesla_369_hexagram_integration()
 
     except Exception as e:
         st.error(f"An error occurred while rendering the application: {str(e)}")
