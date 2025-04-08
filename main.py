@@ -73,6 +73,7 @@ from components.tesla_369_hexagram_integration import render_tesla_369_hexagram_
 from components.harmonic_origin_mapping import render_harmonic_origin_mapping  # Harmonic Origin Mapping
 from components.camelot_harmonic_integration import render_camelot_integration  # Camelot Harmonic Integration
 from components.wow_signal_analysis import render_wow_signal_analysis  # Wow Signal Analysis
+from components.wow_signal_integration import render_wow_signal_integration  # Wow Signal Integration
 
 
 # Initialize session state if needed
@@ -243,6 +244,15 @@ def render_home():
         """)
         if st.button("Explore Wow Signal Analysis", key="home_wow_signal"):
             st.session_state.active_tab = "Wow Signal Analysis"
+    
+    with col2:
+        st.info("### Wow Signal Integration 🔄 NEW!")
+        st.write("""
+        Detailed implementation plan for integrating Wow signal's mathematical patterns into our system,
+        enhancing tensor network topology, optimizing frequency selection, and implementing a 72-unit temporal framework.
+        """)
+        if st.button("Explore Wow Signal Integration", key="home_wow_integration"):
+            st.session_state.active_tab = "Wow Signal Integration"
             
     st.write("---")
     
@@ -422,6 +432,9 @@ def main():
         if st.sidebar.button("📡 Wow Signal Analysis", key="nav_wow_signal_analysis"):
             st.session_state.active_tab = "Wow Signal Analysis"
             st.sidebar.info("NEW! Mathematical analysis of the 1977 Wow signal using our quantum harmonic framework!")
+        if st.sidebar.button("🔄 Wow Signal Integration", key="nav_wow_signal_integration"):
+            st.session_state.active_tab = "Wow Signal Integration"
+            st.sidebar.info("NEW! Integration plan for Wow signal patterns to enhance our quantum harmonic system!")
         if st.sidebar.button("🌠 Nodal Plasma Flux", key="nav_nodal_plasma_flux"):
             st.session_state.active_tab = "Nodal Plasma Flux"
             st.sidebar.info("NEW! Quantum plasma computing framework with harmonic node distribution integration!")
@@ -630,6 +643,9 @@ def main():
         elif st.session_state.active_tab == "Wow Signal Analysis":
             # Render the Wow Signal Analysis component
             render_wow_signal_analysis()
+        elif st.session_state.active_tab == "Wow Signal Integration":
+            # Render the Wow Signal Integration component
+            render_wow_signal_integration()
         # Removed sequence integration testing component as it's not fully compatible
 
     except Exception as e:
