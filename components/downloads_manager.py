@@ -22,8 +22,8 @@ def create_python_package():
         # Three-tiered architecture for Quantum-Hybrid Computing Integration with Tandem Hohmann Transfer Orbit optimization,
         # Cross-Base Integration framework (99.98% integration level), Tandem Data Streaming with 3-6-9-6-3 Mirroring,
         # and Adaptive Gradient Optimization with φ-Scaled Multi-Shell Architecture
-        build_version = "5.5.0" 
-        build_date = "April 5, 2025 (with Apollonian Gasket Byzantine Fault Tolerance Enhancement, Apollonian Gasket Inductive Tunneling, and Enhanced Holographic Visualization)"
+        build_version = "5.8.0" 
+        build_date = "April 8, 2025 (with Camelot Harmonic Integration, Harmonic Origin Chart, Tesla's 369 Hexagram Integration, Apollonian Gasket Byzantine Fault Tolerance Enhancement, Apollonian Gasket Inductive Tunneling, and Enhanced Holographic Visualization)"
         with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
             # Add ESP32 benchmark and diagnostic files
             zf.writestr("LilyGoTester.ino", """
@@ -1979,8 +1979,8 @@ def create_windows_package():
     # Update to latest build version with improved visualization metrics and Quantum Harmonic Symphony Platform
     # Now includes Holistic Entanglement Model with 99.982% coherence preservation, Harmonic Topological Algorithms,
     # Multi-base Autonomous Orchestration, and Apollonian Gasket Byzantine Fault Tolerance Enhancement, Apollonian Gasket Inductive Tunneling, and Enhanced Holographic Visualization
-    build_version = "5.5.0" 
-    build_date = "April 5, 2025 (with Apollonian Gasket Byzantine Fault Tolerance Enhancement, Apollonian Gasket Inductive Tunneling, and Enhanced Holographic Visualization)"
+    build_version = "5.8.0" 
+    build_date = "April 8, 2025 (with Camelot Harmonic Integration, Harmonic Origin Chart, Tesla's 369 Hexagram Integration, Apollonian Gasket Byzantine Fault Tolerance Enhancement, Apollonian Gasket Inductive Tunneling, and Enhanced Holographic Visualization)"
     try:
         buffer = io.BytesIO()
         with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
@@ -5029,8 +5029,8 @@ def create_iso_package():
     # Update to latest build version with improved visualization metrics and Quantum Harmonic Symphony Platform
     # Now includes Holistic Entanglement Model with 99.982% coherence preservation, Harmonic Topological Algorithms,
     # Multi-base Autonomous Orchestration, and Apollonian Gasket Byzantine Fault Tolerance Enhancement, Apollonian Gasket Inductive Tunneling, and Enhanced Holographic Visualization
-    build_version = "5.5.0" 
-    build_date = "April 5, 2025 (with Apollonian Gasket Byzantine Fault Tolerance Enhancement, Apollonian Gasket Inductive Tunneling, and Enhanced Holographic Visualization)"
+    build_version = "5.8.0" 
+    build_date = "April 8, 2025 (with Camelot Harmonic Integration, Harmonic Origin Chart, Tesla's 369 Hexagram Integration, Apollonian Gasket Byzantine Fault Tolerance Enhancement, Apollonian Gasket Inductive Tunneling, and Enhanced Holographic Visualization)"
     try:
         buffer = io.BytesIO()
         with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
@@ -5112,8 +5112,8 @@ components:
 def render_downloads_section():
     """Render the downloads page with enhanced security integration"""
     # Use the same build date across the entire section - updated with latest features
-    build_version = "5.7.0"
-    build_date = "April 7, 2025 (with Harmonic Origin Chart for Optimal Sequence Integration, Tesla's 369 Hexagram Integration, Apollonian Gasket Byzantine Fault Tolerance Enhancement, Apollonian Gasket Inductive Tunneling, and Enhanced Holographic Visualization)"
+    build_version = "5.8.0"
+    build_date = "April 8, 2025 (with Camelot Harmonic Integration, Harmonic Origin Chart, Tesla's 369 Hexagram Integration, Apollonian Gasket Byzantine Fault Tolerance Enhancement, Apollonian Gasket Inductive Tunneling, and Enhanced Holographic Visualization)"
     
     st.title("📥 Secure Downloads")
     
