@@ -71,6 +71,7 @@ from components.inductive_resonance_v2 import render_inductive_resonance_v2  # N
 from components.improved_tandem_tunneling import render_improved_tandem_tunneling  # Improved Tandem Inductive Tunneling
 from components.tesla_369_hexagram_integration import render_tesla_369_hexagram_integration  # Tesla 369 Hexagram Integration
 from components.harmonic_origin_mapping import render_harmonic_origin_mapping  # Harmonic Origin Mapping
+from components.camelot_harmonic_integration import render_camelot_integration  # Camelot Harmonic Integration
 
 
 # Initialize session state if needed
