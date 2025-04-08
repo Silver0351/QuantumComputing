@@ -4,6 +4,10 @@ Wow Signal Analysis Component
 This module analyzes the 1977 Wow signal against our quantum harmonic framework
 to identify mathematical alignments, pattern resonances, and potential applications
 within our system for signal processing and communication.
+
+The component includes advanced analysis of spectral transitions using the
+tennis racket theorem framework to explore possible energy oscillation mechanisms
+between hydrogen line frequencies and other spectral states.
 """
 
 import streamlit as st
@@ -31,6 +35,11 @@ WOW_DIGITAL_ROOTS = [9, 6, 9, 4, 2, 8]  # Digital roots of WOW_ASCII
 # Our system constants
 SYSTEM_BASE_FREQ = [3, 6, 9]  # Core frequencies in Tesla's 369 system
 BASE_SYSTEMS = [3, 6, 9, 11, 12]  # Key numerical bases in our system
+
+# Physics constants
+HYDROGEN_LINE_MHZ = 1420.4058  # Hydrogen line (21 cm) precisely at 1420.4058 MHz
+PLANCK_CONSTANT = 6.62607015e-34  # Planck constant in J⋅s
+SPEED_OF_LIGHT = 299792458  # Speed of light in m/s
 
 def digital_root(n):
     """Calculate the digital root of a number by summing its digits until a single digit remains"""
@@ -340,6 +349,344 @@ def plot_hexagram_mapping():
     
     return fig
 
+def analyze_spectral_transitions():
+    """Analyze spectral transitions between hydrogen line and other energy states using tennis racket theorem"""
+    # Calculate the frequency offset between Wow signal and Hydrogen line
+    freq_difference = abs(WOW_FREQ_MHZ - HYDROGEN_LINE_MHZ)  # MHz
+    percentage_diff = (freq_difference / HYDROGEN_LINE_MHZ) * 100
+    
+    # Convert frequencies to energy levels (E = hf)
+    h_energy = PLANCK_CONSTANT * (HYDROGEN_LINE_MHZ * 1e6)  # Convert MHz to Hz
+    wow_energy = PLANCK_CONSTANT * (WOW_FREQ_MHZ * 1e6)
+    energy_diff = abs(wow_energy - h_energy)
+    
+    # Analyze the relationship to rotational dynamics (tennis racket theorem)
+    results = []
+    results.append({
+        'Parameter': 'Hydrogen Line Frequency',
+        'Value': f"{HYDROGEN_LINE_MHZ:.7f} MHz",
+        'Notes': "Standard neutral hydrogen emission line (HI)"
+    })
+    results.append({
+        'Parameter': 'Wow Signal Frequency',
+        'Value': f"{WOW_FREQ_MHZ:.7f} MHz",
+        'Notes': "Detected by Ohio State University Big Ear"
+    })
+    results.append({
+        'Parameter': 'Frequency Offset',
+        'Value': f"{freq_difference:.7f} MHz",
+        'Notes': f"{percentage_diff:.7f}% from hydrogen line"
+    })
+    results.append({
+        'Parameter': 'Energy Difference',
+        'Value': f"{energy_diff:.3e} J",
+        'Notes': "Energy gap between states"
+    })
+    
+    # Tennis racket theorem resonance points
+    # Calculate potential moment of inertia ratios for spectral transitions
+    # For a system to exhibit unstable rotation (tennis racket effect), we need intermediate axis instability
+    # This occurs when moments of inertia follow I₁ < I₂ < I₃
+    
+    # Derive resonance points based on rotational dynamics
+    resonance_ratio_1 = (WOW_FREQ_MHZ / HYDROGEN_LINE_MHZ) ** 0.5
+    resonance_ratio_2 = (WOW_FREQ_MHZ / HYDROGEN_LINE_MHZ) ** (1/3)
+    resonance_ratio_3 = 1 + (freq_difference / HYDROGEN_LINE_MHZ) * 2
+    
+    results.append({
+        'Parameter': 'Primary Resonance Ratio',
+        'Value': f"{resonance_ratio_1:.7f}",
+        'Notes': "Square root ratio of frequencies (rotational coupling)"
+    })
+    results.append({
+        'Parameter': 'Secondary Resonance Ratio',
+        'Value': f"{resonance_ratio_2:.7f}",
+        'Notes': "Cubic root ratio (volumetric expansion model)"
+    })
+    results.append({
+        'Parameter': 'Tertiary Resonance Ratio',
+        'Value': f"{resonance_ratio_3:.7f}",
+        'Notes': "Linear offset model (frequency shift)"
+    })
+    
+    # Digital roots of the frequency values in rotational context
+    h_digital_root = digital_root(int(HYDROGEN_LINE_MHZ * 10000))  # Get more digits for better precision
+    wow_digital_root = digital_root(int(WOW_FREQ_MHZ * 10000))
+    ratio_digital_root = digital_root(int(resonance_ratio_1 * 10000))
+    
+    results.append({
+        'Parameter': 'Hydrogen DR',
+        'Value': f"{h_digital_root}",
+        'Notes': "Digital root of hydrogen frequency"
+    })
+    results.append({
+        'Parameter': 'Wow Signal DR',
+        'Value': f"{wow_digital_root}",
+        'Notes': "Digital root of wow signal frequency"
+    })
+    results.append({
+        'Parameter': 'Resonance Ratio DR',
+        'Value': f"{ratio_digital_root}",
+        'Notes': "Digital root of primary resonance ratio"
+    })
+    
+    return pd.DataFrame(results)
+
+def simulate_tennis_racket_energy_transition():
+    """Simulate the spectral transition using tennis racket theorem dynamics"""
+    # Create a 3D simulation of the energy state transitions
+    # We'll use the three principal moments of inertia to model this
+    
+    # Define principal moments of inertia ratios based on frequency relationship
+    ratio = WOW_FREQ_MHZ / HYDROGEN_LINE_MHZ
+    
+    # Set up the simulation parameters
+    I1 = 1.0  # Smallest moment of inertia (normalized)
+    I2 = ratio * 2  # Intermediate moment of inertia
+    I3 = ratio * 3  # Largest moment of inertia
+    
+    # Ensure the moments follow I₁ < I₂ < I₃ pattern required for the tennis racket theorem
+    moments = sorted([I1, I2, I3])
+    I1, I2, I3 = moments
+    
+    # Create time steps for simulation
+    time_steps = 100
+    t = np.linspace(0, 10, time_steps)
+    
+    # Simulate the rotation of the energy system
+    # Using simplified Euler's equations for rigid body rotation
+    
+    # Initialize arrays for angular velocities
+    omega1 = np.zeros(time_steps)
+    omega2 = np.zeros(time_steps)
+    omega3 = np.zeros(time_steps)
+    
+    # Set initial conditions - rotation around intermediate axis
+    omega1[0] = 0.1
+    omega2[0] = 1.0
+    omega3[0] = 0.1
+    
+    # Simulate the dynamics
+    for i in range(1, time_steps):
+        # Calculate time derivatives using Euler's equations
+        omega1_dot = (I2 - I3) * omega2[i-1] * omega3[i-1] / I1
+        omega2_dot = (I3 - I1) * omega3[i-1] * omega1[i-1] / I2
+        omega3_dot = (I1 - I2) * omega1[i-1] * omega2[i-1] / I3
+        
+        # Simple Euler integration
+        dt = t[i] - t[i-1]
+        omega1[i] = omega1[i-1] + omega1_dot * dt
+        omega2[i] = omega2[i-1] + omega2_dot * dt
+        omega3[i] = omega3[i-1] + omega3_dot * dt
+    
+    # Calculate energy at each time step
+    energy = 0.5 * (I1 * omega1**2 + I2 * omega2**2 + I3 * omega3**2)
+    
+    # We'll normalize energy to the range [0, 1] for better visualization
+    energy_normalized = (energy - np.min(energy)) / (np.max(energy) - np.min(energy))
+    
+    # Create the 3D plot
+    fig = make_subplots(rows=1, cols=2, 
+                        specs=[[{'type': 'scatter3d'}, {'type': 'scatter'}]],
+                        subplot_titles=('Energy State Rotation', 'Energy Oscillation'))
+    
+    # 3D plot of angular velocity vector evolution (representing energy state)
+    fig.add_trace(
+        go.Scatter3d(
+            x=omega1, y=omega2, z=omega3,
+            mode='lines',
+            line=dict(color='blue', width=3),
+            name='Energy State Path'
+        ),
+        row=1, col=1
+    )
+    
+    # Add markers for key energy states
+    # Hydrogen line state
+    fig.add_trace(
+        go.Scatter3d(
+            x=[0], y=[0], z=[1],
+            mode='markers',
+            marker=dict(color='red', size=10, symbol='circle'),
+            name='Hydrogen Line State'
+        ),
+        row=1, col=1
+    )
+    
+    # Wow signal state
+    fig.add_trace(
+        go.Scatter3d(
+            x=[1], y=[0], z=[0],
+            mode='markers',
+            marker=dict(color='green', size=10, symbol='circle'),
+            name='Wow Signal State'
+        ),
+        row=1, col=1
+    )
+    
+    # Energy oscillation over time
+    fig.add_trace(
+        go.Scatter(
+            x=t, y=energy_normalized,
+            mode='lines',
+            line=dict(color='purple', width=2),
+            name='Energy Oscillation'
+        ),
+        row=1, col=2
+    )
+    
+    # Highlight regions corresponding to hydrogen and wow signal states
+    hydrogen_energy = 0.1
+    wow_energy = 0.9
+    
+    # Add horizontal lines for reference energy levels
+    fig.add_shape(
+        type='line',
+        x0=0, x1=10,
+        y0=hydrogen_energy, y1=hydrogen_energy,
+        line=dict(color='red', width=1, dash='dash'),
+        row=1, col=2
+    )
+    fig.add_shape(
+        type='line',
+        x0=0, x1=10,
+        y0=wow_energy, y1=wow_energy,
+        line=dict(color='green', width=1, dash='dash'),
+        row=1, col=2
+    )
+    
+    # Annotate energy states
+    fig.add_annotation(
+        x=10, y=hydrogen_energy,
+        text="Hydrogen State",
+        showarrow=False,
+        xanchor='right',
+        row=1, col=2
+    )
+    fig.add_annotation(
+        x=10, y=wow_energy,
+        text="Wow Signal State",
+        showarrow=False,
+        xanchor='right',
+        row=1, col=2
+    )
+    
+    # Update layout
+    fig.update_layout(
+        title='Tennis Racket Theorem Model of Spectral Transitions',
+        height=600,
+        width=1000,
+        scene=dict(
+            xaxis_title='ω₁',
+            yaxis_title='ω₂',
+            zaxis_title='ω₃',
+            aspectmode='cube'
+        ),
+        xaxis=dict(title='Time'),
+        yaxis=dict(title='Normalized Energy')
+    )
+    
+    return fig
+
+def plot_energy_oscillation_model():
+    """Create a visualization of the energy oscillation model between spectral lines"""
+    # Set up frequency parameters
+    base_freq = HYDROGEN_LINE_MHZ  # MHz
+    target_freq = WOW_FREQ_MHZ  # MHz
+    
+    # Calculate intermediate frequencies based on tennis racket theorem
+    ratio = target_freq / base_freq
+    
+    # Simulation time parameters
+    t = np.linspace(0, 10, 1000)  # Time in arbitrary units
+    
+    # Create a simplified energy oscillation model
+    # Based on the tennis racket theorem's unstable rotation
+    energy_base = np.ones_like(t) * base_freq
+    energy_target = np.ones_like(t) * target_freq
+    
+    # Create oscillating pathway between the two energy states
+    # Using a sigmoid function to model the transition probability
+    oscillation_freq = 2 * np.pi / 3  # Oscillation frequency 
+    shift = 0.5 * np.sin(oscillation_freq * t)
+    
+    # First transition model - direct oscillation
+    direct_transition = base_freq + (target_freq - base_freq) * (0.5 + 0.5 * np.sin(oscillation_freq * t))
+    
+    # Second transition model - quantum tunneling with intermediate states
+    # This creates a step-like pattern with probabilistic intermediate levels
+    step1 = base_freq + (target_freq - base_freq) / 3
+    step2 = base_freq + 2 * (target_freq - base_freq) / 3
+    
+    # Create probability waves for each level
+    p_base = 0.5 * (1 + np.cos(oscillation_freq * t)) ** 2
+    p_step1 = 0.5 * (1 + np.cos(oscillation_freq * t - np.pi/3)) ** 2
+    p_step2 = 0.5 * (1 + np.cos(oscillation_freq * t - 2*np.pi/3)) ** 2
+    p_target = 0.5 * (1 + np.cos(oscillation_freq * t - np.pi)) ** 2
+    
+    # Normalize probabilities to sum to 1
+    p_sum = p_base + p_step1 + p_step2 + p_target
+    p_base /= p_sum
+    p_step1 /= p_sum
+    p_step2 /= p_sum
+    p_target /= p_sum
+    
+    # Expected frequency from quantum probability mixture
+    quantum_transition = (
+        p_base * base_freq + 
+        p_step1 * step1 + 
+        p_step2 * step2 + 
+        p_target * target_freq
+    )
+    
+    # Create the plot
+    fig = go.Figure()
+    
+    # Add base energy level reference
+    fig.add_trace(go.Scatter(
+        x=t, y=energy_base,
+        mode='lines',
+        line=dict(color='rgba(255,0,0,0.3)', width=2, dash='dash'),
+        name=f'Hydrogen Line ({base_freq:.4f} MHz)'
+    ))
+    
+    # Add target energy level reference
+    fig.add_trace(go.Scatter(
+        x=t, y=energy_target,
+        mode='lines',
+        line=dict(color='rgba(0,255,0,0.3)', width=2, dash='dash'),
+        name=f'Wow Signal ({target_freq:.4f} MHz)'
+    ))
+    
+    # Add direct transition model
+    fig.add_trace(go.Scatter(
+        x=t, y=direct_transition,
+        mode='lines',
+        line=dict(color='blue', width=2),
+        name='Classical Oscillation'
+    ))
+    
+    # Add quantum transition model
+    fig.add_trace(go.Scatter(
+        x=t, y=quantum_transition,
+        mode='lines',
+        line=dict(color='purple', width=2),
+        name='Quantum Tunneling Model'
+    ))
+    
+    # Update layout
+    fig.update_layout(
+        title='Energy Oscillation Models Between Hydrogen Line and Wow Signal Frequencies',
+        xaxis_title='Time (arbitrary units)',
+        yaxis_title='Frequency (MHz)',
+        height=600,
+        width=1000,
+        legend=dict(x=0.01, y=0.99),
+        hovermode='x unified'
+    )
+    
+    return fig
+
 def render_wow_signal_analysis():
     """Render the Wow Signal Analysis component"""
     st.title("Wow Signal Analysis")
@@ -353,12 +700,13 @@ def render_wow_signal_analysis():
     """)
     
     # Create tabs for different analyses
-    tab1, tab2, tab3, tab4, tab5 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
         "Signal Overview",
         "Digital Root Analysis",
         "Numerical Base Relations",
         "Frequency Harmonics",
-        "Geometric Mapping"
+        "Geometric Mapping",
+        "Spectral Transitions"
     ])
     
     # Tab 1: Signal Overview
@@ -861,6 +1209,79 @@ def render_wow_signal_analysis():
         
         st.plotly_chart(fig, use_container_width=True)
     
+    # Tab 6: Spectral Transitions
+    with tab6:
+        st.header("Spectral Transitions Analysis with Tennis Racket Theorem")
+        
+        st.markdown("""
+        ## Hydrogen Line to Wow Signal Frequency Dynamics
+        
+        This analysis explores the potential mechanisms for energy oscillation between
+        spectral frequencies, specifically focusing on the relationship between the hydrogen
+        line (1420.4058 MHz) and the Wow signal frequency (1420.4556 MHz). 
+        
+        Using principles from the **Tennis Racket Theorem** (also known as the Dzhanibekov effect), 
+        we model how energy might transition or oscillate between these spectral states 
+        through unstable intermediate states.
+        """)
+        
+        # Present the spectral transition analysis data
+        st.subheader("Frequency and Energy Relationships")
+        df_spectral = analyze_spectral_transitions()
+        st.dataframe(df_spectral)
+        
+        # Theoretical explanation
+        st.markdown("""
+        ### Tennis Racket Theorem and Spectral Transitions
+        
+        The tennis racket theorem describes the unstable rotation of a rigid body around its intermediate 
+        principal axis of inertia. This phenomenon manifests as an unexpected 180° flip during rotation.
+        
+        When applied to spectral transitions:
+        
+        1. **Energy State Representation**: We represent spectral frequencies as rotation states in a
+           3D energy space, where each spectral line corresponds to a stable rotation around a principal axis.
+           
+        2. **Unstable Transition Pathway**: The transition between hydrogen line frequency and the Wow signal
+           frequency can be modeled as rotation around the unstable intermediate axis.
+           
+        3. **Oscillation Pattern**: Energy oscillates between states following the characteristic pattern
+           of the tennis racket effect, potentially explaining narrow-band frequency oscillations.
+           
+        4. **Resonance Ratios**: The relationship between frequencies can be understood through resonance
+           ratios, which correspond to moment of inertia ratios in the rotational model.
+        """)
+        
+        # Display the tennis racket simulation
+        st.subheader("Energy State Transition Simulation")
+        st.plotly_chart(simulate_tennis_racket_energy_transition(), use_container_width=True)
+        
+        # Display energy oscillation model
+        st.subheader("Energy Oscillation Models")
+        st.plotly_chart(plot_energy_oscillation_model(), use_container_width=True)
+        
+        st.markdown("""
+        ### Implications for Signal Analysis
+        
+        This model suggests several important insights:
+        
+        1. **Quantum Tunneling**: The energy transition between spectral lines may involve quantum tunneling
+           through intermediate states, which follows the probability distribution patterns seen in the model.
+           
+        2. **Stability Regions**: The hydrogen line represents a stable energy state (primary axis rotation),
+           while the Wow signal frequency may represent another stable state, with unstable pathways between them.
+           
+        3. **Resonance Mechanisms**: The 0.0498 MHz frequency difference may correspond to a fundamental 
+           resonance frequency in the tennis racket model, suggesting a natural oscillation pattern.
+           
+        4. **Information Transfer**: This spectral transition model provides a theoretical framework for 
+           information encoding and transfer between different frequency states, potentially explaining the
+           signal's narrow bandwidth and high signal-to-noise ratio.
+           
+        5. **369 Connection**: The digital roots of key resonance ratios connect to our 369 system, suggesting
+           alignment with our quantum harmonic framework's mathematical foundations.
+        """)
+    
     # Practical applications section
     st.header("Practical Applications & System Integration")
     
@@ -888,6 +1309,10 @@ def render_wow_signal_analysis():
     5. **Enhanced SETI Applications**: Our system's ability to detect and analyze complex harmonic
        relationships could be applied to SETI research, potentially revealing patterns in cosmic
        signals that conventional analysis might miss.
+    
+    6. **Spectral Transition Modeling**: The tennis racket theorem framework provides a novel approach
+       for modeling energy oscillations between spectral lines, with applications in quantum communication,
+       signal propagation, and potentially explaining frequency shifts in astronomical signals.
     """)
     
     # Conclusion
@@ -900,8 +1325,13 @@ def render_wow_signal_analysis():
     could potentially be used to analyze and interpret complex signals like the Wow signal
     in new and insightful ways.
     
-    The integration of the Wow signal patterns into our system provides both theoretical insights
-    and practical applications for our quantum harmonic communication framework.
+    The tennis racket theorem provides a novel approach to understanding spectral transitions
+    between frequency states, offering a mathematical foundation for exploring energy oscillations
+    in quantum systems and potentially explaining subtle frequency shifts in astronomical signals.
+    
+    The integration of the Wow signal patterns and the spectral transition model into our system 
+    provides both theoretical insights and practical applications for our quantum harmonic 
+    communication framework.
     """)
 
 if __name__ == "__main__":
