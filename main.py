@@ -491,10 +491,6 @@ def main():
             st.session_state.active_tab = "Integrated Tensor-Vortex Mathematics"
             st.sidebar.info("NEW! Unified view of Harmonic Tensor Structure and 3-6-9 Vortex Mathematics with interactive demonstrations!")
             
-        if st.sidebar.button("📡 Wow Signal Analysis", key="nav_wow_signal"):
-            st.session_state.active_tab = "Wow Signal Analysis"
-            st.sidebar.info("NEW! Mathematical analysis of the 1977 Wow signal using our quantum harmonic framework")
-            
         if st.sidebar.button("⬇️ Downloads", key="nav_downloads"):
             st.session_state.active_tab = "Downloads"
 
