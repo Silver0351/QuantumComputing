@@ -257,9 +257,25 @@ def render_camelot_integration():
         # Initialize tensor optimization for sequence visualization
         tensor_optimizer = TensorNodeOptimization(camelot_system)
         
-        # Show sequence comparison
-        fig = tensor_optimizer.visualize_sequence_comparison()
-        st.pyplot(fig)
+        # Create two tabs for different visualizations
+        tab_metrics, tab_compatibility = st.tabs(["Component Metrics", "Overall 369 Compatibility"])
+        
+        with tab_metrics:
+            # Show sequence comparison with component metrics
+            fig = tensor_optimizer.visualize_sequence_comparison()
+            st.pyplot(fig)
+            
+        with tab_compatibility:
+            # Show the enhanced 369 pattern alignment visualization (percentage-based)
+            st.write("""
+            ### Sequence Compatibility Analysis
+            
+            Mathematical analysis of sequence compatibility with the 3-6-9 pattern through digital roots:
+            """)
+            
+            # Show percentage-based visualization
+            fig = tensor_optimizer.visualize_sequence_compatibility_percentages()
+            st.pyplot(fig)
         
         st.write("""
         The analysis shows that the new topology provides:
