@@ -223,6 +223,18 @@ def render_home():
             st.session_state.active_tab = "Harmonic Origin Mapping"
     
     with col2:
+        st.info("### Camelot Harmonic Integration 🆕")
+        st.write("""
+        Enhanced integration of the Camelot Wheel system providing smooth harmonic transitions, 
+        preemptive guidance, optimized tensor node placement, and precise energy flow control.
+        """)
+        if st.button("Explore Camelot Harmonic Integration", key="home_camelot"):
+            st.session_state.active_tab = "Camelot Harmonic Integration"
+            
+    st.write("---")
+    
+    col1, col2 = st.columns(2)
+    with col1:
         st.info("### Quantum-Hybrid Integration")
         st.write("""
         An advanced bridge between classical and quantum computing paradigms with tandem 
@@ -342,6 +354,9 @@ def main():
         if st.sidebar.button("🔍 Harmonic Origin Mapping", key="nav_harmonic_origin"):
             st.session_state.active_tab = "Harmonic Origin Mapping"
             st.sidebar.info("NEW! Explore the mathematical foundation of harmonic ratios for enhanced sequence integration!")
+        if st.sidebar.button("🌀 Camelot Harmonic Integration", key="nav_camelot_integration"):
+            st.session_state.active_tab = "Camelot Harmonic Integration"
+            st.sidebar.info("NEW! Enhanced harmonic transitions, preemptive guidance, and optimized energy flow through Camelot Wheel integration!")
         if st.sidebar.button("🎼 Musical Theory Framework", key="nav_musical_theory"):
             st.session_state.active_tab = "Musical Theory Framework"
             st.sidebar.info("NEW! Explore musical theory with chromatic scales and equal temperament for quantum harmonic oscillators!")
@@ -572,6 +587,9 @@ def main():
         elif st.session_state.active_tab == "Harmonic Origin Mapping":
             # Render the Harmonic Origin Mapping component
             render_harmonic_origin_mapping()
+        elif st.session_state.active_tab == "Camelot Harmonic Integration":
+            # Render the Camelot Harmonic Integration component
+            render_camelot_integration()
         # Removed sequence integration testing component as it's not fully compatible
 
     except Exception as e:
