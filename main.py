@@ -241,6 +241,7 @@ def render_home():
         st.write("""
         Comprehensive mathematical analysis of the 1977 Wow signal using our quantum harmonic framework,
         revealing alignment with our 369 system, base-11 encoding, and quantum topology structures.
+        Now includes spectral transitions analysis based on the Tennis Racket Theorem with 3D energy oscillation modeling.
         """)
         if st.button("Explore Wow Signal Analysis", key="home_wow_signal"):
             st.session_state.active_tab = "Wow Signal Analysis"
@@ -434,7 +435,7 @@ def main():
         st.sidebar.markdown("### System & Analysis")
         if st.sidebar.button("📡 Wow Signal Analysis", key="nav_wow_signal_analysis"):
             st.session_state.active_tab = "Wow Signal Analysis"
-            st.sidebar.info("NEW! Mathematical analysis of the 1977 Wow signal using our quantum harmonic framework!")
+            st.sidebar.info("NEW! Mathematical analysis of the 1977 Wow signal with Tennis Racket Theorem spectral transitions and energy oscillation model!")
         if st.sidebar.button("🔄 Wow Signal Integration", key="nav_wow_signal_integration"):
             st.session_state.active_tab = "Wow Signal Integration"
             st.sidebar.info("NEW! Integration plan for Wow signal patterns to enhance our quantum harmonic system!")
