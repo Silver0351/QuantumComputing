@@ -2729,8 +2729,7 @@ def render_camelot_harmonic_integration():
         
         These changes can be implemented in phases, with continuous testing to ensure system coherence and performance.
         """)
-"""
-
-<function_calls>
-<invoke name="str_replace_editor">
-<parameter name="command">create
+        
+# Main execution function for testing
+if __name__ == "__main__":
+    render_camelot_harmonic_integration()

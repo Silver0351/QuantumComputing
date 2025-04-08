@@ -408,5 +408,8 @@ def render_camelot_integration():
     These enhancements provide a solid foundation for the continued evolution of our system,
     with mathematically verified improvements in energy efficiency, phase stability, and
     topology preservation.
-    """)
-"""
+    """
+
+# Main execution function for testing
+if __name__ == "__main__":
+    render_camelot_integration()
