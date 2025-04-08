@@ -72,6 +72,7 @@ from components.improved_tandem_tunneling import render_improved_tandem_tunnelin
 from components.tesla_369_hexagram_integration import render_tesla_369_hexagram_integration  # Tesla 369 Hexagram Integration
 from components.harmonic_origin_mapping import render_harmonic_origin_mapping  # Harmonic Origin Mapping
 from components.camelot_harmonic_integration import render_camelot_integration  # Camelot Harmonic Integration
+from components.wow_signal_analysis import render_wow_signal_analysis  # Wow Signal Analysis
 
 
 # Initialize session state if needed
@@ -230,6 +231,18 @@ def render_home():
         """)
         if st.button("Explore Camelot Harmonic Integration", key="home_camelot"):
             st.session_state.active_tab = "Camelot Harmonic Integration"
+            
+    st.write("---")
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        st.info("### Wow Signal Analysis 📡 NEW!")
+        st.write("""
+        Comprehensive mathematical analysis of the 1977 Wow signal using our quantum harmonic framework,
+        revealing alignment with our 369 system, base-11 encoding, and quantum topology structures.
+        """)
+        if st.button("Explore Wow Signal Analysis", key="home_wow_signal"):
+            st.session_state.active_tab = "Wow Signal Analysis"
             
     st.write("---")
     
@@ -406,6 +419,9 @@ def main():
 
         # System & Analysis section
         st.sidebar.markdown("### System & Analysis")
+        if st.sidebar.button("📡 Wow Signal Analysis", key="nav_wow_signal_analysis"):
+            st.session_state.active_tab = "Wow Signal Analysis"
+            st.sidebar.info("NEW! Mathematical analysis of the 1977 Wow signal using our quantum harmonic framework!")
         if st.sidebar.button("🌠 Nodal Plasma Flux", key="nav_nodal_plasma_flux"):
             st.session_state.active_tab = "Nodal Plasma Flux"
             st.sidebar.info("NEW! Quantum plasma computing framework with harmonic node distribution integration!")
@@ -458,6 +474,11 @@ def main():
         if st.sidebar.button("🌀 Integrated Tensor-Vortex Mathematics", key="nav_integrated_tensor_vortex"):
             st.session_state.active_tab = "Integrated Tensor-Vortex Mathematics"
             st.sidebar.info("NEW! Unified view of Harmonic Tensor Structure and 3-6-9 Vortex Mathematics with interactive demonstrations!")
+            
+        if st.sidebar.button("📡 Wow Signal Analysis", key="nav_wow_signal"):
+            st.session_state.active_tab = "Wow Signal Analysis"
+            st.sidebar.info("NEW! Mathematical analysis of the 1977 Wow signal using our quantum harmonic framework")
+            
         if st.sidebar.button("⬇️ Downloads", key="nav_downloads"):
             st.session_state.active_tab = "Downloads"
 
@@ -606,6 +627,9 @@ def main():
         elif st.session_state.active_tab == "Camelot Harmonic Integration":
             # Render the Camelot Harmonic Integration component
             render_camelot_integration()
+        elif st.session_state.active_tab == "Wow Signal Analysis":
+            # Render the Wow Signal Analysis component
+            render_wow_signal_analysis()
         # Removed sequence integration testing component as it's not fully compatible
 
     except Exception as e:
