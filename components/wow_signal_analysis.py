@@ -210,14 +210,13 @@ def analyze_tesla_369_patterns():
                 return True
         return False
     
-    pattern_results = {
-        'Pattern 3-6-9': pattern_exists(pattern_369, extended_roots),
-        'Pattern 3-6-9-3': pattern_exists(pattern_3693, extended_roots),
-        'Pattern 3-6-9-6-3': pattern_exists(pattern_36963, extended_roots),
-        'Tesla Number %': f"{tesla_percentage:.2f}%"
-    }
+    # Check for pattern existence
+    pattern_369_exists = pattern_exists(pattern_369, extended_roots)
+    pattern_3693_exists = pattern_exists(pattern_3693, extended_roots)
+    pattern_36963_exists = pattern_exists(pattern_36963, extended_roots)
     
-    return pd.DataFrame([pattern_results])
+    # Instead of returning a DataFrame directly, we'll create a custom display
+    return pattern_369_exists, pattern_3693_exists, pattern_36963_exists, tesla_percentage
 
 def plot_wow_signal_intensity():
     """Plot the Wow signal intensity pattern and highlight key structures"""
@@ -449,7 +448,52 @@ def render_wow_signal_analysis():
             """)
         
         st.subheader("Tesla's 369 Pattern Analysis")
-        st.dataframe(analyze_tesla_369_patterns())
+        
+        # Get the pattern analysis results
+        pattern_369_exists, pattern_3693_exists, pattern_36963_exists, tesla_percentage = analyze_tesla_369_patterns()
+        
+        # Create a custom table for better visual presentation
+        col1, col2 = st.columns([3, 1])
+        
+        with col1:
+            # Create a custom HTML table using markdown
+            tesla_table = """
+            | | Pattern 3-6-9 | Pattern 3-6-9-3 | Pattern 3-6-9-6-3 | Tesla Number % |
+            |---|:---:|:---:|:---:|:---:|
+            | | {} | {} | {} | {:.2f}% |
+            """.format(
+                "✓" if pattern_369_exists else "✗", 
+                "✓" if pattern_3693_exists else "✗", 
+                "✓" if pattern_36963_exists else "✗",
+                tesla_percentage
+            )
+            
+            st.markdown(tesla_table)
+            
+        with col2:
+            # Show a gauge chart for the Tesla percentage
+            fig = go.Figure(go.Indicator(
+                mode = "gauge+number",
+                value = tesla_percentage,
+                title = {'text': "Tesla Number %"},
+                gauge = {
+                    'axis': {'range': [0, 100]},
+                    'bar': {'color': "gold"},
+                    'steps': [
+                        {'range': [0, 33], 'color': "lightgray"},
+                        {'range': [33, 66], 'color': "gray"},
+                        {'range': [66, 100], 'color': "darkgray"}
+                    ],
+                    'threshold': {
+                        'line': {'color': "red", 'width': 4},
+                        'thickness': 0.75,
+                        'value': 50
+                    }
+                }
+            ))
+            fig.update_layout(height=200, margin=dict(l=20, r=20, t=30, b=20))
+            
+            st.plotly_chart(fig, use_container_width=True)
         
         st.markdown("""
         ### Vortex Mathematics Interpretation
@@ -731,9 +775,91 @@ def render_wow_signal_analysis():
         structure, with each time segment corresponding to a face of the dodecahedron.
         """)
         
-        # Conceptual visualization of the dodecahedral mapping
-        st.image("https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Regular_dodecahedron.gif/240px-Regular_dodecahedron.gif", 
-                 caption="Conceptual Dodecahedron Structure (72 seconds mapped to 12 faces)")
+        # Create a custom dodecahedron visualization
+        fig = go.Figure()
+        
+        # Generate dodecahedron vertices and edges
+        # Phi is the golden ratio
+        phi = (1 + np.sqrt(5)) / 2
+        
+        # Create vertices for reference only (not used in our 2D visualization)
+        # Normally we would define 20 vertices with combinations of +/- values
+        
+        # Instead of creating complex 3D dodecahedron, let's create a simpler 2D representation
+        # Create a circle with 12 points (representing the 12 faces)
+        theta = np.linspace(0, 2*np.pi, 12, endpoint=False)
+        x = np.cos(theta)
+        y = np.sin(theta)
+        
+        # Add the circular outline
+        fig.add_trace(go.Scatter(
+            x=np.append(x, x[0]),
+            y=np.append(y, y[0]),
+            mode='lines',
+            line=dict(color='silver', width=2),
+            name='Dodecahedron Structure'
+        ))
+        
+        # Add points for each face
+        for i in range(12):
+            # Calculate the segment's start time
+            segment_time = i * 6  # 72 seconds / 12 = 6 seconds per segment
+            
+            # Map each 6-second segment to a face
+            fig.add_trace(go.Scatter(
+                x=[x[i]],
+                y=[y[i]],
+                mode='markers+text',
+                marker=dict(size=20, color='gold', symbol='pentagon'),
+                text=f"{segment_time}s",
+                textposition="middle center",
+                name=f'Face {i+1}'
+            ))
+            
+            # Add text annotation showing the segment time range
+            fig.add_annotation(
+                x=1.2*x[i],
+                y=1.2*y[i],
+                text=f"{segment_time}-{segment_time+6}s",
+                showarrow=False,
+                font=dict(size=10)
+            )
+        
+        # Add a central annotation explaining the mapping
+        fig.add_annotation(
+            x=0, y=0,
+            text="72s signal\nmapped to\n12 faces",
+            showarrow=False,
+            font=dict(size=12, color="white"),
+            bgcolor="rgba(50,50,50,0.7)",
+            bordercolor="gold",
+            borderwidth=2,
+            borderpad=4,
+            width=100,
+            height=80
+        )
+        
+        # Update layout
+        fig.update_layout(
+            title='Dodecahedral Mapping of Wow Signal (72 seconds)',
+            xaxis=dict(
+                range=[-1.5, 1.5],
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False
+            ),
+            yaxis=dict(
+                range=[-1.5, 1.5],
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False
+            ),
+            width=600,
+            height=600,
+            showlegend=False
+        )
+        
+        st.plotly_chart(fig, use_container_width=True)
     
     # Practical applications section
     st.header("Practical Applications & System Integration")
