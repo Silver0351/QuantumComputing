@@ -732,11 +732,104 @@ def render_camelot_integration():
         normalized to show percentage of improvement toward theoretical maximum potential.
         """)
         
-        # Create a placeholder for the radar chart that would be generated in a real application
+        # Create radar chart to visualize all metrics
+        def create_radar_chart():
+            # Define metrics categories and values
+            metrics = [
+                'Energy Efficiency', 
+                'Phase Stability',
+                'Topology Preservation', 
+                'Path Optimization',
+                'Fibonacci-369 Alignment', 
+                'Sequence Multiplexing',
+                'Transition Efficiency', 
+                'Error Reduction',
+                'Computational Density', 
+                'System Adaptability'
+            ]
+            
+            # Calculate progress toward theoretical maximum (0-100%)
+            # Formula: (current - original) / (potential - original) * 100
+            progress_values = [
+                (264.8 - 231.3) / (298.3 - 231.3) * 100,  # Energy Efficiency
+                (99.92 - 99.85) / (99.97 - 99.85) * 100,  # Phase Stability
+                (99.1 - 95.4) / (99.8 - 95.4) * 100,      # Topology Preservation
+                (97.3 - 92.5) / (99.1 - 92.5) * 100,      # Path Optimization
+                (98 - 83) / (100 - 83) * 100,             # Fibonacci-369 Alignment
+                (4 - 2) / (7 - 2) * 100,                  # Sequence Multiplexing
+                (17.4 - 15.1) / (17.4 - 13.8) * 100,      # Transition Efficiency
+                (0.37 - 0.23) / (0.37 - 0.18) * 100,      # Error Reduction
+                (150 - 100) / (180 - 100) * 100,          # Computational Density
+                (12 - 7) / (16 - 7) * 100                 # System Adaptability
+            ]
+            
+            # Number of variables
+            N = len(metrics)
+            
+            # Create angles for each metric (divide the plot into equal parts)
+            angles = [n / float(N) * 2 * np.pi for n in range(N)]
+            angles += angles[:1]  # Close the loop
+            
+            # Add values for the plot (add the first value at the end to close the loop)
+            values = progress_values + [progress_values[0]]
+            
+            # Create the plot
+            fig = plt.figure(figsize=(10, 10))
+            ax = fig.add_subplot(111, polar=True)
+            
+            # Draw the outline of the data
+            ax.plot(angles, values, 'o-', linewidth=2, color='#3366cc')
+            ax.fill(angles, values, alpha=0.25, color='#3366cc')
+            
+            # Add metric labels
+            ax.set_thetagrids(np.degrees(angles[:-1]), metrics)
+            
+            # Set y-axis limits and labels
+            ax.set_rlim(0, 100)
+            ax.set_rticks([20, 40, 60, 80, 100])
+            ax.set_yticklabels(['20%', '40%', '60%', '80%', '100%'])
+            
+            # Add title
+            ax.set_title('Progress Toward Theoretical Maximum Potential (%)', y=1.1, fontsize=15)
+            
+            # Add grid lines
+            ax.grid(True, linestyle='-', alpha=0.7)
+            
+            # Add achievement zones (colored backgrounds)
+            # Create background circles with different colors
+            achievement_colors = [
+                (0, 20, '#ffcccc'),   # Very low: 0-20%
+                (20, 40, '#ffffcc'),  # Low: 20-40%
+                (40, 60, '#e6ffcc'),  # Medium: 40-60%
+                (60, 80, '#ccffcc'),  # High: 60-80%
+                (80, 100, '#ccffee')  # Very high: 80-100%
+            ]
+            
+            for lower, upper, color in achievement_colors:
+                ax.fill_between(np.linspace(0, 2*np.pi, 100), lower, upper, color=color, alpha=0.1)
+            
+            # Add a legend
+            from matplotlib.patches import Patch
+            legend_elements = [
+                Patch(facecolor='#ffcccc', alpha=0.1, label='Very Low (0-20%)'),
+                Patch(facecolor='#ffffcc', alpha=0.1, label='Low (20-40%)'),
+                Patch(facecolor='#e6ffcc', alpha=0.1, label='Medium (40-60%)'),
+                Patch(facecolor='#ccffcc', alpha=0.1, label='High (60-80%)'),
+                Patch(facecolor='#ccffee', alpha=0.1, label='Very High (80-100%)')
+            ]
+            ax.legend(handles=legend_elements, loc='upper right', bbox_to_anchor=(0.1, 0.1))
+            
+            return fig
+        
+        # Display the radar chart
+        radar_fig = create_radar_chart()
+        st.pyplot(radar_fig)
+        
         st.write("""
-        *Note: The radar chart visualization would be generated dynamically in a production environment,
-        showing the relative improvements across all metrics. This would provide a visual summary of
-        our system enhancements.*
+        The radar chart visualizes our progress toward the theoretical maximum potential for each metric.
+        Areas where the blue line approaches 100% represent metrics where we've nearly reached the system's
+        theoretical limits. The different background colors represent achievement zones, from very low (0-20%)
+        to very high (80-100%).
         """)
         
         st.write("""
