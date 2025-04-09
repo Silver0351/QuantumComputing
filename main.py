@@ -441,6 +441,12 @@ def main():
         if st.sidebar.button("🔄 Wow Signal Integration", key="nav_wow_signal_integration"):
             st.session_state.active_tab = "Wow Signal Integration"
             st.sidebar.info("NEW! Integration plan for Wow signal patterns to enhance our quantum harmonic system!")
+        if st.sidebar.button("🌐 Holographic Origin Harmonics", key="nav_holographic_origin_harmonics"):
+            st.session_state.active_tab = "Holographic Origin Harmonics"
+            st.sidebar.info("NEW! Harmonic origin node approach for optimizing energy flow in quantum harmonic systems!")
+        if st.sidebar.button("📊 System Overview Test", key="nav_system_overview_test"):
+            st.session_state.active_tab = "System Overview Test"
+            st.sidebar.info("NEW! Comprehensive metrics on system performance with holographic harmonics integration!")
         if st.sidebar.button("🌠 Nodal Plasma Flux", key="nav_nodal_plasma_flux"):
             st.session_state.active_tab = "Nodal Plasma Flux"
             st.sidebar.info("NEW! Quantum plasma computing framework with harmonic node distribution integration!")
@@ -455,12 +461,6 @@ def main():
             st.sidebar.info("NEW! Seamless integration between all mathematical domains!")
         if st.sidebar.button("🧲 Inductive Resonance V2", key="nav_inductive_resonance"):
             st.session_state.active_tab = "Inductive Resonance Simulation"
-        if st.sidebar.button("🌠 Holographic Origin Harmonics", key="nav_holographic_origin_harmonics"):
-            st.session_state.active_tab = "Holographic Origin Harmonics"
-            st.sidebar.info("NEW! Harmonic origin node approach for optimizing energy flow through Tesla's 369 pattern alignment!")
-        if st.sidebar.button("📊 System Overview Test", key="nav_system_overview_test"):
-            st.session_state.active_tab = "System Overview Test"
-            st.sidebar.info("NEW! Comprehensive system metrics to evaluate theoretical performance with holographic harmonics!")
             st.sidebar.info("NEW! Enhanced mathematical validation of inductive resonance networks at lab and planetary scales!")
         if st.sidebar.button("🔄 Improved Tandem Tunneling", key="nav_improved_tunneling"):
             st.session_state.active_tab = "Improved Tandem Tunneling"
