@@ -81,7 +81,22 @@ class HolographicHarmonicSystem:
         self.influence_map = None  # Origin influence
         self.channel_map = None  # Tesla channels
         self.coherence_map = None  # Coherence distribution
-        self.metrics = {}  # System metrics
+        self.metrics = {
+            # Initialize with default values to avoid key errors
+            'tesla_ratio': 0.0,
+            'overall_coherence': 0.0,
+            'flow_efficiency': 0.0,
+            'pattern_count': 0,
+            'channel_count': 0,
+            'tesla_3_count': 0,
+            'tesla_6_count': 0,
+            'tesla_9_count': 0,
+            'entropy': 0.0,
+            'spatial_coherence': 0.0,
+            'channel_separation': 0.0,
+            'path_efficiency': 0.0,
+            'avg_channel_length': 0.0,
+        }
         
         # Initialize system
         self._initialize_system()
@@ -194,16 +209,50 @@ class HolographicHarmonicSystem:
             self.dr_grid = np.zeros((self.resolution, self.resolution), dtype=int)
             for i in range(self.resolution):
                 for j in range(self.resolution):
-                    # Scale to 1-100 range for meaningful digital roots
-                    val = int(self.grid[i, j] * 100)
-                    self.dr_grid[i, j] = digital_root(val)
+                    # Scale to 1-99 range for meaningful digital roots (avoiding 0)
+                    val = int(self.grid[i, j] * 98) + 1  # Range 1-99 instead of 0-100
+                    dr = digital_root(val)
+                    
+                    # Ensure we always have some Tesla values
+                    # This ensures we have enough 3, 6, 9 values for proper channel formation
+                    x, y = i/(self.resolution-1), j/(self.resolution-1)
+                    center_dist = np.sqrt((x-0.5)**2 + (y-0.5)**2)
+                    
+                    # Apply Tesla pattern more strongly
+                    if self.tesla_weight > 0.4:
+                        if center_dist < 0.3:
+                            dr = 3 if dr not in TESLA_VALUES else dr
+                        elif center_dist < 0.6:
+                            dr = 6 if dr not in TESLA_VALUES else dr
+                        elif center_dist < 0.9:
+                            dr = 9 if dr not in TESLA_VALUES else dr
+                    
+                    self.dr_grid[i, j] = dr
         else:
             self.dr_grid = np.zeros((self.resolution, self.resolution, self.resolution), dtype=int)
             for i in range(self.resolution):
                 for j in range(self.resolution):
                     for k in range(self.resolution):
-                        val = int(self.grid[i, j, k] * 100)
-                        self.dr_grid[i, j, k] = digital_root(val)
+                        # Scale to 1-99 range
+                        val = int(self.grid[i, j, k] * 98) + 1
+                        dr = digital_root(val)
+                        
+                        # Ensure we always have some Tesla values
+                        x = i/(self.resolution-1)
+                        y = j/(self.resolution-1)
+                        z = k/(self.resolution-1)
+                        center_dist = np.sqrt((x-0.5)**2 + (y-0.5)**2 + (z-0.5)**2)
+                        
+                        # Apply Tesla pattern more strongly
+                        if self.tesla_weight > 0.4:
+                            if center_dist < 0.33:
+                                dr = 3 if dr not in TESLA_VALUES else dr
+                            elif center_dist < 0.66:
+                                dr = 6 if dr not in TESLA_VALUES else dr
+                            else:
+                                dr = 9 if dr not in TESLA_VALUES else dr
+                        
+                        self.dr_grid[i, j, k] = dr
     
     def identify_harmonic_origins(self, method='tesla', num_origins=5):
         """
@@ -1418,9 +1467,11 @@ def render_holographic_origin_harmonics():
             wow_weight=0.3,
             channels=3
         )
-        
-        # Pre-calculate system metrics
-        st.session_state.harmonic_system.get_system_metrics()
+    
+    # Always pre-calculate system metrics to ensure they're up to date
+    # Also initializes or reinitializes the system if needed
+    st.session_state.harmonic_system._initialize_system()
+    st.session_state.harmonic_system.get_system_metrics()
     
     # Get system for convenience
     system = st.session_state.harmonic_system
@@ -1515,7 +1566,8 @@ def render_holographic_origin_harmonics():
                 channels=channels
             )
             
-            # Pre-calculate system metrics
+            # Force full initialization and calculation of metrics
+            st.session_state.harmonic_system._initialize_system()
             st.session_state.harmonic_system.get_system_metrics()
             
             st.success("System reinitialized successfully!")
