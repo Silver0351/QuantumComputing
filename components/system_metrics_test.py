@@ -703,7 +703,8 @@ def create_metrics_comparison_chart(baseline, optimized):
 
 def create_metrics_table(metrics, baseline=None):
     """Create a table of metrics with comparison to baseline if provided"""
-    df = pd.DataFrame(columns=["Metric", "Value", "Baseline", "Improvement"])
+    # Create a list to hold all rows, then create DataFrame at once to avoid warning
+    rows = []
     
     for metric, value in metrics.items():
         row = {"Metric": metric, "Value": value}
@@ -722,7 +723,10 @@ def create_metrics_table(metrics, baseline=None):
                 improvement = (value - baseline_value) / baseline_value * 100
                 row["Improvement"] = f"{improvement:.2f}%" if improvement > 0 else f"{improvement:.2f}%"
         
-        df = pd.concat([df, pd.DataFrame([row])], ignore_index=True)
+        rows.append(row)
+    
+    # Create DataFrame all at once
+    df = pd.DataFrame(rows)
     
     return df
 
@@ -838,7 +842,7 @@ def render_system_metrics_test():
                         st.session_state.metrics, 
                         OPTIMIZED_METRICS
                     )
-                    st.plotly_chart(comparison_chart)
+                    st.plotly_chart(comparison_chart, key="baseline_comparison_chart")
                     
                     st.markdown("""
                     **Comparison to Optimized System:** The chart above compares your baseline simulation (blue) with 
@@ -850,7 +854,7 @@ def render_system_metrics_test():
                         BASELINE_METRICS, 
                         st.session_state.metrics
                     )
-                    st.plotly_chart(comparison_chart)
+                    st.plotly_chart(comparison_chart, key="optimized_comparison_chart")
                     
                     st.markdown("""
                     **Comparison to Baseline System:** The chart above compares the theoretical baseline metrics (blue) with 
@@ -884,7 +888,7 @@ def render_system_metrics_test():
                     st.session_state.grid,
                     title="Node Distribution"
                 )
-                st.plotly_chart(node_viz)
+                st.plotly_chart(node_viz, key="node_visualization")
                 
                 st.markdown("""
                 The node distribution shows how values are arranged in the grid:
@@ -904,7 +908,7 @@ def render_system_metrics_test():
                     st.session_state.nodes,
                     st.session_state.distribution_type
                 )
-                st.plotly_chart(channel_viz)
+                st.plotly_chart(channel_viz, key="channel_visualization")
                 
                 if st.session_state.distribution_type == "tesla_origin":
                     st.markdown("""
@@ -938,7 +942,7 @@ def render_system_metrics_test():
                     st.session_state.resistance_map,
                     title="Resistance Map"
                 )
-                st.plotly_chart(resistance_viz)
+                st.plotly_chart(resistance_viz, key="resistance_visualization")
                 
                 st.markdown("""
                 The resistance map shows the resistance at each point in the grid:
@@ -1013,7 +1017,7 @@ def render_system_metrics_test():
                     st.session_state.energy_maps,
                     title="Energy Flow Over Time"
                 )
-                st.plotly_chart(energy_viz)
+                st.plotly_chart(energy_viz, key="energy_visualization")
                 
                 st.markdown("""
                 The animation shows energy flow through the grid over time:
@@ -1068,7 +1072,7 @@ def render_system_metrics_test():
                     zmax=1.5
                 )
                 initial_fig.update_layout(height=250, width=350)
-                st.plotly_chart(initial_fig)
+                st.plotly_chart(initial_fig, key="initial_energy_state")
                 
                 st.markdown("### Final Energy State")
                 final_fig = px.imshow(
@@ -1078,7 +1082,7 @@ def render_system_metrics_test():
                     zmax=1.5
                 )
                 final_fig.update_layout(height=250, width=350)
-                st.plotly_chart(final_fig)
+                st.plotly_chart(final_fig, key="final_energy_state")
         else:
             st.info("Run a simulation in the Configuration tab to generate energy flow animations")
     
@@ -1221,7 +1225,7 @@ def render_system_metrics_test():
             fig = px.bar(df, x='Metric', y=['Baseline', 'Optimized'], barmode='group',
                        title='Key Performance Metrics Comparison')
             
-            st.plotly_chart(fig)
+            st.plotly_chart(fig, key="metrics_verification_plot1")
         
         with col2:
             st.markdown("""
@@ -1265,7 +1269,7 @@ def render_system_metrics_test():
                 width=400
             )
             
-            st.plotly_chart(fig)
+            st.plotly_chart(fig, key="metrics_verification_plot2")
             
             st.markdown("""
             The visualization above shows the Tesla 369 pattern emerging naturally in sequential numbers 1-81.
