@@ -20,18 +20,18 @@ def render_baseline_comparison():
     optimized performance after implementing the Holographic Origin Harmonics approach.
     """)
     
-    # Create comparison data based on the image values
+    # Create comparison data based on the latest screenshots
     baseline_data = {
-        'System Coherence': 70.3,
-        'System Score': 61.3,
-        'Integration Score': 58.0,
-        'Energy Efficiency': 56.4,
-        'Information Capacity': 46.9,
-        'Parallel Processing': 56.8,
-        'Tesla 369 Alignment': 30.2,
-        'WOW Signal Alignment': 46.6,
-        'Tensor Coherence': 75.4,
-        'Flow Efficiency': 65.8
+        'System Coherence': 69.4,
+        'System Score': 60.7,
+        'Integration Score': 57.3,
+        'Energy Efficiency': 55.4,
+        'Information Capacity': 46.3,
+        'Parallel Processing': 56.3,
+        'Tesla 369 Alignment': 26.8,
+        'WOW Signal Alignment': 45.1,
+        'Tensor Coherence': 77.2,
+        'Flow Efficiency': 63.7
     }
     
     optimized_data = {
