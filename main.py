@@ -74,6 +74,8 @@ from components.harmonic_origin_mapping import render_harmonic_origin_mapping  #
 from components.camelot_harmonic_integration import render_camelot_integration  # Camelot Harmonic Integration
 from components.wow_signal_analysis import render_wow_signal_analysis  # Wow Signal Analysis
 from components.wow_signal_integration import render_wow_signal_integration  # Wow Signal Integration
+from components.holographic_origin_harmonics import render_holographic_origin_harmonics  # Holographic Origin Harmonics
+from components.system_overview_test import render_system_overview_test  # System Overview Test
 
 
 # Initialize session state if needed
@@ -453,6 +455,12 @@ def main():
             st.sidebar.info("NEW! Seamless integration between all mathematical domains!")
         if st.sidebar.button("🧲 Inductive Resonance V2", key="nav_inductive_resonance"):
             st.session_state.active_tab = "Inductive Resonance Simulation"
+        if st.sidebar.button("🌠 Holographic Origin Harmonics", key="nav_holographic_origin_harmonics"):
+            st.session_state.active_tab = "Holographic Origin Harmonics"
+            st.sidebar.info("NEW! Harmonic origin node approach for optimizing energy flow through Tesla's 369 pattern alignment!")
+        if st.sidebar.button("📊 System Overview Test", key="nav_system_overview_test"):
+            st.session_state.active_tab = "System Overview Test"
+            st.sidebar.info("NEW! Comprehensive system metrics to evaluate theoretical performance with holographic harmonics!")
             st.sidebar.info("NEW! Enhanced mathematical validation of inductive resonance networks at lab and planetary scales!")
         if st.sidebar.button("🔄 Improved Tandem Tunneling", key="nav_improved_tunneling"):
             st.session_state.active_tab = "Improved Tandem Tunneling"
@@ -646,6 +654,12 @@ def main():
         elif st.session_state.active_tab == "Wow Signal Integration":
             # Render the Wow Signal Integration component
             render_wow_signal_integration()
+        elif st.session_state.active_tab == "Holographic Origin Harmonics":
+            # Render the Holographic Origin Harmonics component
+            render_holographic_origin_harmonics()
+        elif st.session_state.active_tab == "System Overview Test":
+            # Render the System Overview Test component
+            render_system_overview_test()
         # Removed sequence integration testing component as it's not fully compatible
 
     except Exception as e:
