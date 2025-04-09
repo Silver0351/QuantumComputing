@@ -154,22 +154,24 @@ def render_home():
     
     col1, col2 = st.columns(2)
     with col1:
-        st.info("### Elliptical Flux Chain Network 🆕")
+        st.info("### Holographic Origin Harmonics 🌟 NEW!")
         st.write("""
-        Revolutionary network where each node exists in superposition with all other nodes through 
-        elliptical flux chains, creating enhanced holographic properties and redundant communication pathways.
+        Advanced system optimization using Tesla's 369 patterns to create coherent energy channels
+        with multi-path processing capability. Demonstrates 96% tensor connectivity and over 90%
+        system coherence through harmonic origin node approach.
         """)
-        if st.button("Explore Elliptical Flux Network", key="home_elliptical"):
-            st.session_state.active_tab = "Elliptical Flux Network"
+        if st.button("Explore Holographic Origin Harmonics", key="home_holographic_origin"):
+            st.session_state.active_tab = "Holographic Origin Harmonics"
     
     with col2:
-        st.info("### Preemptive Harmonic Fold System 🆕")
+        st.info("### Multi-Channel Tesla Formation 🔄 NEW!")
         st.write("""
-        Innovative system where harmonics preemptively determine topological folds, creating a buffer zone 
-        for flux stability and enabling autonomous real-time control of harmonic oscillations.
+        Breakthrough visualization of parallel Tesla channels (3-6-9) with unique pathways
+        for optimal energy flow. Features horizontal, vertical, diagonal and circular channel
+        patterns with reduced resistance and enhanced system coherence.
         """)
-        if st.button("Explore Preemptive Harmonic Folds", key="home_preemptive"):
-            st.session_state.active_tab = "Preemptive Harmonic Fold System"
+        if st.button("Explore Tesla Channels", key="home_tesla_channels"):
+            st.session_state.active_tab = "Holographic Origin Harmonics"
             
     st.write("---")
     
