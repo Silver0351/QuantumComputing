@@ -189,16 +189,16 @@ def simulate_energy_flow(grid, resistance_map, time_steps=10):
             if digital_root(grid[i, j]) in TESLA_VALUES:
                 energy_map[i, j] = 1.0
     
+    # Store initial energy state
     energy_maps.append(energy_map.copy())
     
-    # Simulate energy flow over time
+    # Simulate energy flow over time with more dramatic changes
     for t in range(time_steps):
         new_energy_map = energy_map.copy()
         
         for i in range(size):
             for j in range(size):
                 # Energy flows from high to low resistance
-                flow = 0
                 neighbors = []
                 
                 if i > 0:
@@ -213,12 +213,28 @@ def simulate_energy_flow(grid, resistance_map, time_steps=10):
                 for ni, nj in neighbors:
                     # Energy flow is proportional to resistance difference
                     resistance_diff = resistance_map[i, j] - resistance_map[ni, nj]
+                    
+                    # Make flow more dynamic with higher transfer rate and direction switching
                     if resistance_diff > 0:  # Energy flows from high to low resistance
-                        flow_amount = resistance_diff * energy_map[i, j] * 0.2  # 20% transfer rate
+                        # Increase transfer rate based on step number for more visible changes
+                        flow_rate = 0.25 + (t * 0.05)  # Transfer rate increases with time
+                        flow_amount = resistance_diff * energy_map[i, j] * flow_rate
                         new_energy_map[i, j] -= flow_amount
                         new_energy_map[ni, nj] += flow_amount
+                    
+                    # Allow flow to intensify in Tesla nodes (3, 6, 9)
+                    if digital_root(grid[ni, nj]) in TESLA_VALUES:
+                        bonus_flow = 0.1 * energy_map[i, j] * (t + 1) / time_steps
+                        new_energy_map[i, j] -= bonus_flow
+                        new_energy_map[ni, nj] += bonus_flow * 1.2  # Energy amplifies in Tesla nodes
+        
+        # Apply energy normalization for stable simulation
+        if np.max(new_energy_map) > 1.5:
+            new_energy_map = 1.5 * new_energy_map / np.max(new_energy_map)
         
         energy_map = new_energy_map
+        
+        # Store energy state at this timestep
         energy_maps.append(energy_map.copy())
     
     return energy_maps
