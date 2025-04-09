@@ -86,7 +86,15 @@ if 'metrics_manager' not in st.session_state:
 
 def render_home():
     """Render enhanced home tab content"""
-    st.title("🌌 Quantum Harmonic Symphony Platform")
+    col1, col2 = st.columns([5, 1])
+    
+    with col1:
+        st.title("🌌 Quantum Harmonic Symphony Platform")
+    
+    with col2:
+        st.write("##")  # Add vertical space to align with title
+        if st.button("📊 System Metrics Test", use_container_width=True):
+            st.session_state.active_tab = "System Metrics Test"
 
     # Introduction section with technology reveal style
     st.write("""
