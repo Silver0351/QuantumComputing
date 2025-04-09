@@ -24,6 +24,7 @@ from components.krebs_engine import render_krebs_engine_analysis
 from components.plasma_system import render_plasma_system
 from components.holographic_storage import render_holographic_storage
 from components.system_verification import render_system_verification
+from components.system_metrics_test import render_system_metrics_test
 from components.nodal_plasma_flux import render_nodal_plasma_flux
 from components.interdimensional_transport import render_interdimensional_transport
 from components.hatori_tensor_axioms import render_hatori_axioms
@@ -154,6 +155,16 @@ def render_home():
     
     col1, col2 = st.columns(2)
     with col1:
+        st.info("### System Metrics Test 📊 NEW!")
+        st.write("""
+        Comprehensive holistic testing environment that validates our mathematical principles through
+        interactive simulations. Features Tesla channel visualization, energy flow animations, and 
+        detailed performance metrics comparing baseline and optimized configurations.
+        """)
+        if st.button("Explore System Metrics Test", key="home_system_metrics"):
+            st.session_state.active_tab = "System Metrics Test"
+    
+    with col2:
         st.info("### Holographic Origin Harmonics 🌟 NEW!")
         st.write("""
         Advanced system optimization using Tesla's 369 patterns to create coherent energy channels
@@ -162,8 +173,11 @@ def render_home():
         """)
         if st.button("Explore Holographic Origin Harmonics", key="home_holographic_origin"):
             st.session_state.active_tab = "Holographic Origin Harmonics"
+            
+    st.write("---")
     
-    with col2:
+    col1, col2 = st.columns(2)
+    with col1:
         st.info("### Multi-Channel Tesla Formation 🔄 NEW!")
         st.write("""
         Breakthrough visualization of parallel Tesla channels (3-6-9) with unique pathways
@@ -452,6 +466,9 @@ def main():
         if st.sidebar.button("🔍 System Verification", key="nav_system_verification"):
             st.session_state.active_tab = "System Verification"
             st.sidebar.info("NEW! Mathematical validation of system integration!")
+        if st.sidebar.button("📊 System Metrics Test", key="nav_system_metrics"):
+            st.session_state.active_tab = "System Metrics Test"
+            st.sidebar.info("NEW! Holistic testing environment for the entire system!")
         if st.sidebar.button("🔄 Tandem Data Streaming", key="nav_tandem_streaming"):
             st.session_state.active_tab = "Tandem Data Streaming"
             st.sidebar.info("NEW! Perfect redundant mirroring through 3-6-9-6-3 pattern!")
@@ -621,6 +638,8 @@ def main():
             render_interdimensional_transport()
         elif st.session_state.active_tab == "System Verification":
             render_system_verification()
+        elif st.session_state.active_tab == "System Metrics Test":
+            render_system_metrics_test()
         elif st.session_state.active_tab == "Tandem Data Streaming":
             render_tandem_data_streaming()
         elif st.session_state.active_tab == "Cross-Base Integration":
