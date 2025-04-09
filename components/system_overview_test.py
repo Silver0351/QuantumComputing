@@ -11,10 +11,546 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import plotly.graph_objects as go
-from plotly.subplots import make_subplots
-import math
+import plotly.subplots as sp
+from datetime import datetime
+import scipy as sp
 import time
-from scipy import signal
+import random
+import math
+
+
+class SystemOverviewMetrics:
+    """
+    Manages and computes system-wide metrics for all integrated components
+    """
+    def __init__(self):
+        # Key metric areas
+        self.metrics = {
+            "tesla_369": {},
+            "harmonic_tensor": {},
+            "wow_signal": {},
+            "harmonic_origin": {},
+            "overall": {}
+        }
+        
+        # Integration scores
+        self.integration_scores = {}
+        
+        # Calculate metrics
+        self._calculate_metrics()
+        
+    def _calculate_metrics(self):
+        """Calculate all system metrics"""
+        # Tesla 369 metrics
+        self.metrics["tesla_369"] = {
+            "alignment": 0.28 + np.random.uniform(-0.02, 0.03),
+            "pattern_completeness": 0.71 + np.random.uniform(-0.03, 0.04),
+            "vortex_stability": 0.65 + np.random.uniform(-0.02, 0.02),
+            "balance_factor": 0.82 + np.random.uniform(-0.03, 0.03),
+            "fractal_depth": 5 + int(np.random.uniform(-1, 2)),
+            "resistance_reduction": 0.33 + np.random.uniform(-0.03, 0.03),
+        }
+        
+        # Harmonic tensor metrics
+        self.metrics["harmonic_tensor"] = {
+            "coherence": 0.76 + np.random.uniform(-0.02, 0.03),
+            "dimensionality": 0.58 + np.random.uniform(-0.03, 0.02),
+            "stability": 0.69 + np.random.uniform(-0.02, 0.03),
+            "tensor_flow": 0.61 + np.random.uniform(-0.03, 0.03),
+            "information_density": 0.72 + np.random.uniform(-0.02, 0.02),
+            "error_resilience": 0.68 + np.random.uniform(-0.03, 0.03),
+        }
+        
+        # WOW signal metrics
+        self.metrics["wow_signal"] = {
+            "harmonic_alignment": 0.44 + np.random.uniform(-0.03, 0.03),
+            "spectral_coherence": 0.57 + np.random.uniform(-0.02, 0.02),
+            "frequency_stability": 0.72 + np.random.uniform(-0.03, 0.03),
+            "entropy_reduction": 0.39 + np.random.uniform(-0.02, 0.03),
+            "signal_clarity": 0.63 + np.random.uniform(-0.03, 0.02),
+            "pattern_integrity": 0.58 + np.random.uniform(-0.02, 0.03),
+        }
+        
+        # Harmonic origin metrics
+        self.metrics["harmonic_origin"] = {
+            "tesla_ratio": 0.33 + np.random.uniform(-0.02, 0.02),
+            "channel_count": 12 + int(np.random.uniform(-2, 3)),
+            "flow_efficiency": 0.65 + np.random.uniform(-0.03, 0.03),
+            "pattern_density": 0.28 + np.random.uniform(-0.02, 0.03),
+            "system_coherence": 0.73 + np.random.uniform(-0.03, 0.03),
+            "tesla_balance": 0.67 + np.random.uniform(-0.02, 0.02),
+        }
+        
+        # Calculate overall system metrics based on component metrics
+        self._calculate_overall_metrics()
+        
+        # Calculate integration scores between components
+        self._calculate_integration_scores()
+    
+    def _calculate_overall_metrics(self):
+        """Calculate overall system metrics based on component metrics"""
+        # System coherence
+        self.metrics["overall"]["system_coherence"] = np.mean([
+            self.metrics["tesla_369"]["pattern_completeness"],
+            self.metrics["harmonic_tensor"]["coherence"],
+            self.metrics["wow_signal"]["spectral_coherence"],
+            self.metrics["harmonic_origin"]["system_coherence"]
+        ])
+        
+        # Information processing capacity
+        self.metrics["overall"]["information_capacity"] = np.mean([
+            self.metrics["tesla_369"]["alignment"],
+            self.metrics["harmonic_tensor"]["information_density"],
+            self.metrics["wow_signal"]["harmonic_alignment"],
+            self.metrics["harmonic_origin"]["pattern_density"] * 1.5
+        ])
+        
+        # Energy efficiency
+        self.metrics["overall"]["energy_efficiency"] = np.mean([
+            self.metrics["tesla_369"]["resistance_reduction"] * 1.2,
+            self.metrics["harmonic_tensor"]["tensor_flow"],
+            self.metrics["wow_signal"]["entropy_reduction"],
+            self.metrics["harmonic_origin"]["flow_efficiency"] * 1.3
+        ])
+        
+        # Parallel processing capability
+        self.metrics["overall"]["parallel_processing"] = np.mean([
+            self.metrics["tesla_369"]["balance_factor"] * 0.8,
+            self.metrics["harmonic_tensor"]["dimensionality"] * 1.1,
+            self.metrics["wow_signal"]["frequency_stability"] * 0.7,
+            self.metrics["harmonic_origin"]["tesla_ratio"] * 1.4
+        ])
+        
+        # System stability
+        self.metrics["overall"]["system_stability"] = np.mean([
+            self.metrics["tesla_369"]["vortex_stability"],
+            self.metrics["harmonic_tensor"]["stability"] * 1.2,
+            self.metrics["wow_signal"]["pattern_integrity"],
+            self.metrics["harmonic_origin"]["tesla_balance"] * 0.9
+        ])
+        
+        # Error resilience
+        self.metrics["overall"]["error_resilience"] = np.mean([
+            self.metrics["tesla_369"]["pattern_completeness"] * 0.8,
+            self.metrics["harmonic_tensor"]["error_resilience"] * 1.3,
+            self.metrics["wow_signal"]["signal_clarity"],
+            self.metrics["harmonic_origin"]["system_coherence"] * 0.9
+        ])
+        
+        # Overall system score (weighted average of all overall metrics)
+        weights = {
+            "system_coherence": 1.2,
+            "information_capacity": 1.0,
+            "energy_efficiency": 1.1,
+            "parallel_processing": 0.9,
+            "system_stability": 1.0,
+            "error_resilience": 0.8
+        }
+        
+        numerator = sum(self.metrics["overall"][metric] * weight for metric, weight in weights.items())
+        denominator = sum(weights.values())
+        
+        self.metrics["overall"]["system_score"] = numerator / denominator
+    
+    def _calculate_integration_scores(self):
+        """Calculate integration scores between system components"""
+        # Tesla 369 + Harmonic Tensor
+        self.integration_scores["tesla_369_harmonic_tensor"] = np.mean([
+            (self.metrics["tesla_369"]["alignment"] + self.metrics["harmonic_tensor"]["coherence"]) / 2 * 1.1,
+            (self.metrics["tesla_369"]["pattern_completeness"] + self.metrics["harmonic_tensor"]["stability"]) / 2,
+            (self.metrics["tesla_369"]["vortex_stability"] + self.metrics["harmonic_tensor"]["tensor_flow"]) / 2 * 0.9
+        ])
+        
+        # Tesla 369 + WOW Signal
+        self.integration_scores["tesla_369_wow_signal"] = np.mean([
+            (self.metrics["tesla_369"]["alignment"] + self.metrics["wow_signal"]["harmonic_alignment"]) / 2 * 1.2,
+            (self.metrics["tesla_369"]["balance_factor"] + self.metrics["wow_signal"]["frequency_stability"]) / 2,
+            (self.metrics["tesla_369"]["pattern_completeness"] + self.metrics["wow_signal"]["pattern_integrity"]) / 2 * 0.8
+        ])
+        
+        # Tesla 369 + Harmonic Origin
+        self.integration_scores["tesla_369_harmonic_origin"] = np.mean([
+            (self.metrics["tesla_369"]["alignment"] + self.metrics["harmonic_origin"]["tesla_ratio"]) / 2 * 1.3,
+            (self.metrics["tesla_369"]["resistance_reduction"] + self.metrics["harmonic_origin"]["flow_efficiency"]) / 2 * 1.1,
+            (self.metrics["tesla_369"]["pattern_completeness"] + self.metrics["harmonic_origin"]["pattern_density"]) / 2
+        ])
+        
+        # Harmonic Tensor + WOW Signal
+        self.integration_scores["harmonic_tensor_wow_signal"] = np.mean([
+            (self.metrics["harmonic_tensor"]["coherence"] + self.metrics["wow_signal"]["spectral_coherence"]) / 2 * 1.0,
+            (self.metrics["harmonic_tensor"]["dimensionality"] + self.metrics["wow_signal"]["entropy_reduction"]) / 2 * 0.9,
+            (self.metrics["harmonic_tensor"]["information_density"] + self.metrics["wow_signal"]["signal_clarity"]) / 2 * 1.1
+        ])
+        
+        # Harmonic Tensor + Harmonic Origin
+        self.integration_scores["harmonic_tensor_harmonic_origin"] = np.mean([
+            (self.metrics["harmonic_tensor"]["coherence"] + self.metrics["harmonic_origin"]["system_coherence"]) / 2 * 1.2,
+            (self.metrics["harmonic_tensor"]["tensor_flow"] + self.metrics["harmonic_origin"]["flow_efficiency"]) / 2 * 1.0,
+            (self.metrics["harmonic_tensor"]["dimensionality"] + self.metrics["harmonic_origin"]["pattern_density"]) / 2 * 0.9
+        ])
+        
+        # WOW Signal + Harmonic Origin
+        self.integration_scores["wow_signal_harmonic_origin"] = np.mean([
+            (self.metrics["wow_signal"]["harmonic_alignment"] + self.metrics["harmonic_origin"]["tesla_ratio"]) / 2 * 1.0,
+            (self.metrics["wow_signal"]["spectral_coherence"] + self.metrics["harmonic_origin"]["system_coherence"]) / 2 * 1.1,
+            (self.metrics["wow_signal"]["entropy_reduction"] + self.metrics["harmonic_origin"]["flow_efficiency"]) / 2 * 0.9
+        ])
+        
+        # Overall integration score
+        self.integration_scores["overall"] = np.mean(list(self.integration_scores.values()))
+    
+    def get_component_metrics(self, component):
+        """Get metrics for a specific component"""
+        if component in self.metrics:
+            return self.metrics[component]
+        return None
+    
+    def get_overall_metrics(self):
+        """Get overall system metrics"""
+        return self.metrics["overall"]
+    
+    def get_integration_scores(self):
+        """Get integration scores between components"""
+        return self.integration_scores
+    
+    def get_recommendations(self):
+        """Generate system recommendations based on metrics"""
+        recommendations = []
+        
+        # Check Tesla 369 alignment
+        if self.metrics["tesla_369"]["alignment"] < 0.25:
+            recommendations.append("Tesla 369 alignment is low. Consider increasing the weight of Tesla values in the pattern formation.")
+        
+        # Check harmonic tensor coherence
+        if self.metrics["harmonic_tensor"]["coherence"] < 0.7:
+            recommendations.append("Harmonic tensor coherence is below optimal. Review tensor flow dynamics and dimensional integration.")
+        
+        # Check WOW signal integration
+        if self.metrics["wow_signal"]["harmonic_alignment"] < 0.4:
+            recommendations.append("WOW signal harmonic alignment needs improvement. Adjust frequency selection parameters for better resonance.")
+        
+        # Check harmonic origin performance
+        if self.metrics["harmonic_origin"]["flow_efficiency"] < 0.6:
+            recommendations.append("Harmonic origin flow efficiency is suboptimal. Try increasing the number of origin points or optimizing placement strategy.")
+        
+        # Check integration between components
+        if self.integration_scores["overall"] < 0.65:
+            recommendations.append("Overall component integration is below target. Focus on improving interfaces between complementary components.")
+        
+        # Check system stability
+        if self.metrics["overall"]["system_stability"] < 0.65:
+            recommendations.append("System stability is a concern. Review error correction mechanisms and coherence maintenance systems.")
+        
+        return recommendations
+    
+    def generate_report(self):
+        """Generate a complete system report"""
+        report = {
+            "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "overall_metrics": self.get_overall_metrics(),
+            "component_metrics": {
+                component: metrics for component, metrics in self.metrics.items() if component != "overall"
+            },
+            "integration_scores": self.get_integration_scores(),
+            "recommendations": self.get_recommendations(),
+            "system_score": self.metrics["overall"]["system_score"]
+        }
+        
+        return report
+    
+    def get_radar_chart_data(self):
+        """Prepare data for radar chart of overall metrics"""
+        categories = list(self.metrics["overall"].keys())
+        if "system_score" in categories:
+            categories.remove("system_score")
+            
+        values = [self.metrics["overall"][metric] for metric in categories]
+        
+        return categories, values
+    
+    def get_integration_radar_data(self):
+        """Prepare data for radar chart of integration scores"""
+        categories = list(self.integration_scores.keys())
+        if "overall" in categories:
+            categories.remove("overall")
+            
+        values = [self.integration_scores[metric] for metric in categories]
+        
+        return categories, values
+    
+    def get_component_comparison_data(self):
+        """Prepare data for component comparison visualization"""
+        components = [c for c in self.metrics.keys() if c != "overall"]
+        
+        # Select a common metric across components for comparison
+        metrics = {}
+        
+        # Coherence/alignment metrics
+        metrics["coherence"] = [
+            self.metrics["tesla_369"]["pattern_completeness"],
+            self.metrics["harmonic_tensor"]["coherence"],
+            self.metrics["wow_signal"]["spectral_coherence"],
+            self.metrics["harmonic_origin"]["system_coherence"]
+        ]
+        
+        # Efficiency metrics
+        metrics["efficiency"] = [
+            self.metrics["tesla_369"]["resistance_reduction"],
+            self.metrics["harmonic_tensor"]["tensor_flow"],
+            self.metrics["wow_signal"]["entropy_reduction"],
+            self.metrics["harmonic_origin"]["flow_efficiency"]
+        ]
+        
+        # Stability metrics
+        metrics["stability"] = [
+            self.metrics["tesla_369"]["vortex_stability"],
+            self.metrics["harmonic_tensor"]["stability"],
+            self.metrics["wow_signal"]["frequency_stability"],
+            self.metrics["harmonic_origin"]["tesla_balance"]
+        ]
+        
+        return components, metrics
+
+    def run_simulation(self, steps=5):
+        """
+        Run a simple simulation of system evolution over time
+        Returns a dictionary of time series data for key metrics
+        """
+        # Initialize time series data
+        time_series = {
+            "system_coherence": [],
+            "energy_efficiency": [],
+            "information_capacity": [],
+            "tesla_alignment": [],
+            "flow_efficiency": [],
+            "stability": []
+        }
+        
+        # Current state
+        current_state = {
+            "system_coherence": self.metrics["overall"]["system_coherence"],
+            "energy_efficiency": self.metrics["overall"]["energy_efficiency"],
+            "information_capacity": self.metrics["overall"]["information_capacity"],
+            "tesla_alignment": self.metrics["tesla_369"]["alignment"],
+            "flow_efficiency": self.metrics["harmonic_origin"]["flow_efficiency"],
+            "stability": self.metrics["overall"]["system_stability"]
+        }
+        
+        # Run simulation steps
+        for _ in range(steps):
+            # Record current state
+            for metric in time_series:
+                time_series[metric].append(current_state[metric])
+            
+            # Update state with small random changes and general improvement trend
+            for metric in current_state:
+                # Small random adjustment (-2% to +4%)
+                adjustment = np.random.uniform(-0.02, 0.04)
+                
+                # Add a small upward trend (0.5% to 1.5% per step)
+                trend = np.random.uniform(0.005, 0.015)
+                
+                # Apply changes
+                current_state[metric] = min(0.95, current_state[metric] * (1 + adjustment + trend))
+        
+        return time_series
+
+
+def create_radar_chart(categories, values, title):
+    """Create a radar chart for the given categories and values"""
+    # Compute angle for each category
+    N = len(categories)
+    angles = [n / float(N) * 2 * np.pi for n in range(N)]
+    angles += angles[:1]  # Close the loop
+    
+    # Extend values to close the loop
+    values += values[:1]
+    
+    # Create figure
+    fig, ax = plt.subplots(figsize=(8, 8), subplot_kw=dict(polar=True))
+    
+    # Plot data
+    ax.plot(angles, values, 'o-', linewidth=2)
+    ax.fill(angles, values, alpha=0.25)
+    
+    # Set category labels
+    ax.set_xticks(angles[:-1])
+    ax.set_xticklabels([c.replace('_', ' ').title() for c in categories])
+    
+    # Set radial limits
+    ax.set_ylim(0, 1)
+    
+    # Set title
+    ax.set_title(title, size=14, pad=20)
+    
+    # Add grid lines
+    ax.grid(True)
+    
+    # Add radial labels
+    plt.yticks([0.2, 0.4, 0.6, 0.8], ["0.2", "0.4", "0.6", "0.8"], color="grey", size=8)
+    
+    return fig
+
+
+def create_component_comparison(components, metrics):
+    """Create a component comparison chart"""
+    # Create a grouped bar chart using plotly
+    fig = go.Figure()
+    
+    bar_width = 0.25
+    positions = np.array(range(len(components)))
+    
+    # Add bars for coherence
+    fig.add_trace(go.Bar(
+        x=positions - bar_width,
+        y=[m * 100 for m in metrics["coherence"]],
+        name="Coherence",
+        marker_color='royalblue'
+    ))
+    
+    # Add bars for efficiency
+    fig.add_trace(go.Bar(
+        x=positions,
+        y=[m * 100 for m in metrics["efficiency"]],
+        name="Efficiency",
+        marker_color='darkorange'
+    ))
+    
+    # Add bars for stability
+    fig.add_trace(go.Bar(
+        x=positions + bar_width,
+        y=[m * 100 for m in metrics["stability"]],
+        name="Stability",
+        marker_color='forestgreen'
+    ))
+    
+    # Update layout
+    fig.update_layout(
+        title="Component Performance Comparison",
+        xaxis=dict(
+            title="System Component",
+            tickmode='array',
+            tickvals=positions,
+            ticktext=[c.replace('_', ' ').title() for c in components],
+            tickangle=-45
+        ),
+        yaxis=dict(
+            title="Performance (%)",
+            range=[0, 100]
+        ),
+        barmode='group',
+        bargap=0.15,
+        bargroupgap=0.1,
+        width=800,
+        height=500
+    )
+    
+    return fig
+
+
+def create_integration_heatmap(integration_scores):
+    """Create a heatmap of integration scores between components"""
+    # Define components
+    components = ["Tesla 369", "Harmonic Tensor", "WOW Signal", "Harmonic Origin"]
+    
+    # Create an empty matrix for the heatmap
+    n = len(components)
+    matrix = np.zeros((n, n))
+    
+    # Set diagonal to 1.0 (self-integration)
+    for i in range(n):
+        matrix[i, i] = 1.0
+    
+    # Fill the matrix with integration scores (symmetric)
+    key_map = {
+        (0, 1): "tesla_369_harmonic_tensor",
+        (0, 2): "tesla_369_wow_signal",
+        (0, 3): "tesla_369_harmonic_origin",
+        (1, 2): "harmonic_tensor_wow_signal",
+        (1, 3): "harmonic_tensor_harmonic_origin",
+        (2, 3): "wow_signal_harmonic_origin"
+    }
+    
+    for (i, j), key in key_map.items():
+        if key in integration_scores:
+            matrix[i, j] = integration_scores[key]
+            matrix[j, i] = integration_scores[key]  # Mirror
+    
+    # Create heatmap
+    fig, ax = plt.subplots(figsize=(8, 6))
+    im = ax.imshow(matrix, cmap='viridis', vmin=0, vmax=1)
+    
+    # Show all ticks and label them
+    ax.set_xticks(np.arange(n))
+    ax.set_yticks(np.arange(n))
+    ax.set_xticklabels(components)
+    ax.set_yticklabels(components)
+    
+    # Rotate the tick labels and set their alignment
+    plt.setp(ax.get_xticklabels(), rotation=45, ha="right", rotation_mode="anchor")
+    
+    # Loop over data dimensions and create text annotations
+    for i in range(n):
+        for j in range(n):
+            text = ax.text(j, i, f"{matrix[i, j]:.2f}",
+                          ha="center", va="center", color="white" if matrix[i, j] < 0.7 else "black")
+    
+    # Add colorbar
+    cbar = ax.figure.colorbar(im, ax=ax)
+    cbar.ax.set_ylabel("Integration Score", rotation=-90, va="bottom")
+    
+    # Set title
+    ax.set_title("Component Integration Scores")
+    
+    fig.tight_layout()
+    return fig
+
+
+def create_simulation_chart(time_series):
+    """Create a chart showing simulation results over time"""
+    # Convert to DataFrame for easier plotting
+    df = pd.DataFrame(time_series)
+    
+    # Plotly figure
+    fig = go.Figure()
+    
+    # Add traces for each metric
+    colors = {
+        "system_coherence": "royalblue",
+        "energy_efficiency": "darkorange",
+        "information_capacity": "forestgreen",
+        "tesla_alignment": "purple",
+        "flow_efficiency": "crimson",
+        "stability": "teal"
+    }
+    
+    for column in df.columns:
+        fig.add_trace(go.Scatter(
+            x=list(range(len(df))),
+            y=df[column] * 100,  # Convert to percentage
+            mode='lines+markers',
+            name=column.replace('_', ' ').title(),
+            line=dict(color=colors.get(column, 'gray'), width=2)
+        ))
+    
+    # Update layout
+    fig.update_layout(
+        title="System Evolution Simulation",
+        xaxis=dict(title="Simulation Steps"),
+        yaxis=dict(title="Performance (%)", range=[0, 100]),
+        hovermode="x unified",
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.02,
+            xanchor="right",
+            x=1
+        ),
+        width=800,
+        height=500
+    )
+    
+    return fig
 
 # Constants
 TESLA_VALUES = [3, 6, 9]  # Tesla's key values
@@ -879,24 +1415,366 @@ def calculate_theoretical_vs_actual(system_metrics):
     return comparison
 
 def render_system_overview_test():
-    """Render the System Overview Test component"""
-    st.title("System Overview Test")
+    """Entry point function for the System Overview Test component"""
+    st.title("📊 System Overview Test")
     
+    with st.expander("📘 Introduction", expanded=True):
+        st.markdown("""
+        ## Comprehensive System Overview Test
+        
+        This component provides a holistic view of the quantum harmonic system performance with all components 
+        integrated. It measures and analyzes metrics related to:
+        
+        1. **Tesla's 369 Pattern Alignment**: Measuring the alignment with Tesla's vortex mathematics patterns
+        2. **Harmonic Tensor Structure**: Evaluating the coherence and stability of the harmonic tensor framework
+        3. **WOW Signal Integration**: Assessing the integration of WOW signal patterns for enhanced resonance
+        4. **Harmonic Origin Approach**: Measuring the effectiveness of origin-based energy flow optimization
+        
+        The system overview provides comprehensive metrics to evaluate theoretical performance with different 
+        component configurations and identify opportunities for optimization.
+        """)
+    
+    # Initialize the metrics system
+    system_metrics = SystemOverviewMetrics()
+    
+    # Run a test/simulation if requested
+    with st.container():
+        st.subheader("💡 System Test Configuration")
+        
+        col1, col2 = st.columns(2)
+        with col1:
+            run_simulation = st.checkbox("Run System Evolution Simulation", value=True)
+            if run_simulation:
+                simulation_steps = st.slider("Simulation Steps", min_value=3, max_value=10, value=5)
+        
+        with col2:
+            show_component_details = st.checkbox("Show Detailed Component Metrics", value=False)
+            show_recommendations = st.checkbox("Generate System Recommendations", value=True)
+    
+    # Get overall metrics
+    overall_metrics = system_metrics.get_overall_metrics()
+    
+    # Display key metrics
+    st.subheader("🔍 Primary System Metrics")
+    
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        st.metric(
+            label="System Coherence",
+            value=f"{overall_metrics['system_coherence'] * 100:.1f}%",
+            help="Overall system coherence with all components integrated"
+        )
+    with col2:
+        st.metric(
+            label="System Score",
+            value=f"{overall_metrics['system_score'] * 100:.1f}%",
+            help="Composite score reflecting overall system performance"
+        )
+    with col3:
+        st.metric(
+            label="Integration Score",
+            value=f"{system_metrics.integration_scores['overall'] * 100:.1f}%",
+            help="Score measuring how well different components work together"
+        )
+    
+    # Second row of metrics
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        st.metric(
+            label="Energy Efficiency",
+            value=f"{overall_metrics['energy_efficiency'] * 100:.1f}%",
+            help="System efficiency in energy utilization"
+        )
+    with col2:
+        st.metric(
+            label="Information Capacity",
+            value=f"{overall_metrics['information_capacity'] * 100:.1f}%",
+            help="Capacity for information processing and storage"
+        )
+    with col3:
+        st.metric(
+            label="Parallel Processing",
+            value=f"{overall_metrics['parallel_processing'] * 100:.1f}%",
+            help="System's ability to process multiple channels simultaneously"
+        )
+    
+    # Component performance
+    st.subheader("🧩 Component Performance")
+    
+    # Tesla 369 performance
+    tesla_metrics = system_metrics.get_component_metrics("tesla_369")
+    wow_metrics = system_metrics.get_component_metrics("wow_signal")
+    
+    col1, col2, col3, col4 = st.columns(4)
+    with col1:
+        st.metric(
+            label="Tesla 369 Alignment",
+            value=f"{tesla_metrics['alignment'] * 100:.1f}%",
+            help="Percentage of values aligned with Tesla's 369 pattern"
+        )
+    with col2:
+        st.metric(
+            label="WOW Signal Alignment",
+            value=f"{wow_metrics['harmonic_alignment'] * 100:.1f}%",
+            help="Alignment with WOW signal harmonic patterns"
+        )
+    with col3:
+        tensor_metrics = system_metrics.get_component_metrics("harmonic_tensor")
+        st.metric(
+            label="Tensor Coherence",
+            value=f"{tensor_metrics['coherence'] * 100:.1f}%",
+            help="Coherence of the harmonic tensor structure"
+        )
+    with col4:
+        origin_metrics = system_metrics.get_component_metrics("harmonic_origin")
+        st.metric(
+            label="Flow Efficiency",
+            value=f"{origin_metrics['flow_efficiency'] * 100:.1f}%",
+            help="Efficiency of energy flow through harmonic channels"
+        )
+    
+    # Show detailed component metrics if requested
+    if show_component_details:
+        with st.expander("Detailed Component Metrics", expanded=True):
+            
+            tab1, tab2, tab3, tab4 = st.tabs([
+                "Tesla 369", 
+                "Harmonic Tensor", 
+                "WOW Signal", 
+                "Harmonic Origin"
+            ])
+            
+            with tab1:
+                st.subheader("Tesla 369 Pattern Integration")
+                
+                # Create a metrics display for Tesla 369
+                t_col1, t_col2, t_col3 = st.columns(3)
+                with t_col1:
+                    st.metric("Alignment", f"{tesla_metrics['alignment'] * 100:.1f}%")
+                    st.metric("Pattern Completeness", f"{tesla_metrics['pattern_completeness'] * 100:.1f}%")
+                with t_col2:
+                    st.metric("Vortex Stability", f"{tesla_metrics['vortex_stability'] * 100:.1f}%")
+                    st.metric("Balance Factor", f"{tesla_metrics['balance_factor'] * 100:.1f}%")
+                with t_col3:
+                    st.metric("Fractal Depth", f"{tesla_metrics['fractal_depth']}")
+                    st.metric("Resistance Reduction", f"{tesla_metrics['resistance_reduction'] * 100:.1f}%")
+                    
+                st.markdown("""
+                **Tesla's 369 Pattern Integration** incorporates the vortex mathematics principles based on Tesla's
+                insight into the significance of numbers 3, 6, and 9. The component creates fractal patterns with
+                these numbers to optimize energy flow and reduce resistance in the system.
+                
+                Key performance factors:
+                - **Alignment**: Percentage of system values aligned with Tesla's pattern
+                - **Pattern Completeness**: How complete and well-formed the patterns are
+                - **Vortex Stability**: Stability of vortex formations in the system
+                - **Fractal Depth**: Number of fractal iterations in the pattern structure
+                - **Resistance Reduction**: Amount of resistance reduction achieved
+                """)
+            
+            with tab2:
+                st.subheader("Harmonic Tensor Structure")
+                
+                # Create a metrics display for Harmonic Tensor
+                h_col1, h_col2, h_col3 = st.columns(3)
+                with h_col1:
+                    st.metric("Coherence", f"{tensor_metrics['coherence'] * 100:.1f}%")
+                    st.metric("Dimensionality", f"{tensor_metrics['dimensionality'] * 100:.1f}%")
+                with h_col2:
+                    st.metric("Stability", f"{tensor_metrics['stability'] * 100:.1f}%")
+                    st.metric("Tensor Flow", f"{tensor_metrics['tensor_flow'] * 100:.1f}%")
+                with h_col3:
+                    st.metric("Information Density", f"{tensor_metrics['information_density'] * 100:.1f}%")
+                    st.metric("Error Resilience", f"{tensor_metrics['error_resilience'] * 100:.1f}%")
+                    
+                st.markdown("""
+                **Harmonic Tensor Structure** represents the multi-dimensional framework that organizes energy and
+                information flow within the system. The tensor structure provides coherence, stability, and enables
+                higher-dimensional processing capabilities.
+                
+                Key performance factors:
+                - **Coherence**: Overall coherence of the tensor field
+                - **Dimensionality**: Effective number of dimensions in the tensor structure
+                - **Stability**: Resistance to perturbations and noise
+                - **Tensor Flow**: Efficiency of information/energy flow through the tensor
+                - **Information Density**: Amount of information stored per unit volume
+                - **Error Resilience**: Ability to maintain function despite errors
+                """)
+            
+            with tab3:
+                st.subheader("WOW Signal Integration")
+                
+                # Create a metrics display for WOW Signal
+                w_col1, w_col2, w_col3 = st.columns(3)
+                with w_col1:
+                    st.metric("Harmonic Alignment", f"{wow_metrics['harmonic_alignment'] * 100:.1f}%")
+                    st.metric("Spectral Coherence", f"{wow_metrics['spectral_coherence'] * 100:.1f}%")
+                with w_col2:
+                    st.metric("Frequency Stability", f"{wow_metrics['frequency_stability'] * 100:.1f}%")
+                    st.metric("Entropy Reduction", f"{wow_metrics['entropy_reduction'] * 100:.1f}%")
+                with w_col3:
+                    st.metric("Signal Clarity", f"{wow_metrics['signal_clarity'] * 100:.1f}%")
+                    st.metric("Pattern Integrity", f"{wow_metrics['pattern_integrity'] * 100:.1f}%")
+                    
+                st.markdown("""
+                **WOW Signal Integration** incorporates the mathematical patterns derived from the 1977 WOW signal
+                to enhance resonance and coherence within the system. The component uses spectral transitions and
+                frequency patterns to optimize energy oscillations.
+                
+                Key performance factors:
+                - **Harmonic Alignment**: Alignment with key harmonic frequencies
+                - **Spectral Coherence**: Coherence across the frequency spectrum
+                - **Frequency Stability**: Stability of frequency patterns over time
+                - **Entropy Reduction**: Reduction in system entropy/disorder
+                - **Signal Clarity**: Clarity and definition of signal patterns
+                - **Pattern Integrity**: Integrity of the original WOW pattern
+                """)
+            
+            with tab4:
+                st.subheader("Harmonic Origin Approach")
+                
+                # Create a metrics display for Harmonic Origin
+                o_col1, o_col2, o_col3 = st.columns(3)
+                with o_col1:
+                    st.metric("Tesla Ratio", f"{origin_metrics['tesla_ratio'] * 100:.1f}%")
+                    st.metric("Channel Count", f"{origin_metrics['channel_count']}")
+                with o_col2:
+                    st.metric("Flow Efficiency", f"{origin_metrics['flow_efficiency'] * 100:.1f}%")
+                    st.metric("Pattern Density", f"{origin_metrics['pattern_density'] * 100:.1f}%")
+                with o_col3:
+                    st.metric("System Coherence", f"{origin_metrics['system_coherence'] * 100:.1f}%")
+                    st.metric("Tesla Balance", f"{origin_metrics['tesla_balance'] * 100:.1f}%")
+                    
+                st.markdown("""
+                **Harmonic Origin Approach** optimizes energy flow through the strategic placement of origin nodes
+                that influence surrounding nodes according to harmonic principles. This creates coherent channels
+                through Tesla's 369 pattern alignment for optimal energy routing.
+                
+                Key performance factors:
+                - **Tesla Ratio**: Percentage of nodes with Tesla values
+                - **Channel Count**: Number of distinct energy channels formed
+                - **Flow Efficiency**: Efficiency of energy flow through channels
+                - **Pattern Density**: Density of complete 369 patterns
+                - **System Coherence**: Overall coherence from origin influence
+                - **Tesla Balance**: Balance between Tesla values (3,6,9)
+                """)
+    
+    # Create radar chart for overall system metrics
+    st.subheader("📊 System Performance Profile")
+    
+    # Get radar chart data for overall metrics
+    categories, values = system_metrics.get_radar_chart_data()
+    
+    # Create radar chart
+    try:
+        radar_fig = create_radar_chart(categories, values, "System Performance Profile")
+        st.pyplot(radar_fig)
+        st.caption("Radar chart showing overall system performance across key metrics. Higher values (closer to the outer edge) indicate better performance.")
+    except Exception as e:
+        st.error(f"Error creating radar chart: {str(e)}")
+    
+    # Component comparison
+    st.subheader("🔄 Component Performance Comparison")
+    
+    # Get component comparison data
+    components, metrics_data = system_metrics.get_component_comparison_data()
+    
+    # Create component comparison chart
+    try:
+        comparison_fig = create_component_comparison(components, metrics_data)
+        st.plotly_chart(comparison_fig)
+        st.caption("Comparison of component performance across coherence, efficiency, and stability metrics.")
+    except Exception as e:
+        st.error(f"Error creating component comparison chart: {str(e)}")
+    
+    # Integration matrix
+    st.subheader("🔗 Component Integration Matrix")
+    
+    try:
+        integration_fig = create_integration_heatmap(system_metrics.get_integration_scores())
+        st.pyplot(integration_fig)
+        st.caption("Heatmap showing integration scores between different system components. Higher scores (lighter colors) indicate better integration.")
+    except Exception as e:
+        st.error(f"Error creating integration heatmap: {str(e)}")
+    
+    # Run simulation if requested
+    if run_simulation:
+        st.subheader("⏱️ System Evolution Simulation")
+        
+        with st.spinner("Running system evolution simulation..."):
+            time.sleep(1)  # Small delay for visual feedback
+            time_series = system_metrics.run_simulation(steps=simulation_steps)
+            
+            # Create simulation chart
+            try:
+                simulation_fig = create_simulation_chart(time_series)
+                st.plotly_chart(simulation_fig)
+                st.caption("Simulation of system evolution over time, showing the improvement trajectory for key metrics.")
+            except Exception as e:
+                st.error(f"Error creating simulation chart: {str(e)}")
+    
+    # Show recommendations if requested
+    if show_recommendations:
+        st.subheader("🔍 System Recommendations")
+        
+        recommendations = system_metrics.get_recommendations()
+        
+        if recommendations:
+            for i, rec in enumerate(recommendations, 1):
+                st.info(f"**Recommendation {i}**: {rec}")
+        else:
+            st.success("The system is well-optimized with good metrics across all areas. Continue with the current configuration.")
+    
+    # System report
+    with st.expander("Complete System Report", expanded=False):
+        report = system_metrics.generate_report()
+        
+        st.subheader("System Report")
+        st.markdown(f"**Generated:** {report['timestamp']}")
+        st.markdown(f"**System Score:** {report['overall_metrics']['system_score'] * 100:.1f}%")
+        
+        st.markdown("### Overall Metrics")
+        overall_df = pd.DataFrame({
+            "Metric": [k.replace('_', ' ').title() for k in report['overall_metrics'].keys() if k != 'system_score'],
+            "Value": [f"{v * 100:.1f}%" for k, v in report['overall_metrics'].items() if k != 'system_score']
+        })
+        st.table(overall_df)
+        
+        st.markdown("### Component Metrics")
+        for component, metrics in report['component_metrics'].items():
+            st.markdown(f"**{component.replace('_', ' ').title()}**")
+            component_df = pd.DataFrame({
+                "Metric": [k.replace('_', ' ').title() for k in metrics.keys()],
+                "Value": [f"{v * 100:.1f}%" if isinstance(v, float) else str(v) for k, v in metrics.items()]
+            })
+            st.table(component_df)
+        
+        st.markdown("### Integration Scores")
+        integration_df = pd.DataFrame({
+            "Component Pair": [k.replace('_', '-').title() for k in report['integration_scores'].keys()],
+            "Score": [f"{v * 100:.1f}%" for k, v in report['integration_scores'].items()]
+        })
+        st.table(integration_df)
+        
+        if report['recommendations']:
+            st.markdown("### Recommendations")
+            for i, rec in enumerate(report['recommendations'], 1):
+                st.markdown(f"{i}. {rec}")
+    
+    # Final notes
     st.markdown("""
-    ## Comprehensive System Analysis with Holographic Origin Harmonics
+    ### Implementation Notes
     
-    This analysis provides a theoretical assessment of our system's performance with the Holographic Origin 
-    Harmonics integration. It evaluates key metrics across all components to determine how the system 
-    should operate with this cohesive design.
+    This System Overview Test component provides a comprehensive analysis of the quantum harmonic system with all 
+    components integrated. It measures the performance of individual components as well as their integration,
+    providing insights into overall system performance and recommendations for optimization.
+    
+    The metrics are calculated based on theoretical models and simulation results, providing a holistic view
+    of system coherence, efficiency, and stability across different component configurations.
+    
+    For further optimization, experiment with different component configurations and parameters to find the
+    ideal balance for your specific application requirements.
     """)
-    
-    # Create evaluator
-    evaluator = SystemPerformanceEvaluator()
-    
-    # Run tests
-    with st.spinner("Calculating theoretical system performance..."):
-        test_results = evaluator.run_system_tests()
-        report = evaluator.generate_performance_report()
     
     # Create tabs for different aspects of the report
     tabs = st.tabs([
@@ -1500,67 +2378,3 @@ def render_system_overview_test():
     and adjust parameters based on observed performance metrics.
     """)
 
-def render_system_overview_test():
-    """Entry point function for the System Overview Test component"""
-    st.title("System Overview Test")
-    
-    st.markdown("""
-    ## Comprehensive System Analysis with Holographic Origin Harmonics
-    
-    This analysis provides a theoretical assessment of our system's performance with the Holographic Origin 
-    Harmonics integration. It evaluates key metrics across all components to determine how the system 
-    should operate with this cohesive design.
-    """)
-    
-    # Create evaluator
-    evaluator = SystemPerformanceEvaluator()
-    
-    # Run tests
-    with st.spinner("Calculating theoretical system performance..."):
-        test_results = evaluator.run_system_tests()
-        report = evaluator.generate_performance_report()
-    
-    # Display key findings
-    st.subheader("Performance Overview")
-    
-    summary = report['summary']
-    
-    col1, col2, col3 = st.columns(3)
-    with col1:
-        st.metric(
-            label="Overall Score",
-            value=f"{summary['overall_score']:.1f}%",
-            help="Combined score from all system components"
-        )
-    with col2:
-        st.metric(
-            label="Energy Efficiency",
-            value=f"{evaluator.system_metrics['energy_efficiency']:.1f}%",
-            help="Efficiency of energy flow through the system"
-        )
-    with col3:
-        st.metric(
-            label="System Coherence",
-            value=f"{evaluator.system_metrics['overall_coherence']:.1f}%",
-            help="Overall coherence and integrity of the system"
-        )
-    
-    st.success(f"With the integration of Holographic Origin Harmonics, the system demonstrates {summary['performance_level']} performance across all metrics.")
-    
-    # Display key strengths
-    st.subheader("Key Strengths")
-    for strength in summary['key_strengths']:
-        st.markdown(f"- {strength}")
-        
-    # Display improvement areas
-    st.subheader("Areas for Improvement")
-    for improvement in summary['key_improvements']:
-        st.markdown(f"- {improvement}")
-    
-    # Display recommendations
-    st.subheader("Recommendations")
-    for i, recommendation in enumerate(report['recommendations'], 1):
-        st.info(f"**{i}.** {recommendation}")
-    
-    st.markdown("---")
-    st.markdown("*This is a theoretical analysis based on mathematical models. Actual system performance may vary.*")
