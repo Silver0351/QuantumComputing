@@ -357,6 +357,36 @@ def render_nested_frequency_stabilizer():
         st.image("attached_assets/image_1744282487085.png", 
                 caption="Orbit of Perfect 5ths - Sequence Traversal", use_container_width=True)
         
+        st.markdown("""
+        ### OAM Triangular Time Step Representation with Error Correction
+        
+        In the visualization above, notice the triangular formations that represent the Orbital Angular Momentum (OAM) 
+        time step projection of sequence states. Each triangle's:
+        
+        - **Center point**: Represents the current sequence state
+        - **Forward point**: Indicates the future sequence position
+        - **Trailing point**: Indicates the past sequence position
+        
+        As the sequence traverses its path, these triangular nodes rotate along the OAM path, updating 
+        their orientation in the system per time step. This rotation maintains coherence with the nested 
+        carrier frequency, allowing for stable multiplexing of multiple sequences simultaneously.
+        
+        #### Time Step Log with Pre/Post Error Correction
+        
+        The time step log provides both pre-error and post-error correction capabilities:
+        
+        1. **Pre-Error Correction**: By analyzing the forward point (future state) in relation to the carrier wave, 
+           the system can predict potential deviations and apply preemptive corrections before the sequence reaches 
+           that state.
+        
+        2. **Post-Error Correction**: By comparing the trailing point (past state) with the ideal path, the system 
+           can identify actual deviations that occurred and apply compensating adjustments to the current and future
+           states.
+        
+        This dual correction approach creates a self-healing system that continuously refines its trajectory, 
+        using the nested frequency as a stable reference point for all corrections.
+        """)
+        
         # Display the third image from user's input
         st.image("attached_assets/image_1744282535839.png", 
                 caption="Logarithmic View of System Harmonics", use_container_width=True)
@@ -439,12 +469,12 @@ def render_nested_frequency_stabilizer():
         # Create visualization
         fig = go.Figure()
         
-        # Add ideal path
+        # Add ideal path (white dashed line for better contrast)
         fig.add_trace(go.Scatter(
             x=base_x, y=base_y,
             mode='lines',
             name='Ideal Path',
-            line=dict(color='black', width=2, dash='dash')
+            line=dict(color='white', width=2, dash='dash')
         ))
         
         # Add path with interference, no carrier
@@ -477,7 +507,7 @@ def render_nested_frequency_stabilizer():
         st.markdown("""
         This demonstration shows how sequences traverse through phase space under different conditions:
         
-        - **Black dashed line**: The ideal mathematical path the sequence should follow
+        - **White dashed line**: The ideal mathematical path the sequence should follow
         - **Red line**: The sequence with external interference but no stabilizing carrier
         - **Blue line**: The sequence with both interference and a nested carrier frequency
         
