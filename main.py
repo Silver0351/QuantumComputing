@@ -76,6 +76,7 @@ from components.camelot_harmonic_integration import render_camelot_integration  
 from components.wow_signal_analysis import render_wow_signal_analysis  # Wow Signal Analysis
 from components.wow_signal_integration import render_wow_signal_integration  # Wow Signal Integration
 from components.holographic_origin_harmonics import render_holographic_origin_harmonics  # Holographic Origin Harmonics
+from components.nested_frequency_stabilizer import render_nested_frequency_stabilizer  # Nested Frequency Stabilizer
 
 
 # Initialize session state if needed
@@ -466,6 +467,10 @@ def main():
             st.sidebar.info("NEW! Integration plan for Wow signal patterns to enhance our quantum harmonic system!")
         if st.sidebar.button("🌐 Holographic Origin Harmonics", key="nav_holographic_origin_harmonics"):
             st.session_state.active_tab = "Holographic Origin Harmonics"
+            
+        if st.sidebar.button("🎵 Nested Frequency Stabilizer", key="nav_nested_frequency"):
+            st.session_state.active_tab = "Nested Frequency Stabilizer"
+            st.sidebar.info("NEW! Advanced nested carrier frequency for harmonic stabilization!")
             st.sidebar.info("NEW! Harmonic origin node approach for optimizing energy flow in quantum harmonic systems!")
 
         if st.sidebar.button("🌠 Nodal Plasma Flux", key="nav_nodal_plasma_flux"):
@@ -683,6 +688,9 @@ def main():
         elif st.session_state.active_tab == "Holographic Origin Harmonics":
             # Render the Holographic Origin Harmonics component
             render_holographic_origin_harmonics()
+        elif st.session_state.active_tab == "Nested Frequency Stabilizer":
+            # Render the Nested Frequency Stabilizer component
+            render_nested_frequency_stabilizer()
 
         # Removed sequence integration testing component as it's not fully compatible
 
