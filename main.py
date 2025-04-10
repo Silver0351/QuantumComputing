@@ -75,6 +75,7 @@ from components.harmonic_origin_mapping import render_harmonic_origin_mapping  #
 from components.camelot_harmonic_integration import render_camelot_integration  # Camelot Harmonic Integration
 from components.wow_signal_analysis import render_wow_signal_analysis  # Wow Signal Analysis
 from components.wow_signal_integration import render_wow_signal_integration  # Wow Signal Integration
+from components.wow_signal_harmonic_channels import render_wow_signal_harmonic_channels  # WOW Signal Harmonic Channels with Toroidal Logging
 from components.holographic_origin_harmonics import render_holographic_origin_harmonics  # Holographic Origin Harmonics
 from components.nested_frequency_stabilizer import render_nested_frequency_stabilizer  # Nested Frequency Stabilizer
 
