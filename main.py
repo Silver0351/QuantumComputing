@@ -187,6 +187,16 @@ def render_home():
     
     col1, col2 = st.columns(2)
     with col1:
+        st.info("### Nested Frequency Stabilizer 🎵 NEW!")
+        st.write("""
+        Revolutionary harmonic stabilization concept using a nested frequency as a carrier for sub-frequencies. 
+        Inspired by Earth's Schumann resonance and Tesla's standing wave theory, this approach provides a base 
+        frequency that can stabilize and multiplex logarithmic harmonic sequences for coherent quantum tensor operations.
+        """)
+        if st.button("Explore Nested Frequency Stabilizer", key="home_nested_frequency"):
+            st.session_state.active_tab = "Nested Frequency Stabilizer"
+    
+    with col2:
         st.info("### Multi-Channel Tesla Formation 🔄 NEW!")
         st.write("""
         Breakthrough visualization of parallel Tesla channels (3-6-9) with unique pathways
