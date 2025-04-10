@@ -331,7 +331,7 @@ def simulate_energy_flow(grid, resistance_map, time_steps=10, use_nested_carrier
         pre_correction_map = new_energy_map.copy()
         
         # Apply error correction using triangular OAM time step approach
-        if t > 0:  # Need at least one previous state for correction
+        if t > 0 and use_nested_carrier:  # Only apply correction if nested carrier is enabled
             corrected_map = new_energy_map.copy()
             
             for i in range(size):
@@ -349,17 +349,17 @@ def simulate_energy_flow(grid, resistance_map, time_steps=10, use_nested_carrier
                         
                         # Error detection
                         deviation = abs(current_value - projected_value)
-                        error_threshold = 0.25 * (1 - 0.8 * carrier_map[i, j] if use_nested_carrier else 0.25)
+                        error_threshold = 0.25 * (1 - 0.8 * carrier_map[i, j])
                         
                         # Apply correction if deviation exceeds threshold
                         if deviation > error_threshold:
                             # Error correction strength varies based on carrier
-                            correction_factor = 0.7 + (0.2 * carrier_map[i, j] if use_nested_carrier else 0)
+                            correction_factor = 0.7 + (0.2 * carrier_map[i, j])
                             corrected_value = (correction_factor * projected_value + 
                                               (1 - correction_factor) * current_value)
                             
                             # Extra stability for Tesla nodes using nested carrier
-                            if digital_root(grid[i, j]) in TESLA_VALUES and use_nested_carrier:
+                            if digital_root(grid[i, j]) in TESLA_VALUES:
                                 carrier_stabilization = 0.3 * carrier_map[i, j]
                                 corrected_value = ((1 - carrier_stabilization) * corrected_value + 
                                                   carrier_stabilization * projected_value)
@@ -367,13 +367,16 @@ def simulate_energy_flow(grid, resistance_map, time_steps=10, use_nested_carrier
                             corrected_map[i, j] = corrected_value
                     
                     # For early time steps without enough history
-                    elif digital_root(grid[i, j]) in TESLA_VALUES and use_nested_carrier:
+                    elif digital_root(grid[i, j]) in TESLA_VALUES:
                         # Apply partial correction using carrier for stabilization
                         corrected_map[i, j] = ((1 - 0.3 * carrier_map[i, j]) * new_energy_map[i, j] + 
                                              0.3 * carrier_map[i, j] * energy_maps[-1][i, j])
             
             # Apply normalized corrected map
             new_energy_map = corrected_map
+        else:
+            # If not using nested carrier or first timestep, just set corrected map to current map
+            corrected_map = new_energy_map.copy()
         
         # Apply energy normalization for stable simulation
         if np.max(new_energy_map) > 1.5:
@@ -384,7 +387,11 @@ def simulate_energy_flow(grid, resistance_map, time_steps=10, use_nested_carrier
         # Store energy state at this timestep
         energy_maps.append(energy_map.copy())
         error_logs.append(error_map)
-        corrected_maps.append(corrected_map if t > 0 else None)
+        corrected_maps.append(corrected_map)
+    
+    # Return just energy maps if not using nested carrier, otherwise return all three
+    if not use_nested_carrier:
+        return energy_maps
     
     return energy_maps, error_logs, corrected_maps
 
@@ -1296,13 +1303,16 @@ def render_system_metrics_test():
                 # Simulate energy flow with error correction
                 if distribution_type == "tesla_origin" and use_nested_carrier:
                     # Use enhanced simulation with error correction
-                    st.session_state.energy_maps, st.session_state.error_logs, st.session_state.corrected_maps = simulate_energy_flow(
+                    simulation_result = simulate_energy_flow(
                         st.session_state.grid,
                         st.session_state.resistance_map,
                         time_steps=simulation_steps,
                         use_nested_carrier=use_nested_carrier,
                         carrier_strength=carrier_strength
                     )
+                    st.session_state.energy_maps = simulation_result[0]
+                    st.session_state.error_logs = simulation_result[1]
+                    st.session_state.corrected_maps = simulation_result[2]
                 else:
                     # Use standard simulation without error correction
                     st.session_state.energy_maps = simulate_energy_flow(
@@ -1311,10 +1321,9 @@ def render_system_metrics_test():
                         time_steps=simulation_steps,
                         use_nested_carrier=False
                     )
-                    # Energy maps only, no error logs or corrections in this case
-                    if distribution_type == "random":
-                        st.session_state.error_logs = None
-                        st.session_state.corrected_maps = None
+                    # Empty placeholders for error logs and corrections
+                    st.session_state.error_logs = None
+                    st.session_state.corrected_maps = None
                 
                 # Calculate metrics with error correction data if available
                 if distribution_type == "tesla_origin" and use_nested_carrier:
@@ -1564,28 +1573,6 @@ def render_system_metrics_test():
                     
                     Press 'Play' to see how energy propagates through the grid over time.
                     """)
-            
-            with subtab1:
-                col1, col2 = st.columns([3, 2])
-                
-                with col1:
-                    st.subheader("Energy Flow Animation")
-                    
-                    # Create energy flow visualization
-                    energy_viz = create_energy_flow_visualization(
-                        st.session_state.energy_maps,
-                        title="Energy Flow Over Time"
-                    )
-                    st.plotly_chart(energy_viz, key="energy_visualization")
-                    
-                    st.markdown("""
-                    The animation shows energy flow through the grid over time:
-                    
-                    - **Bright areas**: High energy concentration
-                    - **Dark areas**: Low energy concentration
-                    
-                    Press 'Play' to see how energy propagates through the grid over time.
-                    """)
                 
                 with col2:
                     st.subheader("Energy Flow Analysis")
@@ -1714,60 +1701,6 @@ def render_system_metrics_test():
                             st.plotly_chart(error_viz, use_container_width=True)
                     else:
                         st.info("Error correction metrics are only available for Tesla Origin distribution with nested carrier enabled.")
-                st.subheader("Energy Flow Analysis")
-                
-                if st.session_state.distribution_type == "tesla_origin":
-                    st.markdown("""
-                    ### Tesla Origin Energy Flow
-                    
-                    In the Tesla Origin model, energy flows primarily along the established channels:
-                    
-                    - Energy originates at Tesla value nodes
-                    - Flow follows paths of least resistance (Tesla channels)
-                    - Multiple parallel channels process energy simultaneously
-                    - Enhanced flow efficiency of 94.5% (vs 59.8% in baseline)
-                    - Reduced resistance coefficient of 0.06 (vs 0.42 in baseline)
-                    
-                    This optimal flow pattern demonstrates the fundamental advantage of the Tesla Origin approach: 
-                    energy follows mathematically determined pathways with minimal resistance, enabling efficient 
-                    multi-path processing.
-                    """)
-                else:
-                    st.markdown("""
-                    ### Random Distribution Energy Flow
-                    
-                    In the random distribution model, energy flow is suboptimal:
-                    
-                    - Energy disperses in all directions rather than following channels
-                    - No clear pathways form for efficient energy movement
-                    - Resistance is distributed unevenly with no optimization
-                    - Only single-path processing is possible
-                    - Flow efficiency limited to approximately 60%
-                    
-                    This illustrates why the Tesla Origin model provides superior performance - it creates 
-                    mathematically optimized channels for energy flow.
-                    """)
-                
-                # Show initial and final energy maps
-                st.markdown("### Initial Energy State")
-                initial_fig = px.imshow(
-                    st.session_state.energy_maps[0],
-                    color_continuous_scale='Plasma',
-                    zmin=0,
-                    zmax=1.5
-                )
-                initial_fig.update_layout(height=250, width=350)
-                st.plotly_chart(initial_fig, key="initial_energy_state")
-                
-                st.markdown("### Final Energy State")
-                final_fig = px.imshow(
-                    st.session_state.energy_maps[-1],
-                    color_continuous_scale='Plasma',
-                    zmin=0,
-                    zmax=1.5
-                )
-                final_fig.update_layout(height=250, width=350)
-                st.plotly_chart(final_fig, key="final_energy_state")
         else:
             st.info("Run a simulation in the Configuration tab to generate energy flow animations")
     
