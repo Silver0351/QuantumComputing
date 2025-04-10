@@ -1208,8 +1208,15 @@ def create_channel_visualization(grid, nodes, distribution_type):
     
     return fig
 
-def create_metrics_comparison_chart(baseline, optimized):
-    """Create a radar chart comparing baseline and optimized metrics"""
+def create_metrics_comparison_chart(baseline, optimized, reference_name="Baseline Metrics", current_name="Optimized Metrics"):
+    """Create a radar chart comparing baseline and optimized metrics
+    
+    Args:
+        baseline: Dictionary of reference/baseline metrics
+        optimized: Dictionary of current/optimized metrics
+        reference_name: Name to display for the reference dataset (default: "Baseline Metrics")
+        current_name: Name to display for the current/optimized dataset (default: "Optimized Metrics")
+    """
     categories = list(baseline.keys())
     
     # Create a copy of optimized metrics dict to safely modify values
@@ -1233,22 +1240,43 @@ def create_metrics_comparison_chart(baseline, optimized):
     
     fig = go.Figure()
     
+    # Choose colors based on the names
+    if reference_name == "Baseline Metrics":
+        reference_color = 'rgb(65, 105, 225)'  # Royal Blue
+        reference_fill = 'rgba(65, 105, 225, 0.2)'
+    elif reference_name == "Standard Optimization":
+        reference_color = 'rgb(65, 105, 225)'  # Royal Blue
+        reference_fill = 'rgba(65, 105, 225, 0.2)'
+    else:
+        reference_color = 'rgb(65, 105, 225)'  # Default blue
+        reference_fill = 'rgba(65, 105, 225, 0.2)'
+        
+    if current_name == "Optimized Metrics":
+        current_color = 'rgb(50, 205, 50)'     # Lime Green
+        current_fill = 'rgba(50, 205, 50, 0.2)'
+    elif current_name == "Digital Root 9 Alignment":
+        current_color = 'rgb(255, 51, 153)'    # Hot Pink
+        current_fill = 'rgba(255, 51, 153, 0.2)'
+    else:
+        current_color = 'rgb(50, 205, 50)'     # Default green
+        current_fill = 'rgba(50, 205, 50, 0.2)'
+    
     fig.add_trace(go.Scatterpolar(
         r=baseline_values,
         theta=categories,
         fill='toself',
-        fillcolor='rgba(65, 105, 225, 0.2)',
-        line=dict(color='rgb(65, 105, 225)'),
-        name='Baseline Metrics'
+        fillcolor=reference_fill,
+        line=dict(color=reference_color),
+        name=reference_name
     ))
     
     fig.add_trace(go.Scatterpolar(
         r=optimized_values,
         theta=categories,
         fill='toself',
-        fillcolor='rgba(50, 205, 50, 0.2)',
-        line=dict(color='rgb(50, 205, 50)'),
-        name='Optimized Metrics'
+        fillcolor=current_fill,
+        line=dict(color=current_color),
+        name=current_name
     ))
     
     fig.update_layout(
@@ -1357,6 +1385,23 @@ def render_system_metrics_test():
                 help="Random distribution creates a baseline system. Tesla Origin uses Tesla values (3, 6, 9) as origin points for optimized channel formation"
             )
             
+            # Add Digital Root 9 Alignment option
+            use_dr9_alignment = False
+            if distribution_type == "tesla_origin":
+                use_dr9_alignment = st.checkbox(
+                    "Apply Digital Root 9 Alignment (WOW Signal Enhancement)",
+                    value=False,
+                    help="Transforms all node values to have a digital root of 9, creating perfect mathematical symmetry and optimal energy flow"
+                )
+                
+                if use_dr9_alignment:
+                    st.success("""
+                    ✅ Digital Root 9 Alignment activated!
+                    
+                    All nodes will be aligned to digital root 9, creating a perfect mathematical symmetry
+                    and significantly enhancing system coherence and energy flow efficiency.
+                    """)
+            
             simulation_steps = st.slider("Simulation Time Steps", min_value=5, max_value=20, value=10,
                                        help="Number of time steps to simulate energy flow")
             
@@ -1371,11 +1416,13 @@ def render_system_metrics_test():
                 st.session_state.simulation_steps = simulation_steps
                 st.session_state.use_nested_carrier = use_nested_carrier
                 st.session_state.carrier_strength = carrier_strength
+                st.session_state.use_dr9_alignment = use_dr9_alignment
                 
                 # Generate grid and calculate metrics
                 st.session_state.grid, st.session_state.nodes = generate_node_distribution(
                     size=grid_size, 
-                    distribution_type=distribution_type
+                    distribution_type=distribution_type,
+                    use_dr9_alignment=use_dr9_alignment
                 )
                 
                 # Calculate resistance with nested frequency carrier if applicable
@@ -1431,10 +1478,17 @@ def render_system_metrics_test():
                         use_nested_carrier=False
                     )
                 
-                if distribution_type == "tesla_origin" and use_nested_carrier:
-                    st.success("Simulation completed successfully with nested frequency stabilization and error correction!")
+                if distribution_type == "tesla_origin":
+                    if use_nested_carrier and use_dr9_alignment:
+                        st.success("Simulation completed successfully with Digital Root 9 Alignment, WOW Signal triple nested mod 9 mathematics, and error correction!")
+                    elif use_nested_carrier:
+                        st.success("Simulation completed successfully with nested frequency stabilization and error correction!")
+                    elif use_dr9_alignment:
+                        st.success("Simulation completed successfully with Digital Root 9 Alignment!")
+                    else:
+                        st.success("Simulation completed successfully with Tesla Origin distribution!")
                 else:
-                    st.success("Simulation completed successfully!")
+                    st.success("Simulation completed successfully with Random distribution!")
         
         with col2:
             st.subheader("Model Verification")
@@ -1466,6 +1520,7 @@ def render_system_metrics_test():
             with col1:
                 # Create comparison chart with current metrics vs expected baseline/optimized
                 if st.session_state.distribution_type == "random":
+                    # Compare random distribution to optimized metrics
                     comparison_chart = create_metrics_comparison_chart(
                         st.session_state.metrics, 
                         OPTIMIZED_METRICS
@@ -1478,17 +1533,48 @@ def render_system_metrics_test():
                     potential improvement offered by the Tesla Origin approach.
                     """)
                 else:
-                    comparison_chart = create_metrics_comparison_chart(
-                        BASELINE_METRICS, 
-                        st.session_state.metrics
-                    )
-                    st.plotly_chart(comparison_chart, key="optimized_comparison_chart")
-                    
-                    st.markdown("""
-                    **Comparison to Baseline System:** The chart above compares the theoretical baseline metrics (blue) with 
-                    your optimized Tesla Origin simulation (green). The difference between these lines demonstrates 
-                    the significant improvements achieved through the Tesla Origin approach.
-                    """)
+                    # For Tesla origin distribution
+                    if hasattr(st.session_state, 'use_dr9_alignment') and st.session_state.use_dr9_alignment:
+                        # If Digital Root 9 Alignment is enabled, compare with DR9 aligned metrics
+                        comparison_chart = create_metrics_comparison_chart(
+                            BASELINE_METRICS, 
+                            st.session_state.metrics,
+                            reference_name="Baseline",
+                            current_name="Digital Root 9 Alignment"
+                        )
+                        st.plotly_chart(comparison_chart, key="dr9_comparison_chart")
+                        
+                        # Add a second chart comparing regular optimization to DR9 alignment
+                        comparison_chart2 = create_metrics_comparison_chart(
+                            OPTIMIZED_METRICS, 
+                            DR9_ALIGNED_METRICS,
+                            reference_name="Standard Optimization",
+                            current_name="Digital Root 9 Alignment"
+                        )
+                        st.plotly_chart(comparison_chart2, key="optimization_comparison_chart")
+                        
+                        st.markdown("""
+                        **Digital Root 9 Alignment Enhancement:** The charts above compare:
+                        
+                        1. Baseline metrics (blue) vs. your Digital Root 9 aligned simulation (green)
+                        2. Standard optimized metrics (blue) vs. theoretical Digital Root 9 Alignment metrics (magenta)
+                        
+                        The significant improvements in the second chart demonstrate the power of perfect mathematical 
+                        symmetry achieved through Digital Root 9 Alignment.
+                        """)
+                    else:
+                        # Standard Tesla origin comparison
+                        comparison_chart = create_metrics_comparison_chart(
+                            BASELINE_METRICS, 
+                            st.session_state.metrics
+                        )
+                        st.plotly_chart(comparison_chart, key="optimized_comparison_chart")
+                        
+                        st.markdown("""
+                        **Comparison to Baseline System:** The chart above compares the theoretical baseline metrics (blue) with 
+                        your optimized Tesla Origin simulation (green). The difference between these lines demonstrates 
+                        the significant improvements achieved through the Tesla Origin approach.
+                        """)
             
             with col2:
                 # Display key metrics with comparisons
