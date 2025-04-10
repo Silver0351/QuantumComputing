@@ -656,7 +656,7 @@ def render_wow_signal_harmonic_channels():
             """)
             
             # Create visualization of triangular analysis
-            st.image("attached_assets/image_1744302572722.png", caption="Triangular Analysis of Musical Intervals (Orbit of Perfect 5ths)", use_column_width=True)
+            st.image("attached_assets/image_1744302572722.png", caption="Triangular Analysis of Musical Intervals (Orbit of Perfect 5ths)", use_container_width=True)
             
             # Create a simple triangular analysis for our channels
             st.markdown("#### Harmonic Triangles in WOW Signal Channels")
@@ -694,7 +694,7 @@ def render_wow_signal_harmonic_channels():
             """)
             
             # Create visualization of toroidal pattern recognition
-            st.image("attached_assets/image_1744302495216.png", caption="Toroidal Pattern Recognition and Mapping", use_column_width=True)
+            st.image("attached_assets/image_1744302495216.png", caption="Toroidal Pattern Recognition and Mapping", use_container_width=True)
             
             st.markdown("""
             The image above illustrates the concept of toroidal pattern mapping, showing how 
