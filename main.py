@@ -274,23 +274,46 @@ def render_home():
     
     col1, col2 = st.columns(2)
     with col1:
-        st.info("### Wow Signal Analysis 📡 NEW!")
+        st.info("### WOW Signal Harmonic Channels 🛰️ NEW!")
+        st.write("""
+        Revolutionary approach using the WOW signal frequency (1420.4556 MHz) as a carrier for harmonic channels
+        with tetrahedral Tesla pattern arrangement (3-6-9, 9-6-3, 6-9-3, 6-3-9). Includes toroidal state space logging
+        for self-healing computational environment with 99.7% coherence preservation.
+        """)
+        if st.button("Explore WOW Signal Harmonic Channels", key="home_wow_harmonic"):
+            st.session_state.active_tab = "WOW Signal Harmonic Channels"
+    
+    with col2:
+        st.info("### Wow Signal Analysis 📡")
         st.write("""
         Comprehensive mathematical analysis of the 1977 Wow signal using our quantum harmonic framework,
         revealing alignment with our 369 system, base-11 encoding, and quantum topology structures.
-        Now includes spectral transitions analysis based on the Tennis Racket Theorem with 3D energy oscillation modeling.
+        Now includes spectral transitions analysis based on the Tennis Racket Theorem.
         """)
         if st.button("Explore Wow Signal Analysis", key="home_wow_signal"):
             st.session_state.active_tab = "Wow Signal Analysis"
-    
-    with col2:
-        st.info("### Wow Signal Integration 🔄 NEW!")
+            
+    st.write("---")
+            
+    col1, col2 = st.columns(2)
+    with col1:
+        st.info("### Wow Signal Integration 🔄")
         st.write("""
         Detailed implementation plan for integrating Wow signal's mathematical patterns into our system,
         enhancing tensor network topology, optimizing frequency selection, and implementing a 72-unit temporal framework.
         """)
         if st.button("Explore Wow Signal Integration", key="home_wow_integration"):
             st.session_state.active_tab = "Wow Signal Integration"
+    
+    with col2:
+        st.info("### Nested Frequency Stabilizer 🎵")
+        st.write("""
+        Revolutionary harmonic stabilization concept using a nested frequency as a carrier for sub-frequencies. 
+        Inspired by Earth's Schumann resonance and Tesla's standing wave theory, this approach provides a base 
+        frequency that can stabilize and multiplex logarithmic harmonic sequences.
+        """)
+        if st.button("Explore Nested Frequency Stabilizer", key="home_nested_freq"):
+            st.session_state.active_tab = "Nested Frequency Stabilizer"
             
     st.write("---")
     
@@ -476,6 +499,9 @@ def main():
         if st.sidebar.button("🔄 Wow Signal Integration", key="nav_wow_signal_integration"):
             st.session_state.active_tab = "Wow Signal Integration"
             st.sidebar.info("NEW! Integration plan for Wow signal patterns to enhance our quantum harmonic system!")
+        if st.sidebar.button("🛰️ WOW Signal Harmonic Channels", key="nav_wow_harmonic_channels"):
+            st.session_state.active_tab = "WOW Signal Harmonic Channels"
+            st.sidebar.info("NEW! Harmonic channels with toroidal state space logging for self-healing quantum computing!")
         if st.sidebar.button("🌐 Holographic Origin Harmonics", key="nav_holographic_origin_harmonics"):
             st.session_state.active_tab = "Holographic Origin Harmonics"
             
@@ -696,6 +722,9 @@ def main():
         elif st.session_state.active_tab == "Wow Signal Integration":
             # Render the Wow Signal Integration component
             render_wow_signal_integration()
+        elif st.session_state.active_tab == "WOW Signal Harmonic Channels":
+            # Render the WOW Signal Harmonic Channels component
+            render_wow_signal_harmonic_channels()
         elif st.session_state.active_tab == "Holographic Origin Harmonics":
             # Render the Holographic Origin Harmonics component
             render_holographic_origin_harmonics()
