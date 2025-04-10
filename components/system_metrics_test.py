@@ -690,7 +690,8 @@ def create_resistance_visualization(resistance_map, title="Resistance Map"):
     
     return fig
 
-def create_energy_flow_visualization(energy_maps, title="Energy Flow Simulation"):
+def create_energy_flow_visualization(energy_maps, title="Energy Flow Simulation", 
+                              error_logs=None, corrected_maps=None):
     """Create a visualization of energy flow over time"""
     frames = []
     
@@ -777,6 +778,215 @@ def create_energy_flow_visualization(energy_maps, title="Energy Flow Simulation"
                 for i in range(len(energy_maps))
             ]
         }]
+    )
+    
+    return fig
+
+
+def create_nested_carrier_visualization(size, carrier_strength=0.8, title="Nested Frequency Carrier"):
+    """Create a visualization of the nested frequency carrier wave"""
+    # Generate carrier wave map
+    carrier_map = generate_nested_frequency_carrier(size, carrier_strength)
+    
+    # Create figure
+    fig = go.Figure(data=go.Contour(
+        z=carrier_map,
+        contours=dict(
+            coloring='heatmap',
+            showlabels=True,
+        ),
+        colorscale='Viridis',
+        line=dict(width=1),
+    ))
+    
+    # Overlay key Tesla points
+    center_x, center_y = size // 2, size // 2
+    origin_points = [
+        {'x': size//4, 'y': size//4, 'value': 3},
+        {'x': 3*size//4, 'y': size//4, 'value': 6},
+        {'x': size//2, 'y': 3*size//4, 'value': 9},
+        {'x': size//5, 'y': 3*size//5, 'value': 3},
+        {'x': 4*size//5, 'y': 3*size//5, 'value': 6}
+    ]
+    
+    colors = {
+        3: 'rgba(65, 105, 225, 0.8)',  # royal blue for 3
+        6: 'rgba(50, 205, 50, 0.8)',   # lime green for 6
+        9: 'rgba(255, 69, 0, 0.8)'     # orange red for 9
+    }
+    
+    # Group by Tesla value
+    for tesla_value in [3, 6, 9]:
+        points = [p for p in origin_points if p['value'] == tesla_value]
+        if points:
+            fig.add_trace(go.Scatter(
+                x=[p['x'] for p in points],
+                y=[p['y'] for p in points],
+                mode='markers',
+                marker=dict(
+                    size=15,
+                    color=colors[tesla_value],
+                    line=dict(width=2, color='white')
+                ),
+                name=f'Tesla {tesla_value} Origins'
+            ))
+    
+    # Add center point (resonance center)
+    fig.add_trace(go.Scatter(
+        x=[center_x],
+        y=[center_y],
+        mode='markers',
+        marker=dict(
+            size=20,
+            color='rgba(255, 215, 0, 0.8)',  # gold
+            symbol='star',
+            line=dict(width=2, color='white')
+        ),
+        name='Schumann Resonance Center'
+    ))
+    
+    # Update layout
+    fig.update_layout(
+        title=title,
+        xaxis=dict(range=[-1, size], showgrid=True, zeroline=False, showticklabels=False),
+        yaxis=dict(range=[-1, size], showgrid=True, zeroline=False, showticklabels=False),
+        height=600,
+        width=600,
+        showlegend=True,
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="center", x=0.5),
+        plot_bgcolor='rgba(240, 240, 240, 0.5)',
+        margin=dict(l=20, r=20, t=60, b=20)
+    )
+    
+    return fig
+
+
+def create_error_correction_visualization(energy_maps, error_logs, corrected_maps, 
+                                         time_step=3, title="Error Correction Triangular OAM"):
+    """Create a visualization of the error correction process using triangular OAM approach"""
+    if time_step < 2 or time_step >= len(energy_maps) - 1:
+        time_step = min(3, len(energy_maps) - 2)
+        
+    # Get data for visualization
+    prev_state = energy_maps[time_step-1]
+    current_state = energy_maps[time_step]
+    errors = error_logs[time_step-1]
+    corrected = corrected_maps[time_step-1]
+    
+    # Create figure with 2x2 subplots
+    fig = make_subplots(
+        rows=2, cols=2,
+        subplot_titles=["Previous State (t-1)", "Current State with Errors (t)", 
+                        "Introduced Errors", "Corrected State"],
+        specs=[[{"type": "heatmap"}, {"type": "heatmap"}],
+               [{"type": "heatmap"}, {"type": "heatmap"}]]
+    )
+    
+    # Add heatmaps for each state
+    fig.add_trace(
+        go.Heatmap(z=prev_state, colorscale='Plasma', zmin=0, zmax=1.5),
+        row=1, col=1
+    )
+    
+    fig.add_trace(
+        go.Heatmap(z=current_state, colorscale='Plasma', zmin=0, zmax=1.5),
+        row=1, col=2
+    )
+    
+    # Different color scale for errors
+    fig.add_trace(
+        go.Heatmap(
+            z=errors, 
+            colorscale=[[0, 'rgba(255,255,255,0)'], 
+                        [0.5, 'rgba(255,0,0,0.7)'], 
+                        [1, 'rgba(0,0,255,0.7)']],
+            zmin=-0.5, zmax=0.5
+        ),
+        row=2, col=1
+    )
+    
+    # Add corrected state
+    fig.add_trace(
+        go.Heatmap(z=corrected, colorscale='Plasma', zmin=0, zmax=1.5),
+        row=2, col=2
+    )
+    
+    # Add triangular OAM visual for a few select points
+    size = prev_state.shape[0]
+    
+    # Find a few interesting points (with significant errors and correction)
+    interesting_points = []
+    for i in range(size):
+        for j in range(size):
+            if abs(errors[i, j]) > 0.1:  # Points with noticeable errors
+                interesting_points.append((i, j))
+                
+                # Limit to a few points to avoid overcrowding
+                if len(interesting_points) >= 3:
+                    break
+        if len(interesting_points) >= 3:
+            break
+    
+    # If we found interesting points, show the triangular OAM for them
+    if interesting_points:
+        for i, j in interesting_points:
+            # Find values for the triangular OAM points
+            prev_value = prev_state[i, j]
+            current_value = current_state[i, j]
+            corrected_value = corrected[i, j]
+            
+            # Calculate projected value (third point of triangle)
+            if time_step > 1:
+                prev_prev_value = energy_maps[time_step-2][i, j]
+                trend = prev_value - prev_prev_value
+                projected_value = prev_value + trend
+            else:
+                # Without enough history, use simple estimation
+                projected_value = prev_value * 1.1
+            
+            # Add triangular OAM visualization to current state panel
+            fig.add_trace(
+                go.Scatter(
+                    x=[j-0.3, j, j+0.3],
+                    y=[i+0.3, i-0.3, i+0.3],
+                    mode='markers+lines',
+                    marker=dict(
+                        size=[10, 10, 10],
+                        color=['rgba(255,255,255,0.7)', 'rgba(255,0,0,0.7)', 'rgba(0,255,0,0.7)']
+                    ),
+                    line=dict(color='rgba(255,255,255,0.7)', width=1),
+                    text=[f"Past: {prev_value:.2f}", f"Current: {current_value:.2f}", f"Projected: {projected_value:.2f}"],
+                    hoverinfo='text',
+                    showlegend=False
+                ),
+                row=1, col=2
+            )
+            
+            # Add corrected point to the corrected panel
+            fig.add_trace(
+                go.Scatter(
+                    x=[j],
+                    y=[i],
+                    mode='markers',
+                    marker=dict(
+                        size=10,
+                        color='rgba(255,255,255,0.7)',
+                        line=dict(color='rgba(0,255,0,0.7)', width=2)
+                    ),
+                    text=[f"Corrected: {corrected_value:.2f}"],
+                    hoverinfo='text',
+                    showlegend=False
+                ),
+                row=2, col=2
+            )
+    
+    # Update layout
+    fig.update_layout(
+        title=title,
+        height=700,
+        width=800,
+        showlegend=False,
+        margin=dict(l=20, r=20, t=60, b=20)
     )
     
     return fig
