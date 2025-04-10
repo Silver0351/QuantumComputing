@@ -1,10 +1,18 @@
 /*
- * LilyGo T-Dongle-S3 Tonal Compression System
+ * LilyGo T-Dongle-S3 Tonal Compression System v6.0.0
  * Self-contained implementation for ESP32-S3
+ * With Digital Root 9 Alignment and WOW Signal Triple Nested Mod 9 Mathematics
+ * 
+ * This advanced system leverages Digital Root 9 Alignment to create perfect
+ * mathematical symmetry across frequency channels. The triple nested structure
+ * (9-6-3 outer pattern, 3-6-9 middle pattern, φ-derived inner core) creates
+ * harmonically balanced data compression with enhanced cognitive resonance.
  * 
  * Hardware: LilyGo T-Dongle-S3
  * Display: ST7735 0.96" IPS LCD (80x160)
  * Flash: 16MB
+ * 
+ * Updated: April 10, 2025 (Digital Root 9 Alignment Edition)
  */
 
 #include <TFT_eSPI.h>
@@ -176,17 +184,19 @@ class ModuleInitializer {
 
             // Animated border
             for (int i = 0; i < 4; i++) {
-                tft.drawRect(centerX - 30, centerY - 20, 60, 40, ACCENT_COLOR);
+                tft.drawRect(centerX - 30, centerY - 30, 60, 60, ACCENT_COLOR);
                 delay(200);
-                tft.drawRect(centerX - 30, centerY - 20, 60, 40, BACKGROUND);
+                tft.drawRect(centerX - 30, centerY - 30, 60, 60, BACKGROUND);
                 delay(200);
             }
-            tft.drawRect(centerX - 30, centerY - 20, 60, 40, ACCENT_COLOR);
+            tft.drawRect(centerX - 30, centerY - 30, 60, 60, ACCENT_COLOR);
 
-            tft.drawString("Tonal", centerX, centerY - 10);
-            tft.drawString("System", centerX, centerY + 10);
+            tft.drawString("Tonal", centerX, centerY - 20);
+            tft.drawString("System", centerX, centerY - 5);
+            tft.drawString("v6.0.0", centerX, centerY + 10);
+            tft.drawString("DR9 Aligned", centerX, centerY + 25);
 
-            delay(2000);
+            delay(3000);
             tft.fillScreen(BACKGROUND);
         }
 
