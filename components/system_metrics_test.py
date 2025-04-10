@@ -1214,12 +1214,26 @@ def create_metrics_table(metrics, baseline=None):
             # Calculate improvement
             if metric in ["Error Rate", "Resistance Coefficient"]:
                 # Lower is better
-                improvement = (baseline_value - value) / baseline_value * 100
-                row["Improvement"] = f"{improvement:.2f}%" if improvement > 0 else f"{improvement:.2f}%"
+                if baseline_value != 0:
+                    improvement = (baseline_value - value) / baseline_value * 100
+                    row["Improvement"] = f"{improvement:.2f}%" if improvement > 0 else f"{improvement:.2f}%"
+                else:
+                    # If baseline is 0, calculate differently or provide special value
+                    if value == 0:
+                        row["Improvement"] = "0.00%"  # No change
+                    else:
+                        row["Improvement"] = "N/A"  # Can't calculate percent change from 0
             else:
                 # Higher is better
-                improvement = (value - baseline_value) / baseline_value * 100
-                row["Improvement"] = f"{improvement:.2f}%" if improvement > 0 else f"{improvement:.2f}%"
+                if baseline_value != 0:
+                    improvement = (value - baseline_value) / baseline_value * 100
+                    row["Improvement"] = f"{improvement:.2f}%" if improvement > 0 else f"{improvement:.2f}%"
+                else:
+                    # If baseline is 0, can't calculate percentage improvement
+                    if value == 0:
+                        row["Improvement"] = "0.00%"  # No change
+                    else:
+                        row["Improvement"] = "∞%"  # Infinite improvement from 0 to positive value
         
         rows.append(row)
     
