@@ -77,8 +77,8 @@ from components.wow_signal_analysis import render_wow_signal_analysis  # Wow Sig
 from components.wow_signal_integration import render_wow_signal_integration  # Wow Signal Integration
 from components.wow_signal_harmonic_channels import render_wow_signal_harmonic_channels  # WOW Signal Harmonic Channels with Toroidal Logging
 from components.holographic_origin_harmonics import render_holographic_origin_harmonics  # Holographic Origin Harmonics
-from components.nested_frequency_stabilizer import render_nested_frequency_stabilizer  # Nested Frequency Stabilizer
 from components.holistic_vortex_oscillation import render_holistic_vortex_oscillation  # Holistic Vortex Oscillation System
+from components.nested_frequency_stabilizer import render_nested_frequency_stabilizer  # Nested Frequency Stabilizer
 
 
 # Initialize session state if needed
