@@ -40,6 +40,8 @@ dependencies = [
     "slack-machine>=0.40.0",
     "cairosvg>=2.7.1",
     "beautifulsoup4>=4.13.3",
+    "seaborn>=0.13.2",
+    "scikit-learn>=1.6.1",
 ]
 
 [[tool.uv.index]]
