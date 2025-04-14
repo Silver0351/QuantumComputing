@@ -156,7 +156,7 @@ def render_system_verification():
     """)
     
     # Create tabs for different verification components
-    tabs = st.tabs([
+    proof_tabs = st.tabs([
         "Mathematical Proofs",
         "Coherence Verification",
         "Domain Integration Tests",
@@ -165,7 +165,7 @@ def render_system_verification():
     ])
     
     # Tab 1: Mathematical Proofs
-    with tabs[0]:
+    with proof_tabs[0]:
         st.subheader("Mathematical Proofs")
         
         st.markdown("""
@@ -328,8 +328,8 @@ def render_system_verification():
             
             The hybrid dual-pattern architecture thus represents a mathematically optimal solution for managing both local operations (using 6-9-6) and non-local communication (using 3-6-9) within a unified framework.
             """)
-            
-with st.expander("Proof 4: Base-11 Harmonic Transitions Mathematical Stability"):
+        
+        with st.expander("Proof 4: Base-11 Harmonic Transitions Mathematical Stability"):
             st.markdown("""
             **Theorem 4**: Base-11 arithmetic creates mathematically stable pathways between quantum states.
             
@@ -774,7 +774,7 @@ with st.expander("Proof 4: Base-11 Harmonic Transitions Mathematical Stability")
             """)
     
     # Tab 2: Coherence Verification
-    with tabs[1]:
+    with proof_tabs[1]:
         st.subheader("Quantum Coherence Verification")
         
         col1, col2 = st.columns([1, 1])
@@ -811,7 +811,7 @@ with st.expander("Proof 4: Base-11 Harmonic Transitions Mathematical Stability")
             """)
     
     # Tab 3: Domain Integration Tests
-    with tabs[2]:
+    with proof_tabs[2]:
         st.subheader("Domain Integration Tests")
         
         col1, col2 = st.columns([1, 1])
@@ -845,7 +845,7 @@ with st.expander("Proof 4: Base-11 Harmonic Transitions Mathematical Stability")
             """)
     
     # Tab 4: System Performance Metrics
-    with tabs[3]:
+    with proof_tabs[3]:
         st.subheader("System Performance Metrics")
         
         st.markdown("""
