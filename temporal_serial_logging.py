@@ -230,9 +230,21 @@ class TemporalSerialLogger:
                 for key in keys:
                     values = [d.get(key) for d in recent_data if key in d]
                     
-                    # Check if values are repeating
-                    if len(set(values)) < len(values) / 2:
-                        repeating_keys[key] = values[0]  # Use first value as reference
+                    # Check if values are repeating, but handle non-hashable types safely
+                    try:
+                        unique_values = set(values)
+                        if len(unique_values) < len(values) / 2:
+                            repeating_keys[key] = values[0]  # Use first value as reference
+                    except TypeError:
+                        # Handle unhashable types (like lists)
+                        # Instead of using sets, compare values pairwise
+                        repeating = False
+                        if len(values) >= 2:
+                            # Check if at least half of the values are equal to the first value
+                            first_value = values[0]
+                            matches = sum(1 for v in values if str(v) == str(first_value))
+                            if matches >= len(values) / 2:
+                                repeating_keys[key] = first_value
                 
                 # If we have repeating patterns, register them
                 if repeating_keys:
