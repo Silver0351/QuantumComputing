@@ -1431,10 +1431,11 @@ def render_system_metrics_test():
     """)
     
     # Add tabs for different test components
-    tab1, tab2, tab3, tab4 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5 = st.tabs([
         "Configuration & Results", 
         "Node & Channel Visualization", 
         "Energy Flow Simulation",
+        "Hybrid Dual-Pattern Architecture",
         "Mathematical Verification"
     ])
     
@@ -1629,14 +1630,31 @@ def render_system_metrics_test():
                         )
                         st.plotly_chart(comparison_chart2, key="optimization_comparison_chart")
                         
+                        # Add a third chart comparing DR9 alignment to Hybrid Dual-Pattern Architecture
+                        comparison_chart3 = create_metrics_comparison_chart(
+                            DR9_ALIGNED_METRICS,
+                            HYBRID_DUAL_PATTERN_METRICS,
+                            reference_name="Digital Root 9 Alignment",
+                            current_name="Hybrid Dual-Pattern Architecture"
+                        )
+                        st.plotly_chart(comparison_chart3, key="hybrid_dual_pattern_chart")
+                        
                         st.markdown("""
-                        **Digital Root 9 Alignment Enhancement:** The charts above compare:
+                        **System Architecture Performance Comparison:** The charts above compare:
                         
                         1. Baseline metrics (blue) vs. your Digital Root 9 aligned simulation (green)
                         2. Standard optimized metrics (blue) vs. theoretical Digital Root 9 Alignment metrics (magenta)
+                        3. Digital Root 9 Alignment (blue) vs. Hybrid Dual-Pattern Architecture (magenta)
                         
                         The significant improvements in the second chart demonstrate the power of perfect mathematical 
                         symmetry achieved through Digital Root 9 Alignment.
+                        
+                        The third chart highlights the Hybrid Dual-Pattern Architecture advantages:
+                        - Optimized pattern selection: 6-9-6 for local operations, 3-6-9 for non-local communications
+                        - Tesla Node Ratio improvement of 125.0% (from 0.28 to 0.63)
+                        - Pathway Efficiency improvement of 22.3% (from 3.7 to 4.5)
+                        - System Coherence improvement of 49.7% (from 0.67 to 1.0)
+                        - Superior performance in both local tier coherence (0.9978) and inter-tier communication (0.973)
                         """)
                     else:
                         # Standard Tesla origin comparison
