@@ -882,7 +882,7 @@ def render_system_verification():
         """)
     
     # Tab 5: Component Integration
-    with tabs[4]:
+    with proof_tabs[4]:
         st.subheader("Component Integration Verification")
         
         st.markdown("""
