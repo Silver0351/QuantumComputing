@@ -2,7 +2,8 @@
 Toroidal Multi-Tier Serial Logarithmic Transition Visualization Component
 
 This component visualizes the toroidal multi-tier model results and provides
-interactive controls to explore different configurations of the system.
+interactive controls to explore different configurations of the system,
+including the new hybrid dual-pattern architecture.
 """
 
 import streamlit as st
@@ -21,6 +22,13 @@ import sys
 import os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from toroidal_multi_tier_model import ToroidalMultiTierModel, run_comparison_simulation
+
+# Import the new hybrid model if available
+try:
+    from hybrid_braided_toroidal_simulation import HybridBraidedToroidalSystem
+    HYBRID_MODEL_AVAILABLE = True
+except ImportError:
+    HYBRID_MODEL_AVAILABLE = False
 
 def render_toroidal_multi_tier_visualization():
     """Render the Toroidal Multi-Tier Visualization component."""
