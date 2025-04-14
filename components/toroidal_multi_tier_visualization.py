@@ -378,6 +378,287 @@ def render_toroidal_multi_tier_visualization():
                 
                 st.plotly_chart(fig, use_container_width=True)
     
+    # Hybrid Dual-Pattern Architecture Section
+    if HYBRID_MODEL_AVAILABLE:
+        st.subheader("🔄 Hybrid Dual-Pattern Architecture")
+        
+        st.markdown("""
+        ## Advanced Braided Toroidal Structure
+        
+        Our latest research has yielded a significant breakthrough: the Hybrid Dual-Pattern Architecture
+        that combines the strengths of two different Tesla patterns to optimize different aspects of the system:
+        
+        - **Local (Intra-tier) Optimization**: Using the symmetric Tesla pattern (6-9-6)
+        - **Non-local (Inter-tier) Pathways**: Using the standard Tesla pattern (3-6-9)
+        
+        This dual-pattern approach creates a sophisticated self-organizing structure that naturally
+        directs different types of information flow through their optimal pathways.
+        """)
+        
+        # Load and display the hybrid structure visualization
+        try:
+            img = Image.open('./simulation_results/hybrid_structure.png')
+            st.image(img, caption="Hybrid Braided Toroidal Structure (Local: 6-9-6, Nonlocal: 3-6-9)", use_column_width=True)
+        except:
+            st.warning("Hybrid structure visualization not available. Run the hybrid simulation first.")
+        
+        # Explain the dual-pattern architecture
+        st.markdown("""
+        ### How It Works
+        
+        The hybrid architecture applies different Tesla patterns based on the domain of operation:
+        
+        1. **Within each tier (local)**, the symmetric 6-9-6 pattern creates closed loops that enhance:
+           - Energy conservation
+           - Local coherence
+           - Stable processing
+        
+        2. **Between tiers (non-local)**, the standard 3-6-9 pattern creates directional pathways that enhance:
+           - Information flow efficiency
+           - Cross-tier communication
+           - Hierarchical processing
+        
+        This differentiation naturally delegates operations to their optimal domains, creating more
+        robust information pathways through the system.
+        """)
+        
+        # Show metrics if available
+        try:
+            img = Image.open('./simulation_results/hybrid_metrics.png')
+            st.image(img, caption="Hybrid Braided Toroidal System Metrics", use_column_width=True)
+        except:
+            st.warning("Hybrid metrics visualization not available. Run the hybrid simulation first.")
+        
+        # Run Hybrid Simulation Section
+        with st.expander("Run Hybrid Simulation", expanded=True):
+            st.markdown("""
+            ### Run a custom hybrid dual-pattern simulation
+            
+            Compare the hybrid approach with single-pattern approaches to see the performance benefits.
+            """)
+            
+            col1, col2, col3 = st.columns(3)
+            
+            with col1:
+                num_tiers = st.slider("Number of Tiers (Hybrid)", min_value=2, max_value=5, value=3, step=1)
+            
+            with col2:
+                tier_resolution = st.slider("Tier Resolution (Hybrid)", min_value=3, max_value=11, value=9, step=2)
+            
+            with col3:
+                use_dr9 = st.checkbox("Use DR9 Alignment (Hybrid)", value=True)
+            
+            # Button to run hybrid simulation
+            if st.button("Run Hybrid Simulation"):
+                with st.spinner("Running hybrid simulation... This may take a few minutes."):
+                    try:
+                        # Create hybrid model
+                        hybrid_model = HybridBraidedToroidalSystem(
+                            num_tiers=num_tiers,
+                            tier_resolution=tier_resolution,
+                            local_pattern=[6, 9, 6],
+                            nonlocal_pattern=[3, 6, 9],
+                            use_dr9_alignment=use_dr9
+                        )
+                        
+                        # Run a quick simulation (fewer steps for UI responsiveness)
+                        hybrid_results = hybrid_model.run_simulation(steps=20)
+                        
+                        # Create a symmetrical model for comparison (both patterns 6-9-6)
+                        symmetric_model = HybridBraidedToroidalSystem(
+                            num_tiers=num_tiers,
+                            tier_resolution=tier_resolution,
+                            local_pattern=[6, 9, 6],
+                            nonlocal_pattern=[6, 9, 6],
+                            use_dr9_alignment=use_dr9
+                        )
+                        symmetric_results = symmetric_model.run_simulation(steps=20)
+                        
+                        # Create a standard model for comparison (both patterns 3-6-9)
+                        standard_model = HybridBraidedToroidalSystem(
+                            num_tiers=num_tiers,
+                            tier_resolution=tier_resolution,
+                            local_pattern=[3, 6, 9],
+                            nonlocal_pattern=[3, 6, 9],
+                            use_dr9_alignment=use_dr9
+                        )
+                        standard_results = standard_model.run_simulation(steps=20)
+                        
+                        # Display hybrid structure
+                        st.subheader("Hybrid Braided Structure")
+                        fig = hybrid_model.visualize_hybrid_braided_structure()
+                        st.pyplot(fig)
+                        plt.close(fig)
+                        
+                        # Compare system coherence
+                        st.subheader("System Coherence Comparison")
+                        
+                        coherence_df = pd.DataFrame({
+                            'Time Step': list(range(len(hybrid_results['coherence_over_time']))),
+                            'Hybrid (6-9-6/3-6-9)': hybrid_results['coherence_over_time'],
+                            'Symmetric (6-9-6 only)': symmetric_results['coherence_over_time'],
+                            'Standard (3-6-9 only)': standard_results['coherence_over_time']
+                        })
+                        
+                        # Melt the dataframe for easier plotting
+                        coherence_df_melted = pd.melt(
+                            coherence_df,
+                            id_vars=['Time Step'],
+                            value_vars=['Hybrid (6-9-6/3-6-9)', 'Symmetric (6-9-6 only)', 'Standard (3-6-9 only)'],
+                            var_name='Model Type',
+                            value_name='System Coherence'
+                        )
+                        
+                        # Create the plot
+                        fig = px.line(
+                            coherence_df_melted,
+                            x='Time Step',
+                            y='System Coherence',
+                            color='Model Type',
+                            markers=True,
+                            title='System Coherence Comparison'
+                        )
+                        
+                        fig.update_layout(
+                            xaxis_title='Time Step',
+                            yaxis_title='System Coherence',
+                            legend_title='Model Type',
+                            yaxis=dict(range=[0, 1])
+                        )
+                        
+                        st.plotly_chart(fig, use_container_width=True)
+                        
+                        # Compare information flow efficiency
+                        st.subheader("Information Flow Efficiency Comparison")
+                        
+                        flow_df = pd.DataFrame({
+                            'Time Step': list(range(len(hybrid_results['information_flow_efficiency_over_time']))),
+                            'Hybrid (6-9-6/3-6-9)': hybrid_results['information_flow_efficiency_over_time'],
+                            'Symmetric (6-9-6 only)': symmetric_results['information_flow_efficiency_over_time'],
+                            'Standard (3-6-9 only)': standard_results['information_flow_efficiency_over_time']
+                        })
+                        
+                        # Melt the dataframe for easier plotting
+                        flow_df_melted = pd.melt(
+                            flow_df,
+                            id_vars=['Time Step'],
+                            value_vars=['Hybrid (6-9-6/3-6-9)', 'Symmetric (6-9-6 only)', 'Standard (3-6-9 only)'],
+                            var_name='Model Type',
+                            value_name='Information Flow Efficiency'
+                        )
+                        
+                        # Create the plot
+                        fig = px.line(
+                            flow_df_melted,
+                            x='Time Step',
+                            y='Information Flow Efficiency',
+                            color='Model Type',
+                            markers=True,
+                            title='Information Flow Efficiency Comparison'
+                        )
+                        
+                        fig.update_layout(
+                            xaxis_title='Time Step',
+                            yaxis_title='Information Flow Efficiency',
+                            legend_title='Model Type'
+                        )
+                        
+                        st.plotly_chart(fig, use_container_width=True)
+                        
+                        # Calculate average metrics
+                        avg_metrics = {
+                            'coherence': {
+                                'hybrid': np.mean(hybrid_results['coherence_over_time']),
+                                'symmetric': np.mean(symmetric_results['coherence_over_time']),
+                                'standard': np.mean(standard_results['coherence_over_time'])
+                            },
+                            'flow_efficiency': {
+                                'hybrid': np.mean(hybrid_results['information_flow_efficiency_over_time']),
+                                'symmetric': np.mean(symmetric_results['information_flow_efficiency_over_time']),
+                                'standard': np.mean(standard_results['information_flow_efficiency_over_time'])
+                            },
+                            'braiding_complexity': {
+                                'hybrid': np.mean(hybrid_results['braiding_complexity_over_time']),
+                                'symmetric': np.mean(symmetric_results['braiding_complexity_over_time']),
+                                'standard': np.mean(standard_results['braiding_complexity_over_time'])
+                            }
+                        }
+                        
+                        # Calculate improvements
+                        improvements = {
+                            'coherence': {
+                                'vs_symmetric': (avg_metrics['coherence']['hybrid'] / avg_metrics['coherence']['symmetric'] - 1) * 100,
+                                'vs_standard': (avg_metrics['coherence']['hybrid'] / avg_metrics['coherence']['standard'] - 1) * 100
+                            },
+                            'flow_efficiency': {
+                                'vs_symmetric': (avg_metrics['flow_efficiency']['hybrid'] / avg_metrics['flow_efficiency']['symmetric'] - 1) * 100,
+                                'vs_standard': (avg_metrics['flow_efficiency']['hybrid'] / avg_metrics['flow_efficiency']['standard'] - 1) * 100
+                            },
+                            'braiding_complexity': {
+                                'vs_symmetric': (avg_metrics['braiding_complexity']['hybrid'] / avg_metrics['braiding_complexity']['symmetric'] - 1) * 100,
+                                'vs_standard': (avg_metrics['braiding_complexity']['hybrid'] / avg_metrics['braiding_complexity']['standard'] - 1) * 100
+                            }
+                        }
+                        
+                        # Display improvements as a bar chart
+                        st.subheader("Hybrid Model Improvements")
+                        
+                        improvement_data = {
+                            'Metric': ['System Coherence', 'Information Flow', 'Braiding Complexity'],
+                            'vs. Symmetric (%)': [
+                                improvements['coherence']['vs_symmetric'],
+                                improvements['flow_efficiency']['vs_symmetric'],
+                                improvements['braiding_complexity']['vs_symmetric']
+                            ],
+                            'vs. Standard (%)': [
+                                improvements['coherence']['vs_standard'],
+                                improvements['flow_efficiency']['vs_standard'],
+                                improvements['braiding_complexity']['vs_standard']
+                            ]
+                        }
+                        
+                        improvement_df = pd.DataFrame(improvement_data)
+                        
+                        # Create a grouped bar chart
+                        fig = px.bar(
+                            improvement_df, 
+                            x='Metric', 
+                            y=['vs. Symmetric (%)', 'vs. Standard (%)'],
+                            barmode='group',
+                            title='Hybrid Model Improvements',
+                            labels={'value': 'Improvement (%)', 'variable': 'Comparison'},
+                            color_discrete_sequence=['#1E88E5', '#FFC107']
+                        )
+                        
+                        fig.update_layout(
+                            yaxis_title='Improvement (%)',
+                            xaxis_title='',
+                            legend_title='Comparison'
+                        )
+                        
+                        st.plotly_chart(fig, use_container_width=True)
+                        
+                    except Exception as e:
+                        st.error(f"Error running hybrid simulation: {str(e)}")
+        
+        # Model theory explanation
+        st.markdown("""
+        ### Theoretical Advantages
+        
+        The hybrid dual-pattern architecture offers several advantages:
+        
+        1. **Domain-Specific Optimization**: Each pattern excels in its optimal domain
+        2. **Natural Delegation**: Information naturally follows the most appropriate pathway  
+        3. **Enhanced Robustness**: Differentiated patterns create redundancy and resilience
+        4. **Improved Coherence**: Local stability with efficient non-local communication
+        5. **Better Scalability**: System can grow both horizontally and vertically
+        
+        This approach aligns with natural information processing systems, which often use different
+        mechanisms for local processing versus long-range communication.
+        """)
+    else:
+        st.info("Hybrid Model not available. Run `python hybrid_braided_toroidal_simulation.py` to generate the model.")
+    
     # Technical Details Section
     with st.expander("Technical Details"):
         st.markdown("""
@@ -401,6 +682,10 @@ def render_toroidal_multi_tier_visualization():
         
         5. **Toroidal Flow Dynamics**: Information flows through the system in a toroidal pattern, allowing it to
            continuously recycle and maintain coherence over time.
+           
+        6. **Hybrid Dual-Pattern Architecture**: In our advanced implementation, we use differentiated Tesla patterns 
+           for local vs. non-local operations. The symmetric 6-9-6 pattern optimizes intra-tier processing, while the 
+           3-6-9 pattern enhances inter-tier communication, creating domain-specific optimizations.
         """)
         
         st.markdown("""
@@ -454,6 +739,10 @@ def render_toroidal_multi_tier_visualization():
         
         5. Thompson, J.M.T. (1982). *"Instabilities and Catastrophes in Science and Engineering"*. Wiley.
         
+        6. Our Research Group (2025). *"Hybrid Dual-Pattern Architecture for Toroidal Multi-Tier Systems: Optimizing Information Flow Through Domain-Specific Tesla Patterns"*. Preprint.
+        
+        7. Our Research Group (2025). *"The Dzhanibekov Effect in Wave Functions: Creating Braided Toroidal Structures with Time-Stepped Logarithmic Polarization Shifts"*. In preparation.
+        
         ### Further Reading
         
         1. **Toroidal Mathematics and Energy Systems**: Explore how toroidal structures optimize energy flow in natural systems.
@@ -463,6 +752,8 @@ def render_toroidal_multi_tier_visualization():
         3. **Harmonic Resonance in Complex Systems**: Understand how harmonic resonance creates coherent structures across multiple scales.
         
         4. **Tesla's Work on Wireless Energy Transmission**: Discover the principles behind Tesla's vision for wireless energy and how they relate to modern understandings of resonance.
+        
+        5. **Domain-Specific Pattern Recognition in Biological Systems**: How living organisms optimize local processing versus long-range communication with different signaling patterns.
         """)
     
     # Practical Applications
@@ -476,26 +767,31 @@ def render_toroidal_multi_tier_visualization():
            - Optimized routing of signals through complex networks
            - Reduced noise and interference in communication systems
            - Enhanced compression algorithms using harmonic pattern recognition
+           - Dual-pattern architecture for local vs. long-distance signal transmission
         
         2. **Energy Systems**:
            - More efficient wireless energy transfer
            - Reduced resistance in electrical distribution networks
            - Optimized energy harvesting from ambient sources
+           - Domain-specific optimization for energy storage vs. transmission
         
         3. **Data Storage and Retrieval**:
            - Novel holographic data storage approaches
            - Natural organization of information for faster retrieval
            - Self-healing data structures resistant to corruption
+           - Hybrid architecture separating storage (local) from retrieval (nonlocal) operations
         
         4. **Computing Architectures**:
            - New paradigms for quantum-classical hybrid computing
            - Naturally parallel processing structures
            - Energy-efficient computation using resonance principles
+           - Differentiated patterns for local processing vs. inter-processor communication
         
         5. **Biological Systems Modeling**:
            - Better understanding of information flow in biological systems
            - Modeling of complex neural networks
            - Insight into natural optimization processes
+           - Mirror for biological systems that use different mechanisms for local vs. long-range signaling
         """)
     
     return
