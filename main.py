@@ -24,7 +24,7 @@ from components.krebs_engine import render_krebs_engine_analysis
 from components.plasma_system import render_plasma_system
 from components.holographic_storage import render_holographic_storage
 from components.system_verification import render_system_verification
-from components.system_metrics_test import render_system_metrics_test
+from components.system_metrics_dashboard import render_system_metrics_dashboard
 from components.nodal_plasma_flux import render_nodal_plasma_flux
 from components.interdimensional_transport import render_interdimensional_transport
 from components.hatori_tensor_axioms import render_hatori_axioms
@@ -98,7 +98,7 @@ def render_home():
     
     with col2:
         st.write("##")  # Add vertical space to align with title
-        if st.button("📊 System Metrics Test", use_container_width=True):
+        if st.button("📊 System Metrics Dashboard", use_container_width=True):
             st.session_state.active_tab = "System Metrics Test"
 
     # Introduction section with technology reveal style
@@ -179,13 +179,13 @@ def render_home():
             st.session_state.active_tab = "Holistic Vortex Oscillation"
     
     with col2:
-        st.info("### System Metrics Test 📊")
+        st.info("### System Metrics Dashboard 📊")
         st.write("""
-        Comprehensive holistic testing environment that validates our mathematical principles through
-        interactive simulations. Now includes Digital Root 9 Alignment visualization, Tesla channel visualization, 
-        energy flow animations, and detailed performance metrics comparing baseline and optimized configurations.
+        Comprehensive holistic visualization dashboard for system metrics featuring Hybrid Dual-Pattern Architecture metrics.
+        Includes multi-dimensional pattern comparison, detailed Tesla node distribution visualization, and
+        interactive category-based analysis with radar charts and detailed metric explanations.
         """)
-        if st.button("Explore System Metrics Test", key="home_system_metrics"):
+        if st.button("Explore System Metrics Dashboard", key="home_system_metrics"):
             st.session_state.active_tab = "System Metrics Test"
             
     st.write("---")
@@ -592,7 +592,7 @@ def main():
         if st.sidebar.button("🔍 System Verification", key="nav_system_verification"):
             st.session_state.active_tab = "System Verification"
             st.sidebar.info("NEW! Mathematical validation of system integration!")
-        if st.sidebar.button("📊 System Metrics Test", key="nav_system_metrics"):
+        if st.sidebar.button("📊 System Metrics Dashboard", key="nav_system_metrics"):
             st.session_state.active_tab = "System Metrics Test"
             st.sidebar.info("NEW! Holistic testing environment for the entire system!")
         if st.sidebar.button("🔄 Tandem Data Streaming", key="nav_tandem_streaming"):
@@ -765,7 +765,7 @@ def main():
         elif st.session_state.active_tab == "System Verification":
             render_system_verification()
         elif st.session_state.active_tab == "System Metrics Test":
-            render_system_metrics_test()
+            render_system_metrics_dashboard()
         elif st.session_state.active_tab == "Tandem Data Streaming":
             render_tandem_data_streaming()
         elif st.session_state.active_tab == "Cross-Base Integration":
