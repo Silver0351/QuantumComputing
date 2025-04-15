@@ -228,6 +228,16 @@ def render_home():
             
     col1, col2 = st.columns(2)
     with col1:
+        st.success("### Temporal Hierarchical Log 📊 NEW!")
+        st.write("""
+        Revolutionary visualization framework for complex system states using template-based visual representations. 
+        Features multi-tier holographic templates with Flower of Life tensor networks, triangular OAM patterns, and 
+        toroidal state space mappings. Enables efficient pattern recognition and preemptive evolution modeling.
+        """)
+        if st.button("Explore Temporal Hierarchical Log", key="home_temporal_log"):
+            st.session_state.active_tab = "Temporal Hierarchical Log"
+    
+    with col2:
         st.info("### Multi-Channel Tesla Formation 🔄")
         st.write("""
         Breakthrough visualization of parallel Tesla channels (3-6-9) with unique pathways
