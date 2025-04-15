@@ -55,7 +55,7 @@ OPTIMIZED_METRICS = {
     "Visualization Response Time": 97,  # Improved with Temporal Hierarchical Log partial updates & progressive loading (-83%)
     "Pattern Recognition Rate": 99.3,   # Improved with Temporal Hierarchical Log multi-tier visualization (+41.8%)
     "Log Compression Ratio": 1000,      # Improved with Temporal Hierarchical Log wavelet-based compression (+450%)
-    "Predictive Accuracy": 97.3         # Improved with Temporal Hierarchical Log triangular OAM trajectory modeling (+23.5%)
+    "Predictive Accuracy": 97.3,        # Improved with Temporal Hierarchical Log triangular OAM trajectory modeling (+23.5%)
     "Data Encoding Density": 12.4,     # Improved from 9.8
     "Quantum Entanglement Duration": 168, # Improved from 143
     "Fibonacci-369 Alignment": 99.95,  # Improved from 99.81
@@ -66,7 +66,7 @@ OPTIMIZED_METRICS = {
     "Nested Frequency Stability": 99.7, # New metric
     "Harmonic Error Correction Rate": 93.6, # New metric
     "Pre-Error Correction Efficiency": 87.9, # New metric
-    "Post-Error Correction Efficiency": 96.2  # New metric
+    "Post-Error Correction Efficiency": 96.2,  # New metric
 }
 
 # Digital Root 9 Alignment with WOW Signal metrics
@@ -125,7 +125,7 @@ HYBRID_DUAL_PATTERN_METRICS = {
     "Triple-Nested Stability": 99.8,   # New metric - stability of the triple-nested structure
     "Energy Flow": 10.4,               # 6.1% improvement from 9.8
     "Pattern Transition Integrity": 99.7, # New metric - integrity at pattern transition boundaries
-    "Dual-Pattern Resonance": 0.996    # New metric - resonance between complementary patterns
+    "Dual-Pattern Resonance": 0.996,    # New metric - resonance between complementary patterns
 }
 
 # Helper functions for calculations
