@@ -1609,57 +1609,58 @@ def render_implementation():
         
         ```python
         class FlowerOfLifeTemplate:
-            """Base visualization template using Flower of Life geometry"""
+            \"\"\"Base visualization template using Flower of Life geometry\"\"\"
             
             def __init__(self, radius=1.0, node_count=19, tesla_pattern='696'):
-                """Initialize with template parameters"""
+                \"\"\"Initialize with template parameters\"\"\"
                 # Set up geometric structure
                 # Define node positions
                 # Establish Tesla pattern
             
             def map_log_data(self, log_entries):
-                """Map log entries to tensor nodes"""
+                \"\"\"Map log entries to tensor nodes\"\"\"
                 # Process log text
                 # Extract key metrics
                 # Assign to appropriate nodes
             
             def calculate_colors(self):
-                """Calculate color representation for nodes"""
+                \"\"\"Calculate color representation for nodes\"\"\"
                 # Apply color mapping functions
                 # Encode state information in color
             
             def render_template(self):
-                """Render the template visualization"""
+                \"\"\"Render the template visualization\"\"\"
                 # Create visualization
                 # Draw nodes and connections
                 # Apply color encoding
         
         class TriangularOAM:
-            """Temporal representation using triangular OAM"""
+            \"\"\"Temporal representation using triangular OAM\"\"\"
             
             def __init__(self, flower_template):
-                """Initialize with flower template"""
+                \"\"\"Initialize with flower template\"\"\"
                 # Link to base template
                 # Create triangular representations
             
             def update_temporal_evolution(self, new_data):
-                """Update temporal evolution based on new data"""
+                \"\"\"Update temporal evolution based on new data\"\"\"
                 # Process time sequence
                 # Update triangle orientations
                 # Calculate angular momentum
             
             def predict_future_states(self, time_steps=1):
-                """Predict future states based on current evolution"""
+                \"\"\"Predict future states based on current evolution\"\"\"
                 # Apply prediction algorithms
                 # Generate future triangles
                 # Calculate confidence metrics
             
             def render_temporal_view(self):
-                """Render the temporal visualization"""
+                \"\"\"Render the temporal visualization\"\"\"
                 # Create visualization
                 # Draw past-present-future triangles
                 # Animate temporal evolution
         ```
+        """)
         """)
     
     with col2:
@@ -1891,4 +1892,3 @@ def render_implementation():
 
 if __name__ == "__main__":
     render_temporal_hierarchical_log()
-"""
