@@ -99,7 +99,7 @@ def render_home():
     with col2:
         st.write("##")  # Add vertical space to align with title
         if st.button("📊 System Metrics Dashboard", use_container_width=True):
-            st.session_state.active_tab = "System Metrics Test"
+            st.session_state.active_tab = "System Metrics Dashboard"
 
     # Introduction section with technology reveal style
     st.write("""
@@ -186,7 +186,7 @@ def render_home():
         interactive category-based analysis with radar charts and detailed metric explanations.
         """)
         if st.button("Explore System Metrics Dashboard", key="home_system_metrics"):
-            st.session_state.active_tab = "System Metrics Test"
+            st.session_state.active_tab = "System Metrics Dashboard"
             
     st.write("---")
             
@@ -593,7 +593,7 @@ def main():
             st.session_state.active_tab = "System Verification"
             st.sidebar.info("NEW! Mathematical validation of system integration!")
         if st.sidebar.button("📊 System Metrics Dashboard", key="nav_system_metrics"):
-            st.session_state.active_tab = "System Metrics Test"
+            st.session_state.active_tab = "System Metrics Dashboard"
             st.sidebar.info("NEW! Holistic testing environment for the entire system!")
         if st.sidebar.button("🔄 Tandem Data Streaming", key="nav_tandem_streaming"):
             st.session_state.active_tab = "Tandem Data Streaming"
@@ -764,7 +764,7 @@ def main():
             render_interdimensional_transport()
         elif st.session_state.active_tab == "System Verification":
             render_system_verification()
-        elif st.session_state.active_tab == "System Metrics Test":
+        elif st.session_state.active_tab == "System Metrics Dashboard":
             render_system_metrics_dashboard()
         elif st.session_state.active_tab == "Tandem Data Streaming":
             render_tandem_data_streaming()
