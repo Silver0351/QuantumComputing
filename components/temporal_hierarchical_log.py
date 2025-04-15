@@ -1585,6 +1585,13 @@ def render_implementation():
     st.markdown("""
     Implementing the Temporal Hierarchical Log system requires a step-by-step approach,
     beginning with the base components and gradually building up to the complete integrated system.
+    
+    The system offers four flexible deployment modes to accommodate different operational needs:
+    
+    1. **Standalone Mode**: A dedicated visualization dashboard for detailed log analysis
+    2. **Dashboard Integration**: Components that can be integrated into existing monitoring dashboards
+    3. **API Mode**: Programmatic access to visualization services for custom applications 
+    4. **Stream Processing**: Real-time visualization of streaming log data
     """)
     
     st.subheader("Implementation Pathway")
@@ -1903,16 +1910,93 @@ def render_implementation():
     with col3:
         st.warning("### Integration Options")
         st.markdown("""
-        - **Standalone Mode**: Independent visualization application that provides comprehensive analysis capabilities without external dependencies. The standalone mode includes full data ingestion, processing, visualization, and storage components in a single package. This configuration is ideal for isolated environments, sensitive data analysis, or portable deployments where network connectivity may be limited. The standalone mode supports both interactive and batch processing workflows.
+        - **Data Source Adapters**: Connect to standard logging and monitoring systems with minimal configuration. The system includes pre-built adapters for common logging frameworks (Log4j, Winston, Logstash), monitoring systems (Prometheus, Graphite, CloudWatch), and application telemetry platforms. Each adapter handles format conversion, authentication, and optimized data transfer with automatic connection management and failover handling.
         
-        - **Dashboard Integration**: Component that seamlessly embeds within existing monitoring dashboards and observability platforms. Using a standardized widget interface, the visualization system can be integrated into popular platforms like Grafana, Kibana, and custom enterprise dashboards. The integration provides bidirectional communication allowing for context-aware visualizations that respond to global dashboard filters, time ranges, and selected entities.
+        - **API Endpoints**: Provide programmatic access through REST and GraphQL interfaces. The API layer exposes endpoints for both data ingestion and visualization retrieval, with comprehensive authentication, rate limiting, and versioning. Client libraries are available for Python, JavaScript, Java, and Go, with additional webhooks for event-driven integrations.
         
-        - **API Mode**: Headless operation with a comprehensive REST API that enables programmatic access to all visualization capabilities. The API supports both synchronous and asynchronous processing models with WebSocket capabilities for real-time updates. This mode is ideal for backend integration scenarios, custom frontends, or automated report generation. The API includes detailed documentation, client libraries for popular languages, and built-in authentication.
+        - **Visualization Components**: Components for embedding in existing dashboards and applications. The component library offers ready-to-use visualization elements that can be integrated into web dashboards (with React, Vue, Angular support), desktop applications (via Electron), and mobile apps (with React Native support). Each component implements responsive design principles and theme inheritance from the parent application.
         
-        - **Stream Processing**: Real-time log stream visualization capabilities designed for high-throughput environments. This mode connects directly to log streaming infrastructure like Kafka, Redis Streams, or Kinesis to provide continuously updated visualizations with minimal latency. Advanced buffering and throttling mechanisms prevent visualization overload while ensuring critical events are always displayed. The streaming mode supports sliding window analyses and anomaly detection in real-time.
+        - **Pipeline Integration**: Connect with existing data processing pipelines through standard interfaces. The system can operate in both batch and streaming modes, with integration points for Apache Kafka, RabbitMQ, AWS Kinesis, and similar platforms. This enables seamless incorporation of the visualization capabilities into existing data workflows without disruption.
         
-        The modular design allows flexible deployment options to meet various operational requirements, from embedded IoT devices to enterprise-scale distributed systems. All modes support the core visualization engine while optimizing resource usage for their specific deployment context.
+        The flexible integration options make the Temporal Hierarchical Log system adaptable to virtually any operational environment, from small development teams to enterprise-scale deployments with complex existing infrastructures.
         """)
+    
+    st.subheader("Deployment Requirements")
+    
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        st.info("### Hardware Requirements")
+        st.markdown("""
+        #### Minimum (Development/Testing)
+        - **CPU**: 4 cores, 2.5 GHz
+        - **RAM**: 8 GB
+        - **Storage**: 20 GB SSD
+        - **GPU**: Optional (CPU-based rendering available)
+        - **Network**: 100 Mbps
+        
+        #### Recommended (Production/Enterprise)
+        - **CPU**: 8+ cores, 3.0+ GHz
+        - **RAM**: 32+ GB
+        - **Storage**: 100+ GB NVMe SSD
+        - **GPU**: CUDA-compatible with 4+ GB VRAM
+        - **Network**: 1+ Gbps
+        
+        #### Scaling Notes
+        - System scales horizontally across multiple nodes
+        - Memory requirements scale sub-linearly with log volume
+        - GPU acceleration provides 5-8x performance boost for 3D visualizations
+        - Storage requirements depend on retention policies and indexing depth
+        """)
+    
+    with col2:
+        st.warning("### Software Requirements")
+        st.markdown("""
+        #### Core Dependencies
+        - **Python**: 3.10+
+        - **Visualization**: Plotly 5.0+, Matplotlib 3.6+
+        - **Data Processing**: NumPy 1.22+, Pandas 1.5+
+        - **UI Framework**: Streamlit 1.20+
+        - **3D Rendering**: Three.js (for web), VTK 9.2+ (for standalone)
+        
+        #### Optional Components
+        - **Database**: PostgreSQL 14+ or MongoDB 5.0+
+        - **Stream Processing**: Kafka 3.0+ or Redis 6.2+
+        - **Authentication**: OIDC-compatible provider
+        - **Container Platform**: Docker 20.10+, Kubernetes 1.23+
+        
+        #### Deployment Options
+        - Docker containers with Docker Compose
+        - Kubernetes with Helm charts
+        - Cloud-native with autoscaling support
+        - Bare metal with systemd service configuration
+        """)
+    
+    st.success("### Deployment Timeline")
+    st.markdown("""
+    1. **Phase 1: Core System (Week 1-2)**
+    - Base visualization layer implementation
+    - Initial data processing pipeline
+    - Basic UI components
+    
+    2. **Phase 2: Advanced Features (Week 3-4)**
+    - Temporal layer visualization
+    - Toroidal state space mapping
+    - Pattern detection algorithms
+    
+    3. **Phase 3: Multi-Tier Integration (Week 5-6)**
+    - Multi-tier system implementation
+    - Cross-tier synchronization
+    - Holographic metrics validation
+    
+    4. **Phase 4: Production Readiness (Week 7-8)**
+    - Performance optimization
+    - Comprehensive testing
+    - Documentation and deployment guides
+    - Security hardening
+    
+    The modular design allows deployment of functional components incrementally, with each phase building on the previous one while maintaining usability throughout the process.
+    """)
 
 if __name__ == "__main__":
     render_temporal_hierarchical_log()
