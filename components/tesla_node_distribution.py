@@ -143,13 +143,13 @@ def create_tesla_node_distribution():
         fig.add_annotation(
             x=9.5,
             y=0.5,
-            text="<b>Tesla Node Distribution:</b><br><br>Tesla nodes are distributed<br>using complementary patterns:<br><br>• <b>6-9-6</b> pattern for local tier operations,<br>  providing excellent coherence<br>  within functional tiers<br><br>• <b>3-6-9</b> pattern for non-local communications,<br>  enabling efficient inter-tier connections<br><br>This dual-pattern approach creates optimal<br>energy flow pathways throughout the system<br>while maintaining mathematical symmetry.",
+            text="<b>Tesla Node Distribution:</b><br><br>Tesla nodes are distributed<br>using complementary patterns:<br><br>• <b>6-9-6</b> pattern for local tier operations,<br>  providing excellent coherence<br>  within functional tiers. This pattern<br>  enables stronger local connections and<br>  faster information processing.<br><br>• <b>3-6-9</b> pattern for non-local communications,<br>  enabling efficient inter-tier connections.<br>  This sequence allows for higher quantum<br>  entanglement duration and better non-local<br>  information transfer.<br><br>This dual-pattern approach creates optimal<br>energy flow pathways throughout the system<br>while maintaining perfect mathematical symmetry.",
             showarrow=False,
-            bordercolor="rgba(100,100,100,0.3)",
-            borderwidth=1,
-            borderpad=10,
-            bgcolor="rgba(250,250,250,0.8)",
-            font=dict(size=12),
+            bordercolor="rgba(150,150,150,0.5)",
+            borderwidth=2,
+            borderpad=12,
+            bgcolor="rgba(250,250,250,0.95)",
+            font=dict(size=13, color="#000000"),
             align="left"
         )
         
