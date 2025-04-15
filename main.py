@@ -80,6 +80,7 @@ from components.holographic_origin_harmonics import render_holographic_origin_ha
 from components.holistic_vortex_oscillation import render_holistic_vortex_oscillation  # Holistic Vortex Oscillation System
 from components.nested_frequency_stabilizer import render_nested_frequency_stabilizer  # Nested Frequency Stabilizer
 from components.toroidal_multi_tier_visualization import render_toroidal_multi_tier_visualization  # Toroidal Multi-Tier System
+from components.temporal_hierarchical_log import render_temporal_hierarchical_log  # Temporal Hierarchical Log System
 
 
 # Initialize session state if needed
