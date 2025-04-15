@@ -335,6 +335,8 @@ def create_radar_chart(category, metrics_data, height=500):
     Returns:
         Plotly figure object
     """
+    # Create a unique key for this chart based on the category
+    chart_key = f"radar_{category.replace(' ', '_').lower()}"
     try:
         category_metrics = list(metrics_data[category]["Baseline"].keys())
         
@@ -1053,15 +1055,15 @@ def render_system_metrics_dashboard():
         """)
         
         # Show the pattern visualization
-        st.plotly_chart(create_pattern_visualization(), use_container_width=True)
+        st.plotly_chart(create_pattern_visualization(), use_container_width=True, key="overview_pattern_viz")
         
         # Key improvements chart
         st.subheader("Key Improvements")
-        st.plotly_chart(create_improvement_summary(), use_container_width=True)
+        st.plotly_chart(create_improvement_summary(), use_container_width=True, key="overview_improvements")
         
         # Tesla node distribution visualization
         st.subheader("Tesla Node Distribution")
-        st.plotly_chart(create_tesla_node_distribution(), use_container_width=True)
+        st.plotly_chart(create_tesla_node_distribution(), use_container_width=True, key="overview_tesla_dist")
     
     with tab2:
         st.header("Metrics by Category")
@@ -1079,10 +1081,10 @@ def render_system_metrics_dashboard():
         display_metrics_category_info(category)
         
         # Create and show a radar chart for this category 
-        st.plotly_chart(create_radar_chart(category, metrics_by_category), use_container_width=True)
+        st.plotly_chart(create_radar_chart(category, metrics_by_category), use_container_width=True, key=f"category_radar_{category.replace(' ', '_').lower()}")
         
         # Show a bar chart comparison
-        st.plotly_chart(create_metrics_comparison_chart(category), use_container_width=True)
+        st.plotly_chart(create_metrics_comparison_chart(category), use_container_width=True, key=f"category_bar_{category.replace(' ', '_').lower()}")
     
     with tab3:
         st.header("Dual-Pattern Visualization")
@@ -1095,7 +1097,7 @@ def render_system_metrics_dashboard():
         """)
         
         # Show the core pattern visualization
-        st.plotly_chart(create_pattern_visualization(), use_container_width=True)
+        st.plotly_chart(create_pattern_visualization(), use_container_width=True, key="tab3_pattern_viz")
         
         # Show the Tesla node distribution in the system
         st.subheader("Tesla Node Distribution")
@@ -1107,7 +1109,7 @@ def render_system_metrics_dashboard():
         Note how the system organizes itself around these Tesla origin points, creating efficient pathways
         for energy flow and information processing.
         """)
-        st.plotly_chart(create_tesla_node_distribution(), use_container_width=True)
+        st.plotly_chart(create_tesla_node_distribution(), use_container_width=True, key="tab3_tesla_dist")
     
     with tab4:
         st.header("Detailed Metrics")
@@ -1173,5 +1175,5 @@ def render_system_metrics_dashboard():
         
         # Show comparisons of key metrics
         key_categories = ["Core System Performance", "Pattern Metrics"]
-        for category in key_categories:
-            st.plotly_chart(create_radar_chart(category, calculate_metrics_by_category(), height=400), use_container_width=True)
+        for i, category in enumerate(key_categories):
+            st.plotly_chart(create_radar_chart(category, calculate_metrics_by_category(), height=400), use_container_width=True, key=f"compare_radar_{i}_{category.replace(' ', '_').lower()}")
