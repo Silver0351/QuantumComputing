@@ -1752,13 +1752,13 @@ def render_implementation():
             
             # Highlight key parts based on log type
             if "[ERROR]" in log:
-                colored_log = log.replace("[ERROR]", r"$\bf{\color{red}{[ERROR]}}$")
+                colored_log = log.replace("[ERROR]", "**[ERROR]**")
                 color = 'red'
             elif "[WARNING]" in log:
-                colored_log = log.replace("[WARNING]", r"$\bf{\color{orange}{[WARNING]}}$")
+                colored_log = log.replace("[WARNING]", "**[WARNING]**")
                 color = 'orange'
             else:
-                colored_log = log.replace("[INFO]", r"$\bf{\color{green}{[INFO]}}$")
+                colored_log = log.replace("[INFO]", "**[INFO]**")
                 color = 'green'
             
             ax.text(0.01, y_pos, colored_log, fontsize=8, ha='left', va='center')
