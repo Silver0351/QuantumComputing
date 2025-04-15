@@ -698,9 +698,15 @@ def create_pattern_visualization():
         )
         return fig
 
-        architecture_name: Name of the architecture to display
 # Using imported create_tesla_node_distribution from components.tesla_node_distribution
 # The function has been moved to its own module for better organization
+
+def create_metrics_table(architecture_name, metrics_dict):
+    """
+    Create a searchable table of metrics for a specific architecture
+    
+    Args:
+        architecture_name: Name of the architecture to display
         metrics_dict: Dictionary of metrics for the architecture
         
     Returns:
