@@ -17,6 +17,7 @@ from plotly.subplots import make_subplots
 import plotly.express as px
 import random
 import plotly.figure_factory as ff
+from components.tesla_node_distribution import create_tesla_node_distribution
 
 # Constants
 TESLA_VALUES = [3, 6, 9]
