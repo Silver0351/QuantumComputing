@@ -538,6 +538,9 @@ def main():
         if st.sidebar.button("🛰️ WOW Signal Harmonic Channels", key="nav_wow_harmonic_channels"):
             st.session_state.active_tab = "WOW Signal Harmonic Channels"
             st.sidebar.info("NEW! Harmonic channels with toroidal state space logging for self-healing quantum computing!")
+        if st.sidebar.button("📊 Temporal Hierarchical Log", key="nav_temporal_log"):
+            st.session_state.active_tab = "Temporal Hierarchical Log"
+            st.sidebar.info("NEW! Multi-tier template-based visualization system for efficient pattern recognition!")
         if st.sidebar.button("🌐 Holographic Origin Harmonics", key="nav_holographic_origin_harmonics"):
             st.session_state.active_tab = "Holographic Origin Harmonics"
             
@@ -781,6 +784,9 @@ def main():
         elif st.session_state.active_tab == "Holistic Vortex Oscillation":
             # Render the Holistic Vortex Oscillation component
             render_holistic_vortex_oscillation()
+        elif st.session_state.active_tab == "Temporal Hierarchical Log":
+            # Render the Temporal Hierarchical Log component
+            render_temporal_hierarchical_log()
 
         # Removed sequence integration testing component as it's not fully compatible
 

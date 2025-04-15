@@ -1661,7 +1661,6 @@ def render_implementation():
                 # Animate temporal evolution
         ```
         """)
-        """)
     
     with col2:
         st.markdown("""
@@ -1669,55 +1668,55 @@ def render_implementation():
         
         ```python
         class ToroidalStateSpace:
-            """Toroidal state space representation"""
+            \"\"\"Toroidal state space representation\"\"\"
             
             def __init__(self, flower_template, oam_representation):
-                """Initialize with flower template and OAM representation"""
+                \"\"\"Initialize with flower template and OAM representation\"\"\"
                 # Link to base components
                 # Define toroidal mapping
                 # Set up 3D visualization
             
             def map_to_toroidal_coordinates(self):
-                """Map base template to toroidal coordinates"""
+                \"\"\"Map base template to toroidal coordinates\"\"\"
                 # Calculate toroidal positions
                 # Map state vectors
                 # Create connection pathways
             
             def track_state_trajectories(self):
-                """Track and visualize state trajectories"""
+                \"\"\"Track and visualize state trajectories\"\"\"
                 # Calculate trajectory paths
                 # Identify attractors and repellers
                 # Visualize flow patterns
             
             def render_toroidal_view(self):
-                """Render the toroidal visualization"""
+                \"\"\"Render the toroidal visualization\"\"\"
                 # Create 3D visualization
                 # Draw torus surface
                 # Plot state trajectories
         
         class MultiTierSystem:
-            """Multi-tier integration of visualization components"""
+            \"\"\"Multi-tier integration of visualization components\"\"\"
             
             def __init__(self, num_tiers=3, tier_coupling=0.2):
-                """Initialize the multi-tier system"""
+                \"\"\"Initialize the multi-tier system\"\"\"
                 # Create tier components
                 # Define inter-tier connections
                 # Set up integration mechanisms
             
             def process_log_data(self, log_entries):
-                """Process log data across all tiers"""
+                \"\"\"Process log data across all tiers\"\"\"
                 # Distribute data by tier
                 # Apply appropriate templates
                 # Synchronize information
             
             def calculate_holographic_metrics(self):
-                """Calculate metrics for holographic properties"""
+                \"\"\"Calculate metrics for holographic properties\"\"\"
                 # Measure information distribution
                 # Calculate cross-tier coherence
                 # Assess part-whole reflection
             
             def render_integrated_view(self):
-                """Render the complete integrated visualization"""
+                \"\"\"Render the complete integrated visualization\"\"\"
                 # Create multi-tier visualization
                 # Show tier relationships
                 # Highlight holographic properties
@@ -1863,7 +1862,7 @@ def render_implementation():
         - **Progressive Loading**: Load higher detail levels as needed
         
         The system achieves high performance with minimal overhead through
-        these optimizations, with template population taking <1ms per node.
+        these optimizations, with template population taking less than 1ms per node.
         """)
     
     with col2:
