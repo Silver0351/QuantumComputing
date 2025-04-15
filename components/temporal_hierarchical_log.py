@@ -155,6 +155,19 @@ def render_system_overview():
     
     st.subheader("System Architecture")
     
+    st.markdown("""
+    The Temporal Hierarchical Log System uses a multi-layered architecture to transform log data into 
+    intuitive visual representations:
+    
+    1. **Data Collection Layer**: Captures raw log data from various sources and normalizes formats
+    2. **Processing Layer**: Extracts patterns, metrics, and relationships from raw logs 
+    3. **Base Visualization Layer**: Maps processed data to Flower of Life tensor networks
+    4. **Temporal Projection Layer**: Creates past-present-future triangular OAM representations
+    5. **Toroidal State Layer**: Maps system state onto toroidal coordinates for 3D visualization
+    6. **Multi-Tier Integration Layer**: Combines all layers into a holographic representation
+    7. **Interactive Control Layer**: Provides user controls for exploration and analysis
+    """)
+    
     # Create flowchart visualization
     flowchart = """
     graph TD
