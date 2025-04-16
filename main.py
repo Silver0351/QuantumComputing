@@ -589,6 +589,10 @@ def main():
             st.session_state.active_tab = "Adaptive Logic Routing"
             st.sidebar.info("NEW! Interactive DR9 alignment for logical operations with visualization of resistance benefits!")
             
+        if st.sidebar.button("🔷 Fractal DR9 Integration", key="nav_fractal_dr9"):
+            st.session_state.active_tab = "Fractal DR9 Integration"
+            st.sidebar.info("NEW! Enhanced Tesla Pathway framework with spatial-temporal mapping through 9³ structure!")
+            
         if st.sidebar.button("🎵 Nested Frequency Stabilizer", key="nav_nested_frequency"):
             st.session_state.active_tab = "Nested Frequency Stabilizer"
             st.sidebar.info("NEW! Advanced nested carrier frequency for harmonic stabilization!")
@@ -828,6 +832,10 @@ def main():
         elif st.session_state.active_tab == "Adaptive Logic Routing":
             # Render the Adaptive Logic Routing component with DR9 Alignment
             render_adaptive_logic_routing()
+            
+        elif st.session_state.active_tab == "Fractal DR9 Integration":
+            # Render the Fractal DR9 Integration framework
+            render_fractal_dr9_integration()
 
         # Removed sequence integration testing component as it's not fully compatible
 
