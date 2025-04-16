@@ -1475,8 +1475,10 @@ def render_system_wide_integration(router):
         
         fig = go.Figure(data=[edge_trace, node_trace],
                         layout=go.Layout(
-                            title='Integrated System Architecture',
-                            titlefont_size=16,
+                            title={
+                                'text': 'Integrated System Architecture',
+                                'font': {'size': 16}
+                            },
                             showlegend=False,
                             hovermode='closest',
                             margin=dict(b=20, l=5, r=5, t=40),
@@ -1785,8 +1787,417 @@ def render_system_wide_integration(router):
             
             st.plotly_chart(fig)
     
-    # Tab 5: Future Applications
+    # Tab 5: Additive DR9 Modulation
     with integration_tabs[4]:
+        st.subheader("Additive DR9 Modulation")
+        
+        st.markdown("""
+        ### Concept Assessment
+        
+        Additive DR9 Modulation is an advanced optimization technique that focuses on aligning 
+        all components of the system through additive relationships to the 3,6,9 sequencing structure.
+        In this approach, frequencies, hashes, and mathematical trajectories are aligned to create 
+        a cohesive mathematical framework.
+        """)
+        
+        st.info("""
+        This simulation compares our current implementation with an enhanced version using 
+        Additive DR9 Modulation to assess potential optimization benefits.
+        """)
+        
+        # Define the modulation function for simulation
+        def simulate_additive_dr9_modulation(frequencies, trajectories, dimensions=3):
+            # Create a placeholder for simulation results
+            results = {
+                "alignment_score": 0,
+                "harmonic_coherence": 0,
+                "tonal_resonance": 0,
+                "hash_efficiency": 0,
+                "processing_gain": 0
+            }
+            
+            # Calculate digital roots of frequencies
+            frequency_drs = [dr9_calculator.digital_root(f) for f in frequencies]
+            
+            # Check alignment with Tesla values
+            tesla_aligned = [dr in [3, 6, 9] for dr in frequency_drs]
+            alignment_score = sum(tesla_aligned) / len(tesla_aligned) * 100
+            
+            # Calculate harmonic coherence based on digital root patterns
+            dr_counts = {3: 0, 6: 0, 9: 0}
+            for dr in frequency_drs:
+                if dr in dr_counts:
+                    dr_counts[dr] += 1
+            
+            # Perfect harmonic coherence has equal distribution of 3, 6, 9
+            total_tesla = sum(dr_counts.values())
+            ideal_count = total_tesla / 3
+            variance = sum((count - ideal_count)**2 for count in dr_counts.values()) / 3
+            harmonic_coherence = 100 * (1 - min(1, variance / (ideal_count**2)))
+            
+            # Calculate tonal resonance based on additive properties
+            tonal_pairs = []
+            for i in range(len(frequencies)):
+                for j in range(i+1, len(frequencies)):
+                    sum_dr = dr9_calculator.digital_root(frequencies[i] + frequencies[j])
+                    if sum_dr in [3, 6, 9]:
+                        tonal_pairs.append((i, j))
+            
+            tonal_resonance = min(100, len(tonal_pairs) / (len(frequencies) * 0.5) * 100)
+            
+            # Calculate hash efficiency based on trajectory alignment
+            hash_alignments = 0
+            for traj in trajectories:
+                traj_hash = sum(traj) % 9
+                if traj_hash == 0:
+                    traj_hash = 9
+                if traj_hash in [3, 6, 9]:
+                    hash_alignments += 1
+            
+            hash_efficiency = hash_alignments / len(trajectories) * 100
+            
+            # Combine metrics for overall processing gain
+            base_weights = [0.25, 0.20, 0.25, 0.30]
+            processing_gain = (
+                base_weights[0] * alignment_score +
+                base_weights[1] * harmonic_coherence +
+                base_weights[2] * tonal_resonance +
+                base_weights[3] * hash_efficiency
+            )
+            
+            # Add dimensional scaling for processing gain (higher dimensions benefit more)
+            dimension_factor = 1 + (dimensions - 3) * 0.15  # 15% gain per dimension above 3
+            processing_gain = min(100, processing_gain * dimension_factor)
+            
+            # Store the results
+            results["alignment_score"] = alignment_score
+            results["harmonic_coherence"] = harmonic_coherence
+            results["tonal_resonance"] = tonal_resonance
+            results["hash_efficiency"] = hash_efficiency
+            results["processing_gain"] = processing_gain
+            
+            return results
+        
+        # Generate test data for the simulation
+        st.subheader("Simulation Parameters")
+        
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            # Test parameters for simulation
+            dimension = st.slider("System Dimensions", min_value=3, max_value=9, value=3)
+            frequency_count = st.slider("Number of Frequencies", min_value=10, max_value=100, value=50)
+            use_additive_modulation = st.checkbox("Enable Additive DR9 Modulation", value=True)
+        
+        with col2:
+            # Add more detailed parameters
+            modulation_strength = st.slider("Modulation Strength", min_value=0.0, max_value=1.0, value=0.75, step=0.05)
+            harmonic_bias = st.slider("Harmonic Bias", min_value=0.0, max_value=1.0, value=0.5, step=0.1)
+            tesla_alignment = st.selectbox("Tesla Alignment Pattern", ["3-6-9", "6-9-3", "9-3-6"], index=0)
+        
+        # Run simulation button
+        if st.button("Run Simulation"):
+            with st.spinner("Running DR9 Modulation Simulation..."):
+                # Generate frequencies and trajectories
+                np.random.seed(42)  # For consistent results
+                
+                # Generate base frequencies
+                base_frequencies = np.random.randint(20, 1000, size=frequency_count)
+                
+                # Generate trajectories (as 3D vectors)
+                base_trajectories = []
+                for _ in range(frequency_count):
+                    traj = [np.random.randint(1, 9) for _ in range(dimension)]
+                    base_trajectories.append(traj)
+                
+                # Current implementation simulation
+                current_results = simulate_additive_dr9_modulation(
+                    base_frequencies, base_trajectories, dimension)
+                
+                # Enhanced implementation with Additive DR9 Modulation
+                if use_additive_modulation:
+                    # Modify frequencies to enhance Tesla alignment
+                    enhanced_frequencies = []
+                    for freq in base_frequencies:
+                        dr = dr9_calculator.digital_root(freq)
+                        if dr not in [3, 6, 9]:
+                            # Find closest Tesla-aligned value
+                            tesla_offset = min(
+                                [(abs(freq - i), i) for i in range(freq-8, freq+9)
+                                 if dr9_calculator.digital_root(i) in [3, 6, 9]]
+                            )[1] - freq
+                            # Apply modulation based on strength
+                            enhanced_freq = int(freq + tesla_offset * modulation_strength)
+                        else:
+                            enhanced_freq = freq
+                        enhanced_frequencies.append(enhanced_freq)
+                    
+                    # Modify trajectories to optimize hash alignment
+                    enhanced_trajectories = []
+                    for traj in base_trajectories:
+                        # Calculate trajectory hash
+                        traj_hash = sum(traj) % 9
+                        if traj_hash == 0:
+                            traj_hash = 9
+                            
+                        if traj_hash not in [3, 6, 9]:
+                            # Find minimal modification to align with Tesla values
+                            target_sum = 0
+                            if tesla_alignment == "3-6-9":
+                                targets = [3, 6, 9]
+                            elif tesla_alignment == "6-9-3":
+                                targets = [6, 9, 3]
+                            else:  # "9-3-6"
+                                targets = [9, 3, 6]
+                                
+                            for target in targets:
+                                if (target - traj_hash) % 9 < (target_sum - traj_hash) % 9 or target_sum == 0:
+                                    target_sum = target
+                            
+                            # Modify trajectory to achieve target hash
+                            diff = (target_sum - traj_hash) % 9
+                            if diff > 0:
+                                # Pick a dimension to modify
+                                mod_dim = np.random.randint(0, len(traj))
+                                # Apply difference with modulation strength
+                                new_traj = list(traj)
+                                new_traj[mod_dim] = int(new_traj[mod_dim] + diff * modulation_strength)
+                                enhanced_trajectories.append(new_traj)
+                            else:
+                                enhanced_trajectories.append(traj)
+                        else:
+                            enhanced_trajectories.append(traj)
+                    
+                    enhanced_results = simulate_additive_dr9_modulation(
+                        enhanced_frequencies, enhanced_trajectories, dimension)
+                
+                # Display simulation results
+                st.subheader("Simulation Results")
+                
+                # Create comparison table
+                if use_additive_modulation:
+                    results_data = {
+                        "Metric": ["Tesla Alignment Score", "Harmonic Coherence", 
+                                  "Tonal Resonance", "Hash Efficiency", "Processing Gain"],
+                        "Current Implementation": [
+                            f"{current_results['alignment_score']:.2f}%",
+                            f"{current_results['harmonic_coherence']:.2f}%",
+                            f"{current_results['tonal_resonance']:.2f}%",
+                            f"{current_results['hash_efficiency']:.2f}%",
+                            f"{current_results['processing_gain']:.2f}%"
+                        ],
+                        "With Additive DR9 Modulation": [
+                            f"{enhanced_results['alignment_score']:.2f}%",
+                            f"{enhanced_results['harmonic_coherence']:.2f}%",
+                            f"{enhanced_results['tonal_resonance']:.2f}%",
+                            f"{enhanced_results['hash_efficiency']:.2f}%",
+                            f"{enhanced_results['processing_gain']:.2f}%"
+                        ],
+                        "Improvement": [
+                            f"{enhanced_results['alignment_score'] - current_results['alignment_score']:.2f}%",
+                            f"{enhanced_results['harmonic_coherence'] - current_results['harmonic_coherence']:.2f}%",
+                            f"{enhanced_results['tonal_resonance'] - current_results['tonal_resonance']:.2f}%",
+                            f"{enhanced_results['hash_efficiency'] - current_results['hash_efficiency']:.2f}%",
+                            f"{enhanced_results['processing_gain'] - current_results['processing_gain']:.2f}%"
+                        ]
+                    }
+                else:
+                    results_data = {
+                        "Metric": ["Tesla Alignment Score", "Harmonic Coherence", 
+                                  "Tonal Resonance", "Hash Efficiency", "Processing Gain"],
+                        "Current Implementation": [
+                            f"{current_results['alignment_score']:.2f}%",
+                            f"{current_results['harmonic_coherence']:.2f}%",
+                            f"{current_results['tonal_resonance']:.2f}%",
+                            f"{current_results['hash_efficiency']:.2f}%",
+                            f"{current_results['processing_gain']:.2f}%"
+                        ]
+                    }
+                
+                results_df = pd.DataFrame(results_data)
+                st.table(results_df)
+                
+                # Create visualization comparing the two approaches
+                if use_additive_modulation:
+                    metrics = ["Alignment", "Coherence", "Resonance", "Hash Efficiency", "Processing Gain"]
+                    current_values = [
+                        current_results["alignment_score"],
+                        current_results["harmonic_coherence"],
+                        current_results["tonal_resonance"],
+                        current_results["hash_efficiency"],
+                        current_results["processing_gain"]
+                    ]
+                    enhanced_values = [
+                        enhanced_results["alignment_score"],
+                        enhanced_results["harmonic_coherence"],
+                        enhanced_results["tonal_resonance"],
+                        enhanced_results["hash_efficiency"],
+                        enhanced_results["processing_gain"]
+                    ]
+                    
+                    fig = go.Figure()
+                    
+                    fig.add_trace(go.Scatterpolar(
+                        r=current_values,
+                        theta=metrics,
+                        fill='toself',
+                        name='Current Implementation',
+                        line_color='blue',
+                        fillcolor='rgba(0, 0, 255, 0.2)'
+                    ))
+                    
+                    fig.add_trace(go.Scatterpolar(
+                        r=enhanced_values,
+                        theta=metrics,
+                        fill='toself',
+                        name='With Additive DR9 Modulation',
+                        line_color='red',
+                        fillcolor='rgba(255, 0, 0, 0.2)'
+                    ))
+                    
+                    fig.update_layout(
+                        polar=dict(
+                            radialaxis=dict(
+                                visible=True,
+                                range=[0, 100]
+                            )),
+                        showlegend=True,
+                        title="Performance Comparison: Additive DR9 Modulation",
+                        height=500
+                    )
+                    
+                    st.plotly_chart(fig)
+                    
+                    # Calculate overall improvement
+                    avg_improvement = np.mean([
+                        enhanced_results["alignment_score"] - current_results["alignment_score"],
+                        enhanced_results["harmonic_coherence"] - current_results["harmonic_coherence"],
+                        enhanced_results["tonal_resonance"] - current_results["tonal_resonance"],
+                        enhanced_results["hash_efficiency"] - current_results["hash_efficiency"],
+                        enhanced_results["processing_gain"] - current_results["processing_gain"]
+                    ])
+                    
+                    if avg_improvement > 15:
+                        st.success(f"""
+                        ### Significant Improvement Detected
+                        
+                        The Additive DR9 Modulation approach shows substantial improvement over the current implementation,
+                        with an average gain of {avg_improvement:.2f}% across all metrics. This suggests that implementing
+                        this approach would be highly beneficial as a final polishing step for the system-wide integration.
+                        
+                        **Key Benefits:**
+                        - Improved Tesla alignment for frequencies
+                        - Enhanced harmonic coherence through balanced 3-6-9 distribution
+                        - Higher tonal resonance through additive relationships
+                        - More efficient hash trajectories aligned with Tesla values
+                        """)
+                    elif avg_improvement > 5:
+                        st.success(f"""
+                        ### Moderate Improvement Detected
+                        
+                        The Additive DR9 Modulation approach shows noticeable improvement over the current implementation,
+                        with an average gain of {avg_improvement:.2f}% across all metrics. This suggests that implementing
+                        this approach would be beneficial as a final polishing step for the system-wide integration.
+                        
+                        **Key Benefits:**
+                        - Better alignment of frequencies with Tesla values
+                        - Improved harmonic coherence through more balanced distribution
+                        - Enhanced hash efficiency for trajectory calculations
+                        """)
+                    else:
+                        st.info(f"""
+                        ### Minimal Improvement Detected
+                        
+                        The Additive DR9 Modulation approach shows only slight improvement over the current implementation,
+                        with an average gain of {avg_improvement:.2f}% across all metrics. The current implementation already
+                        has good Tesla alignment and DR9 properties, so the additional modulation provides diminishing returns.
+                        
+                        Consider targeted application of additive modulation to specific components rather than system-wide application.
+                        """)
+        
+        # Theoretical explanation of Additive DR9 Modulation
+        st.subheader("Theoretical Foundation")
+        
+        st.markdown("""
+        ### Mathematical Basis for Additive DR9 Modulation
+        
+        Additive DR9 Modulation leverages several key mathematical principles:
+        
+        1. **Digital Root Preservation**: When two numbers with the same digital root are added,
+           their sum has a predictable digital root pattern:
+           - DR(3) + DR(3) = DR(6)
+           - DR(3) + DR(6) = DR(9)
+           - DR(3) + DR(9) = DR(3)
+           - DR(6) + DR(6) = DR(3)
+           - DR(6) + DR(9) = DR(6)
+           - DR(9) + DR(9) = DR(9)
+        
+        2. **Additive Resonance**: Frequencies whose digital roots sum to a Tesla value (3, 6, or 9)
+           create natural resonance patterns that reduce system resistance.
+        
+        3. **Hash Trajectory Alignment**: When computational trajectories are aligned such that their
+           hash values follow Tesla patterns, they create optimal pathways for information flow.
+        
+        4. **Dimensional Scaling**: The benefits of additive modulation increase with higher dimensions,
+           as more complex systems have more potential pathways that can be optimized.
+        """)
+        
+        # Implementation strategy
+        st.subheader("Implementation Strategy")
+        
+        st.markdown("""
+        ### Integrating Additive DR9 Modulation into the System
+        
+        To implement this approach as a final polishing step:
+        
+        1. **Frequency Optimization**:
+           - Analyze all system frequencies (240Hz, harmonic series, etc.)
+           - Apply minimal adjustments to align frequencies with Tesla values
+           - Ensure additive relationships between key frequencies follow Tesla patterns
+        
+        2. **Trajectory Alignment**:
+           - Modify computational pathways to ensure their hash values align with Tesla patterns
+           - Prioritize high-traffic pathways for optimization
+           - Create Tesla-aligned bridges between major system components
+        
+        3. **Harmonic Rebalancing**:
+           - Ensure balanced distribution of 3, 6, and 9 values throughout the system
+           - Create harmonic triads (3-6-9 patterns) at key junction points
+           - Apply resonance amplification at Tesla nodes
+        
+        4. **Integration with 8K Resolution**:
+           - Leverage the natural DR9 alignment of 8K resolution
+           - Enhance nested Tesla patterns through additive relationships
+           - Optimize temporal-spatial mapping with additive modulation
+        """)
+        
+        # Practical benefits
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            st.markdown("""
+            ### Practical Benefits
+            
+            - **Increased System Coherence**: More aligned frequencies and trajectories
+            - **Reduced Computational Resistance**: Optimized Tesla pathways
+            - **Enhanced Pattern Recognition**: Improved signal-to-noise ratio
+            - **Higher Compression Efficiency**: Better alignment of compression patterns
+            - **More Efficient Energy Distribution**: Balanced Tesla value distribution
+            """)
+        
+        with col2:
+            st.markdown("""
+            ### Implementation Considerations
+            
+            - **Minimal Adjustments**: Focus on small tweaks to preserve existing functionality
+            - **Targeted Application**: Apply more strongly to high-traffic system areas
+            - **Gradual Integration**: Phase in modulation to allow system adaptation
+            - **Verification Testing**: Continuously benchmark against non-modulated baseline
+            - **Balance vs. Alignment**: Find optimal trade-off between perfect alignment and system flexibility
+            """)
+
+    # Tab 6: Future Applications
+    with integration_tabs[5]:
         st.subheader("Future Applications")
         
         st.markdown("""
