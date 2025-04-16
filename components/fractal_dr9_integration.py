@@ -2548,20 +2548,28 @@ def render_system_wide_integration(router):
         start_dates = [2025, 2026, 2027, 2030]
         end_dates = [2026, 2027, 2030, 2033]
         
+        # Define colors for each phase
+        phase_colors = ['rgba(55, 83, 109, 0.7)', 'rgba(26, 118, 255, 0.7)', 
+                         'rgba(55, 128, 191, 0.7)', 'rgba(128, 0, 128, 0.7)']
+                
         for i, phase in enumerate(phases):
-            fig.add_trace(go.Bar(
-                y=[phase],
-                x=[end_dates[i] - start_dates[i]],
-                base=start_dates[i],
-                orientation='h',
-                marker=dict(
-                    color=['rgba(55, 83, 109, 0.7)', 'rgba(26, 118, 255, 0.7)', 
-                           'rgba(55, 128, 191, 0.7)', 'rgba(128, 0, 128, 0.7)'][i]
-                ),
-                text=roadmap_data["Focus Areas"][i],
-                hoverinfo='text',
-                name=phase
-            ))
+            # Ensure we don't exceed the color array bounds
+            color_idx = i % len(phase_colors)  # Use modulo to handle any number of phases
+            
+            # Ensure we don't exceed the start_dates and end_dates bounds
+            if i < len(start_dates) and i < len(end_dates):
+                fig.add_trace(go.Bar(
+                    y=[phase],
+                    x=[end_dates[i] - start_dates[i]],
+                    base=start_dates[i],
+                    orientation='h',
+                    marker=dict(
+                        color=phase_colors[color_idx]
+                    ),
+                    text=roadmap_data["Focus Areas"][i] if i < len(roadmap_data["Focus Areas"]) else "",
+                    hoverinfo='text',
+                    name=phase
+                ))
         
         fig.update_layout(
             title="Development Timeline",
