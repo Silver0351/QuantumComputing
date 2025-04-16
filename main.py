@@ -81,6 +81,7 @@ from components.holistic_vortex_oscillation import render_holistic_vortex_oscill
 from components.nested_frequency_stabilizer import render_nested_frequency_stabilizer  # Nested Frequency Stabilizer
 from components.toroidal_multi_tier_visualization import render_toroidal_multi_tier_visualization  # Toroidal Multi-Tier System
 from components.temporal_hierarchical_log import render_temporal_hierarchical_log  # Temporal Hierarchical Log System
+from toroidal_logic_test_tab import show_toroidal_logic_test_tab  # Toroidal Logic Framework
 
 
 # Initialize session state if needed
@@ -580,6 +581,10 @@ def main():
         if st.sidebar.button("🌀 Holistic Vortex Oscillation", key="nav_holistic_vortex"):
             st.session_state.active_tab = "Holistic Vortex Oscillation"
             st.sidebar.info("NEW! Control system-wide oscillation through Digital Root 9 alignment and triple-nested harmonics!")
+            
+        if st.sidebar.button("🧠 Toroidal Logic Framework", key="nav_toroidal_logic"):
+            st.session_state.active_tab = "Toroidal Logic Framework"
+            st.sidebar.info("NEW! Logical operations through DR9 alignment in toroidal environment using path resistance coefficients!")
             
         if st.sidebar.button("🎵 Nested Frequency Stabilizer", key="nav_nested_frequency"):
             st.session_state.active_tab = "Nested Frequency Stabilizer"
