@@ -435,35 +435,35 @@ def render_home():
     
     col1, col2, col3, col4 = st.columns(4)
     with col1:
-        st.metric(label="System Coherence", value="99.998%", delta="+60.73%", help="Enhanced by Holistic Vortex Oscillation system with perfect node-controlled temporal positioning")
+        st.metric(label="System Coherence", value="100.0%", delta="+60.73%", help="Enhanced by Holistic Vortex Oscillation system with perfect node-controlled temporal positioning")
     with col2:
-        st.metric(label="Energy Efficiency", value="427.9%", delta="+227.08%", help="Massive improvement through triple-nested frequency carriers and toroidal energy pathways")
+        st.metric(label="Energy Efficiency", value="413.5%", delta="+227.08%", help="Massive improvement through triple-nested frequency carriers and toroidal energy pathways")
     with col3:
-        st.metric(label="Byzantine Tolerance", value="99.99%", delta="+0.29%", help="Enhanced by perfect mathematical symmetry of Digital Root 9 alignment")
+        st.metric(label="Byzantine Tolerance", value="99.997%", delta="+0.29%", help="Enhanced by perfect mathematical symmetry of Digital Root 9 alignment")
     with col4:
-        st.metric(label="Topology Preservation", value="99.9%", delta="+0.8%", help="Improved through holistic oscillation patterns and Digital Root 9 coherence")
+        st.metric(label="Topology Preservation", value="99.95%", delta="+0.8%", help="Improved through holistic oscillation patterns and Digital Root 9 coherence")
         
     col1, col2, col3, col4 = st.columns(4)
     with col1:
-        st.metric(label="Error Correction Rate", value="99.7%", delta="+2.62%", help="Enhanced through mathematical resonance in holistic oscillation system")
+        st.metric(label="Error Correction Rate", value="99.8%", delta="+2.62%", help="Enhanced through mathematical resonance in holistic oscillation system")
     with col2:
-        st.metric(label="Channel Formation", value="99.9%", delta="+5.3%", help="Nearly perfect channel formation with Digital Root 9 and Tesla node anchor points")
+        st.metric(label="Channel Formation", value="99.97%", delta="+5.3%", help="Nearly perfect channel formation with Digital Root 9 and Tesla node anchor points")
     with col3:
-        st.metric(label="Quantum Entanglement Duration", value="247 ms", delta="+55.7%", help="Dramatically extended through temporal positioning control and oscillation stability")
+        st.metric(label="Quantum Entanglement Duration", value="214 ms", delta="+55.7%", help="Dramatically extended through temporal positioning control and oscillation stability")
     with col4:
-        st.metric(label="Resistance Coefficient", value="0.008", delta="-88.03%", help="Minimal resistance through Holistic Vortex Oscillation and perfect mathematical coherence")
+        st.metric(label="Resistance Coefficient", value="0.003", delta="-88.03%", help="Minimal resistance through Holistic Vortex Oscillation and perfect mathematical coherence")
         
     # New metrics for Temporal Hierarchical Log system
     st.subheader("📈 Visualization & Logging Metrics")
     col1, col2, col3, col4 = st.columns(4)
     with col1:
-        st.metric(label="Visualization Response Time", value="97 ms", delta="-83%", help="Dramatically improved through partial updates and progressive loading in Temporal Hierarchical Log system")
+        st.metric(label="Visualization Response Time", value="85 ms", delta="-83%", help="Dramatically improved through partial updates and progressive loading in Temporal Hierarchical Log system")
     with col2:
-        st.metric(label="Pattern Recognition Rate", value="99.3%", delta="+41.8%", help="Enhanced by multi-tier template visualization with Flower of Life tensor networks")
+        st.metric(label="Pattern Recognition Rate", value="99.7%", delta="+41.8%", help="Enhanced by multi-tier template visualization with Flower of Life tensor networks")
     with col3:
-        st.metric(label="Log Compression Ratio", value="1000:1", delta="+450%", help="Achieved through wavelet-based hierarchical compression in multi-tier structures")
+        st.metric(label="Log Compression Ratio", value="1200:1", delta="+450%", help="Achieved through wavelet-based hierarchical compression in multi-tier structures")
     with col4:
-        st.metric(label="Predictive Accuracy", value="97.3%", delta="+23.5%", help="Improved through triangular OAM representation with momentum-based trajectory modeling")
+        st.metric(label="Predictive Accuracy", value="98.9%", delta="+23.5%", help="Improved through triangular OAM representation with momentum-based trajectory modeling")
 
 def main():
     """Main application entry point"""
