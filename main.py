@@ -83,6 +83,7 @@ from components.toroidal_multi_tier_visualization import render_toroidal_multi_t
 from components.temporal_hierarchical_log import render_temporal_hierarchical_log  # Temporal Hierarchical Log System
 from toroidal_logic_test_tab import show_toroidal_logic_test_tab  # Toroidal Logic Framework
 from components.adaptive_logic_routing import render_adaptive_logic_routing  # Adaptive Logic Routing with DR9 Alignment
+from components.fractal_dr9_integration import render_fractal_dr9_integration  # Fractal DR9 Integration Framework
 
 
 # Initialize session state if needed
