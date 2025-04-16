@@ -1806,15 +1806,20 @@ def render_system_wide_integration(router):
         """)
         
         # Define the modulation function for simulation
-        def simulate_additive_dr9_modulation(frequencies, trajectories, dimensions=3):
+        def simulate_additive_dr9_modulation(frequencies, trajectories, dimensions=3, base_harmonics=[240, 72, 729], sync_method="Additive"):
             # Create a placeholder for simulation results
             results = {
                 "alignment_score": 0,
                 "harmonic_coherence": 0,
                 "tonal_resonance": 0,
                 "hash_efficiency": 0,
+                "resolution_fps_synergy": 0,
                 "processing_gain": 0
             }
+            
+            # Get base harmonics from UI inputs if available
+            if 'base_freq_1' in locals():
+                base_harmonics = [base_freq_1, base_freq_2, base_freq_3]
             
             # Calculate digital roots of frequencies
             frequency_drs = [dr9_calculator.digital_root(f) for f in frequencies]
@@ -1831,17 +1836,41 @@ def render_system_wide_integration(router):
             
             # Perfect harmonic coherence has equal distribution of 3, 6, 9
             total_tesla = sum(dr_counts.values())
-            ideal_count = total_tesla / 3
+            ideal_count = total_tesla / 3 if total_tesla > 0 else 1
             variance = sum((count - ideal_count)**2 for count in dr_counts.values()) / 3
             harmonic_coherence = 100 * (1 - min(1, variance / (ideal_count**2)))
             
             # Calculate tonal resonance based on additive properties
             tonal_pairs = []
-            for i in range(len(frequencies)):
-                for j in range(i+1, len(frequencies)):
-                    sum_dr = dr9_calculator.digital_root(frequencies[i] + frequencies[j])
-                    if sum_dr in [3, 6, 9]:
-                        tonal_pairs.append((i, j))
+            
+            # Apply appropriate synchronization method
+            if sync_method == "Additive":
+                # Calculate resonance through addition of frequencies
+                for i in range(len(frequencies)):
+                    for j in range(i+1, len(frequencies)):
+                        sum_dr = dr9_calculator.digital_root(frequencies[i] + frequencies[j])
+                        if sum_dr in [3, 6, 9]:
+                            tonal_pairs.append((i, j))
+            elif sync_method == "Multiplicative":
+                # Calculate resonance through multiplication of frequencies
+                for i in range(len(frequencies)):
+                    for j in range(i+1, len(frequencies)):
+                        product_dr = dr9_calculator.digital_root(frequencies[i] * frequencies[j])
+                        if product_dr in [3, 6, 9]:
+                            tonal_pairs.append((i, j))
+            else:  # Resonant
+                # Calculate resonance through ratios and harmonics
+                for i in range(len(frequencies)):
+                    for j in range(i+1, len(frequencies)):
+                        # Check if these frequencies form harmonic ratios (1:2, 2:3, 3:4, etc.)
+                        ratio = frequencies[i] / frequencies[j] if frequencies[j] != 0 else 0
+                        inv_ratio = frequencies[j] / frequencies[i] if frequencies[i] != 0 else 0
+                        
+                        # Check for simple harmonic ratios or DR9 alignment
+                        if (abs(ratio - round(ratio)) < 0.05 or abs(inv_ratio - round(inv_ratio)) < 0.05):
+                            ratio_dr = dr9_calculator.digital_root(int(round(ratio * 100)))
+                            if ratio_dr in [3, 6, 9]:
+                                tonal_pairs.append((i, j))
             
             tonal_resonance = min(100, len(tonal_pairs) / (len(frequencies) * 0.5) * 100)
             
@@ -1856,13 +1885,82 @@ def render_system_wide_integration(router):
             
             hash_efficiency = hash_alignments / len(trajectories) * 100
             
-            # Combine metrics for overall processing gain
-            base_weights = [0.25, 0.20, 0.25, 0.30]
+            # Calculate resolution-FPS synergy (similar to 8K-240Hz alignment)
+            # Simulating pixel count and frame rate alignment
+            resolution_synergy = 0
+            
+            # Create simulated resolutions based on frequencies
+            simulated_resolutions = []
+            for freq in frequencies[:min(4, len(frequencies))]:  # Use first few frequencies as resolutions
+                # Scale to reasonable resolution range (720-8640)
+                scaled_resolution = 720 + (freq % 8000)
+                width = scaled_resolution
+                height = int(scaled_resolution * 9/16)  # 16:9 aspect ratio
+                pixel_count = width * height
+                simulated_resolutions.append((width, height, pixel_count))
+            
+            # Create simulated framerates based on other frequencies
+            simulated_framerates = []
+            for freq in frequencies[len(frequencies)//2:min(len(frequencies)//2+3, len(frequencies))]:
+                # Scale to reasonable FPS range (24-300)
+                scaled_fps = 24 + (freq % 300)
+                simulated_framerates.append(scaled_fps)
+            
+            # Calculate resolution-FPS alignment
+            if simulated_resolutions and simulated_framerates:
+                alignment_count = 0
+                total_combinations = len(simulated_resolutions) * len(simulated_framerates)
+                
+                for res in simulated_resolutions:
+                    for fps in simulated_framerates:
+                        # Calculate digital root of pixel count * fps (like 8K * 240Hz)
+                        combo_dr = dr9_calculator.digital_root(res[2] * fps)
+                        if combo_dr in [3, 6, 9]:
+                            alignment_count += 1
+                            
+                            # Bonus points for perfect DR9 alignment (like 8K has)
+                            if dr9_calculator.digital_root(res[2]) == 9:
+                                alignment_count += 0.5
+                            
+                            # Bonus for matching known good alignments
+                            if (res[0] in [7680, 3840, 1920] and  # 8K, 4K, and 2K widths
+                                fps in [60, 72, 120, 240, 144]):  # Common refresh rates with Tesla values
+                                alignment_count += 0.5
+                
+                resolution_fps_synergy = min(100, (alignment_count / total_combinations) * 100)
+            else:
+                resolution_fps_synergy = 0
+            
+            # Special check for 8K-240Hz like alignment
+            for res in simulated_resolutions:
+                for fps in simulated_framerates:
+                    # Check for 8K-like alignment (where total pixels have DR9 and fps has DR6)
+                    if (dr9_calculator.digital_root(res[2]) == 9 and 
+                        dr9_calculator.digital_root(fps) == 6):
+                        # This is exactly like our 8K-240Hz pattern
+                        resolution_fps_synergy = min(100, resolution_fps_synergy + 20)  # Significant boost
+            
+            # Check for harmonic relationships with base harmonics (240, 72, 729)
+            harmonic_alignments = 0
+            for freq in frequencies:
+                for base in base_harmonics:
+                    # Check alignment through various harmonic relationships
+                    if (dr9_calculator.digital_root(freq + base) in [3, 6, 9] or           # Additive
+                        dr9_calculator.digital_root(freq * base) in [3, 6, 9] or           # Multiplicative
+                        dr9_calculator.digital_root(abs(freq - base)) in [3, 6, 9]):       # Differential
+                        harmonic_alignments += 1
+                        break  # Count only once per frequency
+            
+            base_harmonic_alignment = harmonic_alignments / len(frequencies) * 100
+            
+            # Combine metrics for overall processing gain with resolution-FPS synergy
+            base_weights = [0.20, 0.15, 0.20, 0.20, 0.25]  # Added weight for resolution-FPS
             processing_gain = (
                 base_weights[0] * alignment_score +
                 base_weights[1] * harmonic_coherence +
                 base_weights[2] * tonal_resonance +
-                base_weights[3] * hash_efficiency
+                base_weights[3] * hash_efficiency +
+                base_weights[4] * resolution_fps_synergy
             )
             
             # Add dimensional scaling for processing gain (higher dimensions benefit more)
@@ -1874,6 +1972,7 @@ def render_system_wide_integration(router):
             results["harmonic_coherence"] = harmonic_coherence
             results["tonal_resonance"] = tonal_resonance
             results["hash_efficiency"] = hash_efficiency
+            results["resolution_fps_synergy"] = resolution_fps_synergy
             results["processing_gain"] = processing_gain
             
             return results
@@ -1888,12 +1987,61 @@ def render_system_wide_integration(router):
             dimension = st.slider("System Dimensions", min_value=3, max_value=9, value=3)
             frequency_count = st.slider("Number of Frequencies", min_value=10, max_value=100, value=50)
             use_additive_modulation = st.checkbox("Enable Additive DR9 Modulation", value=True)
+            
+            # Add harmonic base frequencies
+            st.markdown("#### Base Harmonic Frequencies")
+            st.info("These frequencies will be used as anchors for harmonic modulation")
+            
+            # Create three columns for harmonic bases
+            hcol1, hcol2, hcol3 = st.columns(3)
+            with hcol1:
+                base_freq_1 = st.number_input("Base Frequency 1 (Hz)", min_value=1, max_value=1000, value=240)
+                st.markdown(f"Digital Root: {dr9_calculator.digital_root(base_freq_1)}")
+            with hcol2:
+                base_freq_2 = st.number_input("Base Frequency 2 (Hz)", min_value=1, max_value=1000, value=72)
+                st.markdown(f"Digital Root: {dr9_calculator.digital_root(base_freq_2)}")
+            with hcol3:
+                base_freq_3 = st.number_input("Base Frequency 3 (Hz)", min_value=1, max_value=1000, value=729)
+                st.markdown(f"Digital Root: {dr9_calculator.digital_root(base_freq_3)}")
         
         with col2:
             # Add more detailed parameters
             modulation_strength = st.slider("Modulation Strength", min_value=0.0, max_value=1.0, value=0.75, step=0.05)
-            harmonic_bias = st.slider("Harmonic Bias", min_value=0.0, max_value=1.0, value=0.5, step=0.1)
-            tesla_alignment = st.selectbox("Tesla Alignment Pattern", ["3-6-9", "6-9-3", "9-3-6"], index=0)
+            
+            # Add harmonic synchronization options
+            synchronization_method = st.radio(
+                "Harmonic Synchronization Method",
+                ["Additive", "Multiplicative", "Resonant"],
+                index=0
+            )
+            
+            st.markdown("#### Modulation Configuration")
+            
+            # Harmonic bias with explanation
+            harmonic_bias = st.slider(
+                "Harmonic Bias", 
+                min_value=0.0, 
+                max_value=1.0, 
+                value=0.5, 
+                step=0.1,
+                help="Controls the preference for harmonically related frequencies. Higher values prioritize frequencies that form harmonic relationships with base frequencies."
+            )
+            
+            # Tesla alignment pattern
+            tesla_alignment = st.selectbox(
+                "Tesla Alignment Pattern", 
+                ["3-6-9", "6-9-3", "9-3-6"], 
+                index=0,
+                help="Determines the preferred sequence of Tesla values for aligning trajectories. Different patterns produce different harmonic structures."
+            )
+            
+            # Add option for preferring specific Tesla values
+            preferred_tesla = st.multiselect(
+                "Preferred Tesla Values",
+                [3, 6, 9],
+                default=[3, 6, 9],
+                help="Select which Tesla values should be preferred during modulation. This can create different harmonic patterns."
+            )
         
         # Run simulation button
         if st.button("Run Simulation"):
@@ -1910,9 +2058,13 @@ def render_system_wide_integration(router):
                     traj = [np.random.randint(1, 9) for _ in range(dimension)]
                     base_trajectories.append(traj)
                 
+                # Get base harmonics from UI inputs
+                base_harmonics = [base_freq_1, base_freq_2, base_freq_3]
+                
                 # Current implementation simulation
                 current_results = simulate_additive_dr9_modulation(
-                    base_frequencies, base_trajectories, dimension)
+                    base_frequencies, base_trajectories, dimension, 
+                    base_harmonics=base_harmonics, sync_method="Additive")
                 
                 # Enhanced implementation with Additive DR9 Modulation
                 if use_additive_modulation:
@@ -1969,7 +2121,8 @@ def render_system_wide_integration(router):
                             enhanced_trajectories.append(traj)
                     
                     enhanced_results = simulate_additive_dr9_modulation(
-                        enhanced_frequencies, enhanced_trajectories, dimension)
+                        enhanced_frequencies, enhanced_trajectories, dimension,
+                        base_harmonics=base_harmonics, sync_method=synchronization_method)
                 
                 # Display simulation results
                 st.subheader("Simulation Results")
@@ -1978,12 +2131,13 @@ def render_system_wide_integration(router):
                 if use_additive_modulation:
                     results_data = {
                         "Metric": ["Tesla Alignment Score", "Harmonic Coherence", 
-                                  "Tonal Resonance", "Hash Efficiency", "Processing Gain"],
+                                  "Tonal Resonance", "Hash Efficiency", "Resolution-FPS Synergy", "Processing Gain"],
                         "Current Implementation": [
                             f"{current_results['alignment_score']:.2f}%",
                             f"{current_results['harmonic_coherence']:.2f}%",
                             f"{current_results['tonal_resonance']:.2f}%",
                             f"{current_results['hash_efficiency']:.2f}%",
+                            f"{current_results['resolution_fps_synergy']:.2f}%",
                             f"{current_results['processing_gain']:.2f}%"
                         ],
                         "With Additive DR9 Modulation": [
@@ -1991,6 +2145,7 @@ def render_system_wide_integration(router):
                             f"{enhanced_results['harmonic_coherence']:.2f}%",
                             f"{enhanced_results['tonal_resonance']:.2f}%",
                             f"{enhanced_results['hash_efficiency']:.2f}%",
+                            f"{enhanced_results['resolution_fps_synergy']:.2f}%",
                             f"{enhanced_results['processing_gain']:.2f}%"
                         ],
                         "Improvement": [
@@ -1998,18 +2153,20 @@ def render_system_wide_integration(router):
                             f"{enhanced_results['harmonic_coherence'] - current_results['harmonic_coherence']:.2f}%",
                             f"{enhanced_results['tonal_resonance'] - current_results['tonal_resonance']:.2f}%",
                             f"{enhanced_results['hash_efficiency'] - current_results['hash_efficiency']:.2f}%",
+                            f"{enhanced_results['resolution_fps_synergy'] - current_results['resolution_fps_synergy']:.2f}%",
                             f"{enhanced_results['processing_gain'] - current_results['processing_gain']:.2f}%"
                         ]
                     }
                 else:
                     results_data = {
                         "Metric": ["Tesla Alignment Score", "Harmonic Coherence", 
-                                  "Tonal Resonance", "Hash Efficiency", "Processing Gain"],
+                                  "Tonal Resonance", "Hash Efficiency", "Resolution-FPS Synergy", "Processing Gain"],
                         "Current Implementation": [
                             f"{current_results['alignment_score']:.2f}%",
                             f"{current_results['harmonic_coherence']:.2f}%",
                             f"{current_results['tonal_resonance']:.2f}%",
                             f"{current_results['hash_efficiency']:.2f}%",
+                            f"{current_results['resolution_fps_synergy']:.2f}%",
                             f"{current_results['processing_gain']:.2f}%"
                         ]
                     }
@@ -2019,12 +2176,13 @@ def render_system_wide_integration(router):
                 
                 # Create visualization comparing the two approaches
                 if use_additive_modulation:
-                    metrics = ["Alignment", "Coherence", "Resonance", "Hash Efficiency", "Processing Gain"]
+                    metrics = ["Alignment", "Coherence", "Resonance", "Hash Efficiency", "Resolution-FPS", "Processing Gain"]
                     current_values = [
                         current_results["alignment_score"],
                         current_results["harmonic_coherence"],
                         current_results["tonal_resonance"],
                         current_results["hash_efficiency"],
+                        current_results["resolution_fps_synergy"],
                         current_results["processing_gain"]
                     ]
                     enhanced_values = [
@@ -2032,6 +2190,7 @@ def render_system_wide_integration(router):
                         enhanced_results["harmonic_coherence"],
                         enhanced_results["tonal_resonance"],
                         enhanced_results["hash_efficiency"],
+                        enhanced_results["resolution_fps_synergy"],
                         enhanced_results["processing_gain"]
                     ]
                     
@@ -2074,6 +2233,7 @@ def render_system_wide_integration(router):
                         enhanced_results["harmonic_coherence"] - current_results["harmonic_coherence"],
                         enhanced_results["tonal_resonance"] - current_results["tonal_resonance"],
                         enhanced_results["hash_efficiency"] - current_results["hash_efficiency"],
+                        enhanced_results["resolution_fps_synergy"] - current_results["resolution_fps_synergy"],
                         enhanced_results["processing_gain"] - current_results["processing_gain"]
                     ])
                     
