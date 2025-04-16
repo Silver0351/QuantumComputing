@@ -1102,4 +1102,3 @@ if __name__ == "__main__":
     print("-" * 40)
     print("4-bit Adder Simulation:")
     print(f"  {results['adder_results']['a']} + {results['adder_results']['b']} = {results['adder_results']['calculated_sum']}")
-"""

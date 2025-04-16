@@ -22,7 +22,14 @@ import math
 from collections import defaultdict
 
 # Import the toroidal logic router
-from components.toroidal_logic_routing import ToroidalLogicRouter, OPERATION_TYPES, PATTERN_CATEGORIES
+from components.toroidal_logic_routing import ToroidalLogicRouter, OPERATION_TYPES, PATTERN_CATEGORIES, TESLA_VALUES
+
+# Helper function for digital root calculation
+def calculate_digital_root(n):
+    """Calculate the digital root of a number"""
+    if n == 0:
+        return 0
+    return 1 + ((n - 1) % 9)
 
 def render_adaptive_logic_routing():
     """Render the adaptive logic routing interface"""
@@ -283,9 +290,9 @@ def render_pathway_visualization():
             st.subheader("Digital Root Analysis")
             
             # Calculate digital roots
-            drs = [ToroidalLogicRouter._digital_root(ToroidalLogicRouter, inp) for inp in selected_op['inputs']]
-            norm_drs = [ToroidalLogicRouter._digital_root(ToroidalLogicRouter, inp) for inp in selected_op['normalized_inputs']]
-            result_dr = ToroidalLogicRouter._digital_root(ToroidalLogicRouter, selected_op['result'])
+            drs = [calculate_digital_root(inp) for inp in selected_op['inputs']]
+            norm_drs = [calculate_digital_root(inp) for inp in selected_op['normalized_inputs']]
+            result_dr = calculate_digital_root(selected_op['result'])
             
             # Check if Tesla numbers
             def is_tesla(dr):
@@ -368,9 +375,9 @@ def render_pathway_visualization():
                 st.subheader("Digital Root Analysis")
                 
                 # Calculate digital roots
-                drs = [ToroidalLogicRouter._digital_root(ToroidalLogicRouter, inp) for inp in demo_op['inputs']]
-                norm_drs = [ToroidalLogicRouter._digital_root(ToroidalLogicRouter, inp) for inp in demo_op['normalized_inputs']]
-                result_dr = ToroidalLogicRouter._digital_root(ToroidalLogicRouter, demo_op['result'])
+                drs = [calculate_digital_root(inp) for inp in demo_op['inputs']]
+                norm_drs = [calculate_digital_root(inp) for inp in demo_op['normalized_inputs']]
+                result_dr = calculate_digital_root(demo_op['result'])
                 
                 # Check if Tesla numbers
                 def is_tesla(dr):
@@ -486,7 +493,7 @@ def render_educational_explanation():
         dr_table = np.zeros((9, 9), dtype=int)
         for i in range(1, 10):
             for j in range(1, 10):
-                dr_table[i-1, j-1] = ToroidalLogicRouter._digital_root(ToroidalLogicRouter, i * j)
+                dr_table[i-1, j-1] = calculate_digital_root(i * j)
         
         # Convert to DataFrame for display
         dr_df = pd.DataFrame(dr_table, 
