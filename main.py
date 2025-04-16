@@ -82,6 +82,7 @@ from components.nested_frequency_stabilizer import render_nested_frequency_stabi
 from components.toroidal_multi_tier_visualization import render_toroidal_multi_tier_visualization  # Toroidal Multi-Tier System
 from components.temporal_hierarchical_log import render_temporal_hierarchical_log  # Temporal Hierarchical Log System
 from toroidal_logic_test_tab import show_toroidal_logic_test_tab  # Toroidal Logic Framework
+from components.adaptive_logic_routing import render_adaptive_logic_routing  # Adaptive Logic Routing with DR9 Alignment
 
 
 # Initialize session state if needed
@@ -586,6 +587,10 @@ def main():
             st.session_state.active_tab = "Toroidal Logic Framework"
             st.sidebar.info("NEW! Logical operations through DR9 alignment in toroidal environment using path resistance coefficients!")
             
+        if st.sidebar.button("🎛️ Adaptive Logic Routing", key="nav_adaptive_logic"):
+            st.session_state.active_tab = "Adaptive Logic Routing"
+            st.sidebar.info("NEW! Interactive DR9 alignment for logical operations with visualization of resistance benefits!")
+            
         if st.sidebar.button("🎵 Nested Frequency Stabilizer", key="nav_nested_frequency"):
             st.session_state.active_tab = "Nested Frequency Stabilizer"
             st.sidebar.info("NEW! Advanced nested carrier frequency for harmonic stabilization!")
@@ -821,6 +826,12 @@ def main():
         elif st.session_state.active_tab == "Temporal Hierarchical Log":
             # Render the Temporal Hierarchical Log component
             render_temporal_hierarchical_log()
+        elif st.session_state.active_tab == "Toroidal Logic Framework":
+            # Render the Toroidal Logic Framework component
+            show_toroidal_logic_test_tab()
+        elif st.session_state.active_tab == "Adaptive Logic Routing":
+            # Render the Adaptive Logic Routing component with DR9 Alignment
+            render_adaptive_logic_routing()
 
         # Removed sequence integration testing component as it's not fully compatible
 
