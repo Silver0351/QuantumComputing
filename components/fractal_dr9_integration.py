@@ -2144,6 +2144,10 @@ def render_system_wide_integration(router):
                     base_frequencies, base_trajectories, dimension, 
                     base_harmonics=base_harmonics, sync_method="Additive")
                 
+                # Initialize enhanced_results as a copy of current_results
+                # This ensures it's always defined, even if the enhanced implementation is not used
+                enhanced_results = current_results.copy()
+                
                 # Enhanced implementation with Additive DR9 Modulation
                 if use_additive_modulation:
                     # Modify frequencies to enhance Tesla alignment
@@ -2198,6 +2202,7 @@ def render_system_wide_integration(router):
                         else:
                             enhanced_trajectories.append(traj)
                     
+                    # Update enhanced_results with the actual simulation results
                     enhanced_results = simulate_additive_dr9_modulation(
                         enhanced_frequencies, enhanced_trajectories, dimension,
                         base_harmonics=base_harmonics, sync_method=synchronization_method)
