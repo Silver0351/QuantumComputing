@@ -1891,20 +1891,30 @@ def render_system_wide_integration(router):
             
             # Create simulated resolutions based on frequencies
             simulated_resolutions = []
-            for freq in frequencies[:min(4, len(frequencies))]:  # Use first few frequencies as resolutions
-                # Scale to reasonable resolution range (720-8640)
-                scaled_resolution = 720 + (freq % 8000)
-                width = scaled_resolution
-                height = int(scaled_resolution * 9/16)  # 16:9 aspect ratio
-                pixel_count = width * height
-                simulated_resolutions.append((width, height, pixel_count))
+            if len(frequencies) > 0:
+                # Use first few frequencies as resolutions, ensure we don't exceed array bounds
+                resolution_indices = range(min(4, len(frequencies)))
+                for i in resolution_indices:
+                    freq = frequencies[i]
+                    # Scale to reasonable resolution range (720-8640)
+                    scaled_resolution = 720 + (freq % 8000)
+                    width = scaled_resolution
+                    height = int(scaled_resolution * 9/16)  # 16:9 aspect ratio
+                    pixel_count = width * height
+                    simulated_resolutions.append((width, height, pixel_count))
             
             # Create simulated framerates based on other frequencies
             simulated_framerates = []
-            for freq in frequencies[len(frequencies)//2:min(len(frequencies)//2+3, len(frequencies))]:
-                # Scale to reasonable FPS range (24-300)
-                scaled_fps = 24 + (freq % 300)
-                simulated_framerates.append(scaled_fps)
+            if len(frequencies) > 1:  # Ensure we have at least 2 frequencies
+                # Calculate midpoint and ensure we don't go out of bounds
+                midpoint = len(frequencies) // 2
+                # Take up to 3 elements starting from midpoint, without exceeding array bounds
+                end_idx = min(midpoint + 3, len(frequencies))
+                for i in range(midpoint, end_idx):
+                    freq = frequencies[i]
+                    # Scale to reasonable FPS range (24-300)
+                    scaled_fps = 24 + (freq % 300)
+                    simulated_framerates.append(scaled_fps)
             
             # Calculate resolution-FPS alignment
             if simulated_resolutions and simulated_framerates:
