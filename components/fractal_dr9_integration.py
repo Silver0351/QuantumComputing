@@ -830,7 +830,9 @@ def render_fractal_compression(router):
     """)
     
     # Create the compression component for interactive demos
-    compression = FractalCompression(router.synchronizer)
+    # Create a new synchronizer since router doesn't have one built-in
+    synchronizer = TemporalSpatialSynchronizer()
+    compression = FractalCompression(synchronizer)
     
     # Interactive compression demo
     st.subheader("Interactive Compression Demo")
