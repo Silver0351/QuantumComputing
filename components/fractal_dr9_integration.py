@@ -1944,12 +1944,22 @@ def render_system_wide_integration(router):
             harmonic_alignments = 0
             for freq in frequencies:
                 for base in base_harmonics:
-                    # Check alignment through various harmonic relationships
-                    if (dr9_calculator.digital_root(freq + base) in [3, 6, 9] or           # Additive
-                        dr9_calculator.digital_root(freq * base) in [3, 6, 9] or           # Multiplicative
-                        dr9_calculator.digital_root(abs(freq - base)) in [3, 6, 9]):       # Differential
-                        harmonic_alignments += 1
-                        break  # Count only once per frequency
+                    # Apply appropriate synchronization method for harmonic relationships
+                    if sync_method == "Additive":
+                        # Check alignment through addition
+                        if dr9_calculator.digital_root(freq + base) in [3, 6, 9]:
+                            harmonic_alignments += 1
+                            break  # Count only once per frequency
+                    elif sync_method == "Multiplicative":
+                        # Check alignment through multiplication
+                        if dr9_calculator.digital_root(freq * base) in [3, 6, 9]:
+                            harmonic_alignments += 1
+                            break  # Count only once per frequency
+                    else:  # Resonant
+                        # Check alignment through resonant differential
+                        if dr9_calculator.digital_root(abs(freq - base)) in [3, 6, 9]:
+                            harmonic_alignments += 1
+                            break  # Count only once per frequency
             
             base_harmonic_alignment = harmonic_alignments / len(frequencies) * 100
             
@@ -2250,6 +2260,7 @@ def render_system_wide_integration(router):
                         - Enhanced harmonic coherence through balanced 3-6-9 distribution
                         - Higher tonal resonance through additive relationships
                         - More efficient hash trajectories aligned with Tesla values
+                        - Optimized resolution-FPS synergy for 8K/240Hz compatibility
                         """)
                     elif avg_improvement > 5:
                         st.success(f"""
@@ -2263,6 +2274,7 @@ def render_system_wide_integration(router):
                         - Better alignment of frequencies with Tesla values
                         - Improved harmonic coherence through more balanced distribution
                         - Enhanced hash efficiency for trajectory calculations
+                        - Better resolution-FPS compatibility
                         """)
                     else:
                         st.info(f"""
@@ -2343,6 +2355,7 @@ def render_system_wide_integration(router):
             - **Enhanced Pattern Recognition**: Improved signal-to-noise ratio
             - **Higher Compression Efficiency**: Better alignment of compression patterns
             - **More Efficient Energy Distribution**: Balanced Tesla value distribution
+            - **Resolution-FPS Synergy**: Optimized alignment with 8K/240Hz standards
             """)
         
         with col2:
