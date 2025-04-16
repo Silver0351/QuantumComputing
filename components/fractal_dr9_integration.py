@@ -1781,14 +1781,18 @@ def render_system_wide_integration(router):
             
             # Add labels for each point
             labels = ["8K Resolution", "240Hz Temporal", "Tesla Alignment", "Fractal Patterns", "Nested Recursion"]
+            x_coords = [0, 1, 2, 3, 4]
+            y_coords = [0, 1, 0, -1, 0]
+            
             for i, label in enumerate(labels):
-                fig.add_annotation(
-                    x=[0, 1, 2, 3, 4][i],
-                    y=[0, 1, 0, -1, 0][i],
-                    text=label,
-                    showarrow=False,
-                    yshift=20 if i % 2 == 0 else -20
-                )
+                if i < len(x_coords) and i < len(y_coords):  # Ensure we don't go out of bounds
+                    fig.add_annotation(
+                        x=x_coords[i],
+                        y=y_coords[i],
+                        text=label,
+                        showarrow=False,
+                        yshift=20 if i % 2 == 0 else -20
+                    )
             
             # Update layout
             fig.update_layout(
