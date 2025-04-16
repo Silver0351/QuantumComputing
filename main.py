@@ -583,10 +583,7 @@ def main():
             st.session_state.active_tab = "Holistic Vortex Oscillation"
             st.sidebar.info("NEW! Control system-wide oscillation through Digital Root 9 alignment and triple-nested harmonics!")
             
-        if st.sidebar.button("🧠 Toroidal Logic Framework", key="nav_toroidal_logic"):
-            st.session_state.active_tab = "Toroidal Logic Framework"
-            st.sidebar.info("NEW! Logical operations through DR9 alignment in toroidal environment using path resistance coefficients!")
-            
+
         if st.sidebar.button("🎛️ Adaptive Logic Routing", key="nav_adaptive_logic"):
             st.session_state.active_tab = "Adaptive Logic Routing"
             st.sidebar.info("NEW! Interactive DR9 alignment for logical operations with visualization of resistance benefits!")
@@ -826,9 +823,7 @@ def main():
         elif st.session_state.active_tab == "Temporal Hierarchical Log":
             # Render the Temporal Hierarchical Log component
             render_temporal_hierarchical_log()
-        elif st.session_state.active_tab == "Toroidal Logic Framework":
-            # Render the Toroidal Logic Framework component
-            show_toroidal_logic_test_tab()
+
         elif st.session_state.active_tab == "Adaptive Logic Routing":
             # Render the Adaptive Logic Routing component with DR9 Alignment
             render_adaptive_logic_routing()
