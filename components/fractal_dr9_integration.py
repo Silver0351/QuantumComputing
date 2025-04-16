@@ -63,36 +63,76 @@ def render_fractal_dr9_integration():
         "Performance Metrics"
     ])
     
-    # Instantiate the router once for use across all tabs
-    router = EnhancedTeslaRouter()
-    
-    # Tab 1: System Overview
-    with tabs[0]:
-        render_system_overview()
-    
-    # Tab 2: Tesla Normalization
-    with tabs[1]:
-        render_tesla_normalization(router)
-    
-    # Tab 3: Spatial Pathways
-    with tabs[2]:
-        render_spatial_pathways(router)
-    
-    # Tab 4: Temporal-Spatial Mapping
-    with tabs[3]:
-        render_temporal_spatial_mapping(router)
-    
-    # Tab 5: Fractal Compression
-    with tabs[4]:
-        render_fractal_compression(router)
-    
-    # Tab 6: System-Wide Integration
-    with tabs[5]:
-        render_system_wide_integration(router)
-    
-    # Tab 7: Performance Metrics
-    with tabs[6]:
-        render_performance_metrics()
+    try:
+        # Instantiate the router once for use across all tabs
+        router = EnhancedTeslaRouter()
+        
+        # Tab 1: System Overview
+        with tabs[0]:
+            try:
+                render_system_overview()
+            except Exception as e:
+                st.error(f"Error in System Overview tab: {str(e)}")
+                import traceback
+                st.code(traceback.format_exc())
+        
+        # Tab 2: Tesla Normalization
+        with tabs[1]:
+            try:
+                render_tesla_normalization(router)
+            except Exception as e:
+                st.error(f"Error in Tesla Normalization tab: {str(e)}")
+                import traceback
+                st.code(traceback.format_exc())
+        
+        # Tab 3: Spatial Pathways
+        with tabs[2]:
+            try:
+                render_spatial_pathways(router)
+            except Exception as e:
+                st.error(f"Error in Spatial Pathways tab: {str(e)}")
+                import traceback
+                st.code(traceback.format_exc())
+        
+        # Tab 4: Temporal-Spatial Mapping
+        with tabs[3]:
+            try:
+                render_temporal_spatial_mapping(router)
+            except Exception as e:
+                st.error(f"Error in Temporal-Spatial Mapping tab: {str(e)}")
+                import traceback
+                st.code(traceback.format_exc())
+        
+        # Tab 5: Fractal Compression
+        with tabs[4]:
+            try:
+                render_fractal_compression(router)
+            except Exception as e:
+                st.error(f"Error in Fractal Compression tab: {str(e)}")
+                import traceback
+                st.code(traceback.format_exc())
+        
+        # Tab 6: System-Wide Integration
+        with tabs[5]:
+            try:
+                render_system_wide_integration(router)
+            except Exception as e:
+                st.error(f"Error in System-Wide Integration tab: {str(e)}")
+                import traceback
+                st.code(traceback.format_exc())
+        
+        # Tab 7: Performance Metrics
+        with tabs[6]:
+            try:
+                render_performance_metrics()
+            except Exception as e:
+                st.error(f"Error in Performance Metrics tab: {str(e)}")
+                import traceback
+                st.code(traceback.format_exc())
+    except Exception as e:
+        st.error(f"Error initializing the DR9 Fractal Integration framework: {str(e)}")
+        import traceback
+        st.code(traceback.format_exc())
         
 def render_system_overview():
     """Render the System Overview tab."""
