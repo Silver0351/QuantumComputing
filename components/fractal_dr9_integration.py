@@ -2446,8 +2446,8 @@ def render_system_wide_integration(router):
             - **Balance vs. Alignment**: Find optimal trade-off between perfect alignment and system flexibility
             """)
 
-    # Tab 6: Future Applications
-    with integration_tabs[5]:
+    # Tab 5: Future Applications
+    with integration_tabs[4]:
         st.subheader("Future Applications")
         
         st.markdown("""
