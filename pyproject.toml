@@ -42,6 +42,8 @@ dependencies = [
     "beautifulsoup4>=4.13.3",
     "seaborn>=0.13.2",
     "scikit-learn>=1.6.1",
+    "pytube>=15.0.0",
+    "yt-dlp>=2025.3.31",
 ]
 
 [[tool.uv.index]]
