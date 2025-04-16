@@ -1862,68 +1862,82 @@ def render_system_wide_integration(router):
                 base_harmonics = [base_freq_1, base_freq_2, base_freq_3]
             
             # Calculate digital roots of frequencies
-            frequency_drs = [dr9_calculator.digital_root(f) for f in frequencies]
-            
-            # Check alignment with Tesla values
-            tesla_aligned = [dr in [3, 6, 9] for dr in frequency_drs]
-            alignment_score = sum(tesla_aligned) / len(tesla_aligned) * 100
-            
-            # Calculate harmonic coherence based on digital root patterns
-            dr_counts = {3: 0, 6: 0, 9: 0}
-            for dr in frequency_drs:
-                if dr in dr_counts:
-                    dr_counts[dr] += 1
-            
-            # Perfect harmonic coherence has equal distribution of 3, 6, 9
-            total_tesla = sum(dr_counts.values())
-            ideal_count = total_tesla / 3 if total_tesla > 0 else 1
-            variance = sum((count - ideal_count)**2 for count in dr_counts.values()) / 3
-            harmonic_coherence = 100 * (1 - min(1, variance / (ideal_count**2)))
+            if len(frequencies) > 0:  # Ensure we have frequencies to process
+                frequency_drs = [dr9_calculator.digital_root(f) for f in frequencies]
+                
+                # Check alignment with Tesla values
+                tesla_aligned = [dr in [3, 6, 9] for dr in frequency_drs]
+                alignment_score = sum(tesla_aligned) / len(tesla_aligned) * 100
+                
+                # Calculate harmonic coherence based on digital root patterns
+                dr_counts = {3: 0, 6: 0, 9: 0}
+                for dr in frequency_drs:
+                    if dr in dr_counts:
+                        dr_counts[dr] += 1
+                
+                # Perfect harmonic coherence has equal distribution of 3, 6, 9
+                total_tesla = sum(dr_counts.values())
+                ideal_count = total_tesla / 3 if total_tesla > 0 else 1
+                variance = sum((count - ideal_count)**2 for count in dr_counts.values()) / 3
+                harmonic_coherence = 100 * (1 - min(1, variance / (ideal_count**2)))
+            else:
+                # Handle case with no frequencies
+                frequency_drs = []
+                alignment_score = 0
+                harmonic_coherence = 0
             
             # Calculate tonal resonance based on additive properties
             tonal_pairs = []
             
             # Apply appropriate synchronization method
-            if sync_method == "Additive":
-                # Calculate resonance through addition of frequencies
-                for i in range(len(frequencies)):
-                    for j in range(i+1, len(frequencies)):
-                        sum_dr = dr9_calculator.digital_root(frequencies[i] + frequencies[j])
-                        if sum_dr in [3, 6, 9]:
-                            tonal_pairs.append((i, j))
-            elif sync_method == "Multiplicative":
-                # Calculate resonance through multiplication of frequencies
-                for i in range(len(frequencies)):
-                    for j in range(i+1, len(frequencies)):
-                        product_dr = dr9_calculator.digital_root(frequencies[i] * frequencies[j])
-                        if product_dr in [3, 6, 9]:
-                            tonal_pairs.append((i, j))
-            else:  # Resonant
-                # Calculate resonance through ratios and harmonics
-                for i in range(len(frequencies)):
-                    for j in range(i+1, len(frequencies)):
-                        # Check if these frequencies form harmonic ratios (1:2, 2:3, 3:4, etc.)
-                        ratio = frequencies[i] / frequencies[j] if frequencies[j] != 0 else 0
-                        inv_ratio = frequencies[j] / frequencies[i] if frequencies[i] != 0 else 0
-                        
-                        # Check for simple harmonic ratios or DR9 alignment
-                        if (abs(ratio - round(ratio)) < 0.05 or abs(inv_ratio - round(inv_ratio)) < 0.05):
-                            ratio_dr = dr9_calculator.digital_root(int(round(ratio * 100)))
-                            if ratio_dr in [3, 6, 9]:
+            if len(frequencies) > 1:  # Ensure we have at least 2 frequencies to calculate pairs
+                if sync_method == "Additive":
+                    # Calculate resonance through addition of frequencies
+                    for i in range(len(frequencies)):
+                        for j in range(i+1, len(frequencies)):
+                            sum_dr = dr9_calculator.digital_root(frequencies[i] + frequencies[j])
+                            if sum_dr in [3, 6, 9]:
                                 tonal_pairs.append((i, j))
-            
-            tonal_resonance = min(100, len(tonal_pairs) / (len(frequencies) * 0.5) * 100)
+                elif sync_method == "Multiplicative":
+                    # Calculate resonance through multiplication of frequencies
+                    for i in range(len(frequencies)):
+                        for j in range(i+1, len(frequencies)):
+                            product_dr = dr9_calculator.digital_root(frequencies[i] * frequencies[j])
+                            if product_dr in [3, 6, 9]:
+                                tonal_pairs.append((i, j))
+                else:  # Resonant
+                    # Calculate resonance through ratios and harmonics
+                    for i in range(len(frequencies)):
+                        for j in range(i+1, len(frequencies)):
+                            # Check if these frequencies form harmonic ratios (1:2, 2:3, 3:4, etc.)
+                            ratio = frequencies[i] / frequencies[j] if frequencies[j] != 0 else 0
+                            inv_ratio = frequencies[j] / frequencies[i] if frequencies[i] != 0 else 0
+                            
+                            # Check for simple harmonic ratios or DR9 alignment
+                            if (abs(ratio - round(ratio)) < 0.05 or abs(inv_ratio - round(inv_ratio)) < 0.05):
+                                ratio_dr = dr9_calculator.digital_root(int(round(ratio * 100)))
+                                if ratio_dr in [3, 6, 9]:
+                                    tonal_pairs.append((i, j))
+                
+                tonal_resonance = min(100, len(tonal_pairs) / (len(frequencies) * 0.5) * 100)
+            else:
+                # Handle case with fewer than 2 frequencies
+                tonal_resonance = 0
             
             # Calculate hash efficiency based on trajectory alignment
             hash_alignments = 0
-            for traj in trajectories:
-                traj_hash = sum(traj) % 9
-                if traj_hash == 0:
-                    traj_hash = 9
-                if traj_hash in [3, 6, 9]:
-                    hash_alignments += 1
-            
-            hash_efficiency = hash_alignments / len(trajectories) * 100
+            if len(trajectories) > 0:  # Ensure we have trajectories to process
+                for traj in trajectories:
+                    traj_hash = sum(traj) % 9
+                    if traj_hash == 0:
+                        traj_hash = 9
+                    if traj_hash in [3, 6, 9]:
+                        hash_alignments += 1
+                
+                hash_efficiency = hash_alignments / len(trajectories) * 100
+            else:
+                # Handle case with no trajectories
+                hash_efficiency = 0
             
             # Calculate resolution-FPS synergy (similar to 8K-240Hz alignment)
             # Simulating pixel count and frame rate alignment
@@ -1992,26 +2006,30 @@ def render_system_wide_integration(router):
             
             # Check for harmonic relationships with base harmonics (240, 72, 729)
             harmonic_alignments = 0
-            for freq in frequencies:
-                for base in base_harmonics:
-                    # Apply appropriate synchronization method for harmonic relationships
-                    if sync_method == "Additive":
-                        # Check alignment through addition
-                        if dr9_calculator.digital_root(freq + base) in [3, 6, 9]:
-                            harmonic_alignments += 1
-                            break  # Count only once per frequency
-                    elif sync_method == "Multiplicative":
-                        # Check alignment through multiplication
-                        if dr9_calculator.digital_root(freq * base) in [3, 6, 9]:
-                            harmonic_alignments += 1
-                            break  # Count only once per frequency
-                    else:  # Resonant
-                        # Check alignment through resonant differential
-                        if dr9_calculator.digital_root(abs(freq - base)) in [3, 6, 9]:
-                            harmonic_alignments += 1
-                            break  # Count only once per frequency
-            
-            base_harmonic_alignment = harmonic_alignments / len(frequencies) * 100
+            if len(frequencies) > 0:  # Ensure we have frequencies to process
+                for freq in frequencies:
+                    for base in base_harmonics:
+                        # Apply appropriate synchronization method for harmonic relationships
+                        if sync_method == "Additive":
+                            # Check alignment through addition
+                            if dr9_calculator.digital_root(freq + base) in [3, 6, 9]:
+                                harmonic_alignments += 1
+                                break  # Count only once per frequency
+                        elif sync_method == "Multiplicative":
+                            # Check alignment through multiplication
+                            if dr9_calculator.digital_root(freq * base) in [3, 6, 9]:
+                                harmonic_alignments += 1
+                                break  # Count only once per frequency
+                        else:  # Resonant
+                            # Check alignment through resonant differential
+                            if dr9_calculator.digital_root(abs(freq - base)) in [3, 6, 9]:
+                                harmonic_alignments += 1
+                                break  # Count only once per frequency
+                
+                base_harmonic_alignment = harmonic_alignments / len(frequencies) * 100
+            else:
+                # Handle case with no frequencies
+                base_harmonic_alignment = 0
             
             # Combine metrics for overall processing gain with resolution-FPS synergy
             base_weights = [0.20, 0.15, 0.20, 0.20, 0.25]  # Added weight for resolution-FPS
