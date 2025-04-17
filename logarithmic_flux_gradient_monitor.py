@@ -155,7 +155,14 @@ class LogarithmicFluxGradientMonitor:
         consistently, indicating resonant energy pathways.
         """
         values = self.states[dimension]
-        dr_values = [digital_root(int(v * 1e9)) for v in values]
+        # Filter out NaN and non-positive values before processing
+        valid_values = [v for v in values if v > 0 and not np.isnan(v)]
+        if not valid_values:
+            # No valid values to process
+            self.tesla_bands[dimension] = []
+            return
+            
+        dr_values = [digital_root(int(v * 1e9)) for v in valid_values]
         
         # Find contiguous regions of Tesla numbers
         tesla_bands = []
@@ -168,11 +175,11 @@ class LogarithmicFluxGradientMonitor:
                         'start_idx': i,
                         'end_idx': i,
                         'tesla_dr': dr,
-                        'values': [values[i]]
+                        'values': [valid_values[i]]
                     }
                 elif dr == current_band['tesla_dr'] and i == current_band['end_idx'] + 1:
                     current_band['end_idx'] = i
-                    current_band['values'].append(values[i])
+                    current_band['values'].append(valid_values[i])
                 else:
                     # Found a new Tesla value or a gap
                     if current_band['end_idx'] - current_band['start_idx'] >= 1:
@@ -183,7 +190,7 @@ class LogarithmicFluxGradientMonitor:
                         'start_idx': i,
                         'end_idx': i,
                         'tesla_dr': dr,
-                        'values': [values[i]]
+                        'values': [valid_values[i]]
                     }
             else:
                 if current_band is not None:
@@ -376,7 +383,7 @@ class LogarithmicFluxGradientMonitor:
         active_dims = sorted(dr_matrices.keys())
         
         if not active_dims:
-            self.resonance_points = {}
+            self.resonance_points = []
             return
         
         # Get the size of the smallest matrix
