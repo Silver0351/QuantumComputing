@@ -88,6 +88,7 @@ from components.dimensional_extension_tab import render_dimensional_extension_ta
 from components.dual_mapping_tab import render_dual_mapping_tab  # Dual Dimensional Mapping System
 from components.preemptive_computing_tab import render_preemptive_computing_tab  # Preemptive Fractal Computing
 from components.autonomous_systems_tab import render_autonomous_systems_tab  # AI Integration for Autonomous Systems
+from components.euler_tesla_analysis_tab import render_euler_tesla_analysis_tab  # Euler's Number and Tesla Numbers Analysis
 
 
 # Initialize session state if needed
