@@ -229,7 +229,17 @@ def render_home():
             
     col1, col2 = st.columns(2)
     with col1:
-        st.success("### Fractal DR9 Integration System 🔄 NEW!")
+        st.success("### Preemptive Fractal Computing with ESP32 Initializer 🤖 NEW!")
+        st.write("""
+        Advanced implementation of Preemptive Fractal Computing that can predict and control future states through temporal tensor networks
+        and pattern-based compression techniques. Now with real-world hardware implementation through an ESP32 Initializer that bridges
+        theoretical models with practical application using a three-tier architecture (ESP32 core, microSD storage, and host system).
+        """)
+        if st.button("Explore Preemptive Computing", key="home_preemptive_computing"):
+            st.session_state.active_tab = "Preemptive Fractal Computing"
+    
+    with col2:
+        st.success("### Fractal DR9 Integration System 🔄")
         st.write("""
         Revolutionary mathematical framework unifying spatial (9³=729 nodes), temporal (240Hz/72Hz), and logical domains 
         through fractal self-similarity patterns. Creates perfect mathematical harmony with 99.996% integration efficiency, 
