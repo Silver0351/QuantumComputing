@@ -76,6 +76,8 @@ def render_preemptive_computing_tab():
         "Temporal Buffers",
         "Energy Profile Mapping",
         "Pattern Recognition",
+        "AI Integration",
+        "Quantum-Classical Bridge",
         "Performance Metrics"
     ])
     
@@ -99,8 +101,16 @@ def render_preemptive_computing_tab():
     with tabs[4]:
         render_pattern_recognition()
     
-    # Tab 6: Performance Metrics
+    # Tab 6: AI Integration 
     with tabs[5]:
+        render_ai_integration()
+        
+    # Tab 7: Quantum-Classical Bridge
+    with tabs[6]:
+        render_quantum_classical_bridge()
+        
+    # Tab 8: Performance Metrics
+    with tabs[7]:
         render_performance_metrics()
 
 def render_system_overview():
