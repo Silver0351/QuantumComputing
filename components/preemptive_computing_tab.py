@@ -853,13 +853,17 @@ def render_temporal_buffers():
                 # Find regions where all three are positive (simplified resonance indicator)
                 resonance = ((y1 > 0) & (y2 > 0) & (y3 > 0))
                 
+                # Initialize start and end trackers
+                start = None
+                
                 # Shade resonance regions
                 for i in range(1, len(resonance)):
                     if resonance[i] and not resonance[i-1]:  # Start of resonance
                         start = t[i]
-                    elif not resonance[i] and resonance[i-1]:  # End of resonance
+                    elif not resonance[i] and resonance[i-1] and start is not None:  # End of resonance
                         end = t[i]
                         ax.axvspan(start, end, alpha=0.2, color='yellow')
+                        start = None  # Reset start
             
             # Set up plot
             ax.set_xlim(0, 10)
