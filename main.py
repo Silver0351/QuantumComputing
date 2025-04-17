@@ -724,6 +724,9 @@ def main():
         if st.sidebar.button("📊 System Metrics Dashboard", key="nav_system_metrics"):
             st.session_state.active_tab = "System Metrics Dashboard"
             st.sidebar.info("NEW! Holistic testing environment for the entire system!")
+        if st.sidebar.button("📈 Logarithmic Flux Monitor", key="nav_flux_monitor"):
+            st.session_state.active_tab = "Logarithmic Flux Monitor"
+            st.sidebar.info("NEW! Advanced state space monitoring using logarithmic flux gradients and Tesla bands!")
         if st.sidebar.button("🔄 Tandem Data Streaming", key="nav_tandem_streaming"):
             st.session_state.active_tab = "Tandem Data Streaming"
             st.sidebar.info("NEW! Perfect redundant mirroring through 3-6-9-6-3 pattern!")
@@ -970,6 +973,10 @@ def main():
         elif st.session_state.active_tab == "Preemptive Fractal Computing":
             # Render the Preemptive Fractal Computing framework
             render_preemptive_computing_tab()
+            
+        elif st.session_state.active_tab == "Logarithmic Flux Monitor":
+            # Render the Logarithmic Flux Gradient Monitor
+            render_logarithmic_flux_monitor_tab()
 
         # Removed sequence integration testing component as it's not fully compatible
 
