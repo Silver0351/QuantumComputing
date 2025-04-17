@@ -1725,7 +1725,7 @@ def render_quantum_classical_bridge():
         bridge_points = []
         
         # Create Tesla number based bridges (only connect at 3,6,9 points)
-        tesla_indices = [0, 2, 6, 8]  # Classical points with DR9 = 3,6,9
+        tesla_indices = [0, 2, 6, 7]  # Classical points with DR9 = 3,6,9
         quantum_tesla = [0, 3, 8, 11]  # Quantum points with DR9 = 3,6,9
         
         for i in tesla_indices:
