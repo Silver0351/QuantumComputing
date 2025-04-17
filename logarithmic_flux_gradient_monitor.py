@@ -451,14 +451,32 @@ class LogarithmicFluxGradientMonitor:
         if base_dim not in self.states:
             return np.array([])
             
-        base_values = self.states[base_dim]
+        # Create a fresh copy of the base values each time to ensure changes in parameters
+        # result in different fractals
+        base_values = self.states[base_dim].copy()
+        
+        # Seed the fractal with base dimension values
+        # For higher fractal levels, we'll seed with more varied starting values
+        if fractal_level > 3:
+            # Add some variation to create more complex patterns at higher levels
+            variation = np.sin(np.linspace(0, 6, len(base_values)) * fractal_level/3)
+            base_values = base_values * (1 + 0.2 * variation)
         
         # Apply the e-optimized time dilation formula recursively
         fractalized = base_values.copy()
         
+        # Scale factor increases with fractal level to create more distinct patterns
+        scale_factor = 0.1 * (1 + 0.5 * (fractal_level - 1))
+        
         for level in range(fractal_level):
             # Create a new level
             new_level = []
+            
+            # Adjust parameters based on the level and fractal depth
+            # This ensures each fractal level and fractal_level parameter produces visibly different results
+            level_ratio = (level + 1) / fractal_level
+            k_factor = 1 + 0.3 * level_ratio * fractal_level/3
+            n_factor = 1 - 0.2 * level_ratio
             
             for val in fractalized:
                 # Scale using our optimized formula: TD = e^(-k*(v_e/c)^n)
@@ -467,30 +485,39 @@ class LogarithmicFluxGradientMonitor:
                 if np.isnan(val):
                     scaled = 0.0
                 else:
-                    scaled = np.exp(-self.k_opt * (val ** self.n_opt))
+                    # Apply adjusted parameters based on fractal level
+                    k_adjusted = self.k_opt * k_factor
+                    n_adjusted = self.n_opt * n_factor
+                    scaled = np.exp(-k_adjusted * (val ** n_adjusted))
+                
+                # Oscillation amplitude increases with fractal level
+                osc_amplitude = scale_factor * (1 + 0.5 * level)
                 
                 # Generate three new values using Tesla numbers (3, 6, 9) for harmonics
                 # The sine functions create a natural oscillation through the system
                 # with periods based on Tesla numbers
                 new_values = [
-                    scaled * (1 + 0.1 * np.sin(val * 3)),  # 3-based oscillation
-                    scaled * (1 + 0.1 * np.sin(val * 6)),  # 6-based oscillation
-                    scaled * (1 + 0.1 * np.sin(val * 9))   # 9-based oscillation
+                    scaled * (1 + osc_amplitude * np.sin(val * 3 * fractal_level/3)),  # 3-based oscillation
+                    scaled * (1 + osc_amplitude * np.sin(val * 6 * fractal_level/3)),  # 6-based oscillation
+                    scaled * (1 + osc_amplitude * np.sin(val * 9 * fractal_level/3))   # 9-based oscillation
                 ]
                 
                 # Generate variant for deeper recursion levels using Euler's number
                 # and the special radius from our quantum gravity research
                 if level > 0:
                     # Use the special radius (1.202e+06) we discovered where all formulations
-                    # have Tesla digital roots
-                    special_ratio = 1.202
+                    # have Tesla digital roots - adjust it based on fractal level for variety
+                    special_ratio = 1.202 * (1 + 0.1 * (fractal_level - 3)/2)
+                    
+                    # Euler oscillation amplitude increases with fractal level
+                    euler_amplitude = 0.05 * (1 + 0.2 * fractal_level)
                     
                     # Generate additional Tesla-aligned values using e-based scaling
                     # These create a natural resonance with the quantum gravity curve
                     euler_values = [
-                        scaled * (1 + 0.05 * np.cos(val * special_ratio * 3)),
-                        scaled * (1 + 0.05 * np.cos(val * special_ratio * 6)),
-                        scaled * (1 + 0.05 * np.cos(val * special_ratio * 9))
+                        scaled * (1 + euler_amplitude * np.cos(val * special_ratio * 3 * fractal_level/3)),
+                        scaled * (1 + euler_amplitude * np.cos(val * special_ratio * 6 * fractal_level/3)),
+                        scaled * (1 + euler_amplitude * np.cos(val * special_ratio * 9 * fractal_level/3))
                     ]
                     
                     # Add these to our new values
@@ -507,7 +534,8 @@ class LogarithmicFluxGradientMonitor:
                 if np.isnan(val):
                     tesla_aligned = 0.0
                 else:
-                    tesla_aligned = np.exp(-self.k_opt * (val ** self.n_opt))
+                    # Use adjusted parameters for final filtering
+                    tesla_aligned = np.exp(-self.k_opt * k_factor * (val ** (self.n_opt * n_factor)))
                 filtered_level.append(tesla_aligned)
             
             fractalized = np.array(filtered_level)
@@ -519,8 +547,8 @@ class LogarithmicFluxGradientMonitor:
             tesla_count = sum(1 for dr in dr_values if dr in [3, 6, 9])
             tesla_percentage = tesla_count / len(dr_values) if dr_values else 0
             
-            # The recursive application of the TD = e^(-k*(v_e/c)^n) formula
-            # should naturally increase the Tesla percentage at each level
+            # Print some debug info based on the parameters
+            #print(f"Level {level}, Fractal depth {fractal_level}, Tesla: {tesla_percentage:.2%}")
         
         return fractalized
     
