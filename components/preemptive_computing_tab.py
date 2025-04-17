@@ -3639,8 +3639,7 @@ def render_pattern_recognition():
 
 def render_performance_metrics():
     """Render performance metrics section"""
-    try:
-        st.header("Performance Metrics")
+    st.header("Performance Metrics")
     
     st.markdown("""
     The Preemptive Fractal Computing framework has been thoroughly validated through comprehensive
