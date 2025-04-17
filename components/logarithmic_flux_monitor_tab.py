@@ -99,7 +99,8 @@ def render_logarithmic_flux_monitor_tab():
         "Flux Gradient Analysis",
         "Tesla Band Detection",
         "Dimensional Resonance",
-        "Fractal Extension"
+        "Fractal Extension",
+        "Fractal Convergence Framework"
     ]
     
     tabs = st.tabs(tab_options)

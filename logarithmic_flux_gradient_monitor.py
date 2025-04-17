@@ -75,6 +75,29 @@ class LogarithmicFluxGradientMonitor:
         self.c = 299792458    # Speed of light
         self.M = 5.972e24     # Earth's mass (as reference)
         
+        # Fractal Convergence Framework parameters
+        self.tesla_patterns = {
+            "standard": [3, 6, 9],    # Standard Tesla pattern
+            "symmetric": [6, 9, 6]    # Symmetric Tesla pattern
+        }
+        self.active_tesla_pattern = "standard"  # Default pattern
+        self.hohmann_transfer_enabled = False   # Hohmann transfer orbit optimization
+        self.braiding_coefficient = 0.33        # Default braiding coefficient (Tesla 3/9)
+        self.flux_tunnel_depth = 3              # Default flux tunnel recursion depth
+        self.convergence_threshold = 0.05       # Default convergence threshold (5%)
+        self.stochastic_descent_rate = 0.1      # Default learning rate for SGD
+        
+        # Fractal Convergence Framework state
+        self.fractal_convergence_state = {
+            "iteration": 0,
+            "convergence_rate": 0.0,
+            "tesla_alignment": 0.0,
+            "flux_efficiency": 0.0,
+            "hohmann_orbits": [],
+            "braided_channels": [],
+            "convergence_history": []
+        }
+        
         # Initialize with meaningful test data in each dimension
         for dim in range(1, max_dimensions + 1):
             # Generate meaningful test data
@@ -731,6 +754,623 @@ class LogarithmicFluxGradientMonitor:
         plt.colorbar(im, ax=ax)
         
         return ax
+    
+    def apply_fractal_convergence(self, dimensions=None, iterations=10):
+        """
+        Apply the Fractal Convergence Framework to optimize Tesla number alignment
+        and flux channel efficiency using stochastic gradient descent with Hohmann
+        transfer orbits and recursive braiding techniques.
+        
+        Args:
+            dimensions: List of dimensions to optimize (default: all active dimensions)
+            iterations: Number of optimization iterations to perform
+        
+        Returns:
+            Dictionary of optimization results
+        """
+        if dimensions is None:
+            dimensions = list(range(1, self.max_dimensions + 1))
+            dimensions = [d for d in dimensions if d in self.states]
+            
+        if not dimensions:
+            return {"convergence_rate": 0.0, "message": "No active dimensions to optimize"}
+            
+        # Reset convergence state
+        self.fractal_convergence_state["iteration"] = 0
+        self.fractal_convergence_state["convergence_history"] = []
+        self.fractal_convergence_state["tesla_alignment"] = 0.0
+        self.fractal_convergence_state["flux_efficiency"] = 0.0
+        self.fractal_convergence_state["hohmann_orbits"] = []
+        self.fractal_convergence_state["braided_channels"] = []
+        
+        # Get active Tesla pattern
+        tesla_pattern = self.tesla_patterns[self.active_tesla_pattern]
+        
+        # Calculate initial metrics
+        initial_tesla_ratios = []
+        for dim in dimensions:
+            ratio = self._calculate_dimension_tesla_ratio(dim)
+            initial_tesla_ratios.append(ratio)
+            
+        initial_avg_tesla_ratio = np.mean(initial_tesla_ratios) if initial_tesla_ratios else 0
+        
+        # Run optimization iterations
+        for iteration in range(iterations):
+            self.fractal_convergence_state["iteration"] = iteration + 1
+            
+            # Phase 1: Identify flux tunnels using digital root analysis
+            flux_tunnels = self._identify_flux_tunnels(dimensions)
+            
+            # Phase 2: Calculate Hohmann transfer orbits between energy states
+            hohmann_transfers = self._calculate_hohmann_transfers(dimensions, flux_tunnels)
+            
+            # Phase 3: Apply braided channel optimization with Tesla pattern guidance
+            channel_improvements = self._apply_braided_channels(dimensions, hohmann_transfers, tesla_pattern)
+            
+            # Phase 4: Update system state using stochastic gradient descent
+            convergence_metrics = self._apply_stochastic_descent(dimensions, channel_improvements)
+            
+            # Store iteration history
+            self.fractal_convergence_state["convergence_history"].append({
+                "iteration": iteration + 1,
+                "tesla_alignment": convergence_metrics["tesla_alignment"],
+                "flux_efficiency": convergence_metrics["flux_efficiency"],
+                "convergence_delta": convergence_metrics["convergence_delta"]
+            })
+            
+            # Store current metrics
+            self.fractal_convergence_state["tesla_alignment"] = convergence_metrics["tesla_alignment"]
+            self.fractal_convergence_state["flux_efficiency"] = convergence_metrics["flux_efficiency"]
+            
+            # Check for convergence
+            if convergence_metrics["convergence_delta"] < self.convergence_threshold:
+                break
+                
+        # Calculate final improvement
+        final_tesla_ratios = []
+        for dim in dimensions:
+            ratio = self._calculate_dimension_tesla_ratio(dim)
+            final_tesla_ratios.append(ratio)
+            
+        final_avg_tesla_ratio = np.mean(final_tesla_ratios) if final_tesla_ratios else 0
+        improvement = final_avg_tesla_ratio - initial_avg_tesla_ratio
+        
+        # Calculate overall convergence rate
+        convergence_rate = improvement / (iteration + 1) if iteration > 0 else 0
+        self.fractal_convergence_state["convergence_rate"] = convergence_rate
+        
+        return {
+            "initial_tesla_ratio": initial_avg_tesla_ratio,
+            "final_tesla_ratio": final_avg_tesla_ratio,
+            "improvement": improvement,
+            "iterations_used": iteration + 1,
+            "convergence_rate": convergence_rate,
+            "dimensions_optimized": len(dimensions)
+        }
+    
+    def _calculate_dimension_tesla_ratio(self, dimension):
+        """Calculate Tesla digital root ratio for a dimension."""
+        if dimension not in self.states:
+            return 0
+            
+        values = self.states[dimension]
+        valid_values = [v for v in values if v > 0 and not np.isnan(v)]
+        
+        if not valid_values:
+            return 0
+            
+        dr_values = [digital_root(int(v * 1e9)) for v in valid_values]
+        tesla_count = sum(1 for dr in dr_values if dr in [3, 6, 9])
+        
+        return tesla_count / len(dr_values) if dr_values else 0
+    
+    def _identify_flux_tunnels(self, dimensions):
+        """
+        Identify flux tunnels across dimensions using digital root analysis.
+        
+        Flux tunnels are paths of least resistance through the state space
+        where Tesla digital roots naturally cluster.
+        """
+        flux_tunnels = []
+        
+        # Create digital root matrices for all dimensions
+        dr_matrices = {}
+        for dim in dimensions:
+            if dim in self.flux_gradients:
+                matrix = self.flux_gradients[dim]
+                dr_matrix = np.zeros_like(matrix, dtype=int)
+                
+                for i in range(matrix.shape[0]):
+                    for j in range(matrix.shape[1]):
+                        if np.isnan(matrix[i, j]):
+                            dr_matrix[i, j] = 0
+                        else:
+                            dr_matrix[i, j] = digital_root(int(matrix[i, j] * 1e9))
+                
+                dr_matrices[dim] = dr_matrix
+        
+        # Find Tesla number clusters in each dimension
+        for dim in dimensions:
+            if dim not in dr_matrices:
+                continue
+                
+            matrix = dr_matrices[dim]
+            size = min(matrix.shape[0], matrix.shape[1])
+            
+            # Identify Tesla clusters (3, 6, 9)
+            for i in range(size):
+                for j in range(size):
+                    if matrix[i, j] in [3, 6, 9]:
+                        # Check surrounding points for a tunnel
+                        tunnel_points = [(i, j)]
+                        
+                        # Check neighboring points with the same Tesla DR
+                        for di in [-1, 0, 1]:
+                            for dj in [-1, 0, 1]:
+                                if di == 0 and dj == 0:
+                                    continue
+                                    
+                                ni, nj = i + di, j + dj
+                                if (0 <= ni < size and 0 <= nj < size and 
+                                    matrix[ni, nj] in [3, 6, 9]):
+                                    tunnel_points.append((ni, nj))
+                        
+                        # If we have at least 3 connected Tesla points, it's a tunnel
+                        if len(tunnel_points) >= 3:
+                            tunnel = {
+                                "dimension": dim,
+                                "points": tunnel_points,
+                                "tesla_dr": matrix[i, j],
+                                "flux_values": [float(self.flux_gradients[dim][p]) if p[0] < self.flux_gradients[dim].shape[0] and p[1] < self.flux_gradients[dim].shape[1] else 0.0 for p in tunnel_points]
+                            }
+                            flux_tunnels.append(tunnel)
+        
+        # Sort tunnels by size (larger tunnels first)
+        flux_tunnels.sort(key=lambda x: len(x["points"]), reverse=True)
+        
+        return flux_tunnels
+    
+    def _calculate_hohmann_transfers(self, dimensions, flux_tunnels):
+        """
+        Calculate Hohmann transfer orbits between energy states in the flux tunnels.
+        
+        Hohmann transfers represent the optimal energy path between two states,
+        similar to orbital transfers in space mechanics.
+        """
+        hohmann_transfers = []
+        
+        # Group tunnels by dimension
+        tunnels_by_dim = {}
+        for tunnel in flux_tunnels:
+            dim = tunnel["dimension"]
+            if dim not in tunnels_by_dim:
+                tunnels_by_dim[dim] = []
+            tunnels_by_dim[dim].append(tunnel)
+        
+        # For each dimension, calculate transfers between tunnels
+        for dim in dimensions:
+            if dim not in tunnels_by_dim or len(tunnels_by_dim[dim]) < 2:
+                continue
+                
+            tunnels = tunnels_by_dim[dim]
+            
+            for i in range(len(tunnels)):
+                for j in range(i + 1, len(tunnels)):
+                    tunnel1 = tunnels[i]
+                    tunnel2 = tunnels[j]
+                    
+                    # Calculate average flux for each tunnel
+                    avg_flux1 = np.mean(tunnel1["flux_values"]) if tunnel1["flux_values"] else 0
+                    avg_flux2 = np.mean(tunnel2["flux_values"]) if tunnel2["flux_values"] else 0
+                    
+                    # Calculate the "orbital parameters"
+                    r1 = avg_flux1 if avg_flux1 > 0 else 0.1
+                    r2 = avg_flux2 if avg_flux2 > 0 else 0.1
+                    
+                    # Calculate Hohmann transfer delta-v (energy change)
+                    # Using the rocket equation analog: Δv = sqrt(μ/r1) * (sqrt(2r2/(r1+r2)) - 1) + sqrt(μ/r2) * (1 - sqrt(2r1/(r1+r2)))
+                    # Where μ is the gravitational parameter, simplified here to 1
+                    mu = 1.0
+                    dv1 = np.sqrt(mu / r1) * (np.sqrt(2 * r2 / (r1 + r2)) - 1)
+                    dv2 = np.sqrt(mu / r2) * (1 - np.sqrt(2 * r1 / (r1 + r2)))
+                    total_dv = abs(dv1) + abs(dv2)
+                    
+                    # Calculate transfer time (in arbitrary units)
+                    transfer_time = np.pi * np.sqrt((r1 + r2)**3 / (8 * mu))
+                    
+                    # Calculate Tesla efficiency ratio
+                    tesla_ratio1 = 1.0 if tunnel1["tesla_dr"] in [3, 6, 9] else 0.0
+                    tesla_ratio2 = 1.0 if tunnel2["tesla_dr"] in [3, 6, 9] else 0.0
+                    tesla_efficiency = (tesla_ratio1 + tesla_ratio2) / 2
+                    
+                    # Create the transfer record
+                    transfer = {
+                        "dimension": dim,
+                        "source_tunnel": tunnel1,
+                        "target_tunnel": tunnel2,
+                        "delta_v": total_dv,
+                        "transfer_time": transfer_time,
+                        "tesla_efficiency": tesla_efficiency
+                    }
+                    
+                    hohmann_transfers.append(transfer)
+        
+        # Sort transfers by tesla efficiency (highest first)
+        hohmann_transfers.sort(key=lambda x: x["tesla_efficiency"], reverse=True)
+        
+        # Store in state
+        self.fractal_convergence_state["hohmann_orbits"] = hohmann_transfers
+        
+        return hohmann_transfers
+    
+    def _apply_braided_channels(self, dimensions, hohmann_transfers, tesla_pattern):
+        """
+        Apply braided channel optimization with Tesla pattern guidance.
+        
+        Braided channels interweave flux paths to maximize Tesla number alignment
+        and optimize energy flow between dimensions.
+        """
+        channel_improvements = []
+        braided_channels = []
+        
+        # Group transfers by dimension
+        transfers_by_dim = {}
+        for transfer in hohmann_transfers:
+            dim = transfer["dimension"]
+            if dim not in transfers_by_dim:
+                transfers_by_dim[dim] = []
+            transfers_by_dim[dim].append(transfer)
+        
+        # For each Tesla number in the pattern, create a braided channel
+        for tesla_number in tesla_pattern:
+            for dim in dimensions:
+                if dim not in transfers_by_dim:
+                    continue
+                    
+                transfers = transfers_by_dim[dim]
+                
+                # Find transfers with matching Tesla digital roots
+                matching_transfers = [t for t in transfers if 
+                                    t["source_tunnel"]["tesla_dr"] == tesla_number or
+                                    t["target_tunnel"]["tesla_dr"] == tesla_number]
+                
+                if not matching_transfers:
+                    continue
+                
+                # Sort by transfer efficiency
+                matching_transfers.sort(key=lambda x: x["tesla_efficiency"], reverse=True)
+                
+                # Take the top transfers to form a braid
+                braid_transfers = matching_transfers[:min(3, len(matching_transfers))]
+                
+                # Calculate the braiding coefficient
+                braid_coef = self.braiding_coefficient * tesla_number / 9.0
+                
+                # Calculate improvement potential for each transfer
+                for transfer in braid_transfers:
+                    # Improvement is proportional to Tesla efficiency and inverse to delta-v
+                    improvement = (transfer["tesla_efficiency"] * braid_coef) / (1 + transfer["delta_v"])
+                    
+                    # Scale by Tesla number resonance
+                    resonance_factor = 1.0
+                    if transfer["source_tunnel"]["tesla_dr"] == tesla_number:
+                        resonance_factor *= 1.5
+                    if transfer["target_tunnel"]["tesla_dr"] == tesla_number:
+                        resonance_factor *= 1.5
+                    
+                    improvement *= resonance_factor
+                    
+                    channel_improvements.append({
+                        "dimension": dim,
+                        "tesla_number": tesla_number,
+                        "transfer": transfer,
+                        "improvement": improvement,
+                        "resonance_factor": resonance_factor
+                    })
+                
+                # Create braided channel record
+                braided_channel = {
+                    "dimension": dim,
+                    "tesla_number": tesla_number,
+                    "transfers": braid_transfers,
+                    "braiding_coefficient": braid_coef,
+                    "total_improvement": sum(improvement["improvement"] for improvement in channel_improvements 
+                                           if improvement["dimension"] == dim and 
+                                           improvement["tesla_number"] == tesla_number)
+                }
+                
+                braided_channels.append(braided_channel)
+        
+        # Sort improvements by value (highest first)
+        channel_improvements.sort(key=lambda x: x["improvement"], reverse=True)
+        
+        # Store braided channels in state
+        self.fractal_convergence_state["braided_channels"] = braided_channels
+        
+        return channel_improvements
+    
+    def _apply_stochastic_descent(self, dimensions, channel_improvements):
+        """
+        Apply stochastic gradient descent to optimize the system state.
+        
+        This uses the calculated improvements to guide the descent
+        along paths of least resistance through the Tesla-aligned
+        flux channels.
+        """
+        if not channel_improvements:
+            return {
+                "tesla_alignment": 0.0,
+                "flux_efficiency": 0.0,
+                "convergence_delta": 0.0
+            }
+        
+        # Calculate initial metrics
+        initial_tesla_ratios = []
+        for dim in dimensions:
+            ratio = self._calculate_dimension_tesla_ratio(dim)
+            initial_tesla_ratios.append(ratio)
+            
+        initial_avg_tesla_ratio = np.mean(initial_tesla_ratios) if initial_tesla_ratios else 0
+        
+        # Apply improvements using stochastic gradient descent
+        for dim in dimensions:
+            if dim not in self.states:
+                continue
+                
+            # Get dimension-specific improvements
+            dim_improvements = [imp for imp in channel_improvements if imp["dimension"] == dim]
+            
+            if not dim_improvements:
+                continue
+                
+            # For each point in the state, calculate improvement direction
+            values = self.states[dim]
+            new_values = values.copy()
+            
+            for i in range(len(values)):
+                # Calculate the gradient (improvement direction)
+                gradient = 0.0
+                
+                # Sum contributions from all improvements
+                for improvement in dim_improvements:
+                    transfer = improvement["transfer"]
+                    tesla_number = improvement["tesla_number"]
+                    
+                    # Calculate the "attraction" to Tesla number
+                    current_dr = digital_root(int(values[i] * 1e9)) if values[i] > 0 else 0
+                    
+                    # If already at target Tesla number, maintain or strengthen
+                    if current_dr == tesla_number:
+                        gradient += 0.01 * improvement["improvement"]  # Small reinforcement
+                    else:
+                        # Attraction toward Tesla number
+                        target_value = tesla_number / 9.0  # Normalize to [0,1]
+                        current_value = values[i]
+                        
+                        # Direction toward target
+                        direction = 1 if target_value > current_value else -1
+                        
+                        # Scale by improvement factor
+                        gradient += direction * improvement["improvement"] * self.stochastic_descent_rate
+                
+                # Apply the gradient with some randomness for stochastic descent
+                noise = np.random.normal(0, 0.01)  # Small Gaussian noise
+                new_values[i] += gradient + noise
+                
+                # Ensure values stay positive
+                if new_values[i] <= 0:
+                    new_values[i] = 0.01
+            
+            # Update the state with the new values
+            self.states[dim] = new_values
+            
+            # Recalculate Tesla bands and flux gradients
+            self.detect_tesla_bands(dim)
+            self.calculate_flux_gradient(dim)
+        
+        # Calculate final metrics
+        final_tesla_ratios = []
+        for dim in dimensions:
+            ratio = self._calculate_dimension_tesla_ratio(dim)
+            final_tesla_ratios.append(ratio)
+            
+        final_avg_tesla_ratio = np.mean(final_tesla_ratios) if final_tesla_ratios else 0
+        
+        # Calculate flux efficiency from gradients
+        flux_efficiencies = []
+        for dim in dimensions:
+            if dim in self.flux_gradients:
+                # Efficiency is the proportion of gradient values that have Tesla digital roots
+                flat_values = self.flux_gradients[dim].flatten()
+                valid_values = [v for v in flat_values if v > 0 and not np.isnan(v)]
+                
+                if valid_values:
+                    dr_values = [digital_root(int(v * 1e9)) for v in valid_values]
+                    tesla_count = sum(1 for dr in dr_values if dr in [3, 6, 9])
+                    efficiency = tesla_count / len(dr_values)
+                    flux_efficiencies.append(efficiency)
+        
+        flux_efficiency = np.mean(flux_efficiencies) if flux_efficiencies else 0
+        
+        # Calculate improvement (convergence delta)
+        tesla_improvement = final_avg_tesla_ratio - initial_avg_tesla_ratio
+        
+        return {
+            "tesla_alignment": final_avg_tesla_ratio,
+            "flux_efficiency": flux_efficiency,
+            "convergence_delta": abs(tesla_improvement)
+        }
+        
+    def visualize_fractal_convergence(self, dimensions=None):
+        """
+        Visualize the fractal convergence framework optimization results.
+        
+        Args:
+            dimensions: List of dimensions to visualize (default: optimized dimensions)
+            
+        Returns:
+            Matplotlib figure with the visualization
+        """
+        # Create figure with subplots
+        fig = plt.figure(figsize=(15, 12))
+        
+        # Create a 2x2 grid for visualizations
+        gs = fig.add_gridspec(2, 2)
+        
+        # 1. Convergence History Plot (top left)
+        ax1 = fig.add_subplot(gs[0, 0])
+        history = self.fractal_convergence_state["convergence_history"]
+        
+        if history:
+            iterations = [entry["iteration"] for entry in history]
+            tesla_alignments = [entry["tesla_alignment"] for entry in history]
+            flux_efficiencies = [entry["flux_efficiency"] for entry in history]
+            
+            ax1.plot(iterations, tesla_alignments, 'r-', label='Tesla Alignment')
+            ax1.plot(iterations, flux_efficiencies, 'b--', label='Flux Efficiency')
+            ax1.set_xlabel('Iteration')
+            ax1.set_ylabel('Metric Value')
+            ax1.set_title('Convergence History')
+            ax1.legend()
+            ax1.grid(True, alpha=0.3)
+        else:
+            ax1.text(0.5, 0.5, 'No convergence history available', 
+                   ha='center', va='center', fontsize=12)
+            ax1.set_title('Convergence History')
+        
+        # 2. Braided Channels Visualization (top right)
+        ax2 = fig.add_subplot(gs[0, 1])
+        braided_channels = self.fractal_convergence_state["braided_channels"]
+        
+        if braided_channels:
+            # Group channels by dimension
+            channels_by_dim = {}
+            for channel in braided_channels:
+                dim = channel["dimension"]
+                if dim not in channels_by_dim:
+                    channels_by_dim[dim] = []
+                channels_by_dim[dim].append(channel)
+            
+            # Create a bar chart of improvements by dimension and Tesla number
+            dims = sorted(channels_by_dim.keys())
+            tesla_numbers = self.tesla_patterns[self.active_tesla_pattern]
+            
+            # Set up bar positions
+            bar_width = 0.2
+            index = np.arange(len(dims))
+            
+            # Plot one bar group for each Tesla number
+            for i, tesla_number in enumerate(tesla_numbers):
+                improvements = []
+                
+                for dim in dims:
+                    # Find channel for this dimension and Tesla number
+                    matching_channels = [c for c in channels_by_dim[dim] 
+                                       if c["tesla_number"] == tesla_number]
+                    
+                    if matching_channels:
+                        improvements.append(matching_channels[0]["total_improvement"])
+                    else:
+                        improvements.append(0)
+                
+                ax2.bar(index + i*bar_width, improvements, bar_width,
+                        label=f'Tesla {tesla_number}')
+            
+            ax2.set_xlabel('Dimension')
+            ax2.set_ylabel('Improvement')
+            ax2.set_title('Braided Channel Improvements')
+            ax2.set_xticks(index + bar_width)
+            ax2.set_xticklabels([f'Dim {d}' for d in dims])
+            ax2.legend()
+        else:
+            ax2.text(0.5, 0.5, 'No braided channels available', 
+                   ha='center', va='center', fontsize=12)
+            ax2.set_title('Braided Channel Improvements')
+        
+        # 3. Hohmann Transfer Orbits (bottom left)
+        ax3 = fig.add_subplot(gs[1, 0])
+        hohmann_orbits = self.fractal_convergence_state["hohmann_orbits"]
+        
+        if hohmann_orbits and len(hohmann_orbits) > 0:
+            # Plot Hohmann transfer orbits as a scatter plot
+            # X-axis: transfer time, Y-axis: delta-v, color: Tesla efficiency
+            times = [orbit["transfer_time"] for orbit in hohmann_orbits]
+            deltas = [orbit["delta_v"] for orbit in hohmann_orbits]
+            efficiencies = [orbit["tesla_efficiency"] for orbit in hohmann_orbits]
+            
+            scatter = ax3.scatter(times, deltas, c=efficiencies, cmap='plasma', 
+                              s=100, alpha=0.7)
+            
+            # Add dimension labels
+            for i, orbit in enumerate(hohmann_orbits):
+                ax3.annotate(f'D{orbit["dimension"]}', 
+                           (times[i], deltas[i]),
+                           xytext=(5, 5),
+                           textcoords='offset points')
+            
+            ax3.set_xlabel('Transfer Time')
+            ax3.set_ylabel('Delta-V (Energy Change)')
+            ax3.set_title('Hohmann Transfer Orbits')
+            
+            cbar = plt.colorbar(scatter, ax=ax3)
+            cbar.set_label('Tesla Efficiency')
+            
+            ax3.grid(True, alpha=0.3)
+        else:
+            ax3.text(0.5, 0.5, 'No Hohmann transfers available', 
+                   ha='center', va='center', fontsize=12)
+            ax3.set_title('Hohmann Transfer Orbits')
+        
+        # 4. System Metrics (bottom right)
+        ax4 = fig.add_subplot(gs[1, 1])
+        
+        # Create a metrics summary
+        metrics = [
+            f'Tesla Pattern: {self.active_tesla_pattern.capitalize()} ({", ".join(map(str, self.tesla_patterns[self.active_tesla_pattern]))})',
+            f'Braiding Coefficient: {self.braiding_coefficient:.3f}',
+            f'Flux Tunnel Depth: {self.flux_tunnel_depth}',
+            f'Convergence Threshold: {self.convergence_threshold:.3f}',
+            f'Stochastic Descent Rate: {self.stochastic_descent_rate:.3f}',
+            f'Final Tesla Alignment: {self.fractal_convergence_state["tesla_alignment"]:.3f}',
+            f'Flux Efficiency: {self.fractal_convergence_state["flux_efficiency"]:.3f}',
+            f'Total Iterations: {self.fractal_convergence_state["iteration"]}',
+            f'Convergence Rate: {self.fractal_convergence_state["convergence_rate"]:.5f}',
+            f'Hohmann Transfers: {len(self.fractal_convergence_state["hohmann_orbits"])}',
+            f'Braided Channels: {len(self.fractal_convergence_state["braided_channels"])}'
+        ]
+        
+        # Remove axes
+        ax4.axis('off')
+        
+        # Create a text box
+        ax4.text(0.05, 0.95, 'Fractal Convergence Framework', fontsize=14, fontweight='bold',
+               transform=ax4.transAxes, va='top')
+        
+        # Add metrics text
+        y_pos = 0.85
+        for metric in metrics:
+            ax4.text(0.05, y_pos, metric, fontsize=11, transform=ax4.transAxes, va='top')
+            y_pos -= 0.07
+        
+        # Add a recommendation
+        recommendation = "System Status: "
+        if self.fractal_convergence_state["tesla_alignment"] > 0.8:
+            recommendation += "Optimized (High Tesla Alignment)"
+        elif self.fractal_convergence_state["tesla_alignment"] > 0.5:
+            recommendation += "Partially Optimized"
+        else:
+            recommendation += "Requires Further Optimization"
+            
+        ax4.text(0.05, 0.1, recommendation, fontsize=12, fontweight='bold',
+               transform=ax4.transAxes, va='top', color='blue')
+        
+        # Add title
+        fig.suptitle('Fractal Convergence Framework Analysis', fontsize=16, fontweight='bold')
+        
+        # Adjust layout
+        plt.tight_layout(rect=[0, 0, 1, 0.95])
+        
+        return fig
     
     def visualize_3d_gradients(self, dimensions=None):
         """
