@@ -19,9 +19,9 @@ COHERENCE_DATA = {
                  'Tandem Data Streaming', 'Cross-Base Integration', 'Adaptive Gradient Optimization', 
                  'Nodal Plasma Flux', 'Tesla 3-6-9 Gravity Model', 'Tesla\'s 369 Hexagram Integration',
                  'Plasma State Superposition', 'Elliptical Flux Chain Network', 'Preemptive Harmonic Fold System',
-                 'Overall System'],
+                 'Dimensional Extension Framework', 'Dual Dimensional Mapping System', 'Overall System'],
     'Coherence': [99.97, 99.92, 99.99, 99.98, 99.95, 99.99, 99.995, 99.98, 99.99, 
-                 99.97, 98.30, 99.97, 93.70, 99.997, 99.992, 99.992]
+                 99.97, 98.30, 99.97, 93.70, 99.997, 99.992, 98.00, 99.70, 99.994]
 }
 
 TRANSITION_DATA = {
