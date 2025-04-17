@@ -835,15 +835,16 @@ class LogarithmicFluxGradientMonitor:
         final_avg_tesla_ratio = np.mean(final_tesla_ratios) if final_tesla_ratios else 0
         improvement = final_avg_tesla_ratio - initial_avg_tesla_ratio
         
-        # Calculate overall convergence rate
-        convergence_rate = improvement / (iteration + 1) if iteration > 0 else 0
+        # Calculate iteration count and convergence rate
+        iterations_used = self.fractal_convergence_state["iteration"]
+        convergence_rate = improvement / iterations_used if iterations_used > 0 else 0
         self.fractal_convergence_state["convergence_rate"] = convergence_rate
         
         return {
             "initial_tesla_ratio": initial_avg_tesla_ratio,
             "final_tesla_ratio": final_avg_tesla_ratio,
             "improvement": improvement,
-            "iterations_used": iteration + 1,
+            "iterations_used": iterations_used,
             "convergence_rate": convergence_rate,
             "dimensions_optimized": len(dimensions)
         }
