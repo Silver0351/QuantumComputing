@@ -3403,7 +3403,6 @@ def render_pattern_recognition():
             # Color and title
             color = 'red'
             title = "Chaotic Transition Pattern - Unpredictable Changes"
-            warning_mark = len(t) // 2 - warning_time * (len(t) // 20)
             
         else:  # Harmonization
             # Harmonization with frequencies aligning over time
@@ -3448,6 +3447,11 @@ def render_pattern_recognition():
         
         # Add prediction marker for chaotic transition
         if pattern_type == "Chaotic Transition" and confidence > 70:
+            # Define warning mark position based on warning_time
+            warning_mark = len(t) // 2 - warning_time * (len(t) // 20)
+            # Ensure warning_mark is in valid range
+            warning_mark = max(0, min(warning_mark, len(t)-1))
+            
             ax1.axvline(x=t[warning_mark], color='red', linestyle='--', alpha=0.7)
             ax1.text(t[warning_mark], ax1.get_ylim()[1]*0.9, f"Warning\n{warning_time} cycles early", 
                     color='red', ha='right')
