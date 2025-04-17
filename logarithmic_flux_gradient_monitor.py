@@ -55,7 +55,7 @@ class LogarithmicFluxGradientMonitor:
         self.states = {}
         self.tesla_bands = {}
         self.flux_gradients = {}
-        self.resonance_points = {}
+        self.resonance_points = []
         
         # Optimal parameters from our quantum gravity research
         self.k_opt = 0.100000  # From our analysis
@@ -75,12 +75,30 @@ class LogarithmicFluxGradientMonitor:
         self.c = 299792458    # Speed of light
         self.M = 5.972e24     # Earth's mass (as reference)
         
-        # Initialize with default state in each dimension
+        # Initialize with meaningful test data in each dimension
         for dim in range(1, max_dimensions + 1):
-            self.states[dim] = np.zeros(10)  # 10 nodes per dimension initially
+            # Generate meaningful test data
+            size = 10 + dim  # Different size for each dimension
+            x = np.linspace(0, 10, size)
+            
+            # Mix sine waves with Tesla frequencies (3, 6, 9)
+            values = (
+                0.3 * np.sin(3 * x + dim) + 
+                0.5 * np.sin(6 * x + 2*dim) + 
+                0.2 * np.sin(9 * x + 3*dim)
+            )
+            
+            # Apply logarithmic scaling
+            values = np.exp(values) - 0.5
+            
+            self.states[dim] = values
             self.tesla_bands[dim] = []
-            self.flux_gradients[dim] = np.zeros((10, 10))
+            self.flux_gradients[dim] = np.zeros((size, size))
             self.dimension_history[dim] = []
+            
+            # Initialize flux gradients and Tesla bands
+            self.calculate_flux_gradient(dim)
+            self.detect_tesla_bands(dim)
     
     def calculate_escape_velocity(self, r):
         """Calculate escape velocity based on our quantum gravity curve."""
