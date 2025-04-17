@@ -85,6 +85,7 @@ from toroidal_logic_test_tab import show_toroidal_logic_test_tab  # Toroidal Log
 from components.adaptive_logic_routing import render_adaptive_logic_routing  # Adaptive Logic Routing with DR9 Alignment
 from components.fractal_dr9_integration import render_fractal_dr9_integration  # Fractal DR9 Integration Framework
 from components.dimensional_extension_tab import render_dimensional_extension_tab  # Dimensional Extension Framework
+from components.dual_mapping_tab import render_dual_mapping_tab  # Dual Dimensional Mapping System
 
 
 # Initialize session state if needed
@@ -648,6 +649,10 @@ def main():
         if st.sidebar.button("🔄 Dimensional Extension", key="nav_dim_extension"):
             st.session_state.active_tab = "Dimensional Extension"
             st.sidebar.info("NEW! Explore infinite dimensions using Klein quartic fish-eye topology!")
+            
+        if st.sidebar.button("🧩 Dual Dimensional Mapping", key="nav_dual_mapping"):
+            st.session_state.active_tab = "Dual Dimensional Mapping"
+            st.sidebar.info("NEW! Explore Tesla 369 & 696 dual mapping patterns for enhanced fractal formation!")
             st.sidebar.info("NEW! Enhanced Tesla Pathway framework with spatial-temporal mapping through 9³ structure!")
             
         if st.sidebar.button("🎵 Nested Frequency Stabilizer", key="nav_nested_frequency"):
