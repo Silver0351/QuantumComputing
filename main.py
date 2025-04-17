@@ -89,6 +89,7 @@ from components.dual_mapping_tab import render_dual_mapping_tab  # Dual Dimensio
 from components.preemptive_computing_tab import render_preemptive_computing_tab  # Preemptive Fractal Computing
 from components.autonomous_systems_tab import render_autonomous_systems_tab  # AI Integration for Autonomous Systems
 from components.euler_tesla_analysis_tab import render_euler_tesla_analysis_tab  # Euler's Number and Tesla Numbers Analysis
+from components.logarithmic_flux_monitor_tab import render_logarithmic_flux_monitor_tab  # Logarithmic Flux Gradient Monitor
 
 
 # Initialize session state if needed
