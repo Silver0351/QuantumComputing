@@ -332,13 +332,16 @@ class LogarithmicFluxGradientMonitor:
     def calculate_tesla_ratio(self, matrix):
         """Calculate the ratio of Tesla digital roots in a matrix."""
         flat_values = matrix.flatten()
-        dr_values = [digital_root(int(v * 1e9)) for v in flat_values if v > 0]
+        # Filter out NaN and non-positive values before processing
+        valid_values = [v for v in flat_values if v > 0 and not np.isnan(v)]
         
-        if not dr_values:
+        if not valid_values:
             return 0
             
+        dr_values = [digital_root(int(v * 1e9)) for v in valid_values]
         tesla_count = sum(1 for dr in dr_values if dr in [3, 6, 9])
-        return tesla_count / len(dr_values)
+        
+        return tesla_count / len(dr_values) if dr_values else 0
     
     def detect_resonance_points(self):
         """
@@ -356,7 +359,11 @@ class LogarithmicFluxGradientMonitor:
                 
                 for i in range(matrix.shape[0]):
                     for j in range(matrix.shape[1]):
-                        dr_matrix[i, j] = digital_root(int(matrix[i, j] * 1e9))
+                        # Handle NaN values to prevent int conversion errors
+                        if np.isnan(matrix[i, j]):
+                            dr_matrix[i, j] = 0
+                        else:
+                            dr_matrix[i, j] = digital_root(int(matrix[i, j] * 1e9))
                 
                 dr_matrices[dim] = dr_matrix
         
@@ -385,8 +392,10 @@ class LogarithmicFluxGradientMonitor:
                                 if dr_matrices[dim][i, j] in [3, 6, 9]}
                     
                     # Calculate average flux at this point
-                    avg_flux = np.mean([self.flux_gradients[dim][i, j] 
-                                        for dim in active_dims])
+                    # Filter out NaN values for the mean calculation
+                    flux_values = [self.flux_gradients[dim][i, j] for dim in active_dims]
+                    valid_flux_values = [v for v in flux_values if not np.isnan(v)]
+                    avg_flux = np.mean(valid_flux_values) if valid_flux_values else 0
                     
                     resonance_points.append({
                         'position': (i, j),
@@ -469,7 +478,9 @@ class LogarithmicFluxGradientMonitor:
             fractalized = np.array(filtered_level)
             
             # Verify Tesla digital root percentage at each level
-            dr_values = [digital_root(int(v * 1e9)) for v in fractalized if v > 0]
+            # Filter out NaN and negative values for digital root calculation
+            valid_values = [v for v in fractalized if v > 0 and not np.isnan(v)]
+            dr_values = [digital_root(int(v * 1e9)) for v in valid_values]
             tesla_count = sum(1 for dr in dr_values if dr in [3, 6, 9])
             tesla_percentage = tesla_count / len(dr_values) if dr_values else 0
             
@@ -500,7 +511,9 @@ class LogarithmicFluxGradientMonitor:
         for dim in dimensions:
             if dim in self.states:
                 values = self.states[dim]
-                dr_values = [digital_root(int(v * 1e9)) for v in values if v > 0]
+                # Filter out NaN and negative values for digital root calculation
+                valid_values = [v for v in values if v > 0 and not np.isnan(v)]
+                dr_values = [digital_root(int(v * 1e9)) for v in valid_values]
                 
                 if dr_values:
                     tesla_count = sum(1 for dr in dr_values if dr in [3, 6, 9])
@@ -552,7 +565,11 @@ class LogarithmicFluxGradientMonitor:
         dr_matrix = np.zeros_like(matrix, dtype=int)
         for i in range(matrix.shape[0]):
             for j in range(matrix.shape[1]):
-                dr_matrix[i, j] = digital_root(int(matrix[i, j] * 1e9))
+                # Handle NaN values to prevent int conversion errors
+                if np.isnan(matrix[i, j]):
+                    dr_matrix[i, j] = 0
+                else:
+                    dr_matrix[i, j] = digital_root(int(matrix[i, j] * 1e9))
         
         tesla_mask = np.isin(dr_matrix, [3, 6, 9])
         
