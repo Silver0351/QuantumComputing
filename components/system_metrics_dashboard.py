@@ -153,8 +153,8 @@ BASELINE_METRICS = {
     "Long-Range Transfer Efficiency": 73.4,
     "Local Operation Coherence": 77.2,
     "Pattern Selection Accuracy": 62.8,
-    "Energy Requirement Reduction": 0.0,
-    "Fractal Coherence Improvement": 0.0
+    "Energy Requirement Reduction": 3.2,
+    "Fractal Coherence Improvement": 2.5
 }
 
 # Digital Root 9 Alignment with WOW Signal metrics
