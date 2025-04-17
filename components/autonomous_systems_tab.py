@@ -790,17 +790,17 @@ def render_human_machine_section():
     # Interactive elements
     st.subheader("Implementation Timeline")
     
-    # Timeline data with proper dates
+    # Timeline data with proper dates (Jan 2025 - Mar 2026)
     timeline_data = pd.DataFrame([
-        {"Phase": "Phase 1", "Task": "Core Framework Development", "Start": "2024-01", "End": "2024-03", "Complete": 100},
-        {"Phase": "Phase 1", "Task": "Mathematical Model Validation", "Start": "2024-02", "End": "2024-04", "Complete": 100},
-        {"Phase": "Phase 1", "Task": "Interface Design Principles", "Start": "2024-03", "End": "2024-05", "Complete": 90},
-        {"Phase": "Phase 2", "Task": "Simulator Integration", "Start": "2024-04", "End": "2024-07", "Complete": 75},
-        {"Phase": "Phase 2", "Task": "Feedback System Development", "Start": "2024-05", "End": "2024-08", "Complete": 60},
-        {"Phase": "Phase 2", "Task": "Training Protocol Design", "Start": "2024-06", "End": "2024-09", "Complete": 40},
-        {"Phase": "Phase 3", "Task": "Hardware Integration", "Start": "2024-08", "End": "2024-11", "Complete": 25},
-        {"Phase": "Phase 3", "Task": "Field Testing", "Start": "2024-10", "End": "2025-01", "Complete": 10},
-        {"Phase": "Phase 3", "Task": "Production Implementation", "Start": "2024-12", "End": "2025-04", "Complete": 0}
+        {"Phase": "Phase 1", "Task": "Core Framework Development", "Start": "2025-01", "End": "2025-03", "Complete": 100},
+        {"Phase": "Phase 1", "Task": "Mathematical Model Validation", "Start": "2025-02", "End": "2025-04", "Complete": 100},
+        {"Phase": "Phase 1", "Task": "Interface Design Principles", "Start": "2025-03", "End": "2025-05", "Complete": 90},
+        {"Phase": "Phase 2", "Task": "Simulator Integration", "Start": "2025-04", "End": "2025-07", "Complete": 75},
+        {"Phase": "Phase 2", "Task": "Feedback System Development", "Start": "2025-05", "End": "2025-08", "Complete": 60},
+        {"Phase": "Phase 2", "Task": "Training Protocol Design", "Start": "2025-06", "End": "2025-09", "Complete": 40},
+        {"Phase": "Phase 3", "Task": "Hardware Integration", "Start": "2025-08", "End": "2025-11", "Complete": 25},
+        {"Phase": "Phase 3", "Task": "Field Testing", "Start": "2025-10", "End": "2026-01", "Complete": 10},
+        {"Phase": "Phase 3", "Task": "Production Implementation", "Start": "2025-12", "End": "2026-03", "Complete": 0}
     ])
     
     # Create figure
