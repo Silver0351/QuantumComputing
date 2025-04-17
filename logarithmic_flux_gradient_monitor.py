@@ -1222,7 +1222,7 @@ class LogarithmicFluxGradientMonitor:
         ax1 = fig.add_subplot(gs[0, 0])
         history = self.fractal_convergence_state["convergence_history"]
         
-        if history:
+        if history and len(history) > 0:
             iterations = [entry["iteration"] for entry in history]
             tesla_alignments = [entry["tesla_alignment"] for entry in history]
             flux_efficiencies = [entry["flux_efficiency"] for entry in history]
@@ -1235,15 +1235,26 @@ class LogarithmicFluxGradientMonitor:
             ax1.legend()
             ax1.grid(True, alpha=0.3)
         else:
-            ax1.text(0.5, 0.5, 'No convergence history available', 
-                   ha='center', va='center', fontsize=12)
-            ax1.set_title('Convergence History')
+            # Create sample data for visualization
+            sample_x = np.linspace(0.95, 1.05, 5)
+            sample_y1 = 0.05 * np.sin(10 * sample_x) + 0.6  # Tesla Alignment
+            sample_y2 = 0.03 * np.cos(8 * sample_x) + 0.5   # Flux Efficiency
+            
+            ax1.plot(sample_x, sample_y1, 'r-', label='Tesla Alignment (Sample)')
+            ax1.plot(sample_x, sample_y2, 'b--', label='Flux Efficiency (Sample)')
+            ax1.set_xlabel('Iteration')
+            ax1.set_ylabel('Metric Value')
+            ax1.set_title('Convergence History (Demonstration)')
+            ax1.legend()
+            ax1.grid(True, alpha=0.3)
+            ax1.text(1.0, 0.5, 'Execute optimization to see real data', 
+                   ha='center', va='center', fontsize=10, alpha=0.7, rotation=45)
         
         # 2. Braided Channels Visualization (top right)
         ax2 = fig.add_subplot(gs[0, 1])
         braided_channels = self.fractal_convergence_state["braided_channels"]
         
-        if braided_channels:
+        if braided_channels and len(braided_channels) > 0:
             # Group channels by dimension
             channels_by_dim = {}
             for channel in braided_channels:
@@ -1284,9 +1295,30 @@ class LogarithmicFluxGradientMonitor:
             ax2.set_xticklabels([f'Dim {d}' for d in dims])
             ax2.legend()
         else:
-            ax2.text(0.5, 0.5, 'No braided channels available', 
-                   ha='center', va='center', fontsize=12)
-            ax2.set_title('Braided Channel Improvements')
+            # Create sample data for visualization
+            tesla_numbers = self.tesla_patterns[self.active_tesla_pattern]
+            sample_dims = dimensions[:3] if dimensions else [1, 2, 3]
+            
+            # Set up bar positions
+            bar_width = 0.2
+            index = np.arange(len(sample_dims))
+            
+            # Generate sample improvements for each Tesla number
+            for i, tesla_number in enumerate(tesla_numbers):
+                # Create some random improvements that follow Tesla number patterns
+                improvements = [0.1 * tesla_number * (d % tesla_number + 1) / 10 for d in sample_dims]
+                
+                ax2.bar(index + i*bar_width, improvements, bar_width,
+                        label=f'Tesla {tesla_number} (Sample)')
+            
+            ax2.set_xlabel('Dimension')
+            ax2.set_ylabel('Improvement')
+            ax2.set_title('Braided Channel Improvements (Demonstration)')
+            ax2.set_xticks(index + bar_width)
+            ax2.set_xticklabels([f'Dim {d}' for d in sample_dims])
+            ax2.legend()
+            ax2.text(np.mean(index), 0.05, 'Execute optimization to see real braided channels', 
+                   ha='center', va='center', fontsize=10, alpha=0.7)
         
         # 3. Hohmann Transfer Orbits (bottom left)
         ax3 = fig.add_subplot(gs[1, 0])
@@ -1318,9 +1350,36 @@ class LogarithmicFluxGradientMonitor:
             
             ax3.grid(True, alpha=0.3)
         else:
-            ax3.text(0.5, 0.5, 'No Hohmann transfers available', 
-                   ha='center', va='center', fontsize=12)
-            ax3.set_title('Hohmann Transfer Orbits')
+            # Create sample Hohmann transfer orbits
+            sample_dims = dimensions[:5] if dimensions else [1, 2, 3, 4, 5]
+            tesla_numbers = self.tesla_patterns[self.active_tesla_pattern]
+            
+            # Generate sample transfer times, delta-v values and efficiencies
+            sample_times = [3 + d * 0.5 for d in sample_dims]
+            sample_deltas = [0.2 + 0.05 * d for d in sample_dims]
+            sample_efficiencies = [0.5 + 0.1 * (d % 3) for d in sample_dims]
+            
+            scatter = ax3.scatter(sample_times, sample_deltas, c=sample_efficiencies, 
+                               cmap='plasma', s=100, alpha=0.7)
+            
+            # Add dimension labels
+            for i, dim in enumerate(sample_dims):
+                ax3.annotate(f'D{dim}', 
+                           (sample_times[i], sample_deltas[i]),
+                           xytext=(5, 5),
+                           textcoords='offset points')
+            
+            ax3.set_xlabel('Transfer Time')
+            ax3.set_ylabel('Delta-V (Energy Change)')
+            ax3.set_title('Hohmann Transfer Orbits (Demonstration)')
+            
+            cbar = plt.colorbar(scatter, ax=ax3)
+            cbar.set_label('Tesla Efficiency')
+            
+            ax3.grid(True, alpha=0.3)
+            ax3.text(np.mean(sample_times), np.mean(sample_deltas), 
+                   'Execute optimization to see real Hohmann transfers', 
+                   ha='center', va='center', fontsize=10, alpha=0.7, rotation=25)
         
         # 4. System Metrics (bottom right)
         ax4 = fig.add_subplot(gs[1, 1])
