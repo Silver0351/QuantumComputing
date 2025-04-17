@@ -567,8 +567,8 @@ class DualMappingIntegration:
             ("Fractal\nFormation?", 0.5, 0.6, "lightgreen"),
             ("Logic\nCoefficient?", 0.5, 0.45, "lightgreen"),
             ("369 Mapping", 0.2, 0.3, "lightsalmon"),
-            ("696 Mapping", 0.5, 0.3, "lightorange"),
-            ("Hybrid Mapping", 0.8, 0.3, "lightpurple"),
+            ("696 Mapping", 0.5, 0.3, "bisque"),  # Changed from 'lightorange' to 'bisque'
+            ("Hybrid Mapping", 0.8, 0.3, "plum"),  # Changed from 'lightpurple' to 'plum'
             ("Klein Quartic\nIntegration", 0.5, 0.15, "gold")
         ]
         
