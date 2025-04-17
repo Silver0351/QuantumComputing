@@ -74,6 +74,20 @@ METRICS_CATEGORIES = {
         "Dual-Pattern Resonance",
         "Energy Flow",
         "Resonant Amplification Factor"
+    ],
+    "Dimensional Extension Metrics": [
+        "Mathematical Integrity Preservation",
+        "Pattern Compression Ratio",
+        "Hohmann Transfer Efficiency",
+        "Dimensional Braiding Coherence",
+        "Klein Quartic Topology Fidelity"
+    ],
+    "Dual Mapping Metrics": [
+        "Long-Range Transfer Efficiency",
+        "Local Operation Coherence",
+        "Pattern Selection Accuracy",
+        "Energy Requirement Reduction",
+        "Fractal Coherence Improvement"
     ]
 }
 
