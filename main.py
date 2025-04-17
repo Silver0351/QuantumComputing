@@ -87,6 +87,7 @@ from components.fractal_dr9_integration import render_fractal_dr9_integration  #
 from components.dimensional_extension_tab import render_dimensional_extension_tab  # Dimensional Extension Framework
 from components.dual_mapping_tab import render_dual_mapping_tab  # Dual Dimensional Mapping System
 from components.preemptive_computing_tab import render_preemptive_computing_tab  # Preemptive Fractal Computing
+from components.autonomous_systems_tab import render_autonomous_systems_tab  # AI Integration for Autonomous Systems
 
 
 # Initialize session state if needed
@@ -229,7 +230,16 @@ def render_home():
             
     col1, col2 = st.columns(2)
     with col1:
-        st.success("### Preemptive Fractal Computing with ESP32 Initializer 🤖 NEW!")
+        st.success("### Autonomous Systems Integration 🚗 ✈️ NEW!")
+        st.write("""
+        Revolutionary application of our quantum mathematical framework to autonomous systems including self-driving vehicles,
+        flight systems, and human-machine interfaces. Features multi-tier AI architecture with specialized serial agents, 
+        adaptive feedback control, and training systems that enhance both autonomous operation and human skill development.
+        """)
+        if st.button("Explore Autonomous Systems", key="home_autonomous_systems"):
+            st.session_state.active_tab = "Autonomous Systems"
+
+        st.success("### Preemptive Fractal Computing with ESP32 Initializer 🤖")
         st.write("""
         Advanced implementation of Preemptive Fractal Computing that can predict and control future states through temporal tensor networks
         and pattern-based compression techniques. Now with real-world hardware implementation through an ESP32 Initializer that bridges
@@ -743,6 +753,9 @@ def main():
             st.session_state.active_tab = "Triple Hybrid Engine"
         if st.sidebar.button("🛸 UFO Design", key="nav_ufo"):
             st.session_state.active_tab = "UFO Design"
+        if st.sidebar.button("🚗 ✈️ Autonomous Systems", key="nav_autonomous_systems"):
+            st.session_state.active_tab = "Autonomous Systems"
+            st.sidebar.info("NEW! AI integration for self-driving, flight, and training systems")
         if st.sidebar.button("🚀 Engine Performance", key="nav_engine_perf"):
             st.session_state.active_tab = "Engine Performance"
         if st.sidebar.button("🛣️ Development Roadmap", key="nav_roadmap"):
@@ -819,6 +832,8 @@ def main():
             render_tonal_binary_visualizer()
         elif st.session_state.active_tab == "UFO Design":
             render_ufo_design()
+        elif st.session_state.active_tab == "Autonomous Systems":
+            render_autonomous_systems_tab()
         elif st.session_state.active_tab == "Engine Performance":
             render_engine_performance_metrics()
         elif st.session_state.active_tab == "State Space Monitor":
