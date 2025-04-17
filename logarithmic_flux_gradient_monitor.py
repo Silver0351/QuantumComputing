@@ -275,7 +275,9 @@ class LogarithmicFluxGradientMonitor:
             
             # Apply TD = e^(-k*(v_e/c)^n) formula for optimal Tesla alignment
             # This creates a system where flux gradients naturally gravitate toward Tesla digital roots
-            normalized_gradients = np.exp(-self.k_opt * (normalized_values ** self.n_opt))
+            # Replace any NaN values with 0 before power operation
+            normalized_values_clean = np.nan_to_num(normalized_values, nan=0.0)
+            normalized_gradients = np.exp(-self.k_opt * (normalized_values_clean ** self.n_opt))
             
             # Check Tesla alignment percentage as verification
             flat_gradients = normalized_gradients.flatten()
@@ -297,7 +299,7 @@ class LogarithmicFluxGradientMonitor:
                         test_n = self.n_opt * n_adj
                         
                         # Calculate with adjusted parameters
-                        test_gradients = np.exp(-test_k * (normalized_values ** test_n))
+                        test_gradients = np.exp(-test_k * (normalized_values_clean ** test_n))
                         
                         # Check Tesla alignment
                         test_drs = [digital_root(int(v * 1e9)) for v in test_gradients.flatten() if v > 0]
@@ -316,7 +318,7 @@ class LogarithmicFluxGradientMonitor:
                     self.n_opt = 0.9 * self.n_opt + 0.1 * best_n
                     
                     # Recalculate with new parameters
-                    normalized_gradients = np.exp(-self.k_opt * (normalized_values ** self.n_opt))
+                    normalized_gradients = np.exp(-self.k_opt * (normalized_values_clean ** self.n_opt))
         
         self.flux_gradients[dimension] = normalized_gradients
         
@@ -436,7 +438,11 @@ class LogarithmicFluxGradientMonitor:
             for val in fractalized:
                 # Scale using our optimized formula: TD = e^(-k*(v_e/c)^n)
                 # This ensures optimal Tesla digital root alignment in our fractal dimension
-                scaled = np.exp(-self.k_opt * (val ** self.n_opt))
+                # Handle NaN values to prevent power operation errors
+                if np.isnan(val):
+                    scaled = 0.0
+                else:
+                    scaled = np.exp(-self.k_opt * (val ** self.n_opt))
                 
                 # Generate three new values using Tesla numbers (3, 6, 9) for harmonics
                 # The sine functions create a natural oscillation through the system
@@ -472,7 +478,11 @@ class LogarithmicFluxGradientMonitor:
             filtered_level = []
             for val in new_level:
                 # Apply our optimal formula directly to boost Tesla alignment
-                tesla_aligned = np.exp(-self.k_opt * (val ** self.n_opt))
+                # Handle NaN values to prevent power operation errors
+                if np.isnan(val):
+                    tesla_aligned = 0.0
+                else:
+                    tesla_aligned = np.exp(-self.k_opt * (val ** self.n_opt))
                 filtered_level.append(tesla_aligned)
             
             fractalized = np.array(filtered_level)
@@ -918,7 +928,9 @@ class LogarithmicFluxGradientMonitor:
                 fractal_values = self.simulate_fractal_dimension(base_dim, fractal_level)
                 
                 # Calculate digital roots
-                dr_values = [digital_root(int(v * 1e9)) for v in fractal_values]
+                # Filter out NaN and negative values for digital root calculation
+                valid_values = [v for v in fractal_values if v > 0 and not np.isnan(v)]
+                dr_values = [digital_root(int(v * 1e9)) for v in valid_values]
                 
                 # Count Tesla numbers
                 tesla_count = sum(1 for dr in dr_values if dr in [3, 6, 9])
