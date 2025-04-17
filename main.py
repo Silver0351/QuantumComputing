@@ -86,6 +86,7 @@ from components.adaptive_logic_routing import render_adaptive_logic_routing  # A
 from components.fractal_dr9_integration import render_fractal_dr9_integration  # Fractal DR9 Integration Framework
 from components.dimensional_extension_tab import render_dimensional_extension_tab  # Dimensional Extension Framework
 from components.dual_mapping_tab import render_dual_mapping_tab  # Dual Dimensional Mapping System
+from components.preemptive_computing_tab import render_preemptive_computing_tab  # Preemptive Fractal Computing
 
 
 # Initialize session state if needed
@@ -933,6 +934,10 @@ def main():
         elif st.session_state.active_tab == "Dual Dimensional Mapping":
             # Render the Dual Dimensional Mapping system
             render_dual_mapping_tab()
+            
+        elif st.session_state.active_tab == "Preemptive Fractal Computing":
+            # Render the Preemptive Fractal Computing framework
+            render_preemptive_computing_tab()
 
         # Removed sequence integration testing component as it's not fully compatible
 
