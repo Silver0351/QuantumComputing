@@ -90,7 +90,7 @@ from components.preemptive_computing_tab import render_preemptive_computing_tab 
 from components.autonomous_systems_tab import render_autonomous_systems_tab  # AI Integration for Autonomous Systems
 from components.euler_tesla_analysis_tab import render_euler_tesla_analysis_tab  # Euler's Number and Tesla Numbers Analysis
 from components.logarithmic_flux_monitor_tab import render_logarithmic_flux_monitor_tab  # Logarithmic Flux Gradient Monitor
-from components.quantum_logarithmic_harmonic_logging import render_quantum_logarithmic_harmonic_logging  # Quantum Logarithmic Harmonic Logging
+from components.quantum_logarithmic_harmonic_logging_new import render_quantum_logarithmic_harmonic_logging  # Quantum Logarithmic Harmonic Logging
 
 
 # Initialize session state if needed
@@ -617,7 +617,7 @@ def main():
             
         if st.sidebar.button("🔄 Quantum Logarithmic Harmonic Logging", key="nav_quantum_logging"):
             st.session_state.active_tab = "Quantum Logarithmic Harmonic Logging"
-            st.sidebar.info("NEW! Hash-Coded Library of Babel Overhead Reduction System")
+            st.sidebar.info("NEW! Morse Binary Coding with Library of Babel Structure and Musical Theory Integration")
         if st.sidebar.button("🎵 Quantum Topology Matrix", key="nav_quantum_topology"):
             st.session_state.active_tab = "Quantum Topology Matrix"
             st.sidebar.info("NEW! Explore the harmonic symphony of Majorana fermions in topological quantum computing!")
