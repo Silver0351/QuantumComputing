@@ -99,10 +99,10 @@ from components.algorithmic_hologram_design import render_algorithmic_hologram
 from components.holographic_storage import render_holographic_storage
 from components.quantum_compression import render_compression_demo
 from components.coherence_superiority import render_coherence_superiority_content
-from components.quantum_visualization import render_quantum_states_section
+from components.bloch_visualizer import render_quantum_states_section
 from components.quantum_tutorial import render_quantum_tutorial
-from components.downloads_section import render_downloads_section
-from components.metrics_tracker import MetricsTracker
+from components.downloads_manager import render_downloads_section
+from components.metrics_manager import MetricsManager as MetricsTracker
 from components.tab_state_manager import TabStateManager
 
 # Initialize application state
