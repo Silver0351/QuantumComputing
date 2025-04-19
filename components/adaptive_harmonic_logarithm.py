@@ -1340,34 +1340,46 @@ def render_adaptive_harmonic_logarithm_tab():
         st.markdown("---")
         st.header("Vortex Hash Cache System")
         
+        # Introduction with bold title
         st.markdown("""
+        <div style="background-color:rgba(50,50,120,0.1); padding:10px; border-radius:5px; margin-bottom:20px">
+        <h3 style="margin-top:0">Multi-Tiered Hash Caching Architecture</h3>
         Our system implements a powerful vortex-based hash caching architecture that leverages 
         inherent mathematical properties of the Tesla pattern system to create a highly efficient, 
         multi-tiered caching framework for log processing and metric analysis.
-        """)
+        </div>
+        """, unsafe_allow_html=True)
         
-        col1, col2 = st.columns([3, 2])
+        # Main columns with adjusted ratio for better visual balance
+        col1, col2 = st.columns([1.8, 1.2])
         
         with col1:
-            st.subheader("Vortex Hash Tiered Caching Architecture")
-            
+            # Main concept explanation
             st.markdown("""
+            <h3 style="margin-top:0">Pattern Recognition & Hierarchical Filtering</h3>
+            
             The vortex hash cache uses a novel approach to pattern recognition and matching:
             
-            1. **Binary/Morse Fingerprinting** - Each log entry or metric is converted to a compact 
-               binary/Morse-like fingerprint based on its Tesla number alignment
-               
-            2. **Hierarchical Filtering** - Cache access uses a staged filtering approach:
-                * **Tier 1**: Tesla Ratio Filter - Matches the percentage of Tesla numbers in the pattern
-                * **Tier 2**: Binary Group Count - Matches the number of binary groupings in the pattern
-                * **Tier 3**: Pattern Similarity - Compares actual binary/Morse fingerprints
-                * **Tier 4**: Full Content Evaluation - Only performed on tier 3 matches
-            """)
+            <div style="background-color:rgba(30,90,150,0.1); padding:10px; border-radius:5px; margin:10px 0">
+            <b>Binary/Morse Fingerprinting</b> - Each log entry or metric is converted to a compact 
+            binary/Morse-like fingerprint based on its Tesla number alignment
+            </div>
+            
+            <div style="margin-bottom:20px">
+            <b>Hierarchical Filtering</b> - Cache access uses a staged filtering approach:
+            <ul style="margin-top:5px">
+              <li><b>Tier 1:</b> Tesla Ratio Filter - Matches the percentage of Tesla numbers (3,6,9)</li>
+              <li><b>Tier 2:</b> Binary Group Count - Matches the number of binary groupings</li>
+              <li><b>Tier 3:</b> Pattern Similarity - Compares actual binary/Morse fingerprints</li>
+              <li><b>Tier 4:</b> Full Content Evaluation - Only performed on tier 3 matches</li>
+            </ul>
+            </div>
+            """, unsafe_allow_html=True)
             
             # Create visualization of tiered cache architecture using concentric tiers
             cache_tiers = go.Figure()
             
-            # Create concentric circles for cache tiers
+            # Create concentric circles for cache tiers with improved colors
             tiers = [
                 {"name": "Tesla Ratio Filter (T1)", "r": 0.85, "color": "rgba(100, 100, 255, 0.7)"},
                 {"name": "Binary Group Count (T2)", "r": 0.6, "color": "rgba(100, 200, 100, 0.7)"},
@@ -1417,7 +1429,7 @@ def render_adaptive_harmonic_logarithm_tab():
                     borderpad=4
                 )
             
-            # Add filtering metrics at each tier
+            # Add filtering metrics at each tier with improved visibility
             filter_rates = [
                 {"tier": 1, "x": -0.7, "y": 0.15, "text": "~90% reduction"},
                 {"tier": 2, "x": -0.45, "y": 0.15, "text": "~70% reduction"},
@@ -1435,9 +1447,9 @@ def render_adaptive_harmonic_logarithm_tab():
                     borderpad=4
                 )
             
-            # Update layout
+            # Update layout with improved dimensions for better visibility
             cache_tiers.update_layout(
-                height=450,
+                height=480,
                 showlegend=True,
                 legend=dict(
                     yanchor="top",
@@ -1447,36 +1459,66 @@ def render_adaptive_harmonic_logarithm_tab():
                 ),
                 xaxis=dict(showgrid=False, zeroline=False, showticklabels=False, range=[-1.1, 1.1]),
                 yaxis=dict(showgrid=False, zeroline=False, showticklabels=False, range=[-1.1, 1.1], scaleanchor="x", scaleratio=1),
-                margin=dict(l=0, r=0, b=0, t=0),
-                plot_bgcolor='rgba(0,0,0,0)'
+                margin=dict(l=0, r=0, b=0, t=20),
+                plot_bgcolor='rgba(0,0,0,0)',
+                title={
+                    'text': "Vortex Hash Tiered Caching Architecture",
+                    'y':0.98,
+                    'x':0.5,
+                    'xanchor': 'center',
+                    'yanchor': 'top'
+                }
             )
             
+            # Display visualization with container width
             st.plotly_chart(cache_tiers, use_container_width=True)
         
         with col2:
-            st.subheader("Performance Advantages")
-            
+            # Performance advantages with styled container
             st.markdown("""
-            The vortex hash approach offers significant advantages:
+            <div style="background-color:rgba(50,120,50,0.1); padding:15px; border-radius:5px; margin-bottom:15px">
+            <h3 style="margin-top:0">Performance Advantages</h3>
             
-            1. **Search Complexity Reduction**
-               - Reduces complexity from O(n) to O(log n)
-               - Minimizes full content processing
-               - Creates logarithmic scaling for large datasets
+            <p><b>Search Complexity Reduction</b></p>
+            <ul style="margin-top:0">
+              <li>Reduces complexity from O(n) to O(log n)</li>
+              <li>Minimizes full content processing</li>
+              <li>Creates logarithmic scaling for large datasets</li>
+            </ul>
             
-            2. **Mathematical Alignment**
-               - Cache tiers align with dimensional structure
-               - Tesla patterns create natural fingerprints
-               - Pattern-based filtering matches system topology
+            <p><b>Mathematical Alignment</b></p>
+            <ul style="margin-top:0">
+              <li>Cache tiers align with dimensional structure</li>
+              <li>Tesla patterns create natural fingerprints</li>
+              <li>Pattern-based filtering matches system topology</li>
+            </ul>
             
-            3. **Efficient Resource Utilization**
-               - Binary signatures require minimal storage
-               - Tier 1-3 operations use simple bitwise comparisons
-               - Cache hit ratios improve with system operation
-            """)
+            <p><b>Resource Utilization</b></p>
+            <ul style="margin-top:0">
+              <li>Binary signatures require minimal storage</li>
+              <li>Tier 1-3 operations use simple bitwise comparisons</li>
+              <li>Cache hit ratios improve with system operation</li>
+            </ul>
+            </div>
+            """, unsafe_allow_html=True)
             
-            # Add sample binary patterns with their associated fingerprints
-            st.subheader("Binary Pattern Examples")
+            # Performance metrics with improved styling
+            st.markdown("""
+            <div style="background-color:rgba(120,50,50,0.1); padding:15px; border-radius:5px; margin-bottom:15px">
+            <h3 style="margin-top:0">Performance Metrics</h3>
+            
+            <p>In our simulations, the vortex hash cache system demonstrated:</p>
+            <ul style="margin-top:0">
+              <li><b>95% reduction</b> in search space at Tier 1</li>
+              <li><b>80% reduction</b> in comparison operations at Tier 2</li>
+              <li><b>60% reduction</b> in pattern matching at Tier 3</li>
+              <li><b>Overall 99%</b> reduction in processing requirements</li>
+            </ul>
+            </div>
+            """, unsafe_allow_html=True)
+            
+            # Binary pattern examples with styled header
+            st.markdown("<h3>Binary Pattern Examples</h3>", unsafe_allow_html=True)
             
             pattern_examples = {
                 "Log Entry Type": [
@@ -1509,81 +1551,98 @@ def render_adaptive_harmonic_logarithm_tab():
                 ]
             }
             
-            # Create dataframe
+            # Create dataframe and display with improved height
             df_patterns = pd.DataFrame(pattern_examples)
+            st.dataframe(df_patterns, use_container_width=True, height=225)
             
-            # Display as table
-            st.dataframe(df_patterns, use_container_width=True)
-            
+            # Pattern explanation with improved styling
             st.markdown("""
-            The table above shows how different log entry types produce distinct 
-            binary patterns, Tesla ratios, and binary group counts. These act as 
-            unique fingerprints that enable efficient caching and retrieval.
-            
-            ### Performance Metrics
-            
-            In our simulations, the vortex hash cache system demonstrated:
-            
-            - **95% reduction** in search space at Tier 1
-            - **80% reduction** in comparison operations at Tier 2
-            - **60% reduction** in pattern matching at Tier 3
-            - **Overall 99%** reduction in processing requirements
-            
-            This makes the approach ideal for real-time metric analysis and 
-            high-volume log processing while maintaining the mathematical 
-            integrity of the Tesla pattern system.
-            """)
+            <div style="font-size:0.9em; margin-top:10px">
+            Note how Tesla-related entries (e.g., "Tesla Alignment Event") 
+            show significantly higher Tesla ratio (50%) and more complex binary patterns.
+            </div>
+            """, unsafe_allow_html=True)
         
-        # Add detailed section on cache implementation
-        st.markdown("### Technical Implementation Details")
+        # Technical implementation details with two-column layout and improved styling
+        st.markdown("""
+        <div style="background-color:rgba(80,80,100,0.1); padding:15px; border-radius:5px; margin:20px 0 10px 0">
+        <h3 style="margin-top:0">Technical Implementation Details</h3>
+        </div>
+        """, unsafe_allow_html=True)
         
         cache_col1, cache_col2 = st.columns(2)
         
         with cache_col1:
             st.markdown("""
-            **Vortex Hash Generation Process:**
+            <div style="background-color:rgba(40,40,80,0.05); padding:15px; border-radius:5px; height:100%">
+            <h4 style="margin-top:0">Vortex Hash Generation Process</h4>
             
-            1. **Input Processing**
-               - Convert log entry/metric to standardized format
-               - Apply digital root transformation to key values
-            
-            2. **Tesla Pattern Detection**
-               - Identify Tesla numbers (3,6,9) in transformed data
-               - Calculate Tesla ratio (percentage of positions with Tesla numbers)
-            
-            3. **Binary/Morse Pattern Generation**
-               - Generate binary representation (1s for Tesla positions, 0s otherwise)
-               - Convert to Morse-like pattern (dashes for Tesla, dots for non-Tesla)
-            
-            4. **Group Pattern Analysis**
-               - Count consecutive binary groups (sequences of 1s or 0s)
-               - Store group count as secondary signature
-            """)
+            <ol>
+                <li><b>Input Processing</b>
+                    <ul>
+                        <li>Convert log entry/metric to standardized format</li>
+                        <li>Apply digital root transformation to key values</li>
+                    </ul>
+                </li>
+                <li><b>Tesla Pattern Detection</b>
+                    <ul>
+                        <li>Identify Tesla numbers (3,6,9) in transformed data</li>
+                        <li>Calculate Tesla ratio (percentage of positions with Tesla numbers)</li>
+                    </ul>
+                </li>
+                <li><b>Binary/Morse Pattern Generation</b>
+                    <ul>
+                        <li>Generate binary representation (1s for Tesla positions, 0s otherwise)</li>
+                        <li>Convert to Morse-like pattern (dashes for Tesla, dots for non-Tesla)</li>
+                    </ul>
+                </li>
+                <li><b>Group Pattern Analysis</b>
+                    <ul>
+                        <li>Count consecutive binary groups (sequences of 1s or 0s)</li>
+                        <li>Store group count as secondary signature</li>
+                    </ul>
+                </li>
+            </ol>
+            </div>
+            """, unsafe_allow_html=True)
         
         with cache_col2:
             st.markdown("""
-            **Cache Access Mechanism:**
+            <div style="background-color:rgba(40,40,80,0.05); padding:15px; border-radius:5px; height:100%">
+            <h4 style="margin-top:0">Cache Access Mechanism</h4>
             
-            1. **Tier 1: Tesla Ratio Filtering**
-               - Hash query to get Tesla ratio
-               - Access cache partition containing similar ratios (±5%)
-               - Typical reduction: 90-95% of search space eliminated
-            
-            2. **Tier 2: Binary Group Matching**
-               - Compare group counts to further filter candidates
-               - Only proceed with exact or near matches (±2 groups)
-               - Typical reduction: 70-80% of remaining candidates
-            
-            3. **Tier 3: Pattern Similarity**
-               - Apply bitwise comparison between patterns
-               - Use Hamming distance to measure similarity
-               - Only proceed with matches above threshold (≥75% similarity)
-            
-            4. **Tier 4: Full Content Evaluation**
-               - Only performed on pattern-matched candidates
-               - Apply complete evaluation logic
-               - By this point, only 0.1-1% of original search space remains
-            """)
+            <ol>
+                <li><b>Tier 1: Tesla Ratio Filtering</b>
+                    <ul>
+                        <li>Hash query to get Tesla ratio</li>
+                        <li>Access cache partition containing similar ratios (±5%)</li>
+                        <li>Typical reduction: 90-95% of search space eliminated</li>
+                    </ul>
+                </li>
+                <li><b>Tier 2: Binary Group Matching</b>
+                    <ul>
+                        <li>Compare group counts to further filter candidates</li>
+                        <li>Only proceed with exact or near matches (±2 groups)</li>
+                        <li>Typical reduction: 70-80% of remaining candidates</li>
+                    </ul>
+                </li>
+                <li><b>Tier 3: Pattern Similarity</b>
+                    <ul>
+                        <li>Apply bitwise comparison between patterns</li>
+                        <li>Use Hamming distance to measure similarity</li>
+                        <li>Only proceed with matches above threshold (≥75% similarity)</li>
+                    </ul>
+                </li>
+                <li><b>Tier 4: Full Content Evaluation</b>
+                    <ul>
+                        <li>Only performed on pattern-matched candidates</li>
+                        <li>Apply complete evaluation logic</li>
+                        <li>By this point, only 0.1-1% of original search space remains</li>
+                    </ul>
+                </li>
+            </ol>
+            </div>
+            """, unsafe_allow_html=True)
         
         # Tab 5: Implementation Architecture
     with framework_tabs[4]:
