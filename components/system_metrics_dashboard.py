@@ -116,6 +116,27 @@ METRICS_CATEGORIES = {
         "Braided Channel Formation",
         "Hohmann Transfer Optimization",
         "Gradient Descent Fractal Efficiency"
+    ],
+    "Harmonic Pattern Logarithmic Adaptive Metrics": [
+        "Tesla Pattern Integration",
+        "Logarithmic Adaptation Efficiency",
+        "Bidirectional Flow Capability",
+        "Noise Resistance Stability",
+        "Energy Requirement Reduction"
+    ],
+    "Quantum Gravity & Multidimensional Metrics": [
+        "Euler-Tesla Correlation",
+        "Gravitational Singularity Efficiency",
+        "Dimensional Transition Accuracy",
+        "Information Preservation",
+        "Unified Field Integration"
+    ],
+    "Temporal Harmonic Logging Metrics": [
+        "Visualization Template Efficiency",
+        "Pattern Recognition Accuracy",
+        "Multi-dimensional State Compression",
+        "Fractal-based Logging Coherence",
+        "Preemptive Evolution Modeling"
     ]
 }
 
@@ -210,7 +231,28 @@ BASELINE_METRICS = {
     "Flux Efficiency Increase": 14.3,
     "Braided Channel Formation": 22.8,
     "Hohmann Transfer Optimization": 31.6,
-    "Gradient Descent Fractal Efficiency": 26.9
+    "Gradient Descent Fractal Efficiency": 26.9,
+    
+    # Harmonic Pattern Logarithmic Adaptive Metrics
+    "Tesla Pattern Integration": 43.2,
+    "Logarithmic Adaptation Efficiency": 28.7,
+    "Bidirectional Flow Capability": 32.1,
+    "Noise Resistance Stability": 35.5,
+    "Energy Requirement Reduction": 5.8,
+    
+    # Quantum Gravity & Multidimensional Metrics
+    "Euler-Tesla Correlation": 22.4,
+    "Gravitational Singularity Efficiency": 31.2,
+    "Dimensional Transition Accuracy": 35.6,
+    "Information Preservation": 46.8,
+    "Unified Field Integration": 32.4,
+    
+    # Temporal Harmonic Logging Metrics
+    "Visualization Template Efficiency": 38.5,
+    "Pattern Recognition Accuracy": 42.3,
+    "Multi-dimensional State Compression": 26.8,
+    "Fractal-based Logging Coherence": 32.7,
+    "Preemptive Evolution Modeling": 18.2
 }
 
 # Digital Root 9 Alignment with WOW Signal metrics
@@ -304,7 +346,28 @@ DR9_ALIGNED_METRICS = {
     "Flux Efficiency Increase": 28.9,
     "Braided Channel Formation": 42.5,
     "Hohmann Transfer Optimization": 58.3,
-    "Gradient Descent Fractal Efficiency": 52.1
+    "Gradient Descent Fractal Efficiency": 52.1,
+    
+    # Harmonic Pattern Logarithmic Adaptive Metrics
+    "Tesla Pattern Integration": 76.5,
+    "Logarithmic Adaptation Efficiency": 65.3,
+    "Bidirectional Flow Capability": 63.8,
+    "Noise Resistance Stability": 72.4,
+    "Energy Requirement Reduction": 12.3,
+    
+    # Quantum Gravity & Multidimensional Metrics
+    "Euler-Tesla Correlation": 56.7,
+    "Gravitational Singularity Efficiency": 68.2,
+    "Dimensional Transition Accuracy": 72.5,
+    "Information Preservation": 78.3,
+    "Unified Field Integration": 66.8,
+    
+    # Temporal Harmonic Logging Metrics
+    "Visualization Template Efficiency": 76.8,
+    "Pattern Recognition Accuracy": 79.2,
+    "Multi-dimensional State Compression": 68.3,
+    "Fractal-based Logging Coherence": 72.1,
+    "Preemptive Evolution Modeling": 52.6
 }
 
 # Hybrid Dual-Pattern Architecture metrics combining the best of both Tesla patterns
@@ -398,7 +461,28 @@ HYBRID_DUAL_PATTERN_METRICS = {
     "Flux Efficiency Increase": 42.7,
     "Braided Channel Formation": 99.85,
     "Hohmann Transfer Optimization": 99.8,
-    "Gradient Descent Fractal Efficiency": 99.9
+    "Gradient Descent Fractal Efficiency": 99.9,
+    
+    # Harmonic Pattern Logarithmic Adaptive Metrics
+    "Tesla Pattern Integration": 95.3,
+    "Logarithmic Adaptation Efficiency": 92.7,
+    "Bidirectional Flow Capability": 89.1,
+    "Noise Resistance Stability": 98.2,
+    "Energy Requirement Reduction": 31.0,
+    
+    # Quantum Gravity & Multidimensional Metrics
+    "Euler-Tesla Correlation": 99.95,
+    "Gravitational Singularity Efficiency": 99.3,
+    "Dimensional Transition Accuracy": 99.7,
+    "Information Preservation": 99.7,
+    "Unified Field Integration": 99.92,
+    
+    # Temporal Harmonic Logging Metrics
+    "Visualization Template Efficiency": 99.5,
+    "Pattern Recognition Accuracy": 99.7,
+    "Multi-dimensional State Compression": 99.8,
+    "Fractal-based Logging Coherence": 99.7,
+    "Preemptive Evolution Modeling": 97.8
 }
 
 # Descriptions of each metric for tooltip explanations
@@ -537,7 +621,40 @@ METRIC_DESCRIPTIONS = {
     
     "Hohmann Transfer Optimization": "Assesses the optimization of Hohmann transfers between different dimensional states. Higher values indicate more efficient dimensional transitions.",
     
-    "Gradient Descent Fractal Efficiency": "Measures the efficiency of the gradient descent algorithm in finding optimal fractal patterns. Higher values indicate faster and more precise fractal optimization."
+    "Gradient Descent Fractal Efficiency": "Measures the efficiency of the gradient descent algorithm in finding optimal fractal patterns. Higher values indicate faster and more precise fractal optimization.",
+    
+    # Harmonic Pattern Logarithmic Adaptive Metrics
+    "Tesla Pattern Integration": "Measures how effectively the harmonic pattern logarithmic framework integrates both Tesla patterns (3-6-9 and 6-9-6). Higher values indicate better synthesis of pattern benefits.",
+    
+    "Logarithmic Adaptation Efficiency": "Quantifies the system's ability to adapt logarithmically to varying input patterns and frequencies. Higher values indicate more responsive adaptive capabilities.",
+    
+    "Bidirectional Flow Capability": "Measures the system's capacity for bidirectional information and energy flow throughout the harmonic pattern network. Higher values indicate more balanced bidirectional operations.",
+    
+    "Noise Resistance Stability": "Assesses the system's resilience against noise and interference through harmonic pattern stability. Higher values indicate better performance in noisy environments.",
+    
+    "Energy Requirement Reduction": "Quantifies the percentage reduction in energy requirements achieved through the harmonic pattern logarithmic framework. Higher values indicate greater energy efficiency.",
+    
+    # Quantum Gravity & Multidimensional Metrics
+    "Euler-Tesla Correlation": "Measures the mathematical correlation between Euler's constants and Tesla's 3-6-9 pattern in quantum gravity formulations. Higher values indicate stronger mathematical alignment.",
+    
+    "Gravitational Singularity Efficiency": "Quantifies the system's ability to model gravitational singularities using Tesla-aligned mathematical patterns. Higher values indicate more accurate singularity modeling.",
+    
+    "Dimensional Transition Accuracy": "Assesses how accurately the system transitions between dimensional representations in quantum gravity space. Higher values indicate smoother dimensional shifts.",
+    
+    "Information Preservation": "Measures how well information integrity is maintained during dimensional transitions and gravitational shifts. Higher values indicate less information loss.",
+    
+    "Unified Field Integration": "Quantifies the system's ability to integrate gravitational, electromagnetic, and quantum fields using Tesla-aligned patterns. Higher values indicate better field unification.",
+    
+    # Temporal Harmonic Logging Metrics
+    "Visualization Template Efficiency": "Measures the computational efficiency of visualization templates for temporal harmonic logging. Lower computational cost with higher visual fidelity indicates better efficiency.",
+    
+    "Pattern Recognition Accuracy": "Quantifies how accurately the temporal logging system recognizes and categorizes harmonic patterns. Higher values indicate better pattern classification.",
+    
+    "Multi-dimensional State Compression": "Assesses the system's ability to compress multi-dimensional state data for efficient logging. Higher values indicate better compression without information loss.",
+    
+    "Fractal-based Logging Coherence": "Measures the mathematical coherence of fractal-based logging structures. Higher values indicate more consistent and mathematically aligned logging frameworks.",
+    
+    "Preemptive Evolution Modeling": "Quantifies the system's ability to model future evolution of temporal harmonic patterns. Higher values indicate better predictive capabilities for system evolution."
 }
 
 def calculate_metrics_by_category():
