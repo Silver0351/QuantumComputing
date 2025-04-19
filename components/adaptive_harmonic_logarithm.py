@@ -1322,149 +1322,149 @@ def render_adaptive_harmonic_logarithm_tab():
                 
                 This frequency analysis demonstrates the superior resonance properties of the symmetric Tesla pattern.
                 """)
-        
-        # Tier performance comparison
-        st.subheader("Multi-Tier Performance Analysis")
-        
-        # Create tier comparison data
-        tier_data = {
-            "Tier": [],
-            "Metric": [],
-            "Pattern": [],
-            "Value": []
-        }
-        
-        tier_metrics = ["stability", "polarization", "tesla_ratio", "node_coherence", "energy_flow_rate"]
-        metric_display_names = {
-            "stability": "Stability",
-            "polarization": "Polarization",
-            "tesla_ratio": "Tesla Ratio",
-            "node_coherence": "Node Coherence",
-            "energy_flow_rate": "Energy Flow"
-        }
-        
-        for tier in range(3):
-            for metric in tier_metrics:
-                # Standard pattern
-                tier_data["Tier"].append(f"Tier {tier+1}")
-                tier_data["Metric"].append(metric_display_names[metric])
-                tier_data["Pattern"].append("Standard (3,6,9)")
-                tier_data["Value"].append(standard["tier_metrics"][tier][metric])
-                
-                # Symmetric pattern
-                tier_data["Tier"].append(f"Tier {tier+1}")
-                tier_data["Metric"].append(metric_display_names[metric])
-                tier_data["Pattern"].append("Symmetric (6,9,6)")
-                tier_data["Value"].append(symmetric["tier_metrics"][tier][metric])
-        
-        tier_df = pd.DataFrame(tier_data)
-        
-        tier_fig = px.bar(
-            tier_df, 
-            x="Tier", 
-            y="Value", 
-            color="Pattern", 
-            facet_col="Metric", 
-            facet_col_wrap=3,
-            barmode="group",
-            title="Multi-Tier Performance by Tesla Pattern",
-            color_discrete_map={"Standard (3,6,9)": "royalblue", "Symmetric (6,9,6)": "darkorange"}
-        )
-        
-        tier_fig.update_layout(height=600)
-        st.plotly_chart(tier_fig, use_container_width=True)
-        
-        # Oscillation pattern analysis
-        st.subheader("Oscillation Pattern Analysis")
-        
-        col1, col2 = st.columns([3, 2])
-        
-        with col1:
-            # Prepare time series data
-            time_steps = range(10)
             
-            # Create oscillation figure
-            oscillation_fig = go.Figure()
+            # Tier performance comparison
+            st.subheader("Multi-Tier Performance Analysis")
             
-            # Add standard pattern traces
-            for i, mode in enumerate(standard["time_series"].keys()):
-                oscillation_fig.add_trace(go.Scatter(
-                    x=list(time_steps),
-                    y=standard["time_series"][mode],
-                    mode="lines+markers",
-                    name=f"Standard - {mode}",
-                    line=dict(color=f"rgb({50+i*50}, {50}, {200-i*30})", dash="solid" if i==0 else "dash")
-                ))
-            
-            # Add symmetric pattern traces
-            for i, mode in enumerate(symmetric["time_series"].keys()):
-                oscillation_fig.add_trace(go.Scatter(
-                    x=list(time_steps),
-                    y=symmetric["time_series"][mode],
-                    mode="lines+markers",
-                    name=f"Symmetric - {mode}",
-                    line=dict(color=f"rgb({200}, {100+i*50}, {i*60})", dash="solid" if i==0 else "dash")
-                ))
-                
-            # Add phase transition markers for standard pattern
-            for transition in standard["phase_transitions"]:
-                oscillation_fig.add_shape(
-                    type="line",
-                    x0=transition["time_step"], y0=0.4,
-                    x1=transition["time_step"], y1=0.9,
-                    line=dict(color="rgba(0,0,255,0.3)", width=transition["duration"]*10)
-                )
-                
-            # Add phase transition markers for symmetric pattern
-            for transition in symmetric["phase_transitions"]:
-                oscillation_fig.add_shape(
-                    type="line",
-                    x0=transition["time_step"], y0=0.4,
-                    x1=transition["time_step"], y1=0.9,
-                    line=dict(color="rgba(255,127,0,0.3)", width=transition["duration"]*10)
-                )
-            
-            # Update layout
-            oscillation_fig.update_layout(
-                title="Oscillation Patterns Over Time",
-                xaxis_title="Time Step",
-                yaxis_title="Oscillation Amplitude",
-                height=500,
-                legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="center", x=0.5)
-            )
-            
-            st.plotly_chart(oscillation_fig, use_container_width=True)
-            
-        with col2:
-            # Create oscillation metrics table
-            oscillation_data = {
-                "Metric": [
-                    "Frequency Stability",
-                    "Phase Coherence",
-                    "Amplitude Variance",
-                    "Harmonic Resonance",
-                    "Entrainment Index"
-                ],
-                "Standard Pattern": [
-                    f"{standard['oscillation_patterns']['frequency_stability']:.2f}",
-                    f"{standard['oscillation_patterns']['phase_coherence']:.2f}",
-                    f"{standard['oscillation_patterns']['amplitude_variance']:.2f}",
-                    f"{standard['oscillation_patterns']['harmonic_resonance']:.2f}",
-                    f"{standard['oscillation_patterns']['entrainment_index']:.2f}"
-                ],
-                "Symmetric Pattern": [
-                    f"{symmetric['oscillation_patterns']['frequency_stability']:.2f}",
-                    f"{symmetric['oscillation_patterns']['phase_coherence']:.2f}",
-                    f"{symmetric['oscillation_patterns']['amplitude_variance']:.2f}",
-                    f"{symmetric['oscillation_patterns']['harmonic_resonance']:.2f}",
-                    f"{symmetric['oscillation_patterns']['entrainment_index']:.2f}"
-                ]
+            # Create tier comparison data
+            tier_data = {
+                "Tier": [],
+                "Metric": [],
+                "Pattern": [],
+                "Value": []
             }
             
-            oscillation_df = pd.DataFrame(oscillation_data)
-            st.dataframe(oscillation_df, use_container_width=True)
+            tier_metrics = ["stability", "polarization", "tesla_ratio", "node_coherence", "energy_flow_rate"]
+            metric_display_names = {
+                "stability": "Stability",
+                "polarization": "Polarization",
+                "tesla_ratio": "Tesla Ratio",
+                "node_coherence": "Node Coherence",
+                "energy_flow_rate": "Energy Flow"
+            }
             
-            st.markdown("""
+            for tier in range(3):
+                for metric in tier_metrics:
+                    # Standard pattern
+                    tier_data["Tier"].append(f"Tier {tier+1}")
+                    tier_data["Metric"].append(metric_display_names[metric])
+                    tier_data["Pattern"].append("Standard (3,6,9)")
+                    tier_data["Value"].append(standard["tier_metrics"][tier][metric])
+                    
+                    # Symmetric pattern
+                    tier_data["Tier"].append(f"Tier {tier+1}")
+                    tier_data["Metric"].append(metric_display_names[metric])
+                    tier_data["Pattern"].append("Symmetric (6,9,6)")
+                    tier_data["Value"].append(symmetric["tier_metrics"][tier][metric])
+            
+            tier_df = pd.DataFrame(tier_data)
+            
+            tier_fig = px.bar(
+                tier_df, 
+                x="Tier", 
+                y="Value", 
+                color="Pattern", 
+                facet_col="Metric", 
+                facet_col_wrap=3,
+                barmode="group",
+                title="Multi-Tier Performance by Tesla Pattern",
+                color_discrete_map={"Standard (3,6,9)": "royalblue", "Symmetric (6,9,6)": "darkorange"}
+            )
+            
+            tier_fig.update_layout(height=600)
+            st.plotly_chart(tier_fig, use_container_width=True)
+            
+            # Oscillation pattern analysis
+            st.subheader("Oscillation Pattern Analysis")
+            
+            col1, col2 = st.columns([3, 2])
+            
+            with col1:
+                # Prepare time series data
+                time_steps = range(10)
+                
+                # Create oscillation figure
+                oscillation_fig = go.Figure()
+                
+                # Add standard pattern traces
+                for i, mode in enumerate(standard["time_series"].keys()):
+                    oscillation_fig.add_trace(go.Scatter(
+                        x=list(time_steps),
+                        y=standard["time_series"][mode],
+                        mode="lines+markers",
+                        name=f"Standard - {mode}",
+                        line=dict(color=f"rgb({50+i*50}, {50}, {200-i*30})", dash="solid" if i==0 else "dash")
+                    ))
+                
+                # Add symmetric pattern traces
+                for i, mode in enumerate(symmetric["time_series"].keys()):
+                    oscillation_fig.add_trace(go.Scatter(
+                        x=list(time_steps),
+                        y=symmetric["time_series"][mode],
+                        mode="lines+markers",
+                        name=f"Symmetric - {mode}",
+                        line=dict(color=f"rgb({200}, {100+i*50}, {i*60})", dash="solid" if i==0 else "dash")
+                    ))
+                    
+                # Add phase transition markers for standard pattern
+                for transition in standard["phase_transitions"]:
+                    oscillation_fig.add_shape(
+                        type="line",
+                        x0=transition["time_step"], y0=0.4,
+                        x1=transition["time_step"], y1=0.9,
+                        line=dict(color="rgba(0,0,255,0.3)", width=transition["duration"]*10)
+                    )
+                    
+                # Add phase transition markers for symmetric pattern
+                for transition in symmetric["phase_transitions"]:
+                    oscillation_fig.add_shape(
+                        type="line",
+                        x0=transition["time_step"], y0=0.4,
+                        x1=transition["time_step"], y1=0.9,
+                        line=dict(color="rgba(255,127,0,0.3)", width=transition["duration"]*10)
+                    )
+                
+                # Update layout
+                oscillation_fig.update_layout(
+                    title="Oscillation Patterns Over Time",
+                    xaxis_title="Time Step",
+                    yaxis_title="Oscillation Amplitude",
+                    height=500,
+                    legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="center", x=0.5)
+                )
+                
+                st.plotly_chart(oscillation_fig, use_container_width=True)
+                
+            with col2:
+                # Create oscillation metrics table
+                oscillation_data = {
+                    "Metric": [
+                        "Frequency Stability",
+                        "Phase Coherence",
+                        "Amplitude Variance",
+                        "Harmonic Resonance",
+                        "Entrainment Index"
+                    ],
+                    "Standard Pattern": [
+                        f"{standard['oscillation_patterns']['frequency_stability']:.2f}",
+                        f"{standard['oscillation_patterns']['phase_coherence']:.2f}",
+                        f"{standard['oscillation_patterns']['amplitude_variance']:.2f}",
+                        f"{standard['oscillation_patterns']['harmonic_resonance']:.2f}",
+                        f"{standard['oscillation_patterns']['entrainment_index']:.2f}"
+                    ],
+                    "Symmetric Pattern": [
+                        f"{symmetric['oscillation_patterns']['frequency_stability']:.2f}",
+                        f"{symmetric['oscillation_patterns']['phase_coherence']:.2f}",
+                        f"{symmetric['oscillation_patterns']['amplitude_variance']:.2f}",
+                        f"{symmetric['oscillation_patterns']['harmonic_resonance']:.2f}",
+                        f"{symmetric['oscillation_patterns']['entrainment_index']:.2f}"
+                    ]
+                }
+                
+                oscillation_df = pd.DataFrame(oscillation_data)
+                st.dataframe(oscillation_df, use_container_width=True)
+                
+                st.markdown("""
             ### Oscillation Analysis Insights
             
             The time series analysis reveals:
@@ -3379,8 +3379,8 @@ def render_adaptive_harmonic_logarithm_tab():
         )
         
         # Create grid for patterns
-        x = np.linspace(-3, 3, 100)
-        y = np.linspace(-3, 3, 100)
+        x = np.linspace(-3, 3, 50)
+        y = np.linspace(-3, 3, 50)
         X, Y = np.meshgrid(x, y)
         
         # Create base state pattern (Julia fractal-inspired)
