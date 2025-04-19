@@ -11,6 +11,7 @@ import matplotlib.pyplot as plt
 from harmonic_pattern_simulation import run_simulation
 from harmonic_musical_test import run_musical_test
 from harmonic_integration import run_phase2_simulation
+from triple_string_multiplexing import run_phase3_simulation
 
 def main():
     st.title("Harmonic Pattern Recognition Test Harness")
@@ -29,7 +30,7 @@ def main():
     st.sidebar.title("Test Selection")
     test_type = st.sidebar.radio(
         "Select Test Type",
-        ["Energy Oscillation Simulation", "Musical Theory Test", "Harmonic Integration (Phase 2)"]
+        ["Energy Oscillation Simulation", "Musical Theory Test", "Harmonic Integration (Phase 2)", "Triple String Multiplexing (Phase 3)"]
     )
     
     if test_type == "Energy Oscillation Simulation":
@@ -385,6 +386,177 @@ def main():
                     
                 except Exception as e:
                     st.error(f"Error running Phase 2 simulation: {str(e)}")
+    
+    elif test_type == "Triple String Multiplexing (Phase 3)":
+        st.header("Triple String Multiplexing - Phase 3")
+        
+        st.markdown("""
+        ### Triple String Architecture with Temporal Arbitration
+        
+        This test implements Phase 3 of our approach:
+        
+        1. Implement a triple string architecture with energy, harmonic, and integration strings
+        2. Create a multiplexing system that can interweave the three strings
+        3. Develop a temporal arbitration mechanism to resolve conflicts between domains
+        
+        The system builds on our Phase 2 bridge patterns to provide higher-level pattern 
+        recognition and prediction across all three domains, with the integration string 
+        mediating between energy and harmonic domains.
+        """)
+        
+        # Install networkx if needed
+        try:
+            import networkx
+        except ImportError:
+            st.warning("Installing NetworkX library for visualization...")
+            import subprocess
+            subprocess.check_call(["pip", "install", "networkx"])
+            st.success("NetworkX installed successfully.")
+        
+        # Add complexity slider
+        complexity = st.slider(
+            "Simulation Complexity", 
+            min_value=0.1, 
+            max_value=0.9, 
+            value=0.3, 
+            step=0.1,
+            help="Controls the complexity of interactions between strings"
+        )
+        
+        # Add string length slider
+        string_length = st.slider(
+            "String Length",
+            min_value=50,
+            max_value=200,
+            value=100,
+            step=10,
+            help="Length of the strings to generate"
+        )
+        
+        if st.button("Run Triple String Multiplexing Simulation"):
+            with st.spinner("Running triple string multiplexing simulation..."):
+                # Run the Phase 3 simulation in a try-except block
+                try:
+                    # Temporarily redirect stdout to capture print statements
+                    import io
+                    import sys
+                    old_stdout = sys.stdout
+                    new_stdout = io.StringIO()
+                    sys.stdout = new_stdout
+                    
+                    # Run the Phase 3 simulation
+                    multiplexer = run_phase3_simulation(
+                        complexity=complexity,
+                        string_length=string_length
+                    )
+                    
+                    # Restore stdout
+                    sys.stdout = old_stdout
+                    
+                    # Display the captured output
+                    st.subheader("Simulation Output")
+                    st.text(new_stdout.getvalue())
+                    
+                    # Show summary metrics
+                    st.subheader("Triple String Performance Metrics")
+                    
+                    col1, col2, col3 = st.columns(3)
+                    
+                    metrics = multiplexer.metrics
+                    
+                    with col1:
+                        st.metric("System Coherence", f"{metrics['coherence']:.2%}")
+                    
+                    with col2:
+                        st.metric("Resolution Rate", f"{metrics['resolution_rate']:.2%}")
+                    
+                    with col3:
+                        st.metric("Tesla Alignment", f"{metrics['tesla_alignment']:.2%}")
+                    
+                    # Display temporal relationships
+                    st.subheader("Temporal Relationships")
+                    
+                    relationships = multiplexer.temporal_relationships
+                    total_steps = len(multiplexer.energy_string["time_steps"])
+                    
+                    import pandas as pd
+                    df_relationships = pd.DataFrame({
+                        'Relationship': [
+                            'Complete Alignments',
+                            'Energy-Harmonic Bridges',
+                            'Energy Influence on Integration',
+                            'Harmonic Influence on Integration'
+                        ],
+                        'Count': [
+                            len(relationships['alignments']),
+                            len(relationships['energy_harmonic_bridges']),
+                            len(relationships['energy_influence']),
+                            len(relationships['harmonic_influence'])
+                        ],
+                        'Percentage': [
+                            f"{len(relationships['alignments']) / total_steps:.2%}",
+                            f"{len(relationships['energy_harmonic_bridges']) / total_steps:.2%}",
+                            f"{len(relationships['energy_influence']) / total_steps:.2%}",
+                            f"{len(relationships['harmonic_influence']) / total_steps:.2%}"
+                        ]
+                    })
+                    
+                    st.dataframe(df_relationships)
+                    
+                    # Display source distribution for integration string
+                    st.subheader("Integration String Arbitration Sources")
+                    
+                    source_counts = {}
+                    for source in multiplexer.integration_string["arbitration_sources"]:
+                        if source in source_counts:
+                            source_counts[source] += 1
+                        else:
+                            source_counts[source] = 1
+                    
+                    # Create dataframe
+                    df_sources = pd.DataFrame({
+                        'Source': list(source_counts.keys()),
+                        'Count': list(source_counts.values()),
+                        'Percentage': [f"{count / total_steps:.2%}" for count in source_counts.values()]
+                    })
+                    
+                    # Sort by count
+                    df_sources = df_sources.sort_values('Count', ascending=False)
+                    
+                    # Display table
+                    st.dataframe(df_sources)
+                    
+                    # Create pie chart of source distribution
+                    fig, ax = plt.subplots(figsize=(8, 8))
+                    ax.pie(
+                        df_sources['Count'],
+                        labels=df_sources['Source'],
+                        autopct='%1.1f%%',
+                        startangle=90,
+                        colors=plt.cm.viridis(np.linspace(0, 1, len(df_sources))),
+                        wedgeprops={'width': 0.5, 'edgecolor': 'w'}
+                    )
+                    ax.set_title('Integration String Arbitration Sources')
+                    
+                    st.pyplot(fig)
+                    
+                    # Display prediction results
+                    st.subheader("Triple Domain Prediction")
+                    
+                    predictions = multiplexer.predict_triple_domain(window_size=10, steps=5)
+                    
+                    # Create dataframe for predictions
+                    df_predictions = pd.DataFrame({
+                        'Step': list(range(1, len(predictions['energy']) + 1)),
+                        'Energy': predictions['energy'],
+                        'Harmonic': predictions['harmonic'],
+                        'Integration': predictions['integration']
+                    })
+                    
+                    st.dataframe(df_predictions)
+                    
+                except Exception as e:
+                    st.error(f"Error running Phase 3 simulation: {str(e)}")
     
     st.markdown("---")
     st.subheader("About the Pattern Recognition Approach")
