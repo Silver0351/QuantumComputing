@@ -42,6 +42,12 @@ import requests
 from PIL import Image
 from io import BytesIO
 
+# Import assets
+try:
+    from assets.harmonic_grid import HARMONIC_GRID_IMAGE
+except ImportError:
+    HARMONIC_GRID_IMAGE = None
+
 # Import theory diagrams module - if this causes an error, we'll add the functions directly
 try:
     from components.theory_diagrams import (
