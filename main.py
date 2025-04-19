@@ -90,7 +90,6 @@ from components.preemptive_computing_tab import render_preemptive_computing_tab 
 from components.autonomous_systems_tab import render_autonomous_systems_tab  # AI Integration for Autonomous Systems
 from components.euler_tesla_analysis_tab import render_euler_tesla_analysis_tab  # Euler's Number and Tesla Numbers Analysis
 from components.logarithmic_flux_monitor_tab import render_logarithmic_flux_monitor_tab  # Logarithmic Flux Gradient Monitor
-from components.adaptive_harmonic_logarithm_tab import render_adaptive_harmonic_logarithm_tab  # Harmonic Pattern Logarithmic Adaptive Harmonizer
 
 
 # Initialize session state if needed
@@ -195,8 +194,6 @@ def render_home():
         and self-stabilizing properties maintaining 98.2% coherence under 35% noise introduction. Energy 
         requirements reduced by 31% while delivering superior results.
         """)
-        if st.button("Explore Adaptive Harmonic Logarithm", key="home_adaptive_harmonics"):
-            st.session_state.active_tab = "Adaptive Harmonic Logarithm"
             
         st.success("### Quantum Gravity & Multidimensional Harmonics 🌌 NEW!")
         st.write("""
@@ -208,7 +205,7 @@ def render_home():
         using only 23% of traditional computational resources.
         """)
         if st.button("Explore Quantum Gravity Harmonics", key="home_quantum_gravity"):
-            st.session_state.active_tab = "Adaptive Harmonic Logarithm"
+            st.session_state.active_tab = "Home"
     
     with col2:
         st.success("### Fractal Convergence Framework 🔄")
@@ -795,10 +792,6 @@ def main():
             st.session_state.active_tab = "Integrated Tensor-Vortex Mathematics"
             st.sidebar.info("NEW! Unified view of Harmonic Tensor Structure and 3-6-9 Vortex Mathematics with interactive demonstrations!")
             
-        if st.sidebar.button("🔄 Harmonic Pattern Logarithmic Harmonizer", key="nav_harmonic_logarithm"):
-            st.session_state.active_tab = "Harmonic Pattern Logarithmic Harmonizer"
-            st.sidebar.info("NEW! Advanced harmonic pattern logarithmic adaptive harmonizer with dimensional metrics integration!")
-            
         if st.sidebar.button("⬇️ Downloads", key="nav_downloads"):
             st.session_state.active_tab = "Downloads"
 
@@ -1000,9 +993,6 @@ def main():
             # Render the Logarithmic Flux Gradient Monitor
             render_logarithmic_flux_monitor_tab()
             
-        elif st.session_state.active_tab == "Harmonic Pattern Logarithmic Harmonizer":
-            # Render the Harmonic Pattern Logarithmic Adaptive Harmonizer
-            render_adaptive_harmonic_logarithm_tab()
 
         # Removed sequence integration testing component as it's not fully compatible
 
