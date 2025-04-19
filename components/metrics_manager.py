@@ -248,3 +248,36 @@ class MetricsManager:
         except Exception as e:
             logger.error(f"Error getting historical metrics: {e}")
             return {}
+            
+    # Custom metrics methods for the application interface
+    def update_metric(self, name: str, value: float, status: str = "normal"):
+        """Update a specific application metric"""
+        if not hasattr(self, '_custom_metrics'):
+            self._custom_metrics = {}
+            
+        self._custom_metrics[name] = {
+            'value': value,
+            'status': status,
+            'timestamp': datetime.now()
+        }
+        
+    def get_metric_value(self, name: str) -> float:
+        """Get the value of a specific metric"""
+        if not hasattr(self, '_custom_metrics') or name not in self._custom_metrics:
+            return 0.0
+            
+        return self._custom_metrics[name]['value']
+        
+    def get_metric_status(self, name: str) -> str:
+        """Get the status of a specific metric"""
+        if not hasattr(self, '_custom_metrics') or name not in self._custom_metrics:
+            return "normal"
+            
+        return self._custom_metrics[name]['status']
+        
+    def get_all_custom_metrics(self) -> Dict:
+        """Get all custom metrics"""
+        if not hasattr(self, '_custom_metrics'):
+            self._custom_metrics = {}
+            
+        return self._custom_metrics
