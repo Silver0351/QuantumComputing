@@ -2,7 +2,6 @@ modules = ["python-3.11", "postgresql-16", "python3"]
 
 [nix]
 channel = "stable-24_05"
-packages = ["SDL2", "SDL2_image", "SDL2_mixer", "SDL2_ttf", "arrow-cpp", "cairo", "ffmpeg-full", "fontconfig", "freefont_ttf", "freetype", "ghostscript", "glibcLocales", "gobject-introspection", "gtk3", "lcms2", "libGL", "libGLU", "libimagequant", "libjpeg", "libpng", "libsndfile", "libtiff", "libwebp", "libxcrypt", "openjpeg", "pkg-config", "portaudio", "portmidi", "qhull", "tcl", "tk", "xdg-utils", "xsimd", "zlib"]
 
 [deployment]
 deploymentTarget = "autoscale"
