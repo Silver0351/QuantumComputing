@@ -1620,16 +1620,24 @@ def render_adaptive_harmonic_logarithm_tab():
             # Set up the network graph
             network_fig = go.Figure()
             
-            # Create a force-directed layout
-            G = nx.Graph()
-            for node in nodes:
-                G.add_node(node["id"], name=node["name"], group=node["group"], size=node["size"])
-                
-            for link in links:
-                G.add_edge(link["source"], link["target"], weight=link["value"])
+            # Define fixed positions for nodes instead of using networkx
+            # This avoids the dependency on networkx for layout
+            fixed_positions = {
+                "euler": (-0.8, 0.8),
+                "tesla": (0.8, 0.8),
+                "log": (-0.4, 0.4),
+                "gravity": (0, 0),
+                "cymatic": (0.4, 0.4),
+                "tensor": (-0.4, -0.4),
+                "dim": (0, -0.8),
+                "holo": (0.4, -0.4),
+                "flux": (-0.8, -0.8),
+                "fractal": (0.8, -0.8),
+                "system": (0, -1.2)
+            }
             
-            # Use spring layout
-            pos = nx.spring_layout(G, seed=42)
+            # Create position dictionary in the format we need
+            pos = fixed_positions
             
             # Extract node positions
             node_x = []
