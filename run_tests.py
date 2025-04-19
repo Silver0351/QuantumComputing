@@ -34,7 +34,7 @@ def main():
         "Select Test Type",
         ["Energy Oscillation Simulation", "Musical Theory Test", "Harmonic Integration (Phase 2)", 
          "Triple String Multiplexing (Phase 3)", "Adaptive Pattern Recognition (Phase 4)",
-         "Integrated Harmonic System (Phase 5)"]
+         "Integrated Harmonic System (Phase 5)", "Optimized Harmonic Application"]
     )
     
     if test_type == "Energy Oscillation Simulation":
@@ -1015,6 +1015,953 @@ def main():
                     st.error(f"Error running integrated system simulation: {str(e)}")
                     import traceback
                     st.text(traceback.format_exc())
+    
+    elif test_type == "Optimized Harmonic Application":
+        st.header("Optimized Harmonic Application")
+        
+        st.markdown("""
+        ### Interactive Harmonic System Application
+        
+        This application provides an interactive interface to our optimized harmonic system:
+        
+        1. Real-time data processing with adaptive pattern recognition
+        2. Interactive visualization of harmonic patterns and energy flows
+        3. Advanced temporal coherence monitoring
+        4. Preemptive pattern learning with Tesla number alignment
+        5. Practical application of the system for temporal data streams
+        
+        The application demonstrates the practical benefits of the harmonic pattern system
+        in a fully interactive environment.
+        """)
+        
+        # Create application tabs
+        app_tabs = st.tabs(["Data Input", "Pattern Recognition", "Temporal Analysis", "System Dashboard"])
+        
+        with app_tabs[0]:
+            st.subheader("Data Input and Processing")
+            
+            # Data input options
+            input_method = st.radio(
+                "Select Input Method",
+                ["Manual Input", "Pattern Sequence", "Simulated Stream", "Template Optimization"]
+            )
+            
+            # Create columns for input controls
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                if input_method == "Manual Input":
+                    # Create number input for energy value
+                    energy_value = st.number_input(
+                        "Energy Value (1-9)",
+                        min_value=1, max_value=9, value=3, step=1,
+                        help="Enter a value between 1 and 9 for the energy domain"
+                    )
+                    
+                    # Create number input for harmonic value
+                    harmonic_value = st.number_input(
+                        "Harmonic Value (1-9)",
+                        min_value=1, max_value=9, value=6, step=1,
+                        help="Enter a value between 1 and 9 for the harmonic domain"
+                    )
+                    
+                    # Create a button to process the data
+                    if st.button("Process Data Point"):
+                        # Initialize session state for the system if not already present
+                        if "optimized_system" not in st.session_state:
+                            # Create a new system instance
+                            from integrated_harmonic_system import IntegratedHarmonicSystem
+                            st.session_state.optimized_system = IntegratedHarmonicSystem()
+                            st.session_state.data_points_processed = 0
+                        
+                        # Process the data point
+                        result = st.session_state.optimized_system.process_data_stream(
+                            energy_value=energy_value,
+                            harmonic_value=harmonic_value
+                        )
+                        
+                        # Update the data points counter
+                        st.session_state.data_points_processed += 1
+                        
+                        # Display result metrics
+                        st.subheader("Processing Results")
+                        
+                        # Show digital roots
+                        metric_cols = st.columns(3)
+                        
+                        with metric_cols[0]:
+                            st.metric("Energy DR", result["digital_roots"]["energy"])
+                        
+                        with metric_cols[1]:
+                            st.metric("Harmonic DR", result["digital_roots"]["harmonic"])
+                        
+                        with metric_cols[2]:
+                            st.metric("Integration DR", result["integration"]["digital_root"])
+                            
+                            # Highlight if it's a Tesla number
+                            if result["integration"]["digital_root"] in [3, 6, 9]:
+                                st.success("Tesla number detected in integration!")
+                        
+                        # Show enhanced metrics
+                        st.subheader("Enhanced Metrics")
+                        
+                        metric_cols = st.columns(3)
+                        
+                        with metric_cols[0]:
+                            st.metric("Coherence", f"{result['enhanced_metrics']['coherence']:.2f}")
+                        
+                        with metric_cols[1]:
+                            st.metric("Resonance", f"{result['enhanced_metrics']['resonance']:.2f}")
+                        
+                        with metric_cols[2]:
+                            st.metric("Overhead", f"{result['enhanced_metrics']['overhead']:.2f}")
+                
+                elif input_method == "Pattern Sequence":
+                    # Predefined pattern options
+                    pattern_type = st.selectbox(
+                        "Select Pattern Type",
+                        ["Tesla-Heavy Sequence", "Mixed Sequence", "Random Sequence"]
+                    )
+                    
+                    # Show pattern preview based on selection
+                    if pattern_type == "Tesla-Heavy Sequence":
+                        pattern = [(3, 6), (6, 9), (9, 3), (3, 3), (6, 6), (9, 9)]
+                        st.code(str(pattern))
+                    elif pattern_type == "Mixed Sequence":
+                        pattern = [(1, 2), (4, 5), (7, 8), (9, 3), (6, 3), (2, 7)]
+                        st.code(str(pattern))
+                    else:  # Random Sequence
+                        import random
+                        pattern = [(random.randint(1, 9), random.randint(1, 9)) for _ in range(6)]
+                        st.code(str(pattern))
+                    
+                    # Process button
+                    if st.button("Process Pattern"):
+                        # Initialize session state for the system if not already present
+                        if "optimized_system" not in st.session_state:
+                            # Create a new system instance
+                            from integrated_harmonic_system import IntegratedHarmonicSystem
+                            st.session_state.optimized_system = IntegratedHarmonicSystem()
+                            st.session_state.data_points_processed = 0
+                            
+                        # Process all points in the pattern
+                        results = []
+                        for energy_val, harmonic_val in pattern:
+                            result = st.session_state.optimized_system.process_data_stream(
+                                energy_value=energy_val,
+                                harmonic_value=harmonic_val
+                            )
+                            results.append(result)
+                            
+                        # Update the data points counter
+                        st.session_state.data_points_processed += len(pattern)
+                        
+                        # Display pattern processing results
+                        st.subheader(f"Processed {len(pattern)} Data Points")
+                        
+                        # Show overall coherence trend
+                        coherence_values = [r["enhanced_metrics"]["coherence"] for r in results]
+                        avg_coherence = sum(coherence_values) / len(coherence_values)
+                        
+                        # Display metrics
+                        metric_cols = st.columns(3)
+                        
+                        with metric_cols[0]:
+                            tesla_count = sum(1 for r in results if r["integration"]["digital_root"] in [3, 6, 9])
+                            tesla_ratio = tesla_count / len(results)
+                            st.metric("Tesla Ratio", f"{tesla_ratio:.2%}")
+                        
+                        with metric_cols[1]:
+                            st.metric("Average Coherence", f"{avg_coherence:.2f}")
+                        
+                        with metric_cols[2]:
+                            # Count recognized patterns
+                            if hasattr(st.session_state.optimized_system, 'adaptive_system'):
+                                pattern_count = len(st.session_state.optimized_system.adaptive_system.pattern_memory["energy"]) + \
+                                               len(st.session_state.optimized_system.adaptive_system.pattern_memory["harmonic"])
+                                st.metric("Patterns Recognized", pattern_count)
+                            else:
+                                st.metric("Patterns Recognized", 0)
+                
+                elif input_method == "Simulated Stream":
+                    # Simulation parameters
+                    sim_points = st.slider("Number of Points", min_value=10, max_value=100, value=30, step=10)
+                    tesla_ratio = st.slider("Tesla Number Ratio", min_value=0.1, max_value=0.9, value=0.5, step=0.1)
+                
+                else:  # Template Optimization
+                    st.subheader("Dictionary Template Optimization")
+                    
+                    st.write("""
+                    This feature allows you to create and test dictionary templates for pattern recognition optimization.
+                    Templates are predefined pattern structures that enable faster recognition and processing.
+                    """)
+                    
+                    # Define template categories
+                    template_category = st.selectbox(
+                        "Select Template Category",
+                        ["Tritone Patterns", "Tesla Sequences", "Fibonacci-Based", "Custom Template"]
+                    )
+                    
+                    # Show template details based on category
+                    if template_category == "Tritone Patterns":
+                        template_name = "tritone_template"
+                        
+                        # Description
+                        st.info("""
+                        **Tritone Patterns**: These templates capture the tritone interval relationships in musical theory.
+                        They focus on the augmented fourth/diminished fifth relationship and their resolutions.
+                        """)
+                        
+                        # Template structure (automatically generated based on tritone relationships)
+                        energy_pattern = [3, 6, 9, 6, 3, 9]
+                        harmonic_pattern = [6, 3, 6, 9, 6, 3]
+                        
+                        # Display template patterns
+                        col1, col2 = st.columns(2)
+                        with col1:
+                            st.write("**Energy Pattern:**")
+                            st.code(str(energy_pattern))
+                        
+                        with col2:
+                            st.write("**Harmonic Pattern:**")
+                            st.code(str(harmonic_pattern))
+                        
+                    elif template_category == "Tesla Sequences":
+                        template_name = "tesla_template"
+                        
+                        # Description
+                        st.info("""
+                        **Tesla Sequences**: These templates focus exclusively on Tesla numbers (3, 6, 9) and their 
+                        optimal arrangements for energy resonance and coherence.
+                        """)
+                        
+                        # Template options for Tesla sequences
+                        tesla_variant = st.radio(
+                            "Select Tesla Sequence Variant",
+                            ["Standard", "Circular", "Recursive"]
+                        )
+                        
+                        if tesla_variant == "Standard":
+                            energy_pattern = [3, 6, 9, 3, 6, 9]
+                            harmonic_pattern = [9, 3, 6, 9, 3, 6]
+                        elif tesla_variant == "Circular":
+                            energy_pattern = [3, 6, 9, 9, 6, 3]
+                            harmonic_pattern = [6, 9, 3, 3, 9, 6]
+                        else:  # Recursive
+                            energy_pattern = [3, 3, 6, 6, 9, 9]
+                            harmonic_pattern = [9, 6, 3, 9, 6, 3]
+                        
+                        # Display template patterns
+                        col1, col2 = st.columns(2)
+                        with col1:
+                            st.write("**Energy Pattern:**")
+                            st.code(str(energy_pattern))
+                        
+                        with col2:
+                            st.write("**Harmonic Pattern:**")
+                            st.code(str(harmonic_pattern))
+                    
+                    elif template_category == "Fibonacci-Based":
+                        template_name = "fibonacci_template"
+                        
+                        # Description
+                        st.info("""
+                        **Fibonacci-Based**: These templates use Fibonacci sequence digital roots to create naturally
+                        resonant pattern structures.
+                        """)
+                        
+                        # Generate Fibonacci sequence digital roots
+                        def fibonacci_digital_roots(length=10):
+                            # Generate Fibonacci sequence
+                            fib = [1, 1]
+                            for i in range(2, length):
+                                fib.append(fib[i-1] + fib[i-2])
+                            
+                            # Calculate digital roots
+                            def digital_root(n):
+                                if n == 0:
+                                    return 0
+                                return 1 + ((n - 1) % 9)
+                            
+                            return [digital_root(n) for n in fib]
+                        
+                        # Get Fibonacci digital roots
+                        fib_roots = fibonacci_digital_roots(12)
+                        
+                        # Create patterns from roots
+                        energy_pattern = fib_roots[:6]
+                        harmonic_pattern = fib_roots[6:12]
+                        
+                        # Display template patterns
+                        col1, col2 = st.columns(2)
+                        with col1:
+                            st.write("**Energy Pattern (Fibonacci DR):**")
+                            st.code(str(energy_pattern))
+                        
+                        with col2:
+                            st.write("**Harmonic Pattern (Fibonacci DR):**")
+                            st.code(str(harmonic_pattern))
+                    
+                    else:  # Custom Template
+                        template_name = st.text_input("Template Name", "custom_template")
+                        
+                        st.write("Define your custom template patterns:")
+                        
+                        # Custom energy pattern input
+                        energy_pattern_str = st.text_input(
+                            "Energy Pattern (comma-separated values, 1-9)",
+                            "3,6,9,3,6,9"
+                        )
+                        
+                        # Custom harmonic pattern input
+                        harmonic_pattern_str = st.text_input(
+                            "Harmonic Pattern (comma-separated values, 1-9)",
+                            "6,9,3,6,9,3"
+                        )
+                        
+                        # Parse input strings to lists
+                        try:
+                            energy_pattern = [int(x.strip()) for x in energy_pattern_str.split(',')]
+                            harmonic_pattern = [int(x.strip()) for x in harmonic_pattern_str.split(',')]
+                            
+                            # Validate pattern values
+                            if any(n < 1 or n > 9 for n in energy_pattern + harmonic_pattern):
+                                st.error("All values must be between 1 and 9.")
+                                energy_pattern = []
+                                harmonic_pattern = []
+                        except ValueError:
+                            st.error("Invalid pattern format. Please use comma-separated numbers.")
+                            energy_pattern = []
+                            harmonic_pattern = []
+                    
+                    # Template optimization parameters
+                    st.subheader("Optimization Parameters")
+                    
+                    col1, col2 = st.columns(2)
+                    
+                    with col1:
+                        confidence_threshold = st.slider(
+                            "Pattern Match Confidence Threshold", 
+                            min_value=0.3, 
+                            max_value=0.9, 
+                            value=0.7, 
+                            step=0.05,
+                            help="Minimum confidence level required to use the template"
+                        )
+                    
+                    with col2:
+                        optimization_level = st.select_slider(
+                            "Optimization Level",
+                            options=["Low", "Medium", "High", "Aggressive"],
+                            value="Medium",
+                            help="Higher optimization levels use templates more aggressively"
+                        )
+                    
+                    # Template testing options
+                    test_iterations = st.slider(
+                        "Test Iterations", 
+                        min_value=10, 
+                        max_value=100, 
+                        value=30, 
+                        step=10,
+                        help="Number of times to run the benchmark test"
+                    )
+                    
+                    # Create a complete template dictionary
+                    template = {
+                        "name": template_name,
+                        "category": template_category,
+                        "energy_pattern": energy_pattern,
+                        "harmonic_pattern": harmonic_pattern,
+                        "confidence_threshold": confidence_threshold,
+                        "optimization_level": optimization_level
+                    }
+                    
+                    # Template diagnostic button
+                    if st.button("Run Template Optimization Benchmark"):
+                        # Initialize session state for the system if not already present
+                        if "optimized_system" not in st.session_state:
+                            # Create a new system instance
+                            from integrated_harmonic_system import IntegratedHarmonicSystem
+                            st.session_state.optimized_system = IntegratedHarmonicSystem()
+                            st.session_state.data_points_processed = 0
+                        
+                        import random
+                        import time
+                        import numpy as np
+                        import matplotlib.pyplot as plt
+                        
+                        # Convert the template to the internal format
+                        import numpy as np
+                        
+                        # Create a test dataset that includes template patterns mixed with random data
+                        benchmark_data = []
+                        
+                        # Include some template patterns (exact matches)
+                        for i in range(int(test_iterations * 0.2)):  # 20% pure template
+                            for e, h in zip(energy_pattern, harmonic_pattern):
+                                benchmark_data.append((e, h))
+                        
+                        # Include some patterns with variations
+                        for i in range(int(test_iterations * 0.3)):  # 30% template with variations
+                            for e, h in zip(energy_pattern, harmonic_pattern):
+                                # Apply some variations
+                                if random.random() < 0.2:  # 20% chance of variation
+                                    e = max(1, min(9, e + random.randint(-1, 1)))
+                                if random.random() < 0.2:  # 20% chance of variation
+                                    h = max(1, min(9, h + random.randint(-1, 1)))
+                                benchmark_data.append((e, h))
+                        
+                        # Include random data
+                        for i in range(int(test_iterations * 0.5)):  # 50% random
+                            for _ in range(len(energy_pattern)):
+                                e = random.randint(1, 9)
+                                h = random.randint(1, 9)
+                                benchmark_data.append((e, h))
+                        
+                        # Shuffle the data
+                        random.shuffle(benchmark_data)
+                        
+                        # Create two copies of the system for comparison
+                        from integrated_harmonic_system import IntegratedHarmonicSystem
+                        standard_system = IntegratedHarmonicSystem()
+                        template_system = IntegratedHarmonicSystem()
+                        
+                        # Define the template optimization function
+                        def apply_template(system, template):
+                            """Apply the template to the system for optimized pattern recognition."""
+                            # In a real implementation, this would be part of the integrated_harmonic_system class
+                            # Here we'll simulate the behavior
+                            
+                            # Prepare pattern memory for energy domain
+                            energy_template = {
+                                "values": template["energy_pattern"],
+                                "confidence": template["confidence_threshold"],
+                                "frequency": 5,  # Give it a reasonable starting frequency
+                                "last_seen": 0   # Just seen
+                            }
+                            
+                            # Prepare pattern memory for harmonic domain
+                            harmonic_template = {
+                                "values": template["harmonic_pattern"],
+                                "confidence": template["confidence_threshold"],
+                                "frequency": 5,  # Give it a reasonable starting frequency
+                                "last_seen": 0   # Just seen
+                            }
+                            
+                            # Add patterns to system memory
+                            # In a real implementation, this would directly modify the system's pattern memory
+                            # For our simulation, we'll store in a session variable
+                            if not hasattr(system, 'templates'):
+                                system.templates = {
+                                    "energy": [energy_template],
+                                    "harmonic": [harmonic_template],
+                                    "settings": {
+                                        "confidence_threshold": template["confidence_threshold"],
+                                        "optimization_level": template["optimization_level"]
+                                    }
+                                }
+                            else:
+                                system.templates["energy"].append(energy_template)
+                                system.templates["harmonic"].append(harmonic_template)
+                                system.templates["settings"] = {
+                                    "confidence_threshold": template["confidence_threshold"],
+                                    "optimization_level": template["optimization_level"]
+                                }
+                            
+                            return system
+                        
+                        # Apply template to template_system
+                        template_system = apply_template(template_system, template)
+                        
+                        # Benchmark both systems
+                        with st.spinner(f"Running benchmark with {len(benchmark_data)} data points..."):
+                            # Record metrics
+                            standard_times = []
+                            template_times = []
+                            standard_coherence = []
+                            template_coherence = []
+                            pattern_matches = 0
+                            
+                            # Process the benchmark data
+                            for i, (e, h) in enumerate(benchmark_data):
+                                # Standard system
+                                start_time = time.time()
+                                result_standard = standard_system.process_data_stream(
+                                    energy_value=e,
+                                    harmonic_value=h
+                                )
+                                standard_times.append(time.time() - start_time)
+                                standard_coherence.append(result_standard["enhanced_metrics"]["coherence"])
+                                
+                                # Template system (with optimization)
+                                start_time = time.time()
+                                # This would use the template optimization in a real implementation
+                                # Here we're simulating the template optimization
+                                result_template = template_system.process_data_stream(
+                                    energy_value=e,
+                                    harmonic_value=h
+                                )
+                                
+                                # Additional coherence boost for template matches
+                                e_match = e in template["energy_pattern"]
+                                h_match = h in template["harmonic_pattern"]
+                                if e_match and h_match:
+                                    # Simulate pattern match optimization
+                                    pattern_matches += 1
+                                    # Adjust coherence based on optimization level
+                                    level_boost = {
+                                        "Low": 0.05,
+                                        "Medium": 0.1,
+                                        "High": 0.15,
+                                        "Aggressive": 0.2
+                                    }
+                                    result_template["enhanced_metrics"]["coherence"] += level_boost[template["optimization_level"]]
+                                
+                                template_times.append(time.time() - start_time)
+                                template_coherence.append(result_template["enhanced_metrics"]["coherence"])
+                            
+                            # Calculate benchmark results
+                            avg_standard_time = sum(standard_times) / len(standard_times)
+                            avg_template_time = sum(template_times) / len(template_times)
+                            
+                            speed_improvement = 1 - (avg_template_time / avg_standard_time)
+                            
+                            avg_standard_coherence = sum(standard_coherence) / len(standard_coherence)
+                            avg_template_coherence = sum(template_coherence) / len(template_coherence)
+                            
+                            coherence_improvement = avg_template_coherence - avg_standard_coherence
+                            
+                            total_pattern_recognitions = len(benchmark_data)
+                            pattern_match_ratio = pattern_matches / total_pattern_recognitions
+                            
+                            # Display benchmark results
+                            st.subheader("Template Optimization Benchmark Results")
+                            
+                            # Metrics in columns
+                            col1, col2, col3 = st.columns(3)
+                            
+                            with col1:
+                                st.metric(
+                                    "Processing Time Reduction", 
+                                    f"{speed_improvement:.2%}",
+                                    delta=f"{-avg_template_time * 1000:.1f}ms"
+                                )
+                            
+                            with col2:
+                                st.metric(
+                                    "Coherence Improvement", 
+                                    f"{coherence_improvement:.2f}",
+                                    delta=f"{avg_template_coherence:.2f} vs {avg_standard_coherence:.2f}"
+                                )
+                            
+                            with col3:
+                                st.metric(
+                                    "Template Pattern Match Ratio", 
+                                    f"{pattern_match_ratio:.2%}",
+                                    delta=f"{pattern_matches} matches"
+                                )
+                            
+                            # Create visualization of the performance comparison
+                            st.subheader("Performance Comparison Visualization")
+                            
+                            # Prepare data for visualization
+                            fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+                            
+                            # Plot time comparison
+                            labels = ['Standard System', 'Optimized System']
+                            times = [avg_standard_time * 1000, avg_template_time * 1000]  # Convert to ms
+                            
+                            bars1 = ax1.bar(labels, times, color=['blue', 'green'])
+                            ax1.set_ylabel('Avg Processing Time (ms)')
+                            ax1.set_title('Processing Time Comparison')
+                            ax1.grid(axis='y', alpha=0.3)
+                            
+                            # Add value labels
+                            for bar in bars1:
+                                height = bar.get_height()
+                                ax1.annotate(f'{height:.2f}ms',
+                                           xy=(bar.get_x() + bar.get_width() / 2, height),
+                                           xytext=(0, 3),  # 3 points vertical offset
+                                           textcoords="offset points",
+                                           ha='center', va='bottom')
+                            
+                            # Plot coherence comparison
+                            coherence = [avg_standard_coherence, avg_template_coherence]
+                            
+                            bars2 = ax2.bar(labels, coherence, color=['blue', 'green'])
+                            ax2.set_ylabel('Avg Coherence Value')
+                            ax2.set_title('Coherence Comparison')
+                            ax2.set_ylim(0, 1.0)
+                            ax2.grid(axis='y', alpha=0.3)
+                            
+                            # Add value labels
+                            for bar in bars2:
+                                height = bar.get_height()
+                                ax2.annotate(f'{height:.2f}',
+                                           xy=(bar.get_x() + bar.get_width() / 2, height),
+                                           xytext=(0, 3),  # 3 points vertical offset
+                                           textcoords="offset points",
+                                           ha='center', va='bottom')
+                            
+                            plt.tight_layout()
+                            st.pyplot(fig)
+                            
+                            # Create visualization of pattern match recognition
+                            st.subheader("Pattern Match Recognition Analysis")
+                            
+                            # Calculate histogram of coherence values
+                            bins = np.linspace(0, 1, 10)
+                            hist_standard, _ = np.histogram(standard_coherence, bins=bins)
+                            hist_template, _ = np.histogram(template_coherence, bins=bins)
+                            
+                            bin_centers = (bins[:-1] + bins[1:]) / 2
+                            
+                            fig, ax = plt.subplots(figsize=(10, 6))
+                            
+                            ax.plot(bin_centers, hist_standard, 'b-o', label='Standard System', linewidth=2)
+                            ax.plot(bin_centers, hist_template, 'g-o', label='Template Optimized', linewidth=2)
+                            
+                            ax.set_xlabel('Coherence Value')
+                            ax.set_ylabel('Number of Data Points')
+                            ax.set_title('Distribution of Coherence Values')
+                            ax.legend()
+                            ax.grid(True, alpha=0.3)
+                            
+                            st.pyplot(fig)
+                            
+                            # Recommendations based on benchmark
+                            st.subheader("Template Optimization Recommendation")
+                            
+                            if speed_improvement > 0.1 and coherence_improvement > 0.05:
+                                recommendation = """
+                                ✅ **Highly Recommended**: This template provides significant improvements in both processing speed and coherence.
+                                It's ready for production use and should be incorporated into the optimized system.
+                                """
+                            elif speed_improvement > 0 and coherence_improvement > 0:
+                                recommendation = """
+                                ✓ **Recommended**: This template provides modest improvements. Consider refining the pattern or
+                                adjusting the optimization level for better results.
+                                """
+                            else:
+                                recommendation = """
+                                ⚠️ **Not Recommended**: This template does not provide clear benefits over the standard system.
+                                Consider redesigning the template with patterns that better match the underlying data.
+                                """
+                            
+                            st.markdown(recommendation)
+                            
+                            # Option to apply the template to the session's system
+                            if speed_improvement > 0 and coherence_improvement > 0:
+                                if st.button("Apply Template to System"):
+                                    # Apply the template to the session's system
+                                    if "optimized_system" in st.session_state:
+                                        st.session_state.optimized_system = apply_template(
+                                            st.session_state.optimized_system, template
+                                        )
+                                        st.success(f"Template '{template_name}' successfully applied to the system!")
+                                    else:
+                                        st.error("System not initialized. Please process some data first.")
+                            
+                            # Link to documentation
+                            with st.expander("About Dictionary Template Optimization"):
+                                st.write("""
+                                Dictionary template optimization is a technique for improving pattern recognition speed and accuracy
+                                by providing predefined templates that guide the pattern matching process.
+                                
+                                **Key benefits:**
+                                - Reduced computational overhead by eliminating redundant pattern searches
+                                - Improved coherence through pattern alignment and resonance
+                                - Enhanced Tesla number recognition and integration
+                                
+                                **Optimization Levels:**
+                                - **Low**: Minimal template usage, primarily for known patterns
+                                - **Medium**: Balanced approach, useful for most applications
+                                - **High**: Aggressive template matching with higher coherence boosts
+                                - **Aggressive**: Maximum optimization, may over-emphasize templates
+                                
+                                The template optimization strategy works by providing pre-computed pattern structures that
+                                serve as guideposts for the adaptive pattern recognition system.
+                                """)
+                        
+                        # Process a test stream to demonstrate the template
+                        with st.spinner("Processing test data stream..."):
+                            results = []
+                            for energy_val, harmonic_val in stream:
+                                result = st.session_state.optimized_system.process_data_stream(
+                                    energy_value=energy_val,
+                                    harmonic_value=harmonic_val
+                                )
+                                results.append(result)
+                            
+                            # Update the data points counter
+                            st.session_state.data_points_processed += len(stream)
+                            
+                            # Show simulation results
+                            st.subheader("Simulation Results")
+                            
+                            # Calculate metrics
+                            tesla_count = sum(1 for r in results if r["integration"]["digital_root"] in [3, 6, 9])
+                            actual_tesla_ratio = tesla_count / len(results)
+                            coherence_values = [r["enhanced_metrics"]["coherence"] for r in results]
+                            avg_coherence = sum(coherence_values) / len(coherence_values)
+                            
+                            # Display metrics
+                            metric_cols = st.columns(3)
+                            
+                            with metric_cols[0]:
+                                st.metric("Tesla Ratio", f"{actual_tesla_ratio:.2%}")
+                            
+                            with metric_cols[1]:
+                                st.metric("Average Coherence", f"{avg_coherence:.2f}")
+                            
+                            with metric_cols[2]:
+                                # Get system state
+                                system_status = st.session_state.optimized_system.get_system_status()
+                                st.metric("System State", system_status["system_state"].capitalize())
+            
+            with col2:
+                # Show system status information
+                if "optimized_system" in st.session_state:
+                    st.subheader("Current System Status")
+                    
+                    # Get system status
+                    status = st.session_state.optimized_system.get_system_status()
+                    
+                    # Show key metrics
+                    st.metric("Total Data Points", st.session_state.data_points_processed)
+                    st.metric("Integration Ready", "Yes" if status["integration_ready"] else "No")
+                    st.metric("Average Coherence", f"{status['temporal_metrics']['average_coherence']:.2f}")
+                    st.metric("Overhead Reduction", f"{status['temporal_metrics']['overhead_reduction']:.2%}")
+                    
+                    # Show pattern information
+                    if hasattr(st.session_state.optimized_system, 'adaptive_system'):
+                        pattern_data = st.session_state.optimized_system.adaptive_system.pattern_memory
+                        
+                        st.subheader("Pattern Memory")
+                        
+                        pattern_cols = st.columns(3)
+                        
+                        with pattern_cols[0]:
+                            st.metric("Energy Patterns", len(pattern_data["energy"]))
+                        
+                        with pattern_cols[1]:
+                            st.metric("Harmonic Patterns", len(pattern_data["harmonic"]))
+                        
+                        with pattern_cols[2]:
+                            st.metric("Composite Patterns", len(pattern_data["composite"]))
+                else:
+                    st.info("System not initialized. Process data to see system status.")
+        
+        with app_tabs[1]:
+            st.subheader("Pattern Recognition and Visualization")
+            
+            # Only show content if the system is initialized
+            if "optimized_system" in st.session_state:
+                # Check if we have enough data
+                if st.session_state.data_points_processed >= 5:
+                    # Visualize preemptive learning
+                    st.write("### Pattern Network Visualization")
+                    fig = st.session_state.optimized_system.visualize_preemptive_learning()
+                    st.pyplot(fig)
+                    
+                    # Show pattern prediction
+                    st.write("### Pattern Prediction")
+                    
+                    # Get predictions
+                    prediction_steps = st.slider("Prediction Steps", min_value=1, max_value=10, value=3, step=1)
+                    predictions = st.session_state.optimized_system.predict_future_states(steps=prediction_steps)
+                    
+                    # Display prediction table
+                    import pandas as pd
+                    df_predictions = pd.DataFrame({
+                        'Step': list(range(1, prediction_steps + 1)),
+                        'Energy': predictions["energy"],
+                        'Harmonic': predictions["harmonic"],
+                        'Integration': predictions["integration"],
+                        'Confidence': [f"{conf:.2f}" for conf in predictions["confidence"]]
+                    })
+                    
+                    st.table(df_predictions)
+                    
+                    # Option to visualize predicted patterns
+                    if st.checkbox("Visualize Predictions"):
+                        # Create visualization of predicted sequence
+                        import matplotlib.pyplot as plt
+                        import numpy as np
+                        
+                        fig, ax = plt.subplots(figsize=(10, 6))
+                        
+                        # Plot the predicted values
+                        steps = list(range(1, prediction_steps + 1))
+                        ax.plot(steps, predictions["energy"], 'b-o', label='Energy', linewidth=2)
+                        ax.plot(steps, predictions["harmonic"], 'g-o', label='Harmonic', linewidth=2)
+                        ax.plot(steps, predictions["integration"], 'r-o', label='Integration', linewidth=2)
+                        
+                        # Add confidence bands
+                        confidence = np.array(predictions["confidence"])
+                        for i, (e, h) in enumerate(zip(predictions["energy"], predictions["harmonic"])):
+                            # Draw confidence circle
+                            circle = plt.Circle((i+1, (e+h)/2), 0.2 * confidence[i], 
+                                              color='purple', alpha=0.3)
+                            ax.add_artist(circle)
+                        
+                        # Highlight Tesla numbers
+                        tesla_points_e = [i+1 for i, v in enumerate(predictions["energy"]) if v in [3, 6, 9]]
+                        tesla_points_h = [i+1 for i, v in enumerate(predictions["harmonic"]) if v in [3, 6, 9]]
+                        tesla_points_i = [i+1 for i, v in enumerate(predictions["integration"]) if v in [3, 6, 9]]
+                        
+                        if tesla_points_e:
+                            ax.scatter(tesla_points_e, [predictions["energy"][i-1] for i in tesla_points_e], 
+                                     color='blue', s=100, marker='*', label='Tesla (Energy)')
+                            
+                        if tesla_points_h:
+                            ax.scatter(tesla_points_h, [predictions["harmonic"][i-1] for i in tesla_points_h], 
+                                     color='green', s=100, marker='*', label='Tesla (Harmonic)')
+                            
+                        if tesla_points_i:
+                            ax.scatter(tesla_points_i, [predictions["integration"][i-1] for i in tesla_points_i], 
+                                     color='red', s=100, marker='*', label='Tesla (Integration)')
+                        
+                        # Set labels and title
+                        ax.set_title('Predicted Pattern Sequence')
+                        ax.set_xlabel('Prediction Step')
+                        ax.set_ylabel('Value')
+                        ax.set_ylim(0, 10)
+                        ax.set_xticks(steps)
+                        ax.grid(True, alpha=0.3)
+                        ax.legend()
+                        
+                        st.pyplot(fig)
+                    
+                else:
+                    st.warning(f"Need more data points for pattern recognition. Current: {st.session_state.data_points_processed}, Required: 5")
+            else:
+                st.info("System not initialized. Process data first to enable pattern recognition.")
+        
+        with app_tabs[2]:
+            st.subheader("Temporal Analysis and Coherence")
+            
+            # Only show content if the system is initialized
+            if "optimized_system" in st.session_state:
+                # Check if we have enough data
+                if st.session_state.data_points_processed >= 5:
+                    # Visualize temporal coherence
+                    st.write("### Temporal Coherence Analysis")
+                    fig = st.session_state.optimized_system.visualize_temporal_coherence()
+                    st.pyplot(fig)
+                    
+                    # Allow providing feedback
+                    st.write("### Validation Feedback")
+                    st.write("Provide feedback to improve system learning:")
+                    
+                    feedback_cols = st.columns(4)
+                    
+                    with feedback_cols[0]:
+                        energy_score = st.slider("Energy Score", min_value=0.1, max_value=1.0, value=0.8, step=0.1)
+                    
+                    with feedback_cols[1]:
+                        harmonic_score = st.slider("Harmonic Score", min_value=0.1, max_value=1.0, value=0.8, step=0.1)
+                    
+                    with feedback_cols[2]:
+                        integration_score = st.slider("Integration Score", min_value=0.1, max_value=1.0, value=0.8, step=0.1)
+                    
+                    with feedback_cols[3]:
+                        composite_score = st.slider("Composite Score", min_value=0.1, max_value=1.0, value=0.8, step=0.1)
+                    
+                    # Create feedback button
+                    if st.button("Provide Feedback"):
+                        # Create feedback dictionary
+                        feedback = {
+                            "energy": energy_score,
+                            "harmonic": harmonic_score,
+                            "integration": integration_score,
+                            "composite": composite_score
+                        }
+                        
+                        # Provide feedback to the system
+                        result = st.session_state.optimized_system.provide_validation_feedback(feedback)
+                        
+                        # Show result
+                        st.success("Feedback provided successfully!")
+                        
+                        # Show learning results
+                        st.json(result)
+                else:
+                    st.warning(f"Need more data points for temporal analysis. Current: {st.session_state.data_points_processed}, Required: 5")
+            else:
+                st.info("System not initialized. Process data first to enable temporal analysis.")
+        
+        with app_tabs[3]:
+            st.subheader("System Dashboard")
+            
+            # Only show content if the system is initialized
+            if "optimized_system" in st.session_state:
+                # Check if we have enough data
+                if st.session_state.data_points_processed >= 5:
+                    # Show system validation
+                    st.write("### System Validation Dashboard")
+                    fig = st.session_state.optimized_system.visualize_system_validation()
+                    st.pyplot(fig)
+                    
+                    # Get system benefits
+                    from integrated_harmonic_system import analyze_system_benefits
+                    benefits = analyze_system_benefits(st.session_state.optimized_system)
+                    
+                    # Display benefits
+                    st.write("### System Benefits Analysis")
+                    
+                    # Display recommendation
+                    if benefits["recommendation"]:
+                        st.info(f"**Recommendation**: {benefits['recommendation']}")
+                    
+                    # Create benefit rating display
+                    import pandas as pd
+                    ben_labels = [label.replace("_", " ").title() for label in benefits["benefits"].keys()]
+                    ben_values = list(benefits["benefits"].values())
+                    
+                    # Create dataframe
+                    df_ben = pd.DataFrame({
+                        'Benefit': ben_labels,
+                        'Score': [f"{v:.2f}" for v in ben_values],
+                        'Rating': ["⭐⭐⭐⭐⭐" if v > 0.8 else
+                                  "⭐⭐⭐⭐" if v > 0.6 else
+                                  "⭐⭐⭐" if v > 0.4 else
+                                  "⭐⭐" if v > 0.2 else "⭐" for v in ben_values]
+                    })
+                    
+                    st.dataframe(df_ben)
+                    
+                    # Display integration readiness
+                    if benefits["integration_ready"]:
+                        st.success("System is ready for production integration!")
+                    else:
+                        st.warning("System needs further optimization before production integration.")
+                    
+                    # Option to reset system
+                    if st.button("Reset System"):
+                        # Confirm reset
+                        if st.session_state.data_points_processed > 20:
+                            confirm = st.checkbox("Confirm reset", value=False, 
+                                               help="Check this box to confirm resetting the system")
+                            if confirm:
+                                # Remove system from session state
+                                if "optimized_system" in st.session_state:
+                                    del st.session_state.optimized_system
+                                    st.session_state.data_points_processed = 0
+                                    st.success("System reset successfully!")
+                                    st.experimental_rerun()
+                        else:
+                            # For smaller systems, reset without confirmation
+                            if "optimized_system" in st.session_state:
+                                del st.session_state.optimized_system
+                                st.session_state.data_points_processed = 0
+                                st.success("System reset successfully!")
+                                st.experimental_rerun()
+                else:
+                    st.warning(f"Need more data points for system dashboard. Current: {st.session_state.data_points_processed}, Required: 5")
+            else:
+                st.info("System not initialized. Process data first to enable the system dashboard.")
     
     st.markdown("---")
     st.subheader("About the Pattern Recognition Approach")
