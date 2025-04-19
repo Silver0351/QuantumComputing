@@ -444,11 +444,33 @@ def main():
                     new_stdout = io.StringIO()
                     sys.stdout = new_stdout
                     
-                    # Run the Phase 3 simulation
-                    multiplexer = run_phase3_simulation(
-                        complexity=complexity,
-                        string_length=string_length
-                    )
+                    try:
+                        # Run the Phase 3 simulation
+                        multiplexer = run_phase3_simulation(
+                            complexity=complexity,
+                            string_length=string_length
+                        )
+                        
+                        # Flag for successful run
+                        simulation_success = True
+                    except ZeroDivisionError as zde:
+                        # Capture the division by zero error
+                        simulation_success = False
+                        error_message = f"Division by zero error during simulation: {str(zde)}"
+                        import traceback
+                        traceback_str = traceback.format_exc()
+                        print(error_message)
+                        print("\nTraceback:")
+                        print(traceback_str)
+                    except Exception as e:
+                        # Capture any other exceptions
+                        simulation_success = False
+                        error_message = f"Error during simulation: {str(e)}"
+                        import traceback
+                        traceback_str = traceback.format_exc()
+                        print(error_message)
+                        print("\nTraceback:")
+                        print(traceback_str)
                     
                     # Restore stdout
                     sys.stdout = old_stdout
@@ -456,6 +478,11 @@ def main():
                     # Display the captured output
                     st.subheader("Simulation Output")
                     st.text(new_stdout.getvalue())
+                    
+                    # If simulation failed, show error message and stop
+                    if not simulation_success:
+                        st.error("Simulation failed. See output above for details.")
+                        return
                     
                     # Show summary metrics
                     st.subheader("Triple String Performance Metrics")
