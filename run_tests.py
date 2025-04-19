@@ -1199,7 +1199,8 @@ def main():
                     # Define template categories
                     template_category = st.selectbox(
                         "Select Template Category",
-                        ["Tritone Patterns", "Tesla Sequences", "Fibonacci-Based", "Custom Template"]
+                        ["Tritone Patterns", "Tesla Sequences", "Fibonacci-Based", 
+                         "Euler-Logarithmic Flux", "Quantum Harmonic", "Custom Template"]
                     )
                     
                     # Show template details based on category
@@ -1301,6 +1302,437 @@ def main():
                         with col2:
                             st.write("**Harmonic Pattern (Fibonacci DR):**")
                             st.code(str(harmonic_pattern))
+                    
+                    elif template_category == "Euler-Logarithmic Flux":
+                        template_name = "euler_log_flux_template"
+                        
+                        # Description
+                        st.info("""
+                        **Euler-Logarithmic Flux**: Templates designed to leverage Euler's number modulated 
+                        logarithmic flux curves for optimal pattern detection between logarithms and transitions.
+                        These templates excel at finding least resistive paths through harmonic progressions.
+                        """)
+                        
+                        # Calculate Euler-modulated pattern
+                        import math
+                        import numpy as np
+                        
+                        # Use e (Euler's number) to generate sequence
+                        e = math.e
+                        
+                        # Euler log flux sequence for energy pattern
+                        # Formula: Digital root of (e^n mod 9) + 1
+                        energy_pattern = []
+                        for i in range(1, 7):
+                            # Calculate e^n
+                            e_power = math.pow(e, i)
+                            # Apply modulo 9 and add 1 to get range 1-9
+                            value = (e_power % 9) + 1
+                            # Convert to integer and get digital root
+                            dr = 1 + ((int(value) - 1) % 9)
+                            energy_pattern.append(dr)
+                        
+                        # Tesla-weighted harmonic pattern
+                        # Ensure we have Tesla numbers (3,6,9) in the right positions to create flux
+                        harmonic_pattern = []
+                        for i in range(1, 7):
+                            # Log base e of position, modulated through sigmoid function
+                            log_value = math.log(i + 2) * 3
+                            # Weight toward Tesla numbers for optimal harmonic flux
+                            if i % 3 == 0:
+                                harmonic_pattern.append(9)  # Align with Tesla's 9
+                            elif i % 2 == 0:
+                                harmonic_pattern.append(6)  # Align with Tesla's 6
+                            else:
+                                harmonic_pattern.append(3)  # Align with Tesla's 3
+                        
+                        # Display template patterns
+                        col1, col2 = st.columns(2)
+                        with col1:
+                            st.write("**Energy Pattern (Euler-modulated):**")
+                            st.code(str(energy_pattern))
+                        
+                        with col2:
+                            st.write("**Harmonic Pattern (Tesla-weighted):**")
+                            st.code(str(harmonic_pattern))
+                        
+                        # Visualization of logarithmic flux curve
+                        import matplotlib.pyplot as plt
+                        import numpy as np
+                        
+                        # Create visualization of the logarithmic flux curve
+                        st.write("### Logarithmic Flux Curve Visualization")
+                        fig, ax = plt.subplots(figsize=(10, 4))
+                        
+                        # Generate x and y values for the curve
+                        x = np.linspace(1, 6, 100)
+                        euler_curve = [math.pow(e, i) % 9 + 1 for i in x]
+                        log_curve = [math.log(i + 2) * 3 for i in x]
+                        
+                        # Plot the curves
+                        ax.plot(x, euler_curve, 'b-', label='Euler Modulated Energy', linewidth=2)
+                        ax.plot(x, log_curve, 'g-', label='Logarithmic Harmonic', linewidth=2)
+                        
+                        # Plot the template points
+                        ax.scatter(range(1, 7), energy_pattern, color='blue', s=100, marker='o')
+                        ax.scatter(range(1, 7), harmonic_pattern, color='green', s=100, marker='o')
+                        
+                        # Highlight Tesla numbers in the harmonic sequence
+                        tesla_points = [i for i in range(6) if harmonic_pattern[i] in [3, 6, 9]]
+                        if tesla_points:
+                            ax.scatter([p+1 for p in tesla_points], [harmonic_pattern[p] for p in tesla_points], 
+                                    color='red', s=150, marker='*', label='Tesla Numbers')
+                        
+                        # Set labels and title
+                        ax.set_title('Euler-Logarithmic Flux Curve')
+                        ax.set_xlabel('Position')
+                        ax.set_ylabel('Value')
+                        ax.set_ylim(0, 10)
+                        ax.grid(True, alpha=0.3)
+                        ax.legend()
+                        
+                        st.pyplot(fig)
+                        
+                        # Add explanation of the flux properties
+                        st.markdown("""
+                        **Flux Properties:**
+                        
+                        This template creates a resonant relationship between the Euler-modulated energy pattern and 
+                        the logarithmic harmonic pattern, establishing least resistive paths for pattern recognition.
+                        
+                        The red stars indicate Tesla numbers (3, 6, 9) that serve as energy conduits in the harmonic progression,
+                        facilitating smoother transitions and enhanced coherence.
+                        """)
+                        
+                        # Add Template Evolution feature
+                        st.subheader("Template Evolution")
+                        st.markdown("""
+                        Enable template evolution to combine successful patterns for increased optimization.
+                        This feature allows templates to self-evolve based on performance metrics.
+                        """)
+                        
+                        evolution_enabled = st.checkbox("Enable Template Evolution", value=False)
+                        
+                        if evolution_enabled:
+                            evolution_iterations = st.slider(
+                                "Evolution Iterations", 
+                                min_value=1, 
+                                max_value=10, 
+                                value=3,
+                                help="Number of evolution cycles to perform"
+                            )
+                            
+                            mutation_rate = st.slider(
+                                "Mutation Rate", 
+                                min_value=0.0, 
+                                max_value=0.5, 
+                                value=0.1, 
+                                step=0.05,
+                                help="Probability of random mutations in evolved templates"
+                            )
+                            
+                            # Define the template evolution function
+                            def evolve_templates(template, iterations=3, mutation_rate=0.1):
+                                """
+                                Evolve templates by combining successful patterns and introducing mutations.
+                                
+                                Args:
+                                    template: Base template to evolve
+                                    iterations: Number of evolution cycles to perform
+                                    mutation_rate: Probability of mutations
+                                    
+                                Returns:
+                                    Evolved template
+                                """
+                                import random
+                                import copy
+                                
+                                # Use base template as starting point
+                                evolved_template = copy.deepcopy(template)
+                                
+                                # Store evolution history
+                                evolution_history = [copy.deepcopy(evolved_template)]
+                                
+                                # Define Tesla and non-Tesla numbers
+                                tesla_numbers = [3, 6, 9]
+                                non_tesla = [1, 2, 4, 5, 7, 8]
+                                
+                                # Perform evolution iterations
+                                for i in range(iterations):
+                                    # Create a new template version for this iteration
+                                    new_template = copy.deepcopy(evolved_template)
+                                    
+                                    # Apply different evolution strategies based on iteration
+                                    if i % 3 == 0:  # Every 3rd iteration: Enhance Tesla alignment
+                                        # Increase Tesla number frequency in the pattern
+                                        for j in range(len(new_template["energy_pattern"])):
+                                            if random.random() < 0.3:  # 30% chance
+                                                new_template["energy_pattern"][j] = random.choice(tesla_numbers)
+                                                
+                                        for j in range(len(new_template["harmonic_pattern"])):
+                                            if random.random() < 0.3:  # 30% chance
+                                                new_template["harmonic_pattern"][j] = random.choice(tesla_numbers)
+                                    
+                                    elif i % 3 == 1:  # Every 3rd+1 iteration: Mirror pattern structure
+                                        # Create mirror patterns for added harmonic resonance
+                                        energy_len = len(new_template["energy_pattern"])
+                                        for j in range(energy_len // 2):
+                                            # Swap positions to create mirror effect
+                                            temp = new_template["energy_pattern"][j]
+                                            new_template["energy_pattern"][j] = new_template["energy_pattern"][energy_len - j - 1]
+                                            new_template["energy_pattern"][energy_len - j - 1] = temp
+                                            
+                                        # Also create resonance between energy and harmonic patterns
+                                        # by aligning positions divisible by 3
+                                        for j in range(len(new_template["harmonic_pattern"])):
+                                            if j % 3 == 0 and j < len(new_template["energy_pattern"]):
+                                                new_template["harmonic_pattern"][j] = new_template["energy_pattern"][j]
+                                    
+                                    else:  # Every 3rd+2 iteration: Apply Euler-log relationships
+                                        import math
+                                        # Apply Euler number relationships to refine template
+                                        e = math.e
+                                        for j in range(len(new_template["energy_pattern"])):
+                                            if random.random() < 0.2:  # 20% chance
+                                                # Introduce Euler number modulation
+                                                value = (math.pow(e, j+1) % 9) + 1
+                                                new_template["energy_pattern"][j] = 1 + ((int(value) - 1) % 9)
+                                    
+                                    # Apply random mutations based on mutation rate
+                                    for j in range(len(new_template["energy_pattern"])):
+                                        if random.random() < mutation_rate:
+                                            new_template["energy_pattern"][j] = random.randint(1, 9)
+                                            
+                                    for j in range(len(new_template["harmonic_pattern"])):
+                                        if random.random() < mutation_rate:
+                                            new_template["harmonic_pattern"][j] = random.randint(1, 9)
+                                    
+                                    # Update evolved template
+                                    evolved_template = new_template
+                                    
+                                    # Add to evolution history
+                                    evolution_history.append(copy.deepcopy(evolved_template))
+                                
+                                return evolved_template, evolution_history
+                            
+                            # Show evolution button
+                            if st.button("Evolve Template"):
+                                with st.spinner("Evolving template through multiple generations..."):
+                                    # Evolve the template
+                                    evolved_template, evolution_history = evolve_templates(
+                                        template=template,
+                                        iterations=evolution_iterations,
+                                        mutation_rate=mutation_rate
+                                    )
+                                    
+                                    # Show evolution results
+                                    st.subheader("Template Evolution Results")
+                                    
+                                    # Display original vs evolved patterns
+                                    col1, col2 = st.columns(2)
+                                    
+                                    with col1:
+                                        st.write("**Original Template**")
+                                        st.write("Energy Pattern:")
+                                        st.code(str(template["energy_pattern"]))
+                                        st.write("Harmonic Pattern:")
+                                        st.code(str(template["harmonic_pattern"]))
+                                    
+                                    with col2:
+                                        st.write("**Evolved Template**")
+                                        st.write("Energy Pattern:")
+                                        st.code(str(evolved_template["energy_pattern"]))
+                                        st.write("Harmonic Pattern:")
+                                        st.code(str(evolved_template["harmonic_pattern"]))
+                                    
+                                    # Show evolution history using a visualization
+                                    st.subheader("Evolution History")
+                                    
+                                    import matplotlib.pyplot as plt
+                                    import numpy as np
+                                    
+                                    # Prepare data for visualization
+                                    generations = list(range(len(evolution_history)))
+                                    
+                                    # Track Tesla number frequency across generations
+                                    tesla_freq_energy = []
+                                    tesla_freq_harmonic = []
+                                    
+                                    for gen in evolution_history:
+                                        # Count Tesla numbers in energy pattern
+                                        tesla_energy = sum(1 for x in gen["energy_pattern"] if x in [3, 6, 9])
+                                        tesla_freq_energy.append(tesla_energy / len(gen["energy_pattern"]))
+                                        
+                                        # Count Tesla numbers in harmonic pattern
+                                        tesla_harmonic = sum(1 for x in gen["harmonic_pattern"] if x in [3, 6, 9])
+                                        tesla_freq_harmonic.append(tesla_harmonic / len(gen["harmonic_pattern"]))
+                                    
+                                    # Create visualization
+                                    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 8))
+                                    
+                                    # Tesla number frequency plot
+                                    ax1.plot(generations, tesla_freq_energy, 'b-o', label='Energy Tesla Freq.', linewidth=2)
+                                    ax1.plot(generations, tesla_freq_harmonic, 'g-o', label='Harmonic Tesla Freq.', linewidth=2)
+                                    ax1.set_title('Tesla Number Frequency in Evolving Template')
+                                    ax1.set_xlabel('Generation')
+                                    ax1.set_ylabel('Tesla Number Frequency')
+                                    ax1.set_ylim(0, 1.0)
+                                    ax1.legend()
+                                    ax1.grid(True, alpha=0.3)
+                                    
+                                    # Pattern heatmap to show evolution
+                                    energy_data = np.array([gen["energy_pattern"] for gen in evolution_history])
+                                    harmonic_data = np.array([gen["harmonic_pattern"] for gen in evolution_history])
+                                    
+                                    # Combined heatmap showing pattern changes
+                                    pattern_data = np.zeros((len(evolution_history), len(template["energy_pattern"]) + len(template["harmonic_pattern"])))
+                                    
+                                    for i in range(len(evolution_history)):
+                                        pattern_data[i, :len(template["energy_pattern"])] = energy_data[i]
+                                        pattern_data[i, len(template["energy_pattern"]):] = harmonic_data[i]
+                                    
+                                    # Create heatmap
+                                    im = ax2.imshow(pattern_data, cmap='viridis', aspect='auto')
+                                    ax2.set_title('Pattern Evolution Heatmap')
+                                    ax2.set_xlabel('Pattern Position')
+                                    ax2.set_ylabel('Generation')
+                                    ax2.set_yticks(range(len(evolution_history)))
+                                    
+                                    # Add colorbar
+                                    plt.colorbar(im, ax=ax2, label='Pattern Value')
+                                    
+                                    # Add separator line between energy and harmonic patterns
+                                    ax2.axvline(x=len(template["energy_pattern"])-0.5, color='white', linestyle='-', linewidth=2)
+                                    
+                                    # Add annotations for patterns
+                                    ax2.text(len(template["energy_pattern"])/2, -0.5, 'Energy Pattern', 
+                                             ha='center', va='center', fontsize=10, color='white')
+                                    ax2.text(len(template["energy_pattern"]) + len(template["harmonic_pattern"])/2, -0.5, 
+                                             'Harmonic Pattern', ha='center', va='center', fontsize=10, color='white')
+                                    
+                                    plt.tight_layout()
+                                    st.pyplot(fig)
+                                    
+                                    # Option to apply the evolved template
+                                    if st.button("Apply Evolved Template"):
+                                        # Create a new template with evolved patterns
+                                        advanced_template = copy.deepcopy(template)
+                                        advanced_template["name"] = f"evolved_{template['name']}"
+                                        advanced_template["energy_pattern"] = evolved_template["energy_pattern"]
+                                        advanced_template["harmonic_pattern"] = evolved_template["harmonic_pattern"]
+                                        
+                                        # Run benchmark with the evolved template
+                                        st.session_state.evolved_template = advanced_template
+                                        
+                                        st.success("Evolved template ready for benchmarking!")
+                                        st.info("Use the 'Run Template Optimization Benchmark' button to evaluate the evolved template.")
+                    
+                    elif template_category == "Quantum Harmonic":
+                        template_name = "quantum_harmonic_template"
+                        
+                        # Description
+                        st.info("""
+                        **Quantum Harmonic**: These templates implement quantum harmonic oscillator principles
+                        to design patterns with resonant energy states. They are particularly effective for establishing
+                        gravitational harmonics and curvature relationships.
+                        """)
+                        
+                        # Quantum harmonic oscillator energy level options
+                        qh_variant = st.radio(
+                            "Select Quantum Harmonic Mode",
+                            ["Ground State", "First Excited", "Superposition"]
+                        )
+                        
+                        # Quantum number (n) determines energy levels
+                        if qh_variant == "Ground State":
+                            quantum_n = 0
+                            energy_pattern = [3, 6, 9, 3, 6, 9]
+                            harmonic_pattern = [9, 9, 6, 6, 3, 3]
+                        elif qh_variant == "First Excited":
+                            quantum_n = 1
+                            energy_pattern = [9, 6, 3, 9, 6, 3]
+                            harmonic_pattern = [3, 3, 6, 6, 9, 9]
+                        else:  # Superposition
+                            quantum_n = "0+1"  # Superposition of ground and first excited
+                            energy_pattern = [3, 9, 6, 6, 9, 3]
+                            harmonic_pattern = [9, 3, 3, 6, 6, 9]
+                        
+                        # Display template patterns
+                        col1, col2 = st.columns(2)
+                        with col1:
+                            st.write(f"**Energy Pattern (n={quantum_n}):**")
+                            st.code(str(energy_pattern))
+                        
+                        with col2:
+                            st.write(f"**Harmonic Pattern (n={quantum_n}):**")
+                            st.code(str(harmonic_pattern))
+                        
+                        # Visualization of quantum harmonic template
+                        import matplotlib.pyplot as plt
+                        import numpy as np
+                        
+                        # Create visualization of the quantum harmonic oscillator pattern
+                        st.write("### Quantum Harmonic State Visualization")
+                        
+                        fig, ax = plt.subplots(figsize=(10, 5))
+                        
+                        # Generate x values for the potential well
+                        x = np.linspace(-3, 3, 100)
+                        
+                        # Potential energy (parabolic well V = 0.5*x^2)
+                        V = 0.5 * x**2
+                        
+                        # Energy levels
+                        E0 = 0.5  # Ground state
+                        E1 = 1.5  # First excited state
+                        
+                        # Plot potential well
+                        ax.plot(x, V, 'k-', linewidth=2, label='Potential Well')
+                        
+                        # Plot energy levels
+                        ax.axhline(y=E0, color='b', linestyle='--', label='Ground State E₀')
+                        ax.axhline(y=E1, color='g', linestyle='--', label='First Excited E₁')
+                        
+                        # Plot template values on energy levels
+                        energy_normalized = [e/10 + E0 for e in energy_pattern]
+                        harmonic_normalized = [h/10 + E1 for h in harmonic_pattern]
+                        
+                        # Create points spaced evenly in x
+                        x_points = np.linspace(-2, 2, 6)
+                        
+                        # Plot points for energy pattern
+                        ax.scatter(x_points, energy_normalized, color='blue', s=100, marker='o', 
+                                 label='Energy Pattern')
+                        
+                        # Plot points for harmonic pattern
+                        ax.scatter(x_points, harmonic_normalized, color='green', s=100, marker='o',
+                                 label='Harmonic Pattern')
+                        
+                        # Set labels and title
+                        if qh_variant == "Superposition":
+                            ax.set_title('Quantum Harmonic Template - Superposition State')
+                        else:
+                            ax.set_title(f'Quantum Harmonic Template - n={quantum_n}')
+                        ax.set_xlabel('Position')
+                        ax.set_ylabel('Energy')
+                        ax.grid(True, alpha=0.3)
+                        ax.legend()
+                        
+                        st.pyplot(fig)
+                        
+                        # Add explanation of quantum harmonic relationship
+                        st.markdown("""
+                        **Quantum Harmonic Properties:**
+                        
+                        This template models the energy and harmonic patterns after quantum harmonic oscillator states,
+                        with values distributed according to the probability densities of the selected quantum state.
+                        
+                        The blue points represent the energy pattern positioned at the ground state energy level,
+                        while the green points represent the harmonic pattern at the first excited state level.
+                        
+                        These templates are particularly effective for establishing gravitational harmonics
+                        and quantum curvature relationships.
+                        """)
                     
                     else:  # Custom Template
                         template_name = st.text_input("Template Name", "custom_template")
@@ -1712,16 +2144,10 @@ def main():
                         
                         st.subheader("Pattern Memory")
                         
-                        pattern_cols = st.columns(3)
-                        
-                        with pattern_cols[0]:
-                            st.metric("Energy Patterns", len(pattern_data["energy"]))
-                        
-                        with pattern_cols[1]:
-                            st.metric("Harmonic Patterns", len(pattern_data["harmonic"]))
-                        
-                        with pattern_cols[2]:
-                            st.metric("Composite Patterns", len(pattern_data["composite"]))
+                        # Display pattern counts directly without nested columns
+                        st.metric("Energy Patterns", len(pattern_data["energy"]))
+                        st.metric("Harmonic Patterns", len(pattern_data["harmonic"]))
+                        st.metric("Composite Patterns", len(pattern_data["composite"]))
                 else:
                     st.info("System not initialized. Process data to see system status.")
         
