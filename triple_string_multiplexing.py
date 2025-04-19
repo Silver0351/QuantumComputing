@@ -304,31 +304,35 @@ class TripleStringMultiplexer:
         
         # Calculate coherence (percentage of time steps with at least two matching strings)
         coherence_count = 0
-        for i in range(length):
-            matching_count = 0
-            if self.energy_string["digital_roots"][i] == self.harmonic_string["digital_roots"][i]:
-                matching_count += 1
-            if self.energy_string["digital_roots"][i] == self.integration_string["digital_roots"][i]:
-                matching_count += 1
-            if self.harmonic_string["digital_roots"][i] == self.integration_string["digital_roots"][i]:
-                matching_count += 1
+        if length > 0:  # Ensure we have data to analyze
+            for i in range(length):
+                matching_count = 0
+                if self.energy_string["digital_roots"][i] == self.harmonic_string["digital_roots"][i]:
+                    matching_count += 1
+                if self.energy_string["digital_roots"][i] == self.integration_string["digital_roots"][i]:
+                    matching_count += 1
+                if self.harmonic_string["digital_roots"][i] == self.integration_string["digital_roots"][i]:
+                    matching_count += 1
+                
+                if matching_count >= 1:  # At least two strings match
+                    coherence_count += 1
             
-            if matching_count >= 1:  # At least two strings match
-                coherence_count += 1
-        
-        coherence = coherence_count / length
+            coherence = coherence_count / length
+        else:
+            coherence = 0.0  # Default value when no data is available
         
         # Calculate resolution rate (percentage of successful conflict resolutions)
         conflict_count = 0
         resolution_count = 0
         
-        for i in range(length):
-            if self.energy_string["digital_roots"][i] != self.harmonic_string["digital_roots"][i]:
-                conflict_count += 1
-                
-                # Resolution is successful if integration string aligns with a Tesla number
-                if self.integration_string["is_tesla"][i]:
-                    resolution_count += 1
+        if length > 0:  # Only process if we have data
+            for i in range(length):
+                if self.energy_string["digital_roots"][i] != self.harmonic_string["digital_roots"][i]:
+                    conflict_count += 1
+                    
+                    # Resolution is successful if integration string aligns with a Tesla number
+                    if self.integration_string["is_tesla"][i]:
+                        resolution_count += 1
         
         # If there are no conflicts, we consider that perfect resolution (1.0 rate)
         # If there are conflicts but no resolutions, we have a 0.0 rate
@@ -338,8 +342,11 @@ class TripleStringMultiplexer:
             resolution_rate = resolution_count / conflict_count
         
         # Calculate Tesla alignment (percentage of integration string values that are Tesla numbers)
-        tesla_count = sum(1 for is_tesla in self.integration_string["is_tesla"] if is_tesla)
-        tesla_alignment = tesla_count / length
+        if length > 0 and self.integration_string.get("is_tesla"):
+            tesla_count = sum(1 for is_tesla in self.integration_string["is_tesla"] if is_tesla)
+            tesla_alignment = tesla_count / length
+        else:
+            tesla_alignment = 0.0
         
         # Store metrics
         self.metrics["coherence"] = coherence
@@ -576,19 +583,21 @@ def visualize_triple_strings(multiplexer, title="Triple String Multiplexing"):
     plt.plot(time_steps, harmonic_dr, 'g-', label='Harmonic String')
     plt.plot(time_steps, integration_dr, 'r-', label='Integration String')
     
-    # Highlight Tesla values in the integration string
-    tesla_indices = [i for i, is_tesla in enumerate(multiplexer.integration_string["is_tesla"]) if is_tesla]
-    tesla_times = [time_steps[i] for i in tesla_indices]
-    tesla_values = [integration_dr[i] for i in tesla_indices]
+    # Highlight Tesla values in the integration string if is_tesla is available
+    if "is_tesla" in multiplexer.integration_string:
+        tesla_indices = [i for i, is_tesla in enumerate(multiplexer.integration_string["is_tesla"]) if is_tesla]
+        if tesla_indices:  # Only plot if we have any Tesla values
+            tesla_times = [time_steps[i] for i in tesla_indices]
+            tesla_values = [integration_dr[i] for i in tesla_indices]
+            plt.plot(tesla_times, tesla_values, 'ro', markersize=8, alpha=0.5, label='Tesla Numbers')
     
-    plt.plot(tesla_times, tesla_values, 'ro', markersize=8, alpha=0.5, label='Tesla Numbers')
-    
-    # Highlight complete alignments
-    alignment_indices = multiplexer.temporal_relationships["alignments"]
-    alignment_times = [time_steps[i] for i in alignment_indices]
-    alignment_values = [integration_dr[i] for i in alignment_indices]
-    
-    plt.plot(alignment_times, alignment_values, 'ko', markersize=10, label='Complete Alignments')
+    # Highlight complete alignments if available
+    if hasattr(multiplexer, 'temporal_relationships') and 'alignments' in multiplexer.temporal_relationships:
+        alignment_indices = multiplexer.temporal_relationships["alignments"]
+        if alignment_indices:  # Only plot if we have any alignments
+            alignment_times = [time_steps[i] for i in alignment_indices]
+            alignment_values = [integration_dr[i] for i in alignment_indices]
+            plt.plot(alignment_times, alignment_values, 'ko', markersize=10, label='Complete Alignments')
     
     plt.title(f"{title} - Digital Roots")
     plt.xlabel('Time Step')
@@ -704,10 +713,16 @@ def visualize_string_network(multiplexer, title="Triple String Network"):
     G.add_node("Harmonic", size=1500, group=2)
     G.add_node("Integration", size=1500, group=3)
     
-    # Count the influence and relationships
-    energy_to_harmonic = len(multiplexer.temporal_relationships["energy_harmonic_bridges"])
-    energy_to_integration = len(multiplexer.temporal_relationships["energy_influence"])
-    harmonic_to_integration = len(multiplexer.temporal_relationships["harmonic_influence"])
+    # Count the influence and relationships (safely)
+    if hasattr(multiplexer, 'temporal_relationships'):
+        energy_to_harmonic = len(multiplexer.temporal_relationships.get("energy_harmonic_bridges", []))
+        energy_to_integration = len(multiplexer.temporal_relationships.get("energy_influence", []))
+        harmonic_to_integration = len(multiplexer.temporal_relationships.get("harmonic_influence", []))
+    else:
+        # Default values if temporal_relationships isn't available
+        energy_to_harmonic = 1
+        energy_to_integration = 1
+        harmonic_to_integration = 1
     
     # Add edges with weights proportional to influence
     G.add_edge("Energy", "Harmonic", weight=energy_to_harmonic, relation="bridge")
