@@ -1483,11 +1483,11 @@ def create_musical_representation():
         note_name = MUSICAL_NOTES[note_idx]
         notes.append(f"{note_name}{octave}")
     
-    # Create a simple visual representation of notes
+    # Create a simple visual representation of notes with improved contrast
     fig_width = 20 * min(len(notes), 32)  # Scale width based on number of notes
     fig_height = 300
     
-    fig, ax = plt.subplots(figsize=(fig_width / 100, fig_height / 100), dpi=100)
+    fig, ax = plt.subplots(figsize=(fig_width / 100, fig_height / 100), dpi=120, facecolor='#f8f8f8')
     
     # Define note positions on a staff (simplified)
     note_positions = {
@@ -1495,11 +1495,11 @@ def create_musical_representation():
         'G': 4, 'G#': 4.5, 'A': 5, 'A#': 5.5, 'B': 6
     }
     
-    # Draw staff lines
+    # Draw staff lines with better visibility
     for i in range(5):
-        ax.axhline(y=i*2, color='black', linestyle='-', linewidth=1)
+        ax.axhline(y=i*2, color='black', linestyle='-', linewidth=1.5)
     
-    # Place notes on the staff
+    # Place notes on the staff with improved contrast
     for i, note in enumerate(notes[:32]):  # Limit to 32 notes for visibility
         note_name = note[:-1]  # Extract note name
         octave = int(note[-1])  # Extract octave
@@ -1507,24 +1507,24 @@ def create_musical_representation():
         # Calculate vertical position
         position = note_positions[note_name] + (octave - 3) * 7
         
-        # Draw note (circle with stem)
-        circle = plt.Circle((i, position), 0.3, color='black', fill=True)
+        # Draw note (circle with stem) with deeper black
+        circle = plt.Circle((i, position), 0.4, color='black', fill=True)
         ax.add_patch(circle)
         
-        # Add stem (if not a whole note)
-        ax.plot([i+0.3, i+0.3], [position, position+2], 'k-', linewidth=1)
+        # Add stem (if not a whole note) with thicker line
+        ax.plot([i+0.4, i+0.4], [position, position+2.5], 'k-', linewidth=1.5)
     
     # Set limits and remove axes
     ax.set_xlim(-1, min(len(notes), 32) + 1)
     ax.set_ylim(-2, 28)
     ax.axis('off')
     
-    # Set title
-    ax.set_title('Musical Notation Representation (Simplified)', fontsize=12)
+    # Set title with better contrast
+    ax.set_title('Musical Notation Representation', fontsize=14, fontweight='bold')
     
-    # Convert plot to image for Streamlit
+    # Convert plot to image for Streamlit with opaque background
     buf = io.BytesIO()
-    fig.savefig(buf, format='png', bbox_inches='tight', transparent=True)
+    fig.savefig(buf, format='png', bbox_inches='tight', transparent=False, dpi=120)
     buf.seek(0)
     
     # Encode as base64 string
@@ -1861,12 +1861,12 @@ def render_quantum_logarithmic_harmonic_logging():
             # Show musical notation
             img_str = create_musical_representation()
             if img_str:
-                st.image(f"data:image/png;base64,{img_str}", caption="Musical Notation Representation", use_column_width=True)
+                st.image(f"data:image/png;base64,{img_str}", caption="Musical Notation Representation", use_container_width=True)
             
             # Show harmonic ratios plot
             music_fig = plot_musical_harmonics(musical_harmonics)
             if music_fig:
-                st.plotly_chart(music_fig, use_column_width=True)
+                st.plotly_chart(music_fig, use_container_width=True)
                 
                 st.markdown("""
                 The upper chart shows frequency ratios between consecutive notes.
