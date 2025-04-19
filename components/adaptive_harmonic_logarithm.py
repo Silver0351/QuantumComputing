@@ -155,6 +155,9 @@ def generate_metrics(grid_size=9):
     harmonic_response = 0.5 + 0.7 * np.exp(-(frequencies - 3)**2 / 4) + 0.6 * np.exp(-(frequencies - 6)**2 / 5) + 0.5 * np.exp(-(frequencies - 9)**2 / 6)
     
     # Grid channel heatmap data (simplified)
+    # Use a fixed seed for reproducibility
+    np.random.seed(42)
+    
     # Values represent channel density across the grid
     standard_heatmap = np.random.normal(0.45, 0.2, (grid_size, grid_size))
     standard_heatmap = np.clip(standard_heatmap, 0, 1)
@@ -727,199 +730,132 @@ def render_adaptive_harmonic_logarithm_tab():
         with col1:
             st.subheader("Dimensional Transition Optimization")
             
-            # Create visualization of dimensional transition mechanics
-            # Create 3D transition visualization
-            transition_fig = go.Figure()
+            # Create simpler visualization without braiding that could cause errors
+            # Create transition paths visualization using surface plots instead
             
-            # Create starting and ending states
-            x_start = np.array([0.2, 0.2, 0.2, 0.2, 0.2])
-            y_start = np.array([0.3, 0.3, 0.3, 0.3, 0.3])
-            z_start = np.array([0.1, 0.3, 0.5, 0.7, 0.9])
+            # Create grid for visualization
+            x = np.linspace(-1, 1, 30)
+            y = np.linspace(-1, 1, 30)
+            X, Y = np.meshgrid(x, y)
             
-            x_end = np.array([0.8, 0.8, 0.8, 0.8, 0.8])
-            y_end = np.array([0.7, 0.7, 0.7, 0.7, 0.7])
-            z_end = np.array([0.9, 0.7, 0.5, 0.3, 0.1])
+            # Create transition surface plots
+            transition_fig = make_subplots(
+                rows=1, cols=2,
+                subplot_titles=["Standard Direct Path", "Optimized Tesla-Aligned Path"],
+                specs=[[{'type': 'surface'}, {'type': 'surface'}]]
+            )
             
-            # Add start and end states
-            transition_fig.add_trace(go.Scatter3d(
-                x=x_start,
-                y=y_start,
-                z=z_start,
-                mode='markers',
-                marker=dict(
-                    size=10,
-                    color='rgba(100, 100, 255, 0.8)',
-                    symbol='circle'
+            # Create standard direct path surface (flat, inefficient)
+            Z_direct = 0.1 * (X**2 + Y**2)
+            
+            # Create optimized path surface (curved, efficient)
+            Z_optimized = 0.3 * np.sin(np.pi * X) * np.cos(np.pi * Y)
+            
+            # Add emphasis on Tesla points (3,6,9) in the optimized path
+            # Increase height at three key points
+            tesla_points = [
+                (-0.6, -0.6),  # Point 3
+                (0, 0),         # Point 6
+                (0.6, 0.6)      # Point 9
+            ]
+            
+            for tx, ty in tesla_points:
+                mask = ((X - tx)**2 + (Y - ty)**2) < 0.1
+                Z_optimized[mask] *= 2.0
+            
+            # Add surfaces
+            transition_fig.add_trace(
+                go.Surface(
+                    z=Z_direct,
+                    colorscale='Blues',
+                    showscale=False
                 ),
-                name="Initial State"
-            ))
+                row=1, col=1
+            )
             
-            transition_fig.add_trace(go.Scatter3d(
-                x=x_end,
-                y=y_end,
-                z=z_end,
-                mode='markers',
-                marker=dict(
-                    size=10,
-                    color='rgba(255, 100, 100, 0.8)',
-                    symbol='circle'
+            transition_fig.add_trace(
+                go.Surface(
+                    z=Z_optimized,
+                    colorscale='Reds',
+                    showscale=False
                 ),
-                name="Target State"
-            ))
+                row=1, col=2
+            )
             
-            # Create transition paths
-            # 1. Linear path (direct but inefficient)
-            t_linear = np.linspace(0, 1, 50)
-            for i in range(len(x_start)):
-                x_linear = x_start[i] + (x_end[i] - x_start[i]) * t_linear
-                y_linear = y_start[i] + (y_end[i] - y_start[i]) * t_linear
-                z_linear = z_start[i] + (z_end[i] - z_start[i]) * t_linear
+            # Add Tesla points to optimized path
+            for i, (tx, ty) in enumerate(tesla_points):
+                # Find closest point in the grid
+                ix = np.abs(x - tx).argmin()
+                iy = np.abs(y - ty).argmin()
                 
-                transition_fig.add_trace(go.Scatter3d(
-                    x=x_linear,
-                    y=y_linear,
-                    z=z_linear,
-                    mode='lines',
-                    line=dict(
-                        color='rgba(100, 100, 100, 0.3)',
-                        width=2,
-                        dash='dot'
-                    ),
-                    name="Direct Path" if i == 0 else "",
-                    showlegend=i == 0
-                ))
-            
-            # 2. Hohmann-inspired optimized path
-            t_hohmann = np.linspace(0, 1, 50)
-            for i in range(len(x_start)):
-                # Create an elliptical transfer path
-                x_hohmann = x_start[i] + (x_end[i] - x_start[i]) * t_hohmann
-                y_hohmann = y_start[i] + (y_end[i] - y_start[i]) * t_hohmann
+                # Get z value
+                tz = Z_optimized[iy, ix]
                 
-                # Add curved path with a parabolic trajectory
-                a = 4 * (0.5 - t_hohmann) ** 2
-                z_hohmann = z_start[i] + (z_end[i] - z_start[i]) * t_hohmann + a * 0.2 * (1 if i % 2 == 0 else -1)
-                
-                transition_fig.add_trace(go.Scatter3d(
-                    x=x_hohmann,
-                    y=y_hohmann,
-                    z=z_hohmann,
-                    mode='lines',
-                    line=dict(
-                        color='rgba(255, 100, 100, 0.8)',
-                        width=3
-                    ),
-                    name="Optimized Path" if i == 0 else "",
-                    showlegend=i == 0
-                ))
-                
-                # Add Tesla nodes along optimized path
-                for j in [3, 6, 9]:
-                    idx = int(j / 10 * len(t_hohmann))
-                    transition_fig.add_trace(go.Scatter3d(
-                        x=[x_hohmann[idx]],
-                        y=[y_hohmann[idx]],
-                        z=[z_hohmann[idx]],
+                # Add marker at this location
+                transition_fig.add_trace(
+                    go.Scatter3d(
+                        x=[tx],
+                        y=[ty],
+                        z=[tz + 0.1],  # Slight offset to ensure visibility
                         mode='markers',
                         marker=dict(
-                            size=6,
+                            size=8,
                             color='yellow',
                             symbol='circle'
                         ),
-                        name="Tesla Node" if i == 0 and j == 3 else "",
-                        showlegend=i == 0 and j == 3
-                    ))
-            
-            # Add braiding between paths
-            # Add braided connections between paths
-            t_braid = np.linspace(0, 1, 50)
-            radius = 0.05
-            turns = 8
-            
-            # Create three braided strands connecting transition points
-            for i in range(3):
-                idx1 = i
-                idx2 = (i + 1) % len(x_start)
-                
-                # Select points about 1/3 along the path
-                t_idx = 16
-                
-                # Starting and ending points for braid
-                braid_x_start = x_hohmann[t_idx]
-                braid_y_start = y_hohmann[t_idx]
-                braid_z_start = z_hohmann[t_idx]
-                
-                braid_x_end = x_hohmann[t_idx]
-                braid_y_end = y_hohmann[t_idx]
-                braid_z_end = z_hohmann[t_idx]
-                
-                # Create the braid
-                phase = i * 2 * np.pi / 3
-                x_braid = np.linspace(braid_x_start, braid_x_end, len(t_braid))
-                y_braid = np.linspace(braid_y_start, braid_y_end, len(t_braid))
-                z_braid = np.linspace(braid_z_start, braid_z_end, len(t_braid))
-                
-                # Add spiral motion
-                x_braid += radius * np.cos(turns * np.pi * t_braid + phase)
-                y_braid += radius * np.sin(turns * np.pi * t_braid + phase)
-                
-                # Get color based on Tesla number (3, 6, 9)
-                tesla_number = 3 + i * 3
-                if tesla_number == 3:
-                    color = 'rgba(100, 100, 255, 0.6)'
-                elif tesla_number == 6:
-                    color = 'rgba(100, 255, 100, 0.6)'
-                else:  # 9
-                    color = 'rgba(255, 100, 100, 0.6)'
-                    
-                transition_fig.add_trace(go.Scatter3d(
-                    x=x_braid,
-                    y=y_braid,
-                    z=z_braid,
-                    mode='lines',
-                    line=dict(
-                        color=color,
-                        width=2
+                        name=f"Tesla Node {3*(i+1)}",
                     ),
-                    name=f"Tesla {tesla_number} Strand"
-                ))
+                    row=1, col=2
+                )
             
             # Update layout
             transition_fig.update_layout(
-                title="Dimensional Transition Optimization",
-                scene=dict(
-                    xaxis_title="System State",
-                    yaxis_title="Energy Level",
-                    zaxis_title="Dimensional Depth",
-                    aspectmode="cube"
-                ),
                 height=450,
+                scene=dict(
+                    aspectmode="cube",
+                    xaxis_title="System Parameter X",
+                    yaxis_title="System Parameter Y",
+                    zaxis_title="Energy Required"
+                ),
+                scene2=dict(
+                    aspectmode="cube",
+                    xaxis_title="System Parameter X",
+                    yaxis_title="System Parameter Y",
+                    zaxis_title="Energy Required"
+                ),
                 margin=dict(l=0, r=0, b=0, t=30)
             )
             
             st.plotly_chart(transition_fig, use_container_width=True)
+            
+            st.markdown("""
+            The surface plots above represent two different approaches to dimensional transitions:
+            
+            **Left:** The direct path uses a linear approach, requiring constant energy expenditure
+            throughout the transition, with no special consideration for resonant points.
+            
+            **Right:** The optimized Tesla-aligned path leverages harmonic wave functions and emphasizes
+            Tesla numbers (3,6,9) as key resonant points (shown in yellow), minimizing overall energy
+            expenditure.
+            """)
         
         with col2:
             st.subheader("Transition Performance Metrics")
             
             st.markdown("""
-            The visualization demonstrates how the Fractal Logarithmic Pattern System optimizes 
-            dimensional transitions:
+            The Fractal Logarithmic Pattern System optimizes dimensional transitions through:
             
-            1. **Initial and Target States**: Represented by blue and red markers, these show the 
-               starting and ending configurations of the system.
+            1. **Hohmann-Inspired Pathways** - Using curved, elliptical transition paths 
+               that minimize energy requirements similar to orbital transfers
             
-            2. **Direct Path**: The dotted gray lines show direct transitions between states, 
-               which require more energy and create instability.
+            2. **Tesla Point Resonance** - Leveraging the natural resonance at Tesla numbers
+               (3,6,9) to create energy-efficient transition waypoints
             
-            3. **Optimized Path**: The red curves show Hohmann-inspired transition pathways that 
-               minimize energy requirements while maintaining system stability.
+            3. **Harmonic Wave Functions** - Employing harmonic oscillators to create smooth,
+               stable transitions between dimensional states
             
-            4. **Tesla Nodes**: The yellow markers show positions where Tesla number alignment 
-               (3,6,9) creates resonant amplification, reducing energy needs at critical points.
-            
-            5. **Braided Connections**: The colored strands show how Tesla patterns (3,6,9) create 
-               braided connections between transition paths, enhancing system coherence.
+            4. **Adaptive Modulation** - Dynamically adjusting transition parameters based on
+               system state and environmental conditions
             """)
             
             # Add comparison metrics
