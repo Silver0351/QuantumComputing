@@ -1465,55 +1465,55 @@ def render_adaptive_harmonic_logarithm_tab():
                 st.dataframe(oscillation_df, use_container_width=True)
                 
                 st.markdown("""
-            ### Oscillation Analysis Insights
-            
-            The time series analysis reveals:
-            
-            **Standard Pattern (3,6,9):**
-            - Higher amplitude variations across all oscillation modes
-            - Less synchronization between modes
-            - More frequent and more intense phase transitions
-            - Lower overall oscillation stability
-            
-            **Symmetric Pattern (6,9,6):**
-            - More consistent amplitude across time steps
-            - Better synchronization between primary and secondary modes
-            - Fewer and less intense phase transitions
-            - Higher stability with less variance
-            
-            This demonstrates the superior damping and stabilizing properties of the symmetric 6,9,6 pattern when applied to systems experiencing the Dzhanibekov effect.
-            """)
+                ### Oscillation Analysis Insights
+                
+                The time series analysis reveals:
+                
+                **Standard Pattern (3,6,9):**
+                - Higher amplitude variations across all oscillation modes
+                - Less synchronization between modes
+                - More frequent and more intense phase transitions
+                - Lower overall oscillation stability
+                
+                **Symmetric Pattern (6,9,6):**
+                - More consistent amplitude across time steps
+                - Better synchronization between primary and secondary modes
+                - Fewer and less intense phase transitions
+                - Higher stability with less variance
+                
+                This demonstrates the superior damping and stabilizing properties of the symmetric 6,9,6 pattern when applied to systems experiencing the Dzhanibekov effect.
+                """)
         
-        # Key findings with detailed explanations
-        st.subheader("Key Scientific Findings")
+            # Key findings with detailed explanations
+            st.subheader("Key Scientific Findings")
+            
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                st.markdown("""
+                ### Pattern Structure Insights
+                
+                🔹 **Symmetry Advantage**: The symmetric Tesla pattern (6,9,6) shows consistent improvements across all metrics, demonstrating that symmetrical arrangements of Tesla numbers create more stable energetic structures.
+                
+                🔹 **Energy Conservation**: Energy conservation improves by 3.2% with the symmetric pattern, creating more efficient energy flow with reduced losses through balanced pathways.
+                
+                🔹 **Dzhanibekov Stability**: The symmetric pattern reduces unwanted Dzhanibekov flips by 25%, demonstrating that symmetrical Tesla patterns can stabilize wave functions experiencing the Dzhanibekov effect.
+                
+                🔹 **Information Processing**: Information density increases by 7.9% with the symmetric pattern, allowing for more complex data processing within the same architectural framework.
+                """)
         
-        col1, col2 = st.columns(2)
-        
-        with col1:
-            st.markdown("""
-            ### Pattern Structure Insights
-            
-            🔹 **Symmetry Advantage**: The symmetric Tesla pattern (6,9,6) shows consistent improvements across all metrics, demonstrating that symmetrical arrangements of Tesla numbers create more stable energetic structures.
-            
-            🔹 **Energy Conservation**: Energy conservation improves by 3.2% with the symmetric pattern, creating more efficient energy flow with reduced losses through balanced pathways.
-            
-            🔹 **Dzhanibekov Stability**: The symmetric pattern reduces unwanted Dzhanibekov flips by 25%, demonstrating that symmetrical Tesla patterns can stabilize wave functions experiencing the Dzhanibekov effect.
-            
-            🔹 **Information Processing**: Information density increases by 7.9% with the symmetric pattern, allowing for more complex data processing within the same architectural framework.
-            """)
-        
-        with col2:
-            st.markdown("""
-            ### Multi-Tier System Dynamics
-            
-            🔹 **Tier Equilibrium**: The improvements are most pronounced in the middle tier (Tier 2), suggesting that the symmetric pattern creates more balanced energy distribution across the toroidal structure.
-            
-            🔹 **Tesla Node Distribution**: The symmetric pattern shifts the distribution toward more digital root 6 and 9 nodes, reducing the number of non-Tesla nodes by 20%, creating a more resonant structure.
-            
-            🔹 **Oscillation Stability**: Frequency stability improves by 8.3% and phase coherence by 10.1% with the symmetric pattern, creating more stable oscillatory behavior with better synchronization between modes.
-            
-            🔹 **Central 9 Effect**: Placing the digital root 9 at the central position in the pattern (6→9←6) creates bidirectional energy flows that enhance overall system coherence by 5.7%.
-            """)
+            with col2:
+                st.markdown("""
+                ### Multi-Tier System Dynamics
+                
+                🔹 **Tier Equilibrium**: The improvements are most pronounced in the middle tier (Tier 2), suggesting that the symmetric pattern creates more balanced energy distribution across the toroidal structure.
+                
+                🔹 **Tesla Node Distribution**: The symmetric pattern shifts the distribution toward more digital root 6 and 9 nodes, reducing the number of non-Tesla nodes by 20%, creating a more resonant structure.
+                
+                🔹 **Oscillation Stability**: Frequency stability improves by 8.3% and phase coherence by 10.1% with the symmetric pattern, creating more stable oscillatory behavior with better synchronization between modes.
+                
+                🔹 **Central 9 Effect**: Placing the digital root 9 at the central position in the pattern (6→9←6) creates bidirectional energy flows that enhance overall system coherence by 5.7%.
+                """)
             
         # Templated Pattern Logarithmic Recognition Framework
         st.subheader("Templated Pattern Logarithmic Recognition Framework")
@@ -3989,7 +3989,7 @@ def render_adaptive_harmonic_logarithm_tab():
         """)
         
     # Tab 2: Channel Formation Metrics
-    with tabs[1]:
+    with analysis_tabs[1]:
         st.subheader("Channel Formation Simulation with Harmonic Origin Approach")
         
         st.markdown("""
@@ -4104,7 +4104,7 @@ def render_adaptive_harmonic_logarithm_tab():
         """)
             
     # Tab 3: Dimensional Benchmarks
-    with tabs[2]:
+    with analysis_tabs[2]:
         st.subheader("Dimensional Extension Framework Benchmarks")
         
         st.markdown("""
