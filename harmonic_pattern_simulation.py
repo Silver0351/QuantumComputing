@@ -320,7 +320,7 @@ class PatternRecognitionSystem:
         
         return predictions
     
-    def evaluate_prediction_accuracy(self, log_data, window_size=10, prediction_steps=3):
+    def evaluate_prediction_accuracy(self, log_data, window_size=10, prediction_steps=3, use_digital_roots=True):
         """
         Evaluate prediction accuracy on log data
         
@@ -328,6 +328,7 @@ class PatternRecognitionSystem:
             log_data: Dictionary with time series data
             window_size: Size of window to use for predictions
             prediction_steps: Number of steps to predict ahead
+            use_digital_roots: Whether to use digital roots instead of raw values
             
         Returns:
             Dictionary with accuracy metrics
@@ -417,6 +418,7 @@ def visualize_log_data(log_data, predictions=None, title="Energy Oscillation Log
     # Add predictions if provided
     if predictions and "predicted_roots" in predictions:
         pred_roots = predictions["predicted_roots"]
+        pred_times = predictions["time_steps"]
         plt.plot(pred_times, pred_roots, 'g--', label='Predicted Roots')
     
     plt.title(f"{title} - Digital Roots")

@@ -361,6 +361,7 @@ def visualize_musical_log(log_data, predictions=None, title="Musical Pattern Seq
     # Add predictions if provided
     if predictions and "predicted_roots" in predictions:
         pred_roots = predictions["predicted_roots"]
+        pred_times = predictions["time_steps"]
         plt.plot(pred_times, pred_roots, 'g--', label='Predicted Roots')
     
     plt.title(f"{title} - Digital Roots")
@@ -552,7 +553,8 @@ def run_musical_test():
     accuracy_metrics = pattern_system.evaluate_prediction_accuracy(
         log_data, 
         window_size=8, 
-        prediction_steps=3
+        prediction_steps=3,
+        use_digital_roots=True
     )
     
     print(f"Total predictions: {accuracy_metrics['total_predictions']}")
