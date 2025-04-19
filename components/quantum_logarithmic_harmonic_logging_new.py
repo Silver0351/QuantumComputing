@@ -1702,36 +1702,34 @@ def render_quantum_logarithmic_harmonic_logging():
         integration_description = get_theory_diagram_integration_description()
         st.markdown(integration_description)
         
-        # Show expanded mathematical relationships
-        with st.expander("Mathematical Relationships"):
-            st.markdown("""
-            ### Mathematical Relationships Between Frameworks
-            
-            The three frameworks are interconnected through several key mathematical relationships:
-            
-            1. **Tesla Numbers (3-6-9) Bridge**: The Tesla sequence appears in all three frameworks:
-               - In the harmonic grid as optimal pathway nodes
-               - In the tetrahelix as the recursion factor (3) and total turns (30 = 3×10)
-               - In the 12-tone system as the divisor of the octave (12 ÷ 3 = 4, creating the augmented triad)
-            
-            2. **Fractal Self-Similarity**: The recursive patterns appear across scales:
-               - Harmonic grid structure repeats at multiple scales
-               - Tetrahelix maintains consistent proportions regardless of size
-               - Musical harmonics repeat in octaves (frequency doubling)
-            
-            3. **Dimensional Mapping**: Each framework handles different dimensions:
-               - Harmonic grid: 2D and 3D spatial mapping
-               - Tetrahelix: 1D to 4D recursive folding
-               - 12-tone system: Frequency domain (time-based relationships)
-            
-            4. **Golden Ratio (φ) Connection**: The value 1.618... appears in each system:
-               - Present in the proportions of the harmonic grid
-               - Built into the tetrahelix geometry (related to dodecahedron)
-               - Found in the 3:2 frequency ratio (perfect fifth) in the 12-tone system
-            
-            Together, these mathematical relationships create a unified system where each framework
-            complements and enhances the capabilities of the others.
-            """)
+        # Show mathematical relationships
+        st.markdown("### Mathematical Relationships Between Frameworks")
+        st.markdown("""
+        The three frameworks are interconnected through several key mathematical relationships:
+        
+        1. **Tesla Numbers (3-6-9) Bridge**: The Tesla sequence appears in all three frameworks:
+           - In the harmonic grid as optimal pathway nodes
+           - In the tetrahelix as the recursion factor (3) and total turns (30 = 3×10)
+           - In the 12-tone system as the divisor of the octave (12 ÷ 3 = 4, creating the augmented triad)
+        
+        2. **Fractal Self-Similarity**: The recursive patterns appear across scales:
+           - Harmonic grid structure repeats at multiple scales
+           - Tetrahelix maintains consistent proportions regardless of size
+           - Musical harmonics repeat in octaves (frequency doubling)
+        
+        3. **Dimensional Mapping**: Each framework handles different dimensions:
+           - Harmonic grid: 2D and 3D spatial mapping
+           - Tetrahelix: 1D to 4D recursive folding
+           - 12-tone system: Frequency domain (time-based relationships)
+        
+        4. **Golden Ratio (φ) Connection**: The value 1.618... appears in each system:
+           - Present in the proportions of the harmonic grid
+           - Built into the tetrahelix geometry (related to dodecahedron)
+           - Found in the 3:2 frequency ratio (perfect fifth) in the 12-tone system
+        
+        Together, these mathematical relationships create a unified system where each framework
+        complements and enhances the capabilities of the others.
+        """)
     
     # Visualization of system components
     system_concepts_tab, system_metrics_tab = st.tabs(["System Concepts", "System Metrics"])
