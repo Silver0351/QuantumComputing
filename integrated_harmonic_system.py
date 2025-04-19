@@ -1344,31 +1344,40 @@ class IntegratedHarmonicSystem:
         # Clear the subplot for radar chart
         axes[1, 1].clear()
         
-        # Draw the radar chart
-        axes[1, 1].plot(angles, benefit_scores, 'o-', linewidth=2)
-        axes[1, 1].fill(angles, benefit_scores, alpha=0.25)
+        # Let's use a simpler bar chart for benefits instead of a radar chart
+        # Convert benefit scores to percentage
+        benefit_values = [b * 100 for b in benefit_scores[:-1]]  # Remove the last element which is duplicate
         
-        # Fix axis to go from 0 to 100
-        axes[1, 1].set_ylim(0, 100)
+        # Use different colors for different ranges
+        colors = ['#ff9999' if v < 40 else '#ffcc99' if v < 60 else 
+                  '#99cc99' if v < 80 else '#99ccff' for v in benefit_values]
         
-        # Set category labels
-        axes[1, 1].set_xticks(angles[:-1])
-        axes[1, 1].set_xticklabels(categories)
+        # Create horizontal bar chart
+        bars = axes[1, 1].barh(categories, benefit_values, color=colors, alpha=0.7)
         
-        # Draw axis lines for each angle and label
-        axes[1, 1].set_thetagrids(np.degrees(angles[:-1]), [])
-        for angle, category in zip(angles[:-1], categories):
-            axes[1, 1].text(angle, 110, category, 
-                          horizontalalignment='center', 
-                          verticalalignment='center',
-                          rotation=np.degrees(angle) if 0 <= np.degrees(angle) <= 180 else np.degrees(angle) - 180,
-                          rotation_mode='anchor')
+        # Add value labels
+        for i, bar in enumerate(bars):
+            width = bar.get_width()
+            axes[1, 1].text(width + 2, bar.get_y() + bar.get_height()/2, 
+                           f"{width:.1f}%", va='center')
         
-        # Draw y labels (0-100%)
-        axes[1, 1].set_yticks([20, 40, 60, 80, 100])
-        axes[1, 1].set_yticklabels(['20%', '40%', '60%', '80%', '100%'])
+        # Set reasonable limits
+        axes[1, 1].set_xlim(0, 110)
         
-        axes[1, 1].set_title('System Benefits Radar')
+        # Add grid for better readability
+        axes[1, 1].grid(axis='x', linestyle='--', alpha=0.3)
+        
+        # Add quality indicators
+        for x in [25, 50, 75, 100]:
+            axes[1, 1].axvline(x=x, color='gray', linestyle='--', alpha=0.3)
+            
+        # Label the quality regions
+        axes[1, 1].text(12.5, -0.5, "Poor", ha='center', va='top', fontsize=8, color='red')
+        axes[1, 1].text(37.5, -0.5, "Fair", ha='center', va='top', fontsize=8, color='orange')
+        axes[1, 1].text(62.5, -0.5, "Good", ha='center', va='top', fontsize=8, color='green')
+        axes[1, 1].text(87.5, -0.5, "Excellent", ha='center', va='top', fontsize=8, color='blue')
+        
+        axes[1, 1].set_title('System Benefits Analysis')
         
         # Additional notes on the plot
         system_state_note = (
