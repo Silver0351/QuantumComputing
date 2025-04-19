@@ -90,7 +90,7 @@ from components.preemptive_computing_tab import render_preemptive_computing_tab 
 from components.autonomous_systems_tab import render_autonomous_systems_tab  # AI Integration for Autonomous Systems
 from components.euler_tesla_analysis_tab import render_euler_tesla_analysis_tab  # Euler's Number and Tesla Numbers Analysis
 from components.logarithmic_flux_monitor_tab import render_logarithmic_flux_monitor_tab  # Logarithmic Flux Gradient Monitor
-from components.adaptive_harmonic_logarithm import render_adaptive_harmonic_logarithm_tab  # Harmonic Pattern Logarithmic Adaptive Harmonizer
+from components.adaptive_harmonic_logarithm_tab import render_adaptive_harmonic_logarithm_tab  # Harmonic Pattern Logarithmic Adaptive Harmonizer
 
 
 # Initialize session state if needed

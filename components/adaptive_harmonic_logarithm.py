@@ -2946,3 +2946,90 @@ def render_adaptive_harmonic_logarithm_tab():
     optimization to environmental monitoring and control, with significant implications for future
     technological development across diverse domains.
     """)
+    
+# Define the function that's imported in main.py
+def render_adaptive_harmonic_logarithm_tab():
+    """Render the Harmonic Pattern Logarithmic Adaptive Harmonizer tab."""
+    st.title("Harmonic Pattern Logarithmic Adaptive Harmonizer")
+    
+    st.markdown("""
+    This tab provides a comprehensive, integrated visualization of the 
+    Harmonic Pattern Logarithmic Adaptive Framework, presenting core concepts
+    and metrics in a cohesive design.
+    """)
+    
+    # Create the framework tabs
+    framework_tabs = st.tabs([
+        "Core Concepts",
+        "Pattern Adaptation",
+        "Dimensional Transitions",
+        "System Metrics",
+        "Implementation Architecture"
+    ])
+    
+    # Process all the content in the existing structure
+    with framework_tabs[0]:
+        st.header("Core Concepts")
+        
+        st.markdown("""
+        The Harmonic Pattern Logarithmic Adaptive Framework is built on several core concepts
+        that work together to create a unified system for pattern recognition, adaptation, and
+        optimization.
+        """)
+        
+        # Add existing content for this tab
+    
+    with framework_tabs[1]:
+        st.header("Pattern Adaptation")
+        
+        st.markdown("""
+        Pattern adaptation is a key feature of the framework, allowing it to evolve and optimize
+        in response to changing conditions and requirements.
+        """)
+        
+        # Add existing content for this tab
+    
+    with framework_tabs[2]:
+        st.header("Dimensional Transitions")
+        
+        st.markdown("""
+        Dimensional transitions allow the framework to move seamlessly between different levels
+        of complexity and abstraction, enabling powerful multi-scale analysis and optimization.
+        """)
+        
+        # Add existing content for this tab
+        
+        # Add the Vortex Hash Cache System content here
+        st.markdown("---")
+        
+        # Main header with custom styling
+        st.markdown("""
+        <div style="text-align: center; margin-bottom: 25px">
+            <h1 style="color: #1E3A8A; font-size: 2.2rem; margin-bottom: 5px">Vortex Hash Cache System</h1>
+            <p style="color: #4B5563; font-size: 1.1rem; font-style: italic; margin-top: 0">
+                Advanced pattern-based caching architecture for multidimensional logging
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+        
+        # Add the rest of the Vortex Hash Cache System content
+    
+    with framework_tabs[3]:
+        st.header("System Metrics")
+        
+        st.markdown("""
+        System metrics provide a quantitative way to measure the performance and effectiveness
+        of the framework in various applications and contexts.
+        """)
+        
+        # Add existing content for this tab
+    
+    with framework_tabs[4]:
+        st.header("Implementation Architecture")
+        
+        st.markdown("""
+        The Implementation Architecture describes how the framework is structured and implemented
+        in practical applications.
+        """)
+        
+        # Add existing content for this tab
