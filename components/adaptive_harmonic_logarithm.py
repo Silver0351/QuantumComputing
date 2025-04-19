@@ -1800,10 +1800,10 @@ def render_adaptive_harmonic_logarithm_tab():
             
             # Add Tesla number annotations
             tesla_points = [
-                {"x": 25, "y": 15, "text": "3"},
+                {"x": 15, "y": 35, "text": "3"},
                 {"x": 35, "y": 25, "text": "6"},
-                {"x": 25, "y": 35, "text": "9"},
-                {"x": 15, "y": 25, "text": "6"}
+                {"x": 25, "y": 10, "text": "9"},
+                {"x": 10, "y": 25, "text": "6"}
             ]
             
             for point in tesla_points:
@@ -1812,8 +1812,15 @@ def render_adaptive_harmonic_logarithm_tab():
                     y=point["y"],
                     text=point["text"],
                     showarrow=True,
-                    arrowhead=1,
-                    font=dict(color="white", size=14)
+                    arrowhead=2,
+                    arrowsize=1.5,
+                    arrowwidth=2,
+                    arrowcolor="white",
+                    font=dict(color="white", size=16, family="Arial Black"),
+                    bordercolor="white",
+                    borderwidth=2,
+                    bgcolor="rgba(0,0,0,0.6)",
+                    opacity=0.8
                 )
             
             # Update layout
