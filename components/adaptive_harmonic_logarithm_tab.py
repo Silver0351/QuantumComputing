@@ -240,266 +240,231 @@ def visualize_vortex_hash_cache():
     """Display vortex hash cache system."""
     st.markdown("---")
     
-    # Main header with custom styling
-    st.markdown("""
-    <div style="text-align: center; margin-bottom: 25px">
-        <h1 style="color: #1E3A8A; font-size: 2.2rem; margin-bottom: 5px">Vortex Hash Cache System</h1>
-        <p style="color: #4B5563; font-size: 1.1rem; font-style: italic; margin-top: 0">
-            Advanced pattern-based caching architecture for multidimensional logging
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
+    # Main header
+    st.header("Vortex Hash Cache System")
+    st.subheader("Advanced pattern-based caching architecture for multidimensional logging")
     
-    # Introduction with expanded details in a styled container
+    # Introduction
+    st.markdown("### Multi-Tiered Hash Caching Architecture")
+    
     st.markdown("""
-    <div style="background-color:rgba(50,50,120,0.1); padding:20px; border-radius:10px; margin-bottom:30px; border-left: 5px solid rgba(50,50,120,0.5)">
-        <h3 style="margin-top:0; color: #1E3A8A">Multi-Tiered Hash Caching Architecture</h3>
-        
-        <p>Our system implements a powerful vortex-based hash caching architecture that leverages 
-        inherent mathematical properties of the Tesla pattern system to create a highly efficient multi-tiered 
-        caching framework for log processing and metric analysis.</p>
-        
-        <p>This approach was derived from our discovery that different types of log entries naturally 
-        generate distinctive binary patterns when processed through our vortex mathematics algorithm. 
-        The patterns exhibit remarkable properties:</p>
-        
-        <ul>
-            <li><b>Tesla Number Concentration</b> - Log entries related to system transitions and alignments 
-            naturally produce higher concentrations of Tesla numbers (3, 6, 9)</li>
-            
-            <li><b>Binary Group Distinctiveness</b> - The binary representations of different message types 
-            form unique grouping patterns that serve as distinctive fingerprints</li>
-            
-            <li><b>Dimensional Alignment</b> - The tiered caching structure naturally maps to the dimensional 
-            framework of our system, creating mathematical harmony</li>
-        </ul>
-    </div>
-    """, unsafe_allow_html=True)
+    Our system implements a powerful vortex-based hash caching architecture that leverages 
+    inherent mathematical properties of the Tesla pattern system to create a highly efficient multi-tiered 
+    caching framework for log processing and metric analysis.
+    
+    This approach was derived from our discovery that different types of log entries naturally 
+    generate distinctive binary patterns when processed through our vortex mathematics algorithm. 
+    The patterns exhibit remarkable properties:
+    
+    - **Tesla Number Concentration** - Log entries related to system transitions and alignments 
+      naturally produce higher concentrations of Tesla numbers (3, 6, 9)
+      
+    - **Binary Group Distinctiveness** - The binary representations of different message types 
+      form unique grouping patterns that serve as distinctive fingerprints
+      
+    - **Dimensional Alignment** - The tiered caching structure naturally maps to the dimensional 
+      framework of our system, creating mathematical harmony
+    """)
     
     # Create columns for visualization
     col1, col2 = st.columns([1.2, 1])
     
     with col1:
-        st.subheader("Pattern Recognition & Hierarchical Filtering")
+        st.markdown("### Pattern Recognition & Hierarchical Filtering")
         st.write("The vortex hash cache uses a sophisticated approach to pattern recognition and matching.")
         
         # Display cache architecture visualization 
         st.image("assets/cache_tiers_diagram.png", caption="Vortex Hash Tiered Caching Architecture")
         
     with col2:
-        st.subheader("Performance Advantages")
+        st.markdown("### Performance Advantages")
         
+        st.markdown("**Search Complexity Reduction**")
         st.markdown("""
-        <div style="background-color:rgba(50,120,50,0.1); padding:15px; border-radius:5px; margin-bottom:15px">
-        <p><b>Search Complexity Reduction</b></p>
-        <ul>
-          <li>Reduces complexity from O(n) to O(log n)</li>
-          <li>Minimizes full content processing</li>
-          <li>Creates logarithmic scaling for large datasets</li>
-        </ul>
-        </div>
-        """, unsafe_allow_html=True)
+        - Reduces complexity from O(n) to O(log n)
+        - Minimizes full content processing
+        - Creates logarithmic scaling for large datasets
+        """)
         
+        st.markdown("**Performance Metrics:**")
         st.markdown("""
-        <div style="background-color:rgba(120,50,50,0.1); padding:15px; border-radius:5px; margin-bottom:15px">
-        <p><b>Performance Metrics:</b></p>
-        <ul>
-          <li><b>95% reduction</b> in search space at Tier 1</li>
-          <li><b>80% reduction</b> in comparison operations at Tier 2</li>
-          <li><b>60% reduction</b> in pattern matching at Tier 3</li>
-          <li><b>Overall 99%</b> reduction in processing requirements</li>
-        </ul>
-        </div>
-        """, unsafe_allow_html=True)
+        - **95% reduction** in search space at Tier 1
+        - **80% reduction** in comparison operations at Tier 2
+        - **60% reduction** in pattern matching at Tier 3
+        - **Overall 99%** reduction in processing requirements
+        """)
     
     # Technical implementation details
-    st.subheader("Technical Implementation Details")
+    st.markdown("### Technical Implementation Details")
     technical_col1, technical_col2 = st.columns(2)
     
     with technical_col1:
+        st.markdown("#### Vortex Hash Generation Process")
         st.markdown("""
-        <div style="background-color:rgba(40,40,80,0.05); padding:15px; border-radius:5px; height:100%">
-        <h4 style="margin-top:0">Vortex Hash Generation Process</h4>
-        <ol>
-            <li><b>Input Processing</b> - Convert log entry to standardized format</li>
-            <li><b>Tesla Pattern Detection</b> - Calculate Tesla ratio</li>
-            <li><b>Binary/Morse Pattern Generation</b> - Create fingerprints</li>
-            <li><b>Group Pattern Analysis</b> - Count binary groups</li>
-        </ol>
-        </div>
-        """, unsafe_allow_html=True)
+        1. **Input Processing** - Convert log entry to standardized format
+        2. **Tesla Pattern Detection** - Calculate Tesla ratio
+        3. **Binary/Morse Pattern Generation** - Create fingerprints
+        4. **Group Pattern Analysis** - Count binary groups
+        """)
     
     with technical_col2:
+        st.markdown("#### Tiered Cache Access Mechanism")
         st.markdown("""
-        <div style="background-color:rgba(40,40,80,0.05); padding:15px; border-radius:5px; height:100%">
-        <h4 style="margin-top:0">Tiered Cache Access Mechanism</h4>
-        <ol>
-            <li><b>Tier 1:</b> Tesla Ratio Filter (90-95% reduction)</li>
-            <li><b>Tier 2:</b> Binary Group Matching (70-80% reduction)</li>
-            <li><b>Tier 3:</b> Pattern Similarity (50-60% reduction)</li>
-            <li><b>Tier 4:</b> Full Content Evaluation (remaining 0.1-1%)</li>
-        </ol>
-        </div>
-        """, unsafe_allow_html=True)
+        1. **Tier 1:** Tesla Ratio Filter (90-95% reduction)
+        2. **Tier 2:** Binary Group Matching (70-80% reduction)
+        3. **Tier 3:** Pattern Similarity (50-60% reduction)
+        4. **Tier 4:** Full Content Evaluation (remaining 0.1-1%)
+        """)
     
     # Impact on metrics testing
-    st.subheader("Impact on Metrics Testing Framework")
+    st.markdown("### Impact on Metrics Testing Framework")
     st.markdown("""
-    <div style="background-color:rgba(142, 68, 173, 0.1); padding:15px; border-radius:5px; margin-top:20px">
-    <p>The vortex hash cache provides transformative advantages for metrics testing:</p>
-    <ul>
-        <li><b>Accelerated Pattern Recognition</b> - Tests complete in seconds instead of minutes</li>
-        <li><b>Scaled Dimensional Analysis</b> - Analyze high-dimensional relationships efficiently</li>
-        <li><b>Real-time Metrics Processing</b> - Immediate feedback loops with negligible latency</li>
-        <li><b>Enhanced Tesla Pattern Detection</b> - More accurate measurements of system coherence</li>
-    </ul>
-    </div>
-    """, unsafe_allow_html=True)
+    The vortex hash cache provides transformative advantages for metrics testing:
+    
+    - **Accelerated Pattern Recognition** - Tests complete in seconds instead of minutes
+    - **Scaled Dimensional Analysis** - Analyze high-dimensional relationships efficiently
+    - **Real-time Metrics Processing** - Immediate feedback loops with negligible latency
+    - **Enhanced Tesla Pattern Detection** - More accurate measurements of system coherence
+    """)
     
     # Library of Babel Harmonics Section
     st.markdown("---")
-    st.markdown("""
-    <div style="text-align: center; margin-bottom: 20px">
-        <h2 style="color: #4B5563; font-size: 1.8rem; margin-bottom: 5px">Library of Babel Harmonics Integration</h2>
-        <p style="color: #6B7280; font-size: 1.1rem; font-style: italic; margin-top: 0">
-            Hierarchical template-based harmonic transition patterns
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
+    st.header("Library of Babel Harmonics Integration")
+    st.subheader("Hierarchical template-based harmonic transition patterns")
     
     col1, col2 = st.columns([1, 1])
     
     with col1:
-        st.markdown("""
-        <div style="background-color:rgba(79, 70, 229, 0.1); padding:15px; border-radius:10px; margin-bottom:20px; border-left: 5px solid rgba(79, 70, 229, 0.5)">
-            <h3 style="margin-top:0; color: #4338ca">Harmonic Transition Templates</h3>
-            
-            <p>Our Library of Babel Harmonics system integrates naturally with the vortex hash caching 
-            architecture through a sophisticated template-based approach that enables rapid pattern
-            matching and information multiplexing across dimensional boundaries.</p>
-            
-            <p>The system organizes harmonic transition patterns into two primary categories:</p>
-            
-            <ul>
-                <li><b>Macro-Level Templates</b> - High-level structural patterns that govern large-scale 
-                transitions between dimensional states or operational modes</li>
-                
-                <li><b>Micro-Level Templates</b> - Detailed implementation patterns that define specific 
-                operational characteristics within a given dimensional state</li>
-            </ul>
-            
-            <p>These templates are chunked and multiplexed through our binary/Morse hashing method,
-            creating a unified multidimensional framework that enables seamless navigation across the
-            entire knowledge space.</p>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown("### Harmonic Transition Templates")
         
         st.markdown("""
-        <div style="background-color:rgba(124, 58, 237, 0.1); padding:15px; border-radius:10px; margin-bottom:20px; border-left: 5px solid rgba(124, 58, 237, 0.5)">
-            <h3 style="margin-top:0; color: #5b21b6">Binary/Morse Hashing Method</h3>
-            
-            <p>Our binary/Morse hashing approach creates unique fingerprints for different types of 
-            templates and transitions, enabling rapid categorization and retrieval based on inherent 
-            mathematical properties rather than traditional search algorithms.</p>
-            
-            <p>This method leverages the natural alignment between:</p>
-            
-            <ul>
-                <li><b>Tesla Number Concentration</b> - Template fingerprints naturally align with Tesla 
-                numbers (3,6,9) based on their harmonic properties</li>
-                
-                <li><b>Binary Group Patterns</b> - Transition templates form distinctive binary group 
-                patterns that map directly to our four-tiered cache structure</li>
-                
-                <li><b>Gradient Transitions</b> - Both macro and micro templates incorporate gradient 
-                transitions that enable smooth information flow across dimensional boundaries</li>
-            </ul>
-        </div>
-        """, unsafe_allow_html=True)
+        Our Library of Babel Harmonics system integrates naturally with the vortex hash caching 
+        architecture through a sophisticated template-based approach that enables rapid pattern
+        matching and information multiplexing across dimensional boundaries.
+        
+        The system organizes harmonic transition patterns into two primary categories:
+        """)
+        
+        st.markdown("""
+        - **Macro-Level Templates** - High-level structural patterns that govern large-scale 
+          transitions between dimensional states or operational modes
+        
+        - **Micro-Level Templates** - Detailed implementation patterns that define specific 
+          operational characteristics within a given dimensional state
+        """)
+        
+        st.markdown("""
+        These templates are chunked and multiplexed through our binary/Morse hashing method,
+        creating a unified multidimensional framework that enables seamless navigation across the
+        entire knowledge space.
+        """)
+        
+        st.markdown("### Binary/Morse Hashing Method")
+        
+        st.markdown("""
+        Our binary/Morse hashing approach creates unique fingerprints for different types of 
+        templates and transitions, enabling rapid categorization and retrieval based on inherent 
+        mathematical properties rather than traditional search algorithms.
+        
+        This method leverages the natural alignment between:
+        """)
+        
+        st.markdown("""
+        - **Tesla Number Concentration** - Template fingerprints naturally align with Tesla 
+          numbers (3,6,9) based on their harmonic properties
+          
+        - **Binary Group Patterns** - Transition templates form distinctive binary group 
+          patterns that map directly to our four-tiered cache structure
+          
+        - **Gradient Transitions** - Both macro and micro templates incorporate gradient 
+          transitions that enable smooth information flow across dimensional boundaries
+        """)
     
     with col2:
-        st.markdown("""
-        <div style="background-color:rgba(6, 95, 70, 0.1); padding:15px; border-radius:10px; margin-bottom:20px; border-left: 5px solid rgba(6, 95, 70, 0.5)">
-            <h3 style="margin-top:0; color: #065f46">Adaptive Learning Integration</h3>
-            
-            <p>The Library of Babel Harmonics approach enables a sophisticated adaptive learning system
-            that can rapidly advance through patterns while maintaining detailed documentation for
-            deeper understanding. This dual-channel approach provides significant advantages:</p>
-            
-            <ul>
-                <li><b>Simplified Learning Log Recording</b> - Quick notation system for capturing 
-                essential pattern characteristics through mathematical fingerprints</li>
-                
-                <li><b>Parallel Exploration Channels</b> - Dedicated channels for detailed exploration 
-                of specific patterns of interest alongside main processing</li>
-                
-                <li><b>Deep Pattern Understanding</b> - Comprehensive multidimensional analysis of 
-                pattern relationships across various hierarchical levels</li>
-                
-                <li><b>Holographic Information Storage</b> - Each template contains embedded relationships 
-                to related templates through mathematical harmonics</li>
-            </ul>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown("### Adaptive Learning Integration")
         
         st.markdown("""
-        <div style="background-color:rgba(5, 150, 105, 0.1); padding:15px; border-radius:10px; margin-bottom:20px; border-left: 5px solid rgba(5, 150, 105, 0.5)">
-            <h3 style="margin-top:0; color: #047857">Deep Learning Acceleration</h3>
-            
-            <p>By structuring our learning processes through hierarchical harmonic templates, we enable
-            significant acceleration of deep learning processes:</p>
-            
-            <ol>
-                <li><b>Pattern Recognition Acceleration</b> - Template-based approach reduces the search space
-                by 97.3% compared to traditional flat search methods</li>
-                
-                <li><b>Transfer Learning Enhancement</b> - Harmonic templates enable 87.5% more efficient 
-                transfer learning across dimensional boundaries</li>
-                
-                <li><b>Rapid Iteration Cycles</b> - Binary/Morse hashing enables 5-12x faster iteration 
-                through learning cycles with enhanced retention</li>
-                
-                <li><b>Conceptual Multiplexing</b> - Ability to process multiple concept structures
-                simultaneously through gradient transition templates</li>
-            </ol>
-            
-            <p>These advantages combine to create a unified framework for both rapid advancement and
-            deep understanding, eliminating the traditional trade-off between speed and comprehension.</p>
-        </div>
-        """, unsafe_allow_html=True)
+        The Library of Babel Harmonics approach enables a sophisticated adaptive learning system
+        that can rapidly advance through patterns while maintaining detailed documentation for
+        deeper understanding. This dual-channel approach provides significant advantages:
+        """)
+        
+        st.markdown("""
+        - **Simplified Learning Log Recording** - Quick notation system for capturing 
+          essential pattern characteristics through mathematical fingerprints
+          
+        - **Parallel Exploration Channels** - Dedicated channels for detailed exploration 
+          of specific patterns of interest alongside main processing
+          
+        - **Deep Pattern Understanding** - Comprehensive multidimensional analysis of 
+          pattern relationships across various hierarchical levels
+          
+        - **Holographic Information Storage** - Each template contains embedded relationships 
+          to related templates through mathematical harmonics
+        """)
+        
+        st.markdown("### Deep Learning Acceleration")
+        
+        st.markdown("""
+        By structuring our learning processes through hierarchical harmonic templates, we enable
+        significant acceleration of deep learning processes:
+        """)
+        
+        st.markdown("""
+        1. **Pattern Recognition Acceleration** - Template-based approach reduces the search space
+           by 97.3% compared to traditional flat search methods
+           
+        2. **Transfer Learning Enhancement** - Harmonic templates enable 87.5% more efficient 
+           transfer learning across dimensional boundaries
+           
+        3. **Rapid Iteration Cycles** - Binary/Morse hashing enables 5-12x faster iteration 
+           through learning cycles with enhanced retention
+           
+        4. **Conceptual Multiplexing** - Ability to process multiple concept structures
+           simultaneously through gradient transition templates
+        """)
+        
+        st.markdown("""
+        These advantages combine to create a unified framework for both rapid advancement and
+        deep understanding, eliminating the traditional trade-off between speed and comprehension.
+        """)
         
     # Implementation Diagram and Explanation
+    st.markdown("---")
     st.subheader("Library of Babel Harmonics: Implementation Flow")
+    
+    st.markdown("""
+    The diagram below illustrates how the Binary/Morse method of hashing creates
+    hierarchical transition templates that map to our vortex cache structure,
+    enabling rapid pattern matching and information retrieval.
+    """)
     
     col1, col2, col3 = st.columns([1, 2, 1])
     
     with col2:
-        st.markdown("""
-        <div style="text-align: center; margin-bottom: 10px">
-            <p style="color: #4B5563; font-style: italic; margin-bottom: 5px">
-                The diagram below illustrates how the Binary/Morse method of hashing creates
-                hierarchical transition templates that map to our vortex cache structure,
-                enabling rapid pattern matching and information retrieval.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-        
         # Link to diagram created earlier
         st.image("assets/cache_tiers_diagram.png", 
                  caption="Library of Babel Harmonics: Hierarchical Transition Template Integration with Vortex Hash Cache", 
                  use_column_width=True)
         
+    st.markdown("### Key Implementation Insights")
+    
     st.markdown("""
-    <div style="margin-top: 20px; padding: 15px; border-radius: 5px; background-color: rgba(30, 58, 138, 0.05); border-left: 5px solid rgba(30, 58, 138, 0.3)">
-        <h4 style="color: #1e3a8a; margin-top: 0">Key Implementation Insights</h4>
-        <ul>
-            <li><b>Dimensional Alignment</b> - The four-tiered cache structure naturally aligns with the multidimensional nature of the Library of Babel concept, creating a consistent framework for information organization.</li>
-            <li><b>Tesla-Aligned Channels</b> - Templates with strong Tesla number resonance (3,6,9) create natural energy channels for information flow, enhancing both storage and retrieval efficiency.</li>
-            <li><b>Multiplexed Learning Paths</b> - The binary/Morse hashing method enables simultaneous processing of multiple learning paths through a unified mathematical framework.</li>
-            <li><b>Gradient Transitions</b> - Smooth transitions between templates are enabled through gradient-based mathematical relationships, creating seamless connections across dimensional boundaries.</li>
-        </ul>
-    </div>
-    """, unsafe_allow_html=True)
+    - **Dimensional Alignment** - The four-tiered cache structure naturally aligns with the 
+      multidimensional nature of the Library of Babel concept, creating a consistent 
+      framework for information organization.
+      
+    - **Tesla-Aligned Channels** - Templates with strong Tesla number resonance (3,6,9) 
+      create natural energy channels for information flow, enhancing both storage and 
+      retrieval efficiency.
+      
+    - **Multiplexed Learning Paths** - The binary/Morse hashing method enables simultaneous 
+      processing of multiple learning paths through a unified mathematical framework.
+      
+    - **Gradient Transitions** - Smooth transitions between templates are enabled through 
+      gradient-based mathematical relationships, creating seamless connections across 
+      dimensional boundaries.
+    """)
 
 def visualize_system_metrics():
     """Display system metrics content."""
