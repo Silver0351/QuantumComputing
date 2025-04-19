@@ -13,6 +13,7 @@ from harmonic_musical_test import run_musical_test
 from harmonic_integration import run_phase2_simulation
 from triple_string_multiplexing import run_phase3_simulation
 from adaptive_pattern_recognition import run_real_time_simulation, run_extended_simulation
+from integrated_harmonic_system import run_integrated_simulation, analyze_system_benefits
 
 def main():
     st.title("Harmonic Pattern Recognition Test Harness")
@@ -32,7 +33,8 @@ def main():
     test_type = st.sidebar.radio(
         "Select Test Type",
         ["Energy Oscillation Simulation", "Musical Theory Test", "Harmonic Integration (Phase 2)", 
-         "Triple String Multiplexing (Phase 3)", "Adaptive Pattern Recognition (Phase 4)"]
+         "Triple String Multiplexing (Phase 3)", "Adaptive Pattern Recognition (Phase 4)",
+         "Integrated Harmonic System (Phase 5)"]
     )
     
     if test_type == "Energy Oscillation Simulation":
@@ -854,6 +856,165 @@ def main():
                         st.error(f"Error running extended learning simulation: {str(e)}")
                         import traceback
                         st.text(traceback.format_exc())
+    
+    elif test_type == "Integrated Harmonic System (Phase 5)":
+        st.header("Integrated Harmonic System - Phase 5")
+        
+        st.markdown("""
+        ### Full System Integration with Temporal Visual Logging
+        
+        This test implements Phase 5 of our approach:
+        
+        1. Full system integration with temporal visual logging
+        2. Preemptive learning and pattern anticipation
+        3. Multi-dimensional harmonic coherence optimization
+        4. Temporal arbitration with feedback reinforcement
+        5. Tesla-aligned resonance maximization
+        
+        The system demonstrates the benefits of preemptive pattern recognition for 
+        reduced overhead and improved coherence in harmonic systems.
+        """)
+        
+        # Create simulation parameter controls
+        with st.expander("Simulation Parameters", expanded=True):
+            col1, col2, col3 = st.columns(3)
+            
+            with col1:
+                data_points = st.slider("Data Points", min_value=100, max_value=500, value=200, step=50)
+            
+            with col2:
+                batch_size = st.slider("Batch Size", min_value=5, max_value=50, value=10, step=5)
+            
+            with col3:
+                simulation_time = st.slider("Simulation Time (sec)", min_value=30, max_value=120, value=60, step=10)
+        
+        if st.button("Run Integrated System Simulation"):
+            with st.spinner("Running integrated harmonic system simulation..."):
+                # Run the Phase 5 simulation in a try-except block
+                try:
+                    # Temporarily redirect stdout to capture print statements
+                    import io
+                    import sys
+                    old_stdout = sys.stdout
+                    new_stdout = io.StringIO()
+                    sys.stdout = new_stdout
+                    
+                    # Run the simulation
+                    system = run_integrated_simulation(
+                        data_points=data_points,
+                        batch_size=batch_size,
+                        simulation_time=simulation_time
+                    )
+                    
+                    # Get benefit analysis
+                    benefits = analyze_system_benefits(system)
+                    
+                    # Restore stdout
+                    sys.stdout = old_stdout
+                    
+                    # Display the captured output
+                    st.subheader("Simulation Output")
+                    st.text(new_stdout.getvalue())
+                    
+                    # Display system status
+                    status = system.get_system_status()
+                    
+                    st.subheader("System Status")
+                    
+                    # Display key metrics
+                    col1, col2, col3, col4 = st.columns(4)
+                    
+                    with col1:
+                        st.metric(
+                            "Tesla Ratio", 
+                            f"{status['temporal_metrics']['tesla_ratio']:.2%}",
+                            delta=f"{benefits['benefits']['tesla_alignment'] - 0.5:.2%}"
+                        )
+                    
+                    with col2:
+                        st.metric(
+                            "Coherence", 
+                            f"{status['temporal_metrics']['average_coherence']:.2f}",
+                            delta=f"{benefits['benefits']['coherence_improvement'] - 0.5:.2f}"
+                        )
+                    
+                    with col3:
+                        st.metric(
+                            "Overhead Reduction", 
+                            f"{status['temporal_metrics']['overhead_reduction']:.2%}",
+                            delta=f"{benefits['benefits']['overhead_reduction']:.2%}"
+                        )
+                    
+                    with col4:
+                        st.metric(
+                            "Overall Score", 
+                            f"{benefits['overall_score']:.2f}",
+                            delta=f"{benefits['overall_score'] - 0.5:.2f}"
+                        )
+                    
+                    # Display arbitration stats
+                    st.subheader("Temporal Arbitration Statistics")
+                    
+                    arb_stats = status["arbitration_stats"]
+                    
+                    # Create a bar chart of arbitration stats
+                    arb_labels = [label.replace("_", " ").title() for label in arb_stats.keys()]
+                    arb_values = list(arb_stats.values())
+                    
+                    # Use pandas for a nice table
+                    import pandas as pd
+                    df_arb = pd.DataFrame({
+                        'Metric': arb_labels,
+                        'Count': arb_values,
+                        'Percentage': [f"{v / max(1, sum(arb_values)):.1%}" for v in arb_values]
+                    })
+                    
+                    st.dataframe(df_arb)
+                    
+                    # Display visualizations
+                    st.subheader("Temporal Coherence Visualization")
+                    fig1 = system.visualize_temporal_coherence()
+                    st.pyplot(fig1)
+                    
+                    st.subheader("Preemptive Learning Visualization")
+                    fig2 = system.visualize_preemptive_learning()
+                    st.pyplot(fig2)
+                    
+                    st.subheader("System Validation Metrics")
+                    fig3 = system.visualize_system_validation()
+                    st.pyplot(fig3)
+                    
+                    # Display recommendations
+                    st.subheader("System Benefits Analysis")
+                    
+                    st.info(f"**Recommendation**: {benefits['recommendation']}")
+                    
+                    # Show detailed benefits
+                    ben_labels = [label.replace("_", " ").title() for label in benefits["benefits"].keys()]
+                    ben_values = list(benefits["benefits"].values())
+                    
+                    # Create dataframe
+                    df_ben = pd.DataFrame({
+                        'Benefit': ben_labels,
+                        'Score': [f"{v:.2f}" for v in ben_values],
+                        'Rating': ["⭐⭐⭐⭐⭐" if v > 0.8 else
+                                  "⭐⭐⭐⭐" if v > 0.6 else
+                                  "⭐⭐⭐" if v > 0.4 else
+                                  "⭐⭐" if v > 0.2 else "⭐" for v in ben_values]
+                    })
+                    
+                    st.dataframe(df_ben)
+                    
+                    # Display integration readiness
+                    if benefits["integration_ready"]:
+                        st.success("System is ready for production integration!")
+                    else:
+                        st.warning("System needs further optimization before production integration.")
+                    
+                except Exception as e:
+                    st.error(f"Error running integrated system simulation: {str(e)}")
+                    import traceback
+                    st.text(traceback.format_exc())
     
     st.markdown("---")
     st.subheader("About the Pattern Recognition Approach")
