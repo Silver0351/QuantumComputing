@@ -1045,6 +1045,43 @@ def render_adaptive_harmonic_logarithm_tab():
             The tradeoff is a 25% longer transition time, which is acceptable for most applications 
             given the significant energy savings and stability improvements.
             """)
+            
+            # Add visualization of logging system
+            st.subheader("Temporal Harmonic Logging System")
+            
+            st.markdown("""
+            The dimensional transitions are monitored and optimized through our advanced temporal harmonic logging system,
+            which uses visual patterns based on mathematical principles to encode and track multi-dimensional state information:
+            """)
+            
+            col_a, col_b, col_c = st.columns([1, 1, 1])
+            
+            with col_a:
+                st.image("attached_assets/image_1745071301831.png", 
+                         caption="Tetrahelix Structural Pattern", 
+                         use_column_width=True)
+                st.markdown("""
+                **Tetrahelix Pattern**: Encodes dimensional position data using 3-turn and 12-turn ribbon structures that follow
+                Tesla's 3-6-9 pattern for efficient storage of multi-dimensional position information.
+                """)
+                
+            with col_b:
+                st.image("attached_assets/image_1745071320237.png", 
+                         caption="Harmonic Network Structure", 
+                         use_column_width=True)
+                st.markdown("""
+                **Harmonic Network**: Maps the internal connectivity between dimensional nodes, using color-coded pathways
+                that highlight the resonance patterns between Tesla nodes (3,6,9).
+                """)
+                
+            with col_c:
+                st.image("attached_assets/image_1745071345943.png", 
+                         caption="Tritone Duality Pattern", 
+                         use_column_width=True)
+                st.markdown("""
+                **Tritone Duality System**: Uses a 12-tone musical system to encode the relationship between opposing
+                dimensional states, creating a complete cycle of transformational patterns.
+                """)
     
     # Tab 5: Implementation Architecture
     with framework_tabs[4]:
