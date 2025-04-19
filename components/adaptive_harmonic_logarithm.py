@@ -2146,6 +2146,424 @@ def render_adaptive_harmonic_logarithm_tab():
            and predict optimal configurations for specific applications.
         """)
         
+        # Add Temporal Mandala Framework section
+        st.subheader("Temporal Mandala Framework")
+        
+        st.markdown("""
+        ### 3D Cymatic Flux Harmonic Tensor Mandala
+        
+        The concept of a 3D Cymatic Flux with Harmonic Tensor Mandala patterns represents a revolutionary integration of 
+        spatial tensor structures with temporal evolution tracking. This framework allows for the mapping, analysis, and 
+        manipulation of quantum gravity structures across both spatial and temporal dimensions.
+        """)
+        
+        col1, col2 = st.columns([3, 2])
+        
+        with col1:
+            # Create a visualization of the 3D Cymatic Tensor Mandala
+            # Using a 3D scatter plot to represent different harmonic nodes
+            
+            # Create figure
+            mandala_fig = go.Figure()
+            
+            # Define the number of points and layers in our 3D mandala
+            n_points = 36
+            n_layers = 9
+            
+            # Create flower of life / metatron's cube inspired geometry
+            for layer in range(n_layers):
+                # Calculate radius for this layer
+                layer_radius = 0.3 + 0.07 * layer
+                layer_z = -0.4 + layer * 0.1
+                
+                # Create points in a circular arrangement
+                for i in range(n_points):
+                    angle = 2 * np.pi * i / n_points
+                    x = layer_radius * np.cos(angle)
+                    y = layer_radius * np.sin(angle)
+                    
+                    # Add scaled z-coordinate based on Tesla-inspired pattern
+                    z_offset = 0.05 * np.sin(angle * 3) * np.cos(angle * 6) * np.sin(layer * np.pi / 9)
+                    z = layer_z + z_offset
+                    
+                    # Determine size and color based on position
+                    # Tesla positions (multiples of 3, 6, 9)
+                    is_tesla_position = (i % 3 == 0) or (layer % 3 == 0)
+                    
+                    # Determine size and color
+                    size = 6 if is_tesla_position else 3
+                    
+                    # Graduated coloring based on Tesla position and layer
+                    if is_tesla_position:
+                        if layer % 3 == 0:  # Tesla layer
+                            color = f'rgb(50, 50, {180 + layer * 8})'  # Deep blue
+                        else:
+                            color = f'rgb({180 - layer * 5}, 50, {180 + layer * 8})'  # Purple-blue
+                    else:
+                        color = f'rgba(100, 100, 100, 0.6)'
+                        
+                    # Add point
+                    mandala_fig.add_trace(go.Scatter3d(
+                        x=[x],
+                        y=[y],
+                        z=[z],
+                        mode='markers',
+                        marker=dict(
+                            size=size,
+                            color=color,
+                            opacity=0.8
+                        ),
+                        name=f"Node {i}-{layer}",
+                        showlegend=False
+                    ))
+                    
+                    # Add connections to nearby nodes (within the same layer)
+                    if i > 0:
+                        prev_i = i - 1
+                        prev_angle = 2 * np.pi * prev_i / n_points
+                        prev_x = layer_radius * np.cos(prev_angle)
+                        prev_y = layer_radius * np.sin(prev_angle)
+                        prev_z_offset = 0.05 * np.sin(prev_angle * 3) * np.cos(prev_angle * 6) * np.sin(layer * np.pi / 9)
+                        prev_z = layer_z + prev_z_offset
+                        
+                        # Add connection line
+                        mandala_fig.add_trace(go.Scatter3d(
+                            x=[x, prev_x],
+                            y=[y, prev_y],
+                            z=[z, prev_z],
+                            mode='lines',
+                            line=dict(
+                                color='rgba(100, 100, 200, 0.3)',
+                                width=2
+                            ),
+                            showlegend=False
+                        ))
+            
+            # Connect layers
+            for layer in range(n_layers - 1):
+                for i in range(n_points):
+                    if i % 3 == 0:  # Only connect Tesla nodes between layers
+                        angle = 2 * np.pi * i / n_points
+                        
+                        # Lower layer point
+                        layer_radius_1 = 0.3 + 0.07 * layer
+                        layer_z_1 = -0.4 + layer * 0.1
+                        x1 = layer_radius_1 * np.cos(angle)
+                        y1 = layer_radius_1 * np.sin(angle)
+                        z_offset_1 = 0.05 * np.sin(angle * 3) * np.cos(angle * 6) * np.sin(layer * np.pi / 9)
+                        z1 = layer_z_1 + z_offset_1
+                        
+                        # Upper layer point
+                        layer_radius_2 = 0.3 + 0.07 * (layer + 1)
+                        layer_z_2 = -0.4 + (layer + 1) * 0.1
+                        x2 = layer_radius_2 * np.cos(angle)
+                        y2 = layer_radius_2 * np.sin(angle)
+                        z_offset_2 = 0.05 * np.sin(angle * 3) * np.cos(angle * 6) * np.sin((layer + 1) * np.pi / 9)
+                        z2 = layer_z_2 + z_offset_2
+                        
+                        # Add connection line
+                        mandala_fig.add_trace(go.Scatter3d(
+                            x=[x1, x2],
+                            y=[y1, y2],
+                            z=[z1, z2],
+                            mode='lines',
+                            line=dict(
+                                color='rgba(200, 100, 100, 0.4)',
+                                width=2
+                            ),
+                            showlegend=False
+                        ))
+            
+            # Update layout
+            mandala_fig.update_layout(
+                title="3D Cymatic Flux Harmonic Tensor Mandala",
+                height=600,
+                scene=dict(
+                    xaxis_title="X",
+                    yaxis_title="Y",
+                    zaxis_title="Z",
+                    aspectmode="cube"
+                ),
+                margin=dict(l=0, r=0, b=0, t=30)
+            )
+            
+            st.plotly_chart(mandala_fig, use_container_width=True)
+            
+        with col2:
+            st.markdown("""
+            ### Key Structural Components
+            
+            The 3D Cymatic Flux Tensor Mandala integrates several key structural elements:
+            
+            1. **Volumetric Standing Wave Patterns**
+               - 3D extension of traditional cymatics
+               - Creates volumetric nodes at harmonic intersections
+               - Forms the foundation of the spatial tensor field
+               
+            2. **Sacred Geometry Framework**
+               - Based on Flower of Life and Metatron's Cube
+               - Incorporates fundamental geometric symmetries
+               - Creates mathematically significant nodal points
+               
+            3. **Tesla Number Alignment**
+               - Key nodes positioned at 3, 6, 9 intervals
+               - Creates primary resonance channels
+               - Enables precise energy focusing at Tesla nodes
+               
+            4. **Ferrofluid-like State Transitions**
+               - Dynamic reconfiguration between stable states
+               - Responds to harmonic frequency modulation
+               - Creates fluid-like transitions between patterns
+            """)
+            
+            st.markdown("""
+            ### Applications
+            
+            This spatial tensor framework enables:
+            
+            - Multi-dimensional data encoding
+            - Harmonic energy focusing and channeling
+            - Dynamic state-space computation
+            - Self-organizing pattern generation
+            - Quantum gravity flux visualization
+            """)
+            
+        st.markdown("""
+        ### Temporal Mandala Evolution Framework
+        
+        The Temporal Mandala Framework extends the 3D Cymatic Tensor structure into the time domain, enabling us to track, 
+        analyze and manipulate pattern evolution across both spatial and temporal dimensions. This approach simplifies 
+        testing and validation by transforming an infinite-dimensional problem into a series of analyzable temporal slices.
+        """)
+        
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            st.markdown("""
+            ### Temporal Snapshot Protocol
+            
+            The framework captures system evolution through:
+            
+            1. **Precision Temporal Slicing**
+               - Captures system state at Tesla-aligned intervals
+               - Creates discrete temporal "mandalas" for analysis
+               - Preserves phase relationships between snapshots
+               
+            2. **Gradient Flow Mapping**
+               - Analyzes state transitions between snapshots
+               - Maps energy flow pathways across temporal boundaries
+               - Identifies stable attractor states in the system
+               
+            3. **Temporal Harmonic Analysis**
+               - Identifies recurring patterns across timescales
+               - Reveals fractal self-similarity in temporal evolution
+               - Maps resonance peaks that indicate stable states
+               
+            4. **Dimensional Boundary Tracking**
+               - Monitors quantum gravity flux across dimensional boundaries
+               - Tracks pattern preservation during dimensional transitions
+               - Maps Tesla node alignment across temporal dimensions
+            """)
+            
+        with col2:
+            st.markdown("""
+            ### Implementation Advantages
+            
+            This temporal approach offers significant advantages:
+            
+            1. **Reduced Computational Requirements**
+               - Processes discrete time-slice mandalas sequentially
+               - Eliminates need for simultaneous infinite-dimensional analysis
+               - Enables practical implementation on existing systems
+               
+            2. **Incremental Validation Pathway**
+               - Validates specific transitions rather than full theory
+               - Provides feedback loop for theoretical refinement
+               - Creates iterative improvement pathway
+               
+            3. **Anomaly Detection Capability**
+               - Highlights unexpected patterns in temporal evolution
+               - Identifies areas for theoretical framework refinement
+               - Reveals new relationships between space and time
+               
+            4. **Tesla Pattern Tracking**
+               - Monitors Tesla pattern propagation across time
+               - Reveals stability characteristics across dimensions
+               - Identifies optimal patterns for specific applications
+            """)
+            
+        # Temporal evolution visualization
+        st.subheader("Temporal Mandala Evolution Visualization")
+        
+        # Create figure with subplots (representing different time steps)
+        time_steps = 4
+        time_fig = make_subplots(
+            rows=1, cols=time_steps,
+            subplot_titles=[f"T{i+1}" for i in range(time_steps)],
+            specs=[[{'type': 'surface'}] * time_steps]
+        )
+        
+        # Create base wave patterns
+        x = np.linspace(-3, 3, 50)
+        y = np.linspace(-3, 3, 50)
+        X, Y = np.meshgrid(x, y)
+        
+        # Create different wave patterns for each time step
+        for i in range(time_steps):
+            # Create wave pattern with progressive complexity
+            freq_mod = 1 + i * 0.2  # Frequency increases with time
+            amplitude_mod = 0.8 + i * 0.1  # Amplitude increases with time
+            
+            # Base pattern with Tesla number influence (3,6,9)
+            Z = amplitude_mod * (
+                np.sin(3 * freq_mod * X) * np.cos(3 * freq_mod * Y) + 
+                np.sin(6 * freq_mod * X) * np.cos(6 * freq_mod * Y) * 0.5 + 
+                np.sin(9 * freq_mod * X) * np.cos(9 * freq_mod * Y) * 0.3
+            )
+            
+            # Add temporal evolution factor
+            Z = Z * (1 + 0.2 * np.sin(i * np.pi / 2))
+            
+            # Add surface to appropriate subplot
+            time_fig.add_trace(
+                go.Surface(
+                    z=Z,
+                    colorscale='Viridis',
+                    showscale=False
+                ),
+                row=1, col=i+1
+            )
+            
+            # Update 3D scene properties
+            time_fig.update_scenes(
+                aspectratio=dict(x=1, y=1, z=0.5),
+                xaxis_visible=False,
+                yaxis_visible=False,
+                zaxis_visible=False
+            )
+        
+        # Update layout
+        time_fig.update_layout(
+            title="Temporal Evolution of Cymatic Patterns",
+            height=400,
+            margin=dict(l=0, r=0, b=0, t=40)
+        )
+        
+        st.plotly_chart(time_fig, use_container_width=True)
+        
+        # Create a diagram showing the temporal mandala testing protocol
+        st.subheader("Temporal Mandala Testing Protocol")
+        
+        # Create diagram
+        protocol_fig = go.Figure()
+        
+        # Add protocol steps with arrows connecting them
+        steps = [
+            {"x": 0.1, "y": 0.5, "text": "Temporal<br>Snapshot<br>Capture"},
+            {"x": 0.3, "y": 0.5, "text": "Gradient<br>Flow<br>Analysis"},
+            {"x": 0.5, "y": 0.5, "text": "Temporal<br>Pattern<br>Mapping"},
+            {"x": 0.7, "y": 0.5, "text": "Resonance<br>Peak<br>Identification"},
+            {"x": 0.9, "y": 0.5, "text": "Temporal<br>Compression<br>Testing"}
+        ]
+        
+        # Add nodes
+        for step in steps:
+            protocol_fig.add_trace(go.Scatter(
+                x=[step["x"]],
+                y=[step["y"]],
+                mode="markers+text",
+                marker=dict(size=30, color="rgba(70, 130, 180, 0.8)"),
+                text=[step["text"]],
+                textposition="middle center",
+                hoverinfo="text",
+                showlegend=False
+            ))
+        
+        # Add arrows between steps
+        for i in range(len(steps) - 1):
+            protocol_fig.add_annotation(
+                x=steps[i+1]["x"] - 0.06,
+                y=steps[i+1]["y"],
+                ax=steps[i]["x"] + 0.06,
+                ay=steps[i]["y"],
+                xref="x",
+                yref="y",
+                axref="x",
+                ayref="y",
+                showarrow=True,
+                arrowhead=2,
+                arrowsize=1.5,
+                arrowwidth=2,
+                arrowcolor="rgba(70, 130, 180, 0.8)"
+            )
+        
+        # Add feedback loop
+        protocol_fig.add_annotation(
+            x=steps[0]["x"],
+            y=steps[0]["y"] - 0.15,
+            ax=steps[-1]["x"],
+            ay=steps[-1]["y"] - 0.15,
+            xref="x",
+            yref="y",
+            axref="x",
+            ayref="y",
+            text="Feedback Loop for Theory Refinement",
+            showarrow=True,
+            arrowhead=2,
+            arrowsize=1.5,
+            arrowwidth=2,
+            arrowcolor="rgba(180, 70, 70, 0.8)"
+        )
+        
+        # Update layout
+        protocol_fig.update_layout(
+            title="Temporal Mandala Testing Protocol",
+            height=300,
+            showlegend=False,
+            xaxis=dict(showgrid=False, zeroline=False, showticklabels=False, range=[0, 1]),
+            yaxis=dict(showgrid=False, zeroline=False, showticklabels=False, range=[0, 1])
+        )
+        
+        st.plotly_chart(protocol_fig, use_container_width=True)
+        
+        st.markdown("""
+        ### Theoretical Implications
+        
+        The Temporal Mandala Framework creates a bridge between theoretical quantum gravity models and experimental validation by:
+        
+        1. **Dimensionality Reduction**: Transforming infinite-dimensional problems into a series of analyzable 3D snapshots
+        
+        2. **Pattern Evolution Tracking**: Revealing how Tesla patterns propagate and transform across temporal boundaries
+        
+        3. **Stability Mapping**: Identifying which patterns maintain coherence across temporal transitions
+        
+        4. **Cross-dimensional Relationships**: Exposing relationships between spatial and temporal aspects of quantum gravity patterns
+        
+        5. **Practical Testing Pathway**: Providing a concrete methodology for validating theoretical predictions
+        
+        This framework not only simplifies testing but may reveal entirely new insights about quantum gravity that wouldn't
+        be visible through static analysis alone, potentially leading to breakthroughs in our understanding of the fundamental
+        nature of space-time and dimensional boundaries.
+        """)
+        
+        st.markdown("""
+        ### Integration with Existing Systems
+        
+        The Temporal Mandala Framework integrates seamlessly with:
+        
+        1. **Templated Pattern Logarithmic Recognition**: Provides temporal templates for pattern matching and recognition
+        
+        2. **Holographic Flux Control System**: Enables precise control over temporal evolution of quantum gravity patterns
+        
+        3. **Dimensional Extension Framework**: Maps pattern preservation across both spatial and temporal dimensions
+        
+        4. **Tesla Pattern Libraries**: Provides temporal validation of Tesla pattern stability characteristics
+        
+        This integrated approach creates a comprehensive system for understanding, mapping, and manipulating the fundamental
+        structures of quantum gravity across all dimensions, with practical applications ranging from advanced computing to
+        energy generation and beyond.
+        """)
+        
         st.markdown("""
         ### Conclusion
         
