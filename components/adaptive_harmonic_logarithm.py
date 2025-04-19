@@ -445,7 +445,7 @@ def generate_channel_formation_metrics():
     }
     
     # Generate frequency response data
-    frequencies = np.linspace(1, 20, 100)
+    frequencies = np.linspace(1, 20, 50)
     standard_response = 0.4 + 0.5 * np.exp(-(frequencies - 6)**2 / 8) + 0.3 * np.exp(-(frequencies - 12)**2 / 10)
     harmonic_response = 0.5 + 0.7 * np.exp(-(frequencies - 3)**2 / 4) + 0.6 * np.exp(-(frequencies - 6)**2 / 5) + 0.5 * np.exp(-(frequencies - 9)**2 / 6)
     
@@ -2613,7 +2613,7 @@ def render_adaptive_harmonic_logarithm_tab():
             # Generate points for each trajectory
             for root_idx, root in enumerate(roots):
                 # Generate parameter space
-                t = np.linspace(0, 2 * np.pi, 100)
+                t = np.linspace(0, 2 * np.pi, 50)
                 
                 # Create root-specific trajectory
                 x = np.cos(root * t) * np.sin(t * np.sqrt(root))
@@ -3088,7 +3088,7 @@ def render_adaptive_harmonic_logarithm_tab():
             agri_fig = go.Figure(data=[go.Surface(z=agri_z, colorscale='Greens')])
             
             # Add growth zone circles
-            theta = np.linspace(0, 2*np.pi, 100)
+            theta = np.linspace(0, 2*np.pi, 50)
             for radius in [1.5, 3.0, 4.5]:
                 x_circle = radius * np.cos(theta)
                 y_circle = radius * np.sin(theta)
@@ -3584,7 +3584,7 @@ def render_adaptive_harmonic_logarithm_tab():
         # Add braiding visualization
         radius = 0.05
         turns = 8
-        t_braid = np.linspace(0, 1, 100)
+        t_braid = np.linspace(0, 1, 50)
         
         # Create three braided strands
         for i in range(3):
