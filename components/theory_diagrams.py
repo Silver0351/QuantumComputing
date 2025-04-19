@@ -9,10 +9,11 @@ from PIL import Image
 import requests
 import streamlit as st
 
-# Base64 encoded theory diagrams to avoid dependency on external files
+# URLs for theory diagrams
 HARMONIC_GRID_URL = "https://raw.githubusercontent.com/replit/attachments/main/1745099403980_image.png"
 TETRAHELIX_URL = "https://raw.githubusercontent.com/replit/attachments/main/1745099413368_image.png"
 MUSIC_SYSTEM_URL = "https://raw.githubusercontent.com/replit/attachments/main/1745099421679_image.png"
+
 
 def get_image_from_url(url):
     """Download an image from a URL and return it as a PIL Image object"""

@@ -1631,37 +1631,71 @@ def render_quantum_logarithmic_harmonic_logging():
         and visualize complex information.
         """)
         
-        # Load theory diagrams
-        theory_diagrams = load_theory_diagrams()
-        descriptions = get_theory_diagram_descriptions()
-        
         # Create three columns for the diagrams
         col1, col2, col3 = st.columns(3)
         
         # Display diagrams and descriptions
         with col1:
             st.markdown("### Harmonic Grid Analysis")
-            if theory_diagrams and theory_diagrams.get('harmonic_grid'):
-                st.image(f"data:image/png;base64,{theory_diagrams['harmonic_grid']}", caption="Harmonic Grid Analysis")
-            else:
-                st.warning("Harmonic Grid diagram not available")
-            st.markdown(descriptions.get('harmonic_grid', "Harmonic Grid description not available"))
+            st.markdown("""
+            The harmonic grid represents a multidimensional analysis of information flow through interconnected nodes. 
+            The left diagram shows a star-like structure where key tonal centers (labeled A-G#) form pathways for information 
+            to traverse with minimal resistance. The right diagram reveals the three-dimensional nature of these relationships, 
+            with Tesla nodes (3-6-9) positioned at critical junctions.
+            
+            This grid serves as the foundation for our system's ability to:
+            1. Map binary information to spatial coordinates
+            2. Identify optimal Tesla pathways for information flow
+            3. Calculate gravitational gradients between information domains
+            4. Establish coherent harmonic relationships between data states
+            
+            In the Quantum Logarithmic Harmonic Logging system, this grid structure enables us to efficiently 
+            compress and transmit complex information through naturally occurring mathematical harmonics.
+            """)
         
         with col2:
             st.markdown("### Tetrahelix Fractal Structure")
-            if theory_diagrams and theory_diagrams.get('tetrahelix'):
-                st.image(f"data:image/png;base64,{theory_diagrams['tetrahelix']}", caption="Tetrahelix Recursive Fractal Structure")
-            else:
-                st.warning("Tetrahelix diagram not available")
-            st.markdown(descriptions.get('tetrahelix', "Tetrahelix description not available"))
+            st.markdown("""
+            The tetrahelix represents a recursive fractal structure that allows our system to map information across 
+            multiple dimensions. Key properties include:
+            
+            1. **Recursive Coiling**: The helix structure enables information to "fold" into higher dimensions through 
+               logarithmic spiraling based on the 3-6-9 Tesla sequence.
+            
+            2. **Tetrahedral Nodes**: Each triangular face represents a potential state in our information space, with 
+               the 60 total faces (30 turns of ribbon) corresponding to key musical intervals.
+            
+            3. **Proportional Scaling**: The tetrahedral column maintains consistent mathematical proportions (3:2:1) that 
+               align with the golden ratio and musical harmonic intervals.
+            
+            4. **10-Fold Torus Knot**: The circular representation shows how the system forms closed loops of perfectly 
+               balanced information flow.
+            
+            This structure enables our system to establish a direct mathematical relationship between physical measurements, 
+            musical harmonics, and quantum information states.
+            """)
         
         with col3:
             st.markdown("### 12-Tone Harmonic System")
-            if theory_diagrams and theory_diagrams.get('music_system'):
-                st.image(f"data:image/png;base64,{theory_diagrams['music_system']}", caption="12-Tone Harmonic System")
-            else:
-                st.warning("Music System diagram not available")
-            st.markdown(descriptions.get('music_system', "Music System description not available"))
+            st.markdown("""
+            The 12-tone music system reveals the tritone duality that forms the foundation of our harmonic logging approach:
+            
+            1. **Tonal Symmetry**: The 12 chromatic tones are arranged in a perfectly symmetrical pattern where opposing 
+               keys intersect through shared tritone relationships.
+            
+            2. **Color-Coded Harmonics**: The spectrum representation maps frequency relationships to a visual color gradient, 
+               enabling direct visualization of consonance and dissonance.
+            
+            3. **Geometric Encoding**: The geometric patterns formed by these relationships create a mathematical basis for 
+               encoding information in wave functions.
+            
+            4. **Tritone Intersections**: These points of intersection (augmented 4th/diminished 5th intervals) create 
+               natural "portals" between information domains.
+            
+            Our system leverages these musical relationships to establish a mathematical framework for efficient 
+            information encoding, where consonant relationships (simple frequency ratios) enable more coherent state 
+            transitions and information flow.
+            """)
         
         # Show integrated theoretical framework
         st.markdown("---")
