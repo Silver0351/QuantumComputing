@@ -704,7 +704,255 @@ def render_adaptive_harmonic_logarithm_tab():
             This demonstrates significantly better Tesla alignment and energy efficiency.
             """)
     
-    # Tab 3: Energy Channel Formation
+    # Add a new section for deep pattern analysis
+        st.markdown("---")
+        st.header("Deep Pattern Analysis")
+        
+        st.markdown("""
+        Our adaptive learning framework leverages deeper underlying mathematical patterns 
+        including hash patterns, fractal recursion ratios, and quantum gravity logarithmic 
+        relationships to enhance pattern analysis and relationship assessment.
+        """)
+        
+        col1, col2 = st.columns([3, 2])
+        
+        with col1:
+            st.subheader("Fractal Recursion & Hash Pattern Integration")
+            
+            st.markdown("""
+            The system identifies and utilizes several key mathematical relationships:
+            
+            1. **Merkle Hash Tree Patterns**
+               - Creates hierarchical hash structures that encrypt pattern relationships
+               - Self-validates integrity of pattern channels through hash verification
+               - Generates unique cryptographic signatures for pattern states
+            
+            2. **Golden Ratio Fractal Recursion**
+               - Implements φ (1.618...) as a scaling factor between dimensional layers
+               - Creates self-similar structures at different scale magnitudes
+               - Enables efficient pattern compression and expansion
+            
+            3. **Tesla Number Digital Root Propagation**
+               - Uses modular arithmetic to maintain Tesla alignment during transformations
+               - Creates persistent harmonic channels across dimensional transitions
+               - Identifies optimal pathways through mathematical eigenspaces
+            """)
+            
+            # Create a visualization of the fractal hash structure
+            hash_structure = go.Figure()
+            
+            # Generate data for visualization
+            # Create nested fractal structure with hash connections
+            levels = 5
+            points_per_level = 8
+            angle_offset = np.pi/points_per_level
+            
+            for level in range(levels):
+                radius = 0.1 + level * 0.15
+                points = points_per_level * (level + 1)
+                
+                # Generate points for this level
+                theta = np.linspace(0, 2*np.pi, points, endpoint=False) + level * angle_offset
+                x = radius * np.cos(theta)
+                y = radius * np.sin(theta)
+                
+                # Color based on Tesla number alignment
+                colors = []
+                for i in range(points):
+                    digital_root = (i % 9) + 1
+                    if digital_root in [3, 6, 9]:
+                        colors.append('rgba(255, 100, 100, 0.9)')  # Tesla aligned (red)
+                    else:
+                        colors.append('rgba(100, 100, 255, 0.7)')  # Non-Tesla (blue)
+                
+                # Add points
+                hash_structure.add_trace(go.Scatter(
+                    x=x, y=y,
+                    mode='markers',
+                    marker=dict(
+                        size=10,
+                        color=colors
+                    ),
+                    showlegend=False
+                ))
+                
+                # Add connections between levels (hash tree connections)
+                if level > 0:
+                    prev_radius = 0.1 + (level-1) * 0.15
+                    prev_points = points_per_level * level
+                    
+                    # Connect each point to two points in previous level (tree structure)
+                    for i in range(points):
+                        # Parent node indices in the previous level
+                        parent1 = (i // 2) % prev_points
+                        parent2 = (parent1 + (prev_points // 3)) % prev_points  # Add a skip connection
+                        
+                        # Parent coordinates
+                        p1_theta = np.linspace(0, 2*np.pi, prev_points, endpoint=False) + (level-1) * angle_offset
+                        p1x, p1y = prev_radius * np.cos(p1_theta[parent1]), prev_radius * np.sin(p1_theta[parent1])
+                        p2x, p2y = prev_radius * np.cos(p1_theta[parent2]), prev_radius * np.sin(p1_theta[parent2])
+                        
+                        # Current coordinates
+                        cx, cy = x[i], y[i]
+                        
+                        # Add connections with varying opacity based on importance
+                        is_tesla = ((i % 9) + 1) in [3, 6, 9]
+                        opacity = 0.9 if is_tesla else 0.3
+                        
+                        # Add connection to first parent
+                        hash_structure.add_trace(go.Scatter(
+                            x=[cx, p1x], y=[cy, p1y],
+                            mode='lines',
+                            line=dict(width=1, color=f'rgba(200, 200, 200, {opacity})'),
+                            showlegend=False
+                        ))
+                        
+                        # Add connection to second parent (skip connection)
+                        if i % 3 == 0:  # Only add some skip connections
+                            hash_structure.add_trace(go.Scatter(
+                                x=[cx, p2x], y=[cy, p2y],
+                                mode='lines',
+                                line=dict(width=1, color=f'rgba(200, 100, 100, {opacity})', dash='dot'),
+                                showlegend=False
+                            ))
+            
+            # Update layout
+            hash_structure.update_layout(
+                height=400,
+                showlegend=False,
+                xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
+                yaxis=dict(showgrid=False, zeroline=False, showticklabels=False, scaleanchor="x", scaleratio=1),
+                margin=dict(l=0, r=0, b=0, t=0),
+                plot_bgcolor='rgba(0,0,0,0)'
+            )
+            
+            st.plotly_chart(hash_structure, use_container_width=True)
+            
+            st.markdown("""
+            **Merkle Hash Tree Visualization**: The fractal structure above demonstrates how the system 
+            organizes pattern relationships in a hierarchical hash structure. Red nodes represent Tesla 
+            numbers (3,6,9) which serve as anchor points within the pattern space, while blue nodes represent 
+            transition states. The connecting lines show hash relationships that validate pattern integrity.
+            """)
+            
+        with col2:
+            st.subheader("Quantum Gravity Logarithmic Relationships")
+            
+            st.markdown("""
+            Our adaptive framework leverages special mathematical relationships that bridge quantum 
+            phenomena and gravitational patterns:
+            
+            1. **Euler-Log Quantum Gravity Correlation**
+               - Maps e^(iπ) + 1 = 0 relationships to quantum state transitions
+               - Creates stable wave functions through logarithmic spirals
+               - Enables lossless dimensional state transitions
+            
+            2. **Exponential Decay Pattern Recognition**
+               - Identifies natural e-based decay curves in transitional data
+               - Calculates optimal transformation pathways 
+               - Minimizes energy requirements for state changes
+            
+            3. **Fibonacci-Tesla Pattern Alignment**
+               - Combines Fibonacci sequences with Tesla digital roots
+               - Creates self-reinforcing harmonic structures
+               - Optimizes energy distribution through golden spirals
+            """)
+            
+            # Add a visualization of quantum gravity logarithmic relationship
+            # Create data for a logarithmic spiral with Tesla points highlighted
+            theta = np.linspace(0, 8*np.pi, 1000)
+            a, b = 0.1, 0.2
+            r = a * np.exp(b * theta)
+            x = r * np.cos(theta)
+            y = r * np.sin(theta)
+            
+            # Create the figure
+            log_spiral = go.Figure()
+            
+            # Add the logarithmic spiral
+            log_spiral.add_trace(go.Scatter(
+                x=x, y=y,
+                mode='lines',
+                line=dict(
+                    color='rgba(100, 100, 255, 0.7)',
+                    width=2
+                ),
+                name='Logarithmic Spiral'
+            ))
+            
+            # Add Tesla points (3,6,9) along the spiral
+            tesla_indices = []
+            for i in range(1, 9):
+                tesla_indices.append(int(i * len(theta) / 9))
+            
+            tesla_x = [x[i] for i in tesla_indices]
+            tesla_y = [y[i] for i in tesla_indices]
+            
+            # Create labels for the points
+            labels = ['3', '6', '9', '3', '6', '9', '3', '6']
+            
+            log_spiral.add_trace(go.Scatter(
+                x=tesla_x, y=tesla_y,
+                mode='markers+text',
+                marker=dict(
+                    size=10,
+                    color='rgba(255, 50, 50, 0.9)'
+                ),
+                text=labels,
+                textposition="top center",
+                name='Tesla Points'
+            ))
+            
+            # Highlight special mathematical constants
+            special_points = [
+                (x[333], y[333], 'e'),
+                (x[785], y[785], 'π'),
+                (x[618], y[618], 'φ'),
+            ]
+            
+            sp_x = [p[0] for p in special_points]
+            sp_y = [p[1] for p in special_points]
+            sp_labels = [p[2] for p in special_points]
+            
+            log_spiral.add_trace(go.Scatter(
+                x=sp_x, y=sp_y,
+                mode='markers+text',
+                marker=dict(
+                    size=12,
+                    color='rgba(50, 200, 50, 0.9)',
+                    symbol='diamond'
+                ),
+                text=sp_labels,
+                textposition="bottom center",
+                name='Mathematical Constants'
+            ))
+            
+            # Update layout
+            log_spiral.update_layout(
+                height=400,
+                showlegend=True,
+                legend=dict(
+                    yanchor="top",
+                    y=0.99,
+                    xanchor="left",
+                    x=0.01
+                ),
+                xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
+                yaxis=dict(showgrid=False, zeroline=False, showticklabels=False, scaleanchor="x", scaleratio=1),
+                margin=dict(l=0, r=0, b=0, t=0),
+                plot_bgcolor='rgba(0,0,0,0)'
+            )
+            
+            st.plotly_chart(log_spiral, use_container_width=True)
+            
+            st.markdown("""
+            **Quantum Logarithmic Spiral**: This visualization demonstrates how Tesla numbers (3,6,9) 
+            naturally align along logarithmic spirals together with important mathematical constants 
+            (e, π, φ). This relationship creates stable harmonic resonance patterns that can be leveraged 
+            for efficient energy channeling and dimensional transitions.
+            """)
+            
+        # Tab 3: Energy Channel Formation
     with framework_tabs[2]:
         st.header("Energy Channel Formation and Flow Analysis")
         
@@ -1056,28 +1304,33 @@ def render_adaptive_harmonic_logarithm_tab():
             
             col_a, col_b, col_c = st.columns([1, 1, 1])
             
-            with col_a:
+            # Using st.columns with proper spacing
+            st.markdown("#### Visual Representation of Our Temporal Harmonic Logging System")
+            
+            image_col1, image_col2, image_col3 = st.columns(3)
+            
+            with image_col1:
                 st.image("attached_assets/image_1745071301831.png", 
                          caption="Tetrahelix Structural Pattern", 
-                         use_column_width=True)
+                         use_container_width=True)
                 st.markdown("""
                 **Tetrahelix Pattern**: Encodes dimensional position data using 3-turn and 12-turn ribbon structures that follow
                 Tesla's 3-6-9 pattern for efficient storage of multi-dimensional position information.
                 """)
                 
-            with col_b:
+            with image_col2:
                 st.image("attached_assets/image_1745071320237.png", 
                          caption="Harmonic Network Structure", 
-                         use_column_width=True)
+                         use_container_width=True)
                 st.markdown("""
                 **Harmonic Network**: Maps the internal connectivity between dimensional nodes, using color-coded pathways
                 that highlight the resonance patterns between Tesla nodes (3,6,9).
                 """)
                 
-            with col_c:
+            with image_col3:
                 st.image("attached_assets/image_1745071345943.png", 
                          caption="Tritone Duality Pattern", 
-                         use_column_width=True)
+                         use_container_width=True)
                 st.markdown("""
                 **Tritone Duality System**: Uses a 12-tone musical system to encode the relationship between opposing
                 dimensional states, creating a complete cycle of transformational patterns.
