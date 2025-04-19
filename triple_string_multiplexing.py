@@ -330,7 +330,12 @@ class TripleStringMultiplexer:
                 if self.integration_string["is_tesla"][i]:
                     resolution_count += 1
         
-        resolution_rate = resolution_count / conflict_count if conflict_count > 0 else 1.0
+        # If there are no conflicts, we consider that perfect resolution (1.0 rate)
+        # If there are conflicts but no resolutions, we have a 0.0 rate
+        if conflict_count == 0:
+            resolution_rate = 1.0
+        else:
+            resolution_rate = resolution_count / conflict_count
         
         # Calculate Tesla alignment (percentage of integration string values that are Tesla numbers)
         tesla_count = sum(1 for is_tesla in self.integration_string["is_tesla"] if is_tesla)
@@ -470,7 +475,12 @@ class TripleStringMultiplexer:
         
         # Ensure we have enough data
         if len(self.energy_string["digital_roots"]) <= test_length:
-            return {"error": "Not enough data for multiplexing performance analysis"}
+            # If we don't have enough data, adjust the test length to what we have
+            test_length = max(1, len(self.energy_string["digital_roots"]) - prediction_steps - 1)
+            
+            # If we still don't have enough data, return an error
+            if test_length <= 0:
+                return {"error": "Not enough data for multiplexing performance analysis"}
         
         # Prepare to record accuracy for each window size
         accuracy_metrics = {}
@@ -489,9 +499,9 @@ class TripleStringMultiplexer:
             test_multiplexer.integration_string["digital_roots"] = test_integration
             
             # Get actual values we're trying to predict
-            actual_energy = self.energy_string["digital_roots"][-test_length:prediction_steps]
-            actual_harmonic = self.harmonic_string["digital_roots"][-test_length:prediction_steps]
-            actual_integration = self.integration_string["digital_roots"][-test_length:prediction_steps]
+            actual_energy = self.energy_string["digital_roots"][-prediction_steps:]
+            actual_harmonic = self.harmonic_string["digital_roots"][-prediction_steps:]
+            actual_integration = self.integration_string["digital_roots"][-prediction_steps:]
             
             # Make predictions
             predictions = test_multiplexer.predict_triple_domain(
@@ -779,8 +789,16 @@ def visualize_string_network(multiplexer, title="Triple String Network"):
             weights = [G[u][v]['weight'] for u, v in edges]
             
             # Normalize weights for width
+            if not weights:
+                # No edges to draw, skip this relation type
+                continue
+                
             max_weight = max(weights)
-            edge_widths = [w / max_weight * 3 for w in weights]
+            if max_weight <= 0:
+                # Avoid division by zero
+                edge_widths = [1.0 for _ in weights]
+            else:
+                edge_widths = [w / max_weight * 3 for w in weights]
             
             # Draw these edges
             nx.draw_networkx_edges(
