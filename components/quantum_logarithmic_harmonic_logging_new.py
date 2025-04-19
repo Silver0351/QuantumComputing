@@ -1621,6 +1621,84 @@ def render_quantum_logarithmic_harmonic_logging():
             Musical theory principles establish harmonic transitions between data states, with consonant relationships (based on simple frequency ratios) enabling more efficient state transitions. This creates a robust framework where musical inspired harmonic transitions naturally follow vortex mathematical patterns and recursive ratioed fractal mapping.
             """)
     
+    # Theoretical Framework section
+    with st.expander("Theoretical Framework", expanded=True):
+        st.markdown("## Integrated Theoretical Framework")
+        st.markdown("""
+        The Quantum Logarithmic Harmonic Logging system is built upon three interconnected 
+        mathematical frameworks that enable its unique capabilities. These frameworks establish
+        the mathematical foundation for the system's ability to efficiently encode, process,
+        and visualize complex information.
+        """)
+        
+        # Load theory diagrams
+        theory_diagrams = load_theory_diagrams()
+        descriptions = get_theory_diagram_descriptions()
+        
+        # Create three columns for the diagrams
+        col1, col2, col3 = st.columns(3)
+        
+        # Display diagrams and descriptions
+        with col1:
+            st.markdown("### Harmonic Grid Analysis")
+            if theory_diagrams and theory_diagrams.get('harmonic_grid'):
+                st.image(f"data:image/png;base64,{theory_diagrams['harmonic_grid']}", caption="Harmonic Grid Analysis")
+            else:
+                st.warning("Harmonic Grid diagram not available")
+            st.markdown(descriptions.get('harmonic_grid', "Harmonic Grid description not available"))
+        
+        with col2:
+            st.markdown("### Tetrahelix Fractal Structure")
+            if theory_diagrams and theory_diagrams.get('tetrahelix'):
+                st.image(f"data:image/png;base64,{theory_diagrams['tetrahelix']}", caption="Tetrahelix Recursive Fractal Structure")
+            else:
+                st.warning("Tetrahelix diagram not available")
+            st.markdown(descriptions.get('tetrahelix', "Tetrahelix description not available"))
+        
+        with col3:
+            st.markdown("### 12-Tone Harmonic System")
+            if theory_diagrams and theory_diagrams.get('music_system'):
+                st.image(f"data:image/png;base64,{theory_diagrams['music_system']}", caption="12-Tone Harmonic System")
+            else:
+                st.warning("Music System diagram not available")
+            st.markdown(descriptions.get('music_system', "Music System description not available"))
+        
+        # Show integrated theoretical framework
+        st.markdown("---")
+        integration_description = get_theory_diagram_integration_description()
+        st.markdown(integration_description)
+        
+        # Show expanded mathematical relationships
+        with st.expander("Mathematical Relationships"):
+            st.markdown("""
+            ### Mathematical Relationships Between Frameworks
+            
+            The three frameworks are interconnected through several key mathematical relationships:
+            
+            1. **Tesla Numbers (3-6-9) Bridge**: The Tesla sequence appears in all three frameworks:
+               - In the harmonic grid as optimal pathway nodes
+               - In the tetrahelix as the recursion factor (3) and total turns (30 = 3×10)
+               - In the 12-tone system as the divisor of the octave (12 ÷ 3 = 4, creating the augmented triad)
+            
+            2. **Fractal Self-Similarity**: The recursive patterns appear across scales:
+               - Harmonic grid structure repeats at multiple scales
+               - Tetrahelix maintains consistent proportions regardless of size
+               - Musical harmonics repeat in octaves (frequency doubling)
+            
+            3. **Dimensional Mapping**: Each framework handles different dimensions:
+               - Harmonic grid: 2D and 3D spatial mapping
+               - Tetrahelix: 1D to 4D recursive folding
+               - 12-tone system: Frequency domain (time-based relationships)
+            
+            4. **Golden Ratio (φ) Connection**: The value 1.618... appears in each system:
+               - Present in the proportions of the harmonic grid
+               - Built into the tetrahelix geometry (related to dodecahedron)
+               - Found in the 3:2 frequency ratio (perfect fifth) in the 12-tone system
+            
+            Together, these mathematical relationships create a unified system where each framework
+            complements and enhances the capabilities of the others.
+            """)
+    
     # Visualization of system components
     system_concepts_tab, system_metrics_tab = st.tabs(["System Concepts", "System Metrics"])
     
