@@ -3821,7 +3821,7 @@ def render_adaptive_harmonic_logarithm_tab():
         
         # Add control feedback loop
         loop_radius = 0.5
-        loop_theta = np.linspace(0, 2*np.pi, 100)
+        loop_theta = np.linspace(0, 2*np.pi, 50)
         loop_x = center_x + loop_radius * np.cos(loop_theta)
         loop_y = center_y + loop_radius * np.sin(loop_theta)
         
