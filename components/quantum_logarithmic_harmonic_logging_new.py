@@ -1132,55 +1132,48 @@ def plot_cymatic_structure(cymatic_structures, dimension=3):
     frequency_map = cymatic_data['frequency_map']
     cymatic_pattern = cymatic_data['cymatic_pattern']
     
-    # Create figure with subplots
-    fig = make_subplots(
-        rows=1, cols=2,
-        subplot_titles=("Harmonic Frequency Map", "Cymatic Pattern"),
-        horizontal_spacing=0.1
+    # Create two separate figures instead of subplots
+    # Figure 1: Frequency Map (2D heatmap)
+    freq_fig = go.Figure(data=go.Heatmap(
+        z=frequency_map,
+        colorscale='Blues',
+        showscale=True,
+        colorbar=dict(title="Frequency (Hz)"),
+        name="Frequency Map"
+    ))
+    
+    freq_fig.update_layout(
+        title="Harmonic Frequency Map",
+        xaxis_title="Column",
+        yaxis_title="Row",
+        height=400,
+        margin=dict(t=50, l=25, r=25, b=25)
     )
     
-    # Plot frequency map
-    fig.add_trace(
-        go.Heatmap(
-            z=frequency_map,
-            colorscale='Blues',
-            showscale=True,
-            colorbar=dict(title="Frequency (Hz)"),
-            name="Frequency Map"
+    # Figure 2: Cymatic Pattern (3D surface)
+    pattern_fig = go.Figure(data=go.Surface(
+        z=cymatic_pattern,
+        colorscale='Viridis',
+        showscale=True,
+        colorbar=dict(title="Amplitude"),
+        name="Cymatic Pattern"
+    ))
+    
+    pattern_fig.update_layout(
+        title="Cymatic Pattern",
+        scene=dict(
+            aspectratio=dict(x=1, y=1, z=0.5),
+            camera=dict(eye=dict(x=1.5, y=1.5, z=1.5)),
+            xaxis_title="X",
+            yaxis_title="Y",
+            zaxis_title="Amplitude"
         ),
-        row=1, col=1
+        height=500,
+        margin=dict(t=50, l=25, r=25, b=25)
     )
     
-    # Plot cymatic pattern
-    fig.add_trace(
-        go.Surface(
-            z=cymatic_pattern,
-            colorscale='Viridis',
-            showscale=True,
-            colorbar=dict(title="Amplitude"),
-            name="Cymatic Pattern"
-        ),
-        row=1, col=2
-    )
-    
-    # Update layout
-    fig.update_layout(
-        title=f"Cymatic Structure (Dimension {dimension})",
-        height=600
-    )
-    
-    # Update axes
-    fig.update_xaxes(title_text="Column", row=1, col=1)
-    fig.update_yaxes(title_text="Row", row=1, col=1)
-    fig.update_scene(
-        aspectratio=dict(x=1, y=1, z=0.5),
-        camera=dict(eye=dict(x=1.5, y=1.5, z=1.5)),
-        xaxis_title="X",
-        yaxis_title="Y",
-        zaxis_title="Amplitude"
-    )
-    
-    return fig
+    # Return both figures as a tuple
+    return freq_fig, pattern_fig
 
 def plot_musical_harmonics(musical_harmonics):
     """Visualize the musical harmonic relationships"""
@@ -1570,9 +1563,15 @@ def render_quantum_logarithmic_harmonic_logging():
                     """)
             
             with cymatic_tab:
-                cymatic_fig = plot_cymatic_structure(cymatic_structures, selected_dim)
-                if cymatic_fig:
-                    st.plotly_chart(cymatic_fig, use_container_width=True)
+                cymatic_figures = plot_cymatic_structure(cymatic_structures, selected_dim)
+                if cymatic_figures:
+                    freq_fig, pattern_fig = cymatic_figures
+                    
+                    # Display frequency map
+                    st.plotly_chart(freq_fig, use_container_width=True)
+                    
+                    # Display 3D cymatic pattern
+                    st.plotly_chart(pattern_fig, use_container_width=True)
                     
                     # Get cymatic description
                     if st.button("Explain Cymatic Tensor Structures"):
