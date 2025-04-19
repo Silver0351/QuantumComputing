@@ -1621,34 +1621,85 @@ def run_extended_simulation(data_points=500, batch_size=10):
     # Create the system
     system = AdaptivePatternRecognitionSystem()
     
-    # Create data generator
-    data_generator = create_simulation_data_generator(data_points)
+    # Ensure we reserve enough data points for validation
+    validation_points_per_batch = 3  # For validating predictions
+    available_points = data_points - (batch_size * validation_points_per_batch)
+    
+    if available_points <= 0:
+        print("Warning: Not enough data points. Reducing batch size.")
+        batch_size = max(5, data_points // 10)
+        available_points = data_points - (batch_size * validation_points_per_batch)
+    
+    # Reserve data for processing (minus validation points)
+    processing_points = available_points
+    batch_count = processing_points // batch_size
+    
+    print(f"Will run {batch_count} batches with {batch_size} points each, reserving points for validation")
+    
+    # Generate all the data upfront
+    all_data = []
+    for _ in range(data_points):
+        energy_val = random.randint(1, 9)
+        harmonic_val = random.randint(1, 9)
+        all_data.append((energy_val, harmonic_val))
+    
+    # Add some patterns to the data
+    patterns = [
+        # Tesla patterns
+        [(3, 6), (6, 3), (9, 9), (3, 6)],
+        [(3, 3), (6, 6), (9, 9), (3, 6), (6, 9)],
+    ]
+    
+    # Insert patterns at random positions
+    for _ in range(batch_count):
+        if random.random() < 0.7:  # 70% chance to insert a pattern
+            pattern = random.choice(patterns)
+            insert_pos = random.randint(0, len(all_data) - len(pattern))
+            for i, (e, h) in enumerate(pattern):
+                all_data[insert_pos + i] = (e, h)
     
     # Process data in batches
-    batch_count = data_points // batch_size
+    data_index = 0
     
     for batch in range(batch_count):
         print(f"Processing batch {batch+1}/{batch_count}")
         
         # Process this batch
         for _ in range(batch_size):
-            energy_value, harmonic_value = next(data_generator)
-            system.process_real_time_data(energy_value, harmonic_value)
+            if data_index < len(all_data):
+                energy_value, harmonic_value = all_data[data_index]
+                system.process_real_time_data(energy_value, harmonic_value)
+                data_index += 1
         
         # Make predictions
         predictions = system.predict_next_values(steps=3)
         
         # Generate feedback based on predictions
-        next_values = [next(data_generator) for _ in range(3)]
+        next_values = []
+        for i in range(3):
+            if data_index + i < len(all_data):
+                next_values.append(all_data[data_index + i])
         
+        # Advance the data index
+        data_index += len(next_values)
+        
+        # Handle case where we don't have enough data for validation
+        if not next_values:
+            print("Not enough data for validation in this batch. Skipping feedback.")
+            continue
+            
         # Calculate accuracy
-        energy_accuracy = sum(1 for i, (e, _) in enumerate(next_values) 
-                           if i < len(predictions["energy"]) and predictions["energy"][i] == digital_root(e))
-        energy_accuracy /= min(len(next_values), len(predictions["energy"]))
+        energy_accuracy = 0.0
+        harmonic_accuracy = 0.0
         
-        harmonic_accuracy = sum(1 for i, (_, h) in enumerate(next_values) 
-                             if i < len(predictions["harmonic"]) and predictions["harmonic"][i] == digital_root(h))
-        harmonic_accuracy /= min(len(next_values), len(predictions["harmonic"]))
+        if "energy" in predictions and predictions["energy"] and next_values:
+            energy_accuracy = sum(1 for i, (e, _) in enumerate(next_values) 
+                               if i < len(predictions["energy"]) and predictions["energy"][i] == digital_root(e))
+            energy_accuracy /= min(len(next_values), len(predictions["energy"]))
+            
+            harmonic_accuracy = sum(1 for i, (_, h) in enumerate(next_values) 
+                                 if i < len(predictions["harmonic"]) and predictions["harmonic"][i] == digital_root(h))
+            harmonic_accuracy /= min(len(next_values), len(predictions["harmonic"]))
         
         # Provide feedback
         system.provide_feedback({
@@ -1657,9 +1708,6 @@ def run_extended_simulation(data_points=500, batch_size=10):
             "integration": (energy_accuracy + harmonic_accuracy) / 2,
             "composite": (energy_accuracy + harmonic_accuracy) / 2
         })
-        
-        # Reset the generator to continue from current position
-        next_values = []
     
     # Create visualizations
     system.visualize_real_time_data()
