@@ -2868,7 +2868,8 @@ def render_adaptive_harmonic_logarithm_tab():
         # Create a figure showing environmental pattern changes
         monitoring_fig = make_subplots(
             rows=1, cols=3,
-            subplot_titles=["Baseline Pattern", "Subtle Perturbation", "Alert Threshold"]
+            subplot_titles=["Baseline Pattern", "Subtle Perturbation", "Alert Threshold"],
+            specs=[[{'type': 'surface'}, {'type': 'surface'}, {'type': 'surface'}]]
         )
         
         # Create a grid of values
@@ -3359,11 +3360,11 @@ def render_adaptive_harmonic_logarithm_tab():
         # Create a visualization of fractal pattern representation
         st.subheader("Fractal Pattern Representation Examples")
         
-        # Create multi-panel visualization
+        # Create multi-panel visualization with explicit subplot type specification
         pattern_fig = make_subplots(
             rows=1, cols=3,
             subplot_titles=["Base State", "Transition State", "Target State"],
-            specs=[[{'type': 'surface'}] * 3]
+            specs=[[{'type': 'surface'}, {'type': 'surface'}, {'type': 'surface'}]]
         )
         
         # Create grid for patterns
