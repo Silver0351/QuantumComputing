@@ -1,7 +1,8 @@
 """
 Harmonic Pattern Recognition Test Harness
 
-This script provides a centralized way to run our tests and visualize results.
+This script provides a centralized way to run our tests and visualize results
+for our multi-phase approach to harmonic pattern recognition and integration.
 """
 
 import streamlit as st
@@ -9,6 +10,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from harmonic_pattern_simulation import run_simulation
 from harmonic_musical_test import run_musical_test
+from harmonic_integration import run_phase2_simulation
 
 def main():
     st.title("Harmonic Pattern Recognition Test Harness")
@@ -27,7 +29,7 @@ def main():
     st.sidebar.title("Test Selection")
     test_type = st.sidebar.radio(
         "Select Test Type",
-        ["Energy Oscillation Simulation", "Musical Theory Test"]
+        ["Energy Oscillation Simulation", "Musical Theory Test", "Harmonic Integration (Phase 2)"]
     )
     
     if test_type == "Energy Oscillation Simulation":
@@ -117,7 +119,7 @@ def main():
                 except Exception as e:
                     st.error(f"Error running simulation: {str(e)}")
     
-    else:  # Musical Theory Test
+    elif test_type == "Musical Theory Test":
         st.header("Musical Theory Pattern Recognition")
         
         st.markdown("""
@@ -234,6 +236,155 @@ def main():
                     
                 except Exception as e:
                     st.error(f"Error running musical test: {str(e)}")
+    
+    elif test_type == "Harmonic Integration (Phase 2)":
+        st.header("Harmonic Integration - Phase 2")
+        
+        st.markdown("""
+        ### Parallel Harmonic-Energy Integration
+        
+        This test implements Phase 2 of our approach:
+        
+        1. Create a parallel harmonic logging system based on musical structures
+        2. Implement pattern recognition for harmonic progressions
+        3. Develop bridge patterns that connect energy states to harmonic states
+        
+        The system demonstrates how energy patterns and musical harmonic patterns can be integrated 
+        through bridge patterns, allowing for translation between domains and improved prediction.
+        """)
+        
+        # Install networkx if needed
+        try:
+            import networkx
+        except ImportError:
+            st.warning("Installing NetworkX library for visualization...")
+            import subprocess
+            subprocess.check_call(["pip", "install", "networkx"])
+            st.success("NetworkX installed successfully.")
+        
+        if st.button("Run Harmonic Integration Simulation"):
+            with st.spinner("Running harmonic integration simulation..."):
+                # Run the Phase 2 simulation in a try-except block
+                try:
+                    # Temporarily redirect stdout to capture print statements
+                    import io
+                    import sys
+                    old_stdout = sys.stdout
+                    new_stdout = io.StringIO()
+                    sys.stdout = new_stdout
+                    
+                    # Run the Phase 2 simulation
+                    integration_system, energy_log, harmonic_log, bridge_patterns, predictions = run_phase2_simulation()
+                    
+                    # Restore stdout
+                    sys.stdout = old_stdout
+                    
+                    # Display the captured output
+                    st.subheader("Simulation Output")
+                    st.text(new_stdout.getvalue())
+                    
+                    # Show summary metrics
+                    st.subheader("Bridge Pattern Analysis")
+                    
+                    col1, col2, col3 = st.columns(3)
+                    
+                    with col1:
+                        e_to_h_count = sum(1 for patterns in bridge_patterns["energy_to_harmonic"].values() if patterns)
+                        st.metric("Energy→Harmonic Bridges", e_to_h_count)
+                    
+                    with col2:
+                        h_to_e_count = sum(1 for patterns in bridge_patterns["harmonic_to_energy"].values() if patterns)
+                        st.metric("Harmonic→Energy Bridges", h_to_e_count)
+                    
+                    with col3:
+                        # Get accuracy metrics
+                        accuracy_metrics = integration_system.evaluate_dual_domain_accuracy(
+                            window_size=8,
+                            prediction_steps=3
+                        )
+                        
+                        # Calculate average improvement
+                        avg_improvement = (
+                            accuracy_metrics["energy"]["improvement"] + 
+                            accuracy_metrics["harmonic"]["improvement"]
+                        ) / 2
+                        
+                        st.metric("Avg Prediction Improvement", f"{avg_improvement:.2%}")
+                    
+                    # Display the prediction accuracy metrics
+                    st.subheader("Prediction Accuracy Comparison")
+                    
+                    import pandas as pd
+                    df_accuracy = pd.DataFrame({
+                        'Domain': ['Energy', 'Harmonic'],
+                        'Direct Accuracy': [
+                            f"{accuracy_metrics['energy']['direct_accuracy']:.2%}",
+                            f"{accuracy_metrics['harmonic']['direct_accuracy']:.2%}"
+                        ],
+                        'Refined Accuracy': [
+                            f"{accuracy_metrics['energy']['refined_accuracy']:.2%}",
+                            f"{accuracy_metrics['harmonic']['refined_accuracy']:.2%}"
+                        ],
+                        'Improvement': [
+                            f"{accuracy_metrics['energy']['improvement']:.2%}",
+                            f"{accuracy_metrics['harmonic']['improvement']:.2%}"
+                        ]
+                    })
+                    
+                    st.dataframe(df_accuracy)
+                    
+                    # Create dual domain visualization
+                    st.subheader("Dual Domain Pattern Recognition")
+                    
+                    # Get sample sequences for visualization
+                    test_start = 30
+                    test_length = 5
+                    
+                    energy_sequence = tuple(energy_log["digital_roots"][test_start:test_start+test_length])
+                    harmonic_sequence = tuple(harmonic_log["digital_roots"][test_start:test_start+test_length])
+                    
+                    # Get actual values for comparison
+                    prediction_steps = 5
+                    actual_energy = energy_log["digital_roots"][test_start+test_length:test_start+test_length+prediction_steps]
+                    actual_harmonic = harmonic_log["digital_roots"][test_start+test_length:test_start+test_length+prediction_steps]
+                    
+                    # Create figure for prediction visualization
+                    fig, axes = plt.subplots(2, 1, figsize=(10, 8))
+                    
+                    # Plot energy predictions
+                    time_steps = list(range(prediction_steps))
+                    
+                    # Energy domain
+                    axes[0].plot(time_steps, predictions["energy"]["direct"], 'b-', label='Direct')
+                    axes[0].plot(time_steps, predictions["energy"]["translated"], 'g--', label='From Harmonic')
+                    axes[0].plot(time_steps, predictions["energy"]["refined"], 'r-', linewidth=2, label='Refined')
+                    axes[0].plot(time_steps, actual_energy, 'ko', markersize=8, label='Actual')
+                    
+                    axes[0].set_title('Energy Domain Predictions')
+                    axes[0].set_xlabel('Prediction Step')
+                    axes[0].set_ylabel('Digital Root')
+                    axes[0].set_yticks(range(1, 10))
+                    axes[0].legend()
+                    axes[0].grid(True)
+                    
+                    # Harmonic domain
+                    axes[1].plot(time_steps, predictions["harmonic"]["direct"], 'g-', label='Direct')
+                    axes[1].plot(time_steps, predictions["harmonic"]["translated"], 'b--', label='From Energy')
+                    axes[1].plot(time_steps, predictions["harmonic"]["refined"], 'r-', linewidth=2, label='Refined')
+                    axes[1].plot(time_steps, actual_harmonic, 'ko', markersize=8, label='Actual')
+                    
+                    axes[1].set_title('Harmonic Domain Predictions')
+                    axes[1].set_xlabel('Prediction Step')
+                    axes[1].set_ylabel('Digital Root')
+                    axes[1].set_yticks(range(1, 10))
+                    axes[1].legend()
+                    axes[1].grid(True)
+                    
+                    plt.tight_layout()
+                    st.pyplot(fig)
+                    
+                except Exception as e:
+                    st.error(f"Error running Phase 2 simulation: {str(e)}")
     
     st.markdown("---")
     st.subheader("About the Pattern Recognition Approach")
