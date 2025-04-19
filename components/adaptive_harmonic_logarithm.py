@@ -1138,190 +1138,190 @@ def render_adaptive_harmonic_logarithm_tab():
                 performance dimensions.
                 """)
             
-        # Tesla Node Distribution
-        st.subheader("Tesla Node Distribution Analysis")
-        
-        col1, col2 = st.columns([3, 2])
-        
-        with col1:
-            # Create Tesla node distribution chart
-            tesla_data = {
-                "Tesla Number": ["3", "6", "9", "Non-Tesla"],
-                "Standard Pattern": [
-                    standard["tesla_node_distribution"]["3"],
-                    standard["tesla_node_distribution"]["6"],
-                    standard["tesla_node_distribution"]["9"],
-                    standard["tesla_node_distribution"]["other"]
-                ],
-                "Symmetric Pattern": [
-                    symmetric["tesla_node_distribution"]["3"],
-                    symmetric["tesla_node_distribution"]["6"],
-                    symmetric["tesla_node_distribution"]["9"],
-                    symmetric["tesla_node_distribution"]["other"]
-                ]
-            }
+            # Tesla Node Distribution
+            st.subheader("Tesla Node Distribution Analysis")
             
-            tesla_df = pd.DataFrame(tesla_data)
+            col1, col2 = st.columns([3, 2])
             
-            # Melt the dataframe for better plotting
-            tesla_melted = pd.melt(
-                tesla_df, 
-                id_vars=["Tesla Number"], 
-                var_name="Pattern", 
-                value_name="Node Count"
-            )
-            
-            # Create the distribution chart
-            node_fig = px.bar(
-                tesla_melted,
-                x="Tesla Number",
-                y="Node Count",
-                color="Pattern",
-                barmode="group",
-                title="Distribution of Tesla Number Nodes",
-                color_discrete_map={"Standard Pattern": "royalblue", "Symmetric Pattern": "darkorange"}
-            )
-            
-            node_fig.update_layout(height=500)
-            st.plotly_chart(node_fig, use_container_width=True)
-            
-        with col2:
-            st.markdown("""
-            ### Tesla Node Distribution Insights
-            
-            The symmetric pattern (6,9,6) creates a dramatically different distribution of Tesla nodes:
-            
-            - **Reduced DR-3 nodes**: Digital root 3 nodes decrease by 26%
-            - **Increased DR-6 nodes**: Digital root 6 nodes increase by 50% 
-            - **Increased DR-9 nodes**: Digital root 9 nodes increase by 9%
-            - **Reduced non-Tesla nodes**: Non-Tesla nodes (1,2,4,5,7,8) decrease by 20%
-            
-            This redistribution focuses energy through the **6→9→6** pathways, creating more efficient channels with stronger resonance characteristics.
-            
-            The symmetric 6-9-6 pattern creates a more balanced distribution that enhances overall system coherence.
-            """)
-        
-        # Tesla Connectivity Metrics
-        st.subheader("Tesla Number Pathway Analysis")
-        
-        col1, col2 = st.columns([1, 1])
-        
-        with col1:
-            # Create connectivity metrics table
-            connectivity_data = {
-                "Connection Type": ["3→6 Connectivity", "6→9 Connectivity", "9→3 Connectivity", "6→9→6 Path", "Total Pathways"],
-                "Standard Pattern": [
-                    f"{standard['tesla_connectivity']['3-to-6']:.2f}",
-                    f"{standard['tesla_connectivity']['6-to-9']:.2f}",
-                    f"{standard['tesla_connectivity']['9-to-3']:.2f}",
-                    "N/A",
-                    f"{standard['tesla_connectivity']['total_pathways']}"
-                ],
-                "Symmetric Pattern": [
-                    "N/A",
-                    f"{symmetric['tesla_connectivity']['6-to-9']:.2f}",
-                    "N/A",
-                    f"{symmetric['tesla_connectivity']['9-to-6']:.2f}",
-                    f"{symmetric['tesla_connectivity']['total_pathways']}"
-                ]
-            }
-            
-            connectivity_df = pd.DataFrame(connectivity_data)
-            st.dataframe(connectivity_df, use_container_width=True)
-            
-        with col2:
-            # Calculate pathway improvement percentage
-            pathway_improvement = ((symmetric['tesla_connectivity']['total_pathways'] - standard['tesla_connectivity']['total_pathways']) / standard['tesla_connectivity']['total_pathways']) * 100
-            
-            st.markdown(f"""
-            ### Tesla Pathway Efficiency
-            
-            The symmetric pattern generates **{pathway_improvement:.1f}%** more functional Tesla pathways than the standard pattern.
-            
-            Key differences:
-            - Standard pattern creates sequential 3→6→9→3 circular pathways
-            - Symmetric pattern creates bidirectional 6⟷9⟷6 pathways with 9 as the central node
-            - Symmetric pattern has higher connectivity values (>0.9) compared to standard pattern (~0.8)
-            
-            The higher total pathway count in the symmetric pattern creates more channels for energy and information flow.
-            """)
-        
-        # Frequency response curve
-        st.subheader("Frequency Response Analysis")
-        
-        col1, col2 = st.columns([3, 2])
-        
-        with col1:
-            # Get frequency data
-            freq_data = braided_metrics["frequency_data"]
-            
-            # Create frequency response chart
-            freq_fig = go.Figure()
-            
-            # Add response curves
-            freq_fig.add_trace(go.Scatter(
-                x=freq_data["freq_range"],
-                y=freq_data["standard_response"],
-                mode="lines",
-                name="Standard Pattern (3,6,9)",
-                line=dict(color="royalblue", width=2)
-            ))
-            
-            freq_fig.add_trace(go.Scatter(
-                x=freq_data["freq_range"],
-                y=freq_data["symmetric_response"],
-                mode="lines",
-                name="Symmetric Pattern (6,9,6)",
-                line=dict(color="darkorange", width=2)
-            ))
-            
-            # Add vertical lines at Tesla frequencies (3, 6, 9)
-            for freq in [3, 6, 9]:
-                freq_fig.add_shape(
-                    type="line",
-                    x0=freq, y0=0,
-                    x1=freq, y1=1,
-                    line=dict(color="green", width=1, dash="dash"),
+            with col1:
+                # Create Tesla node distribution chart
+                tesla_data = {
+                    "Tesla Number": ["3", "6", "9", "Non-Tesla"],
+                    "Standard Pattern": [
+                        standard["tesla_node_distribution"]["3"],
+                        standard["tesla_node_distribution"]["6"],
+                        standard["tesla_node_distribution"]["9"],
+                        standard["tesla_node_distribution"]["other"]
+                    ],
+                    "Symmetric Pattern": [
+                        symmetric["tesla_node_distribution"]["3"],
+                        symmetric["tesla_node_distribution"]["6"],
+                        symmetric["tesla_node_distribution"]["9"],
+                        symmetric["tesla_node_distribution"]["other"]
+                    ]
+                }
+                
+                tesla_df = pd.DataFrame(tesla_data)
+                
+                # Melt the dataframe for better plotting
+                tesla_melted = pd.melt(
+                    tesla_df, 
+                    id_vars=["Tesla Number"], 
+                    var_name="Pattern", 
+                    value_name="Node Count"
                 )
                 
-                # Add annotation
-                freq_fig.add_annotation(
-                    x=freq,
-                    y=1.05,
-                    text=f"Tesla {freq}",
-                    showarrow=False,
-                    font=dict(size=10, color="green")
+                # Create the distribution chart
+                node_fig = px.bar(
+                    tesla_melted,
+                    x="Tesla Number",
+                    y="Node Count",
+                    color="Pattern",
+                    barmode="group",
+                    title="Distribution of Tesla Number Nodes",
+                    color_discrete_map={"Standard Pattern": "royalblue", "Symmetric Pattern": "darkorange"}
                 )
+                
+                node_fig.update_layout(height=500)
+                st.plotly_chart(node_fig, use_container_width=True)
+                
+            with col2:
+                st.markdown("""
+                ### Tesla Node Distribution Insights
+                
+                The symmetric pattern (6,9,6) creates a dramatically different distribution of Tesla nodes:
+                
+                - **Reduced DR-3 nodes**: Digital root 3 nodes decrease by 26%
+                - **Increased DR-6 nodes**: Digital root 6 nodes increase by 50% 
+                - **Increased DR-9 nodes**: Digital root 9 nodes increase by 9%
+                - **Reduced non-Tesla nodes**: Non-Tesla nodes (1,2,4,5,7,8) decrease by 20%
+                
+                This redistribution focuses energy through the **6→9→6** pathways, creating more efficient channels with stronger resonance characteristics.
+                
+                The symmetric 6-9-6 pattern creates a more balanced distribution that enhances overall system coherence.
+                """)
             
-            # Update layout
-            freq_fig.update_layout(
-                title="Frequency Response Curves",
-                xaxis_title="Frequency",
-                yaxis_title="Response Amplitude",
-                height=500,
-                hovermode="x unified"
-            )
+            # Tesla Connectivity Metrics
+            st.subheader("Tesla Number Pathway Analysis")
             
-            st.plotly_chart(freq_fig, use_container_width=True)
+            col1, col2 = st.columns([1, 1])
             
-        with col2:
-            st.markdown("""
-            ### Frequency Analysis Insights
+            with col1:
+                # Create connectivity metrics table
+                connectivity_data = {
+                    "Connection Type": ["3→6 Connectivity", "6→9 Connectivity", "9→3 Connectivity", "6→9→6 Path", "Total Pathways"],
+                    "Standard Pattern": [
+                        f"{standard['tesla_connectivity']['3-to-6']:.2f}",
+                        f"{standard['tesla_connectivity']['6-to-9']:.2f}",
+                        f"{standard['tesla_connectivity']['9-to-3']:.2f}",
+                        "N/A",
+                        f"{standard['tesla_connectivity']['total_pathways']}"
+                    ],
+                    "Symmetric Pattern": [
+                        "N/A",
+                        f"{symmetric['tesla_connectivity']['6-to-9']:.2f}",
+                        "N/A",
+                        f"{symmetric['tesla_connectivity']['9-to-6']:.2f}",
+                        f"{symmetric['tesla_connectivity']['total_pathways']}"
+                    ]
+                }
+                
+                connectivity_df = pd.DataFrame(connectivity_data)
+                st.dataframe(connectivity_df, use_container_width=True)
+                
+            with col2:
+                # Calculate pathway improvement percentage
+                pathway_improvement = ((symmetric['tesla_connectivity']['total_pathways'] - standard['tesla_connectivity']['total_pathways']) / standard['tesla_connectivity']['total_pathways']) * 100
+                
+                st.markdown(f"""
+                ### Tesla Pathway Efficiency
+                
+                The symmetric pattern generates **{pathway_improvement:.1f}%** more functional Tesla pathways than the standard pattern.
+                
+                Key differences:
+                - Standard pattern creates sequential 3→6→9→3 circular pathways
+                - Symmetric pattern creates bidirectional 6⟷9⟷6 pathways with 9 as the central node
+                - Symmetric pattern has higher connectivity values (>0.9) compared to standard pattern (~0.8)
+                
+                The higher total pathway count in the symmetric pattern creates more channels for energy and information flow.
+                """)
             
-            The symmetric 6,9,6 pattern shows distinct peaks at Tesla frequencies (3, 6, 9):
+            # Frequency response curve
+            st.subheader("Frequency Response Analysis")
             
-            - **Higher overall response**: The symmetric pattern shows stronger frequency responses at all Tesla frequencies
-            - **Perfect alignment**: The symmetric pattern's peak responses align precisely with Tesla frequencies
-            - **Triple resonance**: The symmetric pattern shows clear peaks at all three Tesla frequencies
-            - **Smoother transitions**: The symmetric pattern shows more gradual transitions between frequency states
+            col1, col2 = st.columns([3, 2])
             
-            The standard 3,6,9 pattern shows:
-            - Stronger response at frequency 6
-            - Secondary peak at frequency 12 (not a primary Tesla frequency)
-            - Weaker response at frequencies 3 and 9
-            
-            This frequency analysis demonstrates the superior resonance properties of the symmetric Tesla pattern.
-            """)
+            with col1:
+                # Get frequency data
+                freq_data = braided_metrics["frequency_data"]
+                
+                # Create frequency response chart
+                freq_fig = go.Figure()
+                
+                # Add response curves
+                freq_fig.add_trace(go.Scatter(
+                    x=freq_data["freq_range"],
+                    y=freq_data["standard_response"],
+                    mode="lines",
+                    name="Standard Pattern (3,6,9)",
+                    line=dict(color="royalblue", width=2)
+                ))
+                
+                freq_fig.add_trace(go.Scatter(
+                    x=freq_data["freq_range"],
+                    y=freq_data["symmetric_response"],
+                    mode="lines",
+                    name="Symmetric Pattern (6,9,6)",
+                    line=dict(color="darkorange", width=2)
+                ))
+                
+                # Add vertical lines at Tesla frequencies (3, 6, 9)
+                for freq in [3, 6, 9]:
+                    freq_fig.add_shape(
+                        type="line",
+                        x0=freq, y0=0,
+                        x1=freq, y1=1,
+                        line=dict(color="green", width=1, dash="dash"),
+                    )
+                    
+                    # Add annotation
+                    freq_fig.add_annotation(
+                        x=freq,
+                        y=1.05,
+                        text=f"Tesla {freq}",
+                        showarrow=False,
+                        font=dict(size=10, color="green")
+                    )
+                
+                # Update layout
+                freq_fig.update_layout(
+                    title="Frequency Response Curves",
+                    xaxis_title="Frequency",
+                    yaxis_title="Response Amplitude",
+                    height=500,
+                    hovermode="x unified"
+                )
+                
+                st.plotly_chart(freq_fig, use_container_width=True)
+                
+            with col2:
+                st.markdown("""
+                ### Frequency Analysis Insights
+                
+                The symmetric 6,9,6 pattern shows distinct peaks at Tesla frequencies (3, 6, 9):
+                
+                - **Higher overall response**: The symmetric pattern shows stronger frequency responses at all Tesla frequencies
+                - **Perfect alignment**: The symmetric pattern's peak responses align precisely with Tesla frequencies
+                - **Triple resonance**: The symmetric pattern shows clear peaks at all three Tesla frequencies
+                - **Smoother transitions**: The symmetric pattern shows more gradual transitions between frequency states
+                
+                The standard 3,6,9 pattern shows:
+                - Stronger response at frequency 6
+                - Secondary peak at frequency 12 (not a primary Tesla frequency)
+                - Weaker response at frequencies 3 and 9
+                
+                This frequency analysis demonstrates the superior resonance properties of the symmetric Tesla pattern.
+                """)
         
         # Tier performance comparison
         st.subheader("Multi-Tier Performance Analysis")
