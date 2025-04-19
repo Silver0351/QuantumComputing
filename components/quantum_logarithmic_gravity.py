@@ -21,6 +21,9 @@ def visualize_quantum_logarithmic_gravity_gradients():
     to create holographic projections across dimensional boundaries.
     """)
     
+    # Display the visualization
+    st.image("assets/quantum_logarithmic_gravity_visual.png", use_column_width=True)
+    
     col1, col2 = st.columns([1, 1])
     
     with col1:
