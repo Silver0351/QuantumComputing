@@ -859,7 +859,7 @@ class IntegratedHarmonicSystem:
         """
         # Ensure we have data
         if not self.temporal_log["timestamps"]:
-            fig, ax = plt.subplots(figsize=(10, 6))
+            fig, ax = plt.subplots(figsize=(8, 5))
             ax.text(0.5, 0.5, "No temporal data available yet", 
                    ha='center', va='center', fontsize=14)
             ax.set_axis_off()
@@ -876,8 +876,8 @@ class IntegratedHarmonicSystem:
         # Create relative timestamps for better readability
         relative_times = [(t - timestamps[0]) for t in timestamps]
         
-        # Create the figure with subplots
-        fig, axes = plt.subplots(3, 1, figsize=(12, 15), gridspec_kw={'height_ratios': [2, 1, 1]}, sharex=True)
+        # Create the figure with subplots - reduced size from (12, 15) to (8, 10)
+        fig, axes = plt.subplots(3, 1, figsize=(8, 10), gridspec_kw={'height_ratios': [2, 1, 1]}, sharex=True)
         
         # Plot domain values
         axes[0].plot(relative_times, energy_values, 'b-', linewidth=2, label='Energy', alpha=0.7)
@@ -971,8 +971,8 @@ class IntegratedHarmonicSystem:
         Returns:
             Figure object
         """
-        # Create figure
-        fig, axes = plt.subplots(2, 1, figsize=(12, 12))
+        # Create figure with smaller size (8, 8) instead of (12, 12)
+        fig, axes = plt.subplots(2, 1, figsize=(8, 8))
         
         # Create a network graph of anticipated patterns
         G = nx.DiGraph()
@@ -1049,15 +1049,36 @@ class IntegratedHarmonicSystem:
         node_colors = [G.nodes[node].get('group', 0) for node in G.nodes()]
         node_sizes = [G.nodes[node].get('size', 500) for node in G.nodes()]
         
-        # Draw nodes
-        nodes = nx.draw_networkx_nodes(
-            G, pos,
-            node_color=node_colors,
-            node_size=node_sizes,
-            alpha=0.8,
-            cmap=plt.cm.viridis,
-            ax=axes[0]
-        )
+        # Draw nodes with separate calls for each group to avoid a list of colors
+        # Define colors for each group
+        color_map = {1: 'blue', 2: 'green', 3: 'red', 4: 'purple'}
+        
+        # Draw each group separately with a single color per call
+        for group_id, color in color_map.items():
+            group_nodes = [node for node in G.nodes() if G.nodes[node].get('group', 0) == group_id]
+            if group_nodes:  # Only draw if we have nodes in this group
+                group_sizes = [G.nodes[node].get('size', 500) for node in group_nodes]
+                nx.draw_networkx_nodes(
+                    G, pos,
+                    nodelist=group_nodes,
+                    node_color=color,
+                    node_size=group_sizes,
+                    alpha=0.8,
+                    ax=axes[0]
+                )
+        
+        # Draw any remaining nodes with gray
+        other_nodes = [node for node in G.nodes() if G.nodes[node].get('group', 0) not in color_map]
+        if other_nodes:
+            other_sizes = [G.nodes[node].get('size', 500) for node in other_nodes]
+            nx.draw_networkx_nodes(
+                G, pos,
+                nodelist=other_nodes,
+                node_color='gray',
+                node_size=other_sizes,
+                alpha=0.8,
+                ax=axes[0]
+            )
         
         # Draw edges with different styles
         regular_edges = [(u, v) for u, v, d in G.edges(data=True) if d.get('style') != 'dashed']
@@ -1067,22 +1088,22 @@ class IntegratedHarmonicSystem:
         regular_weights = [G[u][v].get('weight', 1) for u, v in regular_edges]
         dashed_weights = [G[u][v].get('weight', 1) for u, v in dashed_edges]
         
-        # Draw regular edges
+        # Draw regular edges with fixed width
         nx.draw_networkx_edges(
             G, pos,
             edgelist=regular_edges,
-            width=[w/2 for w in regular_weights],
+            width=1.0,  # Fixed width for all edges
             alpha=0.6,
             edge_color='black',
             arrows=True,
             ax=axes[0]
         )
         
-        # Draw dashed edges
+        # Draw dashed edges with fixed width
         nx.draw_networkx_edges(
             G, pos,
             edgelist=dashed_edges,
-            width=[w/2 for w in dashed_weights],
+            width=1.0,  # Fixed width for dashed edges
             alpha=0.6,
             edge_color='red',
             style='dashed',
@@ -1181,8 +1202,8 @@ class IntegratedHarmonicSystem:
         Returns:
             Figure object
         """
-        # Create figure
-        fig, axes = plt.subplots(2, 2, figsize=(14, 12))
+        # Create figure with substantially reduced size (8, 8) from (14, 12)
+        fig, axes = plt.subplots(2, 2, figsize=(8, 8))
         
         # 1. Plot Tesla alignment and coherence metrics
         # Check if we have validation metrics
@@ -1272,7 +1293,8 @@ class IntegratedHarmonicSystem:
         # Temporal metrics visualization
         # Get temporal data
         if self.temporal_log["timestamps"]:
-            time_points = min(len(self.temporal_log["timestamps"]), 100)
+            # Limit to 50 points to keep visualization smaller
+            time_points = min(len(self.temporal_log["timestamps"]), 50)
             
             # Get recent values
             coherence_values = list(self.temporal_log["coherence_levels"])[-time_points:]
@@ -1396,7 +1418,7 @@ class IntegratedHarmonicSystem:
         
         return fig
 
-def run_integrated_simulation(data_points=300, batch_size=10, simulation_time=60):
+def run_integrated_simulation(data_points=100, batch_size=10, simulation_time=30):
     """
     Run a complete simulation of the integrated harmonic system.
     
@@ -1635,10 +1657,10 @@ def integrate_with_main_application():
         # System validation visualization
         validation_fig = harmonic_system.visualize_system_validation()
         
-        # Save or display the visualizations
-        temporal_fig.savefig("temporal_coherence.png")
-        learning_fig.savefig("preemptive_learning.png")
-        validation_fig.savefig("system_validation.png")
+        # Save or display the visualizations (using lower dpi for smaller file sizes)
+        temporal_fig.savefig("temporal_coherence.png", dpi=80)
+        learning_fig.savefig("preemptive_learning.png", dpi=80)
+        validation_fig.savefig("system_validation.png", dpi=80)
     ```
     
     ## Performance Considerations
@@ -1662,7 +1684,7 @@ def integrate_with_main_application():
 
 if __name__ == "__main__":
     # Run a complete integrated system simulation
-    system = run_integrated_simulation(data_points=200, batch_size=10, simulation_time=60)
+    system = run_integrated_simulation(data_points=100, batch_size=10, simulation_time=30)
     
     # Analyze system benefits
     benefits = analyze_system_benefits(system)

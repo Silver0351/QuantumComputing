@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "/home/runner/workspace/run_tests.py", line 985, in main
+    st.pyplot(fig3)
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/streamlit/runtime/metrics_util.py", line 410, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/streamlit/elements/pyplot.py", line 125, in pyplot
+    marshall(
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/streamlit/elements/pyplot.py", line 180, in marshall
+    marshall_images(
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/streamlit/elements/lib/image_utils.py", line 439, in marshall_images
+    proto_img.url = image_to_url(
+                    ^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/streamlit/elements/lib/image_utils.py", line 334, in image_to_url
+    image_data = _ensure_image_size_and_format(image_data, width, image_format)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/streamlit/elements/lib/image_utils.py", line 188, in _ensure_image_size_and_format
+    pil_image: PILImage = Image.open(io.BytesIO(image_data))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/PIL/Image.py", line 3511, in open
+    im = _open_core(fp, filename, prefix, formats)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/PIL/Image.py", line 3500, in _open_core
+    _decompression_bomb_check(im.size)
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/PIL/Image.py", line 3399, in _decompression_bomb_check
+    raise DecompressionBombError(msg)
+PIL.Image.DecompressionBombError: Image size (183629886 pixels) exceeds limit of 178956970 pixels, could be decompression bomb DOS attack.
