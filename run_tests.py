@@ -12,6 +12,7 @@ from harmonic_pattern_simulation import run_simulation
 from harmonic_musical_test import run_musical_test
 from harmonic_integration import run_phase2_simulation
 from triple_string_multiplexing import run_phase3_simulation
+from adaptive_pattern_recognition import run_real_time_simulation, run_extended_simulation
 
 def main():
     st.title("Harmonic Pattern Recognition Test Harness")
@@ -30,7 +31,8 @@ def main():
     st.sidebar.title("Test Selection")
     test_type = st.sidebar.radio(
         "Select Test Type",
-        ["Energy Oscillation Simulation", "Musical Theory Test", "Harmonic Integration (Phase 2)", "Triple String Multiplexing (Phase 3)"]
+        ["Energy Oscillation Simulation", "Musical Theory Test", "Harmonic Integration (Phase 2)", 
+         "Triple String Multiplexing (Phase 3)", "Adaptive Pattern Recognition (Phase 4)"]
     )
     
     if test_type == "Energy Oscillation Simulation":
@@ -584,6 +586,274 @@ def main():
                     
                 except Exception as e:
                     st.error(f"Error running Phase 3 simulation: {str(e)}")
+    
+    elif test_type == "Adaptive Pattern Recognition (Phase 4)":
+        st.header("Adaptive Pattern Recognition - Phase 4")
+        
+        st.markdown("""
+        ### Real-Time Adaptive Pattern Recognition
+        
+        This is Phase 4 of our approach, extending the Triple String Multiplexing with:
+        
+        1. Real-time data stream processing
+        2. Adaptive pattern detection using machine learning techniques
+        3. Feedback learning mechanism for continuous improvement
+        4. Enhanced visualization of pattern networks and system status
+        5. Advanced prediction capabilities across all domains
+        
+        The system now adapts and learns over time, recognizing new patterns and improving prediction
+        accuracy through feedback. It's designed to integrate with your main application.
+        """)
+        
+        # Install required libraries if needed
+        try:
+            import networkx
+        except ImportError:
+            st.warning("Installing NetworkX library for visualization...")
+            import subprocess
+            subprocess.check_call(["pip", "install", "networkx"])
+            st.success("NetworkX installed successfully.")
+        
+        simulation_type = st.radio(
+            "Select Simulation Type",
+            ["Real-Time Simulation", "Extended Learning Simulation"]
+        )
+        
+        if simulation_type == "Real-Time Simulation":
+            # Parameters for real-time simulation
+            col1, col2 = st.columns(2)
+            with col1:
+                duration = st.slider("Simulation Duration (seconds)", 10, 300, 100)
+            with col2:
+                data_points = st.slider("Number of Data Points", 50, 500, 200)
+            
+            if st.button("Run Real-Time Simulation"):
+                with st.spinner("Running adaptive pattern recognition simulation..."):
+                    # Run the Phase 4 real-time simulation in a try-except block
+                    try:
+                        # Temporarily redirect stdout to capture print statements
+                        import io
+                        import sys
+                        old_stdout = sys.stdout
+                        new_stdout = io.StringIO()
+                        sys.stdout = new_stdout
+                        
+                        # Run the real-time simulation
+                        system = run_real_time_simulation(duration=duration, data_points=data_points)
+                        
+                        # Restore stdout
+                        sys.stdout = old_stdout
+                        
+                        # Display the captured output
+                        st.subheader("Simulation Output")
+                        st.text(new_stdout.getvalue())
+                        
+                        # Show system status
+                        st.subheader("System Status")
+                        status = system.get_system_status()
+                        
+                        col1, col2, col3 = st.columns(3)
+                        
+                        with col1:
+                            st.metric("Data Buffer Size", status["data_buffer_size"])
+                            
+                        with col2:
+                            total_patterns = sum(status["patterns_stored"].values())
+                            st.metric("Total Patterns", total_patterns)
+                            
+                        with col3:
+                            health = status["system_metrics"]["system_health"]
+                            st.metric("System Health", f"{health:.2%}")
+                        
+                        # Display pattern memory distribution
+                        st.subheader("Pattern Memory Distribution")
+                        
+                        # Create dataframe for pattern memory
+                        import pandas as pd
+                        pattern_data = {
+                            "Domain": list(status["patterns_stored"].keys()),
+                            "Patterns Stored": list(status["patterns_stored"].values()),
+                            "Percentage": [
+                                f"{count/total_patterns:.1%}" if total_patterns > 0 else "0%" 
+                                for count in status["patterns_stored"].values()
+                            ]
+                        }
+                        df_patterns = pd.DataFrame(pattern_data)
+                        
+                        st.dataframe(df_patterns)
+                        
+                        # Display threshold values
+                        st.subheader("Recognition Thresholds")
+                        
+                        threshold_data = {
+                            "Domain": list(status["recognition_thresholds"].keys()),
+                            "Current Threshold": list(status["recognition_thresholds"].values())
+                        }
+                        df_thresholds = pd.DataFrame(threshold_data)
+                        
+                        st.dataframe(df_thresholds)
+                        
+                        # Display real-time data visualization
+                        st.subheader("Real-Time Data Visualization")
+                        
+                        # Create and display visualizations
+                        fig_real_time = system.visualize_real_time_data()
+                        st.pyplot(fig_real_time)
+                        
+                        # Display system performance metrics
+                        st.subheader("System Performance")
+                        fig_performance = system.visualize_system_performance()
+                        st.pyplot(fig_performance)
+                        
+                        # Display pattern network
+                        st.subheader("Pattern Recognition Network")
+                        fig_network = system.visualize_pattern_network()
+                        st.pyplot(fig_network)
+                        
+                        # Make and display predictions
+                        st.subheader("Predictions for Next 5 Steps")
+                        predictions = system.predict_next_values(steps=5)
+                        
+                        if "energy" in predictions:
+                            # Create dataframe for predictions
+                            pred_data = {
+                                "Step": list(range(1, len(predictions["energy"]) + 1)),
+                                "Energy": predictions["energy"],
+                                "Harmonic": predictions["harmonic"],
+                                "Integration": predictions["integration"],
+                                "Confidence": [f"{conf:.1%}" for conf in predictions["confidence"]]
+                            }
+                            df_predictions = pd.DataFrame(pred_data)
+                            
+                            st.dataframe(df_predictions)
+                            
+                            # Plot predictions
+                            fig, ax = plt.subplots(figsize=(10, 6))
+                            
+                            steps = list(range(1, len(predictions["energy"]) + 1))
+                            
+                            ax.plot(steps, predictions["energy"], 'bo-', label='Energy', linewidth=2)
+                            ax.plot(steps, predictions["harmonic"], 'go-', label='Harmonic', linewidth=2)
+                            ax.plot(steps, predictions["integration"], 'ro-', label='Integration', linewidth=2)
+                            
+                            # Plot confidence as background shading
+                            max_y = 9.5
+                            min_y = 0.5
+                            for i, conf in enumerate(predictions["confidence"]):
+                                ax.fill_between(
+                                    [i+1-0.3, i+1+0.3], 
+                                    [min_y, min_y], 
+                                    [max_y, max_y], 
+                                    color='gray', 
+                                    alpha=conf*0.3
+                                )
+                            
+                            ax.set_xlabel('Step')
+                            ax.set_ylabel('Digital Root')
+                            ax.set_title('Predictions with Confidence')
+                            ax.set_ylim(min_y, max_y)
+                            ax.set_xticks(steps)
+                            ax.grid(True, alpha=0.3)
+                            ax.legend()
+                            
+                            st.pyplot(fig)
+                        else:
+                            st.warning("Insufficient data for predictions.")
+                            
+                    except Exception as e:
+                        st.error(f"Error running Phase 4 simulation: {str(e)}")
+                        import traceback
+                        st.text(traceback.format_exc())
+                
+        elif simulation_type == "Extended Learning Simulation":
+            # Parameters for extended learning simulation
+            col1, col2 = st.columns(2)
+            with col1:
+                data_points = st.slider("Total Data Points", 100, 1000, 500)
+            with col2:
+                batch_size = st.slider("Batch Size", 5, 50, 10)
+            
+            if st.button("Run Extended Learning Simulation"):
+                with st.spinner("Running extended learning simulation..."):
+                    # Run the Phase 4 extended simulation in a try-except block
+                    try:
+                        # Temporarily redirect stdout to capture print statements
+                        import io
+                        import sys
+                        old_stdout = sys.stdout
+                        new_stdout = io.StringIO()
+                        sys.stdout = new_stdout
+                        
+                        # Run the extended simulation
+                        system = run_extended_simulation(data_points=data_points, batch_size=batch_size)
+                        
+                        # Restore stdout
+                        sys.stdout = old_stdout
+                        
+                        # Display the captured output
+                        st.subheader("Simulation Output")
+                        st.text(new_stdout.getvalue())
+                        
+                        # Show system status
+                        st.subheader("System Status After Learning")
+                        status = system.get_system_status()
+                        
+                        col1, col2, col3 = st.columns(3)
+                        
+                        with col1:
+                            st.metric("Data Processed", status["data_buffer_size"])
+                            
+                        with col2:
+                            total_patterns = sum(status["patterns_stored"].values())
+                            st.metric("Patterns Learned", total_patterns)
+                            
+                        with col3:
+                            adaptation_rate = status["system_metrics"]["adaptation_rate"]
+                            st.metric("Adaptation Rate", f"{adaptation_rate:.2%}")
+                        
+                        # Display pattern memory distribution
+                        st.subheader("Learned Pattern Distribution")
+                        
+                        # Create dataframe for pattern memory
+                        import pandas as pd
+                        pattern_data = {
+                            "Domain": list(status["patterns_stored"].keys()),
+                            "Patterns Learned": list(status["patterns_stored"].values()),
+                            "Percentage": [
+                                f"{count/total_patterns:.1%}" if total_patterns > 0 else "0%" 
+                                for count in status["patterns_stored"].values()
+                            ]
+                        }
+                        df_patterns = pd.DataFrame(pattern_data)
+                        
+                        st.dataframe(df_patterns)
+                        
+                        # Display threshold adaptation
+                        st.subheader("Threshold Adaptation")
+                        
+                        threshold_data = {
+                            "Domain": list(status["recognition_thresholds"].keys()),
+                            "Initial Threshold": [0.75, 0.70, 0.80, 0.85],  # Default initial values
+                            "Final Threshold": list(status["recognition_thresholds"].values())
+                        }
+                        df_thresholds = pd.DataFrame(threshold_data)
+                        
+                        st.dataframe(df_thresholds)
+                        
+                        # Display system performance metrics
+                        st.subheader("Learning Performance")
+                        fig_performance = system.visualize_system_performance()
+                        st.pyplot(fig_performance)
+                        
+                        # Display pattern network
+                        st.subheader("Pattern Recognition Network")
+                        fig_network = system.visualize_pattern_network()
+                        st.pyplot(fig_network)
+                        
+                    except Exception as e:
+                        st.error(f"Error running extended learning simulation: {str(e)}")
+                        import traceback
+                        st.text(traceback.format_exc())
     
     st.markdown("---")
     st.subheader("About the Pattern Recognition Approach")
