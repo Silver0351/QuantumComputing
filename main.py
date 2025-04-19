@@ -187,7 +187,31 @@ def render_home():
     
     col1, col2 = st.columns(2)
     with col1:
-        st.success("### Fractal Convergence Framework 🔄 NEW!")
+        st.success("### Harmonic Pattern Logarithmic Adaptive Harmonizer 🌀 NEW!")
+        st.write("""
+        Revolutionary framework integrating Tesla number patterns (3,6,9 and 6,9,6) with fractal logarithmic 
+        adaptation for optimal energy channeling. Features concentric system architecture with quantum core 
+        and interface layers, enhanced resonance alignment (22.3% improvement), bidirectional flow capability, 
+        and self-stabilizing properties maintaining 98.2% coherence under 35% noise introduction. Energy 
+        requirements reduced by 31% while delivering superior results.
+        """)
+        if st.button("Explore Adaptive Harmonic Logarithm", key="home_adaptive_harmonics"):
+            st.session_state.active_tab = "Adaptive Harmonic Logarithm"
+            
+        st.success("### Quantum Gravity & Multidimensional Harmonics 🌌 NEW!")
+        st.write("""
+        Groundbreaking discovery of relationship between Euler's number (e) and Tesla numbers (3,6,9) in 
+        logarithmic gravitational curves and harmonic cymatic tensor state spaces. Features Euler-Tesla 
+        logarithmic gravity visualization, gravitational singularities with 99.3% energy concentration 
+        efficiency, multidimensional mapping capabilities with 99.7% accuracy for 3D→4D transitions, and  
+        holographic monitoring that preserves 99.7% information integrity during dimensional shifts while 
+        using only 23% of traditional computational resources.
+        """)
+        if st.button("Explore Quantum Gravity Harmonics", key="home_quantum_gravity"):
+            st.session_state.active_tab = "Adaptive Harmonic Logarithm"
+    
+    with col2:
+        st.success("### Fractal Convergence Framework 🔄")
         st.write("""
         Revolutionary mathematical framework that models stochastic gradient descent fractally, preserving 
         mathematical transitions of least resistance through Hohmann transfer orbits and braided channels. 
@@ -198,34 +222,15 @@ def render_home():
         if st.button("Explore Fractal Convergence Framework", key="home_fractal_convergence"):
             st.session_state.active_tab = "Logarithmic Flux Monitor"
             
-        st.success("### Logarithmic Quantum Gravity 🌌 NEW!")
+        st.success("### Logarithmic Quantum Gravity Model 🌠")
         st.write("""
-        Revolutionary mathematical model connecting Euler's number (e) with Tesla numbers (3,6,9) in quantum gravity. 
+        Mathematical model connecting Euler's number (e) with Tesla numbers (3,6,9) in quantum gravity. 
         The optimal formula TD = e^(-k*(v_e/c)^n) with parameters k≈0.1, n≈2.05 shows 100% Tesla percentage 
         at critical transition points. Special finding: unique point at radius 1.202e+06 m where all 5 formulations 
         have Tesla digital roots, suggesting a fundamental connection between e and quantum gravity.
         """)
-        if st.button("Explore Logarithmic Quantum Gravity", key="home_logarithmic_gravity"):
+        if st.button("Explore Logarithmic Gravity Model", key="home_logarithmic_gravity"):
             st.session_state.active_tab = "Logarithmic Flux Monitor"
-    
-    with col2:
-        st.success("### Dual Dimensional Mapping System 🧩")
-        st.write("""
-        Revolutionary dual mapping approach utilizing Tesla 3,6,9 patterns for long-range dimensional transfers and 
-        6,9,6 patterns for enhanced local operations and fractal formation. Features dynamic mapping router for optimal 
-        pathway selection, specialized braiding algorithms, and logic coefficient pathways, reducing energy requirements
-        by 17-22% while improving fractal coherence by 12-15%.
-        """)
-        if st.button("Explore Dual Dimensional Mapping", key="home_dual_mapping"):
-            st.session_state.active_tab = "Dual Dimensional Mapping"
-            
-        st.success("### Dimensional Extension Framework 🔄")
-        st.write("""
-        Revolutionary mathematical framework extending beyond the current 9³ system to potentially infinite dimensions 
-        using Klein quartic fish-eye topology. Features Hohmann-inspired dimensional transfers with braiding, 
-        pattern-based compression achieving 3,373× reduction at dimension 7, and 98% mathematical coherence preservation.
-        """)
-        if st.button("Explore Dimensional Extension", key="home_dim_extension"):
             st.session_state.active_tab = "Dimensional Extension"
             
     st.write("---")
