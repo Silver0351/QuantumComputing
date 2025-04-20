@@ -28,6 +28,22 @@ import time
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # No longer need to import validation module since we're using pre-computed metrics
+
+# Define a standardized digital root calculation function that can be used throughout the module
+def calculate_digital_root(n):
+    """Calculate the digital root with the consistent mod 9 approach for Tesla alignment."""
+    # Handle the case where n might be a list or array
+    if isinstance(n, (list, np.ndarray)):
+        # If n is a list or array, apply the function to each element
+        return [calculate_digital_root(item) for item in n]
+        
+    # Convert to int to ensure proper handling
+    n = int(n) if not isinstance(n, int) else n
+    
+    if n == 0:
+        return 9  # Special case for 0
+    dr = n % 9
+    return dr if dr != 0 else 9  # Ensure 9, not 0, for multiples of 9
 # This fixes the potential runtime errors by removing the dependency
 
 def render_conceptual_explanation():
@@ -270,21 +286,8 @@ def render_mathematical_framework():
     
     # Create multiple computational strings (polyphonic lines)
     
-    # Standard digital root calculation function that ensures consistent mod 9 operations
-    def calculate_digital_root(n):
-        """Calculate the digital root with the consistent mod 9 approach for Tesla alignment."""
-        # Handle the case where n might be a list or array
-        if isinstance(n, (list, np.ndarray)):
-            # If n is a list or array, apply the function to each element
-            return [calculate_digital_root(item) for item in n]
-            
-        # Convert to int to ensure proper handling
-        n = int(n) if not isinstance(n, int) else n
-        
-        if n == 0:
-            return 9  # Special case for 0
-        dr = n % 9
-        return dr if dr != 0 else 9  # Ensure 9, not 0, for multiples of 9
+    # Use the module-level calculate_digital_root function that's already defined
+    # No need to redefine it here, as it would shadow the module-level function
     
     # String 1 - Primary calculation path
     # Calculate digital roots as individual integers using our standard function
@@ -689,8 +692,9 @@ def render_boundary_crossing_explorer():
     # Add Tesla node influence
     tesla_influence = np.zeros_like(t)
     for i, val in enumerate(t):
-        dr = (i+1) % 9  # Digital root-like calculation for demo
-        if dr == 3 or dr == 6 or dr == 0:  # 0 represents 9 in modulo
+        # Use our standardized digital root calculation for consistency
+        dr = calculate_digital_root(i+1)  # Use the same function across the system
+        if dr in [3, 6, 9]:  # Check for Tesla nodes using a consistent approach
             tesla_influence[i] = tesla_strength
     
     # Create trajectory with Tesla influence and noise
@@ -708,8 +712,10 @@ def render_boundary_crossing_explorer():
     boundary_crossings = []
     for i, val in enumerate(trajectory):
         if val > boundary_upper or val < boundary_lower:
-            dr = (i+1) % 9
-            is_tesla = dr == 3 or dr == 6 or dr == 0
+            # Use our standardized digital root calculation
+            dr = calculate_digital_root(i+1)
+            # Check for Tesla nodes (3, 6, 9) using consistent approach
+            is_tesla = dr in [3, 6, 9]
             boundary_crossings.append({
                 "time": t[i],
                 "value": val,
@@ -860,11 +866,8 @@ def render_tesla_node_analysis():
         for j in range(grid_size):
             # Calculate product as an alternative to just position
             product = (i+1) * (j+1)
-            # Calculate digital root (sum digits until single digit)
-            dr = product
-            while dr >= 10:
-                dr = sum(int(digit) for digit in str(dr))
-            digital_roots[i, j] = dr
+            # Use our standardized digital root calculation for consistency
+            digital_roots[i, j] = calculate_digital_root(product)
     
     # Calculate energy values (higher for Tesla nodes)
     energy = np.zeros((grid_size, grid_size))
