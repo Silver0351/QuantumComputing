@@ -1,0 +1,77 @@
+{
+  "base_frequency": 440.0,
+  "signals": [
+    {
+      "digital_root": 1,
+      "name": "Root",
+      "frequency": 440.0,
+      "harmonic_ratio": 1.0,
+      "is_tesla_node": false,
+      "harmonics": [1.0, 0.5, 0.25]
+    },
+    {
+      "digital_root": 2,
+      "name": "Major Second",
+      "frequency": 495.0,
+      "harmonic_ratio": 1.125,
+      "is_tesla_node": false,
+      "harmonics": [1.0, 0.5, 0.25]
+    },
+    {
+      "digital_root": 3,
+      "name": "Perfect Fifth",
+      "frequency": 660.0,
+      "harmonic_ratio": 1.5,
+      "is_tesla_node": true,
+      "harmonics": [1.0, 0.9, 0.8, 0.5, 0.3]
+    },
+    {
+      "digital_root": 4,
+      "name": "Perfect Fourth",
+      "frequency": 586.67,
+      "harmonic_ratio": 1.333,
+      "is_tesla_node": false,
+      "harmonics": [1.0, 0.5, 0.25]
+    },
+    {
+      "digital_root": 5,
+      "name": "Major Third",
+      "frequency": 550.0,
+      "harmonic_ratio": 1.25,
+      "is_tesla_node": false,
+      "harmonics": [1.0, 0.5, 0.25]
+    },
+    {
+      "digital_root": 6,
+      "name": "Octave",
+      "frequency": 880.0,
+      "harmonic_ratio": 2.0,
+      "is_tesla_node": true,
+      "harmonics": [1.0, 0.9, 0.8, 0.5, 0.3]
+    },
+    {
+      "digital_root": 7,
+      "name": "Major Seventh",
+      "frequency": 825.0,
+      "harmonic_ratio": 1.875,
+      "is_tesla_node": false,
+      "harmonics": [1.0, 0.5, 0.25]
+    },
+    {
+      "digital_root": 8,
+      "name": "Major Sixth",
+      "frequency": 733.33,
+      "harmonic_ratio": 1.667,
+      "is_tesla_node": false,
+      "harmonics": [1.0, 0.5, 0.25]
+    },
+    {
+      "digital_root": 9,
+      "name": "Perfect Fifth + Octave",
+      "frequency": 1320.0,
+      "harmonic_ratio": 3.0,
+      "is_tesla_node": true,
+      "harmonics": [1.0, 0.9, 0.8, 0.5, 0.3]
+    }
+  ]
+}
