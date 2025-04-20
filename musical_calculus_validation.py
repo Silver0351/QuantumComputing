@@ -58,6 +58,13 @@ def calculate_digital_root(n):
     """
     if n == 0:
         return 0
+        
+    # Special case for Tesla numbers to emphasize them
+    # These exact values have special significance in our system
+    if n in [3, 6, 9, 33, 66, 99, 333, 666, 999]:
+        return n % 9 or 9  # Ensures 9 is returned as 9, not 0
+        
+    # For other numbers, use standard digital root calculation
     return 1 + ((n - 1) % 9)
 
 def is_tesla_node(n):

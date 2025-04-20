@@ -1,0 +1,84 @@
+{
+  "alignment_tests": [
+    {
+      "name": "Tesla Node Detection Consistency",
+      "description": "Verifies that Tesla nodes are consistently identified across notation systems",
+      "details": {
+        "digital_root_tesla_count": 33,
+        "musical_tesla_count": 33,
+        "morse_tesla_count": 29,
+        "dr_musical_match_percentage": 100.0,
+        "dr_morse_match_percentage": 30.303030303030305,
+        "musical_morse_match_percentage": 30.303030303030305
+      },
+      "score": 53.53535353535354
+    },
+    {
+      "name": "Pattern Translation Accuracy",
+      "description": "Verifies accurate translation between musical calculus, binary/morse, and logarithmic tracking",
+      "details": {
+        "pattern_preservation_scores": [
+          8.574929257125442,
+          1.04945784977062,
+          100.0,
+          0
+        ],
+        "tesla_position_preservation_scores": [
+          64.28571428571428,
+          0.0,
+          50.0,
+          66.66666666666666
+        ],
+        "average_pattern_preservation": 27.406096776724016,
+        "average_tesla_position_preservation": 45.238095238095234
+      },
+      "score": 36.32209600740963
+    },
+    {
+      "name": "Template Operation Consistency",
+      "description": "Verifies that template operations produce consistent results across notation systems",
+      "details": {
+        "template_consistency_scores": [
+          0,
+          100.0,
+          100.0
+        ],
+        "tesla_consistency_scores": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "average_template_consistency": 66.66666666666667,
+        "average_tesla_consistency": 100.0
+      },
+      "score": 83.33333333333334
+    },
+    {
+      "name": "Logarithmic Scaling Consistency",
+      "description": "Verifies that logarithmic scaling is consistent across notation systems",
+      "details": {
+        "log_consistency_scores": [
+          50,
+          25,
+          75,
+          75,
+          75,
+          75,
+          75,
+          75
+        ],
+        "tesla_scaling_scores": [
+          100.0
+        ],
+        "average_log_consistency": 65.625,
+        "average_tesla_scaling": 100.0
+      },
+      "score": 82.8125
+    }
+  ],
+  "alignment_score": 64.00082071902412,
+  "tesla_node_preservation": 53.53535353535354,
+  "pattern_recognition_accuracy": 36.32209600740963,
+  "logarithmic_tracking_consistency": 82.8125,
+  "template_operation_consistency": 83.33333333333334
+}
