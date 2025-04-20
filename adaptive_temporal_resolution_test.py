@@ -658,6 +658,14 @@ def run_comparative_analysis():
     base_time = time.time() - start_time
     print(f"Base simulation completed in {base_time:.2f} seconds.")
     
+    # Ensure we have the base history keys we need
+    if not isinstance(base_history, dict) or 'distances' not in base_history:
+        # If run_simulation didn't return the expected dictionary, reconstruct it
+        base_history = {
+            'states': base_simulator.history['states'],
+            'distances': base_simulator.history['distances'],
+        }
+    
     # Create adaptive simulator
     adaptive_simulator = AdaptiveTemporalSimulator(base_simulator)
     
@@ -667,6 +675,11 @@ def run_comparative_analysis():
     adaptive_history = adaptive_simulator.run_simulation(target_time=50.0)
     adaptive_time = time.time() - start_time
     print(f"Adaptive simulation completed in {adaptive_time:.2f} seconds.")
+    
+    # Ensure we have the adaptive history keys we need
+    if not isinstance(adaptive_history, dict) or 'distances' not in adaptive_history:
+        # If run_simulation didn't return the expected dictionary, reconstruct it
+        adaptive_history = adaptive_simulator.history
     
     # For fair comparison, interpolate adaptive states at uniform time points
     uniform_times = np.arange(0, 50.1, 1.0)  # Match base simulation's 50 iterations
@@ -726,7 +739,10 @@ def run_comparative_analysis():
         print(f"  Convergence speed improvement: {convergence_improvement:.2f}%")
     
     # Analyze anomalies detected
-    anomalies_detected = sum(1 for a in adaptive_history['anomalies'] if a)
+    if 'anomalies' in adaptive_history:
+        anomalies_detected = sum(1 for a in adaptive_history['anomalies'] if a)
+    else:
+        anomalies_detected = 0
     print(f"  Anomalies detected: {anomalies_detected}")
     
     # Anomaly types if available
