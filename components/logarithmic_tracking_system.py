@@ -333,6 +333,38 @@ def render_mathematical_framework():
     # Create visual musical notation representation with actual musical note shapes
     st.subheader("Visual Musical Notation Representation")
     
+    # Display a note about the visualization FIRST (moved above the graphic)
+    st.info("""
+    This visualization implements a musical calculus framework with polyphonic computational strings, creating a complete time-step musical log with boundary conditions:
+    
+    - **Multiple Computational Strings**: Parallel calculation paths shown as separate melodic lines (polyphony)
+      - **Primary String (Navy Blue)**: First computational trajectory through state space 
+      - **Secondary String (Dark Green)**: Parallel computational trajectory with separate progression
+    
+    - **Musical Notation Framework**:
+      - **Staff lines**: The 5-line staff provides the coordinate system for note positioning
+      - **Bar lines**: Vertical lines dividing the music into measures represent time-step divisions
+      - **Time signature (4/4)**: Controls the division of time steps into regular intervals
+      - **Vertical position**: Represents pitch (note and octave) on the staff (state values)
+      - **Note symbols**: Uses actual musical notation (𝅝, 𝅗𝅥, ♩, ♪, etc.) for duration representation (velocity)
+      - **Note size**: Represents velocity/loudness of the note (energy)
+      - **Note color**: Represents the pitch class with chromatic variations (harmonic classification)
+      - **Accidentals (♯/♭)**: Show chromatic alterations to pitches (state variations)
+      - **Stems**: Vertical lines attached to notes with color indicating the computational string
+      - **Tesla nodes**: Highlighted with stars (purple for primary string, orange for secondary)
+      - **Melodic intervals**: The transitions between notes represent mathematical relationships
+    
+    This multiplexed musical calculus framework enables:
+    
+    1. **Holographic Extension of Calculations**: Each string represents a calculation path that can be extended infinitely
+    2. **Fluid Multiplexing**: Multiple calculation strands run alongside each other with independent parameters
+    3. **Superposition of Strings**: Multiple computational paths coexist in the same time-space representation
+    4. **Temporal-Spatial Parallelism**: Different calculations progress independently but share temporal/spatial references
+    5. **Combined Operations**: Strings can interact at intersection points (harmonically and temporally)
+    
+    The visualization serves as a template for understanding how multiple calculation paths can flow through a shared coordinate system while maintaining their independent mathematical identities, operating as a true musical calculus.
+    """)
+    
     # Create color mapping for notes (including sharps and flats)
     note_colors = {
         "C": "#FF0000",    # Red
@@ -678,38 +710,6 @@ def render_mathematical_framework():
     )
     
     st.plotly_chart(fig, use_container_width=True)
-    
-    # Display a note about the visualization
-    st.info("""
-    This visualization implements a musical calculus framework with polyphonic computational strings, creating a complete time-step musical log with boundary conditions:
-    
-    - **Multiple Computational Strings**: Parallel calculation paths shown as separate melodic lines (polyphony)
-      - **Primary String (Navy Blue)**: First computational trajectory through state space 
-      - **Secondary String (Dark Green)**: Parallel computational trajectory with separate progression
-    
-    - **Musical Notation Framework**:
-      - **Staff lines**: The 5-line staff provides the coordinate system for note positioning
-      - **Bar lines**: Vertical lines dividing the music into measures represent time-step divisions
-      - **Time signature (4/4)**: Controls the division of time steps into regular intervals
-      - **Vertical position**: Represents pitch (note and octave) on the staff (state values)
-      - **Note symbols**: Uses actual musical notation (𝅝, 𝅗𝅥, ♩, ♪, etc.) for duration representation (velocity)
-      - **Note size**: Represents velocity/loudness of the note (energy)
-      - **Note color**: Represents the pitch class with chromatic variations (harmonic classification)
-      - **Accidentals (♯/♭)**: Show chromatic alterations to pitches (state variations)
-      - **Stems**: Vertical lines attached to notes with color indicating the computational string
-      - **Tesla nodes**: Highlighted with stars (purple for primary string, orange for secondary)
-      - **Melodic intervals**: The transitions between notes represent mathematical relationships
-    
-    This multiplexed musical calculus framework enables:
-    
-    1. **Holographic Extension of Calculations**: Each string represents a calculation path that can be extended infinitely
-    2. **Fluid Multiplexing**: Multiple calculation strands run alongside each other with independent parameters
-    3. **Superposition of Strings**: Multiple computational paths coexist in the same time-space representation
-    4. **Temporal-Spatial Parallelism**: Different calculations progress independently but share temporal/spatial references
-    5. **Combined Operations**: Strings can interact at intersection points (harmonically and temporally)
-    
-    The visualization serves as a template for understanding how multiple calculation paths can flow through a shared coordinate system while maintaining their independent mathematical identities, operating as a true musical calculus.
-    """)
     
 def render_boundary_crossing_explorer():
     """Render an interactive boundary crossing explorer."""
