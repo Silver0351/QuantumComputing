@@ -1637,6 +1637,11 @@ def render_quantum_logarithmic_harmonic_logging():
         # Display diagrams and descriptions
         with col1:
             st.markdown("### Harmonic Grid Analysis")
+            
+            # Add the Harmonic Grid image
+            harmonic_grid_url = "https://raw.githubusercontent.com/replit/attachments/main/1745122098153_image.png"
+            st.image(harmonic_grid_url, caption="Harmonic Grid Analysis", use_container_width=True)
+            
             st.markdown("""
             The harmonic grid represents a multidimensional analysis of information flow through interconnected nodes. 
             The left diagram shows a star-like structure where key tonal centers (labeled A-G#) form pathways for information 
@@ -1655,6 +1660,11 @@ def render_quantum_logarithmic_harmonic_logging():
         
         with col2:
             st.markdown("### Tetrahelix Fractal Structure")
+            
+            # Add the Tetrahelix image
+            tetrahelix_url = "https://raw.githubusercontent.com/replit/attachments/main/1745122108258_image.png"
+            st.image(tetrahelix_url, caption="Tetrahelix Recursive Fractal Structure", use_container_width=True)
+            
             st.markdown("""
             The tetrahelix represents a recursive fractal structure that allows our system to map information across 
             multiple dimensions. Key properties include:
@@ -1677,6 +1687,11 @@ def render_quantum_logarithmic_harmonic_logging():
         
         with col3:
             st.markdown("### 12-Tone Harmonic System")
+            
+            # Add the 12-Tone System image
+            music_system_url = "https://raw.githubusercontent.com/replit/attachments/main/1745122118226_image.png"
+            st.image(music_system_url, caption="12-Tone Harmonic System", use_container_width=True)
+            
             st.markdown("""
             The 12-tone music system reveals the tritone duality that forms the foundation of our harmonic logging approach:
             
