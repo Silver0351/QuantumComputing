@@ -424,6 +424,16 @@ void loop() {
   // Handle user input
   handleUserInput();
   
+  // Update spinner animation periodically
+  #if TFT_ENABLE
+  static unsigned long last_animation_update = 0;
+  if (millis() - last_animation_update > 100) { // Update animation every 100ms
+    spinnerFrame = (spinnerFrame + 1) % 24; // 24 frames for a complete rotation
+    drawSpinner(tft.width()/2, 130, 20, spinnerFrame);
+    last_animation_update = millis();
+  }
+  #endif
+  
   // If parallel processing is enabled, we don't need to handle communication
   // and other tasks here, as they're managed by separate FreeRTOS tasks
   if (!parallel_processing) {
@@ -2117,6 +2127,39 @@ void sortComponentsByPriority() {
 }
 
 //========== USER INTERFACE ===============//
+// Animation frame counter for loading spinner
+uint8_t spinnerFrame = 0;
+
+// Function to draw a segment-based spinner animation
+void drawSpinner(int x, int y, int size, uint8_t frame) {
+  #if TFT_ENABLE
+    // Colors for the spinner segments
+    uint16_t colors[] = {TFT_GREEN, TFT_CYAN, TFT_BLUE, TFT_MAGENTA, TFT_RED, TFT_YELLOW};
+    const int num_segments = 6;
+    
+    // Clear previous spinner
+    tft.fillCircle(x, y, size, TFT_BLACK);
+    
+    // Draw spinner segments as arcs
+    for (int i = 0; i < num_segments; i++) {
+      // Calculate segment position with rotation based on frame count
+      float angle = ((i * 60) + (frame * 15)) % 360;
+      
+      // Brighten the leading segment
+      uint16_t color = colors[(i + frame) % num_segments];
+      
+      // Draw the segment as a filled circle at the calculated position
+      float rad = angle * DEG_TO_RAD;
+      int seg_x = x + cos(rad) * (size - 5);
+      int seg_y = y + sin(rad) * (size - 5);
+      tft.fillCircle(seg_x, seg_y, 5, color);
+    }
+    
+    // Draw center circle
+    tft.fillCircle(x, y, size/4, TFT_WHITE);
+  #endif
+}
+
 void drawBootScreen() {
   #if TFT_ENABLE
     // Initialize display
@@ -2141,6 +2184,9 @@ void drawBootScreen() {
     
     // Draw a line separator
     tft.drawFastHLine(0, 80, tft.width(), TFT_DARKGREY);
+    
+    // Draw initial spinner
+    drawSpinner(tft.width()/2, 130, 20, spinnerFrame);
   #endif
 }
 
@@ -2173,6 +2219,10 @@ void updateScreen(const char* status) {
     
     tft.setCursor(10, 150);
     tft.printf("Components: %d loaded of %d", countLoadedComponents(), component_count);
+    
+    // Update spinner animation
+    spinnerFrame = (spinnerFrame + 1) % 24; // 24 frames for a complete rotation
+    drawSpinner(tft.width()/2, 130, 20, spinnerFrame);
   #endif
   
   // Also log to serial
