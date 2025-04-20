@@ -1801,7 +1801,7 @@ def render_polyphonic_calculus_bridge():
                 is represented in musical calculus notation. This creates a perfect alignment of Tesla nodes 
                 (digital roots 3, 6, 9) that provides stable quantum computational anchor points.
                 """)
-                st.image("assets/tesla_oscillation_example.png", use_column_width=True)
+                st.image("assets/tesla_oscillation_detailed.png", use_container_width=True)
             
             # Show multiple computational strings when applicable
             if "Harmony" in string.name or "Triad" in string.name:
@@ -1814,7 +1814,7 @@ def render_polyphonic_calculus_bridge():
                 The example below shows multiple computational strings arranged in a polyphonic visualization,
                 with each string operating in its own dimensional layer while maintaining temporal alignment.
                 """)
-                st.image("assets/musical_notation_example.png", use_column_width=True)
+                st.image("assets/musical_notation_example.png", use_container_width=True)
         
         st.markdown("""
         #### Visual Components of the Musical Calculus:
