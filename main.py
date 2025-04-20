@@ -32,7 +32,7 @@ from components.algorithmic_hologram_design import render_algorithmic_hologram
 from components.optical_computing import render_optical_computing
 from components.tonal_compression_builder import render_tonal_builder
 from components.tonal_binary_visualizer import render_tonal_binary_visualizer
-from components.ufo_design import render_ufo_design  # Add UFO design component
+# UFO design component removed
 from components.engine_performance import render_engine_performance_metrics  # Add engine performance metrics
 from components.state_space_monitor import render_state_space_monitor  # Add state space monitor component
 from components.serial_framework_demo import render_serial_framework_demo  # Add serial framework demo component
@@ -50,7 +50,7 @@ from components.numerological_matrix import render_numerological_matrix  # Add N
 from components.base11_harmonic_transitions import render_base11_harmonic_transitions  # Add Harmonic Serial Translation component
 from components.dynamic_flux_gating import render_dynamic_flux_gating  # Add Dynamic Flux Gating component
 from components.flux_optimization import render_flux_optimization  # Add Flux Optimization component
-from components.development_roadmap import render_development_roadmap  # Add Development Roadmap component
+# Development roadmap component removed
 from components.quantum_theory_tests import render_quantum_theory_tests  # Add Quantum Theory Tests component
 from components.harmonic_topological_algorithms import render_harmonic_topological_algorithms  # Add Harmonic Topological Algorithms component
 from components.bloch_sphere_entanglement import render_elliptical_bloch_entanglement  # Add Bloch Sphere Entanglement Network component
@@ -814,16 +814,13 @@ def main():
             st.session_state.active_tab = "Krebs Engine"
         if st.sidebar.button("🚀 Triple Hybrid Engine", key="nav_hybrid"):
             st.session_state.active_tab = "Triple Hybrid Engine"
-        if st.sidebar.button("🛸 UFO Design", key="nav_ufo"):
-            st.session_state.active_tab = "UFO Design"
+        # UFO Design button removed
         if st.sidebar.button("🚗 ✈️ Autonomous Systems", key="nav_autonomous_systems"):
             st.session_state.active_tab = "Autonomous Systems"
             st.sidebar.info("NEW! AI integration for self-driving, flight, and training systems")
         if st.sidebar.button("🚀 Engine Performance", key="nav_engine_perf"):
             st.session_state.active_tab = "Engine Performance"
-        if st.sidebar.button("🛣️ Development Roadmap", key="nav_roadmap"):
-            st.session_state.active_tab = "Development Roadmap"
-            st.sidebar.info("NEW! Explore our development roadmap with current implementations and future directions!")
+        # Development Roadmap button removed
         if st.sidebar.button("🔄 Quantum-Hybrid Integration", key="nav_quantum_hybrid"):
             st.session_state.active_tab = "Quantum-Hybrid Integration"
             st.sidebar.info("NEW! Explore the bridge between classical and quantum computing paradigms with tandem Hohmann transfer orbit optimization and AI-driven symphony conductor orchestration!")
@@ -893,8 +890,7 @@ def main():
             render_tonal_builder()
         elif st.session_state.active_tab == "Tonal Binary Encoder":
             render_tonal_binary_visualizer()
-        elif st.session_state.active_tab == "UFO Design":
-            render_ufo_design()
+        # UFO Design tab removed
         elif st.session_state.active_tab == "Autonomous Systems":
             render_autonomous_systems_tab()
         elif st.session_state.active_tab == "Engine Performance":
@@ -935,8 +931,7 @@ def main():
             render_dynamic_flux_gating()
         elif st.session_state.active_tab == "Flux Optimization":
             render_flux_optimization()
-        elif st.session_state.active_tab == "Development Roadmap":
-            render_development_roadmap()
+        # Development Roadmap tab removed
         elif st.session_state.active_tab == "Theory Tests":
             render_quantum_theory_tests()
         elif st.session_state.active_tab == "Harmonic Topological Algorithms":
