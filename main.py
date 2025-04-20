@@ -97,6 +97,10 @@ from components.logarithmic_flux_monitor_tab import render_logarithmic_flux_moni
 from components.quantum_logarithmic_harmonic_logging_new import render_quantum_logarithmic_harmonic_logging  # Quantum Logarithmic Harmonic Logging
 from components.tesla_pattern_benchmark import render_tesla_pattern_benchmark  # Tesla Pattern (3,6,9) Performance Benchmark
 from components.polyphonic_calculus_bridge import render_polyphonic_calculus_bridge  # Polyphonic Calculus Notation Bridge component
+from components.binary_representation_optimization import create_optimized_binary_visualization, analyze_musical_binary_alignment  # Binary representation optimization
+from components.flux_tunneling_optimization import FluxTunnelingOptimizer, visualize_flux_tunneling  # Flux tunneling optimization
+from components.iterative_deep_optimization import IterativeDeepOptimizer, visualize_optimization_progress, create_optimization_summary  # Iterative deep optimization
+from components.temporal_trajectory_prediction import TemporalTrajectoryPredictor, visualize_trajectory_prediction, visualize_resonance_pathways  # Temporal trajectory prediction
 
 
 # Initialize session state if needed
