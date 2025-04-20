@@ -419,13 +419,27 @@ def render_mathematical_framework():
         accidental = note[1:] if len(note) > 1 else ""
         
         # Calculate y position based on note and octave - adjusted for staff positioning
-        y_pos = note_values[note_base] + (octave - 2) * 7
+        # Ensure octave is an integer to avoid type issues with list operations
+        octave_value = octave
+        if isinstance(octave, list):
+            octave_value = octave[0]  # Take the first value if it's a list
+        # Convert to int to ensure we're working with an integer
+        octave_value = int(octave_value) if not isinstance(octave_value, int) else octave_value
+        # Now perform the calculation with proper type handling
+        y_pos = note_values[note_base] + (octave_value - 2) * 7
         
         # For chromatic notes, adjust their colors accordingly
         note_color = note_colors.get(note, note_colors[note_base])
         
         # Size based on velocity (loudness)
-        size = 16 + velocity / 8
+        # Ensure velocity is a number, not a list
+        velocity_value = velocity
+        if isinstance(velocity, list):
+            velocity_value = velocity[0]  # Take the first value if it's a list
+        # Convert to float to ensure we can perform division
+        velocity_value = float(velocity_value) if not isinstance(velocity_value, (int, float)) else velocity_value
+        # Calculate size
+        size = 16 + velocity_value / 8
         
         # Get the appropriate note symbol
         note_symbol = duration_symbols.get(duration, "♩")
@@ -491,6 +505,10 @@ def render_mathematical_framework():
         # Highlight Tesla nodes (3,6,9) with star symbols
         # Ensure digital_root is handled as a single integer, not a list
         digital_root_value = digital_root
+        if isinstance(digital_root_value, list):
+            digital_root_value = digital_root_value[0]  # Take the first element if it's a list
+        # Convert to int to ensure we can compare with Tesla nodes
+        digital_root_value = int(digital_root_value) if not isinstance(digital_root_value, int) else digital_root_value
         
         # Check if digital_root is a Tesla node (3, 6, or 9)
         if digital_root_value in [3, 6, 9]:
