@@ -250,11 +250,17 @@ def render_mathematical_framework():
     # Show a sample musical notation mapping
     st.subheader("Sample Musical Notation Mapping")
     
-    # Create sample data
-    notes = ["C", "E", "G", "B", "D", "F", "A"]
+    # Create sample data with chromatic notes (including sharps/flats)
+    notes = ["C", "D#", "G", "Bb", "F#", "A", "E"]  # Include sharps and flats
     octaves = [3, 4, 3, 4, 5, 2, 3]
     durations = ["whole", "half", "quarter", "eighth", "sixteenth", "triplet", "dotted"]
     velocities = [60, 80, 100, 40, 90, 70, 50]
+    # Calculate intervals for interpretation (distance between consecutive notes)
+    intervals = []
+    for i in range(1, len(notes)):
+        # In a real implementation, this would calculate true musical intervals
+        # like "perfect fifth", "minor third", etc. based on note relationships
+        intervals.append("−")
     
     # Create a DataFrame
     df = pd.DataFrame({
@@ -272,15 +278,25 @@ def render_mathematical_framework():
     # Create visual musical notation representation with actual musical note shapes
     st.subheader("Visual Musical Notation Representation")
     
-    # Create color mapping for notes
+    # Create color mapping for notes (including sharps and flats)
     note_colors = {
-        "C": "#FF0000",  # Red
-        "D": "#FF7F00",  # Orange
-        "E": "#FFFF00",  # Yellow
-        "F": "#00FF00",  # Green
-        "G": "#0000FF",  # Blue
-        "A": "#4B0082",  # Indigo
-        "B": "#9400D3"   # Violet
+        "C": "#FF0000",    # Red
+        "C#": "#FF2800",   # Red-orange
+        "Db": "#FF2800",   # Red-orange (same as C#)
+        "D": "#FF7F00",    # Orange
+        "D#": "#FFBF00",   # Orange-yellow
+        "Eb": "#FFBF00",   # Orange-yellow (same as D#)
+        "E": "#FFFF00",    # Yellow
+        "F": "#00FF00",    # Green
+        "F#": "#00BF7F",   # Green-cyan
+        "Gb": "#00BF7F",   # Green-cyan (same as F#)
+        "G": "#0000FF",    # Blue
+        "G#": "#4000BF",   # Blue-indigo
+        "Ab": "#4000BF",   # Blue-indigo (same as G#)
+        "A": "#4B0082",    # Indigo
+        "A#": "#6F00BF",   # Indigo-violet
+        "Bb": "#6F00BF",   # Indigo-violet (same as A#)
+        "B": "#9400D3"     # Violet
     }
     
     # Create visual representation
@@ -300,8 +316,16 @@ def render_mathematical_framework():
     # Add note markers with actual musical notation shapes
     for i, (note, octave, duration, velocity) in enumerate(zip(notes, octaves, durations, velocities)):
         # Calculate y position based on note and octave - adjusted for staff positioning
+        # Note: For chromatic notes (sharps/flats), we use the base note position
+        note_base = note[0]  # Get the base note letter
+        accidental = note[1:] if len(note) > 1 else ""  # Get sharp/flat symbol if any
+        
+        # Define note positions on the staff
         note_values = {"C": 0, "D": 1, "E": 2, "F": 3, "G": 4, "A": 5, "B": 6}
-        y_pos = note_values[note] + (octave - 2) * 7  # Adjust octave scaling
+        y_pos = note_values[note_base] + (octave - 2) * 7  # Adjust octave scaling
+        
+        # For chromatic notes, adjust their colors accordingly
+        note_color = note_colors.get(note, note_colors[note_base])
         
         # Size based on velocity (loudness)
         size = 16 + velocity / 8
@@ -348,16 +372,28 @@ def render_mathematical_framework():
                 ),
                 marker=dict(
                     size=size,
-                    color=note_colors[note],
+                    color=note_color,  # Use our calculated color that handles sharps/flats
                     opacity=0.8,
                     symbol="circle" if duration != "half" else "circle-open",
                     line=dict(color="black", width=1)
                 ),
                 name=f"{note}{octave} ({duration}, vel:{velocity})",
                 hoverinfo="text",
-                text=f"Note: {note}{octave}<br>Duration: {duration}<br>Velocity: {velocity}<br>Digital Root: {df['Digital Root'][i]}"
+                hovertext=f"Note: {note}{octave}<br>Duration: {duration}<br>Velocity: {velocity}<br>Digital Root: {df['Digital Root'][i]}"
             )
         )
+        
+        # Add accidental symbol (sharp/flat) if needed
+        if accidental:
+            accidental_symbol = "♯" if accidental == "#" else "♭"  # Convert to proper musical symbols
+            fig.add_annotation(
+                x=i + 0.35,
+                y=y_pos,
+                text=accidental_symbol,
+                showarrow=False,
+                font=dict(size=14, color="black"),
+                xanchor="left"
+            )
         
         # Add connecting lines between notes (representing melodic progression)
         if i > 0:
@@ -429,14 +465,20 @@ def render_mathematical_framework():
     - **Vertical position**: Represents pitch (note and octave) on the staff
     - **Note symbols**: Uses actual musical notation (𝅝, 𝅗𝅥, ♩, ♪, etc.) for duration representation
     - **Note size**: Represents velocity/loudness of the note
-    - **Note color**: Represents the pitch class (C, D, E, F, G, A, B)
+    - **Note color**: Represents the pitch class with chromatic variations (sharps/flats)
+    - **Accidentals (♯/♭)**: Show chromatic alterations to pitches, mapping to tonal variations in the state
+    - **Stems**: Vertical lines attached to notes following musical convention (direction based on note position)
     - **Purple stars**: Highlight Tesla nodes (digital roots 3, 6, 9) for easy identification
-    - **Stems**: Vertical lines attached to notes follow musical convention (direction based on note position)
+    - **Melodic intervals**: The transitions between notes represent mathematical relationships
     
-    The connecting lines show the melodic progression from one state to the next,
-    illustrating the trajectory through state space. This representation provides both
-    a mathematical framework and a standard musical notation that can be understood
-    by anyone familiar with music.
+    This representation serves both as a mathematical framework and a musical notation that visually encodes:
+    1. The logarithmic relationship between states (intervals between notes)
+    2. The audio gradient with velocity characteristics (note size and duration)
+    3. The visual gradient (color spectrum of notes)
+    4. The gravitational static logarithmic curve (overall contour of the melody)
+    
+    The connecting lines show the melodic progression from one state to the next, illustrating the 
+    trajectory through state space in a way that can be understood through musical principles.
     """)
     
 def render_boundary_crossing_explorer():
