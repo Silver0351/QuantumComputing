@@ -134,6 +134,12 @@ class AdaptiveTemporalSimulator:
     Enhanced simulator with adaptive temporal resolution based on gradient flux.
     This simulator uses non-uniform time steps with higher resolution in areas
     of complex transitions and lower resolution in stable regions.
+    
+    Features:
+    - Gradient flux-based time step adaptation
+    - Logarithmic tracking of velocity and trajectory variables
+    - Boundary crossing detection for anomaly identification
+    - Musical notation-based representation of state transitions
     """
     
     def __init__(self, base_simulator):
@@ -160,6 +166,17 @@ class AdaptiveTemporalSimulator:
         self.momentum_factor = 0.7  # Weight of previous gradient in momentum calculation
         self.tesla_emphasis = 1.5  # Emphasis factor for Tesla nodes (3,6,9)
         
+        # Logarithmic trajectory and velocity tracking
+        self.velocity = np.zeros_like(self.current_state)
+        self.trajectory_path = []
+        self.harmonic_gradient = np.zeros_like(self.current_state)
+        self.gravitational_gradient = np.zeros_like(self.current_state)
+        self.combined_gradient = np.zeros_like(self.current_state)
+        
+        # Time step boundary parameters
+        self.boundary_sensitivity = 2.0  # Higher means more sensitive to boundary crossings
+        self.boundary_tolerance = 0.1    # Tolerance for boundary crossing detection
+        
         # History tracking with continuous time
         self.history = {
             'states': [self.current_state.copy()],
@@ -167,7 +184,13 @@ class AdaptiveTemporalSimulator:
             'distances': [self._calculate_distance(self.current_state, self.target_state)],
             'time_steps': [],  # Variable time step sizes used
             'flux_magnitudes': [],  # Gradient flux magnitudes
-            'anomalies': []  # Detected anomalies in gradient path
+            'anomalies': [],  # Detected anomalies in gradient path
+            'velocities': [np.zeros_like(self.current_state)],  # Track velocities
+            'trajectory_metrics': [],  # Track trajectory metrics
+            'boundary_crossings': [],  # Track boundary crossing events
+            'harmonic_gradients': [],  # Harmonic gradient history
+            'gravitational_gradients': [],  # Gravitational gradient history
+            'combined_gradients': []  # Combined gradient history
         }
         
         # Initialize momentum
@@ -175,6 +198,10 @@ class AdaptiveTemporalSimulator:
         
         # Gradient history for anomaly detection
         self.gradient_history = []
+        
+        # Musical representation of trajectories
+        self.musical_notation_map = {}
+        self._initialize_musical_notation_map()
         
     def _calculate_distance(self, state1, state2):
         """Calculate weighted distance between states with Tesla node emphasis."""
@@ -198,6 +225,157 @@ class AdaptiveTemporalSimulator:
         if n == 0:
             return 0
         return 1 + ((n - 1) % 9)
+        
+    def _initialize_musical_notation_map(self):
+        """Initialize musical notation mapping for trajectory representation."""
+        # Basic note names
+        notes = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
+        
+        # Colors for notes (simplified from the harmonic_gradient_simulation version)
+        note_colors = {
+            'C': '#FF0000',   # Red (lowest frequency note in standard octave)
+            'C#': '#FF4000',  # Red-Orange
+            'D': '#FF8000',   # Orange
+            'D#': '#FFBF00',  # Orange-Yellow
+            'E': '#FFFF00',   # Yellow
+            'F': '#80FF00',   # Yellow-Green
+            'F#': '#00FF00',  # Green
+            'G': '#00FF80',   # Green-Cyan
+            'G#': '#00FFFF',  # Cyan
+            'A': '#0080FF',   # Cyan-Blue
+            'A#': '#0000FF',  # Blue
+            'B': '#8000FF'    # Violet (highest frequency note in standard octave)
+        }
+        
+        # Store in musical notation map
+        self.musical_notation_map = {
+            'notes': notes,
+            'note_colors': note_colors
+        }
+        
+    def _state_to_musical_notation(self, state):
+        """
+        Convert a state to musical notation for visualization and analysis.
+        This creates a logarithmic mapping between state values and musical elements.
+        
+        Args:
+            state: The state to convert
+            
+        Returns:
+            notation: Dictionary with musical representation
+                - notes: 2D array of note names
+                - octaves: 2D array of octave numbers
+                - durations: 2D array of note durations
+                - velocities: 2D array of note velocities (loudness)
+        """
+        if not hasattr(self, 'musical_notation_map') or not self.musical_notation_map:
+            self._initialize_musical_notation_map()
+            
+        notes = self.musical_notation_map['notes']
+        
+        # Normalize state to 0-1 range for mapping
+        min_val = np.min(state)
+        max_val = np.max(state)
+        normalized = (state - min_val) / (max_val - min_val) if max_val > min_val else state * 0
+        
+        # Initialize musical representation arrays
+        note_indices = np.zeros_like(state, dtype=int)
+        octaves = np.zeros_like(state, dtype=int)
+        durations = np.zeros_like(state)
+        velocities = np.zeros_like(state)
+        
+        # Map state values to musical elements
+        for i in range(state.shape[0]):
+            for j in range(state.shape[1]):
+                # Note determination (logarithmic mapping)
+                val = normalized[i, j]
+                
+                # Base note index (0-11) based on position in system
+                # Using digital root principles for harmonic alignment
+                dr = self._digital_root(i * j) if i * j > 0 else 0
+                note_indices[i, j] = dr % len(notes)
+                
+                # Octave based on value (logarithmic relationship)
+                octaves[i, j] = int(3 + 2 * val)  # Octaves 3-5
+                
+                # Duration and velocity based on gradient and value
+                durations[i, j] = 0.25 + 1.75 * val  # 1/4 to 2 beats
+                velocities[i, j] = 60 + 60 * val  # MIDI velocity 60-120
+        
+        # Create note names array
+        note_names = np.array([[notes[idx] for idx in row] for row in note_indices])
+        
+        return {
+            'note_indices': note_indices,
+            'note_names': note_names,
+            'octaves': octaves,
+            'durations': durations,
+            'velocities': velocities
+        }
+        
+    def _detect_boundary_crossings(self, state, velocity, time_step):
+        """
+        Detect when trajectories and velocities cross timestep boundaries.
+        These boundary crossings often indicate potential anomalies or areas
+        where additional resolution is needed.
+        
+        Args:
+            state: Current state
+            velocity: Current velocity
+            time_step: Current time step size
+            
+        Returns:
+            crossings: Dictionary of boundary crossing information
+                - detected: Whether any crossings were detected
+                - count: Number of crossing points
+                - severity: Average severity of crossings
+                - locations: Coordinates of crossing points
+        """
+        # Project state forward one full time step
+        projected_state = state + velocity * time_step
+        
+        # For each dimension, calculate how far the trajectory moves in one time step
+        displacement = velocity * time_step
+        
+        # Identify potential boundary crossing points
+        # These are points where the displacement exceeds a threshold relative to time step
+        boundary_threshold = self.boundary_tolerance * np.max(np.abs(state))
+        potential_crossings = np.abs(displacement) > boundary_threshold
+        
+        # Count crossings
+        crossing_count = np.sum(potential_crossings)
+        
+        # Calculate crossing severity (proportional to how far beyond threshold)
+        if crossing_count > 0:
+            severities = np.abs(displacement[potential_crossings]) / boundary_threshold
+            avg_severity = np.mean(severities)
+            max_severity = np.max(severities)
+            
+            # Get locations of most severe crossings
+            locations = np.where(np.abs(displacement) > 2 * boundary_threshold)
+            locations = list(zip(locations[0], locations[1]))
+        else:
+            avg_severity = 0.0
+            max_severity = 0.0
+            locations = []
+            
+        # Determine if trajectory crosses Tesla nodes
+        tesla_crossings = []
+        for i in range(state.shape[0]):
+            for j in range(state.shape[1]):
+                if potential_crossings[i, j]:
+                    dr = self._digital_root(i * j) if i * j > 0 else 0
+                    if dr in [3, 6, 9]:
+                        tesla_crossings.append((i, j))
+                        
+        return {
+            'detected': crossing_count > 0,
+            'count': int(crossing_count),
+            'avg_severity': float(avg_severity),
+            'max_severity': float(max_severity),
+            'locations': locations,
+            'tesla_crossings': tesla_crossings
+        }
     
     def _calculate_gradient_flux(self, state, target):
         """
@@ -441,6 +619,8 @@ class AdaptiveTemporalSimulator:
     def run_simulation(self, target_time=50.0):
         """
         Run simulation with adaptive temporal resolution until reaching target time.
+        With integrated trajectory and velocity tracking, boundary crossing detection,
+        and logarithmic harmonic and gravitational gradient analysis.
         
         Args:
             target_time: Target simulation time to reach
@@ -452,7 +632,12 @@ class AdaptiveTemporalSimulator:
         self.history.update({
             'anomaly_types': [],
             'anomaly_severities': [],
-            'anomaly_locations': []
+            'anomaly_locations': [],
+            'boundary_crossing_counts': [],
+            'boundary_crossing_severities': [],
+            'boundary_crossing_locations': [],
+            'harmonic_gravitational_ratios': [],
+            'tesla_interaction_strengths': []
         })
         
         current_time = 0.0
@@ -468,16 +653,49 @@ class AdaptiveTemporalSimulator:
                 current_distance = self.history['distances'][-1]
                 improvement = (initial_distance - current_distance) / initial_distance if initial_distance > 0 else 0
                 print(f"Adaptive iteration {iteration}: Time = {current_time:.2f}, Distance = {current_distance:.4f}, Improvement = {improvement:.4f}")
+                
             # Calculate gradient flux and determine appropriate time step
             flux_magnitude, gradient = self._calculate_gradient_flux(
                 self.current_state, self.target_state
             )
             
+            # Calculate harmonic gradient - based on musical notation mapping
+            musical_state = self._state_to_musical_notation(self.current_state)
+            harmonic_values = musical_state['velocities'] / 120.0  # Normalize to 0-1
+            self.harmonic_gradient = harmonic_values * gradient
+            
+            # Calculate gravitational gradient - emphasizes digital root positions
+            gravitational_weights = np.ones_like(self.current_state)
+            for i in range(self.dimensions):
+                for j in range(self.dimensions):
+                    dr = self._digital_root(i*j) if i*j > 0 else 0
+                    # Digital root 9 has strongest gravitational pull
+                    if dr == 9:
+                        gravitational_weights[i, j] = 2.0
+                    # Digital roots 3 and 6 have moderate gravitational pull
+                    elif dr in [3, 6]:
+                        gravitational_weights[i, j] = 1.5
+            self.gravitational_gradient = gravitational_weights * gradient
+            
+            # Combined gradient for optimization
+            self.combined_gradient = 0.7 * self.harmonic_gradient + 0.3 * self.gravitational_gradient
+            
+            # Determine time step based on flux magnitude and boundary crossings
             time_step = self._determine_time_step(flux_magnitude)
             
-            # Update momentum with current gradient
-            self.momentum = self.momentum_factor * self.momentum + \
-                           (1 - self.momentum_factor) * gradient
+            # Update velocity and momentum with combined gradient
+            self.velocity = self.momentum_factor * self.velocity + (1 - self.momentum_factor) * self.combined_gradient
+            self.momentum = self.momentum_factor * self.momentum + (1 - self.momentum_factor) * gradient
+            
+            # Detect boundary crossings with current velocity and time step
+            boundary_crossings = self._detect_boundary_crossings(self.current_state, self.velocity, time_step)
+            
+            # If boundary crossings detected, adjust time step to ensure proper resolution
+            if boundary_crossings['detected']:
+                # Reduce time step proportionally to crossing severity
+                adjustment_factor = 1.0 / (1.0 + self.boundary_sensitivity * boundary_crossings['max_severity'])
+                time_step *= adjustment_factor
+                time_step = max(self.min_time_step, time_step)  # Ensure minimum bound
             
             # Enhanced anomaly detection
             is_anomaly, anomaly_data = self._detect_anomalies(
@@ -822,6 +1040,7 @@ def run_comparative_analysis():
 def create_visualizations(results):
     """
     Create visualizations comparing uniform and adaptive approaches.
+    With enhanced trajectory, velocity and boundary crossing analysis.
     
     Args:
         results: Results dictionary from comparative analysis
@@ -829,21 +1048,24 @@ def create_visualizations(results):
     Returns:
         fig: Plotly figure with visualizations
     """
-    # Create figure with subplots (4 rows now to include anomaly analysis)
+    # Create figure with subplots (5 rows to include trajectory and velocity analysis)
     fig = make_subplots(
-        rows=4, cols=2,
+        rows=5, cols=2,
         subplot_titles=[
             "Convergence Comparison", "Time Step Adaptation",
-            "Gradient Flux Magnitude", "Anomaly Detection",
+            "Gradient Flux Magnitude", "Boundary Crossing Detection",
             "State Evolution: Uniform", "State Evolution: Adaptive",
-            "Anomaly Types & Severity", "Harmonic Pattern Analysis"
+            "Harmonic-Gravitational Gradient", "Tesla Node Interactions",
+            "Trajectory & Velocity Analysis", "Logarithmic Phase Space"
         ],
         specs=[
             [{"type": "scatter"}, {"type": "scatter"}],
             [{"type": "scatter"}, {"type": "scatter"}],
             [{"type": "heatmap"}, {"type": "heatmap"}],
-            [{"type": "scatter"}, {"type": "heatmap"}]
-        ]
+            [{"type": "scatter"}, {"type": "scatter"}],
+            [{"type": "scatter3d"}, {"type": "scatter"}]
+        ],
+        vertical_spacing=0.08
     )
     
     # 1. Convergence Comparison
