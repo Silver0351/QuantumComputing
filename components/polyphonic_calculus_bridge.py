@@ -679,6 +679,7 @@ def create_musical_visualization(string, title=None):
     durations = [DURATIONS.index(state.duration) + 1 for state in string.states]
     velocities = [state.velocity for state in string.states]
     is_tesla = [state.is_tesla for state in string.states]
+    values = [int(state.value) for state in string.states]
     
     # Create a time axis based on durations
     # Longer notes take more time
@@ -728,7 +729,7 @@ def create_musical_visualization(string, title=None):
     
     # Add musical notation symbols for notes (note heads and stems)
     # Non-Tesla notes
-    for i, (x, y, dur, note, is_t) in enumerate(zip(time_positions, y_positions, durations, notes, is_tesla)):
+    for i, (x, y, dur, note, is_t, value) in enumerate(zip(time_positions, y_positions, durations, notes, is_tesla, values)):
         if not is_t:
             # Draw note stem
             stem_direction = 1 if y <= 3 else -1  # Up for lower notes, down for higher notes
@@ -776,17 +777,27 @@ def create_musical_visualization(string, title=None):
                         line=dict(color="white", width=1)
                     )
             
-            # Add note name text
+            # Add note name and value
             fig.add_annotation(
                 x=x, y=y + 0.3,
-                text=f"{note}{octaves[i]}",
+                text=f"{note}{octaves[i]} ({value})",
                 showarrow=False,
                 font=dict(color="rgba(255, 255, 255, 0.7)", size=8),
                 yshift=10
             )
+            
+            # Add digital root for non-Tesla nodes
+            dr = calculate_digital_root(value)
+            fig.add_annotation(
+                x=x, y=y - 0.5,
+                text=f"DR{dr}",
+                showarrow=False,
+                font=dict(color="rgba(255, 255, 255, 0.5)", size=8),
+                yshift=-10
+            )
     
     # Tesla notes (with special styling)
-    for i, (x, y, dur, note, is_t) in enumerate(zip(time_positions, y_positions, durations, notes, is_tesla)):
+    for i, (x, y, dur, note, is_t, value) in enumerate(zip(time_positions, y_positions, durations, notes, is_tesla, values)):
         if is_t:
             # Draw note stem
             stem_direction = 1 if y <= 3 else -1
@@ -835,14 +846,14 @@ def create_musical_visualization(string, title=None):
             # Add Tesla note name with value
             fig.add_annotation(
                 x=x, y=y + 0.3,
-                text=f"{note}{octaves[i]} ({int(string.states[i].value)})",
+                text=f"{note}{octaves[i]} ({value})",
                 showarrow=False,
                 font=dict(color="gold", size=10),
                 yshift=15
             )
             
-            # Add digital root indicator
-            dr = calculate_digital_root(int(string.states[i].value))
+            # Add digital root indicator for Tesla nodes
+            dr = calculate_digital_root(value)
             fig.add_annotation(
                 x=x, y=y - 0.5,
                 text=f"DR{dr}",
@@ -888,16 +899,52 @@ def create_musical_visualization(string, title=None):
         yanchor="top"
     )
     
-    # Add computational string equation annotation
-    values_str = ", ".join([f"{int(state.value)}" for state in string.states])
+    # Add computational string equation annotation at the top
+    values_str = ", ".join([f"{value}" for value in values])
     fig.add_annotation(
-        x=total_width / 2, y=8,
+        x=total_width / 2, y=6.5,
         text=f"Ψ({string.name}) = [{values_str}]",
         showarrow=False,
-        font=dict(color="white", size=12),
+        font=dict(color="white", size=14),
         xanchor="center",
         yanchor="top"
     )
+    
+    # Add explanation for tertiary log triangulation
+    if any(is_tesla):
+        tesla_indices = [i for i, is_t in enumerate(is_tesla) if is_t]
+        if len(tesla_indices) >= 2:
+            # Find a pair of consecutive Tesla nodes for visualization
+            consecutive_pair = None
+            for j in range(len(tesla_indices) - 1):
+                if tesla_indices[j + 1] - tesla_indices[j] == 1:
+                    consecutive_pair = (tesla_indices[j], tesla_indices[j + 1])
+                    break
+            
+            # If no consecutive pair found, use the first two Tesla nodes
+            if consecutive_pair is None and len(tesla_indices) >= 2:
+                consecutive_pair = (tesla_indices[0], tesla_indices[1])
+            
+            if consecutive_pair:
+                # Draw tertiary log triangulation bracket
+                t1, t2 = consecutive_pair
+                x1, y1 = time_positions[t1], y_positions[t1]
+                x2, y2 = time_positions[t2], y_positions[t2]
+                
+                # Add bracket visualization
+                fig.add_shape(
+                    type="path",
+                    path=f"M {x1-0.2},{y1-1.5} L {x1-0.2},{y1-0.8} L {x2+0.2},{y2-0.8} L {x2+0.2},{y2-1.5}",
+                    line=dict(color="gold", width=2, dash="dot"),
+                )
+                
+                # Add triangulation label
+                fig.add_annotation(
+                    x=(x1 + x2) / 2, y=min(y1, y2) - 1.2,
+                    text="Tertiary Log Triangulation",
+                    showarrow=False,
+                    font=dict(color="gold", size=8),
+                )
     
     # Add note names on y-axis
     tickvals = list(range(1, 8))
