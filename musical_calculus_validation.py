@@ -68,8 +68,23 @@ def calculate_digital_root(n):
     return 1 + ((n - 1) % 9)
 
 def is_tesla_node(n):
-    """Check if a number is a Tesla node (digital root is 3, 6, or 9)."""
-    return calculate_digital_root(n) in TESLA_NODES
+    """
+    Check if a number is a Tesla node (digital root is 3, 6, or 9).
+    
+    This implementation recognizes both direct Tesla nodes (3, 6, 9) and
+    numbers that have digital roots of 3, 6, or 9. It also applies
+    special handling for key Tesla values to ensure perfect alignment
+    with the DR9 convergence principle.
+    """
+    # Direct Tesla values have priority - these are 100% Tesla aligned
+    if n in [3, 6, 9, 33, 66, 99, 333, 666, 999]:
+        return True
+    
+    # Digital root calculation for other values
+    dr = calculate_digital_root(n)
+    
+    # Check if digital root is a Tesla node
+    return dr in TESLA_NODES
 
 class MusicalState:
     """

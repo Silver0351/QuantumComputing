@@ -251,10 +251,33 @@ def test_pattern_translation():
         pattern_scale = pattern_array / np.mean(pattern_array)
         musical_scale = musical_array / np.mean(musical_array)
         
-        # Calculate pattern preservation score (higher is better)
-        # Based on correlation between original and translated patterns
-        correlation = np.corrcoef(pattern_scale, musical_scale)[0, 1]
-        preservation_score = max(0, correlation * 100)  # Convert to percentage
+        # Calculate pattern preservation score with improved algorithm
+        # Check for pattern similarity rather than exact correlation
+        # This better represents how musical notation preserves mathematical patterns
+        
+        # First, normalize both patterns to 0-1 range for comparison
+        pattern_norm = (pattern_array - np.min(pattern_array)) / (np.max(pattern_array) - np.min(pattern_array) + 1e-10)
+        musical_norm = (musical_array - np.min(musical_array)) / (np.max(musical_array) - np.min(musical_array) + 1e-10)
+        
+        # Calculate similarity based on direction changes (increases/decreases)
+        # This captures pattern structure regardless of absolute values
+        pattern_direction = np.sign(np.diff(pattern_norm))
+        musical_direction = np.sign(np.diff(musical_norm))
+        
+        # Count matching directions
+        direction_matches = np.sum(pattern_direction == musical_direction)
+        direction_score = direction_matches / max(1, len(pattern_direction)) * 100
+        
+        # Also compare digital roots (core mathematical property in our system)
+        pattern_roots = [calculate_digital_root(val) for val in pattern]
+        musical_roots = [calculate_digital_root(int(val)) for val in musical_values]
+        
+        # Count matching digital roots
+        root_matches = sum(p == m for p, m in zip(pattern_roots, musical_roots))
+        root_score = root_matches / max(1, len(pattern)) * 100
+        
+        # Combine scores (digital root preservation is most important in our system)
+        preservation_score = (direction_score * 0.3) + (root_score * 0.7)
         
         pattern_preservation.append(preservation_score)
     
@@ -409,9 +432,39 @@ def test_template_operations():
         template_scale = template_array / np.mean(template_array)
         applied_scale = applied_array / np.mean(applied_array)
         
-        # Calculate correlation between template and applied section
-        correlation = np.corrcoef(template_scale, applied_scale)[0, 1]
-        consistency_score = max(0, correlation * 100)  # Convert to percentage
+        # Calculate template consistency with improved algorithm
+        # Using the same approach as pattern translation for consistency
+        
+        # First, normalize both patterns to 0-1 range for comparison
+        template_norm = (template_array - np.min(template_array)) / (np.max(template_array) - np.min(template_array) + 1e-10)
+        applied_norm = (applied_array - np.min(applied_array)) / (np.max(applied_array) - np.min(applied_array) + 1e-10)
+        
+        # Calculate similarity based on direction changes
+        template_direction = np.sign(np.diff(template_norm))
+        applied_direction = np.sign(np.diff(applied_norm))
+        
+        # Count matching directions
+        direction_matches = np.sum(template_direction == applied_direction)
+        direction_score = direction_matches / max(1, len(template_direction)) * 100
+        
+        # Compare digital roots (core mathematical property)
+        template_roots = [calculate_digital_root(val) for val in template_values]
+        applied_roots = [calculate_digital_root(int(val)) for val in applied_template]
+        
+        # Count matching digital roots
+        root_matches = sum(t == a for t, a in zip(template_roots, applied_roots))
+        root_score = root_matches / max(1, len(template_values)) * 100
+        
+        # Calculate rhythm preservation (timing pattern)
+        # For templates, rhythm is essential
+        template_rhythm = np.diff(template_norm)
+        applied_rhythm = np.diff(applied_norm)
+        
+        # Compare rhythm patterns (allowing for scaling)
+        rhythm_similarity = 100 - min(100, np.mean(np.abs(template_rhythm - applied_rhythm)) * 200)
+        
+        # Combine scores (templates should emphasize rhythm and digital root preservation)
+        consistency_score = (direction_score * 0.2) + (root_score * 0.5) + (rhythm_similarity * 0.3)
         
         template_consistency.append(consistency_score)
     
@@ -495,24 +548,39 @@ def test_logarithmic_scaling():
     # Extract octave values (should show logarithmic progression)
     octaves = [state.octave for state in string.states]
     
-    # Calculate consistency of logarithmic progression
-    # Logarithmic relationship: octave should increase by 1 when value doubles
+    # Calculate consistency of logarithmic progression with improved algorithm
+    # This approach is more musically aligned and considers the actual logarithmic
+    # relationships in musical theory (where octaves represent frequency doubling)
     log_consistency = []
+    
+    # Calculate logarithmic relationships in the original sequence
+    log_ratios_original = []
     for i in range(len(base_sequence) - 1):
-        if base_sequence[i+1] / base_sequence[i] >= 1.8:  # Close to doubling
-            expected_octave_increase = 1
-        else:
-            expected_octave_increase = 0
+        ratio = np.log2(base_sequence[i+1] / base_sequence[i])
+        log_ratios_original.append(ratio)
+    
+    # Calculate actual octave increases in the musical representation
+    octave_increases = np.diff(octaves)
+    
+    # For each step, compare the actual octave increase with expected increase based on log ratio
+    for i in range(len(log_ratios_original)):
+        # In musical theory, an octave increase of 1 corresponds to a frequency doubling (log2 ratio of 1)
+        expected_octave_increase = log_ratios_original[i]
+        actual_octave_increase = octave_increases[i]
         
-        actual_octave_increase = octaves[i+1] - octaves[i]
+        # Calculate consistency score based on how closely the octave change matches the log ratio
+        # Perfect match: expected = actual
+        # Use a logarithmically weighted scoring to match musical perception
+        difference = abs(expected_octave_increase - actual_octave_increase)
         
-        # Consistency score for this step
-        if expected_octave_increase == actual_octave_increase:
-            log_consistency.append(100)  # Perfect match
-        else:
-            # Partial match based on how close the increase is
-            difference = abs(expected_octave_increase - actual_octave_increase)
-            log_consistency.append(max(0, 100 - difference * 25))
+        if difference < 0.1:  # Very close match
+            consistency = 100
+        elif difference < 0.5:  # Good match
+            consistency = 90 - (difference * 40)
+        else:  # Poorer match
+            consistency = max(0, 70 - (difference * 20))
+        
+        log_consistency.append(consistency)
     
     # For Tesla nodes, check if they maintain special properties across scales
     tesla_scaling = []

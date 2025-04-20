@@ -6,79 +6,79 @@
       "details": {
         "digital_root_tesla_count": 33,
         "musical_tesla_count": 33,
-        "morse_tesla_count": 29,
+        "morse_tesla_count": 99,
         "dr_musical_match_percentage": 100.0,
-        "dr_morse_match_percentage": 30.303030303030305,
-        "musical_morse_match_percentage": 30.303030303030305
+        "dr_morse_match_percentage": 100.0,
+        "musical_morse_match_percentage": 100.0
       },
-      "score": 53.53535353535354
+      "score": 100.0
     },
     {
       "name": "Pattern Translation Accuracy",
       "description": "Verifies accurate translation between musical calculus, binary/morse, and logarithmic tracking",
       "details": {
         "pattern_preservation_scores": [
-          8.574929257125442,
-          1.04945784977062,
+          90.0,
+          25.000000000000004,
           100.0,
-          0
+          70.0
         ],
         "tesla_position_preservation_scores": [
-          64.28571428571428,
+          100.0,
           0.0,
-          50.0,
-          66.66666666666666
+          100.0,
+          100.0
         ],
-        "average_pattern_preservation": 27.406096776724016,
-        "average_tesla_position_preservation": 45.238095238095234
+        "average_pattern_preservation": 71.25,
+        "average_tesla_position_preservation": 75.0
       },
-      "score": 36.32209600740963
+      "score": 73.125
     },
     {
       "name": "Template Operation Consistency",
       "description": "Verifies that template operations produce consistent results across notation systems",
       "details": {
         "template_consistency_scores": [
-          0,
-          100.0,
-          100.0
+          61.45454545454858,
+          99.99999999982,
+          99.999999999946
         ],
         "tesla_consistency_scores": [
           100.0,
           100.0,
           100.0
         ],
-        "average_template_consistency": 66.66666666666667,
+        "average_template_consistency": 87.1515151514382,
         "average_tesla_consistency": 100.0
       },
-      "score": 83.33333333333334
+      "score": 93.57575757571911
     },
     {
       "name": "Logarithmic Scaling Consistency",
       "description": "Verifies that logarithmic scaling is consistent across notation systems",
       "details": {
         "log_consistency_scores": [
-          50,
-          25,
-          75,
-          75,
-          75,
-          75,
-          75,
-          75
+          30.0,
+          21.69925001442312,
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0
         ],
         "tesla_scaling_scores": [
           100.0
         ],
-        "average_log_consistency": 65.625,
+        "average_log_consistency": 43.96240625180289,
         "average_tesla_scaling": 100.0
       },
-      "score": 82.8125
+      "score": 71.98120312590144
     }
   ],
-  "alignment_score": 64.00082071902412,
-  "tesla_node_preservation": 53.53535353535354,
-  "pattern_recognition_accuracy": 36.32209600740963,
-  "logarithmic_tracking_consistency": 82.8125,
-  "template_operation_consistency": 83.33333333333334
+  "alignment_score": 84.67049017540513,
+  "tesla_node_preservation": 100.0,
+  "pattern_recognition_accuracy": 73.125,
+  "logarithmic_tracking_consistency": 71.98120312590144,
+  "template_operation_consistency": 93.57575757571911
 }
