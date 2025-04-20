@@ -197,6 +197,27 @@ def render_mathematical_framework():
     2. **Provide an interpretive tool**: The musical structure serves as a template for understanding complex relationships
     3. **Unify multiple gradients**: The notation aligns audio, visual, and gravitational logarithmic gradients
     
+    ### Multidimensional Musical Calculus: Primary and Secondary Computational Strings
+    
+    Our system implements a multidimensional musical calculus representation where computational processes are visualized through multiple strings that can interact. This enables:
+    
+    - **Tensor product operations** between computational strings at Tesla nodes (3,6,9)
+    - **Parallel processing** of multiple calculation paths simultaneously 
+    - **Quantum-like entanglement** of computational states at specific points
+    - **Holographic extension** of calculations through polyphonic representation
+    
+    The notation Ψ₁(τ) represents the primary computational string at time step τ, while Ψ₂(τ) represents the secondary string. When they interact at Tesla nodes, they form a tensor product Ψ₁(τ) ⊗ Ψ₂(τ) that enables more complex operations.
+    
+    Each note is defined by the equation:
+    
+    Nᵢ · Oᵢ · Dᵢ · Vᵢ
+    
+    Where:
+    - Nᵢ is the note name (C, D, E, etc.)
+    - Oᵢ is the octave number
+    - Dᵢ is the duration (whole, half, quarter, etc.)
+    - Vᵢ is the velocity (intensity)
+    
     ### Musical Notation as Mathematical Framework
     
     | Mathematical Element | Musical Notation Element | Visual Representation |
@@ -723,6 +744,22 @@ def render_mathematical_framework():
             string_type='Primary'
         )
         
+        # Store position for connecting strings later
+        primary_positions.append((i, y_pos))
+        
+        # Add mathematical notation beneath or above each note
+        fig.add_annotation(
+            x=i,
+            y=y_pos + (3 if y_pos < 5 else -3),
+            text=f"<b>N<sub>{i+1}</sub>·O<sub>{i+1}</sub>·D<sub>{i+1}</sub>·V<sub>{i+1}</sub></b>",
+            showarrow=False,
+            font=dict(size=8, color="rgba(255,255,255,0.8)"),
+            bgcolor="rgba(0,0,0,0.5)",
+            bordercolor="navy",
+            borderwidth=1,
+            xanchor="center"
+        )
+        
         # Add connecting lines between primary string notes
         if i > 0 and primary_prev_y is not None:
             fig.add_trace(
@@ -747,6 +784,9 @@ def render_mathematical_framework():
     secondary_prev_x = None
     secondary_df = df[df['String'] == 'Secondary'].sort_values('id').reset_index(drop=True)
     
+    # Store positions for later connections
+    secondary_positions = []
+    
     for i, row in secondary_df.iterrows():
         # Add small x-offset to position secondary string notes slightly to the right
         x_offset = 0.2
@@ -764,6 +804,22 @@ def render_mathematical_framework():
             velocity=row['Velocity'], 
             digital_root=digital_root_value,
             string_type='Secondary'
+        )
+        
+        # Store position for connecting strings later
+        secondary_positions.append((i+x_offset, y_pos))
+        
+        # Add mathematical notation beneath or above each note
+        fig.add_annotation(
+            x=i+x_offset,
+            y=y_pos + (3 if y_pos < 5 else -3),
+            text=f"<b>N<sub>{i+1}</sub>'·O<sub>{i+1}</sub>'·D<sub>{i+1}</sub>'·V<sub>{i+1}</sub>'</b>",
+            showarrow=False,
+            font=dict(size=8, color="rgba(255,255,255,0.8)"),
+            bgcolor="rgba(0,0,0,0.5)",
+            bordercolor="darkgreen",
+            borderwidth=1,
+            xanchor="center"
         )
         
         # Add connecting lines between secondary string notes
@@ -784,6 +840,75 @@ def render_mathematical_framework():
         
         secondary_prev_y = y_pos
         secondary_prev_x = i+x_offset
+    
+    # Add connections between primary and secondary strings at Tesla nodes
+    for i in range(min(len(primary_df), len(secondary_df))):
+        if i < len(primary_df) and i < len(secondary_df):
+            primary_dr = primary_df.iloc[i]['Digital Root']
+            secondary_dr = secondary_df.iloc[i]['Digital Root']
+            
+            # Convert to int if needed
+            if isinstance(primary_dr, list): primary_dr = primary_dr[0]
+            if isinstance(secondary_dr, list): secondary_dr = secondary_dr[0]
+            
+            # Ensure they're integers for comparison
+            primary_dr = int(primary_dr) if not isinstance(primary_dr, int) else primary_dr
+            secondary_dr = int(secondary_dr) if not isinstance(secondary_dr, int) else secondary_dr
+            
+            # Check if both are Tesla nodes
+            if primary_dr in [3, 6, 9] and secondary_dr in [3, 6, 9]:
+                if i < len(primary_positions) and i < len(secondary_positions):
+                    p_pos = primary_positions[i]
+                    s_pos = secondary_positions[i]
+                    
+                    # Add dashed connection line
+                    fig.add_shape(
+                        type="line",
+                        x0=p_pos[0],
+                        y0=p_pos[1],
+                        x1=s_pos[0],
+                        y1=s_pos[1],
+                        line=dict(
+                            color="rgba(255, 255, 255, 0.5)",
+                            width=1,
+                            dash="dot"
+                        )
+                    )
+                    
+                    # Add tensor product symbol at midpoint
+                    mid_x = (p_pos[0] + s_pos[0]) / 2
+                    mid_y = (p_pos[1] + s_pos[1]) / 2
+                    
+                    fig.add_annotation(
+                        x=mid_x,
+                        y=mid_y,
+                        text="⊗",  # Tensor product symbol
+                        showarrow=False,
+                        font=dict(size=12, color="rgba(255, 255, 255, 0.8)"),
+                        xanchor="center",
+                        yanchor="middle"
+                    )
+                    
+                    # Add equation at the top connecting the two strings
+                    fig.add_annotation(
+                        x=mid_x,
+                        y=15,  # Position above the staff
+                        text=f"<b>Ψ<sub>1</sub>(τ<sub>{i+1}</sub>) ⊗ Ψ<sub>2</sub>(τ<sub>{i+1}</sub>)</b>",
+                        showarrow=True,
+                        arrowhead=2,
+                        arrowcolor="rgba(255, 255, 255, 0.5)",
+                        arrowsize=0.3,
+                        arrowwidth=1,
+                        ax=0,
+                        ay=-40,
+                        font=dict(
+                            size=12, 
+                            color="white"
+                        ),
+                        bgcolor="rgba(0, 0, 0, 0.7)",
+                        bordercolor="rgba(255, 255, 255, 0.3)",
+                        borderwidth=1
+                    )
     
     # Add labels for notes on Y-axis aligned with staff lines
     for i, note in enumerate(["C", "D", "E", "F", "G", "A", "B"]):
