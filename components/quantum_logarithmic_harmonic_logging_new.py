@@ -1554,38 +1554,35 @@ def generate_description():
     except Exception as e:
         return f"Error generating description: {str(e)}"
 
-def get_benchmark_description():
-    """Generate a description of the benchmarking metrics"""
-    # Return a fixed description with properly formatted LaTeX equations
-    return """
-    ## Benchmark Metrics
+def display_benchmark_metrics():
+    """Display benchmark metrics using native Streamlit components"""
+    st.markdown("## Benchmark Metrics")
     
-    In a Quantum Logarithmic Harmonic Logging system, the following benchmarking metrics are critical for assessing performance:
+    st.markdown("In a Quantum Logarithmic Harmonic Logging system, the following benchmarking metrics are critical for assessing performance:")
     
-    1. **Compression Ratio**: This metric quantifies the efficiency of data reduction, defined as:
-       
-       $$CR = \\frac{S_{\\text{original}}}{S_{\\text{compressed}}}$$
-       
-       where $S$ represents the size. High compression ratios indicate effective quantum superposition and entanglement utilization, minimizing qubit resource usage without data loss.
+    st.markdown("**1. Compression Ratio**: This metric quantifies the efficiency of data reduction, defined as:")
     
-    2. **Tesla Alignment**: This measures the precision of quantum state alignment within magnetic fields, expressed as:
-       
-       $$\\Theta = \\cos^{-1}\\left( \\frac{\\mathbf{B}_{\\text{system}} \\cdot \\mathbf{B}_{\\text{ideal}}}{|\\mathbf{B}_{\\text{system}}||\\mathbf{B}_{\\text{ideal}}|} \\right)$$
-       
-       Optimal alignment ensures minimal decoherence, preserving qubit fidelity.
+    st.latex(r"CR = \frac{S_{\text{original}}}{S_{\text{compressed}}}")
     
-    3. **Harmonic Coherence**: It evaluates the phase stability across quantum states using a coherence factor:
-       
-       $$C = \\left| \\langle \\psi(t) | \\psi(0) \\rangle \\right|^2$$
-       
-       High coherence indicates robust quantum oscillation synchronization, critical for accurate harmonic analysis.
+    st.markdown("where $S$ represents the size. High compression ratios indicate effective quantum superposition and entanglement utilization, minimizing qubit resource usage without data loss.")
     
-    4. **Fractal Efficiency**: Defined by the Hausdorff dimension $D_H$ in state space, this metric assesses the system's ability to represent complex, self-similar patterns efficiently. High fractal efficiency reflects superior computational density and error correction capabilities.
+    st.markdown("**2. Tesla Alignment**: This measures the precision of quantum state alignment within magnetic fields, expressed as:")
     
-    5. **Retrieval Time**: This metric is the latency in accessing log data, $T_r$, crucial for real-time applications. It depends on quantum gate operations and decoherence rates.
+    st.latex(r"\Theta = \cos^{-1}\left( \frac{\mathbf{B}_{\text{system}} \cdot \mathbf{B}_{\text{ideal}}}{|\mathbf{B}_{\text{system}}||\mathbf{B}_{\text{ideal}}|} \right)")
     
-    6. **Gravitational Integrity**: Measures the stability of gravitational logarithmic gradients ($ G_I $) across the system. Higher integrity values indicate stronger mathematical consistency in the volumetric state spaces, ensuring reliable information flow along Tesla pathways.
-    """
+    st.markdown("Optimal alignment ensures minimal decoherence, preserving qubit fidelity.")
+    
+    st.markdown("**3. Harmonic Coherence**: It evaluates the phase stability across quantum states using a coherence factor:")
+    
+    st.latex(r"C = \left| \langle \psi(t) | \psi(0) \rangle \right|^2")
+    
+    st.markdown("High coherence indicates robust quantum oscillation synchronization, critical for accurate harmonic analysis.")
+    
+    st.markdown("**4. Fractal Efficiency**: Defined by the Hausdorff dimension $D_H$ in state space, this metric assesses the system's ability to represent complex, self-similar patterns efficiently. High fractal efficiency reflects superior computational density and error correction capabilities.")
+    
+    st.markdown("**5. Retrieval Time**: This metric is the latency in accessing log data, $T_r$, crucial for real-time applications. It depends on quantum gate operations and decoherence rates.")
+    
+    st.markdown("**6. Gravitational Integrity**: Measures the stability of gravitational logarithmic gradients ($G_I$) across the system. Higher integrity values indicate stronger mathematical consistency in the volumetric state spaces, ensuring reliable information flow along Tesla pathways.")
 
 def render_vortex_and_tensor_visualizations():
     """Create and render visualizations for geometric vortex structure and tensor decomposition"""
@@ -1875,6 +1872,10 @@ def render_quantum_logarithmic_harmonic_logging():
     # Initialize session state
     init_session_state()
     
+    # Display geometric vortex and tensor decomposition visualizations
+    st.markdown("## Geometric Vortex & Tensor Decomposition")
+    render_vortex_and_tensor_visualizations()
+    
     # System description
     with st.expander("System Description", expanded=True):
         if st.button("Generate Technical Description"):
@@ -1981,9 +1982,6 @@ def render_quantum_logarithmic_harmonic_logging():
         **Total optimized storage**: ~54-79 bytes (representing >99% reduction)
         
         This reduction is achieved while maintaining 100% retrieval fidelity due to the mathematical perfection of the Tesla pattern alignment and the deterministic nature of the hash-based retrieval system that directly maps to the geometric vortex structure.
-        
-        # Display visualizations for geometric vortex structure and tensor decomposition
-        render_vortex_and_tensor_visualizations()
         """)
     
     # Theoretical Framework section
@@ -2260,8 +2258,7 @@ def render_quantum_logarithmic_harmonic_logging():
         
         if st.button("Explain Benchmark Metrics"):
             with st.spinner("Generating explanation..."):
-                benchmark_description = get_benchmark_description()
-                st.markdown(f"**Benchmark Metrics:**\n\n{benchmark_description}")
+                display_benchmark_metrics()
         else:
             st.markdown("""
             The system's performance is measured using six key metrics:
