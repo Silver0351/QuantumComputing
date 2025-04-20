@@ -414,9 +414,16 @@ def render_mathematical_framework():
     
     # Function to add notes to the score
     def add_note_to_score(x_pos, note, octave, duration, velocity, digital_root, string_type):
+        # Ensure note is a string, not a list
+        note_str = note
+        if isinstance(note, list):
+            note_str = note[0]  # Take the first element if it's a list
+        # Convert to string to ensure we can access characters
+        note_str = str(note_str) if not isinstance(note_str, str) else note_str
+        
         # Get the base note and any accidentals
-        note_base = note[0]
-        accidental = note[1:] if len(note) > 1 else ""
+        note_base = note_str[0]
+        accidental = note_str[1:] if len(note_str) > 1 else ""
         
         # Calculate y position based on note and octave - adjusted for staff positioning
         # Ensure octave is an integer to avoid type issues with list operations
@@ -429,7 +436,12 @@ def render_mathematical_framework():
         y_pos = note_values[note_base] + (octave_value - 2) * 7
         
         # For chromatic notes, adjust their colors accordingly
-        note_color = note_colors.get(note, note_colors[note_base])
+        # Ensure we're using strings for dictionary keys, not lists
+        if note_base in note_colors:
+            note_color = note_colors[note_base]
+        else:
+            # Fallback to C if the note_base is somehow not in our mapping
+            note_color = note_colors["C"]
         
         # Size based on velocity (loudness)
         # Ensure velocity is a number, not a list
@@ -442,11 +454,19 @@ def render_mathematical_framework():
         size = 16 + velocity_value / 8
         
         # Get the appropriate note symbol
-        note_symbol = duration_symbols.get(duration, "♩")
+        # Ensure duration is a string, not a list
+        duration_str = duration
+        if isinstance(duration, list):
+            duration_str = duration[0]  # Take the first element if it's a list
+        # Convert to string to ensure we can use it as a dictionary key
+        duration_str = str(duration_str) if not isinstance(duration_str, str) else duration_str
+        # Get the note symbol
+        note_symbol = duration_symbols.get(duration_str, "♩")
         
         # Add stem to appropriate notes (except whole notes)
         stem_height = 0
-        if duration != "whole":
+        # Use the already-processed duration_str for consistency
+        if duration_str != "whole":
             stem_height = 3 if y_pos > 8 else -3  # Stem direction depends on note position
             
             # Add stems as lines
@@ -478,7 +498,7 @@ def render_mathematical_framework():
                     size=size,
                     color=note_color,
                     opacity=0.8,
-                    symbol="circle" if duration != "half" else "circle-open",
+                    symbol="circle" if duration_str != "half" else "circle-open",
                     line=dict(
                         color="navy" if string_type == "Primary" else "darkgreen",
                         width=1
