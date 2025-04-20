@@ -1660,7 +1660,7 @@ def render_polyphonic_calculus_bridge():
                         bridge.create_string_from_values(new_string_name, values)
                         st.success(f"Created string '{new_string_name}' with {len(values)} values.")
                         # Force a rerun to update the selectbox
-                        st.experimental_rerun()
+                        st.rerun()
                     else:
                         st.error("No valid values provided.")
                 except ValueError:
@@ -1687,7 +1687,7 @@ def render_polyphonic_calculus_bridge():
                 bridge.create_string_from_values(new_string_name, values)
                 st.success(f"Created Tesla pattern '{new_string_name}' with {length} values.")
                 # Force a rerun to update the selectbox
-                st.experimental_rerun()
+                st.rerun()
         
         else:  # Predefined sequence
             sequence_type = st.selectbox("Predefined Sequence", 
@@ -1729,7 +1729,7 @@ def render_polyphonic_calculus_bridge():
                 bridge.create_string_from_values(new_string_name, values)
                 st.success(f"Created sequence '{new_string_name}' with {length} values.")
                 # Force a rerun to update the selectbox
-                st.experimental_rerun()
+                st.rerun()
     
     with col2:
         # Display string information
