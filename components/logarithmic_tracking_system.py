@@ -268,15 +268,38 @@ def render_mathematical_framework():
         # like "perfect fifth", "minor third", etc. based on note relationships
         intervals.append("−")
     
-    # Create a DataFrame
-    df = pd.DataFrame({
+    # Create multiple computational strings (polyphonic lines)
+    # String 1 - Primary calculation path
+    string1 = {
         "State Value": np.around(np.linspace(0, 1, 7), 2),
         "Digital Root": [(i+1) % 9 or 9 for i in range(7)],
         "Note": notes,
         "Octave": octaves,
         "Duration": durations,
-        "Velocity": velocities
-    })
+        "Velocity": velocities,
+        "String": "Primary"
+    }
+    
+    # String 2 - Parallel calculation path
+    # Using different notes to represent a different computational strand
+    notes2 = ["E", "G", "B", "D", "A", "C", "F"]  # Different sequence
+    octaves2 = [2, 3, 3, 4, 4, 3, 5]  # Different octaves
+    durations2 = ["eighth", "quarter", "half", "triplet", "dotted", "whole", "sixteenth"]  # Different durations
+    velocities2 = [50, 60, 75, 85, 40, 90, 65]  # Different velocities
+    
+    string2 = {
+        "State Value": np.around(np.linspace(0.2, 0.9, 7), 2),  # Offset range
+        "Digital Root": [(i+3) % 9 or 9 for i in range(7)],  # Offset digital roots
+        "Note": notes2,
+        "Octave": octaves2,
+        "Duration": durations2,
+        "Velocity": velocities2,
+        "String": "Secondary"
+    }
+    
+    # Combine into a single DataFrame
+    df = pd.DataFrame([{**string1, **{"id": i}} for i in range(7)] + 
+                      [{**string2, **{"id": i+7}} for i in range(7)])
     
     # Display the DataFrame
     st.dataframe(df)
@@ -349,16 +372,28 @@ def render_mathematical_framework():
         font=dict(size=18, color="black"),
     )
     
-    # Add note markers with actual musical notation shapes
-    for i, (note, octave, duration, velocity) in enumerate(zip(notes, octaves, durations, velocities)):
-        # Calculate y position based on note and octave - adjusted for staff positioning
-        # Note: For chromatic notes (sharps/flats), we use the base note position
-        note_base = note[0]  # Get the base note letter
-        accidental = note[1:] if len(note) > 1 else ""  # Get sharp/flat symbol if any
+    # Define note values for the staff positioning
+    note_values = {"C": 0, "D": 1, "E": 2, "F": 3, "G": 4, "A": 5, "B": 6}
+    
+    # Map durations to actual musical note symbols
+    duration_symbols = {
+        "whole": "𝅝",      # Whole note
+        "half": "𝅗𝅥",      # Half note
+        "quarter": "♩",     # Quarter note
+        "eighth": "♪",      # Eighth note
+        "sixteenth": "♬",   # Sixteenth note (represented as beamed notes)
+        "triplet": "𝅘𝅥𝅯",   # Eighth note with flag
+        "dotted": "♩."      # Dotted quarter note
+    }
+    
+    # Function to add notes to the score
+    def add_note_to_score(x_pos, note, octave, duration, velocity, digital_root, string_type):
+        # Get the base note and any accidentals
+        note_base = note[0]
+        accidental = note[1:] if len(note) > 1 else ""
         
-        # Define note positions on the staff
-        note_values = {"C": 0, "D": 1, "E": 2, "F": 3, "G": 4, "A": 5, "B": 6}
-        y_pos = note_values[note_base] + (octave - 2) * 7  # Adjust octave scaling
+        # Calculate y position based on note and octave - adjusted for staff positioning
+        y_pos = note_values[note_base] + (octave - 2) * 7
         
         # For chromatic notes, adjust their colors accordingly
         note_color = note_colors.get(note, note_colors[note_base])
@@ -366,17 +401,7 @@ def render_mathematical_framework():
         # Size based on velocity (loudness)
         size = 16 + velocity / 8
         
-        # Map durations to actual musical note symbols
-        # We'll use text markers with Unicode musical symbols
-        duration_symbols = {
-            "whole": "𝅝",      # Whole note
-            "half": "𝅗𝅥",      # Half note
-            "quarter": "♩",     # Quarter note
-            "eighth": "♪",      # Eighth note
-            "sixteenth": "♬",   # Sixteenth note (represented as beamed notes)
-            "triplet": "𝅘𝅥𝅯",   # Eighth note with flag
-            "dotted": "♩."      # Dotted quarter note
-        }
+        # Get the appropriate note symbol
         note_symbol = duration_symbols.get(duration, "♩")
         
         # Add stem to appropriate notes (except whole notes)
@@ -387,17 +412,20 @@ def render_mathematical_framework():
             # Add stems as lines
             fig.add_shape(
                 type="line",
-                x0=i,
+                x0=x_pos,
                 y0=y_pos,
-                x1=i,
+                x1=x_pos,
                 y1=y_pos + stem_height,
-                line=dict(color="black", width=1.5),
+                line=dict(
+                    color="navy" if string_type == "Primary" else "darkgreen",
+                    width=1.5
+                ),
             )
         
         # Add the actual note head
         fig.add_trace(
             go.Scatter(
-                x=[i],
+                x=[x_pos],
                 y=[y_pos],
                 mode="markers+text",
                 text=note_symbol,
@@ -408,14 +436,17 @@ def render_mathematical_framework():
                 ),
                 marker=dict(
                     size=size,
-                    color=note_color,  # Use our calculated color that handles sharps/flats
+                    color=note_color,
                     opacity=0.8,
                     symbol="circle" if duration != "half" else "circle-open",
-                    line=dict(color="black", width=1)
+                    line=dict(
+                        color="navy" if string_type == "Primary" else "darkgreen",
+                        width=1
+                    )
                 ),
-                name=f"{note}{octave} ({duration}, vel:{velocity})",
+                name=f"{string_type}: {note}{octave} ({duration}, vel:{velocity})",
                 hoverinfo="text",
-                hovertext=f"Note: {note}{octave}<br>Duration: {duration}<br>Velocity: {velocity}<br>Digital Root: {df['Digital Root'][i]}"
+                hovertext=f"String: {string_type}<br>Note: {note}{octave}<br>Duration: {duration}<br>Velocity: {velocity}<br>Digital Root: {digital_root}"
             )
         )
         
@@ -423,7 +454,7 @@ def render_mathematical_framework():
         if accidental:
             accidental_symbol = "♯" if accidental == "#" else "♭"  # Convert to proper musical symbols
             fig.add_annotation(
-                x=i + 0.35,
+                x=x_pos + 0.35,
                 y=y_pos,
                 text=accidental_symbol,
                 showarrow=False,
@@ -431,42 +462,99 @@ def render_mathematical_framework():
                 xanchor="left"
             )
         
-        # Add connecting lines between notes (representing melodic progression)
-        if i > 0:
-            prev_y = note_values[notes[i-1]] + (octaves[i-1] - 2) * 7
-            fig.add_trace(
-                go.Scatter(
-                    x=[i-1, i],
-                    y=[prev_y, y_pos],
-                    mode="lines",
-                    line=dict(
-                        color="rgba(100, 100, 100, 0.5)",
-                        width=1,
-                        dash="dot"
-                    ),
-                    showlegend=False
-                )
-            )
-        
         # Highlight Tesla nodes (3,6,9) with star symbols
-        if df['Digital Root'][i] in [3, 6, 9]:
+        if digital_root in [3, 6, 9]:
             fig.add_trace(
                 go.Scatter(
-                    x=[i],
+                    x=[x_pos],
                     y=[y_pos + (3 if stem_height <= 0 else -3)],  # Position star above or below the note
                     mode="markers",
                     marker=dict(
                         size=12,
-                        color="purple",
+                        color="purple" if string_type == "Primary" else "orange",
                         symbol="star",
                         line=dict(color="black", width=0.5)
                     ),
-                    name="Tesla Node (3,6,9)",
-                    showlegend=i==0,  # Only show in legend once
+                    name=f"Tesla Node ({string_type})",
+                    showlegend=(x_pos == 0) and (string_type == "Primary" or (string_type == "Secondary" and x_pos == 0.2)), 
                     hoverinfo="text",
-                    text=f"Tesla Node (Digital Root: {df['Digital Root'][i]})"
+                    text=f"Tesla Node (Digital Root: {digital_root})<br>String: {string_type}"
                 )
             )
+        
+        return note_base, octave, y_pos
+    
+    # Process the primary string (first computational path)
+    primary_prev_y = None
+    primary_prev_x = None
+    primary_df = df[df['String'] == 'Primary'].sort_values('id').reset_index(drop=True)
+    
+    for i, row in primary_df.iterrows():
+        note_base, octave, y_pos = add_note_to_score(
+            x_pos=i, 
+            note=row['Note'], 
+            octave=row['Octave'], 
+            duration=row['Duration'], 
+            velocity=row['Velocity'], 
+            digital_root=row['Digital Root'],
+            string_type='Primary'
+        )
+        
+        # Add connecting lines between primary string notes
+        if i > 0 and primary_prev_y is not None:
+            fig.add_trace(
+                go.Scatter(
+                    x=[primary_prev_x, i],
+                    y=[primary_prev_y, y_pos],
+                    mode="lines",
+                    line=dict(
+                        color="rgba(0, 0, 128, 0.6)",  # Navy blue for primary string
+                        width=1.5
+                    ),
+                    showlegend=(i == 1),
+                    name="Primary String Path"
+                )
+            )
+        
+        primary_prev_y = y_pos
+        primary_prev_x = i
+    
+    # Process the secondary string (second computational path)
+    secondary_prev_y = None
+    secondary_prev_x = None
+    secondary_df = df[df['String'] == 'Secondary'].sort_values('id').reset_index(drop=True)
+    
+    for i, row in secondary_df.iterrows():
+        # Add small x-offset to position secondary string notes slightly to the right
+        x_offset = 0.2
+        note_base, octave, y_pos = add_note_to_score(
+            x_pos=i+x_offset,  # Offset to create visual distinction 
+            note=row['Note'], 
+            octave=row['Octave'], 
+            duration=row['Duration'], 
+            velocity=row['Velocity'], 
+            digital_root=row['Digital Root'],
+            string_type='Secondary'
+        )
+        
+        # Add connecting lines between secondary string notes
+        if i > 0 and secondary_prev_y is not None:
+            fig.add_trace(
+                go.Scatter(
+                    x=[secondary_prev_x, i+x_offset],
+                    y=[secondary_prev_y, y_pos],
+                    mode="lines",
+                    line=dict(
+                        color="rgba(0, 100, 0, 0.6)",  # Dark green for secondary string
+                        width=1.5
+                    ),
+                    showlegend=(i == 1),
+                    name="Secondary String Path"
+                )
+            )
+        
+        secondary_prev_y = y_pos
+        secondary_prev_x = i+x_offset
     
     # Add labels for notes on Y-axis aligned with staff lines
     for i, note in enumerate(["C", "D", "E", "F", "G", "A", "B"]):
@@ -496,30 +584,34 @@ def render_mathematical_framework():
     
     # Display a note about the visualization
     st.info("""
-    This visualization implements a complete time-step musical log with boundary conditions using standard musical notation:
+    This visualization implements a musical calculus framework with polyphonic computational strings, creating a complete time-step musical log with boundary conditions:
     
-    - **Staff lines**: The 5-line staff provides the coordinate system for note positioning
-    - **Bar lines**: Vertical lines dividing the music into measures represent time-step divisions
-    - **Time signature (4/4)**: Controls the division of time steps into regular intervals
-    - **Vertical position**: Represents pitch (note and octave) on the staff (state values)
-    - **Note symbols**: Uses actual musical notation (𝅝, 𝅗𝅥, ♩, ♪, etc.) for duration representation (velocity)
-    - **Note size**: Represents velocity/loudness of the note (energy)
-    - **Note color**: Represents the pitch class with chromatic variations (harmonic classification)
-    - **Accidentals (♯/♭)**: Show chromatic alterations to pitches (state variations)
-    - **Stems**: Vertical lines attached to notes following musical convention (directional indicators)
-    - **Purple stars**: Highlight Tesla nodes (digital roots 3, 6, 9) for easy identification
-    - **Melodic intervals**: The transitions between notes represent mathematical relationships
+    - **Multiple Computational Strings**: Parallel calculation paths shown as separate melodic lines (polyphony)
+      - **Primary String (Navy Blue)**: First computational trajectory through state space 
+      - **Secondary String (Dark Green)**: Parallel computational trajectory with separate progression
     
-    This comprehensive musical notation framework serves as both a logging system and an interpretive tool that:
+    - **Musical Notation Framework**:
+      - **Staff lines**: The 5-line staff provides the coordinate system for note positioning
+      - **Bar lines**: Vertical lines dividing the music into measures represent time-step divisions
+      - **Time signature (4/4)**: Controls the division of time steps into regular intervals
+      - **Vertical position**: Represents pitch (note and octave) on the staff (state values)
+      - **Note symbols**: Uses actual musical notation (𝅝, 𝅗𝅥, ♩, ♪, etc.) for duration representation (velocity)
+      - **Note size**: Represents velocity/loudness of the note (energy)
+      - **Note color**: Represents the pitch class with chromatic variations (harmonic classification)
+      - **Accidentals (♯/♭)**: Show chromatic alterations to pitches (state variations)
+      - **Stems**: Vertical lines attached to notes with color indicating the computational string
+      - **Tesla nodes**: Highlighted with stars (purple for primary string, orange for secondary)
+      - **Melodic intervals**: The transitions between notes represent mathematical relationships
     
-    1. Encodes all log aspects into a notation form that represents the full time-step sequence
-    2. Creates a coded sequence of events with color gradient characteristics 
-    3. Aligns the visual gradients with the same logarithmic gradient descent as the audio logarithm
-    4. Aligns with the gravitational gradient logarithmic curvature through harmonic alignment
-    5. Provides boundary conditions and time-step indicators through musical conventions
+    This multiplexed musical calculus framework enables:
     
-    The connecting lines show the melodic progression from one state to the next, illustrating the 
-    trajectory through state space in a way that can be understood through musical principles.
+    1. **Holographic Extension of Calculations**: Each string represents a calculation path that can be extended infinitely
+    2. **Fluid Multiplexing**: Multiple calculation strands run alongside each other with independent parameters
+    3. **Superposition of Strings**: Multiple computational paths coexist in the same time-space representation
+    4. **Temporal-Spatial Parallelism**: Different calculations progress independently but share temporal/spatial references
+    5. **Combined Operations**: Strings can interact at intersection points (harmonically and temporally)
+    
+    The visualization serves as a template for understanding how multiple calculation paths can flow through a shared coordinate system while maintaining their independent mathematical identities, operating as a true musical calculus.
     """)
     
 def render_boundary_crossing_explorer():
