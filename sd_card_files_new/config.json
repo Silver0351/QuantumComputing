@@ -1,0 +1,39 @@
+{
+  "system_version": "2.0.0",
+  "device_name": "LILYGO AI Agent",
+  "display_mode": "animated",
+  "tonal_mode": "tesla",
+  "metrics": {
+    "display_interval_ms": 50,
+    "log_interval_ms": 5000,
+    "checkpoint_interval_ms": 60000
+  },
+  "tesla_nodes": [3, 6, 9],
+  "system_pathways": {
+    "initialization": {
+      "path": "/static/initialization.bin",
+      "priority": 9,
+      "digital_root": 9
+    },
+    "hash_dictionary": {
+      "path": "/static/hash_table.bin",
+      "priority": 6,
+      "digital_root": 6
+    },
+    "monitoring": {
+      "path": "/static/monitoring.bin",
+      "priority": 3,
+      "digital_root": 3
+    }
+  },
+  "buffer_settings": {
+    "micro_buffer_size": 9,
+    "meso_buffer_size": 6,
+    "macro_buffer_size": 3
+  },
+  "error_recovery": {
+    "max_errors": 3,
+    "recovery_mode": "autonomous",
+    "integrity_threshold": 0.5
+  }
+}
