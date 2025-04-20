@@ -335,34 +335,112 @@ def render_mathematical_framework():
     
     # Display a note about the visualization FIRST (moved above the graphic)
     st.info("""
-    This visualization implements a musical calculus framework with polyphonic computational strings, creating a complete time-step musical log with boundary conditions:
+    This visualization implements a musical calculus framework with polyphonic computational strings, creating a complete time-step musical log with boundary conditions.
     
-    - **Multiple Computational Strings**: Parallel calculation paths shown as separate melodic lines (polyphony)
-      - **Primary String (Navy Blue)**: First computational trajectory through state space 
-      - **Secondary String (Dark Green)**: Parallel computational trajectory with separate progression
+    The musical notation serves as both a visual representation and a mathematical framework for our calculations.
+    """)
     
-    - **Musical Notation Framework**:
-      - **Staff lines**: The 5-line staff provides the coordinate system for note positioning
-      - **Bar lines**: Vertical lines dividing the music into measures represent time-step divisions
-      - **Time signature (4/4)**: Controls the division of time steps into regular intervals
-      - **Vertical position**: Represents pitch (note and octave) on the staff (state values)
-      - **Note symbols**: Uses actual musical notation (𝅝, 𝅗𝅥, ♩, ♪, etc.) for duration representation (velocity)
-      - **Note size**: Represents velocity/loudness of the note (energy)
-      - **Note color**: Represents the pitch class with chromatic variations (harmonic classification)
-      - **Accidentals (♯/♭)**: Show chromatic alterations to pitches (state variations)
-      - **Stems**: Vertical lines attached to notes with color indicating the computational string
-      - **Tesla nodes**: Highlighted with stars (purple for primary string, orange for secondary)
-      - **Melodic intervals**: The transitions between notes represent mathematical relationships
+    # Add mathematical representation of the musical calculus
+    st.markdown("### Mathematical Representation of Musical Calculus")
     
-    This multiplexed musical calculus framework enables:
+    # Create two columns for the primary and secondary strings
+    col1, col2 = st.columns(2)
     
-    1. **Holographic Extension of Calculations**: Each string represents a calculation path that can be extended infinitely
-    2. **Fluid Multiplexing**: Multiple calculation strands run alongside each other with independent parameters
-    3. **Superposition of Strings**: Multiple computational paths coexist in the same time-space representation
-    4. **Temporal-Spatial Parallelism**: Different calculations progress independently but share temporal/spatial references
-    5. **Combined Operations**: Strings can interact at intersection points (harmonically and temporally)
+    with col1:
+        st.markdown("#### Primary Computational String (Ψ₁)")
+        st.latex(r'''
+        \begin{align}
+        \Psi_1 &= \sum_{n=1}^{7} N_n^{\text{P}} \cdot O_n^{\text{P}} \cdot D_n^{\text{P}} \cdot V_n^{\text{P}} \\
+        &= \sum_{n=1}^{7} \Phi(t_n, \omega_n, \delta_n, \alpha_n)
+        \end{align}
+        ''')
+        
+        st.markdown("Where:")
+        st.latex(r'''
+        \begin{align}
+        N_n^{\text{P}} &= \text{Note value at position } n \text{ (C, D, E, F, G, A, B)} \\
+        O_n^{\text{P}} &= \text{Octave at position } n \text{ (integer value)} \\
+        D_n^{\text{P}} &= \text{Duration at position } n \text{ (whole, half, etc.)} \\
+        V_n^{\text{P}} &= \text{Velocity at position } n \text{ (amplitude/energy)} \\
+        \Phi &= \text{Musical state function combining parameters}
+        \end{align}
+        ''')
+        
+        # Formula for digital root calculation
+        st.markdown("Digital Root Analysis:")
+        st.latex(r'''
+        \begin{align}
+        DR(n) &= \begin{cases}
+        9, & \text{if } n \equiv 0 \pmod{9} \\
+        n \bmod 9, & \text{otherwise}
+        \end{cases} \\
+        \mathcal{T} &= \{n \mid DR(n) \in \{3, 6, 9\}\} \quad \text{(Tesla nodes)}
+        \end{align}
+        ''')
     
-    The visualization serves as a template for understanding how multiple calculation paths can flow through a shared coordinate system while maintaining their independent mathematical identities, operating as a true musical calculus.
+    with col2:
+        st.markdown("#### Secondary Computational String (Ψ₂)")
+        st.latex(r'''
+        \begin{align}
+        \Psi_2 &= \sum_{n=1}^{7} N_n^{\text{S}} \cdot O_n^{\text{S}} \cdot D_n^{\text{S}} \cdot V_n^{\text{S}} \\
+        &= \sum_{n=1}^{7} \Phi(t_n', \omega_n', \delta_n', \alpha_n')
+        \end{align}
+        ''')
+        
+        st.markdown("Multidimensional Integration:")
+        st.latex(r'''
+        \begin{align}
+        \Psi_{\text{combined}} &= \Psi_1 \otimes \Psi_2 \\
+        &= \int_{\tau} \int_{\omega} \Psi_1(t, \omega) \cdot \Psi_2(t, \omega) \, d\omega \, dt
+        \end{align}
+        ''')
+        
+        # Harmonic-gravitational integration formula 
+        st.markdown("Harmonic-Gravitational Integration:")
+        st.latex(r'''
+        \begin{align}
+        \mathcal{H}(t) &= \sin(t) \cdot e^{t/10} \quad \text{(Harmonic component)} \\
+        \mathcal{G}(t) &= \ln(t+1) \cdot 2 \quad \text{(Gravitational component)} \\
+        \mathcal{T}(t) &= 
+        \begin{cases}
+        \tau, & \text{if } DR(t) \in \{3, 6, 9\} \\
+        0, & \text{otherwise}
+        \end{cases} \quad \text{(Tesla influence)}
+        \end{align}
+        ''')
+    
+    # Add explanation of how the mathematical and musical representations connect
+    st.markdown("""
+    ### Musical-Mathematical Mapping
+    
+    In this framework, musical elements directly translate to mathematical operations:
+    
+    - **Notes (C, D, E, etc.)** → Mathematical variables or parameters in state space
+    - **Octaves** → Orders of magnitude or scaling factors
+    - **Durations** → Time intervals or integration periods
+    - **Velocities** → Energy amplitudes or gradients
+    - **Melodic intervals** → Mathematical difference operators
+    - **Chord structures** → Matrix operations or tensor products
+    - **Polyphony** → Parallel computational paths with potential interactions
+    
+    The visualization below demonstrates this mapping using actual musical notation.
+    """)
+    
+    # Original info box content - now more compact and placed after the math representation
+    st.info("""
+    **Musical Notation Elements:**
+    
+    - **Staff lines**: Coordinate system for state positioning
+    - **Bar lines**: Time-step divisions
+    - **Vertical position**: State value (pitch)
+    - **Note symbols (𝅝, 𝅗𝅥, ♩, ♪)**: Duration representation
+    - **Note size**: Velocity/energy
+    - **Note color**: Harmonic classification
+    - **Stems color**: Computational string identity
+    - **Tesla nodes (★)**: Special nodes (digital roots 3,6,9)
+    
+    **Primary String (Navy Blue)**: First computational trajectory
+    **Secondary String (Dark Green)**: Parallel computational trajectory
     """)
     
     # Create color mapping for notes (including sharps and flats)
@@ -584,10 +662,50 @@ def render_mathematical_framework():
         
         return note_base, octave, y_pos
     
+    # Add mathematical labels to staff
+    # Add axis labels to better connect to the mathematical representation
+    fig.add_annotation(
+        x=-0.5,
+        y=9,
+        text="<b>Ψ₁(t)</b>",
+        showarrow=False,
+        font=dict(size=14, color="navy"),
+        bordercolor="navy",
+        borderwidth=1,
+        bgcolor="rgba(0,0,128,0.1)",
+        xanchor="center"
+    )
+    
+    fig.add_annotation(
+        x=-0.5,
+        y=2,
+        text="<b>Ψ₂(t)</b>",
+        showarrow=False,
+        font=dict(size=14, color="darkgreen"),
+        bordercolor="darkgreen",
+        borderwidth=1,
+        bgcolor="rgba(0,100,0,0.1)",
+        xanchor="center"
+    )
+    
+    # Label time axis with τ
+    for i in range(7):
+        fig.add_annotation(
+            x=i,
+            y=-1,
+            text=f"τ<sub>{i+1}</sub>",
+            showarrow=False,
+            font=dict(size=10, color="white"),
+            xanchor="center"
+        )
+        
     # Process the primary string (first computational path)
     primary_prev_y = None
     primary_prev_x = None
     primary_df = df[df['String'] == 'Primary'].sort_values('id').reset_index(drop=True)
+    
+    # Store the positions for later math notation and connections
+    primary_positions = []
     
     for i, row in primary_df.iterrows():
         # Convert digital_root to integer if it's a list (safeguard)
@@ -695,18 +813,23 @@ def render_mathematical_framework():
             gridcolor="rgba(120, 120, 120, 0.4)",
             zerolinecolor="rgba(255, 255, 255, 0.6)"
         ),
-        height=600,  # Increased height for better visualization
+        height=700,  # Increased height for better visualization
         showlegend=True,
         legend=dict(
-            orientation="h", 
-            yanchor="bottom", 
-            y=-0.15,
-            font=dict(color="white"),
-            bgcolor="rgba(0, 0, 0, 0.6)"
+            # Move to the right side to avoid overlapping with visualization
+            x=1.05,
+            y=0.5,
+            xanchor="left",
+            yanchor="middle",
+            font=dict(color="white", size=10),  # Smaller font size
+            bgcolor="rgba(0, 0, 0, 0.6)",
+            bordercolor="rgba(255, 255, 255, 0.3)",
+            borderwidth=1
         ),
         plot_bgcolor="rgba(0, 0, 0, 0.9)",  # Dark background for better contrast
         paper_bgcolor="rgba(0, 0, 0, 0.9)",
-        font=dict(color="white")  # All text in white for better visibility
+        font=dict(color="white"),  # All text in white for better visibility
+        margin=dict(r=150)  # Extra right margin for the legend
     )
     
     st.plotly_chart(fig, use_container_width=True)
