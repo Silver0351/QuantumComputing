@@ -273,10 +273,137 @@ def render_mathematical_framework():
     # Display the DataFrame
     st.dataframe(df)
     
-    # Display a note about the table
+    # Create visual musical notation representation (similar to pixie stick analysis)
+    st.subheader("Visual Musical Notation Representation")
+    
+    # Create color mapping for notes
+    note_colors = {
+        "C": "#FF0000",  # Red
+        "D": "#FF7F00",  # Orange
+        "E": "#FFFF00",  # Yellow
+        "F": "#00FF00",  # Green
+        "G": "#0000FF",  # Blue
+        "A": "#4B0082",  # Indigo
+        "B": "#9400D3"   # Violet
+    }
+    
+    # Create visual representation
+    fig = go.Figure()
+    
+    # Add staff lines (horizontal lines representing musical staff)
+    for i in range(5):
+        fig.add_shape(
+            type="line",
+            x0=0,
+            y0=i,
+            x1=7,
+            y1=i,
+            line=dict(color="black", width=1),
+        )
+    
+    # Add note markers
+    for i, (note, octave, duration, velocity) in enumerate(zip(notes, octaves, durations, velocities)):
+        # Calculate y position based on note and octave
+        note_values = {"C": 0, "D": 0.5, "E": 1, "F": 1.5, "G": 2, "A": 2.5, "B": 3}
+        y_pos = note_values[note] + (octave - 1) * 3.5
+        
+        # Size based on velocity
+        size = 20 + velocity / 5
+        
+        # Symbol based on duration
+        symbols = {
+            "whole": "circle",
+            "half": "circle-open",
+            "quarter": "circle",
+            "eighth": "diamond",
+            "sixteenth": "square",
+            "triplet": "triangle-up",
+            "dotted": "star"
+        }
+        symbol = symbols.get(duration, "circle")
+        
+        # Add note marker
+        fig.add_trace(
+            go.Scatter(
+                x=[i],
+                y=[y_pos],
+                mode="markers",
+                marker=dict(
+                    size=size,
+                    color=note_colors[note],
+                    symbol=symbol,
+                    line=dict(color="black", width=1)
+                ),
+                name=f"{note}{octave} ({duration}, vel:{velocity})",
+                hoverinfo="text",
+                text=f"Note: {note}{octave}<br>Duration: {duration}<br>Velocity: {velocity}<br>Digital Root: {df['Digital Root'][i]}"
+            )
+        )
+        
+        # Add connecting lines between notes (representing melodic progression)
+        if i > 0:
+            prev_y = note_values[notes[i-1]] + (octaves[i-1] - 1) * 3.5
+            fig.add_trace(
+                go.Scatter(
+                    x=[i-1, i],
+                    y=[prev_y, y_pos],
+                    mode="lines",
+                    line=dict(
+                        color="rgba(100, 100, 100, 0.5)",
+                        width=1,
+                        dash="dot"
+                    ),
+                    showlegend=False
+                )
+            )
+        
+        # Highlight Tesla nodes (3,6,9)
+        if df['Digital Root'][i] in [3, 6, 9]:
+            fig.add_shape(
+                type="circle",
+                x0=i-0.3,
+                y0=y_pos-0.3,
+                x1=i+0.3,
+                y1=y_pos+0.3,
+                line=dict(color="purple", width=2),
+                fillcolor="rgba(128, 0, 128, 0.1)"
+            )
+    
+    # Add labels for notes on Y-axis
+    for i, note in enumerate(["C", "D", "E", "F", "G", "A", "B"]):
+        fig.add_annotation(
+            x=-0.5,
+            y=i*0.5,
+            text=note,
+            showarrow=False,
+            font=dict(color=note_colors[note], size=12)
+        )
+    
+    # Customize layout
+    fig.update_layout(
+        title="Musical Notation as Mathematical Representation",
+        xaxis_title="Sequence Position",
+        yaxis_title="Note Position (Vertical = Pitch)",
+        xaxis=dict(range=[-1, 7]),
+        yaxis=dict(range=[-1, 15]),
+        height=500,
+        showlegend=True,
+        legend=dict(orientation="h", yanchor="bottom", y=-0.2)
+    )
+    
+    st.plotly_chart(fig, use_container_width=True)
+    
+    # Display a note about the visualization
     st.info("""
-    This table shows how quantum state values map to musical notation elements.
-    Note how digital roots 3, 6, and 9 (Tesla nodes) correspond to specific musical patterns.
+    This visualization shows how quantum state values map to musical notation elements:
+    - **Vertical position**: Represents pitch (note and octave)
+    - **Marker shape**: Represents duration (whole, half, quarter notes, etc.)
+    - **Marker size**: Represents velocity (loudness)
+    - **Marker color**: Represents note (C, D, E, F, G, A, B)
+    - **Purple circles**: Highlight Tesla nodes (digital roots 3, 6, 9)
+    
+    The connecting lines show the melodic progression from one state to the next,
+    illustrating the trajectory through state space.
     """)
     
 def render_boundary_crossing_explorer():
