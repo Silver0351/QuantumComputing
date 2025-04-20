@@ -1849,8 +1849,20 @@ def render_polyphonic_calculus_bridge():
     with tab2:
         # Display improved Morse visualization with clear explanation
         if selected_string == "Tesla Oscillation":
+            # Add title and explanation
+            st.markdown("### Morse Code Representation")
+            st.markdown("""
+            This visualization shows the Morse code representation of each note in the Tesla Oscillation.
+            Each row shows a state in the computational string, with the pattern's binary and Morse encoding.
+            
+            * **Gold stars**: Indicate Tesla nodes (digital roots 3, 6, 9)
+            * **Color coding**: Red = C3 (DR3), Green = F6 (DR6), Blue = G9 (DR9)
+            * **Dots and dashes**: Morse code pattern for each note
+            * **Binary code**: Corresponding binary representation
+            """)
+            
             # Use the enhanced static visualization for Tesla Oscillation
-            st.image("assets/morse_representation.png", use_container_width=True)
+            st.image("assets/morse_representation_enhanced.png", use_container_width=True)
         else:
             st.markdown("#### Morse Code Representation")
             st.markdown("""
@@ -1871,8 +1883,20 @@ def render_polyphonic_calculus_bridge():
     with tab3:
         # Display improved Binary visualization with clear explanation
         if selected_string == "Tesla Oscillation":
+            # Add title and explanation
+            st.markdown("### Binary Representation")
+            st.markdown("""
+            This visualization shows the binary encoding of each note in the Tesla Oscillation.
+            Each row displays a state in the computational string with its binary pattern.
+            
+            * **Gold stars**: Indicate Tesla nodes (digital roots 3, 6, 9)
+            * **Color coding**: Red = C3 (DR3), Green = F6 (DR6), Blue = G9 (DR9)
+            * **Binary pattern**: 12-bit representation for each note (N·O·D·V quaternary system)
+            * **Digital root**: Shown for each value to highlight Tesla nodes
+            """)
+            
             # Use the enhanced static visualization for Tesla Oscillation
-            st.image("assets/binary_representation.png", use_container_width=True)
+            st.image("assets/binary_representation_enhanced.png", use_container_width=True)
         else:
             st.markdown("#### Binary Representation")
             st.markdown("""
