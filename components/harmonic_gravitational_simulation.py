@@ -30,7 +30,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import Normalize
 import matplotlib.cm as cm
 
-# Import our simulation module
+# Import our simulation modules
 def import_simulation_module():
     """Import the harmonic_gradient_simulation module dynamically."""
     try:
@@ -40,6 +40,28 @@ def import_simulation_module():
     except ImportError:
         # If that fails, try dynamic import
         module_name = "harmonic_gradient_simulation"
+        file_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), f"{module_name}.py")
+        
+        if not os.path.exists(file_path):
+            st.error(f"Could not find {module_name}.py at {file_path}")
+            return None
+            
+        spec = importlib.util.spec_from_file_location(module_name, file_path)
+        if spec and spec.loader:
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module
+        return None
+
+def import_adaptive_temporal_module():
+    """Import the adaptive_temporal_resolution_test module dynamically."""
+    try:
+        # Try direct import first
+        import adaptive_temporal_resolution_test
+        return adaptive_temporal_resolution_test
+    except ImportError:
+        # If that fails, try dynamic import
+        module_name = "adaptive_temporal_resolution_test"
         file_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), f"{module_name}.py")
         
         if not os.path.exists(file_path):
@@ -623,7 +645,162 @@ function state_to_musical_pattern(state):
                - Both utilize harmonic patterns for optimization
             """)
 
+# Function to render adaptive temporal resolution tab
+def render_adaptive_temporal_resolution():
+    """Render the Adaptive Temporal Resolution testing module."""
+    # Load the adaptive_temporal_resolution_test module
+    atr = import_adaptive_temporal_module()
+    if not atr:
+        st.error("Failed to import adaptive_temporal_resolution_test module.")
+        return
+    
+    st.title("⏱️ Adaptive Temporal Resolution through Gradient Flux Tunneling")
+    
+    st.markdown("""
+    ## Non-Uniform Time Steps for Precise State Space Positioning
+    
+    Traditional simulations use uniform time steps, but nature rarely follows such rigid timing.
+    Our adaptive temporal resolution system dynamically adjusts time step size based on gradient flux,
+    providing higher resolution in complex transition areas and lower resolution in stable regions.
+    
+    This approach:
+    
+    1. **Enhances Accuracy** - Places temporal focus where it's most needed
+    2. **Improves Efficiency** - Reduces computational overhead in stable regions
+    3. **Detects Anomalies** - Identifies harmonic disruptions and trajectory bifurcations
+    4. **Preserves Tesla Node Integrity** - Maintains special properties of 3,6,9 positions
+    """)
+    
+    # Create tabs for simulation controls, results, and visualization
+    tab1, tab2 = st.tabs(["Run Comparison", "View Results"])
+    
+    with tab1:
+        st.subheader("Comparative Analysis Parameters")
+        
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            dimensions = st.slider("Dimensions", min_value=3, max_value=21, value=15, 
+                            step=2, help="Number of dimensions in the spatial grid")
+            iterations = st.slider("Base Iterations", min_value=10, max_value=200, value=50, 
+                             step=10, help="Number of iterations for base simulation")
+            learning_rate = st.slider("Learning Rate", min_value=0.001, max_value=0.1, value=0.02, 
+                                format="%.3f", help="Learning rate for adaptive optimization")
+            
+        with col2:
+            enable_musical_mapping = st.checkbox("Enable Musical Notation Mapping", value=True,
+                                          help="Use musical notation as a mathematical framework")
+            time_step_density = st.slider("Time Step Density", min_value=0.5, max_value=2.0, value=1.0,
+                                   help="Density of time steps (higher = more granular)")
+            fractal_depth = st.slider("Fractal Depth", min_value=1, max_value=5, value=3,
+                               help="Depth of fractal representation (higher = more detail)")
+        
+        # Run simulation button
+        if st.button("Run Comparative Analysis", type="primary"):
+            with st.spinner("Running comparative analysis..."):
+                # Create parameters dict for the comparison
+                params = {
+                    "dimensions": dimensions,
+                    "iterations": iterations,
+                    "learning_rate": learning_rate,
+                    "enable_musical_mapping": enable_musical_mapping,
+                    "time_step_density": time_step_density,
+                    "fractal_depth": fractal_depth
+                }
+                
+                # Store parameters in session state for reference
+                st.session_state.atr_params = params
+                
+                # Run the comparative analysis
+                try:
+                    results = atr.run_comparative_analysis()
+                    
+                    # Store results in session state
+                    st.session_state.atr_results = results
+                    
+                    # Create visualizations
+                    fig = atr.create_visualizations(results)
+                    st.session_state.atr_fig = fig
+                    
+                    st.success("Comparative analysis completed successfully. View results in the Results tab.")
+                except Exception as e:
+                    st.error(f"Error during comparative analysis: {str(e)}")
+    
+    with tab2:
+        if 'atr_results' not in st.session_state:
+            st.info("Run a comparative analysis to view results here.")
+        else:
+            results = st.session_state.atr_results
+            
+            # Display key performance metrics
+            st.subheader("Performance Comparison")
+            
+            col1, col2, col3 = st.columns(3)
+            with col1:
+                st.metric("Accuracy Improvement", f"{results['improvement']['final_distance']:.2f}%", 
+                        help="Percentage improvement in final distance to target")
+            
+            with col2:
+                st.metric("Convergence Speed Improvement", f"{results['improvement']['convergence_speed']:.2f}%",
+                        help="Percentage improvement in iterations to reach 90% convergence")
+            
+            with col3:
+                st.metric("Computation Efficiency", f"{results['improvement']['computation_efficiency']:.2f}%",
+                        help="Percentage improvement in computation time")
+            
+            # Display anomaly information if available
+            if results['improvement']['anomalies_detected'] > 0:
+                st.subheader("Anomaly Analysis")
+                st.info(f"Detected {results['improvement']['anomalies_detected']} anomalies during simulation.")
+                
+                # If we have anomaly types, display a breakdown
+                if 'anomaly_types' in results['adaptive']:
+                    # Count anomalies by type
+                    anomaly_types = [t for i, t in enumerate(results['adaptive']['anomaly_types']) 
+                                  if i < len(results['adaptive']['anomalies']) and results['adaptive']['anomalies'][i]]
+                    
+                    type_counts = {}
+                    for t in anomaly_types:
+                        if t != 'none':
+                            type_counts[t] = type_counts.get(t, 0) + 1
+                    
+                    # Display anomaly breakdown
+                    if type_counts:
+                        st.write("Anomaly breakdown:")
+                        for t, count in type_counts.items():
+                            st.write(f"- {t.replace('_', ' ').title()}: {count}")
+            
+            # Display comprehensive visualizations
+            st.subheader("Visualization Results")
+            
+            if 'atr_fig' in st.session_state:
+                st.plotly_chart(st.session_state.atr_fig, use_container_width=True)
+                
+                st.markdown("""
+                ### Visualization Explanation
+                
+                1. **Convergence Comparison** - Shows how quickly each approach converges to the target state
+                2. **Time Step Adaptation** - Shows how time steps are adjusted based on gradient flux
+                3. **Gradient Flux Magnitude** - Shows the complexity of transitions over time
+                4. **Anomaly Detection** - Shows when anomalies occur in relation to flux spikes
+                5. **State Evolution** - Shows how the state evolves in each approach
+                6. **Anomaly Types & Severity** - Analyzes detected anomalies by type and severity
+                7. **Harmonic Pattern Analysis** - Shows frequency domain evolution over time
+                
+                Note how the adaptive approach responds to complexity by adjusting resolution,
+                while maintaining and often improving overall accuracy and efficiency.
+                """)
+            else:
+                st.warning("Visualization data not available.")
+
 # Function to be called from main.py
 def render_harmonic_gravitational_symphony():
     """Entry point from main application."""
-    render_harmonic_gravitational_simulation()
+    # Create tabs for different simulation modes
+    mode_tab1, mode_tab2 = st.tabs(["Standard Simulation", "Adaptive Temporal Resolution"])
+    
+    with mode_tab1:
+        render_harmonic_gravitational_simulation()
+    
+    with mode_tab2:
+        render_adaptive_temporal_resolution()
