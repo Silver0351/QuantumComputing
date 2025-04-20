@@ -686,55 +686,218 @@ def create_musical_visualization(string, title=None):
     for i in range(1, len(notes)):
         time_positions.append(time_positions[i-1] + durations[i-1] * 0.25)
     
-    # Map notes to numerical positions (C=1, D=2, etc.)
+    # Calculate final width needed
+    total_width = time_positions[-1] + durations[-1] * 0.25 + 1
+    
+    # Map notes to musical staff positions
+    # In standard notation: C=1, D=2, E=3, F=4, G=5, A=6, B=7
     note_positions = [NOTES.index(note) + 1 for note in notes]
     
-    # Adjust vertical position based on octave
+    # Adjust vertical position based on octave (standard staff positioning)
+    # Each octave is 7 positions apart
     y_positions = [note_pos + (oct - 4) * 7 for note_pos, oct in zip(note_positions, octaves)]
     
     # Create figure
     fig = go.Figure()
     
-    # Add non-Tesla notes
-    non_tesla_indices = [i for i, tesla in enumerate(is_tesla) if not tesla]
-    if non_tesla_indices:
-        fig.add_trace(go.Scatter(
-            x=[time_positions[i] for i in non_tesla_indices],
-            y=[y_positions[i] for i in non_tesla_indices],
-            mode='markers',
-            marker=dict(
-                size=[durations[i] * 5 for i in non_tesla_indices],
-                color=[NOTE_COLORS[notes[i]] for i in non_tesla_indices],
-                opacity=[velocities[i] / 200 + 0.4 for i in non_tesla_indices],
-                line=dict(width=1, color='black')
-            ),
-            name='Notes'
-        ))
-    
-    # Add Tesla nodes with special styling
-    tesla_indices = [i for i, tesla in enumerate(is_tesla) if tesla]
-    if tesla_indices:
-        fig.add_trace(go.Scatter(
-            x=[time_positions[i] for i in tesla_indices],
-            y=[y_positions[i] for i in tesla_indices],
-            mode='markers',
-            marker=dict(
-                size=[durations[i] * 6 for i in tesla_indices],
-                color=[NOTE_COLORS[notes[i]] for i in tesla_indices],
-                opacity=[velocities[i] / 200 + 0.5 for i in tesla_indices],
-                line=dict(width=2, color='gold'),
-                symbol='star'
-            ),
-            name='Tesla Nodes'
-        ))
-    
-    # Add staff lines for visual reference
-    for i in range(1, 6):
+    # Add staff lines (5 main lines)
+    staff_positions = [1, 2, 3, 4, 5]  # C, E, G, B, D positions for treble clef
+    for pos in staff_positions:
         fig.add_shape(
             type="line",
-            x0=0, y0=i, x1=time_positions[-1] + 1, y1=i,
-            line=dict(color="rgba(150, 150, 150, 0.7)", width=1, dash="dot")
+            x0=0, y0=pos, x1=total_width, y1=pos,
+            line=dict(color="rgba(255, 255, 255, 0.9)", width=1)
         )
+    
+    # Add ledger lines (extended lines for notes outside the staff)
+    for y_pos in set(y_positions):
+        if y_pos < 1:  # Below the staff
+            # Add ledger lines for notes below the staff
+            fig.add_shape(
+                type="line",
+                x0=0, y0=y_pos, x1=total_width, y1=y_pos,
+                line=dict(color="rgba(255, 255, 255, 0.5)", width=1, dash="dot")
+            )
+        elif y_pos > 5:  # Above the staff
+            # Add ledger lines for notes above the staff
+            fig.add_shape(
+                type="line",
+                x0=0, y0=y_pos, x1=total_width, y1=y_pos,
+                line=dict(color="rgba(255, 255, 255, 0.5)", width=1, dash="dot")
+            )
+    
+    # Add musical notation symbols for notes (note heads and stems)
+    # Non-Tesla notes
+    for i, (x, y, dur, note, is_t) in enumerate(zip(time_positions, y_positions, durations, notes, is_tesla)):
+        if not is_t:
+            # Draw note stem
+            stem_direction = 1 if y <= 3 else -1  # Up for lower notes, down for higher notes
+            stem_end = y + (stem_direction * 2)
+            
+            # Add note head
+            fig.add_shape(
+                type="circle",
+                x0=x - 0.15, y0=y - 0.15, x1=x + 0.15, y1=y + 0.15,
+                fillcolor=NOTE_COLORS[note],
+                line=dict(color="white", width=1),
+                opacity=0.8
+            )
+            
+            # Add note stem
+            fig.add_shape(
+                type="line",
+                x0=x + (0.12 if stem_direction > 0 else -0.12), 
+                y0=y, 
+                x1=x + (0.12 if stem_direction > 0 else -0.12), 
+                y1=stem_end,
+                line=dict(color="white", width=1)
+            )
+            
+            # Add note duration indicators
+            if dur <= 2:  # Whole or half note (open noteheads)
+                fig.add_shape(
+                    type="circle",
+                    x0=x - 0.1, y0=y - 0.1, x1=x + 0.1, y1=y + 0.1,
+                    fillcolor="black",
+                    line=dict(color="white", width=1),
+                    opacity=0.9
+                )
+            
+            # Add flags for shorter notes (eighth, sixteenth)
+            if dur >= 4:  # Eighth note or shorter
+                flag_count = dur - 3  # Number of flags (1 for eighth, 2 for sixteenth)
+                for f in range(flag_count):
+                    fig.add_shape(
+                        type="line",
+                        x0=x + (0.12 if stem_direction > 0 else -0.12),
+                        y0=stem_end - (f * 0.2),
+                        x1=x + (0.3 if stem_direction > 0 else -0.3),
+                        y1=stem_end - (f * 0.2) - 0.2,
+                        line=dict(color="white", width=1)
+                    )
+            
+            # Add note name text
+            fig.add_annotation(
+                x=x, y=y + 0.3,
+                text=f"{note}{octaves[i]}",
+                showarrow=False,
+                font=dict(color="rgba(255, 255, 255, 0.7)", size=8),
+                yshift=10
+            )
+    
+    # Tesla notes (with special styling)
+    for i, (x, y, dur, note, is_t) in enumerate(zip(time_positions, y_positions, durations, notes, is_tesla)):
+        if is_t:
+            # Draw note stem
+            stem_direction = 1 if y <= 3 else -1
+            stem_end = y + (stem_direction * 2)
+            
+            # Add Tesla node note head (star symbol)
+            fig.add_shape(
+                type="circle",
+                x0=x - 0.18, y0=y - 0.18, x1=x + 0.18, y1=y + 0.18,
+                fillcolor=NOTE_COLORS[note],
+                line=dict(color="gold", width=2),
+                opacity=0.9
+            )
+            
+            # Add Tesla marker
+            fig.add_annotation(
+                x=x, y=y,
+                text="★",
+                showarrow=False,
+                font=dict(color="gold", size=14)
+            )
+            
+            # Add note stem
+            fig.add_shape(
+                type="line",
+                x0=x + (0.15 if stem_direction > 0 else -0.15), 
+                y0=y, 
+                x1=x + (0.15 if stem_direction > 0 else -0.15), 
+                y1=stem_end,
+                line=dict(color="gold", width=2)
+            )
+            
+            # Add flags for shorter notes
+            if dur >= 4:
+                flag_count = dur - 3
+                for f in range(flag_count):
+                    fig.add_shape(
+                        type="line",
+                        x0=x + (0.15 if stem_direction > 0 else -0.15),
+                        y0=stem_end - (f * 0.2),
+                        x1=x + (0.35 if stem_direction > 0 else -0.35),
+                        y1=stem_end - (f * 0.2) - 0.2,
+                        line=dict(color="gold", width=2)
+                    )
+            
+            # Add Tesla note name with value
+            fig.add_annotation(
+                x=x, y=y + 0.3,
+                text=f"{note}{octaves[i]} ({int(string.states[i].value)})",
+                showarrow=False,
+                font=dict(color="gold", size=10),
+                yshift=15
+            )
+            
+            # Add digital root indicator
+            dr = calculate_digital_root(int(string.states[i].value))
+            fig.add_annotation(
+                x=x, y=y - 0.5,
+                text=f"DR{dr}",
+                showarrow=False,
+                font=dict(color="gold", size=8),
+                yshift=-10
+            )
+    
+    # Add time signature and clef symbols
+    fig.add_annotation(
+        x=0.1, y=3,
+        text="𝄞",  # Treble clef symbol
+        showarrow=False,
+        font=dict(color="white", size=30),
+        xshift=-30
+    )
+    
+    fig.add_annotation(
+        x=0.5, y=3,
+        text="4/4",  # Time signature
+        showarrow=False,
+        font=dict(color="white", size=16),
+        xshift=-10
+    )
+    
+    # Add measure lines every 4 beats
+    measure_width = 1.0  # Width of one measure in 4/4
+    for i in range(1, int(total_width / measure_width) + 1):
+        x_pos = i * measure_width
+        fig.add_shape(
+            type="line",
+            x0=x_pos, y0=1, x1=x_pos, y1=5,
+            line=dict(color="rgba(255, 255, 255, 0.9)", width=1)
+        )
+    
+    # Add legend for Tesla nodes
+    fig.add_annotation(
+        x=0.1, y=7,
+        text="★ = Tesla Node (DR 3, 6, or 9)",
+        showarrow=False,
+        font=dict(color="gold", size=12),
+        xanchor="left",
+        yanchor="top"
+    )
+    
+    # Add computational string equation annotation
+    values_str = ", ".join([f"{int(state.value)}" for state in string.states])
+    fig.add_annotation(
+        x=total_width / 2, y=8,
+        text=f"Ψ({string.name}) = [{values_str}]",
+        showarrow=False,
+        font=dict(color="white", size=12),
+        xanchor="center",
+        yanchor="top"
+    )
     
     # Add note names on y-axis
     tickvals = list(range(1, 8))
@@ -742,21 +905,23 @@ def create_musical_visualization(string, title=None):
     
     # Update layout
     fig.update_layout(
-        title=title or f"Musical Notation: {string.name}",
+        title=title or f"Musical Calculus Notation: {string.name}",
         xaxis=dict(
             title="Time",
-            showgrid=False
+            showgrid=False,
+            range=[-0.5, total_width + 0.5]
         ),
         yaxis=dict(
             title="Pitch",
             tickvals=tickvals,
             ticktext=ticktext,
-            showgrid=False
+            showgrid=False,
+            range=[0, 8]
         ),
         plot_bgcolor='rgba(0,0,0,0.95)',
         paper_bgcolor='rgba(0,0,0,0.9)',
         font=dict(color='white'),
-        height=450,
+        height=500,
         margin=dict(l=60, r=30, t=50, b=60)
     )
     
