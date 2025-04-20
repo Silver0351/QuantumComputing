@@ -96,6 +96,7 @@ from components.euler_tesla_analysis_tab import render_euler_tesla_analysis_tab 
 from components.logarithmic_flux_monitor_tab import render_logarithmic_flux_monitor_tab  # Logarithmic Flux Gradient Monitor
 from components.quantum_logarithmic_harmonic_logging_new import render_quantum_logarithmic_harmonic_logging  # Quantum Logarithmic Harmonic Logging
 from components.tesla_pattern_benchmark import render_tesla_pattern_benchmark  # Tesla Pattern (3,6,9) Performance Benchmark
+from components.polyphonic_calculus_bridge import render_polyphonic_calculus_bridge  # Polyphonic Calculus Notation Bridge component
 
 
 # Initialize session state if needed
