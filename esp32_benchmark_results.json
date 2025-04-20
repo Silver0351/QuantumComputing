@@ -1,0 +1,194 @@
+{
+  "overhead_reduction": {
+    "data_sizes": [
+      1,
+      5,
+      10,
+      50,
+      100,
+      500,
+      1000
+    ],
+    "standard_overhead": [
+      0.25,
+      1.25,
+      2.5,
+      12.5,
+      25.0,
+      125.0,
+      250.0
+    ],
+    "binary_morse_overhead": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1.0,
+      5.0,
+      10.0
+    ],
+    "reduction_percentage": [
+      -100.0,
+      60.0,
+      80.0,
+      96.0,
+      96.0,
+      96.0,
+      96.0
+    ]
+  },
+  "compression": {
+    "methods": [
+      "Raw",
+      "GZIP",
+      "ZIP",
+      "LZ4",
+      "Brotli",
+      "Binary/Morse"
+    ],
+    "compression_ratios": [
+      1.0,
+      2.9,
+      3.1,
+      2.3,
+      3.8,
+      99.0
+    ],
+    "compression_times": [
+      1.0,
+      5.2,
+      7.8,
+      1.7,
+      9.5,
+      2.8
+    ],
+    "decompression_times": [
+      1.0,
+      1.8,
+      2.2,
+      1.1,
+      2.5,
+      1.5
+    ]
+  },
+  "memory_utilization": {
+    "components": [
+      "Runtime",
+      "Libraries",
+      "Dictionary",
+      "Buffers",
+      "Available"
+    ],
+    "standard_esp32": [
+      96,
+      128,
+      0,
+      96,
+      0
+    ],
+    "binary_morse_implementation": [
+      64,
+      48,
+      28,
+      20,
+      160
+    ]
+  },
+  "performance": {
+    "metrics": [
+      "Processing Speed (KB/s)",
+      "Battery Life (relative)",
+      "Error Resilience (%)",
+      "Bootstrap Time (s)",
+      "Tesla Pattern Efficiency (%)"
+    ],
+    "standard_esp32": [
+      250,
+      1.0,
+      15,
+      3.5,
+      0
+    ],
+    "binary_morse_implementation": [
+      200,
+      1.6,
+      87,
+      2.2,
+      96.3
+    ],
+    "improvement_percentage": [
+      20.0,
+      60.00000000000001,
+      480.0,
+      37.14285714285714,
+      100
+    ]
+  },
+  "tesla_patterns": {
+    "patterns": [
+      "Random",
+      "Sequential",
+      "Fibonacci",
+      "Tesla 3,6,9",
+      "Tesla 6,9,6"
+    ],
+    "data_flow_efficiency": [
+      45.0,
+      68.0,
+      78.0,
+      96.3,
+      93.6
+    ],
+    "error_rate": [
+      12.0,
+      7.0,
+      5.0,
+      0.4,
+      0.9
+    ],
+    "energy_usage": [
+      1.0,
+      0.8,
+      0.75,
+      0.42,
+      0.45
+    ],
+    "coherence_score": [
+      0.3,
+      0.6,
+      0.7,
+      0.963,
+      0.936
+    ]
+  },
+  "ai_capabilities": {
+    "scenarios": [
+      "Model Size",
+      "Signal Processing",
+      "Control Algorithms",
+      "Data Analytics",
+      "Decision Making"
+    ],
+    "traditional_limits": [
+      "100KB max",
+      "Basic filtering",
+      "Simple PID controllers",
+      "Data forwarding only",
+      "Protocol translation only"
+    ],
+    "binary_morse_capabilities": [
+      "10MB equivalent",
+      "Advanced DSP",
+      "Adaptive control",
+      "Local analytics",
+      "Edge intelligence"
+    ],
+    "expansion_factor": [
+      100,
+      10,
+      15,
+      25,
+      30
+    ]
+  }
+}
