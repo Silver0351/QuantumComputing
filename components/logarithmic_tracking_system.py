@@ -741,7 +741,7 @@ def render_harmonic_gravitational_ratio_explorer():
             y=gravitational,
             mode="lines",
             line=dict(
-                color=px.colors.sequential.Viridis,
+                color="#3366CC",  # Single color instead of a color scale
                 width=2
             ),
             name="Phase Path"
