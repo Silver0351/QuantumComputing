@@ -968,7 +968,7 @@ bool encodeTonalData(uint8_t* input, uint32_t input_size, TonalSignal** signals,
   // Allocate memory for signal pointers
   // For simplicity, we'll use one signal per byte
   uint32_t max_signals = input_size;
-  *signals = (TonalSignal**)malloc(sizeof(TonalSignal*) * max_signals);
+  *signals = static_cast<TonalSignal**>(malloc(sizeof(TonalSignal*) * max_signals));
   
   if (!*signals) {
     Serial.println("Failed to allocate memory for tonal signal pointers");
