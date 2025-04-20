@@ -130,6 +130,7 @@ METRICS_CATEGORIES = {
     "Logarithmic Tracking System Metrics": [
         "Trajectory Tracking Accuracy",
         "Velocity Variable Consistency",
+        "Computational Efficiency",
         "Boundary Crossing Detection Rate",
         "Tesla Node Interaction Efficiency",
         "Harmonic-Gravitational Ratio Balance",
