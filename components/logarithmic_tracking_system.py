@@ -365,7 +365,7 @@ def render_mathematical_framework():
             y0=i*2+2,  # Adjust spacing for better note placement
             x1=7,
             y1=i*2+2,
-            line=dict(color="black", width=1),
+            line=dict(color="white", width=1.2),  # Increased contrast with white lines
         )
     
     # Add bar lines (vertical lines representing time divisions/measures)
@@ -378,7 +378,7 @@ def render_mathematical_framework():
             y0=0,  # Start below lowest line
             x1=x_pos,
             y1=10,  # End above highest line
-            line=dict(color="black", width=1),
+            line=dict(color="rgba(255, 255, 255, 0.8)", width=1.2),  # Increased contrast with white lines
         )
     
     # Add time signature at the beginning (representing how time is divided)
@@ -388,14 +388,14 @@ def render_mathematical_framework():
         y=4,  # Position in the middle of the staff
         text="4",
         showarrow=False,
-        font=dict(size=18, color="black"),
+        font=dict(size=18, color="white", weight="bold"),  # Changed to white for black background
     )
     fig.add_annotation(
         x=0.3,
         y=2,  # Position in the middle of the staff
         text="4",
         showarrow=False,
-        font=dict(size=18, color="black"),
+        font=dict(size=18, color="white", weight="bold"),  # Changed to white for black background
     )
     
     # Define note values for the staff positioning
@@ -518,7 +518,7 @@ def render_mathematical_framework():
                 y=y_pos,
                 text=accidental_symbol,
                 showarrow=False,
-                font=dict(size=14, color="black"),
+                font=dict(size=14, color="white", weight="bold"),  # White for visibility on dark background
                 xanchor="left"
             )
         
@@ -648,15 +648,33 @@ def render_mathematical_framework():
     # Customize layout
     fig.update_layout(
         title="Musical Notation as Mathematical Representation",
+        title_font=dict(color="white", size=20),
         xaxis_title="Sequence Position",
         yaxis_title="Note Position (Vertical = Pitch)",
-        xaxis=dict(range=[-1, 7]),
-        yaxis=dict(range=[-1, 25]),  # Increased range to accommodate musical staff
+        xaxis=dict(
+            range=[-1, 7],
+            color="white",
+            gridcolor="rgba(120, 120, 120, 0.4)",
+            zerolinecolor="rgba(255, 255, 255, 0.6)"
+        ),
+        yaxis=dict(
+            range=[-1, 25],  # Increased range to accommodate musical staff
+            color="white",
+            gridcolor="rgba(120, 120, 120, 0.4)",
+            zerolinecolor="rgba(255, 255, 255, 0.6)"
+        ),
         height=600,  # Increased height for better visualization
         showlegend=True,
-        legend=dict(orientation="h", yanchor="bottom", y=-0.15),
-        plot_bgcolor="rgba(248, 248, 248, 0.95)",  # Light background for better note visibility
-        paper_bgcolor="rgba(248, 248, 248, 0.95)"
+        legend=dict(
+            orientation="h", 
+            yanchor="bottom", 
+            y=-0.15,
+            font=dict(color="white"),
+            bgcolor="rgba(0, 0, 0, 0.6)"
+        ),
+        plot_bgcolor="rgba(0, 0, 0, 0.9)",  # Dark background for better contrast
+        paper_bgcolor="rgba(0, 0, 0, 0.9)",
+        font=dict(color="white")  # All text in white for better visibility
     )
     
     st.plotly_chart(fig, use_container_width=True)
