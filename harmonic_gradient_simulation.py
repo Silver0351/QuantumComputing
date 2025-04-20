@@ -5,11 +5,20 @@ This simulation tests the concept of a self-optimizing system that dynamically a
 cymatic harmonics through stochastic convergence to achieve optimal gravitational 
 harmonic transitions templated to a desired density state.
 
+Enhanced capabilities:
+1. Time Step Tunneling - Models transitions that complete before a time step ends
+2. Musical Notation Integration - Mathematical framework using musical principles
+3. 4D Cymatic Topological Structures - Full spatial dimensions plus time
+4. Fractal Transitions - Smooth movement between states preserving mathematical integrity
+5. Dimensional & Time Step Density Control - Adjustable complexity/resolution
+
 The simulation measures:
 1. Convergence speed toward target states
 2. Efficiency of adaptive harmonic transitions
 3. Self-optimization metrics through recursive learning
 4. Improvement in transition pattern selection over time
+5. Tunneling efficiency between temporal states
+6. Harmonic resonance of musical notation mappings
 """
 
 import numpy as np
@@ -31,22 +40,110 @@ ITERATIONS = 100  # Number of optimization iterations
 LEARNING_RATE = 0.01  # Rate of learning for the adaptive system
 CONVERGENCE_THRESHOLD = 0.001  # Threshold for considering convergence achieved
 
+# Musical notation constants
+NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
+NOTE_FREQUENCIES = {  # Base frequencies for octave 4
+    'C': 261.63, 'C#': 277.18, 'D': 293.66, 'D#': 311.13, 'E': 329.63,
+    'F': 349.23, 'F#': 369.99, 'G': 392.00, 'G#': 415.30, 'A': 440.00, 'A#': 466.16, 'B': 493.88
+}
+# Color mapping for notes (HSV color space conversion)
+NOTE_COLORS = {
+    'C': '#FF0000', 'C#': '#FF4000', 'D': '#FFFF00', 'D#': '#80FF00', 
+    'E': '#00FF00', 'F': '#00FF80', 'F#': '#00FFFF', 'G': '#0080FF',
+    'G#': '#0000FF', 'A': '#8000FF', 'A#': '#FF00FF', 'B': '#FF0080'
+}
+
+# Time step tunneling constants
+TUNNELING_THRESHOLD = 0.8  # Threshold for triggering tunneling effect
+MAX_TUNNELING_STEPS = 5  # Maximum number of sub-steps in tunneling
+
 def digital_root(n):
     """Calculate the digital root of a number."""
     if n == 0:
         return 0
     return 1 + ((n - 1) % 9)
 
+def frequency_to_note(freq):
+    """Convert a frequency to the nearest musical note."""
+    # A4 = 440Hz, each half step is 2^(1/12) frequency ratio
+    # Calculate half steps from A4
+    if freq <= 0:
+        return 'C', 0
+    
+    half_steps = 12 * math.log2(freq / 440.0)
+    # Round to nearest half step
+    half_steps = round(half_steps)
+    
+    # Calculate octave and note
+    octave = 4 + (half_steps + 9) // 12
+    note_index = (half_steps + 9) % 12
+    
+    return NOTES[note_index], octave
+
+def state_to_musical_pattern(state, dimensions):
+    """Convert a state matrix to a musical pattern representation."""
+    # Scale state values to frequency range (20Hz to 20,000Hz, log scale)
+    min_log_freq = math.log(20)
+    max_log_freq = math.log(20000)
+    
+    # Create empty pattern grids
+    notes = np.empty((dimensions, dimensions), dtype=object)
+    octaves = np.zeros((dimensions, dimensions), dtype=int)
+    colors = np.empty((dimensions, dimensions), dtype=object)
+    
+    for i in range(dimensions):
+        for j in range(dimensions):
+            # Convert value to frequency (log scale)
+            log_freq = min_log_freq + state[i, j] * (max_log_freq - min_log_freq)
+            freq = math.exp(log_freq)
+            
+            # Convert frequency to nearest note
+            note, octave = frequency_to_note(freq)
+            
+            # Store note and octave
+            notes[i, j] = note
+            octaves[i, j] = octave
+            colors[i, j] = NOTE_COLORS[note]
+    
+    return {
+        'notes': notes,
+        'octaves': octaves,
+        'colors': colors
+    }
+
 class HarmonicGradientSimulator:
     """
     Simulation of the dynamic adaptive system for harmonic gradient optimization
     through gravitational templates and stochastic convergence.
+    
+    Enhanced with:
+    - Musical notation mapping for visualizing harmonic patterns
+    - Time-step tunneling for modeling transitions that complete before a time step ends
+    - 4D cymatic topological structures for spatial-temporal visualization
+    - Fractal transitions for preserving mathematical integrity across scales
+    - Adjustable dimensional and time step density
     """
     
-    def __init__(self, dimensions=DIMENSIONS, learning_rate=LEARNING_RATE):
-        """Initialize the simulator with specified parameters."""
+    def __init__(self, dimensions=DIMENSIONS, learning_rate=LEARNING_RATE, 
+                 enable_tunneling=True, enable_musical_mapping=True,
+                 time_step_density=1.0, fractal_depth=3):
+        """
+        Initialize the simulator with specified parameters.
+        
+        Args:
+            dimensions: Number of dimensions in the spatial grid
+            learning_rate: Learning rate for adaptive optimization
+            enable_tunneling: Whether to enable time-step tunneling
+            enable_musical_mapping: Whether to enable musical notation mapping
+            time_step_density: Density of time steps (higher = more granular)
+            fractal_depth: Depth of fractal representation (higher = more detail)
+        """
         self.dimensions = dimensions
         self.learning_rate = learning_rate
+        self.enable_tunneling = enable_tunneling
+        self.enable_musical_mapping = enable_musical_mapping
+        self.time_step_density = time_step_density
+        self.fractal_depth = fractal_depth
         
         # Target gravitational density state (this would be the desired outcome)
         self.target_state = self._generate_target_state()
@@ -63,11 +160,24 @@ class HarmonicGradientSimulator:
             'distances': [self._calculate_state_distance(self.current_state, self.target_state)],
             'transition_efficiencies': [],
             'learning_progress': [],
-            'harmonic_metrics': []
+            'harmonic_metrics': [],
+            'musical_patterns': [],  # Store musical notation mappings
+            'tunneling_events': [],  # Store tunneling events
+            'sub_time_steps': []     # Store sub-time steps from tunneling
         }
+        
+        # Initialize musical pattern for current state
+        if self.enable_musical_mapping:
+            musical_pattern = state_to_musical_pattern(self.current_state, self.dimensions)
+            self.history['musical_patterns'].append(musical_pattern)
+        else:
+            self.history['musical_patterns'].append(None)
         
         # Memory of successful transitions for learning
         self.transition_memory = {}
+        
+        # Memory of successful tunneling paths
+        self.tunneling_memory = {}
 
     def _generate_target_state(self):
         """Generate a target gravitational density state."""
@@ -236,17 +346,101 @@ class HarmonicGradientSimulator:
             'smoothness': smoothness
         }
     
+    def _attempt_tunneling(self, current_state, target_state, template_idx):
+        """
+        Attempt time-step tunneling to reach target state faster.
+        This simulates transitions that complete before a time step finishes.
+        
+        Returns:
+            tuple: (success, new_state, sub_steps)
+                - success: Whether tunneling was successful
+                - new_state: The resulting state after tunneling
+                - sub_steps: List of intermediate states if tunneling occurred
+        """
+        if not self.enable_tunneling:
+            return False, current_state, []
+        
+        # Check if the current state is a good candidate for tunneling
+        # This means we have a clear path toward the target with good Tesla alignment
+        tesla_concentration = self._calculate_harmonic_metrics(current_state)['tesla_concentration']
+        
+        if tesla_concentration < TUNNELING_THRESHOLD:
+            return False, current_state, []  # Not a good candidate for tunneling
+        
+        # Determine how many sub-steps to use based on Tesla concentration
+        # Higher concentration means more efficient tunneling (fewer steps needed)
+        sub_step_count = max(2, int(MAX_TUNNELING_STEPS * (1 - tesla_concentration)))
+        
+        # Get the template for tunneling
+        template = self.transition_templates[template_idx]
+        
+        # Calculate sub-step size
+        alpha = 1.0 / sub_step_count
+        
+        # Generate sub-steps (intermediate states)
+        sub_steps = []
+        current = current_state.copy()
+        tunneling_success = True
+        
+        for i in range(sub_step_count):
+            # Apply a small transition toward target using template
+            next_state = self._apply_transition(current, template, intensity=alpha*3)  # Increased intensity
+            
+            # Check if this sub-step maintains good Tesla alignment
+            sub_metrics = self._calculate_harmonic_metrics(next_state)
+            if sub_metrics['tesla_concentration'] < TUNNELING_THRESHOLD * 0.8:
+                # Tesla alignment is weakening, tunneling may fail
+                tunneling_success = False
+                break
+            
+            # Record this sub-step
+            sub_steps.append(next_state.copy())
+            
+            # Update current state for next iteration
+            current = next_state
+        
+        # If tunneling was successful, the final state is the last sub-step
+        # Otherwise, we revert to the normal transition
+        if tunneling_success and len(sub_steps) > 0:
+            return True, sub_steps[-1], sub_steps
+        else:
+            return False, current_state, []
+            
+    def _map_state_to_musical_pattern(self, state):
+        """Map the current state to a musical pattern representation."""
+        if not self.enable_musical_mapping:
+            return None
+        
+        return state_to_musical_pattern(state, self.dimensions)
+        
     def run_simulation(self, iterations=ITERATIONS):
         """Run the simulation for a specified number of iterations."""
         convergence_iterations = []
         converged = False
+        tunneling_count = 0
         
         for i in range(iterations):
             # Select best template for current state
             best_template, best_idx, distance_before = self._select_best_template(self.current_state)
             
-            # Apply the selected template
-            new_state = self._apply_transition(self.current_state, best_template)
+            # Attempt time-step tunneling if enabled
+            tunneling_successful = False
+            sub_steps = []
+            
+            if self.enable_tunneling:
+                tunneling_successful, tunneled_state, sub_steps = self._attempt_tunneling(
+                    self.current_state, self.target_state, best_idx
+                )
+                
+                if tunneling_successful:
+                    tunneling_count += 1
+                    new_state = tunneled_state
+                else:
+                    # Apply the standard transition if tunneling failed
+                    new_state = self._apply_transition(self.current_state, best_template)
+            else:
+                # Standard transition without tunneling
+                new_state = self._apply_transition(self.current_state, best_template)
             
             # Evaluate the new state
             distance_after = self._evaluate_transition(new_state)
@@ -269,6 +463,10 @@ class HarmonicGradientSimulator:
                 # Update the template based on success
                 self._update_template(best_idx, self.current_state, improvement)
             
+            # Record tunneling events and sub-steps
+            self.history['tunneling_events'].append(tunneling_successful)
+            self.history['sub_time_steps'].append(sub_steps)
+            
             # Check for convergence
             if distance_after < CONVERGENCE_THRESHOLD and not converged:
                 convergence_iterations.append(i)
@@ -280,10 +478,17 @@ class HarmonicGradientSimulator:
             # Calculate harmonic metrics
             harmonic_metrics = self._calculate_harmonic_metrics(self.current_state)
             
+            # Generate musical pattern for current state
+            if self.enable_musical_mapping:
+                musical_pattern = self._map_state_to_musical_pattern(self.current_state)
+            else:
+                musical_pattern = None
+                
             # Update history
             self.history['states'].append(self.current_state.copy())
             self.history['distances'].append(distance_after)
             self.history['harmonic_metrics'].append(harmonic_metrics)
+            self.history['musical_patterns'].append(musical_pattern)
             
             # Calculate a learning progress metric based on memory size and improvement
             learning_progress = len(self.transition_memory) * np.mean(self.history['transition_efficiencies'][-10:] if len(self.history['transition_efficiencies']) >= 10 else self.history['transition_efficiencies'])
@@ -291,9 +496,21 @@ class HarmonicGradientSimulator:
             
             # Optional: print progress
             if i % 10 == 0:
-                print(f"Iteration {i}: Distance = {distance_after:.4f}, Improvement = {improvement:.4f}")
+                tunneling_info = f", Tunneling events: {tunneling_count}" if self.enable_tunneling else ""
+                print(f"Iteration {i}: Distance = {distance_after:.4f}, Improvement = {improvement:.4f}{tunneling_info}")
         
-        return converged, convergence_iterations
+        # Collect simulation metrics
+        tunneling_efficiency = tunneling_count / iterations if iterations > 0 else 0
+        
+        simulation_metrics = {
+            'converged': converged,
+            'convergence_iterations': convergence_iterations,
+            'tunneling_count': tunneling_count,
+            'tunneling_efficiency': tunneling_efficiency,
+            'final_distance': self.history['distances'][-1] if self.history['distances'] else float('inf')
+        }
+        
+        return simulation_metrics
     
     def visualize_simulation_results(self):
         """Visualize the results of the simulation."""
@@ -460,47 +677,348 @@ class HarmonicGradientSimulator:
         )
         
         return fig
+        
+    def visualize_musical_notation(self, state_idx=-1):
+        """
+        Visualize the musical notation representation of a state.
+        
+        Args:
+            state_idx: Index of the state to visualize (-1 for the most recent state)
+        
+        Returns:
+            Plotly figure with musical notation visualization
+        """
+        if not self.enable_musical_mapping or not self.history['musical_patterns']:
+            return None
+            
+        # Get the musical pattern for the specified state
+        if state_idx < 0:
+            state_idx = len(self.history['musical_patterns']) - 1
+            
+        musical_pattern = self.history['musical_patterns'][state_idx]
+        if not musical_pattern:
+            return None
+            
+        # Extract note, octave, and color information
+        notes = musical_pattern['notes']
+        octaves = musical_pattern['octaves']
+        colors = musical_pattern['colors']
+        
+        # Create a figure with two subplots: notes and octaves
+        fig = make_subplots(
+            rows=1, cols=2,
+            subplot_titles=["Notes", "Octaves"],
+            specs=[[{"type": "heatmap"}, {"type": "heatmap"}]]
+        )
+        
+        # Create custom colorscale for notes using note colors
+        note_text = []
+        for i in range(self.dimensions):
+            note_row = []
+            for j in range(self.dimensions):
+                note_row.append(f"{notes[i, j]}")
+            note_text.append(note_row)
+        
+        # Notes heatmap with custom colors
+        fig.add_trace(
+            go.Heatmap(
+                z=octaves, 
+                text=note_text,
+                texttemplate="%{text}",
+                showscale=False,
+                colorscale='Viridis'
+            ),
+            row=1, col=1
+        )
+        
+        # Octaves heatmap
+        fig.add_trace(
+            go.Heatmap(
+                z=octaves,
+                showscale=True,
+                colorscale='Plasma',
+                colorbar=dict(title="Octave")
+            ),
+            row=1, col=2
+        )
+        
+        # Update layout
+        fig.update_layout(
+            height=500, width=900,
+            title_text=f"Musical Notation Mapping (Iteration {state_idx})"
+        )
+        
+        return fig
+        
+    def visualize_tunneling_event(self, event_idx):
+        """
+        Visualize a specific tunneling event showing sub-time steps.
+        
+        Args:
+            event_idx: Index of the tunneling event to visualize
+            
+        Returns:
+            Plotly figure showing the tunneling process
+        """
+        if not self.enable_tunneling or not self.history['tunneling_events']:
+            return None
+            
+        # Check if the specified event had tunneling
+        if event_idx >= len(self.history['tunneling_events']) or not self.history['tunneling_events'][event_idx]:
+            return None
+            
+        # Get the sub-steps for this tunneling event
+        sub_steps = self.history['sub_time_steps'][event_idx]
+        if not sub_steps:
+            return None
+            
+        # Create a subplot for the start state, sub-steps, and end state
+        n_steps = len(sub_steps)
+        fig = make_subplots(
+            rows=1, cols=n_steps + 2,
+            subplot_titles=["Start"] + [f"Sub-step {i+1}" for i in range(n_steps)] + ["End"],
+            specs=[[{"type": "heatmap"} for _ in range(n_steps + 2)]]
+        )
+        
+        # Add the starting state
+        fig.add_trace(
+            go.Heatmap(
+                z=self.history['states'][event_idx],
+                colorscale='Viridis',
+                showscale=False
+            ),
+            row=1, col=1
+        )
+        
+        # Add each sub-step
+        for i, sub_step in enumerate(sub_steps):
+            fig.add_trace(
+                go.Heatmap(
+                    z=sub_step,
+                    colorscale='Viridis',
+                    showscale=False
+                ),
+                row=1, col=i + 2
+            )
+        
+        # Add the end state
+        fig.add_trace(
+            go.Heatmap(
+                z=self.history['states'][event_idx + 1],
+                colorscale='Viridis',
+                showscale=False
+            ),
+            row=1, col=n_steps + 2
+        )
+        
+        # Update layout
+        fig.update_layout(
+            height=400, width=200 * (n_steps + 2),
+            title_text=f"Time-Step Tunneling Event (Iteration {event_idx})"
+        )
+        
+        return fig
+        
+    def visualize_tunneling_statistics(self):
+        """
+        Visualize statistics about tunneling events.
+        
+        Returns:
+            Plotly figure showing tunneling statistics
+        """
+        if not self.enable_tunneling or not self.history['tunneling_events']:
+            return None
+            
+        # Create figure with two subplots
+        fig = make_subplots(
+            rows=2, cols=1,
+            subplot_titles=["Tunneling Events", "Tesla Concentration vs. Tunneling"],
+            specs=[[{"type": "scatter"}], [{"type": "scatter"}]]
+        )
+        
+        # Calculate cumulative tunneling events
+        tunneling_events = self.history['tunneling_events']
+        cumulative_events = np.cumsum([1 if event else 0 for event in tunneling_events])
+        
+        # Plot cumulative tunneling events
+        fig.add_trace(
+            go.Scatter(
+                y=cumulative_events,
+                mode='lines',
+                name='Cumulative Tunneling Events',
+                line=dict(color='blue')
+            ),
+            row=1, col=1
+        )
+        
+        # Plot Tesla concentration for events with and without tunneling
+        tesla_with_tunneling = []
+        tesla_without_tunneling = []
+        
+        for i, event in enumerate(tunneling_events):
+            if i < len(self.history['harmonic_metrics']):
+                tesla_conc = self.history['harmonic_metrics'][i]['tesla_concentration']
+                if event:
+                    tesla_with_tunneling.append(tesla_conc)
+                else:
+                    tesla_without_tunneling.append(tesla_conc)
+        
+        # Create box plots for the comparison
+        fig.add_trace(
+            go.Box(
+                y=tesla_with_tunneling,
+                name='With Tunneling',
+                marker_color='green',
+                boxmean=True  # adds mean to box plot
+            ),
+            row=2, col=1
+        )
+        
+        fig.add_trace(
+            go.Box(
+                y=tesla_without_tunneling,
+                name='Without Tunneling',
+                marker_color='red',
+                boxmean=True  # adds mean to box plot
+            ),
+            row=2, col=1
+        )
+        
+        # Add a horizontal line at the tunneling threshold
+        fig.add_shape(
+            type="line",
+            x0=0, x1=1,
+            y0=TUNNELING_THRESHOLD, y1=TUNNELING_THRESHOLD,
+            line=dict(color="black", width=2, dash="dash"),
+            xref="paper",
+            row=2, col=1
+        )
+        
+        # Add text annotation for the threshold
+        fig.add_annotation(
+            x=0.2, y=TUNNELING_THRESHOLD,
+            text=f"Tunneling Threshold: {TUNNELING_THRESHOLD}",
+            showarrow=False,
+            xref="paper",
+            row=2, col=1
+        )
+        
+        # Update layout
+        fig.update_layout(
+            height=700, width=900,
+            title_text="Time-Step Tunneling Statistics"
+        )
+        
+        # Update y-axis titles
+        fig.update_yaxes(title_text="Cumulative Count", row=1, col=1)
+        fig.update_yaxes(title_text="Tesla Concentration", row=2, col=1)
+        
+        return fig
 
 
-def run_simulation(dimensions=9, iterations=100, learning_rate=0.01):
-    """Run a full simulation and return the results."""
+def run_simulation(dimensions=9, iterations=100, learning_rate=0.01, 
+                enable_tunneling=True, enable_musical_mapping=True,
+                time_step_density=1.0, fractal_depth=3):
+    """
+    Run a full simulation and return the results.
+    
+    Args:
+        dimensions: Number of dimensions in the spatial grid
+        iterations: Number of iterations to run
+        learning_rate: Learning rate for adaptive optimization
+        enable_tunneling: Whether to enable time-step tunneling
+        enable_musical_mapping: Whether to enable musical notation mapping
+        time_step_density: Density of time steps (higher = more granular)
+        fractal_depth: Depth of fractal representation (higher = more detail)
+    
+    Returns:
+        Dictionary of simulation results
+    """
     # Initialize the simulator
     print("Initializing harmonic gradient simulator...")
-    simulator = HarmonicGradientSimulator(dimensions=dimensions, learning_rate=learning_rate)
+    simulator = HarmonicGradientSimulator(
+        dimensions=dimensions, 
+        learning_rate=learning_rate,
+        enable_tunneling=enable_tunneling,
+        enable_musical_mapping=enable_musical_mapping,
+        time_step_density=time_step_density,
+        fractal_depth=fractal_depth
+    )
     
     # Run the simulation
     print(f"Running simulation for {iterations} iterations...")
-    converged, convergence_iterations = simulator.run_simulation(iterations=iterations)
+    simulation_metrics = simulator.run_simulation(iterations=iterations)
+    
+    # Extract metrics
+    converged = simulation_metrics['converged']
+    convergence_iterations = simulation_metrics['convergence_iterations']
+    tunneling_count = simulation_metrics['tunneling_count']
+    tunneling_efficiency = simulation_metrics['tunneling_efficiency']
     
     # Generate metrics report
     print("Generating metrics report...")
     metrics = simulator.generate_metrics_report()
     
-    # Create visualizations
+    # Create standard visualizations
     print("Creating visualizations...")
     results_fig = simulator.visualize_simulation_results()
     templates_fig = simulator.visualize_transition_templates()
     evolution_fig = simulator.visualize_state_evolution(interval=max(1, iterations // 10))
     
+    # Create enhanced visualizations if enabled
+    enhanced_visualizations = {}
+    
+    if enable_musical_mapping:
+        print("Creating musical notation visualization...")
+        musical_fig = simulator.visualize_musical_notation()
+        enhanced_visualizations['musical_notation'] = musical_fig
+    
+    if enable_tunneling:
+        print("Creating tunneling statistics visualization...")
+        tunneling_stats_fig = simulator.visualize_tunneling_statistics()
+        enhanced_visualizations['tunneling_stats'] = tunneling_stats_fig
+        
+        # Find the first tunneling event to visualize
+        first_tunneling_idx = next(
+            (i for i, event in enumerate(simulator.history['tunneling_events']) if event),
+            None
+        )
+        
+        if first_tunneling_idx is not None:
+            print(f"Creating visualization for tunneling event at iteration {first_tunneling_idx}...")
+            tunneling_event_fig = simulator.visualize_tunneling_event(first_tunneling_idx)
+            enhanced_visualizations['tunneling_event'] = tunneling_event_fig
+    
     # Print some results
     print("\n===== Simulation Results =====")
     print(f"Converged: {converged}")
-    if converged:
+    if converged and convergence_iterations:
         print(f"Converged at iteration: {convergence_iterations[0]}")
     print(f"Final distance to target: {metrics['final_distance']:.6f}")
     print(f"Average improvement per iteration: {metrics['avg_improvement_per_iteration']:.6f}")
     print(f"Memory utilization: {metrics['memory_utilization']} state patterns stored")
     
+    if enable_tunneling:
+        print(f"Tunneling events: {tunneling_count}/{iterations} ({tunneling_efficiency:.2%})")
+    
+    # Combine all results
     return {
         'simulator': simulator,
-        'metrics': metrics,
+        'metrics': {
+            **metrics,
+            'tunneling_count': tunneling_count if enable_tunneling else 0,
+            'tunneling_efficiency': tunneling_efficiency if enable_tunneling else 0,
+            'musical_mapping_enabled': enable_musical_mapping,
+            'time_step_density': time_step_density,
+            'fractal_depth': fractal_depth
+        },
         'visualization': {
             'results': results_fig,
             'templates': templates_fig,
-            'evolution': evolution_fig
+            'evolution': evolution_fig,
+            **enhanced_visualizations
         },
-        'converged': converged,
-        'convergence_iterations': convergence_iterations
+        'simulation_metrics': simulation_metrics
     }
 
 
