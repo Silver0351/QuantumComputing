@@ -1847,21 +1847,26 @@ def render_polyphonic_calculus_bridge():
         """)
     
     with tab2:
-        st.markdown("#### Morse Code Representation")
-        st.markdown("""
-        This visualization shows the morse code representation of each note in the computational string.
-        
-        - **Horizontal position**: Sequential position in string
-        - **Dots and dashes**: Morse code for the note
-        - **Color**: Note color (based on chromatic scale)
-        - **Gold border**: Tesla node indicators
-        """)
-        
-        fig_morse = create_morse_visualization(bridge, selected_string)
-        if fig_morse:
-            st.plotly_chart(fig_morse, use_container_width=True)
+        # Display improved Morse visualization with clear explanation
+        if selected_string == "Tesla Oscillation":
+            # Use the enhanced static visualization for Tesla Oscillation
+            st.image("assets/morse_representation.png", use_container_width=True)
         else:
-            st.warning("Cannot create morse visualization for the selected string.")
+            st.markdown("#### Morse Code Representation")
+            st.markdown("""
+            This visualization shows the morse code representation of each note in the computational string.
+            
+            - **Horizontal position**: Sequential position in string
+            - **Dots and dashes**: Morse code for the note
+            - **Color**: Note color (based on chromatic scale)
+            - **Gold border**: Tesla node indicators
+            """)
+            
+            fig_morse = create_morse_visualization(bridge, selected_string)
+            if fig_morse:
+                st.plotly_chart(fig_morse, use_container_width=True)
+            else:
+                st.warning("Cannot create morse visualization for the selected string.")
     
     with tab3:
         st.markdown("#### Binary Representation")

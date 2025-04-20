@@ -11,8 +11,8 @@ def render_tesla_oscillation_staff():
     """
     Render a clean Tesla Oscillation musical staff visualization.
     """
-    # Simply display the clean image
-    st.image("assets/tesla_staff_clean.png", use_container_width=True)
+    # Display the full visualization with explanation
+    st.image("assets/tesla_oscillation_viz.png", use_container_width=True)
 
 def render_polyphonic_staff():
     """
