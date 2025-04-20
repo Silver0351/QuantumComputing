@@ -714,6 +714,9 @@ def main():
         if st.sidebar.button("🔄 Quantum Logarithmic Harmonic Logging", key="nav_quantum_logging"):
             st.session_state.active_tab = "Quantum Logarithmic Harmonic Logging"
             st.sidebar.info("NEW! Morse Binary Coding with Library of Babel Structure and Musical Theory Integration")
+        if st.sidebar.button("🎹 Polyphonic Calculus Bridge", key="nav_polyphonic_bridge"):
+            st.session_state.active_tab = "Polyphonic Calculus Bridge"
+            st.sidebar.info("NEW! Bridge between musical calculus, binary/morse patterns with tertiary log triangulation!")
         if st.sidebar.button("🎵 Quantum Topology Matrix", key="nav_quantum_topology"):
             st.session_state.active_tab = "Quantum Topology Matrix"
             st.sidebar.info("NEW! Explore the harmonic symphony of Majorana fermions in topological quantum computing!")
@@ -1111,6 +1114,10 @@ def main():
         elif st.session_state.active_tab == "Quantum Logarithmic Harmonic Logging":
             # Render the Quantum Logarithmic Harmonic Logging tab
             render_quantum_logarithmic_harmonic_logging()
+            
+        elif st.session_state.active_tab == "Polyphonic Calculus Bridge":
+            # Render the Polyphonic Calculus Notation Bridge tab
+            render_polyphonic_calculus_bridge()
 
         # Removed sequence integration testing component as it's not fully compatible
 
