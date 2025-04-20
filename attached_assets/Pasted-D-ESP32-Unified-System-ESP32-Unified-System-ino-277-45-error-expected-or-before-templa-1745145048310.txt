@@ -1,0 +1,205 @@
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:277:45: error: expected ',' or '...' before 'template'
+  277 | bool activateVortexTemplate(VortexTemplate* template);
+      |                                             ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:279:48: error: expected ',' or '...' before 'template'
+  279 | float calculateVortexCoherence(VortexTemplate* template);
+      |                                                ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:281:75: error: expected ',' or '...' before 'template'
+  281 | bool routeDataThroughVortex(uint8_t* data, uint32_t size, VortexTemplate* template);
+      |                                                                           ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:282:47: error: expected ',' or '...' before 'template'
+  282 | void populateHarmonicTemplate(VortexTemplate* template, bool use_tesla_nodes);
+      |                                               ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:304:47: error: expected ',' or '...' before 'template'
+  304 | bool performTeslaVerification(VortexTemplate* template);
+      |                                               ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino: In function 'void setup()':
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:401:35: error: too many arguments to function 'void populateHarmonicTemplate(VortexTemplate*)'
+  401 |           populateHarmonicTemplate(&vortex_templates[i], config.use_tesla_alignment);
+      |           ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:282:6: note: declared here
+  282 | void populateHarmonicTemplate(VortexTemplate* template, bool use_tesla_nodes);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino: In function 'bool encodeTonalData(uint8_t*, uint32_t, TonalSignal**, uint32_t*)':
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:960:14: error: cannot convert 'TonalSignal**' to 'TonalSignal*' in assignment
+  960 |   *signals = (TonalSignal**)malloc(sizeof(TonalSignal*) * max_signals);
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |              |
+      |              TonalSignal**
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:978:36: error: no match for 'operator=' (operand types are 'TonalSignal' and 'TonalSignal*')
+  978 |       (*signals)[signal_index++] = signal;
+      |                                    ^~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:144:8: note: candidate: 'constexpr TonalSignal& TonalSignal::operator=(const TonalSignal&)'
+  144 | struct TonalSignal {
+      |        ^~~~~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:144:8: note:   no known conversion for argument 1 from 'TonalSignal*' to 'const TonalSignal&'
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:144:8: note: candidate: 'constexpr TonalSignal& TonalSignal::operator=(TonalSignal&&)'
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:144:8: note:   no known conversion for argument 1 from 'TonalSignal*' to 'TonalSignal&&'
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:986:27: error: cannot convert 'TonalSignal*' to 'TonalSignal**'
+  986 |     optimizeTonalSequence(*signals, *signal_count);
+      |                           ^~~~~~~~
+      |                           |
+      |                           TonalSignal*
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:272:42: note:   initializing argument 1 of 'void optimizeTonalSequence(TonalSignal**, uint32_t)'
+  272 | void optimizeTonalSequence(TonalSignal** signals, uint32_t signal_count);
+      |                            ~~~~~~~~~~~~~~^~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino: At global scope:
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1206:45: error: expected ',' or '...' before 'template'
+ 1206 | bool activateVortexTemplate(VortexTemplate* template) {
+      |                                             ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino: In function 'bool activateVortexTemplate(VortexTemplate*)':
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1207:8: error: expected primary-expression before 'template'
+ 1207 |   if (!template || !template->nodes) {
+      |        ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1207:8: error: expected ')' before 'template'
+ 1207 |   if (!template || !template->nodes) {
+      |      ~ ^~~~~~~~
+      |        )
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1211:56: error: expected primary-expression before 'template'
+ 1211 |   Serial.printf("Activating vortex template %d: %s\n", template->id, template->name);
+      |                                                        ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1211:70: error: expected primary-expression before 'template'
+ 1211 |   Serial.printf("Activating vortex template %d: %s\n", template->id, template->name);
+      |                                                                      ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1214:26: error: expected primary-expression before 'template'
+ 1214 |   uint32_t total_nodes = template->tier_count * template->nodes_per_tier;
+      |                          ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1219:23: error: expected primary-expression before 'template'
+ 1219 |     active_nodes[i] = template->nodes[i];
+      |                       ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino: At global scope:
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1309:48: error: expected ',' or '...' before 'template'
+ 1309 | float calculateVortexCoherence(VortexTemplate* template) {
+      |                                                ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino: In function 'float calculateVortexCoherence(VortexTemplate*)':
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1310:8: error: expected primary-expression before 'template'
+ 1310 |   if (!template || !template->nodes) {
+      |        ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1310:8: error: expected ')' before 'template'
+ 1310 |   if (!template || !template->nodes) {
+      |      ~ ^~~~~~~~
+      |        )
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1314:26: error: expected primary-expression before 'template'
+ 1314 |   uint32_t total_nodes = template->tier_count * template->nodes_per_tier;
+      |                          ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1327:25: error: expected primary-expression before 'template'
+ 1327 |     VortexNode* node = &template->nodes[i];
+      |                         ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1348:25: error: expected primary-expression before 'template'
+ 1348 |     VortexNode* node = &template->nodes[i];
+      |                         ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1364:3: error: expected primary-expression before 'template'
+ 1364 |   template->coherence = coherence;
+      |   ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino: At global scope:
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1369:47: error: expected ',' or '...' before 'template'
+ 1369 | void populateHarmonicTemplate(VortexTemplate* template, bool use_tesla_nodes) {
+      |                                               ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino: In function 'void populateHarmonicTemplate(VortexTemplate*)':
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1370:8: error: expected primary-expression before 'template'
+ 1370 |   if (!template || !template->nodes) {
+      |        ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1370:8: error: expected ')' before 'template'
+ 1370 |   if (!template || !template->nodes) {
+      |      ~ ^~~~~~~~
+      |        )
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1374:58: error: expected primary-expression before 'template'
+ 1374 |   Serial.printf("Populating harmonic template %d: %s\n", template->id, template->name);
+      |                                                          ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1374:72: error: expected primary-expression before 'template'
+ 1374 |   Serial.printf("Populating harmonic template %d: %s\n", template->id, template->name);
+      |                                                                        ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1376:26: error: expected primary-expression before 'template'
+ 1376 |   uint32_t total_nodes = template->tier_count * template->nodes_per_tier;
+      |                          ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1380:25: error: expected primary-expression before 'template'
+ 1380 |     VortexNode* node = &template->nodes[i];
+      |                         ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1391:25: error: expected primary-expression before 'template'
+ 1391 |     VortexNode* node = &template->nodes[i];
+      |                         ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1398:29: error: expected primary-expression before 'template'
+ 1398 |       VortexNode* target = &template->nodes[j];
+      |                             ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1404:42: error: expected primary-expression before 'template'
+ 1404 |         if (pos_diff == 1 || pos_diff == template->nodes_per_tier - 1) {
+      |                                          ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1404:41: error: expected ')' before 'template'
+ 1404 |         if (pos_diff == 1 || pos_diff == template->nodes_per_tier - 1) {
+      |            ~                            ^~~~~~~~~
+      |                                         )
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1412:17: error: 'use_tesla_nodes' was not declared in this scope
+ 1412 |             if (use_tesla_nodes && node->is_tesla_node && target->is_tesla_node) {
+      |                 ^~~~~~~~~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1436:15: error: 'use_tesla_nodes' was not declared in this scope
+ 1436 |           if (use_tesla_nodes && node->is_tesla_node && target->is_tesla_node) {
+      |               ^~~~~~~~~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1452:7: error: 'use_tesla_nodes' was not declared in this scope
+ 1452 |   if (use_tesla_nodes) {
+      |       ^~~~~~~~~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1458:11: error: expected primary-expression before 'template'
+ 1458 |       if (template->nodes[i].is_tesla_node) {
+      |           ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1458:11: error: expected ')' before 'template'
+ 1458 |       if (template->nodes[i].is_tesla_node) {
+      |          ~^~~~~~~~
+      |           )
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1459:39: error: expected primary-expression before 'template'
+ 1459 |         tesla_nodes[tesla_count++] = &template->nodes[i];
+      |                                       ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1506:3: error: expected primary-expression before 'template'
+ 1506 |   template->coherence = calculateVortexCoherence(template);
+      |   ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1513:26: error: expected primary-expression before 'template'
+ 1513 |     total_connections += template->nodes[i].connection_count;
+      |                          ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1516:3: error: expected primary-expression before 'template'
+ 1516 |   template->resonance = total_connections / max_possible;
+      |   ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1519:16: error: expected primary-expression before 'template'
+ 1519 |                template->coherence, template->resonance);
+      |                ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1519:37: error: expected primary-expression before 'template'
+ 1519 |                template->coherence, template->resonance);
+      |                                     ^~~~~~~~
+D:\ESP32_Unified_System\ESP32_Unified_System.ino: In function 'bool sendPacket(uint8_t, uint8_t*, uint16_t)':
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1822:28: error: no matching function for call to 'min(uint16_t&, int)'
+ 1822 |     for (int i = 0; i < min(length, 16); i++) {
+      |                         ~~~^~~~~~~~~~~~
+In file included from C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/algorithm:61,
+                 from C:\Users\rarni\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.2.0\cores\esp32/Arduino.h:191,
+                 from D:\ESP32_Unified_System\ESP32_Unified_System.ino:28:
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algo.h:5695:5: note: candidate: 'template<class _Tp, class _Compare> constexpr _Tp std::min(initializer_list<_Tp>, _Compare)'
+ 5695 |     min(initializer_list<_Tp> __l, _Compare __comp)
+      |     ^~~
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algo.h:5695:5: note:   template argument deduction/substitution failed:
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1822:28: note:   mismatched types 'std::initializer_list<_Tp>' and 'short unsigned int'
+ 1822 |     for (int i = 0; i < min(length, 16); i++) {
+      |                         ~~~^~~~~~~~~~~~
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algo.h:5685:5: note: candidate: 'template<class _Tp> constexpr _Tp std::min(initializer_list<_Tp>)'
+ 5685 |     min(initializer_list<_Tp> __l)
+      |     ^~~
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algo.h:5685:5: note:   candidate expects 1 argument, 2 provided
+In file included from C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/bits/specfun.h:43,
+                 from C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/cmath:3898,
+                 from C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/math.h:36,
+                 from C:\Users\rarni\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.2.0\cores\esp32/esp32-hal.h:30,
+                 from C:\Users\rarni\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.2.0\cores\esp32/Arduino.h:45:
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algobase.h:281:5: note: candidate: 'template<class _Tp, class _Compare> constexpr const _Tp& std::min(const _Tp&, const _Tp&, _Compare)'
+  281 |     min(const _Tp& __a, const _Tp& __b, _Compare __comp)
+      |     ^~~
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algobase.h:281:5: note:   candidate expects 3 arguments, 2 provided
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algobase.h:233:5: note: candidate: 'template<class _Tp> constexpr const _Tp& std::min(const _Tp&, const _Tp&)'
+  233 |     min(const _Tp& __a, const _Tp& __b)
+      |     ^~~
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algobase.h:233:5: note:   template argument deduction/substitution failed:
+D:\ESP32_Unified_System\ESP32_Unified_System.ino:1822:28: note:   deduced conflicting types for parameter 'const _Tp' ('short unsigned int' and 'int')
+ 1822 |     for (int i = 0; i < min(length, 16); i++) {
+      |                         ~~~^~~~~~~~~~~~
+Multiple libraries were found for "SD.h"
+  Used: C:\Users\rarni\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.2.0\libraries\SD
+  Not used: C:\Users\rarni\AppData\Local\Arduino15\libraries\SD
+  Not used: C:\Users\rarni\Documents\Arduino\lib\libraries\SD
+exit status 1
+
+Compilation error: expected ',' or '...' before 'template'
