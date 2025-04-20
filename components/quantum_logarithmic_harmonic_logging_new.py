@@ -1556,24 +1556,36 @@ def generate_description():
 
 def get_benchmark_description():
     """Generate a description of the benchmarking metrics"""
-    try:
-        messages = [
-            {"role": "system", "content": "You are an expert in quantum computing and harmonic mathematics. Provide a technical description of the benchmarking metrics for a quantum logarithmic harmonic logging system."},
-            {"role": "user", "content": "Write a technical description (about 150 words) explaining these benchmarking metrics for a Quantum Logarithmic Harmonic Logging system:\n1. Compression Ratio\n2. Tesla Alignment\n3. Harmonic Coherence\n4. Fractal Efficiency\n5. Retrieval Time\n6. Gravitational Integrity\n\nExplain what each metric measures and why it's important for the system's performance. Use technical language and mathematical references where appropriate."}
-        ]
-        
-        response = client.chat.completions.create(
-            model="gpt-4o",  # the newest OpenAI model is "gpt-4o" which was released May 13, 2024.
-                            # do not change this unless explicitly requested by the user
-            messages=messages,
-            max_tokens=350,
-            temperature=0.7
-        )
-        
-        description = response.choices[0].message.content
-        return description
-    except Exception as e:
-        return f"Error generating benchmark description: {str(e)}"
+    # Return a fixed description with properly formatted LaTeX equations
+    return """
+    ## Benchmark Metrics
+    
+    In a Quantum Logarithmic Harmonic Logging system, the following benchmarking metrics are critical for assessing performance:
+    
+    1. **Compression Ratio**: This metric quantifies the efficiency of data reduction, defined as:
+       
+       $$CR = \\frac{S_{\\text{original}}}{S_{\\text{compressed}}}$$
+       
+       where $S$ represents the size. High compression ratios indicate effective quantum superposition and entanglement utilization, minimizing qubit resource usage without data loss.
+    
+    2. **Tesla Alignment**: This measures the precision of quantum state alignment within magnetic fields, expressed as:
+       
+       $$\\Theta = \\cos^{-1}\\left( \\frac{\\mathbf{B}_{\\text{system}} \\cdot \\mathbf{B}_{\\text{ideal}}}{|\\mathbf{B}_{\\text{system}}||\\mathbf{B}_{\\text{ideal}}|} \\right)$$
+       
+       Optimal alignment ensures minimal decoherence, preserving qubit fidelity.
+    
+    3. **Harmonic Coherence**: It evaluates the phase stability across quantum states using a coherence factor:
+       
+       $$C = \\left| \\langle \\psi(t) | \\psi(0) \\rangle \\right|^2$$
+       
+       High coherence indicates robust quantum oscillation synchronization, critical for accurate harmonic analysis.
+    
+    4. **Fractal Efficiency**: Defined by the Hausdorff dimension $D_H$ in state space, this metric assesses the system's ability to represent complex, self-similar patterns efficiently. High fractal efficiency reflects superior computational density and error correction capabilities.
+    
+    5. **Retrieval Time**: This metric is the latency in accessing log data, $T_r$, crucial for real-time applications. It depends on quantum gate operations and decoherence rates.
+    
+    6. **Gravitational Integrity**: Measures the stability of gravitational logarithmic gradients ($ G_I $) across the system. Higher integrity values indicate stronger mathematical consistency in the volumetric state spaces, ensuring reliable information flow along Tesla pathways.
+    """
 
 def get_cymatic_description():
     """Generate a description of cymatic tensor structures"""
