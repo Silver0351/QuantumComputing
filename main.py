@@ -652,7 +652,7 @@ def main():
         if st.sidebar.button("🔌 ESP32 Unified Implementation", key="nav_esp32_unified"):
             st.session_state.active_tab = "ESP32 Unified Implementation"
             st.sidebar.info("NEW! Unified ESP32 implementation with morse/binary hash method achieving 99% overhead reduction!")
-        # ESP32 AI Agent sidebar info removed
+        # ESP32 Unified Implementation added above
         if st.sidebar.button("🔭 Quantum Gravity", key="nav_quantum_gravity"):
             st.session_state.active_tab = "Quantum Gravity"
             st.sidebar.info("NEW! Explore the connection between quantum mechanics and gravity!")
@@ -902,7 +902,9 @@ def main():
             render_byzantine_network()
         elif st.session_state.active_tab == "Quantum Holographic":
             render_quantum_holographic_processing()
-        # ESP32 AI Agent tab rendering removed - will be replaced with new implementation
+        elif st.session_state.active_tab == "ESP32 Unified Implementation":
+            # Render the ESP32 Unified Implementation with morse/binary hash method
+            render_esp32_unified()
         elif st.session_state.active_tab == "Quantum Gravity":
             render_quantum_gravity()
         elif st.session_state.active_tab == "Quantum Topology Matrix":
