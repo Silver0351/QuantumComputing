@@ -97,10 +97,10 @@ from components.logarithmic_flux_monitor_tab import render_logarithmic_flux_moni
 from components.quantum_logarithmic_harmonic_logging_new import render_quantum_logarithmic_harmonic_logging  # Quantum Logarithmic Harmonic Logging
 from components.tesla_pattern_benchmark import render_tesla_pattern_benchmark  # Tesla Pattern (3,6,9) Performance Benchmark
 from components.polyphonic_calculus_bridge import render_polyphonic_calculus_bridge  # Polyphonic Calculus Notation Bridge component
-from components.binary_representation_optimization import create_optimized_binary_visualization, analyze_musical_binary_alignment  # Binary representation optimization
-from components.flux_tunneling_optimization import FluxTunnelingOptimizer, visualize_flux_tunneling  # Flux tunneling optimization
-from components.iterative_deep_optimization import IterativeDeepOptimizer, visualize_optimization_progress, create_optimization_summary  # Iterative deep optimization
-from components.temporal_trajectory_prediction import TemporalTrajectoryPredictor, visualize_trajectory_prediction, visualize_resonance_pathways  # Temporal trajectory prediction
+from components.binary_representation_optimization import BinaryRepresentationOptimizer, visualize_optimization_results  # Binary representation optimization
+from components.flux_tunneling_optimization import FluxTunnelingOptimizer, visualize_flux_tunneling_results, visualize_flux_tunneling  # Flux tunneling optimization
+from components.iterative_deep_optimization import IterativeDeepOptimizer, visualize_iterative_optimization_results, visualize_optimization_progress, create_optimization_summary  # Iterative deep optimization
+from components.temporal_trajectory_prediction import TemporalTrajectoryPredictor, visualize_trajectory_results, visualize_trajectory_prediction, visualize_resonance_pathways  # Temporal trajectory prediction
 from components.framework_optimization_dashboard import render_framework_optimization_dashboard  # Framework optimization dashboard
 
 
@@ -321,7 +321,10 @@ def render_home():
         if st.button("Explore Fractal DR9 Integration", key="home_fractal_dr9"):
             st.session_state.active_tab = "Fractal DR9 Integration"
     
-    with col2:
+    st.write("---")
+    
+    col1, col2 = st.columns(2)
+    with col1:
         st.info("### Holographic Origin Harmonics 🌟")
         st.write("""
         Advanced system optimization using Tesla's 369 patterns to create coherent energy channels
