@@ -270,9 +270,12 @@ def render_mathematical_framework():
     
     # Create multiple computational strings (polyphonic lines)
     # String 1 - Primary calculation path
+    # Calculate digital roots as individual integers, not as a list
+    digital_roots1 = [(i+1) % 9 or 9 for i in range(7)]
+    
     string1 = {
         "State Value": np.around(np.linspace(0, 1, 7), 2),
-        "Digital Root": [(i+1) % 9 or 9 for i in range(7)],
+        "Digital Root": digital_roots1,  # Now this is a list of integers
         "Note": notes,
         "Octave": octaves,
         "Duration": durations,
@@ -287,9 +290,12 @@ def render_mathematical_framework():
     durations2 = ["eighth", "quarter", "half", "triplet", "dotted", "whole", "sixteenth"]  # Different durations
     velocities2 = [50, 60, 75, 85, 40, 90, 65]  # Different velocities
     
+    # Calculate digital roots as individual integers for string 2
+    digital_roots2 = [(i+3) % 9 or 9 for i in range(7)]
+    
     string2 = {
         "State Value": np.around(np.linspace(0.2, 0.9, 7), 2),  # Offset range
-        "Digital Root": [(i+3) % 9 or 9 for i in range(7)],  # Offset digital roots
+        "Digital Root": digital_roots2,  # Also a list of integers
         "Note": notes2,
         "Octave": octaves2,
         "Duration": durations2,
@@ -463,7 +469,11 @@ def render_mathematical_framework():
             )
         
         # Highlight Tesla nodes (3,6,9) with star symbols
-        if digital_root in [3, 6, 9]:
+        # Ensure digital_root is handled as a single integer, not a list
+        digital_root_value = digital_root
+        
+        # Check if digital_root is a Tesla node (3, 6, or 9)
+        if digital_root_value in [3, 6, 9]:
             fig.add_trace(
                 go.Scatter(
                     x=[x_pos],
@@ -478,7 +488,7 @@ def render_mathematical_framework():
                     name=f"Tesla Node ({string_type})",
                     showlegend=(x_pos == 0) and (string_type == "Primary" or (string_type == "Secondary" and x_pos == 0.2)), 
                     hoverinfo="text",
-                    text=f"Tesla Node (Digital Root: {digital_root})<br>String: {string_type}"
+                    text=f"Tesla Node (Digital Root: {digital_root_value})<br>String: {string_type}"
                 )
             )
         
@@ -490,13 +500,18 @@ def render_mathematical_framework():
     primary_df = df[df['String'] == 'Primary'].sort_values('id').reset_index(drop=True)
     
     for i, row in primary_df.iterrows():
+        # Convert digital_root to integer if it's a list (safeguard)
+        digital_root_value = row['Digital Root']
+        if isinstance(digital_root_value, list):
+            digital_root_value = digital_root_value[0]  # Take the first element if it's a list
+            
         note_base, octave, y_pos = add_note_to_score(
             x_pos=i, 
             note=row['Note'], 
             octave=row['Octave'], 
             duration=row['Duration'], 
             velocity=row['Velocity'], 
-            digital_root=row['Digital Root'],
+            digital_root=digital_root_value,
             string_type='Primary'
         )
         
@@ -527,13 +542,19 @@ def render_mathematical_framework():
     for i, row in secondary_df.iterrows():
         # Add small x-offset to position secondary string notes slightly to the right
         x_offset = 0.2
+        
+        # Convert digital_root to integer if it's a list (safeguard)
+        digital_root_value = row['Digital Root']
+        if isinstance(digital_root_value, list):
+            digital_root_value = digital_root_value[0]  # Take the first element if it's a list
+            
         note_base, octave, y_pos = add_note_to_score(
             x_pos=i+x_offset,  # Offset to create visual distinction 
             note=row['Note'], 
             octave=row['Octave'], 
             duration=row['Duration'], 
             velocity=row['Velocity'], 
-            digital_root=row['Digital Root'],
+            digital_root=digital_root_value,
             string_type='Secondary'
         )
         
