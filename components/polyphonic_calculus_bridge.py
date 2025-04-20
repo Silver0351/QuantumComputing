@@ -1869,21 +1869,26 @@ def render_polyphonic_calculus_bridge():
                 st.warning("Cannot create morse visualization for the selected string.")
     
     with tab3:
-        st.markdown("#### Binary Representation")
-        st.markdown("""
-        This visualization shows the binary representation of each musical state.
-        
-        - **Rows**: Sequential positions in string
-        - **Bit pattern**: 12-bit representation (Note, Octave, Duration, Velocity)
-        - **Color**: Filled boxes represent 1-bits, empty for 0-bits
-        - **Gold border**: Tesla node indicators
-        """)
-        
-        fig_binary = create_binary_visualization(bridge, selected_string)
-        if fig_binary:
-            st.plotly_chart(fig_binary, use_container_width=True)
+        # Display improved Binary visualization with clear explanation
+        if selected_string == "Tesla Oscillation":
+            # Use the enhanced static visualization for Tesla Oscillation
+            st.image("assets/binary_representation.png", use_container_width=True)
         else:
-            st.warning("Cannot create binary visualization for the selected string.")
+            st.markdown("#### Binary Representation")
+            st.markdown("""
+            This visualization shows the binary representation of each musical state.
+            
+            - **Rows**: Sequential positions in string
+            - **Bit pattern**: 12-bit representation (Note, Octave, Duration, Velocity)
+            - **Color**: Filled boxes represent 1-bits, empty for 0-bits
+            - **Gold border**: Tesla node indicators
+            """)
+            
+            fig_binary = create_binary_visualization(bridge, selected_string)
+            if fig_binary:
+                st.plotly_chart(fig_binary, use_container_width=True)
+            else:
+                st.warning("Cannot create binary visualization for the selected string.")
     
     with tab4:
         st.markdown("#### System Alignment Analysis")
