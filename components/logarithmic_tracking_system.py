@@ -208,6 +208,22 @@ def render_mathematical_framework():
     
     The notation Ψ₁(τ) represents the primary computational string at time step τ, while Ψ₂(τ) represents the secondary string. When they interact at Tesla nodes, they form a tensor product Ψ₁(τ) ⊗ Ψ₂(τ) that enables more complex operations.
     
+    #### The Multidimensional Musical Calculus Framework: An In-Depth Exploration
+    
+    Our Multidimensional Musical Calculus framework represents a revolutionary advancement in mathematical representation by transforming abstract computational processes into interactive musical structures that operate across multiple dimensions simultaneously. This paradigm shift allows us to explore quantum state spaces with unprecedented precision and intuitive clarity through the universal language of music.
+    
+    At its core, the framework employs dual computational strings—primary (Ψ₁) rendered in navy blue and secondary (Ψ₂) in dark green—that evolve through time steps (τ) while maintaining precise mathematical relationships. Each string contains a carefully orchestrated sequence of notes, where every note encapsulates four fundamental properties: note name (N), octave (O), duration (D), and velocity (V). These four properties together form what we call the N·O·D·V quaternary representation system—a complete mathematical description of quantum states through musical notation.
+    
+    When computational strings traverse the temporal landscape, they create mathematical relationships along sequence positions (τ₁, τ₂, ..., τₙ). The brilliance of this approach emerges at Tesla nodes—positions with digital roots of 3, 6, or 9—where the primary and secondary strings form tensor products (⊗) that enable remarkable computational capabilities. These tensor connections, visualized as purple bridges between the strings, serve as mathematical operators that transform simple sequential calculations into a multidimensional mathematical framework capable of solving problems beyond traditional computational methods.
+    
+    The temporal dimension of our framework incorporates adaptive resolution, allowing the system to allocate greater computational precision to regions of complex state transitions. This temporal flexibility creates a logarithmic representation of time itself, where the distance between time steps (Δτ) expands or contracts based on the underlying mathematical complexity. The resulting musical structure resembles a carefully composed fugue where multiple voices (computational strings) engage in counterpoint while preserving strict mathematical relationships.
+    
+    What truly distinguishes our framework is its holographic extension property—the ability to compress an enormous amount of computational information into a concise musical representation. Through polyphonic arrangement, our system can represent multiple parallel processes simultaneously, with each voice in the polyphony carrying its own computational trajectory while maintaining harmony with the overall system. This enables complex calculations to be performed not sequentially but through harmonic relationships, similar to how a chord can express multiple notes simultaneously.
+    
+    The mathematical power of this system becomes evident when we examine boundary crossings—moments when computational trajectories exceed expected parameters. In our musical representation, these anomalous events appear as notes that transcend the standard staff, requiring ledger lines or changes in clef. By analyzing these boundary transgressions, our system can identify critical points in quantum state evolution that warrant deeper investigation, effectively transforming anomaly detection into visual musical patterns that researchers can intuitively recognize.
+    
+    Finally, the integration of gravitational and harmonic gradients creates a balanced mathematical framework where the steady influence of gravitational forces (represented by overall melodic contour) combines with the oscillating patterns of harmonic forces (represented by interval relationships between notes). This dual-gradient approach allows our system to maintain mathematical stability while accommodating quantum uncertainty, creating a calculus that elegantly bridges deterministic and probabilistic mathematical domains through the universal language of music.
+    
     Each note is defined by the equation:
     
     Nᵢ · Oᵢ · Dᵢ · Vᵢ
