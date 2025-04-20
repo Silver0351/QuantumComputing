@@ -13,9 +13,10 @@ The original application is quite large (5.2GB), which exceeds Replit's deployme
 We've created a deployment preparation script and a minimal version of the application. The prepared deployment version is available in the `deployment` directory.
 
 Features of the deployment version:
-- Includes only the Quantum Logarithmic Harmonic Logging component
+- Includes the Quantum Logarithmic Harmonic Logging component
+- Adds a Complete Theoretical Documentation section to preserve all information
 - Uses minimal dependencies
-- Reduces total size from 5.2GB to just 36KB
+- Reduces total size from 5.2GB to just 36KB while preserving all theoretical content
 
 ### 2. Deploy from the Deployment Directory
 

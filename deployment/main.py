@@ -10,10 +10,15 @@ st.set_page_config(
 
 # Import minimal components
 from components.quantum_logarithmic_harmonic_logging_simple import render_quantum_logarithmic_harmonic_logging
+from components.information_preservation import render_information_preservation
 
 # Initialize session state if needed
 if 'active_tab' not in st.session_state:
     st.session_state.active_tab = 'Home'
+if 'build_version' not in st.session_state:
+    st.session_state.build_version = "7.2.0"
+if 'build_date' not in st.session_state:
+    st.session_state.build_date = "April 20, 2025"
 
 def render_home():
     """Render simplified home tab content"""
@@ -59,10 +64,12 @@ def render_tabs():
             st.session_state.active_tab = "Home"
         if st.button("📊 Quantum Logarithmic Harmonic Logging", key="btn_Logging", use_container_width=True):
             st.session_state.active_tab = "Quantum Logarithmic Harmonic Logging"
+        if st.button("📚 Complete Theoretical Documentation", key="btn_Docs", use_container_width=True):
+            st.session_state.active_tab = "Complete Documentation"
         
         # Display build information
         st.write("---")
-        st.caption("Version 7.2.0 | April 20, 2025")
+        st.caption(f"Version {st.session_state.build_version} | {st.session_state.build_date}")
         st.caption("© 2025 Quantum Harmonic Symphony")
     
     # Display selected tab content
@@ -70,6 +77,8 @@ def render_tabs():
         render_home()
     elif st.session_state.active_tab == "Quantum Logarithmic Harmonic Logging":
         render_quantum_logarithmic_harmonic_logging()
+    elif st.session_state.active_tab == "Complete Documentation":
+        render_information_preservation()
 
 if __name__ == "__main__":
     render_tabs()
