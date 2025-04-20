@@ -663,12 +663,20 @@ def render_adaptive_temporal_resolution():
     Our adaptive temporal resolution system dynamically adjusts time step size based on gradient flux,
     providing higher resolution in complex transition areas and lower resolution in stable regions.
     
-    This approach:
+    ### New Features: Logarithmic Trajectory & Velocity Tracking
+    
+    We now logarithmically track trajectory and velocity variables that are tied to both harmonic and 
+    gravitational gradients. The system detects boundary crossings when trajectories and velocities fall outside 
+    timestep intervals, providing a more precise representation of the quantum system.
+    
+    This advanced approach:
     
     1. **Enhances Accuracy** - Places temporal focus where it's most needed
     2. **Improves Efficiency** - Reduces computational overhead in stable regions
     3. **Detects Anomalies** - Identifies harmonic disruptions and trajectory bifurcations
     4. **Preserves Tesla Node Integrity** - Maintains special properties of 3,6,9 positions
+    5. **Visualizes Trajectories** - 3D visualization of trajectory paths with velocity as color
+    6. **Maps Phase Space** - Shows logarithmic relationship between harmonic and gravitational gradients
     """)
     
     # Create tabs for simulation controls, results, and visualization
@@ -770,6 +778,59 @@ def render_adaptive_temporal_resolution():
                         for t, count in type_counts.items():
                             st.write(f"- {t.replace('_', ' ').title()}: {count}")
             
+            # Display boundary crossing information if available
+            if ('boundary_crossing_counts' in results['adaptive'] and 
+                any(results['adaptive']['boundary_crossing_counts'])):
+                
+                st.subheader("Boundary Crossing Analysis")
+                
+                # Count total boundary crossings
+                total_crossings = sum(results['adaptive']['boundary_crossing_counts'])
+                st.info(f"Detected {total_crossings} boundary crossings during simulation.")
+                
+                # Calculate average severity
+                if total_crossings > 0:
+                    severities = [s for s in results['adaptive']['boundary_crossing_severities'] if s > 0]
+                    avg_severity = sum(severities) / len(severities) if severities else 0
+                    max_severity = max(severities) if severities else 0
+                    
+                    col1, col2 = st.columns(2)
+                    with col1:
+                        st.metric("Average Crossing Severity", f"{avg_severity:.2f}")
+                    with col2:
+                        st.metric("Maximum Crossing Severity", f"{max_severity:.2f}")
+                
+                # Check for Tesla node crossings
+                tesla_crossings = []
+                for i, count in enumerate(results['adaptive']['boundary_crossing_counts']):
+                    if count > 0 and i < len(results['adaptive']['boundary_crossing_locations']):
+                        locations = results['adaptive']['boundary_crossing_locations'][i]
+                        for loc in locations:
+                            if isinstance(loc, tuple) and len(loc) == 2:
+                                i, j = loc
+                                dr = 1 + ((i*j - 1) % 9) if i*j > 0 else 0
+                                if dr in [3, 6, 9]:
+                                    tesla_crossings.append(loc)
+                
+                if tesla_crossings:
+                    st.success(f"Found {len(tesla_crossings)} boundary crossings at Tesla nodes (3,6,9).")
+                    
+                    # Show average harmonic-gravitational ratio
+                    if 'harmonic_gravitational_ratios' in results['adaptive']:
+                        ratios = results['adaptive']['harmonic_gravitational_ratios']
+                        if ratios:
+                            avg_ratio = sum(ratios) / len(ratios)
+                            st.metric("Average Harmonic/Gravitational Ratio", f"{avg_ratio:.4f}", 
+                                    help="Ratio of harmonic gradient magnitude to gravitational gradient magnitude")
+                            
+                    # Show Tesla node interaction strength
+                    if 'tesla_interaction_strengths' in results['adaptive']:
+                        strengths = results['adaptive']['tesla_interaction_strengths']
+                        if strengths:
+                            avg_strength = sum(strengths) / len(strengths)
+                            st.metric("Average Tesla Node Interaction Strength", f"{avg_strength:.4f}",
+                                    help="Ratio of energy at Tesla nodes (3,6,9) compared to other positions")
+            
             # Display comprehensive visualizations
             st.subheader("Visualization Results")
             
@@ -782,13 +843,16 @@ def render_adaptive_temporal_resolution():
                 1. **Convergence Comparison** - Shows how quickly each approach converges to the target state
                 2. **Time Step Adaptation** - Shows how time steps are adjusted based on gradient flux
                 3. **Gradient Flux Magnitude** - Shows the complexity of transitions over time
-                4. **Anomaly Detection** - Shows when anomalies occur in relation to flux spikes
+                4. **Boundary Crossing Detection** - Identifies when trajectories cross timestep boundaries
                 5. **State Evolution** - Shows how the state evolves in each approach
-                6. **Anomaly Types & Severity** - Analyzes detected anomalies by type and severity
-                7. **Harmonic Pattern Analysis** - Shows frequency domain evolution over time
+                6. **Harmonic-Gravitational Gradient** - Analyzes the relationship between harmonic and gravitational forces
+                7. **Tesla Node Interactions** - Shows how positions with digital roots 3,6,9 influence energy flow
+                8. **Trajectory & Velocity Analysis** - 3D visualization of trajectory paths with velocity as color
+                9. **Logarithmic Phase Space** - Shows the relationship between harmonic and gravitational gradients
                 
-                Note how the adaptive approach responds to complexity by adjusting resolution,
-                while maintaining and often improving overall accuracy and efficiency.
+                The new visualizations reveal how the adaptive approach logarithmically tracks trajectories and velocities
+                tied to both harmonic and gravitational gradients, creating a more precise representation of the quantum system.
+                Boundary crossings serve as indicators of potential anomalies, providing insights into energy flow optimization.
                 """)
             else:
                 st.warning("Visualization data not available.")
