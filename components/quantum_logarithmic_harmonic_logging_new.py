@@ -1645,9 +1645,11 @@ def render_quantum_logarithmic_harmonic_logging():
         # Display diagrams and descriptions
         with col1:
             st.markdown("### Harmonic Grid Analysis")
-            # Display the Harmonic Grid image
-            if HARMONIC_GRID_IMAGE:
-                st.image(f"data:image/png;base64,{HARMONIC_GRID_IMAGE}", use_container_width=True)
+            # Display the Harmonic Grid image from file
+            try:
+                st.image("assets/images/harmonic_grid.png", use_container_width=True)
+            except Exception as e:
+                st.error(f"Could not load Harmonic Grid image: {str(e)}")
             st.markdown("""
             The harmonic grid represents a multidimensional analysis of information flow through interconnected nodes. 
             The left diagram shows a star-like structure where key tonal centers (labeled A-G#) form pathways for information 
@@ -1666,9 +1668,11 @@ def render_quantum_logarithmic_harmonic_logging():
         
         with col2:
             st.markdown("### Tetrahelix Fractal Structure")
-            # Display the Tetrahelix image
-            if TETRAHELIX_IMAGE:
-                st.image(f"data:image/png;base64,{TETRAHELIX_IMAGE}", use_container_width=True)
+            # Display the Tetrahelix image from file
+            try:
+                st.image("assets/images/tetrahelix.png", use_container_width=True)
+            except Exception as e:
+                st.error(f"Could not load Tetrahelix image: {str(e)}")
             st.markdown("""
             The tetrahelix represents a recursive fractal structure that allows our system to map information across 
             multiple dimensions. Key properties include:
@@ -1691,9 +1695,11 @@ def render_quantum_logarithmic_harmonic_logging():
         
         with col3:
             st.markdown("### 12-Tone Harmonic System")
-            # Display the 12-Tone Harmonic System image
-            if TONE_HARMONIC_IMAGE:
-                st.image(f"data:image/png;base64,{TONE_HARMONIC_IMAGE}", use_container_width=True)
+            # Display the 12-Tone Harmonic System image from file
+            try:
+                st.image("assets/images/tone_system.png", use_container_width=True)
+            except Exception as e:
+                st.error(f"Could not load 12-Tone Harmonic System image: {str(e)}")
             st.markdown("""
             The 12-tone music system reveals the tritone duality that forms the foundation of our harmonic logging approach:
             
