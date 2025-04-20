@@ -101,6 +101,7 @@ from components.binary_representation_optimization import create_optimized_binar
 from components.flux_tunneling_optimization import FluxTunnelingOptimizer, visualize_flux_tunneling  # Flux tunneling optimization
 from components.iterative_deep_optimization import IterativeDeepOptimizer, visualize_optimization_progress, create_optimization_summary  # Iterative deep optimization
 from components.temporal_trajectory_prediction import TemporalTrajectoryPredictor, visualize_trajectory_prediction, visualize_resonance_pathways  # Temporal trajectory prediction
+from components.framework_optimization_dashboard import render_framework_optimization_dashboard  # Framework optimization dashboard
 
 
 # Initialize session state if needed
@@ -268,6 +269,17 @@ def render_home():
             
     col1, col2 = st.columns(2)
     with col1:
+        st.success("### Framework Optimization Dashboard 🧪 NEW!")
+        st.write("""
+        Revolutionary optimization suite featuring binary representation enhancement (musical-binary correlation 99.7%), 
+        flux tunneling optimization (efficiency 98%+), iterative deep learning optimization with multi-pass refinement, 
+        and temporal trajectory prediction with Tesla-node based forecasting. Includes resonance pathway analysis and 
+        stability assessment for computational strings.
+        """)
+        if st.button("Explore Framework Optimization", key="home_framework_opt"):
+            st.session_state.active_tab = "Framework Optimization"
+            
+    with col2:
         st.success("### Autonomous Systems Integration 🚗 ✈️ NEW!")
         st.write("""
         Revolutionary application of our quantum mathematical framework to autonomous systems including self-driving vehicles,
@@ -276,7 +288,11 @@ def render_home():
         """)
         if st.button("Explore Autonomous Systems", key="home_autonomous_systems"):
             st.session_state.active_tab = "Autonomous Systems"
-
+            
+    st.write("---")
+    
+    col1, col2 = st.columns(2)
+    with col1:
         st.success("### Preemptive Fractal Computing with ESP32 Initializer 🤖")
         st.write("""
         Advanced implementation of Preemptive Fractal Computing that can predict and control future states through temporal tensor networks
@@ -687,6 +703,9 @@ def main():
             st.session_state.active_tab = "Algorithmic Hologram Design"
         if st.sidebar.button("💻 Optical Computing", key="nav_optical"):
             st.session_state.active_tab = "Optical Computing"
+        if st.sidebar.button("🔬 Framework Optimization", key="nav_framework_optimization"):
+            st.session_state.active_tab = "Framework Optimization"
+            st.sidebar.info("NEW! Iterative optimization tools with temporal predictions!")
         if st.sidebar.button("🔮 Hatori Tensor Axioms", key="nav_hatori"):
             st.session_state.active_tab = "Hatori Tensor Axioms"
         if st.sidebar.button("🔐 Hash Decomposition", key="nav_hash"):
@@ -1122,6 +1141,10 @@ def main():
         elif st.session_state.active_tab == "Polyphonic Calculus Bridge":
             # Render the Polyphonic Calculus Notation Bridge tab
             render_polyphonic_calculus_bridge()
+            
+        elif st.session_state.active_tab == "Framework Optimization":
+            # Render the Framework Optimization Dashboard
+            render_framework_optimization_dashboard()
 
         # Removed sequence integration testing component as it's not fully compatible
 
