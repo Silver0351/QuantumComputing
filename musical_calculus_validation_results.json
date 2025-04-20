@@ -1,0 +1,19 @@
+{
+  "primary_length": 100,
+  "primary_tesla_count": 0,
+  "secondary_length": 100,
+  "secondary_tesla_count": 0,
+  "combined_length": 100,
+  "combined_tesla_count": 0,
+  "tesla_alignment_percentage": 0,
+  "template_efficiency": 99.0,
+  "examples": {
+    "primary_first_state": "C6 (whole, v=1)",
+    "secondary_first_state": "C6 (whole, v=1)",
+    "combined_first_state": "C4 (whole, v=1)",
+    "primary_tesla_node": "None",
+    "secondary_tesla_node": "None",
+    "combined_tesla_node": "None"
+  },
+  "binary_morse_pattern": "-.-. . -... -.-. ."
+}
