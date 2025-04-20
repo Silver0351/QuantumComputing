@@ -83,6 +83,11 @@ def note_to_color(note, octave, min_octave=0, max_octave=8):
     """
     base_color = NOTE_COLORS[note]
     
+    # Ensure inputs are integers
+    octave = int(octave)
+    min_octave = int(min_octave)
+    max_octave = int(max_octave)
+    
     # Normalize the octave to a brightness factor (0.0 to 1.0)
     # Using a logarithmic scale for brightness to match audio perception
     if max_octave > min_octave:
@@ -145,7 +150,15 @@ def frequency_to_note(freq):
     return NOTES[note_index], octave
 
 def state_to_musical_pattern(state, dimensions):
-    """Convert a state matrix to a musical pattern representation."""
+    """
+    Convert a state matrix to a musical pattern representation with logarithmic
+    color mapping that aligns with audio characteristics.
+    
+    This creates a unified multi-sensory representation where:
+    - Notes map to specific hues based on their frequency position
+    - Octaves map to brightness levels
+    - Both follow logarithmic scales matching human perception
+    """
     # Scale state values to frequency range (20Hz to 20,000Hz, log scale)
     min_log_freq = math.log(20)
     max_log_freq = math.log(20000)
@@ -154,25 +167,45 @@ def state_to_musical_pattern(state, dimensions):
     notes = np.empty((dimensions, dimensions), dtype=object)
     octaves = np.zeros((dimensions, dimensions), dtype=int)
     colors = np.empty((dimensions, dimensions), dtype=object)
+    frequencies = np.zeros((dimensions, dimensions))
     
+    # Find min and max octaves for normalization in color mapping
+    min_octave = float('inf')
+    max_octave = float('-inf')
+    
+    # First pass: determine frequency range
     for i in range(dimensions):
         for j in range(dimensions):
             # Convert value to frequency (log scale)
             log_freq = min_log_freq + state[i, j] * (max_log_freq - min_log_freq)
             freq = math.exp(log_freq)
+            frequencies[i, j] = freq
             
             # Convert frequency to nearest note
             note, octave = frequency_to_note(freq)
             
+            # Track min and max octaves
+            min_octave = min(min_octave, octave)
+            max_octave = max(max_octave, octave)
+    
+    # Second pass: assign colors with normalized brightness
+    for i in range(dimensions):
+        for j in range(dimensions):
+            # Convert frequency to nearest note
+            note, octave = frequency_to_note(frequencies[i, j])
+            
             # Store note and octave
             notes[i, j] = note
             octaves[i, j] = octave
-            colors[i, j] = NOTE_COLORS[note]
+            
+            # Apply logarithmic color mapping based on note and octave
+            colors[i, j] = note_to_color(note, octave, min_octave, max_octave)
     
     return {
         'notes': notes,
         'octaves': octaves,
-        'colors': colors
+        'colors': colors,
+        'frequencies': frequencies
     }
 
 class HarmonicGradientSimulator:
@@ -759,13 +792,15 @@ class HarmonicGradientSimulator:
         
     def visualize_musical_notation(self, state_idx=-1):
         """
-        Visualize the musical notation representation of a state.
+        Visualize the musical notation representation of a state using the
+        logarithmically aligned color-to-audio mapping.
         
         Args:
             state_idx: Index of the state to visualize (-1 for the most recent state)
         
         Returns:
-            Plotly figure with musical notation visualization
+            Plotly figure with musical notation visualization that shows flowing,
+            gradient-based representation similar to the reference image.
         """
         if not self.enable_musical_mapping or not self.history['musical_patterns']:
             return None
@@ -783,10 +818,208 @@ class HarmonicGradientSimulator:
         octaves = musical_pattern['octaves']
         colors = musical_pattern['colors']
         
-        # Create a figure with two subplots: notes and octaves
-        fig = make_subplots(
+        # Create a main figure for artistic representation
+        fig = go.Figure()
+        
+        # Create flowing paths connecting similar notes - musical flow lines
+        # Group by note to create flowing lines of musical elements
+        for note in NOTES:
+            note_positions = []
+            
+            # Find all positions of this note
+            for i in range(self.dimensions):
+                for j in range(self.dimensions):
+                    if notes[i, j] == note:
+                        # Store position, octave and frequency for sorting
+                        try:
+                            frequency = musical_pattern['frequencies'][i, j]
+                            note_positions.append((j, i, octaves[i, j], frequency))
+                        except:
+                            # If frequencies not available, just use position and octave
+                            note_positions.append((j, i, octaves[i, j], 0))
+            
+            # Sort by octave to connect notes in a flowing path from low to high frequency
+            note_positions.sort(key=lambda pos: pos[2])
+            
+            if len(note_positions) >= 2:
+                # Extract x and y coordinates for the path
+                xs = [pos[0] for pos in note_positions]
+                ys = [pos[1] for pos in note_positions]
+                
+                # Get the base color for this note
+                base_color = NOTE_COLORS[note]
+                
+                # Create a smooth curved path using cubic interpolation
+                try:
+                    if len(xs) > 2:
+                        # Generate smooth path with more points
+                        x_new = np.linspace(min(xs), max(xs), 50)
+                        
+                        # Try cubic spline if enough points
+                        try:
+                            from scipy.interpolate import CubicSpline
+                            cs = CubicSpline(xs, ys)
+                            y_new = cs(x_new)
+                        except:
+                            # Fallback to simpler interpolation
+                            from scipy.interpolate import interp1d
+                            f = interp1d(xs, ys, kind='quadratic', fill_value='extrapolate')
+                            y_new = f(x_new)
+                        
+                        # Add flowing curved path
+                        fig.add_trace(go.Scatter(
+                            x=x_new,
+                            y=y_new,
+                            mode='lines',
+                            line=dict(
+                                color=base_color,
+                                width=5,
+                                shape='spline'
+                            ),
+                            opacity=0.7,
+                            showlegend=False,
+                            hoverinfo='none'
+                        ))
+                        
+                        # Add glow effect with wider transparent line
+                        fig.add_trace(go.Scatter(
+                            x=x_new,
+                            y=y_new,
+                            mode='lines',
+                            line=dict(
+                                color=base_color,
+                                width=12,
+                                shape='spline'
+                            ),
+                            opacity=0.3,
+                            showlegend=False,
+                            hoverinfo='none'
+                        ))
+                    else:
+                        # For just 2 points, draw a simple line
+                        fig.add_trace(go.Scatter(
+                            x=xs,
+                            y=ys,
+                            mode='lines',
+                            line=dict(
+                                color=base_color,
+                                width=4
+                            ),
+                            opacity=0.7,
+                            showlegend=False,
+                            hoverinfo='none'
+                        ))
+                except Exception as e:
+                    # Skip if there's an error in curve generation
+                    pass
+                    
+                # Add musical note markers at each position
+                for pos in note_positions:
+                    x, y, octave, _ = pos
+                    # Use actual logarithmically mapped color for the specific note and octave
+                    cell_color = colors[y, x]
+                    
+                    # Add colored note marker
+                    fig.add_trace(go.Scatter(
+                        x=[x],
+                        y=[y],
+                        mode='markers+text',
+                        marker=dict(
+                            color=cell_color,
+                            size=15,
+                            line=dict(
+                                color='rgba(0,0,0,0.2)',
+                                width=1
+                            )
+                        ),
+                        text=f"{note}{octave}",
+                        textfont=dict(
+                            color='white' if sum(int(cell_color[i:i+2], 16) for i in (1,3,5)) < 384 else 'black',
+                            size=9
+                        ),
+                        showlegend=False,
+                        hoverinfo='text',
+                        hovertext=f"Note: {note}{octave}"
+                    ))
+                    
+                    # Add musical symbol
+                    symbol = '♪' if octave % 2 == 0 else '♫'
+                    fig.add_trace(go.Scatter(
+                        x=[x + 0.3],
+                        y=[y + 0.3],
+                        mode='text',
+                        text=symbol,
+                        textfont=dict(
+                            color=cell_color,
+                            size=14
+                        ),
+                        showlegend=False,
+                        hoverinfo='none'
+                    ))
+        
+        # Add a circular boundary effect to resemble a musical staff
+        theta = np.linspace(0, 2*np.pi, 100)
+        radius = self.dimensions * 0.6
+        center_x = (self.dimensions - 1) / 2
+        center_y = (self.dimensions - 1) / 2
+        
+        # Add concentric circles like a musical staff or record
+        for r_factor in [1.0, 0.92, 0.84, 0.76, 0.68]:
+            r = radius * r_factor
+            x_circle = r * np.cos(theta) + center_x
+            y_circle = r * np.sin(theta) + center_y
+            
+            fig.add_trace(go.Scatter(
+                x=x_circle,
+                y=y_circle,
+                mode='lines',
+                line=dict(color='rgba(30,30,30,0.3)', width=1),
+                fill=None,
+                showlegend=False,
+                hoverinfo='none'
+            ))
+        
+        # Add a treble clef symbol for musical context
+        fig.add_trace(go.Scatter(
+            x=[center_x - radius * 0.4],
+            y=[center_y],
+            mode='text',
+            text='𝄞',  # Treble clef symbol
+            textfont=dict(
+                color='rgba(0,0,0,0.5)',
+                size=40
+            ),
+            showlegend=False,
+            hoverinfo='none'
+        ))
+        
+        # Update layout for artistic representation
+        fig.update_layout(
+            title=f"Quantum Harmonic Symphony (Iteration {state_idx})",
+            xaxis=dict(
+                range=[-1, self.dimensions], 
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False
+            ),
+            yaxis=dict(
+                range=[-1, self.dimensions], 
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False,
+                scaleanchor="x",
+                scaleratio=1
+            ),
+            plot_bgcolor='rgba(240,240,250,1)',
+            margin=dict(l=20, r=20, t=50, b=20),
+            height=600,
+            width=600
+        )
+        
+        # Create a secondary technical figure to show the actual data
+        tech_fig = make_subplots(
             rows=1, cols=2,
-            subplot_titles=["Notes", "Octaves"],
+            subplot_titles=["Notes by Position", "Octaves by Position"],
             specs=[[{"type": "heatmap"}, {"type": "heatmap"}]]
         )
         
@@ -799,7 +1032,7 @@ class HarmonicGradientSimulator:
             note_text.append(note_row)
         
         # Notes heatmap with custom colors
-        fig.add_trace(
+        tech_fig.add_trace(
             go.Heatmap(
                 z=octaves, 
                 text=note_text,
@@ -811,7 +1044,7 @@ class HarmonicGradientSimulator:
         )
         
         # Octaves heatmap
-        fig.add_trace(
+        tech_fig.add_trace(
             go.Heatmap(
                 z=octaves,
                 showscale=True,
@@ -821,12 +1054,14 @@ class HarmonicGradientSimulator:
             row=1, col=2
         )
         
-        # Update layout
-        fig.update_layout(
-            height=500, width=900,
-            title_text=f"Musical Notation Mapping (Iteration {state_idx})"
+        # Update layout for technical view
+        tech_fig.update_layout(
+            height=300, width=700,
+            title_text="Technical Notation View"
         )
         
+        # Return the artistic figure as the primary visualization
+        # The technical figure can be used separately if needed
         return fig
         
     def visualize_tunneling_event(self, event_idx):
