@@ -1361,23 +1361,23 @@ float calculateVortexCoherence(VortexTemplate* tmpl) {
   float coherence = (avg_energy * 0.3f) + (tesla_ratio * 0.5f) + (avg_strength * 0.2f);
   
   // Update template coherence
-  template->coherence = coherence;
+  tmpl->coherence = coherence;
   
   return coherence;
 }
 
-void populateHarmonicTemplate(VortexTemplate* template, bool use_tesla_nodes) {
-  if (!template || !template->nodes) {
+void populateHarmonicTemplate(VortexTemplate* tmpl, bool use_tesla_nodes) {
+  if (!tmpl || !tmpl->nodes) {
     return;
   }
   
-  Serial.printf("Populating harmonic template %d: %s\n", template->id, template->name);
+  Serial.printf("Populating harmonic template %d: %s\n", tmpl->id, tmpl->name);
   
-  uint32_t total_nodes = template->tier_count * template->nodes_per_tier;
+  uint32_t total_nodes = tmpl->tier_count * tmpl->nodes_per_tier;
   
   // Initialize energy and connection structure
   for (uint32_t i = 0; i < total_nodes; i++) {
-    VortexNode* node = &template->nodes[i];
+    VortexNode* node = &tmpl->nodes[i];
     
     // Reset energy to standard level
     node->energy = 0.5f;
@@ -1388,20 +1388,20 @@ void populateHarmonicTemplate(VortexTemplate* template, bool use_tesla_nodes) {
   
   // Create logical connections between nodes
   for (uint32_t i = 0; i < total_nodes; i++) {
-    VortexNode* node = &template->nodes[i];
+    VortexNode* node = &tmpl->nodes[i];
     
     // Connect to nodes in the same tier
     for (uint32_t j = 0; j < total_nodes; j++) {
       // Don't connect to self
       if (i == j) continue;
       
-      VortexNode* target = &template->nodes[j];
+      VortexNode* target = &tmpl->nodes[j];
       
       // Connect to adjacent nodes in same tier
       if (node->tier == target->tier) {
         // Connect to adjacent positions (wrapping around)
         int pos_diff = abs((int)node->position - (int)target->position);
-        if (pos_diff == 1 || pos_diff == template->nodes_per_tier - 1) {
+        if (pos_diff == 1 || pos_diff == tmpl->nodes_per_tier - 1) {
           // Add connection if there's room
           if (node->connection_count < 6) {
             node->connections[node->connection_count] = target->id;
@@ -1455,8 +1455,8 @@ void populateHarmonicTemplate(VortexTemplate* template, bool use_tesla_nodes) {
     uint32_t tesla_count = 0;
     
     for (uint32_t i = 0; i < total_nodes; i++) {
-      if (template->nodes[i].is_tesla_node) {
-        tesla_nodes[tesla_count++] = &template->nodes[i];
+      if (tmpl->nodes[i].is_tesla_node) {
+        tesla_nodes[tesla_count++] = &tmpl->nodes[i];
       }
     }
     
@@ -1503,20 +1503,20 @@ void populateHarmonicTemplate(VortexTemplate* template, bool use_tesla_nodes) {
   }
   
   // Calculate template coherence after population
-  template->coherence = calculateVortexCoherence(template);
+  tmpl->coherence = calculateVortexCoherence(tmpl);
   
   // Calculate template resonance based on connectivity
   float total_connections = 0;
   float max_possible = total_nodes * 6;  // Maximum 6 connections per node
   
   for (uint32_t i = 0; i < total_nodes; i++) {
-    total_connections += template->nodes[i].connection_count;
+    total_connections += tmpl->nodes[i].connection_count;
   }
   
-  template->resonance = total_connections / max_possible;
+  tmpl->resonance = total_connections / max_possible;
   
   Serial.printf("Template populated with coherence: %.2f, resonance: %.2f\n",
-               template->coherence, template->resonance);
+               tmpl->coherence, tmpl->resonance);
 }
 
 //======= PARALLEL PROCESSING =======//
