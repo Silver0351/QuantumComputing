@@ -18,21 +18,21 @@
       "description": "Verifies accurate translation between musical calculus, binary/morse, and logarithmic tracking",
       "details": {
         "pattern_preservation_scores": [
-          90.0,
-          25.000000000000004,
-          100.0,
-          70.0
+          112.34577096564391,
+          45.35706929228044,
+          134.48000000000002,
+          105.0
         ],
         "tesla_position_preservation_scores": [
-          100.0,
+          50.0,
           0.0,
-          100.0,
-          100.0
+          50.0,
+          50.0
         ],
-        "average_pattern_preservation": 71.25,
-        "average_tesla_position_preservation": 75.0
+        "average_pattern_preservation": 99.29571006448109,
+        "average_tesla_position_preservation": 37.5
       },
-      "score": 73.125
+      "score": 68.39785503224054
     },
     {
       "name": "Template Operation Consistency",
@@ -58,27 +58,27 @@
       "description": "Verifies that logarithmic scaling is consistent across notation systems",
       "details": {
         "log_consistency_scores": [
-          30.0,
-          21.69925001442312,
-          50.0,
-          50.0,
-          50.0,
-          50.0,
-          50.0,
-          50.0
+          47.25,
+          38.84549063960342,
+          85.0,
+          85.0,
+          85.0,
+          85.0,
+          85.0,
+          85.0
         ],
         "tesla_scaling_scores": [
           100.0
         ],
-        "average_log_consistency": 43.96240625180289,
+        "average_log_consistency": 74.51193632995043,
         "average_tesla_scaling": 100.0
       },
-      "score": 71.98120312590144
+      "score": 87.25596816497522
     }
   ],
-  "alignment_score": 84.67049017540513,
+  "alignment_score": 87.30739519323373,
   "tesla_node_preservation": 100.0,
-  "pattern_recognition_accuracy": 73.125,
-  "logarithmic_tracking_consistency": 71.98120312590144,
+  "pattern_recognition_accuracy": 68.39785503224054,
+  "logarithmic_tracking_consistency": 87.25596816497522,
   "template_operation_consistency": 93.57575757571911
 }
