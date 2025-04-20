@@ -32,6 +32,7 @@
 #include <ArduinoJson.h>
 #include <SPIFFS.h>
 #include <FreeRTOS.h>  // For parallel task management
+#include <algorithm>   // For std::min function
 
 //============= PIN DEFINITIONS ============//
 // SD Card pins
@@ -1243,10 +1244,10 @@ void updateVortexEnergy() {
     
     // Tesla nodes get more energy
     if (node->is_tesla_node) {
-      node->energy = min(1.0f, node->energy + 0.01f);
+      node->energy = std::min(1.0f, node->energy + 0.01f);
     } else {
       // Non-Tesla nodes decay slightly
-      node->energy = max(0.1f, node->energy - 0.005f);
+      node->energy = std::max(0.1f, node->energy - 0.005f);
     }
     
     // Energy flows through connections
@@ -1258,7 +1259,7 @@ void updateVortexEnergy() {
         if (active_nodes[j].id == target_id) {
           // Energy flows based on connection strength and source energy
           float energy_flow = node->energy * node->connection_strength[c] * 0.1f;
-          active_nodes[j].energy = min(1.0f, active_nodes[j].energy + energy_flow);
+          active_nodes[j].energy = std::min(1.0f, active_nodes[j].energy + energy_flow);
           break;
         }
       }
@@ -1829,7 +1830,7 @@ bool sendPacket(uint8_t command, uint8_t* data, uint16_t length) {
   // For this demo, just log the packet
   if (length > 0 && data != NULL) {
     Serial.print("Data: ");
-    for (int i = 0; i < min(length, 16); i++) {
+    for (int i = 0; i < std::min(length, (uint16_t)16); i++) {
       Serial.printf("%02X ", data[i]);
     }
     if (length > 16) {
