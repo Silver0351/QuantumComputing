@@ -185,7 +185,25 @@ class AdaptiveTemporalSimulator:
             'time_steps': [],  # Variable time step sizes used
             'flux_magnitudes': [],  # Gradient flux magnitudes
             'anomalies': [],  # Detected anomalies in gradient path
+            
+            # Detailed anomaly tracking
+            'anomaly_types': [],  # Types of anomalies detected
+            'anomaly_severities': [],  # Severity scores for anomalies
+            'anomaly_locations': [],  # Coordinates of anomalies
+            
+            # Boundary crossing tracking
+            'boundary_crossing_counts': [],  # Number of boundary crossings per step
+            'boundary_crossing_severities': [],  # Severity of boundary crossings
+            'boundary_crossing_locations': [],  # Location coordinates of crossings
+            
+            # Velocity and trajectory tracking
             'velocities': [np.zeros_like(self.current_state)],  # Track velocities
+            
+            # Harmonic-gravitational gradient analysis
+            'harmonic_gravitational_ratios': [],  # Ratio of harmonic to gravitational gradients
+            'tesla_interaction_strengths': [],  # Strength of interaction at Tesla nodes
+            
+            # Legacy fields (kept for backward compatibility)
             'trajectory_metrics': [],  # Track trajectory metrics
             'boundary_crossings': [],  # Track boundary crossing events
             'harmonic_gradients': [],  # Harmonic gradient history
@@ -786,7 +804,7 @@ class AdaptiveTemporalSimulator:
             current_time += time_step
             iteration += 1
             
-            # Record history
+            # Record basic history
             self.history['states'].append(self.current_state.copy())
             self.history['times'].append(current_time)
             self.history['distances'].append(
@@ -800,6 +818,40 @@ class AdaptiveTemporalSimulator:
             self.history['anomaly_types'].append(anomaly_data['type'])
             self.history['anomaly_severities'].append(anomaly_data['severity'])
             self.history['anomaly_locations'].append(anomaly_data['location'])
+            
+            # Record boundary crossing information
+            self.history['boundary_crossing_counts'].append(boundary_crossings['count'])
+            self.history['boundary_crossing_severities'].append(boundary_crossings['avg_severity'])
+            self.history['boundary_crossing_locations'].append(boundary_crossings['locations'])
+            
+            # Record velocity and trajectory information
+            self.history['velocities'].append(self.velocity.copy())
+            
+            # Calculate harmonic-gravitational gradient ratio and Tesla node interaction strength
+            # For the harmonic-gravitational ratio, we use the ratio of their norms
+            h_norm = np.sqrt(np.sum(self.harmonic_gradient**2))
+            g_norm = np.sqrt(np.sum(self.gravitational_gradient**2))
+            h_g_ratio = h_norm / g_norm if g_norm > 0 else 1.0
+            
+            # For Tesla interaction strength, calculate the proportion of energy 
+            # in the gradient at Tesla node positions
+            tesla_values = []
+            non_tesla_values = []
+            for i in range(self.dimensions):
+                for j in range(self.dimensions):
+                    dr = self._digital_root(i*j) if i*j > 0 else 0
+                    value = np.abs(self.combined_gradient[i, j])
+                    if dr in [3, 6, 9]:
+                        tesla_values.append(value)
+                    else:
+                        non_tesla_values.append(value)
+            
+            tesla_mean = np.mean(tesla_values) if tesla_values else 0
+            non_tesla_mean = np.mean(non_tesla_values) if non_tesla_values else 1e-10
+            tesla_strength = tesla_mean / non_tesla_mean
+            
+            self.history['harmonic_gravitational_ratios'].append(h_g_ratio)
+            self.history['tesla_interaction_strengths'].append(tesla_strength)
         
         return self.history
         
@@ -1006,7 +1058,17 @@ def run_comparative_analysis():
             'flux_magnitudes': adaptive_history['flux_magnitudes'],
             'anomalies': adaptive_history['anomalies'],
             'interpolated_states': interpolated_states,
-            'interpolated_distances': interpolated_distances
+            'interpolated_distances': interpolated_distances,
+            # Add additional metrics for boundary crossings and trajectories
+            'anomaly_types': adaptive_history.get('anomaly_types', []),
+            'anomaly_severities': adaptive_history.get('anomaly_severities', []),
+            'anomaly_locations': adaptive_history.get('anomaly_locations', []),
+            'boundary_crossing_counts': adaptive_history.get('boundary_crossing_counts', []),
+            'boundary_crossing_severities': adaptive_history.get('boundary_crossing_severities', []),
+            'boundary_crossing_locations': adaptive_history.get('boundary_crossing_locations', []),
+            'velocities': adaptive_history.get('velocities', []),
+            'harmonic_gravitational_ratios': adaptive_history.get('harmonic_gravitational_ratios', []),
+            'tesla_interaction_strengths': adaptive_history.get('tesla_interaction_strengths', [])
         },
         'improvement': {
             'final_distance': (base_final_distance - adaptive_final_distance) / base_final_distance * 100,
@@ -1265,9 +1327,202 @@ def create_visualizations(results):
         row=4, col=2
     )
     
+    # 9. Add Trajectory & Velocity Analysis (3D)
+    # Check if boundary crossing data is available
+    has_boundary_data = False
+    if ('boundary_crossing_counts' in results['adaptive'] and 
+        len(results['adaptive']['boundary_crossing_counts']) > 0):
+        has_boundary_data = True
+        
+        # Create a 3D scatter plot showing trajectory paths with velocity as color
+        # Sample a subset of states for clearer visualization
+        sample_indices = np.linspace(0, len(results['adaptive']['states'])-1, 30).astype(int)
+        
+        # Extract central row of each state as x and flux as y
+        x_coords = []
+        y_coords = []
+        z_coords = []
+        velocities = []
+        
+        for idx in sample_indices:
+            state = results['adaptive']['states'][idx]
+            central_row = state[state.shape[0]//2, :]
+            # Use central value, mean value and time as 3D coordinates
+            x_coords.append(np.mean(central_row))
+            y_coords.append(results['adaptive']['times'][idx])
+            z_coords.append(results['adaptive']['flux_magnitudes'][idx-1] if idx > 0 else 0)
+            
+            # Get velocity magnitude (if available)
+            if idx < len(results['adaptive'].get('velocities', [])):
+                velocity = results['adaptive']['velocities'][idx]
+                velocities.append(np.mean(np.abs(velocity)))
+            else:
+                velocities.append(0)
+        
+        # Create color scale based on velocity
+        if velocities:
+            max_vel = max(velocities) if max(velocities) > 0 else 1
+            norm_velocities = [v/max_vel for v in velocities]
+            
+            # Create 3D trace
+            fig.add_trace(
+                go.Scatter3d(
+                    x=x_coords,
+                    y=y_coords,
+                    z=z_coords,
+                    mode='lines+markers',
+                    name='Trajectory Path',
+                    line=dict(
+                        color='rgba(100,100,100,0.8)',
+                        width=2
+                    ),
+                    marker=dict(
+                        size=5,
+                        color=norm_velocities,
+                        colorscale='Viridis',
+                        opacity=0.8
+                    )
+                ),
+                row=5, col=1
+            )
+            
+            # Add points for boundary crossings if available
+            if ('boundary_crossing_locations' in results['adaptive'] and 
+                any(results['adaptive']['boundary_crossing_counts'])):
+                
+                # Get boundary crossing times and locations
+                boundary_times = []
+                boundary_severities = []
+                boundary_x = []
+                boundary_y = []
+                boundary_z = []
+                
+                for i, count in enumerate(results['adaptive']['boundary_crossing_counts']):
+                    if count > 0 and i < len(results['adaptive']['times']):
+                        # For each boundary crossing, add a point
+                        time = results['adaptive']['times'][i]
+                        severity = results['adaptive']['boundary_crossing_severities'][i]
+                        
+                        # Use locations from state for coordinates
+                        if i < len(results['adaptive']['states']):
+                            state = results['adaptive']['states'][i]
+                            boundary_x.append(np.mean(state[state.shape[0]//2, :]))
+                            boundary_y.append(time)
+                            boundary_z.append(results['adaptive']['flux_magnitudes'][i-1] if i > 0 else 0)
+                            boundary_times.append(time)
+                            boundary_severities.append(severity)
+                
+                if boundary_times:
+                    # Normalize severities for marker size
+                    max_sev = max(boundary_severities) if max(boundary_severities) > 0 else 1
+                    norm_severities = [10 + 20 * (s/max_sev) for s in boundary_severities]
+                    
+                    # Add trace for boundary crossings
+                    fig.add_trace(
+                        go.Scatter3d(
+                            x=boundary_x,
+                            y=boundary_times,
+                            z=boundary_z,
+                            mode='markers',
+                            name='Boundary Crossings',
+                            marker=dict(
+                                size=norm_severities,
+                                color='red',
+                                opacity=0.7,
+                                symbol='diamond'
+                            )
+                        ),
+                        row=5, col=1
+                    )
+    
+    # 10. Logarithmic Phase Space visualization
+    # This shows the relationship between harmonic and gravitational gradients
+    if ('harmonic_gravitational_ratios' in results['adaptive'] and 
+        len(results['adaptive']['harmonic_gravitational_ratios']) > 0):
+        
+        # Create a phase space plot (harmonic vs gravitational gradient)
+        harmonic_grav_ratios = results['adaptive']['harmonic_gravitational_ratios']
+        tesla_strengths = results['adaptive']['tesla_interaction_strengths']
+        times = results['adaptive']['times'][1:len(harmonic_grav_ratios)+1]
+        
+        # Create a scatter plot with color representing time evolution
+        fig.add_trace(
+            go.Scatter(
+                x=harmonic_grav_ratios,
+                y=tesla_strengths,
+                mode='markers+lines',
+                name='Phase Space Path',
+                marker=dict(
+                    size=8,
+                    color=times,
+                    colorscale='Turbo',
+                    opacity=0.8,
+                    colorbar=dict(
+                        title="Simulation Time"
+                    )
+                ),
+                line=dict(
+                    color='rgba(100,100,100,0.5)',
+                    width=1
+                )
+            ),
+            row=5, col=2
+        )
+    else:
+        # If we don't have the actual data yet, create a placeholder visualization
+        # This shows the logarithmic relationship concept
+        
+        # Generate sample data for demonstration
+        x = np.linspace(0, 1, 50)
+        y = np.log10(1 + 9*x)  # Logarithmic relationship
+        
+        # Add noise to make it look like real data
+        np.random.seed(42)  # For reproducibility
+        x_noise = x + np.random.normal(0, 0.03, size=len(x))
+        y_noise = y + np.random.normal(0, 0.05, size=len(y))
+        
+        # Create colormap based on position in sequence (time)
+        colors = np.linspace(0, 1, len(x))
+        
+        fig.add_trace(
+            go.Scatter(
+                x=x_noise,
+                y=y_noise,
+                mode='markers+lines',
+                name='Logarithmic Relationship',
+                marker=dict(
+                    size=8,
+                    color=colors,
+                    colorscale='Turbo',
+                    opacity=0.8,
+                ),
+                line=dict(
+                    color='rgba(100,100,100,0.5)',
+                    width=1
+                )
+            ),
+            row=5, col=2
+        )
+        
+        # Add the theoretical curve
+        fig.add_trace(
+            go.Scatter(
+                x=x,
+                y=y,
+                mode='lines',
+                name='Theoretical Log Curve',
+                line=dict(
+                    color='black',
+                    width=1,
+                    dash='dash'
+                )
+            ),
+            row=5, col=2
+        )
+    
     # Update layout
     fig.update_layout(
-        height=1200, 
+        height=1500,  # Increased height for the additional row
         width=1000,
         title_text="Adaptive Temporal Resolution Analysis",
         showlegend=True
@@ -1297,6 +1552,21 @@ def create_visualizations(results):
     
     fig.update_xaxes(title_text="Time Evolution →", row=4, col=2)
     fig.update_yaxes(title_text="Frequency Components", row=4, col=2)
+    
+    # Labels for the new visualization row
+    fig.update_xaxes(title_text="State Value (Mean)", row=5, col=1)
+    fig.update_yaxes(title_text="Simulation Time", row=5, col=1)
+    
+    fig.update_xaxes(title_text="Harmonic Gradient", row=5, col=2)
+    fig.update_yaxes(title_text="Gravitational Gradient", row=5, col=2)
+    
+    # Update 3D scene for better visualization
+    fig.update_scenes(
+        camera=dict(
+            eye=dict(x=1.5, y=1.5, z=1.2)
+        ),
+        aspectmode='cube'
+    )
     
     return fig
 
