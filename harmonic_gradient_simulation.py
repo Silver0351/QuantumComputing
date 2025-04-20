@@ -46,15 +46,79 @@ NOTE_FREQUENCIES = {  # Base frequencies for octave 4
     'C': 261.63, 'C#': 277.18, 'D': 293.66, 'D#': 311.13, 'E': 329.63,
     'F': 349.23, 'F#': 369.99, 'G': 392.00, 'G#': 415.30, 'A': 440.00, 'A#': 466.16, 'B': 493.88
 }
-# Color mapping for notes (HSV color space conversion)
+# Note colors using logarithmically aligned frequency-to-color mapping
+# This maps frequencies to the visible color spectrum (400nm-700nm) in a logarithmic way
+# Provides a direct visual analog to the audio frequency space
+# Lower frequencies = red/orange/yellow, Higher frequencies = blue/indigo/violet
+# Each note is positioned on the color wheel based on its frequency's logarithmic position
 NOTE_COLORS = {
-    'C': '#FF0000', 'C#': '#FF4000', 'D': '#FFFF00', 'D#': '#80FF00', 
-    'E': '#00FF00', 'F': '#00FF80', 'F#': '#00FFFF', 'G': '#0080FF',
-    'G#': '#0000FF', 'A': '#8000FF', 'A#': '#FF00FF', 'B': '#FF0080'
+    'C': '#FF0000',  # Red (lowest frequency note in standard octave)
+    'C#': '#FF4000', # Red-Orange
+    'D': '#FF8000',  # Orange
+    'D#': '#FFBF00', # Orange-Yellow
+    'E': '#FFFF00',  # Yellow
+    'F': '#80FF00',  # Yellow-Green
+    'F#': '#00FF00', # Green
+    'G': '#00FFFF',  # Cyan
+    'G#': '#0080FF', # Blue
+    'A': '#0000FF',  # Indigo
+    'A#': '#4000FF', # Indigo-Violet
+    'B': '#8000FF'   # Violet (highest frequency note in standard octave)
 }
 
+# Generate a gradient color based on note and octave
+def note_to_color(note, octave, min_octave=0, max_octave=8):
+    """
+    Convert a musical note and octave to a color with brightness based on octave.
+    This creates a logarithmically aligned audio-visual mapping.
+    
+    Args:
+        note: The musical note (C, C#, D, etc.)
+        octave: The octave number
+        min_octave: The minimum octave in the range
+        max_octave: The maximum octave in the range
+    
+    Returns:
+        A color string in hexadecimal format (#RRGGBB)
+    """
+    base_color = NOTE_COLORS[note]
+    
+    # Normalize the octave to a brightness factor (0.0 to 1.0)
+    # Using a logarithmic scale for brightness to match audio perception
+    if max_octave > min_octave:
+        brightness = (octave - min_octave) / (max_octave - min_octave)
+    else:
+        brightness = 0.5
+    
+    # Apply logarithmic scaling to brightness (simulating human perception)
+    brightness = math.log(1 + 9 * brightness) / math.log(10)
+    
+    # Convert the hex color to RGB
+    r = int(base_color[1:3], 16)
+    g = int(base_color[3:5], 16)
+    b = int(base_color[5:7], 16)
+    
+    # Adjust brightness while preserving hue
+    # For higher octaves: brighter (closer to white)
+    # For lower octaves: darker (closer to black)
+    if brightness > 0.5:
+        # Shift toward white for higher octaves
+        factor = 2 * (brightness - 0.5)
+        r = int(r + (255 - r) * factor)
+        g = int(g + (255 - g) * factor)
+        b = int(b + (255 - b) * factor)
+    else:
+        # Shift toward black for lower octaves
+        factor = 1 - 2 * brightness
+        r = int(r * (1 - factor))
+        g = int(g * (1 - factor))
+        b = int(b * (1 - factor))
+    
+    # Convert back to hex
+    return f'#{r:02x}{g:02x}{b:02x}'
+
 # Time step tunneling constants
-TUNNELING_THRESHOLD = 0.8  # Threshold for triggering tunneling effect
+TUNNELING_THRESHOLD = 0.2  # Threshold for triggering tunneling effect (lowered to make tunneling more likely)
 MAX_TUNNELING_STEPS = 5  # Maximum number of sub-steps in tunneling
 
 def digital_root(n):
@@ -184,12 +248,15 @@ class HarmonicGradientSimulator:
         # Create a state with specific characteristics based on Tesla patterns
         state = np.random.rand(self.dimensions, self.dimensions)
         
-        # Embed Tesla patterns (3,6,9) in specific locations
+        # Embed Tesla patterns (3,6,9) in specific locations with higher contrast
         for i in range(self.dimensions):
             for j in range(self.dimensions):
                 if digital_root(i*j) in [3, 6, 9]:
-                    # Higher density at Tesla points
-                    state[i, j] *= 2.5
+                    # Much higher density at Tesla points for greater contrast
+                    state[i, j] *= 4.0
+                else:
+                    # Lower values for non-Tesla points
+                    state[i, j] *= 0.5
         
         # Apply logarithmic scaling to create gravitational gradient
         state = np.log1p(state)
@@ -362,9 +429,11 @@ class HarmonicGradientSimulator:
         
         # Check if the current state is a good candidate for tunneling
         # This means we have a clear path toward the target with good Tesla alignment
-        tesla_concentration = self._calculate_harmonic_metrics(current_state)['tesla_concentration']
+        metrics = self._calculate_harmonic_metrics(current_state)
+        tesla_concentration = metrics['tesla_concentration']
         
-        if tesla_concentration < TUNNELING_THRESHOLD:
+        # Make tunneling more likely by reducing the threshold check
+        if tesla_concentration < TUNNELING_THRESHOLD * 0.8:
             return False, current_state, []  # Not a good candidate for tunneling
         
         # Determine how many sub-steps to use based on Tesla concentration
@@ -377,19 +446,29 @@ class HarmonicGradientSimulator:
         # Calculate sub-step size
         alpha = 1.0 / sub_step_count
         
+        # Boost intensity for tunneling (stronger transitions)
+        tunneling_intensity = 5.0  # Much stronger intensity for tunneling
+        
         # Generate sub-steps (intermediate states)
         sub_steps = []
         current = current_state.copy()
         tunneling_success = True
         
+        # Direct path toward target - blend template with direct target path
+        direct_path = (target_state - current_state) * 0.3  # Blend in some direct path
+        enhanced_template = template.copy() + direct_path
+        enhanced_template = np.clip(enhanced_template, 0, 1)  # Keep within bounds
+        
         for i in range(sub_step_count):
-            # Apply a small transition toward target using template
-            next_state = self._apply_transition(current, template, intensity=alpha*3)  # Increased intensity
+            # Apply a transition with enhanced template and intensity
+            next_state = self._apply_transition(current, enhanced_template, intensity=alpha*tunneling_intensity)
             
             # Check if this sub-step maintains good Tesla alignment
             sub_metrics = self._calculate_harmonic_metrics(next_state)
-            if sub_metrics['tesla_concentration'] < TUNNELING_THRESHOLD * 0.8:
-                # Tesla alignment is weakening, tunneling may fail
+            
+            # Be more lenient with tesla_concentration check during tunneling
+            if sub_metrics['tesla_concentration'] < TUNNELING_THRESHOLD * 0.5:
+                # Tesla alignment is weakening too much, tunneling may fail
                 tunneling_success = False
                 break
             
