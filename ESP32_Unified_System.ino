@@ -274,12 +274,12 @@ void optimizeTonalSequence(TonalSignal** signals, uint32_t signal_count);
 // Harmonic vortex template methods
 bool initVortexTemplates();
 VortexTemplate* findTemplateById(uint8_t id);
-bool activateVortexTemplate(VortexTemplate* template);
+bool activateVortexTemplate(VortexTemplate* tmpl);
 void updateVortexEnergy();
-float calculateVortexCoherence(VortexTemplate* template);
+float calculateVortexCoherence(VortexTemplate* tmpl);
 void optimizeVortexConnections();
-bool routeDataThroughVortex(uint8_t* data, uint32_t size, VortexTemplate* template);
-void populateHarmonicTemplate(VortexTemplate* template, bool use_tesla_nodes);
+bool routeDataThroughVortex(uint8_t* data, uint32_t size, VortexTemplate* tmpl);
+void populateHarmonicTemplate(VortexTemplate* tmpl, bool use_tesla_nodes);
 
 // Parallel processing methods
 void setupParallelTasks();
@@ -301,7 +301,7 @@ bool verifySystemIntegrity();
 void enterRecoveryMode();
 bool recoverFromError(uint8_t error_type);
 bool performTeslaChecksum(uint8_t* data, uint32_t size, uint32_t* checksum);
-bool performTeslaVerification(VortexTemplate* template);
+bool performTeslaVerification(VortexTemplate* tmpl);
 bool handleTonalCommunicationError(TonalSignal* signal);
 
 //================== SETUP =================//
@@ -1203,20 +1203,20 @@ VortexTemplate* findTemplateById(uint8_t id) {
   return (template_count > 0) ? &vortex_templates[0] : NULL;
 }
 
-bool activateVortexTemplate(VortexTemplate* template) {
-  if (!template || !template->nodes) {
+bool activateVortexTemplate(VortexTemplate* tmpl) {
+  if (!tmpl || !tmpl->nodes) {
     return false;
   }
   
-  Serial.printf("Activating vortex template %d: %s\n", template->id, template->name);
+  Serial.printf("Activating vortex template %d: %s\n", tmpl->id, tmpl->name);
   
   // Copy nodes to active nodes buffer
-  uint32_t total_nodes = template->tier_count * template->nodes_per_tier;
+  uint32_t total_nodes = tmpl->tier_count * tmpl->nodes_per_tier;
   active_node_count = total_nodes;
   
   // Copy nodes
   for (uint32_t i = 0; i < total_nodes; i++) {
-    active_nodes[i] = template->nodes[i];
+    active_nodes[i] = tmpl->nodes[i];
   }
   
   return true;
@@ -1306,12 +1306,12 @@ void optimizeVortexConnections() {
   }
 }
 
-float calculateVortexCoherence(VortexTemplate* template) {
-  if (!template || !template->nodes) {
+float calculateVortexCoherence(VortexTemplate* tmpl) {
+  if (!tmpl || !tmpl->nodes) {
     return 0.0f;
   }
   
-  uint32_t total_nodes = template->tier_count * template->nodes_per_tier;
+  uint32_t total_nodes = tmpl->tier_count * tmpl->nodes_per_tier;
   
   // No nodes, no coherence
   if (total_nodes == 0) {
@@ -1324,7 +1324,7 @@ float calculateVortexCoherence(VortexTemplate* template) {
   uint32_t tesla_count = 0;
   
   for (uint32_t i = 0; i < total_nodes; i++) {
-    VortexNode* node = &template->nodes[i];
+    VortexNode* node = &tmpl->nodes[i];
     total_energy += node->energy;
     
     if (node->is_tesla_node) {
@@ -1345,7 +1345,7 @@ float calculateVortexCoherence(VortexTemplate* template) {
   uint32_t connection_count = 0;
   
   for (uint32_t i = 0; i < total_nodes; i++) {
-    VortexNode* node = &template->nodes[i];
+    VortexNode* node = &tmpl->nodes[i];
     
     for (uint8_t c = 0; c < node->connection_count; c++) {
       total_strength += node->connection_strength[c];
