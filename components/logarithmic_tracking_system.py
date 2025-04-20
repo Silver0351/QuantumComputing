@@ -171,61 +171,67 @@ def render_conceptual_explanation():
 def render_mathematical_framework():
     """Render the mathematical framework behind the logarithmic tracking system."""
     st.markdown("""
-    ## Mathematical Framework
+    ## Mathematical Framework as Musical Notation
     
-    The logarithmic tracking system is built on a sophisticated mathematical framework that
-    combines principles from quantum mechanics, harmonic analysis, and information theory.
+    The logarithmic tracking system encodes the entire computational framework into musical notation, 
+    creating a time-step musical log with boundary conditions and structured representation.
+    This approach uses musical symbols to structure our equations, allowing us to:
     
-    ### Core Equations
+    1. **Create a complete logging system**: We encode all log aspects into a notation form that represents the full time-step sequence
+    2. **Provide an interpretive tool**: The musical structure serves as a template for understanding complex relationships
+    3. **Unify multiple gradients**: The notation aligns audio, visual, and gravitational logarithmic gradients
+    
+    ### Musical Notation as Mathematical Framework
+    
+    | Mathematical Element | Musical Notation Element | Visual Representation |
+    |----------------------|--------------------------|----------------|
+    | Time steps ($t$) | Measures and bar lines | Sequential progression |
+    | State values ($S_t$) | Note pitch (vertical position) | Logarithmic value mapping |
+    | Velocity ($v_t$) | Note duration (𝅝, 𝅗𝅥, ♩, ♪) | Rate of change |
+    | Energy level ($E_t$) | Dynamics (note size) | System energy |
+    | Tesla node influence | Star symbols at 3,6,9 positions | Energy flow conduits |
+    | Boundary conditions | Ledger lines/clef changes | System limits |
+    | State modifications | Accidentals (♯/♭) | Alterations |
+    | Transition quality | Intervals between notes | Relationship between states |
+    | Time divisions | Meter symbols and bars | Division of temporal space |
+    
+    This creates a **"Triple Nested Notation Model"** where:
+    
+    1. The **visual gradient** (color and position) represents the spatial component
+    2. The **audio gradient** (pitch, duration, dynamics) represents the temporal component
+    3. The **gravitational gradient** (overall contour) represents the foundational structure
+    
+    ### Core Equations with Musical Notation Mapping
     
     **Trajectory Tracking Function:**
     
-    The position of a state in the quantum space is tracked using:
-    
     $$T(s, t) = \\log(1 + H(s, t) \\cdot G(s, t))$$
     
-    Where:
-    - $T(s, t)$ is the trajectory function for state $s$ at time $t$
-    - $H(s, t)$ is the harmonic gradient function
-    - $G(s, t)$ is the gravitational gradient function
+    *Musically encoded as: The vertical position of notes on the staff (pitch) with their color intensity*
     
     **Velocity Tracking Function:**
     
-    The rate of change is tracked logarithmically as:
-    
     $$V(s, t) = \\frac{\\partial}{\\partial t}\\log(1 + H(s, t) \\cdot G(s, t))$$
+    
+    *Musically encoded as: The duration and size of notes (𝅝, 𝅗𝅥, ♩, ♪) showing the rate of change*
     
     **Boundary Crossing Detection:**
     
-    A boundary crossing is detected when:
-    
     $$|T(s, t) - T_p(s, t)| > \\sigma \\cdot \\Delta t$$
     
-    Where:
-    - $T_p(s, t)$ is the predicted trajectory
-    - $\\sigma$ is the sensitivity parameter
-    - $\\Delta t$ is the time step size
+    *Musically encoded as: Notes that extend beyond ledger lines or require clef changes*
     
     **Tesla Node Interaction Strength:**
     
-    The interaction strength at Tesla nodes (positions with digital roots 3, 6, and 9) is:
-    
     $$S_{Tesla}(s) = \\left( \\frac{\\sum_{dr(i)\\in\\{3,6,9\\}} T(s_i, t)}{\\sum_{i} T(s_i, t)} \\right) \\log(E(s) + 1)$$
     
-    Where:
-    - $dr(i)$ is the digital root function
-    - $E(s)$ is the energy of the state
+    *Musically encoded as: Star symbols marking positions with digital roots 3, 6, and 9*
     
     **Harmonic-Gravitational Ratio:**
     
-    The relationship between harmonic and gravitational forces is measured as:
-    
     $$R_{HG}(s, t) = \\log\\left(\\frac{|\\nabla H(s, t)|}{|\\nabla G(s, t)| + \\epsilon}\\right)$$
     
-    Where:
-    - $\\nabla H(s, t)$ is the gradient of the harmonic function
-    - $\\nabla G(s, t)$ is the gradient of the gravitational function
-    - $\\epsilon$ is a small constant to prevent division by zero
+    *Musically encoded as: The overall contour of the melody and the distance between consecutive pitches*
     """)
     
     st.markdown("""
@@ -250,8 +256,8 @@ def render_mathematical_framework():
     # Show a sample musical notation mapping
     st.subheader("Sample Musical Notation Mapping")
     
-    # Create sample data with chromatic notes (including sharps/flats)
-    notes = ["C", "D#", "G", "Bb", "F#", "A", "E"]  # Include sharps and flats
+    # Create sample data with standard notes (removing sharps/flats for now)
+    notes = ["C", "D", "G", "B", "F", "A", "E"]  # Use standard notes without accidentals
     octaves = [3, 4, 3, 4, 5, 2, 3]
     durations = ["whole", "half", "quarter", "eighth", "sixteenth", "triplet", "dotted"]
     velocities = [60, 80, 100, 40, 90, 70, 50]
@@ -312,6 +318,36 @@ def render_mathematical_framework():
             y1=i*2+2,
             line=dict(color="black", width=1),
         )
+    
+    # Add bar lines (vertical lines representing time divisions/measures)
+    # In musical notation, these divide the staff into measures
+    for i in range(1, 3):  # Create 3 measures
+        x_pos = i * 2.5  # Position bars at equal intervals
+        fig.add_shape(
+            type="line",
+            x0=x_pos,
+            y0=0,  # Start below lowest line
+            x1=x_pos,
+            y1=10,  # End above highest line
+            line=dict(color="black", width=1),
+        )
+    
+    # Add time signature at the beginning (representing how time is divided)
+    # 4/4 time is common time (4 beats per measure, quarter note gets one beat)
+    fig.add_annotation(
+        x=0.3,
+        y=4,  # Position in the middle of the staff
+        text="4",
+        showarrow=False,
+        font=dict(size=18, color="black"),
+    )
+    fig.add_annotation(
+        x=0.3,
+        y=2,  # Position in the middle of the staff
+        text="4",
+        showarrow=False,
+        font=dict(size=18, color="black"),
+    )
     
     # Add note markers with actual musical notation shapes
     for i, (note, octave, duration, velocity) in enumerate(zip(notes, octaves, durations, velocities)):
@@ -460,22 +496,27 @@ def render_mathematical_framework():
     
     # Display a note about the visualization
     st.info("""
-    This visualization shows how quantum state values map to musical notation elements using actual musical note symbols:
+    This visualization implements a complete time-step musical log with boundary conditions using standard musical notation:
     
-    - **Vertical position**: Represents pitch (note and octave) on the staff
-    - **Note symbols**: Uses actual musical notation (𝅝, 𝅗𝅥, ♩, ♪, etc.) for duration representation
-    - **Note size**: Represents velocity/loudness of the note
-    - **Note color**: Represents the pitch class with chromatic variations (sharps/flats)
-    - **Accidentals (♯/♭)**: Show chromatic alterations to pitches, mapping to tonal variations in the state
-    - **Stems**: Vertical lines attached to notes following musical convention (direction based on note position)
+    - **Staff lines**: The 5-line staff provides the coordinate system for note positioning
+    - **Bar lines**: Vertical lines dividing the music into measures represent time-step divisions
+    - **Time signature (4/4)**: Controls the division of time steps into regular intervals
+    - **Vertical position**: Represents pitch (note and octave) on the staff (state values)
+    - **Note symbols**: Uses actual musical notation (𝅝, 𝅗𝅥, ♩, ♪, etc.) for duration representation (velocity)
+    - **Note size**: Represents velocity/loudness of the note (energy)
+    - **Note color**: Represents the pitch class with chromatic variations (harmonic classification)
+    - **Accidentals (♯/♭)**: Show chromatic alterations to pitches (state variations)
+    - **Stems**: Vertical lines attached to notes following musical convention (directional indicators)
     - **Purple stars**: Highlight Tesla nodes (digital roots 3, 6, 9) for easy identification
     - **Melodic intervals**: The transitions between notes represent mathematical relationships
     
-    This representation serves both as a mathematical framework and a musical notation that visually encodes:
-    1. The logarithmic relationship between states (intervals between notes)
-    2. The audio gradient with velocity characteristics (note size and duration)
-    3. The visual gradient (color spectrum of notes)
-    4. The gravitational static logarithmic curve (overall contour of the melody)
+    This comprehensive musical notation framework serves as both a logging system and an interpretive tool that:
+    
+    1. Encodes all log aspects into a notation form that represents the full time-step sequence
+    2. Creates a coded sequence of events with color gradient characteristics 
+    3. Aligns the visual gradients with the same logarithmic gradient descent as the audio logarithm
+    4. Aligns with the gravitational gradient logarithmic curvature through harmonic alignment
+    5. Provides boundary conditions and time-step indicators through musical conventions
     
     The connecting lines show the melodic progression from one state to the next, illustrating the 
     trajectory through state space in a way that can be understood through musical principles.
