@@ -21,6 +21,7 @@ import matplotlib.colors as mcolors
 from matplotlib.colors import LinearSegmentedColormap
 import colorsys
 import math
+from components.musical_staff import render_tesla_oscillation_staff, render_polyphonic_staff
 
 # Constants
 NOTES = ['C', 'D', 'E', 'F', 'G', 'A', 'B'] 
@@ -1795,13 +1796,16 @@ def render_polyphonic_calculus_bridge():
             
             # Show Tesla Oscillation example for specific values
             if string.name == "Tesla Oscillation":
+                # Use clean Tesla Oscillation display from musical_staff module
                 st.markdown("### Tesla Oscillation Visual Representation:")
                 st.markdown(f"""
                 The visual below shows how the Tesla Oscillation **Ψ(Tesla Oscillation) = [{values_str}]** 
                 is represented in musical calculus notation. This creates a perfect alignment of Tesla nodes 
                 (digital roots 3, 6, 9) that provides stable quantum computational anchor points.
                 """)
-                st.image("assets/tesla_oscillation_detailed.png", use_container_width=True)
+                
+                # Use our clean visualization component
+                render_tesla_oscillation_staff()
             
             # Show multiple computational strings when applicable
             if "Harmony" in string.name or "Triad" in string.name:
@@ -1814,7 +1818,9 @@ def render_polyphonic_calculus_bridge():
                 The example below shows multiple computational strings arranged in a polyphonic visualization,
                 with each string operating in its own dimensional layer while maintaining temporal alignment.
                 """)
-                st.image("assets/musical_notation_example.png", use_container_width=True)
+                
+                # Use our clean polyphonic visualization
+                render_polyphonic_staff()
         
         st.markdown("""
         #### Visual Components of the Musical Calculus:
