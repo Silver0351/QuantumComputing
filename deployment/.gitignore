@@ -57,9 +57,6 @@ var/
 *.pt
 *.onnx
 
-# Large log files
-*.log
-
 # OS specific files
 .DS_Store
 .DS_Store?
