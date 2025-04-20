@@ -1,0 +1,62 @@
+D:\LILYGO_AI_Agent_Complete\LILYGO_AI_Agent_Complete.ino: In member function 'void TonalSignal::setFrequency(uint8_t)':
+D:\LILYGO_AI_Agent_Complete\LILYGO_AI_Agent_Complete.ino:93:31: error: no matching function for call to 'min(int, uint8_t)'
+   93 |     activeFrequency = std::min(digitalRoot - 1, uint8_t(8));
+      |                       ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/bits/specfun.h:43,
+                 from C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/cmath:3898,
+                 from C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/math.h:36,
+                 from C:\Users\rarni\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.2.0\cores\esp32/esp32-hal.h:30,
+                 from C:\Users\rarni\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.2.0\cores\esp32/Arduino.h:45,
+                 from D:\LILYGO_AI_Agent_Complete\LILYGO_AI_Agent_Complete.ino:16:
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algobase.h:233:5: note: candidate: 'template<class _Tp> constexpr const _Tp& std::min(const _Tp&, const _Tp&)'
+  233 |     min(const _Tp& __a, const _Tp& __b)
+      |     ^~~
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algobase.h:233:5: note:   template argument deduction/substitution failed:
+D:\LILYGO_AI_Agent_Complete\LILYGO_AI_Agent_Complete.ino:93:31: note:   deduced conflicting types for parameter 'const _Tp' ('int' and 'uint8_t' {aka 'unsigned char'})
+   93 |     activeFrequency = std::min(digitalRoot - 1, uint8_t(8));
+      |                       ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algobase.h:281:5: note: candidate: 'template<class _Tp, class _Compare> constexpr const _Tp& std::min(const _Tp&, const _Tp&, _Compare)'
+  281 |     min(const _Tp& __a, const _Tp& __b, _Compare __comp)
+      |     ^~~
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algobase.h:281:5: note:   candidate expects 3 arguments, 2 provided
+In file included from C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/algorithm:61,
+                 from C:\Users\rarni\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.2.0\cores\esp32/Arduino.h:191:
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algo.h:5685:5: note: candidate: 'template<class _Tp> constexpr _Tp std::min(initializer_list<_Tp>)'
+ 5685 |     min(initializer_list<_Tp> __l)
+      |     ^~~
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algo.h:5685:5: note:   candidate expects 1 argument, 2 provided
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algo.h:5695:5: note: candidate: 'template<class _Tp, class _Compare> constexpr _Tp std::min(initializer_list<_Tp>, _Compare)'
+ 5695 |     min(initializer_list<_Tp> __l, _Compare __comp)
+      |     ^~~
+C:/Users/rarni/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2411/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algo.h:5695:5: note:   template argument deduction/substitution failed:
+D:\LILYGO_AI_Agent_Complete\LILYGO_AI_Agent_Complete.ino:93:31: note:   mismatched types 'std::initializer_list<_Tp>' and 'int'
+   93 |     activeFrequency = std::min(digitalRoot - 1, uint8_t(8));
+      |                       ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\LILYGO_AI_Agent_Complete\LILYGO_AI_Agent_Complete.ino: In function 'void drawLoadingAnimation()':
+D:\LILYGO_AI_Agent_Complete\LILYGO_AI_Agent_Complete.ino:558:9: error: 'class TFT_eSPI' has no member named 'fillArc'
+  558 |     tft.fillArc(centerX, centerY, radius - 10, radius,
+      |         ^~~~~~~
+In file included from c:\Users\rarni\Documents\Arduino\lib\libraries\ArduinoJson\src/ArduinoJson.hpp:33,
+                 from c:\Users\rarni\Documents\Arduino\lib\libraries\ArduinoJson\src/ArduinoJson.h:9,
+                 from D:\LILYGO_AI_Agent_Complete\LILYGO_AI_Agent_Complete.ino:20:
+c:\Users\rarni\Documents\Arduino\lib\libraries\ArduinoJson\src/ArduinoJson/Document/JsonDocument.hpp: In instantiation of 'T ArduinoJson::V741PB22::JsonDocument::as() const [with T = ArduinoJson::V741PB22::JsonObject]':
+D:\LILYGO_AI_Agent_Complete\LILYGO_AI_Agent_Complete.ino:203:44:   required from here
+  203 |     for (JsonPair kv : state.as<JsonObject>()) {
+      |                        ~~~~~~~~~~~~~~~~~~~~^~
+c:\Users\rarni\Documents\Arduino\lib\libraries\ArduinoJson\src/ArduinoJson/Document/JsonDocument.hpp:84:39: error: invalid use of incomplete type 'class ArduinoJson::V741PB22::detail::InvalidConversion<ArduinoJson::V741PB22::JsonVariantConst, ArduinoJson::V741PB22::JsonObject>'
+   84 |     return getVariant().template as<T>();
+      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+In file included from c:\Users\rarni\Documents\Arduino\lib\libraries\ArduinoJson\src/ArduinoJson/Variant/VariantRefBase.hpp:8,
+                 from c:\Users\rarni\Documents\Arduino\lib\libraries\ArduinoJson\src/ArduinoJson/Array/ElementProxy.hpp:7,
+                 from c:\Users\rarni\Documents\Arduino\lib\libraries\ArduinoJson\src/ArduinoJson/Array/JsonArray.hpp:7,
+                 from c:\Users\rarni\Documents\Arduino\lib\libraries\ArduinoJson\src/ArduinoJson.hpp:29:
+c:\Users\rarni\Documents\Arduino\lib\libraries\ArduinoJson\src/ArduinoJson/Variant/Converter.hpp:20:7: note: declaration of 'class ArduinoJson::V741PB22::detail::InvalidConversion<ArduinoJson::V741PB22::JsonVariantConst, ArduinoJson::V741PB22::JsonObject>'
+   20 | class InvalidConversion;  // Error here? See https://arduinojson.org/v7/invalid-conversion/
+      |       ^~~~~~~~~~~~~~~~~
+Multiple libraries were found for "SD.h"
+  Used: C:\Users\rarni\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.2.0\libraries\SD
+  Not used: C:\Users\rarni\AppData\Local\Arduino15\libraries\SD
+  Not used: C:\Users\rarni\Documents\Arduino\lib\libraries\SD
+exit status 1
+
+Compilation error: no matching function for call to 'min(int, uint8_t)'
