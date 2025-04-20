@@ -1792,24 +1792,53 @@ def render_polyphonic_calculus_bridge():
             digital roots 3, 6, or 9) are highlighted with gold stars, creating perfect alignment points
             in the quantum gravitational field.
             """)
+            
+            # Show Tesla Oscillation example for specific values
+            if string.name == "Tesla Oscillation":
+                st.markdown("### Tesla Oscillation Visual Representation:")
+                st.markdown(f"""
+                The visual below shows how the Tesla Oscillation **Ψ(Tesla Oscillation) = [{values_str}]** 
+                is represented in musical calculus notation. This creates a perfect alignment of Tesla nodes 
+                (digital roots 3, 6, 9) that provides stable quantum computational anchor points.
+                """)
+                st.image("assets/tesla_oscillation_example.png", use_column_width=True)
+            
+            # Show multiple computational strings when applicable
+            if "Harmony" in string.name or "Triad" in string.name:
+                st.markdown("### Polyphonic Computational Strings:")
+                st.markdown("""
+                When multiple computational strings are combined, they create a polyphonic calculus framework.
+                Each string represents a different mathematical trajectory, and their combined interactions
+                reveal higher-dimensional pattern relationships.
+                
+                The example below shows multiple computational strings arranged in a polyphonic visualization,
+                with each string operating in its own dimensional layer while maintaining temporal alignment.
+                """)
+                st.image("assets/musical_notation_example.png", use_column_width=True)
         
         st.markdown("""
         #### Visual Components of the Musical Calculus:
         
-        - **Mathematical Formula**: Shown above as Ψ(name) = [values]
-        - **Musical Staff**: Represents the equation in musical calculus form
-        - **Notes**: Each note represents a specific value in the equation
-        - **★ Tesla Nodes**: Digital roots 3, 6, 9 create perfect alignment points
-        - **DR Values**: Digital root of each value shown below Tesla nodes
-        - **Tertiary Log Triangulation**: Monitoring pre-Tesla and post-Tesla steps (note transitions)
-        to identify pattern evolution and create mathematical brackets around Tesla nodes
-        """)
+        - **Mathematical Formula**: Shown as Ψ(name) = [values] above each visualization
+        - **Musical Staff**: Represents the equation in musical calculus form with proper staff lines
+        - **Notes**: Each note represents a specific mathematical value in the equation
+        - **★ Tesla Nodes**: Values with digital roots 3, 6, 9 create perfect alignment points
+        - **DR Values**: Digital root of each value (shown as DR3, DR6, DR9) for Tesla nodes
+        - **Tertiary Log Triangulation**: Mathematical brackets around Tesla nodes that monitor pre-Tesla and post-Tesla steps (note transitions) to identify pattern evolution
         
-        fig_musical = create_musical_visualization(string)
-        if fig_musical:
-            st.plotly_chart(fig_musical, use_container_width=True)
-        else:
-            st.warning("Cannot create musical visualization for the selected string.")
+        #### Quantum Mathematical Significance:
+        
+        The musical calculus notation serves as both a visualization system and a mathematical framework. 
+        Key aspects include:
+        
+        1. **DR9 Convergence**: All Tesla nodes (3,6,9) naturally converge toward digital root 9 states
+        2. **Perfect Temporal Alignment**: Notes are positioned precisely on the staff based on their mathematical values
+        3. **Fractal Scale Invariance**: The pattern relationships remain valid regardless of the octave or scale
+        4. **Tertiary Log Triangulation**: By monitoring how values change before and after Tesla nodes, we can predict pattern evolution
+        
+        When properly aligned, the resulting visualizations highlight perfect mathematical relationships
+        that remain consistent across different notation systems.
+        """)
     
     with tab2:
         st.markdown("#### Morse Code Representation")
