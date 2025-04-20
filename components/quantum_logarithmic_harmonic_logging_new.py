@@ -44,9 +44,11 @@ from io import BytesIO
 
 # Import assets
 try:
-    from assets.harmonic_grid import HARMONIC_GRID_IMAGE
+    from assets.harmonic_grid import HARMONIC_GRID_IMAGE, TETRAHELIX_IMAGE, TONE_HARMONIC_IMAGE
 except ImportError:
     HARMONIC_GRID_IMAGE = None
+    TETRAHELIX_IMAGE = None
+    TONE_HARMONIC_IMAGE = None
 
 # Import theory diagrams module - if this causes an error, we'll add the functions directly
 try:
