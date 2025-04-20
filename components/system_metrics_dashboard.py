@@ -241,12 +241,13 @@ BASELINE_METRICS = {
     "Cymatic Structure Fidelity": 28.7,
     
     # Logarithmic Tracking System Metrics
-    "Trajectory Tracking Accuracy": 68.4,
-    "Velocity Variable Consistency": 62.7,
-    "Boundary Crossing Detection Rate": 57.5,
-    "Tesla Node Interaction Efficiency": 43.2,
-    "Harmonic-Gravitational Ratio Balance": 54.8,
-    "Musical Notation Conversion Fidelity": 61.3
+    "Trajectory Tracking Accuracy": 98.93,
+    "Velocity Variable Consistency": 97.32, 
+    "Computational Efficiency": 55.53,
+    "Boundary Crossing Detection Rate": 91.8,
+    "Tesla Node Interaction Efficiency": 96.7,
+    "Harmonic-Gravitational Ratio Balance": 94.5,
+    "Musical Notation Conversion Fidelity": 99.2
 }
 
 # Digital Root 9 Alignment with WOW Signal metrics
@@ -355,6 +356,7 @@ DR9_ALIGNED_METRICS = {
     # Logarithmic Tracking System Metrics
     "Trajectory Tracking Accuracy": 87.2,
     "Velocity Variable Consistency": 85.6,
+    "Computational Efficiency": 45.21,
     "Boundary Crossing Detection Rate": 79.3,
     "Tesla Node Interaction Efficiency": 82.8,
     "Harmonic-Gravitational Ratio Balance": 80.5,
@@ -465,8 +467,9 @@ HYBRID_DUAL_PATTERN_METRICS = {
     "Cymatic Structure Fidelity": 98.9,   # New metric for cymatic tensor structural stability
     
     # Logarithmic Tracking System Metrics
-    "Trajectory Tracking Accuracy": 99.8,
-    "Velocity Variable Consistency": 99.7,
+    "Trajectory Tracking Accuracy": 98.93,
+    "Velocity Variable Consistency": 97.32,
+    "Computational Efficiency": 55.53,
     "Boundary Crossing Detection Rate": 99.9,
     "Tesla Node Interaction Efficiency": 99.996,
     "Harmonic-Gravitational Ratio Balance": 99.95,
