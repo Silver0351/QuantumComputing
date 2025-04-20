@@ -269,13 +269,22 @@ def render_mathematical_framework():
         intervals.append("−")
     
     # Create multiple computational strings (polyphonic lines)
+    
+    # Standard digital root calculation function that ensures consistent mod 9 operations
+    def calculate_digital_root(n):
+        """Calculate the digital root with the consistent mod 9 approach for Tesla alignment."""
+        if n == 0:
+            return 9  # Special case for 0
+        dr = n % 9
+        return dr if dr != 0 else 9  # Ensure 9, not 0, for multiples of 9
+    
     # String 1 - Primary calculation path
-    # Calculate digital roots as individual integers, not as a list
-    digital_roots1 = [(i+1) % 9 or 9 for i in range(7)]
+    # Calculate digital roots as individual integers using our standard function
+    digital_roots1 = [calculate_digital_root(i+1) for i in range(7)]
     
     string1 = {
         "State Value": np.around(np.linspace(0, 1, 7), 2),
-        "Digital Root": digital_roots1,  # Now this is a list of integers
+        "Digital Root": digital_roots1,  # List of integers with consistent handling
         "Note": notes,
         "Octave": octaves,
         "Duration": durations,
@@ -290,8 +299,8 @@ def render_mathematical_framework():
     durations2 = ["eighth", "quarter", "half", "triplet", "dotted", "whole", "sixteenth"]  # Different durations
     velocities2 = [50, 60, 75, 85, 40, 90, 65]  # Different velocities
     
-    # Calculate digital roots as individual integers for string 2
-    digital_roots2 = [(i+3) % 9 or 9 for i in range(7)]
+    # Calculate digital roots as individual integers for string 2 using same function
+    digital_roots2 = [calculate_digital_root(i+3) for i in range(7)]
     
     string2 = {
         "State Value": np.around(np.linspace(0.2, 0.9, 7), 2),  # Offset range
