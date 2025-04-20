@@ -15,7 +15,7 @@ from components.holographic_calc import render_holographic_calc
 # Virtual machine component removed
 from components.network_architecture import render_network_architecture
 from components.plasma_state import render_advanced_concepts, render_experimental_validation, render_tesla_gravity_integration
-# Downloads module removed - not needed with ESP32 AI agent implementation
+# Downloads module removed - not needed with ESP32 Unified Implementation
 from components.metrics_manager import MetricsManager
 from components.hash_decomposition import render_hash_decomposition_theory
 from components.pixie_stick_analysis import render_pixie_stick_analysis
