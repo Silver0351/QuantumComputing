@@ -40,7 +40,7 @@ from components.static_tensor_network import render_static_tensor_network  # Add
 from components.quantum_tutorial import render_quantum_tutorial  # Add playful quantum tutorial component
 from components.byzantine_network_visualizer import render_byzantine_network  # Add Byzantine fault-tolerant network
 from components.quantum_holographic_processing import render_quantum_holographic_processing  # Add quantum holographic processing
-from components.esp32_ai_agent import render_esp32_ai_agent  # Add ESP32 S3 AI Agent component
+# ESP32 AI Agent component removed - will be replaced with a new unified implementation
 from components.quantum_gravity import render_quantum_gravity  # Add Quantum Gravity component
 from components.quantum_topology_matrix import render_quantum_topology_matrix  # Add Quantum Topology Matrix component
 from components.color_of_sound import render_color_of_sound  # Add Color of Sound component
@@ -649,9 +649,8 @@ def main():
         if st.sidebar.button("🌌 Quantum Holographic", key="nav_holographic_quantum"):
             st.session_state.active_tab = "Quantum Holographic"
             st.sidebar.info("NEW! Quantum holographic processing bridging quantum and classical computing")
-        if st.sidebar.button("🤖 ESP32 AI Agent", key="nav_esp32_ai"):
-            st.session_state.active_tab = "ESP32 AI Agent"
-            st.sidebar.info("NEW! Portable AI agent implementation for LilyGo ESP32 S3!")
+        # ESP32 AI Agent button removed - will be replaced with new implementation
+        # ESP32 AI Agent sidebar info removed
         if st.sidebar.button("🔭 Quantum Gravity", key="nav_quantum_gravity"):
             st.session_state.active_tab = "Quantum Gravity"
             st.sidebar.info("NEW! Explore the connection between quantum mechanics and gravity!")
@@ -903,8 +902,7 @@ def main():
             render_byzantine_network()
         elif st.session_state.active_tab == "Quantum Holographic":
             render_quantum_holographic_processing()
-        elif st.session_state.active_tab == "ESP32 AI Agent":
-            render_esp32_ai_agent()
+        # ESP32 AI Agent tab rendering removed - will be replaced with new implementation
         elif st.session_state.active_tab == "Quantum Gravity":
             render_quantum_gravity()
         elif st.session_state.active_tab == "Quantum Topology Matrix":
