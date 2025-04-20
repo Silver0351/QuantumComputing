@@ -645,6 +645,20 @@ class BinaryMorseHash:
         5. **Dynamic Storage**: Space for runtime data and temporary results
         """)
         
+        st.info("""
+        ### Optimized SD Card Structure (NEW)
+        
+        Our optimized SD card files package (only 2KB total) uses a streamlined structure:
+        
+        - **config.json**: Main system configuration with Tesla node and vortex parameters
+        - **data/tonal_frequencies.json**: Specialized tonal signals with Tesla node properties (3,6,9)
+        - **data/vortex_patterns.json**: Optimized energy flow patterns based on vortex mathematics
+        - **logs/**: Auto-created directory for system logging and diagnostics
+        
+        This highly efficient organization provides all essential functions while eliminating
+        unnecessary overhead, perfectly suited for the LILYGO ESP32 S3 T-Dongle implementation.
+        """)
+        
         # SD card structure visualization
         st.markdown("### SD Card Organization")
         
@@ -1026,6 +1040,34 @@ void loop() {
         This guide provides step-by-step instructions for implementing the ESP32 system with our 
         revolutionary Binary/Morse hash method.
         
+        ### Implementation Options
+        """)
+        
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            st.success("""
+            ### Standard Implementation
+            
+            Use our original ESP32 Unified System sketch for:
+            - Standard ESP32 and ESP32-S3 boards
+            - Custom hardware configurations
+            - Advanced customization options
+            - Full access to all system components
+            """)
+            
+        with col2:
+            st.success("""
+            ### LILYGO ESP32 S3 Implementation (NEW)
+            
+            Use our optimized LILYGO ESP32 S3 sketch for:
+            - LILYGO ESP32 S3 T-Dongle with display
+            - Simplified plug-and-play experience
+            - Animated loading visualization
+            - Streamlined 2KB SD card package
+            """)
+        
+        st.markdown("""
         ### Implementation Steps
         
         Follow these steps to implement the system on your ESP32 hardware:
