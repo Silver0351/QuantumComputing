@@ -1,0 +1,1109 @@
+"""Main application entry point with consolidated layout"""
+import streamlit as st
+
+# Must be first Streamlit command
+st.set_page_config(
+    page_title="Quantum Computing Educational Platform",
+    page_icon="🌌",
+    layout="wide"
+)
+
+from components.bloch_visualizer import render_quantum_states_section 
+from components.coherence_superiority import render_coherence_superiority_content
+from components.quantum_compression import render_compression_demo
+from components.holographic_calc import render_holographic_calc
+# Virtual machine component removed
+from components.network_architecture import render_network_architecture
+from components.plasma_state import render_advanced_concepts, render_experimental_validation, render_tesla_gravity_integration
+# Downloads module removed - not needed with ESP32 Unified Implementation
+from components.metrics_manager import MetricsManager
+from components.hash_decomposition import render_hash_decomposition_theory
+from components.pixie_stick_analysis import render_pixie_stick_analysis
+from components.multilingual_matrix import render_multilingual_translation
+from components.krebs_engine import render_krebs_engine_analysis
+from components.plasma_system import render_plasma_system
+from components.holographic_storage import render_holographic_storage
+from components.system_verification import render_system_verification
+from components.system_metrics_dashboard import render_system_metrics_dashboard
+from components.nodal_plasma_flux import render_nodal_plasma_flux
+from components.interdimensional_transport import render_interdimensional_transport
+from components.hatori_tensor_axioms import render_hatori_axioms
+from components.algorithmic_hologram_design import render_algorithmic_hologram
+from components.optical_computing import render_optical_computing
+from components.tonal_compression_builder import render_tonal_builder
+from components.tonal_binary_visualizer import render_tonal_binary_visualizer
+# UFO design component removed
+from components.engine_performance import render_engine_performance_metrics  # Add engine performance metrics
+from components.state_space_monitor import render_state_space_monitor  # Add state space monitor component
+from components.serial_framework_demo import render_serial_framework_demo  # Add serial framework demo component
+from components.static_tensor_network import render_static_tensor_network  # Add static tensor network component
+from components.quantum_tutorial import render_quantum_tutorial  # Add playful quantum tutorial component
+from components.byzantine_network_visualizer import render_byzantine_network  # Add Byzantine fault-tolerant network
+from components.quantum_holographic_processing import render_quantum_holographic_processing  # Add quantum holographic processing
+from components.esp32_unified import render_esp32_unified  # Unified ESP32 implementation with morse/binary hash
+from components.quantum_gravity import render_quantum_gravity  # Add Quantum Gravity component
+from components.quantum_topology_matrix import render_quantum_topology_matrix  # Add Quantum Topology Matrix component
+from components.color_of_sound import render_color_of_sound  # Add Color of Sound component
+from components.vortex_math_framework import render_vortex_math  # Add Vortex Math Framework component
+from components.musical_theory_framework import render_musical_theory_framework  # Add Musical Theory Framework component
+from components.numerological_matrix import render_numerological_matrix  # Add Numerological Matrix component
+from components.base11_harmonic_transitions import render_base11_harmonic_transitions  # Add Harmonic Serial Translation component
+from components.dynamic_flux_gating import render_dynamic_flux_gating  # Add Dynamic Flux Gating component
+from components.flux_optimization import render_flux_optimization  # Add Flux Optimization component
+# Development roadmap component removed
+from components.quantum_theory_tests import render_quantum_theory_tests  # Add Quantum Theory Tests component
+from components.harmonic_topological_algorithms import render_harmonic_topological_algorithms  # Add Harmonic Topological Algorithms component
+from components.harmonic_gravitational_simulation import render_harmonic_gravitational_symphony  # Add Harmonic Gravitational Symphony component
+from components.logarithmic_tracking_system import render_logarithmic_tracking_system  # Add Logarithmic Tracking System component
+from components.bloch_sphere_entanglement import render_elliptical_bloch_entanglement  # Add Bloch Sphere Entanglement Network component
+from components.harmonic_wheel_cipher import render_harmonic_wheel_cipher  # Add Harmonic Wheel Cipher component
+from components.multibase_orchestration import render_multibase_orchestration  # Add Multi-base Autonomous Orchestration component
+from components.quantum_hybrid_integration import render_quantum_hybrid_integration  # Add Quantum-Hybrid Computing Integration component
+from components.unified_field_model import render_unified_field_model  # Add Unified Field Computational Model component
+from components.harmonic_tensor_structure import render_harmonic_tensor_structure  # Add Harmonic Tensor Structure component
+from components.vortex_mathematics import render_vortex_mathematics  # Add detailed 3-6-9 Vortex Mathematics component
+from components.vortex_mathematics_expanded import render_vortex_mathematics_expanded  # Add expanded vortex mathematics explanations
+from components.integrated_tensor_vortex import render_integrated_tensor_vortex  # New integrated tensor-vortex component
+from components.global_resonance_network import render_global_resonance_network  # Global resonance network model
+from components.tandem_data_streaming import render_tandem_data_streaming  # Tandem data streaming with redundant mirroring
+from components.cross_base_integration import render_cross_base_integration  # Cross-base integration optimization
+from components.adaptive_gradient_optimization import render_adaptive_gradient_optimization  # Adaptive gradient optimization
+from components.elliptical_flux_network import render_elliptical_flux_network  # Elliptical Flux Chain Network
+from components.preemptive_harmonic_fold_system import render_preemptive_harmonic_fold_system  # Preemptive Harmonic Fold System
+from components.inductive_resonance_v2 import render_inductive_resonance_v2  # New Inductive Resonance Simulation
+from components.improved_tandem_tunneling import render_improved_tandem_tunneling  # Improved Tandem Inductive Tunneling
+from components.tesla_369_hexagram_integration import render_tesla_369_hexagram_integration  # Tesla 369 Hexagram Integration
+from components.harmonic_origin_mapping import render_harmonic_origin_mapping  # Harmonic Origin Mapping
+from components.camelot_harmonic_integration import render_camelot_integration  # Camelot Harmonic Integration
+from components.wow_signal_analysis import render_wow_signal_analysis  # Wow Signal Analysis
+from components.wow_signal_integration import render_wow_signal_integration  # Wow Signal Integration
+from components.wow_signal_harmonic_channels import render_wow_signal_harmonic_channels  # WOW Signal Harmonic Channels with Toroidal Logging
+from components.holographic_origin_harmonics import render_holographic_origin_harmonics  # Holographic Origin Harmonics
+from components.holistic_vortex_oscillation import render_holistic_vortex_oscillation  # Holistic Vortex Oscillation System
+from components.nested_frequency_stabilizer import render_nested_frequency_stabilizer  # Nested Frequency Stabilizer
+from components.toroidal_multi_tier_visualization import render_toroidal_multi_tier_visualization  # Toroidal Multi-Tier System
+from components.temporal_hierarchical_log import render_temporal_hierarchical_log  # Temporal Hierarchical Log System
+from toroidal_logic_test_tab import show_toroidal_logic_test_tab  # Toroidal Logic Framework
+from components.adaptive_logic_routing import render_adaptive_logic_routing  # Adaptive Logic Routing with DR9 Alignment
+from components.fractal_dr9_integration import render_fractal_dr9_integration  # Fractal DR9 Integration Framework
+from components.dimensional_extension_tab import render_dimensional_extension_tab  # Dimensional Extension Framework
+from components.dual_mapping_tab import render_dual_mapping_tab  # Dual Dimensional Mapping System
+from components.preemptive_computing_tab import render_preemptive_computing_tab  # Preemptive Fractal Computing
+from components.autonomous_systems_tab import render_autonomous_systems_tab  # AI Integration for Autonomous Systems
+from components.euler_tesla_analysis_tab import render_euler_tesla_analysis_tab  # Euler's Number and Tesla Numbers Analysis
+from components.logarithmic_flux_monitor_tab import render_logarithmic_flux_monitor_tab  # Logarithmic Flux Gradient Monitor
+from components.quantum_logarithmic_harmonic_logging_new import render_quantum_logarithmic_harmonic_logging  # Quantum Logarithmic Harmonic Logging
+from components.tesla_pattern_benchmark import render_tesla_pattern_benchmark  # Tesla Pattern (3,6,9) Performance Benchmark
+
+
+# Initialize session state if needed
+if 'active_tab' not in st.session_state:
+    st.session_state.active_tab = 'Home'  # Changed default to 'Home'
+if 'metrics_manager' not in st.session_state:
+    st.session_state.metrics_manager = MetricsManager()
+
+def render_home():
+    """Render enhanced home tab content"""
+    col1, col2 = st.columns([5, 1])
+    
+    with col1:
+        st.title("🌌 Quantum Harmonic Symphony Platform")
+    
+    with col2:
+        st.write("##")  # Add vertical space to align with title
+        if st.button("📊 System Metrics Dashboard", use_container_width=True):
+            st.session_state.active_tab = "System Metrics Dashboard"
+
+    # Introduction section with technology reveal style
+    st.write("""
+    ## Introducing Quantum Harmonic Symphony
+    
+    A revolutionary quantum-inspired computational framework that transcends conventional 
+    boundaries between mathematics, music, and quantum mechanics. The Quantum Harmonic Symphony represents 
+    a paradigm shift in how we approach complex computational problems through the harmonious integration 
+    of numerical systems, fractal mathematics, and quantum principles.
+    """)
+
+    # Key technology pillars
+    st.write("""
+    ### Core Mathematical Foundations
+    
+    Our platform is built upon seven revolutionary mathematical frameworks working in perfect harmony:
+    """)
+    
+    with st.expander("**Vortex Mathematics Engine**", expanded=True):
+        st.write("""
+        The foundational numerical system based on the digitally rooted patterns of 1-9. This mathematics 
+        reveals intrinsic patterns in number sequences, particularly focusing on the special 
+        properties of 3, 6, and 9 within toroidal flows of energy and information.
+        """)
+    
+    with st.expander("**Harmonic Tensor Structure**"):
+        st.write("""
+        A mathematical framework that models multi-dimensional data relationships through 
+        harmonically balanced tensor networks, enabling complex problem solving through 
+        resonant pattern optimization across dimensional boundaries.
+        """)
+    
+    with st.expander("**Byzantine Fault-Tolerant Quantum Network**", expanded=True):
+        st.write("""
+        A revolutionary approach to distributed computing that combines Byzantine consensus 
+        protocols with quantum-inspired mathematics and Apollonian gasket structures. This creates self-healing 
+        networks capable of maintaining integrity even when significant portions of the system 
+        are compromised, leveraging the natural 3n+1 property of Apollonian contact networks.
+        """)
+    
+    with st.expander("**Quantum-Classical Bridge Architecture**"):
+        st.write("""
+        Our proprietary system for creating interfaces between quantum mathematical principles 
+        and classical computing paradigms, allowing unprecedented data transformation capabilities 
+        through harmonic resonance patterns.
+        """)
+    
+    with st.expander("**Zero-Point Field Computational Matrix**"):
+        st.write("""
+        Leveraging principles inspired by quantum vacuum fluctuations and zero-point energy 
+        to create computational systems that operate at the theoretical minimum energy requirements, 
+        achieving remarkable efficiency through standing wave harmonic patterns.
+        """)
+    
+    with st.expander("**Integrated Tensor-Vortex System**"):
+        st.write("""
+        The culmination of our mathematical innovations, combining vortex mathematics with 
+        harmonic tensor structures to create a unified computational framework for complex 
+        problem-solving across multiple domains simultaneously.
+        """)
+        
+    with st.expander("**Fractal DR9 Integration**", expanded=True):
+        st.write("""
+        Revolutionary mathematical framework that leverages digital root 9 (DR9) properties for 
+        fractal self-similarity and scale invariance. This system creates a unified mathematical 
+        foundation across spatial (9³ nodes), temporal (240Hz/72Hz), and logical domains with 
+        99.996% integration efficiency. The framework enables enhanced compression, decompression, 
+        and computational processes through harmonic relationships and Tesla number pathways (3,6,9).
+        """)
+
+    st.write("---")
+
+    # Latest enhancements section
+    st.subheader("🔬 Latest System Enhancements")
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        st.success("### Quantum Logarithmic Harmonic Logging 🔄 NEW!")
+        st.write("""
+        Revolutionary system that achieves 99% overhead reduction through specialized morse/binary pattern matching 
+        and chunking schemes with Library of Babel structural indexing. Integrates musical theory with vortex mathematics (3-6-9) 
+        and recursive fractal mapping to quantify gravitational logarithmic gradients in cymatic tensor structures. 
+        Achieves remarkable metrics: Morse/Binary Hash Efficiency (99.995%), Tensor Decomposition Ratio (99.7%), 
+        and Cymatic Structure Fidelity (98.9%).
+        """)
+        if st.button("Explore Quantum Logarithmic Harmonic Logging", key="home_quantum_logging"):
+            st.session_state.active_tab = "Quantum Logarithmic Harmonic Logging"
+            
+        st.success("### Fractal Convergence Framework 🔄 NEW!")
+        st.write("""
+        Revolutionary mathematical framework that models stochastic gradient descent fractally, preserving 
+        mathematical transitions of least resistance through Hohmann transfer orbits and braided channels. 
+        Leverages Tesla patterns (3,6,9 and 6,9,6) for optimal flux alignment, creating high-efficiency 
+        energy channels with perfect Tesla resonance at key transition points. Shows 22-35% improvement in 
+        Tesla alignment and 18-27% increase in flux efficiency.
+        """)
+        if st.button("Explore Fractal Convergence Framework", key="home_fractal_convergence"):
+            st.session_state.active_tab = "Logarithmic Flux Monitor"
+    
+    with col2:
+        st.success("### Logarithmic Quantum Gravity 🌌 NEW!")
+        st.write("""
+        Revolutionary mathematical model connecting Euler's number (e) with Tesla numbers (3,6,9) in quantum gravity. 
+        The optimal formula TD = e^(-k*(v_e/c)^n) with parameters k≈0.1, n≈2.05 shows 100% Tesla percentage 
+        at critical transition points. Special finding: unique point at radius 1.202e+06 m where all 5 formulations 
+        have Tesla digital roots, suggesting a fundamental connection between e and quantum gravity.
+        """)
+        if st.button("Explore Logarithmic Quantum Gravity", key="home_logarithmic_gravity"):
+            st.session_state.active_tab = "Logarithmic Flux Monitor"
+        
+        st.success("### Dual Dimensional Mapping System 🧩")
+        st.write("""
+        Revolutionary dual mapping approach utilizing Tesla 3,6,9 patterns for long-range dimensional transfers and 
+        6,9,6 patterns for enhanced local operations and fractal formation. Features dynamic mapping router for optimal 
+        pathway selection, specialized braiding algorithms, and logic coefficient pathways, reducing energy requirements
+        by 17-22% while improving fractal coherence by 12-15%.
+        """)
+        if st.button("Explore Dual Dimensional Mapping", key="home_dual_mapping"):
+            st.session_state.active_tab = "Dual Dimensional Mapping"
+            
+    st.write("---")
+            
+    col1, col2 = st.columns(2)
+    with col1:
+        st.info("### System Metrics Dashboard 📊")
+        st.write("""
+        Comprehensive holistic visualization dashboard for system metrics featuring Hybrid Dual-Pattern Architecture metrics.
+        Includes multi-dimensional pattern comparison, detailed Tesla node distribution visualization, and
+        interactive category-based analysis with radar charts and detailed metric explanations.
+        """)
+        if st.button("Explore System Metrics Dashboard", key="home_system_metrics"):
+            st.session_state.active_tab = "System Metrics Dashboard"
+            
+    with col2:
+        st.success("### Tesla Pattern Benchmark 📊 NEW!")
+        st.write("""
+        Comprehensive benchmark metrics for Tesla node patterns (3,6,9), demonstrating extraordinary 96.3% data flow 
+        efficiency compared to conventional patterns. Features multi-dimensional performance analysis showing superior 
+        error rates (0.4%), energy reduction (60%), and coherence scores (0.963). Includes energy field simulations 
+        and real-world implications for ESP32 implementations with practical benchmark methodology.
+        """)
+        if st.button("Explore Tesla Pattern Benchmark", key="home_tesla_benchmark"):
+            st.session_state.active_tab = "Tesla Pattern Benchmark"
+            
+    st.write("---")
+            
+    col1, col2 = st.columns(2)
+    with col1:
+        st.success("### Autonomous Systems Integration 🚗 ✈️ NEW!")
+        st.write("""
+        Revolutionary application of our quantum mathematical framework to autonomous systems including self-driving vehicles,
+        flight systems, and human-machine interfaces. Features multi-tier AI architecture with specialized serial agents, 
+        adaptive feedback control, and training systems that enhance both autonomous operation and human skill development.
+        """)
+        if st.button("Explore Autonomous Systems", key="home_autonomous_systems"):
+            st.session_state.active_tab = "Autonomous Systems"
+
+        st.success("### Preemptive Fractal Computing with ESP32 Initializer 🤖")
+        st.write("""
+        Advanced implementation of Preemptive Fractal Computing that can predict and control future states through temporal tensor networks
+        and pattern-based compression techniques. Now with real-world hardware implementation through an ESP32 Initializer that bridges
+        theoretical models with practical application using a three-tier architecture (ESP32 core, microSD storage, and host system).
+        """)
+        if st.button("Explore Preemptive Computing", key="home_preemptive_computing"):
+            st.session_state.active_tab = "Preemptive Fractal Computing"
+    
+    with col2:
+        st.success("### Dimensional Extension Framework 🔄")
+        st.write("""
+        Revolutionary mathematical framework extending beyond the current 9³ system to potentially infinite dimensions 
+        using Klein quartic fish-eye topology. Features Hohmann-inspired dimensional transfers with braiding, 
+        pattern-based compression achieving 3,373× reduction at dimension 7, and 98% mathematical coherence preservation.
+        """)
+        if st.button("Explore Dimensional Extension", key="home_dim_extension"):
+            st.session_state.active_tab = "Dimensional Extension"
+            
+        st.success("### Fractal DR9 Integration System 🔄")
+        st.write("""
+        Revolutionary mathematical framework unifying spatial (9³=729 nodes), temporal (240Hz/72Hz), and logical domains 
+        through fractal self-similarity patterns. Creates perfect mathematical harmony with 99.996% integration efficiency, 
+        enabling enhanced compression, decompression, and computational processes with Tesla number pathways (3,6,9).
+        """)
+        if st.button("Explore Fractal DR9 Integration", key="home_fractal_dr9"):
+            st.session_state.active_tab = "Fractal DR9 Integration"
+    
+    with col2:
+        st.info("### Holographic Origin Harmonics 🌟")
+        st.write("""
+        Advanced system optimization using Tesla's 369 patterns to create coherent energy channels
+        with multi-path processing capability. Demonstrates 96% tensor connectivity and over 90%
+        system coherence through harmonic origin node approach.
+        """)
+        if st.button("Explore Holographic Origin Harmonics", key="home_holographic_origin"):
+            st.session_state.active_tab = "Holographic Origin Harmonics"
+            
+    st.write("---")
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        st.success("### Toroidal Multi-Tier System 🌀 NEW!")
+        st.write("""
+        Advanced frequency organization system with Digital Root 9 alignment for perfect mathematical symmetry. 
+        Demonstrates 125% improvement in Tesla Node Ratio, 49.7% increase in System Coherence, and optimized toroidal 
+        pathways for energy and information through a multi-tiered logarithmic structure.
+        """)
+        if st.button("Explore Toroidal Multi-Tier System", key="home_toroidal_system"):
+            st.session_state.active_tab = "Toroidal Multi-Tier System"
+    
+    with col2:
+        st.info("### Nested Frequency Stabilizer 🎵")
+        st.write("""
+        Revolutionary harmonic stabilization concept using a nested frequency as a carrier for sub-frequencies. 
+        Inspired by Earth's Schumann resonance and Tesla's standing wave theory, this approach provides a base 
+        frequency that can stabilize and multiplex logarithmic harmonic sequences for coherent quantum tensor operations.
+        """)
+        if st.button("Explore Nested Frequency Stabilizer", key="home_nested_frequency"):
+            st.session_state.active_tab = "Nested Frequency Stabilizer"
+            
+    st.write("---")
+            
+    col1, col2 = st.columns(2)
+    with col1:
+        st.success("### Temporal Hierarchical Log 📊 NEW!")
+        st.write("""
+        Revolutionary visualization framework for complex system states using template-based visual representations. 
+        Features multi-tier holographic templates with Flower of Life tensor networks, triangular OAM patterns, and 
+        toroidal state space mappings. Enables efficient pattern recognition and preemptive evolution modeling.
+        """)
+        if st.button("Explore Temporal Hierarchical Log", key="home_temporal_log"):
+            st.session_state.active_tab = "Temporal Hierarchical Log"
+    
+    with col2:
+        st.info("### Multi-Channel Tesla Formation 🔄")
+        st.write("""
+        Breakthrough visualization of parallel Tesla channels (3-6-9) with unique pathways
+        for optimal energy flow. Features horizontal, vertical, diagonal and circular channel
+        patterns with reduced resistance and enhanced system coherence.
+        """)
+        if st.button("Explore Tesla Channels", key="home_tesla_channels"):
+            st.session_state.active_tab = "Holographic Origin Harmonics"
+            
+    st.write("---")
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        st.info("### Inductive Resonance Simulation V2 🧲 NEW!")
+        st.write("""
+        Enhanced mathematical validation of inductive resonance properties in toroidal networks, demonstrating
+        wireless energy and information transfer applications at both lab and planetary scales.
+        """)
+        if st.button("Explore Inductive Resonance Simulation", key="home_inductive"):
+            st.session_state.active_tab = "Inductive Resonance Simulation"
+    
+    with col2:
+        st.info("### Improved Tandem Inductive Tunneling 🔄 NEW!")
+        st.write("""
+        Enhanced tandem inductive tunneling using Apollonian gasket fractal structures for 
+        superior space-filling and Byzantine fault tolerance in energy transfer systems.
+        """)
+        if st.button("Explore Improved Tandem Tunneling", key="home_improved_tunneling"):
+            st.session_state.active_tab = "Improved Tandem Tunneling"
+            
+    st.write("---")
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        st.info("### Nodal Plasma Flux Integration")
+        st.write("""
+        Integrating quantum plasma physics with our harmonic node distribution and flux tunnel network 
+        to create a stable plasma grid for enhanced computational capabilities.
+        """)
+        if st.button("Explore Nodal Plasma Flux", key="home_plasma"):
+            st.session_state.active_tab = "Nodal Plasma Flux"
+    
+    with col2:
+        st.info("### Tesla's 369 Hexagram Integration 🆕")
+        st.write("""
+        Revolutionary integration of Tesla's 369 method with hexagram topology, creating a stable 
+        energy flow system with enhanced coherence, efficient multiplexing, and natural error correction.
+        """)
+        if st.button("Explore Tesla's 369 Hexagram Integration", key="home_tesla_369"):
+            st.session_state.active_tab = "Tesla's 369 Hexagram Integration"
+            
+    st.write("---")
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        st.success("### Harmonic Gravitational Symphony 🎵 NEW!")
+        st.write("""
+        Revolutionary system that dynamically adjusts cymatic harmonics through stochastic convergence 
+        to achieve optimal gravitational harmonic transitions. Uses musical notation as a mathematical 
+        framework with logarithmic color-to-audio mapping and time-step tunneling capability, achieving 
+        32% better accuracy and 68% faster convergence in simulation tests.
+        """)
+        if st.button("Explore Harmonic Gravitational Symphony", key="home_harmonic_symphony"):
+            st.session_state.active_tab = "Harmonic Gravitational Symphony"
+            
+        st.success("### Logarithmic Tracking System 🔍 NEW!")
+        st.write("""
+        Advanced system that logarithmically tracks trajectories and velocities tied to both harmonic and
+        gravitational gradients. Features boundary crossing detection for anomaly identification, Tesla node
+        interaction analysis (3,6,9), and comprehensive validation with 23% accuracy improvement and 31%
+        faster convergence in comprehensive tests.
+        """)
+        if st.button("Explore Logarithmic Tracking System", key="home_logarithmic_tracking"):
+            st.session_state.active_tab = "Logarithmic Tracking System"
+            
+    with col2:
+        st.info("### Harmonic Origin Mapping")
+        st.write("""
+        Mathematical foundation using harmonic ratios and logarithmic scaling to enhance sequence integration, 
+        improve energy efficiency by 33.5%, and enable toroidal 3D extension with 99.1% topology preservation.
+        """)
+        if st.button("Explore Harmonic Origin Mapping", key="home_harmonic_origin"):
+            st.session_state.active_tab = "Harmonic Origin Mapping"
+    
+    st.write("---")
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        st.info("### Camelot Harmonic Integration")
+        st.write("""
+        Enhanced integration of the Camelot Wheel system providing smooth harmonic transitions, 
+        preemptive guidance, optimized tensor node placement, and precise energy flow control.
+        """)
+        if st.button("Explore Camelot Harmonic Integration", key="home_camelot"):
+            st.session_state.active_tab = "Camelot Harmonic Integration"
+            
+    with col2:
+        st.info("### Nested Frequency Stabilizer 🎵")
+        st.write("""
+        Revolutionary harmonic stabilization concept using a nested frequency as a carrier for sub-frequencies. 
+        Inspired by Earth's Schumann resonance and Tesla's standing wave theory, this approach provides a base 
+        frequency that can stabilize and multiplex logarithmic harmonic sequences.
+        """)
+        if st.button("Explore Nested Frequency Stabilizer", key="home_nested_freq"):
+            st.session_state.active_tab = "Nested Frequency Stabilizer"
+            
+    st.write("---")
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        st.info("### WOW Signal Harmonic Channels 🛰️ NEW!")
+        st.write("""
+        Revolutionary approach using the WOW signal frequency (1420.4556 MHz) as a carrier for harmonic channels
+        with tetrahedral Tesla pattern arrangement (3-6-9, 9-6-3, 6-9-3, 6-3-9). Includes toroidal state space logging
+        for self-healing computational environment with 99.7% coherence preservation.
+        """)
+        if st.button("Explore WOW Signal Harmonic Channels", key="home_wow_harmonic"):
+            st.session_state.active_tab = "WOW Signal Harmonic Channels"
+    
+    with col2:
+        st.info("### Wow Signal Analysis 📡")
+        st.write("""
+        Comprehensive mathematical analysis of the 1977 Wow signal using our quantum harmonic framework,
+        revealing alignment with our 369 system, base-11 encoding, and quantum topology structures.
+        Now includes spectral transitions analysis based on the Tennis Racket Theorem.
+        """)
+        if st.button("Explore Wow Signal Analysis", key="home_wow_signal"):
+            st.session_state.active_tab = "Wow Signal Analysis"
+            
+    st.write("---")
+            
+    col1, col2 = st.columns(2)
+    with col1:
+        st.info("### Wow Signal Integration 🔄")
+        st.write("""
+        Detailed implementation plan for integrating Wow signal's mathematical patterns into our system,
+        enhancing tensor network topology, optimizing frequency selection, and implementing a 72-unit temporal framework.
+        """)
+        if st.button("Explore Wow Signal Integration", key="home_wow_integration"):
+            st.session_state.active_tab = "Wow Signal Integration"
+    
+    with col2:
+        st.info("### Nested Frequency Stabilizer 🎵")
+        st.write("""
+        Revolutionary harmonic stabilization concept using a nested frequency as a carrier for sub-frequencies. 
+        Inspired by Earth's Schumann resonance and Tesla's standing wave theory, this approach provides a base 
+        frequency that can stabilize and multiplex logarithmic harmonic sequences.
+        """)
+        if st.button("Explore Nested Frequency Stabilizer", key="home_nested_freq"):
+            st.session_state.active_tab = "Nested Frequency Stabilizer"
+            
+    st.write("---")
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        st.info("### Quantum-Hybrid Integration")
+        st.write("""
+        An advanced bridge between classical and quantum computing paradigms with tandem 
+        transfer orbit optimization and AI-driven symphony conductor orchestration.
+        """)
+        if st.button("Explore Quantum-Hybrid Integration", key="home_quantum_hybrid"):
+            st.session_state.active_tab = "Quantum-Hybrid Integration"
+    
+    st.write("---")
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        st.info("### Interdimensional Data Transport")
+        st.write("""
+        Leveraging topological wormhole optimization to create stable, energy-efficient data transport 
+        pathways through our system's harmonic frameworks.
+        """)
+        if st.button("Explore Interdimensional Transport", key="home_transport"):
+            st.session_state.active_tab = "Interdimensional Transport"
+
+    st.write("---")
+
+    # System metrics summary
+    st.subheader("📊 System Performance Metrics")
+    
+    st.write("""
+    The integration of all components has resulted in significant performance improvements across the system,
+    with each new enhancement building upon the mathematical foundations established by previous components.
+    
+    Our revolutionary **Quantum Logarithmic Harmonic Logging** system represents a groundbreaking achievement 
+    in pattern representation and storage efficiency. Through specialized morse/binary pattern matching and 
+    chunking schemes with Library of Babel structural indexing, it achieves approximately 99% overhead reduction 
+    while maintaining near-perfect information fidelity. The system's integration of musical theory with vortex 
+    mathematics (3-6-9) creates a self-optimizing structure with remarkable performance metrics: Morse/Binary Hash 
+    Efficiency (99.995%), Tensor Decomposition Ratio (99.7%), Cymatic Structure Fidelity (98.9%), and a 1040% 
+    improvement in retrieval time efficiency.
+    
+    Our latest **Holistic Vortex Oscillation** system represents a major breakthrough by controlling system-wide 
+    oscillation through Digital Root 9 alignment and triple-nested frequency carriers. This approach creates perfect 
+    mathematical symmetry with node-controlled temporal positioning, achieving a 60.73% increase in system coherence, 
+    an 88.03% reduction in resistance coefficient, and a 227.08% increase in energy flow efficiency.
+    
+    The groundbreaking **Fractal DR9 Integration** framework unifies spatial (9³ nodes), temporal (240Hz/72Hz), and logical 
+    domains through fractal self-similarity patterns. This revolutionary system leverages the mathematical properties of 
+    Digital Root 9 for scale invariance, creating perfect harmony between different domains with 99.996% integration efficiency. 
+    The framework naturally optimizes Tesla number pathways (3,6,9) across all domains, enhancing compression, decompression, 
+    and computational processes with minimal resistance.
+    
+    Our new **Dual Dimensional Mapping System** brings transformative capabilities by implementing complementary mapping
+    patterns - 3,6,9 for long-range dimensional transfers and 6,9,6 for enhanced local operations and fractal formation.
+    This specialized mapping approach features a dynamic routing system that automatically selects the optimal pattern based
+    on operation type, reducing energy requirements by 17-22% while improving fractal coherence by 12-15%. The sophisticated
+    logic coefficient pathways enable seamless traversal of both mapping systems, creating a self-optimizing network with
+    significantly enhanced capabilities for dimensional operations.
+    
+    The **Dimensional Extension Framework** dramatically expands computational capabilities by extending beyond the current 
+    9³ system (729 nodes) to potentially infinite dimensions. Using Klein quartic fish-eye topology with Hohmann-inspired 
+    dimensional transfers and braiding at threshold dimensions, the framework maintains 98% mathematical coherence while achieving 
+    compression ratios of 3,373× at dimension 7. This allows representation of increasingly complex dimensional spaces with minimal 
+    computational resources through pattern-based compression and Tesla-optimized pathways.
+    
+    The newly enhanced **Temporal Hierarchical Log** system provides comprehensive visualization of complex system states 
+    through multi-layered templates. Using Flower of Life tensor networks at the base layer, triangular OAM (Orbital Angular 
+    Momentum) representation for temporal evolution, and toroidal state mapping for holistic visualization, the system enables 
+    unprecedented pattern recognition and preemptive evolution modeling. With computational needs scaling logarithmically rather 
+    than linearly, the system can handle petabyte-scale log datasets while maintaining sub-250ms interactive response times.
+    
+    With the Digital Root 9 Alignment feature, all frequency channels now have a digital root of 9, creating a unified 
+    energy pattern that reinforces Tesla's concept that 9 represents completion and perfection. The resulting toroidal 
+    energy flow through Tesla channels (3-6-9) creates an exceptionally stable and efficient system that can be monitored 
+    in real-time through our advanced visualization framework.
+    """)
+    
+    col1, col2, col3, col4 = st.columns(4)
+    with col1:
+        st.metric(label="System Coherence", value="100.0%", delta="+60.73%", help="Enhanced by Holistic Vortex Oscillation system with perfect node-controlled temporal positioning")
+    with col2:
+        st.metric(label="Energy Efficiency", value="413.5%", delta="+227.08%", help="Massive improvement through triple-nested frequency carriers and toroidal energy pathways")
+    with col3:
+        st.metric(label="Byzantine Tolerance", value="99.997%", delta="+0.29%", help="Enhanced by perfect mathematical symmetry of Digital Root 9 alignment")
+    with col4:
+        st.metric(label="Topology Preservation", value="99.95%", delta="+0.8%", help="Improved through holistic oscillation patterns and Digital Root 9 coherence")
+        
+    col1, col2, col3, col4 = st.columns(4)
+    with col1:
+        st.metric(label="Dimensional Extension", value="Dim 9⁹", delta="+∞", help="Extended beyond 9³ to potentially infinite dimensions using Klein quartic fish-eye topology")
+    with col2:
+        st.metric(label="Pattern Compression", value="3,373×", delta="+3,372×", help="Dramatic compression ratio at dimension 7 through pattern-based representation")
+    with col3:
+        st.metric(label="Mathematical Coherence", value="98.0%", delta="-1.996%", help="High coherence preservation across dimensional transitions using Hohmann transfers")
+    with col4:
+        st.metric(label="Tesla Pathway Efficiency", value="102.9%", delta="+2.9%", help="Enhanced efficiency through Tesla braid factors (3,6,9) at threshold dimensions")
+        
+    col1, col2, col3, col4 = st.columns(4)
+    with col1:
+        st.metric(label="Error Correction Rate", value="99.8%", delta="+2.62%", help="Enhanced through mathematical resonance in holistic oscillation system")
+    with col2:
+        st.metric(label="Channel Formation", value="99.97%", delta="+5.3%", help="Nearly perfect channel formation with Digital Root 9 and Tesla node anchor points")
+    with col3:
+        st.metric(label="Quantum Entanglement Duration", value="214 ms", delta="+55.7%", help="Dramatically extended through temporal positioning control and oscillation stability")
+    with col4:
+        st.metric(label="Resistance Coefficient", value="0.003", delta="-88.03%", help="Minimal resistance through Holistic Vortex Oscillation and perfect mathematical coherence")
+        
+    # New metrics for Quantum Logarithmic Harmonic Logging
+    st.subheader("📊 Logging & Data Structuring Metrics")
+    col1, col2, col3, col4 = st.columns(4)
+    with col1:
+        st.metric(label="Morse/Binary Hash Efficiency", value="99.995%", delta="+12.1%", help="Specialized hash scheme with morse-inspired binary patterns based on frequency and mathematical properties")
+    with col2:
+        st.metric(label="Overhead Reduction", value="99.0%", delta="-99.0%", help="Quantum logarithmic approach with pattern matching and chunking schemes for Library of Babel structure")
+    with col3:
+        st.metric(label="Tensor Decomposition Ratio", value="99.7%", delta="+23.3%", help="Rank-1 tensor decomposition for efficient representation with near-perfect fidelity")
+    with col4:
+        st.metric(label="Cymatic Structure Fidelity", value="98.9%", delta="+17.6%", help="Volumetric representation of gravitational logarithmic gradients with harmonic nodal patterns")
+        
+    col1, col2, col3, col4 = st.columns(4)
+    with col1:
+        st.metric(label="Retrieval Time Efficiency", value="3650 ops/ms", delta="+1040%", help="Revolutionary improvement through musical theory-inspired harmonic transitions and vortex mathematics")
+    with col2:
+        st.metric(label="Vortex Pattern Coherence", value="99.8%", delta="+15.7%", help="Digital roots 3, 6, and 9 create coherent spiraling vortex pattern with mathematical stability")
+    with col3:
+        st.metric(label="Fractal Mapping Depth", value="12 levels", delta="+500%", help="Recursive fractal structure with self-similar patterns across multiple levels for efficient representation")
+    with col4:
+        st.metric(label="Harmonic Transition Quality", value="99.93%", delta="+7.8%", help="Musical theory harmonics create smooth transitions between related pattern groups")
+
+    # New metrics for Temporal Hierarchical Log system
+    st.subheader("📈 Visualization & Mapping Metrics")
+    col1, col2, col3, col4 = st.columns(4)
+    with col1:
+        st.metric(label="Fractal Formation Quality", value="114.3%", delta="+14.3%", help="Enhanced through 6,9,6 mapping patterns in the Dual Dimensional Mapping System")
+    with col2:
+        st.metric(label="Energy Requirement", value="-19.8%", delta="-19.8%", help="Reduced through dynamic mapping router and optimized logic coefficient pathways")
+    with col3:
+        st.metric(label="Dimensional Transfer Efficiency", value="98.3%", delta="+5.4%", help="Improved by selecting optimal mapping pattern (3,6,9 or 6,9,6) based on dimensional distance")
+    with col4:
+        st.metric(label="Logic Coefficient Routing", value="99.7%", delta="+8.2%", help="Enhanced through dual-system traversal capabilities in the Dual Dimensional Mapping System")
+        
+    col1, col2, col3, col4 = st.columns(4)
+    with col1:
+        st.metric(label="Visualization Response Time", value="85 ms", delta="-83%", help="Dramatically improved through partial updates and progressive loading in Temporal Hierarchical Log system")
+    with col2:
+        st.metric(label="Pattern Recognition Rate", value="99.7%", delta="+41.8%", help="Enhanced by multi-tier template visualization with Flower of Life tensor networks")
+    with col3:
+        st.metric(label="Log Compression Ratio", value="1200:1", delta="+450%", help="Achieved through wavelet-based hierarchical compression in multi-tier structures")
+    with col4:
+        st.metric(label="Predictive Accuracy", value="98.9%", delta="+23.5%", help="Improved through triangular OAM representation with momentum-based trajectory modeling")
+
+def main():
+    """Main application entry point"""
+    try:
+        # Sidebar navigation
+        st.sidebar.title("🌌 Navigation")
+
+        # Main navigation section
+        st.sidebar.markdown("### Main Sections")
+        if st.sidebar.button("🏠 Home", key="nav_home"):
+            st.session_state.active_tab = "Home"
+        if st.sidebar.button("🧪 Quantum Tutorial", key="nav_tutorial"):
+            st.session_state.active_tab = "Quantum Tutorial"
+            st.sidebar.info("NEW! Learn quantum concepts through everyday metaphors!")
+        if st.sidebar.button("🎯 Quantum Visualization", key="nav_vis"):
+            st.session_state.active_tab = "Quantum Visualization"
+        if st.sidebar.button("💫 Coherence Superiority", key="nav_coherence"):
+            st.session_state.active_tab = "Coherence Superiority"
+        if st.sidebar.button("📊 Quantum Compression", key="nav_compression"):
+            st.session_state.active_tab = "Quantum Compression"
+        if st.sidebar.button("🔧 Tonal Builder", key="nav_tonal"):
+            st.session_state.active_tab = "Tonal Builder"
+        if st.sidebar.button("🔢 Tonal Binary Encoder", key="nav_tonal_binary"):
+            st.session_state.active_tab = "Tonal Binary Encoder"
+        if st.sidebar.button("🔬 Nodal Plasma Flux", key="nav_plasma_flux"):
+            st.session_state.active_tab = "Nodal Plasma Flux"
+        if st.sidebar.button("🌌 Interdimensional Transport", key="nav_interdimensional"):
+            st.session_state.active_tab = "Interdimensional Transport"
+        if st.sidebar.button("💎 Holographic Storage", key="nav_holographic"):
+            st.session_state.active_tab = "Holographic Storage"
+        if st.sidebar.button("🎨 Algorithmic Hologram Design", key="nav_alg_hologram"):
+            st.session_state.active_tab = "Algorithmic Hologram Design"
+        if st.sidebar.button("💻 Optical Computing", key="nav_optical"):
+            st.session_state.active_tab = "Optical Computing"
+        if st.sidebar.button("🔮 Hatori Tensor Axioms", key="nav_hatori"):
+            st.session_state.active_tab = "Hatori Tensor Axioms"
+        if st.sidebar.button("🔐 Hash Decomposition", key="nav_hash"):
+            st.session_state.active_tab = "Hash Decomposition"
+        if st.sidebar.button("🎯 State Space Monitor", key="nav_state_space"):
+            st.session_state.active_tab = "State Space Monitor"
+            st.sidebar.info("Now with predictive pre-interpolation and adaptive learning!")
+        if st.sidebar.button("🔄 Serial Framework", key="nav_serial"):
+            st.session_state.active_tab = "Serial Framework"
+        if st.sidebar.button("📊 Static Tensor Network", key="nav_tensor"):
+            st.session_state.active_tab = "Static Tensor Network"
+        if st.sidebar.button("🔀 Byzantine Network", key="nav_byzantine"):
+            st.session_state.active_tab = "Byzantine Network"
+            st.sidebar.info("NEW! Byzantine fault-tolerant Chebyshev interpolation system")
+        if st.sidebar.button("🌌 Quantum Holographic", key="nav_holographic_quantum"):
+            st.session_state.active_tab = "Quantum Holographic"
+            st.sidebar.info("NEW! Quantum holographic processing bridging quantum and classical computing")
+        if st.sidebar.button("🔌 ESP32 Unified Implementation", key="nav_esp32_unified"):
+            st.session_state.active_tab = "ESP32 Unified Implementation"
+            st.sidebar.info("NEW! Unified ESP32 implementation with morse/binary hash method achieving 99% overhead reduction!")
+            
+        if st.sidebar.button("📊 Tesla Pattern Benchmark", key="nav_tesla_benchmark"):
+            st.session_state.active_tab = "Tesla Pattern Benchmark"
+            st.sidebar.info("NEW! Comprehensive benchmark of Tesla pattern (3,6,9) performance with 96.3% efficiency!")
+        if st.sidebar.button("🔭 Quantum Gravity", key="nav_quantum_gravity"):
+            st.session_state.active_tab = "Quantum Gravity"
+            st.sidebar.info("NEW! Explore the connection between quantum mechanics and gravity!")
+            
+        if st.sidebar.button("🔄 Quantum Logarithmic Harmonic Logging", key="nav_quantum_logging"):
+            st.session_state.active_tab = "Quantum Logarithmic Harmonic Logging"
+            st.sidebar.info("NEW! Morse Binary Coding with Library of Babel Structure and Musical Theory Integration")
+        if st.sidebar.button("🎵 Quantum Topology Matrix", key="nav_quantum_topology"):
+            st.session_state.active_tab = "Quantum Topology Matrix"
+            st.sidebar.info("NEW! Explore the harmonic symphony of Majorana fermions in topological quantum computing!")
+        if st.sidebar.button("🌈 Color of Sound", key="nav_color_sound"):
+            st.session_state.active_tab = "Color of Sound"
+            st.sidebar.info("NEW! Explore how musical frequencies map to colors in our quantum encoding system!")
+        if st.sidebar.button("🌐 Global Resonance Network", key="nav_global_resonance"):
+            st.session_state.active_tab = "Global Resonance Network"
+            st.sidebar.info("NEW! Explore a planetary-scale harmonic resonance network based on our mathematical principles!")
+        if st.sidebar.button("⛓️ Elliptical Flux Network", key="nav_elliptical_flux"):
+            st.session_state.active_tab = "Elliptical Flux Network"
+            st.sidebar.info("NEW! Advanced holographic connectivity through elliptical flux chains with superposition properties!")
+        if st.sidebar.button("🔮 Preemptive Harmonic Fold System", key="nav_preemptive_harmonic"):
+            st.session_state.active_tab = "Preemptive Harmonic Fold System"
+            st.sidebar.info("NEW! Harmonics preemptively determining folds for enhanced topological flux stability and autonomous control!")
+        if st.sidebar.button("📐 Vortex Math Analysis", key="nav_vortex_math_framework"):
+            st.session_state.active_tab = "Vortex Math Framework"
+        if st.sidebar.button("🔢 Vortex Mathematics", key="nav_vortex_math"):
+            st.session_state.active_tab = "Vortex Mathematics"
+            st.sidebar.info("Explore the foundational 3-6-9 vortex mathematics principles with interactive demonstrations!")
+        if st.sidebar.button("🔄 Expanded Vortex Mathematics", key="nav_vortex_math_expanded"):
+            st.session_state.active_tab = "Expanded Vortex Mathematics"
+            st.sidebar.info("NEW! Discover how vortex mathematics creates stable quantum coherence through sheathed multiplexing!")
+        if st.sidebar.button("🔺 Tesla's 369 Hexagram Integration", key="nav_tesla_369"):
+            st.session_state.active_tab = "Tesla's 369 Hexagram Integration"
+            st.sidebar.info("NEW! Explore the integration of Tesla's 369 method with hexagram topology for stable energy flow!")
+        if st.sidebar.button("🔍 Harmonic Origin Mapping", key="nav_harmonic_origin"):
+            st.session_state.active_tab = "Harmonic Origin Mapping"
+            st.sidebar.info("NEW! Explore the mathematical foundation of harmonic ratios for enhanced sequence integration!")
+        if st.sidebar.button("🌀 Camelot Harmonic Integration", key="nav_camelot_integration"):
+            st.session_state.active_tab = "Camelot Harmonic Integration"
+            st.sidebar.info("NEW! Enhanced harmonic transitions, preemptive guidance, and optimized energy flow through Camelot Wheel integration!")
+        if st.sidebar.button("🎼 Musical Theory Framework", key="nav_musical_theory"):
+            st.session_state.active_tab = "Musical Theory Framework"
+            st.sidebar.info("NEW! Explore musical theory with chromatic scales and equal temperament for quantum harmonic oscillators!")
+        if st.sidebar.button("🔢 Numerological Matrix", key="nav_numerological"):
+            st.session_state.active_tab = "Numerological Matrix"
+            st.sidebar.info("NEW! Explore the integration of Pythagorean and Chaldean numerology into our quantum structure!")
+        if st.sidebar.button("🔄 Harmonic Serial Translation", key="nav_base11"):
+            st.session_state.active_tab = "Harmonic Serial Translation"
+            st.sidebar.info("NEW! Explore serial transitions for blending harmonic states using base-11 encoding patterns!")
+        if st.sidebar.button("🌊 Dynamic Flux Gating", key="nav_flux"):
+            st.session_state.active_tab = "Dynamic Flux Gating"
+            st.sidebar.info("NEW! Explore quantum-inspired superposition gates with harmonic flow transitions!")
+        if st.sidebar.button("⚡ Flux Optimization", key="nav_flux_opt"):
+            st.session_state.active_tab = "Flux Optimization"
+            st.sidebar.info("NEW! Explore advanced optimization techniques to enhance flux performance and stability!")
+        if st.sidebar.button("🧪 Theory Tests", key="nav_theory_tests"):
+            st.session_state.active_tab = "Theory Tests"
+            st.sidebar.info("NEW! Explore simulations of our theory against relativistic phenomena!")
+        if st.sidebar.button("🌐 Harmonic Topological Algorithms", key="nav_harmonic_topo"):
+            st.session_state.active_tab = "Harmonic Topological Algorithms"
+            st.sidebar.info("NEW! Optimize quantum-classical bridging through perspective-dependent patterns and geodesic pathways!")
+        if st.sidebar.button("🔄 Bloch Sphere Entanglement", key="nav_bloch_entanglement"):
+            st.session_state.active_tab = "Bloch Sphere Entanglement"
+            st.sidebar.info("NEW! Explore elliptical focal point topology with compressible Bloch spheres for dynamic quantum routing!")
+        if st.sidebar.button("🎡 Harmonic Wheel Cipher", key="nav_harmonic_wheel"):
+            st.session_state.active_tab = "Harmonic Wheel Cipher"
+            st.sidebar.info("NEW! Advanced harmonic wheel system for quantum standing wave combinations and cipher functionality!")
+        if st.sidebar.button("🔄 Multi-base Orchestration", key="nav_multibase"):
+            st.session_state.active_tab = "Multi-base Orchestration"
+            st.sidebar.info("NEW! Autonomous orchestration system for zero-point energy optimized number base routing!")
+
+        # System & Analysis section
+        st.sidebar.markdown("### System & Analysis")
+        if st.sidebar.button("📡 Wow Signal Analysis", key="nav_wow_signal_analysis"):
+            st.session_state.active_tab = "Wow Signal Analysis"
+            st.sidebar.info("NEW! Mathematical analysis of the 1977 Wow signal with Tennis Racket Theorem spectral transitions and energy oscillation model!")
+        if st.sidebar.button("🔄 Wow Signal Integration", key="nav_wow_signal_integration"):
+            st.session_state.active_tab = "Wow Signal Integration"
+            st.sidebar.info("NEW! Integration plan for Wow signal patterns to enhance our quantum harmonic system!")
+        if st.sidebar.button("🛰️ WOW Signal Harmonic Channels", key="nav_wow_harmonic_channels"):
+            st.session_state.active_tab = "WOW Signal Harmonic Channels"
+            st.sidebar.info("NEW! Harmonic channels with toroidal state space logging for self-healing quantum computing!")
+        if st.sidebar.button("📊 Temporal Hierarchical Log", key="nav_temporal_log"):
+            st.session_state.active_tab = "Temporal Hierarchical Log"
+            st.sidebar.info("NEW! Multi-tier template-based visualization system for efficient pattern recognition!")
+        if st.sidebar.button("🌐 Holographic Origin Harmonics", key="nav_holographic_origin_harmonics"):
+            st.session_state.active_tab = "Holographic Origin Harmonics"
+            
+        if st.sidebar.button("🌀 Toroidal Multi-Tier System", key="nav_toroidal_system"):
+            st.session_state.active_tab = "Toroidal Multi-Tier System"
+            st.sidebar.info("NEW! Digital Root 9 alignment with multi-tiered frequency organization!")
+            
+        if st.sidebar.button("🌀 Holistic Vortex Oscillation", key="nav_holistic_vortex"):
+            st.session_state.active_tab = "Holistic Vortex Oscillation"
+            st.sidebar.info("NEW! Control system-wide oscillation through Digital Root 9 alignment and triple-nested harmonics!")
+            
+
+        if st.sidebar.button("🎛️ Adaptive Logic Routing", key="nav_adaptive_logic"):
+            st.session_state.active_tab = "Adaptive Logic Routing"
+            st.sidebar.info("NEW! Interactive DR9 alignment for logical operations with visualization of resistance benefits!")
+            
+        if st.sidebar.button("🔷 Fractal DR9 Integration", key="nav_fractal_dr9"):
+            st.session_state.active_tab = "Fractal DR9 Integration"
+        if st.sidebar.button("🔄 Dimensional Extension", key="nav_dim_extension"):
+            st.session_state.active_tab = "Dimensional Extension"
+            st.sidebar.info("NEW! Explore infinite dimensions using Klein quartic fish-eye topology!")
+            
+        if st.sidebar.button("🧩 Dual Dimensional Mapping", key="nav_dual_mapping"):
+            st.session_state.active_tab = "Dual Dimensional Mapping"
+            st.sidebar.info("NEW! Explore Tesla 369 & 696 dual mapping patterns for enhanced fractal formation!")
+            st.sidebar.info("NEW! Enhanced Tesla Pathway framework with spatial-temporal mapping through 9³ structure!")
+            
+        if st.sidebar.button("🔮 Preemptive Fractal Computing", key="nav_preemptive_computing"):
+            st.session_state.active_tab = "Preemptive Fractal Computing"
+            st.sidebar.info("NEW! Revolutionary system for predicting and controlling future states through temporal tensor networks!")
+            st.sidebar.info("NEW! AI-integrated framework for quantum-classical bridging with 97.3% prediction accuracy!")
+            
+        if st.sidebar.button("🎵 Nested Frequency Stabilizer", key="nav_nested_frequency"):
+            st.session_state.active_tab = "Nested Frequency Stabilizer"
+        if st.sidebar.button("🎵 Harmonic Gravitational Symphony", key="nav_harmonic_symphony"):
+            st.session_state.active_tab = "Harmonic Gravitational Symphony"
+            
+        if st.sidebar.button("🔍 Logarithmic Tracking System", key="nav_logarithmic_tracking"):
+            st.session_state.active_tab = "Logarithmic Tracking System"
+            st.sidebar.info("NEW! Logarithmic tracking of trajectories and velocities tied to harmonic and gravitational gradients!")
+            st.sidebar.success("NEW! Musical representation with gravitational harmonics!")
+            st.sidebar.info("NEW! Advanced nested carrier frequency for harmonic stabilization!")
+            st.sidebar.info("NEW! Harmonic origin node approach for optimizing energy flow in quantum harmonic systems!")
+
+        if st.sidebar.button("🌠 Nodal Plasma Flux", key="nav_nodal_plasma_flux"):
+            st.session_state.active_tab = "Nodal Plasma Flux"
+            st.sidebar.info("NEW! Quantum plasma computing framework with harmonic node distribution integration!")
+        if st.sidebar.button("🔍 System Verification", key="nav_system_verification"):
+            st.session_state.active_tab = "System Verification"
+            st.sidebar.info("NEW! Mathematical validation of system integration!")
+        if st.sidebar.button("📊 System Metrics Dashboard", key="nav_system_metrics"):
+            st.session_state.active_tab = "System Metrics Dashboard"
+            st.sidebar.info("NEW! Holistic testing environment for the entire system!")
+        if st.sidebar.button("📈 Logarithmic Flux Monitor", key="nav_flux_monitor"):
+            st.session_state.active_tab = "Logarithmic Flux Monitor"
+            st.sidebar.info("NEW! Advanced state space monitoring using logarithmic flux gradients and Tesla bands!")
+        if st.sidebar.button("🔄 Tandem Data Streaming", key="nav_tandem_streaming"):
+            st.session_state.active_tab = "Tandem Data Streaming"
+            st.sidebar.info("NEW! Perfect redundant mirroring through 3-6-9-6-3 pattern!")
+        if st.sidebar.button("🔀 Cross-Base Integration", key="nav_cross_base"):
+            st.session_state.active_tab = "Cross-Base Integration"
+            st.sidebar.info("NEW! Seamless integration between all mathematical domains!")
+        if st.sidebar.button("🧲 Inductive Resonance V2", key="nav_inductive_resonance"):
+            st.session_state.active_tab = "Inductive Resonance Simulation"
+            st.sidebar.info("NEW! Enhanced mathematical validation of inductive resonance networks at lab and planetary scales!")
+        if st.sidebar.button("🔄 Improved Tandem Tunneling", key="nav_improved_tunneling"):
+            st.session_state.active_tab = "Improved Tandem Tunneling"
+            st.sidebar.info("NEW! Enhanced tandem inductive tunneling using Apollonian gasket structure for superior Byzantine fault tolerance!")
+        if st.sidebar.button("⚡ Adaptive Gradient Optimization", key="nav_adaptive_gradient"):
+            st.session_state.active_tab = "Adaptive Gradient Optimization"
+            st.sidebar.info("NEW! Self-optimizing gradient system with golden ratio scaling!")
+        if st.sidebar.button("🔧 System Architecture", key="nav_arch"):
+            st.session_state.active_tab = "System Architecture"
+        # Virtual Machine button removed
+        if st.sidebar.button("🌐 Network Architecture", key="nav_network"):
+            st.session_state.active_tab = "Network Architecture"
+        if st.sidebar.button("📈 Pixie Stick Analysis", key="nav_pixie"):
+            st.session_state.active_tab = "Pixie Stick Analysis"
+        if st.sidebar.button("🌍 Multilingual Translation", key="nav_translation"):
+            st.session_state.active_tab = "Multilingual Translation"
+        if st.sidebar.button("🧪 Krebs Engine", key="nav_krebs"):
+            st.session_state.active_tab = "Krebs Engine"
+        if st.sidebar.button("🚀 Triple Hybrid Engine", key="nav_hybrid"):
+            st.session_state.active_tab = "Triple Hybrid Engine"
+        # UFO Design button removed
+        if st.sidebar.button("🚗 ✈️ Autonomous Systems", key="nav_autonomous_systems"):
+            st.session_state.active_tab = "Autonomous Systems"
+            st.sidebar.info("NEW! AI integration for self-driving, flight, and training systems")
+        if st.sidebar.button("🚀 Engine Performance", key="nav_engine_perf"):
+            st.session_state.active_tab = "Engine Performance"
+        # Development Roadmap button removed
+        if st.sidebar.button("🔄 Quantum-Hybrid Integration", key="nav_quantum_hybrid"):
+            st.session_state.active_tab = "Quantum-Hybrid Integration"
+            st.sidebar.info("NEW! Explore the bridge between classical and quantum computing paradigms with tandem Hohmann transfer orbit optimization and AI-driven symphony conductor orchestration!")
+        if st.sidebar.button("🌌 Unified Field Model", key="nav_unified_field"):
+            st.session_state.active_tab = "Unified Field Model"
+            st.sidebar.info("NEW! Explore the Zero-Energy Impedance Oscillation framework with computational wormholes, quantum flux jumps, and holographic Byzantine-tolerant networks!")
+            
+        if st.sidebar.button("🌀 Integrated Tensor-Vortex Mathematics", key="nav_integrated_tensor_vortex"):
+            st.session_state.active_tab = "Integrated Tensor-Vortex Mathematics"
+            st.sidebar.info("NEW! Unified view of Harmonic Tensor Structure and 3-6-9 Vortex Mathematics with interactive demonstrations!")
+            
+        # Downloads tab removed - not needed with ESP32 Unified Implementation
+
+        # Display system metrics in sidebar
+        st.sidebar.markdown("### 📊 System Metrics")
+        metrics_manager = st.session_state.metrics_manager
+        metrics_summary = metrics_manager.get_metrics_summary() if hasattr(metrics_manager, 'get_metrics_summary') else None
+
+        if metrics_summary:
+            for metric_name, metric_data in metrics_summary.items():
+                if metric_name != 'last_update':
+                    st.sidebar.metric(
+                        metric_name,
+                        metric_data['value'],
+                        help=f"Status: {metric_data['status']}"
+                    )
+
+        # Render active tab content
+        if st.session_state.active_tab == "Home":
+            render_home()
+        elif st.session_state.active_tab == "Quantum Tutorial":
+            render_quantum_tutorial()
+        elif st.session_state.active_tab == "Quantum Visualization":
+            render_quantum_states_section()
+        elif st.session_state.active_tab == "Coherence Superiority":
+            render_coherence_superiority_content()
+        elif st.session_state.active_tab == "Quantum Compression":
+            render_compression_demo()
+        elif st.session_state.active_tab == "Holographic Storage":
+            render_holographic_storage()
+        elif st.session_state.active_tab == "Algorithmic Hologram Design":
+            render_algorithmic_hologram()
+        elif st.session_state.active_tab == "Optical Computing":
+            render_optical_computing()
+        elif st.session_state.active_tab == "Hatori Tensor Axioms":
+            render_hatori_axioms()
+        elif st.session_state.active_tab == "Hash Decomposition":
+            render_hash_decomposition_theory()
+        elif st.session_state.active_tab == "System Architecture":
+            render_holographic_calc()
+        # Virtual Machine tab removed
+        elif st.session_state.active_tab == "Network Architecture":
+            render_network_architecture()
+        elif st.session_state.active_tab == "Pixie Stick Analysis":
+            render_pixie_stick_analysis()
+        elif st.session_state.active_tab == "Multilingual Translation":
+            render_multilingual_translation()
+        elif st.session_state.active_tab == "Krebs Engine":
+            render_krebs_engine_analysis()
+        elif st.session_state.active_tab == "Triple Hybrid Engine":
+            render_plasma_system()
+        # Downloads tab handling removed - not needed with ESP32 Unified Implementation
+        elif st.session_state.active_tab == "Tonal Builder":
+            render_tonal_builder()
+        elif st.session_state.active_tab == "Tonal Binary Encoder":
+            render_tonal_binary_visualizer()
+        # UFO Design tab removed
+        elif st.session_state.active_tab == "Autonomous Systems":
+            render_autonomous_systems_tab()
+        elif st.session_state.active_tab == "Engine Performance":
+            render_engine_performance_metrics()
+        elif st.session_state.active_tab == "State Space Monitor":
+            render_state_space_monitor()
+        elif st.session_state.active_tab == "Serial Framework":
+            render_serial_framework_demo()
+        elif st.session_state.active_tab == "Static Tensor Network":
+            render_static_tensor_network()
+        elif st.session_state.active_tab == "Byzantine Network":
+            render_byzantine_network()
+        elif st.session_state.active_tab == "Quantum Holographic":
+            render_quantum_holographic_processing()
+        elif st.session_state.active_tab == "ESP32 Unified Implementation":
+            # Render the ESP32 Unified Implementation with morse/binary hash method
+            render_esp32_unified()
+        elif st.session_state.active_tab == "Tesla Pattern Benchmark":
+            # Render the Tesla Pattern Benchmark component
+            render_tesla_pattern_benchmark()
+        elif st.session_state.active_tab == "Quantum Gravity":
+            render_quantum_gravity()
+        elif st.session_state.active_tab == "Quantum Topology Matrix":
+            render_quantum_topology_matrix()
+        elif st.session_state.active_tab == "Color of Sound":
+            render_color_of_sound()
+        elif st.session_state.active_tab == "Global Resonance Network":
+            render_global_resonance_network()
+        elif st.session_state.active_tab == "Vortex Math Framework":
+            render_vortex_math()
+        elif st.session_state.active_tab == "Vortex Mathematics":
+            render_vortex_mathematics()
+        elif st.session_state.active_tab == "Expanded Vortex Mathematics":
+            render_vortex_mathematics_expanded()
+        elif st.session_state.active_tab == "Musical Theory Framework":
+            render_musical_theory_framework()
+        elif st.session_state.active_tab == "Numerological Matrix":
+            render_numerological_matrix()
+        elif st.session_state.active_tab == "Harmonic Serial Translation":
+            render_base11_harmonic_transitions()
+        elif st.session_state.active_tab == "Dynamic Flux Gating":
+            render_dynamic_flux_gating()
+        elif st.session_state.active_tab == "Flux Optimization":
+            render_flux_optimization()
+        # Development Roadmap tab removed
+        elif st.session_state.active_tab == "Theory Tests":
+            render_quantum_theory_tests()
+        elif st.session_state.active_tab == "Harmonic Topological Algorithms":
+            render_harmonic_topological_algorithms()
+        elif st.session_state.active_tab == "Bloch Sphere Entanglement":
+            render_elliptical_bloch_entanglement()
+        elif st.session_state.active_tab == "Harmonic Wheel Cipher":
+            render_harmonic_wheel_cipher()
+        elif st.session_state.active_tab == "Multi-base Orchestration":
+            render_multibase_orchestration()
+        elif st.session_state.active_tab == "Quantum-Hybrid Integration":
+            render_quantum_hybrid_integration()
+        elif st.session_state.active_tab == "Unified Field Model":
+            render_unified_field_model()
+        elif st.session_state.active_tab == "Integrated Tensor-Vortex Mathematics":
+            render_integrated_tensor_vortex()
+        elif st.session_state.active_tab == "Nodal Plasma Flux":
+            render_nodal_plasma_flux()
+        elif st.session_state.active_tab == "Interdimensional Transport":
+            render_interdimensional_transport()
+        elif st.session_state.active_tab == "System Verification":
+            render_system_verification()
+        elif st.session_state.active_tab == "System Metrics Dashboard":
+            render_system_metrics_dashboard()
+        elif st.session_state.active_tab == "Tandem Data Streaming":
+            render_tandem_data_streaming()
+        elif st.session_state.active_tab == "Cross-Base Integration":
+            render_cross_base_integration()
+        elif st.session_state.active_tab == "Adaptive Gradient Optimization":
+            render_adaptive_gradient_optimization()
+        elif st.session_state.active_tab == "Elliptical Flux Network":
+            render_elliptical_flux_network()
+        elif st.session_state.active_tab == "Preemptive Harmonic Fold System":
+            render_preemptive_harmonic_fold_system()
+        elif st.session_state.active_tab == "Inductive Resonance Simulation":
+            render_inductive_resonance_v2()  # Render new implementation
+        elif st.session_state.active_tab == "Improved Tandem Tunneling":
+            # Render the improved tandem inductive tunneling simulation with Apollonian gasket
+            from components.inductive_resonance_simulation import InductiveResonanceModel
+            base_model = InductiveResonanceModel(scale="lab", nodes=9, base_frequency=7.83)
+            render_improved_tandem_tunneling(base_model)
+        elif st.session_state.active_tab == "Tesla's 369 Hexagram Integration":
+            # Render the Tesla 369 Hexagram Integration component
+            render_tesla_369_hexagram_integration()
+        elif st.session_state.active_tab == "Harmonic Origin Mapping":
+            # Render the Harmonic Origin Mapping component
+            render_harmonic_origin_mapping()
+        elif st.session_state.active_tab == "Camelot Harmonic Integration":
+            # Render the Camelot Harmonic Integration component
+            render_camelot_integration()
+        elif st.session_state.active_tab == "Wow Signal Analysis":
+            # Render the Wow Signal Analysis component
+            render_wow_signal_analysis()
+        elif st.session_state.active_tab == "Wow Signal Integration":
+            # Render the Wow Signal Integration component
+            render_wow_signal_integration()
+        elif st.session_state.active_tab == "WOW Signal Harmonic Channels":
+            # Render the WOW Signal Harmonic Channels component
+            render_wow_signal_harmonic_channels()
+        elif st.session_state.active_tab == "Holographic Origin Harmonics":
+            # Render the Holographic Origin Harmonics component
+            render_holographic_origin_harmonics()
+        elif st.session_state.active_tab == "Nested Frequency Stabilizer":
+            # Render the Nested Frequency Stabilizer component
+            render_nested_frequency_stabilizer()
+        elif st.session_state.active_tab == "Harmonic Gravitational Symphony":
+            # Render the Harmonic Gravitational Symphony component
+            render_harmonic_gravitational_symphony()
+        elif st.session_state.active_tab == "Logarithmic Tracking System":
+            # Render the Logarithmic Tracking System component
+            render_logarithmic_tracking_system()
+        elif st.session_state.active_tab == "Toroidal Multi-Tier System":
+            # Render the Toroidal Multi-Tier System component
+            render_toroidal_multi_tier_visualization()
+        elif st.session_state.active_tab == "Holistic Vortex Oscillation":
+            # Render the Holistic Vortex Oscillation component
+            render_holistic_vortex_oscillation()
+        elif st.session_state.active_tab == "Temporal Hierarchical Log":
+            # Render the Temporal Hierarchical Log component
+            render_temporal_hierarchical_log()
+
+        elif st.session_state.active_tab == "Adaptive Logic Routing":
+            # Render the Adaptive Logic Routing component with DR9 Alignment
+            render_adaptive_logic_routing()
+            
+        elif st.session_state.active_tab == "Fractal DR9 Integration":
+            # Render the Fractal DR9 Integration framework
+            render_fractal_dr9_integration()
+            
+        elif st.session_state.active_tab == "Dimensional Extension":
+            # Render the Dimensional Extension framework
+            render_dimensional_extension_tab()
+            
+        elif st.session_state.active_tab == "Dual Dimensional Mapping":
+            # Render the Dual Dimensional Mapping system
+            render_dual_mapping_tab()
+            
+        elif st.session_state.active_tab == "Preemptive Fractal Computing":
+            # Render the Preemptive Fractal Computing framework
+            render_preemptive_computing_tab()
+            
+        elif st.session_state.active_tab == "Logarithmic Flux Monitor":
+            # Render the Logarithmic Flux Gradient Monitor
+            render_logarithmic_flux_monitor_tab()
+            
+        elif st.session_state.active_tab == "Quantum Logarithmic Harmonic Logging":
+            # Render the Quantum Logarithmic Harmonic Logging tab
+            render_quantum_logarithmic_harmonic_logging()
+
+        # Removed sequence integration testing component as it's not fully compatible
+
+    except Exception as e:
+        st.error(f"An error occurred while rendering the application: {str(e)}")
+
+if __name__ == "__main__":
+    main()

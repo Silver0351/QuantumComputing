@@ -448,7 +448,7 @@ def render_home():
         Inspired by Earth's Schumann resonance and Tesla's standing wave theory, this approach provides a base 
         frequency that can stabilize and multiplex logarithmic harmonic sequences.
         """)
-        if st.button("Explore Nested Frequency Stabilizer", key="home_nested_freq"):
+        if st.button("Explore Nested Frequency Stabilizer", key="home_nested_freq_1"):
             st.session_state.active_tab = "Nested Frequency Stabilizer"
             
     st.write("---")
@@ -493,7 +493,7 @@ def render_home():
         Inspired by Earth's Schumann resonance and Tesla's standing wave theory, this approach provides a base 
         frequency that can stabilize and multiplex logarithmic harmonic sequences.
         """)
-        if st.button("Explore Nested Frequency Stabilizer", key="home_nested_freq"):
+        if st.button("Explore Nested Frequency Stabilizer", key="home_nested_freq_2"):
             st.session_state.active_tab = "Nested Frequency Stabilizer"
             
     st.write("---")
