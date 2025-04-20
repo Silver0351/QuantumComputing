@@ -86,19 +86,20 @@ def render_esp32_unified():
         - Parallel processing with FreeRTOS
         """)
         
-        # Display both old and new ESP32 sketches
-        st.markdown("#### Original ESP32 Unified System")
-        if os.path.exists("ESP32_Unified_System.ino"):
-            st.markdown(get_binary_file_downloader_html("ESP32_Unified_System.ino", "ESP32 Unified System Sketch"), unsafe_allow_html=True)
-        else:
-            st.error("ESP32_Unified_System.ino file not found. Please make sure the file exists in the project root.")
-            
+        # Display optimized ESP32 sketches (without template issues)
         st.markdown("#### LILYGO ESP32 S3 Complete Sketch")
         if os.path.exists("LILYGO_ESP32_S3_Complete.ino"):
             st.markdown(get_binary_file_downloader_html("LILYGO_ESP32_S3_Complete.ino", "LILYGO ESP32 S3 Complete Sketch"), unsafe_allow_html=True)
-            st.success("This improved sketch contains all necessary functionality for the LILYGO ESP32 S3 T-Dongle with animated display and no C++ keyword issues.")
+            st.success("This optimized sketch contains all necessary functionality for the LILYGO ESP32 S3 T-Dongle with animated display and has been fixed to resolve all C++ keyword issues.")
         else:
             st.error("LILYGO_ESP32_S3_Complete.ino file not found. Please make sure the file exists in the project root.")
+            
+        st.markdown("#### LILYGO AI Agent Complete")
+        if os.path.exists("LILYGO_AI_Agent_Complete.ino"):
+            st.markdown(get_binary_file_downloader_html("LILYGO_AI_Agent_Complete.ino", "LILYGO AI Agent Complete Sketch"), unsafe_allow_html=True)
+            st.success("This enhanced sketch includes all functionality from both ESP32 Unified Implementation and Preemptive Fractal Computing tabs, featuring advanced AI capabilities optimized for LILYGO ESP32 S3 T-Dongle.")
+        else:
+            st.error("LILYGO_AI_Agent_Complete.ino file not found. Please make sure the file exists in the project root.")
     
     with col2:
         st.markdown("### SD Card Files")
@@ -111,49 +112,28 @@ def render_esp32_unified():
         - Component initialization files
         """)
         
-        # Display both old and new SD card files
-        st.markdown("#### Original SD Card Files")
-        sd_files = [
-            "TonalBinaryEncoder.ino",
-            "TonalBinaryEncoder_MD.ino",
-            "TonalCompression.ino",
-            "LilyGo_PSRAM_Fix.ino",
-            "tonal_benchmark.ino",
-            "tonal_benchmark_fixed.ino",
-            "FactoryReset.ino",
-            "embedded_ai_agent.ino"
-        ]
-        
-        # Check if files exist and create zip buffer
-        existing_files = [file for file in sd_files if os.path.exists(file)]
-        
-        if existing_files:
-            import zipfile
-            zip_buffer = BytesIO()
-            with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED) as zipf:
-                for file in existing_files:
-                    zipf.write(file, os.path.basename(file))
-            
-            zip_buffer.seek(0)
-            zip_data = base64.b64encode(zip_buffer.getvalue()).decode()
-            
-            download_link = f'<a href="data:application/zip;base64,{zip_data}" download="ESP32_SD_Card_Files.zip">Download Original SD Card Files (ZIP)</a>'
-            st.markdown(download_link, unsafe_allow_html=True)
-        else:
-            st.warning("Original SD card files not found.")
-            
-        st.markdown("#### Optimized SD Card Files")
-        if os.path.exists("sd_card_files.zip"):
-            st.markdown(get_binary_file_downloader_html("sd_card_files.zip", "Optimized SD Card Files"), unsafe_allow_html=True)
+        # Display optimized SD card files
+        st.markdown("#### LILYGO AI Agent SD Card Files")
+        if os.path.exists("sd_card_files_new.zip"):
+            st.markdown(get_binary_file_downloader_html("sd_card_files_new.zip", "LILYGO AI Agent SD Card Files"), unsafe_allow_html=True)
             st.success("""
             This optimized SD card package includes:
-            - config.json: System configuration file
+            - config.json: System configuration with Tesla nodes and digital root pathways
             - data/tonal_frequencies.json: Tonal signal definitions with Tesla node properties
-            - data/vortex_patterns.json: Optimized vortex patterns for energy flow
-            - README.txt: Installation instructions
+            - data/vortex_patterns.json: Optimized vortex patterns with 3-6-9 pathways
+            - data/binary_morse_hash.json: Binary/Morse hash encoding system for 99% overhead reduction
+            - logs/: Directory for system logging
+            - README.txt: Detailed installation and usage instructions
             """)
         else:
-            st.error("Optimized SD card files package not found.")
+            st.error("LILYGO AI Agent SD card files package not found.")
+            
+        if os.path.exists("sd_card_files.zip"):
+            st.markdown("#### Legacy Optimized SD Card Files")
+            st.markdown(get_binary_file_downloader_html("sd_card_files.zip", "Legacy Optimized SD Card Files"), unsafe_allow_html=True)
+            st.info("These are the previous optimized SD card files without the binary_morse_hash.json configuration.")
+        else:
+            st.warning("Legacy optimized SD card files not found.")
     
     # Create tabs for different aspects of the implementation
     main_tabs = st.tabs([
