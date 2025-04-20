@@ -731,6 +731,16 @@ def render_adaptive_temporal_resolution():
                     st.session_state.atr_fig = fig
                     
                     st.success("Comparative analysis completed successfully. View results in the Results tab.")
+                    
+                    # Display a quick preview of trajectory and velocity tracking
+                    st.subheader("Logarithmic Trajectory & Velocity Tracking")
+                    st.info("""
+                    The simulation tracks trajectories and velocities logarithmically, tying them to both 
+                    harmonic and gravitational gradients. This provides a more precise representation of 
+                    the quantum system.
+                    
+                    Switch to the Results tab to see the full visualizations and analysis.
+                    """)
                 except Exception as e:
                     st.error(f"Error during comparative analysis: {str(e)}")
     
@@ -849,10 +859,42 @@ def render_adaptive_temporal_resolution():
                 7. **Tesla Node Interactions** - Shows how positions with digital roots 3,6,9 influence energy flow
                 8. **Trajectory & Velocity Analysis** - 3D visualization of trajectory paths with velocity as color
                 9. **Logarithmic Phase Space** - Shows the relationship between harmonic and gravitational gradients
+                """)
                 
-                The new visualizations reveal how the adaptive approach logarithmically tracks trajectories and velocities
-                tied to both harmonic and gravitational gradients, creating a more precise representation of the quantum system.
-                Boundary crossings serve as indicators of potential anomalies, providing insights into energy flow optimization.
+                st.subheader("Logarithmic Tracking System Explanation")
+                
+                st.markdown("""
+                ### How Logarithmic Trajectory & Velocity Tracking Works
+                
+                Our new approach logarithmically tracks trajectory and velocity variables tied to both harmonic and 
+                gravitational gradients. This creates a more nuanced understanding of the quantum state space.
+                
+                **Key Components:**
+                
+                1. **Trajectory Tracking**: We continuously monitor the path of the state through the quantum 
+                   state space, focusing on patterns that emerge at Tesla nodes (3,6,9 positions).
+                
+                2. **Velocity Tracking**: The rate of change in state values is tracked logarithmically, 
+                   revealing acceleration and deceleration patterns in the quantum evolution.
+                
+                3. **Boundary Crossing Detection**: When trajectories or velocities fall outside timestep 
+                   intervals, we identify these as boundary crossings. These often indicate potential 
+                   anomalies or areas needing higher resolution.
+                
+                4. **Harmonic-Gravitational Ratio**: The relationship between harmonic and gravitational gradients 
+                   provides insight into which force is dominating the system's evolution at any given time.
+                
+                5. **Tesla Node Interaction**: Special attention is given to positions with digital roots 3, 6, and 9,
+                   which serve as energy flow conduits in the state space.
+                
+                The 3D visualization shows trajectory paths with velocity represented as color, revealing how
+                the state moves through the quantum space over time. The Logarithmic Phase Space plot shows
+                the relationship between harmonic and gravitational gradients, creating a phase portrait of
+                the system's evolution.
+                
+                This approach significantly improves accuracy (by {results['improvement']['final_distance']:.2f}%) and
+                convergence speed (by {results['improvement']['convergence_speed']:.2f}%), while providing deeper
+                insights into the quantum system's behavior.
                 """)
             else:
                 st.warning("Visualization data not available.")
