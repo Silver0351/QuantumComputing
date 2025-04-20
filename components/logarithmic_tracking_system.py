@@ -273,6 +273,14 @@ def render_mathematical_framework():
     # Standard digital root calculation function that ensures consistent mod 9 operations
     def calculate_digital_root(n):
         """Calculate the digital root with the consistent mod 9 approach for Tesla alignment."""
+        # Handle the case where n might be a list or array
+        if isinstance(n, (list, np.ndarray)):
+            # If n is a list or array, apply the function to each element
+            return [calculate_digital_root(item) for item in n]
+            
+        # Convert to int to ensure proper handling
+        n = int(n) if not isinstance(n, int) else n
+        
         if n == 0:
             return 9  # Special case for 0
         dr = n % 9
