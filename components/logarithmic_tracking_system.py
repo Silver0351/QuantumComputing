@@ -939,22 +939,27 @@ def render_mathematical_framework():
     # Customize layout
     fig.update_layout(
         title="Musical Notation as Mathematical Representation",
-        title_font=dict(color="white", size=20),
+        title_font=dict(color="white", size=24),  # Increased title size
         xaxis_title="Sequence Position",
         yaxis_title="Note Position (Vertical = Pitch)",
         xaxis=dict(
             range=[-1, 7],
             color="white",
-            gridcolor="rgba(120, 120, 120, 0.4)",
-            zerolinecolor="rgba(255, 255, 255, 0.6)"
+            gridcolor="rgba(150, 150, 150, 0.5)",  # Brighter grid lines
+            zerolinecolor="rgba(255, 255, 255, 0.8)",  # Brighter zero line
+            linecolor="white",
+            title_font=dict(size=14)  # Larger axis title
         ),
         yaxis=dict(
             range=[-1, 25],  # Increased range to accommodate musical staff
             color="white",
-            gridcolor="rgba(120, 120, 120, 0.4)",
-            zerolinecolor="rgba(255, 255, 255, 0.6)"
+            gridcolor="rgba(150, 150, 150, 0.5)",  # Brighter grid lines
+            zerolinecolor="rgba(255, 255, 255, 0.8)",  # Brighter zero line
+            linecolor="white",
+            title_font=dict(size=14)  # Larger axis title
         ),
-        height=700,  # Increased height for better visualization
+        height=850,  # Increased height for better visualization and filling space
+        width=1200,  # Set specific width to ensure proper sizing
         showlegend=True,
         legend=dict(
             # Move to the right side to avoid overlapping with visualization
@@ -962,15 +967,15 @@ def render_mathematical_framework():
             y=0.5,
             xanchor="left",
             yanchor="middle",
-            font=dict(color="white", size=10),  # Smaller font size
-            bgcolor="rgba(0, 0, 0, 0.6)",
-            bordercolor="rgba(255, 255, 255, 0.3)",
+            font=dict(color="white", size=12),  # Slightly larger legend text
+            bgcolor="rgba(0, 0, 0, 0.7)",
+            bordercolor="rgba(255, 255, 255, 0.5)",  # Brighter border
             borderwidth=1
         ),
-        plot_bgcolor="rgba(0, 0, 0, 0.9)",  # Dark background for better contrast
-        paper_bgcolor="rgba(0, 0, 0, 0.9)",
+        plot_bgcolor="rgba(0, 0, 0, 1)",  # Pure black background for maximum contrast
+        paper_bgcolor="rgba(0, 0, 0, 1)",  # Pure black background for maximum contrast
         font=dict(color="white"),  # All text in white for better visibility
-        margin=dict(r=150)  # Extra right margin for the legend
+        margin=dict(r=180, t=80, b=80, l=80)  # More generous margins for better spacing
     )
     
     st.plotly_chart(fig, use_container_width=True)
