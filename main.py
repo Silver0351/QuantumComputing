@@ -832,7 +832,7 @@ def main():
             st.session_state.active_tab = "Integrated Tensor-Vortex Mathematics"
             st.sidebar.info("NEW! Unified view of Harmonic Tensor Structure and 3-6-9 Vortex Mathematics with interactive demonstrations!")
             
-        # Downloads tab removed - not needed with ESP32 AI agent implementation
+        # Downloads tab removed - not needed with ESP32 Unified Implementation
 
         # Display system metrics in sidebar
         st.sidebar.markdown("### 📊 System Metrics")
@@ -882,7 +882,7 @@ def main():
             render_krebs_engine_analysis()
         elif st.session_state.active_tab == "Triple Hybrid Engine":
             render_plasma_system()
-        # Downloads tab handling removed - not needed with ESP32 AI agent implementation
+        # Downloads tab handling removed - not needed with ESP32 Unified Implementation
         elif st.session_state.active_tab == "Tonal Builder":
             render_tonal_builder()
         elif st.session_state.active_tab == "Tonal Binary Encoder":
