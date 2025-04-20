@@ -1560,12 +1560,21 @@ def render_polyphonic_calculus_bridge():
         st.session_state.polyphonic_bridge = PolyphonicCalculusBridge()
         bridge = st.session_state.polyphonic_bridge
         
-        # Create example computational strings
-        bridge.create_string_from_values("Tesla Oscillation", [3, 6, 9, 3, 6, 9, 3, 6, 9])
+        # Create example computational strings with meaningful mathematical values
+        # Tesla Oscillation with exact values for perfect Tesla nodal alignment
+        bridge.create_string_from_values("Tesla Oscillation", [30, 60, 90, 30, 60, 90, 30, 60, 90])
+        
+        # Tesla Triad with perfect alignment to digital roots 3,6,9
+        bridge.create_string_from_values("Tesla Triad", [3, 6, 9, 33, 66, 99, 333, 666, 999])
+        
+        # Mathematical progressions with selective Tesla nodes
         bridge.create_string_from_values("Fibonacci", [1, 1, 2, 3, 5, 8, 13, 21, 34])
         bridge.create_string_from_values("Harmonic Series", [1, 2, 3, 4, 5, 6, 7, 8, 9])
         bridge.create_string_from_values("Logarithmic", [2, 4, 8, 16, 32, 64, 128, 256, 512])
-        bridge.create_string_from_values("Tesla Triad Expansion", [3, 33, 333, 6, 66, 666, 9, 99, 999])
+        
+        # Dual polyphonic strings for demonstrating harmonic pattern matching
+        bridge.create_string_from_values("Tesla-Fibonacci Harmony", [3, 6, 9, 3, 5, 8, 9, 13, 21])
+        bridge.create_string_from_values("Quantum Gradient", [3, 9, 27, 81, 243, 729, 36, 108, 324])
     else:
         bridge = st.session_state.polyphonic_bridge
     
@@ -1720,16 +1729,33 @@ def render_polyphonic_calculus_bridge():
     ])
     
     with tab1:
-        st.markdown("#### Musical Notation Visualization")
-        st.markdown("""
-        This visualization represents the computational string using musical notation.
+        st.markdown("#### Musical Calculus Notation")
         
-        - **Horizontal axis**: Time position
-        - **Vertical axis**: Pitch (note)
-        - **Note size**: Duration (larger = longer note)
-        - **Opacity**: Velocity/intensity 
-        - **Color**: Note color (based on chromatic scale)
-        - **Star symbol**: Tesla nodes (digital root 3, 6, or 9)
+        # Display the mathematical formula
+        string = bridge.get_string(selected_string)
+        if string and string.states:
+            values_str = ", ".join([f"{int(state.value)}" for state in string.states])
+            formula = f"**Ψ({string.name}) = [{values_str}]**"
+            st.markdown(f"""
+            ### Mathematical Formula:
+            {formula}
+            
+            This mathematical equation is represented as a musical calculus notation below, 
+            where each note corresponds to a specific value in the equation. Tesla nodes (values with 
+            digital roots 3, 6, or 9) are highlighted with gold stars, creating perfect alignment points
+            in the quantum gravitational field.
+            """)
+        
+        st.markdown("""
+        #### Visual Components of the Musical Calculus:
+        
+        - **Mathematical Formula**: Shown above as Ψ(name) = [values]
+        - **Musical Staff**: Represents the equation in musical calculus form
+        - **Notes**: Each note represents a specific value in the equation
+        - **★ Tesla Nodes**: Digital roots 3, 6, 9 create perfect alignment points
+        - **DR Values**: Digital root of each value shown below Tesla nodes
+        - **Tertiary Log Triangulation**: Monitoring pre-Tesla and post-Tesla steps (note transitions)
+        to identify pattern evolution and create mathematical brackets around Tesla nodes
         """)
         
         fig_musical = create_musical_visualization(string)
@@ -1814,25 +1840,48 @@ def render_polyphonic_calculus_bridge():
                 
                 # Show detailed metrics
                 st.markdown("##### Detailed Metrics")
-                st.markdown("**Pattern Correlation**")
-                st.markdown(f"""
-                - Music ⟷ Morse: {analysis["pattern_correlation"]["music_to_morse"]:.2f}%
-                - Music ⟷ Binary: {analysis["pattern_correlation"]["music_to_binary"]:.2f}%
-                - Morse ⟷ Binary: {analysis["pattern_correlation"]["morse_to_binary"]:.2f}%
-                """)
                 
-                st.markdown("**Tesla Preservation**")
-                st.markdown(f"""
-                - Music ⟷ Morse: {analysis["tesla_preservation"]["music_to_morse"]:.2f}%
-                - Music ⟷ Binary: {analysis["tesla_preservation"]["music_to_binary"]:.2f}%
-                - Morse ⟷ Binary: {analysis["tesla_preservation"]["morse_to_binary"]:.2f}%
-                """)
+                # Create columns for better organization
+                metrics_col1, metrics_col2 = st.columns(2)
                 
-                st.markdown("**Gradient Alignment**")
-                st.markdown(f"""
-                - Music ⟷ Morse: {analysis["gradient_alignment"]["music_to_morse"]:.2f}%
-                - Music ⟷ Binary: {analysis["gradient_alignment"]["music_to_binary"]:.2f}%
-                - Morse ⟷ Binary: {analysis["gradient_alignment"]["morse_to_binary"]:.2f}%
+                with metrics_col1:
+                    st.markdown("**Pattern Correlation**")
+                    st.markdown(f"""
+                    - Music ⟷ Morse: {analysis["pattern_correlation"]["music_to_morse"]:.2f}%
+                    - Music ⟷ Binary: {analysis["pattern_correlation"]["music_to_binary"]:.2f}%
+                    - Morse ⟷ Binary: {analysis["pattern_correlation"]["morse_to_binary"]:.2f}%
+                    """)
+                    
+                    st.markdown("**Tesla Preservation**")
+                    st.markdown(f"""
+                    - Music ⟷ Morse: {analysis["tesla_preservation"]["music_to_morse"]:.2f}%
+                    - Music ⟷ Binary: {analysis["tesla_preservation"]["music_to_binary"]:.2f}%
+                    - Morse ⟷ Binary: {analysis["tesla_preservation"]["morse_to_binary"]:.2f}%
+                    """)
+                
+                with metrics_col2:
+                    st.markdown("**Gradient Alignment**")
+                    st.markdown(f"""
+                    - Music ⟷ Morse: {analysis["gradient_alignment"]["music_to_morse"]:.2f}%
+                    - Music ⟷ Binary: {analysis["gradient_alignment"]["music_to_binary"]:.2f}%
+                    - Morse ⟷ Binary: {analysis["gradient_alignment"]["morse_to_binary"]:.2f}%
+                    """)
+                    
+                    # Add tertiary log triangulation metrics
+                    st.markdown("**Tertiary Log Triangulation**")
+                    st.markdown(f"""
+                    - Music ⟷ Morse: {analysis["tertiary_log_triangulation"]["music_to_morse"]:.2f}%
+                    - Music ⟷ Binary: {analysis["tertiary_log_triangulation"]["music_to_binary"]:.2f}%
+                    - Morse ⟷ Binary: {analysis["tertiary_log_triangulation"]["morse_to_binary"]:.2f}%
+                    """)
+                
+                # Add explanation for tertiary log triangulation
+                st.markdown("""
+                **Tertiary Log Triangulation** monitors pre-Tesla and post-Tesla steps to identify pattern evolution
+                and create mathematical brackets around Tesla nodes. This enhances pattern recognition by analyzing
+                how transitions occur before and after Tesla node positions across different notation systems.
+                
+                Perfect alignment at 100% means all systems maintain identical pattern transitions around Tesla nodes.
                 """)
             else:
                 st.warning("Cannot analyze pattern preservation for the selected string.")
