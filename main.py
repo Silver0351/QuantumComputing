@@ -15,7 +15,7 @@ from components.holographic_calc import render_holographic_calc
 # Virtual machine component removed
 from components.network_architecture import render_network_architecture
 from components.plasma_state import render_advanced_concepts, render_experimental_validation, render_tesla_gravity_integration
-from components.downloads_manager import render_downloads_section
+# Downloads module removed - not needed with ESP32 AI agent implementation
 from components.metrics_manager import MetricsManager
 from components.hash_decomposition import render_hash_decomposition_theory
 from components.pixie_stick_analysis import render_pixie_stick_analysis
@@ -40,7 +40,7 @@ from components.static_tensor_network import render_static_tensor_network  # Add
 from components.quantum_tutorial import render_quantum_tutorial  # Add playful quantum tutorial component
 from components.byzantine_network_visualizer import render_byzantine_network  # Add Byzantine fault-tolerant network
 from components.quantum_holographic_processing import render_quantum_holographic_processing  # Add quantum holographic processing
-# ESP32 AI Agent component removed - will be replaced with a new unified implementation
+from components.esp32_unified import render_esp32_unified  # Unified ESP32 implementation with morse/binary hash
 from components.quantum_gravity import render_quantum_gravity  # Add Quantum Gravity component
 from components.quantum_topology_matrix import render_quantum_topology_matrix  # Add Quantum Topology Matrix component
 from components.color_of_sound import render_color_of_sound  # Add Color of Sound component
@@ -649,7 +649,9 @@ def main():
         if st.sidebar.button("🌌 Quantum Holographic", key="nav_holographic_quantum"):
             st.session_state.active_tab = "Quantum Holographic"
             st.sidebar.info("NEW! Quantum holographic processing bridging quantum and classical computing")
-        # ESP32 AI Agent button removed - will be replaced with new implementation
+        if st.sidebar.button("🔌 ESP32 Unified Implementation", key="nav_esp32_unified"):
+            st.session_state.active_tab = "ESP32 Unified Implementation"
+            st.sidebar.info("NEW! Unified ESP32 implementation with morse/binary hash method achieving 99% overhead reduction!")
         # ESP32 AI Agent sidebar info removed
         if st.sidebar.button("🔭 Quantum Gravity", key="nav_quantum_gravity"):
             st.session_state.active_tab = "Quantum Gravity"
@@ -830,8 +832,7 @@ def main():
             st.session_state.active_tab = "Integrated Tensor-Vortex Mathematics"
             st.sidebar.info("NEW! Unified view of Harmonic Tensor Structure and 3-6-9 Vortex Mathematics with interactive demonstrations!")
             
-        if st.sidebar.button("⬇️ Downloads", key="nav_downloads"):
-            st.session_state.active_tab = "Downloads"
+        # Downloads tab removed - not needed with ESP32 AI agent implementation
 
         # Display system metrics in sidebar
         st.sidebar.markdown("### 📊 System Metrics")
@@ -881,8 +882,7 @@ def main():
             render_krebs_engine_analysis()
         elif st.session_state.active_tab == "Triple Hybrid Engine":
             render_plasma_system()
-        elif st.session_state.active_tab == "Downloads":
-            render_downloads_section()
+        # Downloads tab handling removed - not needed with ESP32 AI agent implementation
         elif st.session_state.active_tab == "Tonal Builder":
             render_tonal_builder()
         elif st.session_state.active_tab == "Tonal Binary Encoder":
