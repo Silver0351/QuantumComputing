@@ -33,6 +33,24 @@ import networkx as nx
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib import cm
 
+def get_binary_file_downloader_html(bin_file, file_label='File'):
+    """
+    Generate HTML code for a download button for binary files
+    """
+    with open(bin_file, 'rb') as f:
+        data = f.read()
+    bin_str = base64.b64encode(data).decode()
+    href = f'<a href="data:application/octet-stream;base64,{bin_str}" download="{os.path.basename(bin_file)}">Download {file_label}</a>'
+    return href
+
+def get_text_file_downloader_html(text_content, file_name, file_label='File'):
+    """
+    Generate HTML code for a download button for text content
+    """
+    b64 = base64.b64encode(text_content.encode()).decode()
+    href = f'<a href="data:text/plain;base64,{b64}" download="{file_name}">Download {file_label}</a>'
+    return href
+
 def render_esp32_unified():
     """Render the ESP32 Unified Implementation component"""
     
@@ -51,6 +69,69 @@ def render_esp32_unified():
     serves as an initializer, modulator, and error checker while leveraging external computing 
     resources for heavy processing.
     """)
+    
+    # Download buttons section
+    st.markdown("## Download Implementation Files")
+    
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        st.markdown("### Unified Arduino Sketch")
+        st.markdown("""
+        Download the complete unified ESP32 implementation that includes:
+        - Binary/Morse hash encoding/decoding
+        - SD card initialization and management
+        - Tonal communication system 
+        - Harmonic vortex template auto-population
+        - Parallel processing with FreeRTOS
+        """)
+        
+        # Check if the ESP32_Unified_System.ino file exists
+        if os.path.exists("ESP32_Unified_System.ino"):
+            st.markdown(get_binary_file_downloader_html("ESP32_Unified_System.ino", "Complete ESP32 Unified Sketch"), unsafe_allow_html=True)
+        else:
+            st.error("ESP32_Unified_System.ino file not found. Please make sure the file exists in the project root.")
+    
+    with col2:
+        st.markdown("### SD Card Files")
+        st.markdown("""
+        Download the required SD card files for the ESP32 implementation:
+        - System manifest and configuration files
+        - Morse/Binary hash dictionaries
+        - Tonal signal templates
+        - Harmonic vortex templates
+        - Component initialization files
+        """)
+        
+        # Create a zip file with SD card files on-the-fly
+        sd_files = [
+            "TonalBinaryEncoder.ino",
+            "TonalBinaryEncoder_MD.ino",
+            "TonalCompression.ino",
+            "LilyGo_PSRAM_Fix.ino",
+            "tonal_benchmark.ino",
+            "tonal_benchmark_fixed.ino",
+            "FactoryReset.ino",
+            "embedded_ai_agent.ino"
+        ]
+        
+        # Check if files exist and create zip buffer
+        existing_files = [file for file in sd_files if os.path.exists(file)]
+        
+        if existing_files:
+            import zipfile
+            zip_buffer = BytesIO()
+            with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED) as zipf:
+                for file in existing_files:
+                    zipf.write(file, os.path.basename(file))
+            
+            zip_buffer.seek(0)
+            zip_data = base64.b64encode(zip_buffer.getvalue()).decode()
+            
+            download_link = f'<a href="data:application/zip;base64,{zip_data}" download="ESP32_SD_Card_Files.zip">Download SD Card Files (ZIP)</a>'
+            st.markdown(download_link, unsafe_allow_html=True)
+        else:
+            st.error("No SD card files found. Please make sure the files exist in the project root.")
     
     # Create tabs for different aspects of the implementation
     main_tabs = st.tabs([
