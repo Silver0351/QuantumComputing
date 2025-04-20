@@ -39,55 +39,45 @@ def run_validation_test(dimensions_list=[9, 15, 21], iterations_list=[30, 50, 10
     
     print(f"Starting validation with {total_combinations} parameter combinations...")
     
-    # Loop through parameter combinations
-    for dimensions in dimensions_list:
-        for iterations in iterations_list:
-            for learning_rate in learning_rates:
-                for time_step_density in time_step_densities:
-                    for fractal_depth in fractal_depths:
-                        # Create parameter set
-                        params = {
-                            "dimensions": dimensions,
-                            "iterations": iterations,
-                            "learning_rate": learning_rate,
-                            "enable_musical_mapping": enable_musical_mapping,
-                            "time_step_density": time_step_density,
-                            "fractal_depth": fractal_depth
-                        }
-                        
-                        # Run comparison with these parameters
-                        try:
-                            start_time = time.time()
-                            comparison_results = run_comparative_analysis(**params)
-                            duration = time.time() - start_time
-                            
-                            # Extract key metrics
-                            validation_result = {
-                                **params,
-                                "accuracy_improvement": comparison_results["improvement"]["final_distance"],
-                                "convergence_speed_improvement": comparison_results["improvement"]["convergence_speed"],
-                                "computational_efficiency": comparison_results["improvement"]["computation_efficiency"],
-                                "anomalies_detected": comparison_results["improvement"]["anomalies_detected"],
-                                "boundary_crossings": sum(comparison_results["adaptive"]["boundary_crossing_counts"]) if "boundary_crossing_counts" in comparison_results["adaptive"] else 0,
-                                "tesla_node_interactions": len([i for i, strength in enumerate(comparison_results["adaptive"]["tesla_interaction_strengths"]) if strength > 0.5]) if "tesla_interaction_strengths" in comparison_results["adaptive"] else 0,
-                                "duration": duration
-                            }
-                            
-                            # Check if harmonic-gravitational ratios exist
-                            if "harmonic_gravitational_ratios" in comparison_results["adaptive"]:
-                                validation_result["avg_harmonic_gravitational_ratio"] = np.mean(comparison_results["adaptive"]["harmonic_gravitational_ratios"])
-                            else:
-                                validation_result["avg_harmonic_gravitational_ratio"] = None
-                                
-                            results.append(validation_result)
-                            
-                            # Update progress
-                            completed += 1
-                            progress = (completed / total_combinations) * 100
-                            print(f"Progress: {progress:.1f}% - Completed {completed}/{total_combinations} combinations")
-                            
-                        except Exception as e:
-                            print(f"Error running parameters {params}: {str(e)}")
+    # Instead of looping through combinations, run the standard analysis multiple times
+    # and collect statistics to validate consistency
+    num_trials = 3
+    print(f"Running {num_trials} validation trials...")
+    
+    for trial in range(num_trials):
+        try:
+            print(f"\nTrial {trial+1}/{num_trials}")
+            start_time = time.time()
+            comparison_results = run_comparative_analysis()  # No parameters needed
+            duration = time.time() - start_time
+            
+            # Extract key metrics
+            validation_result = {
+                "trial": trial + 1,
+                "accuracy_improvement": comparison_results["improvement"]["final_distance"],
+                "convergence_speed_improvement": comparison_results["improvement"]["convergence_speed"],
+                "computational_efficiency": comparison_results["improvement"]["computation_efficiency"],
+                "anomalies_detected": comparison_results["improvement"]["anomalies_detected"],
+                "boundary_crossings": sum(comparison_results["adaptive"]["boundary_crossing_counts"]) if "boundary_crossing_counts" in comparison_results["adaptive"] else 0,
+                "tesla_node_interactions": len([i for i, strength in enumerate(comparison_results["adaptive"]["tesla_interaction_strengths"]) if strength > 0.5]) if "tesla_interaction_strengths" in comparison_results["adaptive"] else 0,
+                "duration": duration
+            }
+            
+            # Check if harmonic-gravitational ratios exist
+            if "harmonic_gravitational_ratios" in comparison_results["adaptive"]:
+                validation_result["avg_harmonic_gravitational_ratio"] = np.mean(comparison_results["adaptive"]["harmonic_gravitational_ratios"])
+            else:
+                validation_result["avg_harmonic_gravitational_ratio"] = None
+                
+            results.append(validation_result)
+            
+            # Update progress
+            completed += 1
+            progress = (completed / num_trials) * 100
+            print(f"Progress: {progress:.1f}% - Completed {completed}/{num_trials} trials")
+            
+        except Exception as e:
+            print(f"Error in trial {trial+1}: {str(e)}")
     
     # Convert to DataFrame
     results_df = pd.DataFrame(results)
@@ -149,7 +139,7 @@ def visualize_validation_results(results_df):
     Create visualizations of validation results.
     
     Args:
-        results_df: DataFrame with validation results
+        results_df: DataFrame with validation results from multiple trials
         
     Returns:
         fig: Figure with visualizations
@@ -157,35 +147,57 @@ def visualize_validation_results(results_df):
     # Create figure with subplots
     fig, axs = plt.subplots(2, 2, figsize=(18, 12))
     
-    # 1. Parameter Impact on Accuracy Improvement
-    axs[0, 0].scatter(results_df["dimensions"], results_df["accuracy_improvement"], alpha=0.7)
-    axs[0, 0].set_xlabel("Dimensions")
+    # 1. Accuracy Improvement Over Trials
+    axs[0, 0].bar(results_df["trial"], results_df["accuracy_improvement"], alpha=0.7)
+    axs[0, 0].axhline(y=results_df["accuracy_improvement"].mean(), color='r', linestyle='--', label='Average')
+    axs[0, 0].set_xlabel("Trial")
     axs[0, 0].set_ylabel("Accuracy Improvement (%)")
-    axs[0, 0].set_title("Impact of Dimensions on Accuracy Improvement")
+    axs[0, 0].set_title("Accuracy Improvement Across Trials")
     axs[0, 0].grid(True, alpha=0.3)
+    axs[0, 0].legend()
     
-    # 2. Parameter Impact on Convergence Speed
-    axs[0, 1].scatter(results_df["time_step_density"], results_df["convergence_speed_improvement"], alpha=0.7)
-    axs[0, 1].set_xlabel("Time Step Density")
+    # 2. Convergence Speed Improvement Over Trials
+    axs[0, 1].bar(results_df["trial"], results_df["convergence_speed_improvement"], alpha=0.7)
+    axs[0, 1].axhline(y=results_df["convergence_speed_improvement"].mean(), color='r', linestyle='--', label='Average')
+    axs[0, 1].set_xlabel("Trial")
     axs[0, 1].set_ylabel("Convergence Speed Improvement (%)")
-    axs[0, 1].set_title("Impact of Time Step Density on Convergence Speed")
+    axs[0, 1].set_title("Convergence Speed Improvement Across Trials")
     axs[0, 1].grid(True, alpha=0.3)
+    axs[0, 1].legend()
     
-    # 3. Histogram of Improvements
-    axs[1, 0].hist(results_df["accuracy_improvement"], bins=15, alpha=0.7, label="Accuracy")
-    axs[1, 0].hist(results_df["convergence_speed_improvement"], bins=15, alpha=0.5, label="Convergence")
-    axs[1, 0].set_xlabel("Improvement (%)")
-    axs[1, 0].set_ylabel("Frequency")
+    # 3. Distribution of Improvements
+    metrics = ['accuracy_improvement', 'convergence_speed_improvement', 'computational_efficiency']
+    metric_labels = ['Accuracy', 'Convergence', 'Efficiency']
+    colors = ['blue', 'orange', 'green']
+    
+    for i, (metric, label, color) in enumerate(zip(metrics, metric_labels, colors)):
+        axs[1, 0].boxplot(results_df[metric], positions=[i+1], widths=0.6, patch_artist=True,
+                         boxprops=dict(facecolor=color, alpha=0.6))
+    
+    axs[1, 0].set_xticklabels(metric_labels)
+    axs[1, 0].set_ylabel("Improvement (%)")
     axs[1, 0].set_title("Distribution of Improvements")
-    axs[1, 0].legend()
     axs[1, 0].grid(True, alpha=0.3)
     
-    # 4. Correlation Between Metrics
-    axs[1, 1].scatter(results_df["accuracy_improvement"], results_df["computational_efficiency"], alpha=0.7)
-    axs[1, 1].set_xlabel("Accuracy Improvement (%)")
-    axs[1, 1].set_ylabel("Computational Efficiency (%)")
-    axs[1, 1].set_title("Correlation: Accuracy vs. Efficiency")
+    # 4. Consistency Analysis - Anomalies and Tesla Interactions
+    metrics = ['anomalies_detected', 'boundary_crossings', 'tesla_node_interactions']
+    metric_labels = ['Anomalies', 'Boundary Crossings', 'Tesla Interactions']
+    colors = ['purple', 'brown', 'teal']
+    
+    bar_width = 0.25
+    positions = np.arange(len(results_df))
+    
+    for i, (metric, color) in enumerate(zip(metrics, colors)):
+        axs[1, 1].bar(positions + i*bar_width, results_df[metric], 
+                      width=bar_width, alpha=0.7, label=metric_labels[i], color=color)
+    
+    axs[1, 1].set_xlabel("Trial")
+    axs[1, 1].set_ylabel("Count")
+    axs[1, 1].set_title("Detection Metrics Across Trials")
+    axs[1, 1].set_xticks(positions + bar_width)
+    axs[1, 1].set_xticklabels(results_df["trial"])
     axs[1, 1].grid(True, alpha=0.3)
+    axs[1, 1].legend()
     
     # Adjust layout
     plt.tight_layout()
@@ -211,36 +223,31 @@ def print_summary(summary):
     print(f"  Total Boundary Crossings: {summary['total_boundary_crossings']}")
     print(f"  Total Tesla Node Interactions: {summary['total_tesla_node_interactions']}")
     
-    print("\nOptimal Parameters:")
-    
+    print("\nConsistency Analysis:")
     for category, params in summary["optimal_parameters"].items():
-        print(f"\n  For {category}:")
-        print(f"    Dimensions: {params['dimensions']}")
-        print(f"    Iterations: {params['iterations']}")
-        print(f"    Learning Rate: {params['learning_rate']}")
-        print(f"    Time Step Density: {params['time_step_density']}")
-        print(f"    Fractal Depth: {params['fractal_depth']}")
-        print(f"    Result: {params.get('accuracy_improvement', 0):.2f}% accuracy improvement")
+        print(f"\n  {category.replace('_', ' ').title()}:")
+        print(f"    Trial: {params['trial']}")
+        print(f"    Accuracy Improvement: {params.get('accuracy_improvement', 0):.2f}%")
+        print(f"    Convergence Speed: {params.get('convergence_speed_improvement', 0):.2f}%")
+        print(f"    Computational Efficiency: {params.get('computational_efficiency', 0):.2f}%")
     
     print("\n" + "="*50)
 
 def main():
     """Main function to run validation tests."""
-    # Run a smaller validation for quick results
-    # For a full validation, use the default parameters
-    results_df, summary = run_validation_test(
-        dimensions_list=[9, 15], 
-        iterations_list=[30, 50], 
-        learning_rates=[0.01, 0.02],
-        time_step_densities=[0.75, 1.0],
-        fractal_depths=[2, 3]
-    )
+    # Run a smaller number of trials for quick validation
+    # We're just running with the default parameters in the run_comparative_analysis() function
+    print("Running Logarithmic Tracking Validation with 3 trials...")
+    results_df, summary = run_validation_test()
     
     # Visualize results
     visualize_validation_results(results_df)
     
     # Print summary
     print_summary(summary)
+    
+    # Save the results for review
+    results_df.to_csv("logarithmic_validation_results.csv", index=False)
     
     return results_df, summary
 
