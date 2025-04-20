@@ -1,0 +1,6 @@
+{
+  "enable_tonal_system": true,
+  "enable_vortex_system": true,
+  "use_tesla_alignment": true,
+  "verbose_logging": true
+}

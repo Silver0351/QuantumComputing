@@ -1,5 +1,6 @@
 {pkgs}: {
   deps = [
+    pkgs.zip
     pkgs.bottom
     pkgs.arrow-cpp
     pkgs.portaudio

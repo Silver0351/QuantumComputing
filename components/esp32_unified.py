@@ -86,11 +86,19 @@ def render_esp32_unified():
         - Parallel processing with FreeRTOS
         """)
         
-        # Check if the ESP32_Unified_System.ino file exists
+        # Display both old and new ESP32 sketches
+        st.markdown("#### Original ESP32 Unified System")
         if os.path.exists("ESP32_Unified_System.ino"):
-            st.markdown(get_binary_file_downloader_html("ESP32_Unified_System.ino", "Complete ESP32 Unified Sketch"), unsafe_allow_html=True)
+            st.markdown(get_binary_file_downloader_html("ESP32_Unified_System.ino", "ESP32 Unified System Sketch"), unsafe_allow_html=True)
         else:
             st.error("ESP32_Unified_System.ino file not found. Please make sure the file exists in the project root.")
+            
+        st.markdown("#### LILYGO ESP32 S3 Complete Sketch")
+        if os.path.exists("LILYGO_ESP32_S3_Complete.ino"):
+            st.markdown(get_binary_file_downloader_html("LILYGO_ESP32_S3_Complete.ino", "LILYGO ESP32 S3 Complete Sketch"), unsafe_allow_html=True)
+            st.success("This improved sketch contains all necessary functionality for the LILYGO ESP32 S3 T-Dongle with animated display and no C++ keyword issues.")
+        else:
+            st.error("LILYGO_ESP32_S3_Complete.ino file not found. Please make sure the file exists in the project root.")
     
     with col2:
         st.markdown("### SD Card Files")
@@ -103,7 +111,8 @@ def render_esp32_unified():
         - Component initialization files
         """)
         
-        # Create a zip file with SD card files on-the-fly
+        # Display both old and new SD card files
+        st.markdown("#### Original SD Card Files")
         sd_files = [
             "TonalBinaryEncoder.ino",
             "TonalBinaryEncoder_MD.ino",
@@ -128,10 +137,23 @@ def render_esp32_unified():
             zip_buffer.seek(0)
             zip_data = base64.b64encode(zip_buffer.getvalue()).decode()
             
-            download_link = f'<a href="data:application/zip;base64,{zip_data}" download="ESP32_SD_Card_Files.zip">Download SD Card Files (ZIP)</a>'
+            download_link = f'<a href="data:application/zip;base64,{zip_data}" download="ESP32_SD_Card_Files.zip">Download Original SD Card Files (ZIP)</a>'
             st.markdown(download_link, unsafe_allow_html=True)
         else:
-            st.error("No SD card files found. Please make sure the files exist in the project root.")
+            st.warning("Original SD card files not found.")
+            
+        st.markdown("#### Optimized SD Card Files")
+        if os.path.exists("sd_card_files.zip"):
+            st.markdown(get_binary_file_downloader_html("sd_card_files.zip", "Optimized SD Card Files"), unsafe_allow_html=True)
+            st.success("""
+            This optimized SD card package includes:
+            - config.json: System configuration file
+            - data/tonal_frequencies.json: Tonal signal definitions with Tesla node properties
+            - data/vortex_patterns.json: Optimized vortex patterns for energy flow
+            - README.txt: Installation instructions
+            """)
+        else:
+            st.error("Optimized SD card files package not found.")
     
     # Create tabs for different aspects of the implementation
     main_tabs = st.tabs([
