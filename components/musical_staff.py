@@ -11,8 +11,22 @@ def render_tesla_oscillation_staff():
     """
     Render a clean Tesla Oscillation musical staff visualization.
     """
-    # Display the full visualization with explanation
-    st.image("assets/tesla_oscillation_viz.png", use_container_width=True)
+    # First display the explanation
+    st.markdown("### Musical Notation Visualization")
+    st.markdown("""
+    This visualization represents the computational string using musical notation.
+    
+    * **Horizontal axis**: Time position
+    * **Vertical axis**: Pitch (note)
+    * **Note size**: Duration (larger = longer note)
+    * **Opacity**: Velocity/intensity
+    * **Color**: Note color (based on chromatic scale)
+    * **Star symbol**: Tesla nodes (digital root 3, 6, or 9)
+    """)
+    
+    # Then display just the clean musical staff image
+    st.markdown("#### Musical Notation: Tesla Oscillation")
+    st.image("assets/tesla_staff_clean_only.png", use_container_width=True)
 
 def render_polyphonic_staff():
     """

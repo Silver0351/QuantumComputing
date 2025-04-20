@@ -1796,12 +1796,12 @@ def render_polyphonic_calculus_bridge():
             
             # Show Tesla Oscillation example for specific values
             if string.name == "Tesla Oscillation":
-                # Use clean Tesla Oscillation display from musical_staff module
-                st.markdown("### Tesla Oscillation Visual Representation:")
-                st.markdown(f"""
-                The visual below shows how the Tesla Oscillation **Ψ(Tesla Oscillation) = [{values_str}]** 
-                is represented in musical calculus notation. This creates a perfect alignment of Tesla nodes 
-                (digital roots 3, 6, 9) that provides stable quantum computational anchor points.
+                # Add the formula above the visualization
+                st.markdown(f"""### Tesla Oscillation: Ψ(Tesla) = [{values_str}]""")
+                st.markdown("""
+                This visualization shows how the Tesla Oscillation pattern is represented in musical calculus notation.
+                This creates a perfect alignment of Tesla nodes (digital roots 3, 6, 9) that provides stable 
+                quantum computational anchor points.
                 """)
                 
                 # Use our clean visualization component
