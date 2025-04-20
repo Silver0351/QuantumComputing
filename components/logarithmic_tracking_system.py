@@ -269,7 +269,7 @@ def render_mathematical_framework():
     # Display the DataFrame
     st.dataframe(df)
     
-    # Create visual musical notation representation (similar to pixie stick analysis)
+    # Create visual musical notation representation with actual musical note shapes
     st.subheader("Visual Musical Notation Representation")
     
     # Create color mapping for notes
@@ -291,43 +291,66 @@ def render_mathematical_framework():
         fig.add_shape(
             type="line",
             x0=0,
-            y0=i,
+            y0=i*2+2,  # Adjust spacing for better note placement
             x1=7,
-            y1=i,
+            y1=i*2+2,
             line=dict(color="black", width=1),
         )
     
-    # Add note markers
+    # Add note markers with actual musical notation shapes
     for i, (note, octave, duration, velocity) in enumerate(zip(notes, octaves, durations, velocities)):
-        # Calculate y position based on note and octave
-        note_values = {"C": 0, "D": 0.5, "E": 1, "F": 1.5, "G": 2, "A": 2.5, "B": 3}
-        y_pos = note_values[note] + (octave - 1) * 3.5
+        # Calculate y position based on note and octave - adjusted for staff positioning
+        note_values = {"C": 0, "D": 1, "E": 2, "F": 3, "G": 4, "A": 5, "B": 6}
+        y_pos = note_values[note] + (octave - 2) * 7  # Adjust octave scaling
         
-        # Size based on velocity
-        size = 20 + velocity / 5
+        # Size based on velocity (loudness)
+        size = 16 + velocity / 8
         
-        # Symbol based on duration
-        symbols = {
-            "whole": "circle",
-            "half": "circle-open",
-            "quarter": "circle",
-            "eighth": "diamond",
-            "sixteenth": "square",
-            "triplet": "triangle-up",
-            "dotted": "star"
+        # Map durations to actual musical note symbols
+        # We'll use text markers with Unicode musical symbols
+        duration_symbols = {
+            "whole": "𝅝",      # Whole note
+            "half": "𝅗𝅥",      # Half note
+            "quarter": "♩",     # Quarter note
+            "eighth": "♪",      # Eighth note
+            "sixteenth": "♬",   # Sixteenth note (represented as beamed notes)
+            "triplet": "𝅘𝅥𝅯",   # Eighth note with flag
+            "dotted": "♩."      # Dotted quarter note
         }
-        symbol = symbols.get(duration, "circle")
+        note_symbol = duration_symbols.get(duration, "♩")
         
-        # Add note marker
+        # Add stem to appropriate notes (except whole notes)
+        stem_height = 0
+        if duration != "whole":
+            stem_height = 3 if y_pos > 8 else -3  # Stem direction depends on note position
+            
+            # Add stems as lines
+            fig.add_shape(
+                type="line",
+                x0=i,
+                y0=y_pos,
+                x1=i,
+                y1=y_pos + stem_height,
+                line=dict(color="black", width=1.5),
+            )
+        
+        # Add the actual note head
         fig.add_trace(
             go.Scatter(
                 x=[i],
                 y=[y_pos],
-                mode="markers",
+                mode="markers+text",
+                text=note_symbol,
+                textposition="middle center",
+                textfont=dict(
+                    size=size,
+                    color="black"
+                ),
                 marker=dict(
                     size=size,
                     color=note_colors[note],
-                    symbol=symbol,
+                    opacity=0.8,
+                    symbol="circle" if duration != "half" else "circle-open",
                     line=dict(color="black", width=1)
                 ),
                 name=f"{note}{octave} ({duration}, vel:{velocity})",
@@ -338,7 +361,7 @@ def render_mathematical_framework():
         
         # Add connecting lines between notes (representing melodic progression)
         if i > 0:
-            prev_y = note_values[notes[i-1]] + (octaves[i-1] - 1) * 3.5
+            prev_y = note_values[notes[i-1]] + (octaves[i-1] - 2) * 7
             fig.add_trace(
                 go.Scatter(
                     x=[i-1, i],
@@ -353,26 +376,34 @@ def render_mathematical_framework():
                 )
             )
         
-        # Highlight Tesla nodes (3,6,9)
+        # Highlight Tesla nodes (3,6,9) with star symbols
         if df['Digital Root'][i] in [3, 6, 9]:
-            fig.add_shape(
-                type="circle",
-                x0=i-0.3,
-                y0=y_pos-0.3,
-                x1=i+0.3,
-                y1=y_pos+0.3,
-                line=dict(color="purple", width=2),
-                fillcolor="rgba(128, 0, 128, 0.1)"
+            fig.add_trace(
+                go.Scatter(
+                    x=[i],
+                    y=[y_pos + (3 if stem_height <= 0 else -3)],  # Position star above or below the note
+                    mode="markers",
+                    marker=dict(
+                        size=12,
+                        color="purple",
+                        symbol="star",
+                        line=dict(color="black", width=0.5)
+                    ),
+                    name="Tesla Node (3,6,9)",
+                    showlegend=i==0,  # Only show in legend once
+                    hoverinfo="text",
+                    text=f"Tesla Node (Digital Root: {df['Digital Root'][i]})"
+                )
             )
     
-    # Add labels for notes on Y-axis
+    # Add labels for notes on Y-axis aligned with staff lines
     for i, note in enumerate(["C", "D", "E", "F", "G", "A", "B"]):
         fig.add_annotation(
             x=-0.5,
-            y=i*0.5,
+            y=i,  # Match the new note positioning
             text=note,
             showarrow=False,
-            font=dict(color=note_colors[note], size=12)
+            font=dict(color=note_colors[note], size=12, weight="bold")
         )
     
     # Customize layout
@@ -381,25 +412,31 @@ def render_mathematical_framework():
         xaxis_title="Sequence Position",
         yaxis_title="Note Position (Vertical = Pitch)",
         xaxis=dict(range=[-1, 7]),
-        yaxis=dict(range=[-1, 15]),
-        height=500,
+        yaxis=dict(range=[-1, 25]),  # Increased range to accommodate musical staff
+        height=600,  # Increased height for better visualization
         showlegend=True,
-        legend=dict(orientation="h", yanchor="bottom", y=-0.2)
+        legend=dict(orientation="h", yanchor="bottom", y=-0.15),
+        plot_bgcolor="rgba(248, 248, 248, 0.95)",  # Light background for better note visibility
+        paper_bgcolor="rgba(248, 248, 248, 0.95)"
     )
     
     st.plotly_chart(fig, use_container_width=True)
     
     # Display a note about the visualization
     st.info("""
-    This visualization shows how quantum state values map to musical notation elements:
-    - **Vertical position**: Represents pitch (note and octave)
-    - **Marker shape**: Represents duration (whole, half, quarter notes, etc.)
-    - **Marker size**: Represents velocity (loudness)
-    - **Marker color**: Represents note (C, D, E, F, G, A, B)
-    - **Purple circles**: Highlight Tesla nodes (digital roots 3, 6, 9)
+    This visualization shows how quantum state values map to musical notation elements using actual musical note symbols:
+    
+    - **Vertical position**: Represents pitch (note and octave) on the staff
+    - **Note symbols**: Uses actual musical notation (𝅝, 𝅗𝅥, ♩, ♪, etc.) for duration representation
+    - **Note size**: Represents velocity/loudness of the note
+    - **Note color**: Represents the pitch class (C, D, E, F, G, A, B)
+    - **Purple stars**: Highlight Tesla nodes (digital roots 3, 6, 9) for easy identification
+    - **Stems**: Vertical lines attached to notes follow musical convention (direction based on note position)
     
     The connecting lines show the melodic progression from one state to the next,
-    illustrating the trajectory through state space.
+    illustrating the trajectory through state space. This representation provides both
+    a mathematical framework and a standard musical notation that can be understood
+    by anyone familiar with music.
     """)
     
 def render_boundary_crossing_explorer():
