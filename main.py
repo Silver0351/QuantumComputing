@@ -53,6 +53,7 @@ from components.flux_optimization import render_flux_optimization  # Add Flux Op
 # Development roadmap component removed
 from components.quantum_theory_tests import render_quantum_theory_tests  # Add Quantum Theory Tests component
 from components.harmonic_topological_algorithms import render_harmonic_topological_algorithms  # Add Harmonic Topological Algorithms component
+from components.harmonic_gravitational_simulation import render_harmonic_gravitational_symphony  # Add Harmonic Gravitational Symphony component
 from components.bloch_sphere_entanglement import render_elliptical_bloch_entanglement  # Add Bloch Sphere Entanglement Network component
 from components.harmonic_wheel_cipher import render_harmonic_wheel_cipher  # Add Harmonic Wheel Cipher component
 from components.multibase_orchestration import render_multibase_orchestration  # Add Multi-base Autonomous Orchestration component
