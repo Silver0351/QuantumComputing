@@ -12,7 +12,7 @@ from components.bloch_visualizer import render_quantum_states_section
 from components.coherence_superiority import render_coherence_superiority_content
 from components.quantum_compression import render_compression_demo
 from components.holographic_calc import render_holographic_calc
-from components.secret_state_analysis import render_virtual_machine
+# Virtual machine component removed
 from components.network_architecture import render_network_architecture
 from components.plasma_state import render_advanced_concepts, render_experimental_validation, render_tesla_gravity_integration
 from components.downloads_manager import render_downloads_section
@@ -802,8 +802,7 @@ def main():
             st.sidebar.info("NEW! Self-optimizing gradient system with golden ratio scaling!")
         if st.sidebar.button("🔧 System Architecture", key="nav_arch"):
             st.session_state.active_tab = "System Architecture"
-        if st.sidebar.button("💻 Virtual Machine", key="nav_vm"):
-            st.session_state.active_tab = "Virtual Machine"
+        # Virtual Machine button removed
         if st.sidebar.button("🌐 Network Architecture", key="nav_network"):
             st.session_state.active_tab = "Network Architecture"
         if st.sidebar.button("📈 Pixie Stick Analysis", key="nav_pixie"):
@@ -872,8 +871,7 @@ def main():
             render_hash_decomposition_theory()
         elif st.session_state.active_tab == "System Architecture":
             render_holographic_calc()
-        elif st.session_state.active_tab == "Virtual Machine":
-            render_virtual_machine()
+        # Virtual Machine tab removed
         elif st.session_state.active_tab == "Network Architecture":
             render_network_architecture()
         elif st.session_state.active_tab == "Pixie Stick Analysis":
