@@ -1847,23 +1847,99 @@ def render_polyphonic_calculus_bridge():
         """)
     
     with tab2:
-        # Display Morse visualization with clean explanation
-        st.markdown("### Morse Code Representation")
-        st.markdown("""
-        This visualization shows the Morse code representation of each note in the computational string.
+        # Create two sub-tabs for single and multiplexed Morse visualizations
+        morse_tabs = st.tabs(["Single String", "Gibberlink (Multiplexed)"])
         
-        * **Horizontal position**: Sequential position in string
-        * **Dots and dashes**: Morse code for the note
-        * **Color**: Note color (based on chromatic scale)
-        * **Gold border**: Tesla node indicators (digital roots 3, 6, 9)
-        """)
+        with morse_tabs[0]:
+            # Display single Morse visualization with explanation
+            st.markdown("### Morse Code Representation")
+            st.markdown("""
+            This visualization shows the Morse code representation of each note in the computational string.
+            
+            * **Horizontal position**: Sequential position in string
+            * **Dots and dashes**: Morse code for the note
+            * **Color**: Note color (based on chromatic scale)
+            * **Gold border**: Tesla node indicators (digital roots 3, 6, 9)
+            """)
+            
+            # Use the dynamically generated visualization
+            fig_morse = create_morse_visualization(bridge, selected_string)
+            if fig_morse:
+                st.plotly_chart(fig_morse, use_container_width=True)
+            else:
+                st.warning("Cannot create morse visualization for the selected string.")
         
-        # Use the dynamically generated visualization
-        fig_morse = create_morse_visualization(bridge, selected_string)
-        if fig_morse:
-            st.plotly_chart(fig_morse, use_container_width=True)
-        else:
-            st.warning("Cannot create morse visualization for the selected string.")
+        with morse_tabs[1]:
+            # Display multiplexed Morse visualization (Gibberlink)
+            st.markdown("### Multiplexed Morse Representation (Gibberlink)")
+            st.markdown("""
+            This visualization shows multiple computational strings in a multiplexed Morse code format, acting as a 
+            gibberlink mechanism that displays tonal characteristics through graphical notation without actual audio.
+            
+            * **Rows**: Different computational strings
+            * **Horizontal alignment**: Temporal position of each Morse code element
+            * **Gold lines**: Connect Tesla nodes (digital roots 3,6,9) across different strings
+            * **Colors**: Note colors from the musical representation
+            * **Dots/dashes**: Morse code patterns for each note
+            
+            The gibberlink mechanism reveals resonance patterns between strings through Tesla node alignment
+            and harmonic relationships across the multiplexed representation.
+            """)
+            
+            # Allow selecting multiple strings for multiplexing
+            available_strings = list(bridge.strings.keys())
+            if available_strings:
+                # Select the current string by default plus any others
+                default_selected = [selected_string] if selected_string in available_strings else [available_strings[0]]
+                
+                # Multi-select for strings to display
+                selected_strings = st.multiselect(
+                    "Select computational strings to visualize together:",
+                    options=available_strings,
+                    default=default_selected,
+                    key="multiplexed_morse_strings"
+                )
+                
+                if selected_strings:
+                    # Import the multiplexed visualization function
+                    from components.multiplexed_morse import create_multiplexed_morse_visualization, analyze_gibberlink_resonance
+                    
+                    # Create the multiplexed visualization
+                    fig_multiplexed = create_multiplexed_morse_visualization(bridge, selected_strings)
+                    if fig_multiplexed:
+                        st.plotly_chart(fig_multiplexed, use_container_width=True)
+                        
+                        # Show resonance analysis if multiple strings selected
+                        if len(selected_strings) >= 2:
+                            with st.expander("Gibberlink Resonance Analysis"):
+                                # Analyze resonance between strings
+                                resonance_data = analyze_gibberlink_resonance(bridge, selected_strings)
+                                
+                                if "error" in resonance_data:
+                                    st.warning(resonance_data["error"])
+                                else:
+                                    # Display resonance score
+                                    st.markdown(f"### Overall Resonance Score: {resonance_data['overall_resonance_score'] * 100:.2f}%")
+                                    
+                                    # Display Tesla alignments
+                                    if resonance_data["tesla_alignments"]:
+                                        st.markdown("#### Tesla Node Alignments")
+                                        for alignment in resonance_data["tesla_alignments"]:
+                                            st.markdown(f"**{alignment['string_pair'][0]} ⟷ {alignment['string_pair'][1]}**: "
+                                                       f"{alignment['alignment_percentage']:.2f}% aligned")
+                                            
+                                            if alignment["exact_alignments"]:
+                                                st.markdown("Exact alignments:")
+                                                for exact in alignment["exact_alignments"]:
+                                                    st.markdown(f"- Position {exact['position']}: "
+                                                              f"Values [{exact['string1_value']}, {exact['string2_value']}], "
+                                                              f"Digital roots [{exact['digital_roots'][0]}, {exact['digital_roots'][1]}]")
+                    else:
+                        st.warning("Cannot create multiplexed visualization for the selected strings.")
+                else:
+                    st.info("Please select at least one string to visualize.")
+            else:
+                st.warning("No computational strings available. Please create some strings first.")
     
     with tab3:
         # Display Binary visualization with clean explanation
