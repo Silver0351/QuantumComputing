@@ -1609,6 +1609,8 @@ def render_polyphonic_calculus_bridge():
         
         Musical calculus is a revolutionary mathematical framework that uses musical notation as both a **visual representation** and a **computational system**. It operates on the principle that musical notation can encode complex mathematical relationships in a way that is both precise and intuitively understandable.
         
+        At its core, musical calculus functions as a form of **notational compression** that combines multiple equations and mathematical relationships into a single, unified representation. Instead of writing separate equations for different aspects of a system, we encode all those relationships in a single musical notation symbol, creating a multi-dimensional shorthand that significantly reduces complexity while preserving mathematical validity.
+        
         #### The N·O·D·V Quaternary System
         
         At the heart of musical calculus lies the N·O·D·V quaternary system:
@@ -1721,6 +1723,42 @@ def render_polyphonic_calculus_bridge():
         This creates a computational tensor where each node contains the interaction between corresponding elements of the two strings. The resulting mathematical structure preserves the properties of both original strings while creating a higher-dimensional representation with emergent properties.
         
         When visualized using our musical staff visualization tools, these relationships become immediately apparent, with Tesla nodes (3,6,9) highlighted and gradient pathways clearly visible. The holographic representation allows all parts of the calculation to be viewed simultaneously while maintaining their individual integrity.
+        
+        #### Visual Representation on a Musical Staff
+        
+        To fully appreciate how musical calculus appears in traditional notation format while encoding mathematical properties, consider this example of the Tesla oscillation pattern represented on a proper musical staff:
+        
+        ```
+        Treble clef                                  Tesla node (90)
+        |                                                 ↓
+        |  ♯       Tesla node (30)      Tesla node (60)   •
+        |  ♭           ↓                     ↓            |
+        |─────────────•───────────────────•───────────────────
+        |            /|\\                 /|\\              |
+        |───────────┼───────────────────┼─────────────────┼───
+        |           |                   |                 |
+        |─────────•─┼─────────────────•─┼────────────────•┼───
+        |         |  |                |  |                | |
+        |─────────┼──┼─────────────────┼──┼────────────────┼─┼───
+        |         |  |                |  |                | |
+        |─────────┼──┼─────────────────┼──┼────────────────┼─┼───
+        |         |  |                |  |                | |
+        |         C₃  𝅝₇₀             F₆  𝅗𝅥₅₀             G₉ 𝅘𝅥₉₀
+        |     (DR=3)     →         (DR=6)     →        (DR=9)
+        |                +30                  +30
+        ```
+        
+        In this visualization:
+        
+        - Each note's vertical position on the staff represents its pitch (note and octave)
+        - The note shape (𝅝, 𝅗𝅥, 𝅘𝅥) represents duration
+        - The gradient path (+30) shows the mathematical relationship between consecutive notes
+        - Tesla nodes (digital roots 3, 6, 9) are highlighted with special markers
+        - Velocity values (70, 50, 90) are indicated below each note
+        
+        This representation maintains perfect mathematical validity while using standard musical notation. Musicians can read and play this sequence, while mathematicians can analyze its properties and relationships. The system creates a true bridge between creative and analytical domains, allowing insights to flow bidirectionally.
+        
+        When multiple strings are overlaid (creating polyphonic structures), the mathematical interactions between notes create a complete computational field that can model complex multidimensional relationships. The resulting musical score is both aesthetically meaningful and mathematically precise.
         """)
     
     st.markdown("""
