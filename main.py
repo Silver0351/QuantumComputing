@@ -770,10 +770,7 @@ def main():
             
         if st.sidebar.button("🌀 Logarithmic Tensor Evolution", key="nav_log_tensor"):
             st.session_state.active_tab = "Logarithmic Tensor Evolution"
-            
-        if st.sidebar.button("🔄 Recursive Dimensional Tensor Analysis", key="nav_recursive_dim"):
-            st.session_state.active_tab = "Recursive Dimensional Tensor Analysis"
-            st.sidebar.info("NEW! Testing tensor transpose mechanisms across multiple dimensions with fractal stochastic properties!")
+            st.sidebar.info("NEW! Exploring tensor evolution through logarithmic mapping and gradient tracking!")
             
         if st.sidebar.button("🎵 Quantum Topology Matrix", key="nav_quantum_topology"):
             st.session_state.active_tab = "Quantum Topology Matrix"
