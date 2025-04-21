@@ -773,6 +773,10 @@ def main():
             st.session_state.active_tab = "Logarithmic Tensor Evolution"
             st.sidebar.info("NEW! Exploring tensor evolution through logarithmic mapping and gradient tracking!")
             
+        if st.sidebar.button("🌊 Vortex Logarithmic String Propagation", key="nav_vortex_log"):
+            st.session_state.active_tab = "Vortex Logarithmic String Propagation"
+            st.sidebar.info("NEW! Enhanced circular vortex approach for natural gradient evolution with superior Tesla node preservation!")
+            
         if st.sidebar.button("🎵 Quantum Topology Matrix", key="nav_quantum_topology"):
             st.session_state.active_tab = "Quantum Topology Matrix"
             st.sidebar.info("NEW! Explore the harmonic symphony of Majorana fermions in topological quantum computing!")
@@ -1190,7 +1194,11 @@ def main():
         elif st.session_state.active_tab == "Logarithmic Tensor Evolution":
             # Render the Logarithmic Tensor Evolution interface
             tensor_visualizer = LogarithmicTensorVisualizer()
-            tensor_visualizer.display_interface()
+            tensor_visualizer.render_interface()
+            
+        elif st.session_state.active_tab == "Vortex Logarithmic String Propagation":
+            # Render the Vortex Logarithmic String Propagation interface
+            render_vortex_logarithmic_interface()
             
         elif st.session_state.active_tab == "Recursive Dimensional Tensor Analysis":
             # Render the Recursive Dimensional Tensor Analysis interface
