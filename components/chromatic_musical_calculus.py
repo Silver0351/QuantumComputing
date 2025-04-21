@@ -337,15 +337,15 @@ class ChromaticPolyphonicCalculusBridge:
         note_idx = (int(scaled_value) % 24)
         octave = 1 + (int(scaled_value / 24) % 7)  # Distribute across octaves
         duration_idx = (int(scaled_value / 10) % 5)
-        velocity = 1 + int((scaled_value % 1) * 127)  # Fractional part to velocity
+        velocity = 1 + int((scaled_value - int(scaled_value)) * 127)  # Fractional part to velocity
         
         # Special handling for Tesla values
         if is_tesla_value:
             # Choose strategic note position that maintains Tesla property
             # Find the closest Fibonacci position that will create a Tesla node
-            if value % 24 in FIBONACCI_POSITIONS:
+            if int(value % 24) in FIBONACCI_POSITIONS:
                 # Already at a Fibonacci position, just ensure the right octave
-                note_idx = value % 24
+                note_idx = int(value % 24)
                 # Choose octave to maintain Tesla property
                 dr = calculate_digital_root(int(value))
                 if dr == 3:
@@ -356,7 +356,7 @@ class ChromaticPolyphonicCalculusBridge:
                     octave = 9
             else:
                 # Find closest Fibonacci position
-                closest_fib = min(FIBONACCI_POSITIONS, key=lambda x: abs(x - (value % 24)))
+                closest_fib = min(FIBONACCI_POSITIONS, key=lambda x: abs(x - int(value % 24)))
                 note_idx = closest_fib
                 # Adjust octave to maintain Tesla property
                 dr = calculate_digital_root(int(value))
