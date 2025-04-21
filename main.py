@@ -954,6 +954,11 @@ def main():
         # Render active tab content
         if st.session_state.active_tab == "Home":
             render_home()
+        # Our new consolidated tabs
+        elif st.session_state.active_tab == "Musical Calculus Systems":
+            render_musical_calculus_systems()
+        elif st.session_state.active_tab == "Logarithmic Fractal Gradient":
+            render_logarithmic_fractal_gradient()
         elif st.session_state.active_tab == "Quantum Tutorial":
             render_quantum_tutorial()
         elif st.session_state.active_tab == "Quantum Visualization":
