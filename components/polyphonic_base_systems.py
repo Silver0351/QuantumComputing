@@ -361,7 +361,7 @@ class MultiplexedBaseString:
         # Update base trajectories
         for base_name in self.base_trajectories:
             recalc_state = corrected_state.recalculate_in_base(base_name)
-            self.base_trajectories[base_name][position] = recalc_state.decimal_value
+            self.base_trajectories[base_name][int(position)] = recalc_state.decimal_value
             
             # Update Tesla nodes
             self.tesla_nodes[base_name] = [
