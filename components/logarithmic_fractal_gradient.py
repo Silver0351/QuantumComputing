@@ -822,7 +822,7 @@ def render_logarithmic_fractal_gradient():
         buf = BytesIO()
         plt.savefig(buf, format='png')
         buf.seek(0)
-        st.image(buf, use_column_width=True)
+        st.image(buf, use_container_width=True)
         
         # Explanation of the trajectory
         st.markdown(f"### {selected_trajectory} Trajectory Analysis")
