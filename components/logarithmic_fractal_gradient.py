@@ -346,9 +346,9 @@ def render_logarithmic_fractal_gradient():
         )
         
         # Add horizontal lines for Tesla nodes
-        fig.add_hline(y=3, line_dash="dash", line_color="darkred", annotation_text="Tesla DR3", yaxis="y2")
-        fig.add_hline(y=6, line_dash="dash", line_color="darkred", annotation_text="Tesla DR6", yaxis="y2")
-        fig.add_hline(y=9, line_dash="dash", line_color="darkred", annotation_text="Tesla DR9", yaxis="y2")
+        fig.add_hline(y=3, line_dash="dash", line_color="darkred", annotation_text="Tesla DR3")
+        fig.add_hline(y=6, line_dash="dash", line_color="darkred", annotation_text="Tesla DR6")
+        fig.add_hline(y=9, line_dash="dash", line_color="darkred", annotation_text="Tesla DR9")
         
         # Update layout
         fig.update_layout(
@@ -402,15 +402,14 @@ def render_logarithmic_fractal_gradient():
                     marker=dict(
                         size=8,
                         color=["darkred" if dr in [3, 6, 9] else "green" for dr in gradient_drs]
-                    ),
-                    yaxis="y2"
+                    )
                 )
             )
             
             # Add horizontal lines for Tesla nodes
-            fig.add_hline(y=3, line_dash="dash", line_color="darkred", annotation_text="Tesla DR3", yaxis="y2")
-            fig.add_hline(y=6, line_dash="dash", line_color="darkred", annotation_text="Tesla DR6", yaxis="y2")
-            fig.add_hline(y=9, line_dash="dash", line_color="darkred", annotation_text="Tesla DR9", yaxis="y2")
+            fig.add_hline(y=3, line_dash="dash", line_color="darkred", annotation_text="Tesla DR3")
+            fig.add_hline(y=6, line_dash="dash", line_color="darkred", annotation_text="Tesla DR6")
+            fig.add_hline(y=9, line_dash="dash", line_color="darkred", annotation_text="Tesla DR9")
             
             # Update layout
             fig.update_layout(
@@ -672,9 +671,9 @@ def render_logarithmic_fractal_gradient():
             )
             
             # Add horizontal lines for Tesla nodes
-            fig.add_hline(y=3, line_dash="dash", line_color="darkred", annotation_text="Tesla DR3", secondary_y=True)
-            fig.add_hline(y=6, line_dash="dash", line_color="darkred", annotation_text="Tesla DR6", secondary_y=True)
-            fig.add_hline(y=9, line_dash="dash", line_color="darkred", annotation_text="Tesla DR9", secondary_y=True)
+            fig.add_hline(y=3, line_dash="dash", line_color="darkred", annotation_text="Tesla DR3")
+            fig.add_hline(y=6, line_dash="dash", line_color="darkred", annotation_text="Tesla DR6")
+            fig.add_hline(y=9, line_dash="dash", line_color="darkred", annotation_text="Tesla DR9")
             
             # Update layout
             fig.update_layout(
@@ -738,9 +737,9 @@ def render_logarithmic_fractal_gradient():
                 )
                 
                 # Add horizontal lines for Tesla nodes
-                fig.add_hline(y=3, line_dash="dash", line_color="darkred", annotation_text="Tesla DR3", secondary_y=True)
-                fig.add_hline(y=6, line_dash="dash", line_color="darkred", annotation_text="Tesla DR6", secondary_y=True)
-                fig.add_hline(y=9, line_dash="dash", line_color="darkred", annotation_text="Tesla DR9", secondary_y=True)
+                fig.add_hline(y=3, line_dash="dash", line_color="darkred", annotation_text="Tesla DR3")
+                fig.add_hline(y=6, line_dash="dash", line_color="darkred", annotation_text="Tesla DR6") 
+                fig.add_hline(y=9, line_dash="dash", line_color="darkred", annotation_text="Tesla DR9")
                 
                 start_value = st.session_state.optimal_path.get('start', 0)
                 end_value = st.session_state.optimal_path.get('end', 0)
