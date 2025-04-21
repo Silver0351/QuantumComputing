@@ -91,6 +91,8 @@ def is_fibonacci_position(position, mod_24=True):
     Returns:
         bool: Whether the position is at a Fibonacci number
     """
+    # Convert position to an integer to avoid floating-point index issues
+    position = int(position)
     if mod_24:
         position = position % 24
     return position in FIBONACCI_POSITIONS
