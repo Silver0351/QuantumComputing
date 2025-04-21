@@ -19,6 +19,9 @@ import base64
 from io import BytesIO
 import math
 
+# Import our Harmonic Wheel Integration component
+from components.harmonic_wheel_integration import render_harmonic_wheel_integration
+
 def calculate_digital_root(n):
     """Calculate the digital root of a number."""
     if n == 0:
@@ -1083,6 +1086,10 @@ def render_musical_calculus_systems():
         else:
             st.warning("No data available for Tesla flow analysis.")
     
+    # Add the Harmonic Wheel Integration component
+    st.markdown("---")
+    render_harmonic_wheel_integration()
+    
     # System metrics section
     st.markdown("---")
     st.markdown("## System Performance Metrics")
@@ -1109,6 +1116,7 @@ def render_musical_calculus_systems():
     - **Logarithmic Fractal Gradient Template**: Provides gravitational gradient paths for optimal Tesla node alignment
     - **Binary/Morse Pattern Matching**: Creates efficient representations that maintain mathematical properties
     - **Quantum Logarithmic Harmonic Logging**: Uses musical calculus for high-efficiency state logging
+    - **Harmonic Wheel Integration**: Connects musical theory with mathematical vortex patterns through the 24-partition chromatic scale
     
     These integrations ensure that mathematical coherence is maintained across all system components.
     """)
