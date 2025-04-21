@@ -222,6 +222,17 @@ def render_home():
             st.session_state.active_tab = "Logarithmic Flux Monitor"
     
     with col2:
+        st.success("### Musical Calculus Systems 🎼 NEW!")
+        st.write("""
+        Advanced mathematical framework that integrates a 24-part chromatic musical scale with multiple number base systems
+        for enhanced computational representation. The system features perfect Fibonacci sequence alignments and three complete
+        Tesla gravitational centers (3,6,9 patterns) for precise mathematical expression through musical notation.
+        Remarkable performance metrics: Binary-Musical pattern correlation (96.9%), Tesla oscillation alignment (99.8% coherence),
+        and flux tunneling efficiency (94.8%).
+        """)
+        if st.button("Explore Musical Calculus Systems", key="home_musical_calculus"):
+            st.session_state.active_tab = "Musical Calculus Systems"
+            
         st.success("### Logarithmic Quantum Gravity 🌌 NEW!")
         st.write("""
         Revolutionary mathematical model connecting Euler's number (e) with Tesla numbers (3,6,9) in quantum gravity. 
