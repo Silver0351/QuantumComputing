@@ -103,6 +103,8 @@ from components.flux_tunneling_optimization import FluxTunnelingOptimizer, visua
 from components.iterative_deep_optimization import IterativeDeepOptimizer, visualize_iterative_optimization_results, visualize_optimization_progress, create_optimization_summary  # Iterative deep optimization
 from components.temporal_trajectory_prediction import TemporalTrajectoryPredictor, visualize_trajectory_results, visualize_trajectory_prediction, visualize_resonance_pathways  # Temporal trajectory prediction
 from components.framework_optimization_dashboard import render_framework_optimization_dashboard  # Framework optimization dashboard
+from components.fractal_template_interface import render_fractal_template_fingerprinting  # Fractal Template Fingerprinting interface
+from components.logarithmic_tensor_interface import LogarithmicTensorVisualizer  # Logarithmic Tensor Evolution visualizer
 
 
 # Initialize session state if needed
@@ -757,6 +759,12 @@ def main():
             st.sidebar.info("NEW! Bridge between musical calculus, binary/morse patterns with tertiary log triangulation!")
         if st.sidebar.button("🎼 Musical Calculus Systems", key="nav_musical_calculus"):
             st.session_state.active_tab = "Musical Calculus Systems"
+            
+        if st.sidebar.button("🧬 Fractal Template Fingerprinting", key="nav_fractal_template"):
+            st.session_state.active_tab = "Fractal Template Fingerprinting"
+            
+        if st.sidebar.button("🌀 Logarithmic Tensor Evolution", key="nav_log_tensor"):
+            st.session_state.active_tab = "Logarithmic Tensor Evolution"
             st.sidebar.info("NEW! Integrated 24-part chromatic scale and multiple number base systems with error correction mechanics!")
         if st.sidebar.button("🎵 Quantum Topology Matrix", key="nav_quantum_topology"):
             st.session_state.active_tab = "Quantum Topology Matrix"
@@ -1167,6 +1175,15 @@ def main():
         elif st.session_state.active_tab == "Musical Calculus Systems":
             # Render the integrated Musical Calculus Systems
             render_musical_calculus_systems_integrated()
+            
+        elif st.session_state.active_tab == "Fractal Template Fingerprinting":
+            # Render the Fractal Template Fingerprinting interface
+            render_fractal_template_fingerprinting()
+            
+        elif st.session_state.active_tab == "Logarithmic Tensor Evolution":
+            # Render the Logarithmic Tensor Evolution interface
+            tensor_visualizer = LogarithmicTensorVisualizer()
+            tensor_visualizer.display_interface()
 
         # Removed sequence integration testing component as it's not fully compatible
 
