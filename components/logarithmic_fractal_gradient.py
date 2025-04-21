@@ -419,8 +419,10 @@ def render_logarithmic_fractal_gradient():
                 xaxis_title="Position",
                 yaxis_title="Gradient",
                 yaxis2=dict(
-                    title="Digital Root",
-                    titlefont=dict(color="green"),
+                    title=dict(
+                        text="Digital Root",
+                        font=dict(color="green")
+                    ),
                     tickfont=dict(color="green"),
                     overlaying="y",
                     side="right",
@@ -683,8 +685,10 @@ def render_logarithmic_fractal_gradient():
                 xaxis_title="Position",
                 yaxis_title="Value",
                 yaxis2=dict(
-                    title="Digital Root",
-                    titlefont=dict(color="green"),
+                    title=dict(
+                        text="Digital Root",
+                        font=dict(color="green")
+                    ),
                     tickfont=dict(color="green"),
                     overlaying="y",
                     side="right",
@@ -752,8 +756,10 @@ def render_logarithmic_fractal_gradient():
                     xaxis_title="Position",
                     yaxis_title="Value",
                     yaxis2=dict(
-                        title="Digital Root",
-                        titlefont=dict(color="orange"),
+                        title=dict(
+                            text="Digital Root",
+                            font=dict(color="orange")
+                        ),
                         tickfont=dict(color="orange"),
                         overlaying="y",
                         side="right",
