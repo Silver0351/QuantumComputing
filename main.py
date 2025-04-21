@@ -8,6 +8,10 @@ st.set_page_config(
     layout="wide"
 )
 
+# Import our new consolidated components
+from components.musical_calculus_systems import render_musical_calculus_systems
+from components.logarithmic_fractal_gradient import render_logarithmic_fractal_gradient
+
 from components.bloch_visualizer import render_quantum_states_section 
 # Temporarily commented out due to import issues
 # from components.coherence_superiority import render_coherence_superiority_content
@@ -681,6 +685,15 @@ def main():
 
         # Main navigation section
         st.sidebar.markdown("### Main Sections")
+        
+        # Add our consolidated tabs to sidebar (at the top for visibility)
+        if st.sidebar.button("🎵 Musical Calculus Systems", key="nav_musical_calculus", use_container_width=True):
+            st.session_state.active_tab = "Musical Calculus Systems"
+            st.sidebar.success("NEW! Complete Musical Calculus System with N·O·D·V quaternary framework!")
+            
+        if st.sidebar.button("📊 Logarithmic Fractal Gradient", key="nav_fractal_gradient", use_container_width=True):
+            st.session_state.active_tab = "Logarithmic Fractal Gradient"
+            st.sidebar.success("NEW! Advanced gradient template system with Tesla node alignment!")
         if st.sidebar.button("🏠 Home", key="nav_home"):
             st.session_state.active_tab = "Home"
         if st.sidebar.button("🧪 Quantum Tutorial", key="nav_tutorial"):
