@@ -28,6 +28,7 @@ from components.holographic_storage import render_holographic_storage
 from components.system_verification import render_system_verification
 from components.system_metrics_dashboard import render_system_metrics_dashboard
 from components.nodal_plasma_flux import render_nodal_plasma_flux
+from components.recursive_dimensional_interface import render_recursive_dimensional_interface
 from components.interdimensional_transport import render_interdimensional_transport
 from components.hatori_tensor_axioms import render_hatori_axioms
 from components.algorithmic_hologram_design import render_algorithmic_hologram
@@ -1184,6 +1185,10 @@ def main():
             # Render the Logarithmic Tensor Evolution interface
             tensor_visualizer = LogarithmicTensorVisualizer()
             tensor_visualizer.display_interface()
+            
+        elif st.session_state.active_tab == "Recursive Dimensional Tensor Analysis":
+            # Render the Recursive Dimensional Tensor Analysis interface
+            render_recursive_dimensional_interface()
 
         # Removed sequence integration testing component as it's not fully compatible
 
