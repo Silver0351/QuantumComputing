@@ -900,24 +900,71 @@ def render_mathematical_theory():
     a rich mathematical framework with several key theoretical properties:
     """)
     
-    with st.expander("### 1. Time as Sequence in Musical Notation"):
+    with st.expander("### 1. Duration as Mathematical Order of Operations"):
         st.markdown("""
-        Music fundamentally represents sequence and time in our equation system. Each note in a musical
-        sequence represents a step in the calculation process, creating a temporal progression of the
-        mathematical formula.
+        The duration component in our N·O·D·V system serves as a direct analog to mathematical order of operations,
+        with a precise one-to-one mapping between musical notation and mathematical precedence.
         
-        This temporal representation has several advantages:
+        #### Direct Mapping Between Musical Duration and Mathematical Precedence
         
-        - **Step-by-Step Calculation**: The sequence of notes directly maps to the sequential steps in 
-          calculating a complex formula
-        - **Visual Progression**: The musical notation provides a visual representation of how values 
-          change over the calculation sequence
-        - **Temporal Logic**: The duration values in musical notation (whole, half, quarter notes, etc.)
-          provide a natural way to represent the relative importance or computational weight of different
-          calculation steps
+        | Musical Duration | Mathematical Equivalent | Precedence Level | Example Operations |
+        |------------------|-------------------------|------------------|-------------------|
+        | Whole Note (𝅝)   | Innermost parentheses () | Highest (1st)   | Expressions in innermost parentheses, exponentiation |
+        | Half Note (𝅗𝅥)    | Second-level parentheses | High (2nd)      | Expressions in second-level parentheses, roots |
+        | Quarter Note (♩) | Third-level parentheses  | Medium (3rd)    | Multiplication, division |
+        | Eighth Note (♪)  | Fourth-level operations  | Low (4th)       | Addition, subtraction |
+        | Sixteenth Note (𝅘𝅥𝅯) | Outermost operations  | Lowest (5th)    | Final evaluations, assignments |
         
-        In essence, music acts as a temporal programming language for mathematical operations, with each
-        note representing an operation or state in the computational process.
+        #### Mathematical Example with Parallel Musical Notation
+        
+        Consider the mathematical expression: `3 × [(4 + 2)² ÷ (7 - 5)]`
+        
+        In standard mathematical notation, the order of operations would be:
+        1. `(7 - 5) = 2` (innermost parentheses)
+        2. `(4 + 2) = 6` (innermost parentheses)
+        3. `6² = 36` (exponentiation) 
+        4. `36 ÷ 2 = 18` (division within brackets)
+        5. `3 × 18 = 54` (final multiplication)
+        
+        **Musical Representation**:
+        - `(7 - 5)` and `(4 + 2)` would be represented as whole notes (𝅝) - highest precedence
+        - `6²` would also be represented as a whole note (𝅝) - highest precedence
+        - `36 ÷ 2` would be represented as a quarter note (♩) - third-level precedence
+        - `3 × 18` would be represented as a quarter note (♩) - third-level precedence
+        
+        Visual representation of the expression as musical notation:
+        
+        ```
+        3 × [(4 + 2)² ÷ (7 - 5)]
+        
+        |𝅝      |𝅝      |𝅝       |♩       |♩       |
+        |(4 + 2)|(7 - 5)|6²      |36 ÷ 2  |3 × 18  |
+        |whole  |whole  |whole   |quarter |quarter |
+        |1st    |1st    |1st     |3rd     |3rd     |
+        ```
+        
+        This notation clearly shows the calculation sequence (left to right) while the note durations 
+        indicate the precedence level (whole notes are calculated before quarter notes).
+        
+        #### Advanced Musical-Mathematical Features
+        
+        1. **Nested Duration Structures**: Just as nested parentheses create hierarchical calculations in mathematics, 
+           nested duration patterns (triplets within longer notes, etc.) create hierarchical computational structures.
+        
+        2. **Polyrhythmic Calculations**: Different voices playing at different rhythmic divisions can represent parallel 
+           computational tracks, similar to parallel processing in computing.
+        
+        3. **Time Signature as Computational Context**: Different time signatures (4/4, 3/4, etc.) can represent different 
+           computational domains or contexts, affecting how the duration-based precedence is interpreted.
+        
+        4. **Notation Extensions**:
+           - Fermatas (holds) represent computational pauses or breakpoints
+           - Staccato marks represent truncated or optimized calculations
+           - Slurs connect related computational steps into unified processes
+        
+        This system makes mathematical operations visually intuitive for musicians, while providing mathematicians with
+        a temporal and auditory representation of calculation flow, creating a true bilingual bridge between these
+        disciplines.
         """)
     
     with st.expander("### 2. Vortex Mathematics and Tesla Nodes"):
