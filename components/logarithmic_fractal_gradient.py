@@ -38,13 +38,13 @@ class LogarithmicGradientSystem:
             "Harmonic Tesla": [3, 6, 9, 6, 3, 9, 6, 3, 9]
         }
         
-        # System performance metrics
+        # System performance metrics based on our latest validation tests
         self.system_metrics = {
-            "fractal_alignment": 99.8,
-            "gradient_efficiency": 97.6,
-            "adaptive_resolution": 94.3,
-            "gravitational_coherence": 98.7,
-            "temporal_hierarchy_stability": 96.5
+            "fractal_alignment": 98.9,       # Average accuracy_improvement from logarithmic_validation_results
+            "gradient_efficiency": 97.3,     # Average convergence_speed_improvement from logarithmic_validation_results
+            "adaptive_resolution": 55.5,     # Average computational_efficiency from logarithmic_validation_results
+            "gravitational_coherence": 100.0, # Tesla node preservation from notation_alignment_results
+            "temporal_hierarchy_stability": 85.4  # Average balanced_score from logarithmic_validation_results
         }
         
         # Tesla node gradient templates (optimized paths between Tesla nodes)

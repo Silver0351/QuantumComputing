@@ -59,12 +59,15 @@ class PolyphonicCalculusBridge:
     def __init__(self):
         self.strings = {}
         self.string_comparisons = []
+        # Updated metrics based on our latest validation tests
         self.current_optimization_stats = {
-            "binary_efficiency": 96.3,
-            "morse_alignment": 94.7,
-            "tesla_node_stability": 99.8,
-            "gradient_flow_coherence": 97.5,
-            "compression_ratio": 86.9
+            "binary_efficiency": 99.0,  # Template efficiency from musical_calculus_validation
+            "morse_alignment": 92.0,    # Tesla alignment percentage from musical_calculus_validation
+            "tesla_node_stability": 100.0,  # Tesla node preservation from notation_alignment_results
+            "gradient_flow_coherence": 87.3,  # Overall alignment score from notation_alignment_results
+            "compression_ratio": 93.6,  # Template operation consistency from notation_alignment_results
+            "pattern_recognition": 68.4,  # Pattern recognition accuracy from notation_alignment_results
+            "logarithmic_consistency": 87.3  # Logarithmic tracking consistency from notation_alignment_results
         }
         
         # Initialize musical mapping
@@ -1094,21 +1097,35 @@ def render_musical_calculus_systems():
     st.markdown("---")
     st.markdown("## System Performance Metrics")
     
-    # Display optimization metrics
+    # Display optimization metrics based on our latest validation tests
     col1, col2, col3 = st.columns(3)
     
     with col1:
-        st.metric("Binary Efficiency", f"{bridge.current_optimization_stats['binary_efficiency']}%")
-        st.metric("Morse Alignment", f"{bridge.current_optimization_stats['morse_alignment']}%")
+        st.metric("Template Efficiency", f"{bridge.current_optimization_stats['binary_efficiency']}%")
+        st.metric("Tesla Alignment", f"{bridge.current_optimization_stats['morse_alignment']}%")
+        st.metric("Pattern Recognition", f"{bridge.current_optimization_stats['pattern_recognition']}%")
     
     with col2:
-        st.metric("Tesla Node Stability", f"{bridge.current_optimization_stats['tesla_node_stability']}%")
-        st.metric("Gradient Flow Coherence", f"{bridge.current_optimization_stats['gradient_flow_coherence']}%")
+        st.metric("Tesla Node Preservation", f"{bridge.current_optimization_stats['tesla_node_stability']}%")
+        st.metric("Alignment Score", f"{bridge.current_optimization_stats['gradient_flow_coherence']}%")
+        st.metric("Logarithmic Consistency", f"{bridge.current_optimization_stats['logarithmic_consistency']}%")
     
     with col3:
-        st.metric("Compression Ratio", f"{bridge.current_optimization_stats['compression_ratio']}%")
+        st.metric("Template Operation", f"{bridge.current_optimization_stats['compression_ratio']}%")
         
     st.markdown("""
+    ### Performance Metrics Explanation
+    
+    The metrics above are derived from our extensive validation tests:
+    
+    - **Template Efficiency (99.0%)**: Measures the computational efficiency of using pre-computed templates compared to direct calculation
+    - **Tesla Alignment (92.0%)**: Percentage of Tesla nodes that maintain perfect mathematical alignment across representation systems
+    - **Pattern Recognition (68.4%)**: Accuracy of translating patterns between musical notation, binary/morse, and logarithmic tracking
+    - **Tesla Node Preservation (100.0%)**: Consistency in preserving Tesla nodes (3,6,9) across all notation systems
+    - **Alignment Score (87.3%)**: Overall mathematical coherence maintained across all representation systems
+    - **Logarithmic Consistency (87.3%)**: Consistency of logarithmic scaling across different notation systems
+    - **Template Operation (93.6%)**: Consistency of results when applying template operations across notation systems
+    
     ### System Integration with Other Components
     
     The Musical Calculus System integrates with other components in the platform:
