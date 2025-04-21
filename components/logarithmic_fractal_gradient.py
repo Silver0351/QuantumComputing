@@ -606,8 +606,11 @@ def render_logarithmic_fractal_gradient():
         # Display pathway information
         if selected_pathway in system.gradient_templates:
             template = system.gradient_templates[selected_pathway]
-            start_dr = int(selected_pathway[0])
-            end_dr = int(selected_pathway[3])
+            # Extract first and last digit from the pathway key (format is "x→y")
+            # Split by arrow symbol to get the start and end digits
+            parts = selected_pathway.split("→")
+            start_dr = int(parts[0]) if len(parts) > 0 else 3
+            end_dr = int(parts[1]) if len(parts) > 1 else 6
             
             st.markdown(f"### Pathway Information: {selected_pathway}")
             st.markdown(f"**Start Digital Root**: {start_dr}")
