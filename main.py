@@ -1044,42 +1044,7 @@ def main():
         if st.sidebar.button("82. 🌀 Integrated Tensor-Vortex Mathematics", key="nav_integrated_tensor_vortex"):
             st.session_state.active_tab = "Integrated Tensor-Vortex Mathematics"
             st.sidebar.info("Unified view of Harmonic Tensor Structure and 3-6-9 Vortex Mathematics")
-        if st.sidebar.button("🔄 Improved Tandem Tunneling", key="nav_improved_tunneling"):
-            st.session_state.active_tab = "Improved Tandem Tunneling"
-            st.sidebar.info("NEW! Enhanced tandem inductive tunneling using Apollonian gasket structure for superior Byzantine fault tolerance!")
-        if st.sidebar.button("⚡ Adaptive Gradient Optimization", key="nav_adaptive_gradient"):
-            st.session_state.active_tab = "Adaptive Gradient Optimization"
-            st.sidebar.info("NEW! Self-optimizing gradient system with golden ratio scaling!")
-        if st.sidebar.button("🔧 System Architecture", key="nav_arch"):
-            st.session_state.active_tab = "System Architecture"
-        # Virtual Machine button removed
-        if st.sidebar.button("🌐 Network Architecture", key="nav_network"):
-            st.session_state.active_tab = "Network Architecture"
-        if st.sidebar.button("📈 Pixie Stick Analysis", key="nav_pixie"):
-            st.session_state.active_tab = "Pixie Stick Analysis"
-        if st.sidebar.button("🌍 Multilingual Translation", key="nav_translation"):
-            st.session_state.active_tab = "Multilingual Translation"
-        if st.sidebar.button("🧪 Krebs Engine", key="nav_krebs"):
-            st.session_state.active_tab = "Krebs Engine"
-        if st.sidebar.button("🚀 Triple Hybrid Engine", key="nav_hybrid"):
-            st.session_state.active_tab = "Triple Hybrid Engine"
-        # UFO Design button removed
-        if st.sidebar.button("🚗 ✈️ Autonomous Systems", key="nav_autonomous_systems"):
-            st.session_state.active_tab = "Autonomous Systems"
-            st.sidebar.info("NEW! AI integration for self-driving, flight, and training systems")
-        if st.sidebar.button("🚀 Engine Performance", key="nav_engine_perf"):
-            st.session_state.active_tab = "Engine Performance"
-        # Development Roadmap button removed
-        if st.sidebar.button("🔄 Quantum-Hybrid Integration", key="nav_quantum_hybrid"):
-            st.session_state.active_tab = "Quantum-Hybrid Integration"
-            st.sidebar.info("NEW! Explore the bridge between classical and quantum computing paradigms with tandem Hohmann transfer orbit optimization and AI-driven symphony conductor orchestration!")
-        if st.sidebar.button("🌌 Unified Field Model", key="nav_unified_field"):
-            st.session_state.active_tab = "Unified Field Model"
-            st.sidebar.info("NEW! Explore the Zero-Energy Impedance Oscillation framework with computational wormholes, quantum flux jumps, and holographic Byzantine-tolerant networks!")
-            
-        if st.sidebar.button("🌀 Integrated Tensor-Vortex Mathematics", key="nav_integrated_tensor_vortex"):
-            st.session_state.active_tab = "Integrated Tensor-Vortex Mathematics"
-            st.sidebar.info("NEW! Unified view of Harmonic Tensor Structure and 3-6-9 Vortex Mathematics with interactive demonstrations!")
+        # Display final modules - last tab buttons removed to avoid duplicates
             
         # Downloads tab removed - not needed with ESP32 Unified Implementation
 
