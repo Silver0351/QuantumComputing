@@ -108,6 +108,8 @@ from components.framework_optimization_dashboard import render_framework_optimiz
 from components.fractal_template_interface import render_fractal_template_fingerprinting  # Fractal Template Fingerprinting interface
 from components.logarithmic_tensor_interface import LogarithmicTensorVisualizer  # Logarithmic Tensor Evolution visualizer
 from components.vortex_logarithmic_interface import render_vortex_logarithmic_interface  # Vortex Logarithmic String Propagation interface
+from components.volumetric_flux_analyzer import render_flux_analyzer_interface  # Volumetric Flux Analyzer interface
+from components.recursive_dimensional_interface import render_recursive_dimensional_interface  # Recursive Dimensional Tensor Analysis interface
 
 
 # Initialize session state if needed
