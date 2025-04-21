@@ -106,6 +106,7 @@ from components.temporal_trajectory_prediction import TemporalTrajectoryPredicto
 from components.framework_optimization_dashboard import render_framework_optimization_dashboard  # Framework optimization dashboard
 from components.fractal_template_interface import render_fractal_template_fingerprinting  # Fractal Template Fingerprinting interface
 from components.logarithmic_tensor_interface import LogarithmicTensorVisualizer  # Logarithmic Tensor Evolution visualizer
+from components.vortex_logarithmic_interface import render_vortex_logarithmic_interface  # Vortex Logarithmic String Propagation interface
 
 
 # Initialize session state if needed

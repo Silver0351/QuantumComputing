@@ -128,6 +128,8 @@ def generate_state_space_tensor(size=32, tesla_emphasis=True):
 def partition_with_vortex_approach(tensor, vortex_curves, num_partitions=6):
     """
     Partition a tensor using vortex-based boundaries that follow natural gradients.
+    The implementation emphasizes Tesla nodes (3,6,9) and follows vortex mathematics
+    principles to create natural flow paths for gradients.
     
     Args:
         tensor: The tensor to partition
@@ -148,18 +150,68 @@ def partition_with_vortex_approach(tensor, vortex_curves, num_partitions=6):
     coords = np.linspace(-1, 1, size)
     X, Y, Z = np.meshgrid(coords, coords, coords)
     
+    # Identify Tesla nodes for special handling
+    tesla_nodes = np.zeros_like(tensor, dtype=bool)
+    for i in range(size):
+        for j in range(size):
+            for k in range(size):
+                idx_sum = i + j + k
+                dr = digital_root(idx_sum)
+                if dr in [3, 6, 9]:
+                    tesla_nodes[i, j, k] = True
+    
     # Initialize partitions
     partitions = []
     partition_masks = []
     
-    # For each partition
-    for i in range(num_partitions):
-        # Calculate the center of this partition (distribute evenly)
-        theta = 2 * np.pi * i / num_partitions
+    # Create Tesla-node-centered partitions first
+    # This ensures these important nodes are handled specially
+    tesla_partition_mask = np.zeros_like(tensor, dtype=bool)
+    
+    # First, find the center of mass of Tesla nodes
+    tesla_positions = np.where(tesla_nodes)
+    if len(tesla_positions[0]) > 0:
+        # Calculate center of tesla nodes
+        center_i = np.mean(tesla_positions[0])
+        center_j = np.mean(tesla_positions[1])
+        center_k = np.mean(tesla_positions[2])
         
+        # Create a Tesla partition centered around these nodes
+        for i in range(size):
+            for j in range(size):
+                for k in range(size):
+                    if tesla_nodes[i, j, k]:
+                        # Add this Tesla node and its immediate neighborhood
+                        # to the Tesla partition
+                        for di in range(-1, 2):
+                            for dj in range(-1, 2):
+                                for dk in range(-1, 2):
+                                    ni, nj, nk = i+di, j+dj, k+dk
+                                    if (0 <= ni < size and 
+                                        0 <= nj < size and 
+                                        0 <= nk < size):
+                                        tesla_partition_mask[ni, nj, nk] = True
+        
+        # Create the Tesla partition
+        tesla_partition = np.zeros_like(tensor)
+        tesla_partition[tesla_partition_mask] = tensor[tesla_partition_mask]
+        
+        # Add to partitions
+        partitions.append(tesla_partition)
+        partition_masks.append(tesla_partition_mask)
+    
+    # Create remaining partitions based on vortex curves
+    remaining_mask = ~tesla_partition_mask  # Start with areas not in Tesla partition
+    
+    # Split the remaining space using vortex curves
+    # For each partition
+    for i in range(num_partitions - 1):  # One less because we already created Tesla partition
         # Get reference curve for this partition
         curve_index = i % len(vortex_curves)
         curve = vortex_curves[curve_index]
+        
+        # Calculate the rotation angle for this partition
+        theta = 2 * np.pi * i / (num_partitions - 1)
         
         # Rotate the curve around the center to create partition boundary
         rotation_matrix = np.array([
@@ -173,32 +225,63 @@ def partition_with_vortex_approach(tensor, vortex_curves, num_partitions=6):
         # Initialize mask for this partition
         mask = np.zeros_like(tensor, dtype=bool)
         
+        # Define the vortex flow angle sector
+        sector_angle = 2 * np.pi / (num_partitions - 1)
+        lower_bound = theta - sector_angle/2
+        upper_bound = theta + sector_angle/2
+        
+        # Normalize bounds to [0, 2π)
+        if lower_bound < 0:
+            lower_bound += 2 * np.pi
+        if upper_bound >= 2 * np.pi:
+            upper_bound -= 2 * np.pi
+            
+        # Handle wrap-around case
+        wrap_around = lower_bound > upper_bound
+        
         # Select points for this partition based on vortex boundaries and gradients
         for j in range(size):
             for k in range(size):
                 for l in range(size):
-                    point = np.array([coords[j], coords[k], coords[l]])
-                    
-                    # Calculate angular position
-                    angle = np.arctan2(point[1], point[0])
-                    if angle < 0:
-                        angle += 2 * np.pi
-                    
-                    # Check if angle is within partition boundaries
-                    lower_bound = (i / num_partitions) * 2 * np.pi
-                    upper_bound = ((i + 1) / num_partitions) * 2 * np.pi
-                    
-                    if lower_bound <= angle < upper_bound:
-                        # Calculate distance to curve
-                        dists = np.sum((rotated_curve - point)**2, axis=1)
-                        min_dist = np.min(dists)
+                    # Only consider points not already in Tesla partition
+                    if remaining_mask[j, k, l]:
+                        point = np.array([coords[j], coords[k], coords[l]])
                         
-                        # If within threshold distance (adjusted by gradient strength)
-                        gradient_factor = 1.0 + 0.5 * gradient_magnitude[j, k, l]
-                        threshold = 0.3 * gradient_factor
+                        # Calculate angular position
+                        angle = np.arctan2(point[1], point[0])
+                        if angle < 0:
+                            angle += 2 * np.pi
                         
-                        if min_dist < threshold:
-                            mask[j, k, l] = True
+                        # Check if angle is within partition boundaries
+                        in_sector = False
+                        if wrap_around:
+                            in_sector = (angle >= lower_bound) or (angle < upper_bound)
+                        else:
+                            in_sector = (lower_bound <= angle < upper_bound)
+                        
+                        if in_sector:
+                            # Calculate distance to curve
+                            dists = np.sum((rotated_curve - point)**2, axis=1)
+                            min_dist = np.min(dists)
+                            
+                            # Adjust threshold based on gradient and digital root
+                            idx_sum = j + k + l
+                            dr = digital_root(idx_sum)
+                            
+                            # Higher threshold (more inclusive) for points with digital roots
+                            # that favor flow (1, 4, 7 form one channel, 2, 5, 8 another)
+                            dr_factor = 1.0
+                            if dr in [1, 4, 7]:
+                                dr_factor = 1.5  # First flow channel
+                            elif dr in [2, 5, 8]:
+                                dr_factor = 1.3  # Second flow channel
+                            
+                            # Use gradient to adjust threshold - stronger gradients have wider channels
+                            gradient_factor = 1.0 + gradient_magnitude[j, k, l]
+                            threshold = 0.4 * gradient_factor * dr_factor
+                            
+                            if min_dist < threshold:
+                                mask[j, k, l] = True
         
         # Create the partition
         partition = np.zeros_like(tensor)
@@ -413,13 +496,46 @@ def calculate_logarithmic_alignment(original, reconstructed):
     Returns:
         alignment: Logarithmic alignment score (0-1)
     """
-    # Calculate logarithmic difference
-    log_original = np.log(np.abs(original) + 1e-10)
-    log_reconstructed = np.log(np.abs(reconstructed) + 1e-10)
+    # Focus on areas with significant values
+    mask = (original > 0.1) | (reconstructed > 0.1)
     
-    # Calculate alignment using inverse of normalized difference
-    diff = np.abs(log_original - log_reconstructed)
-    alignment = 1 / (1 + np.mean(diff))
+    if not np.any(mask):
+        return 1.0  # Perfect alignment if no significant values
+    
+    # Calculate logarithmic difference with improved scaling
+    log_original = np.log(np.abs(original[mask]) + 1e-6)
+    log_reconstructed = np.log(np.abs(reconstructed[mask]) + 1e-6)
+    
+    # Use correlation coefficient for better alignment measure
+    corr = np.corrcoef(log_original, log_reconstructed)[0, 1]
+    if np.isnan(corr):
+        corr = 0.0
+    
+    # Scale correlation to 0-1 range (already is if positive)
+    alignment = max(0, corr)
+    
+    # Weight Tesla nodes more heavily in the alignment
+    tesla_mask = np.zeros_like(original, dtype=bool)
+    for i in range(original.shape[0]):
+        for j in range(original.shape[1]):
+            for k in range(original.shape[2]):
+                idx_sum = i + j + k
+                dr = digital_root(idx_sum)
+                if dr in [3, 6, 9]:
+                    tesla_mask[i, j, k] = True
+    
+    # If there are Tesla nodes with significant values, include their alignment
+    tesla_overlap = mask & tesla_mask
+    if np.any(tesla_overlap):
+        tesla_log_original = np.log(np.abs(original[tesla_overlap]) + 1e-6)
+        tesla_log_reconstructed = np.log(np.abs(reconstructed[tesla_overlap]) + 1e-6)
+        
+        # Calculate Tesla node alignment
+        tesla_diff = np.abs(tesla_log_original - tesla_log_reconstructed)
+        tesla_alignment = 1 / (1 + np.mean(tesla_diff))
+        
+        # Combine general alignment with Tesla-specific alignment
+        alignment = 0.7 * alignment + 0.3 * tesla_alignment
     
     return alignment
 
