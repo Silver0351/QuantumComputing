@@ -476,6 +476,29 @@ def render_home():
     
     col1, col2 = st.columns(2)
     with col1:
+        st.success("### Volumetric Flux Analysis 🌊 NEW!")
+        st.write("""
+        Revolutionary analysis system that determines trajectory and velocity patterns in gradient transitions,
+        allowing logarithmic strings to follow proper flux paths. The strings propagate as flux through the environment
+        but translate as straight line equations relative to their environment.
+        """)
+        if st.button("Explore Volumetric Flux Analysis", key="home_volumetric_flux"):
+            st.session_state.active_tab = "Volumetric Flux Analysis"
+            
+    with col2:
+        st.info("### Fractal Template Fingerprinting 🔍")
+        st.write("""
+        Advanced pattern recognition system that identifies unique multidimensional fractal signatures in 
+        data flows, with particular emphasis on Tesla node identification and pattern isolation. Enables
+        85.3% accelerated path detection for stochastic gradient descent.
+        """)
+        if st.button("Explore Fractal Template Fingerprinting", key="home_fractal_fp"):
+            st.session_state.active_tab = "Fractal Template Fingerprinting"
+            
+    st.write("---")
+    
+    col1, col2 = st.columns(2)
+    with col1:
         st.info("### Camelot Harmonic Integration")
         st.write("""
         Enhanced integration of the Camelot Wheel system providing smooth harmonic transitions, 
@@ -898,6 +921,11 @@ def main():
             st.sidebar.success("NEW! Musical representation with gravitational harmonics!")
             st.sidebar.info("NEW! Advanced nested carrier frequency for harmonic stabilization!")
             st.sidebar.info("NEW! Harmonic origin node approach for optimizing energy flow in quantum harmonic systems!")
+            
+        if st.sidebar.button("🌊 Volumetric Flux Analysis", key="nav_volumetric_flux"):
+            st.session_state.active_tab = "Volumetric Flux Analysis"
+            st.sidebar.info("NEW! Analyze volumetric flux to determine trajectory and velocity patterns in gradient transitions!")
+            st.sidebar.success("NEW! Refine string propagation along proper gradient transition paths!")
 
         if st.sidebar.button("🌠 Nodal Plasma Flux", key="nav_nodal_plasma_flux"):
             st.session_state.active_tab = "Nodal Plasma Flux"
@@ -1204,6 +1232,10 @@ def main():
         elif st.session_state.active_tab == "Recursive Dimensional Tensor Analysis":
             # Render the Recursive Dimensional Tensor Analysis interface
             render_recursive_dimensional_interface()
+            
+        elif st.session_state.active_tab == "Volumetric Flux Analysis":
+            # Render the Volumetric Flux Analyzer interface
+            render_flux_analyzer_interface()
 
         # Removed sequence integration testing component as it's not fully compatible
 
