@@ -684,140 +684,191 @@ def main():
         st.sidebar.title("🌌 Navigation")
 
         # Main navigation section
-        st.sidebar.markdown("### Main Sections")
+        st.sidebar.markdown("### Consolidated Learning Path")
         
-        # Add our consolidated tabs to sidebar (at the top for visibility)
-        if st.sidebar.button("🎵 Musical Calculus Systems", key="nav_musical_calculus", use_container_width=True):
+        st.sidebar.markdown("""
+        📚 **Start your learning journey through our consolidated tabs**  
+        *Each tab builds on concepts from the previous one*
+        """)
+        
+        # First tab: Musical Calculus Systems - Foundation
+        if st.sidebar.button("1️⃣ Musical Calculus Systems", key="nav_musical_calculus", use_container_width=True):
             st.session_state.active_tab = "Musical Calculus Systems"
-            st.sidebar.success("NEW! Complete Musical Calculus System with N·O·D·V quaternary framework!")
+            st.sidebar.success("Step 1: Learn the N·O·D·V quaternary framework with 24-partition chromatic scale!")
             
-        if st.sidebar.button("📊 Logarithmic Fractal Gradient", key="nav_fractal_gradient", use_container_width=True):
+        # Second tab: Logarithmic Fractal Gradient - Advanced Applications
+        if st.sidebar.button("2️⃣ Logarithmic Fractal Gradient", key="nav_fractal_gradient", use_container_width=True):
             st.session_state.active_tab = "Logarithmic Fractal Gradient"
-            st.sidebar.success("NEW! Advanced gradient template system with Tesla node alignment!")
+            st.sidebar.success("Step 2: Explore advanced gradient templates with Tesla node alignment!")
+            
+        st.sidebar.markdown("---")
+        
+        # Essential starting point
+        st.sidebar.markdown("### Core Concepts")
         if st.sidebar.button("🏠 Home", key="nav_home"):
             st.session_state.active_tab = "Home"
         if st.sidebar.button("🧪 Quantum Tutorial", key="nav_tutorial"):
             st.session_state.active_tab = "Quantum Tutorial"
-            st.sidebar.info("NEW! Learn quantum concepts through everyday metaphors!")
-        if st.sidebar.button("🎯 Quantum Visualization", key="nav_vis"):
-            st.session_state.active_tab = "Quantum Visualization"
-        if st.sidebar.button("💫 Coherence Superiority", key="nav_coherence"):
-            st.session_state.active_tab = "Coherence Superiority"
-        if st.sidebar.button("📊 Quantum Compression", key="nav_compression"):
-            st.session_state.active_tab = "Quantum Compression"
-        if st.sidebar.button("🔧 Tonal Builder", key="nav_tonal"):
-            st.session_state.active_tab = "Tonal Builder"
-        if st.sidebar.button("🔢 Tonal Binary Encoder", key="nav_tonal_binary"):
-            st.session_state.active_tab = "Tonal Binary Encoder"
-        if st.sidebar.button("🔬 Nodal Plasma Flux", key="nav_plasma_flux"):
-            st.session_state.active_tab = "Nodal Plasma Flux"
-        if st.sidebar.button("🌌 Interdimensional Transport", key="nav_interdimensional"):
-            st.session_state.active_tab = "Interdimensional Transport"
-        if st.sidebar.button("💎 Holographic Storage", key="nav_holographic"):
-            st.session_state.active_tab = "Holographic Storage"
-        if st.sidebar.button("🎨 Algorithmic Hologram Design", key="nav_alg_hologram"):
-            st.session_state.active_tab = "Algorithmic Hologram Design"
-        if st.sidebar.button("💻 Optical Computing", key="nav_optical"):
-            st.session_state.active_tab = "Optical Computing"
-        if st.sidebar.button("🔬 Framework Optimization", key="nav_framework_optimization"):
-            st.session_state.active_tab = "Framework Optimization"
-            st.sidebar.info("NEW! Iterative optimization tools with temporal predictions!")
-        if st.sidebar.button("🔮 Hatori Tensor Axioms", key="nav_hatori"):
-            st.session_state.active_tab = "Hatori Tensor Axioms"
-        if st.sidebar.button("🔐 Hash Decomposition", key="nav_hash"):
-            st.session_state.active_tab = "Hash Decomposition"
-        if st.sidebar.button("🎯 State Space Monitor", key="nav_state_space"):
-            st.session_state.active_tab = "State Space Monitor"
-            st.sidebar.info("Now with predictive pre-interpolation and adaptive learning!")
-        if st.sidebar.button("🔄 Serial Framework", key="nav_serial"):
-            st.session_state.active_tab = "Serial Framework"
-        if st.sidebar.button("📊 Static Tensor Network", key="nav_tensor"):
-            st.session_state.active_tab = "Static Tensor Network"
-        if st.sidebar.button("🔀 Byzantine Network", key="nav_byzantine"):
-            st.session_state.active_tab = "Byzantine Network"
-            st.sidebar.info("NEW! Byzantine fault-tolerant Chebyshev interpolation system")
-        if st.sidebar.button("🌌 Quantum Holographic", key="nav_holographic_quantum"):
-            st.session_state.active_tab = "Quantum Holographic"
-            st.sidebar.info("NEW! Quantum holographic processing bridging quantum and classical computing")
-        if st.sidebar.button("🔌 ESP32 Unified Implementation", key="nav_esp32_unified"):
-            st.session_state.active_tab = "ESP32 Unified Implementation"
-            st.sidebar.info("NEW! Unified ESP32 implementation with morse/binary hash method achieving 99% overhead reduction!")
-            
-        if st.sidebar.button("📊 Tesla Pattern Benchmark", key="nav_tesla_benchmark"):
-            st.session_state.active_tab = "Tesla Pattern Benchmark"
-            st.sidebar.info("NEW! Comprehensive benchmark of Tesla pattern (3,6,9) performance with 96.3% efficiency!")
-        if st.sidebar.button("🔭 Quantum Gravity", key="nav_quantum_gravity"):
-            st.session_state.active_tab = "Quantum Gravity"
-            st.sidebar.info("NEW! Explore the connection between quantum mechanics and gravity!")
-            
-        if st.sidebar.button("🔄 Quantum Logarithmic Harmonic Logging", key="nav_quantum_logging"):
-            st.session_state.active_tab = "Quantum Logarithmic Harmonic Logging"
-            st.sidebar.info("NEW! Morse Binary Coding with Library of Babel Structure and Musical Theory Integration")
-        if st.sidebar.button("🎹 Polyphonic Calculus Bridge", key="nav_polyphonic_bridge"):
-            st.session_state.active_tab = "Polyphonic Calculus Bridge"
-            st.sidebar.info("NEW! Bridge between musical calculus, binary/morse patterns with tertiary log triangulation!")
-        if st.sidebar.button("🎵 Quantum Topology Matrix", key="nav_quantum_topology"):
-            st.session_state.active_tab = "Quantum Topology Matrix"
-            st.sidebar.info("NEW! Explore the harmonic symphony of Majorana fermions in topological quantum computing!")
-        if st.sidebar.button("🌈 Color of Sound", key="nav_color_sound"):
-            st.session_state.active_tab = "Color of Sound"
-            st.sidebar.info("NEW! Explore how musical frequencies map to colors in our quantum encoding system!")
-        if st.sidebar.button("🌐 Global Resonance Network", key="nav_global_resonance"):
-            st.session_state.active_tab = "Global Resonance Network"
-            st.sidebar.info("NEW! Explore a planetary-scale harmonic resonance network based on our mathematical principles!")
-        if st.sidebar.button("⛓️ Elliptical Flux Network", key="nav_elliptical_flux"):
-            st.session_state.active_tab = "Elliptical Flux Network"
-            st.sidebar.info("NEW! Advanced holographic connectivity through elliptical flux chains with superposition properties!")
-        if st.sidebar.button("🔮 Preemptive Harmonic Fold System", key="nav_preemptive_harmonic"):
-            st.session_state.active_tab = "Preemptive Harmonic Fold System"
-            st.sidebar.info("NEW! Harmonics preemptively determining folds for enhanced topological flux stability and autonomous control!")
-        if st.sidebar.button("📐 Vortex Math Analysis", key="nav_vortex_math_framework"):
-            st.session_state.active_tab = "Vortex Math Framework"
-        if st.sidebar.button("🔢 Vortex Mathematics", key="nav_vortex_math"):
+            st.sidebar.info("Learn quantum concepts through everyday metaphors!")
+
+        # Section for foundational mathematics
+        st.sidebar.markdown("### Mathematical Foundations")
+        if st.sidebar.button("3️⃣ Vortex Mathematics", key="nav_vortex_math"):
             st.session_state.active_tab = "Vortex Mathematics"
-            st.sidebar.info("Explore the foundational 3-6-9 vortex mathematics principles with interactive demonstrations!")
-        if st.sidebar.button("🔄 Expanded Vortex Mathematics", key="nav_vortex_math_expanded"):
+            st.sidebar.info("Tesla's 3-6-9 vortex mathematics principles with interactive demonstrations")
+        if st.sidebar.button("4️⃣ Expanded Vortex Mathematics", key="nav_vortex_math_expanded"):
             st.session_state.active_tab = "Expanded Vortex Mathematics"
-            st.sidebar.info("NEW! Discover how vortex mathematics creates stable quantum coherence through sheathed multiplexing!")
-        if st.sidebar.button("🔺 Tesla's 369 Hexagram Integration", key="nav_tesla_369"):
+            st.sidebar.info("Discover how vortex mathematics creates stable quantum coherence")
+        if st.sidebar.button("5️⃣ Tesla's 369 Hexagram", key="nav_tesla_369"):
             st.session_state.active_tab = "Tesla's 369 Hexagram Integration"
-            st.sidebar.info("NEW! Explore the integration of Tesla's 369 method with hexagram topology for stable energy flow!")
-        if st.sidebar.button("🔍 Harmonic Origin Mapping", key="nav_harmonic_origin"):
-            st.session_state.active_tab = "Harmonic Origin Mapping"
-            st.sidebar.info("NEW! Explore the mathematical foundation of harmonic ratios for enhanced sequence integration!")
-        if st.sidebar.button("🌀 Camelot Harmonic Integration", key="nav_camelot_integration"):
-            st.session_state.active_tab = "Camelot Harmonic Integration"
-            st.sidebar.info("NEW! Enhanced harmonic transitions, preemptive guidance, and optimized energy flow through Camelot Wheel integration!")
-        if st.sidebar.button("🎼 Musical Theory Framework", key="nav_musical_theory"):
+            st.sidebar.info("Integration of Tesla's 369 method with hexagram topology for stable energy flow")
+        if st.sidebar.button("6️⃣ Vortex Math Analysis", key="nav_vortex_math_framework"):
+            st.session_state.active_tab = "Vortex Math Framework"
+            st.sidebar.info("Advanced analysis of vortex mathematical patterns")
+
+        # Section for musical framework
+        st.sidebar.markdown("### Musical Framework")  
+        if st.sidebar.button("7️⃣ Musical Theory Framework", key="nav_musical_theory"):
             st.session_state.active_tab = "Musical Theory Framework"
-            st.sidebar.info("NEW! Explore musical theory with chromatic scales and equal temperament for quantum harmonic oscillators!")
-        if st.sidebar.button("🔢 Numerological Matrix", key="nav_numerological"):
-            st.session_state.active_tab = "Numerological Matrix"
-            st.sidebar.info("NEW! Explore the integration of Pythagorean and Chaldean numerology into our quantum structure!")
-        if st.sidebar.button("🔄 Harmonic Serial Translation", key="nav_base11"):
-            st.session_state.active_tab = "Harmonic Serial Translation"
-            st.sidebar.info("NEW! Explore serial transitions for blending harmonic states using base-11 encoding patterns!")
-        if st.sidebar.button("🌊 Dynamic Flux Gating", key="nav_flux"):
-            st.session_state.active_tab = "Dynamic Flux Gating"
-            st.sidebar.info("NEW! Explore quantum-inspired superposition gates with harmonic flow transitions!")
-        if st.sidebar.button("⚡ Flux Optimization", key="nav_flux_opt"):
-            st.session_state.active_tab = "Flux Optimization"
-            st.sidebar.info("NEW! Explore advanced optimization techniques to enhance flux performance and stability!")
-        if st.sidebar.button("🧪 Theory Tests", key="nav_theory_tests"):
-            st.session_state.active_tab = "Theory Tests"
-            st.sidebar.info("NEW! Explore simulations of our theory against relativistic phenomena!")
-        if st.sidebar.button("🌐 Harmonic Topological Algorithms", key="nav_harmonic_topo"):
-            st.session_state.active_tab = "Harmonic Topological Algorithms"
-            st.sidebar.info("NEW! Optimize quantum-classical bridging through perspective-dependent patterns and geodesic pathways!")
-        if st.sidebar.button("🔄 Bloch Sphere Entanglement", key="nav_bloch_entanglement"):
-            st.session_state.active_tab = "Bloch Sphere Entanglement"
-            st.sidebar.info("NEW! Explore elliptical focal point topology with compressible Bloch spheres for dynamic quantum routing!")
-        if st.sidebar.button("🎡 Harmonic Wheel Cipher", key="nav_harmonic_wheel"):
+            st.sidebar.info("Musical theory with chromatic scales and equal temperament")
+        if st.sidebar.button("8️⃣ Camelot Harmonic Integration", key="nav_camelot_integration"):
+            st.session_state.active_tab = "Camelot Harmonic Integration"
+            st.sidebar.info("Enhanced harmonic transitions with Camelot Wheel integration")
+        if st.sidebar.button("9️⃣ Color of Sound", key="nav_color_sound"):
+            st.session_state.active_tab = "Color of Sound"
+            st.sidebar.info("Explore how musical frequencies map to colors in our encoding system")
+        if st.sidebar.button("🔟 Polyphonic Calculus Bridge", key="nav_polyphonic_bridge"):
+            st.session_state.active_tab = "Polyphonic Calculus Bridge"
+            st.sidebar.info("Bridge between musical calculus and binary/morse patterns")
+
+        # Harmonic frameworks
+        st.sidebar.markdown("### Harmonic Systems")
+        if st.sidebar.button("1️⃣1️⃣ Harmonic Origin Mapping", key="nav_harmonic_origin"):
+            st.session_state.active_tab = "Harmonic Origin Mapping"
+            st.sidebar.info("The mathematical foundation of harmonic ratios for sequence integration")
+        if st.sidebar.button("1️⃣2️⃣ Harmonic Wheel Cipher", key="nav_harmonic_wheel"):
             st.session_state.active_tab = "Harmonic Wheel Cipher"
-            st.sidebar.info("NEW! Advanced harmonic wheel system for quantum standing wave combinations and cipher functionality!")
-        if st.sidebar.button("🔄 Multi-base Orchestration", key="nav_multibase"):
+            st.sidebar.info("Advanced harmonic wheel system for standing wave combinations")
+        if st.sidebar.button("1️⃣3️⃣ Harmonic Serial Translation", key="nav_base11"):
+            st.session_state.active_tab = "Harmonic Serial Translation"
+            st.sidebar.info("Serial transitions with base-11 encoding patterns")
+        if st.sidebar.button("1️⃣4️⃣ Harmonic Topological Algorithms", key="nav_harmonic_topo"):
+            st.session_state.active_tab = "Harmonic Topological Algorithms"
+            st.sidebar.info("Optimize quantum-classical bridging through perspective-dependent patterns")
+
+        # Tensor and Quantum implementations 
+        st.sidebar.markdown("### Quantum & Tensor Systems")
+        if st.sidebar.button("1️⃣5️⃣ Quantum Visualization", key="nav_vis"):
+            st.session_state.active_tab = "Quantum Visualization"
+            st.sidebar.info("Visual representations of quantum states")    
+        if st.sidebar.button("1️⃣6️⃣ Quantum Compression", key="nav_compression"):
+            st.session_state.active_tab = "Quantum Compression"
+            st.sidebar.info("Advanced compression techniques for quantum states")
+        if st.sidebar.button("1️⃣7️⃣ Quantum Logarithmic Harmonic Logging", key="nav_quantum_logging"):
+            st.session_state.active_tab = "Quantum Logarithmic Harmonic Logging"
+            st.sidebar.info("Morse Binary Coding with Library of Babel Structure integration")
+        if st.sidebar.button("1️⃣8️⃣ Static Tensor Network", key="nav_tensor"):
+            st.session_state.active_tab = "Static Tensor Network"
+            st.sidebar.info("Tensor network representation of our quantum system")
+        if st.sidebar.button("1️⃣9️⃣ Quantum Topology Matrix", key="nav_quantum_topology"):
+            st.session_state.active_tab = "Quantum Topology Matrix"
+            st.sidebar.info("Harmonic symphony of Majorana fermions in topological quantum computing")
+        if st.sidebar.button("2️⃣0️⃣ Quantum Gravity", key="nav_quantum_gravity"):
+            st.session_state.active_tab = "Quantum Gravity"
+            st.sidebar.info("Explore the connection between quantum mechanics and gravity")
+            
+        # Binary, Tonal and Flux systems
+        st.sidebar.markdown("### Binary & Flux Systems")
+        if st.sidebar.button("2️⃣1️⃣ Tonal Builder", key="nav_tonal"):
+            st.session_state.active_tab = "Tonal Builder"
+            st.sidebar.info("Build tonal patterns for quantum representation")
+        if st.sidebar.button("2️⃣2️⃣ Tonal Binary Encoder", key="nav_tonal_binary"):
+            st.session_state.active_tab = "Tonal Binary Encoder"
+            st.sidebar.info("Encode tonal patterns into binary representations")
+        if st.sidebar.button("2️⃣3️⃣ Hash Decomposition", key="nav_hash"):
+            st.session_state.active_tab = "Hash Decomposition"
+            st.sidebar.info("Decompose hash patterns into fundamental components")
+        if st.sidebar.button("2️⃣4️⃣ Dynamic Flux Gating", key="nav_flux"):
+            st.session_state.active_tab = "Dynamic Flux Gating"
+            st.sidebar.info("Quantum-inspired superposition gates with harmonic flow transitions")
+        if st.sidebar.button("2️⃣5️⃣ Flux Optimization", key="nav_flux_opt"):
+            st.session_state.active_tab = "Flux Optimization"
+            st.sidebar.info("Advanced techniques to enhance flux performance and stability")
+        if st.sidebar.button("2️⃣6️⃣ Nodal Plasma Flux", key="nav_plasma_flux"):
+            st.session_state.active_tab = "Nodal Plasma Flux"
+            st.sidebar.info("Plasma-state quantum flux systems")
+
+        # Advanced implementations
+        st.sidebar.markdown("### Advanced Implementations")
+        if st.sidebar.button("2️⃣7️⃣ Holographic Storage", key="nav_holographic"):
+            st.session_state.active_tab = "Holographic Storage"
+            st.sidebar.info("Holographic data storage techniques")
+        if st.sidebar.button("2️⃣8️⃣ Algorithmic Hologram Design", key="nav_alg_hologram"):
+            st.session_state.active_tab = "Algorithmic Hologram Design"
+            st.sidebar.info("Algorithms for holographic data representation")
+        if st.sidebar.button("2️⃣9️⃣ Quantum Holographic", key="nav_holographic_quantum"):
+            st.session_state.active_tab = "Quantum Holographic"
+            st.sidebar.info("Quantum holographic processing bridging quantum and classical computing")
+        if st.sidebar.button("3️⃣0️⃣ ESP32 Unified Implementation", key="nav_esp32_unified"):
+            st.session_state.active_tab = "ESP32 Unified Implementation"
+            st.sidebar.info("ESP32 implementation with morse/binary hash method")
+        if st.sidebar.button("3️⃣1️⃣ Multi-base Orchestration", key="nav_multibase"):
             st.session_state.active_tab = "Multi-base Orchestration"
-            st.sidebar.info("NEW! Autonomous orchestration system for zero-point energy optimized number base routing!")
+            st.sidebar.info("Orchestration system for optimized number base routing")
+        
+        # Network and Systems      
+        st.sidebar.markdown("### Network & Systems")
+        if st.sidebar.button("3️⃣2️⃣ Byzantine Network", key="nav_byzantine"):
+            st.session_state.active_tab = "Byzantine Network"
+            st.sidebar.info("Byzantine fault-tolerant Chebyshev interpolation system")
+        if st.sidebar.button("3️⃣3️⃣ Serial Framework", key="nav_serial"):
+            st.session_state.active_tab = "Serial Framework"
+            st.sidebar.info("Serial framework for data encoding and transport")
+        if st.sidebar.button("3️⃣4️⃣ Elliptical Flux Network", key="nav_elliptical_flux"):
+            st.session_state.active_tab = "Elliptical Flux Network"
+            st.sidebar.info("Holographic connectivity through elliptical flux chains")
+        if st.sidebar.button("3️⃣5️⃣ Global Resonance Network", key="nav_global_resonance"):
+            st.session_state.active_tab = "Global Resonance Network"
+            st.sidebar.info("Planetary-scale harmonic resonance network")
+        if st.sidebar.button("3️⃣6️⃣ Optical Computing", key="nav_optical"):
+            st.session_state.active_tab = "Optical Computing"
+            st.sidebar.info("Optical computing techniques for our system")
+
+        # Performance and Optimization
+        st.sidebar.markdown("### Performance & Optimization")
+        if st.sidebar.button("3️⃣7️⃣ Coherence Superiority", key="nav_coherence"):
+            st.session_state.active_tab = "Coherence Superiority"
+            st.sidebar.info("Measuring coherence performance in quantum systems")
+        if st.sidebar.button("3️⃣8️⃣ Tesla Pattern Benchmark", key="nav_tesla_benchmark"):
+            st.session_state.active_tab = "Tesla Pattern Benchmark"
+            st.sidebar.info("Benchmark of Tesla pattern (3,6,9) performance")
+        if st.sidebar.button("3️⃣9️⃣ Framework Optimization", key="nav_framework_optimization"):
+            st.session_state.active_tab = "Framework Optimization"
+            st.sidebar.info("Optimization tools with temporal predictions")
+        if st.sidebar.button("4️⃣0️⃣ State Space Monitor", key="nav_state_space"):
+            st.session_state.active_tab = "State Space Monitor"
+            st.sidebar.info("Predictive pre-interpolation and adaptive learning")
+        if st.sidebar.button("4️⃣1️⃣ Preemptive Harmonic Fold", key="nav_preemptive_harmonic"):
+            st.session_state.active_tab = "Preemptive Harmonic Fold System"
+            st.sidebar.info("Preemptive fold determination for topological flux stability")
+        if st.sidebar.button("4️⃣2️⃣ Theory Tests", key="nav_theory_tests"):
+            st.session_state.active_tab = "Theory Tests"
+            st.sidebar.info("Simulations of our theory against relativistic phenomena")
+
+        # Specialized components
+        st.sidebar.markdown("### Specialized Components")
+        if st.sidebar.button("4️⃣3️⃣ Interdimensional Transport", key="nav_interdimensional"):
+            st.session_state.active_tab = "Interdimensional Transport"
+            st.sidebar.info("Theoretical transport mechanisms across dimensions")
+        if st.sidebar.button("4️⃣4️⃣ Hatori Tensor Axioms", key="nav_hatori"):
+            st.session_state.active_tab = "Hatori Tensor Axioms"
+            st.sidebar.info("Specialized tensor axioms for our system")
+        if st.sidebar.button("4️⃣5️⃣ Bloch Sphere Entanglement", key="nav_bloch_entanglement"):
+            st.session_state.active_tab = "Bloch Sphere Entanglement" 
+            st.sidebar.info("Elliptical focal point topology with compressible Bloch spheres")
+        if st.sidebar.button("4️⃣6️⃣ Numerological Matrix", key="nav_numerological"):
+            st.session_state.active_tab = "Numerological Matrix"
+            st.sidebar.info("Integration of Pythagorean and Chaldean numerology")
 
         # System & Analysis section
         st.sidebar.markdown("### System & Analysis")
