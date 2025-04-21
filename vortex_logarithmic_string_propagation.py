@@ -581,6 +581,117 @@ def calculate_reconstruction_accuracy(original, reconstructed):
     
     return accuracy
 
+def analyze_volumetric_flux(tensor):
+    """
+    Analyze the volumetric flux in a tensor to determine trajectory and velocity patterns.
+    
+    This identifies the natural flux pathways through the state space that logarithmic
+    strings should follow for optimal propagation. The flux is represented as a straight
+    line equation relative to its environment, though in reality it follows curved paths
+    through the gradient transitions.
+    
+    Args:
+        tensor: The tensor to analyze
+        
+    Returns:
+        flux_data: Dictionary containing flux analysis data
+            - flux_vectors: Directional flux vectors for each point
+            - flux_magnitude: Magnitude of flux at each point
+            - primary_paths: Main flux pathways through the space
+            - tesla_flux_points: Points with significant flux that are also Tesla nodes
+    """
+    # Calculate gradient field
+    grad = np.gradient(tensor)
+    
+    # Calculate flux vectors (directional flow)
+    flux_vectors = np.zeros(tensor.shape + (3,))
+    flux_magnitude = np.zeros_like(tensor)
+    
+    size = tensor.shape[0]
+    
+    # Calculate curl of the gradient field (indicates rotational flux)
+    curl_x = np.gradient(grad[2], axis=1) - np.gradient(grad[1], axis=2)
+    curl_y = np.gradient(grad[0], axis=2) - np.gradient(grad[2], axis=0)
+    curl_z = np.gradient(grad[1], axis=0) - np.gradient(grad[0], axis=1)
+    curl = np.stack([curl_x, curl_y, curl_z], axis=-1)
+    
+    # Calculate divergence (indicates sources and sinks of flux)
+    div = np.gradient(grad[0], axis=0) + np.gradient(grad[1], axis=1) + np.gradient(grad[2], axis=2)
+    
+    # Identify Tesla nodes for special flux analysis
+    tesla_points = []
+    
+    for i in range(size):
+        for j in range(size):
+            for k in range(size):
+                # Calculate flux vector for this point by combining gradient and curl
+                flux_vectors[i, j, k, 0] = grad[0][i, j, k] + 0.1 * curl[i, j, k, 0]
+                flux_vectors[i, j, k, 1] = grad[1][i, j, k] + 0.1 * curl[i, j, k, 1]
+                flux_vectors[i, j, k, 2] = grad[2][i, j, k] + 0.1 * curl[i, j, k, 2]
+                
+                # Calculate flux magnitude
+                flux_magnitude[i, j, k] = np.sqrt(sum(flux_vectors[i, j, k, d]**2 for d in range(3)))
+                
+                # Check for Tesla nodes
+                idx_sum = i + j + k
+                dr = digital_root(idx_sum)
+                
+                if dr in [3, 6, 9]:
+                    # Record Tesla points with significant flux
+                    if flux_magnitude[i, j, k] > np.mean(flux_magnitude):
+                        tesla_points.append((i, j, k, flux_magnitude[i, j, k]))
+    
+    # Sort Tesla points by flux magnitude (descending)
+    tesla_points.sort(key=lambda x: x[3], reverse=True)
+    
+    # Trace primary flux pathways from high-flux Tesla nodes
+    primary_paths = []
+    if tesla_points:
+        for tp_idx in range(min(3, len(tesla_points))):
+            start_i, start_j, start_k, _ = tesla_points[tp_idx]
+            
+            # Trace the path following the flux vectors
+            path = [(start_i, start_j, start_k)]
+            curr_i, curr_j, curr_k = start_i, start_j, start_k
+            
+            # Follow flux for a fixed number of steps
+            for _ in range(10):
+                # Get flux vector at current point
+                fx = flux_vectors[curr_i, curr_j, curr_k, 0]
+                fy = flux_vectors[curr_i, curr_j, curr_k, 1]
+                fz = flux_vectors[curr_i, curr_j, curr_k, 2]
+                
+                # Normalize and scale
+                f_mag = np.sqrt(fx*fx + fy*fy + fz*fz)
+                if f_mag > 1e-6:  # Avoid division by zero
+                    step_size = 1.0
+                    next_i = int(curr_i + step_size * fx / f_mag)
+                    next_j = int(curr_j + step_size * fy / f_mag)
+                    next_k = int(curr_k + step_size * fz / f_mag)
+                    
+                    # Check if next point is within bounds
+                    if (0 <= next_i < size and 0 <= next_j < size and 0 <= next_k < size):
+                        curr_i, curr_j, curr_k = next_i, next_j, next_k
+                        path.append((curr_i, curr_j, curr_k))
+                    else:
+                        break  # Path goes out of bounds
+                else:
+                    break  # No significant flux direction
+            
+            primary_paths.append(path)
+    
+    # Package flux analysis data
+    flux_data = {
+        'flux_vectors': flux_vectors,
+        'flux_magnitude': flux_magnitude,
+        'primary_paths': primary_paths,
+        'tesla_flux_points': tesla_points,
+        'divergence': div,
+        'curl': curl
+    }
+    
+    return flux_data
+
 def calculate_logarithmic_alignment(original, reconstructed):
     """
     Calculate how well the reconstruction aligns with logarithmic patterns.
@@ -608,7 +719,59 @@ def calculate_logarithmic_alignment(original, reconstructed):
         corr = 0.0
     
     # Scale correlation to 0-1 range (already is if positive)
-    alignment = max(0, corr)
+    basic_alignment = max(0, corr)
+    
+    # Analyze volumetric flux for both tensors to determine trajectory alignment
+    orig_flux = analyze_volumetric_flux(original)
+    recon_flux = analyze_volumetric_flux(reconstructed)
+    
+    # Calculate flux vector field alignment (how well directional flow is preserved)
+    # This ensures that gradient trajectories are preserved even if absolute values differ
+    flux_alignment = 0.0
+    orig_vectors = orig_flux['flux_vectors']
+    recon_vectors = recon_flux['flux_vectors']
+    
+    # Calculate cosine similarity between flux vector fields where magnitudes are significant
+    dot_product_sum = 0.0
+    magnitude_product_sum = 0.0
+    count = 0
+    
+    for i in range(original.shape[0]):
+        for j in range(original.shape[1]):
+            for k in range(original.shape[2]):
+                orig_mag = np.sqrt(np.sum(orig_vectors[i,j,k]**2))
+                recon_mag = np.sqrt(np.sum(recon_vectors[i,j,k]**2))
+                
+                if orig_mag > 1e-6 and recon_mag > 1e-6:
+                    # Calculate dot product of normalized vectors
+                    dot_product = np.sum(orig_vectors[i,j,k] * recon_vectors[i,j,k]) / (orig_mag * recon_mag)
+                    dot_product_sum += dot_product
+                    count += 1
+    
+    if count > 0:
+        flux_alignment = max(0, dot_product_sum / count)
+    
+    # Compare flux pathway similarity
+    # For Tesla nodes, we want the same flow patterns in both tensors
+    path_similarity = 0.0
+    if orig_flux['primary_paths'] and recon_flux['primary_paths']:
+        # Find overlap between paths (simplified - counts overlapping points)
+        orig_points = set()
+        for path in orig_flux['primary_paths']:
+            for point in path:
+                orig_points.add(point)
+                
+        recon_points = set()
+        for path in recon_flux['primary_paths']:
+            for point in path:
+                recon_points.add(point)
+        
+        # Calculate Jaccard similarity (intersection over union)
+        common_points = len(orig_points.intersection(recon_points))
+        total_points = len(orig_points.union(recon_points))
+        
+        if total_points > 0:
+            path_similarity = common_points / total_points
     
     # Weight Tesla nodes more heavily in the alignment
     tesla_mask = np.zeros_like(original, dtype=bool)
@@ -630,10 +793,139 @@ def calculate_logarithmic_alignment(original, reconstructed):
         tesla_diff = np.abs(tesla_log_original - tesla_log_reconstructed)
         tesla_alignment = 1 / (1 + np.mean(tesla_diff))
         
-        # Combine general alignment with Tesla-specific alignment
-        alignment = 0.7 * alignment + 0.3 * tesla_alignment
+        # Combine all alignment metrics with emphasis on flux paths and Tesla nodes
+        alignment = 0.25 * basic_alignment + 0.25 * flux_alignment + 0.25 * path_similarity + 0.25 * tesla_alignment
+    else:
+        # Without Tesla nodes, rely more on flux alignment
+        alignment = 0.3 * basic_alignment + 0.4 * flux_alignment + 0.3 * path_similarity
     
     return alignment
+
+def visualize_volumetric_flux(tensor, flux_data, save_path=None):
+    """
+    Visualize the volumetric flux analysis, showing trajectory and velocity patterns.
+    
+    Args:
+        tensor: The analyzed tensor
+        flux_data: Flux analysis data from analyze_volumetric_flux
+        save_path: Path to save the visualization (or None to display)
+        
+    Returns:
+        fig: The matplotlib figure
+    """
+    # Create figure
+    fig = plt.figure(figsize=(15, 10))
+    gs = fig.add_gridspec(2, 3)
+    
+    # Get dimensions
+    size = tensor.shape[0]
+    mid_slice = size // 2
+    
+    # 1. Show tensor mid-slice with flux magnitude overlay
+    ax1 = fig.add_subplot(gs[0, 0])
+    im1 = ax1.imshow(tensor[mid_slice, :, :], cmap='viridis')
+    plt.colorbar(im1, ax=ax1, label='Tensor value')
+    ax1.set_title('Tensor Mid-Slice')
+    ax1.set_xlabel('Y')
+    ax1.set_ylabel('Z')
+    
+    # 2. Show flux magnitude mid-slice
+    ax2 = fig.add_subplot(gs[0, 1])
+    im2 = ax2.imshow(flux_data['flux_magnitude'][mid_slice, :, :], cmap='plasma')
+    plt.colorbar(im2, ax=ax2, label='Flux magnitude')
+    ax2.set_title('Flux Magnitude Mid-Slice')
+    ax2.set_xlabel('Y')
+    ax2.set_ylabel('Z')
+    
+    # 3. Show flux vector field in 2D for mid-slice
+    ax3 = fig.add_subplot(gs[0, 2])
+    # Downsample for clarity
+    step = max(1, size // 10)
+    Y, Z = np.meshgrid(np.arange(0, size, step), np.arange(0, size, step))
+    
+    # Get vector components for quiver plot
+    U = flux_data['flux_vectors'][mid_slice, ::step, ::step, 1]  # Y component
+    V = flux_data['flux_vectors'][mid_slice, ::step, ::step, 2]  # Z component
+    
+    # Normalize for better visualization
+    magnitudes = np.sqrt(U**2 + V**2)
+    max_mag = np.max(magnitudes) if np.max(magnitudes) > 0 else 1
+    U = U / max_mag
+    V = V / max_mag
+    
+    # Plot vector field
+    ax3.quiver(Y, Z, U, V, magnitudes, cmap='coolwarm')
+    ax3.set_title('Flux Vector Field (Mid-Slice)')
+    ax3.set_xlabel('Y')
+    ax3.set_ylabel('Z')
+    
+    # 4. Show 3D visualization of primary flux pathways
+    ax4 = fig.add_subplot(gs[1, :], projection='3d')
+    
+    # Plot tensor as semitransparent volume (simplified - show boundaries)
+    # For visual clarity, just show a wireframe box
+    ax4.plot([0, size, size, 0, 0], [0, 0, size, size, 0], [0, 0, 0, 0, 0], 'k-', alpha=0.3)
+    ax4.plot([0, size, size, 0, 0], [0, 0, size, size, 0], [size, size, size, size, size], 'k-', alpha=0.3)
+    ax4.plot([0, 0], [0, 0], [0, size], 'k-', alpha=0.3)
+    ax4.plot([size, size], [0, 0], [0, size], 'k-', alpha=0.3)
+    ax4.plot([size, size], [size, size], [0, size], 'k-', alpha=0.3)
+    ax4.plot([0, 0], [size, size], [0, size], 'k-', alpha=0.3)
+    
+    # Plot Tesla points
+    tesla_points = flux_data['tesla_flux_points']
+    if tesla_points:
+        # Extract coordinates and magnitudes
+        tp_coords = np.array([(tp[0], tp[1], tp[2]) for tp in tesla_points])
+        tp_mags = np.array([tp[3] for tp in tesla_points])
+        
+        # Normalize magnitudes for size scaling
+        sizes = 50 * tp_mags / max(tp_mags) if max(tp_mags) > 0 else np.ones_like(tp_mags) * 50
+        
+        # Plot Tesla points
+        ax4.scatter(tp_coords[:, 0], tp_coords[:, 1], tp_coords[:, 2], 
+                   c='red', s=sizes, marker='*', label='Tesla Flux Points')
+    
+    # Plot primary flux pathways
+    colors = ['#3498db', '#e74c3c', '#2ecc71']
+    for i, path in enumerate(flux_data['primary_paths']):
+        if path:
+            # Convert path to numpy array
+            path_array = np.array(path)
+            
+            # Plot pathway
+            ax4.plot(path_array[:, 0], path_array[:, 1], path_array[:, 2], 
+                    color=colors[i % len(colors)], linewidth=2, 
+                    label=f'Flux Pathway {i+1}')
+    
+    ax4.set_title('3D Visualization of Flux Pathways')
+    ax4.set_xlabel('X')
+    ax4.set_ylabel('Y')
+    ax4.set_zlabel('Z')
+    ax4.legend()
+    
+    # Set equal aspect ratio for 3D plot
+    max_range = np.array([
+        ax4.get_xlim()[1] - ax4.get_xlim()[0],
+        ax4.get_ylim()[1] - ax4.get_ylim()[0],
+        ax4.get_zlim()[1] - ax4.get_zlim()[0],
+    ]).max() / 2.0
+    
+    mid_x = (ax4.get_xlim()[1] + ax4.get_xlim()[0]) / 2
+    mid_y = (ax4.get_ylim()[1] + ax4.get_ylim()[0]) / 2
+    mid_z = (ax4.get_zlim()[1] + ax4.get_zlim()[0]) / 2
+    
+    ax4.set_xlim(mid_x - max_range, mid_x + max_range)
+    ax4.set_ylim(mid_y - max_range, mid_y + max_range)
+    ax4.set_zlim(mid_z - max_range, mid_z + max_range)
+    
+    plt.tight_layout()
+    
+    # Save or display
+    if save_path:
+        plt.savefig(save_path, dpi=150, bbox_inches='tight')
+        plt.close(fig)
+    
+    return fig
 
 def visualize_vortex_curves(curves, save_path=None):
     """
@@ -954,7 +1246,20 @@ def run_validation(tensor_size=32, tetrahedral_results_path=None, use_logarithmi
     os.makedirs('recursive_tensor_results', exist_ok=True)
     
     print("Creating visualizations...")
-    # Create visualizations
+    # Analyze volumetric flux
+    print("Analyzing volumetric flux...")
+    flux_data = analyze_volumetric_flux(tensor)
+    
+    # Visualize volumetric flux
+    print("Visualizing volumetric flux...")
+    visualize_volumetric_flux(
+        tensor,
+        flux_data,
+        save_path=os.path.join('recursive_tensor_results', 'volumetric_flux.png')
+    )
+    
+    # Create vortex curves visualization
+    print("Visualizing vortex curves...")
     visualize_vortex_curves(
         vortex_curves, 
         save_path=os.path.join('recursive_tensor_results', 'vortex_curves.png')
