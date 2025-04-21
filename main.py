@@ -97,6 +97,8 @@ from components.logarithmic_flux_monitor_tab import render_logarithmic_flux_moni
 from components.quantum_logarithmic_harmonic_logging_new import render_quantum_logarithmic_harmonic_logging  # Quantum Logarithmic Harmonic Logging
 from components.tesla_pattern_benchmark import render_tesla_pattern_benchmark  # Tesla Pattern (3,6,9) Performance Benchmark
 from components.polyphonic_calculus_bridge import render_polyphonic_calculus_bridge  # Polyphonic Calculus Notation Bridge component
+from components.chromatic_musical_calculus import render_chromatic_analysis  # Chromatic Musical Calculus component
+from components.polyphonic_base_systems import render_polyphonic_base_systems  # Polyphonic Base Systems component
 from components.binary_representation_optimization import BinaryRepresentationOptimizer, visualize_optimization_results  # Binary representation optimization
 from components.flux_tunneling_optimization import FluxTunnelingOptimizer, visualize_flux_tunneling_results, visualize_flux_tunneling  # Flux tunneling optimization
 from components.iterative_deep_optimization import IterativeDeepOptimizer, visualize_iterative_optimization_results, visualize_optimization_progress, create_optimization_summary  # Iterative deep optimization
@@ -743,6 +745,12 @@ def main():
         if st.sidebar.button("🎹 Polyphonic Calculus Bridge", key="nav_polyphonic_bridge"):
             st.session_state.active_tab = "Polyphonic Calculus Bridge"
             st.sidebar.info("NEW! Bridge between musical calculus, binary/morse patterns with tertiary log triangulation!")
+        if st.sidebar.button("🎼 Chromatic Musical Calculus", key="nav_chromatic_calculus"):
+            st.session_state.active_tab = "Chromatic Musical Calculus"
+            st.sidebar.info("NEW! 24-part chromatic scale analysis with Fibonacci sequence alignments and vortex math properties!")
+        if st.sidebar.button("🔢 Polyphonic Base Systems", key="nav_polyphonic_base"):
+            st.session_state.active_tab = "Polyphonic Base Systems"
+            st.sidebar.info("NEW! Multiple number base systems with injected code mechanics for error correction!")
         if st.sidebar.button("🎵 Quantum Topology Matrix", key="nav_quantum_topology"):
             st.session_state.active_tab = "Quantum Topology Matrix"
             st.sidebar.info("NEW! Explore the harmonic symphony of Majorana fermions in topological quantum computing!")
@@ -1148,6 +1156,14 @@ def main():
         elif st.session_state.active_tab == "Framework Optimization":
             # Render the Framework Optimization Dashboard
             render_framework_optimization_dashboard()
+            
+        elif st.session_state.active_tab == "Chromatic Musical Calculus":
+            # Render the Chromatic Musical Calculus analysis
+            render_chromatic_analysis()
+            
+        elif st.session_state.active_tab == "Polyphonic Base Systems":
+            # Render the Polyphonic Base Systems exploration
+            render_polyphonic_base_systems()
 
         # Removed sequence integration testing component as it's not fully compatible
 
