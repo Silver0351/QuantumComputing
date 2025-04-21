@@ -183,81 +183,232 @@ def render_system_architecture():
     col1, col2, col3 = st.columns([1, 3, 1])
     
     with col2:
-        # Create simple architecture diagram
+        # Create enhanced architecture diagram
         arch_diagram = go.Figure()
         
-        # Add musical calculus layer
+        # Background
         arch_diagram.add_shape(
-            type="rect", x0=0.05, y0=0.7, x1=0.95, y1=0.95,
+            type="rect", x0=0, y0=0, x1=1, y1=1,
+            line=dict(color="black", width=0),
+            fillcolor="rgb(8, 8, 12)", opacity=1.0
+        )
+        
+        # Add musical calculus framework - top level
+        arch_diagram.add_shape(
+            type="rect", x0=0.1, y0=0.75, x1=0.9, y1=0.95,
             line=dict(color="royalblue", width=2),
-            fillcolor="lightblue", opacity=0.5
+            fillcolor="rgba(65, 105, 225, 0.2)", opacity=1.0
         )
         
-        # Add chromatic scale layer
+        # N·O·D·V Quaternary System - central component
         arch_diagram.add_shape(
-            type="rect", x0=0.05, y0=0.4, x1=0.45, y1=0.65,
+            type="rect", x0=0.35, y0=0.5, x1=0.65, y1=0.7,
+            line=dict(color="gold", width=2),
+            fillcolor="rgba(255, 215, 0, 0.2)", opacity=1.0
+        )
+        
+        # Add chromatic scale component
+        arch_diagram.add_shape(
+            type="rect", x0=0.1, y0=0.4, x1=0.3, y1=0.6,
             line=dict(color="purple", width=2),
-            fillcolor="lavender", opacity=0.5
+            fillcolor="rgba(128, 0, 128, 0.2)", opacity=1.0
         )
         
-        # Add base systems layer
+        # Add base systems component
         arch_diagram.add_shape(
-            type="rect", x0=0.55, y0=0.4, x1=0.95, y1=0.65,
+            type="rect", x0=0.7, y0=0.4, x1=0.9, y1=0.6,
             line=dict(color="green", width=2),
-            fillcolor="lightgreen", opacity=0.5
+            fillcolor="rgba(0, 128, 0, 0.2)", opacity=1.0
         )
         
-        # Add integrated visualization layer
+        # Add duration mapping component - order of operations
         arch_diagram.add_shape(
-            type="rect", x0=0.05, y0=0.1, x1=0.95, y1=0.35,
-            line=dict(color="red", width=2),
-            fillcolor="mistyrose", opacity=0.5
+            type="rect", x0=0.1, y0=0.25, x1=0.45, y1=0.35,
+            line=dict(color="tomato", width=2),
+            fillcolor="rgba(255, 99, 71, 0.2)", opacity=1.0
         )
         
-        # Add text annotations
-        arch_diagram.add_annotation(x=0.5, y=0.825, text="Musical Calculus Framework",
-                                  font=dict(size=16, color="royalblue"), showarrow=False)
-        
-        arch_diagram.add_annotation(x=0.25, y=0.525, text="Chromatic Scale System",
-                                  font=dict(size=14, color="purple"), showarrow=False)
-        
-        arch_diagram.add_annotation(x=0.75, y=0.525, text="Polyphonic Base Systems",
-                                  font=dict(size=14, color="green"), showarrow=False)
-        
-        arch_diagram.add_annotation(x=0.5, y=0.225, text="Integrated Visualizations & Analysis",
-                                  font=dict(size=14, color="red"), showarrow=False)
-        
-        # Add connecting arrows
+        # Add tesla node alignment component
         arch_diagram.add_shape(
-            type="line", x0=0.25, y0=0.65, x1=0.25, y1=0.7,
-            line=dict(color="black", width=2, dash="dot")
+            type="rect", x0=0.55, y0=0.25, x1=0.9, y1=0.35,
+            line=dict(color="cyan", width=2),
+            fillcolor="rgba(0, 255, 255, 0.2)", opacity=1.0
+        )
+        
+        # Add visualization layer
+        arch_diagram.add_shape(
+            type="rect", x0=0.1, y0=0.05, x1=0.9, y1=0.15,
+            line=dict(color="magenta", width=2),
+            fillcolor="rgba(255, 0, 255, 0.2)", opacity=1.0
+        )
+        
+        # Add text annotations with improved styling
+        arch_diagram.add_annotation(
+            x=0.5, y=0.85, 
+            text="Musical Calculus Framework",
+            font=dict(size=18, color="royalblue", family="Arial Black"), 
+            showarrow=False
+        )
+        
+        arch_diagram.add_annotation(
+            x=0.5, y=0.6, 
+            text="N·O·D·V Quaternary System",
+            font=dict(size=16, color="gold", family="Arial"), 
+            showarrow=False
+        )
+        
+        arch_diagram.add_annotation(
+            x=0.2, y=0.5, 
+            text="Chromatic<br>Scale System",
+            font=dict(size=14, color="purple", family="Arial"), 
+            showarrow=False
+        )
+        
+        arch_diagram.add_annotation(
+            x=0.8, y=0.5, 
+            text="Polyphonic<br>Base Systems",
+            font=dict(size=14, color="green", family="Arial"), 
+            showarrow=False
+        )
+        
+        arch_diagram.add_annotation(
+            x=0.275, y=0.3, 
+            text="Duration-Based<br>Order of Operations",
+            font=dict(size=14, color="tomato", family="Arial"), 
+            showarrow=False
+        )
+        
+        arch_diagram.add_annotation(
+            x=0.725, y=0.3, 
+            text="Tesla Node<br>Alignment",
+            font=dict(size=14, color="cyan", family="Arial"), 
+            showarrow=False
+        )
+        
+        arch_diagram.add_annotation(
+            x=0.5, y=0.1, 
+            text="Integrated Visualizations & Analysis",
+            font=dict(size=14, color="magenta", family="Arial"), 
+            showarrow=False
+        )
+        
+        # Add connecting arrows - with improved styling and directional flow
+        # From framework to N·O·D·V
+        arch_diagram.add_shape(
+            type="line", x0=0.5, y0=0.75, x1=0.5, y1=0.7,
+            line=dict(color="white", width=2)
+        )
+        
+        # From N·O·D·V to components
+        arch_diagram.add_shape(
+            type="line", x0=0.35, y0=0.6, x1=0.2, y1=0.6,
+            line=dict(color="white", width=2)
         )
         
         arch_diagram.add_shape(
-            type="line", x0=0.75, y0=0.65, x1=0.75, y1=0.7,
-            line=dict(color="black", width=2, dash="dot")
+            type="line", x0=0.65, y0=0.6, x1=0.8, y1=0.6,
+            line=dict(color="white", width=2)
+        )
+        
+        # From components to specialized functions
+        arch_diagram.add_shape(
+            type="line", x0=0.2, y0=0.4, x1=0.275, y1=0.35,
+            line=dict(color="white", width=2)
         )
         
         arch_diagram.add_shape(
-            type="line", x0=0.25, y0=0.4, x1=0.25, y1=0.35,
-            line=dict(color="black", width=2, dash="dot")
+            type="line", x0=0.8, y0=0.4, x1=0.725, y1=0.35,
+            line=dict(color="white", width=2)
+        )
+        
+        # From specialized functions to visualization
+        arch_diagram.add_shape(
+            type="line", x0=0.275, y0=0.25, x1=0.275, y1=0.15,
+            line=dict(color="white", width=2)
         )
         
         arch_diagram.add_shape(
-            type="line", x0=0.75, y0=0.4, x1=0.75, y1=0.35,
-            line=dict(color="black", width=2, dash="dot")
+            type="line", x0=0.725, y0=0.25, x1=0.725, y1=0.15,
+            line=dict(color="white", width=2)
         )
         
-        # Update layout
+        # Direct links from N·O·D·V to specialized functions
+        arch_diagram.add_shape(
+            type="line", x0=0.4, y0=0.5, x1=0.275, y1=0.35,
+            line=dict(color="white", width=2, dash="dot")
+        )
+        
+        arch_diagram.add_shape(
+            type="line", x0=0.6, y0=0.5, x1=0.725, y1=0.35,
+            line=dict(color="white", width=2, dash="dot")
+        )
+        
+        # Add mathematical symbols as small annotations
+        # Whole note symbol near Duration-Based Order
+        arch_diagram.add_annotation(
+            x=0.17, y=0.3, 
+            text="𝅝",
+            font=dict(size=20, color="tomato", family="Arial"), 
+            showarrow=False
+        )
+        
+        # Quarter note symbol
+        arch_diagram.add_annotation(
+            x=0.38, y=0.3, 
+            text="♩",
+            font=dict(size=20, color="tomato", family="Arial"), 
+            showarrow=False
+        )
+        
+        # Tesla node symbols
+        arch_diagram.add_annotation(
+            x=0.65, y=0.3, 
+            text="3·6·9",
+            font=dict(size=16, color="cyan", family="Arial"), 
+            showarrow=False
+        )
+        
+        # N·O·D·V components listed underneath
+        arch_diagram.add_annotation(
+            x=0.41, y=0.55, 
+            text="Note",
+            font=dict(size=12, color="white", family="Arial"), 
+            showarrow=False
+        )
+        
+        arch_diagram.add_annotation(
+            x=0.47, y=0.55, 
+            text="Octave",
+            font=dict(size=12, color="white", family="Arial"), 
+            showarrow=False
+        )
+        
+        arch_diagram.add_annotation(
+            x=0.53, y=0.55, 
+            text="Duration",
+            font=dict(size=12, color="white", family="Arial"), 
+            showarrow=False
+        )
+        
+        arch_diagram.add_annotation(
+            x=0.59, y=0.55, 
+            text="Velocity",
+            font=dict(size=12, color="white", family="Arial"), 
+            showarrow=False
+        )
+        
+        # Update layout with cosmic/quantum styling
         arch_diagram.update_layout(
-            width=600, height=400,
+            width=700, height=500,
+            margin=dict(l=10, r=10, t=10, b=10),
             showlegend=False,
-            plot_bgcolor="white",
-            xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
-            yaxis=dict(showgrid=False, zeroline=False, showticklabels=False)
+            paper_bgcolor="rgb(8, 8, 12)",
+            plot_bgcolor="rgb(8, 8, 12)",
+            xaxis=dict(showgrid=False, zeroline=False, showticklabels=False, range=[0, 1]),
+            yaxis=dict(showgrid=False, zeroline=False, showticklabels=False, range=[0, 1])
         )
         
-        st.plotly_chart(arch_diagram)
+        st.plotly_chart(arch_diagram, use_container_width=True)
 
 def render_chromatic_scale_analysis():
     """Render the Chromatic Scale Analysis tab content."""
