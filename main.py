@@ -761,12 +761,20 @@ def main():
         if st.sidebar.button("🎼 Musical Calculus Systems", key="nav_musical_calculus"):
             st.session_state.active_tab = "Musical Calculus Systems"
             
+        if st.sidebar.button("🔄 Recursive Dimensional Tensor Analysis", key="nav_recursive_dim"):
+            st.session_state.active_tab = "Recursive Dimensional Tensor Analysis"
+            st.sidebar.info("NEW! Testing tensor transpose mechanisms across multiple dimensions with fractal stochastic properties!")
+            
         if st.sidebar.button("🧬 Fractal Template Fingerprinting", key="nav_fractal_template"):
             st.session_state.active_tab = "Fractal Template Fingerprinting"
             
         if st.sidebar.button("🌀 Logarithmic Tensor Evolution", key="nav_log_tensor"):
             st.session_state.active_tab = "Logarithmic Tensor Evolution"
-            st.sidebar.info("NEW! Integrated 24-part chromatic scale and multiple number base systems with error correction mechanics!")
+            
+        if st.sidebar.button("🔄 Recursive Dimensional Tensor Analysis", key="nav_recursive_dim"):
+            st.session_state.active_tab = "Recursive Dimensional Tensor Analysis"
+            st.sidebar.info("NEW! Testing tensor transpose mechanisms across multiple dimensions with fractal stochastic properties!")
+            
         if st.sidebar.button("🎵 Quantum Topology Matrix", key="nav_quantum_topology"):
             st.session_state.active_tab = "Quantum Topology Matrix"
             st.sidebar.info("NEW! Explore the harmonic symphony of Majorana fermions in topological quantum computing!")
