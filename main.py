@@ -1225,7 +1225,7 @@ def main():
         elif st.session_state.active_tab == "Logarithmic Tensor Evolution":
             # Render the Logarithmic Tensor Evolution interface
             tensor_visualizer = LogarithmicTensorVisualizer()
-            tensor_visualizer.render_interface()
+            tensor_visualizer.display_interface()
             
         elif st.session_state.active_tab == "Vortex Logarithmic String Propagation":
             # Render the Vortex Logarithmic String Propagation interface
