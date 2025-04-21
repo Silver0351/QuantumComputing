@@ -158,8 +158,8 @@ def render_system_architecture():
         """)
     
     with col2:
-        st.image("https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Chromatic_circle_%28alt%29.svg/500px-Chromatic_circle_%28alt%29.svg.png", 
-                 caption="Example of a 12-tone chromatic circle (our system extends to 24 tones)")
+        st.image("assets/chromatic_circle.svg", 
+                 caption="Example of a 24-tone chromatic circle showing the enhanced scale")
     
     st.markdown("""
     ### Integrated Features
