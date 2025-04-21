@@ -8,6 +8,13 @@ The interface allows users to explore how the environment can act as a
 tensor transpose mechanism through multiple dimensions, providing fractal 
 stochastic logarithmic capabilities that can be compounded through 
 recursive ratioed design in self-symmetric environments.
+
+Enhanced with bidirectional capabilities for:
+1. Treating tensors as logarithmic sequence gradients for musical notation
+2. Using hashed morse/binary patterns to populate musical string equations
+3. Supporting gradient sequence chunking for targeted computation
+4. Reconstructing full state space through "pie slice" partitioning
+5. Creating a complete holistic state space gradient for tensor evolution
 """
 
 import streamlit as st
