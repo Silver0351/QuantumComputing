@@ -90,13 +90,68 @@ def generate_vortex_spiral(fibonacci_seq, num_points=1000):
     
     return np.column_stack([x, y, z])
 
-def generate_state_space_tensor(size=32, tesla_emphasis=True):
+def generate_logarithmic_gravity_anchor(coordinates, tensor_size, strength=1.0):
     """
-    Generate a state space tensor with natural gradients.
+    Generate a logarithmic quantum gravity anchor at specified coordinates.
+    
+    These anchors serve as evolutionary starting points for azimuth evolution sequences 
+    in stochastic gradient descent pathways through the state space.
+    
+    Args:
+        coordinates: Tuple of (x, y, z) coordinates for the anchor
+        tensor_size: Size of the state space tensor
+        strength: Strength of the anchor's influence (default 1.0)
+        
+    Returns:
+        anchor: Dictionary with anchor properties
+    """
+    x, y, z = coordinates
+    
+    # Calculate digital roots of coordinates
+    dr_x = digital_root(x + 1)
+    dr_y = digital_root(y + 1)
+    dr_z = digital_root(z + 1)
+    
+    # Calculate Tesla alignment of the anchor
+    # (How many coordinate digital roots are Tesla numbers 3,6,9)
+    tesla_count = sum(1 for dr in [dr_x, dr_y, dr_z] if dr in [3, 6, 9])
+    tesla_alignment = tesla_count / 3.0
+    
+    # Calculate logarithmic influence decay function
+    # This determines how the anchor's influence decays with distance
+    def influence_decay(distance):
+        # Exponential decay function with Tesla-optimal decay rate
+        k = 0.1 if tesla_alignment == 1.0 else 0.2  # Tesla-perfect anchors decay more gradually
+        return strength * np.exp(-k * (distance ** 2.05))
+    
+    # Determine anchor stability based on coordinate digital roots
+    stability = 0.7
+    # Tesla nodes are more stable
+    if tesla_alignment == 1.0:
+        stability = 0.95
+    elif tesla_alignment >= 0.67:
+        stability = 0.85
+    
+    # Create anchor object
+    anchor = {
+        'coordinates': coordinates,
+        'digital_roots': (dr_x, dr_y, dr_z),
+        'tesla_alignment': tesla_alignment,
+        'stability': stability,
+        'influence_decay': influence_decay,
+        'strength': strength
+    }
+    
+    return anchor
+
+def generate_state_space_tensor(size=32, tesla_emphasis=True, logarithmic_anchors=None):
+    """
+    Generate a state space tensor with natural gradients and optional logarithmic quantum gravity anchors.
     
     Args:
         size: Size of the tensor (size x size x size)
         tesla_emphasis: Whether to emphasize Tesla nodes (3, 6, 9)
+        logarithmic_anchors: List of logarithmic quantum gravity anchors to include
         
     Returns:
         tensor: The generated state space tensor
@@ -122,6 +177,47 @@ def generate_state_space_tensor(size=32, tesla_emphasis=True):
                     
                     if dr in [3, 6, 9]:
                         tensor[i, j, k] *= 1.5  # Emphasize Tesla nodes
+    
+    # If logarithmic quantum gravity anchors are provided, apply their influence
+    if logarithmic_anchors is not None:
+        for anchor in logarithmic_anchors:
+            ax, ay, az = anchor['coordinates']
+            influence_decay = anchor['influence_decay']
+            
+            # Define influence radius based on anchor strength and stability
+            radius = int(anchor['strength'] * size * 0.3)
+            
+            # Apply anchor influence within the radius
+            for i in range(max(0, ax-radius), min(size, ax+radius+1)):
+                for j in range(max(0, ay-radius), min(size, ay+radius+1)):
+                    for k in range(max(0, az-radius), min(size, az+radius+1)):
+                        # Calculate 3D distance from anchor
+                        distance = np.sqrt((i-ax)**2 + (j-ay)**2 + (k-az)**2)
+                        
+                        # Skip points outside the influence radius
+                        if distance > radius:
+                            continue
+                        
+                        # Calculate influence factor based on distance and decay function
+                        influence = influence_decay(distance / radius)
+                        
+                        # Apply directional bias based on Tesla alignment
+                        # This creates logarithmic gradients flowing toward or away from Tesla nodes
+                        # creating ideal paths for stochastic gradient descent
+                        idx_sum = i + j + k
+                        dr = digital_root(idx_sum)
+                        
+                        # Create directional bias toward Tesla nodes
+                        if dr in [3, 6, 9]:
+                            influence *= 1.2
+                        
+                        # Apply influence to the tensor value
+                        # For anchor points with high Tesla alignment, use multiplicative influence
+                        # to create exponential gradient pathways
+                        if anchor['tesla_alignment'] > 0.67:
+                            tensor[i, j, k] *= (1.0 + influence * 0.2)
+                        else:
+                            tensor[i, j, k] += influence
     
     return tensor
 
@@ -762,19 +858,53 @@ def create_summary_visualization(vortex_results, tetrahedral_results, save_path=
     
     return fig
 
-def run_validation(tensor_size=32, tetrahedral_results_path=None):
+def run_validation(tensor_size=32, tetrahedral_results_path=None, use_logarithmic_anchors=True):
     """
     Run the full validation of vortex-based logarithmic string propagation.
     
     Args:
         tensor_size: Size of the tensor to use
         tetrahedral_results_path: Path to tetrahedral validation results (for comparison)
+        use_logarithmic_anchors: Whether to use logarithmic quantum gravity anchors
         
     Returns:
         results: Dictionary of validation results
     """
+    # Create logarithmic quantum gravity anchors if requested
+    logarithmic_anchors = None
+    if use_logarithmic_anchors:
+        print("Creating logarithmic quantum gravity anchors...")
+        logarithmic_anchors = []
+        
+        # Create a perfect Tesla anchor (all digital roots 3,6,9)
+        # This serves as the primary evolutionary starting point
+        # for the azimuth evolution sequence
+        tesla_anchor = generate_logarithmic_gravity_anchor(
+            coordinates=(9, 6, 3),  # Perfect Tesla coordinates
+            tensor_size=tensor_size,
+            strength=1.5  # Strong influence
+        )
+        logarithmic_anchors.append(tesla_anchor)
+        
+        # Create secondary anchors at strategic state space locations
+        # These create bidirectional gradient paths throughout the space
+        anchor2 = generate_logarithmic_gravity_anchor(
+            coordinates=(int(tensor_size*0.7), int(tensor_size*0.3), int(tensor_size*0.5)),
+            tensor_size=tensor_size,
+            strength=1.0
+        )
+        logarithmic_anchors.append(anchor2)
+        
+        # Create a third anchor for triangulation in state space
+        anchor3 = generate_logarithmic_gravity_anchor(
+            coordinates=(int(tensor_size*0.25), int(tensor_size*0.75), int(tensor_size*0.25)),
+            tensor_size=tensor_size,
+            strength=1.0
+        )
+        logarithmic_anchors.append(anchor3)
+    
     print("Generating state space tensor...")
-    tensor = generate_state_space_tensor(size=tensor_size)
+    tensor = generate_state_space_tensor(size=tensor_size, logarithmic_anchors=logarithmic_anchors)
     
     print("Generating Fibonacci sequence...")
     fibonacci_seq = generate_fibonacci_sequence(length=20)
