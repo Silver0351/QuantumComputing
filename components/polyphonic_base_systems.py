@@ -308,12 +308,12 @@ class MultiplexedBaseString:
                     # If we have neighboring states, check if they maintain
                     # a sensible gradient
                     if position > 0 and position < len(self.states) - 1:
-                        prev_gradient = self.trajectory[position] - self.trajectory[position-1]
-                        next_gradient = self.trajectory[position+1] - self.trajectory[position]
+                        prev_gradient = self.trajectory[int(position)] - self.trajectory[int(position)-1]
+                        next_gradient = self.trajectory[int(position)+1] - self.trajectory[int(position)]
                         
                         # The previous gradient in the new base
-                        prev_base_state = self.states[position-1].recalculate_in_base(base_name)
-                        next_base_state = self.states[position+1].recalculate_in_base(base_name)
+                        prev_base_state = self.states[int(position)-1].recalculate_in_base(base_name)
+                        next_base_state = self.states[int(position)+1].recalculate_in_base(base_name)
                         
                         prev_base_gradient = test_state.decimal_value - prev_base_state.decimal_value
                         next_base_gradient = next_base_state.decimal_value - test_state.decimal_value
@@ -355,8 +355,8 @@ class MultiplexedBaseString:
         self.error_events.append(error_event)
         
         # Replace the state at this position with the corrected one
-        self.states[position] = corrected_state
-        self.trajectory[position] = corrected_state.decimal_value
+        self.states[int(position)] = corrected_state
+        self.trajectory[int(position)] = corrected_state.decimal_value
         
         # Update base trajectories
         for base_name in self.base_trajectories:
@@ -709,7 +709,7 @@ def plot_error_correction(string, original_base, corrected_base):
     # Get original trajectory (reconstructed from error events)
     original_trajectory = string.trajectory.copy()
     for event in string.error_events:
-        original_trajectory[event["position"]] = event["original_value"]
+        original_trajectory[int(event["position"])] = event["original_value"]
     
     # Plot original trajectory
     fig.add_trace(
@@ -832,7 +832,7 @@ def plot_multiplexed_string(string):
     # Add markers for Tesla nodes in primary base
     tesla_positions = string.tesla_nodes.get(string.primary_base, [])
     if tesla_positions:
-        tesla_values = [string.trajectory[pos] for pos in tesla_positions]
+        tesla_values = [string.trajectory[int(pos)] for pos in tesla_positions]
         fig.add_trace(
             go.Scatter(
                 x=tesla_positions,
@@ -865,7 +865,7 @@ def plot_multiplexed_string(string):
             # Add markers for Tesla nodes in this base
             tesla_positions = string.tesla_nodes.get(base_name, [])
             if tesla_positions:
-                tesla_values = [values[pos] for pos in tesla_positions]
+                tesla_values = [values[int(pos)] for pos in tesla_positions]
                 fig.add_trace(
                     go.Scatter(
                         x=tesla_positions,

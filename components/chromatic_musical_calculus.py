@@ -515,8 +515,8 @@ def plot_chromatic_trajectory(string):
     )
     
     # Mark Tesla nodes with a specific symbol
-    tesla_x = [positions[i] for i in string.tesla_nodes]
-    tesla_y = [values[i] for i in string.tesla_nodes]
+    tesla_x = [positions[int(i)] for i in string.tesla_nodes]
+    tesla_y = [values[int(i)] for i in string.tesla_nodes]
     
     if tesla_x:
         fig.add_trace(
@@ -535,8 +535,8 @@ def plot_chromatic_trajectory(string):
         )
     
     # Mark Fibonacci positions with a specific symbol
-    fib_x = [positions[i] for i in string.fibonacci_positions]
-    fib_y = [values[i] for i in string.fibonacci_positions]
+    fib_x = [positions[int(i)] for i in string.fibonacci_positions]
+    fib_y = [values[int(i)] for i in string.fibonacci_positions]
     
     if fib_x:
         fig.add_trace(
@@ -555,8 +555,8 @@ def plot_chromatic_trajectory(string):
         )
     
     # Show Tesla-Fibonacci nodes with a special marker
-    tf_x = [positions[i] for i in string.tesla_fibonacci_nodes]
-    tf_y = [values[i] for i in string.tesla_fibonacci_nodes]
+    tf_x = [positions[int(i)] for i in string.tesla_fibonacci_nodes]
+    tf_y = [values[int(i)] for i in string.tesla_fibonacci_nodes]
     
     if tf_x:
         fig.add_trace(
