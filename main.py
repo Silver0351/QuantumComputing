@@ -11,6 +11,7 @@ st.set_page_config(
 # Import our new consolidated components
 from components.musical_calculus_systems import render_musical_calculus_systems
 from components.logarithmic_fractal_gradient import render_logarithmic_fractal_gradient
+from components.xai_pattern_analysis import render_xai_pattern_analysis
 
 from components.bloch_visualizer import render_quantum_states_section 
 # Temporarily commented out due to import issues
