@@ -12,7 +12,7 @@ st.set_page_config(
 from components.musical_calculus_systems import render_musical_calculus_systems
 from components.logarithmic_fractal_gradient import render_logarithmic_fractal_gradient
 from components.xai_pattern_analysis import render_xai_pattern_analysis
-from components.unified_ai_analysis import render_unified_ai_analysis
+# Unified AI Analysis has been replaced with AI Expert Assistant component
 
 from components.bloch_visualizer import render_quantum_states_section 
 # Temporarily commented out due to import issues
@@ -930,9 +930,7 @@ def main():
             st.session_state.active_tab = "XAI Pattern Analysis"
             st.sidebar.info("AI-powered mathematical pattern validation")
             
-        if st.sidebar.button("45. 🧠 Unified AI Analysis", key="nav_unified_ai"):
-            st.session_state.active_tab = "Unified AI Analysis"
-            st.sidebar.info("Comprehensive AI analysis of our mathematical framework")
+        # Unified AI Analysis has been replaced with standalone AI Expert Assistant
             
         if st.sidebar.button("46. 🎵 Quantum Topology Matrix", key="nav_quantum_topology"):
             st.session_state.active_tab = "Quantum Topology Matrix"
@@ -1331,9 +1329,7 @@ def main():
             # Render the XAI Pattern Analysis tab
             render_xai_pattern_analysis()
             
-        elif st.session_state.active_tab == "Unified AI Analysis":
-            # Render the Unified AI Analysis tab
-            render_unified_ai_analysis()
+        # Unified AI Analysis has been replaced with the standalone AI Expert Assistant
             
         elif st.session_state.active_tab == "Framework Optimization":
             # Render the Framework Optimization Dashboard
@@ -1342,6 +1338,10 @@ def main():
         elif st.session_state.active_tab == "AI Self-Training":
             # Render the AI Self-Training System
             render_ai_self_training()
+            
+        elif st.session_state.active_tab == "AI Expert Assistant":
+            # Render the standalone AI Expert Assistant page
+            render_ai_expert_assistant()
 
         # Removed sequence integration testing component as it's not fully compatible
 
