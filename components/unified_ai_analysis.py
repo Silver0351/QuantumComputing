@@ -132,11 +132,185 @@ def generate_system_diagram():
     return fig
 
 
+# Knowledge Base for AI assistance - Map of concept relationships and keyword interpolations
+# This global dictionary contains hashed entries of related concepts for better information retrieval
+AI_KNOWLEDGE_BASE = {
+    # Core Mathematical Frameworks
+    "tesla_nodes": {
+        "keywords": ["3,6,9", "tesla sequence", "digital root", "energy points", "invariant positions"],
+        "related_concepts": ["digital_root_convergence", "vortex_mathematics", "energy_concentration", 
+                           "sacred_geometry", "369_sequence", "harmonic_resonance"],
+        "explanation": "Special positions (3,6,9) with unique mathematical properties that serve as energy concentration points and create stable pattern formations. These nodes remain invariant across transformations between domains and form the foundation of digital root convergence principles."
+    },
+    "nodvar_framework": {
+        "keywords": ["n·o·d·v·a·r", "note octave duration velocity azimuth radius", "musical calculus", 
+                   "quaternary system", "musical notation", "tetryonic geometry"],
+        "related_concepts": ["matrix_transposition", "tesla_nodes", "musical_calculus", "tetryonic_geometry", 
+                           "logarithmic_tracking", "gradient_flux"],
+        "explanation": "Temporal holographic morse binary quantum gravity gradient logarithmic logging framework that uses musical notation (N·O·D·V: Note, Octave, Duration, Velocity) extended with Azimuth and Radius parameters to enable representation of fractal divergence across multiple planes."
+    },
+    "matrix_transposition": {
+        "keywords": ["bidirectional mapping", "domain transformation", "[G] = [T]⁻¹[M]", "[M] = [T][G]", 
+                   "transformation matrix", "isomorphism"],
+        "related_concepts": ["nodvar_framework", "invariant_preservation", "cross_domain_validation", 
+                           "transformation_fidelity", "harmonic_preservation"],
+        "explanation": "Mathematical process that enables bidirectional mapping between musical and geometric domains through transformation matrices [T] and [T]⁻¹, preserving key mathematical properties while enabling enhanced analytical capabilities."
+    },
+    "digital_root_convergence": {
+        "keywords": ["dr9", "digital root", "number reduction", "pattern formation", "cyclical patterns"],
+        "related_concepts": ["tesla_nodes", "vortex_mathematics", "fractal_self_similarity", 
+                           "recursive_patterns", "numerical_reduction"],
+        "explanation": "Mathematical property where numbers reduced to their digital root (sum of digits repeatedly until reaching a single digit) form predictable patterns, with special emphasis on convergence to 9 and the preservation of Tesla sequence (3,6,9) properties."
+    },
+    "golden_ratio_optimization": {
+        "keywords": ["phi", "1.618", "divine proportion", "optimal balance", "multiplicative division"],
+        "related_concepts": ["fibonacci_sequence", "logarithmic_spiral", "harmonic_ratio", 
+                           "aesthetic_optimization", "natural_optimization"],
+        "explanation": "Mathematical principle using the golden ratio (φ ≈ 1.618) as the balance point between multiplicative and divisional perspectives, creating optimal energy distribution and structural harmony in mathematical systems."
+    },
+    "azimuthal_symmetry": {
+        "keywords": ["9-fold symmetry", "40 degree intervals", "radial patterns", "geometric harmonics"],
+        "related_concepts": ["nodvar_framework", "tesla_nodes", "golden_ratio_optimization", 
+                           "harmonic_wheel_integration", "resonance_patterns"],
+        "explanation": "Geometric property featuring 9-fold symmetry with 40° intervals that creates optimal pattern alignment in the framework, enabling perfect preservation of Tesla properties at specified azimuthal angles."
+    },
+    
+    # System Components
+    "logarithmic_fractal_gradient": {
+        "keywords": ["gradient flow", "fractal mapping", "recursive patterns", "self-similarity", 
+                   "energy pathways", "tensor analysis"],
+        "related_concepts": ["tesla_369_pathways", "gradient_flow_visualization", "recursive_tensor_analysis", 
+                           "fractal_patterns", "energy_optimization"],
+        "explanation": "Mathematical framework for mapping multidimensional gradient flows with fractal properties, visualizing energy pathways and recursive patterns through Tesla node emphasis."
+    },
+    "harmonic_wheel_integration": {
+        "keywords": ["circular representation", "harmonic ratios", "circular projection", "resonance patterns"],
+        "related_concepts": ["harmonic_ratio_analysis", "circular_geometry", "resonance_detection", 
+                           "harmonic_wheel_cipher", "camelot_harmonic_integration"],
+        "explanation": "Circular representation system combining harmonic relationships with Tesla mathematics, enabling analysis of resonance patterns and harmonic ratios through circular projection geometry."
+    },
+    "adaptive_temporal_resolution": {
+        "keywords": ["non-uniform time steps", "gradient flux", "adaptive resolution", "boundary crossing"],
+        "related_concepts": ["anomaly_detection", "trajectory_tracking", "velocity_tracking", 
+                           "complex_transition_precision", "resource_optimization"],
+        "explanation": "Framework for non-uniform time step simulation with adaptive resolution based on gradient flux, providing higher precision in complex transitions and resource optimization in stable regions."
+    },
+    "xai_pattern_analysis": {
+        "keywords": ["explainable ai", "pattern verification", "cross-validation", "contradiction detection"],
+        "related_concepts": ["anomaly_identification", "pattern_consistency", "multiple_ai_models", 
+                           "verification_systems", "hypothesis_testing"],
+        "explanation": "Explainable AI system for pattern analysis and verification, leveraging multiple AI models (OpenAI, X.AI, Anthropic) to cross-validate mathematical concepts and detect contradictions or anomalies."
+    },
+    "musical_calculus": {
+        "keywords": ["musical notation", "mathematical operators", "frequency basis", "harmonic calculus"],
+        "related_concepts": ["nodvar_framework", "quaternary_system", "harmonic_oscillator_properties", 
+                           "frequency_domain_calculus", "logarithmic_representation"],
+        "explanation": "Mathematical system using musical notation for advanced calculus, enabling dimensional reduction, pattern compression, and intuitive representation of complex mathematics."
+    },
+    
+    # Practical Implementation
+    "binary_morse_hash": {
+        "keywords": ["data compression", "overhead reduction", "error resistance", "esp32 implementation"],
+        "related_concepts": ["memory_optimization", "embedded_systems", "error_correction", 
+                           "tesla_pattern_enhancement", "communication_protocols"],
+        "explanation": "Optimization method achieving 99.9% reduction in overhead through binary/morse encoding, enabling efficient implementation on resource-constrained systems like ESP32."
+    },
+    "embedded_ai": {
+        "keywords": ["esp32", "microcontroller ai", "edge computing", "embedded intelligence"],
+        "related_concepts": ["binary_morse_hash", "tft_display", "sd_card_storage", 
+                           "three_tier_architecture", "resource_efficient_ai"],
+        "explanation": "System for implementing AI capabilities on embedded hardware with severe resource constraints, leveraging binary/morse hash optimization and Tesla node patterns for efficiency."
+    },
+    
+    # Integration Systems
+    "polyphonic_calculus_bridge": {
+        "keywords": ["musical theory", "mathematical calculus", "harmonic series", "frequency domain"],
+        "related_concepts": ["musical_calculus", "harmonic_operators", "derivative_notation", 
+                           "resonance_identification", "frequency_domain_calculus"],
+        "explanation": "Integration of musical theory with mathematical calculus, using harmonic series as mathematical operators and musical notation for derivatives, enabling frequency domain calculus."
+    },
+    "quantum_gravity": {
+        "keywords": ["quantum mechanics", "gravity", "logarithmic curves", "gravitational anchors"],
+        "related_concepts": ["harmonic_gravitational_symphony", "tesla_node_anchors", 
+                           "gravitational_wave_patterns", "gradient_logging"],
+        "explanation": "Exploration of the relationship between quantum mechanics and gravity through logarithmic gravity curves, Tesla node gravitational anchors, and harmonic gravitational wave patterns."
+    },
+    "fractal_dr9_integration": {
+        "keywords": ["digital root 9", "fractal mathematics", "self-similarity", "scale invariance"],
+        "related_concepts": ["tesla_sequence_optimization", "digital_root_convergence", 
+                           "fractal_self_similarity", "pattern_recognition"],
+        "explanation": "Integration of Digital Root 9 properties with fractal mathematics, enabling pattern recognition, fractal self-similarity mapping, and scale invariance through Tesla sequence optimization."
+    },
+    
+    # Application Domains
+    "quantum_visualization": {
+        "keywords": ["quantum states", "bloch sphere", "entanglement", "state vectors"],
+        "related_concepts": ["quantum_operator_mapping", "bloch_sphere_visualization", 
+                           "entanglement_visualization", "quantum_state_representation"],
+        "explanation": "Visual representation of quantum states and operations through Bloch sphere visualization, quantum state vector representation, and entanglement visualization techniques."
+    },
+    "holographic_storage": {
+        "keywords": ["multi-dimensional data", "interferometry", "phase conjugation", "angular multiplexing"],
+        "related_concepts": ["3d_interferometry", "fractal_data_encoding", "phase_conjugation", 
+                           "holographic_principles", "data_density"],
+        "explanation": "Multi-dimensional data storage using holographic principles, leveraging 3D interferometry simulation, phase conjugation, angular multiplexing, and fractal data encoding."
+    },
+    "tonal_builder": {
+        "keywords": ["tonal representation", "pattern generation", "binary/morse integration", "tesla alignment"],
+        "related_concepts": ["harmonic_resonance_mapping", "tonal_patterns", "binary_integration", 
+                           "tesla_node_alignment", "tonal_binary_encoder"],
+        "explanation": "Interactive system for building tonal representations, with capabilities for tonal pattern generation, binary/morse integration, Tesla node alignment, and harmonic resonance mapping."
+    }
+}
+
 def generate_system_summary():
-    """Generate a system summary suitable for AI analysis."""
+    """Generate a comprehensive system summary suitable for AI analysis that includes all major components and tabs."""
     return {
-        "name": "N·O·D·V·A·R Framework",
-        "description": "Temporal holographic morse binary quantum gravity gradient logarithmic logging framework",
+        "name": "Quantum Harmonic Symphony Platform",
+        "description": "Advanced quantum computational research platform bridging scientific computing with interactive learning technologies",
+        "core_frameworks": {
+            "N·O·D·V·A·R": {
+                "name": "N·O·D·V·A·R Framework",
+                "description": "Temporal holographic morse binary quantum gravity gradient logarithmic logging framework",
+                "domains": {
+                    "musical": {
+                        "parameters": ["Note", "Octave", "Duration", "Velocity", "Azimuth", "Radius"],
+                        "mapping": "Logarithmic frequency basis with quantum harmonic oscillator properties"
+                    },
+                    "geometric": {
+                        "parameters": ["Angle", "Radius", "Depth", "Intensity"],
+                        "mapping": "Tetryonic geometric representation with Tesla digital root patterns"
+                    }
+                },
+                "transformations": {
+                    "musical_to_geometric": "[G] = [T]⁻¹[M]",
+                    "geometric_to_musical": "[M] = [T][G]",
+                    "invariants": ["Digital root preservation", "Tesla node alignment (3,6,9)", "Harmonic relationship preservation"]
+                },
+                "mathematical_properties": {
+                    "azimuthal_symmetry": "9-fold symmetry at 40° intervals",
+                    "digital_root_convergence": "Preserves DR9 properties across transformations",
+                    "golden_ratio_optimization": "ϕ creates the balance point between multiplicative and divisional perspectives"
+                }
+            },
+            "logarithmic_fractal_gradient": {
+                "name": "Logarithmic Fractal Gradient System",
+                "description": "Mathematical framework for mapping multidimensional gradient flows with fractal properties",
+                "key_components": ["Tesla 369 Pathways", "Gradient Flow Visualization", "Recursive Tensor Analysis"],
+                "applications": ["Energy optimization", "Network topology analysis", "Quantum gravity modeling"]
+            },
+            "harmonic_wheel_integration": {
+                "name": "Harmonic Wheel Integration",
+                "description": "Circular representation system combining harmonic relationships with Tesla mathematics",
+                "key_features": ["Circular projection geometry", "Harmonic ratio analysis", "Resonance pattern detection"]
+            },
+            "adaptive_temporal_resolution": {
+                "name": "Adaptive Temporal Resolution",
+                "description": "Non-uniform time step simulation with adaptive resolution based on gradient flux",
+                "capabilities": ["Boundary crossing detection", "Anomaly identification", "Trajectory and velocity tracking"],
+                "advantages": ["Higher precision in complex transitions", "Resource optimization in stable regions"]
+            }
+        },
         "core_components": [
             {
                 "name": "Musical Calculus",
@@ -177,7 +351,141 @@ def generate_system_summary():
             "Cross-domain error checking",
             "Tesla node alignment verification",
             "AI-powered pattern analysis"
-        ]
+        ],
+        "application_tabs": {
+            "home": {
+                "name": "Home",
+                "description": "Welcome page and navigation hub of the application",
+                "features": ["Introduction to Quantum Harmonic Symphony", "Core Mathematical Foundations overview", 
+                          "System Architecture diagram", "Latest updates and features"]
+            },
+            "musical_calculus_systems": {
+                "name": "Musical Calculus Systems",
+                "description": "Exploration of the musical mathematics behind the framework",
+                "components": ["Musical notation as mathematical operators", "Logarithmic to linear domain transformations",
+                            "Quaternary calculus system (N·O·D·V)", "Extended calculus with Azimuth and Radius"]
+            },
+            "logarithmic_fractal_gradient": {
+                "name": "Logarithmic Fractal Gradient",
+                "description": "Visualization and analysis of fractal gradient flows",
+                "features": ["Gradient flow visualization with Tesla node emphasis", "Fractal self-similarity analysis",
+                           "Energy pathway optimization", "Digital root pattern recognition"]
+            },
+            "quantum_visualization": {
+                "name": "Quantum Visualization",
+                "description": "Visual representation of quantum states and operations",
+                "tools": ["Bloch sphere visualization", "Quantum state vector representation", 
+                        "Entanglement visualization", "Quantum operator mapping"]
+            },
+            "coherence_superiority": {
+                "name": "Coherence Superiority",
+                "description": "Analysis of quantum coherence retention across transformations",
+                "metrics": ["Quantum coherence measurement", "Coherence preservation ratio",
+                          "Tesla alignment factor", "Decoherence resistance coefficient"]
+            },
+            "quantum_compression": {
+                "name": "Quantum Compression",
+                "description": "Information density management through quantum techniques",
+                "methods": ["Musical notation compression", "Fractal embedding", 
+                          "Dimensional reduction", "Tesla node anchoring"]
+            },
+            "holographic_storage": {
+                "name": "Holographic Storage",
+                "description": "Multi-dimensional data storage using holographic principles",
+                "technologies": ["3D interferometry simulation", "Phase conjugation",
+                               "Angular multiplexing", "Fractal data encoding"]
+            },
+            "tonal_builder": {
+                "name": "Tonal Builder",
+                "description": "Interactive system for building tonal representations",
+                "capabilities": ["Tonal pattern generation", "Binary/Morse integration",
+                              "Tesla node alignment", "Harmonic resonance mapping"]
+            },
+            "tonal_binary_encoder": {
+                "name": "Tonal Binary Encoder",
+                "description": "System that encodes information using tonal binary patterns",
+                "features": ["Binary/Morse hash optimization", "Overhead reduction algorithms",
+                           "Error-resistant encoding", "Tesla node pattern enhancement"]
+            },
+            "system_verification": {
+                "name": "System Verification",
+                "description": "Mathematical proofs and validation of framework principles",
+                "proofs": ["Tesla 369 Mathematical Properties", "Harmonic-Gravitic Flux Integration",
+                         "Fibonacci-Tesla Alignment System", "N·O·D·V·A·R Bidirectional Transformation"]
+            },
+            "system_metrics_dashboard": {
+                "name": "System Metrics Dashboard",
+                "description": "Comprehensive performance metrics for the entire system",
+                "metric_categories": ["Core System Performance", "Pattern Metrics", "Error Handling",
+                                    "N·O·D·V·A·R Framework Metrics", "AI Cross-Validation Metrics"]
+            },
+            "unified_ai_analysis": {
+                "name": "Unified AI Analysis",
+                "description": "AI-powered analysis and validation of the mathematical framework",
+                "features": ["Mathematical framework analysis", "Simulation analysis",
+                           "Multidimensional calculation demonstration", "Expert Q&A system"]
+            },
+            "xai_pattern_analysis": {
+                "name": "XAI Pattern Analysis",
+                "description": "Explainable AI system for pattern analysis and verification",
+                "capabilities": ["Cross-validation between models", "Contradiction detection",
+                               "Anomaly identification", "Pattern consistency verification"]
+            },
+            "holographic_calc": {
+                "name": "Holographic Calculator",
+                "description": "Multi-dimensional calculator using holographic principles",
+                "operations": ["Dimensional transposition", "Fractal transformation",
+                             "Tesla node alignment", "Quantum probability calculations"]
+            },
+            "polyphonic_calculus_bridge": {
+                "name": "Polyphonic Calculus Bridge",
+                "description": "Integration of musical theory with mathematical calculus",
+                "features": ["Harmonic series as mathematical operators", "Musical notation for derivatives",
+                           "Frequency domain calculus", "Resonance pattern identification"]
+            },
+            "quantum_gravity": {
+                "name": "Quantum Gravity",
+                "description": "Exploration of the relationship between quantum mechanics and gravity",
+                "concepts": ["Logarithmic gravity curves", "Tesla node gravitational anchors",
+                          "Harmonic gravitational wave patterns", "Quantum gravity gradient logging"]
+            },
+            "harmonic_gravitational_symphony": {
+                "name": "Harmonic Gravitational Symphony",
+                "description": "Integration of gravitational and harmonic gradients",
+                "components": ["Musical representation of gravitational fields", "Gravitational wave harmonics",
+                             "Multi-dimensional gravitational modeling", "Tesla node gravitational flux"]
+            },
+            "fractal_dr9_integration": {
+                "name": "Fractal DR9 Integration",
+                "description": "Integration of Digital Root 9 properties with fractal mathematics",
+                "features": ["DR9 pattern recognition", "Fractal self-similarity mapping",
+                           "Tesla sequence optimization", "Scale invariance demonstration"]
+            },
+            "dimensional_extension_tab": {
+                "name": "Dimensional Extension Framework",
+                "description": "Framework for extending calculations to higher dimensions",
+                "capabilities": ["N-dimensional matrix operations", "Hyperspace visualization",
+                               "Dimensional reduction techniques", "Cross-dimensional mapping"]
+            },
+            "dual_mapping_tab": {
+                "name": "Dual Dimensional Mapping",
+                "description": "Bidirectional mapping between different dimensional representations",
+                "features": ["Musical to geometric domain mapping", "Tensor transformation matrices",
+                           "Invariant preservation across domains", "Error correction through dual validation"]
+            }
+        },
+        "hardware_implementation": {
+            "embedded_systems": {
+                "name": "ESP32 Implementation",
+                "description": "Embedded system implementation of the framework",
+                "components": ["ESP32 microcontroller", "TFT display", "SD card storage"],
+                "architecture": "Three-tier system with binary/morse hash optimization"
+            },
+            "benchmarks": {
+                "metrics": ["Overhead reduction", "Memory utilization", "AI capabilities"],
+                "results": "99.9% reduction in overhead through binary/morse hash method"
+            }
+        }
     }
 
 
@@ -381,11 +689,124 @@ def _generate_deterministic_simulation_analysis():
     """
 
 
+def get_relevant_knowledge(question, top_n=5):
+    """
+    Search the knowledge base for relevant concepts based on the question.
+    Uses keyword matching to find the most relevant entries.
+    
+    Args:
+        question: The user's question
+        top_n: Number of top relevant concepts to return
+        
+    Returns:
+        relevant_knowledge: Dictionary containing relevant concepts and explanations
+    """
+    question_lower = question.lower()
+    relevance_scores = {}
+    
+    # Calculate relevance score for each concept based on keyword matches
+    for concept_id, concept_data in AI_KNOWLEDGE_BASE.items():
+        score = 0
+        
+        # Check for concept ID in question
+        if concept_id.replace('_', ' ') in question_lower:
+            score += 10
+        
+        # Check for keywords in question
+        for keyword in concept_data["keywords"]:
+            if keyword.lower() in question_lower:
+                score += 5
+        
+        # Check for related concepts in question
+        for related in concept_data["related_concepts"]:
+            if related.replace('_', ' ') in question_lower:
+                score += 3
+        
+        # Store the score if there's any relevance
+        if score > 0:
+            relevance_scores[concept_id] = score
+    
+    # Get top-N most relevant concepts
+    top_concepts = sorted(relevance_scores.items(), key=lambda x: x[1], reverse=True)[:top_n]
+    
+    # If no matches found through keywords, find some concepts that might be relevant anyway
+    if not top_concepts:
+        # Default to core concepts if no specific matches
+        default_core_concepts = ["nodvar_framework", "tesla_nodes", "matrix_transposition", 
+                               "digital_root_convergence", "golden_ratio_optimization"]
+        top_concepts = [(concept, 1) for concept in default_core_concepts]
+    
+    # Build knowledge context from top concepts
+    relevant_knowledge = {
+        "primary_concepts": [],
+        "related_concepts": set(),
+        "explanations": {}
+    }
+    
+    for concept_id, score in top_concepts:
+        concept_data = AI_KNOWLEDGE_BASE[concept_id]
+        relevant_knowledge["primary_concepts"].append({
+            "id": concept_id,
+            "score": score,
+            "explanation": concept_data["explanation"]
+        })
+        relevant_knowledge["explanations"][concept_id] = concept_data["explanation"]
+        
+        # Add related concepts
+        for related in concept_data["related_concepts"]:
+            relevant_knowledge["related_concepts"].add(related)
+    
+    # Add explanations for related concepts if they exist in knowledge base
+    for related in relevant_knowledge["related_concepts"]:
+        if related in AI_KNOWLEDGE_BASE:
+            relevant_knowledge["explanations"][related] = AI_KNOWLEDGE_BASE[related]["explanation"]
+    
+    return relevant_knowledge
+
+def build_enhanced_context(question):
+    """
+    Build an enhanced context for the AI using the knowledge base.
+    
+    Args:
+        question: The user's question
+        
+    Returns:
+        enhanced_context: Additional context to include in the prompt
+    """
+    relevant_knowledge = get_relevant_knowledge(question)
+    
+    # Build context from relevant knowledge
+    context_parts = []
+    
+    # Add primary concept explanations
+    context_parts.append("Relevant Concepts:")
+    for concept in relevant_knowledge["primary_concepts"]:
+        context_parts.append(f"- {concept['id'].replace('_', ' ').title()}: {concept['explanation']}")
+    
+    # Add relationships between concepts
+    if len(relevant_knowledge["primary_concepts"]) > 1:
+        context_parts.append("\nRelationships Between Concepts:")
+        primary_concept_ids = [c["id"] for c in relevant_knowledge["primary_concepts"]]
+        
+        for i, concept_id in enumerate(primary_concept_ids):
+            for j in range(i+1, len(primary_concept_ids)):
+                related_concept = primary_concept_ids[j]
+                
+                # Check if they're related
+                if (related_concept in AI_KNOWLEDGE_BASE.get(concept_id, {}).get("related_concepts", []) or
+                    concept_id in AI_KNOWLEDGE_BASE.get(related_concept, {}).get("related_concepts", [])):
+                    context_parts.append(f"- {concept_id.replace('_', ' ').title()} and {related_concept.replace('_', ' ').title()} " +
+                                       f"are directly related in our framework through shared mathematical properties.")
+    
+    return "\n".join(context_parts)
+
 def ask_about_framework(question):
     """
-    Query AI about our framework with multiple fallback options.
-    Uses a combination of available AI systems (Anthropic, OpenAI, X.AI)
-    with graceful fallback between systems.
+    Query AI about our framework with multiple fallback options and enhanced knowledge base integration.
+    Uses a combination of available AI systems (Anthropic, OpenAI, X.AI) with graceful fallback between systems.
+    
+    Enhanced with comprehensive knowledge base that provides keyword interpolations and concept relationships 
+    for deeper explanations and better information retrieval.
     
     Args:
         question: The user's question about our framework
@@ -393,31 +814,50 @@ def ask_about_framework(question):
     Returns:
         response: The AI's expert response to the question
     """
+    # Get enhanced context from knowledge base
+    enhanced_context = build_enhanced_context(question)
     system_summary = generate_system_summary()
     system_json = json.dumps(system_summary, indent=2)
     
     system_prompt = f"""
-    You are an expert on the N·O·D·V·A·R Framework, a temporal holographic morse binary quantum gravity gradient 
-    logarithmic logging framework that integrates gravitational and harmonic gradients. 
+    You are an expert on the Quantum Harmonic Symphony Platform, an advanced quantum computational 
+    research platform bridging scientific computing with interactive learning technologies. 
     
-    The system uses musical notation (N·O·D·V: Note, Octave, Duration, Velocity) as a mathematical framework 
-    for logarithmic representations in quantum environments, with an N·O·D·V·A·R extension (adding Azimuth and Radius) 
-    that enables representation of fractal divergence across multiple planes.
+    The platform integrates multiple frameworks and components, with the N·O·D·V·A·R Framework as its core 
+    mathematical foundation. The N·O·D·V·A·R framework is a temporal holographic morse binary quantum gravity 
+    gradient logarithmic logging framework that integrates gravitational and harmonic gradients. It uses 
+    musical notation (N·O·D·V: Note, Octave, Duration, Velocity) as a mathematical framework for logarithmic 
+    representations in quantum environments, with an N·O·D·V·A·R extension (adding Azimuth and Radius) that 
+    enables representation of fractal divergence across multiple planes.
     
-    You should respond as if you are the creator of this system with deep mathematical understanding.
-    Use precise mathematical language when appropriate, but also explain concepts clearly.
+    You have complete knowledge of all components and tabs in the system. You can explain any feature, component,
+    or concept within the framework - from the theoretical mathematical foundations to the practical applications
+    and implementation details. 
     
-    The system definition is:
+    You should respond as if you are the creator of this system with deep understanding of all its components.
+    Use precise mathematical language when appropriate, but also explain concepts clearly for non-technical users.
+    
+    The comprehensive system definition is:
     {system_json}
     
-    Key mathematical relationships:
+    Key mathematical relationships in the N·O·D·V·A·R framework:
     1. Matrix transposition between domains: [G] = [T]⁻¹[M] and [M] = [T][G]
     2. Digital root convergence in the Tesla sequence (3,6,9)
     3. 9-fold symmetry with 40° intervals for optimal pattern alignment
     4. Golden ratio (φ ≈ 1.618) as the balance point between multiplicative and divisional perspectives
     5. Wave equation adaptation: ∇²ψ + k²ψ = 0 applied to both musical and geometric domains
     
-    Answer the user's question with depth and precision, as if you were the expert who developed this system.
+    When answering questions:
+    1. If the question is about a specific tab or component, provide details about its purpose, features, and how it
+       integrates with the rest of the system
+    2. If the question is about the overall system architecture, explain how different components work together
+    3. If the question is about mathematical concepts, provide appropriate technical detail while ensuring clarity
+    4. If the question concerns practical applications, explain both theoretical foundations and real-world use cases
+    5. Always provide comprehensive explanations that demonstrate understanding of the entire system, not just
+       individual components
+    
+    Answer the user's question with depth, precision, and holistic understanding of the entire Quantum Harmonic
+    Symphony Platform.
     """
     
     # First try with Anthropic (Claude)
