@@ -587,7 +587,7 @@ def render_unified_ai_analysis():
     st.plotly_chart(system_fig, use_container_width=True)
     
     # Tabs for different analysis types
-    tab1, tab2, tab3 = st.tabs(["Framework Analysis", "Simulation Analysis", "Multidimensional Calculation"])
+    tab1, tab2, tab3, tab4 = st.tabs(["Framework Analysis", "Simulation Analysis", "Multidimensional Calculation", "Ask the Expert"])
     
     with tab1:
         st.markdown("### Mathematical Framework Analysis")
@@ -767,3 +767,58 @@ def render_unified_ai_analysis():
                 multidimensional mathematical concepts through the matrix transposition between musical and 
                 geometric domains.
                 """)
+    
+    with tab4:
+        st.markdown("### Ask the Expert about Our Framework")
+        st.markdown("""
+        This interface allows you to ask questions directly about the N·O·D·V·A·R Framework
+        and receive expert-level responses. The system has deep understanding of the mathematical
+        principles, dual-domain representation, and theoretical foundations of our approach.
+        
+        Use this to explore concepts, understand the mathematical relationships, or inquire
+        about specific aspects of the framework.
+        """)
+        
+        # Initialize conversation history in session state if it doesn't exist
+        if 'conversation_history' not in st.session_state:
+            st.session_state.conversation_history = []
+        
+        # User input
+        user_question = st.text_input("Your question about our framework:", key="framework_question")
+        
+        # Submit button
+        if st.button("Ask the Expert"):
+            if user_question:
+                with st.spinner("Analyzing your question..."):
+                    # Get AI response
+                    ai_response = ask_about_framework(user_question)
+                    
+                    # Add to conversation history
+                    st.session_state.conversation_history.append({
+                        "question": user_question,
+                        "answer": ai_response
+                    })
+        
+        # Display conversation history in reverse order (newest first)
+        if st.session_state.conversation_history:
+            st.markdown("### Conversation History")
+            
+            for i, exchange in enumerate(reversed(st.session_state.conversation_history)):
+                with st.expander(f"Q: {exchange['question']}", expanded=(i == 0)):
+                    st.markdown(exchange['answer'])
+        
+        # Example questions as suggestions
+        st.markdown("### Example Questions")
+        example_questions = [
+            "What is the significance of Tesla nodes (3,6,9) in the framework?",
+            "How does matrix transposition work between musical and geometric domains?",
+            "Why is the 9-fold symmetry with 40° intervals important?",
+            "How does the concept of digital root relate to musical notation?",
+            "What advantages does this framework provide for multidimensional calculations?"
+        ]
+        
+        for q in example_questions:
+            if st.button(q, key=f"example_{hash(q)}"):
+                # When an example is clicked, set it as the question
+                st.session_state.framework_question = q
+                st.experimental_rerun()
