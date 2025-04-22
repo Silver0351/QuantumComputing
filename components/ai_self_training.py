@@ -1551,6 +1551,21 @@ def render_ai_self_training():
             strategy_labels = {
                 "deterministic_first": "🧠 Deterministic Foundation (No API Cost)"
             }
+            
+            # Add clear notice about production mode limitations
+            st.warning("""
+            **Production Mode: API-Based Training Disabled**
+            
+            In this deployed version, only deterministic training is available to avoid API costs.
+            This ensures continuous learning capabilities without incurring any external API expenses.
+            
+            The system will use our internal knowledge base for all training cycles, providing
+            comprehensive coverage of system concepts without external API calls.
+            """)
+            
+            # Force deterministic training strategy in production
+            st.session_state.training_strategy = "deterministic_first"
+            st.session_state.use_api_for_training = False
         
         strategy_descriptions = {
             "deterministic_first": """
@@ -1612,8 +1627,9 @@ def render_ai_self_training():
                 
                 st.success(f"Training strategy set to: {strategy_labels[selected_strategy]}")
         
-        # Only show API options for strategies that use APIs
-        if selected_strategy in ["selective_api_validation", "full_api_training"]:
+        # Only show API options for strategies that use APIs and only in development mode
+        is_development = os.environ.get('ENVIRONMENT', 'production') == 'development'
+        if is_development and selected_strategy in ["selective_api_validation", "full_api_training"]:
             st.markdown("### API Configuration")
             if selected_strategy == "selective_api_validation":
                 st.info("In hybrid mode, API calls will only be used for validation of key concepts")
@@ -1681,8 +1697,9 @@ def render_ai_self_training():
     col3.metric("Cross-Domain Connections", f"{trainer.performance_metrics['cross_domain_connections']:.2f}")
     col4.metric("Framework Familiarity", f"{trainer.performance_metrics['framework_familiarity']:.2f}")
     
-    # Add validation tracking
-    if st.session_state.get('training_strategy') == 'selective_api_validation':
+    # Add validation tracking - only in development mode
+    is_development = os.environ.get('ENVIRONMENT', 'production') == 'development'
+    if is_development and st.session_state.get('training_strategy') == 'selective_api_validation':
         st.write("### Hybrid Training Status")
         
         # Track validation status for key topics
