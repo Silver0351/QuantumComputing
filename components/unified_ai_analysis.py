@@ -134,7 +134,20 @@ def generate_system_diagram():
 
 # Knowledge Base for AI assistance - Map of concept relationships and keyword interpolations
 # This global dictionary contains hashed entries of related concepts for better information retrieval
+# Enhanced with problem-solution mapping to route issues to existing solutions across the system
 AI_KNOWLEDGE_BASE = {
+    # Meta-relationships for problem-solution routing
+    "problem_solution_routes": {
+        "data_compression_issues": ["binary_morse_hash", "musical_calculus", "fractal_dr9_integration"],
+        "dimensional_scaling_problems": ["nodvar_framework", "dimensional_extension_tab", "dual_mapping_tab"],
+        "coherence_loss": ["tesla_nodes", "golden_ratio_optimization", "azimuthal_symmetry"],
+        "cross_domain_inconsistencies": ["matrix_transposition", "polyphonic_calculus_bridge", "digital_root_convergence"],
+        "resource_constraints": ["adaptive_temporal_resolution", "binary_morse_hash", "embedded_ai"],
+        "signal_noise_interference": ["tesla_nodes", "harmonic_wheel_integration", "logarithmic_fractal_gradient"],
+        "pattern_recognition_failures": ["xai_pattern_analysis", "fractal_dr9_integration", "tesla_nodes"],
+        "system_integration_challenges": ["polyphonic_calculus_bridge", "quantum_gravity", "matrix_transposition"],
+        "visualization_complexity": ["holographic_storage", "quantum_visualization", "tonal_builder"]
+    },
     # Core Mathematical Frameworks
     "tesla_nodes": {
         "keywords": ["3,6,9", "tesla sequence", "digital root", "energy points", "invariant positions"],
@@ -689,23 +702,63 @@ def _generate_deterministic_simulation_analysis():
     """
 
 
+def identify_problem_patterns(question):
+    """
+    Identify potential problem patterns in the question that could be routed to solutions.
+    
+    Args:
+        question: The user's question
+        
+    Returns:
+        matched_problems: List of problem categories that match the question
+    """
+    question_lower = question.lower()
+    matched_problems = []
+    
+    # Problem pattern keywords that suggest different categories of issues
+    problem_patterns = {
+        "data_compression_issues": ["compression", "bandwidth", "storage limit", "data size", "transmission speed", "encoding efficiency"],
+        "dimensional_scaling_problems": ["scale", "dimension", "higher dimension", "scaling issue", "dimensional collapse", "extension problem"],
+        "coherence_loss": ["coherence", "stability", "degradation", "signal loss", "entropy", "pattern dissolution"],
+        "cross_domain_inconsistencies": ["inconsistent", "mismatch", "domain error", "transformation problem", "mapping issue", "conversion loss"],
+        "resource_constraints": ["memory limit", "cpu constraint", "processing power", "resource issue", "optimization needed", "efficiency problem"],
+        "signal_noise_interference": ["noise", "interference", "signal quality", "distortion", "static", "unwanted pattern"],
+        "pattern_recognition_failures": ["recognition fail", "pattern mismatch", "detection issue", "cannot identify", "classification error"],
+        "system_integration_challenges": ["integration problem", "component compatibility", "interface issue", "system coherence", "connection problem"],
+        "visualization_complexity": ["complex visualization", "display problem", "visual representation", "rendering issue", "display limitation"]
+    }
+    
+    # Check for problem patterns in the question
+    for problem_id, keywords in problem_patterns.items():
+        for keyword in keywords:
+            if keyword in question_lower:
+                matched_problems.append(problem_id)
+                break
+    
+    return matched_problems
+
 def get_relevant_knowledge(question, top_n=5):
     """
-    Search the knowledge base for relevant concepts based on the question.
-    Uses keyword matching to find the most relevant entries.
+    Search the knowledge base for relevant concepts based on the question,
+    with enhanced problem-solution routing to connect issues with potential solutions
+    across different domains of the system.
     
     Args:
         question: The user's question
         top_n: Number of top relevant concepts to return
         
     Returns:
-        relevant_knowledge: Dictionary containing relevant concepts and explanations
+        relevant_knowledge: Dictionary containing relevant concepts, explanations,
+                          and potential solutions for identified problems
     """
     question_lower = question.lower()
     relevance_scores = {}
     
+    # Skip the meta-relationships entry during normal concept matching
+    concept_entries = {k: v for k, v in AI_KNOWLEDGE_BASE.items() if k != "problem_solution_routes"}
+    
     # Calculate relevance score for each concept based on keyword matches
-    for concept_id, concept_data in AI_KNOWLEDGE_BASE.items():
+    for concept_id, concept_data in concept_entries.items():
         score = 0
         
         # Check for concept ID in question
@@ -729,7 +782,33 @@ def get_relevant_knowledge(question, top_n=5):
     # Get top-N most relevant concepts
     top_concepts = sorted(relevance_scores.items(), key=lambda x: x[1], reverse=True)[:top_n]
     
-    # If no matches found through keywords, find some concepts that might be relevant anyway
+    # Identify potential problems that could be routed to solutions
+    problem_categories = identify_problem_patterns(question)
+    solution_concepts = set()
+    
+    # Find solution concepts for identified problems
+    if problem_categories:
+        for problem in problem_categories:
+            if problem in AI_KNOWLEDGE_BASE["problem_solution_routes"]:
+                solutions = AI_KNOWLEDGE_BASE["problem_solution_routes"][problem]
+                for solution in solutions:
+                    solution_concepts.add((solution, 7))  # Give solutions a relatively high relevance score
+    
+    # If solutions were found, add them to top concepts
+    if solution_concepts:
+        # Convert set to list
+        solution_list = list(solution_concepts)
+        
+        # Add solution concepts to top_concepts, avoiding duplicates
+        existing_concepts = {concept_id for concept_id, _ in top_concepts}
+        for solution_id, score in solution_list:
+            if solution_id not in existing_concepts:
+                top_concepts.append((solution_id, score))
+        
+        # Re-sort and trim to top_n if needed
+        top_concepts = sorted(top_concepts, key=lambda x: x[1], reverse=True)[:top_n]
+    
+    # If no matches found through keywords or problems, find some concepts that might be relevant anyway
     if not top_concepts:
         # Default to core concepts if no specific matches
         default_core_concepts = ["nodvar_framework", "tesla_nodes", "matrix_transposition", 
@@ -740,11 +819,16 @@ def get_relevant_knowledge(question, top_n=5):
     relevant_knowledge = {
         "primary_concepts": [],
         "related_concepts": set(),
-        "explanations": {}
+        "explanations": {},
+        "problem_solutions": []
     }
     
     for concept_id, score in top_concepts:
-        concept_data = AI_KNOWLEDGE_BASE[concept_id]
+        # Skip if the concept doesn't exist in our knowledge base
+        if concept_id not in concept_entries:
+            continue
+            
+        concept_data = concept_entries[concept_id]
         relevant_knowledge["primary_concepts"].append({
             "id": concept_id,
             "score": score,
@@ -758,14 +842,26 @@ def get_relevant_knowledge(question, top_n=5):
     
     # Add explanations for related concepts if they exist in knowledge base
     for related in relevant_knowledge["related_concepts"]:
-        if related in AI_KNOWLEDGE_BASE:
-            relevant_knowledge["explanations"][related] = AI_KNOWLEDGE_BASE[related]["explanation"]
+        if related in concept_entries:
+            relevant_knowledge["explanations"][related] = concept_entries[related]["explanation"]
+    
+    # Add problem-solution relationships if problems were identified
+    if problem_categories:
+        for problem in problem_categories:
+            if problem in AI_KNOWLEDGE_BASE["problem_solution_routes"]:
+                solutions = AI_KNOWLEDGE_BASE["problem_solution_routes"][problem]
+                relevant_knowledge["problem_solutions"].append({
+                    "problem": problem,
+                    "solutions": solutions
+                })
     
     return relevant_knowledge
 
 def build_enhanced_context(question):
     """
     Build an enhanced context for the AI using the knowledge base.
+    Includes problem-solution routing to connect issues with potential solutions
+    across different domains of the system.
     
     Args:
         question: The user's question
@@ -798,6 +894,85 @@ def build_enhanced_context(question):
                     context_parts.append(f"- {concept_id.replace('_', ' ').title()} and {related_concept.replace('_', ' ').title()} " +
                                        f"are directly related in our framework through shared mathematical properties.")
     
+    # Add problem-solution routing information if any problems were identified
+    if "problem_solutions" in relevant_knowledge and relevant_knowledge["problem_solutions"]:
+        context_parts.append("\nProblem-Solution Relationships:")
+        for relation in relevant_knowledge["problem_solutions"]:
+            problem = relation["problem"].replace('_', ' ').title()
+            solutions = [s.replace('_', ' ').title() for s in relation["solutions"]]
+            
+            # Format the problem description more naturally
+            problem_desc = problem
+            if problem == "Data Compression Issues":
+                problem_desc = "data compression and bandwidth challenges"
+            elif problem == "Dimensional Scaling Problems":
+                problem_desc = "issues with scaling to higher dimensions"
+            elif problem == "Coherence Loss":
+                problem_desc = "loss of coherence or pattern stability"
+            elif problem == "Cross Domain Inconsistencies":
+                problem_desc = "inconsistencies between different domains"
+            elif problem == "Resource Constraints":
+                problem_desc = "resource limitations or efficiency challenges"
+            elif problem == "Signal Noise Interference":
+                problem_desc = "signal noise or interference patterns"
+            elif problem == "Pattern Recognition Failures":
+                problem_desc = "difficulties in pattern recognition or classification"
+            elif problem == "System Integration Challenges":
+                problem_desc = "challenges with integrating system components"
+            elif problem == "Visualization Complexity":
+                problem_desc = "complexity in visualizing or representing data"
+            
+            # Format the solution list
+            solution_text = ", ".join(solutions[:-1])
+            if len(solutions) > 1:
+                solution_text += f", and {solutions[-1]}"
+            else:
+                solution_text = solutions[0]
+            
+            context_parts.append(f"- For {problem_desc}, our framework offers solutions through {solution_text}.")
+    
+    # Add cross-domain connection recommendations
+    if len(relevant_knowledge["primary_concepts"]) > 0:
+        concept_domains = {}
+        
+        # Categorize concepts into domains
+        for concept in relevant_knowledge["primary_concepts"]:
+            concept_id = concept["id"]
+            
+            # Categorize by domain
+            if concept_id in ["musical_calculus", "harmonic_wheel_integration", "polyphonic_calculus_bridge"]:
+                domain = "musical"
+            elif concept_id in ["tetryonic_geometry", "quantum_visualization", "holographic_storage"]:
+                domain = "geometric"
+            elif concept_id in ["tesla_nodes", "digital_root_convergence", "golden_ratio_optimization"]:
+                domain = "mathematical"
+            elif concept_id in ["logarithmic_fractal_gradient", "fractal_dr9_integration", "adaptive_temporal_resolution"]:
+                domain = "fractal"
+            elif concept_id in ["binary_morse_hash", "embedded_ai", "tonal_binary_encoder"]:
+                domain = "implementation"
+            else:
+                domain = "other"
+            
+            if domain not in concept_domains:
+                concept_domains[domain] = []
+            concept_domains[domain].append(concept_id)
+        
+        # If concepts span multiple domains, add cross-domain insights
+        if len(concept_domains) > 1:
+            context_parts.append("\nCross-Domain Insights:")
+            domains = list(concept_domains.keys())
+            
+            for i in range(len(domains)):
+                for j in range(i+1, len(domains)):
+                    domain1 = domains[i]
+                    domain2 = domains[j]
+                    
+                    # Only add if both domains have concepts
+                    if concept_domains[domain1] and concept_domains[domain2]:
+                        context_parts.append(f"- The {domain1} and {domain2} domains in this question are connected " +
+                                           f"through our framework's bidirectional mapping capabilities, allowing concepts " +
+                                           f"from one domain to inform and enhance understanding in the other.")
+    
     return "\n".join(context_parts)
 
 def ask_about_framework(question):
@@ -807,6 +982,9 @@ def ask_about_framework(question):
     
     Enhanced with comprehensive knowledge base that provides keyword interpolations and concept relationships 
     for deeper explanations and better information retrieval.
+    
+    Implements problem-solution routing to connect issues with potential solutions across different
+    domains of the system, creating a more cohesive information routing system.
     
     Args:
         question: The user's question about our framework
@@ -847,17 +1025,24 @@ def ask_about_framework(question):
     4. Golden ratio (φ ≈ 1.618) as the balance point between multiplicative and divisional perspectives
     5. Wave equation adaptation: ∇²ψ + k²ψ = 0 applied to both musical and geometric domains
     
+    Enhanced context for this specific question:
+    {enhanced_context}
+    
     When answering questions:
     1. If the question is about a specific tab or component, provide details about its purpose, features, and how it
        integrates with the rest of the system
     2. If the question is about the overall system architecture, explain how different components work together
     3. If the question is about mathematical concepts, provide appropriate technical detail while ensuring clarity
     4. If the question concerns practical applications, explain both theoretical foundations and real-world use cases
-    5. Always provide comprehensive explanations that demonstrate understanding of the entire system, not just
+    5. If the question seems to be about a problem, consider both the problem domain and potential solutions
+       from other areas of the framework that might address it
+    6. When problem patterns are identified, explain how different components of the system can provide solutions
+    7. Look for opportunities to connect concepts across different domains through our bidirectional mapping
+    8. Always provide comprehensive explanations that demonstrate understanding of the entire system, not just
        individual components
     
     Answer the user's question with depth, precision, and holistic understanding of the entire Quantum Harmonic
-    Symphony Platform.
+    Symphony Platform, using the enhanced context provided above when relevant.
     """
     
     # First try with Anthropic (Claude)
