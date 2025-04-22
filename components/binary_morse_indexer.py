@@ -204,7 +204,7 @@ class BinaryMorseIndex:
         
         return morse_pattern
     
-    def search_by_pattern(self, pattern_fragment, pattern_type="binary"):
+    def search_by_pattern_fragment(self, pattern_fragment, pattern_type="binary"):
         """
         Search for components matching a pattern fragment
         
@@ -906,16 +906,7 @@ class BinaryMorseIndex:
         Returns:
             similarity: Similarity score (0-1)
         """
-        # Ensure patterns are same length
-        min_len = min(len(pattern1), len(pattern2))
-        p1 = pattern1[:min_len]
-        p2 = pattern2[:min_len]
-        
-        # Count matching characters
-        matches = sum(c1 == c2 for c1, c2 in zip(p1, p2))
-        
-        # Return similarity score
-        return matches / min_len
+        return calculate_pattern_similarity(pattern1, pattern2)
     
     def _calculate_morse_similarity(self, pattern1, pattern2):
         """
@@ -928,36 +919,8 @@ class BinaryMorseIndex:
         Returns:
             similarity: Similarity score (0-1)
         """
-        # If patterns are identical, return 1.0
-        if pattern1 == pattern2:
-            return 1.0
-        
-        # Split patterns at separators
-        parts1 = pattern1.split("/")
-        parts2 = pattern2.split("/")
-        
-        # Calculate similarity for each part
-        total_similarity = 0.0
-        
-        # Process first part (citation type codes)
-        if len(parts1) > 0 and len(parts2) > 0:
-            # Count common elements
-            common_elements = 0
-            for element in self.citation_type_morse.values():
-                if element in parts1[0] and element in parts2[0]:
-                    common_elements += 1
-            
-            # Calculate similarity for first part
-            max_elements = len(self.citation_type_morse)
-            first_part_similarity = common_elements / max_elements
-            total_similarity += first_part_similarity * 0.7  # Weight of 70%
-        
-        # Process second part (directionality)
-        if len(parts1) > 1 and len(parts2) > 1:
-            if parts1[1] == parts2[1]:
-                total_similarity += 0.3  # Weight of 30%
-        
-        return total_similarity
+        # Use the Morse similarity helper function, passing the citation_type_morse dictionary
+        return calculate_morse_similarity(pattern1, pattern2, self.citation_type_morse)
     
     def find_traversal_path(self, start_component, target_component, max_depth=3):
         """

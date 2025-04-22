@@ -652,6 +652,12 @@ def main():
                 render_citation_neural_network()
             except Exception as e:
                 st.warning(f"Citation Neural Network component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Citation Network Visualization":
+            try:
+                render_network_visualization_tab()
+            except Exception as e:
+                st.warning(f"Citation Network Visualization component is not available: {str(e)}")
             
         # Additional tabs handlers - all tabs from original implementation
         # BASIC COMPONENTS
