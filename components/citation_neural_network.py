@@ -244,6 +244,31 @@ class CitationNeuralNetwork:
         # Cached simulation results
         self.simulation_cache = {}
         
+        # Enhanced hash cache (dictionary/thesaurus structure)
+        self.semantic_hash_cache = {
+            "synonyms": {},  # concept -> list of similar concepts with weights
+            "antonyms": {},  # concept -> list of opposing concepts with weights
+            "hierarchical": {},  # concept -> list of parent/child concepts with weights
+            "associative": {},  # concept -> list of associated concepts with weights
+            "temporal": {},  # concept -> list of sequential concepts with weights
+            "causal": {}  # concept -> list of cause/effect concepts with weights
+        }
+        
+        # Relationship scores dictionary
+        self.relationship_scores = {}  # (concept1, concept2) -> {score, type, evidence}
+        
+        # Neural connection indicators
+        self.connection_indicators = {
+            "strength": {},  # (node1_id, node2_id) -> strength value
+            "frequency": {},  # (node1_id, node2_id) -> usage frequency
+            "recent_activity": {},  # (node1_id, node2_id) -> last activity timestamp
+            "validation_score": {}  # (node1_id, node2_id) -> validation score
+        }
+        
+        # Learning metadata
+        self.learning_iterations = 0
+        self.learning_history = []
+        
         # Get related components
         self.citation_network = get_citation_network()
         self.binary_morse_index = get_binary_morse_index()
@@ -743,6 +768,31 @@ class SimulationEngine:
         self.network = neural_network
         self.simulation_results = {}
         self.permutation_cache = {}
+        
+        # Advanced simulation components
+        self.complex_pattern_tools = {
+            "fractal_patterns": self._fractal_pattern_simulator,
+            "oscillatory_patterns": self._oscillatory_pattern_simulator,
+            "iterative_deepening": self._iterative_deepening_simulator,
+            "stochastic_resonance": self._stochastic_resonance_simulator,
+            "harmonic_activation": self._harmonic_activation_simulator,
+            "recursive_activation": self._recursive_activation_simulator
+        }
+        
+        # Pattern optimization metadata
+        self.pattern_optimization = {
+            "efficiency_scores": {},  # pattern_id -> efficiency score
+            "convergence_rates": {},  # pattern_id -> convergence rate
+            "stability_metrics": {},  # pattern_id -> stability metric
+            "learning_curves": {},    # pattern_id -> learning curve data
+            "optimal_patterns": {}    # objective -> optimal pattern_id
+        }
+        
+        # Learning iteration data
+        self.learning_iterations_data = []
+        
+        # Cache for semantic analysis results
+        self.semantic_analysis_cache = {}
     
     def run_concept_simulation(self, concept, depth=3, context=None):
         """
@@ -1006,6 +1056,676 @@ class SimulationEngine:
         Returns:
             map: Concept map structure
         """
+        
+    # Complex pattern simulation methods
+    
+    def _fractal_pattern_simulator(self, seed_nodes, depth=3, iterations=5, growth_factor=1.2):
+        """
+        Simulate fractal activation patterns in the neural network
+        
+        This method creates self-similar activation patterns that expand outward
+        in a fractal-like manner, exhibiting properties like self-similarity
+        and recursive complexity.
+        
+        Args:
+            seed_nodes: Dictionary of seed nodes {node_id: activation}
+            depth: Maximum depth of fractal expansion
+            iterations: Number of fractal iterations
+            growth_factor: Growth factor for fractal expansion
+            
+        Returns:
+            result: Simulation result with fractal pattern data
+        """
+        # Reset network
+        self.network.reset_activations()
+        
+        # Set initial activations
+        for node_id, activation in seed_nodes.items():
+            if node_id in self.network.nodes:
+                self.network.nodes[node_id].set_activation(activation)
+        
+        # Fractal expansion history
+        expansion_history = []
+        
+        # Run fractal iterations
+        for iteration in range(iterations):
+            # Get current active nodes
+            active_nodes = self.network.get_active_nodes(threshold=0.2)
+            
+            # Record current state
+            expansion_history.append({
+                "iteration": iteration,
+                "active_count": len(active_nodes),
+                "active_nodes": dict(active_nodes)
+            })
+            
+            # For each active node, activate its connections with decreasing strength
+            new_activations = {}
+            
+            for node_id, activation in active_nodes.items():
+                node = self.network.get_node(node_id)
+                if not node:
+                    continue
+                
+                # Only expand nodes up to the specified depth
+                if len(expansion_history) < depth:
+                    # Get outgoing connections
+                    connections = node.get_outgoing_connections(min_weight=0.3)
+                    
+                    # Activate connections with scaled activation
+                    for target_id, weight in connections.items():
+                        if target_id in active_nodes:
+                            continue  # Skip already active nodes
+                        
+                        # Calculate activation based on source, weight, and growth factor
+                        new_activation = activation * weight * (growth_factor / (iteration + 1))
+                        
+                        # Accumulate activation
+                        if target_id in new_activations:
+                            new_activations[target_id] = max(new_activations[target_id], new_activation)
+                        else:
+                            new_activations[target_id] = new_activation
+            
+            # Apply new activations
+            for node_id, activation in new_activations.items():
+                self.network.activate_node(node_id, activation)
+        
+        # Get final active nodes
+        final_active_nodes = self.network.get_active_nodes(threshold=0.1)
+        
+        # Calculate fractal dimension (simplistic approximation)
+        if len(expansion_history) > 1:
+            initial_count = expansion_history[0]["active_count"]
+            final_count = len(final_active_nodes)
+            
+            # Avoid division by zero
+            if initial_count > 0 and iterations > 0:
+                fractal_dimension = math.log(final_count / initial_count) / math.log(iterations)
+            else:
+                fractal_dimension = 0
+        else:
+            fractal_dimension = 0
+        
+        # Create result
+        result = {
+            "seed_nodes": seed_nodes,
+            "iterations": iterations,
+            "depth": depth,
+            "growth_factor": growth_factor,
+            "expansion_history": expansion_history,
+            "final_active_nodes": {
+                node_id: self.network.nodes[node_id].to_dict()
+                for node_id in final_active_nodes
+            },
+            "fractal_dimension": fractal_dimension,
+            "pattern_type": "fractal",
+            "timestamp": time.time()
+        }
+        
+        return result
+    
+    def _oscillatory_pattern_simulator(self, seed_nodes, cycles=5, frequency=0.5, damping=0.1):
+        """
+        Simulate oscillatory activation patterns in the neural network
+        
+        This method creates patterns where node activations periodically
+        increase and decrease in a wave-like manner, demonstrating resonance
+        and interference properties.
+        
+        Args:
+            seed_nodes: Dictionary of seed nodes {node_id: activation}
+            cycles: Number of oscillation cycles
+            frequency: Oscillation frequency
+            damping: Damping factor (0-1)
+            
+        Returns:
+            result: Simulation result with oscillatory pattern data
+        """
+        # Reset network
+        self.network.reset_activations()
+        
+        # Set initial activations
+        for node_id, activation in seed_nodes.items():
+            if node_id in self.network.nodes:
+                self.network.nodes[node_id].set_activation(activation)
+        
+        # Propagate initial activations
+        self.network.propagate_activation(steps=2)
+        
+        # Get active nodes after initial propagation
+        active_nodes = self.network.get_active_nodes(threshold=0.1)
+        
+        # Oscillation history
+        oscillation_history = []
+        node_histories = {node_id: [] for node_id in active_nodes}
+        
+        # Run oscillation cycles
+        time_points = np.linspace(0, 2 * np.pi * cycles, cycles * 10)
+        
+        for t in time_points:
+            # Record current state
+            current_active = self.network.get_active_nodes(threshold=0.1)
+            
+            oscillation_history.append({
+                "time": t,
+                "active_count": len(current_active),
+                "max_activation": max(current_active.values()) if current_active else 0,
+                "avg_activation": sum(current_active.values()) / len(current_active) if current_active else 0
+            })
+            
+            # Record individual node activation histories
+            for node_id in node_histories.keys():
+                if node_id in self.network.nodes:
+                    node_histories[node_id].append(
+                        (t, self.network.nodes[node_id].activation)
+                    )
+            
+            # Update activations using oscillatory pattern
+            for node_id in active_nodes:
+                if node_id in self.network.nodes:
+                    node = self.network.nodes[node_id]
+                    base_activation = active_nodes[node_id]
+                    
+                    # Calculate oscillation with damping
+                    oscillation = math.sin(t * frequency) * math.exp(-damping * t)
+                    
+                    # Calculate new activation
+                    new_activation = base_activation * (1.0 + oscillation * 0.5)
+                    new_activation = max(0.0, min(1.0, new_activation))
+                    
+                    # Apply new activation
+                    node.set_activation(new_activation)
+            
+            # Propagate changes periodically
+            if int(t * 10) % 10 == 0:
+                self.network.propagate_activation(steps=1)
+        
+        # Calculate resonance score (simplified)
+        # Higher score = more coherent oscillations
+        resonance_score = 0
+        if oscillation_history:
+            activation_series = [entry["avg_activation"] for entry in oscillation_history]
+            if len(activation_series) > 1:
+                # Calculate autocorrelation as a measure of resonance
+                mean_activation = sum(activation_series) / len(activation_series)
+                variance = sum((a - mean_activation) ** 2 for a in activation_series)
+                
+                if variance > 0:
+                    autocorr = sum((a - mean_activation) * (b - mean_activation) 
+                                  for a, b in zip(activation_series[:-1], activation_series[1:])) / variance
+                    resonance_score = max(0, min(1, (autocorr + 1) / 2))
+        
+        # Create result
+        result = {
+            "seed_nodes": seed_nodes,
+            "cycles": cycles,
+            "frequency": frequency,
+            "damping": damping,
+            "oscillation_history": oscillation_history,
+            "node_histories": {node_id: history for node_id, history in node_histories.items() if history},
+            "resonance_score": resonance_score,
+            "pattern_type": "oscillatory",
+            "timestamp": time.time()
+        }
+        
+        return result
+    
+    def _iterative_deepening_simulator(self, concept, max_depth=5, breadth_first=True):
+        """
+        Simulate iterative deepening through the neural network
+        
+        This method progressively explores the network at increasing depths,
+        building a comprehensive understanding of concept relationships.
+        
+        Args:
+            concept: Concept to explore
+            max_depth: Maximum exploration depth
+            breadth_first: Whether to use breadth-first (vs. depth-first) exploration
+            
+        Returns:
+            result: Simulation result with iterative deepening data
+        """
+        # Find initial seed nodes based on concept
+        seed_nodes = {}
+        
+        # Look for component nodes related to the concept
+        for node_id, node in self.network.get_component_nodes().items():
+            if isinstance(node.content, str) and concept.lower() in node.content.lower():
+                seed_nodes[node_id] = 0.9
+        
+        # Exploration history at different depths
+        depth_explorations = []
+        
+        # Cumulative explored nodes
+        cumulative_explored = set()
+        
+        # Explore at increasing depths
+        for depth in range(1, max_depth + 1):
+            # Reset network for this exploration
+            self.network.reset_activations()
+            
+            # Set seed activations
+            for node_id, activation in seed_nodes.items():
+                self.network.activate_node(node_id, activation)
+            
+            # Explore network
+            if breadth_first:
+                # Breadth-first exploration (activate all nodes at each level)
+                for level in range(depth):
+                    self.network.propagate_activation(steps=1)
+                    
+                    # After each level, record nodes that became active
+                    if level < depth - 1:
+                        newly_active = set(self.network.get_active_nodes(threshold=0.2).keys())
+                        cumulative_explored.update(newly_active)
+            else:
+                # Depth-first exploration (activate along strongest paths)
+                self.network.propagate_activation(steps=depth)
+                
+                # Record nodes that became active
+                newly_active = set(self.network.get_active_nodes(threshold=0.2).keys())
+                cumulative_explored.update(newly_active)
+            
+            # Get active nodes after exploration
+            active_nodes = self.network.get_active_nodes(threshold=0.2)
+            
+            # Calculate activation statistics
+            activation_values = [
+                self.network.nodes[node_id].activation
+                for node_id in active_nodes
+                if node_id in self.network.nodes
+            ]
+            
+            avg_activation = sum(activation_values) / len(activation_values) if activation_values else 0
+            max_activation = max(activation_values) if activation_values else 0
+            
+            # Count node types
+            component_count = len([n for n in active_nodes if n.startswith("component:")])
+            pattern_count = len([n for n in active_nodes if n.startswith("pattern:")])
+            anchor_count = len([n for n in active_nodes if n.startswith("anchor:")])
+            
+            # Record depth exploration
+            depth_explorations.append({
+                "depth": depth,
+                "active_count": len(active_nodes),
+                "component_count": component_count,
+                "pattern_count": pattern_count,
+                "anchor_count": anchor_count,
+                "avg_activation": avg_activation,
+                "max_activation": max_activation,
+                "cumulative_explored": len(cumulative_explored)
+            })
+        
+        # Calculate knowledge density (ratio of components activated to total explored nodes)
+        total_explored = len(cumulative_explored)
+        component_nodes = [n for n in cumulative_explored if n.startswith("component:")]
+        
+        knowledge_density = len(component_nodes) / total_explored if total_explored > 0 else 0
+        
+        # Create result
+        result = {
+            "concept": concept,
+            "max_depth": max_depth,
+            "exploration_strategy": "breadth-first" if breadth_first else "depth-first",
+            "depth_explorations": depth_explorations,
+            "total_explored_nodes": total_explored,
+            "knowledge_density": knowledge_density,
+            "pattern_type": "iterative_deepening",
+            "timestamp": time.time()
+        }
+        
+        return result
+    
+    def _stochastic_resonance_simulator(self, seed_concepts, noise_levels=[0.1, 0.2, 0.3, 0.4, 0.5], iterations=10):
+        """
+        Simulate stochastic resonance in the neural network
+        
+        This method studies how adding controlled noise can actually enhance
+        signal detection and pattern formation in the network.
+        
+        Args:
+            seed_concepts: List of seed concepts
+            noise_levels: List of noise levels to test
+            iterations: Number of iterations per noise level
+            
+        Returns:
+            result: Simulation result with stochastic resonance data
+        """
+        # Initialize results structure
+        noise_level_results = {}
+        
+        # Test each noise level
+        for noise_level in noise_levels:
+            # Run multiple iterations at this noise level
+            iteration_results = []
+            
+            for iteration in range(iterations):
+                # Reset network
+                self.network.reset_activations()
+                
+                # Find seed nodes for each concept
+                all_seed_nodes = {}
+                
+                for concept in seed_concepts:
+                    # Run a concept simulation to find relevant nodes
+                    concept_result = self.run_concept_simulation(concept, depth=1)
+                    for node_id in concept_result["simulation"]["active_nodes"]:
+                        if node_id in self.network.nodes:
+                            all_seed_nodes[node_id] = 0.7  # Base activation
+                
+                # Randomly select a subset of seed nodes (simulating signal)
+                signal_nodes = {}
+                for node_id, activation in all_seed_nodes.items():
+                    if random.random() < 0.7:  # 70% probability of including each seed node
+                        signal_nodes[node_id] = activation
+                
+                # Set activations for signal nodes
+                for node_id, activation in signal_nodes.items():
+                    self.network.activate_node(node_id, activation)
+                
+                # Add controlled noise to the network
+                for node_id, node in random.sample(list(self.network.nodes.items()), 
+                                                  k=int(len(self.network.nodes) * noise_level)):
+                    if node_id not in signal_nodes:
+                        # Add random activation as noise
+                        noise_activation = random.random() * noise_level
+                        node.set_activation(noise_activation)
+                
+                # Propagate activations
+                self.network.propagate_activation(steps=3)
+                
+                # Get final active nodes
+                active_nodes = self.network.get_active_nodes(threshold=0.2)
+                
+                # Calculate signal recovery metrics
+                signal_recovery = 0
+                noise_activation = 0
+                
+                for node_id, activation in active_nodes.items():
+                    if node_id in signal_nodes:
+                        # This is a signal node that was recovered
+                        signal_recovery += activation
+                    else:
+                        # This is a noise-activated node
+                        noise_activation += activation
+                
+                # Calculate signal-to-noise ratio
+                snr = signal_recovery / (noise_activation + 1e-10)  # Avoid division by zero
+                
+                # Record iteration result
+                iteration_results.append({
+                    "iteration": iteration,
+                    "active_count": len(active_nodes),
+                    "signal_recovery": signal_recovery,
+                    "noise_activation": noise_activation,
+                    "snr": snr
+                })
+            
+            # Calculate average metrics for this noise level
+            avg_snr = sum(result["snr"] for result in iteration_results) / len(iteration_results)
+            avg_signal_recovery = sum(result["signal_recovery"] for result in iteration_results) / len(iteration_results)
+            
+            # Record noise level results
+            noise_level_results[noise_level] = {
+                "iterations": iteration_results,
+                "avg_snr": avg_snr,
+                "avg_signal_recovery": avg_signal_recovery
+            }
+        
+        # Find optimal noise level (maximizing SNR)
+        optimal_noise_level = max(noise_levels, key=lambda nl: noise_level_results[nl]["avg_snr"])
+        
+        # Create result
+        result = {
+            "seed_concepts": seed_concepts,
+            "noise_levels": noise_levels,
+            "iterations": iterations,
+            "noise_level_results": noise_level_results,
+            "optimal_noise_level": optimal_noise_level,
+            "pattern_type": "stochastic_resonance",
+            "timestamp": time.time()
+        }
+        
+        return result
+    
+    def _harmonic_activation_simulator(self, seed_nodes, harmonic_series=[1, 2, 3, 5, 8, 13], cycles=3):
+        """
+        Simulate harmonic activation patterns in the neural network
+        
+        This method creates activation patterns based on harmonic series
+        principles, exploring resonance and the emergence of coherent structures.
+        
+        Args:
+            seed_nodes: Dictionary of seed nodes {node_id: activation}
+            harmonic_series: List of harmonic values to use
+            cycles: Number of harmonic cycles
+            
+        Returns:
+            result: Simulation result with harmonic pattern data
+        """
+        # Reset network
+        self.network.reset_activations()
+        
+        # Set initial activations
+        for node_id, activation in seed_nodes.items():
+            if node_id in self.network.nodes:
+                self.network.nodes[node_id].set_activation(activation)
+        
+        # Get all nodes in the network
+        all_nodes = list(self.network.nodes.keys())
+        
+        # Harmonic activation history
+        harmonic_history = []
+        
+        # Apply harmonic activations in cycles
+        for cycle in range(cycles):
+            cycle_results = []
+            
+            # Apply each harmonic in sequence
+            for harmonic in harmonic_series:
+                # Reset network to seed state
+                self.network.reset_activations()
+                
+                # Set seed activations
+                for node_id, activation in seed_nodes.items():
+                    if node_id in self.network.nodes:
+                        self.network.nodes[node_id].set_activation(activation)
+                
+                # Select nodes based on harmonic pattern
+                # (e.g., every nth node when sorted by certain criteria)
+                if all_nodes:
+                    sorted_nodes = sorted(all_nodes, 
+                                         key=lambda nid: hashlib.md5(nid.encode()).hexdigest())
+                    
+                    harmonic_nodes = [sorted_nodes[i] 
+                                     for i in range(0, len(sorted_nodes), harmonic) 
+                                     if i < len(sorted_nodes)]
+                    
+                    # Apply harmonic activation to selected nodes
+                    harmonic_factor = 1.0 / harmonic  # higher harmonics have lower activation
+                    
+                    for node_id in harmonic_nodes:
+                        if node_id in self.network.nodes and node_id not in seed_nodes:
+                            self.network.nodes[node_id].activate(harmonic_factor * 0.3)
+                
+                # Propagate activations
+                self.network.propagate_activation(steps=2)
+                
+                # Get active nodes
+                active_nodes = self.network.get_active_nodes(threshold=0.1)
+                
+                # Calculate activation statistics
+                activation_values = [
+                    self.network.nodes[node_id].activation
+                    for node_id in active_nodes
+                    if node_id in self.network.nodes
+                ]
+                
+                avg_activation = sum(activation_values) / len(activation_values) if activation_values else 0
+                
+                # Calculate harmonic coherence (how well the activation pattern matches the harmonic)
+                harmonic_coherence = 0
+                if active_nodes:
+                    # Create frequency plot of node activations
+                    activation_bins = [0] * 10
+                    for activation in activation_values:
+                        bin_index = min(9, int(activation * 10))
+                        activation_bins[bin_index] += 1
+                    
+                    # Calculate entropy of the distribution (lower entropy = more coherent)
+                    total_nodes = sum(activation_bins)
+                    if total_nodes > 0:
+                        entropy = 0
+                        for bin_count in activation_bins:
+                            if bin_count > 0:
+                                p = bin_count / total_nodes
+                                entropy -= p * math.log2(p)
+                        
+                        # Convert entropy to coherence (1 - normalized entropy)
+                        max_entropy = math.log2(10)  # Maximum possible entropy
+                        harmonic_coherence = 1.0 - (entropy / max_entropy)
+                
+                # Record harmonic result
+                cycle_results.append({
+                    "harmonic": harmonic,
+                    "active_count": len(active_nodes),
+                    "avg_activation": avg_activation,
+                    "harmonic_coherence": harmonic_coherence,
+                    "harmonic_factor": harmonic_factor
+                })
+            
+            # Record cycle results
+            harmonic_history.append({
+                "cycle": cycle,
+                "harmonic_results": cycle_results
+            })
+        
+        # Find optimal harmonic (maximizing coherence)
+        all_harmonics = []
+        for cycle in harmonic_history:
+            all_harmonics.extend(cycle["harmonic_results"])
+        
+        optimal_harmonic = max(all_harmonics, key=lambda h: h["harmonic_coherence"])["harmonic"]
+        
+        # Create result
+        result = {
+            "seed_nodes": seed_nodes,
+            "harmonic_series": harmonic_series,
+            "cycles": cycles,
+            "harmonic_history": harmonic_history,
+            "optimal_harmonic": optimal_harmonic,
+            "pattern_type": "harmonic_activation",
+            "timestamp": time.time()
+        }
+        
+        return result
+    
+    def _recursive_activation_simulator(self, seed_concepts, recursion_depth=3, recursion_breadth=2):
+        """
+        Simulate recursive activation patterns in the neural network
+        
+        This method explores recursive thought patterns by repeatedly applying
+        activations to the most promising paths discovered in previous iterations.
+        
+        Args:
+            seed_concepts: List of seed concepts
+            recursion_depth: Maximum recursion depth
+            recursion_breadth: Number of branches to explore at each recursion
+            
+        Returns:
+            result: Simulation result with recursive pattern data
+        """
+        # Initialize recursive exploration
+        recursion_tree = {"root": [], "nodes": {}}
+        
+        # Find initial seed nodes for each concept
+        initial_seeds = {}
+        
+        for concept in seed_concepts:
+            # Run a concept simulation to find relevant nodes
+            concept_result = self.run_concept_simulation(concept, depth=1)
+            for node_id in concept_result["simulation"]["active_nodes"]:
+                if node_id in self.network.nodes:
+                    initial_seeds[node_id] = 0.8  # Base activation
+        
+        # Add initial seeds to root
+        recursion_tree["root"] = list(initial_seeds.keys())
+        
+        # Recursive exploration function
+        def explore_recursive(node_ids, current_depth=0, path_prefix=""):
+            if current_depth >= recursion_depth:
+                return
+            
+            # Reset network
+            self.network.reset_activations()
+            
+            # Set activations for this branch
+            for node_id in node_ids:
+                if node_id in self.network.nodes:
+                    self.network.activate_node(node_id, 0.8)
+            
+            # Propagate activations
+            self.network.propagate_activation(steps=2)
+            
+            # Get most activated nodes
+            active_nodes = self.network.get_active_nodes(threshold=0.3)
+            
+            # Sort by activation level
+            sorted_active = sorted(
+                active_nodes.items(),
+                key=lambda x: x[1],
+                reverse=True
+            )
+            
+            # Select the top branches for further exploration
+            top_branches = [
+                node_id for node_id, _ in sorted_active[:recursion_breadth]
+                if node_id not in node_ids  # Avoid cycles
+            ]
+            
+            # Add branches to tree
+            path_id = f"{path_prefix}/{current_depth}"
+            recursion_tree["nodes"][path_id] = {
+                "source_nodes": node_ids,
+                "branches": top_branches,
+                "depth": current_depth,
+                "active_count": len(active_nodes)
+            }
+            
+            # Recursively explore each branch
+            for i, branch_id in enumerate(top_branches):
+                explore_recursive(
+                    [branch_id] + node_ids,  # Add new branch to path
+                    current_depth + 1,
+                    f"{path_id}/{i}"
+                )
+        
+        # Start recursive exploration
+        explore_recursive(recursion_tree["root"])
+        
+        # Calculate branching metrics
+        total_branches = 0
+        max_branch_depth = 0
+        
+        for path_id, node_data in recursion_tree["nodes"].items():
+            depth = node_data["depth"]
+            max_branch_depth = max(max_branch_depth, depth)
+            if depth > 0:  # Don't count root
+                total_branches += 1
+        
+        # Create result
+        result = {
+            "seed_concepts": seed_concepts,
+            "recursion_depth": recursion_depth,
+            "recursion_breadth": recursion_breadth,
+            "recursion_tree": recursion_tree,
+            "total_branches": total_branches,
+            "max_branch_depth": max_branch_depth,
+            "pattern_type": "recursive_activation",
+            "timestamp": time.time()
+        }
+        
+        return result
         # Run simulation for central concept
         central_result = self.run_concept_simulation(central_concept, depth=depth)
         
@@ -1139,11 +1859,13 @@ def render_citation_neural_network():
     engine = get_simulation_engine()
     
     # Create tabs
-    tab1, tab2, tab3, tab4 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
         "Network Overview", 
         "Concept Simulation", 
         "Permutation Explorer",
-        "Concept Mapping"
+        "Concept Mapping",
+        "Complex Pattern Simulation",
+        "Neural Activation Monitoring"
     ])
     
     # Network Overview tab
