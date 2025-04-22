@@ -311,6 +311,14 @@ def main():
                            help="Visualize the harmonic gravity gradient system"):
             st.session_state.active_tab = "Logarithmic Fractal Gradient"
             
+        if st.sidebar.button("🤖 AI Expert Assistant", key="nav_ai_expert", use_container_width=True,
+                           help="Get expert answers about our system"):
+            st.session_state.active_tab = "AI Expert Assistant"
+            
+        if st.sidebar.button("🧠 Learning Insights", key="nav_learning", use_container_width=True,
+                           help="Explore AI learning evolution and checkpoints"):
+            st.session_state.active_tab = "Learning Insights"
+            
         st.sidebar.markdown("### Additional Research Areas")
         
         # Collapsible sections for better organization - grouped by category
@@ -590,6 +598,9 @@ def main():
             
         elif st.session_state.active_tab == "AI Expert Assistant":
             render_ai_expert_assistant()
+            
+        elif st.session_state.active_tab == "Learning Insights":
+            render_learning_insights()
             
         # Additional tabs handlers - all tabs from original implementation
         # BASIC COMPONENTS
