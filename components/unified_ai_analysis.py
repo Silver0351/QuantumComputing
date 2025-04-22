@@ -924,7 +924,7 @@ def get_relevant_knowledge(question, top_n=5):
     
     return relevant_knowledge
 
-def build_enhanced_context(question):
+def build_enhanced_context(question, adaptive_knowledge=None):
     """
     Build an enhanced context for the AI using the knowledge base.
     Includes problem-solution routing to connect issues with potential solutions
@@ -934,11 +934,16 @@ def build_enhanced_context(question):
     
     Args:
         question: The user's question
+        adaptive_knowledge: Optional enhanced knowledge from adaptive learning
         
     Returns:
         enhanced_context: Additional context to include in the prompt
     """
-    relevant_knowledge = get_relevant_knowledge(question)
+    # If no adaptive knowledge provided, get relevant knowledge
+    if adaptive_knowledge is None:
+        relevant_knowledge = get_relevant_knowledge(question)
+    else:
+        relevant_knowledge = adaptive_knowledge
     
     # Build context from relevant knowledge
     context_parts = []
@@ -1059,7 +1064,162 @@ def build_enhanced_context(question):
     
     return "\n".join(context_parts)
 
-def ask_about_framework(question):
+# Track interaction history to enable learning from past queries and responses
+AI_INTERACTION_HISTORY = []
+
+# Track identified problems and successful solution paths
+SOLUTION_PATH_MEMORY = {}
+
+# Store perspective lenses for evolving analysis capability
+AI_PERSPECTIVE_LENSES = {
+    "mathematical": {
+        "description": "Analyzes through formal mathematical principles with emphasis on structural properties",
+        "key_concepts": ["tesla_nodes", "digital_root_convergence", "golden_ratio_optimization", "matrix_transposition"],
+        "effectiveness": 0.95
+    },
+    "musical": {
+        "description": "Views systems through harmonic principles and musical calculus perspectives",
+        "key_concepts": ["musical_calculus", "harmonic_wheel_integration", "polyphonic_calculus_bridge"],
+        "effectiveness": 0.92
+    },
+    "fractal": {
+        "description": "Applies fractal self-similarity and recursive pattern analysis",
+        "key_concepts": ["logarithmic_fractal_gradient", "fractal_dr9_integration", "adaptive_temporal_resolution"],
+        "effectiveness": 0.88
+    },
+    "geometric": {
+        "description": "Focuses on spatial representation and tetryonic geometric principles",
+        "key_concepts": ["tetryonic_geometry", "quantum_visualization", "holographic_storage"],
+        "effectiveness": 0.90
+    },
+    "implementation": {
+        "description": "Examines practical application and technical implementation details",
+        "key_concepts": ["binary_morse_hash", "embedded_ai", "tonal_binary_encoder"],
+        "effectiveness": 0.85
+    }
+}
+
+def learn_from_interaction(question, response, problem_patterns, solution_paths):
+    """
+    Update AI's knowledge and capabilities based on interactions.
+    This creates a feedback loop that allows the system to evolve its responses
+    over time based on the effectiveness of different approaches.
+    
+    Args:
+        question: The user's question
+        response: The AI's response
+        problem_patterns: Problems identified in the question
+        solution_paths: Solutions provided for those problems
+    """
+    # Record this interaction
+    AI_INTERACTION_HISTORY.append({
+        "timestamp": datetime.now().isoformat(),
+        "question": question,
+        "response": response,
+        "problem_patterns": problem_patterns,
+        "solution_paths": solution_paths
+    })
+    
+    # Update solution path memory
+    for problem in problem_patterns:
+        if problem not in SOLUTION_PATH_MEMORY:
+            SOLUTION_PATH_MEMORY[problem] = {}
+        
+        for solution in solution_paths.get(problem, []):
+            if solution not in SOLUTION_PATH_MEMORY[problem]:
+                SOLUTION_PATH_MEMORY[problem][solution] = {
+                    "times_used": 0,
+                    "effectiveness": 0.5  # Initial neutral effectiveness
+                }
+            
+            # Increment usage count
+            SOLUTION_PATH_MEMORY[problem][solution]["times_used"] += 1
+    
+    # Update perspective lens effectiveness
+    for lens_name, lens_data in AI_PERSPECTIVE_LENSES.items():
+        lens_concepts = set(lens_data["key_concepts"])
+        solution_concepts = set()
+        
+        for solutions in solution_paths.values():
+            solution_concepts.update(solutions)
+        
+        # Calculate overlap between this lens and the solutions used
+        overlap = len(lens_concepts.intersection(solution_concepts))
+        if overlap > 0 and solution_concepts:
+            # Gradually adjust lens effectiveness based on its relevance to this interaction
+            adjustment = 0.01 * overlap / len(solution_concepts)
+            current = lens_data["effectiveness"]
+            # Sigmoid-like function to ensure values stay between 0 and 1
+            AI_PERSPECTIVE_LENSES[lens_name]["effectiveness"] = current + adjustment * (1 - current)
+
+def get_adaptive_context(question, relevant_knowledge):
+    """
+    Generate adaptive context based on learning from past interactions.
+    This enhances the AI's response by adding learned patterns and successful approaches.
+    
+    Args:
+        question: The user's question
+        relevant_knowledge: Base relevant knowledge
+        
+    Returns:
+        adaptive_knowledge: Enhanced knowledge with adaptive learning patterns
+    """
+    # Start with the base relevant knowledge
+    import copy
+    adaptive_knowledge = copy.deepcopy(relevant_knowledge)
+    
+    # Identify problems in the question
+    problem_patterns = identify_problem_patterns(question)
+    
+    # Find similar past questions and successful approaches
+    if AI_INTERACTION_HISTORY:
+        similar_interactions = []
+        
+        # Simple similarity measure for demonstration purposes
+        for interaction in AI_INTERACTION_HISTORY:
+            past_question = interaction["question"]
+            # Check if there are common problem patterns or keywords
+            common_problems = set(problem_patterns).intersection(set(interaction["problem_patterns"]))
+            if common_problems:
+                similar_interactions.append((interaction, len(common_problems)))
+        
+        # Sort by similarity score
+        similar_interactions.sort(key=lambda x: x[1], reverse=True)
+        
+        # Add learned successful solution paths from similar questions
+        if similar_interactions:
+            adaptive_knowledge["learned_approaches"] = []
+            
+            # Take top 3 most similar interactions
+            for interaction, _ in similar_interactions[:3]:
+                # Add successful solution paths from this interaction
+                adaptive_knowledge["learned_approaches"].append({
+                    "similar_question": interaction["question"],
+                    "solution_paths": interaction["solution_paths"]
+                })
+    
+    # Add most effective perspective lenses based on the identified problems
+    if problem_patterns:
+        # Sort lenses by effectiveness
+        sorted_lenses = sorted(
+            AI_PERSPECTIVE_LENSES.items(), 
+            key=lambda x: x[1]["effectiveness"],
+            reverse=True
+        )
+        
+        # Add top 3 most effective perspective lenses
+        adaptive_knowledge["perspective_lenses"] = [
+            {
+                "name": name,
+                "description": data["description"],
+                "effectiveness": data["effectiveness"]
+            }
+            for name, data in sorted_lenses[:3]
+        ]
+    
+    return adaptive_knowledge
+
+def ask_about_framework(question, enable_learning=True):
     """
     Query AI about our framework with multiple fallback options and enhanced knowledge base integration.
     Uses a combination of available AI systems (Anthropic, OpenAI, X.AI) with graceful fallback between systems.
@@ -1072,20 +1232,42 @@ def ask_about_framework(question):
     routing includes detailed transition methods for each solution, providing smooth evolutionary
     paths through troubleshooting theory.
     
-    This approach creates a system that:
+    With adaptive learning capabilities, the system:
     1. Identifies problems in the user query
     2. Maps these problems to potential solutions across different domains
     3. Provides detailed methods for transitioning from current state to solution state
     4. Creates cohesive evolutionary paths for system development through troubleshooting
+    5. Learns from past interactions to improve future responses
+    6. Adapts perspective lenses based on problem patterns and solution effectiveness
+    7. Evolves its knowledge representation through applied experience
     
     Args:
         question: The user's question about our framework
+        enable_learning: Whether to enable AI learning from this interaction
         
     Returns:
         response: The AI's expert response to the question
     """
-    # Get enhanced context from knowledge base
-    enhanced_context = build_enhanced_context(question)
+    # Identify potential problems in the question
+    problem_patterns = identify_problem_patterns(question)
+    
+    # Build solution paths based on identified problems
+    solution_paths = {}
+    for problem in problem_patterns:
+        if problem in AI_KNOWLEDGE_BASE["problem_solution_routes"]:
+            solution_paths[problem] = AI_KNOWLEDGE_BASE["problem_solution_routes"][problem].get("solutions", [])
+    
+    # Get base relevant knowledge
+    relevant_knowledge = get_relevant_knowledge(question)
+    
+    # Apply adaptive learning to enhance the knowledge if enabled
+    if enable_learning and (AI_INTERACTION_HISTORY or SOLUTION_PATH_MEMORY):
+        adaptive_knowledge = get_adaptive_context(question, relevant_knowledge)
+    else:
+        adaptive_knowledge = relevant_knowledge
+    
+    # Build enhanced context from knowledge base with adaptive learning
+    enhanced_context = build_enhanced_context(question, adaptive_knowledge)
     system_summary = generate_system_summary()
     system_json = json.dumps(system_summary, indent=2)
     
@@ -1137,6 +1319,9 @@ def ask_about_framework(question):
     Symphony Platform, using the enhanced context provided above when relevant.
     """
     
+    # Variable to store the response
+    response_text = None
+    
     # First try with Anthropic (Claude)
     if anthropic_client:
         try:
@@ -1148,13 +1333,13 @@ def ask_about_framework(question):
                     {"role": "user", "content": question}
                 ]
             )
-            return response.content[0].text
+            response_text = response.content[0].text
         except Exception as e:
             print(f"Anthropic analysis failed: {str(e)}")
             # Fall through to next option
     
     # Then try with OpenAI
-    if openai_client:
+    if response_text is None and openai_client:
         try:
             response = openai_client.chat.completions.create(
                 model="gpt-4o", # the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
@@ -1164,13 +1349,13 @@ def ask_about_framework(question):
                 ],
                 max_tokens=1000
             )
-            return response.choices[0].message.content
+            response_text = response.choices[0].message.content
         except Exception as e:
             print(f"OpenAI analysis failed: {str(e)}")
             # Fall through to next option
     
     # Then try with X.AI
-    if xai_client:
+    if response_text is None and xai_client:
         try:
             response = xai_client.chat.completions.create(
                 model="grok-2-1212",
@@ -1180,30 +1365,37 @@ def ask_about_framework(question):
                 ],
                 max_tokens=1000
             )
-            return response.choices[0].message.content
+            response_text = response.choices[0].message.content
         except Exception as e:
             print(f"X.AI analysis failed: {str(e)}")
             # Fall through to fallback
     
     # Fallback to deterministic response
-    return f"""
-    Thank you for your question about: "{question}"
+    if response_text is None:
+        response_text = f"""
+        Thank you for your question about: "{question}"
+        
+        The N·O·D·V·A·R Framework provides a mathematical approach to representing complex multidimensional calculations through both musical and geometric domains.
+        
+        This dual-framework approach gives us several advantages:
+        
+        1. **Cross-domain validation**: Each calculation can be verified in both representations
+        2. **Mathematical efficiency**: Operations can be performed in whichever domain is more efficient
+        3. **Intuitive visualization**: Complex operations become visually understandable in either domain
+        4. **Error correction**: Discrepancies between domains highlight potential calculation errors
+        
+        The matrix transposition between domains ([G] = [T]⁻¹[M] and [M] = [T][G]) creates a formal mathematical bridge that preserves important properties while enabling enhanced analytical capabilities.
+        
+        Tesla nodes (3,6,9) serve as special invariant positions in our system, with properties that remain consistent across transformations. This is why we see 9-fold symmetry patterns appearing consistently in optimal configurations.
+        
+        For more specific information about your particular question, please try again when our AI analysis systems are fully operational.
+        """
     
-    The N·O·D·V·A·R Framework provides a mathematical approach to representing complex multidimensional calculations through both musical and geometric domains.
+    # If learning is enabled, record this interaction
+    if enable_learning:
+        learn_from_interaction(question, response_text, problem_patterns, solution_paths)
     
-    This dual-framework approach gives us several advantages:
-    
-    1. **Cross-domain validation**: Each calculation can be verified in both representations
-    2. **Mathematical efficiency**: Operations can be performed in whichever domain is more efficient
-    3. **Intuitive visualization**: Complex operations become visually understandable in either domain
-    4. **Error correction**: Discrepancies between domains highlight potential calculation errors
-    
-    The matrix transposition between domains ([G] = [T]⁻¹[M] and [M] = [T][G]) creates a formal mathematical bridge that preserves important properties while enabling enhanced analytical capabilities.
-    
-    Tesla nodes (3,6,9) serve as special invariant positions in our system, with properties that remain consistent across transformations. This is why we see 9-fold symmetry patterns appearing consistently in optimal configurations.
-    
-    For more specific information about your particular question, please try again when our AI analysis systems are fully operational.
-    """
+    return response_text
 
 
 def simulate_multidimensional_calculation():
