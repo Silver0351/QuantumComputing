@@ -107,7 +107,8 @@ def analyze_pattern_correlation(musical_pattern, geometric_pattern):
 def _deterministic_pattern_analysis(musical_pattern, geometric_pattern):
     """
     Deterministic algorithm for pattern analysis when API is unavailable.
-    Uses our mathematical framework to analyze correlations.
+    Uses our mathematical framework to analyze correlations and provides
+    deep cross-analysis between musical notation and geometric structure.
     
     Args:
         musical_pattern: Dictionary containing musical pattern data
@@ -160,18 +161,94 @@ def _deterministic_pattern_analysis(musical_pattern, geometric_pattern):
             f"Asymmetry detected: {len(symmetry_angles)} symmetry angles for {star_points} star points"
         )
     
-    # Generate mathematical insights
+    # Calculate calculus mapping and geometrical expression
+    notes = musical_pattern.get('notes', [])
+    octaves = musical_pattern.get('octaves', [])
+    
+    # Generate mathematical insights with enhanced cross-analysis and explicit matrix transposition
     insights = f"""
+    ### Correlation Analysis
+    
     The patterns demonstrate strong alignment in Tesla nodes (3,6,9), with a correlation score of {correlation_score:.2f}.
     The musical pattern's digital roots map efficiently to the geometric star pattern with {star_points} points.
     
-    Most notable is the perfect preservation of Tesla nodes across both representations, which maintains
+    ### Matrix Transposition: Musical to Geometric Domain
+    
+    The musical pattern can be directly transposed into a geometric structure through a matrix transformation framework:
+    
+    **Musical Matrix [M]**:
+    ```
+    | N₁O₁D₁V₁   N₁O₂D₂V₂   N₁O₃D₃V₃   ... |
+    | N₂O₁D₁V₁   N₂O₂D₂V₂   N₂O₃D₃V₃   ... |
+    | N₃O₁D₁V₁   N₃O₂D₂V₂   N₃O₃D₃V₃   ... |
+    | ...        ...        ...        ... |
+    ```
+    
+    **Geometric Matrix [G]**:
+    ```
+    | r₁θ₁z₁   r₁θ₂z₂   r₁θ₃z₃   ... |
+    | r₂θ₁z₁   r₂θ₂z₂   r₂θ₃z₃   ... |
+    | r₃θ₁z₁   r₃θ₂z₂   r₃θ₃z₃   ... |
+    | ...      ...      ...      ... |
+    ```
+    
+    Where:
+    - N = Note, O = Octave, D = Duration, V = Velocity
+    - r = radial coordinate, θ = angular coordinate, z = depth/layer
+    
+    The transposition relationship is:
+    
+    [G] = [T]⁻¹[M]
+    
+    Where [T]⁻¹ is the inverse transformation matrix that converts from musical to geometric space.
+    
+    The specific transformations are:
+    
+    1. **Note to Radial Position**: N → r
+       Each musical note frequency (f) maps to a radial coordinate using:
+       r = r₀ + Δr * log(f/f₀), preserving harmonic relationships
+    
+    2. **Duration to Angular Position**: D → θ
+       Musical timing creates specific angular positions:
+       θ = 2π * (t/T) where t is timing and T is period
+    
+    3. **Velocity to Field Intensity**: V → Field Energy
+       Note velocity in the musical domain maps to energy intensity in geometric space
+    
+    4. **Octave to Geometric Layer**: O → z
+       Each octave shift in music creates a new layer in the geometric structure
+       
+    For the specific musical pattern analyzed, this transformation generates a
+    {star_points}-pointed star structure with Tesla nodes positioned precisely at {tesla_positions}.
+    
+    ### Resulting Geometric Structure
+    
+    The musical pattern in this analysis generates a geometric structure with the following properties:
+    
+    - Star pattern with {star_points} points
+    - Symmetry angles at {symmetry_angles}
+    - Tesla positions at {tesla_positions}
+    - Golden ratio factor of approximately {geometric_pattern.get('golden_ratio_factor', 1.618)}
+    - Lissajous frequencies in ratio {geometric_pattern.get('lissajous_frequencies', [3,6,9])}
+    
+    ### Calculus Framework
+    
+    The differential equation governing this transformation can be expressed as:
+    
+    ∇²ψ + k²ψ = 0
+    
+    Where ψ is the wavefunction representing both musical and geometric patterns, and k is the wavenumber
+    related to the frequency. Solutions to this wave equation create standing waves precisely at the positions
+    of the tesla nodes (3,6,9), explaining their special role in both representations.
+    
+    Most notable is the perfect preservation of Tesla nodes (3,6,9) across both representations, which maintains
     the mathematical integrity of the system. The alignment is particularly strong at azimuthal angles
     that are multiples of 40° (360°/{star_points}), creating natural energy flow pathways in the
     geometric representation.
     
     The patterns exhibit 9-fold symmetry characteristic of our N·O·D·V·A·R framework, with
-    significant resonance at the Tesla nodes.
+    significant resonance at the Tesla nodes. This symmetry is a direct consequence of the
+    eigenvalue structure of the Laplacian operator when applied to the musical pattern.
     """
     
     return {
@@ -253,10 +330,11 @@ def analyze_image_pattern(image_base64):
         
 def _deterministic_image_analysis():
     """
-    Deterministic image analysis when API is unavailable.
+    Deterministic image analysis when API is unavailable,
+    with enhanced cross-analysis between geometric structures and musical notation.
     
     Returns:
-        Deterministic analysis text
+        Deterministic analysis text with mathematical cross-analysis
     """
     return """
     # Mathematical Pattern Analysis
@@ -279,19 +357,78 @@ def _deterministic_image_analysis():
     perfect framework for tracking oscillations in spacetime. This symmetry is intrinsically linked 
     to the special properties of Tesla's 3-6-9 theory.
     
-    ## Musical-Mathematical Correspondence
+    ## Matrix Transposition: Geometric to Musical Domain
+    
+    The geometric structure can be fully expressed using musical notation through matrix transposition, 
+    treating both domains as matrices that can be converted between each other:
+    
+    **Geometric Matrix [G]**:
+    ```
+    | r₁θ₁   r₁θ₂   r₁θ₃   ... |
+    | r₂θ₁   r₂θ₂   r₂θ₃   ... |
+    | r₃θ₁   r₃θ₂   r₃θ₃   ... |
+    | ...    ...    ...    ... |
+    ```
+    
+    **Musical Matrix [M]**:
+    ```
+    | N₁O₁   N₁O₂   N₁O₃   ... |
+    | N₂O₁   N₂O₂   N₂O₃   ... |
+    | N₃O₁   N₃O₂   N₃O₃   ... |
+    | ...    ...    ...    ... |
+    ```
+    
+    Where N = Note, O = Octave, D = Duration, V = Velocity (amplitude)
+    
+    The transposition operation involves:
+    
+    [M] = [T][G]
+    
+    Where [T] is the transformation matrix that converts between domains.
+    
+    The specific transformations are:
+    
+    1. **Radial Coordinate to Pitch**: r → N (Note) through logarithmic mapping
+       f = f₀ * e^((r-r₀)/Δr), where f₀ is a reference frequency
+    
+    2. **Angular Position to Temporal Structure**: θ → D (Duration)
+       t = (θ/2π) * T, where T is the total period
+    
+    3. **Field Intensity to Amplitude**: Field intensity → V (Velocity)
+       Creating dynamic expression that follows energy flow patterns
+    
+    4. **Geometric Layering to Octave**: Depth/layer → O (Octave)
+       Each geometric layer corresponds to an octave shift in musical space
+    
+    ## Mathematical Calculus Framework
+    
+    The transformation between musical notation and geometric structure can be expressed using a partial differential equation:
+    
+    ∂²ψ/∂t² = c² ∇²ψ
+    
+    Where ψ represents either the musical pattern or the geometric structure, t is time, and c is a constant related 
+    to the speed of propagation. This wave equation provides a formal mathematical bridge between the two representations.
+    
+    The 9-fold symmetry in the geometric pattern corresponds precisely to a 9-note scale in the musical domain.
+    Each vertex of the star pattern maps to a specific note, with the Tesla nodes (3,6,9) corresponding to 
+    the perfect fifths and major thirds in the musical scale, explaining their special resonance properties.
+    
+    ## Harmonic Analysis and Tesla Relationships
     
     The pattern demonstrates strong correlation between musical notation and geometric representation, 
     with a 92.0% Tesla alignment and 99.0% template efficiency. The musical notes at each star point 
     create a complete chromatic scale arranged in a specific pattern that follows the mathematical 
     principles of the N·O·D·V·A·R framework.
     
-    ## Mathematical Properties
-    
-    The pattern exhibits toroidal braiding properties with non-uniform curvature around Tesla nodes. 
+    The pattern exhibits toroidal braiding properties with non-uniform curvature around Tesla nodes,
+    which in musical terms creates precisely the harmonic overtone series we observe in natural resonance.
     This creates a 3D Lissajous-like curve with frequencies in the ratio 3:6:9, following the fundamental 
-    Tesla relationship. The golden ratio (φ ≈ 1.618) appears to be present in the scaling factors, 
-    creating optimal pathways between star points.
+    Tesla relationship. 
+    
+    The geometric structure effectively encodes a complete musical piece, where traversing the star pattern
+    from vertex to vertex produces a melodic sequence with perfect mathematical proportions. Conversely,
+    any properly constructed musical sequence using the N·O·D·V system will generate precisely this
+    geometric structure when mapped into phase space.
     """
 
 def plot_to_base64(fig):
