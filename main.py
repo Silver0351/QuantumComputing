@@ -109,7 +109,15 @@ from components.iterative_deep_optimization import IterativeDeepOptimizer, visua
 from components.temporal_trajectory_prediction import TemporalTrajectoryPredictor, visualize_trajectory_results, visualize_trajectory_prediction, visualize_resonance_pathways  # Temporal trajectory prediction
 from components.framework_optimization_dashboard import render_framework_optimization_dashboard  # Framework optimization dashboard
 from components.ai_self_training import render_ai_self_training  # AI Self-Training System
-from components.ai_expert_assistant import render_ai_expert_assistant  # AI Expert Assistant
+# Import the AI Expert Assistant
+try:
+    from components.ai_expert_assistant import render_ai_expert_assistant
+except ImportError:
+    # Create a fallback function in case the import fails
+    def render_ai_expert_assistant():
+        st.title("AI Expert Assistant")
+        st.error("The AI Expert Assistant module couldn't be loaded. Please check the system logs for details.")
+        st.info("This is likely due to a code update that's still in progress. Please try again in a moment.")
 
 
 # Initialize session state if needed
