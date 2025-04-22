@@ -12,6 +12,7 @@ st.set_page_config(
 from components.musical_calculus_systems import render_musical_calculus_systems
 from components.logarithmic_fractal_gradient import render_logarithmic_fractal_gradient
 from components.xai_pattern_analysis import render_xai_pattern_analysis
+from components.unified_ai_analysis import render_unified_ai_analysis
 
 from components.bloch_visualizer import render_quantum_states_section 
 # Temporarily commented out due to import issues
@@ -869,7 +870,11 @@ def main():
             st.session_state.active_tab = "XAI Pattern Analysis"
             st.sidebar.info("AI-powered mathematical pattern validation")
             
-        if st.sidebar.button("44. 🎵 Quantum Topology Matrix", key="nav_quantum_topology"):
+        if st.sidebar.button("45. 🧠 Unified AI Analysis", key="nav_unified_ai"):
+            st.session_state.active_tab = "Unified AI Analysis"
+            st.sidebar.info("Comprehensive AI analysis of our mathematical framework")
+            
+        if st.sidebar.button("46. 🎵 Quantum Topology Matrix", key="nav_quantum_topology"):
             st.session_state.active_tab = "Quantum Topology Matrix"
             st.sidebar.info("Majorana fermions in quantum computing")
             
@@ -1261,6 +1266,10 @@ def main():
         elif st.session_state.active_tab == "XAI Pattern Analysis":
             # Render the XAI Pattern Analysis tab
             render_xai_pattern_analysis()
+            
+        elif st.session_state.active_tab == "Unified AI Analysis":
+            # Render the Unified AI Analysis tab
+            render_unified_ai_analysis()
             
         elif st.session_state.active_tab == "Framework Optimization":
             # Render the Framework Optimization Dashboard
