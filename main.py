@@ -580,6 +580,12 @@ def main():
                 
             if st.sidebar.button("🤖 AI Expert Assistant", key="nav_ai_expert_secondary", use_container_width=True):
                 st.session_state.active_tab = "AI Expert Assistant"
+                
+            if st.sidebar.button("🔗 Citation Network", key="nav_citation_network", use_container_width=True):
+                st.session_state.active_tab = "Citation Network"
+                
+            if st.sidebar.button("📊 Learning Insights", key="nav_learning_insights", use_container_width=True):
+                st.session_state.active_tab = "Learning Insights"
         
         # Version information and credits
         st.sidebar.markdown("---")
@@ -600,7 +606,25 @@ def main():
             render_ai_expert_assistant()
             
         elif st.session_state.active_tab == "Learning Insights":
-            render_learning_insights()
+            from components.learning_insights import render_learning_insights
+            try:
+                render_learning_insights()
+            except Exception as e:
+                st.warning(f"Learning Insights component is not available: {str(e)}")
+        
+        elif st.session_state.active_tab == "Citation Network":
+            from components.citation_network import render_citation_network
+            try:
+                render_citation_network()
+            except Exception as e:
+                st.warning(f"Citation Network component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Binary/Morse Indexer":
+            from components.binary_morse_indexer import render_binary_morse_indexer
+            try:
+                render_binary_morse_indexer()
+            except Exception as e:
+                st.warning(f"Binary/Morse Indexer component is not available: {str(e)}")
             
         # Additional tabs handlers - all tabs from original implementation
         # BASIC COMPONENTS
