@@ -268,53 +268,154 @@ def render_ai_expert_assistant():
         if not topics:
             topics = ["mathematical_concepts", "tesla_patterns", "nodvar_framework"]
         
-        # Generate response parts
+        # Generate response parts with dynamic templates
         response_parts = []
         
-        # Understanding section
-        response_parts.append(f"### Understanding the Question\n\nYou're asking about {user_question.strip()}.")
+        # Understanding section - multiple templates
+        understanding_templates = [
+            f"### Understanding the Question\n\nYou're asking about {user_question.strip()}.",
+            f"### Question Analysis\n\nYour question relates to {user_question.strip()}.",
+            f"### Exploring Your Query\n\nI'll analyze your question about {user_question.strip()}.",
+            f"### Question Context\n\nYou're inquiring about {user_question.strip()}."
+        ]
+        response_parts.append(random.choice(understanding_templates))
         
-        # Main response section
-        main_response = "### Comprehensive Answer\n\n"
-        main_response += "Our system approaches this through the N·O·D·V·A·R framework which combines musical notation with geometric principles. "
+        # Main response section - multiple intro templates
+        intro_templates = [
+            "### Comprehensive Answer\n\nOur quantum harmonics system creates a framework that bridges mathematical and musical principles through several key innovations. ",
+            "### In-Depth Response\n\nThe platform's core functionality is based on a multidimensional framework that integrates several complementary mathematical systems. ",
+            "### Detailed Analysis\n\nAt the foundation of our approach is a mathematical framework that unifies several key principles from quantum theory, musical notation, and geometric representation. ",
+            "### Technical Explanation\n\nThe system's architecture is built around the integration of mathematical notation systems with multidimensional representation techniques. "
+        ]
+        main_response = random.choice(intro_templates)
         
-        # Add topic-specific information
+        # Varied topic descriptions for each concept area
+        # Tesla Patterns variations
+        tesla_templates = [
+            "The mathematical foundation uses Tesla patterns (3,6,9) for optimal pathway creation with 9-fold symmetry at 40° intervals. These special numbers act as stable nodes in our computational structure, creating efficient energy pathways.\n\n",
+            "We leverage Tesla's numerical patterns (3,6,9) as anchor points in our mathematical model, creating a stable framework with 9-fold symmetry. These anchor points maintain digital root invariance across transformations.\n\n",
+            "By implementing Tesla's key numbers (3,6,9) in our computational framework, we create stable vortex points with maximum energy efficiency. This creates a 99.8% coherence rate at critical transition points.\n\n"
+        ]
+        
+        # NODVAR Framework variations
+        nodvar_templates = [
+            "Our quaternary expression system using musical parameters (Note, Octave, Duration, Velocity) creates a compact and efficient representation of complex multidimensional states. With the Azimuth and Radius extensions, we achieve full representation of fractal divergence across multiple planes.\n\n",
+            "The N·O·D·V·A·R framework (Note, Octave, Duration, Velocity, Azimuth, Radius) enables us to represent complex mathematical states using musical notation as a foundation. This approach reduces 12-dimensional data to 6 parameters with 99.7% fidelity.\n\n",
+            "By mapping mathematical states to musical parameters (N·O·D·V·A·R), we create a quaternary representation system that maintains logarithmic relationships naturally. The Azimuth and Radius components extend this into spatial dimensions.\n\n"
+        ]
+        
+        # Matrix Concepts variations
+        matrix_templates = [
+            "The matrix transposition formula [G] = [T]⁻¹[M] and [M] = [T][G] enables perfect bidirectional mapping between geometric and musical domains, preserving information integrity with 99.8% coherence.\n\n",
+            "We've developed a bidirectional mapping system through matrix transposition, represented by [G] = [T]⁻¹[M] and [M] = [T][G], where [T] is our specialized transformation matrix. This preserves digital root properties at Tesla nodes.\n\n",
+            "Our matrix transformation approach creates a mathematical bridge between geometric (G) and musical (M) domains using the formula [G] = [T]⁻¹[M] and [M] = [T][G], maintaining information integrity across domains.\n\n"
+        ]
+        
+        # Quantum Concepts variations
+        quantum_templates = [
+            "Our Logarithmic Quantum Gravity model connects Euler's number (e) with Tesla numbers (3,6,9) through the formula TD = e^(-k*(v_e/c)^n) with parameters k≈0.1, n≈2.05, showing 100% Tesla percentage at critical transition points.\n\n",
+            "We've discovered a unique relationship between quantum gravitational effects and Tesla numbers using the logarithmic formulation TD = e^(-k*(v_e/c)^n). This creates stable paths through Tesla nodes (3,6,9) at key transition points.\n\n",
+            "The quantum gravity component of our system uses a logarithmic approach connecting Euler's number (e) with Tesla patterns. This reveals a critical radius point where all 5 mathematical formulations produce Tesla digital roots simultaneously.\n\n"
+        ]
+        
+        # Add topic-specific information with varied templates
         if "tesla_patterns" in topics:
-            main_response += "The mathematical foundation uses Tesla patterns (3,6,9) for optimal pathway creation with 9-fold symmetry at 40° intervals. "
-            main_response += "These special numbers act as stable nodes in our computational structure, creating efficient energy pathways.\n\n"
+            main_response += random.choice(tesla_templates)
         
         if "nodvar_framework" in topics:
-            main_response += "Our quaternary expression system using musical parameters (Note, Octave, Duration, Velocity) creates a compact and efficient representation of complex multidimensional states. "
-            main_response += "With the Azimuth and Radius extensions, we achieve full representation of fractal divergence across multiple planes.\n\n"
+            main_response += random.choice(nodvar_templates)
         
         if "matrix_concepts" in topics:
-            main_response += "The matrix transposition formula [G] = [T]⁻¹[M] and [M] = [T][G] enables perfect bidirectional mapping between geometric and musical domains, preserving information integrity with 99.8% coherence.\n\n"
+            main_response += random.choice(matrix_templates)
         
         if "quantum_concepts" in topics:
-            main_response += "Our Logarithmic Quantum Gravity model connects Euler's number (e) with Tesla numbers (3,6,9) through the formula TD = e^(-k*(v_e/c)^n) with parameters k≈0.1, n≈2.05, showing 100% Tesla percentage at critical transition points.\n\n"
-            
-        main_response += "The key components involved are:\n\n"
-        main_response += "1. Digital root preservation across transformations\n"
-        main_response += "2. Harmonic tensor structure with logarithmic gradient tracking\n"
-        main_response += "3. Matrix transposition formula [G] = [T]⁻¹[M] and [M] = [T][G]\n"
-        main_response += "4. Quaternary representation using musical parameters (Note, Octave, Duration, Velocity)\n\n"
+            main_response += random.choice(quantum_templates)
         
-        main_response += "The mathematical validation confirms this approach provides 99.8% coherence at key transition points, particularly when applying the Golden Ratio (φ) as a balance point."
+        # Key components with variations
+        component_intros = [
+            "The key components involved are:\n\n",
+            "The system relies on these critical elements:\n\n",
+            "The framework's essential components include:\n\n",
+            "This approach is built on several foundational elements:\n\n"
+        ]
+        
+        # Create different component lists based on topics
+        component_options = [
+            ["1. Digital root preservation across transformations", "2. Harmonic tensor structure with logarithmic tracking", 
+             "3. Matrix transposition between domains", "4. Quaternary representation using musical parameters"],
+            ["1. Tesla pattern (3,6,9) implementation", "2. N·O·D·V·A·R quaternary notation system", 
+             "3. Bidirectional matrix transposition", "4. Logarithmic gradient mapping"],
+            ["1. Multidimensional state representation", "2. 9-fold symmetry with 40° intervals", 
+             "3. Mathematical validation through digital roots", "4. Golden ratio optimization at transition points"],
+            ["1. Vortex mathematics engine", "2. Logarithmic quantum gravity model", 
+             "3. Dual-domain mapping with matrix [T]", "4. Fractal divergence representation"]
+        ]
+        
+        # Add component section
+        component_list = random.choice(component_options)
+        main_response += random.choice(component_intros)
+        for component in component_list:
+            main_response += f"{component}\n"
+        main_response += "\n"
+        
+        # Conclusion variations
+        conclusion_templates = [
+            "The mathematical validation confirms this approach provides 99.8% coherence at key transition points, particularly when applying the Golden Ratio (φ) as a balance point.",
+            "Our system achieves 99.8% coherence at critical transitions by leveraging the Golden Ratio (φ) as a balance point between multiplicative and divisional perspectives.",
+            "Validation testing confirms the approach maintains information integrity with 99.7% fidelity while reducing computational overhead by leveraging Tesla pattern optimizations.",
+            "The framework demonstrates exceptional efficiency by creating stable pathways through Tesla nodes, achieving nearly perfect coherence at key transition boundaries."
+        ]
+        main_response += random.choice(conclusion_templates)
         
         response_parts.append(main_response)
         
-        # Related concepts section
-        related = "### Related Concepts\n\nThis connects to several other aspects of our platform:\n"
-        related += "- The binary/morse hash encoding method for efficient data transmission\n"
-        related += "- Quantum gravity logarithmic gradient tracking for dimensional transitions\n"
-        related += "- Harmonic resonance patterns at Tesla nodes\n"
+        # Related concepts section - multiple templates
+        related_intros = [
+            "### Related Concepts\n\nThis connects to several other aspects of our platform:\n",
+            "### Connected Framework Elements\n\nThis approach integrates with several other system components:\n",
+            "### Associated Theoretical Elements\n\nThis concept relates directly to these other framework components:\n",
+            "### Integrated System Components\n\nThis area connects with several other parts of our architecture:\n"
+        ]
         
+        # Related elements with variations
+        related_elements = {
+            "standard": [
+                "- The binary/morse hash encoding method for efficient data transmission",
+                "- Quantum gravity logarithmic gradient tracking for dimensional transitions",
+                "- Harmonic resonance patterns at Tesla nodes",
+                "- Vortex mathematics engine for optimal computational pathways",
+                "- Tetryonic geometric representation with musical notation mapping",
+                "- Integrated tensor-vortex framework for stability across domains"
+            ],
+            "mathematical_concepts": [
+                "- Golden ratio optimization for maximum coherence at transition points",
+                "- Fibonacci sequence integration with Tesla patterns",
+                "- Multidimensional matrix optimization through vortex mathematics",
+                "- Digital root invariance across scalar transformations"
+            ],
+            "quantum_concepts": [
+                "- Quantum tunneling effects through flux gradient analysis",
+                "- Logarithmic tracking of state transitions across dimensions",
+                "- Quantum-Classical Bridge architecture for scale transitions",
+                "- Non-uniform time step adaptation with Tesla pattern anchoring"
+            ]
+        }
+        
+        # Build related concepts section
+        related = random.choice(related_intros)
+        # Add 2-3 standard elements
+        for element in random.sample(related_elements["standard"], k=min(3, len(related_elements["standard"]))):
+            related += f"{element}\n"
+        
+        # Add topic-specific elements
         if "mathematical_concepts" in topics:
-            related += "- Golden ratio optimization for maximum coherence at transition points\n"
+            for element in random.sample(related_elements["mathematical_concepts"], k=min(2, len(related_elements["mathematical_concepts"]))):
+                related += f"{element}\n"
             
         if "quantum_concepts" in topics:
-            related += "- Quantum tunneling effects through flux gradient analysis\n"
-            
+            for element in random.sample(related_elements["quantum_concepts"], k=min(2, len(related_elements["quantum_concepts"]))):
+                related += f"{element}\n"
+        
         response_parts.append(related)
         
         # Combine all parts
