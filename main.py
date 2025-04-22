@@ -124,6 +124,11 @@ if 'training_strategy' not in st.session_state:
 if 'use_api_for_training' not in st.session_state:
     # Enable API usage for validation
     st.session_state.use_api_for_training = True
+    
+# Initialize AI Self-Trainer if not already initialized
+if 'ai_self_trainer' not in st.session_state:
+    from components.ai_self_training import AISelfTrainer
+    st.session_state.ai_self_trainer = AISelfTrainer()
 
 def render_home():
     """Render enhanced home tab content"""
