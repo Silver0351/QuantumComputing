@@ -238,28 +238,6 @@ class BinaryMorseIndex:
         
         return matches
     
-    def get_pattern_similarities(self, component):
-        """
-        Find components with similar patterns to the given component
-        
-        Args:
-            component: Component name
-            
-        Returns:
-            similarities: List of similar components with similarity scores
-        """
-        if component not in self.binary_patterns:
-            return []
-        
-        target_binary = self.binary_patterns[component]
-        target_morse = self.morse_patterns[component]
-        
-        similarities = []
-        
-        for other_component, binary_pattern in self.binary_patterns.items():
-            if other_component == component:
-                continue
-        
     def _query_to_binary(self, query):
         """
         Convert a query to a binary pattern for matching
