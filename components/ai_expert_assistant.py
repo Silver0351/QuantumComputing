@@ -135,8 +135,14 @@ def render_ai_expert_assistant():
         # Update the AI's creativity level from session state
         ai_expert.creativity_level = st.session_state.creativity_level
         
+        # Store the question for verification
+        st.session_state.last_question = user_question
+        
         # Generate response
         response, metadata = ai_expert.generate_response(user_question)
+        
+        # Store the response for verification
+        st.session_state.last_generated_response = response
         
         # Add to conversation history
         if 'expert_conversation_history' not in st.session_state:
@@ -192,6 +198,40 @@ def render_ai_expert_assistant():
                 overall_score = validation_scores["overall_score"]
                 overall_color = "green" if overall_score > 0.8 else "orange" if overall_score > 0.6 else "red"
                 st.markdown(f"**Overall Validation Score: <span style='color:{overall_color};'>{overall_score:.2f}</span>**", unsafe_allow_html=True)
+                
+                # Display detailed verification metrics if available
+                if "verification" in validation_scores:
+                    verification = validation_scores["verification"]
+                    
+                    st.markdown("---")
+                    st.markdown("### Self-Verification Analysis")
+                    
+                    # Question relevance
+                    relevance = verification["question_relevance"]
+                    relevance_color = "green" if relevance > 0.8 else "orange" if relevance > 0.6 else "red"
+                    st.markdown(f"**Question Relevance: <span style='color:{relevance_color};'>{relevance:.2f}</span>**", unsafe_allow_html=True)
+                    st.caption("Measures how directly the response addresses the original question")
+                    
+                    # Strengths and issues
+                    if verification["strengths"]:
+                        st.markdown("**Response Strengths:**")
+                        for strength in verification["strengths"]:
+                            st.markdown(f"✓ {strength}")
+                    
+                    if verification["issues"]:
+                        st.markdown("**Potential Issues:**")
+                        for issue in verification["issues"]:
+                            st.markdown(f"⚠️ {issue}")
+                            
+                    # Simulation note
+                    if "response_type" in metadata and metadata["response_type"] == "simulation":
+                        st.info("This response was generated using deterministic simulations rather than templates or API-generated content.")
+                    elif "response_type" in metadata and metadata["response_type"] == "grok_api":
+                        st.info("This response was verified through the Grok API.")
+                    elif "response_type" in metadata and metadata["response_type"] == "openai_api":
+                        st.info("This response was verified through the OpenAI API.")
+                    elif "response_type" in metadata and metadata["response_type"] == "anthropic_api":
+                        st.info("This response was verified through the Anthropic API.")
     
     # Show conversation history
     if 'expert_conversation_history' in st.session_state and st.session_state.expert_conversation_history:

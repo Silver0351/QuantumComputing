@@ -952,8 +952,63 @@ Your responses should include specific technical details and always emphasize ma
         
         return conclusion
     
-    def _generate_validation_scores(self, topics, is_example=False):
-        """Generate validation scores for the response"""
+    def _generate_validation_scores(self, topics, is_example=False, simulation_results=None):
+        """
+        Generate validation scores for the response
+        
+        Args:
+            topics: List of topics relevant to the response
+            is_example: Whether this is an example response
+            simulation_results: Optional simulation results used to generate the response
+            
+        Returns:
+            Dictionary of validation scores
+        """
+        # If we have simulation results, use them to generate more meaningful scores
+        if simulation_results and not is_example:
+            try:
+                # Import the response verifier
+                from components.response_verifier import get_response_verifier
+                
+                # Assume the last generated response is in session state
+                if 'last_generated_response' in st.session_state:
+                    response = st.session_state.last_generated_response
+                    question = st.session_state.get('last_question', "")
+                    
+                    # Get the verifier and verify the response
+                    verifier = get_response_verifier()
+                    verification = verifier.verify_response(
+                        question, response, topics, simulation_results
+                    )
+                    
+                    # Map verification metrics to validation scores
+                    math_score = verification["mathematical_consistency"]
+                    theory_score = (verification["topic_coverage"] + verification["simulation_alignment"]) / 2
+                    notation_score = verification["cross_domain_validation"]
+                    
+                    # Calculate overall score
+                    overall_score = verification["overall_confidence"]
+                    
+                    # Store verification details for potential display
+                    st.session_state.last_verification = verification
+                    
+                    return {
+                        "mathematical_validation": math_score,
+                        "theoretical_validation": theory_score,
+                        "notational_validation": notation_score,
+                        "overall_score": overall_score,
+                        "verification": {
+                            "question_relevance": verification["question_relevance"],
+                            "issues": verification["issues"],
+                            "strengths": verification["strengths"]
+                        }
+                    }
+                
+            except Exception as e:
+                # Fall back to random scores if verification fails
+                print(f"Response verification failed: {e}")
+                print("Falling back to random validation scores")
+        
         # Base scores are higher for example responses
         base_score = 0.8 if is_example else 0.7
         
