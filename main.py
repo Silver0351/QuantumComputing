@@ -1,5 +1,7 @@
 """Main application entry point with consolidated layout"""
 import streamlit as st
+import time
+import random
 
 # Must be first Streamlit command
 st.set_page_config(
