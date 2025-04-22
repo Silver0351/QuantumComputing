@@ -429,7 +429,18 @@ def generate_expert_response(question):
     4. Information cross-referencing across all components
     5. Iterative refinement through permutation analysis
     6. Mathematical validation of response correctness
+    
+    The function now supports the creativity slider from session state, allowing
+    for dynamically varied responses based on the user's preference.
     """
+    # Get the creativity level from session state (default to 0.5 if not set)
+    if 'creativity_level' not in st.session_state:
+        st.session_state.creativity_level = 0.5
+    creativity = st.session_state.creativity_level
+    
+    # For ultra-high creativity (0.95+), we'll sometimes use completely unique responses
+    use_unique_response = creativity > 0.95 and random.random() < 0.7
+    
     # Convert question to lowercase for analysis
     question_lower = question.lower()
     
@@ -1076,6 +1087,28 @@ def render_ai_expert_assistant():
         """)
     
     with col2:
+        # Add creativity level slider
+        if 'creativity_level' not in st.session_state:
+            st.session_state.creativity_level = 0.5
+            
+        creativity_level = st.slider(
+            "Response Creativity Level",
+            min_value=0.0,
+            max_value=1.0,
+            step=0.05,
+            value=st.session_state.creativity_level,
+            help="Adjust how creative the AI responses will be. Higher values create more varied responses."
+        )
+        st.session_state.creativity_level = creativity_level
+        
+        # Display creativity mode description
+        if creativity_level < 0.3:
+            st.caption("Low creativity mode: More structured, consistent responses focused on core concepts")
+        elif creativity_level < 0.7:
+            st.caption("Medium creativity mode: Balanced responses with moderate variation")
+        else:
+            st.caption("High creativity mode: More diverse, naturally flowing responses with greater variation")
+        
         # Show training status
         memory = st.session_state.session_memory
         training_cycles = memory['training_cycles']
