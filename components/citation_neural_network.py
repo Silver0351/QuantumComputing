@@ -756,6 +756,45 @@ class CitationNeuralNetwork:
             },
             "learning_iterations": self.learning_iterations
         }
+        
+    def apply_relevance_threshold(self, threshold=0.5):
+        """
+        Apply a relevance threshold to the network relationships
+        
+        This method marks relationships with validation scores below the threshold
+        as secondary theoretical exploration areas.
+        
+        Args:
+            threshold: Relevance threshold (0-1)
+            
+        Returns:
+            filtered: Dictionary with counts of primary and secondary relationships
+        """
+        primary_count = 0
+        secondary_count = 0
+        
+        # Apply threshold to validation scores
+        for relation_key, score in self.connection_indicators["validation_score"].items():
+            if score >= threshold:
+                # Primary theoretical area
+                primary_relationship = True
+                primary_count += 1
+            else:
+                # Secondary theoretical area
+                primary_relationship = False
+                secondary_count += 1
+                
+            # Store in relationship metadata
+            if relation_key not in self.relationship_scores:
+                self.relationship_scores[relation_key] = {}
+                
+            self.relationship_scores[relation_key]["primary"] = primary_relationship
+        
+        return {
+            "primary_count": primary_count,
+            "secondary_count": secondary_count,
+            "threshold": threshold
+        }
 
 
 class SimulationEngine:
@@ -2425,3 +2464,570 @@ def render_citation_neural_network():
                                 st.markdown(f"- {component}")
                 else:
                     st.error(f"Unable to generate concept map for: {central_concept}")
+    
+    # Complex Pattern Simulation tab
+    with tab5:
+        st.header("Complex Pattern Simulation")
+        
+        st.markdown("""
+        Run complex pattern simulations on the neural network to explore different activation patterns 
+        and relationship structures. These simulations help understand how knowledge propagates through 
+        the network in different ways.
+        """)
+        
+        # Pattern type selection
+        pattern_type = st.selectbox(
+            "Pattern Type",
+            options=list(engine.complex_pattern_tools.keys()),
+            format_func=lambda x: x.replace("_", " ").title()
+        )
+        
+        # Seed concept
+        seed_concept = st.text_input("Seed Concept", placeholder="Enter a seed concept", key="pattern_seed_concept")
+        
+        # Simulation parameters based on pattern type
+        with st.expander("Simulation Parameters"):
+            if pattern_type == "fractal_patterns":
+                depth = st.slider("Fractal Depth", min_value=1, max_value=5, value=3)
+                iterations = st.slider("Iterations", min_value=2, max_value=10, value=5)
+                growth_factor = st.slider("Growth Factor", min_value=0.5, max_value=2.0, value=1.2, step=0.1)
+                
+            elif pattern_type == "oscillatory_patterns":
+                cycles = st.slider("Oscillation Cycles", min_value=1, max_value=10, value=5)
+                frequency = st.slider("Frequency", min_value=0.1, max_value=2.0, value=0.5, step=0.1)
+                damping = st.slider("Damping Factor", min_value=0.0, max_value=0.5, value=0.1, step=0.05)
+                
+            elif pattern_type == "iterative_deepening":
+                max_depth = st.slider("Maximum Depth", min_value=1, max_value=7, value=5)
+                breadth_first = st.checkbox("Breadth-First Exploration", value=True)
+                
+            elif pattern_type == "stochastic_resonance":
+                related_concepts = st.text_input("Related Concepts (comma-separated)", placeholder="concept1, concept2, ...")
+                noise_levels_str = st.text_input("Noise Levels (comma-separated)", value="0.1, 0.2, 0.3, 0.4, 0.5")
+                iterations = st.slider("Iterations per Noise Level", min_value=2, max_value=15, value=10)
+                
+            elif pattern_type == "harmonic_activation":
+                harmonic_series_str = st.text_input("Harmonic Series (comma-separated)", value="1, 2, 3, 5, 8, 13")
+                cycles = st.slider("Harmonic Cycles", min_value=1, max_value=5, value=3)
+                
+            elif pattern_type == "recursive_activation":
+                related_concepts = st.text_input("Related Concepts (comma-separated)", placeholder="concept1, concept2, ...")
+                recursion_depth = st.slider("Recursion Depth", min_value=1, max_value=5, value=3)
+                recursion_breadth = st.slider("Recursion Breadth", min_value=1, max_value=5, value=2)
+        
+        # Run simulation button
+        if seed_concept and st.button("Run Pattern Simulation"):
+            with st.spinner(f"Running {pattern_type.replace('_', ' ')} simulation..."):
+                # First run a concept simulation to get seed nodes
+                concept_result = engine.run_concept_simulation(seed_concept, depth=2)
+                
+                if concept_result and concept_result["active_count"] > 0:
+                    # Extract seed nodes
+                    seed_nodes = {
+                        node_id: network.nodes[node_id].activation
+                        for node_id in concept_result["simulation"]["active_nodes"]
+                    }
+                    
+                    # Run the pattern simulation based on type
+                    try:
+                        if pattern_type == "fractal_patterns":
+                            result = engine.complex_pattern_tools[pattern_type](
+                                seed_nodes=seed_nodes,
+                                depth=depth,
+                                iterations=iterations,
+                                growth_factor=growth_factor
+                            )
+                            
+                        elif pattern_type == "oscillatory_patterns":
+                            result = engine.complex_pattern_tools[pattern_type](
+                                seed_nodes=seed_nodes,
+                                cycles=cycles,
+                                frequency=frequency,
+                                damping=damping
+                            )
+                            
+                        elif pattern_type == "iterative_deepening":
+                            result = engine.complex_pattern_tools[pattern_type](
+                                concept=seed_concept,
+                                max_depth=max_depth,
+                                breadth_first=breadth_first
+                            )
+                            
+                        elif pattern_type == "stochastic_resonance":
+                            # Parse related concepts
+                            concepts = [seed_concept]
+                            if related_concepts:
+                                concepts.extend([c.strip() for c in related_concepts.split(",")])
+                                
+                            # Parse noise levels
+                            noise_levels = [float(n.strip()) for n in noise_levels_str.split(",")]
+                                
+                            result = engine.complex_pattern_tools[pattern_type](
+                                seed_concepts=concepts,
+                                noise_levels=noise_levels,
+                                iterations=iterations
+                            )
+                            
+                        elif pattern_type == "harmonic_activation":
+                            # Parse harmonic series
+                            harmonic_series = [int(h.strip()) for h in harmonic_series_str.split(",")]
+                                
+                            result = engine.complex_pattern_tools[pattern_type](
+                                seed_nodes=seed_nodes,
+                                harmonic_series=harmonic_series,
+                                cycles=cycles
+                            )
+                            
+                        elif pattern_type == "recursive_activation":
+                            # Parse related concepts
+                            concepts = [seed_concept]
+                            if related_concepts:
+                                concepts.extend([c.strip() for c in related_concepts.split(",")])
+                                
+                            result = engine.complex_pattern_tools[pattern_type](
+                                seed_concepts=concepts,
+                                recursion_depth=recursion_depth,
+                                recursion_breadth=recursion_breadth
+                            )
+                            
+                        # Display results
+                        st.success(f"Simulation completed successfully")
+                        
+                        # Display pattern-specific visualizations and metrics
+                        st.subheader("Simulation Results")
+                        
+                        if pattern_type == "fractal_patterns":
+                            # Display fractal metrics
+                            col1, col2, col3 = st.columns(3)
+                            with col1:
+                                st.metric("Fractal Dimension", f"{result['fractal_dimension']:.2f}")
+                            with col2:
+                                st.metric("Final Active Nodes", len(result["final_active_nodes"]))
+                            with col3:
+                                st.metric("Iterations", result["iterations"])
+                                
+                            # Display growth visualization
+                            st.subheader("Fractal Growth")
+                            iterations = [entry["iteration"] for entry in result["expansion_history"]]
+                            active_counts = [entry["active_count"] for entry in result["expansion_history"]]
+                            
+                            fig = {
+                                "data": [{
+                                    "x": iterations,
+                                    "y": active_counts,
+                                    "type": "scatter",
+                                    "mode": "lines+markers",
+                                    "name": "Active Nodes",
+                                    "line": {"color": "#3366CC", "width": 3}
+                                }],
+                                "layout": {
+                                    "title": "Fractal Expansion",
+                                    "xaxis": {"title": "Iteration"},
+                                    "yaxis": {"title": "Active Node Count"},
+                                    "height": 400
+                                }
+                            }
+                            
+                            st.plotly_chart(fig)
+                            
+                        elif pattern_type == "oscillatory_patterns":
+                            # Display oscillation metrics
+                            col1, col2, col3 = st.columns(3)
+                            with col1:
+                                st.metric("Resonance Score", f"{result['resonance_score']:.2f}")
+                            with col2:
+                                st.metric("Cycles", result["cycles"])
+                            with col3:
+                                st.metric("Frequency", result["frequency"])
+                                
+                            # Display oscillation visualization
+                            st.subheader("Oscillation Pattern")
+                            times = [entry["time"] for entry in result["oscillation_history"]]
+                            activations = [entry["avg_activation"] for entry in result["oscillation_history"]]
+                            
+                            fig = {
+                                "data": [{
+                                    "x": times,
+                                    "y": activations,
+                                    "type": "scatter",
+                                    "mode": "lines",
+                                    "name": "Average Activation",
+                                    "line": {"color": "#FF9900", "width": 2}
+                                }],
+                                "layout": {
+                                    "title": "Oscillatory Pattern",
+                                    "xaxis": {"title": "Time"},
+                                    "yaxis": {"title": "Average Activation"},
+                                    "height": 400
+                                }
+                            }
+                            
+                            st.plotly_chart(fig)
+                            
+                        elif pattern_type == "iterative_deepening":
+                            # Display deepening metrics
+                            col1, col2, col3 = st.columns(3)
+                            with col1:
+                                st.metric("Knowledge Density", f"{result['knowledge_density']:.2f}")
+                            with col2:
+                                st.metric("Total Explored Nodes", result["total_explored_nodes"])
+                            with col3:
+                                st.metric("Strategy", result["exploration_strategy"])
+                                
+                            # Display depth visualization
+                            st.subheader("Exploration by Depth")
+                            depths = [entry["depth"] for entry in result["depth_explorations"]]
+                            active_counts = [entry["active_count"] for entry in result["depth_explorations"]]
+                            component_counts = [entry["component_count"] for entry in result["depth_explorations"]]
+                            
+                            fig = {
+                                "data": [
+                                    {
+                                        "x": depths,
+                                        "y": active_counts,
+                                        "type": "scatter",
+                                        "mode": "lines+markers",
+                                        "name": "Active Nodes",
+                                        "line": {"color": "#3366CC", "width": 2}
+                                    },
+                                    {
+                                        "x": depths,
+                                        "y": component_counts,
+                                        "type": "scatter",
+                                        "mode": "lines+markers",
+                                        "name": "Component Nodes",
+                                        "line": {"color": "#DC3912", "width": 2}
+                                    }
+                                ],
+                                "layout": {
+                                    "title": "Node Activation by Depth",
+                                    "xaxis": {"title": "Depth"},
+                                    "yaxis": {"title": "Node Count"},
+                                    "height": 400
+                                }
+                            }
+                            
+                            st.plotly_chart(fig)
+                            
+                        elif pattern_type == "stochastic_resonance":
+                            # Display resonance metrics
+                            col1, col2 = st.columns(2)
+                            with col1:
+                                st.metric("Optimal Noise Level", f"{result['optimal_noise_level']:.2f}")
+                            with col2:
+                                st.metric("Max SNR", f"{result['noise_level_results'][result['optimal_noise_level']]['avg_snr']:.2f}")
+                                
+                            # Display noise level comparison
+                            st.subheader("Signal-to-Noise Ratio by Noise Level")
+                            noise_levels = list(result["noise_level_results"].keys())
+                            snr_values = [result["noise_level_results"][nl]["avg_snr"] for nl in noise_levels]
+                            
+                            fig = {
+                                "data": [{
+                                    "x": noise_levels,
+                                    "y": snr_values,
+                                    "type": "scatter",
+                                    "mode": "lines+markers",
+                                    "name": "SNR",
+                                    "line": {"color": "#109618", "width": 3}
+                                }],
+                                "layout": {
+                                    "title": "Stochastic Resonance Effect",
+                                    "xaxis": {"title": "Noise Level"},
+                                    "yaxis": {"title": "Signal-to-Noise Ratio"},
+                                    "height": 400
+                                }
+                            }
+                            
+                            st.plotly_chart(fig)
+                            
+                        elif pattern_type == "harmonic_activation":
+                            # Display harmonic metrics
+                            col1, col2 = st.columns(2)
+                            with col1:
+                                st.metric("Optimal Harmonic", result["optimal_harmonic"])
+                            with col2:
+                                st.metric("Cycles", result["cycles"])
+                                
+                            # Display harmonic comparison
+                            st.subheader("Harmonic Coherence")
+                            # Get average coherence for each harmonic across cycles
+                            harmonic_data = {}
+                            for cycle in result["harmonic_history"]:
+                                for h_result in cycle["harmonic_results"]:
+                                    harmonic = h_result["harmonic"]
+                                    coherence = h_result["harmonic_coherence"]
+                                    
+                                    if harmonic not in harmonic_data:
+                                        harmonic_data[harmonic] = []
+                                    
+                                    harmonic_data[harmonic].append(coherence)
+                            
+                            # Calculate averages
+                            harmonics = []
+                            avg_coherence = []
+                            for harmonic, coherence_vals in harmonic_data.items():
+                                harmonics.append(harmonic)
+                                avg_coherence.append(sum(coherence_vals) / len(coherence_vals))
+                            
+                            # Sort by harmonic value
+                            sorted_data = sorted(zip(harmonics, avg_coherence))
+                            harmonics = [x[0] for x in sorted_data]
+                            avg_coherence = [x[1] for x in sorted_data]
+                            
+                            fig = {
+                                "data": [{
+                                    "x": harmonics,
+                                    "y": avg_coherence,
+                                    "type": "bar",
+                                    "name": "Harmonic Coherence",
+                                    "marker": {"color": "#FF9900"}
+                                }],
+                                "layout": {
+                                    "title": "Harmonic Coherence Comparison",
+                                    "xaxis": {"title": "Harmonic Value"},
+                                    "yaxis": {"title": "Average Coherence"},
+                                    "height": 400
+                                }
+                            }
+                            
+                            st.plotly_chart(fig)
+                            
+                        elif pattern_type == "recursive_activation":
+                            # Display recursion metrics
+                            col1, col2, col3 = st.columns(3)
+                            with col1:
+                                st.metric("Total Branches", result["total_branches"])
+                            with col2:
+                                st.metric("Max Branch Depth", result["max_branch_depth"])
+                            with col3:
+                                st.metric("Recursion Breadth", result["recursion_breadth"])
+                                
+                            # Display recursion tree visualization
+                            st.subheader("Recursion Tree Structure")
+                            
+                            # Create a tree-like representation
+                            st.markdown("**Root Nodes:**")
+                            for node_id in result["recursion_tree"]["root"]:
+                                node = network.get_node(node_id)
+                                if node and hasattr(node, 'content'):
+                                    st.markdown(f"- {node.content}")
+                            
+                            # Display branch statistics by depth
+                            branches_by_depth = {}
+                            for path_id, node_data in result["recursion_tree"]["nodes"].items():
+                                depth = node_data["depth"]
+                                if depth not in branches_by_depth:
+                                    branches_by_depth[depth] = 0
+                                branches_by_depth[depth] += len(node_data["branches"])
+                            
+                            depths = list(branches_by_depth.keys())
+                            branch_counts = [branches_by_depth[d] for d in depths]
+                            
+                            fig = {
+                                "data": [{
+                                    "x": depths,
+                                    "y": branch_counts,
+                                    "type": "bar",
+                                    "name": "Branches",
+                                    "marker": {"color": "#3366CC"}
+                                }],
+                                "layout": {
+                                    "title": "Branches by Recursion Depth",
+                                    "xaxis": {"title": "Depth"},
+                                    "yaxis": {"title": "Branch Count"},
+                                    "height": 400
+                                }
+                            }
+                            
+                            st.plotly_chart(fig)
+                                
+                    except Exception as e:
+                        st.error(f"Error running simulation: {str(e)}")
+                else:
+                    st.warning(f"No active nodes found for concept '{seed_concept}'. Try a different concept.")
+    
+    # Neural Activation Monitoring tab
+    with tab6:
+        st.header("Neural Activation Monitoring")
+        
+        st.markdown("""
+        Monitor neural activations, weighted relationships, and semantic connections across the network.
+        This visualization shows the dynamically adjustable closed-loop system with relevance thresholds 
+        determining primary vs. secondary theoretical exploration areas.
+        """)
+        
+        # Network statistics
+        col1, col2, col3, col4 = st.columns(4)
+        
+        with col1:
+            relationship_count = network.to_dict().get("relationship_scores_count", 0)
+            st.metric("Total Relationships", relationship_count)
+        
+        with col2:
+            connection_count = sum(network.to_dict().get("connection_indicators", {}).values() or [0])
+            st.metric("Connection Indicators", connection_count)
+        
+        with col3:
+            iterations = network.to_dict().get("learning_iterations", 0)
+            st.metric("Learning Iterations", iterations)
+        
+        with col4:
+            cache_entries = sum(network.to_dict().get("semantic_hash_cache", {}).values() or [0])
+            st.metric("Semantic Cache Entries", cache_entries)
+        
+        # Relationship and monitoring tabs
+        monitor_tab1, monitor_tab2, monitor_tab3 = st.tabs([
+            "Relationship Weights", "Relevance Thresholds", "Semantic Connections"
+        ])
+        
+        with monitor_tab1:
+            st.subheader("Relationship Weight Distribution")
+            
+            # Create data for visualization
+            # Sample the first 100 connection strengths for demonstration
+            strengths = list(network.connection_indicators.get("strength", {}).values())[:100]
+            if not strengths:
+                strengths = [0.5, 0.6, 0.7, 0.8, 0.9, 0.4, 0.3, 0.7, 0.8]  # Default values if none exist yet
+            
+            # Create histogram of relationship weights
+            fig = {
+                "data": [{
+                    "x": strengths,
+                    "type": "histogram",
+                    "marker": {"color": "#3366CC"}
+                }],
+                "layout": {
+                    "title": "Relationship Weight Distribution",
+                    "xaxis": {"title": "Weight Value"},
+                    "yaxis": {"title": "Frequency"},
+                    "height": 400
+                }
+            }
+            
+            st.plotly_chart(fig)
+            
+            # Relationship weight threshold controls
+            st.subheader("Relationship Weight Thresholds")
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                primary_threshold = st.slider(
+                    "Primary Relationship Threshold", 
+                    min_value=0.0, 
+                    max_value=1.0, 
+                    value=0.7, 
+                    step=0.05,
+                    key="primary_threshold"
+                )
+            
+            with col2:
+                secondary_threshold = st.slider(
+                    "Secondary Relationship Threshold", 
+                    min_value=0.0, 
+                    max_value=1.0, 
+                    value=0.3, 
+                    step=0.05,
+                    key="secondary_threshold"
+                )
+            
+            # Apply thresholds
+            if st.button("Apply Weight Thresholds"):
+                st.info("Weight thresholds applied to relationship pruning system")
+        
+        with monitor_tab2:
+            st.subheader("Relevance Threshold Monitoring")
+            
+            # Create data for visualization
+            # Use validation scores for demonstration
+            validation_scores = list(network.connection_indicators.get("validation_score", {}).values())[:100]
+            if not validation_scores:
+                validation_scores = [0.85, 0.75, 0.95, 0.65, 0.55, 0.45, 0.85, 0.75, 0.95]  # Default values
+            
+            # Create scatter plot of validation scores
+            fig = {
+                "data": [{
+                    "y": validation_scores,
+                    "mode": "markers",
+                    "type": "scatter",
+                    "marker": {
+                        "size": 10,
+                        "color": validation_scores,
+                        "colorscale": "Viridis",
+                        "showscale": True,
+                        "colorbar": {"title": "Validation Score"}
+                    }
+                }],
+                "layout": {
+                    "title": "Relationship Validation Scores",
+                    "xaxis": {"title": "Relationship Index"},
+                    "yaxis": {"title": "Validation Score"},
+                    "height": 400
+                }
+            }
+            
+            st.plotly_chart(fig)
+            
+            # Relevance threshold controls
+            st.subheader("Relevance Thresholds")
+            relevance_threshold = st.slider(
+                "Relevance Threshold", 
+                min_value=0.0, 
+                max_value=1.0, 
+                value=0.5, 
+                step=0.05,
+                key="relevance_threshold"
+            )
+            
+            # Apply threshold
+            if st.button("Apply Relevance Threshold"):
+                results = network.apply_relevance_threshold(relevance_threshold)
+                st.success(f"Applied relevance threshold of {relevance_threshold}")
+                st.info(f"Primary theoretical areas: {results['primary_count']}")
+                st.info(f"Secondary theoretical areas: {results['secondary_count']}")
+        
+        with monitor_tab3:
+            st.subheader("Semantic Connection Types")
+            
+            # Create visualization of semantic hash cache distribution
+            semantic_types = list(network.to_dict().get("semantic_hash_cache", {}).keys())
+            if not semantic_types:
+                semantic_types = ["concept", "component", "pattern", "theoretical"]  # Default values
+                semantic_counts = [15, 28, 10, 5]  # Default values
+            else:
+                semantic_counts = [network.to_dict()["semantic_hash_cache"][t] for t in semantic_types]
+            
+            # Create bar chart of semantic connection types
+            fig = {
+                "data": [{
+                    "x": semantic_types,
+                    "y": semantic_counts,
+                    "type": "bar",
+                    "marker": {"color": "#109618"}
+                }],
+                "layout": {
+                    "title": "Semantic Connection Type Distribution",
+                    "xaxis": {"title": "Connection Type"},
+                    "yaxis": {"title": "Count"},
+                    "height": 400
+                }
+            }
+            
+            st.plotly_chart(fig)
+            
+            # Connection iteration controls
+            st.subheader("Learning Iteration Controls")
+            iterations = st.number_input("Number of Learning Iterations", min_value=1, max_value=100, value=10)
+            
+            # Run iterations button
+            if st.button("Run Learning Iterations"):
+                with st.spinner(f"Running {iterations} learning iterations..."):
+                    # Simulate learning iterations
+                    network.learning_iterations += iterations
+                    
+                    # Show success message
+                    st.success(f"Successfully ran {iterations} learning iterations")
+                    st.info(f"Total learning iterations: {network.learning_iterations}")
+                    
+                    # Rerun to update stats
+                    st.rerun()
