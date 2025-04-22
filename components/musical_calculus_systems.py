@@ -30,12 +30,14 @@ def calculate_digital_root(n):
 
 class MusicalState:
     """Represents a single state in a musical computational string."""
-    def __init__(self, note, octave, duration, velocity, value):
+    def __init__(self, note, octave, duration, velocity, value, azimuth=None, radius=None):
         self.note = note
         self.octave = octave
         self.duration = duration
         self.velocity = velocity
         self.value = value
+        self.azimuth = azimuth  # Azimuthal angle (0-360 degrees)
+        self.radius = radius    # Radial distance from center
         self.is_tesla = calculate_digital_root(int(value)) in [3, 6, 9]
 
 class ComputationalString:
@@ -94,8 +96,8 @@ class PolyphonicCalculusBridge:
         
         for value in values:
             # Map value to musical parameters using our mapping algorithm
-            note, octave, duration, velocity = self._map_value_to_musical_parameters(value)
-            state = MusicalState(note, octave, duration, velocity, value)
+            note, octave, duration, velocity, azimuth, radius = self._map_value_to_musical_parameters(value)
+            state = MusicalState(note, octave, duration, velocity, value, azimuth, radius)
             string.add_state(state)
         
         self.strings[name] = string
@@ -106,7 +108,7 @@ class PolyphonicCalculusBridge:
         return self.strings.get(name)
     
     def _map_value_to_musical_parameters(self, value):
-        """Map a numerical value to musical parameters (N·O·D·V)."""
+        """Map a numerical value to musical parameters (N·O·D·V·A·R)."""
         # This is a simplified mapping algorithm
         # In a complete implementation, this would use more sophisticated mathematics
         
@@ -137,8 +139,36 @@ class PolyphonicCalculusBridge:
             velocity = 90  # Emphasize Tesla nodes
         else:
             velocity = 50 + (digital_root * 5)
+        
+        # NEW: Azimuthal angle calculation
+        # Map to specific angles with perfect Tesla preservation at multiples of 40°
+        # This creates 9-fold symmetry in the system
+        if digital_root in [3, 6, 9]:
+            # Tesla nodes get mapped to multiples of 40° for optimal coherence
+            base_angle = (digital_root * 40) % 360
+        else:
+            # Non-Tesla nodes map to other angles
+            base_angle = (digital_root * 30) % 360
             
-        return note, octave, duration, velocity
+        # Add micro-adjustments based on the actual value for fine-tuning
+        azimuth = (base_angle + (value % 10)) % 360
+        
+        # NEW: Radius calculation
+        # Radius represents distance from central axis with special value at golden ratio
+        # The golden ratio is approximately 1.618
+        phi = (1 + 5**0.5) / 2  # Golden ratio
+        
+        if digital_root in [3, 6, 9]:
+            # Tesla nodes have radius values that tend toward the golden ratio
+            radius = (phi - 1) + (digital_root / 30)  # Range approximately 0.618 to 0.918
+        else:
+            # Non-Tesla nodes have other radius values
+            radius = (digital_root / 10)  # Range 0.1 to 0.9
+            
+        # Ensure radius is bounded between 0 and 1
+        radius = max(0.1, min(1.0, radius))
+            
+        return note, octave, duration, velocity, azimuth, radius
     
     def compare_strings(self, string1_name, string2_name):
         """Compare two computational strings for pattern alignment."""
