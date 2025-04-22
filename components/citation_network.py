@@ -212,6 +212,42 @@ class CitationNetwork:
         else:  # both
             return [c for c in self.citations if c.source == component_name or c.target == component_name]
     
+    def get_citations_for_component(self, component):
+        """
+        Get all citations for a specific component formatted for binary/morse indexing
+        
+        Args:
+            component: The component name to get citations for
+            
+        Returns:
+            formatted_citations: List of citation data formatted for indexing
+        """
+        # Get all citations involving this component
+        all_citations = self.get_citations_by_component(component)
+        
+        # Format for binary/morse indexing
+        formatted_citations = []
+        for citation in all_citations:
+            # Determine if this is incoming or outgoing
+            direction = "incoming" if citation.target == component else "outgoing"
+            
+            # Get the connected component
+            connected_component = citation.source if direction == "incoming" else citation.target
+            
+            # Format the citation data
+            formatted_citation = {
+                "id": citation.id,
+                "component": connected_component,
+                "direction": direction,
+                "type": citation.citation_type,
+                "confidence": citation.confidence,
+                "description": citation.description
+            }
+            
+            formatted_citations.append(formatted_citation)
+            
+        return formatted_citations
+    
     def get_citation_path(self, start_component, end_component, max_depth=5):
         """
         Find a citation path between two components
