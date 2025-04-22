@@ -584,6 +584,12 @@ def main():
             if st.sidebar.button("🔗 Citation Network", key="nav_citation_network", use_container_width=True):
                 st.session_state.active_tab = "Citation Network"
                 
+            if st.sidebar.button("🔢 Binary/Morse Indexer", key="nav_binary_morse", use_container_width=True):
+                st.session_state.active_tab = "Binary/Morse Indexer"
+                
+            if st.sidebar.button("🖼️ Visual Citation Anchors", key="nav_visual_anchors", use_container_width=True):
+                st.session_state.active_tab = "Visual Citation Anchors"
+                
             if st.sidebar.button("📊 Learning Insights", key="nav_learning_insights", use_container_width=True):
                 st.session_state.active_tab = "Learning Insights"
         
@@ -625,6 +631,13 @@ def main():
                 render_binary_morse_indexer()
             except Exception as e:
                 st.warning(f"Binary/Morse Indexer component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Visual Citation Anchors":
+            from components.visual_citation_anchors import render_visual_anchor_manager
+            try:
+                render_visual_anchor_manager()
+            except Exception as e:
+                st.warning(f"Visual Citation Anchors component is not available: {str(e)}")
             
         # Additional tabs handlers - all tabs from original implementation
         # BASIC COMPONENTS
