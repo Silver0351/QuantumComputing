@@ -50,7 +50,7 @@ class AISelfTrainer:
         # Training progress tracking
         self.current_training_cycle = 0
         self.training_complete = False
-        self.training_goal = 5  # Number of training cycles to complete
+        self.training_goal = 15  # Extended number of training cycles to build comprehensive understanding
         
         # Load existing training data if available
         self._load_training_data()
@@ -102,7 +102,7 @@ class AISelfTrainer:
         Returns:
             list: List of training questions
         """
-        # Focus areas for different training cycles
+        # Focus areas for different training cycles - expanded for comprehensive system analysis
         focus_areas = [
             # Cycle 1: Core concepts
             [
@@ -143,6 +143,86 @@ class AISelfTrainer:
                 "How does the mathematical framework resolve traditional incompatibilities between domains?",
                 "What is the relationship between logarithmic representations and multidimensional space?",
                 "How does the framework's approach differ from conventional mathematical models?"
+            ],
+            # Cycle 6: System architecture
+            [
+                "How does the Holographic Storage system integrate with our mathematical framework?",
+                "Explain the ESP32 Unified Implementation and its connection to binary encoding.",
+                "How does our system verify framework integrity across different mathematical domains?",
+                "What is the role of the Quantum Holographic component in our system architecture?",
+                "How does the system metrics dashboard monitor framework performance?"
+            ],
+            # Cycle 7: Quantum properties
+            [
+                "How does our Quantum Gravity component model logarithmic relationships?",
+                "Explain the Bloch Sphere Entanglement visualization in our quantum system.",
+                "How does the Quantum-Hybrid Integration bridge classical and quantum domains?",
+                "What is the significance of Quantum Topology Matrix in representing framework states?",
+                "How does the framework represent quantum coherence through mathematical notation?"
+            ],
+            # Cycle 8: Temporal aspects
+            [
+                "How does the Temporal Hierarchical Log organize time-based information?",
+                "Explain the concept of Adaptive Temporal Resolution in our system.",
+                "How does the Logarithmic Tracking System monitor temporal pattern evolution?",
+                "What mechanisms provide timing synchronization across distributed components?",
+                "How does our framework address time-dependent state transformations?"
+            ],
+            # Cycle 9: Harmonic systems
+            [
+                "How does the Harmonic Gravitational Symphony integrate multiple framework components?",
+                "Explain the Harmonic Wheel Cipher and its mathematical underpinnings.",
+                "How does the Harmonic Origin Mapping establish foundation reference points?",
+                "What is the significance of Harmonic Topological Algorithms in our system?",
+                "How does Camelot Harmonic Integration enable musical pattern recognition?"
+            ],
+            # Cycle 10: Logarithmic frameworks
+            [
+                "How does the Logarithmic Fractal Gradient component model multidimensional spaces?",
+                "Explain how logarithmic representations enhance computational efficiency.",
+                "How does Logarithmic Flux Monitor track system energy distributions?",
+                "What mathematical principles underlie the logarithmic quantum gravity model?",
+                "How does logarithmic representation enable interdimensional transformations?"
+            ],
+            # Cycle 11: Musical translation
+            [
+                "How does the Musical Theory Framework translate mathematical operations?",
+                "Explain how the Color of Sound visualization represents frequency relationships.",
+                "How does our system implement Vortex Mathematics for musical transformations?",
+                "What techniques are used for Harmonic Serial Translation in our framework?",
+                "How does Multi-base Orchestration enable cross-domain musical representation?"
+            ],
+            # Cycle 12: Tesla patterns
+            [
+                "How does the Tesla Pattern Benchmark evaluate mathematical alignment?",
+                "Explain Tesla's 369 Hexagram Integration in our mathematical system.",
+                "How does the framework preserve Tesla oscillation coherence patterns?",
+                "What is the relationship between Tesla properties and the Wow Signal Analysis?",
+                "How does Vortex Math Framework implement Tesla's mathematical insights?"
+            ],
+            # Cycle 13: Fractal systems
+            [
+                "How does Fractal DR9 Integration model self-similar mathematical patterns?",
+                "Explain how the fractal stochastic temporal patterns achieve convergence.",
+                "How does our system implement fractal compression through mathematical notation?",
+                "What techniques are used for Preemptive Fractal Computing in our framework?",
+                "How do fractal patterns enhance computational efficiency across domains?"
+            ],
+            # Cycle 14: Holographic techniques
+            [
+                "How does the Holographic Origin Harmonics component relate to system foundations?",
+                "Explain how Algorithmic Hologram Design encodes multidimensional information.",
+                "How does our system implement holographic storage of mathematical states?",
+                "What techniques enable lossless retrieval from the holographic state representation?",
+                "How does Quantum Holographic processing relate to the broader framework?"
+            ],
+            # Cycle 15: System integration
+            [
+                "How do the various framework components interact to create a unified system?",
+                "Explain how our AI analysis tools interpret and validate the mathematical framework.",
+                "How does the system unify quantum, mathematical, and musical domains?",
+                "What mechanisms ensure coherence across all system components?",
+                "How does the framework's hybrid approach enhance computational efficiency?"
             ]
         ]
         
@@ -197,18 +277,39 @@ class AISelfTrainer:
                     # Hybrid approach - use API selectively for certain topics
                     
                     # Key validation topics that benefit from external validation
+                    # Strategic selection to maximize learning within the $5 cost cap
                     validation_keywords = [
+                        # Core mathematical concepts
                         'musical calculus', 'tetryonic geometry', 'golden ratio', 
                         'matrix transposition', 'quantum gravity', 'mathematical bridge',
-                        'bidirectional mapping'
+                        'bidirectional mapping', 'N·O·D·V·A·R', 'DR9', 'Tesla numbers',
+                        
+                        # System architecture concepts
+                        'holographic storage', 'quantum holographic', 'esp32 unified',
+                        
+                        # Advanced theoretical concepts
+                        'logarithmic fractal gradient', 'harmonic gravitational symphony',
+                        'adaptive temporal resolution', 'stochastic temporal pattern',
+                        'fractal divergence', 'vortex mathematics'
                     ]
                     
                     # Check if this question is about a validation topic
                     is_validation_topic = any(keyword.lower() in question.lower() for keyword in validation_keywords)
                     
-                    # Every third question in later cycles gets API validation
+                    # Carefully controlled API validation frequency to stay within $5 budget
+                    # Earlier cycles are more important for foundation building
+                    if self.current_training_cycle < 5:
+                        # For the first 5 cycles, validate more frequently (critical foundation building)
+                        validation_frequency = 2  # Every 2nd question
+                    elif self.current_training_cycle < 10:
+                        # For cycles 5-9, reduce validation frequency
+                        validation_frequency = 4  # Every 4th question
+                    else:
+                        # For later cycles, validate sparingly, focusing on key concepts
+                        validation_frequency = 6  # Every 6th question
+                        
                     is_validation_question = (
-                        (self.current_training_cycle > 0 and len(cycle_results['questions']) % 3 == 0) 
+                        (self.current_training_cycle > 0 and len(cycle_results['questions']) % validation_frequency == 0) 
                         or is_validation_topic
                     )
                     
