@@ -3,39 +3,89 @@
     "length": 1,
     "blocks": [
       {
-        "timestamp": 1745352897.452506,
+        "timestamp": 1745354301.4106863,
         "component_name": "Genesis",
         "content_summary": "This is the genesis block of the knowledge chain....",
         "previous_hash": "0",
         "nonce": 0,
-        "hash": "3b62e50c3f5cb50f44f4ca1df6ffdd417748991456709fb731c1496f11dd7aa6",
+        "hash": "cd3a74e11c7f520960717b7a5a057bcdde9e068668cdd0780ecc67e666c39d4c",
         "validation_scores": {}
       }
     ],
     "is_valid": true
   },
   "validation_pool": {
-    "pool_size": 1,
+    "pool_size": 6,
     "validation_entries": [
       {
-        "block_hash": "000e26d41d1d5047350e7aca9d8829a4e801ce092d38de5f368f7b72f4bf1c56",
+        "block_hash": "000090c436a60fa9ff866e706038655beda74334a0f96af1b5c38ec0706ea55a",
         "validation_count": 1,
         "avg_scores": {
-          "mathematical_validation": 0.0,
-          "theoretical_validation": 0.048693657449610794,
-          "notational_validation": 0.016075367217520082,
-          "overall_score": 0.021589674889043623
+          "mathematical_validation": 0.5828385788262699,
+          "theoretical_validation": 0.6915816712728535,
+          "notational_validation": 0.5768381407680488,
+          "overall_score": 0.6170861302890575
+        }
+      },
+      {
+        "block_hash": "000030a5438b6e10d46008a6f659d80a0a3aa0c2c031e9b649ff2af846affc00",
+        "validation_count": 1,
+        "avg_scores": {
+          "mathematical_validation": 0.7576017324440606,
+          "theoretical_validation": 0.6799475578375178,
+          "notational_validation": 0.6390842652507712,
+          "overall_score": 0.6922111851774498
+        }
+      },
+      {
+        "block_hash": "00009c5a9cf132300eaa0b877f482a499d3f99a2e8075f7b96191ec5b6f633ad",
+        "validation_count": 1,
+        "avg_scores": {
+          "mathematical_validation": 0.554229264315255,
+          "theoretical_validation": 0.6335936864360027,
+          "notational_validation": 0.5754011278392133,
+          "overall_score": 0.5877413595301569
+        }
+      },
+      {
+        "block_hash": "00005b1d45f3760f9840ae55924d44113d92e529e1d5bb61727dcf2ea27541cf",
+        "validation_count": 1,
+        "avg_scores": {
+          "mathematical_validation": 0.6863308472564261,
+          "theoretical_validation": 0.7377165385722325,
+          "notational_validation": 0.645448718577063,
+          "overall_score": 0.6898320348019072
+        }
+      },
+      {
+        "block_hash": "0000973cd30cc45b63fa635224dc4a4e0c5284c1524ea2d72da60d47e20fab9d",
+        "validation_count": 1,
+        "avg_scores": {
+          "mathematical_validation": 0.5450147905093129,
+          "theoretical_validation": 0.6084731294657325,
+          "notational_validation": 0.5384212692278759,
+          "overall_score": 0.563969729734307
+        }
+      },
+      {
+        "block_hash": "0000b370a836163a928aef9929b7190e4ba681ed3fbc0b53950b264f26697c09",
+        "validation_count": 1,
+        "avg_scores": {
+          "mathematical_validation": 0.6547319991692673,
+          "theoretical_validation": 0.6935477943390302,
+          "notational_validation": 0.6646190298049083,
+          "overall_score": 0.6709662744377353
         }
       }
     ]
   },
   "training_metrics": {
-    "iterations": 7,
+    "iterations": 13,
     "successful_validations": 0,
-    "failed_validations": 7,
+    "failed_validations": 13,
     "components_learned": 0,
-    "avg_validation_score": 0.03893484567125727,
-    "training_time": 2.00038743019104
+    "avg_validation_score": 0.31495004874380117,
+    "training_time": 2.6718008518218994
   },
-  "timestamp": 1745352907.4883006
+  "timestamp": 1745354316.9614165
 }
