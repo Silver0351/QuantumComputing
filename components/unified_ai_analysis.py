@@ -27,6 +27,27 @@ from openai import OpenAI
 from components.logarithmic_fractal_gradient import render_logarithmic_fractal_gradient
 from components.musical_calculus_systems import render_musical_calculus_systems
 
+# Define AI knowledge base for deterministic responses
+AI_KNOWLEDGE_BASE = {
+    "knowledge_graph": {
+        "tesla_nodes": ["digital_root", "harmonic_symphony", "dimensional_extension", "energy_concentration"],
+        "matrix_transposition": ["mathematical_bridge", "domain_mapping", "information_preservation", "tetryonic_geometry"],
+        "musical_calculus": ["nodvar_framework", "quaternary_system", "harmonic_relationships", "temporal_patterns"],
+        "tetryonic_geometry": ["spatial_representation", "dimensional_mapping", "quantum_gravity", "azimuthal_symmetry"],
+        "nodvar_framework": ["musical_calculus", "tetryonic_geometry", "matrix_transposition", "golden_ratio"],
+        "golden_ratio": ["self_similarity", "harmonic_patterns", "coherence_optimization", "fractal_mathematics"],
+        "digital_root": ["tesla_nodes", "cyclic_patterns", "mathematical_invariance", "completion_states"],
+        "azimuthal_symmetry": ["9_fold_symmetry", "40_degree_intervals", "tesla_nodes", "pattern_stability"],
+        "logarithmic_tracking": ["gradient_analysis", "quantum_gravity", "energy_flow", "trajectory_optimization"],
+        "dimensional_extension": ["nodvar_framework", "spatial_dimensions", "musical_representation", "higher_order_calculus"],
+        "quantum_gravity": ["logarithmic_tracking", "harmonic_symphony", "unified_field", "differential_equations"],
+        "harmonic_symphony": ["tesla_nodes", "musical_calculus", "quantum_gravity", "pattern_resonance"],
+        "binary_morse_hash": ["data_compression", "information_encoding", "error_correction", "pattern_recognition"],
+        "data_compression": ["binary_morse_hash", "information_theory", "lossless_encoding", "pattern_analysis"]
+    },
+    "concept_explanations": {}
+}
+
 # Initialize API clients
 # For OpenAI (GPT-4o)
 openai_api_key = os.environ.get("OPENAI_API_KEY")
@@ -2036,13 +2057,21 @@ def render_unified_ai_analysis():
                         "timestamp": time.time()
                     })
         
-        # Display conversation history in reverse order (newest first)
+        # Display the most recent conversation first directly (not in an expander)
         if st.session_state.conversation_history:
-            st.markdown("### Conversation History")
+            st.markdown("### Recent Conversation")
             
-            for i, exchange in enumerate(reversed(st.session_state.conversation_history)):
-                with st.expander(f"Q: {exchange['question']}", expanded=(i == 0)):
-                    st.markdown(exchange['answer'])
+            # Display the most recent response directly on the page (not in an expander)
+            latest = st.session_state.conversation_history[-1]
+            st.markdown(f"**Question:** {latest['question']}")
+            st.markdown(latest['answer'])
+            
+            # Display previous conversations in expanders
+            if len(st.session_state.conversation_history) > 1:
+                st.markdown("### Previous Conversations")
+                for exchange in list(reversed(st.session_state.conversation_history))[1:]:
+                    with st.expander(f"Q: {exchange['question']}"):
+                        st.markdown(exchange['answer'])
         
         # Example questions as suggestions
         st.markdown("### Example Questions")
