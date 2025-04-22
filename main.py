@@ -14,7 +14,8 @@ st.set_page_config(
 from components.musical_calculus_systems import render_musical_calculus_systems
 from components.logarithmic_fractal_gradient import render_logarithmic_fractal_gradient
 from components.xai_pattern_analysis import render_xai_pattern_analysis
-# Unified AI Analysis has been replaced with AI Expert Assistant component
+# Import AI Expert Assistant component and example questions
+from components.ai_expert_assistant import example_questions
 
 from components.bloch_visualizer import render_quantum_states_section 
 # Temporarily commented out due to import issues
