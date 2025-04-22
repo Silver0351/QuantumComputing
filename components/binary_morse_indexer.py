@@ -258,6 +258,49 @@ class BinaryMorseIndex:
             if other_component == component:
                 continue
         
+    def _query_to_binary(self, query):
+        """
+        Convert a query to a binary pattern for matching
+        
+        Args:
+            query: Search query string
+            
+        Returns:
+            binary: Binary pattern for the query
+        """
+        # Hash the query
+        query_hash = hashlib.md5(query.encode()).hexdigest()[:8]
+        
+        # Convert to binary
+        binary = bin(int(query_hash, 16))[2:].zfill(32)
+        
+        return binary
+        
+    def _query_to_morse(self, query):
+        """
+        Convert a query to a morse pattern for matching
+        
+        Args:
+            query: Search query string
+            
+        Returns:
+            morse: Morse pattern for the query
+        """
+        # Simple conversion based on query length
+        query_len = len(query)
+        
+        # Create pattern based on digital root
+        dr = digital_root(query_len)
+        
+        if dr in [3, 6, 9]:  # Tesla nodes
+            morse = "... --. ..."  # Special pattern for Tesla nodes
+        elif dr % 2 == 0:  # Even digital root
+            morse = ".- .-. .-"    # Pattern for even digital roots
+        else:  # Odd digital root
+            morse = "-. -. -."     # Pattern for odd digital roots
+            
+        return morse
+    
     def two_step_query_process(self, query, use_weighted_scoring=True, max_results=10):
         """
         Execute the full two-step matching and permutation process to find the most relevant content
@@ -367,7 +410,7 @@ class BinaryMorseIndex:
         if use_weighted_scoring:
             for component in list(component_scores.keys()):
                 # Calculate Tesla pattern weight
-                tesla_weight = self._calculate_tesla_weight(component, query)
+                tesla_weight = calculate_tesla_weight(component, query)
                 
                 # Apply weight to score (boost by up to 30%)
                 original_score = component_scores[component]
@@ -564,21 +607,11 @@ class BinaryMorseIndex:
         
     def _digital_root(self, n):
         """Calculate digital root of a number"""
-        if n == 0:
-            return 0
-        return 1 + ((n - 1) % 9)
+        return digital_root(n)
         
     def _check_tesla_sequence(self, values):
         """Check if values form a Tesla sequence (3,6,9 pattern)"""
-        if not values or len(values) < 3:
-            return False
-            
-        # Check for prevalence of 3,6,9 values
-        tesla_values = [3, 6, 9]
-        tesla_count = sum(1 for v in values if v in tesla_values)
-        
-        # Need at least 3 Tesla values and at least 60% of values must be Tesla values
-        return tesla_count >= 3 and (tesla_count / len(values)) >= 0.6
+        return check_tesla_sequence(values)
         
     def _find_optimal_citation_paths(self, components, analysis):
         """Find optimal citation paths between components"""
@@ -806,67 +839,15 @@ class BinaryMorseIndex:
         
     def _calculate_pattern_similarity(self, pattern1, pattern2):
         """Calculate similarity between binary patterns"""
-        # Ensure same length
-        max_len = max(len(pattern1), len(pattern2))
-        if max_len == 0:
-            return 1.0  # Both empty
-            
-        # Pad with zeros
-        pattern1 = pattern1.ljust(max_len, '0')
-        pattern2 = pattern2.ljust(max_len, '0')
-        
-        # Count matching bits
-        matches = sum(1 for a, b in zip(pattern1, pattern2) if a == b)
-        
-        return matches / max_len
+        return calculate_pattern_similarity(pattern1, pattern2)
         
     def _calculate_morse_similarity(self, morse1, morse2):
         """Calculate similarity between morse patterns"""
-        # Split into elements
-        elements1 = morse1.split() if morse1 else []
-        elements2 = morse2.split() if morse2 else []
-        
-        if not elements1 and not elements2:
-            return 1.0  # Both empty
-            
-        if not elements1 or not elements2:
-            return 0.0  # One empty
-            
-        # Calculate Jaccard similarity
-        intersection = len(set(elements1).intersection(set(elements2)))
-        union = len(set(elements1).union(set(elements2)))
-        
-        return intersection / union
+        return calculate_morse_similarity(morse1, morse2)
         
     def _calculate_tesla_weight(self, component, query):
         """Calculate Tesla pattern weight based on digital roots"""
-        # Calculate digital roots
-        comp_dr = self._digital_root(len(component))
-        query_dr = self._digital_root(len(query))
-        
-        # Define Tesla nodes
-        tesla_nodes = [3, 6, 9]
-        
-        # Base weight
-        weight = 0.0
-        
-        # Component has Tesla digital root
-        if comp_dr in tesla_nodes:
-            weight += 0.2
-            
-        # Query has Tesla digital root
-        if query_dr in tesla_nodes:
-            weight += 0.1
-            
-        # Both have same digital root
-        if comp_dr == query_dr:
-            weight += 0.1
-            
-        # Component contains Tesla digits
-        if any(d in component for d in '369'):
-            weight += 0.1
-            
-        return weight
+        return calculate_tesla_weight(component, query)
         
     def get_pattern_similarities(self, component):
         """
