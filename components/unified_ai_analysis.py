@@ -136,17 +136,80 @@ def generate_system_diagram():
 # This global dictionary contains hashed entries of related concepts for better information retrieval
 # Enhanced with problem-solution mapping to route issues to existing solutions across the system
 AI_KNOWLEDGE_BASE = {
-    # Meta-relationships for problem-solution routing
+    # Meta-relationships for problem-solution routing with detailed transition methods
     "problem_solution_routes": {
-        "data_compression_issues": ["binary_morse_hash", "musical_calculus", "fractal_dr9_integration"],
-        "dimensional_scaling_problems": ["nodvar_framework", "dimensional_extension_tab", "dual_mapping_tab"],
-        "coherence_loss": ["tesla_nodes", "golden_ratio_optimization", "azimuthal_symmetry"],
-        "cross_domain_inconsistencies": ["matrix_transposition", "polyphonic_calculus_bridge", "digital_root_convergence"],
-        "resource_constraints": ["adaptive_temporal_resolution", "binary_morse_hash", "embedded_ai"],
-        "signal_noise_interference": ["tesla_nodes", "harmonic_wheel_integration", "logarithmic_fractal_gradient"],
-        "pattern_recognition_failures": ["xai_pattern_analysis", "fractal_dr9_integration", "tesla_nodes"],
-        "system_integration_challenges": ["polyphonic_calculus_bridge", "quantum_gravity", "matrix_transposition"],
-        "visualization_complexity": ["holographic_storage", "quantum_visualization", "tonal_builder"]
+        "data_compression_issues": {
+            "solutions": ["binary_morse_hash", "musical_calculus", "fractal_dr9_integration"],
+            "transition_methods": {
+                "binary_morse_hash": "Apply the binary/morse hash optimization method to reduce overhead by up to 99.9% through pattern compression and Tesla node anchoring techniques. Transition gradually by implementing this encoding layer over existing data structures.",
+                "musical_calculus": "Transition to musical notation representation for information compression, converting data into Note-Octave-Duration-Velocity quaternary format to maximize encoding density. This can be applied incrementally to different data components.",
+                "fractal_dr9_integration": "Leverage fractal self-similarity and DR9 pattern recognition to condense repeated information structures. This method can be introduced as a post-processing layer on existing data structures."
+            }
+        },
+        "dimensional_scaling_problems": {
+            "solutions": ["nodvar_framework", "dimensional_extension_tab", "dual_mapping_tab"],
+            "transition_methods": {
+                "nodvar_framework": "Apply the complete N·O·D·V·A·R framework with Azimuth and Radius parameters to enable representation across multiple fractal planes. Implement gradually by mapping current dimensional representations into the extended framework.",
+                "dimensional_extension_tab": "Use the dimensional extension framework to perform N-dimensional matrix operations and hyperspace visualization. Transition through dimensional reduction techniques that preserve key relationships.",
+                "dual_mapping_tab": "Implement bidirectional mapping between different dimensional representations using tensor transformation matrices. Start with core tensors and gradually extend transformation coverage."
+            }
+        },
+        "coherence_loss": {
+            "solutions": ["tesla_nodes", "golden_ratio_optimization", "azimuthal_symmetry"],
+            "transition_methods": {
+                "tesla_nodes": "Anchor the system to Tesla nodes (3,6,9) to create stable pattern formations and energy concentration points. Transition by gradually shifting reference points toward these invariant positions.",
+                "golden_ratio_optimization": "Apply golden ratio (φ ≈ 1.618) optimization to create balance between multiplicative and divisional perspectives. Implement through progressive rebalancing of system parameters toward φ-based ratios.",
+                "azimuthal_symmetry": "Establish 9-fold symmetry with 40° intervals for optimal pattern alignment. Transition by incrementally adjusting azimuthal angles toward these optimal intervals."
+            }
+        },
+        "cross_domain_inconsistencies": {
+            "solutions": ["matrix_transposition", "polyphonic_calculus_bridge", "digital_root_convergence"],
+            "transition_methods": {
+                "matrix_transposition": "Implement bidirectional mapping between domains using transformation matrices [T] and [T]⁻¹. Transition through staged matrix application, starting with core parameters and expanding to full domain coverage.",
+                "polyphonic_calculus_bridge": "Deploy harmonic series as mathematical operators to bridge musical theory with mathematical calculus. Introduce gradually through parallel computation with traditional methods before full transition.",
+                "digital_root_convergence": "Utilize digital root properties to ensure cross-domain consistency through cyclical pattern preservation. Implement as a validation layer that gradually becomes integrated into core processing."
+            }
+        },
+        "resource_constraints": {
+            "solutions": ["adaptive_temporal_resolution", "binary_morse_hash", "embedded_ai"],
+            "transition_methods": {
+                "adaptive_temporal_resolution": "Implement non-uniform time steps with adaptive resolution based on gradient flux. Transition by introducing variable time stepping in non-critical areas first, then expanding coverage.",
+                "binary_morse_hash": "Use binary/morse hash method to achieve 99.9% overhead reduction. Implement in stages, starting with most resource-intensive components and progressively extending to the entire system.",
+                "embedded_ai": "Deploy resource-efficient AI on embedded hardware using Tesla node patterns for optimization. Transition through a three-tier architecture, starting with the most crucial AI components."
+            }
+        },
+        "signal_noise_interference": {
+            "solutions": ["tesla_nodes", "harmonic_wheel_integration", "logarithmic_fractal_gradient"],
+            "transition_methods": {
+                "tesla_nodes": "Utilize Tesla nodes (3,6,9) as invariant positions to filter and stabilize signals. Transition by progressively aligning signal pathways with these energy concentration points.",
+                "harmonic_wheel_integration": "Apply circular representation with harmonic ratio analysis to detect and isolate resonance patterns. Implement as a parallel signal processing path before full integration.",
+                "logarithmic_fractal_gradient": "Use gradient flow visualization with Tesla node emphasis to identify and eliminate noise pathways. Transition through staged gradient mapping of signal flows."
+            }
+        },
+        "pattern_recognition_failures": {
+            "solutions": ["xai_pattern_analysis", "fractal_dr9_integration", "tesla_nodes"],
+            "transition_methods": {
+                "xai_pattern_analysis": "Deploy explainable AI with cross-validation between models for pattern verification. Introduce as an enhancement layer that gradually assumes primary recognition responsibilities.",
+                "fractal_dr9_integration": "Implement Digital Root 9 properties with fractal mathematics for enhanced pattern recognition. Transition through progressive pattern template expansion.",
+                "tesla_nodes": "Utilize Tesla sequence (3,6,9) as pattern anchors for recognition stability. Implement by reorienting pattern detection algorithms around these invariant positions."
+            }
+        },
+        "system_integration_challenges": {
+            "solutions": ["polyphonic_calculus_bridge", "quantum_gravity", "matrix_transposition"],
+            "transition_methods": {
+                "polyphonic_calculus_bridge": "Utilize musical theory with mathematical calculus to create a unified integration framework. Implement through staged introduction of harmonic operators across system boundaries.",
+                "quantum_gravity": "Apply logarithmic gravity curves and Tesla node gravitational anchors to create cohesive system forces. Transition by establishing gravitational gradient paths between components.",
+                "matrix_transposition": "Create formal mathematical bridges between components using transformation matrices. Implement through interface adapters that gradually evolve into direct transformations."
+            }
+        },
+        "visualization_complexity": {
+            "solutions": ["holographic_storage", "quantum_visualization", "tonal_builder"],
+            "transition_methods": {
+                "holographic_storage": "Utilize multi-dimensional data storage with holographic principles for intuitive visualization. Transition through layered implementation, starting with critical visualization components.",
+                "quantum_visualization": "Implement Bloch sphere visualization and quantum state vector representation. Introduce as parallel visualization options before full transition.",
+                "tonal_builder": "Deploy tonal pattern generation with Tesla node alignment for intuitive representations. Implement through progressive enhancement of visualization components."
+            }
+        }
     },
     # Core Mathematical Frameworks
     "tesla_nodes": {
@@ -743,13 +806,17 @@ def get_relevant_knowledge(question, top_n=5):
     with enhanced problem-solution routing to connect issues with potential solutions
     across different domains of the system.
     
+    The problem-solution routing provides a detailed transition method for each solution,
+    creating a smooth evolutionary path through troubleshooting theory to address issues
+    in a coherent and systematic way.
+    
     Args:
         question: The user's question
         top_n: Number of top relevant concepts to return
         
     Returns:
         relevant_knowledge: Dictionary containing relevant concepts, explanations,
-                          and potential solutions for identified problems
+                          and potential solutions for identified problems with transition methods
     """
     question_lower = question.lower()
     relevance_scores = {}
@@ -861,7 +928,9 @@ def build_enhanced_context(question):
     """
     Build an enhanced context for the AI using the knowledge base.
     Includes problem-solution routing to connect issues with potential solutions
-    across different domains of the system.
+    across different domains of the system, with detailed transition methods
+    for each solution that create smooth evolutionary paths through
+    troubleshooting theory.
     
     Args:
         question: The user's question
@@ -894,12 +963,18 @@ def build_enhanced_context(question):
                     context_parts.append(f"- {concept_id.replace('_', ' ').title()} and {related_concept.replace('_', ' ').title()} " +
                                        f"are directly related in our framework through shared mathematical properties.")
     
-    # Add problem-solution routing information if any problems were identified
+    # Add problem-solution routing information with detailed transition methods if any problems were identified
     if "problem_solutions" in relevant_knowledge and relevant_knowledge["problem_solutions"]:
-        context_parts.append("\nProblem-Solution Relationships:")
+        context_parts.append("\nProblem-Solution Relationships and Transition Methods:")
         for relation in relevant_knowledge["problem_solutions"]:
             problem = relation["problem"].replace('_', ' ').title()
-            solutions = [s.replace('_', ' ').title() for s in relation["solutions"]]
+            
+            # Look up the solutions with their transition methods
+            problem_data = AI_KNOWLEDGE_BASE["problem_solution_routes"].get(relation["problem"], {})
+            solutions = problem_data.get("solutions", [])
+            transition_methods = problem_data.get("transition_methods", {})
+            
+            solution_names = [s.replace('_', ' ').title() for s in solutions]
             
             # Format the problem description more naturally
             problem_desc = problem
@@ -923,13 +998,22 @@ def build_enhanced_context(question):
                 problem_desc = "complexity in visualizing or representing data"
             
             # Format the solution list
-            solution_text = ", ".join(solutions[:-1])
-            if len(solutions) > 1:
-                solution_text += f", and {solutions[-1]}"
+            solution_text = ", ".join(solution_names[:-1])
+            if len(solution_names) > 1:
+                solution_text += f", and {solution_names[-1]}"
             else:
-                solution_text = solutions[0]
+                solution_text = solution_names[0]
             
+            # Add the overall problem-solution relationship
             context_parts.append(f"- For {problem_desc}, our framework offers solutions through {solution_text}.")
+            
+            # Add detailed transition methods for each solution
+            context_parts.append("\n  Detailed transition methods:")
+            for solution in solutions:
+                if solution in transition_methods:
+                    solution_name = solution.replace('_', ' ').title()
+                    transition_method = transition_methods[solution]
+                    context_parts.append(f"  • {solution_name}: {transition_method}")
     
     # Add cross-domain connection recommendations
     if len(relevant_knowledge["primary_concepts"]) > 0:
@@ -984,7 +1068,15 @@ def ask_about_framework(question):
     for deeper explanations and better information retrieval.
     
     Implements problem-solution routing to connect issues with potential solutions across different
-    domains of the system, creating a more cohesive information routing system.
+    domains of the system, creating a more cohesive information routing system. The problem-solution
+    routing includes detailed transition methods for each solution, providing smooth evolutionary
+    paths through troubleshooting theory.
+    
+    This approach creates a system that:
+    1. Identifies problems in the user query
+    2. Maps these problems to potential solutions across different domains
+    3. Provides detailed methods for transitioning from current state to solution state
+    4. Creates cohesive evolutionary paths for system development through troubleshooting
     
     Args:
         question: The user's question about our framework
