@@ -113,9 +113,17 @@ from components.ai_self_training import render_ai_self_training  # AI Self-Train
 
 # Initialize session state if needed
 if 'active_tab' not in st.session_state:
-    st.session_state.active_tab = 'Home'  # Changed default to 'Home'
+    st.session_state.active_tab = 'AI Self-Training'  # Begin AI training process by default
 if 'metrics_manager' not in st.session_state:
     st.session_state.metrics_manager = MetricsManager()
+    
+# AI Self-Training configuration
+if 'training_strategy' not in st.session_state:
+    # Use selective API validation strategy by default to optimize our $5 cost cap
+    st.session_state.training_strategy = 'selective_api_validation'
+if 'use_api_for_training' not in st.session_state:
+    # Enable API usage for validation
+    st.session_state.use_api_for_training = True
 
 def render_home():
     """Render enhanced home tab content"""
