@@ -254,6 +254,23 @@ A practical example is how we can represent quantum state transitions: instead o
 The most powerful applications are in domains that inherently involve multiple types of information—time-series data with spatial components, energy distributions across multidimensional spaces, or complex system modeling where relationships between components are as important as the components themselves."""
 }
 
+# Singleton instance for AIExpert
+_ai_expert = None
+
+def get_ai_expert():
+    """
+    Get the AIExpert instance (singleton)
+    
+    Returns:
+        expert: AIExpert instance
+    """
+    global _ai_expert
+    
+    if _ai_expert is None:
+        _ai_expert = AIExpert()
+    
+    return _ai_expert
+
 class AIExpert:
     """
     AI Expert assistant for providing specialized knowledge in quantum harmonics, 

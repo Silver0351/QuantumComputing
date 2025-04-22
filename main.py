@@ -590,6 +590,9 @@ def main():
             if st.sidebar.button("🖼️ Visual Citation Anchors", key="nav_visual_anchors", use_container_width=True):
                 st.session_state.active_tab = "Visual Citation Anchors"
                 
+            if st.sidebar.button("🧠 Citation Neural Network", key="nav_neural_network", use_container_width=True):
+                st.session_state.active_tab = "Citation Neural Network"
+                
             if st.sidebar.button("📊 Learning Insights", key="nav_learning_insights", use_container_width=True):
                 st.session_state.active_tab = "Learning Insights"
         
@@ -638,6 +641,13 @@ def main():
                 render_visual_anchor_manager()
             except Exception as e:
                 st.warning(f"Visual Citation Anchors component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Citation Neural Network":
+            from components.citation_neural_network import render_citation_neural_network
+            try:
+                render_citation_neural_network()
+            except Exception as e:
+                st.warning(f"Citation Neural Network component is not available: {str(e)}")
             
         # Additional tabs handlers - all tabs from original implementation
         # BASIC COMPONENTS

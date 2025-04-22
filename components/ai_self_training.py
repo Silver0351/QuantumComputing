@@ -23,7 +23,7 @@ import plotly.graph_objects as go
 import plotly.express as px
 
 # Import AI components
-from components.ai_core import get_ai_expert, AIExpert
+from components.ai_core import AIExpert
 from components.simulation_engine import SimulationEngine
 from components.response_verifier import ResponseVerifier
 from components.learning_log import get_learning_log
