@@ -865,6 +865,10 @@ def main():
             st.session_state.active_tab = "Polyphonic Calculus Bridge"
             st.sidebar.info("Musical calculus and binary/morse bridge")
             
+        if st.sidebar.button("44. 🌟 XAI Pattern Analysis", key="nav_xai_analysis"):
+            st.session_state.active_tab = "XAI Pattern Analysis"
+            st.sidebar.info("AI-powered mathematical pattern validation")
+            
         if st.sidebar.button("44. 🎵 Quantum Topology Matrix", key="nav_quantum_topology"):
             st.session_state.active_tab = "Quantum Topology Matrix"
             st.sidebar.info("Majorana fermions in quantum computing")
@@ -1253,6 +1257,10 @@ def main():
         elif st.session_state.active_tab == "Polyphonic Calculus Bridge":
             # Render the Polyphonic Calculus Notation Bridge tab
             render_polyphonic_calculus_bridge()
+            
+        elif st.session_state.active_tab == "XAI Pattern Analysis":
+            # Render the XAI Pattern Analysis tab
+            render_xai_pattern_analysis()
             
         elif st.session_state.active_tab == "Framework Optimization":
             # Render the Framework Optimization Dashboard
