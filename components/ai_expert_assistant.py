@@ -144,6 +144,38 @@ def render_ai_expert_assistant():
         # Store the response for verification
         st.session_state.last_generated_response = response
         
+        # Record the interaction in the learning log
+        try:
+            from components.learning_log import get_learning_log
+            learning_log = get_learning_log()
+            
+            # Get verification data if available
+            verification = None
+            if "verification" in metadata.get("validation_scores", {}):
+                verification = metadata["validation_scores"]["verification"]
+                
+            # Record the interaction
+            interaction_id = learning_log.record_interaction(
+                question=user_question,
+                response=response,
+                metadata=metadata,
+                verification=verification
+            )
+            
+            # Create a learning checkpoint periodically (every 10 interactions)
+            if 'learning_interaction_count' not in st.session_state:
+                st.session_state.learning_interaction_count = 0
+                
+            st.session_state.learning_interaction_count += 1
+            
+            if st.session_state.learning_interaction_count % 10 == 0:
+                checkpoint_id = learning_log.create_learning_checkpoint(
+                    name=f"Auto_Checkpoint_{st.session_state.learning_interaction_count}"
+                )
+                
+        except Exception as e:
+            print(f"Error recording interaction in learning log: {e}")
+        
         # Add to conversation history
         if 'expert_conversation_history' not in st.session_state:
             st.session_state.expert_conversation_history = []
