@@ -1478,16 +1478,31 @@ def simulate_multidimensional_calculation():
 
 def render_unified_ai_analysis():
     """Render the Unified AI Analysis interface."""
+    # Check if in production mode
+    is_production = os.environ.get('ENVIRONMENT', 'production') != 'development'
+    
     st.title("Unified AI Analysis")
     
-    st.markdown("""
-    ## N·O·D·V·A·R Framework Analysis System
-    
-    This advanced analysis system leverages multiple AI models (OpenAI's GPT-4o and X.AI's Grok)
-    to analyze our entire mathematical framework, providing cross-validation between the musical
-    calculus and tetryonic geometry approaches. The system serves as a meta-validation layer that
-    uses AI to verify and explore the mathematical integrity of our dual-framework approach.
-    """)
+    if is_production:
+        st.markdown("""
+        ## N·O·D·V·A·R Framework Analysis System
+        
+        This advanced analysis system provides expert-level answers to your questions about our framework.
+        The system uses our deterministic knowledge base to explain concepts related to our mathematical
+        framework, focusing on the integration of musical calculus and tetryonic geometry approaches.
+        
+        > **Note:** This deployed version uses only the deterministic knowledge base to avoid API costs.
+        > All answers are generated using our internal framework knowledge without external API calls.
+        """)
+    else:
+        st.markdown("""
+        ## N·O·D·V·A·R Framework Analysis System
+        
+        This advanced analysis system leverages multiple AI models (OpenAI's GPT-4o and X.AI's Grok)
+        to analyze our entire mathematical framework, providing cross-validation between the musical
+        calculus and tetryonic geometry approaches. The system serves as a meta-validation layer that
+        uses AI to verify and explore the mathematical integrity of our dual-framework approach.
+        """)
     
     # Display system architecture diagram
     st.markdown("### System Architecture")

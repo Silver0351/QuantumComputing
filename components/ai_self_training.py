@@ -387,14 +387,19 @@ class AISelfTrainer:
                 # Determine which training strategy to use
                 training_strategy = st.session_state.get('training_strategy', 'deterministic_first')
                 
-                if training_strategy == 'full_api_training' and st.session_state.get('use_api_for_training', False):
-                    # Full API training - use external API for all questions
+                # In production mode, always enforce deterministic training regardless of selection
+                is_production = os.environ.get('ENVIRONMENT', 'production') != 'development'
+                if is_production:
+                    training_strategy = 'deterministic_first'
+                
+                if training_strategy == 'full_api_training' and st.session_state.get('use_api_for_training', False) and not is_production:
+                    # Full API training - use external API for all questions (development mode only)
                     relevant_knowledge = get_relevant_knowledge(question)
                     enhanced_context = build_enhanced_context(question, relevant_knowledge)
                     response = ask_about_framework(question, enable_learning=False)
                 
-                elif training_strategy == 'selective_api_validation':
-                    # Hybrid approach - use API selectively for certain topics
+                elif training_strategy == 'selective_api_validation' and not is_production:
+                    # Hybrid approach - use API selectively for certain topics (development mode only)
                     
                     # Key validation topics that benefit from external validation
                     # Strategic selection to maximize learning within the $5 cost cap
@@ -1524,17 +1529,28 @@ def render_ai_self_training():
         if 'training_strategy' not in st.session_state:
             st.session_state.training_strategy = "deterministic_first"
         
-        strategy_options = [
-            "deterministic_first", 
-            "selective_api_validation", 
-            "full_api_training"
-        ]
+        # For deployed version, only allow deterministic training to prevent API costs
+        is_development = os.environ.get('ENVIRONMENT', 'production') == 'development'
         
-        strategy_labels = {
-            "deterministic_first": "🧠 Deterministic Foundation (No API Cost)",
-            "selective_api_validation": "🔄 Hybrid: Deterministic + API Validation (Low API Cost)",
-            "full_api_training": "🌐 Full API Training (Higher API Cost)"
-        }
+        if is_development:
+            strategy_options = [
+                "deterministic_first", 
+                "selective_api_validation", 
+                "full_api_training"
+            ]
+            
+            strategy_labels = {
+                "deterministic_first": "🧠 Deterministic Foundation (No API Cost)",
+                "selective_api_validation": "🔄 Hybrid: Deterministic + API Validation (Low API Cost)",
+                "full_api_training": "🌐 Full API Training (Higher API Cost)"
+            }
+        else:
+            # Production mode - only deterministic training allowed
+            strategy_options = ["deterministic_first"]
+            
+            strategy_labels = {
+                "deterministic_first": "🧠 Deterministic Foundation (No API Cost)"
+            }
         
         strategy_descriptions = {
             "deterministic_first": """
