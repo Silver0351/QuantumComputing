@@ -739,6 +739,11 @@ def main():
         if st.sidebar.button("❓ Ask the Expert", key="nav_ask_expert", use_container_width=True, 
                             help="Get expert answers about our framework from our AI assistant"):
             st.session_state.active_tab = "Unified AI Analysis"
+            # Set tab to jump directly to the Ask the Expert section
+            if "active_ai_tab" not in st.session_state:
+                st.session_state.active_ai_tab = "Ask the Expert"
+            else:
+                st.session_state.active_ai_tab = "Ask the Expert"
             st.sidebar.success("AI Expert Assistant ready to answer your questions!")
         
         st.sidebar.markdown("---")
