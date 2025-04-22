@@ -14,6 +14,7 @@ verify and explore the mathematical integrity of our dual-framework approach.
 import os
 import json
 import base64
+from datetime import datetime
 import streamlit as st
 import numpy as np
 import pandas as pd
@@ -43,6 +44,21 @@ if xai_api_key and xai_api_key.strip() != "":
         xai_client = OpenAI(base_url="https://api.x.ai/v1", api_key=xai_api_key)
     except Exception as e:
         print(f"Failed to initialize X.AI client: {str(e)}")
+        
+# For Anthropic (Claude)
+try:
+    from anthropic import Anthropic
+    
+    anthropic_api_key = os.environ.get("ANTHROPIC_API_KEY")
+    anthropic_client = None
+    if anthropic_api_key and anthropic_api_key.strip() != "":
+        try:
+            anthropic_client = Anthropic(api_key=anthropic_api_key)
+        except Exception as e:
+            print(f"Failed to initialize Anthropic client: {str(e)}")
+except ImportError:
+    anthropic_client = None
+    print("Anthropic client not available due to missing package")
 
 
 def generate_system_diagram():
@@ -362,6 +378,114 @@ def _generate_deterministic_simulation_analysis():
     4. **Quaternion Representation**: Consider implementing a quaternion-based version of the transformation matrix for more elegant rotation handling
 
     The simulation results provide strong validation of the mathematical framework and demonstrate its significant potential for advanced applications in scientific computing, quantum analysis, and artificial intelligence.
+    """
+
+
+def ask_about_framework(question):
+    """
+    Query AI about our framework with multiple fallback options.
+    Uses a combination of available AI systems (Anthropic, OpenAI, X.AI)
+    with graceful fallback between systems.
+    
+    Args:
+        question: The user's question about our framework
+        
+    Returns:
+        response: The AI's expert response to the question
+    """
+    system_summary = generate_system_summary()
+    system_json = json.dumps(system_summary, indent=2)
+    
+    system_prompt = f"""
+    You are an expert on the N·O·D·V·A·R Framework, a temporal holographic morse binary quantum gravity gradient 
+    logarithmic logging framework that integrates gravitational and harmonic gradients. 
+    
+    The system uses musical notation (N·O·D·V: Note, Octave, Duration, Velocity) as a mathematical framework 
+    for logarithmic representations in quantum environments, with an N·O·D·V·A·R extension (adding Azimuth and Radius) 
+    that enables representation of fractal divergence across multiple planes.
+    
+    You should respond as if you are the creator of this system with deep mathematical understanding.
+    Use precise mathematical language when appropriate, but also explain concepts clearly.
+    
+    The system definition is:
+    {system_json}
+    
+    Key mathematical relationships:
+    1. Matrix transposition between domains: [G] = [T]⁻¹[M] and [M] = [T][G]
+    2. Digital root convergence in the Tesla sequence (3,6,9)
+    3. 9-fold symmetry with 40° intervals for optimal pattern alignment
+    4. Golden ratio (φ ≈ 1.618) as the balance point between multiplicative and divisional perspectives
+    5. Wave equation adaptation: ∇²ψ + k²ψ = 0 applied to both musical and geometric domains
+    
+    Answer the user's question with depth and precision, as if you were the expert who developed this system.
+    """
+    
+    # First try with Anthropic (Claude)
+    if anthropic_client:
+        try:
+            response = anthropic_client.messages.create(
+                model="claude-3-5-sonnet-20241022", # the newest Anthropic model is "claude-3-5-sonnet-20241022" which was released October 22, 2024. do not change this unless explicitly requested by the user
+                max_tokens=1000,
+                system=system_prompt,
+                messages=[
+                    {"role": "user", "content": question}
+                ]
+            )
+            return response.content[0].text
+        except Exception as e:
+            print(f"Anthropic analysis failed: {str(e)}")
+            # Fall through to next option
+    
+    # Then try with OpenAI
+    if openai_client:
+        try:
+            response = openai_client.chat.completions.create(
+                model="gpt-4o", # the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": question}
+                ],
+                max_tokens=1000
+            )
+            return response.choices[0].message.content
+        except Exception as e:
+            print(f"OpenAI analysis failed: {str(e)}")
+            # Fall through to next option
+    
+    # Then try with X.AI
+    if xai_client:
+        try:
+            response = xai_client.chat.completions.create(
+                model="grok-2-1212",
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": question}
+                ],
+                max_tokens=1000
+            )
+            return response.choices[0].message.content
+        except Exception as e:
+            print(f"X.AI analysis failed: {str(e)}")
+            # Fall through to fallback
+    
+    # Fallback to deterministic response
+    return f"""
+    Thank you for your question about: "{question}"
+    
+    The N·O·D·V·A·R Framework provides a mathematical approach to representing complex multidimensional calculations through both musical and geometric domains.
+    
+    This dual-framework approach gives us several advantages:
+    
+    1. **Cross-domain validation**: Each calculation can be verified in both representations
+    2. **Mathematical efficiency**: Operations can be performed in whichever domain is more efficient
+    3. **Intuitive visualization**: Complex operations become visually understandable in either domain
+    4. **Error correction**: Discrepancies between domains highlight potential calculation errors
+    
+    The matrix transposition between domains ([G] = [T]⁻¹[M] and [M] = [T][G]) creates a formal mathematical bridge that preserves important properties while enabling enhanced analytical capabilities.
+    
+    Tesla nodes (3,6,9) serve as special invariant positions in our system, with properties that remain consistent across transformations. This is why we see 9-fold symmetry patterns appearing consistently in optimal configurations.
+    
+    For more specific information about your particular question, please try again when our AI analysis systems are fully operational.
     """
 
 
