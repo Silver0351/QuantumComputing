@@ -17,6 +17,17 @@ import streamlit as st
 # Import citation network
 from components.citation_network import get_citation_network
 
+# Import helper functions
+from components.binary_morse_helpers import (
+    calculate_pattern_similarity,
+    calculate_morse_similarity,
+    digital_root,
+    calculate_tesla_weight,
+    longest_common_substring,
+    find_common_morse_elements,
+    check_tesla_sequence
+)
+
 class BinaryMorseIndex:
     """
     System for encoding citation relationships in binary/morse pattern formats
@@ -225,6 +236,638 @@ class BinaryMorseIndex:
         
         return matches
     
+    def get_pattern_similarities(self, component):
+        """
+        Find components with similar patterns to the given component
+        
+        Args:
+            component: Component name
+            
+        Returns:
+            similarities: List of similar components with similarity scores
+        """
+        if component not in self.binary_patterns:
+            return []
+        
+        target_binary = self.binary_patterns[component]
+        target_morse = self.morse_patterns[component]
+        
+        similarities = []
+        
+        for other_component, binary_pattern in self.binary_patterns.items():
+            if other_component == component:
+                continue
+        
+    def two_step_query_process(self, query, use_weighted_scoring=True, max_results=10):
+        """
+        Execute the full two-step matching and permutation process to find the most relevant content
+        
+        Step 1: Find pattern matches in the hash cache
+        Step 2: Review and simulate permutations of the matched content for comprehensive response
+        
+        Args:
+            query: Search query string
+            use_weighted_scoring: Whether to use weighted relevance scoring with Tesla pattern matching
+            max_results: Maximum number of pattern matches to return
+            
+        Returns:
+            tuple: (matches, analysis)
+                - matches: List of (component, score, match_details) tuples from step 1
+                - analysis: Detailed analysis output from step 2 with synthesis suggestions
+        """
+        # Step 1: Find relevant pattern matches in the hash cache citation library
+        matches = self.search_by_pattern(query, use_weighted_scoring, max_results)
+        
+        # Step 2: Analyze and permute matched content for refined response
+        analysis = self.analyze_matched_components(matches, query)
+        
+        return matches, analysis
+        
+    def search_by_pattern(self, query, use_weighted_scoring=True, max_results=10):
+        """
+        Step 1: Locate relevant pattern matches using binary/morse hash indexing
+        
+        This first step of our two-step process efficiently locates the exact information
+        needed from our hash cache citation library.
+        
+        Args:
+            query: Search query string
+            use_weighted_scoring: Whether to use Tesla pattern weighted scoring
+            max_results: Maximum number of results to return
+            
+        Returns:
+            matches: List of (component, score, match_details) tuples
+        """
+        # Create binary and morse query patterns
+        query_binary = self._query_to_binary(query)
+        query_morse = self._query_to_morse(query)
+        
+        # Check cache first
+        cache_key = f"search:{query}:{use_weighted_scoring}:{max_results}"
+        if cache_key in self.pattern_cache:
+            return self.pattern_cache[cache_key]
+            
+        # Track components, scores and match details
+        component_scores = {}
+        match_details = {}
+        
+        # 1. First find exact binary pattern matches (highest priority)
+        for component, pattern in self.binary_patterns.items():
+            if query_binary in pattern:
+                # Exact binary match
+                component_scores[component] = 1.0
+                match_details[component] = {
+                    "match_type": "exact_binary",
+                    "pattern_location": pattern.index(query_binary),
+                    "binary_similarity": 1.0
+                }
+                
+        # 2. Find morse pattern matches
+        for component, pattern in self.morse_patterns.items():
+            if query_morse in pattern:
+                if component in component_scores:
+                    # Already matched by binary, update match details
+                    match_details[component]["match_type"] = "exact_binary_and_morse"
+                    match_details[component]["morse_similarity"] = 1.0
+                else:
+                    # New morse match
+                    component_scores[component] = 0.9  # Slightly lower priority than binary
+                    match_details[component] = {
+                        "match_type": "exact_morse",
+                        "pattern_location": pattern.index(query_morse),
+                        "morse_similarity": 1.0
+                    }
+                    
+        # 3. Add fuzzy matches if we don't have enough
+        if len(component_scores) < max_results:
+            for component, pattern in self.binary_patterns.items():
+                if component in component_scores:
+                    continue  # Already matched exactly
+                    
+                # Calculate binary similarity
+                binary_similarity = self._calculate_pattern_similarity(query_binary, pattern)
+                
+                # Only consider reasonably similar patterns
+                if binary_similarity >= 0.6:
+                    # Get morse similarity
+                    morse_pattern = self.morse_patterns.get(component, "")
+                    morse_similarity = self._calculate_morse_similarity(query_morse, morse_pattern)
+                    
+                    # Calculate combined similarity (weighted more toward binary)
+                    combined_similarity = (binary_similarity * 0.7) + (morse_similarity * 0.3)
+                    
+                    component_scores[component] = combined_similarity
+                    match_details[component] = {
+                        "match_type": "fuzzy",
+                        "binary_similarity": binary_similarity,
+                        "morse_similarity": morse_similarity
+                    }
+                    
+        # Apply Tesla pattern weighting if requested
+        if use_weighted_scoring:
+            for component in list(component_scores.keys()):
+                # Calculate Tesla pattern weight
+                tesla_weight = self._calculate_tesla_weight(component, query)
+                
+                # Apply weight to score (boost by up to 30%)
+                original_score = component_scores[component]
+                weighted_score = min(1.0, original_score * (1.0 + (tesla_weight * 0.3)))
+                component_scores[component] = weighted_score
+                
+                # Add weight details
+                match_details[component]["tesla_weight"] = tesla_weight
+                match_details[component]["original_score"] = original_score
+                match_details[component]["weighted_score"] = weighted_score
+                
+        # Convert to sorted list of tuples
+        matches = [(component, score, match_details[component]) 
+                  for component, score in component_scores.items()]
+        matches.sort(key=lambda x: x[1], reverse=True)
+        
+        # Limit to max_results
+        matches = matches[:max_results]
+        
+        # Cache results
+        self.pattern_cache[cache_key] = matches
+        
+        return matches
+        
+    def analyze_matched_components(self, matches, query, depth=2):
+        """
+        Step 2: Analyze matched components to run permutations and generate refined response
+        
+        This second step reviews all relevant information in the weighted range and runs
+        permutation simulations to generate a comprehensive, meaningful response.
+        
+        Args:
+            matches: List of (component, score, match_details) tuples from search_by_pattern
+            query: Original search query
+            depth: Maximum depth to explore related components
+            
+        Returns:
+            analysis: Dictionary with detailed analysis and synthesis suggestions
+        """
+        # Extract components from matches
+        components = [comp for comp, score, _ in matches if score >= 0.5]
+        
+        # Initialize analysis structure
+        analysis = {
+            "query": query,
+            "matched_components": matches,
+            "connection_graph": {},
+            "tesla_patterns": [],
+            "citation_paths": {},
+            "key_patterns": {},
+            "relevance_scores": {},
+            "synthesis_suggestions": []
+        }
+        
+        # Build component connection graph
+        self._build_connection_graph(components, depth, analysis)
+        
+        # Identify Tesla patterns in the citation structure
+        self._identify_tesla_patterns(components, analysis)
+        
+        # Find optimal citation paths between components
+        self._find_optimal_citation_paths(components, analysis)
+        
+        # Analyze key patterns across components
+        self._analyze_key_patterns(components, analysis)
+        
+        # Calculate relevance scores with citation network structure
+        self._calculate_relevance_scores(components, analysis)
+        
+        # Generate synthesis suggestions
+        self._generate_synthesis_suggestions(analysis)
+        
+        return analysis
+        
+    def _build_connection_graph(self, components, depth, analysis):
+        """Build connection graph between components"""
+        # Start with seed components
+        all_components = set(components)
+        
+        # Add related components up to specified depth
+        for component in components:
+            related = self._get_related_components(component, depth)
+            all_components.update(related)
+            
+        # Build connection graph
+        graph = {}
+        for component in all_components:
+            graph[component] = []
+            
+            # Get citations for this component
+            citations = self.network.get_citations_for_component(component)
+            
+            for citation in citations:
+                source = citation["source"]
+                target = citation["target"]
+                
+                # Skip if not in our component set
+                if source not in all_components or target not in all_components:
+                    continue
+                    
+                # Add connection to graph
+                if source == component:
+                    graph[component].append({
+                        "connected_to": target,
+                        "type": citation["type"],
+                        "strength": citation["strength"],
+                        "direction": "outgoing"
+                    })
+                else:
+                    graph[component].append({
+                        "connected_to": source,
+                        "type": citation["type"],
+                        "strength": citation["strength"],
+                        "direction": "incoming"
+                    })
+                    
+        # Store in analysis
+        analysis["connection_graph"] = graph
+        
+    def _get_related_components(self, component, max_depth):
+        """Get components related to the given component up to max_depth"""
+        related = set()
+        visited = set([component])  # Start with the source component
+        queue = [(component, 0)]  # (component, depth)
+        
+        while queue:
+            current, depth = queue.pop(0)
+            
+            # Skip source component
+            if current != component:
+                related.add(current)
+                
+            # Stop at max depth
+            if depth >= max_depth:
+                continue
+                
+            # Get citations for current component
+            citations = self.network.get_citations_for_component(current)
+            
+            # Add connected components to queue
+            for citation in citations:
+                source = citation["source"]
+                target = citation["target"]
+                
+                # Get connected component
+                next_component = target if source == current else source
+                
+                if next_component not in visited:
+                    visited.add(next_component)
+                    queue.append((next_component, depth + 1))
+                    
+        return related
+        
+    def _identify_tesla_patterns(self, components, analysis):
+        """Identify Tesla patterns in component set"""
+        tesla_patterns = []
+        
+        # Look for Tesla digital roots (3, 6, 9)
+        for component in components:
+            dr = self._digital_root(len(component))
+            if dr in [3, 6, 9]:
+                tesla_patterns.append({
+                    "component": component,
+                    "type": "digital_root",
+                    "value": dr
+                })
+                
+        # Look for Tesla patterns in citations
+        citation_drs = []
+        for comp1 in components:
+            citations = self.network.get_citations_for_component(comp1)
+            for citation in citations:
+                dr = self._digital_root(int(citation["strength"] * 10))
+                if dr in [3, 6, 9]:
+                    citation_drs.append(dr)
+                    tesla_patterns.append({
+                        "type": "citation_strength",
+                        "source": citation["source"],
+                        "target": citation["target"],
+                        "value": dr
+                    })
+                    
+        # Check if citation DRs form a Tesla sequence
+        has_sequence = self._check_tesla_sequence(citation_drs)
+        if has_sequence:
+            tesla_patterns.append({
+                "type": "sequence",
+                "description": "Citation strengths form Tesla sequence",
+                "values": citation_drs
+            })
+            
+        # Store Tesla patterns
+        analysis["tesla_patterns"] = tesla_patterns
+        
+    def _digital_root(self, n):
+        """Calculate digital root of a number"""
+        if n == 0:
+            return 0
+        return 1 + ((n - 1) % 9)
+        
+    def _check_tesla_sequence(self, values):
+        """Check if values form a Tesla sequence (3,6,9 pattern)"""
+        if not values or len(values) < 3:
+            return False
+            
+        # Check for prevalence of 3,6,9 values
+        tesla_values = [3, 6, 9]
+        tesla_count = sum(1 for v in values if v in tesla_values)
+        
+        # Need at least 3 Tesla values and at least 60% of values must be Tesla values
+        return tesla_count >= 3 and (tesla_count / len(values)) >= 0.6
+        
+    def _find_optimal_citation_paths(self, components, analysis):
+        """Find optimal citation paths between components"""
+        citation_paths = {}
+        
+        # Find paths between each pair of components
+        for i, comp1 in enumerate(components):
+            for comp2 in components[i+1:]:
+                # Find shortest path
+                path = self._find_shortest_path(comp1, comp2, analysis["connection_graph"])
+                
+                if path and len(path) > 1:
+                    key = f"{comp1} → {comp2}"
+                    citation_paths[key] = path
+                    
+        # Store citation paths
+        analysis["citation_paths"] = citation_paths
+        
+    def _find_shortest_path(self, start, end, graph):
+        """Find shortest path between components using BFS"""
+        if start not in graph or end not in graph:
+            return None
+            
+        queue = [(start, [start])]
+        visited = set([start])
+        
+        while queue:
+            node, path = queue.pop(0)
+            
+            # Check neighbors
+            for connection in graph[node]:
+                neighbor = connection["connected_to"]
+                
+                if neighbor == end:
+                    # Found path to end
+                    return path + [end]
+                    
+                if neighbor not in visited:
+                    visited.add(neighbor)
+                    queue.append((neighbor, path + [neighbor]))
+                    
+        # No path found
+        return None
+        
+    def _analyze_key_patterns(self, components, analysis):
+        """Analyze key patterns across components"""
+        # Get binary and morse patterns
+        binary_patterns = [self.binary_patterns.get(comp, "") for comp in components]
+        morse_patterns = [self.morse_patterns.get(comp, "") for comp in components]
+        
+        # Find common binary pattern
+        common_binary = self._find_common_substring(binary_patterns)
+        
+        # Find common morse elements
+        common_morse = self._find_common_morse_elements(morse_patterns)
+        
+        # Analyze citation types between components
+        citation_types = {}
+        for comp1 in components:
+            citations = self.network.get_citations_for_component(comp1)
+            for citation in citations:
+                if citation["source"] in components and citation["target"] in components:
+                    citation_type = citation["type"]
+                    if citation_type not in citation_types:
+                        citation_types[citation_type] = 0
+                    citation_types[citation_type] += 1
+                    
+        # Store key patterns
+        analysis["key_patterns"] = {
+            "common_binary": common_binary,
+            "common_morse": common_morse,
+            "citation_types": citation_types
+        }
+        
+    def _find_common_substring(self, strings):
+        """Find longest common substring across multiple strings"""
+        if not strings:
+            return ""
+            
+        # Start with first string
+        common = strings[0]
+        
+        # Compare with each other string
+        for s in strings[1:]:
+            common = self._longest_common_substring(common, s)
+            if not common:
+                break
+                
+        return common
+        
+    def _longest_common_substring(self, s1, s2):
+        """Find longest common substring between two strings"""
+        if not s1 or not s2:
+            return ""
+            
+        m, n = len(s1), len(s2)
+        dp = [[0] * (n+1) for _ in range(m+1)]
+        max_length = 0
+        end_pos = 0
+        
+        for i in range(1, m+1):
+            for j in range(1, n+1):
+                if s1[i-1] == s2[j-1]:
+                    dp[i][j] = dp[i-1][j-1] + 1
+                    if dp[i][j] > max_length:
+                        max_length = dp[i][j]
+                        end_pos = i
+                        
+        if max_length == 0:
+            return ""
+            
+        return s1[end_pos-max_length:end_pos]
+        
+    def _find_common_morse_elements(self, patterns):
+        """Find common morse elements across patterns"""
+        if not patterns:
+            return []
+            
+        # Split into elements
+        element_sets = []
+        for pattern in patterns:
+            elements = pattern.split()
+            element_sets.append(set(elements))
+            
+        # Find intersection
+        if element_sets:
+            common = element_sets[0]
+            for s in element_sets[1:]:
+                common = common.intersection(s)
+                
+            return list(common)
+            
+        return []
+        
+    def _calculate_relevance_scores(self, components, analysis):
+        """Calculate relevance scores with citation network structure"""
+        relevance_scores = {}
+        
+        # Start with direct match scores
+        for component, score, _ in analysis["matched_components"]:
+            relevance_scores[component] = score
+            
+        # Factor in network centrality
+        graph = analysis["connection_graph"]
+        for component in graph:
+            # Count connections
+            connections = len(graph[component])
+            
+            # Calculate centrality bonus (capped at 0.3)
+            centrality_bonus = min(0.3, connections * 0.05)
+            
+            # Apply bonus to existing score or set as base score
+            if component in relevance_scores:
+                relevance_scores[component] = min(1.0, relevance_scores[component] + centrality_bonus)
+            else:
+                # For related components not directly matched
+                relevance_scores[component] = centrality_bonus
+                
+        # Apply Tesla pattern bonus
+        for pattern in analysis["tesla_patterns"]:
+            if pattern["type"] == "digital_root":
+                component = pattern["component"]
+                if component in relevance_scores:
+                    # Tesla components get a boost (capped at 1.0)
+                    tesla_bonus = 0.15
+                    relevance_scores[component] = min(1.0, relevance_scores[component] + tesla_bonus)
+                    
+        # Store relevance scores
+        analysis["relevance_scores"] = dict(sorted(
+            relevance_scores.items(),
+            key=lambda item: item[1],
+            reverse=True
+        ))
+        
+    def _generate_synthesis_suggestions(self, analysis):
+        """Generate suggestions for synthesizing information from components"""
+        suggestions = []
+        
+        # Get top components by relevance
+        top_components = list(analysis["relevance_scores"].keys())[:5]
+        
+        # Suggest central component (highest relevance)
+        if top_components:
+            central = top_components[0]
+            suggestions.append({
+                "type": "central_component",
+                "component": central,
+                "reason": f"Highest relevance score ({analysis['relevance_scores'][central]:.2f})"
+            })
+            
+        # Suggest organizing by Tesla pattern if present
+        tesla_components = [p["component"] for p in analysis["tesla_patterns"] 
+                           if p["type"] == "digital_root"]
+        if tesla_components:
+            suggestions.append({
+                "type": "tesla_organization",
+                "components": tesla_components,
+                "reason": "Components with Tesla digital roots (3,6,9) for optimal structure"
+            })
+            
+        # Suggest traversing citation path if present
+        if analysis["citation_paths"]:
+            # Find longest path
+            longest_path_key = max(analysis["citation_paths"], 
+                                  key=lambda k: len(analysis["citation_paths"][k]),
+                                  default=None)
+            if longest_path_key:
+                suggestions.append({
+                    "type": "citation_path",
+                    "path": analysis["citation_paths"][longest_path_key],
+                    "reason": "Coherent information flow through citation network"
+                })
+                
+        # Suggest using common patterns if present
+        if analysis["key_patterns"]["common_binary"] or analysis["key_patterns"]["common_morse"]:
+            suggestions.append({
+                "type": "common_patterns",
+                "binary": analysis["key_patterns"]["common_binary"],
+                "morse": analysis["key_patterns"]["common_morse"],
+                "reason": "Common patterns provide unifying framework for synthesis"
+            })
+            
+        # Store synthesis suggestions
+        analysis["synthesis_suggestions"] = suggestions
+        
+    def _calculate_pattern_similarity(self, pattern1, pattern2):
+        """Calculate similarity between binary patterns"""
+        # Ensure same length
+        max_len = max(len(pattern1), len(pattern2))
+        if max_len == 0:
+            return 1.0  # Both empty
+            
+        # Pad with zeros
+        pattern1 = pattern1.ljust(max_len, '0')
+        pattern2 = pattern2.ljust(max_len, '0')
+        
+        # Count matching bits
+        matches = sum(1 for a, b in zip(pattern1, pattern2) if a == b)
+        
+        return matches / max_len
+        
+    def _calculate_morse_similarity(self, morse1, morse2):
+        """Calculate similarity between morse patterns"""
+        # Split into elements
+        elements1 = morse1.split() if morse1 else []
+        elements2 = morse2.split() if morse2 else []
+        
+        if not elements1 and not elements2:
+            return 1.0  # Both empty
+            
+        if not elements1 or not elements2:
+            return 0.0  # One empty
+            
+        # Calculate Jaccard similarity
+        intersection = len(set(elements1).intersection(set(elements2)))
+        union = len(set(elements1).union(set(elements2)))
+        
+        return intersection / union
+        
+    def _calculate_tesla_weight(self, component, query):
+        """Calculate Tesla pattern weight based on digital roots"""
+        # Calculate digital roots
+        comp_dr = self._digital_root(len(component))
+        query_dr = self._digital_root(len(query))
+        
+        # Define Tesla nodes
+        tesla_nodes = [3, 6, 9]
+        
+        # Base weight
+        weight = 0.0
+        
+        # Component has Tesla digital root
+        if comp_dr in tesla_nodes:
+            weight += 0.2
+            
+        # Query has Tesla digital root
+        if query_dr in tesla_nodes:
+            weight += 0.1
+            
+        # Both have same digital root
+        if comp_dr == query_dr:
+            weight += 0.1
+            
+        # Component contains Tesla digits
+        if any(d in component for d in '369'):
+            weight += 0.1
+            
+        return weight
+        
     def get_pattern_similarities(self, component):
         """
         Find components with similar patterns to the given component
