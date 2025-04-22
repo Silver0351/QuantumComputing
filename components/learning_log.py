@@ -1,634 +1,391 @@
 """
-Learning Log - System for tracking AI learning progress and user interactions
+Learning Log - Evolutionary learning system that records and analyzes AI interactions
 
-This module provides a learning log system that captures interactions between
-users and the AI Expert Assistant, along with validation metrics. This data
-is used to analyze the AI's performance over time and identify areas for
-improvement.
+This module provides a learning log system that records user questions, AI responses,
+verification metrics, and improvement opportunities. The data is stored for future
+analysis and refinement of the AI's understanding of the specialized domain.
 """
 
-import os
 import json
+import os
 import time
-import uuid
 import datetime
-import hashlib
 import streamlit as st
+import hashlib
+import random
 
 class LearningLog:
     """
-    System for tracking AI learning progress and user interactions
-    
-    This class implements a learning log that:
-    - Captures details of user questions and AI responses
-    - Records validation metrics for each interaction
-    - Tracks learning checkpoints over time
-    - Provides insights into the AI's evolutionary learning
+    System for recording AI interactions and creating evolutionary learning checkpoints
     """
     
-    def __init__(self):
-        """Initialize a new learning log"""
-        # Main log storage
-        self.interactions = []
-        self.checkpoints = []
-        self.validation_metrics = []
-        
-        # Metrics and statistics
-        self.metrics = {
-            "total_interactions": 0,
-            "unique_topics": set(),
-            "avg_validation_score": 0.0,
-            "evolution_rate": 0.0,
-            "last_checkpoint": None
-        }
-        
-        # Try to load existing log
-        self.load_logs()
-    
-    def log_interaction(self, user_query, ai_response, metadata=None):
+    def __init__(self, log_dir="./data/learning_logs"):
         """
-        Log a user-AI interaction
+        Initialize the learning log system
         
         Args:
-            user_query: The user's question or prompt
-            ai_response: The AI's response
-            metadata: Optional metadata about the interaction
-        
-        Returns:
-            interaction_id: ID of the logged interaction
+            log_dir: Directory where logs will be stored
         """
-        # Generate a unique ID for this interaction
-        interaction_id = str(uuid.uuid4())
+        self.log_dir = log_dir
+        self.current_session_log = []
+        self.insights = []
         
-        # Create timestamp
+        # Create log directory if it doesn't exist
+        os.makedirs(log_dir, exist_ok=True)
+        
+        # Create subdirectories for different log types
+        self.interaction_dir = os.path.join(log_dir, "interactions")
+        self.checkpoint_dir = os.path.join(log_dir, "checkpoints")
+        self.insight_dir = os.path.join(log_dir, "insights")
+        
+        os.makedirs(self.interaction_dir, exist_ok=True)
+        os.makedirs(self.checkpoint_dir, exist_ok=True)
+        os.makedirs(self.insight_dir, exist_ok=True)
+        
+        # Load existing insights if available
+        self._load_insights()
+        
+    def record_interaction(self, question, response, metadata, verification=None):
+        """
+        Record a user-AI interaction
+        
+        Args:
+            question: User's question
+            response: AI's response
+            metadata: Response metadata (topics, validation scores, etc.)
+            verification: Optional verification data
+            
+        Returns:
+            interaction_id: Unique ID for the interaction
+        """
+        # Create interaction record
         timestamp = time.time()
+        date_str = datetime.datetime.fromtimestamp(timestamp).strftime("%Y%m%d_%H%M%S")
         
-        # Extract basic topics/keywords
-        topics = self._extract_topics(user_query)
-        
-        # Update metrics
-        self.metrics["total_interactions"] += 1
-        self.metrics["unique_topics"].update(topics)
+        # Generate a unique ID for the interaction
+        interaction_id = hashlib.md5(f"{question}_{timestamp}".encode()).hexdigest()[:12]
         
         # Create the interaction record
         interaction = {
             "id": interaction_id,
             "timestamp": timestamp,
-            "date": datetime.datetime.fromtimestamp(timestamp).strftime("%Y-%m-%d %H:%M:%S"),
-            "user_query": user_query,
-            "ai_response_summary": ai_response[:200] + "..." if len(ai_response) > 200 else ai_response,
-            "topics": list(topics),
-            "metadata": metadata or {}
+            "date": date_str,
+            "question": question,
+            "response": response,
+            "metadata": metadata,
+            "verification": verification
         }
         
-        # Add to log
-        self.interactions.append(interaction)
+        # Add to the current session log
+        self.current_session_log.append(interaction)
         
-        # Save logs
-        self.save_logs()
+        # Save the interaction to disk
+        self._save_interaction(interaction)
+        
+        # Update session state
+        if 'learning_log_interactions' not in st.session_state:
+            st.session_state.learning_log_interactions = []
+            
+        st.session_state.learning_log_interactions.append(interaction_id)
+        
+        # Analyze the interaction for insights
+        self._analyze_interaction(interaction)
         
         return interaction_id
     
-    def log_validation(self, interaction_id, validation_results):
+    def create_learning_checkpoint(self, name=None):
         """
-        Log validation results for an interaction
+        Create a learning checkpoint from recent interactions
         
         Args:
-            interaction_id: ID of the interaction
-            validation_results: Dictionary of validation results
-        """
-        # Find the interaction
-        interaction = None
-        for i in self.interactions:
-            if i["id"] == interaction_id:
-                interaction = i
-                break
-        
-        if not interaction:
-            return
-        
-        # Update interaction with validation results
-        interaction["validation"] = {
-            "mathematical_score": validation_results.get("mathematical_validation", 0.0),
-            "theoretical_score": validation_results.get("theoretical_validation", 0.0),
-            "notational_score": validation_results.get("notational_validation", 0.0),
-            "overall_score": validation_results.get("overall_score", 0.0),
-            "strengths": validation_results.get("strengths", []),
-            "issues": validation_results.get("issues", [])
-        }
-        
-        # Add to validation metrics log
-        validation_entry = {
-            "interaction_id": interaction_id,
-            "timestamp": time.time(),
-            "scores": {
-                "mathematical": validation_results.get("mathematical_validation", 0.0),
-                "theoretical": validation_results.get("theoretical_validation", 0.0),
-                "notational": validation_results.get("notational_validation", 0.0),
-                "overall": validation_results.get("overall_score", 0.0)
-            }
-        }
-        self.validation_metrics.append(validation_entry)
-        
-        # Update average validation score
-        total_score = 0.0
-        count = 0
-        for v in self.validation_metrics:
-            if "scores" in v and "overall" in v["scores"]:
-                total_score += v["scores"]["overall"]
-                count += 1
-        
-        if count > 0:
-            self.metrics["avg_validation_score"] = total_score / count
-        
-        # Save logs
-        self.save_logs()
-    
-    def create_checkpoint(self, name=None, metadata=None):
-        """
-        Create a learning checkpoint
-        
-        Args:
-            name: Optional name for this checkpoint
-            metadata: Optional metadata about the checkpoint
-        
+            name: Optional name for the checkpoint
+            
         Returns:
-            checkpoint_id: ID of the created checkpoint
+            checkpoint_id: Unique ID for the checkpoint
         """
-        # Generate checkpoint ID
-        checkpoint_id = str(uuid.uuid4())
-        
-        # Create timestamp
+        # Create a timestamp for the checkpoint
         timestamp = time.time()
+        date_str = datetime.datetime.fromtimestamp(timestamp).strftime("%Y%m%d_%H%M%S")
         
-        # Generate name if not provided
-        if not name:
-            name = f"Checkpoint {len(self.checkpoints) + 1}"
+        # Generate a default name if none provided
+        if name is None:
+            name = f"Learning_Checkpoint_{date_str}"
+            
+        # Generate a unique ID for the checkpoint
+        checkpoint_id = hashlib.md5(f"{name}_{timestamp}".encode()).hexdigest()[:12]
         
-        # Calculate metrics since last checkpoint
-        last_checkpoint_time = 0
-        if self.checkpoints:
-            last_checkpoint_time = self.checkpoints[-1]["timestamp"]
+        # Get the most recent interaction IDs (up to 50)
+        if 'learning_log_interactions' in st.session_state:
+            recent_interactions = st.session_state.learning_log_interactions[-50:]
+        else:
+            recent_interactions = []
         
-        # Get interactions since last checkpoint
-        interactions_since_last = [
-            i for i in self.interactions
-            if i["timestamp"] > last_checkpoint_time
-        ]
-        
-        # Calculate average validation score since last checkpoint
-        validation_scores = []
-        for i in interactions_since_last:
-            if "validation" in i and "overall_score" in i["validation"]:
-                validation_scores.append(i["validation"]["overall_score"])
-        
-        avg_score_since_last = 0.0
-        if validation_scores:
-            avg_score_since_last = sum(validation_scores) / len(validation_scores)
-        
-        # Calculate improvement since last checkpoint
-        improvement = 0.0
-        if self.checkpoints:
-            last_score = self.checkpoints[-1]["metrics"]["avg_validation_score"]
-            if last_score > 0:
-                improvement = (avg_score_since_last - last_score) / last_score
-        
-        # Create checkpoint metrics
-        checkpoint_metrics = {
-            "interactions_count": len(interactions_since_last),
-            "avg_validation_score": avg_score_since_last,
-            "improvement": improvement,
-            "top_topics": self._get_top_topics(interactions_since_last, 5),
-            "top_strengths": self._get_top_strengths(interactions_since_last, 3),
-            "top_issues": self._get_top_issues(interactions_since_last, 3)
-        }
-        
-        # Create checkpoint
+        # Create the checkpoint record
         checkpoint = {
             "id": checkpoint_id,
             "name": name,
             "timestamp": timestamp,
-            "date": datetime.datetime.fromtimestamp(timestamp).strftime("%Y-%m-%d %H:%M:%S"),
-            "metrics": checkpoint_metrics,
-            "metadata": metadata or {}
+            "date": date_str,
+            "interaction_count": len(recent_interactions),
+            "interaction_ids": recent_interactions,
+            "insights": self.insights
         }
         
-        # Add to checkpoints
-        self.checkpoints.append(checkpoint)
+        # Save the checkpoint to disk
+        self._save_checkpoint(checkpoint)
         
-        # Update last checkpoint in metrics
-        self.metrics["last_checkpoint"] = checkpoint["date"]
-        
-        # Calculate evolution rate (improvement per checkpoint)
-        total_improvement = 0.0
-        for i, cp in enumerate(self.checkpoints):
-            if i > 0:
-                total_improvement += cp["metrics"]["improvement"]
-        
-        if len(self.checkpoints) > 1:
-            self.metrics["evolution_rate"] = total_improvement / (len(self.checkpoints) - 1)
-        
-        # Save logs
-        self.save_logs()
+        # Update session state
+        if 'learning_checkpoints' not in st.session_state:
+            st.session_state.learning_checkpoints = []
+            
+        st.session_state.learning_checkpoints.append(checkpoint_id)
         
         return checkpoint_id
     
-    def get_learning_insights(self):
+    def get_evolutionary_insights(self, topic=None, limit=10):
         """
-        Get insights into the AI's learning progress
-        
-        Returns:
-            insights: Dictionary of learning insights
-        """
-        insights = {
-            "summary": {
-                "total_interactions": self.metrics["total_interactions"],
-                "unique_topics": len(self.metrics["unique_topics"]),
-                "avg_validation_score": self.metrics["avg_validation_score"],
-                "evolution_rate": self.metrics["evolution_rate"],
-                "checkpoints": len(self.checkpoints),
-                "last_checkpoint": self.metrics["last_checkpoint"]
-            },
-            "validation_trends": self._get_validation_trends(),
-            "topic_distribution": self._get_topic_distribution(),
-            "strength_weakness_analysis": self._get_strength_weakness_analysis(),
-            "improvement_areas": self._get_improvement_areas(),
-            "top_performing_topics": self._get_top_performing_topics()
-        }
-        
-        return insights
-    
-    def save_logs(self):
-        """Save the learning logs to files"""
-        # Ensure data directory exists
-        os.makedirs("./data/learning", exist_ok=True)
-        
-        # Save interactions
-        with open("./data/learning/interactions.json", "w") as f:
-            # Convert set to list for serialization
-            serializable_metrics = dict(self.metrics)
-            serializable_metrics["unique_topics"] = list(self.metrics["unique_topics"])
-            
-            json.dump({
-                "metrics": serializable_metrics,
-                "interactions": self.interactions
-            }, f, indent=2)
-        
-        # Save checkpoints
-        with open("./data/learning/checkpoints.json", "w") as f:
-            json.dump(self.checkpoints, f, indent=2)
-        
-        # Save validation metrics
-        with open("./data/learning/validation_metrics.json", "w") as f:
-            json.dump(self.validation_metrics, f, indent=2)
-    
-    def load_logs(self):
-        """Load the learning logs from files"""
-        try:
-            # Ensure data directory exists
-            os.makedirs("./data/learning", exist_ok=True)
-            
-            # Load interactions
-            if os.path.exists("./data/learning/interactions.json"):
-                with open("./data/learning/interactions.json", "r") as f:
-                    data = json.load(f)
-                    self.interactions = data.get("interactions", [])
-                    
-                    # Load metrics and convert topic list back to set
-                    loaded_metrics = data.get("metrics", {})
-                    if loaded_metrics:
-                        self.metrics["total_interactions"] = loaded_metrics.get("total_interactions", 0)
-                        self.metrics["unique_topics"] = set(loaded_metrics.get("unique_topics", []))
-                        self.metrics["avg_validation_score"] = loaded_metrics.get("avg_validation_score", 0.0)
-                        self.metrics["evolution_rate"] = loaded_metrics.get("evolution_rate", 0.0)
-                        self.metrics["last_checkpoint"] = loaded_metrics.get("last_checkpoint")
-            
-            # Load checkpoints
-            if os.path.exists("./data/learning/checkpoints.json"):
-                with open("./data/learning/checkpoints.json", "r") as f:
-                    self.checkpoints = json.load(f)
-            
-            # Load validation metrics
-            if os.path.exists("./data/learning/validation_metrics.json"):
-                with open("./data/learning/validation_metrics.json", "r") as f:
-                    self.validation_metrics = json.load(f)
-            
-            return True
-        except Exception as e:
-            print(f"Error loading learning logs: {e}")
-            return False
-    
-    def _extract_topics(self, text):
-        """
-        Extract topics/keywords from text
+        Get evolutionary insights for improving the AI
         
         Args:
-            text: Text to extract topics from
+            topic: Optional topic to filter insights
+            limit: Maximum number of insights to return
             
         Returns:
-            topics: Set of topics
+            insights: List of insights
         """
-        # This is a simple keyword extraction
-        # In a real implementation, this would use NLP techniques
+        if topic:
+            # Filter insights by topic
+            filtered_insights = [i for i in self.insights if topic in i.get("topics", [])]
+        else:
+            filtered_insights = self.insights
+            
+        # Sort by importance and recency
+        sorted_insights = sorted(
+            filtered_insights, 
+            key=lambda x: (x.get("importance", 0), x.get("timestamp", 0)), 
+            reverse=True
+        )
         
-        # List of domain-specific keywords to look for
-        keywords = [
-            "N·O·D·V·A·R", "NODVAR", "fractal", "logarithmic", "tesla", 
-            "quantum", "holographic", "mathematical", "theoretical",
-            "notational", "simulation", "validation", "tensor", "matrix",
-            "harmonic", "oscillation", "visualization", "gravitational",
-            "gradient", "coherence", "temporal", "compression", "encoding"
-        ]
-        
-        # Convert text to lowercase for case-insensitive matching
-        text_lower = text.lower()
-        
-        # Find matching keywords
-        topics = set()
-        for keyword in keywords:
-            if keyword.lower() in text_lower:
-                topics.add(keyword)
-        
-        return topics
+        return sorted_insights[:limit]
     
-    def _get_top_topics(self, interactions, count=5):
-        """
-        Get the top topics from a list of interactions
+    def _save_interaction(self, interaction):
+        """Save an interaction record to disk"""
+        filename = f"{interaction['date']}_{interaction['id']}.json"
+        filepath = os.path.join(self.interaction_dir, filename)
         
-        Args:
-            interactions: List of interaction records
-            count: Number of top topics to return
-            
-        Returns:
-            top_topics: List of top topics
-        """
-        # Count topics
-        topic_counts = {}
-        for interaction in interactions:
-            for topic in interaction.get("topics", []):
-                topic_counts[topic] = topic_counts.get(topic, 0) + 1
-        
-        # Sort by count
-        sorted_topics = sorted(topic_counts.items(), key=lambda x: x[1], reverse=True)
-        
-        # Return top N
-        return [{"topic": topic, "count": count} for topic, count in sorted_topics[:count]]
+        with open(filepath, 'w') as f:
+            json.dump(interaction, f, indent=2)
     
-    def _get_top_strengths(self, interactions, count=3):
-        """
-        Get the top strengths from a list of interactions
+    def _save_checkpoint(self, checkpoint):
+        """Save a checkpoint record to disk"""
+        filename = f"{checkpoint['date']}_{checkpoint['id']}.json"
+        filepath = os.path.join(self.checkpoint_dir, filename)
         
-        Args:
-            interactions: List of interaction records
-            count: Number of top strengths to return
-            
-        Returns:
-            top_strengths: List of top strengths
-        """
-        # Count strengths
-        strength_counts = {}
-        for interaction in interactions:
-            if "validation" in interaction and "strengths" in interaction["validation"]:
-                for strength in interaction["validation"]["strengths"]:
-                    strength_counts[strength] = strength_counts.get(strength, 0) + 1
-        
-        # Sort by count
-        sorted_strengths = sorted(strength_counts.items(), key=lambda x: x[1], reverse=True)
-        
-        # Return top N
-        return [{"strength": strength, "count": count} for strength, count in sorted_strengths[:count]]
+        with open(filepath, 'w') as f:
+            json.dump(checkpoint, f, indent=2)
     
-    def _get_top_issues(self, interactions, count=3):
-        """
-        Get the top issues from a list of interactions
+    def _save_insight(self, insight):
+        """Save an insight record to disk"""
+        filename = f"{insight['date']}_{insight['id']}.json"
+        filepath = os.path.join(self.insight_dir, filename)
         
-        Args:
-            interactions: List of interaction records
-            count: Number of top issues to return
-            
-        Returns:
-            top_issues: List of top issues
-        """
-        # Count issues
-        issue_counts = {}
-        for interaction in interactions:
-            if "validation" in interaction and "issues" in interaction["validation"]:
-                for issue in interaction["validation"]["issues"]:
-                    issue_counts[issue] = issue_counts.get(issue, 0) + 1
-        
-        # Sort by count
-        sorted_issues = sorted(issue_counts.items(), key=lambda x: x[1], reverse=True)
-        
-        # Return top N
-        return [{"issue": issue, "count": count} for issue, count in sorted_issues[:count]]
+        with open(filepath, 'w') as f:
+            json.dump(insight, f, indent=2)
     
-    def _get_validation_trends(self):
-        """
-        Get trends in validation scores over time
+    def _load_insights(self):
+        """Load existing insights from disk"""
+        self.insights = []
         
-        Returns:
-            trends: Dictionary of validation score trends
-        """
-        if not self.validation_metrics:
-            return {
-                "overall_trend": "neutral",
-                "mathematical_trend": "neutral",
-                "theoretical_trend": "neutral",
-                "notational_trend": "neutral",
-                "data_points": []
-            }
-        
-        # Convert timestamp to date for grouping
-        data_points = []
-        for v in self.validation_metrics:
-            if "scores" in v and "timestamp" in v:
-                date = datetime.datetime.fromtimestamp(v["timestamp"]).strftime("%Y-%m-%d")
-                data_points.append({
-                    "date": date,
-                    "mathematical": v["scores"].get("mathematical", 0.0),
-                    "theoretical": v["scores"].get("theoretical", 0.0),
-                    "notational": v["scores"].get("notational", 0.0),
-                    "overall": v["scores"].get("overall", 0.0)
-                })
-        
-        # Sort data points by date
-        data_points.sort(key=lambda x: x["date"])
-        
-        # Calculate trends
-        trends = {
-            "overall_trend": "neutral",
-            "mathematical_trend": "neutral",
-            "theoretical_trend": "neutral",
-            "notational_trend": "neutral",
-            "data_points": data_points
-        }
-        
-        # If we have enough data points, calculate trends
-        if len(data_points) >= 3:
-            # Get first and last data points
-            first = data_points[0]
-            last = data_points[-1]
+        # Check if the insight directory exists
+        if not os.path.exists(self.insight_dir):
+            return
             
-            # Calculate trends
-            for field in ["overall", "mathematical", "theoretical", "notational"]:
-                trend_field = f"{field}_trend"
+        # Load each insight file
+        for filename in os.listdir(self.insight_dir):
+            if filename.endswith('.json'):
+                filepath = os.path.join(self.insight_dir, filename)
                 
-                if last[field] > first[field] * 1.05:  # 5% improvement
-                    trends[trend_field] = "improving"
-                elif last[field] < first[field] * 0.95:  # 5% decline
-                    trends[trend_field] = "declining"
-                else:
-                    trends[trend_field] = "stable"
-        
-        return trends
+                try:
+                    with open(filepath, 'r') as f:
+                        insight = json.load(f)
+                        self.insights.append(insight)
+                except Exception as e:
+                    print(f"Error loading insight {filename}: {e}")
     
-    def _get_topic_distribution(self):
-        """
-        Get distribution of topics across interactions
+    def _analyze_interaction(self, interaction):
+        """Analyze an interaction for insights"""
+        # Extract data from the interaction
+        question = interaction["question"]
+        metadata = interaction["metadata"]
+        verification = interaction.get("verification", {})
         
-        Returns:
-            distribution: List of topic distribution data
-        """
-        # Count topics across all interactions
-        topic_counts = {}
-        for interaction in self.interactions:
-            for topic in interaction.get("topics", []):
-                topic_counts[topic] = topic_counts.get(topic, 0) + 1
+        # Check if we have verification data
+        if not verification:
+            return
+            
+        # Look for potential issues in the verification
+        issues = verification.get("issues", [])
+        if issues:
+            # Create an insight for each issue
+            for issue in issues:
+                self._create_insight_from_issue(interaction, issue)
         
-        # Sort by count
-        sorted_topics = sorted(topic_counts.items(), key=lambda x: x[1], reverse=True)
-        
-        # Return distribution
-        return [{"topic": topic, "count": count} for topic, count in sorted_topics]
-    
-    def _get_strength_weakness_analysis(self):
-        """
-        Get analysis of strengths and weaknesses
-        
-        Returns:
-            analysis: Dictionary of strength/weakness analysis
-        """
-        # Count strengths and weaknesses
-        strength_counts = {}
-        issue_counts = {}
-        
-        for interaction in self.interactions:
-            if "validation" in interaction:
-                for strength in interaction["validation"].get("strengths", []):
-                    strength_counts[strength] = strength_counts.get(strength, 0) + 1
+        # Check for low validation scores
+        validation_scores = metadata.get("validation_scores", {})
+        if validation_scores:
+            # Check for low mathematical validation
+            math_score = validation_scores.get("mathematical_validation", 1.0)
+            if math_score < 0.7:
+                self._create_insight_from_low_score(interaction, "mathematical", math_score)
                 
-                for issue in interaction["validation"].get("issues", []):
-                    issue_counts[issue] = issue_counts.get(issue, 0) + 1
-        
-        # Sort by count
-        sorted_strengths = sorted(strength_counts.items(), key=lambda x: x[1], reverse=True)
-        sorted_issues = sorted(issue_counts.items(), key=lambda x: x[1], reverse=True)
-        
-        # Return analysis
-        return {
-            "top_strengths": [{"strength": s, "count": c} for s, c in sorted_strengths[:5]],
-            "top_issues": [{"issue": i, "count": c} for i, c in sorted_issues[:5]]
-        }
+            # Check for low theoretical validation
+            theory_score = validation_scores.get("theoretical_validation", 1.0)
+            if theory_score < 0.7:
+                self._create_insight_from_low_score(interaction, "theoretical", theory_score)
+                
+            # Check for low notational validation
+            notation_score = validation_scores.get("notational_validation", 1.0)
+            if notation_score < 0.7:
+                self._create_insight_from_low_score(interaction, "notational", notation_score)
     
-    def _get_improvement_areas(self):
-        """
-        Get suggested areas for improvement
+    def _create_insight_from_issue(self, interaction, issue):
+        """Create an insight from a verification issue"""
+        # Create a timestamp for the insight
+        timestamp = time.time()
+        date_str = datetime.datetime.fromtimestamp(timestamp).strftime("%Y%m%d_%H%M%S")
         
-        Returns:
-            areas: List of improvement areas
-        """
-        # This would normally use more sophisticated analysis
-        # For now, just use the top issues as improvement areas
+        # Generate a unique ID for the insight
+        insight_id = hashlib.md5(f"{issue}_{timestamp}".encode()).hexdigest()[:12]
         
-        analysis = self._get_strength_weakness_analysis()
-        top_issues = analysis["top_issues"]
+        # Determine topics from the interaction
+        topics = interaction["metadata"].get("topics", [])
         
-        # Map issues to improvement suggestions
-        improvement_map = {
-            "Needs stronger mathematical foundation": {
-                "area": "Mathematical Precision",
-                "suggestion": "Focus on adding more precise mathematical formulations and equations to responses."
-            },
-            "Theoretical framework needs refinement": {
-                "area": "Theoretical Coherence",
-                "suggestion": "Work on improving the integration of theoretical concepts, especially in relation to the N·O·D·V·A·R framework."
-            },
-            "Inconsistent notation usage": {
-                "area": "Notational Consistency",
-                "suggestion": "Standardize the use of notation, particularly for N·O·D·V·A·R components and mathematical expressions."
-            },
-            "Could more directly address the question": {
-                "area": "Question Relevance",
-                "suggestion": "Improve the direct connection between user questions and provided answers."
-            },
-            "Overall quality needs improvement": {
-                "area": "Response Quality",
-                "suggestion": "Focus on overall response quality by combining mathematical, theoretical, and notational improvements."
-            }
+        # Determine importance based on the issue
+        importance = 0.7  # Default importance
+        if "not fully address" in issue:
+            importance = 0.8
+        elif "mathematical inconsistencies" in issue:
+            importance = 0.9
+        elif "not accurately reflect" in issue:
+            importance = 0.85
+            
+        # Create the insight record
+        insight = {
+            "id": insight_id,
+            "timestamp": timestamp,
+            "date": date_str,
+            "type": "verification_issue",
+            "topics": topics,
+            "importance": importance,
+            "issue": issue,
+            "interaction_id": interaction["id"],
+            "question": interaction["question"],
+            "improvement_suggestion": self._generate_improvement_suggestion(issue, topics)
         }
         
-        # Generate improvement areas
-        areas = []
-        for issue in top_issues:
-            issue_text = issue["issue"]
-            if issue_text in improvement_map:
-                area = improvement_map[issue_text]
-                area["priority"] = issue["count"]
-                areas.append(area)
-            else:
-                # Generic improvement area for unknown issues
-                areas.append({
-                    "area": "Response Enhancement",
-                    "suggestion": f"Address the recurring issue: '{issue_text}'",
-                    "priority": issue["count"]
-                })
+        # Add to insights list
+        self.insights.append(insight)
         
-        return areas
+        # Save the insight to disk
+        self._save_insight(insight)
     
-    def _get_top_performing_topics(self):
-        """
-        Get the top performing topics based on validation scores
+    def _create_insight_from_low_score(self, interaction, validation_type, score):
+        """Create an insight from a low validation score"""
+        # Create a timestamp for the insight
+        timestamp = time.time()
+        date_str = datetime.datetime.fromtimestamp(timestamp).strftime("%Y%m%d_%H%M%S")
         
-        Returns:
-            topics: List of top performing topics
-        """
-        # Calculate average validation score by topic
-        topic_scores = {}
-        topic_counts = {}
+        # Generate a unique ID for the insight
+        insight_id = hashlib.md5(f"{validation_type}_{score}_{timestamp}".encode()).hexdigest()[:12]
         
-        for interaction in self.interactions:
-            if "validation" in interaction and "overall_score" in interaction["validation"]:
-                score = interaction["validation"]["overall_score"]
-                
-                for topic in interaction.get("topics", []):
-                    topic_scores[topic] = topic_scores.get(topic, 0.0) + score
-                    topic_counts[topic] = topic_counts.get(topic, 0) + 1
+        # Determine topics from the interaction
+        topics = interaction["metadata"].get("topics", [])
         
-        # Calculate averages
-        topic_averages = {}
-        for topic, total in topic_scores.items():
-            count = topic_counts.get(topic, 1)
-            topic_averages[topic] = total / count
+        # Determine importance based on the score
+        importance = 0.5 + ((0.7 - score) * 1.5)  # Higher importance for lower scores
+        importance = min(0.95, importance)  # Cap at 0.95
         
-        # Sort by average score
-        sorted_topics = sorted(topic_averages.items(), key=lambda x: x[1], reverse=True)
+        # Create issue description
+        issue = f"Low {validation_type} validation score ({score:.2f})"
         
-        # Return top performers
-        return [{"topic": topic, "avg_score": score} for topic, score in sorted_topics[:5]]
+        # Create the insight record
+        insight = {
+            "id": insight_id,
+            "timestamp": timestamp,
+            "date": date_str,
+            "type": "low_validation_score",
+            "topics": topics,
+            "validation_type": validation_type,
+            "score": score,
+            "importance": importance,
+            "issue": issue,
+            "interaction_id": interaction["id"],
+            "question": interaction["question"],
+            "improvement_suggestion": self._generate_improvement_suggestion(issue, topics)
+        }
+        
+        # Add to insights list
+        self.insights.append(insight)
+        
+        # Save the insight to disk
+        self._save_insight(insight)
+    
+    def _generate_improvement_suggestion(self, issue, topics):
+        """Generate a suggestion for improving the AI based on an issue"""
+        # Creating suggestions based on issue type and topics
+        suggestions = {
+            "mathematical": [
+                "Review and update mathematical principles related to this topic",
+                "Add more precise definitions of mathematical relationships in this domain",
+                "Include explicit formulas and equations for key concepts",
+                "Ensure consistency in mathematical notation across explanations"
+            ],
+            "theoretical": [
+                "Expand the conceptual framework with more detailed explanations",
+                "Add cross-domain validation examples to strengthen theoretical foundations",
+                "Resolve theoretical inconsistencies in the explanation model",
+                "Include more rigorous definitions of theoretical principles"
+            ],
+            "notational": [
+                "Standardize the N·O·D·V·A·R notation usage across explanations",
+                "Clarify the mapping between notation and concepts",
+                "Add explicit examples of notational representation for complex concepts",
+                "Review notational consistency across different domains"
+            ],
+            "relevance": [
+                "Improve question analysis to better identify core information needs",
+                "Enhance topic extraction from questions to ensure relevant responses",
+                "Create more direct connections between questions and simulation results",
+                "Implement better question-to-domain mapping"
+            ]
+        }
+        
+        # Determine which category the issue falls into
+        category = None
+        if "mathematical" in issue.lower():
+            category = "mathematical"
+        elif "theoretical" in issue.lower() or "adequately cover" in issue.lower():
+            category = "theoretical"
+        elif "notational" in issue.lower():
+            category = "notational"
+        elif "address" in issue.lower() or "question" in issue.lower():
+            category = "relevance"
+        else:
+            # Default to a general suggestion
+            return "Review and enhance the response generation system to better address this type of question."
+        
+        # Select a suggestion from the appropriate category
+        if category in suggestions:
+            return random.choice(suggestions[category])
+        else:
+            return "Review and enhance the response generation system to better address this type of question."
 
-# Singleton instance
+# Create a singleton instance
 _learning_log = None
 
 def get_learning_log():
-    """
-    Get the learning log instance
-    
-    Returns:
-        log: LearningLog instance
-    """
+    """Get or create the global Learning Log instance"""
     global _learning_log
-    
     if _learning_log is None:
         _learning_log = LearningLog()
-    
     return _learning_log

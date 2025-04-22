@@ -19,7 +19,6 @@ from components.xai_pattern_analysis import render_xai_pattern_analysis
 from components.ai_expert_assistant import render_ai_expert_assistant 
 from components.ai_core import get_ai_expert, example_responses
 from components.learning_insights import render_learning_insights
-from components.citation_network_visualizer import render_network_visualization_tab
 
 # Import other components from the application - we'll use try/except blocks for each group
 # to ensure the application can still run even if some components are missing
@@ -581,24 +580,6 @@ def main():
                 
             if st.sidebar.button("🤖 AI Expert Assistant", key="nav_ai_expert_secondary", use_container_width=True):
                 st.session_state.active_tab = "AI Expert Assistant"
-                
-            if st.sidebar.button("🔗 Citation Network", key="nav_citation_network", use_container_width=True):
-                st.session_state.active_tab = "Citation Network"
-                
-            if st.sidebar.button("🔢 Binary/Morse Indexer", key="nav_binary_morse", use_container_width=True):
-                st.session_state.active_tab = "Binary/Morse Indexer"
-                
-            if st.sidebar.button("🖼️ Visual Citation Anchors", key="nav_visual_anchors", use_container_width=True):
-                st.session_state.active_tab = "Visual Citation Anchors"
-                
-            if st.sidebar.button("🧠 Citation Neural Network", key="nav_neural_network", use_container_width=True):
-                st.session_state.active_tab = "Citation Neural Network"
-                
-            if st.sidebar.button("📊 Learning Insights", key="nav_learning_insights", use_container_width=True):
-                st.session_state.active_tab = "Learning Insights"
-                
-            if st.sidebar.button("🌐 Citation Network Visualization", key="nav_network_visualization", use_container_width=True):
-                st.session_state.active_tab = "Citation Network Visualization"
         
         # Version information and credits
         st.sidebar.markdown("---")
@@ -619,45 +600,7 @@ def main():
             render_ai_expert_assistant()
             
         elif st.session_state.active_tab == "Learning Insights":
-            from components.learning_insights import render_learning_insights
-            try:
-                render_learning_insights()
-            except Exception as e:
-                st.warning(f"Learning Insights component is not available: {str(e)}")
-        
-        elif st.session_state.active_tab == "Citation Network":
-            from components.citation_network import render_citation_network
-            try:
-                render_citation_network()
-            except Exception as e:
-                st.warning(f"Citation Network component is not available: {str(e)}")
-                
-        elif st.session_state.active_tab == "Binary/Morse Indexer":
-            from components.binary_morse_indexer import render_binary_morse_indexer
-            try:
-                render_binary_morse_indexer()
-            except Exception as e:
-                st.warning(f"Binary/Morse Indexer component is not available: {str(e)}")
-                
-        elif st.session_state.active_tab == "Visual Citation Anchors":
-            from components.visual_citation_anchors import render_visual_anchor_manager
-            try:
-                render_visual_anchor_manager()
-            except Exception as e:
-                st.warning(f"Visual Citation Anchors component is not available: {str(e)}")
-                
-        elif st.session_state.active_tab == "Citation Neural Network":
-            from components.citation_neural_network import render_citation_neural_network
-            try:
-                render_citation_neural_network()
-            except Exception as e:
-                st.warning(f"Citation Neural Network component is not available: {str(e)}")
-                
-        elif st.session_state.active_tab == "Citation Network Visualization":
-            try:
-                render_network_visualization_tab()
-            except Exception as e:
-                st.warning(f"Citation Network Visualization component is not available: {str(e)}")
+            render_learning_insights()
             
         # Additional tabs handlers - all tabs from original implementation
         # BASIC COMPONENTS
