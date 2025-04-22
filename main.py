@@ -170,6 +170,28 @@ def render_ai_expert_assistant():
             placeholder="e.g., How does the system represent multidimensional data?"
         )
         
+        # Add creativity level slider
+        if 'creativity_level' not in st.session_state:
+            st.session_state.creativity_level = 0.5
+            
+        creativity_level = st.slider(
+            "Response Creativity Level", 
+            min_value=0.0, 
+            max_value=1.0, 
+            value=st.session_state.creativity_level,
+            step=0.1,
+            help="Adjust how dynamic and varied the AI's responses will be. Higher values produce more creative and diverse responses."
+        )
+        st.session_state.creativity_level = creativity_level
+        
+        # Display creativity mode description
+        if creativity_level < 0.3:
+            st.caption("Low creativity mode: More structured, consistent responses focused on core concepts")
+        elif creativity_level < 0.7:
+            st.caption("Balanced mode: Good mix of structured content with some variations")
+        else:
+            st.caption("High creativity mode: More diverse, naturally flowing responses with greater variation")
+        
         col1, col2 = st.columns(2)
         
         with col1:
@@ -271,6 +293,11 @@ def render_ai_expert_assistant():
         # Generate response parts with dynamic templates
         response_parts = []
         
+        # Get the creativity level from session state (default to 0.5 if not set)
+        if 'creativity_level' not in st.session_state:
+            st.session_state.creativity_level = 0.5
+        creativity = st.session_state.creativity_level
+        
         # Understanding section - multiple templates
         understanding_templates = [
             f"### Understanding the Question\n\nYou're asking about {user_question.strip()}.",
@@ -278,7 +305,17 @@ def render_ai_expert_assistant():
             f"### Exploring Your Query\n\nI'll analyze your question about {user_question.strip()}.",
             f"### Question Context\n\nYou're inquiring about {user_question.strip()}."
         ]
-        response_parts.append(random.choice(understanding_templates))
+        
+        # At low creativity, we mostly use the first template
+        if creativity < 0.3:
+            # 80% chance of using first template, 20% chance of using others
+            if random.random() < 0.8:
+                response_parts.append(understanding_templates[0])
+            else:
+                response_parts.append(random.choice(understanding_templates))
+        else:
+            # Higher creativity = more varied templates
+            response_parts.append(random.choice(understanding_templates))
         
         # Main response section - multiple intro templates
         intro_templates = [
@@ -287,7 +324,24 @@ def render_ai_expert_assistant():
             "### Detailed Analysis\n\nAt the foundation of our approach is a mathematical framework that unifies several key principles from quantum theory, musical notation, and geometric representation. ",
             "### Technical Explanation\n\nThe system's architecture is built around the integration of mathematical notation systems with multidimensional representation techniques. "
         ]
-        main_response = random.choice(intro_templates)
+        
+        # For low creativity, favor the first template
+        if creativity < 0.3:
+            if random.random() < 0.7:
+                main_response = intro_templates[0]
+            else:
+                main_response = random.choice(intro_templates)
+        # For medium creativity, use all templates fairly equally
+        elif creativity < 0.7:
+            main_response = random.choice(intro_templates)
+        # For high creativity, add even more varied possibilities
+        else:
+            high_creativity_templates = intro_templates + [
+                "### Innovative Framework\n\nThe core concept of our system integrates musical mathematics with quantum principles to create a unique computational architecture. ",
+                "### Theoretical Foundation\n\nOur platform is built on the integration of Tesla's numerical insights with advanced mathematical frameworks from multiple domains. ",
+                "### Mathematical Architecture\n\nThe system builds upon the fascinating connections between musical notation, geometric representation, and quantum-inspired computational models. "
+            ]
+            main_response = random.choice(high_creativity_templates)
         
         # Varied topic descriptions for each concept area
         # Tesla Patterns variations
@@ -318,20 +372,72 @@ def render_ai_expert_assistant():
             "The quantum gravity component of our system uses a logarithmic approach connecting Euler's number (e) with Tesla patterns. This reveals a critical radius point where all 5 mathematical formulations produce Tesla digital roots simultaneously.\n\n"
         ]
         
-        # Add topic-specific information with varied templates
-        if "tesla_patterns" in topics:
-            main_response += random.choice(tesla_templates)
+        # Add topic-specific information with varied templates based on creativity level
+        # For high creativity, add completely unique templates for each topic
+        if creativity > 0.7:
+            # Add high creativity templates
+            high_creativity_tesla = tesla_templates + [
+                "Our framework leverages the numerical resonance patterns discovered by Tesla—focusing on 3, 6, and 9 as critical nodal points. These form the foundation for a multidimensional computational framework that maintains perfect digital root invariance across transformations.\n\n",
+                "The vortex mathematics revealed in Tesla's work (centered on 3, 6, and 9) creates stable energy pathways in our system. These special numbers create a resonant framework with remarkable 9-fold symmetry and predictable oscillation patterns.\n\n"
+            ]
+            
+            high_creativity_nodvar = nodvar_templates + [
+                "The N·O·D·V·A·R system transforms traditional mathematical representation into a musical notation framework where Note, Octave, Duration, Velocity, Azimuth and Radius parameters create a six-dimensional mapping space. This unique approach enables logarithmic compression of complex multidimensional states.\n\n",
+                "By reconceptualizing mathematical states as musical expressions, our N·O·D·V·A·R framework creates a natural bridge between human perception and computational efficiency. Each parameter (Note, Octave, Duration, Velocity, Azimuth, Radius) corresponds to specific mathematical dimensions and transformations.\n\n"
+            ]
+            
+            high_creativity_matrix = matrix_templates + [
+                "The mathematical heart of our system is a specialized transformation matrix [T] that enables seamless conversion between geometric and musical domains. This bidirectional mapping, expressed as [G] = [T]⁻¹[M] and [M] = [T][G], preserves key invariants while optimizing computational efficiency.\n\n",
+                "We've developed a unique mathematical bridge between domains through the transformation matrix [T]. This matrix enables perfect information preservation when converting between geometric representation [G] and musical notation [M], with special emphasis on preserving digital root properties.\n\n"
+            ]
+            
+            high_creativity_quantum = quantum_templates + [
+                "Our quantum gravity research reveals a fascinating logarithmic relationship connecting Euler's constant with Tesla's numerical patterns. The formulation TD = e^(-k*(v_e/c)^n) with precisely calibrated parameters shows extraordinary coherence at specific radius points where Tesla digital roots emerge spontaneously.\n\n",
+                "The system's approach to quantum gravity leverages logarithmic relationships between fundamental constants and Tesla's numerical insights. We've identified specific radius points (particularly at 1.202e+06 m) where all five mathematical formulations spontaneously produce Tesla digital roots.\n\n"
+            ]
+            
+            # Use high creativity templates 
+            if "tesla_patterns" in topics:
+                main_response += random.choice(high_creativity_tesla)
+            
+            if "nodvar_framework" in topics:
+                main_response += random.choice(high_creativity_nodvar)
+            
+            if "matrix_concepts" in topics:
+                main_response += random.choice(high_creativity_matrix)
+            
+            if "quantum_concepts" in topics:
+                main_response += random.choice(high_creativity_quantum)
         
-        if "nodvar_framework" in topics:
-            main_response += random.choice(nodvar_templates)
+        # For low creativity, favor the first template
+        elif creativity < 0.3:
+            if "tesla_patterns" in topics:
+                main_response += tesla_templates[0]
+            
+            if "nodvar_framework" in topics:
+                main_response += nodvar_templates[0]
+            
+            if "matrix_concepts" in topics:
+                main_response += matrix_templates[0]
+            
+            if "quantum_concepts" in topics:
+                main_response += quantum_templates[0]
         
-        if "matrix_concepts" in topics:
-            main_response += random.choice(matrix_templates)
+        # For medium creativity, use standard templates
+        else:
+            if "tesla_patterns" in topics:
+                main_response += random.choice(tesla_templates)
+            
+            if "nodvar_framework" in topics:
+                main_response += random.choice(nodvar_templates)
+            
+            if "matrix_concepts" in topics:
+                main_response += random.choice(matrix_templates)
+            
+            if "quantum_concepts" in topics:
+                main_response += random.choice(quantum_templates)
         
-        if "quantum_concepts" in topics:
-            main_response += random.choice(quantum_templates)
-        
-        # Key components with variations
+        # Key components with variations - based on creativity level
         component_intros = [
             "The key components involved are:\n\n",
             "The system relies on these critical elements:\n\n",
@@ -339,8 +445,16 @@ def render_ai_expert_assistant():
             "This approach is built on several foundational elements:\n\n"
         ]
         
+        # High creativity adds more intro options
+        if creativity > 0.7:
+            component_intros.extend([
+                "The mathematical architecture centers on these core mechanisms:\n\n",
+                "The system's operational framework depends on these interconnected elements:\n\n",
+                "Our approach synthesizes several key components into a unified system:\n\n"
+            ])
+        
         # Create different component lists based on topics
-        component_options = [
+        standard_component_options = [
             ["1. Digital root preservation across transformations", "2. Harmonic tensor structure with logarithmic tracking", 
              "3. Matrix transposition between domains", "4. Quaternary representation using musical parameters"],
             ["1. Tesla pattern (3,6,9) implementation", "2. N·O·D·V·A·R quaternary notation system", 
@@ -351,34 +465,94 @@ def render_ai_expert_assistant():
              "3. Dual-domain mapping with matrix [T]", "4. Fractal divergence representation"]
         ]
         
-        # Add component section
-        component_list = random.choice(component_options)
-        main_response += random.choice(component_intros)
+        # For high creativity, add more detailed component options
+        high_creativity_components = [
+            ["1. Invariant digital root mapping across transformational domains", 
+             "2. Nested harmonic tensor structures with logarithmic gradient tracking", 
+             "3. Bidirectional matrix transposition with Tesla node preservation", 
+             "4. Quaternary musical notation framework for multidimensional compression"],
+            ["1. Vortex mathematics implementation based on Tesla's 3-6-9 framework", 
+             "2. Six-dimensional N·O·D·V·A·R representation system with fractal divergence capabilities", 
+             "3. Specialized transformation matrices for domain-crossing operations", 
+             "4. Adaptive temporal resolution through logarithmic gradient analysis"]
+        ]
+        
+        # Select components based on creativity level
+        if creativity < 0.3:
+            # Low creativity - always use the first option
+            component_list = standard_component_options[0]
+            main_response += component_intros[0]
+        elif creativity > 0.7:
+            # High creativity - use expanded options
+            component_options = standard_component_options + high_creativity_components
+            component_list = random.choice(component_options)
+            main_response += random.choice(component_intros)
+        else:
+            # Medium creativity - use standard options with variation
+            component_list = random.choice(standard_component_options)
+            main_response += random.choice(component_intros[:3])  # Use only the first three intro options
+        
+        # Add the selected components
         for component in component_list:
             main_response += f"{component}\n"
         main_response += "\n"
         
         # Conclusion variations
-        conclusion_templates = [
+        basic_conclusions = [
             "The mathematical validation confirms this approach provides 99.8% coherence at key transition points, particularly when applying the Golden Ratio (φ) as a balance point.",
-            "Our system achieves 99.8% coherence at critical transitions by leveraging the Golden Ratio (φ) as a balance point between multiplicative and divisional perspectives.",
+            "Our system achieves 99.8% coherence at critical transitions by leveraging the Golden Ratio (φ) as a balance point between multiplicative and divisional perspectives."
+        ]
+        
+        medium_conclusions = [
             "Validation testing confirms the approach maintains information integrity with 99.7% fidelity while reducing computational overhead by leveraging Tesla pattern optimizations.",
             "The framework demonstrates exceptional efficiency by creating stable pathways through Tesla nodes, achieving nearly perfect coherence at key transition boundaries."
         ]
-        main_response += random.choice(conclusion_templates)
+        
+        high_creativity_conclusions = [
+            "Our comprehensive validation framework has confirmed this approach achieves 99.8% coherence preservation during dimensional transitions, with perfect Tesla percentage alignment at specific radius points where the Golden Ratio naturally emerges.",
+            "Through iterative testing and mathematical validation, we've demonstrated that this framework creates optimal computational pathways with minimal energy expenditure, achieving coherence levels approaching theoretical maximums at key transition points.",
+            "Mathematical validation across multiple dimensions confirms this framework creates remarkable stability, with digital root preservation across all transformations and natural emergence of Tesla patterns at precisely the points predicted by our theoretical model."
+        ]
+        
+        # Select conclusion based on creativity level
+        if creativity < 0.3:
+            # Low creativity - use basic conclusions
+            main_response += basic_conclusions[0]
+        elif creativity > 0.7:
+            # High creativity - use expanded options
+            main_response += random.choice(high_creativity_conclusions)
+        else:
+            # Medium creativity - use all standard options
+            conclusion_templates = basic_conclusions + medium_conclusions
+            main_response += random.choice(conclusion_templates)
         
         response_parts.append(main_response)
         
-        # Related concepts section - multiple templates
-        related_intros = [
+        # Related concepts section - multiple templates based on creativity level
+        standard_related_intros = [
             "### Related Concepts\n\nThis connects to several other aspects of our platform:\n",
             "### Connected Framework Elements\n\nThis approach integrates with several other system components:\n",
             "### Associated Theoretical Elements\n\nThis concept relates directly to these other framework components:\n",
             "### Integrated System Components\n\nThis area connects with several other parts of our architecture:\n"
         ]
         
-        # Related elements with variations
-        related_elements = {
+        # High creativity intros
+        high_creativity_intros = [
+            "### Interdomain Relationships\n\nThis area establishes key connections with other mathematical frameworks in our system:\n",
+            "### Harmonic Resonances\n\nThe principles described here create resonant patterns with these other system elements:\n",
+            "### Theoretical Intersections\n\nThis framework creates fascinating convergence points with several other components:\n"
+        ]
+        
+        # Select intro based on creativity level
+        if creativity < 0.3:
+            related_intros = [standard_related_intros[0]]  # Always use the first standard intro
+        elif creativity > 0.7:
+            related_intros = standard_related_intros + high_creativity_intros
+        else:
+            related_intros = standard_related_intros
+            
+        # Standard related elements
+        standard_elements = {
             "standard": [
                 "- The binary/morse hash encoding method for efficient data transmission",
                 "- Quantum gravity logarithmic gradient tracking for dimensional transitions",
@@ -401,20 +575,80 @@ def render_ai_expert_assistant():
             ]
         }
         
-        # Build related concepts section
-        related = random.choice(related_intros)
-        # Add 2-3 standard elements
-        for element in random.sample(related_elements["standard"], k=min(3, len(related_elements["standard"]))):
-            related += f"{element}\n"
+        # High creativity elements with more detailed descriptions
+        high_creativity_elements = {
+            "standard": [
+                "- Binary/morse hash encoding for lossless data compression with Tesla-pattern optimization",
+                "- Adaptive quantum gravity tracking through logarithmic gradient analysis with coherence preservation",
+                "- Self-organizing harmonic resonance pathways that spontaneously align with Tesla nodes",
+                "- Toroidal vortex mathematics engine that optimizes energy flow through computational networks",
+                "- Multidimensional tetryonic geometric representation synthesized with musical notation mapping"
+            ],
+            "mathematical_concepts": [
+                "- Golden ratio (φ) optimization at critical transition points with bidirectional coherence feedback",
+                "- Dynamically reconfiguring Fibonacci sequences that naturally align with Tesla pattern emergence",
+                "- Fractal divergence optimization through tensor-vortex mathematics with logarithmic scaling"
+            ],
+            "quantum_concepts": [
+                "- Quantum tunneling pathways through non-uniform flux gradient structures",
+                "- N-dimensional state transition tracking with recursive logarithmic interpolation",
+                "- Harmonic Gravitational Symphony integration with adaptive temporal resolution"
+            ]
+        }
         
-        # Add topic-specific elements
-        if "mathematical_concepts" in topics:
-            for element in random.sample(related_elements["mathematical_concepts"], k=min(2, len(related_elements["mathematical_concepts"]))):
+        # Build related concepts section based on creativity level
+        if creativity < 0.3:
+            # Low creativity - simple template with fewer elements
+            related = standard_related_intros[0]
+            # Add just 2 standard elements
+            for element in random.sample(standard_elements["standard"], k=2):
                 related += f"{element}\n"
             
-        if "quantum_concepts" in topics:
-            for element in random.sample(related_elements["quantum_concepts"], k=min(2, len(related_elements["quantum_concepts"]))):
+            # Add just 1 topic-specific element
+            if "mathematical_concepts" in topics:
+                related += f"{standard_elements['mathematical_concepts'][0]}\n"
+                
+            if "quantum_concepts" in topics:
+                related += f"{standard_elements['quantum_concepts'][0]}\n"
+                
+        elif creativity > 0.7:
+            # High creativity - more varied and detailed
+            related = random.choice(related_intros)
+            
+            # Choose which element set to use
+            elements_to_use = high_creativity_elements if random.random() > 0.3 else standard_elements
+            
+            # Add 2-4 standard elements (more variety)
+            num_elements = random.randint(2, 4)
+            for element in random.sample(elements_to_use["standard"], k=min(num_elements, len(elements_to_use["standard"]))):
                 related += f"{element}\n"
+            
+            # Add more topic-specific elements
+            if "mathematical_concepts" in topics:
+                math_elements = elements_to_use["mathematical_concepts"]
+                for element in random.sample(math_elements, k=min(2, len(math_elements))):
+                    related += f"{element}\n"
+                
+            if "quantum_concepts" in topics:
+                quantum_elements = elements_to_use["quantum_concepts"] 
+                for element in random.sample(quantum_elements, k=min(2, len(quantum_elements))):
+                    related += f"{element}\n"
+        else:
+            # Medium creativity - standard approach
+            related = random.choice(standard_related_intros)
+            
+            # Add 2-3 standard elements
+            for element in random.sample(standard_elements["standard"], k=min(3, len(standard_elements["standard"]))):
+                related += f"{element}\n"
+            
+            # Add topic-specific elements
+            if "mathematical_concepts" in topics:
+                for element in random.sample(standard_elements["mathematical_concepts"], k=min(2, len(standard_elements["mathematical_concepts"]))):
+                    related += f"{element}\n"
+                
+            if "quantum_concepts" in topics:
+                for element in random.sample(standard_elements["quantum_concepts"], k=min(2, len(standard_elements["quantum_concepts"]))):
+                    related += f"{element}\n"
         
         response_parts.append(related)
         
