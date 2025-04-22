@@ -1074,6 +1074,10 @@ def main():
         if st.sidebar.button("83. 🔮 Quantum Holographic", key="nav_quantum_holographic"):
             st.session_state.active_tab = "Quantum Holographic"
             st.sidebar.info("Quantum holographic processing")
+            
+        if st.sidebar.button("84. 🧠 AI Self-Training", key="nav_ai_self_training"):
+            st.session_state.active_tab = "AI Self-Training"
+            st.sidebar.info("AI autonomous self-improvement")
         # Display final modules - last tab buttons removed to avoid duplicates
             
         # Downloads tab removed - not needed with ESP32 Unified Implementation
@@ -1315,6 +1319,10 @@ def main():
         elif st.session_state.active_tab == "Framework Optimization":
             # Render the Framework Optimization Dashboard
             render_framework_optimization_dashboard()
+            
+        elif st.session_state.active_tab == "AI Self-Training":
+            # Render the AI Self-Training System
+            render_ai_self_training()
 
         # Removed sequence integration testing component as it's not fully compatible
 
