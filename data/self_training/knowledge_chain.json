@@ -1,54 +1,41 @@
 {
-  "knowledge_chain": [],
-  "components": {
-    "Musical Calculus Systems": {
-      "trained": false,
-      "validation_score": 0.0,
-      "training_iterations": 0,
-      "last_training": null,
-      "knowledge_snippets": []
-    },
-    "Logarithmic Fractal Gradient": {
-      "trained": false,
-      "validation_score": 0.0,
-      "training_iterations": 0,
-      "last_training": null,
-      "knowledge_snippets": []
-    },
-    "Tesla Pattern Benchmark": {
-      "trained": false,
-      "validation_score": 0.0,
-      "training_iterations": 0,
-      "last_training": null,
-      "knowledge_snippets": []
-    },
-    "Quantum Gravity": {
-      "trained": false,
-      "validation_score": 0.0,
-      "training_iterations": 0,
-      "last_training": null,
-      "knowledge_snippets": []
-    },
-    "Harmonic Gravitational Symphony": {
-      "trained": false,
-      "validation_score": 0.0,
-      "training_iterations": 0,
-      "last_training": null,
-      "knowledge_snippets": []
-    },
-    "AI Expert Assistant": {
-      "trained": false,
-      "validation_score": 0.0,
-      "training_iterations": 0,
-      "last_training": null,
-      "knowledge_snippets": []
-    }
+  "knowledge_chain": {
+    "length": 1,
+    "blocks": [
+      {
+        "timestamp": 1745352897.452506,
+        "component_name": "Genesis",
+        "content_summary": "This is the genesis block of the knowledge chain....",
+        "previous_hash": "0",
+        "nonce": 0,
+        "hash": "3b62e50c3f5cb50f44f4ca1df6ffdd417748991456709fb731c1496f11dd7aa6",
+        "validation_scores": {}
+      }
+    ],
+    "is_valid": true
   },
-  "citations": {},
-  "relationships": {},
-  "metadata": {
-    "created": "2025-04-22T20:00:00Z",
-    "last_updated": "2025-04-22T20:00:00Z",
-    "version": "1.0.0"
-  }
+  "validation_pool": {
+    "pool_size": 1,
+    "validation_entries": [
+      {
+        "block_hash": "000e26d41d1d5047350e7aca9d8829a4e801ce092d38de5f368f7b72f4bf1c56",
+        "validation_count": 1,
+        "avg_scores": {
+          "mathematical_validation": 0.0,
+          "theoretical_validation": 0.048693657449610794,
+          "notational_validation": 0.016075367217520082,
+          "overall_score": 0.021589674889043623
+        }
+      }
+    ]
+  },
+  "training_metrics": {
+    "iterations": 7,
+    "successful_validations": 0,
+    "failed_validations": 7,
+    "components_learned": 0,
+    "avg_validation_score": 0.03893484567125727,
+    "training_time": 2.00038743019104
+  },
+  "timestamp": 1745352907.4883006
 }
