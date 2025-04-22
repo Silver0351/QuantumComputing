@@ -129,6 +129,10 @@ if 'use_api_for_training' not in st.session_state:
 if 'ai_self_trainer' not in st.session_state:
     from components.ai_self_training import AISelfTrainer
     st.session_state.ai_self_trainer = AISelfTrainer()
+    
+    # Reset training completeness to enable additional training cycles
+    # This allows the already trained AI to continue learning with the new extended cycles
+    st.session_state.ai_self_trainer.training_complete = False
 
 def render_home():
     """Render enhanced home tab content"""

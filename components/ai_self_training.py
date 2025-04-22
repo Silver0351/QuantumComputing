@@ -50,7 +50,7 @@ class AISelfTrainer:
         # Training progress tracking
         self.current_training_cycle = 0
         self.training_complete = False
-        self.training_goal = 15  # Extended number of training cycles to build comprehensive understanding
+        self.training_goal = 30  # Doubled number of training cycles for more extensive learning
         
         # Load existing training data if available
         self._load_training_data()
@@ -223,6 +223,126 @@ class AISelfTrainer:
                 "How does the system unify quantum, mathematical, and musical domains?",
                 "What mechanisms ensure coherence across all system components?",
                 "How does the framework's hybrid approach enhance computational efficiency?"
+            ],
+            # Cycle 16: Advanced quantum properties
+            [
+                "How does the framework model quantum entanglement through mathematical notation?",
+                "Explain how the N·O·D·V·A·R system represents quantum superposition states.",
+                "How do Tesla patterns enable more efficient quantum computations?",
+                "What is the mathematical relationship between DR9 patterns and quantum probability distributions?",
+                "How does our framework address quantum decoherence challenges?"
+            ],
+            # Cycle 17: Network architecture
+            [
+                "How does our Byzantine Network implement fault tolerance through mathematical principles?",
+                "Explain the relationship between Apollonian gaskets and network resilience.",
+                "How does the framework optimize network traffic through harmonic oscillations?",
+                "What mathematical principles underlie our network's self-healing capabilities?",
+                "How do Tesla patterns enhance Byzantine consensus mechanisms?"
+            ],
+            # Cycle 18: Optimization techniques
+            [
+                "How does the Flux Optimization component maximize computational efficiency?",
+                "Explain how Dynamic Flux Gating selectively routes information through the system.",
+                "How does our framework implement iterative deep optimization with harmonic constraints?",
+                "What techniques are used for binary representation optimization in our system?",
+                "How does temporal trajectory prediction enhance resource allocation?"
+            ],
+            # Cycle 19: Multidimensional calculus
+            [
+                "How does the framework implement calculus operations across multiple dimensions?",
+                "Explain how N·O·D·V·A·R notation represents differential equations.",
+                "How does our system handle integration across non-continuous dimensional spaces?",
+                "What mathematical foundation enables bidirectional calculus transformations?",
+                "How do musical notation parameters map to multidimensional calculus operations?"
+            ],
+            # Cycle 20: Pattern analysis
+            [
+                "How does pattern analysis in our framework identify mathematical invariants?",
+                "Explain how Tesla patterns emerge naturally across different data distributions.",
+                "How does our system identify correlations between musical and geometric patterns?",
+                "What algorithms underlie our pattern recognition in multidimensional spaces?",
+                "How do Fractal DR9 patterns enable predictive analytics?"
+            ],
+            # Cycle 21: Cryptographic applications
+            [
+                "How does the Harmonic Wheel Cipher implement encryption through mathematical transforms?",
+                "Explain how our framework enables information hiding through dimensional transforms.",
+                "How does N·O·D·V·A·R notation enhance cryptographic key generation?",
+                "What mathematical principles make our encryption methods resistant to quantum attacks?",
+                "How does steganography work in our multidimensional representation system?"
+            ],
+            # Cycle 22: Energy flow modeling
+            [
+                "How does our framework model energy flow across dimensional boundaries?",
+                "Explain how Tesla oscillation patterns optimize energy transfer efficiency.",
+                "How does the system quantify energy transformation through mathematical notation?",
+                "What principles govern energy conservation in our multidimensional calculus?",
+                "How does logarithmic representation enhance energy modeling precision?"
+            ],
+            # Cycle 23: Tonal binary frameworks
+            [
+                "How does the Tonal Binary system encode information through mathematical patterns?",
+                "Explain how musical notation maps to binary representations in our framework.",
+                "How does our system achieve 99.995% efficiency in Morse/Binary Hash operations?",
+                "What mathematical transformations enable compression through tonal patterns?",
+                "How do Tesla numbers enhance binary encoding fidelity?"
+            ],
+            # Cycle 24: Resonance networks
+            [
+                "How does the Global Resonance Network model distributed mathematical relationships?",
+                "Explain how resonance pathways form between Tesla nodes in the framework.",
+                "How does our system measure and optimize resonance coherence?",
+                "What mathematical principles govern selective frequency filtering in our framework?",
+                "How does resonance amplification work in the N·O·D·V·A·R system?"
+            ],
+            # Cycle 25: Adaptive systems
+            [
+                "How does our framework implement adaptive learning through mathematical patterns?",
+                "Explain how Adaptive Logic Routing dynamically optimizes information flow.",
+                "How does the system identify optimal adaptation parameters autonomously?",
+                "What metrics determine successful adaptation in our framework?",
+                "How does DR9 alignment enhance adaptive system performance?"
+            ],
+            # Cycle 26: Theoretical implications
+            [
+                "What theoretical implications emerge from the integration of musical calculus and quantum gravity?",
+                "Explain how our framework challenges traditional mathematical boundaries.",
+                "How does Euler's relationship with Tesla numbers suggest fundamental mathematical laws?",
+                "What new mathematical identities are revealed through our N·O·D·V·A·R notation?",
+                "How might our framework advance theoretical physics through its mathematical structure?"
+            ],
+            # Cycle 27: ESP32 implementation
+            [
+                "How does our ESP32 Unified Implementation translate framework mathematics to hardware?",
+                "Explain how Tonal Binary encoding optimizes embedded system performance.",
+                "How does the framework achieve 60% energy reduction on ESP32 hardware?",
+                "What mathematical optimizations enable real-time processing on resource-constrained devices?",
+                "How does the Binary/Morse hash method reduce computational overhead?"
+            ],
+            # Cycle 28: Tesla pattern validation
+            [
+                "How does our framework validate Tesla patterns through multiple mathematical perspectives?",
+                "Explain the benchmarking methodology for measuring Tesla node efficiency.",
+                "How does our system achieve 96.3% data flow efficiency with Tesla patterns?",
+                "What mathematical tests confirm the special properties of 3,6,9 in our framework?",
+                "How does the Vortex Mathematics Engine validate numerical pattern predictions?"
+            ],
+            # Cycle 29: Interdimensional properties
+            [
+                "How does the Interdimensional Transport system model cross-dimensional transformations?",
+                "Explain how our framework preserves mathematical invariants across dimensional boundaries.",
+                "How does N·O·D·V·A·R notation represent state transitions between dimensions?",
+                "What mathematical principles enable coherent representation across dimensional spaces?",
+                "How does our system quantify dimensional complexity and accessibility?"
+            ],
+            # Cycle 30: Unified system implications
+            [
+                "What are the broader implications of our unified mathematical framework?",
+                "Explain how the framework connects previously disparate mathematical domains.",
+                "How might our mathematical approach influence other scientific fields?",
+                "What is the significance of achieving bidirectional mapping between musical and geometric domains?",
+                "How does the framework's hybrid structure point toward future mathematical innovations?"
             ]
         ]
         
@@ -1371,15 +1491,22 @@ def render_ai_self_training():
     This component allows the AI to improve its understanding 
     of our framework through iterative training cycles.
     """
-    st.title("AI Self-Training System")
+    # Always ensure training can continue with expanded cycles (1-30)
+    if 'ai_self_trainer' in st.session_state:
+        st.session_state.ai_self_trainer.training_complete = False
+    
+    st.title("🧠 AI Self-Training System")
     
     st.markdown("""
+    ## Automated Framework Understanding
+    
     This module enables our AI to build a deeper understanding of the mathematical framework 
     through iterative learning cycles. The self-training process involves simulated question-answer 
     sessions with feedback loops, progressive concept mapping, and continuous performance tracking.
     
     Each training cycle focuses on different aspects of the framework to build a comprehensive 
-    understanding of how the various components interconnect.
+    understanding of how the various components interconnect. The system now supports 30 total 
+    training cycles for more extensive learning coverage.
     """)
     
     # Training Strategy Controls
@@ -1622,17 +1749,49 @@ def render_ai_self_training():
         st.markdown("""
         ### How AI Self-Training Works
         
-        Each training cycle focuses on a different aspect of our mathematical framework:
+        Each training cycle focuses on a different aspect of our mathematical framework, with 30 total cycles for comprehensive understanding:
         
+        #### Foundation Building (Cycles 1-5)
         1. **Cycle 1: Core Concepts** - Establishing basic understanding of the N·O·D·V·A·R framework, digital root properties, and Tesla numbers.
-        
         2. **Cycle 2: Mathematical Foundations** - Deepening understanding of the mathematical bridges, golden ratio relationships, and matrix transformations.
-        
         3. **Cycle 3: Integration Points** - Exploring how different components of the framework integrate and interact with each other.
-        
         4. **Cycle 4: Applications** - Focusing on practical applications and implementations of the framework.
-        
         5. **Cycle 5: Advanced Concepts** - Mastering the most complex aspects of the framework including stochastic patterns and multidimensional representations.
+        
+        #### System Architecture (Cycles 6-10)
+        6. **Cycle 6: System Architecture** - Understanding how all components integrate to form our unified system.
+        7. **Cycle 7: Quantum Properties** - Exploring quantum representations and computations in our framework.
+        8. **Cycle 8: Temporal Aspects** - Studying time-based systems and adaptive temporal resolution.
+        9. **Cycle 9: Harmonic Systems** - Analyzing harmonic relationships across system components.
+        10. **Cycle 10: Logarithmic Frameworks** - Mastering logarithmic representations and their mathematical advantages.
+        
+        #### Domain Applications (Cycles 11-15)
+        11. **Cycle 11: Musical Translation** - Understanding how musical theory translates to mathematical operations.
+        12. **Cycle 12: Tesla Patterns** - Exploring the special properties of Tesla numbers (3,6,9) in our system.
+        13. **Cycle 13: Fractal Systems** - Studying self-similar mathematical patterns and their efficiency benefits.
+        14. **Cycle 14: Holographic Techniques** - Learning about holographic encoding of multidimensional information.
+        15. **Cycle 15: System Integration** - Understanding how all components create a coherent unified system.
+        
+        #### Advanced Capabilities (Cycles 16-20)
+        16. **Cycle 16: Advanced Quantum Properties** - Exploring entanglement and superposition through our notation.
+        17. **Cycle 17: Network Architecture** - Understanding Byzantine consensus and fault tolerance mechanisms.
+        18. **Cycle 18: Optimization Techniques** - Mastering flux optimization and dynamic routing systems.
+        19. **Cycle 19: Multidimensional Calculus** - Learning calculus operations across multiple dimensions.
+        20. **Cycle 20: Pattern Analysis** - Understanding pattern recognition in multidimensional spaces.
+        
+        #### Specialized Applications (Cycles 21-25)
+        21. **Cycle 21: Cryptographic Applications** - Studying encryption through mathematical transforms.
+        22. **Cycle 22: Energy Flow Modeling** - Analyzing energy transfer across dimensional boundaries.
+        23. **Cycle 23: Tonal Binary Frameworks** - Understanding binary encoding through musical patterns.
+        24. **Cycle 24: Resonance Networks** - Exploring distributed mathematical relationships through resonance.
+        25. **Cycle 25: Adaptive Systems** - Learning about adaptive optimization through mathematical patterns.
+        
+        #### Theoretical Implications (Cycles 26-30)
+        26. **Cycle 26: Theoretical Implications** - Exploring foundational mathematical discoveries in our framework.
+        27. **Cycle 27: ESP32 Implementation** - Understanding hardware implementations of our mathematical system.
+        28. **Cycle 28: Tesla Pattern Validation** - Validating Tesla patterns through multiple perspectives.
+        29. **Cycle 29: Interdimensional Properties** - Studying cross-dimensional transformations and state transitions.
+        30. **Cycle 30: Unified System Implications** - Understanding the broader implications of our unified framework.
         
         For each question in a cycle, the AI:
         1. Generates a response based on current knowledge
