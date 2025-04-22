@@ -578,7 +578,7 @@ def main():
             if st.sidebar.button("🧠 AI Self-Training", key="nav_ai_training", use_container_width=True):
                 st.session_state.active_tab = "AI Self-Training"
                 
-            if st.sidebar.button("🤖 AI Expert Assistant", key="nav_ai_expert", use_container_width=True):
+            if st.sidebar.button("🤖 AI Expert Assistant", key="nav_ai_expert_secondary", use_container_width=True):
                 st.session_state.active_tab = "AI Expert Assistant"
         
         # Version information and credits
