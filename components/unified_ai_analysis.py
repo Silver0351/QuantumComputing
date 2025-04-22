@@ -570,7 +570,11 @@ def analyze_system_with_openai():
     Use GPT-4o to analyze the entire mathematical system and provide cross-validation
     between musical calculus and geometric representation.
     """
-    if not openai_client:
+    # Check if in production mode - always use deterministic in production
+    is_production = os.environ.get('ENVIRONMENT', 'production') != 'development'
+    
+    # In production mode or without OpenAI client, use deterministic response
+    if is_production or not openai_client:
         return _generate_deterministic_system_analysis()
     
     try:
@@ -620,7 +624,11 @@ def analyze_simulation_results_with_xai(simulation_data_str):
     """
     Use Grok to analyze simulation results and validate the mathematical framework.
     """
-    if not xai_client:
+    # Check if in production mode - always use deterministic in production
+    is_production = os.environ.get('ENVIRONMENT', 'production') != 'development'
+    
+    # In production mode or without XAI client, use deterministic response
+    if is_production or not xai_client:
         return _generate_deterministic_simulation_analysis()
     
     try:
@@ -1322,53 +1330,63 @@ def ask_about_framework(question, enable_learning=True):
     # Variable to store the response
     response_text = None
     
-    # First try with Anthropic (Claude)
-    if anthropic_client:
-        try:
-            response = anthropic_client.messages.create(
-                model="claude-3-5-sonnet-20241022", # the newest Anthropic model is "claude-3-5-sonnet-20241022" which was released October 22, 2024. do not change this unless explicitly requested by the user
-                max_tokens=1000,
-                system=system_prompt,
-                messages=[
-                    {"role": "user", "content": question}
-                ]
-            )
-            response_text = response.content[0].text
-        except Exception as e:
-            print(f"Anthropic analysis failed: {str(e)}")
-            # Fall through to next option
+    # Check if in production mode - always use deterministic in production
+    is_production = os.environ.get('ENVIRONMENT', 'production') != 'development'
     
-    # Then try with OpenAI
-    if response_text is None and openai_client:
-        try:
-            response = openai_client.chat.completions.create(
-                model="gpt-4o", # the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
-                messages=[
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": question}
-                ],
-                max_tokens=1000
-            )
-            response_text = response.choices[0].message.content
-        except Exception as e:
-            print(f"OpenAI analysis failed: {str(e)}")
-            # Fall through to next option
-    
-    # Then try with X.AI
-    if response_text is None and xai_client:
-        try:
-            response = xai_client.chat.completions.create(
-                model="grok-2-1212",
-                messages=[
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": question}
-                ],
-                max_tokens=1000
-            )
-            response_text = response.choices[0].message.content
-        except Exception as e:
-            print(f"X.AI analysis failed: {str(e)}")
-            # Fall through to fallback
+    # Skip API calls completely in production mode
+    if is_production:
+        # Go directly to deterministic response for production environment
+        response_text = None
+    else:
+        # Development mode - try the API chain with fallbacks
+        
+        # First try with Anthropic (Claude)
+        if anthropic_client:
+            try:
+                response = anthropic_client.messages.create(
+                    model="claude-3-5-sonnet-20241022", # the newest Anthropic model is "claude-3-5-sonnet-20241022" which was released October 22, 2024. do not change this unless explicitly requested by the user
+                    max_tokens=1000,
+                    system=system_prompt,
+                    messages=[
+                        {"role": "user", "content": question}
+                    ]
+                )
+                response_text = response.content[0].text
+            except Exception as e:
+                print(f"Anthropic analysis failed: {str(e)}")
+                # Fall through to next option
+        
+        # Then try with OpenAI
+        if response_text is None and openai_client:
+            try:
+                response = openai_client.chat.completions.create(
+                    model="gpt-4o", # the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
+                    messages=[
+                        {"role": "system", "content": system_prompt},
+                        {"role": "user", "content": question}
+                    ],
+                    max_tokens=1000
+                )
+                response_text = response.choices[0].message.content
+            except Exception as e:
+                print(f"OpenAI analysis failed: {str(e)}")
+                # Fall through to next option
+        
+        # Then try with X.AI
+        if response_text is None and xai_client:
+            try:
+                response = xai_client.chat.completions.create(
+                    model="grok-2-1212",
+                    messages=[
+                        {"role": "system", "content": system_prompt},
+                        {"role": "user", "content": question}
+                    ],
+                    max_tokens=1000
+                )
+                response_text = response.choices[0].message.content
+            except Exception as e:
+                print(f"X.AI analysis failed: {str(e)}")
+                # Fall through to fallback
     
     # Fallback to deterministic response
     if response_text is None:
