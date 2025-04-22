@@ -109,6 +109,7 @@ from components.iterative_deep_optimization import IterativeDeepOptimizer, visua
 from components.temporal_trajectory_prediction import TemporalTrajectoryPredictor, visualize_trajectory_results, visualize_trajectory_prediction, visualize_resonance_pathways  # Temporal trajectory prediction
 from components.framework_optimization_dashboard import render_framework_optimization_dashboard  # Framework optimization dashboard
 from components.ai_self_training import render_ai_self_training  # AI Self-Training System
+from components.ai_expert_assistant import render_ai_expert_assistant  # AI Expert Assistant
 
 
 # Initialize session state if needed
@@ -251,7 +252,7 @@ def render_home():
         about the N·O·D·V·A·R framework, Tesla 3-6-9 patterns, and quantum gravity logarithmic relationships.
         """)
         if st.button("Ask the Expert Now", key="home_ask_expert", use_container_width=True):
-            st.session_state.active_tab = "Unified AI Analysis"
+            st.session_state.active_tab = "AI Expert Assistant"
             
         st.success("### Quantum Logarithmic Harmonic Logging 🔄 NEW!")
         st.write("""
@@ -738,12 +739,8 @@ def main():
         st.sidebar.markdown("### 🧠 AI Expert Assistant")
         if st.sidebar.button("❓ Ask the Expert", key="nav_ask_expert", use_container_width=True, 
                             help="Get expert answers about our framework from our AI assistant"):
-            st.session_state.active_tab = "Unified AI Analysis"
-            # Set tab to jump directly to the Ask the Expert section
-            if "active_ai_tab" not in st.session_state:
-                st.session_state.active_ai_tab = "Ask the Expert"
-            else:
-                st.session_state.active_ai_tab = "Ask the Expert"
+            # Use the new dedicated AI Expert Assistant page instead of the tab
+            st.session_state.active_tab = "AI Expert Assistant"
             st.sidebar.success("AI Expert Assistant ready to answer your questions!")
         
         st.sidebar.markdown("---")
