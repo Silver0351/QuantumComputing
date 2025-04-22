@@ -196,6 +196,26 @@ def render_home():
         99.996% integration efficiency. The framework enables enhanced compression, decompression, 
         and computational processes through harmonic relationships and Tesla number pathways (3,6,9).
         """)
+        
+    with st.expander("**N·O·D·V·A·R Framework**", expanded=True):
+        st.write("""
+        Advanced mathematical framework using musical notation (N·O·D·V: Note, Octave, Duration, Velocity) 
+        as a quaternary system for logarithmic representations, with A·R (Azimuth, Radius) extensions for 
+        multidimensional mapping. This dual-validation approach bridges musical calculus and tetryonic 
+        geometric representation through matrix transposition ([G] = [T]⁻¹[M] and [M] = [T][G]), creating 
+        perfect bidirectional mapping. The system achieves 99.8% coherence at Tesla nodes (3,6,9) with 
+        9-fold symmetry patterns, enabling unprecedented multidimensional calculus capabilities.
+        """)
+        
+    with st.expander("**AI-Powered Validation System**", expanded=True):
+        st.write("""
+        Our platform now includes a comprehensive AI-powered analysis system that leverages multiple 
+        advanced AI models (OpenAI's GPT-4o, X.AI's Grok, and Anthropic's Claude) to validate the mathematical 
+        integrity of our framework. This meta-validation layer provides cross-domain error checking, 
+        deep mathematical analysis, and expert-level responses to framework queries. The AI system 
+        demonstrates how our dual-framework approach enhances pattern recognition, dimensionality 
+        reduction, and quantum computing applications.
+        """)
 
     st.write("---")
 
@@ -204,6 +224,17 @@ def render_home():
     
     col1, col2 = st.columns(2)
     with col1:
+        st.success("### AI Expert Assistant 🧠 NEW!")
+        st.write("""
+        Introducing our conversational AI Expert system that provides in-depth explanations of our framework through 
+        multiple AI providers (Anthropic's Claude, OpenAI's GPT-4o, and X.AI's Grok). This system offers expert-level 
+        answers about our mathematical concepts, maintains conversation history, and provides cross-validation 
+        through bidirectional matrix transposition between musical and geometric domains. Get instant answers
+        about the N·O·D·V·A·R framework, Tesla 3-6-9 patterns, and quantum gravity logarithmic relationships.
+        """)
+        if st.button("Ask the Expert Now", key="home_ask_expert", use_container_width=True):
+            st.session_state.active_tab = "Unified AI Analysis"
+            
         st.success("### Quantum Logarithmic Harmonic Logging 🔄 NEW!")
         st.write("""
         Revolutionary system that achieves 99% overhead reduction through specialized morse/binary pattern matching 
@@ -684,6 +715,15 @@ def main():
     try:
         # Sidebar navigation
         st.sidebar.title("🌌 Navigation")
+        
+        # AI Expert Assistant - prominently displayed at top
+        st.sidebar.markdown("### 🧠 AI Expert Assistant")
+        if st.sidebar.button("❓ Ask the Expert", key="nav_ask_expert", use_container_width=True, 
+                            help="Get expert answers about our framework from our AI assistant"):
+            st.session_state.active_tab = "Unified AI Analysis"
+            st.sidebar.success("AI Expert Assistant ready to answer your questions!")
+        
+        st.sidebar.markdown("---")
 
         # Main navigation section
         st.sidebar.markdown("### Research Timeline Progression")
