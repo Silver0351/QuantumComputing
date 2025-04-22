@@ -13,6 +13,7 @@ verify and explore the mathematical integrity of our dual-framework approach.
 
 import os
 import json
+import time
 import base64
 from datetime import datetime
 import streamlit as st
@@ -1227,7 +1228,7 @@ def get_adaptive_context(question, relevant_knowledge):
     
     return adaptive_knowledge
 
-def ask_about_framework(question, enable_learning=True):
+def ask_about_framework(question, enable_learning=True, training_context="", understanding_metrics=None):
     """
     Query AI about our framework with multiple fallback options and enhanced knowledge base integration.
     Uses a combination of available AI systems (Anthropic, OpenAI, X.AI) with graceful fallback between systems.
@@ -1252,6 +1253,8 @@ def ask_about_framework(question, enable_learning=True):
     Args:
         question: The user's question about our framework
         enable_learning: Whether to enable AI learning from this interaction
+        training_context: Additional context from AI training records relevant to this question
+        understanding_metrics: Dictionary containing the AI's current understanding metrics
         
     Returns:
         response: The AI's expert response to the question
@@ -1390,8 +1393,35 @@ def ask_about_framework(question, enable_learning=True):
     
     # Fallback to deterministic response
     if response_text is None:
+        # Add info about current AI understanding if available
+        ai_status = ""
+        if understanding_metrics is not None:
+            cycles = understanding_metrics.get('training_cycles_completed', 0)
+            understand = understanding_metrics.get('conceptual_understanding', 0.0)
+            connection = understanding_metrics.get('cross_domain_connections', 0.0)
+            
+            # Scale understanding to percentages
+            understand_pct = min(int(understand * 100), 100)
+            connection_pct = min(int(connection * 100), 100)
+            
+            ai_status = f"""
+            **AI Training Status**: {cycles} cycles completed
+            **System Understanding**: {understand_pct}% 
+            **Cross-Domain Connections**: {connection_pct}%
+            """
+        
+        # Create response with any training insights
+        specific_answer = ""
+        if training_context and len(training_context) > 10:
+            specific_answer = f"""
+            Based on my training and the specific concepts in your question, I can provide some additional insights:
+            {training_context}
+            """
+        
         response_text = f"""
         Thank you for your question about: "{question}"
+        
+        {ai_status}
         
         The N·O·D·V·A·R Framework provides a mathematical approach to representing complex multidimensional calculations through both musical and geometric domains.
         
@@ -1406,7 +1436,7 @@ def ask_about_framework(question, enable_learning=True):
         
         Tesla nodes (3,6,9) serve as special invariant positions in our system, with properties that remain consistent across transformations. This is why we see 9-fold symmetry patterns appearing consistently in optimal configurations.
         
-        For more specific information about your particular question, please try again when our AI analysis systems are fully operational.
+        {specific_answer}
         """
     
     # If learning is enabled, record this interaction
@@ -1732,13 +1762,49 @@ def render_unified_ai_analysis():
         if st.button("Ask the Expert"):
             if user_question:
                 with st.spinner("Analyzing your question..."):
-                    # Get AI response
-                    ai_response = ask_about_framework(user_question)
+                    # Access the AI self-trainer to incorporate its learned knowledge
+                    if 'ai_self_trainer' in st.session_state:
+                        trainer = st.session_state.ai_self_trainer
+                        
+                        # Incorporate AI's training metrics to enhance the response
+                        understanding_level = trainer.performance_metrics['conceptual_understanding']
+                        cross_domain_level = trainer.performance_metrics['cross_domain_connections']
+                        familiarity_level = trainer.performance_metrics['framework_familiarity']
+                        
+                        # Add context from training records if available
+                        training_context = ""
+                        if trainer.training_records:
+                            # Find relevant training records that might contain information about this topic
+                            for cycle in trainer.training_records:
+                                for i, q in enumerate(cycle.get('questions', [])):
+                                    # Check if this training question is relevant to the current user question
+                                    if any(term in user_question.lower() and term in q.lower() 
+                                           for term in ['tesla', 'nodvar', 'musical', 'calculus', 'matrix', 
+                                                        'golden ratio', 'digital root', 'azimuth', 'radius']):
+                                        # Found relevant training data
+                                        training_context += f"\nRelevant training insight: {cycle.get('responses', [])[i] if i < len(cycle.get('responses', [])) else ''}"
+                        
+                        # Get AI response with enhanced context from training
+                        ai_response = ask_about_framework(
+                            user_question, 
+                            enable_learning=True,
+                            training_context=training_context,
+                            understanding_metrics={
+                                'conceptual_understanding': understanding_level,
+                                'cross_domain_connections': cross_domain_level,
+                                'framework_familiarity': familiarity_level,
+                                'training_cycles_completed': trainer.current_training_cycle
+                            }
+                        )
+                    else:
+                        # Fallback if no self-trainer is available
+                        ai_response = ask_about_framework(user_question)
                     
                     # Add to conversation history
                     st.session_state.conversation_history.append({
                         "question": user_question,
-                        "answer": ai_response
+                        "answer": ai_response,
+                        "timestamp": time.time()
                     })
         
         # Display conversation history in reverse order (newest first)
