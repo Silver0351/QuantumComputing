@@ -53,7 +53,7 @@ from components.quantum_gravity import render_quantum_gravity  # Add Quantum Gra
 from components.quantum_topology_matrix import render_quantum_topology_matrix  # Add Quantum Topology Matrix component
 from components.color_of_sound import render_color_of_sound  # Add Color of Sound component
 from components.vortex_math_framework import render_vortex_math  # Add Vortex Math Framework component
-from components.musical_theory_framework import render_musical_theory_framework  # Add Musical Theory Framework component
+from components.musical_theory_framework import render_musical_theory  # Add Musical Theory Framework component
 from components.numerological_matrix import render_numerological_matrix  # Add Numerological Matrix component
 from components.base11_harmonic_transitions import render_base11_harmonic_transitions  # Add Harmonic Serial Translation component
 from components.dynamic_flux_gating import render_dynamic_flux_gating  # Add Dynamic Flux Gating component
@@ -108,6 +108,7 @@ from components.flux_tunneling_optimization import FluxTunnelingOptimizer, visua
 from components.iterative_deep_optimization import IterativeDeepOptimizer, visualize_iterative_optimization_results, visualize_optimization_progress, create_optimization_summary  # Iterative deep optimization
 from components.temporal_trajectory_prediction import TemporalTrajectoryPredictor, visualize_trajectory_results, visualize_trajectory_prediction, visualize_resonance_pathways  # Temporal trajectory prediction
 from components.framework_optimization_dashboard import render_framework_optimization_dashboard  # Framework optimization dashboard
+from components.ai_self_training import render_ai_self_training  # AI Self-Training System
 
 
 # Initialize session state if needed
@@ -1180,7 +1181,7 @@ def main():
         elif st.session_state.active_tab == "Expanded Vortex Mathematics":
             render_vortex_mathematics_expanded()
         elif st.session_state.active_tab == "Musical Theory Framework":
-            render_musical_theory_framework()
+            render_musical_theory()
         elif st.session_state.active_tab == "Numerological Matrix":
             render_numerological_matrix()
         elif st.session_state.active_tab == "Harmonic Serial Translation":
