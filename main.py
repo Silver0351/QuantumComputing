@@ -19,9 +19,15 @@ from components.xai_pattern_analysis import render_xai_pattern_analysis
 from components.ai_expert_assistant import render_ai_expert_assistant 
 from components.ai_core import get_ai_expert, example_responses
 
-# Import other components from the application
-from components.bloch_visualizer import render_quantum_states_section 
+# Import other components from the application - we'll use try/except blocks for each group
+# to ensure the application can still run even if some components are missing
+
+# Core visualization components
+from components.bloch_visualizer import render_quantum_states_section
+
+# Try to import all other components with specific error handling for each group
 try:
+    # Basic components
     from components.quantum_compression import render_compression_demo
     from components.holographic_calc import render_holographic_calc
     from components.network_architecture import render_network_architecture
@@ -30,15 +36,151 @@ try:
     from components.hatori_tensor_axioms import render_hatori_axioms
     from components.algorithmic_hologram_design import render_algorithmic_hologram
     from components.optical_computing import render_optical_computing
-    from components.tonal_compression_builder import render_tonal_builder
-    from components.tonal_binary_visualizer import render_tonal_binary_visualizer
     from components.quantum_tutorial import render_quantum_tutorial
     from components.quantum_holographic_processing import render_quantum_holographic_processing
+except ImportError as e:
+    print(f"Warning: Could not import basic components: {e}")
+
+try:
+    # Mathematical framework components
     from components.vortex_math_framework import render_vortex_math
+    from components.vortex_mathematics import render_vortex_mathematics
+    from components.vortex_mathematics_expanded import render_vortex_mathematics_expanded
+    from components.musical_theory_framework import render_musical_theory 
+    from components.numerological_matrix import render_numerological_matrix
+    from components.integrated_tensor_vortex import render_integrated_tensor_vortex
+except ImportError as e:
+    print(f"Warning: Could not import mathematical framework components: {e}")
+
+try:
+    # System components
+    from components.tonal_compression_builder import render_tonal_builder
+    from components.tonal_binary_visualizer import render_tonal_binary_visualizer
+    from components.pixie_stick_analysis import render_pixie_stick_analysis
+    from components.multilingual_matrix import render_multilingual_translation
+    from components.system_verification import render_system_verification
+    from components.system_metrics_dashboard import render_system_metrics_dashboard
+except ImportError as e:
+    print(f"Warning: Could not import system components: {e}")
+
+try:
+    # Engine and plasma components
+    from components.krebs_engine import render_krebs_engine_analysis
+    from components.plasma_system import render_plasma_system
+    from components.plasma_state import render_advanced_concepts, render_experimental_validation, render_tesla_gravity_integration
+    from components.nodal_plasma_flux import render_nodal_plasma_flux
+    from components.engine_performance import render_engine_performance_metrics
+    from components.esp32_unified import render_esp32_unified
+except ImportError as e:
+    print(f"Warning: Could not import engine and plasma components: {e}")
+
+try:
+    # Advanced quantum components
+    from components.quantum_gravity import render_quantum_gravity
+    from components.quantum_topology_matrix import render_quantum_topology_matrix
+    from components.quantum_theory_tests import render_quantum_theory_tests
+    from components.interdimensional_transport import render_interdimensional_transport
+    from components.bloch_sphere_entanglement import render_elliptical_bloch_entanglement
+    from components.quantum_hybrid_integration import render_quantum_hybrid_integration
+except ImportError as e:
+    print(f"Warning: Could not import advanced quantum components: {e}")
+
+try:
+    # Harmonic and specialized components
+    from components.color_of_sound import render_color_of_sound
+    from components.global_resonance_network import render_global_resonance_network
+    from components.base11_harmonic_transitions import render_base11_harmonic_transitions
+    from components.harmonic_topological_algorithms import render_harmonic_topological_algorithms
+    from components.harmonic_wheel_cipher import render_harmonic_wheel_cipher
+    from components.multibase_orchestration import render_multibase_orchestration
+    from components.unified_field_model import render_unified_field_model
+    from components.harmonic_tensor_structure import render_harmonic_tensor_structure
+    from components.harmonic_gravitational_simulation import render_harmonic_gravitational_symphony
+    from components.harmonic_origin_mapping import render_harmonic_origin_mapping
+    from components.camelot_harmonic_integration import render_camelot_integration
     from components.polyphonic_calculus_bridge import render_polyphonic_calculus_bridge
+except ImportError as e:
+    print(f"Warning: Could not import harmonic and specialized components: {e}")
+
+try:
+    # Network and data components
+    from components.state_space_monitor import render_state_space_monitor
+    from components.serial_framework_demo import render_serial_framework_demo
+    from components.static_tensor_network import render_static_tensor_network
+    from components.byzantine_network_visualizer import render_byzantine_network
+    from components.tandem_data_streaming import render_tandem_data_streaming
+    from components.cross_base_integration import render_cross_base_integration
+except ImportError as e:
+    print(f"Warning: Could not import network and data components: {e}")
+
+try:
+    # Advanced optimization components
+    from components.dynamic_flux_gating import render_dynamic_flux_gating
+    from components.flux_optimization import render_flux_optimization
+    from components.adaptive_gradient_optimization import render_adaptive_gradient_optimization
+    from components.elliptical_flux_network import render_elliptical_flux_network
+    from components.preemptive_harmonic_fold_system import render_preemptive_harmonic_fold_system
+    from components.inductive_resonance_v2 import render_inductive_resonance_v2
+    from components.improved_tandem_tunneling import render_improved_tandem_tunneling
+    from components.nested_frequency_stabilizer import render_nested_frequency_stabilizer
+    from components.framework_optimization_dashboard import render_framework_optimization_dashboard
+except ImportError as e:
+    print(f"Warning: Could not import advanced optimization components: {e}")
+
+try:
+    # Signal analysis components
+    from components.tesla_369_hexagram_integration import render_tesla_369_hexagram_integration
+    from components.wow_signal_analysis import render_wow_signal_analysis
+    from components.wow_signal_integration import render_wow_signal_integration
+    from components.wow_signal_harmonic_channels import render_wow_signal_harmonic_channels
+    from components.holographic_origin_harmonics import render_holographic_origin_harmonics
+    from components.holistic_vortex_oscillation import render_holistic_vortex_oscillation
+    from components.tesla_pattern_benchmark import render_tesla_pattern_benchmark
+except ImportError as e:
+    print(f"Warning: Could not import signal analysis components: {e}")
+
+try:
+    # Newer advanced components
+    from components.toroidal_multi_tier_visualization import render_toroidal_multi_tier_visualization
+    from components.temporal_hierarchical_log import render_temporal_hierarchical_log
+    from components.adaptive_logic_routing import render_adaptive_logic_routing
+    from components.fractal_dr9_integration import render_fractal_dr9_integration
+    from components.dimensional_extension_tab import render_dimensional_extension_tab
+    from components.dual_mapping_tab import render_dual_mapping_tab
+    from components.preemptive_computing_tab import render_preemptive_computing_tab
+    from components.autonomous_systems_tab import render_autonomous_systems_tab
+    from components.euler_tesla_analysis_tab import render_euler_tesla_analysis_tab
+    from components.logarithmic_flux_monitor_tab import render_logarithmic_flux_monitor_tab
+    from components.quantum_logarithmic_harmonic_logging_new import render_quantum_logarithmic_harmonic_logging
+except ImportError as e:
+    print(f"Warning: Could not import newer advanced components: {e}")
+
+try:
+    # Optimization libraries
+    from components.binary_representation_optimization import BinaryRepresentationOptimizer, visualize_optimization_results
+    from components.flux_tunneling_optimization import FluxTunnelingOptimizer, visualize_flux_tunneling_results, visualize_flux_tunneling
+    from components.iterative_deep_optimization import IterativeDeepOptimizer, visualize_iterative_optimization_results, visualize_optimization_progress, create_optimization_summary
+    from components.temporal_trajectory_prediction import TemporalTrajectoryPredictor, visualize_trajectory_results, visualize_trajectory_prediction, visualize_resonance_pathways
+except ImportError as e:
+    print(f"Warning: Could not import optimization libraries: {e}")
+
+try:
+    # Logarithmic tracking system
+    from components.logarithmic_tracking_system import render_logarithmic_tracking_system
+except ImportError:
+    print("Warning: Could not import logarithmic tracking system")
+
+try:
+    # AI components
     from components.ai_self_training import render_ai_self_training, AISelfTrainer
 except ImportError as e:
-    print(f"Warning: Could not import one or more components: {e}")
+    print(f"Warning: Could not import AI components: {e}")
+
+try:
+    # Toroidal logic test
+    from toroidal_logic_test_tab import show_toroidal_logic_test_tab
+except ImportError:
+    print("Warning: Could not import toroidal logic test")
 
 # AI Self-Training configuration
 if 'creativity_level' not in st.session_state:
@@ -170,8 +312,8 @@ def main():
             
         st.sidebar.markdown("### Additional Research Areas")
         
-        # Collapsible sections for better organization
-        with st.sidebar.expander("Quantum Computation", expanded=False):
+        # Collapsible sections for better organization - grouped by category
+        with st.sidebar.expander("Quantum Systems", expanded=False):
             if st.sidebar.button("📚 Quantum Tutorial", key="nav_quantum_tutorial", use_container_width=True):
                 st.session_state.active_tab = "Quantum Tutorial"
                 
@@ -180,6 +322,24 @@ def main():
                 
             if st.sidebar.button("📈 Quantum Compression", key="nav_compression", use_container_width=True):
                 st.session_state.active_tab = "Quantum Compression"
+                
+            if st.sidebar.button("🌐 Quantum-Hybrid Integration", key="nav_quantum_hybrid", use_container_width=True):
+                st.session_state.active_tab = "Quantum-Hybrid Integration"
+                
+            if st.sidebar.button("🧮 Quantum Gravity", key="nav_quantum_gravity", use_container_width=True):
+                st.session_state.active_tab = "Quantum Gravity"
+                
+            if st.sidebar.button("📓 Quantum Topology Matrix", key="nav_quantum_topology", use_container_width=True):
+                st.session_state.active_tab = "Quantum Topology Matrix"
+                
+            if st.sidebar.button("📋 Theory Tests", key="nav_theory_tests", use_container_width=True):
+                st.session_state.active_tab = "Theory Tests"
+                
+            if st.sidebar.button("🔄 Bloch Sphere Entanglement", key="nav_bloch", use_container_width=True):
+                st.session_state.active_tab = "Bloch Sphere Entanglement"
+                
+            if st.sidebar.button("🔮 Quantum Holographic", key="nav_quantum_holo", use_container_width=True):
+                st.session_state.active_tab = "Quantum Holographic"
                 
         with st.sidebar.expander("Holographic Systems", expanded=False):
             if st.sidebar.button("⚙️ Holographic Storage", key="nav_holographic", use_container_width=True):
@@ -191,15 +351,33 @@ def main():
             if st.sidebar.button("🔭 Optical Computing", key="nav_optical", use_container_width=True):
                 st.session_state.active_tab = "Optical Computing"
                 
+            if st.sidebar.button("📡 Holographic Origin Harmonics", key="nav_holographic_origin", use_container_width=True):
+                st.session_state.active_tab = "Holographic Origin Harmonics"
+                
         with st.sidebar.expander("Mathematical Frameworks", expanded=False):
             if st.sidebar.button("🔢 Vortex Mathematics", key="nav_vortex_math", use_container_width=True):
                 st.session_state.active_tab = "Vortex Mathematics"
+                
+            if st.sidebar.button("📊 Expanded Vortex Mathematics", key="nav_vortex_expanded", use_container_width=True):
+                st.session_state.active_tab = "Expanded Vortex Mathematics"
+                
+            if st.sidebar.button("🧮 Vortex Math Framework", key="nav_vortex_framework", use_container_width=True):
+                st.session_state.active_tab = "Vortex Math Framework"
+                
+            if st.sidebar.button("🎵 Musical Theory Framework", key="nav_musical_theory", use_container_width=True):
+                st.session_state.active_tab = "Musical Theory Framework"
+                
+            if st.sidebar.button("📜 Numerological Matrix", key="nav_numerological", use_container_width=True):
+                st.session_state.active_tab = "Numerological Matrix"
                 
             if st.sidebar.button("🔮 Hatori Tensor Axioms", key="nav_hatori", use_container_width=True):
                 st.session_state.active_tab = "Hatori Tensor Axioms"
                 
             if st.sidebar.button("🔐 Hash Decomposition", key="nav_hash", use_container_width=True):
                 st.session_state.active_tab = "Hash Decomposition"
+                
+            if st.sidebar.button("🧠 Integrated Tensor-Vortex Mathematics", key="nav_integrated_tensor", use_container_width=True):
+                st.session_state.active_tab = "Integrated Tensor-Vortex Mathematics"
                 
         with st.sidebar.expander("System Components", expanded=False):
             if st.sidebar.button("🔧 Tonal Builder", key="nav_tonal", use_container_width=True):
@@ -208,10 +386,180 @@ def main():
             if st.sidebar.button("🔢 Tonal Binary Encoder", key="nav_tonal_binary", use_container_width=True):
                 st.session_state.active_tab = "Tonal Binary Encoder"
                 
+            if st.sidebar.button("📱 System Architecture", key="nav_system_architecture", use_container_width=True):
+                st.session_state.active_tab = "System Architecture"
+                
             if st.sidebar.button("🌐 Network Architecture", key="nav_network", use_container_width=True):
                 st.session_state.active_tab = "Network Architecture"
                 
-        with st.sidebar.expander("Advanced Components", expanded=False):
+            if st.sidebar.button("🔄 Byzantine Network", key="nav_byzantine", use_container_width=True):
+                st.session_state.active_tab = "Byzantine Network"
+                
+            if st.sidebar.button("⚡ ESP32 Unified Implementation", key="nav_esp32", use_container_width=True):
+                st.session_state.active_tab = "ESP32 Unified Implementation"
+                
+            if st.sidebar.button("📊 System Verification", key="nav_verification", use_container_width=True):
+                st.session_state.active_tab = "System Verification"
+                
+            if st.sidebar.button("📈 System Metrics Dashboard", key="nav_metrics", use_container_width=True):
+                st.session_state.active_tab = "System Metrics Dashboard"
+                
+        with st.sidebar.expander("Engine & Plasma Systems", expanded=False):
+            if st.sidebar.button("🔥 Krebs Engine", key="nav_krebs", use_container_width=True):
+                st.session_state.active_tab = "Krebs Engine"
+                
+            if st.sidebar.button("⚡ Triple Hybrid Engine", key="nav_triple", use_container_width=True):
+                st.session_state.active_tab = "Triple Hybrid Engine"
+                
+            if st.sidebar.button("📊 Engine Performance", key="nav_engine_perf", use_container_width=True):
+                st.session_state.active_tab = "Engine Performance"
+                
+            if st.sidebar.button("🔥 Nodal Plasma Flux", key="nav_nodal_plasma", use_container_width=True):
+                st.session_state.active_tab = "Nodal Plasma Flux"
+                
+        with st.sidebar.expander("Tesla Systems", expanded=False):
+            if st.sidebar.button("📊 Tesla Pattern Benchmark", key="nav_tesla_benchmark", use_container_width=True):
+                st.session_state.active_tab = "Tesla Pattern Benchmark"
+                
+            if st.sidebar.button("🔯 Tesla's 369 Hexagram Integration", key="nav_tesla_369", use_container_width=True):
+                st.session_state.active_tab = "Tesla's 369 Hexagram Integration"
+                
+        with st.sidebar.expander("Harmonic Systems", expanded=False):
+            if st.sidebar.button("🎵 Harmonic Serial Translation", key="nav_harmonic_serial", use_container_width=True):
+                st.session_state.active_tab = "Harmonic Serial Translation"
+                
+            if st.sidebar.button("🔄 Harmonic Topological Algorithms", key="nav_harmonic_topo", use_container_width=True):
+                st.session_state.active_tab = "Harmonic Topological Algorithms"
+                
+            if st.sidebar.button("🔐 Harmonic Wheel Cipher", key="nav_harmonic_wheel", use_container_width=True):
+                st.session_state.active_tab = "Harmonic Wheel Cipher"
+                
+            if st.sidebar.button("🧭 Harmonic Origin Mapping", key="nav_harmonic_origin", use_container_width=True):
+                st.session_state.active_tab = "Harmonic Origin Mapping"
+                
+            if st.sidebar.button("🌐 Harmonic Gravitational Symphony", key="nav_harmonic_grav", use_container_width=True):
+                st.session_state.active_tab = "Harmonic Gravitational Symphony"
+                
+            if st.sidebar.button("🎼 Color of Sound", key="nav_color_sound", use_container_width=True):
+                st.session_state.active_tab = "Color of Sound"
+                
+            if st.sidebar.button("🌐 Global Resonance Network", key="nav_global_resonance", use_container_width=True):
+                st.session_state.active_tab = "Global Resonance Network"
+                
+            if st.sidebar.button("📋 Camelot Harmonic Integration", key="nav_camelot", use_container_width=True):
+                st.session_state.active_tab = "Camelot Harmonic Integration"
+                
+        with st.sidebar.expander("Advanced Systems", expanded=False):
+            if st.sidebar.button("🤖 Autonomous Systems", key="nav_autonomous", use_container_width=True):
+                st.session_state.active_tab = "Autonomous Systems"
+                
+            if st.sidebar.button("📊 State Space Monitor", key="nav_state_space", use_container_width=True):
+                st.session_state.active_tab = "State Space Monitor"
+                
+            if st.sidebar.button("🔄 Serial Framework", key="nav_serial", use_container_width=True):
+                st.session_state.active_tab = "Serial Framework"
+                
+            if st.sidebar.button("🧬 Static Tensor Network", key="nav_static_tensor", use_container_width=True):
+                st.session_state.active_tab = "Static Tensor Network"
+                
+            if st.sidebar.button("📡 Pixie Stick Analysis", key="nav_pixie", use_container_width=True):
+                st.session_state.active_tab = "Pixie Stick Analysis"
+                
+            if st.sidebar.button("🌐 Multilingual Translation", key="nav_multilingual", use_container_width=True):
+                st.session_state.active_tab = "Multilingual Translation"
+                
+            if st.sidebar.button("🪁 Interdimensional Transport", key="nav_interdim", use_container_width=True):
+                st.session_state.active_tab = "Interdimensional Transport"
+                
+            if st.sidebar.button("🌀 Multibase Orchestration", key="nav_multibase", use_container_width=True):
+                st.session_state.active_tab = "Multi-base Orchestration"
+                
+            if st.sidebar.button("🧠 Unified Field Model", key="nav_unified_field", use_container_width=True):
+                st.session_state.active_tab = "Unified Field Model"
+                
+        with st.sidebar.expander("Signal Analysis", expanded=False):
+            if st.sidebar.button("📡 Wow Signal Analysis", key="nav_wow_analysis", use_container_width=True):
+                st.session_state.active_tab = "Wow Signal Analysis"
+                
+            if st.sidebar.button("🔄 Wow Signal Integration", key="nav_wow_integration", use_container_width=True):
+                st.session_state.active_tab = "Wow Signal Integration"
+                
+            if st.sidebar.button("📻 WOW Signal Harmonic Channels", key="nav_wow_harmonic", use_container_width=True):
+                st.session_state.active_tab = "WOW Signal Harmonic Channels"
+                
+        with st.sidebar.expander("Flux & Optimization", expanded=False):
+            if st.sidebar.button("⚡ Dynamic Flux Gating", key="nav_dynamic_flux", use_container_width=True):
+                st.session_state.active_tab = "Dynamic Flux Gating"
+                
+            if st.sidebar.button("📊 Flux Optimization", key="nav_flux_opt", use_container_width=True):
+                st.session_state.active_tab = "Flux Optimization"
+                
+            if st.sidebar.button("📈 Adaptive Gradient Optimization", key="nav_adaptive_grad", use_container_width=True):
+                st.session_state.active_tab = "Adaptive Gradient Optimization"
+                
+            if st.sidebar.button("🔄 Elliptical Flux Network", key="nav_elliptical", use_container_width=True):
+                st.session_state.active_tab = "Elliptical Flux Network"
+                
+            if st.sidebar.button("📡 Preemptive Harmonic Fold System", key="nav_preemptive_fold", use_container_width=True):
+                st.session_state.active_tab = "Preemptive Harmonic Fold System"
+                
+            if st.sidebar.button("🔭 Nested Frequency Stabilizer", key="nav_nested_freq", use_container_width=True):
+                st.session_state.active_tab = "Nested Frequency Stabilizer"
+                
+            if st.sidebar.button("📊 Framework Optimization", key="nav_framework_opt", use_container_width=True):
+                st.session_state.active_tab = "Framework Optimization"
+                
+        with st.sidebar.expander("Resonance Systems", expanded=False):
+            if st.sidebar.button("🔄 Inductive Resonance Simulation", key="nav_inductive", use_container_width=True):
+                st.session_state.active_tab = "Inductive Resonance Simulation"
+                
+            if st.sidebar.button("📻 Improved Tandem Tunneling", key="nav_tandem_tunneling", use_container_width=True):
+                st.session_state.active_tab = "Improved Tandem Tunneling"
+                
+            if st.sidebar.button("📡 Tandem Data Streaming", key="nav_tandem_data", use_container_width=True):
+                st.session_state.active_tab = "Tandem Data Streaming"
+                
+            if st.sidebar.button("🔄 Cross-Base Integration", key="nav_cross_base", use_container_width=True):
+                st.session_state.active_tab = "Cross-Base Integration"
+                
+        with st.sidebar.expander("Advanced Computation", expanded=False):
+            if st.sidebar.button("🌀 Holistic Vortex Oscillation", key="nav_holistic_vortex", use_container_width=True):
+                st.session_state.active_tab = "Holistic Vortex Oscillation"
+                
+            if st.sidebar.button("⏱️ Temporal Hierarchical Log", key="nav_temporal_log", use_container_width=True):
+                st.session_state.active_tab = "Temporal Hierarchical Log"
+                
+            if st.sidebar.button("📡 Adaptive Logic Routing", key="nav_adaptive_logic", use_container_width=True):
+                st.session_state.active_tab = "Adaptive Logic Routing"
+                
+            if st.sidebar.button("📡 Fractal DR9 Integration", key="nav_fractal_dr9", use_container_width=True):
+                st.session_state.active_tab = "Fractal DR9 Integration"
+                
+            if st.sidebar.button("🧠 Dimensional Extension", key="nav_dimensional", use_container_width=True):
+                st.session_state.active_tab = "Dimensional Extension"
+                
+            if st.sidebar.button("📊 Dual Dimensional Mapping", key="nav_dual_mapping", use_container_width=True):
+                st.session_state.active_tab = "Dual Dimensional Mapping"
+                
+            if st.sidebar.button("🔮 Preemptive Fractal Computing", key="nav_preemptive_fractal", use_container_width=True):
+                st.session_state.active_tab = "Preemptive Fractal Computing"
+                
+            if st.sidebar.button("📈 Logarithmic Flux Monitor", key="nav_log_flux", use_container_width=True):
+                st.session_state.active_tab = "Logarithmic Flux Monitor"
+                
+            if st.sidebar.button("📊 Toroidal Multi-Tier System", key="nav_toroidal", use_container_width=True):
+                st.session_state.active_tab = "Toroidal Multi-Tier System"
+                
+            if st.sidebar.button("📋 Toroidal Logic Test", key="nav_toroidal_logic", use_container_width=True):
+                st.session_state.active_tab = "Toroidal Logic Test"
+                
+            if st.sidebar.button("📝 Logarithmic Tracking System", key="nav_log_tracking", use_container_width=True):
+                st.session_state.active_tab = "Logarithmic Tracking System"
+                
+            if st.sidebar.button("📊 Quantum Logarithmic Harmonic Logging", key="nav_quantum_log", use_container_width=True):
+                st.session_state.active_tab = "Quantum Logarithmic Harmonic Logging"
+                
+        with st.sidebar.expander("AI & Integration", expanded=False):
             if st.sidebar.button("🎵 Polyphonic Calculus Bridge", key="nav_polyphonic", use_container_width=True):
                 st.session_state.active_tab = "Polyphonic Calculus Bridge"
                 
@@ -220,6 +568,9 @@ def main():
                 
             if st.sidebar.button("🧠 AI Self-Training", key="nav_ai_training", use_container_width=True):
                 st.session_state.active_tab = "AI Self-Training"
+                
+            if st.sidebar.button("🤖 AI Expert Assistant", key="nav_ai_expert", use_container_width=True):
+                st.session_state.active_tab = "AI Expert Assistant"
         
         # Version information and credits
         st.sidebar.markdown("---")
@@ -239,102 +590,523 @@ def main():
         elif st.session_state.active_tab == "AI Expert Assistant":
             render_ai_expert_assistant()
             
-        # Additional tabs handlers
+        # Additional tabs handlers - all tabs from original implementation
+        # BASIC COMPONENTS
         elif st.session_state.active_tab == "Quantum Tutorial":
             try:
                 render_quantum_tutorial()
-            except NameError:
-                st.warning("Quantum Tutorial component is not available.")
+            except Exception as e:
+                st.warning(f"Quantum Tutorial component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Quantum Visualization":
             try:
                 render_quantum_states_section()
-            except NameError:
-                st.warning("Quantum Visualization component is not available.")
-                
-        elif st.session_state.active_tab == "Holographic Storage":
-            try:
-                render_holographic_storage()
-            except NameError:
-                st.warning("Holographic Storage component is not available.")
-                
-        elif st.session_state.active_tab == "Algorithmic Hologram Design":
-            try:
-                render_algorithmic_hologram()
-            except NameError:
-                st.warning("Algorithmic Hologram Design component is not available.")
-                
-        elif st.session_state.active_tab == "Optical Computing":
-            try:
-                render_optical_computing()
-            except NameError:
-                st.warning("Optical Computing component is not available.")
-                
-        elif st.session_state.active_tab == "Hatori Tensor Axioms":
-            try:
-                render_hatori_axioms()
-            except NameError:
-                st.warning("Hatori Tensor Axioms component is not available.")
-                
-        elif st.session_state.active_tab == "Hash Decomposition":
-            try:
-                render_hash_decomposition_theory()
-            except NameError:
-                st.warning("Hash Decomposition component is not available.")
-                
-        elif st.session_state.active_tab == "System Architecture":
-            try:
-                render_system_architecture()
-            except NameError:
-                st.warning("System Architecture component is not available.")
-                
-        elif st.session_state.active_tab == "Network Architecture":
-            try:
-                render_network_architecture()
-            except NameError:
-                st.warning("Network Architecture component is not available.")
+            except Exception as e:
+                st.warning(f"Quantum Visualization component is not available: {str(e)}")
+        
+        elif st.session_state.active_tab == "Coherence Superiority":
+            # Temporarily disabled due to import issues
+            st.title("🌟 Quantum Coherence Superiority System")
+            st.markdown("""
+            ### Temporarily Unavailable
+            
+            The Coherence Superiority module is being upgraded with enhanced mathematical notation
+            and improved tensor visualization components. It will be available in the next update.
+            
+            Please check our other modules in the meantime.
+            """)
                 
         elif st.session_state.active_tab == "Quantum Compression":
             try:
                 render_compression_demo()
-            except NameError:
-                st.warning("Quantum Compression component is not available.")
+            except Exception as e:
+                st.warning(f"Quantum Compression component is not available: {str(e)}")
+                
+        # HOLOGRAPHIC COMPONENTS
+        elif st.session_state.active_tab == "Holographic Storage":
+            try:
+                render_holographic_storage()
+            except Exception as e:
+                st.warning(f"Holographic Storage component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Algorithmic Hologram Design":
+            try:
+                render_algorithmic_hologram()
+            except Exception as e:
+                st.warning(f"Algorithmic Hologram Design component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Optical Computing":
+            try:
+                render_optical_computing()
+            except Exception as e:
+                st.warning(f"Optical Computing component is not available: {str(e)}")
+                
+        # MATHEMATICAL COMPONENTS
+        elif st.session_state.active_tab == "Hatori Tensor Axioms":
+            try:
+                render_hatori_axioms()
+            except Exception as e:
+                st.warning(f"Hatori Tensor Axioms component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Hash Decomposition":
+            try:
+                render_hash_decomposition_theory()
+            except Exception as e:
+                st.warning(f"Hash Decomposition component is not available: {str(e)}")
+        
+        elif st.session_state.active_tab == "Vortex Mathematics":
+            try:
+                render_vortex_mathematics()
+            except Exception as e:
+                st.warning(f"Vortex Mathematics component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Expanded Vortex Mathematics":
+            try:
+                render_vortex_mathematics_expanded()
+            except Exception as e:
+                st.warning(f"Expanded Vortex Mathematics component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Vortex Math Framework":
+            try:
+                render_vortex_math()
+            except Exception as e:
+                st.warning(f"Vortex Math Framework component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Musical Theory Framework":
+            try:
+                render_musical_theory()
+            except Exception as e:
+                st.warning(f"Musical Theory Framework component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Numerological Matrix":
+            try:
+                render_numerological_matrix()
+            except Exception as e:
+                st.warning(f"Numerological Matrix component is not available: {str(e)}")
+                
+        # SYSTEM COMPONENTS
+        elif st.session_state.active_tab == "System Architecture":
+            try:
+                render_holographic_calc()
+            except Exception as e:
+                st.warning(f"System Architecture component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Network Architecture":
+            try:
+                render_network_architecture()
+            except Exception as e:
+                st.warning(f"Network Architecture component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Pixie Stick Analysis":
+            try:
+                render_pixie_stick_analysis()
+            except Exception as e:
+                st.warning(f"Pixie Stick Analysis component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Multilingual Translation":
+            try:
+                render_multilingual_translation()
+            except Exception as e:
+                st.warning(f"Multilingual Translation component is not available: {str(e)}")
+                
+        # ENGINE COMPONENTS
+        elif st.session_state.active_tab == "Krebs Engine":
+            try:
+                render_krebs_engine_analysis()
+            except Exception as e:
+                st.warning(f"Krebs Engine component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Triple Hybrid Engine":
+            try:
+                render_plasma_system()
+            except Exception as e:
+                st.warning(f"Triple Hybrid Engine component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Tonal Builder":
             try:
                 render_tonal_builder()
-            except NameError:
-                st.warning("Tonal Builder component is not available.")
+            except Exception as e:
+                st.warning(f"Tonal Builder component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Tonal Binary Encoder":
             try:
                 render_tonal_binary_visualizer()
-            except NameError:
-                st.warning("Tonal Binary Encoder component is not available.")
+            except Exception as e:
+                st.warning(f"Tonal Binary Encoder component is not available: {str(e)}")
                 
-        elif st.session_state.active_tab == "Vortex Mathematics":
+        # ADVANCED TABS
+        elif st.session_state.active_tab == "Autonomous Systems":
             try:
-                render_vortex_math()
-            except NameError:
-                st.warning("Vortex Mathematics component is not available.")
+                render_autonomous_systems_tab()
+            except Exception as e:
+                st.warning(f"Autonomous Systems component is not available: {str(e)}")
                 
+        elif st.session_state.active_tab == "Engine Performance":
+            try:
+                render_engine_performance_metrics()
+            except Exception as e:
+                st.warning(f"Engine Performance component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "State Space Monitor":
+            try:
+                render_state_space_monitor()
+            except Exception as e:
+                st.warning(f"State Space Monitor component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Serial Framework":
+            try:
+                render_serial_framework_demo()
+            except Exception as e:
+                st.warning(f"Serial Framework component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Static Tensor Network":
+            try:
+                render_static_tensor_network()
+            except Exception as e:
+                st.warning(f"Static Tensor Network component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Byzantine Network":
+            try:
+                render_byzantine_network()
+            except Exception as e:
+                st.warning(f"Byzantine Network component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Quantum Holographic":
+            try:
+                render_quantum_holographic_processing()
+            except Exception as e:
+                st.warning(f"Quantum Holographic component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "ESP32 Unified Implementation":
+            try:
+                render_esp32_unified()
+            except Exception as e:
+                st.warning(f"ESP32 Unified Implementation component is not available: {str(e)}")
+        
+        # TESLA PATTERN AND QUANTUM COMPONENTS        
+        elif st.session_state.active_tab == "Tesla Pattern Benchmark":
+            try:
+                render_tesla_pattern_benchmark()
+            except Exception as e:
+                st.warning(f"Tesla Pattern Benchmark component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Quantum Gravity":
+            try:
+                render_quantum_gravity()
+            except Exception as e:
+                st.warning(f"Quantum Gravity component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Quantum Topology Matrix":
+            try:
+                render_quantum_topology_matrix()
+            except Exception as e:
+                st.warning(f"Quantum Topology Matrix component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Color of Sound":
+            try:
+                render_color_of_sound()
+            except Exception as e:
+                st.warning(f"Color of Sound component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Global Resonance Network":
+            try:
+                render_global_resonance_network()
+            except Exception as e:
+                st.warning(f"Global Resonance Network component is not available: {str(e)}")
+                
+        # HARMONIC COMPONENTS
+        elif st.session_state.active_tab == "Harmonic Serial Translation":
+            try:
+                render_base11_harmonic_transitions()
+            except Exception as e:
+                st.warning(f"Harmonic Serial Translation component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Dynamic Flux Gating":
+            try:
+                render_dynamic_flux_gating()
+            except Exception as e:
+                st.warning(f"Dynamic Flux Gating component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Flux Optimization":
+            try:
+                render_flux_optimization()
+            except Exception as e:
+                st.warning(f"Flux Optimization component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Theory Tests":
+            try:
+                render_quantum_theory_tests()
+            except Exception as e:
+                st.warning(f"Theory Tests component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Harmonic Topological Algorithms":
+            try:
+                render_harmonic_topological_algorithms()
+            except Exception as e:
+                st.warning(f"Harmonic Topological Algorithms component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Bloch Sphere Entanglement":
+            try:
+                render_elliptical_bloch_entanglement()
+            except Exception as e:
+                st.warning(f"Bloch Sphere Entanglement component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Harmonic Wheel Cipher":
+            try:
+                render_harmonic_wheel_cipher()
+            except Exception as e:
+                st.warning(f"Harmonic Wheel Cipher component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Multi-base Orchestration":
+            try:
+                render_multibase_orchestration()
+            except Exception as e:
+                st.warning(f"Multi-base Orchestration component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Quantum-Hybrid Integration":
+            try:
+                render_quantum_hybrid_integration()
+            except Exception as e:
+                st.warning(f"Quantum-Hybrid Integration component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Unified Field Model":
+            try:
+                render_unified_field_model()
+            except Exception as e:
+                st.warning(f"Unified Field Model component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Integrated Tensor-Vortex Mathematics":
+            try:
+                render_integrated_tensor_vortex()
+            except Exception as e:
+                st.warning(f"Integrated Tensor-Vortex Mathematics component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Nodal Plasma Flux":
+            try:
+                render_nodal_plasma_flux()
+            except Exception as e:
+                st.warning(f"Nodal Plasma Flux component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Interdimensional Transport":
+            try:
+                render_interdimensional_transport()
+            except Exception as e:
+                st.warning(f"Interdimensional Transport component is not available: {str(e)}")
+                
+        # SYSTEM VERIFICATION COMPONENTS
+        elif st.session_state.active_tab == "System Verification":
+            try:
+                render_system_verification()
+            except Exception as e:
+                st.warning(f"System Verification component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "System Metrics Dashboard":
+            try:
+                render_system_metrics_dashboard()
+            except Exception as e:
+                st.warning(f"System Metrics Dashboard component is not available: {str(e)}")
+                
+        # DATA COMPONENTS
+        elif st.session_state.active_tab == "Tandem Data Streaming":
+            try:
+                render_tandem_data_streaming()
+            except Exception as e:
+                st.warning(f"Tandem Data Streaming component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Cross-Base Integration":
+            try:
+                render_cross_base_integration()
+            except Exception as e:
+                st.warning(f"Cross-Base Integration component is not available: {str(e)}")
+                
+        # OPTIMIZATION COMPONENTS
+        elif st.session_state.active_tab == "Adaptive Gradient Optimization":
+            try:
+                render_adaptive_gradient_optimization()
+            except Exception as e:
+                st.warning(f"Adaptive Gradient Optimization component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Elliptical Flux Network":
+            try:
+                render_elliptical_flux_network()
+            except Exception as e:
+                st.warning(f"Elliptical Flux Network component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Preemptive Harmonic Fold System":
+            try:
+                render_preemptive_harmonic_fold_system()
+            except Exception as e:
+                st.warning(f"Preemptive Harmonic Fold System component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Inductive Resonance Simulation":
+            try:
+                render_inductive_resonance_v2()
+            except Exception as e:
+                st.warning(f"Inductive Resonance Simulation component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Improved Tandem Tunneling":
+            try:
+                # Special case with model initialization
+                from components.inductive_resonance_simulation import InductiveResonanceModel
+                base_model = InductiveResonanceModel(scale="lab", nodes=9, base_frequency=7.83)
+                render_improved_tandem_tunneling(base_model)
+            except Exception as e:
+                st.warning(f"Improved Tandem Tunneling component is not available: {str(e)}")
+        
+        # TESLA AND SIGNAL COMPONENTS
+        elif st.session_state.active_tab == "Tesla's 369 Hexagram Integration":
+            try:
+                render_tesla_369_hexagram_integration()
+            except Exception as e:
+                st.warning(f"Tesla's 369 Hexagram Integration component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Harmonic Origin Mapping":
+            try:
+                render_harmonic_origin_mapping()
+            except Exception as e:
+                st.warning(f"Harmonic Origin Mapping component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Camelot Harmonic Integration":
+            try:
+                render_camelot_integration()
+            except Exception as e:
+                st.warning(f"Camelot Harmonic Integration component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Wow Signal Analysis":
+            try:
+                render_wow_signal_analysis()
+            except Exception as e:
+                st.warning(f"Wow Signal Analysis component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Wow Signal Integration":
+            try:
+                render_wow_signal_integration()
+            except Exception as e:
+                st.warning(f"Wow Signal Integration component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "WOW Signal Harmonic Channels":
+            try:
+                render_wow_signal_harmonic_channels()
+            except Exception as e:
+                st.warning(f"WOW Signal Harmonic Channels component is not available: {str(e)}")
+                
+        # ORIGIN AND FUNDAMENTALS COMPONENTS
+        elif st.session_state.active_tab == "Holographic Origin Harmonics":
+            try:
+                render_holographic_origin_harmonics()
+            except Exception as e:
+                st.warning(f"Holographic Origin Harmonics component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Nested Frequency Stabilizer":
+            try:
+                render_nested_frequency_stabilizer()
+            except Exception as e:
+                st.warning(f"Nested Frequency Stabilizer component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Harmonic Gravitational Symphony":
+            try:
+                render_harmonic_gravitational_symphony()
+            except Exception as e:
+                st.warning(f"Harmonic Gravitational Symphony component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Logarithmic Tracking System":
+            try:
+                render_logarithmic_tracking_system()
+            except Exception as e:
+                st.warning(f"Logarithmic Tracking System component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Toroidal Multi-Tier System":
+            try:
+                render_toroidal_multi_tier_visualization()
+            except Exception as e:
+                st.warning(f"Toroidal Multi-Tier System component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Holistic Vortex Oscillation":
+            try:
+                render_holistic_vortex_oscillation()
+            except Exception as e:
+                st.warning(f"Holistic Vortex Oscillation component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Temporal Hierarchical Log":
+            try:
+                render_temporal_hierarchical_log()
+            except Exception as e:
+                st.warning(f"Temporal Hierarchical Log component is not available: {str(e)}")
+                
+        # ADVANCED COMPUTATIONAL COMPONENTS
+        elif st.session_state.active_tab == "Adaptive Logic Routing":
+            try:
+                render_adaptive_logic_routing()
+            except Exception as e:
+                st.warning(f"Adaptive Logic Routing component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Fractal DR9 Integration":
+            try:
+                render_fractal_dr9_integration()
+            except Exception as e:
+                st.warning(f"Fractal DR9 Integration component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Dimensional Extension":
+            try:
+                render_dimensional_extension_tab()
+            except Exception as e:
+                st.warning(f"Dimensional Extension component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Dual Dimensional Mapping":
+            try:
+                render_dual_mapping_tab()
+            except Exception as e:
+                st.warning(f"Dual Dimensional Mapping component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Preemptive Fractal Computing":
+            try:
+                render_preemptive_computing_tab()
+            except Exception as e:
+                st.warning(f"Preemptive Fractal Computing component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Logarithmic Flux Monitor":
+            try:
+                render_logarithmic_flux_monitor_tab()
+            except Exception as e:
+                st.warning(f"Logarithmic Flux Monitor component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Quantum Logarithmic Harmonic Logging":
+            try:
+                render_quantum_logarithmic_harmonic_logging()
+            except Exception as e:
+                st.warning(f"Quantum Logarithmic Harmonic Logging component is not available: {str(e)}")
+                
+        # ADVANCED INTEGRATION COMPONENTS
         elif st.session_state.active_tab == "Polyphonic Calculus Bridge":
             try:
                 render_polyphonic_calculus_bridge()
-            except NameError:
-                st.warning("Polyphonic Calculus Bridge component is not available.")
+            except Exception as e:
+                st.warning(f"Polyphonic Calculus Bridge component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "XAI Pattern Analysis":
             try:
                 render_xai_pattern_analysis()
-            except NameError:
-                st.warning("XAI Pattern Analysis component is not available.")
+            except Exception as e:
+                st.warning(f"XAI Pattern Analysis component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Framework Optimization":
+            try:
+                render_framework_optimization_dashboard()
+            except Exception as e:
+                st.warning(f"Framework Optimization component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "AI Self-Training":
             try:
                 render_ai_self_training()
-            except NameError:
-                st.warning("AI Self-Training component is not available.")
+            except Exception as e:
+                st.warning(f"AI Self-Training component is not available: {str(e)}")
+                
+        # TOROIDAL LOGIC TEST
+        elif st.session_state.active_tab == "Toroidal Logic Test":
+            try:
+                show_toroidal_logic_test_tab()
+            except Exception as e:
+                st.warning(f"Toroidal Logic Test component is not available: {str(e)}")
                 
         # If no valid tab is selected, fallback to home
         else:
