@@ -22,10 +22,12 @@ from components.binary_morse_helpers import (
     calculate_pattern_similarity,
     calculate_morse_similarity,
     digital_root,
+    check_tesla_sequence,
     calculate_tesla_weight,
+    find_common_substring,
     longest_common_substring,
     find_common_morse_elements,
-    check_tesla_sequence
+    calculate_combined_similarity
 )
 
 class BinaryMorseIndex:

@@ -19,6 +19,7 @@ from components.xai_pattern_analysis import render_xai_pattern_analysis
 from components.ai_expert_assistant import render_ai_expert_assistant 
 from components.ai_core import get_ai_expert, example_responses
 from components.learning_insights import render_learning_insights
+from components.citation_network_visualizer import render_network_visualization_tab
 
 # Import other components from the application - we'll use try/except blocks for each group
 # to ensure the application can still run even if some components are missing
@@ -595,6 +596,9 @@ def main():
                 
             if st.sidebar.button("📊 Learning Insights", key="nav_learning_insights", use_container_width=True):
                 st.session_state.active_tab = "Learning Insights"
+                
+            if st.sidebar.button("🌐 Citation Network Visualization", key="nav_network_visualization", use_container_width=True):
+                st.session_state.active_tab = "Citation Network Visualization"
         
         # Version information and credits
         st.sidebar.markdown("---")
