@@ -746,7 +746,15 @@ class CitationNeuralNetwork:
             "pattern_nodes": len(self.get_pattern_nodes()),
             "anchor_nodes": len(self.get_anchor_nodes()),
             "active_nodes": len(self.get_active_nodes()),
-            "cache_size": len(self.simulation_cache)
+            "cache_size": len(self.simulation_cache),
+            "relationship_scores_count": len(self.relationship_scores),
+            "semantic_hash_cache": {
+                k: len(v) for k, v in self.semantic_hash_cache.items()
+            },
+            "connection_indicators": {
+                k: len(v) for k, v in self.connection_indicators.items()
+            },
+            "learning_iterations": self.learning_iterations
         }
 
 
@@ -1867,6 +1875,9 @@ def render_citation_neural_network():
         "Complex Pattern Simulation",
         "Neural Activation Monitoring"
     ])
+    
+    # Add missing import
+    import math
     
     # Network Overview tab
     with tab1:
