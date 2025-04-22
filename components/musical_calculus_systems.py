@@ -784,7 +784,7 @@ def render_musical_calculus_systems():
             buf = BytesIO()
             plt.savefig(buf, format='png')
             buf.seek(0)
-            st.image(buf, use_column_width=True)
+            st.image(buf, use_container_width=True)
         else:
             st.warning("No binary representation available for the selected string.")
     
