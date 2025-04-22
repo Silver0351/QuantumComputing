@@ -18,14 +18,12 @@ import base64
 from io import BytesIO
 
 # Create a custom OpenAI client with the X.AI endpoint
-# Try to initialize client with API key
+# Initialize client with API key
 api_key = os.environ.get("XAI_API_KEY")
-client = None
 if api_key and api_key.strip() != "":
-    try:
-        client = OpenAI(base_url="https://api.x.ai/v1", api_key=api_key)
-    except Exception:
-        client = None
+    client = OpenAI(base_url="https://api.x.ai/v1", api_key=api_key)
+else:
+    client = None
 
 def analyze_pattern_correlation(musical_pattern, geometric_pattern):
     """
@@ -68,9 +66,32 @@ def analyze_pattern_correlation(musical_pattern, geometric_pattern):
         }}
         """
         
-        # Skip API call and use deterministic algorithm directly
-        # This avoids showing API errors to users while still providing valuable analysis
-        return _deterministic_pattern_analysis(musical_pattern, geometric_pattern)
+        # Try calling the API if client is available, otherwise use deterministic algorithm
+        if client:
+            try:
+                # Query the model
+                response = client.chat.completions.create(
+                    model="grok-2-1212",
+                    messages=[
+                        {
+                            "role": "system",
+                            "content": "You are a mathematical pattern analysis system specializing in fractal tensor analysis and Tesla numeric theory."
+                        },
+                        {"role": "user", "content": prompt},
+                    ],
+                    response_format={"type": "json_object"},
+                )
+                
+                # Parse the response
+                result = json.loads(response.choices[0].message.content)
+                return result
+            except Exception as api_error:
+                # If API call fails, use deterministic algorithm
+                print(f"API call failed: {str(api_error)}")
+                return _deterministic_pattern_analysis(musical_pattern, geometric_pattern)
+        else:
+            # No client available, use deterministic algorithm
+            return _deterministic_pattern_analysis(musical_pattern, geometric_pattern)
             
     except Exception as e:
         # Handle errors gracefully
@@ -192,9 +213,39 @@ def analyze_image_pattern(image_base64):
         Provide a detailed mathematical analysis.
         """
         
-        # Skip API call and use deterministic analysis directly
-        # This avoids showing API errors to users while still providing valuable analysis
-        return _deterministic_image_analysis()
+        # Try calling the API if client is available, otherwise use deterministic algorithm
+        if client:
+            try:
+                # Query the model
+                response = client.chat.completions.create(
+                    model="grok-2-vision-1212",
+                    messages=[
+                        {
+                            "role": "user",
+                            "content": [
+                                {
+                                    "type": "text",
+                                    "text": prompt
+                                },
+                                {
+                                    "type": "image_url",
+                                    "image_url": {"url": f"data:image/png;base64,{image_base64}"}
+                                }
+                            ]
+                        }
+                    ],
+                    max_tokens=500
+                )
+                
+                # Return the analysis
+                return response.choices[0].message.content
+            except Exception as api_error:
+                # If API call fails, use deterministic analysis
+                print(f"Vision API call failed: {str(api_error)}")
+                return _deterministic_image_analysis()
+        else:
+            # No client available, use deterministic algorithm
+            return _deterministic_image_analysis()
     except Exception as e:
         # Handle errors gracefully
         st.error(f"Error analyzing image: {str(e)}")
@@ -372,7 +423,7 @@ def render_xai_pattern_analysis():
     
     # Image Analysis Section
     st.markdown("## Visualization Analysis")
-    st.markdown("Upload or generate a visualization to analyze with Grok Vision.")
+    st.markdown("Upload a visualization to analyze using our N·O·D·V·A·R mathematical framework.")
     
     # Option to upload an image
     uploaded_file = st.file_uploader("Upload a visualization image", type=["png", "jpg", "jpeg"])
@@ -386,7 +437,7 @@ def render_xai_pattern_analysis():
         image_base64 = base64.b64encode(image_bytes).decode()
         
         if st.button("Analyze Visualization"):
-            with st.spinner("Analyzing image with Grok AI..."):
+            with st.spinner("Analyzing visualization..."):
                 # Call Grok Vision for analysis
                 image_analysis = analyze_image_pattern(image_base64)
                 
