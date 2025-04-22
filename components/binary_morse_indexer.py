@@ -320,7 +320,9 @@ class BinaryMorseIndex:
                 - matches: List of (component, score, match_details) tuples from step 1
                 - analysis: Detailed analysis output from step 2 with synthesis suggestions
         """
-        # Step 1: Find relevant pattern matches in the hash cache citation library
+        # Step 1: Find relevant pattern matches in the hash cache citation library 
+        # Note: Using search_by_pattern here (not the renamed search_by_pattern_fragment)
+        # because this is the advanced pattern search method with weighted scoring
         matches = self.search_by_pattern(query, use_weighted_scoring, max_results)
         
         # Step 2: Analyze and permute matched content for refined response
@@ -1312,9 +1314,9 @@ class PatternTraverser:
         """
         # Find initial matches
         if pattern_type == "binary":
-            matches = self.index.search_by_pattern(pattern_fragment, "binary")
+            matches = self.index.search_by_pattern_fragment(pattern_fragment, "binary")
         else:
-            matches = self.index.search_by_pattern(pattern_fragment, "morse")
+            matches = self.index.search_by_pattern_fragment(pattern_fragment, "morse")
         
         # No matches, return empty list
         if not matches:
