@@ -11,7 +11,12 @@ import random
 import json
 import time
 import hashlib
+import os
 from datetime import datetime
+
+# Import OpenAI for X.AI (Grok) integration
+# Note: X.AI uses the OpenAI client with a different base URL
+from openai import OpenAI
 
 # AI Knowledge Base - Core concepts and relationships
 AI_KNOWLEDGE_BASE = {
@@ -263,6 +268,34 @@ class AIExpertSystem:
         self.concept_map = AI_KNOWLEDGE_BASE
         self.example_responses = example_responses
         
+        # Initialize X.AI (Grok) API client if available
+        self.xai_client = None
+        xai_api_key = os.environ.get("XAI_API_KEY")
+        if xai_api_key:
+            try:
+                self.xai_client = OpenAI(base_url="https://api.x.ai/v1", api_key=xai_api_key)
+            except Exception as e:
+                print(f"Error initializing X.AI client: {e}")
+        
+        # Initialize OpenAI client if available (backup)
+        self.openai_client = None
+        openai_api_key = os.environ.get("OPENAI_API_KEY")
+        if openai_api_key:
+            try:
+                self.openai_client = OpenAI(api_key=openai_api_key)
+            except Exception as e:
+                print(f"Error initializing OpenAI client: {e}")
+                
+        # Initialize Anthropic client if available (backup)
+        self.anthropic_client = None
+        anthropic_api_key = os.environ.get("ANTHROPIC_API_KEY")
+        if anthropic_api_key:
+            try:
+                import anthropic
+                self.anthropic_client = anthropic.Anthropic(api_key=anthropic_api_key)
+            except Exception as e:
+                print(f"Error initializing Anthropic client: {e}")
+        
         # Initialize session memory if not already present
         if 'ai_session_memory' not in st.session_state:
             st.session_state.ai_session_memory = {
@@ -289,19 +322,233 @@ class AIExpertSystem:
         # Use provided creativity level or instance default
         creativity = creativity_level if creativity_level is not None else self.creativity_level
         
-        # For ultra-high creativity (0.95+), potentially use an example response
-        use_unique_response = creativity > 0.95 and random.random() < 0.7
-        
         # Extract topics from the question
         topics = self._extract_topics(question)
         
-        # Process the question with template-based approach
+        # First, try to use X.AI/Grok API if available
+        if self.xai_client:
+            try:
+                response, metadata = self._generate_with_xai(question, topics, creativity)
+                return response, metadata
+            except Exception as e:
+                print(f"Error using X.AI API: {e}")
+                # Fall back to other methods
+        
+        # Next, try OpenAI API if available
+        if self.openai_client:
+            try:
+                response, metadata = self._generate_with_openai(question, topics, creativity)
+                return response, metadata
+            except Exception as e:
+                print(f"Error using OpenAI API: {e}")
+                # Fall back to other methods
+                
+        # Next, try Anthropic API if available  
+        if self.anthropic_client:
+            try:
+                response, metadata = self._generate_with_anthropic(question, topics, creativity)
+                return response, metadata
+            except Exception as e:
+                print(f"Error using Anthropic API: {e}")
+                # Fall back to template method
+                
+        # Fall back to template-based approach if APIs aren't available or fail
+        use_unique_response = creativity > 0.95 and random.random() < 0.7
         response, metadata = self._process_question(question, topics, creativity, use_unique_response)
         
         # Update learning model based on the interaction
         self._update_learning_model(question, topics, response, metadata)
         
         return response, metadata
+        
+    def _generate_with_xai(self, question, topics, creativity):
+        """
+        Generate a response using X.AI's Grok API
+        
+        Args:
+            question: User's question
+            topics: Extracted topics
+            creativity: Creativity level
+            
+        Returns:
+            response: Generated response
+            metadata: Response metadata
+        """
+        # Create system message with context about our platform
+        system_message = self._create_system_message(topics)
+        
+        # Adjust temperature based on creativity level (0.0-1.0 -> 0.1-1.5)
+        temperature = 0.1 + (creativity * 1.4)
+        
+        # Choose model based on creativity
+        model = "grok-2-1212"  # Use the newer Grok model
+        
+        # Generate response from Grok
+        completion = self.xai_client.chat.completions.create(
+            model=model,
+            messages=[
+                {"role": "system", "content": system_message},
+                {"role": "user", "content": question}
+            ],
+            temperature=temperature,
+            max_tokens=1000
+        )
+        
+        # Extract response
+        response_text = completion.choices[0].message.content
+        
+        # Generate validation scores
+        validation_scores = self._generate_validation_scores(topics)
+        
+        # Prepare metadata
+        metadata = {
+            "topics": topics,
+            "creativity_level": creativity,
+            "response_type": "grok_api",
+            "timestamp": time.time(),
+            "model": model,
+            "validation_scores": validation_scores
+        }
+        
+        return response_text, metadata
+        
+    def _generate_with_openai(self, question, topics, creativity):
+        """
+        Generate a response using OpenAI API as fallback
+        
+        Args:
+            question: User's question
+            topics: Extracted topics
+            creativity: Creativity level
+            
+        Returns:
+            response: Generated response
+            metadata: Response metadata
+        """
+        # Create system message with context about our platform
+        system_message = self._create_system_message(topics)
+        
+        # Adjust temperature based on creativity level (0.0-1.0 -> 0.1-1.5)
+        temperature = 0.1 + (creativity * 1.4)
+        
+        # Use GPT-4o model
+        model = "gpt-4o"  # the newest OpenAI model is "gpt-4o" which was released May 13, 2024
+        
+        # Generate response from GPT-4o
+        completion = self.openai_client.chat.completions.create(
+            model=model,
+            messages=[
+                {"role": "system", "content": system_message},
+                {"role": "user", "content": question}
+            ],
+            temperature=temperature,
+            max_tokens=1000
+        )
+        
+        # Extract response
+        response_text = completion.choices[0].message.content
+        
+        # Generate validation scores
+        validation_scores = self._generate_validation_scores(topics)
+        
+        # Prepare metadata
+        metadata = {
+            "topics": topics,
+            "creativity_level": creativity,
+            "response_type": "openai_api",
+            "timestamp": time.time(),
+            "model": model,
+            "validation_scores": validation_scores
+        }
+        
+        return response_text, metadata
+        
+    def _generate_with_anthropic(self, question, topics, creativity):
+        """
+        Generate a response using Anthropic API as fallback
+        
+        Args:
+            question: User's question
+            topics: Extracted topics
+            creativity: Creativity level
+            
+        Returns:
+            response: Generated response
+            metadata: Response metadata
+        """
+        # Create system message with context about our platform
+        system_message = self._create_system_message(topics)
+        
+        # Adjust temperature based on creativity level (0.0-1.0 -> 0.0-1.0)
+        temperature = creativity
+        
+        # Use Claude 3.5 Sonnet model
+        model = "claude-3-5-sonnet-20241022" # the newest Anthropic model is "claude-3-5-sonnet-20241022" which was released October 22, 2024
+        
+        # Generate response from Claude
+        message = self.anthropic_client.messages.create(
+            model=model,
+            system=system_message,
+            messages=[
+                {"role": "user", "content": question}
+            ],
+            temperature=temperature,
+            max_tokens=1000
+        )
+        
+        # Extract response
+        response_text = message.content[0].text
+        
+        # Generate validation scores
+        validation_scores = self._generate_validation_scores(topics)
+        
+        # Prepare metadata
+        metadata = {
+            "topics": topics,
+            "creativity_level": creativity,
+            "response_type": "anthropic_api",
+            "timestamp": time.time(),
+            "model": model,
+            "validation_scores": validation_scores
+        }
+        
+        return response_text, metadata
+        
+    def _create_system_message(self, topics):
+        """
+        Create a system message with context about our platform based on the identified topics
+        
+        Args:
+            topics: List of topic identifiers
+            
+        Returns:
+            system_message: System message for the AI
+        """
+        # Base context
+        system_message = """You are the AI Expert Assistant for the Quantum Harmonic Symphony Platform, a sophisticated research framework exploring advanced computational concepts. Respond to questions about the platform with accurate, detailed information while maintaining a professional tone.
+
+The platform specializes in these key areas:
+- Tesla Pattern systems and vortex mathematics
+- N·O·D·V·A·R quaternary notation framework
+- Matrix transposition between domains
+- Logarithmic quantum gravity models
+- Binary/Morse hash encoding methods
+- Harmonic mathematical principles
+
+Your responses should include specific technical details and always emphasize mathematical principles where relevant.
+"""
+        
+        # Add specific context based on topics
+        for topic in topics:
+            if topic in self.concept_map:
+                concept = self.concept_map[topic]
+                system_message += f"\n\nAbout {concept['name']}:\n"
+                system_message += f"{concept['description']}\n"
+                system_message += "Key principles:\n"
+                for principle in concept['key_principles']:
+                    system_message += f"- {principle}\n"
+                
+        return system_message
     
     def _extract_topics(self, question):
         """Extract likely topics from the question"""
@@ -346,7 +593,31 @@ class AIExpertSystem:
                 metadata["validation_scores"] = self._generate_validation_scores(topics, is_example=True)
                 return matched_response, metadata
         
-        # Generate response from templates with controlled creativity
+        # Try to use simulation-based response generation first
+        try:
+            # Import the response assembler (import here to avoid circular imports)
+            from components.response_assembler import get_response_assembler
+            
+            # Get the response assembler and generate a response
+            response_assembler = get_response_assembler()
+            simulation_response, simulation_results = response_assembler.generate_response(
+                question, topics, creativity
+            )
+            
+            # Generate validation scores
+            metadata["response_type"] = "simulation"
+            metadata["simulation_results"] = simulation_results
+            metadata["validation_scores"] = self._generate_validation_scores(topics, 
+                                                                           simulation_results=simulation_results)
+            
+            return simulation_response, metadata
+            
+        except Exception as e:
+            # If simulation fails, fall back to template-based approach
+            print(f"Simulation-based response generation failed: {e}")
+            print("Falling back to template-based generation")
+        
+        # Generate response from templates with controlled creativity (fallback method)
         response_parts = []
         
         # Select understanding template based on creativity
