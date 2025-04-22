@@ -430,7 +430,7 @@ def render_xai_pattern_analysis():
     
     if uploaded_file is not None:
         # Display the uploaded image
-        st.image(uploaded_file, caption="Uploaded Visualization", use_column_width=True)
+        st.image(uploaded_file, caption="Uploaded Visualization", use_container_width=True)
         
         # Convert to base64
         image_bytes = uploaded_file.getvalue()
