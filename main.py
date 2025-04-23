@@ -1042,6 +1042,13 @@ def main():
             except Exception as e:
                 st.warning(f"Harmonic Gravitational Symphony component is not available: {str(e)}")
                 
+        elif st.session_state.active_tab == "Harmonic Flux Tunneling":
+            try:
+                from components.harmonic_flux_tunneling import render_harmonic_flux_tunneling
+                render_harmonic_flux_tunneling()
+            except Exception as e:
+                st.warning(f"Harmonic Flux Tunneling component is not available: {str(e)}")
+                
         elif st.session_state.active_tab == "Logarithmic Tracking System":
             try:
                 render_logarithmic_tracking_system()
