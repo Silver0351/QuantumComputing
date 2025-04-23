@@ -1123,12 +1123,27 @@ def main():
             except Exception as e:
                 st.warning(f"Framework Optimization component is not available: {str(e)}")
                 
-        # AI Self-Training has been replaced by the new AI Training tab
+        # AI Training is disabled in deployed version to prevent API usage
         elif st.session_state.active_tab == "AI Training":
-            try:
-                render_ai_training_tab()
-            except Exception as e:
-                st.warning(f"AI Training component is not available: {str(e)}")
+            st.title("🧠 AI Training System")
+            st.warning("The AI training capability has been disabled in the deployed version to prevent unnecessary API usage.")
+            st.info("The system uses pre-trained models and stored validation results.")
+            
+            # Show explanation of what this would do if enabled
+            st.markdown("""
+            ### AI Training System (Disabled)
+            
+            This module allows administrators to run training iterations that enhance the AI's understanding
+            of our specialized domain. Each iteration consists of carefully crafted questions
+            that test the AI's knowledge across mathematical, theoretical, and notational domains.
+            
+            The training system includes:
+            - **Standard Set**: 20 iterations covering core framework concepts
+            - **Theoretical Innovation Set**: 10 iterations focused on groundbreaking theoretical concepts
+            - **Mathematical Validation Set**: 16 iterations validating mathematical proofs
+            
+            Training has been disabled in this deployment to prevent unnecessary API usage.
+            """)
                 
         # TOROIDAL LOGIC TEST
         elif st.session_state.active_tab == "Toroidal Logic Test":
