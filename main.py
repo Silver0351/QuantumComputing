@@ -316,6 +316,10 @@ def main():
                            help="Get expert answers about our system"):
             st.session_state.active_tab = "AI Expert Assistant"
             
+        if st.sidebar.button("🎓 Quantum Tutor", key="nav_quantum_tutor_top", use_container_width=True,
+                           help="Learn about our system through interactive lessons with adaptive explanations"):
+            st.session_state.active_tab = "Quantum Tutor"
+            
         if st.sidebar.button("🧠 Learning Insights", key="nav_learning", use_container_width=True,
                            help="Explore AI learning evolution and checkpoints"):
             st.session_state.active_tab = "Learning Insights"
