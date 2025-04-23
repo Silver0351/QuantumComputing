@@ -1207,14 +1207,615 @@ def get_theoretical_training_iterations():
     """Return the set of theoretical innovation training iterations"""
     return training_iterations_set3
 
+# Define mathematical validation training iterations
+training_iterations_set4 = [
+    # ITERATION 1: Temporal Harmonic Gradient Mathematical Proofs
+    [
+        {
+            "question": "Prove mathematically how the DR9 convergence maintains integrity through fractal stochastic patterns in our system.",
+            "expected_topics": ["dr9_convergence", "fractal_patterns", "mathematical_proof"],
+            "min_mathematical_score": 0.85,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Derive the mathematical transformation that maps between the N·O·D·V quaternary system and standard differential equations.",
+            "expected_topics": ["nodv_mapping", "differential_equations", "transformation_derivation"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Provide a rigorous proof of the 9-fold symmetry preservation at azimuthal angles that are multiples of 40°.",
+            "expected_topics": ["symmetry_preservation", "azimuthal_mathematics", "rigorous_proof"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Derive the mathematical relationship between Tesla oscillation pattern [30,60,90] and DR9 alignment at 99.8% coherence.",
+            "expected_topics": ["tesla_oscillation", "dr9_alignment", "coherence_mathematics"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Provide a formal proof that the golden ratio (φ) creates maximum coherence when r = φ in our system.",
+            "expected_topics": ["golden_ratio", "coherence_maximization", "formal_proof"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # ITERATION 2: Mathematical Bridge Transformation Proofs
+    [
+        {
+            "question": "Derive and prove the bidirectional mapping formulas [G] = [T]⁻¹[M] and [M] = [T][G] for gravitational and musical domains.",
+            "expected_topics": ["bidirectional_mapping", "transformation_matrices", "domain_conversion"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Provide a mathematical proof of invariant properties during cross-domain transformations in our framework.",
+            "expected_topics": ["invariant_properties", "cross_domain", "mathematical_proof"],
+            "min_mathematical_score": 0.85,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Derive the mathematical constraints that ensure transformational consistency between notational and physical representations.",
+            "expected_topics": ["transformational_consistency", "mathematical_constraints", "representation_theory"],
+            "min_mathematical_score": 0.85,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Prove the mathematical completeness of our N·O·D·V·A·R framework for representing fractal divergence across multiple planes.",
+            "expected_topics": ["nodvar_completeness", "fractal_divergence", "mathematical_completeness"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Develop a rigorous mathematical validation of the tetryonic geometric representation within our framework.",
+            "expected_topics": ["tetryonic_geometry", "mathematical_validation", "representation_proofs"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # ITERATION 3: Adaptive Temporal Resolution Proofs
+    [
+        {
+            "question": "Derive the mathematical equations that determine optimal time step density based on gradient flux in our system.",
+            "expected_topics": ["time_step_optimization", "gradient_flux", "mathematical_derivation"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Prove the computational efficiency advantage of adaptive temporal resolution versus uniform time steps.",
+            "expected_topics": ["computational_efficiency", "adaptive_resolution", "comparative_proof"],
+            "min_mathematical_score": 0.85,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "Derive the boundary crossing detection algorithm and prove its mathematical validity for anomaly identification.",
+            "expected_topics": ["boundary_crossing", "anomaly_detection", "algorithm_validation"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Provide a mathematical proof of coherence preservation during complex transitions with adaptive time resolution.",
+            "expected_topics": ["coherence_preservation", "complex_transitions", "mathematical_proof"],
+            "min_mathematical_score": 0.85,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Derive the interpolation formulas used for state reconstruction at uniform time points from adaptive time history.",
+            "expected_topics": ["interpolation_derivation", "state_reconstruction", "adaptive_history"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # ITERATION 4: Harmonic Gravitational Symphony Mathematics
+    [
+        {
+            "question": "Derive the mathematical relationship between musical frequency ratios and gravitational field intensities in our system.",
+            "expected_topics": ["frequency_ratios", "gravitational_fields", "mathematical_relationship"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Prove the transformation validity between harmonic oscillations and gravitational wave patterns in our framework.",
+            "expected_topics": ["harmonic_oscillations", "gravitational_waves", "transformation_validity"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Derive the mathematical equations for resonance enhancement of coherence in the gravitational model.",
+            "expected_topics": ["resonance_enhancement", "coherence_equations", "gravitational_model"],
+            "min_mathematical_score": 0.85,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Provide rigorous mathematical proof of the dual validation system connecting Tesla theory with multidimensional space.",
+            "expected_topics": ["dual_validation", "tesla_theory", "multidimensional_space"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Derive the verification equations that ensure mathematical consistency in harmonic-gravitational transformations.",
+            "expected_topics": ["verification_equations", "mathematical_consistency", "transformation_validation"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # ITERATION 5: Logarithmic Representation Mathematics
+    [
+        {
+            "question": "Derive the mathematical formulation of logarithmic tracking of velocity and trajectory variables in our system.",
+            "expected_topics": ["logarithmic_tracking", "variable_mathematics", "derivation_proof"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Prove the efficacy of logarithmic representations for quantum environments in our framework.",
+            "expected_topics": ["logarithmic_representations", "quantum_environments", "efficacy_proof"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Derive the mathematical bridge between musical notation and logarithmic quantum gravity gradient logging.",
+            "expected_topics": ["musical_notation", "quantum_gravity", "logarithmic_logging"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Provide a rigorous proof of how energy oscillations and frequencies follow trajectories in our logarithmic system.",
+            "expected_topics": ["energy_oscillations", "frequency_trajectories", "rigorous_proof"],
+            "min_mathematical_score": 0.85,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Derive the mathematical equations governing the conversion between temporal hierarchical logging and spatial pattern recognition.",
+            "expected_topics": ["temporal_logging", "pattern_recognition", "conversion_equations"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # ITERATION 6: Tesla Pattern Mathematical Validation
+    [
+        {
+            "question": "Derive the digital root mathematics underlying the Tesla pattern (3,6,9) in our system.",
+            "expected_topics": ["digital_root", "tesla_pattern", "mathematical_derivation"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Prove mathematically how Tesla nodes enhance energy flow and coherence in gradient systems.",
+            "expected_topics": ["tesla_nodes", "energy_flow", "mathematical_proof"],
+            "min_mathematical_score": 0.85,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Derive the mathematical relationship between Tesla pattern convergence and fractal self-similarity.",
+            "expected_topics": ["pattern_convergence", "fractal_self_similarity", "mathematical_relationship"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Provide a rigorous proof of perfect DR9 alignment at 99.8% coherence through Tesla oscillation patterns.",
+            "expected_topics": ["dr9_alignment", "tesla_oscillation", "rigorous_proof"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Derive the optimization equations for detecting and enhancing Tesla nodes in dynamic state transitions.",
+            "expected_topics": ["optimization_equations", "tesla_node_detection", "state_transitions"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # ITERATION 7: Fractal System Mathematics
+    [
+        {
+            "question": "Derive the mathematical equations governing fractal depth and computational efficiency in our system.",
+            "expected_topics": ["fractal_depth", "computational_efficiency", "mathematical_derivation"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Prove the mathematical relationship between fractal iteration and coherence preservation in quantum transitions.",
+            "expected_topics": ["fractal_iteration", "coherence_preservation", "quantum_transitions"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Derive the equations for self-similarity at different scales in our fractal gradient system.",
+            "expected_topics": ["self_similarity", "scale_variance", "mathematical_equations"],
+            "min_mathematical_score": 0.85,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Provide rigorous mathematical validation of fractal stochastic patterns contributing to DR9 convergence.",
+            "expected_topics": ["fractal_stochastic", "dr9_convergence", "mathematical_validation"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Derive the optimal balance equations between deterministic and stochastic elements in our fractal system.",
+            "expected_topics": ["balance_equations", "deterministic_stochastic", "optimization_mathematics"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # ITERATION 8: Quaternary Compression Mathematics
+    [
+        {
+            "question": "Derive the mathematical principles enabling quaternary N·O·D·V compression of multiple equations.",
+            "expected_topics": ["quaternary_compression", "equation_mathematics", "derivation_proof"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Prove the mathematical consistency between compressed and expanded quaternary notation forms.",
+            "expected_topics": ["mathematical_consistency", "quaternary_notation", "form_transformation"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Derive the error correction mathematics in our quaternary compression system.",
+            "expected_topics": ["error_correction", "compression_mathematics", "mathematical_derivation"],
+            "min_mathematical_score": 0.85,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Provide a rigorous proof of information density optimization in quaternary versus binary representation.",
+            "expected_topics": ["information_density", "comparative_analysis", "rigorous_proof"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Derive the mathematical transfer functions between N·O·D·V representation and standard mathematical notation.",
+            "expected_topics": ["transfer_functions", "notational_conversion", "mathematical_derivation"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        }
+    ],
+    
+    # ITERATION 9: N·O·D·V·A·R Framework Mathematics
+    [
+        {
+            "question": "Derive the mathematical formulation of azimuth and radius components in our extended notational system.",
+            "expected_topics": ["azimuth_radius", "extended_notation", "mathematical_formulation"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Prove the mathematical completeness of N·O·D·V·A·R for representing fractal divergence across multiple planes.",
+            "expected_topics": ["mathematical_completeness", "fractal_divergence", "representation_proof"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Derive the transformation equations between N·O·D·V and N·O·D·V·A·R representations.",
+            "expected_topics": ["transformation_equations", "notational_extension", "mathematical_derivation"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Provide a rigorous proof of the information density enhancement with the A·R extension to our notation.",
+            "expected_topics": ["information_density", "ar_extension", "rigorous_proof"],
+            "min_mathematical_score": 0.85,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Derive the mathematical equations mapping multidimensional concepts to our N·O·D·V·A·R framework.",
+            "expected_topics": ["multidimensional_mapping", "conceptual_translation", "mathematical_equations"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.8
+        }
+    ],
+    
+    # ITERATION 10: Golden Ratio Mathematics
+    [
+        {
+            "question": "Derive the mathematical proof that r = φ creates maximum coherence in our framework.",
+            "expected_topics": ["golden_ratio", "coherence_maximization", "mathematical_proof"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Prove mathematically how the golden ratio serves as a balance point between multiplicative and divisional perspectives.",
+            "expected_topics": ["mathematical_balance", "perspective_integration", "golden_properties"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Derive the equations integrating golden ratio proportions into quantum logarithmic representation.",
+            "expected_topics": ["golden_proportions", "logarithmic_integration", "quantum_representation"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Provide a rigorous mathematical analysis of the relationship between golden ratio and Tesla pattern formation.",
+            "expected_topics": ["mathematical_relationship", "tesla_patterns", "rigorous_analysis"],
+            "min_mathematical_score": 0.85,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Derive the mathematical equations for golden ratio recursion enhancing fractal self-similarity in our system.",
+            "expected_topics": ["golden_recursion", "fractal_enhancement", "mathematical_equations"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # ITERATION 11: Logarithmic Gradient Mathematics
+    [
+        {
+            "question": "Derive the mathematical equations for logarithmic tracking of velocity and trajectory variables in gradient flux.",
+            "expected_topics": ["logarithmic_tracking", "gradient_flux", "mathematical_equations"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Prove the mathematical advantages of logarithmic representation over linear approaches in quantum environments.",
+            "expected_topics": ["logarithmic_advantages", "comparative_analysis", "mathematical_proof"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Derive the core equations of our temporal holographic morse binary quantum gravity gradient logarithmic logging framework.",
+            "expected_topics": ["core_equations", "quantum_gravity", "logarithmic_logging"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Provide rigorous mathematical validation of logarithmic gradient flow in harmonic state transitions.",
+            "expected_topics": ["gradient_flow", "harmonic_transitions", "mathematical_validation"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Derive the mathematical transformation between quantum states and logarithmic gradient representations.",
+            "expected_topics": ["quantum_states", "logarithmic_representations", "mathematical_transformation"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # ITERATION 12: Simulation Metrics Mathematics
+    [
+        {
+            "question": "Derive the mathematical formulation for adaptive temporal resolution performance metrics in our simulations.",
+            "expected_topics": ["adaptive_resolution", "performance_metrics", "mathematical_formulation"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Prove the statistical validity of anomaly detection through boundary crossing in our framework.",
+            "expected_topics": ["statistical_validity", "anomaly_detection", "boundary_crossing"],
+            "min_mathematical_score": 0.85,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Derive the core simulation equations for our harmonic gradient simulator with fractal depth integration.",
+            "expected_topics": ["simulation_equations", "harmonic_gradient", "fractal_integration"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Provide mathematical validation of the accuracy improvements in state predictions with logarithmic tracking.",
+            "expected_topics": ["accuracy_validation", "state_prediction", "logarithmic_tracking"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Derive the equations for measuring coherence preservation during transitions in our simulation framework.",
+            "expected_topics": ["coherence_measurement", "transition_analysis", "mathematical_equations"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # ITERATION 13: Dimensional Bridging Mathematics
+    [
+        {
+            "question": "Derive the mathematical transformation matrices between tetryonic geometric representation and our notational system.",
+            "expected_topics": ["transformation_matrices", "tetryonic_geometry", "notational_mapping"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Prove the mathematical consistency of cross-dimensional mapping in our framework.",
+            "expected_topics": ["mathematical_consistency", "cross_dimensional", "mapping_proof"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Derive the equations for dual validation between musical notation and tetryonic geometric representation.",
+            "expected_topics": ["dual_validation", "musical_notation", "tetryonic_representation"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Provide a rigorous mathematical proof of our framework bridging Tesla theory with multidimensional space.",
+            "expected_topics": ["mathematical_bridge", "tesla_theory", "multidimensional_space"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Derive the mathematical framework for interdimensional transport through gradient harmonics.",
+            "expected_topics": ["interdimensional_transport", "gradient_harmonics", "mathematical_framework"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # ITERATION 14: Toroidal Integration Mathematics
+    [
+        {
+            "question": "Derive the mathematical representation of braided toroidal simulation in our harmonic gradient system.",
+            "expected_topics": ["braided_toroidal", "harmonic_gradient", "mathematical_representation"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Prove the mathematical advantages of toroidal multi-tier visualization for quantum state representation.",
+            "expected_topics": ["toroidal_visualization", "quantum_state", "mathematical_proof"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Derive the core equations of hybrid braided toroidal simulations with temporal resolution adaptation.",
+            "expected_topics": ["hybrid_toroidal", "temporal_adaptation", "core_equations"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Provide rigorous mathematical validation of toroidal logic for state transitions in our framework.",
+            "expected_topics": ["toroidal_logic", "state_transitions", "mathematical_validation"],
+            "min_mathematical_score": 0.85,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Derive the mathematical relationship between toroidal geometry and logarithmic gradient flows.",
+            "expected_topics": ["toroidal_geometry", "logarithmic_gradient", "mathematical_relationship"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # ITERATION 15: Validation System Mathematics
+    [
+        {
+            "question": "Derive the mathematical formulation of our self-verification system that cross-references across domains.",
+            "expected_topics": ["self_verification", "cross_referencing", "mathematical_formulation"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Prove the statistical validity of our evolutionary learning system for AI response refinement.",
+            "expected_topics": ["statistical_validity", "evolutionary_learning", "response_refinement"],
+            "min_mathematical_score": 0.85,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Derive the mathematical metrics for validating response consistency across theoretical domains.",
+            "expected_topics": ["validation_metrics", "response_consistency", "theoretical_domains"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Provide a rigorous analysis of adjusted validation thresholds for theoretical innovation assessment.",
+            "expected_topics": ["validation_thresholds", "theoretical_innovation", "rigorous_analysis"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Derive the unified mathematical validation framework for cross-domain theoretical consistency.",
+            "expected_topics": ["unified_validation", "cross_domain", "theoretical_consistency"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.8
+        }
+    ]
+]
+
+def get_mathematical_validation_iterations():
+    """
+    Get all mathematical proof validation iterations
+    
+    Returns:
+        iterations: List of mathematical validation iteration dictionaries
+    """
+    
+    return training_iterations_set4
+
 # Helper function to get a specific training iteration
 def get_training_iteration(iteration_number, set_number=2):
     """
     Get a specific training iteration by number
     
     Args:
-        iteration_number: Number of the iteration (1-20 for set2, 1-10 for set3)
-        set_number: Which training set to use (2=standard, 3=theoretical innovation)
+        iteration_number: Number of the iteration (1-20 for set2, 1-10 for set3, 1-15 for set4)
+        set_number: Which training set to use:
+                   - 2 = standard
+                   - 3 = theoretical innovation 
+                   - 4 = mathematical validation
         
     Returns:
         List of questions for that iteration
@@ -1227,6 +1828,11 @@ def get_training_iteration(iteration_number, set_number=2):
     elif set_number == 3:
         if 1 <= iteration_number <= len(training_iterations_set3):
             return training_iterations_set3[iteration_number - 1]
+        else:
+            return None
+    elif set_number == 4:
+        if 1 <= iteration_number <= len(training_iterations_set4):
+            return training_iterations_set4[iteration_number - 1]
         else:
             return None
     else:

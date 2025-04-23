@@ -213,6 +213,18 @@ class TrainingRunner:
             all_results: List of dictionaries with iteration results
         """
         return self.run_all_iterations(st_container, set_number=3)
+        
+    def run_mathematical_validations(self, st_container=None) -> List[Dict[str, Any]]:
+        """
+        Run all mathematical proof validation iterations
+        
+        Args:
+            st_container: Optional Streamlit container for progress display
+            
+        Returns:
+            all_results: List of dictionaries with iteration results
+        """
+        return self.run_all_iterations(st_container, set_number=4)
     
     def save_iteration_results(self, iteration_number: int, results: Dict[str, Any]) -> None:
         """
@@ -236,13 +248,23 @@ class TrainingRunner:
         
         Args:
             all_results: List of result dictionaries
-            set_number: Which training set was used (2=standard, 3=theoretical innovation)
+            set_number: Which training set was used:
+                      - 2 = standard
+                      - 3 = theoretical innovation
+                      - 4 = mathematical validation
         """
         # Create directory if it doesn't exist
         os.makedirs("./data/training_results", exist_ok=True)
         
         # Determine set name for filename
-        set_name = "standard" if set_number == 2 else "theoretical"
+        if set_number == 2:
+            set_name = "standard"
+        elif set_number == 3:
+            set_name = "theoretical"
+        elif set_number == 4:
+            set_name = "mathematical"
+        else:
+            set_name = "unknown"
         
         # Save the results
         timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
