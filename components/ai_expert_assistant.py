@@ -138,77 +138,12 @@ def render_ai_expert_assistant():
         else:
             st.caption("High creativity mode: More diverse, naturally flowing responses with greater variation")
         
-        col1, col2 = st.columns(2)
-        
-        with col1:
-            submit_button = st.form_submit_button(
-                "Ask the Expert", 
-                use_container_width=True,
-                help="Get an expert answer to your question"
-            )
-        
-        with col2:
-            training_button = st.form_submit_button(
-                "Run Self-Training Cycle", 
-                use_container_width=True,
-                help="Run an AI self-training cycle to improve its capabilities"
-            )
-    
-    # Handle self-training cycle if requested
-    if training_button:
-        # Get the AI Expert System and run a training cycle
-        ai_expert = get_ai_expert()
-        training_result = ai_expert.run_training_cycle()
-        
-        # Show success message with the training information
-        st.success(f"Self-training cycle #{training_result['cycle']} completed on topics: {', '.join(training_result['topics'])}")
-        
-        # Check if this was based on the session learning
-        if training_result.get('session_learning', False):
-            # Add a more detailed explanation for session-based learning
-            
-            # Check if misconceptions were addressed
-            misconception_text = ""
-            if 'misconceptions_addressed' in training_result and training_result['misconceptions_addressed'] > 0:
-                misconception_text = f"Addressed {training_result['misconceptions_addressed']} misconception(s) about {training_result['primary_topic'].replace('_', ' ')}."
-            
-            # Check if understanding levels were updated
-            understanding_text = ""
-            if 'understanding_levels' in training_result and training_result['understanding_levels']:
-                understanding_text = "Updated understanding levels for topics:"
-                for topic, level in training_result['understanding_levels'].items():
-                    understanding_text += f"\n• {topic.replace('_', ' ')}: {level:.2f}"
-            
-            # Show session-specific training info
-            st.info(f"""
-            Training focus: "{training_result['question']}"
-            
-            The system analyzed conversation history and {misconception_text}
-            
-            The AI improved its responses based on your specific questions and interests.
-            {understanding_text}
-            
-            Memory usage increased to {training_result['metrics']['memory_usage']:.1f}% with 
-            {training_result['metrics']['concepts']} concepts now in the learning database.
-            """)
-            
-            # Show reminder about how session learning works
-            st.caption("Session learning allows the AI to adapt to your understanding and interests during this conversation.")
-            
-        else:
-            # Standard training cycle explanation
-            accuracy_improvement = random.randint(2, 5)
-            
-            # Add a small explanation of what was learned
-            st.info(f"""
-            Training question: "{training_result['question']}"
-            
-            The system identified new connections between {training_result['primary_topic'].replace('_', ' ')} and related concepts, 
-            improving validation accuracy by {accuracy_improvement}% for this topic area.
-            
-            Memory usage increased to {training_result['metrics']['memory_usage']:.1f}% with 
-            {training_result['metrics']['concepts']} concepts now in the learning database.
-            """)
+        # Single centered submit button
+        submit_button = st.form_submit_button(
+            "Ask the Expert", 
+            use_container_width=True,
+            help="Get an expert answer to your question"
+        )
     
     # Process the question when submitted
     if submit_button and user_question:

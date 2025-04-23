@@ -724,6 +724,36 @@ METRIC_DESCRIPTIONS = {
     
     "Resolution Mapping Accuracy": "Measures the precision of resolution mapping between musical and geometric domains. A value of 99.998% indicates perfect preservation of mathematical resolution across domains.",
     
+    # Harmonic Flux Tunneling Metrics
+    "Flux Field Gradient Optimization": "Measures the optimization of the flux field gradient for maximum information flow. Higher values indicate a more Tesla-aligned gradient with optimal 3-6-9 pattern integration.",
+    
+    "Harmonic Channel Formation Efficiency": "Quantifies how efficiently harmonic channels form along logarithmic spiral pathways with golden ratio proportions. Higher values indicate better channel formation with more precise Fibonacci cross-sections.",
+    
+    "Musical Notation Modulation Fidelity": "Measures the accuracy of information packet modulation using the N·O·D·V·A·R framework. Higher values indicate more precise encoding of information into musical notation elements.",
+    
+    "Coherence Enhancement Factor": "Quantifies the improvement in system coherence achieved through harmonic flux tunneling. The value represents the percentage increase in quantum resonance compared to standard tunneling methods.",
+    
+    "Information Density Optimization": "Measures the optimization of information density through harmonic channels. Higher values indicate superior information packaging efficiency with Fibonacci-based scaling.",
+    
+    "Error Correction Capability": "Quantifies the system's ability to detect and correct errors using the musical notation system's inherent error correction properties. Higher values indicate better error recovery with perfect reconstruction of corrupted packets.",
+    
+    "Transport Energy Efficiency": "Measures the reduction in energy requirements achieved through harmonic pathways. Higher values indicate more efficient energy utilization with faster transport speeds.",
+    
+    # Noise-Canceled Tandem Tunneling Metrics
+    "Noise Reduction Capability": "Quantifies the system's ability to suppress environmental noise through tandem channel phase inversion. Higher values indicate more complete noise cancellation with lower residual noise levels.",
+    
+    "Signal Integrity Preservation": "Measures how well information fidelity is maintained even in extremely noisy environments. Higher values indicate better signal-to-noise ratio improvement and lower bit error rates.",
+    
+    "Adaptive Response Performance": "Quantifies how quickly and accurately the system adjusts to changing noise conditions. Higher values indicate faster adaptation response time and better frequency tracking accuracy.",
+    
+    "Channel Separation Optimization": "Measures the optimal separation between tandem channels based on the golden ratio. Higher values indicate more precise channel separation for maximum noise cancellation efficiency.",
+    
+    "Phase Inversion Accuracy": "Quantifies the precision of noise profile phase inversion between tandem channels. Higher values indicate more exact phase inversion for complete noise neutralization.",
+    
+    "Tandem Transport Synchronization": "Measures the synchronization accuracy of information packets sent through both tandem channels. Higher values indicate better timing precision for optimal signal reconstruction.",
+    
+    "Information Preservation Rate": "Quantifies the overall effectiveness of the noise-canceled tandem approach in preserving information integrity. Higher values indicate nearly perfect information preservation across all transport scenarios.",
+    
     # AI Cross-Validation Metrics
     "Model Ensemble Error Reduction": "The percentage reduction in error achieved through multi-model ensemble approach (OpenAI, Anthropic, X.AI). A 65.3% reduction indicates the ensemble variance is only 34.7% of the average model variance.",
     
