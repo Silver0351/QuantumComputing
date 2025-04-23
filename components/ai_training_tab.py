@@ -214,9 +214,9 @@ def render_ai_training_tab():
                 # Single iteration option
                 st.markdown("### Run Single Iteration")
                 math_iteration_number = st.number_input(
-                    "Iteration Number (1-15)", 
+                    "Iteration Number (1-16)", 
                     min_value=1, 
-                    max_value=15, 
+                    max_value=16, 
                     value=1,
                     key="mathematical_iteration"
                 )
@@ -254,7 +254,7 @@ def render_ai_training_tab():
             with col2:
                 # All iterations option
                 st.markdown("### Run All Mathematical Validations")
-                st.warning("This will run all 15 mathematical validation iterations and may take some time.")
+                st.warning("This will run all 16 mathematical validation iterations and may take some time.")
                 
                 # Pre-define containers for use in and out of button click
                 progress_container = st.empty()
