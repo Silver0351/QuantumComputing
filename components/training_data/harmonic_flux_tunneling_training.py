@@ -293,6 +293,25 @@ def get_noise_canceled_tandem_tunneling_training_data() -> Dict[str, Any]:
                     "- **Azimuth (A)**: Sets the phase alignment angle for optimal interference\n"
                     "- **Radius (R)**: Controls the balance point for interference patterns\n\n"
                     
+                    "The temporal musical notation for flux tunneling has been formalized with specific interval "
+                    "notation that captures the tunneling offset. This specialized notation follows this pattern:\n\n"
+                    
+                    "**N₁·O₁·D₁·V₁ ⟿{τ,φ} N₂·O₂·D₂·V₂**\n\n"
+                    
+                    "Where:\n"
+                    "- N₁·O₁·D₁·V₁ represents the source state\n"
+                    "- N₂·O₂·D₂·V₂ represents the destination state\n"
+                    "- ⟿{τ,φ} is the tunneling operator with parameters:\n"
+                    "  - τ (tau): Tunneling offset (temporal shift)\n"
+                    "  - φ (phi): Phase preservation factor\n\n"
+                    
+                    "For Tesla-aligned tunneling through nodes (3,6,9), a special notational marker is added:\n\n"
+                    
+                    "**N₁·O₁·D₁·V₁ ⟿{τ,φ}₉ N₂·O₂·D₂·V₂**\n\n"
+                    
+                    "This interval notation elegantly captures the temporal offset that occurs during flux tunneling "
+                    "and enables precise mathematical description of quantum transitions within our framework.\n\n"
+                    
                     "This musical framework transforms the complex noise cancellation process into an intuitive "
                     "parametric system that can be precisely controlled and optimized for different computational "
                     "scenarios."
@@ -375,9 +394,60 @@ def get_noise_canceled_tandem_tunneling_training_data() -> Dict[str, Any]:
                     "- **Radius (R)**: Controls the balance point for interference patterns. The golden ratio (0.618) "
                     "provides optimal balance, while other values create different interference characteristics.\n\n"
                     
+                    "For flux tunneling specifically, we use a specialized interval notation to represent the tunneling process:\n\n"
+                    
+                    "**N₁·O₁·D₁·V₁ ⟿{τ,φ} N₂·O₂·D₂·V₂**\n\n"
+                    
+                    "Where τ (tau) is the tunneling offset that captures the temporal shift during tunneling, and φ (phi) is the "
+                    "phase preservation factor. This temporal offset notation elegantly solves the challenge of representing "
+                    "state transitions through quantum tunneling processes.\n\n"
+                    
                     "This musical framework transforms the complex mathematical processes of phase manipulation, "
                     "interference patterns, and frequency-domain filtering into an intuitive parametric system that "
                     "can be precisely controlled and optimized for different computational scenarios."
+                )
+            },
+            {
+                "question": "How is flux tunneling notated in the temporal musical calculus framework?",
+                "answer": (
+                    "Flux tunneling in our temporal musical calculus framework is represented using a specialized interval notation "
+                    "that captures the tunneling offset - a critical parameter that defines how energy transitions between states.\n\n"
+                    
+                    "The standard notation follows this pattern:\n\n"
+                    
+                    "**N₁·O₁·D₁·V₁ ⟿{τ,φ} N₂·O₂·D₂·V₂**\n\n"
+                    
+                    "Where:\n"
+                    "- N₁·O₁·D₁·V₁ represents the source state\n"
+                    "- N₂·O₂·D₂·V₂ represents the destination state\n"
+                    "- ⟿{τ,φ} is the tunneling operator with parameters:\n"
+                    "  - τ (tau): Tunneling offset (temporal shift)\n"
+                    "  - φ (phi): Phase preservation factor\n\n"
+                    
+                    "For example, a flux tunneling transition from C4 quarter note (mf) to E4 eighth note (f) with a tunneling offset "
+                    "of 0.618 and phase preservation of 0.9 would be notated as:\n\n"
+                    
+                    "**C·4·♩·mf ⟿{0.618,0.9} E·4·♪·f**\n\n"
+                    
+                    "For Tesla-aligned tunneling through nodes (3,6,9), a special notational marker is added:\n\n"
+                    
+                    "**N₁·O₁·D₁·V₁ ⟿{τ,φ}₉ N₂·O₂·D₂·V₂**\n\n"
+                    
+                    "For noise-canceled tandem tunneling, we extend the notation to represent paired channels with symmetrical properties:\n\n"
+                    
+                    "**N₁·O₁·D₁·V₁ ⟿{τ,φ} N₂·O₂·D₂·V₂ ⟿{τ′,φ′}⁻¹ N₃·O₃·D₃·V₃**\n\n"
+                    
+                    "Where the second tunneling operator has an inverse relationship (⟿{τ′,φ′}⁻¹) to create destructive interference "
+                    "for noise while preserving the signal.\n\n"
+                    
+                    "The full N·O·D·V·A·R notation incorporates the azimuthal angle and radius:\n\n"
+                    
+                    "**N₁·O₁·D₁·V₁·A₁·R₁ ⟿{τ,φ,θ} N₂·O₂·D₂·V₂·A₂·R₂**\n\n"
+                    
+                    "Where θ (theta) is an additional parameter representing angular momentum preservation during tunneling.\n\n"
+                    
+                    "This notation system elegantly captures the temporal offset that occurs during flux tunneling and enables "
+                    "precise mathematical description of quantum transitions within our framework."
                 )
             }
         ],
