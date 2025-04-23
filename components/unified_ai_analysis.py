@@ -43,7 +43,12 @@ AI_KNOWLEDGE_BASE = {
         "quantum_gravity": ["logarithmic_tracking", "harmonic_symphony", "unified_field", "differential_equations"],
         "harmonic_symphony": ["tesla_nodes", "musical_calculus", "quantum_gravity", "pattern_resonance"],
         "binary_morse_hash": ["data_compression", "information_encoding", "error_correction", "pattern_recognition"],
-        "data_compression": ["binary_morse_hash", "information_theory", "lossless_encoding", "pattern_analysis"]
+        "data_compression": ["binary_morse_hash", "information_theory", "lossless_encoding", "pattern_analysis"],
+        "fractal_calculus": ["nodvar_framework", "serial_parallel_processing", "tesla_alignment", "cross_base_integration", "logarithmic_performance"],
+        "serial_parallel_processing": ["fractal_calculus", "temporal_coherence", "dimensional_offset", "tesla_nodes"],
+        "tesla_alignment": ["fractal_calculus", "9_fold_symmetry", "azimuthal_angles", "energy_flow_optimization"],
+        "cross_base_integration": ["fractal_calculus", "numerical_base_transition", "digital_root_preservation", "isomorphic_mappings"],
+        "logarithmic_performance": ["fractal_calculus", "computational_complexity", "fractal_depth", "o_log_n_scaling"]
     },
     "concept_explanations": {}
 }
