@@ -40,6 +40,13 @@ METRICS_CATEGORIES = {
         "Digital Root Coherence",
         "Mathematical Symmetry Index"
     ],
+    "Fractal Processing": [
+        "Fractal Topology Coherence",
+        "Tesla Alignment Impact",
+        "Serial-Parallel Processing",
+        "Cross-Base Integration",
+        "N·O·D·V·A·R Parameter Efficiency"
+    ],
     "Error Handling": [
         "Error Rate",
         "Harmonic Error Correction Rate",
