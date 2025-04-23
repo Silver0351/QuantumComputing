@@ -307,13 +307,15 @@ class AIExpertSystem:
                 'training_cycles': 0         # Number of training cycles performed
             }
     
-    def generate_response(self, question, creativity_level=None):
+    def generate_response(self, question, creativity_level=None, adaptation_guidance=None):
         """
         Generate a comprehensive response to a user question with controlled creativity
+        and adaptation based on session learning
         
         Args:
             question: User's question as string
             creativity_level: Optional override for the instance creativity level
+            adaptation_guidance: Optional guidance from session learning to adapt the response
             
         Returns:
             response: Generated AI response
@@ -322,13 +324,24 @@ class AIExpertSystem:
         # Use provided creativity level or instance default
         creativity = creativity_level if creativity_level is not None else self.creativity_level
         
+        # Initialize adaptation guidance if not provided
+        if adaptation_guidance is None:
+            adaptation_guidance = {}
+        
         # Extract topics from the question
         topics = self._extract_topics(question)
+        
+        # Add relevant topics from adaptation guidance if available
+        if "relevant_topics" in adaptation_guidance and adaptation_guidance["relevant_topics"]:
+            # Prioritize topics identified through session learning
+            for topic in adaptation_guidance["relevant_topics"]:
+                if topic not in topics:
+                    topics.append(topic)
         
         # First, try to use X.AI/Grok API if available
         if self.xai_client:
             try:
-                response, metadata = self._generate_with_xai(question, topics, creativity)
+                response, metadata = self._generate_with_xai(question, topics, creativity, adaptation_guidance)
                 return response, metadata
             except Exception as e:
                 print(f"Error using X.AI API: {e}")
@@ -337,7 +350,7 @@ class AIExpertSystem:
         # Next, try OpenAI API if available
         if self.openai_client:
             try:
-                response, metadata = self._generate_with_openai(question, topics, creativity)
+                response, metadata = self._generate_with_openai(question, topics, creativity, adaptation_guidance)
                 return response, metadata
             except Exception as e:
                 print(f"Error using OpenAI API: {e}")
@@ -346,7 +359,7 @@ class AIExpertSystem:
         # Next, try Anthropic API if available  
         if self.anthropic_client:
             try:
-                response, metadata = self._generate_with_anthropic(question, topics, creativity)
+                response, metadata = self._generate_with_anthropic(question, topics, creativity, adaptation_guidance)
                 return response, metadata
             except Exception as e:
                 print(f"Error using Anthropic API: {e}")
@@ -361,7 +374,7 @@ class AIExpertSystem:
         
         return response, metadata
         
-    def _generate_with_xai(self, question, topics, creativity):
+    def _generate_with_xai(self, question, topics, creativity, adaptation_guidance=None):
         """
         Generate a response using X.AI's Grok API
         
@@ -369,11 +382,15 @@ class AIExpertSystem:
             question: User's question
             topics: Extracted topics
             creativity: Creativity level
+            adaptation_guidance: Optional guidance from session learning to adapt the response
             
         Returns:
             response: Generated response
             metadata: Response metadata
         """
+        # Initialize adaptation guidance if not provided
+        if adaptation_guidance is None:
+            adaptation_guidance = {}
         # Create system message with context about our platform
         system_message = self._create_system_message(topics)
         
@@ -412,7 +429,7 @@ class AIExpertSystem:
         
         return response_text, metadata
         
-    def _generate_with_openai(self, question, topics, creativity):
+    def _generate_with_openai(self, question, topics, creativity, adaptation_guidance=None):
         """
         Generate a response using OpenAI API as fallback
         
@@ -420,11 +437,15 @@ class AIExpertSystem:
             question: User's question
             topics: Extracted topics
             creativity: Creativity level
+            adaptation_guidance: Optional guidance from session learning to adapt the response
             
         Returns:
             response: Generated response
             metadata: Response metadata
         """
+        # Initialize adaptation guidance if not provided
+        if adaptation_guidance is None:
+            adaptation_guidance = {}
         # Create system message with context about our platform
         system_message = self._create_system_message(topics)
         
@@ -463,7 +484,7 @@ class AIExpertSystem:
         
         return response_text, metadata
         
-    def _generate_with_anthropic(self, question, topics, creativity):
+    def _generate_with_anthropic(self, question, topics, creativity, adaptation_guidance=None):
         """
         Generate a response using Anthropic API as fallback
         
@@ -471,11 +492,15 @@ class AIExpertSystem:
             question: User's question
             topics: Extracted topics
             creativity: Creativity level
+            adaptation_guidance: Optional guidance from session learning to adapt the response
             
         Returns:
             response: Generated response
             metadata: Response metadata
         """
+        # Initialize adaptation guidance if not provided
+        if adaptation_guidance is None:
+            adaptation_guidance = {}
         # Create system message with context about our platform
         system_message = self._create_system_message(topics)
         
@@ -514,16 +539,22 @@ class AIExpertSystem:
         
         return response_text, metadata
         
-    def _create_system_message(self, topics):
+    def _create_system_message(self, topics, adaptation_guidance=None):
         """
         Create a system message with context about our platform based on the identified topics
+        and session learning adaptation guidance
         
         Args:
             topics: List of topic identifiers
+            adaptation_guidance: Optional guidance from session learning to adapt the response
             
         Returns:
             system_message: System message for the AI
         """
+        # Initialize adaptation guidance if not provided
+        if adaptation_guidance is None:
+            adaptation_guidance = {}
+            
         # Base context
         system_message = """You are the AI Expert Assistant for the Quantum Harmonic Symphony Platform, a sophisticated research framework exploring advanced computational concepts. Respond to questions about the platform with accurate, detailed information while maintaining a professional tone.
 
@@ -547,7 +578,52 @@ Your responses should include specific technical details and always emphasize ma
                 system_message += "Key principles:\n"
                 for principle in concept['key_principles']:
                     system_message += f"- {principle}\n"
+        
+        # Add adaptation guidance if available
+        if adaptation_guidance:
+            # Add user understanding level context if available
+            if "understanding_levels" in adaptation_guidance and adaptation_guidance["understanding_levels"]:
+                system_message += "\n\n## User Understanding Context\n"
                 
+                # Get overall understanding level
+                overall_level = adaptation_guidance.get("overall_understanding_level", 0.5)
+                if overall_level < 0.3:
+                    system_message += "The user is a beginner with limited understanding of these concepts. "
+                    system_message += "Provide more basic explanations, use analogies, and avoid complex terminology without explanation.\n"
+                elif overall_level < 0.7:
+                    system_message += "The user has an intermediate understanding of these concepts. "
+                    system_message += "Balance technical details with accessible explanations.\n"
+                else:
+                    system_message += "The user has an advanced understanding of these concepts. "
+                    system_message += "Provide detailed technical information with appropriate terminology.\n"
+                
+                # Add topic-specific understanding
+                system_message += "\nTopic-specific understanding:\n"
+                for topic, level in adaptation_guidance["understanding_levels"].items():
+                    topic_name = topic.replace("_", " ").title()
+                    if level < 0.3:
+                        system_message += f"- {topic_name}: Basic understanding. Explain core concepts clearly.\n"
+                    elif level < 0.7:
+                        system_message += f"- {topic_name}: Intermediate understanding. Include some technical details.\n"
+                    else:
+                        system_message += f"- {topic_name}: Advanced understanding. Can use specialized terminology.\n"
+            
+            # Add any detected misconceptions to address
+            if "misconceptions" in adaptation_guidance and adaptation_guidance["misconceptions"]:
+                system_message += "\n## Misconceptions to Address\n"
+                system_message += "The user may have misconceptions about these concepts. Address them tactfully:\n"
+                
+                for misconception in adaptation_guidance["misconceptions"]:
+                    system_message += f"- {misconception}\n"
+            
+            # Add focus areas if available
+            if "focus_areas" in adaptation_guidance and adaptation_guidance["focus_areas"]:
+                system_message += "\n## Focus Areas\n"
+                system_message += "The user seems particularly interested in these aspects. Emphasize them in your response:\n"
+                
+                for area in adaptation_guidance["focus_areas"]:
+                    system_message += f"- {area}\n"
+        
         return system_message
     
     def _extract_topics(self, question):
