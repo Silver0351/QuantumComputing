@@ -618,7 +618,6 @@ class QuantumTutor:
                     # Reset path
                     st.session_state.current_learning_path = None
                     st.session_state.current_learning_index = 0
-                    st.experimental_rerun()
     
     def _render_category_view(self):
         """Render category-based view"""
