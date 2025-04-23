@@ -1152,8 +1152,68 @@ def render_harmonic_flux_tunneling():
             st.table(tunneling_params)
             
             # Add a visualization of the tunneling notation
-            st.image("https://via.placeholder.com/400x300", 
-                    caption="Visualization of flux tunneling notation (placeholder)")
+            st.markdown("""
+            ```
+            ┌─────── Source State ───────┐             ┌─── Destination State ────┐
+            │                            │             │                          │
+            │    N₁ · O₁ · D₁ · V₁      │ ⟿{τ,φ}₉    │    N₂ · O₂ · D₂ · V₂    │
+            │                            │             │                          │
+            └────────────────────────────┘             └──────────────────────────┘
+                      │                                          ▲
+                      │                Tunneling Path            │
+                      │                                          │
+                      │     ┌──────────────────────────┐        │
+                      │     │                          │        │
+                      └────►│ Tesla Nodes (3, 6, 9)    │────────┘
+                            │                          │
+                            └──────────────────────────┘
+            ```
+            """, unsafe_allow_html=True)
+            
+            # Add advanced feature - tunneling sequence visualization
+            st.subheader("Tunneling Sequence")
+            show_sequence = st.checkbox("Show tunneling sequence animation", value=False)
+            
+            if show_sequence:
+                # Create a simple sequence visualization
+                sequence_container = st.container()
+                with sequence_container:
+                    # Create a progress bar to simulate the tunneling process
+                    progress = st.progress(0)
+                    
+                    # Display the initial state
+                    initial_state = st.empty()
+                    initial_state.markdown("**C·4·♩·mf**")
+                    
+                    # Display the tunneling operator
+                    tunneling_op = st.empty()
+                    tunneling_op.markdown("⟿{0.618,0.9}₉")
+                    
+                    # Display the final state
+                    final_state = st.empty()
+                    final_state.markdown("**E·4·♪·f**")
+                    
+                    # Animate the progress
+                    for i in range(101):
+                        progress.progress(i)
+                        if i < 30:
+                            initial_state.markdown(f"<h3 style='color:rgba(0,0,255,{1-i/30});'>C·4·♩·mf</h3>", unsafe_allow_html=True)
+                            tunneling_op.markdown(f"<h3>⟿{0.618,0.9}₉</h3>", unsafe_allow_html=True)
+                            final_state.markdown(f"<h3 style='color:rgba(0,0,255,0);'>E·4·♪·f</h3>", unsafe_allow_html=True)
+                        elif i < 70:
+                            initial_state.markdown(f"<h3 style='color:rgba(0,0,255,0);'>C·4·♩·mf</h3>", unsafe_allow_html=True)
+                            tunneling_op.markdown(f"<h3 style='color:rgba(255,0,0,{(i-30)/40});'>⟿{0.618,0.9}₉</h3>", unsafe_allow_html=True)
+                            final_state.markdown(f"<h3 style='color:rgba(0,0,255,0);'>E·4·♪·f</h3>", unsafe_allow_html=True)
+                        else:
+                            initial_state.markdown(f"<h3 style='color:rgba(0,0,255,0);'>C·4·♩·mf</h3>", unsafe_allow_html=True)
+                            tunneling_op.markdown(f"<h3 style='color:rgba(255,0,0,{1-(i-70)/30});'>⟿{0.618,0.9}₉</h3>", unsafe_allow_html=True)
+                            final_state.markdown(f"<h3 style='color:rgba(0,0,255,{(i-70)/30});'>E·4·♪·f</h3>", unsafe_allow_html=True)
+                        
+                        import time
+                        time.sleep(0.02)
+                    
+                    # Show completion message
+                    st.success("Tunneling complete with 99.3% coherence preservation")
         
         st.markdown("""
         ### Practical Applications in Calculations
@@ -1198,6 +1258,13 @@ def render_harmonic_flux_tunneling():
             tau = st.slider("τ (tau)", min_value=0.0, max_value=1.0, value=0.618, step=0.001, key="tau")
             phi = st.slider("φ (phi)", min_value=0.0, max_value=1.0, value=0.9, step=0.01, key="phi")
             tesla_aligned = st.checkbox("Tesla-Aligned", value=True, key="tesla_aligned")
+            
+            # Option to show extended N·O·D·V·A·R notation
+            show_extended = st.checkbox("Show full N·O·D·V·A·R", value=False, key="show_extended")
+            
+            if show_extended:
+                theta = st.slider("θ (theta)", min_value=0, max_value=360, value=40, step=40, key="theta")
+                st.caption("Angular momentum preservation")
         
         with dest_col:
             st.markdown("#### Destination State")
