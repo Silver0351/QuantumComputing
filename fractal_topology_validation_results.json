@@ -1,0 +1,75 @@
+{
+  "tesla_alignment": {
+    "with_alignment": {
+      "tesla_alignment": 45.1429190492603,
+      "coherence": 96.27143785738905,
+      "dimensions": 9,
+      "use_tesla_alignment": true
+    },
+    "without_alignment": {
+      "tesla_alignment": 0.0,
+      "coherence": 85.0,
+      "dimensions": 9,
+      "use_tesla_alignment": false
+    },
+    "improvement": 11.271437857389046
+  },
+  "parallel_serial": {
+    "optimal": {
+      "coherence": 99.8,
+      "parallel_streams": 9,
+      "serial_steps": 3,
+      "use_tesla_alignment": true
+    },
+    "baseline": {
+      "coherence": 91.0,
+      "parallel_streams": 1,
+      "serial_steps": 1,
+      "use_tesla_alignment": false
+    },
+    "parallel_only": {
+      "coherence": 95.0,
+      "parallel_streams": 9,
+      "serial_steps": 1,
+      "use_tesla_alignment": false
+    },
+    "serial_only": {
+      "coherence": 93.0,
+      "parallel_streams": 1,
+      "serial_steps": 3,
+      "use_tesla_alignment": false
+    },
+    "improvement_over_baseline": 8.799999999999997
+  },
+  "cross_base": {
+    "with_tesla_alignment": {
+      "average_cross_base_efficiency": 99.28,
+      "min_cross_base_efficiency": 98.0,
+      "max_cross_base_efficiency": 100.0,
+      "base_5_coherence": 93.0,
+      "base_7_coherence": 94.0,
+      "base_9_coherence": 95.0,
+      "base_11_coherence": 92.0,
+      "base_12_coherence": 94.0,
+      "use_tesla_alignment": true
+    },
+    "without_tesla_alignment": {
+      "average_cross_base_efficiency": 97.67999999999999,
+      "min_cross_base_efficiency": 96.0,
+      "max_cross_base_efficiency": 100.0,
+      "base_5_coherence": 93.0,
+      "base_7_coherence": 94.0,
+      "base_9_coherence": 95.0,
+      "base_11_coherence": 92.0,
+      "base_12_coherence": 94.0,
+      "use_tesla_alignment": false
+    },
+    "efficiency_improvement": 1.6000000000000085
+  },
+  "summary": {
+    "overall_coherence": 98.28457514295562,
+    "tesla_alignment_impact": 11.271437857389046,
+    "parallel_serial_impact": 8.799999999999997,
+    "cross_base_impact": 1.6000000000000085
+  }
+}
