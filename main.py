@@ -385,6 +385,9 @@ def main():
             if st.sidebar.button("📜 Numerological Matrix", key="nav_numerological", use_container_width=True):
                 st.session_state.active_tab = "Numerological Matrix"
                 
+            if st.sidebar.button("🔄 Fractal Calculus", key="nav_fractal_calculus", use_container_width=True):
+                st.session_state.active_tab = "Fractal Calculus"
+                
             if st.sidebar.button("🔮 Hatori Tensor Axioms", key="nav_hatori", use_container_width=True):
                 st.session_state.active_tab = "Hatori Tensor Axioms"
                 
@@ -1086,6 +1089,12 @@ def main():
                 render_fractal_dr9_integration()
             except Exception as e:
                 st.warning(f"Fractal DR9 Integration component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Fractal Calculus":
+            try:
+                render_fractal_calculus()
+            except Exception as e:
+                st.warning(f"Fractal Calculus component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Dimensional Extension":
             try:
