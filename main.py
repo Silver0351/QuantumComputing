@@ -290,6 +290,10 @@ def main():
             # Use the new dedicated AI Expert Assistant page instead of the tab
             st.session_state.active_tab = "AI Expert Assistant"
             st.sidebar.success("AI Expert Assistant ready to answer your questions!")
+            
+        if st.sidebar.button("🎓 Quantum Tutor", key="nav_quantum_tutor_top", use_container_width=True,
+                           help="Learn about our system through interactive lessons with adaptive explanations"):
+            st.session_state.active_tab = "Quantum Tutor"
         
         st.sidebar.markdown("---")
 
@@ -315,10 +319,6 @@ def main():
         if st.sidebar.button("🤖 AI Expert Assistant", key="nav_ai_expert", use_container_width=True,
                            help="Get expert answers about our system"):
             st.session_state.active_tab = "AI Expert Assistant"
-            
-        if st.sidebar.button("🎓 Quantum Tutor", key="nav_quantum_tutor_top", use_container_width=True,
-                           help="Learn about our system through interactive lessons with adaptive explanations"):
-            st.session_state.active_tab = "Quantum Tutor"
             
         if st.sidebar.button("🧠 Learning Insights", key="nav_learning", use_container_width=True,
                            help="Explore AI learning evolution and checkpoints"):
