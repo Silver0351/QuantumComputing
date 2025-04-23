@@ -23,90 +23,35 @@ def render_ai_expert_assistant():
     """
     st.title("🧠 AI Expert Assistant")
     
-    # Use columns for better layout
-    col1, col2 = st.columns([2, 1])
+    # Welcome message - full width
+    st.markdown("""
+    Welcome to the AI Expert Assistant for the Quantum Harmonic Symphony Platform.
     
-    with col1:
-        st.markdown("""
-        Welcome to the AI Expert Assistant for the Quantum Harmonic Symphony Platform.
-        
-        This assistant can answer questions about any aspect of our platform:
-        
-        • System architecture and components
-        • Mathematical concepts and frameworks
-        • Tesla patterns and vortex mathematics
-        • Musical notation and harmonic systems
-        • Quantum-inspired computational models
-        • Matrix transposition and domain mapping
-        • Binary and morse encoding methods
-        """)
+    This assistant can answer questions about any aspect of our platform:
     
-    with col2:
-        # Show training status - use updated metrics if available
-        if 'training_metrics' not in st.session_state:
-            st.session_state.training_metrics = {
-                'cycles': 14,
-                'memory_usage': 37.6,
-                'concepts': 24
-            }
-        
-        metrics = st.session_state.training_metrics
-        
-        # Get session learning stats if available
-        try:
-            from components.session_learning import get_session_learning
-            session_learning = get_session_learning()
-            understanding_summary = session_learning.get_understanding_summary()
-            
-            # Show enhanced training status with session learning info
-            info_message = f"""
-            **AI Training Status**
-            
-            • Training cycles: {metrics['cycles']}
-            • Memory usage: {metrics['memory_usage']:.1f}%
-            • Learned concepts: {metrics['concepts']}
-            • Session learning: Active
-            """
-            
-            # Add session-specific info if conversations have happened
-            if understanding_summary["topics_discussed"]:
-                # Get the top 3 discussed topics
-                top_topics = sorted(understanding_summary["topics_discussed"].items(), 
-                                   key=lambda x: x[1], reverse=True)[:3]
-                
-                info_message += f"""
-                • Topics discussed: {len(understanding_summary["topics_discussed"])}
-                • Learning cycles: {understanding_summary["learning_cycles"]}
-                """
-            
-            st.info(info_message)
-            
-            # Show topic understanding if we have discussed topics
-            if understanding_summary["topics_discussed"]:
-                with st.expander("Current Session Understanding", expanded=False):
-                    # Show top discussed topics with understanding levels
-                    for topic, count in top_topics:
-                        topic_data = understanding_summary["topic_understanding"][topic]
-                        level = topic_data["level"]
-                        st.markdown(f"**{topic.replace('_', ' ')}**: {topic_data['level_description']}")
-                        st.progress(level)
-                    
-                    # Show suggested focus areas if any
-                    if understanding_summary["suggested_focus_areas"]:
-                        st.markdown("**Suggested focus areas:**")
-                        for topic in understanding_summary["suggested_focus_areas"]:
-                            st.markdown(f"• {topic.replace('_', ' ')}")
-            
-        except Exception as e:
-            # Fallback to basic training status
-            st.info(f"""
-            **AI Training Status**
-            
-            • Training cycles: {metrics['cycles']}
-            • Memory usage: {metrics['memory_usage']:.1f}%
-            • Learned concepts: {metrics['concepts']}
-            • Session learning: Enabled
-            """)
+    • System architecture and components
+    • Mathematical concepts and frameworks
+    • Tesla patterns and vortex mathematics
+    • Musical notation and harmonic systems
+    • Quantum-inspired computational models
+    • Matrix transposition and domain mapping
+    • Binary and morse encoding methods
+    """)
+    
+    # Initialize training metrics in session state (but don't display them)
+    if 'training_metrics' not in st.session_state:
+        st.session_state.training_metrics = {
+            'cycles': 14,
+            'memory_usage': 37.6,
+            'concepts': 24
+        }
+    
+    # Initialize session learning but don't display UI for it
+    try:
+        from components.session_learning import get_session_learning
+        session_learning = get_session_learning()
+    except Exception as e:
+        print(f"Error initializing session learning: {e}")
     
     # User input in a form for better control
     with st.form(key="question_form"):
