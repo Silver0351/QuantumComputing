@@ -152,25 +152,39 @@ class TrainingRunner:
         
         return results
     
-    def run_all_iterations(self, st_container=None) -> List[Dict[str, Any]]:
+    def run_all_iterations(self, st_container=None, set_number=2) -> List[Dict[str, Any]]:
         """
         Run all training iterations
         
         Args:
             st_container: Optional Streamlit container for progress display
+            set_number: Which training set to use (2=standard, 3=theoretical innovation)
             
         Returns:
             all_results: List of dictionaries with iteration results
         """
         all_results = []
         
-        # Run each iteration
-        for i in range(1, len(self.training_iterations) + 1):
+        # Determine which training set to use
+        if set_number == 2:
+            iterations_set = self.training_iterations
+            set_name = "Standard"
+        elif set_number == 3:
+            iterations_set = self.theoretical_iterations
+            set_name = "Theoretical Innovation"
+        else:
             if st_container:
                 with st_container:
-                    st.write(f"## Running Iteration {i}/{len(self.training_iterations)}")
+                    st.error(f"Invalid training set number: {set_number}")
+            return []
+        
+        # Run each iteration
+        for i in range(1, len(iterations_set) + 1):
+            if st_container:
+                with st_container:
+                    st.write(f"## Running {set_name} Iteration {i}/{len(iterations_set)}")
                     
-            iteration_results = self.run_iteration(i, st_container)
+            iteration_results = self.run_iteration(i, st_container, set_number)
             all_results.append(iteration_results)
             
             # Create a brief summary for display
@@ -181,12 +195,24 @@ class TrainingRunner:
                     st.write("---")
         
         # Save the complete results
-        self.save_all_results(all_results)
+        self.save_all_results(all_results, set_number)
         
         # Store in current results
         self.current_results = all_results
         
         return all_results
+        
+    def run_theoretical_iterations(self, st_container=None) -> List[Dict[str, Any]]:
+        """
+        Run all theoretical innovation training iterations
+        
+        Args:
+            st_container: Optional Streamlit container for progress display
+            
+        Returns:
+            all_results: List of dictionaries with iteration results
+        """
+        return self.run_all_iterations(st_container, set_number=3)
     
     def save_iteration_results(self, iteration_number: int, results: Dict[str, Any]) -> None:
         """
@@ -204,19 +230,23 @@ class TrainingRunner:
         with open(filename, 'w') as f:
             json.dump(results, f, indent=2)
     
-    def save_all_results(self, all_results: List[Dict[str, Any]]) -> None:
+    def save_all_results(self, all_results: List[Dict[str, Any]], set_number=2) -> None:
         """
         Save all iteration results to disk
         
         Args:
             all_results: List of result dictionaries
+            set_number: Which training set was used (2=standard, 3=theoretical innovation)
         """
         # Create directory if it doesn't exist
         os.makedirs("./data/training_results", exist_ok=True)
         
+        # Determine set name for filename
+        set_name = "standard" if set_number == 2 else "theoretical"
+        
         # Save the results
         timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-        filename = f"./data/training_results/all_results_{timestamp}.json"
+        filename = f"./data/training_results/all_results_{set_name}_{timestamp}.json"
         with open(filename, 'w') as f:
             json.dump(all_results, f, indent=2)
     

@@ -17,7 +17,7 @@ import plotly.graph_objects as go
 from typing import List, Dict, Any
 
 from components.training_runner import get_training_runner
-from components.ai_training_iterations import get_training_iteration
+from components.ai_training_iterations import get_training_iteration, get_theoretical_training_iterations
 
 def render_ai_training_tab():
     """Render the AI Training interface"""
@@ -28,6 +28,10 @@ def render_ai_training_tab():
     This page allows you to run training iterations that enhance the AI's understanding
     of our specialized domain. Each iteration consists of carefully crafted questions
     that test the AI's knowledge across mathematical, theoretical, and notational domains.
+    
+    The training system includes two sets of training iterations:
+    - **Standard Set**: 15 iterations covering the core framework concepts
+    - **Theoretical Innovation Set**: 5 iterations focused on groundbreaking theoretical concepts
     
     The training process:
     1. Sends specialized questions to the AI Expert Assistant
@@ -47,54 +51,118 @@ def render_ai_training_tab():
     with tab1:
         st.subheader("Run Training Iterations")
         
-        # Training options
-        col1, col2 = st.columns(2)
+        # Create sub-tabs for different training sets
+        train_tab1, train_tab2 = st.tabs(["Standard Training", "Theoretical Innovation"])
         
-        with col1:
-            # Single iteration option
-            st.markdown("### Run Single Iteration")
-            iteration_number = st.number_input(
-                "Iteration Number (1-15)", 
-                min_value=1, 
-                max_value=15, 
-                value=1
-            )
+        # Standard Training tab
+        with train_tab1:
+            st.markdown("### Standard Training Set")
+            st.info("This set contains 15 iterations covering the core framework concepts.")
             
-            if st.button("Run Single Iteration", use_container_width=True):
-                # Create progress display
-                progress_container = st.empty()
-                results_container = st.empty()
+            # Training options
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                # Single iteration option
+                st.markdown("### Run Single Iteration")
+                iteration_number = st.number_input(
+                    "Iteration Number (1-15)", 
+                    min_value=1, 
+                    max_value=15, 
+                    value=1,
+                    key="standard_iteration"
+                )
                 
-                with progress_container.container():
-                    st.write(f"Running iteration {iteration_number}...")
+                if st.button("Run Single Iteration", use_container_width=True, key="run_standard_single"):
+                    # Create progress display
+                    progress_container = st.empty()
+                    results_container = st.empty()
                     
-                # Run the iteration
-                results = training_runner.run_iteration(iteration_number, progress_container)
+                    with progress_container.container():
+                        st.write(f"Running standard iteration {iteration_number}...")
+                        
+                    # Run the iteration
+                    results = training_runner.run_iteration(iteration_number, progress_container, set_number=2)
+                    
+                    # Display results
+                    with results_container.container():
+                        if results.get("success", False):
+                            st.success(f"Iteration {iteration_number} completed!")
+                            st.metric("Questions Passed", f"{results['questions_passed']}/{results['questions_total']}")
+                            st.metric("Pass Rate", f"{results['pass_rate'] * 100:.1f}%")
+                        else:
+                            st.error(f"Error running iteration: {results.get('error', 'Unknown error')}")
+            
+            with col2:
+                # All iterations option
+                st.markdown("### Run All Iterations")
+                st.warning("This will run all 15 standard training iterations and may take a long time.")
                 
-                # Display results
-                with results_container.container():
-                    if results.get("success", False):
-                        st.success(f"Iteration {iteration_number} completed!")
-                        st.metric("Questions Passed", f"{results['questions_passed']}/{results['questions_total']}")
-                        st.metric("Pass Rate", f"{results['pass_rate'] * 100:.1f}%")
-                    else:
-                        st.error(f"Error running iteration: {results.get('error', 'Unknown error')}")
+                if st.button("Run All Standard Iterations", use_container_width=True, key="run_all_standard"):
+                    # Create progress display
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    # Run all iterations
+                    with progress_container.container():
+                        st.write("Running all standard iterations...")
+                        
+                    all_results = training_runner.run_all_iterations(progress_container, set_number=2)
         
-        with col2:
-            # All iterations option
-            st.markdown("### Run All Iterations")
-            st.warning("This will run all 15 training iterations and may take a long time.")
+        # Theoretical Innovation tab
+        with train_tab2:
+            st.markdown("### Theoretical Innovation Training Set")
+            st.info("This set contains 5 iterations focused on groundbreaking theoretical concepts that may not have conventional validation in established knowledge bases.")
             
-            if st.button("Run All Iterations", use_container_width=True):
-                # Create progress display
-                progress_container = st.empty()
-                results_container = st.empty()
+            # Training options
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                # Single iteration option
+                st.markdown("### Run Single Iteration")
+                theo_iteration_number = st.number_input(
+                    "Iteration Number (1-5)", 
+                    min_value=1, 
+                    max_value=5, 
+                    value=1,
+                    key="theoretical_iteration"
+                )
                 
-                # Run all iterations
-                with progress_container.container():
-                    st.write("Running all iterations...")
+                if st.button("Run Single Iteration", use_container_width=True, key="run_theoretical_single"):
+                    # Create progress display
+                    progress_container = st.empty()
+                    results_container = st.empty()
                     
-                all_results = training_runner.run_all_iterations(progress_container)
+                    with progress_container.container():
+                        st.write(f"Running theoretical iteration {theo_iteration_number}...")
+                        
+                    # Run the iteration
+                    results = training_runner.run_iteration(theo_iteration_number, progress_container, set_number=3)
+                    
+                    # Display results
+                    with results_container.container():
+                        if results.get("success", False):
+                            st.success(f"Theoretical iteration {theo_iteration_number} completed!")
+                            st.metric("Questions Passed", f"{results['questions_passed']}/{results['questions_total']}")
+                            st.metric("Pass Rate", f"{results['pass_rate'] * 100:.1f}%")
+                        else:
+                            st.error(f"Error running iteration: {results.get('error', 'Unknown error')}")
+            
+            with col2:
+                # All iterations option
+                st.markdown("### Run All Theoretical Iterations")
+                st.warning("This will run all 5 theoretical training iterations and may take some time.")
+                
+                if st.button("Run All Theoretical Iterations", use_container_width=True, key="run_all_theoretical"):
+                    # Create progress display
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    # Run all theoretical iterations
+                    with progress_container.container():
+                        st.write("Running all theoretical iterations...")
+                        
+                    all_results = training_runner.run_theoretical_iterations(progress_container)
                 
                 # Display summary results
                 with results_container.container():
