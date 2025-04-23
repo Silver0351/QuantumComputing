@@ -73,11 +73,12 @@ def render_ai_training_tab():
                     key="standard_iteration"
                 )
                 
+                # Pre-define containers for use in and out of button click
+                progress_container = st.empty()
+                results_container = st.empty()
+                
                 if st.button("Run Single Iteration", use_container_width=True, key="run_standard_single"):
-                    # Create progress display
-                    progress_container = st.empty()
-                    results_container = st.empty()
-                    
+                    # Run the iteration
                     with progress_container.container():
                         st.write(f"Running standard iteration {iteration_number}...")
                         
@@ -98,16 +99,20 @@ def render_ai_training_tab():
                 st.markdown("### Run All Iterations")
                 st.warning("This will run all 20 standard training iterations and may take a long time.")
                 
+                # Pre-define containers for use in and out of button click
+                progress_container = st.empty()
+                results_container = st.empty()
+                
                 if st.button("Run All Standard Iterations", use_container_width=True, key="run_all_standard"):
-                    # Create progress display
-                    progress_container = st.empty()
-                    results_container = st.empty()
-                    
                     # Run all iterations
                     with progress_container.container():
                         st.write("Running all standard iterations...")
                         
                     all_results = training_runner.run_all_iterations(progress_container, set_number=2)
+                    
+                    # Display results summary in container
+                    with results_container.container():
+                        st.success("All iterations completed!")
         
         # Theoretical Innovation tab
         with train_tab2:
@@ -128,11 +133,12 @@ def render_ai_training_tab():
                     key="theoretical_iteration"
                 )
                 
+                # Pre-define containers for use in and out of button click
+                progress_container = st.empty()
+                results_container = st.empty()
+                
                 if st.button("Run Single Iteration", use_container_width=True, key="run_theoretical_single"):
-                    # Create progress display
-                    progress_container = st.empty()
-                    results_container = st.empty()
-                    
+                    # Run the iteration with progress display
                     with progress_container.container():
                         st.write(f"Running theoretical iteration {theo_iteration_number}...")
                         
@@ -153,20 +159,20 @@ def render_ai_training_tab():
                 st.markdown("### Run All Theoretical Iterations")
                 st.warning("This will run all 10 theoretical training iterations and may take some time.")
                 
+                # Pre-define containers for use in and out of button click
+                progress_container = st.empty()
+                results_container = st.empty()
+                
                 if st.button("Run All Theoretical Iterations", use_container_width=True, key="run_all_theoretical"):
-                    # Create progress display
-                    progress_container = st.empty()
-                    results_container = st.empty()
-                    
                     # Run all theoretical iterations
                     with progress_container.container():
                         st.write("Running all theoretical iterations...")
                         
                     all_results = training_runner.run_theoretical_iterations(progress_container)
-                
-                # Display summary results
-                with results_container.container():
-                    st.success("All iterations completed!")
+                    
+                    # Display summary results
+                    with results_container.container():
+                        st.success("All iterations completed!")
                     
                     # Get summary metrics
                     metrics = training_runner.get_summary_metrics()
