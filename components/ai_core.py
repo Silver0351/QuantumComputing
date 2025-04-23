@@ -391,8 +391,8 @@ class AIExpertSystem:
         # Initialize adaptation guidance if not provided
         if adaptation_guidance is None:
             adaptation_guidance = {}
-        # Create system message with context about our platform
-        system_message = self._create_system_message(topics)
+        # Create system message with context about our platform and adaptation guidance
+        system_message = self._create_system_message(topics, adaptation_guidance)
         
         # Adjust temperature based on creativity level (0.0-1.0 -> 0.1-1.5)
         temperature = 0.1 + (creativity * 1.4)
@@ -446,8 +446,8 @@ class AIExpertSystem:
         # Initialize adaptation guidance if not provided
         if adaptation_guidance is None:
             adaptation_guidance = {}
-        # Create system message with context about our platform
-        system_message = self._create_system_message(topics)
+        # Create system message with context about our platform and adaptation guidance
+        system_message = self._create_system_message(topics, adaptation_guidance)
         
         # Adjust temperature based on creativity level (0.0-1.0 -> 0.1-1.5)
         temperature = 0.1 + (creativity * 1.4)
@@ -501,8 +501,8 @@ class AIExpertSystem:
         # Initialize adaptation guidance if not provided
         if adaptation_guidance is None:
             adaptation_guidance = {}
-        # Create system message with context about our platform
-        system_message = self._create_system_message(topics)
+        # Create system message with context about our platform and adaptation guidance
+        system_message = self._create_system_message(topics, adaptation_guidance)
         
         # Adjust temperature based on creativity level (0.0-1.0 -> 0.0-1.0)
         temperature = creativity
