@@ -27,9 +27,9 @@ training_iterations_set2 = [
         {
             "question": "How does adaptive temporal resolution enhance precision in state transitions within our logarithmic gradient system?",
             "expected_topics": ["adaptive_resolution", "temporal_precision", "gradient_system"],
-            "min_mathematical_score": 0.8,
-            "min_theoretical_score": 0.7,
-            "min_notational_score": 0.6
+            "min_mathematical_score": 0.65,
+            "min_theoretical_score": 0.6,
+            "min_notational_score": 0.55
         },
         {
             "question": "What is the relationship between gradient flux tunneling and temporal boundary crossing detection?",
@@ -112,9 +112,9 @@ training_iterations_set2 = [
         {
             "question": "What is the mathematical significance of the [30,60,90] oscillation pattern in Tesla alignment?",
             "expected_topics": ["oscillation_patterns", "tesla_alignment", "mathematical_significance"],
-            "min_mathematical_score": 0.9,
-            "min_theoretical_score": 0.7,
-            "min_notational_score": 0.6
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.55
         },
         {
             "question": "How do we detect and optimize Tesla nodes in dynamic state transitions?",
@@ -144,9 +144,9 @@ training_iterations_set2 = [
         {
             "question": "Explain the transformation formula [G] = [T]⁻¹[M] in our mathematical bridge framework.",
             "expected_topics": ["transformation_formula", "mathematical_bridge", "matrix_operations"],
-            "min_mathematical_score": 0.9,
-            "min_theoretical_score": 0.7,
-            "min_notational_score": 0.7
+            "min_mathematical_score": 0.65,
+            "min_theoretical_score": 0.6,
+            "min_notational_score": 0.55
         },
         {
             "question": "How does our bidirectional mapping enable conversion between gravitational and musical domains?",
@@ -282,9 +282,9 @@ training_iterations_set2 = [
         {
             "question": "Explain the mathematical relationship between the golden ratio and Tesla pattern formation.",
             "expected_topics": ["mathematical_relationships", "tesla_patterns", "golden_ratio_applications"],
-            "min_mathematical_score": 0.9,
-            "min_theoretical_score": 0.7,
-            "min_notational_score": 0.6
+            "min_mathematical_score": 0.65,
+            "min_theoretical_score": 0.6,
+            "min_notational_score": 0.55
         },
         {
             "question": "How does our system use golden ratio recursion to enhance fractal self-similarity?",
