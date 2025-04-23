@@ -579,9 +579,9 @@ def main():
             if st.sidebar.button("🔍 XAI Pattern Analysis", key="nav_xai", use_container_width=True):
                 st.session_state.active_tab = "XAI Pattern Analysis"
                 
-            # AI Training disabled in deployed version to prevent API usage
-            # if st.sidebar.button("🔄 AI Training", key="nav_ai_training_tab", use_container_width=True):
-            #     st.session_state.active_tab = "AI Training"
+            # AI Training tab is accessible but functionality within is disabled
+            if st.sidebar.button("🔄 AI Training", key="nav_ai_training_tab", use_container_width=True):
+                st.session_state.active_tab = "AI Training"
         
         # Version information and credits
         st.sidebar.markdown("---")
@@ -1123,27 +1123,18 @@ def main():
             except Exception as e:
                 st.warning(f"Framework Optimization component is not available: {str(e)}")
                 
-        # AI Training is disabled in deployed version to prevent API usage
+        # AI Training tab is accessible but functionality is disabled
         elif st.session_state.active_tab == "AI Training":
-            st.title("🧠 AI Training System")
-            st.warning("The AI training capability has been disabled in the deployed version to prevent unnecessary API usage.")
-            st.info("The system uses pre-trained models and stored validation results.")
-            
-            # Show explanation of what this would do if enabled
-            st.markdown("""
-            ### AI Training System (Disabled)
-            
-            This module allows administrators to run training iterations that enhance the AI's understanding
-            of our specialized domain. Each iteration consists of carefully crafted questions
-            that test the AI's knowledge across mathematical, theoretical, and notational domains.
-            
-            The training system includes:
-            - **Standard Set**: 20 iterations covering core framework concepts
-            - **Theoretical Innovation Set**: 10 iterations focused on groundbreaking theoretical concepts
-            - **Mathematical Validation Set**: 16 iterations validating mathematical proofs
-            
-            Training has been disabled in this deployment to prevent unnecessary API usage.
-            """)
+            # Show the AI Training tab but with disabled functionality
+            try:
+                # Call the render function from ai_training_tab but it will use the disabled versions we set up
+                render_ai_training_tab()
+            except Exception as e:
+                st.warning(f"AI Training component error: {str(e)}")
+                # Fallback information if there's an error
+                st.title("🧠 AI Training System")
+                st.info("The AI training system demonstrates how our specialized domain knowledge was trained and validated.")
+                st.warning("Note: Training functionality is disabled in this deployment to prevent unnecessary API usage.")
                 
         # TOROIDAL LOGIC TEST
         elif st.session_state.active_tab == "Toroidal Logic Test":
