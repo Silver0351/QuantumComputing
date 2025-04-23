@@ -45,7 +45,7 @@ class LearningLog:
         # Load existing insights if available
         self._load_insights()
         
-    def record_interaction(self, question, response, metadata, verification=None):
+    def record_interaction(self, question, response, metadata, verification=None, context=None):
         """
         Record a user-AI interaction
         
@@ -54,6 +54,7 @@ class LearningLog:
             response: AI's response
             metadata: Response metadata (topics, validation scores, etc.)
             verification: Optional verification data
+            context: Optional context data for the interaction (learning level, etc.)
             
         Returns:
             interaction_id: Unique ID for the interaction
@@ -73,7 +74,8 @@ class LearningLog:
             "question": question,
             "response": response,
             "metadata": metadata,
-            "verification": verification
+            "verification": verification,
+            "context": context if context else {}
         }
         
         # Add to the current session log

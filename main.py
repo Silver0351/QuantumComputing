@@ -570,6 +570,9 @@ def main():
                 st.session_state.active_tab = "Quantum Logarithmic Harmonic Logging"
                 
         with st.sidebar.expander("AI & Integration", expanded=False):
+            if st.sidebar.button("🎓 Quantum Tutor", key="nav_quantum_tutor", use_container_width=True):
+                st.session_state.active_tab = "Quantum Tutor"
+                
             if st.sidebar.button("🎵 Polyphonic Calculus Bridge", key="nav_polyphonic", use_container_width=True):
                 st.session_state.active_tab = "Polyphonic Calculus Bridge"
                 
@@ -599,6 +602,20 @@ def main():
             
         elif st.session_state.active_tab == "Learning Insights":
             render_learning_insights()
+            
+        elif st.session_state.active_tab == "Quantum Tutor":
+            try:
+                # Import the Quantum Tutor
+                from components.knowledge_explorer import get_quantum_tutor
+                
+                # Get the singleton instance
+                quantum_tutor = get_quantum_tutor()
+                
+                # Render the Quantum Tutor interface
+                quantum_tutor.render_quantum_tutor()
+            except Exception as e:
+                st.error(f"Error loading Quantum Tutor: {str(e)}")
+                st.info("The Quantum Tutor provides interactive explanations of our 231 training concepts with adaptive learning paths.")
             
         # Additional tabs handlers - all tabs from original implementation
         # BASIC COMPONENTS
