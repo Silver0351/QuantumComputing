@@ -30,8 +30,8 @@ def render_ai_training_tab():
     that test the AI's knowledge across mathematical, theoretical, and notational domains.
     
     The training system includes two sets of training iterations:
-    - **Standard Set**: 15 iterations covering the core framework concepts
-    - **Theoretical Innovation Set**: 5 iterations focused on groundbreaking theoretical concepts
+    - **Standard Set**: 20 iterations covering the core framework concepts
+    - **Theoretical Innovation Set**: 10 iterations focused on groundbreaking theoretical concepts
     
     The training process:
     1. Sends specialized questions to the AI Expert Assistant
@@ -57,7 +57,7 @@ def render_ai_training_tab():
         # Standard Training tab
         with train_tab1:
             st.markdown("### Standard Training Set")
-            st.info("This set contains 15 iterations covering the core framework concepts.")
+            st.info("This set contains 20 iterations covering the core framework concepts.")
             
             # Training options
             col1, col2 = st.columns(2)
@@ -66,9 +66,9 @@ def render_ai_training_tab():
                 # Single iteration option
                 st.markdown("### Run Single Iteration")
                 iteration_number = st.number_input(
-                    "Iteration Number (1-15)", 
+                    "Iteration Number (1-20)", 
                     min_value=1, 
-                    max_value=15, 
+                    max_value=20, 
                     value=1,
                     key="standard_iteration"
                 )

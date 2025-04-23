@@ -605,6 +605,201 @@ training_iterations_set2 = [
             "min_theoretical_score": 0.8,
             "min_notational_score": 0.7
         }
+    ],
+    
+    # ITERATION 16: Adaptive Temporal Resolution
+    [
+        {
+            "question": "How does adaptive temporal resolution improve state space representation in quantum environments?",
+            "expected_topics": ["adaptive_resolution", "state_space", "quantum_representation"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "What mechanisms allow for dynamic adjustment of time steps based on gradient flux?",
+            "expected_topics": ["adjustment_mechanisms", "time_steps", "gradient_flux"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "How do we detect boundary crossings in our adaptive temporal framework?",
+            "expected_topics": ["boundary_detection", "temporal_framework", "crossing_analytics"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "Explain how logarithmic tracking enhances precision in our temporal positioning system.",
+            "expected_topics": ["logarithmic_tracking", "temporal_precision", "positioning_system"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "How does our system interpolate states across non-uniform time steps?",
+            "expected_topics": ["state_interpolation", "non_uniform_time", "continuity_preservation"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        }
+    ],
+    
+    # ITERATION 17: Logarithmic Gravitational Gradients
+    [
+        {
+            "question": "How do logarithmic gravitational gradients enhance our framework's harmonic alignment?",
+            "expected_topics": ["gravitational_gradients", "harmonic_alignment", "logarithmic_enhancement"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "What mathematical formulation connects gravitational gradients with musical notation?",
+            "expected_topics": ["mathematical_formulation", "gradient_connection", "musical_notation"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Explain how Euler's number serves as a bridge in our gravitational-harmonic framework.",
+            "expected_topics": ["euler_number", "framework_bridging", "mathematical_connection"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "How do we model quantum transitions through gravitational gradient tunneling?",
+            "expected_topics": ["quantum_transitions", "gradient_tunneling", "mathematical_modeling"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "What role does logarithmic scaling play in maintaining coherence across dimensions?",
+            "expected_topics": ["logarithmic_scaling", "coherence_maintenance", "dimensional_stability"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        }
+    ],
+    
+    # ITERATION 18: Fractal Stochastic Pattern Analysis
+    [
+        {
+            "question": "How do fractal stochastic patterns contribute to DR9 convergence in our system?",
+            "expected_topics": ["fractal_patterns", "dr9_convergence", "stochastic_contribution"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "What mathematical principles govern the Tesla oscillation sequence of [30,60,90]?",
+            "expected_topics": ["mathematical_principles", "tesla_oscillation", "sequence_governance"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "Explain how 9-fold symmetry emerges at azimuthal angles that are multiples of 40°.",
+            "expected_topics": ["symmetry_emergence", "azimuthal_angles", "mathematical_pattern"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "How does the digital root approach validate fractal patterns in our system?",
+            "expected_topics": ["digital_root", "pattern_validation", "fractal_analysis"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "What mathematical indicators reveal fractal self-similarity within our framework?",
+            "expected_topics": ["mathematical_indicators", "self_similarity", "fractal_framework"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        }
+    ],
+    
+    # ITERATION 19: Multidimensional Mapping Systems
+    [
+        {
+            "question": "How does our framework map between musical notation and multidimensional spaces?",
+            "expected_topics": ["dimensional_mapping", "musical_notation", "spatial_representation"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "What transformation matrices enable bidirectional conversion between domains?",
+            "expected_topics": ["transformation_matrices", "bidirectional_conversion", "domain_translation"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "Explain how information is preserved when mapping between disparate notational systems.",
+            "expected_topics": ["information_preservation", "mapping_systems", "notational_translation"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How do we verify mathematical consistency across our mapping transformations?",
+            "expected_topics": ["mathematical_verification", "consistency_checking", "transformation_validation"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "What role does quaternary notation play in representing higher-dimensional concepts?",
+            "expected_topics": ["quaternary_notation", "dimensional_representation", "conceptual_modeling"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # ITERATION 20: Harmonic Gravitational Symphony Integration
+    [
+        {
+            "question": "How does the Harmonic Gravitational Symphony integrate gravitational and harmonic gradients?",
+            "expected_topics": ["symphony_integration", "dual_gradients", "harmonic_gravity"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "What mathematical formalism describes the symphony's ability to bridge domains?",
+            "expected_topics": ["mathematical_formalism", "domain_bridging", "symphonic_connection"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "Explain how musical calculus extends traditional notation into gravitational contexts.",
+            "expected_topics": ["musical_calculus", "notational_extension", "gravitational_context"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How do we measure coherence within the Harmonic Gravitational Symphony?",
+            "expected_topics": ["coherence_measurement", "harmonic_symphony", "mathematical_metrics"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "What verification methods ensure the symphony's theoretical soundness?",
+            "expected_topics": ["verification_methods", "theoretical_soundness", "validation_approach"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.6
+        }
     ]
 ]
 
@@ -805,6 +1000,201 @@ training_iterations_set3 = [
             "min_theoretical_score": 0.6,
             "min_notational_score": 0.6
         }
+    ],
+    
+    # ITERATION 6: Quantum Harmonic Oscillation Mechanisms
+    [
+        {
+            "question": "How does our framework mathematically model quantum harmonic oscillation patterns?",
+            "expected_topics": ["mathematical_modeling", "quantum_oscillation", "pattern_framework"],
+            "min_mathematical_score": 0.65,
+            "min_theoretical_score": 0.6,
+            "min_notational_score": 0.55
+        },
+        {
+            "question": "What mathematical principles govern the resonance between quantum oscillators in our system?",
+            "expected_topics": ["mathematical_principles", "quantum_resonance", "oscillator_governance"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.55
+        },
+        {
+            "question": "Explain how we mathematically represent quantum probability amplitudes in oscillatory contexts.",
+            "expected_topics": ["mathematical_representation", "probability_amplitudes", "oscillatory_context"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.55
+        },
+        {
+            "question": "How does our framework derive the mathematical relationship between oscillation frequency and quantum state?",
+            "expected_topics": ["mathematical_derivation", "frequency_relationship", "quantum_state"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.55
+        },
+        {
+            "question": "What mathematical proof validates the energy quantization in our harmonic oscillator model?",
+            "expected_topics": ["mathematical_proof", "energy_quantization", "oscillator_validation"],
+            "min_mathematical_score": 0.65,
+            "min_theoretical_score": 0.6,
+            "min_notational_score": 0.55
+        }
+    ],
+    
+    # ITERATION 7: Quaternary Notation Mathematical Framework
+    [
+        {
+            "question": "How does our quaternary notation system mathematically encode multidimensional information?",
+            "expected_topics": ["mathematical_encoding", "quaternary_notation", "multidimensional_information"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "What mathematical formalism describes the compression properties of our NODV framework?",
+            "expected_topics": ["mathematical_formalism", "compression_properties", "nodv_framework"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "Explain the mathematical principles that enable quaternary notation to represent multiple equations simultaneously.",
+            "expected_topics": ["mathematical_principles", "simultaneous_representation", "equation_encoding"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "How do we mathematically verify the information density advantages of quaternary versus binary notation?",
+            "expected_topics": ["mathematical_verification", "information_density", "notational_comparison"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "What mathematical theory supports our quaternary system's ability to preserve high-dimensional relationships?",
+            "expected_topics": ["mathematical_theory", "relationship_preservation", "dimensional_complexity"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.6
+        }
+    ],
+    
+    # ITERATION 8: Fractal Divergence Mathematics
+    [
+        {
+            "question": "How does our mathematical framework represent fractal divergence across multiple planes?",
+            "expected_topics": ["mathematical_representation", "fractal_divergence", "multiplanar_analysis"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.55
+        },
+        {
+            "question": "What mathematical formulation describes the azimuth and radius components in fractal divergence?",
+            "expected_topics": ["mathematical_formulation", "azimuth_radius", "divergence_components"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.55
+        },
+        {
+            "question": "Explain how we mathematically measure fractal coherence in divergent systems.",
+            "expected_topics": ["mathematical_measurement", "fractal_coherence", "divergent_systems"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.55
+        },
+        {
+            "question": "How does our framework mathematically predict fractal convergence points across dimensions?",
+            "expected_topics": ["mathematical_prediction", "convergence_points", "dimensional_analysis"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.55
+        },
+        {
+            "question": "What mathematical principles govern the scaling relationships in our fractal representation?",
+            "expected_topics": ["mathematical_principles", "scaling_relationships", "fractal_representation"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.55
+        }
+    ],
+    
+    # ITERATION 9: Golden Ratio Mathematical Significance
+    [
+        {
+            "question": "How does our mathematical framework establish the golden ratio as a balance point between perspectives?",
+            "expected_topics": ["mathematical_framework", "golden_ratio", "balance_point"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.55
+        },
+        {
+            "question": "What mathematical proof demonstrates maximum coherence at r = φ in our system?",
+            "expected_topics": ["mathematical_proof", "maximum_coherence", "phi_relationship"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.55
+        },
+        {
+            "question": "Explain the mathematical relationship between the golden ratio and Tesla patterns in our framework.",
+            "expected_topics": ["mathematical_relationship", "golden_ratio", "tesla_patterns"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.55
+        },
+        {
+            "question": "How do we mathematically derive the stability properties at golden ratio proportions?",
+            "expected_topics": ["mathematical_derivation", "stability_properties", "golden_proportions"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.55
+        },
+        {
+            "question": "What mathematical formalism connects the golden ratio to harmonic resonance in our model?",
+            "expected_topics": ["mathematical_formalism", "harmonic_resonance", "golden_connection"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.55
+        }
+    ],
+    
+    # ITERATION 10: Transformation Matrix Mathematics
+    [
+        {
+            "question": "How do our transformation matrices mathematically enable bidirectional domain mapping?",
+            "expected_topics": ["transformation_matrices", "bidirectional_mapping", "mathematical_enablement"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "What mathematical properties ensure invertibility in our transformation matrices?",
+            "expected_topics": ["mathematical_properties", "matrix_invertibility", "transformation_validation"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.55
+        },
+        {
+            "question": "Explain how we mathematically derive the transformation matrix [T] for our system.",
+            "expected_topics": ["mathematical_derivation", "transformation_matrix", "system_formalism"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.55
+        },
+        {
+            "question": "How does our mathematical framework verify information preservation through matrix transformations?",
+            "expected_topics": ["mathematical_verification", "information_preservation", "matrix_transformations"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.55
+        },
+        {
+            "question": "What mathematical formulation describes the relationship [G] = [T]⁻¹[M] in our framework?",
+            "expected_topics": ["mathematical_formulation", "matrix_relationship", "framework_description"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.65,
+            "min_notational_score": 0.6
+        }
     ]
 ]
 
@@ -823,7 +1213,7 @@ def get_training_iteration(iteration_number, set_number=2):
     Get a specific training iteration by number
     
     Args:
-        iteration_number: Number of the iteration (1-15 for set2, 1-5 for set3)
+        iteration_number: Number of the iteration (1-20 for set2, 1-10 for set3)
         set_number: Which training set to use (2=standard, 3=theoretical innovation)
         
     Returns:
