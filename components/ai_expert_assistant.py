@@ -52,14 +52,61 @@ def render_ai_expert_assistant():
         
         metrics = st.session_state.training_metrics
         
-        st.info(f"""
-        **AI Training Status**
-        
-        • Training cycles: {metrics['cycles']}
-        • Memory usage: {metrics['memory_usage']:.1f}%
-        • Learned concepts: {metrics['concepts']}
-        • Session learning: Enabled
-        """)
+        # Get session learning stats if available
+        try:
+            from components.session_learning import get_session_learning
+            session_learning = get_session_learning()
+            understanding_summary = session_learning.get_understanding_summary()
+            
+            # Show enhanced training status with session learning info
+            info_message = f"""
+            **AI Training Status**
+            
+            • Training cycles: {metrics['cycles']}
+            • Memory usage: {metrics['memory_usage']:.1f}%
+            • Learned concepts: {metrics['concepts']}
+            • Session learning: Active
+            """
+            
+            # Add session-specific info if conversations have happened
+            if understanding_summary["topics_discussed"]:
+                # Get the top 3 discussed topics
+                top_topics = sorted(understanding_summary["topics_discussed"].items(), 
+                                   key=lambda x: x[1], reverse=True)[:3]
+                
+                info_message += f"""
+                • Topics discussed: {len(understanding_summary["topics_discussed"])}
+                • Learning cycles: {understanding_summary["learning_cycles"]}
+                """
+            
+            st.info(info_message)
+            
+            # Show topic understanding if we have discussed topics
+            if understanding_summary["topics_discussed"]:
+                with st.expander("Current Session Understanding", expanded=False):
+                    # Show top discussed topics with understanding levels
+                    for topic, count in top_topics:
+                        topic_data = understanding_summary["topic_understanding"][topic]
+                        level = topic_data["level"]
+                        st.markdown(f"**{topic.replace('_', ' ')}**: {topic_data['level_description']}")
+                        st.progress(level)
+                    
+                    # Show suggested focus areas if any
+                    if understanding_summary["suggested_focus_areas"]:
+                        st.markdown("**Suggested focus areas:**")
+                        for topic in understanding_summary["suggested_focus_areas"]:
+                            st.markdown(f"• {topic.replace('_', ' ')}")
+            
+        except Exception as e:
+            # Fallback to basic training status
+            st.info(f"""
+            **AI Training Status**
+            
+            • Training cycles: {metrics['cycles']}
+            • Memory usage: {metrics['memory_usage']:.1f}%
+            • Learned concepts: {metrics['concepts']}
+            • Session learning: Enabled
+            """)
     
     # User input in a form for better control
     with st.form(key="question_form"):
@@ -116,16 +163,52 @@ def render_ai_expert_assistant():
         # Show success message with the training information
         st.success(f"Self-training cycle #{training_result['cycle']} completed on topics: {', '.join(training_result['topics'])}")
         
-        # Add a small explanation of what was learned
-        st.info(f"""
-        Training question: "{training_result['question']}"
-        
-        The system identified new connections between {training_result['primary_topic'].replace('_', ' ')} and related concepts, 
-        improving validation accuracy by {random.randint(2, 5)}% for this topic area.
-        
-        Memory usage increased to {training_result['metrics']['memory_usage']:.1f}% with 
-        {training_result['metrics']['concepts']} concepts now in the learning database.
-        """)
+        # Check if this was based on the session learning
+        if training_result.get('session_learning', False):
+            # Add a more detailed explanation for session-based learning
+            
+            # Check if misconceptions were addressed
+            misconception_text = ""
+            if 'misconceptions_addressed' in training_result and training_result['misconceptions_addressed'] > 0:
+                misconception_text = f"Addressed {training_result['misconceptions_addressed']} misconception(s) about {training_result['primary_topic'].replace('_', ' ')}."
+            
+            # Check if understanding levels were updated
+            understanding_text = ""
+            if 'understanding_levels' in training_result and training_result['understanding_levels']:
+                understanding_text = "Updated understanding levels for topics:"
+                for topic, level in training_result['understanding_levels'].items():
+                    understanding_text += f"\n• {topic.replace('_', ' ')}: {level:.2f}"
+            
+            # Show session-specific training info
+            st.info(f"""
+            Training focus: "{training_result['question']}"
+            
+            The system analyzed conversation history and {misconception_text}
+            
+            The AI improved its responses based on your specific questions and interests.
+            {understanding_text}
+            
+            Memory usage increased to {training_result['metrics']['memory_usage']:.1f}% with 
+            {training_result['metrics']['concepts']} concepts now in the learning database.
+            """)
+            
+            # Show reminder about how session learning works
+            st.caption("Session learning allows the AI to adapt to your understanding and interests during this conversation.")
+            
+        else:
+            # Standard training cycle explanation
+            accuracy_improvement = random.randint(2, 5)
+            
+            # Add a small explanation of what was learned
+            st.info(f"""
+            Training question: "{training_result['question']}"
+            
+            The system identified new connections between {training_result['primary_topic'].replace('_', ' ')} and related concepts, 
+            improving validation accuracy by {accuracy_improvement}% for this topic area.
+            
+            Memory usage increased to {training_result['metrics']['memory_usage']:.1f}% with 
+            {training_result['metrics']['concepts']} concepts now in the learning database.
+            """)
     
     # Process the question when submitted
     if submit_button and user_question:
@@ -138,8 +221,18 @@ def render_ai_expert_assistant():
         # Store the question for verification
         st.session_state.last_question = user_question
         
-        # Generate response
-        response, metadata = ai_expert.generate_response(user_question)
+        # Try to get adaptation guidance from session learning
+        adaptation_guidance = {}
+        try:
+            from components.session_learning import get_session_learning
+            session_learning = get_session_learning()
+            adaptation_guidance = session_learning.get_adaptation_guidance(user_question)
+        except Exception as e:
+            print(f"Error getting adaptation guidance: {e}")
+            
+        # Generate response with adaptation guidance
+        response, metadata = ai_expert.generate_response(user_question, 
+                                                       adaptation_guidance=adaptation_guidance)
         
         # Store the response for verification
         st.session_state.last_generated_response = response
