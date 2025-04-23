@@ -496,7 +496,6 @@ class QuantumTutor:
                                     st.session_state.current_learning_index = 0
                                 
                                 st.success(f"Created a learning path with {len(learning_path)} concepts!")
-                                st.experimental_rerun()
         
         with col2:
             st.write("### How the Tutor Works")
@@ -585,13 +584,11 @@ class QuantumTutor:
                     if current_index > 0:
                         if col1.button("Previous Concept", key=f"prev_{current_index}"):
                             st.session_state.current_learning_index = current_index - 1
-                            st.experimental_rerun()
                     
                     # Next button
                     if current_index < len(learning_path) - 1:
                         if col3.button("Next Concept", key=f"next_{current_index}"):
                             st.session_state.current_learning_index = current_index + 1
-                            st.experimental_rerun()
                     else:
                         if col3.button("Complete Learning Path", key="complete_path"):
                             st.balloons()
@@ -599,7 +596,7 @@ class QuantumTutor:
                             # Reset path
                             st.session_state.current_learning_path = None
                             st.session_state.current_learning_index = 0
-                            st.experimental_rerun()
+
             
             # Navigation buttons outside explanation
             st.write("---")
@@ -609,13 +606,11 @@ class QuantumTutor:
             if current_index > 0:
                 if col1.button("Previous", key=f"prev_outside_{current_index}"):
                     st.session_state.current_learning_index = current_index - 1
-                    st.experimental_rerun()
             
             # Next button without explanation
             if current_index < len(learning_path) - 1:
                 if col3.button("Skip to Next", key=f"next_outside_{current_index}"):
                     st.session_state.current_learning_index = current_index + 1
-                    st.experimental_rerun()
             else:
                 if col3.button("Finish Learning Path", key="finish_path"):
                     st.balloons()
