@@ -290,10 +290,16 @@ def render_ai_training_tab():
                     pass_rates = [r.get("pass_rate", 0) * 100 for r in all_results]
                     iteration_numbers = list(range(1, len(all_results) + 1))
                     
+                    # Create a DataFrame for plotting
+                    chart_data = pd.DataFrame({
+                        "Iteration Number": iteration_numbers,
+                        "Validation Rate (%)": pass_rates
+                    })
+                    
                     fig = px.bar(
-                        x=iteration_numbers, 
-                        y=pass_rates,
-                        labels={"x": "Iteration Number", "y": "Validation Rate (%)"},
+                        chart_data,
+                        x="Iteration Number", 
+                        y="Validation Rate (%)",
                         title="Mathematical Proof Validation Rate by Iteration"
                     )
                     fig.update_layout(height=400)
@@ -399,32 +405,41 @@ def render_ai_training_tab():
                 # Create comparison chart
                 st.markdown("### Score Comparison by Iteration")
                 
+                # Create a DataFrame for plotting
+                comparison_data = pd.DataFrame({
+                    "Iteration Number": iteration_numbers,
+                    "Mathematical": mathematical_scores,
+                    "Theoretical": theoretical_scores,
+                    "Notational": notational_scores,
+                    "Pass Rate (%)": pass_rates
+                })
+                
                 fig = go.Figure()
                 
                 fig.add_trace(go.Scatter(
-                    x=iteration_numbers,
-                    y=mathematical_scores,
+                    x=comparison_data["Iteration Number"],
+                    y=comparison_data["Mathematical"],
                     mode='lines+markers',
                     name='Mathematical'
                 ))
                 
                 fig.add_trace(go.Scatter(
-                    x=iteration_numbers,
-                    y=theoretical_scores,
+                    x=comparison_data["Iteration Number"],
+                    y=comparison_data["Theoretical"],
                     mode='lines+markers',
                     name='Theoretical'
                 ))
                 
                 fig.add_trace(go.Scatter(
-                    x=iteration_numbers,
-                    y=notational_scores,
+                    x=comparison_data["Iteration Number"],
+                    y=comparison_data["Notational"],
                     mode='lines+markers',
                     name='Notational'
                 ))
                 
                 fig.add_trace(go.Scatter(
-                    x=iteration_numbers,
-                    y=pass_rates,
+                    x=comparison_data["Iteration Number"],
+                    y=comparison_data["Pass Rate (%)"],
                     mode='lines+markers',
                     name='Pass Rate (%)',
                     yaxis='y2'

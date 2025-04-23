@@ -158,7 +158,7 @@ class TrainingRunner:
         
         Args:
             st_container: Optional Streamlit container for progress display
-            set_number: Which training set to use (2=standard, 3=theoretical innovation)
+            set_number: Which training set to use (2=standard, 3=theoretical innovation, 4=mathematical validation)
             
         Returns:
             all_results: List of dictionaries with iteration results
@@ -172,6 +172,11 @@ class TrainingRunner:
         elif set_number == 3:
             iterations_set = self.theoretical_iterations
             set_name = "Theoretical Innovation"
+        elif set_number == 4:
+            # Get all mathematical validation iterations
+            from components.ai_training_iterations import get_mathematical_validation_iterations
+            iterations_set = get_mathematical_validation_iterations()
+            set_name = "Mathematical Validation"
         else:
             if st_container:
                 with st_container:
