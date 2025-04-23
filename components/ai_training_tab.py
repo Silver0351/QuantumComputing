@@ -96,7 +96,7 @@ def render_ai_training_tab():
             with col2:
                 # All iterations option
                 st.markdown("### Run All Iterations")
-                st.warning("This will run all 15 standard training iterations and may take a long time.")
+                st.warning("This will run all 20 standard training iterations and may take a long time.")
                 
                 if st.button("Run All Standard Iterations", use_container_width=True, key="run_all_standard"):
                     # Create progress display
@@ -112,7 +112,7 @@ def render_ai_training_tab():
         # Theoretical Innovation tab
         with train_tab2:
             st.markdown("### Theoretical Innovation Training Set")
-            st.info("This set contains 5 iterations focused on groundbreaking theoretical concepts that may not have conventional validation in established knowledge bases.")
+            st.info("This set contains 10 iterations focused on groundbreaking theoretical concepts that may not have conventional validation in established knowledge bases.")
             
             # Training options
             col1, col2 = st.columns(2)
@@ -121,9 +121,9 @@ def render_ai_training_tab():
                 # Single iteration option
                 st.markdown("### Run Single Iteration")
                 theo_iteration_number = st.number_input(
-                    "Iteration Number (1-5)", 
+                    "Iteration Number (1-10)", 
                     min_value=1, 
-                    max_value=5, 
+                    max_value=10, 
                     value=1,
                     key="theoretical_iteration"
                 )
@@ -151,7 +151,7 @@ def render_ai_training_tab():
             with col2:
                 # All iterations option
                 st.markdown("### Run All Theoretical Iterations")
-                st.warning("This will run all 5 theoretical training iterations and may take some time.")
+                st.warning("This will run all 10 theoretical training iterations and may take some time.")
                 
                 if st.button("Run All Theoretical Iterations", use_container_width=True, key="run_all_theoretical"):
                     # Create progress display
@@ -265,7 +265,7 @@ def render_ai_training_tab():
             
             # Load all results for iteration comparison
             all_results = []
-            for i in range(1, 16):  # Assuming max 15 iterations
+            for i in range(1, 21):  # Supporting max 20 iterations
                 result = training_runner.load_iteration_results(i)
                 if result.get("success", False):
                     all_results.append(result)
@@ -351,7 +351,7 @@ def render_ai_training_tab():
         iteration_number = st.number_input(
             "Select Iteration", 
             min_value=1, 
-            max_value=15, 
+            max_value=20, 
             value=1,
             key="iteration_selector"
         )
