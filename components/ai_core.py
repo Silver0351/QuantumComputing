@@ -583,6 +583,7 @@ The platform specializes in these key areas:
 - Matrix transposition between domains
 - Logarithmic quantum gravity models
 - Binary/Morse hash encoding methods
+- Fractal calculus with serial-parallel processing
 - Harmonic mathematical principles
 
 Your responses should include specific technical details and always emphasize mathematical principles where relevant.
@@ -1197,7 +1198,7 @@ Your responses should include specific technical details and always emphasize ma
             else:
                 # Fallback if no topics were discussed
                 all_topics = ["tesla_patterns", "nodvar_framework", "matrix_concepts", 
-                             "quantum_concepts", "mathematical_concepts", "binary_concepts"]
+                             "quantum_concepts", "mathematical_concepts", "binary_concepts", "fractal_calculus"]
                 training_topics = random.sample(all_topics, random.randint(1, 3))
                 primary_topic = training_topics[0]
             
