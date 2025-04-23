@@ -36,6 +36,7 @@ def render_ai_expert_assistant():
     • Quantum-inspired computational models
     • Matrix transposition and domain mapping
     • Binary and morse encoding methods
+    • Fractal calculus with N·O·D·V·A·R notation
     """)
     
     # Initialize training metrics in session state (but don't display them)
