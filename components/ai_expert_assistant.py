@@ -268,6 +268,14 @@ def render_ai_expert_assistant():
                 
         except Exception as e:
             print(f"Error recording interaction in learning log: {e}")
+            
+        # Record the interaction in the session learning system
+        try:
+            from components.session_learning import get_session_learning
+            session_learning = get_session_learning()
+            session_learning.add_interaction(user_question, response)
+        except Exception as e:
+            print(f"Error recording interaction in session learning: {e}")
         
         # Add to conversation history
         if 'expert_conversation_history' not in st.session_state:
