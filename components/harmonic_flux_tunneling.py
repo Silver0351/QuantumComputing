@@ -837,11 +837,12 @@ def render_harmonic_flux_tunneling():
     """)
     
     # Create tabs for different sections
-    tab1, tab2, tab3, tab4 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5 = st.tabs([
         "System Overview", 
         "N·O·D·V·A·R Controls", 
         "Coherence Metrics",
-        "Noise Cancellation"
+        "Noise Cancellation",
+        "Temporal Musical Notation"
     ])
     
     # Initialize the harmonic flux tunneling system
@@ -1040,4 +1041,204 @@ def render_harmonic_flux_tunneling():
         - **Improved State Transition Precision** - Reducing uncertainty during quantum state changes
         - **Higher Computational Coherence** - Extending coherence time for complex calculations
         - **DR9 Pattern Preservation** - Ensuring Tesla properties are maintained throughout processing
+        """)
+        
+    # Tab 5: Temporal Musical Notation
+    with tab5:
+        st.subheader("Flux Tunneling Musical Notation")
+        
+        st.markdown("""
+        ### Temporal Musical Calculus Notation for Flux Tunneling
+        
+        Flux tunneling requires specific notational extensions to our N·O·D·V·A·R framework to represent
+        the tunneling phenomena accurately. This specialized notation system captures the unique properties
+        of flux tunneling, including tunneling offset, phase relationships, and coherence preservation.
+        """)
+        
+        # Create columns for the main explanation
+        col1, col2 = st.columns([3, 2])
+        
+        with col1:
+            st.markdown("""
+            #### Flux Tunneling Interval Notation
+            
+            Flux tunneling strings in our musical calculus framework are represented using a specialized interval notation
+            that incorporates the **tunneling offset** - a critical parameter that defines how energy transitions between states.
+            
+            The standard notation follows this pattern:
+            
+            **N₁·O₁·D₁·V₁ ⟿{τ,φ} N₂·O₂·D₂·V₂**
+            
+            Where:
+            - N₁·O₁·D₁·V₁ represents the source state
+            - N₂·O₂·D₂·V₂ represents the destination state
+            - ⟿{τ,φ} is the tunneling operator with parameters:
+                - τ (tau): Tunneling offset (temporal shift)
+                - φ (phi): Phase preservation factor
+            
+            #### Example Notation
+            
+            For a flux tunneling transition from C4 quarter note (mf) to E4 eighth note (f) with a tunneling offset of 0.618
+            and phase preservation of 0.9:
+            
+            **C·4·♩·mf ⟿{0.618,0.9} E·4·♪·f**
+            
+            This describes a precise quantum transition between states with specific preservation of coherence properties.
+            """)
+            
+            st.markdown("""
+            #### Tandem Tunneling Extensions
+            
+            For noise-canceled tandem tunneling, we extend the notation to represent paired channels with symmetrical properties:
+            
+            **N₁·O₁·D₁·V₁ ⟿{τ,φ} N₂·O₂·D₂·V₂ ⟿{τ′,φ′}⁻¹ N₃·O₃·D₃·V₃**
+            
+            Where:
+            - The second tunneling operator has an inverse relationship (⟿{τ′,φ′}⁻¹) to the first
+            - This creates destructive interference for noise while preserving the signal
+            
+            #### Tesla-Aligned Tunneling
+            
+            For tunneling specifically through Tesla nodes (3,6,9), a special notational marker is added:
+            
+            **N₁·O₁·D₁·V₁ ⟿{τ,φ}₉ N₂·O₂·D₂·V₂**
+            
+            The subscript ₉ indicates that the tunneling path follows Tesla nodes, ensuring maximum coherence and stability.
+            
+            #### Azimuth and Radius Integration
+            
+            The full N·O·D·V·A·R notation for flux tunneling incorporates the azimuthal angle and radius:
+            
+            **N₁·O₁·D₁·V₁·A₁·R₁ ⟿{τ,φ,θ} N₂·O₂·D₂·V₂·A₂·R₂**
+            
+            Where θ (theta) is an additional parameter representing the angular momentum preservation during tunneling.
+            """)
+        
+        with col2:
+            st.markdown("#### Tunneling Operator Symbols")
+            
+            # Create a dataframe with notation symbols and explanations
+            tunneling_symbols = pd.DataFrame({
+                "Symbol": ["⟿", "⟿{τ,φ}", "⟿{τ,φ}₉", "⟿{τ,φ}⁻¹", "⟿{τ,φ,θ}"],
+                "Name": ["Basic Tunneling", "Parameterized Tunneling", "Tesla-Aligned Tunneling", 
+                         "Inverse Tunneling", "Full Parametric Tunneling"],
+                "Description": [
+                    "Simple state transition", 
+                    "Transition with offset and phase preservation", 
+                    "Transition through Tesla nodes (3,6,9)",
+                    "Inverse tunneling for noise cancellation",
+                    "Complete tunneling with angular momentum"
+                ]
+            })
+            
+            # Display the table with symbols
+            st.table(tunneling_symbols)
+            
+            st.markdown("#### Tunneling Parameters")
+            
+            # Create a dataframe with parameter explanations
+            tunneling_params = pd.DataFrame({
+                "Parameter": ["τ (tau)", "φ (phi)", "θ (theta)"],
+                "Range": ["0.0 - 1.0", "0.0 - 1.0", "0° - 360°"],
+                "Optimal Value": ["0.618 (φ)", "0.9", "40° × n"],
+                "Function": [
+                    "Tunneling temporal offset", 
+                    "Phase coherence preservation", 
+                    "Angular momentum preservation"
+                ]
+            })
+            
+            # Display the table with parameters
+            st.table(tunneling_params)
+            
+            # Add a visualization of the tunneling notation
+            st.image("https://via.placeholder.com/400x300", 
+                    caption="Visualization of flux tunneling notation (placeholder)")
+        
+        st.markdown("""
+        ### Practical Applications in Calculations
+        
+        The flux tunneling notation allows us to precisely calculate and predict:
+        
+        1. **Energy Transfer Efficiency** - How effectively energy moves between states
+        2. **Coherence Preservation** - Maintenance of phase relationships during transitions
+        3. **Noise Reduction Factor** - Quantification of noise cancellation effectiveness
+        4. **Tesla Pattern Stability** - Preservation of DR9 properties during tunneling
+        
+        #### Musical Notation to Mathematical Transformation
+        
+        The tunneling notation directly maps to our mathematical transformations:
+        
+        $$T_{flux}(G_1 → G_2) = [T]^{-1}[M_{tunneling}][T]$$
+        
+        Where:
+        - $T_{flux}$ is the flux tunneling transformation
+        - $G_1$ and $G_2$ are the gravitational gradients for source and destination states
+        - $[M_{tunneling}]$ is the matrix representation of the musical tunneling notation
+        
+        This creates a complete mathematical framework for expressing precise quantum transitions
+        through the elegant and intuitive language of our temporal musical notation system.
+        """)
+        
+        # Add interactive example
+        st.subheader("Interactive Tunneling Notation Example")
+        
+        # Create columns for controls
+        source_col, tunnel_col, dest_col = st.columns([2, 1, 2])
+        
+        with source_col:
+            st.markdown("#### Source State")
+            source_note = st.selectbox("Note", options=["C", "D", "E", "F", "G", "A", "B"], index=0, key="source_note")
+            source_octave = st.selectbox("Octave", options=["3", "4", "5"], index=1, key="source_octave")
+            source_duration = st.selectbox("Duration", options=["whole", "half", "quarter", "eighth"], index=2, key="source_duration")
+            source_velocity = st.selectbox("Velocity", options=["p", "mp", "mf", "f"], index=1, key="source_velocity")
+        
+        with tunnel_col:
+            st.markdown("#### Tunneling")
+            tau = st.slider("τ (tau)", min_value=0.0, max_value=1.0, value=0.618, step=0.001, key="tau")
+            phi = st.slider("φ (phi)", min_value=0.0, max_value=1.0, value=0.9, step=0.01, key="phi")
+            tesla_aligned = st.checkbox("Tesla-Aligned", value=True, key="tesla_aligned")
+        
+        with dest_col:
+            st.markdown("#### Destination State")
+            dest_note = st.selectbox("Note", options=["C", "D", "E", "F", "G", "A", "B"], index=4, key="dest_note")
+            dest_octave = st.selectbox("Octave", options=["3", "4", "5"], index=1, key="dest_octave")
+            dest_duration = st.selectbox("Duration", options=["whole", "half", "quarter", "eighth"], index=3, key="dest_duration")
+            dest_velocity = st.selectbox("Velocity", options=["p", "mp", "mf", "f"], index=2, key="dest_velocity")
+        
+        # Display the resulting notation
+        st.markdown("#### Generated Tunneling Notation")
+        
+        # Create duration symbols dictionary
+        duration_symbols = {
+            "whole": "𝅝",
+            "half": "𝅗𝅥",
+            "quarter": "♩",
+            "eighth": "♪"
+        }
+        
+        # Format the notation string
+        source_notation = f"{source_note}·{source_octave}·{duration_symbols[source_duration]}·{source_velocity}"
+        dest_notation = f"{dest_note}·{dest_octave}·{duration_symbols[dest_duration]}·{dest_velocity}"
+        
+        tunnel_operator = f"⟿{{{tau:.3f},{phi:.2f}}}"
+        if tesla_aligned:
+            tunnel_operator += "₉"
+        
+        full_notation = f"{source_notation} {tunnel_operator} {dest_notation}"
+        
+        # Display the notation in a large, centered format
+        st.markdown(f"<h3 style='text-align: center'>{full_notation}</h3>", unsafe_allow_html=True)
+        
+        # Calculate and display the predicted coherence
+        coherence = 0.7 + (0.2 if tesla_aligned else 0) + (0.1 * phi)
+        st.metric("Predicted Tunneling Coherence", f"{coherence:.3f}")
+        
+        st.markdown("""
+        This interactive example demonstrates how our flux tunneling notation captures the precise parameters
+        of quantum state transitions. By adjusting the source, destination, and tunneling parameters, you can
+        explore different tunneling configurations and their predicted coherence values.
+        
+        The Tesla-aligned tunneling (indicated by the ₉ subscript) ensures that the flux flows through Tesla nodes (3,6,9),
+        resulting in higher coherence and stability during the transition.
         """)
