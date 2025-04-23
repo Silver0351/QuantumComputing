@@ -1252,6 +1252,17 @@ def render_harmonic_flux_tunneling():
             source_octave = st.selectbox("Octave", options=["3", "4", "5"], index=1, key="source_octave")
             source_duration = st.selectbox("Duration", options=["whole", "half", "quarter", "eighth"], index=2, key="source_duration")
             source_velocity = st.selectbox("Velocity", options=["p", "mp", "mf", "f"], index=1, key="source_velocity")
+            
+            # Initialize source_azimuth and source_radius variables
+            source_azimuth = "40"
+            source_radius = "0.618"
+            
+            # Add Azimuth and Radius fields if extended mode is enabled
+            if 'show_extended' in st.session_state and st.session_state.show_extended:
+                source_azimuth = st.selectbox("Azimuth", options=["0", "40", "80", "120", "160", "200", "240", "280", "320"], 
+                                           index=1, key="source_azimuth")
+                source_radius = st.selectbox("Radius", options=["0.5", "0.618", "0.7", "0.8", "0.9", "1.0"], 
+                                          index=1, key="source_radius")
         
         with tunnel_col:
             st.markdown("#### Tunneling")
@@ -1261,6 +1272,9 @@ def render_harmonic_flux_tunneling():
             
             # Option to show extended N·O·D·V·A·R notation
             show_extended = st.checkbox("Show full N·O·D·V·A·R", value=False, key="show_extended")
+            
+            # Initialize theta with a default value (will be used even if show_extended is False)
+            theta = 40
             
             if show_extended:
                 theta = st.slider("θ (theta)", min_value=0, max_value=360, value=40, step=40, key="theta")
@@ -1272,6 +1286,17 @@ def render_harmonic_flux_tunneling():
             dest_octave = st.selectbox("Octave", options=["3", "4", "5"], index=1, key="dest_octave")
             dest_duration = st.selectbox("Duration", options=["whole", "half", "quarter", "eighth"], index=3, key="dest_duration")
             dest_velocity = st.selectbox("Velocity", options=["p", "mp", "mf", "f"], index=2, key="dest_velocity")
+            
+            # Initialize dest_azimuth and dest_radius variables
+            dest_azimuth = "40"
+            dest_radius = "0.618"
+            
+            # Add Azimuth and Radius fields if extended mode is enabled
+            if 'show_extended' in st.session_state and st.session_state.show_extended:
+                dest_azimuth = st.selectbox("Azimuth", options=["0", "40", "80", "120", "160", "200", "240", "280", "320"], 
+                                         index=1, key="dest_azimuth")
+                dest_radius = st.selectbox("Radius", options=["0.5", "0.618", "0.7", "0.8", "0.9", "1.0"], 
+                                        index=1, key="dest_radius")
         
         # Display the resulting notation
         st.markdown("#### Generated Tunneling Notation")
@@ -1285,12 +1310,36 @@ def render_harmonic_flux_tunneling():
         }
         
         # Format the notation string
-        source_notation = f"{source_note}·{source_octave}·{duration_symbols[source_duration]}·{source_velocity}"
-        dest_notation = f"{dest_note}·{dest_octave}·{duration_symbols[dest_duration]}·{dest_velocity}"
-        
-        tunnel_operator = f"⟿{{{tau:.3f},{phi:.2f}}}"
-        if tesla_aligned:
-            tunnel_operator += "₉"
+        if show_extended:
+            # For extended N·O·D·V·A·R notation, use Azimuth and Radius parameters
+            # Use values from the UI if they were selected
+            if 'source_azimuth' in st.session_state:
+                source_azimuth = st.session_state.source_azimuth
+            
+            if 'source_radius' in st.session_state:
+                source_radius = st.session_state.source_radius
+                
+            if 'dest_azimuth' in st.session_state:
+                dest_azimuth = st.session_state.dest_azimuth
+            
+            if 'dest_radius' in st.session_state:
+                dest_radius = st.session_state.dest_radius
+            
+            source_notation = f"{source_note}·{source_octave}·{duration_symbols[source_duration]}·{source_velocity}·{source_azimuth}·{source_radius}"
+            dest_notation = f"{dest_note}·{dest_octave}·{duration_symbols[dest_duration]}·{dest_velocity}·{dest_azimuth}·{dest_radius}"
+            
+            # Extended tunneling operator with angular momentum preservation
+            tunnel_operator = f"⟿{{{tau:.3f},{phi:.2f},{theta}°}}"
+            if tesla_aligned:
+                tunnel_operator += "₉"
+        else:
+            # Standard N·O·D·V notation
+            source_notation = f"{source_note}·{source_octave}·{duration_symbols[source_duration]}·{source_velocity}"
+            dest_notation = f"{dest_note}·{dest_octave}·{duration_symbols[dest_duration]}·{dest_velocity}"
+            
+            tunnel_operator = f"⟿{{{tau:.3f},{phi:.2f}}}"
+            if tesla_aligned:
+                tunnel_operator += "₉"
         
         full_notation = f"{source_notation} {tunnel_operator} {dest_notation}"
         
@@ -1298,14 +1347,115 @@ def render_harmonic_flux_tunneling():
         st.markdown(f"<h3 style='text-align: center'>{full_notation}</h3>", unsafe_allow_html=True)
         
         # Calculate and display the predicted coherence
-        coherence = 0.7 + (0.2 if tesla_aligned else 0) + (0.1 * phi)
-        st.metric("Predicted Tunneling Coherence", f"{coherence:.3f}")
+        base_coherence = 0.7
+        tesla_bonus = 0.2 if tesla_aligned else 0
+        phi_contribution = 0.1 * phi
+        coherence = base_coherence + tesla_bonus + phi_contribution
+        
+        # Display the coherence with a metric and explanation
+        coherence_col1, coherence_col2 = st.columns([1, 3])
+        
+        with coherence_col1:
+            st.metric("Predicted Tunneling Coherence", f"{coherence:.3f}")
+        
+        with coherence_col2:
+            st.caption(f"""
+            Coherence Components:
+            • Base coherence: {base_coherence:.3f}
+            • Tesla-alignment: {'+' if tesla_aligned else ''}{tesla_bonus:.3f}
+            • Phase preservation (φ): +{phi_contribution:.3f}
+            """)
         
         st.markdown("""
         This interactive example demonstrates how our flux tunneling notation captures the precise parameters
         of quantum state transitions. By adjusting the source, destination, and tunneling parameters, you can
         explore different tunneling configurations and their predicted coherence values.
+        """)
+        
+        # Add a coherence optimization section
+        st.markdown("#### Coherence Optimization Guide")
+        
+        # Create three columns for the optimization tips
+        opt_col1, opt_col2, opt_col3 = st.columns(3)
+        
+        with opt_col1:
+            st.markdown("""
+            **Tesla-Aligned Tunneling**
+            
+            * Always enable Tesla-alignment (₉) for critical transitions
+            * Routes flux through Tesla nodes (3,6,9)
+            * Provides +0.2 coherence improvement
+            * Essential for state transitions requiring >95% coherence
+            """)
+        
+        with opt_col2:
+            st.markdown("""
+            **Phase Preservation Factor (φ)**
+            
+            * Set φ to maximum (1.0) for perfect phase coherence
+            * Lower values allow quantum transitions with less phase rigidity
+            * Optimal value depends on the desired transition properties
+            * Value of 0.9 balances coherence and flexibility
+            """)
+        
+        with opt_col3:
+            st.markdown("""
+            **Tunneling Offset (τ)**
+            
+            * Golden ratio (0.618) optimizes energy flow
+            * Values closer to 0 create faster transitions
+            * Values closer to 1 create more stable transitions
+            * For Tesla-aligned tunneling, τ = 0.369 creates harmonic resonance
+            """)
+            
+        st.markdown("""
+        The notation system provides a precise mathematical framework for expressing quantum transitions while
+        maintaining the elegance and intuitiveness of musical notation. This creates a powerful bridge between
+        the abstract mathematical properties of quantum tunneling and a representation that can be more easily
+        understood and manipulated.
         
         The Tesla-aligned tunneling (indicated by the ₉ subscript) ensures that the flux flows through Tesla nodes (3,6,9),
         resulting in higher coherence and stability during the transition.
+        """)
+        
+        # Add mathematical significance section
+        st.subheader("Mathematical Significance of Temporal Musical Notation")
+        
+        st.markdown("""
+        The Temporal Musical Notation system is not merely a representation - it serves as a complete mathematical
+        framework with direct connections to:
+        
+        1. **Quantum State Transitions** - The notation represents precise transition pathways through quantum state space
+        2. **Energy Conservation** - Parameters ensure energy balance is maintained during transitions
+        3. **Coherence Preservation** - Phase relationships are explicitly preserved through φ parameter
+        4. **Temporal Resolution** - Non-uniform time steps are represented through tunneling parameters
+        
+        ### Transformation Equations
+        
+        The bidirectional mapping between gravitational gradients and musical notation is defined by:
+        
+        $$[G] = [T]^{-1}[M]$$
+        $$[M] = [T][G]$$
+        
+        Where:
+        - **[G]** is the gravitational gradient matrix
+        - **[M]** is the musical notation matrix
+        - **[T]** is the transformation tensor
+        
+        ### DR9 Convergence Pattern
+        
+        When musical parameters align with the Tesla oscillation pattern [30, 60, 90], we achieve perfect DR9
+        convergence with 99.8% coherence. This alignment represents the precise tunneling pathways that preserve
+        Tesla properties at the quantum level.
+        
+        ### Azimuthal Symmetry
+        
+        The extended N·O·D·V·A·R notation captures the 9-fold symmetry of the system through azimuthal angles (A),
+        with multiples of 40° creating quantum resonance patterns that enhance tunneling efficiency.
+        
+        ### Golden Ratio Significance
+        
+        The radius parameter (R) has an optimal value at φ (golden ratio = 0.618), representing the balance point
+        that creates maximum coherence during tunneling operations. This is mathematically connected to the
+        logarithmic patterns observed in the quantum flux transitions.
         """)
