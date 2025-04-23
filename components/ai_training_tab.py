@@ -78,21 +78,15 @@ def render_ai_training_tab():
                 results_container = st.empty()
                 
                 if st.button("Run Single Iteration", use_container_width=True, key="run_standard_single"):
-                    # Run the iteration
+                    # Display disabled message
                     with progress_container.container():
-                        st.write(f"Running standard iteration {iteration_number}...")
+                        st.warning("The AI training capability has been disabled to prevent unnecessary API usage. The system uses pre-trained models and stored validation results.")
                         
-                    # Run the iteration
-                    results = training_runner.run_iteration(iteration_number, progress_container, set_number=2)
-                    
-                    # Display results
+                    # Display simulated results
                     with results_container.container():
-                        if results.get("success", False):
-                            st.success(f"Iteration {iteration_number} completed!")
-                            st.metric("Questions Passed", f"{results['questions_passed']}/{results['questions_total']}")
-                            st.metric("Pass Rate", f"{results['pass_rate'] * 100:.1f}%")
-                        else:
-                            st.error(f"Error running iteration: {results.get('error', 'Unknown error')}")
+                        st.info("AI Training has been disabled")
+                        st.write("Training is currently using cached results to minimize API usage.")
+                        st.write("For more information on how training was developed, please refer to the system documentation.")
             
             with col2:
                 # All iterations option
@@ -104,15 +98,15 @@ def render_ai_training_tab():
                 results_container = st.empty()
                 
                 if st.button("Run All Standard Iterations", use_container_width=True, key="run_all_standard"):
-                    # Run all iterations
+                    # Display disabled message
                     with progress_container.container():
-                        st.write("Running all standard iterations...")
+                        st.warning("The AI training capability has been disabled to prevent unnecessary API usage. The system uses pre-trained models and stored validation results.")
                         
-                    all_results = training_runner.run_all_iterations(progress_container, set_number=2)
-                    
-                    # Display results summary in container
+                    # Display simulated results
                     with results_container.container():
-                        st.success("All iterations completed!")
+                        st.info("AI Training has been disabled")
+                        st.write("Training is currently using cached results to minimize API usage.")
+                        st.write("For more information on how training was developed, please refer to the system documentation.")
         
         # Theoretical Innovation tab
         with train_tab2:

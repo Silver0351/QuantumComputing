@@ -579,8 +579,9 @@ def main():
             if st.sidebar.button("🔍 XAI Pattern Analysis", key="nav_xai", use_container_width=True):
                 st.session_state.active_tab = "XAI Pattern Analysis"
                 
-            if st.sidebar.button("🔄 AI Training", key="nav_ai_training_tab", use_container_width=True):
-                st.session_state.active_tab = "AI Training"
+            # AI Training disabled in deployed version to prevent API usage
+            # if st.sidebar.button("🔄 AI Training", key="nav_ai_training_tab", use_container_width=True):
+            #     st.session_state.active_tab = "AI Training"
         
         # Version information and credits
         st.sidebar.markdown("---")
