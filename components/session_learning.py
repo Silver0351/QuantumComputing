@@ -55,7 +55,8 @@ class SessionLearning:
             "flux_tunneling_calculus",
             "noise_canceled_tandem_tunneling", 
             "harmonic_flux_tunneling",
-            "apollonian_gasket_pattern"
+            "apollonian_gasket_pattern",
+            "fractal_calculus"
         ]
         
         # Initialize understanding for each key topic
