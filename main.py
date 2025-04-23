@@ -574,9 +574,7 @@ def main():
                 st.session_state.active_tab = "Quantum Logarithmic Harmonic Logging"
                 
         with st.sidebar.expander("AI & Integration", expanded=False):
-            if st.sidebar.button("🎓 Quantum Tutor", key="nav_quantum_tutor", use_container_width=True):
-                st.session_state.active_tab = "Quantum Tutor"
-                
+            # Quantum Tutor moved to main navigation bar
             if st.sidebar.button("🎵 Polyphonic Calculus Bridge", key="nav_polyphonic", use_container_width=True):
                 st.session_state.active_tab = "Polyphonic Calculus Bridge"
                 
