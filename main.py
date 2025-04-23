@@ -454,6 +454,9 @@ def main():
             if st.sidebar.button("🌐 Harmonic Gravitational Symphony", key="nav_harmonic_grav", use_container_width=True):
                 st.session_state.active_tab = "Harmonic Gravitational Symphony"
                 
+            if st.sidebar.button("🔄 Harmonic Flux Tunneling", key="nav_harmonic_flux", use_container_width=True):
+                st.session_state.active_tab = "Harmonic Flux Tunneling"
+                
             if st.sidebar.button("🎼 Color of Sound", key="nav_color_sound", use_container_width=True):
                 st.session_state.active_tab = "Color of Sound"
                 
