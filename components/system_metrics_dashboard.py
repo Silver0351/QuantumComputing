@@ -149,6 +149,24 @@ METRICS_CATEGORIES = {
         "Tesla Node Interaction Efficiency",
         "Harmonic-Gravitational Ratio Balance",
         "Musical Notation Conversion Fidelity"
+    ],
+    "Harmonic Flux Tunneling Metrics": [
+        "Flux Field Gradient Optimization",
+        "Harmonic Channel Formation Efficiency",
+        "Musical Notation Modulation Fidelity",
+        "Coherence Enhancement Factor",
+        "Information Density Optimization",
+        "Error Correction Capability",
+        "Transport Energy Efficiency"
+    ],
+    "Noise-Canceled Tandem Tunneling Metrics": [
+        "Noise Reduction Capability",
+        "Signal Integrity Preservation",
+        "Adaptive Response Performance",
+        "Channel Separation Optimization",
+        "Phase Inversion Accuracy",
+        "Tandem Transport Synchronization",
+        "Information Preservation Rate"
     ]
 }
 
@@ -276,7 +294,25 @@ BASELINE_METRICS = {
     "Boundary Crossing Detection Rate": 91.8,
     "Tesla Node Interaction Efficiency": 96.7,
     "Harmonic-Gravitational Ratio Balance": 94.5,
-    "Musical Notation Conversion Fidelity": 99.2
+    "Musical Notation Conversion Fidelity": 99.2,
+    
+    # Harmonic Flux Tunneling Metrics
+    "Flux Field Gradient Optimization": 68.4,
+    "Harmonic Channel Formation Efficiency": 72.5,
+    "Musical Notation Modulation Fidelity": 78.9,
+    "Coherence Enhancement Factor": 82.3,
+    "Information Density Optimization": 67.2,
+    "Error Correction Capability": 65.7,
+    "Transport Energy Efficiency": 58.9,
+    
+    # Noise-Canceled Tandem Tunneling Metrics
+    "Noise Reduction Capability": 64.3,
+    "Signal Integrity Preservation": 71.8,
+    "Adaptive Response Performance": 68.5,
+    "Channel Separation Optimization": 59.7,
+    "Phase Inversion Accuracy": 82.4,
+    "Tandem Transport Synchronization": 74.2,
+    "Information Preservation Rate": 76.8
 }
 
 # Digital Root 9 Alignment with WOW Signal metrics
