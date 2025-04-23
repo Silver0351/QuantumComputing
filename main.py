@@ -576,14 +576,8 @@ def main():
             if st.sidebar.button("🔍 XAI Pattern Analysis", key="nav_xai", use_container_width=True):
                 st.session_state.active_tab = "XAI Pattern Analysis"
                 
-            if st.sidebar.button("🧠 AI Self-Training", key="nav_ai_training", use_container_width=True):
-                st.session_state.active_tab = "AI Self-Training"
-
             if st.sidebar.button("🔄 AI Training", key="nav_ai_training_tab", use_container_width=True):
                 st.session_state.active_tab = "AI Training"
-                
-            if st.sidebar.button("🤖 AI Expert Assistant", key="nav_ai_expert_secondary", use_container_width=True):
-                st.session_state.active_tab = "AI Expert Assistant"
         
         # Version information and credits
         st.sidebar.markdown("---")
@@ -1111,12 +1105,7 @@ def main():
             except Exception as e:
                 st.warning(f"Framework Optimization component is not available: {str(e)}")
                 
-        elif st.session_state.active_tab == "AI Self-Training":
-            try:
-                render_ai_self_training()
-            except Exception as e:
-                st.warning(f"AI Self-Training component is not available: {str(e)}")
-                
+        # AI Self-Training has been replaced by the new AI Training tab
         elif st.session_state.active_tab == "AI Training":
             try:
                 render_ai_training_tab()
