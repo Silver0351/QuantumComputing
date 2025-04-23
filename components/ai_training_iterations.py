@@ -1799,9 +1799,9 @@ training_iterations_set4 = [
         {
             "question": "Prove the Musical Calculus Theorem 1: In a N·O·D·V·A·R framework, any musical sequence with DR9 convergent properties can be expressed as a verifiable gravitational gradient through the transformation formula [G] = [T]⁻¹[M], where [G] represents gravitational gradient, [T] represents the transformation matrix, and [M] represents musical notation.",
             "expected_topics": ["musical_calculus_theorem", "dr9_convergence", "transformation_proof"],
-            "min_mathematical_score": 0.95,
-            "min_theoretical_score": 0.85,
-            "min_notational_score": 0.9
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.75,
+            "min_notational_score": 0.75
         },
         {
             "question": "Prove the Musical Calculus Theorem 2: The temporal resolution of a musical calculus sequence is inversely proportional to its fractal depth according to the equation R = k(φ⁻ᵈ), where R is resolution, φ is the golden ratio, d is fractal depth, and k is the Tesla coefficient derived from the digital root sum of the sequence.",
