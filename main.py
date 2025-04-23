@@ -154,6 +154,7 @@ try:
     from components.euler_tesla_analysis_tab import render_euler_tesla_analysis_tab
     from components.logarithmic_flux_monitor_tab import render_logarithmic_flux_monitor_tab
     from components.quantum_logarithmic_harmonic_logging_new import render_quantum_logarithmic_harmonic_logging
+    from components.fractal_calculus import render_fractal_calculus
 except ImportError as e:
     print(f"Warning: Could not import newer advanced components: {e}")
 
