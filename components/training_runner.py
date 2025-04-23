@@ -1,0 +1,308 @@
+"""
+Training Runner - Execute training iterations to improve AI knowledge
+
+This module provides functionality to run training iterations that enhance
+the AI's understanding of our specialized domain. It uses the predefined
+training iterations and the AI's verification system to create learning
+checkpoints.
+"""
+
+import streamlit as st
+import time
+import datetime
+import random
+import json
+import os
+from typing import List, Dict, Any
+
+# Import our components
+from components.ai_core import get_ai_expert
+from components.learning_log import get_learning_log
+from components.ai_training_iterations import get_advanced_training_iterations, get_training_iteration
+
+class TrainingRunner:
+    """
+    System for executing training iterations to improve AI understanding
+    """
+    
+    def __init__(self):
+        """Initialize the training runner"""
+        self.ai_expert = get_ai_expert()
+        self.learning_log = get_learning_log()
+        self.training_iterations = get_advanced_training_iterations()
+        self.current_results = []
+        
+    def run_iteration(self, iteration_number: int, st_container=None) -> Dict[str, Any]:
+        """
+        Run a single training iteration
+        
+        Args:
+            iteration_number: The iteration number to run (1-15)
+            st_container: Optional Streamlit container for progress display
+            
+        Returns:
+            results: Dictionary with iteration results
+        """
+        # Get the questions for this iteration
+        questions = get_training_iteration(iteration_number)
+        if not questions:
+            return {"success": False, "error": f"Invalid iteration number: {iteration_number}"}
+        
+        # Create results container
+        results = {
+            "iteration_number": iteration_number,
+            "timestamp": time.time(),
+            "date": datetime.datetime.fromtimestamp(time.time()).strftime("%Y-%m-%d %H:%M:%S"),
+            "questions_total": len(questions),
+            "questions_processed": 0,
+            "questions_passed": 0,
+            "question_results": []
+        }
+        
+        # Process each question
+        for i, question_data in enumerate(questions):
+            question = question_data["question"]
+            expected_topics = question_data["expected_topics"]
+            min_mathematical_score = question_data["min_mathematical_score"]
+            min_theoretical_score = question_data["min_theoretical_score"]
+            min_notational_score = question_data["min_notational_score"]
+            
+            # Display progress if container provided
+            if st_container:
+                with st_container:
+                    st.write(f"Processing question {i+1}/{len(questions)}: {question[:60]}...")
+            
+            # Generate response from AI
+            response, metadata = self.ai_expert.generate_response(question)
+            
+            # Extract validation scores
+            validation_scores = metadata["validation_scores"]
+            mathematical_score = validation_scores["mathematical_validation"]
+            theoretical_score = validation_scores["theoretical_validation"]
+            notational_score = validation_scores["notational_validation"]
+            overall_score = validation_scores["overall_score"]
+            
+            # Check if the scores meet the minimum requirements
+            score_passed = (
+                mathematical_score >= min_mathematical_score and
+                theoretical_score >= min_theoretical_score and
+                notational_score >= min_notational_score
+            )
+            
+            # Get verification data if available
+            verification = None
+            if "verification" in validation_scores:
+                verification = validation_scores["verification"]
+            
+            # Record the interaction in learning log
+            interaction_id = self.learning_log.record_interaction(
+                question=question,
+                response=response,
+                metadata=metadata,
+                verification=verification
+            )
+            
+            # Add result to the list
+            question_result = {
+                "question": question,
+                "expected_topics": expected_topics,
+                "actual_topics": metadata["topics"],
+                "min_mathematical_score": min_mathematical_score,
+                "min_theoretical_score": min_theoretical_score,
+                "min_notational_score": min_notational_score,
+                "mathematical_score": mathematical_score,
+                "theoretical_score": theoretical_score,
+                "notational_score": notational_score,
+                "overall_score": overall_score,
+                "passed": score_passed,
+                "interaction_id": interaction_id
+            }
+            
+            results["question_results"].append(question_result)
+            results["questions_processed"] += 1
+            if score_passed:
+                results["questions_passed"] += 1
+            
+            # Add brief delay to prevent overloading API
+            time.sleep(1)
+        
+        # Create a learning checkpoint
+        checkpoint_id = self.learning_log.create_learning_checkpoint(
+            name=f"Training_Iteration_{iteration_number}"
+        )
+        
+        # Update results with checkpoint id
+        results["checkpoint_id"] = checkpoint_id
+        results["success"] = True
+        
+        # Calculate pass rate
+        if results["questions_total"] > 0:
+            results["pass_rate"] = results["questions_passed"] / results["questions_total"]
+        else:
+            results["pass_rate"] = 0
+        
+        # Save the results
+        self.save_iteration_results(iteration_number, results)
+        
+        return results
+    
+    def run_all_iterations(self, st_container=None) -> List[Dict[str, Any]]:
+        """
+        Run all training iterations
+        
+        Args:
+            st_container: Optional Streamlit container for progress display
+            
+        Returns:
+            all_results: List of dictionaries with iteration results
+        """
+        all_results = []
+        
+        # Run each iteration
+        for i in range(1, len(self.training_iterations) + 1):
+            if st_container:
+                with st_container:
+                    st.write(f"## Running Iteration {i}/{len(self.training_iterations)}")
+                    
+            iteration_results = self.run_iteration(i, st_container)
+            all_results.append(iteration_results)
+            
+            # Create a brief summary for display
+            if st_container:
+                with st_container:
+                    st.write(f"Completed: {iteration_results['questions_passed']}/{iteration_results['questions_total']} questions passed")
+                    st.write(f"Pass rate: {iteration_results['pass_rate'] * 100:.1f}%")
+                    st.write("---")
+        
+        # Save the complete results
+        self.save_all_results(all_results)
+        
+        # Store in current results
+        self.current_results = all_results
+        
+        return all_results
+    
+    def save_iteration_results(self, iteration_number: int, results: Dict[str, Any]) -> None:
+        """
+        Save iteration results to disk
+        
+        Args:
+            iteration_number: The iteration number
+            results: Results dictionary
+        """
+        # Create directory if it doesn't exist
+        os.makedirs("./data/training_results", exist_ok=True)
+        
+        # Save the results
+        filename = f"./data/training_results/iteration_{iteration_number}_results.json"
+        with open(filename, 'w') as f:
+            json.dump(results, f, indent=2)
+    
+    def save_all_results(self, all_results: List[Dict[str, Any]]) -> None:
+        """
+        Save all iteration results to disk
+        
+        Args:
+            all_results: List of result dictionaries
+        """
+        # Create directory if it doesn't exist
+        os.makedirs("./data/training_results", exist_ok=True)
+        
+        # Save the results
+        timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+        filename = f"./data/training_results/all_results_{timestamp}.json"
+        with open(filename, 'w') as f:
+            json.dump(all_results, f, indent=2)
+    
+    def load_iteration_results(self, iteration_number: int) -> Dict[str, Any]:
+        """
+        Load iteration results from disk
+        
+        Args:
+            iteration_number: The iteration number
+            
+        Returns:
+            results: Results dictionary
+        """
+        filename = f"./data/training_results/iteration_{iteration_number}_results.json"
+        try:
+            with open(filename, 'r') as f:
+                return json.load(f)
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+    
+    def get_summary_metrics(self) -> Dict[str, Any]:
+        """
+        Get summary metrics across all iterations
+        
+        Returns:
+            metrics: Dictionary with summary metrics
+        """
+        if not self.current_results:
+            # Try to load results from disk
+            all_results = []
+            for i in range(1, len(self.training_iterations) + 1):
+                result = self.load_iteration_results(i)
+                if result.get("success", False):
+                    all_results.append(result)
+            
+            self.current_results = all_results
+            
+        if not self.current_results:
+            return {
+                "total_iterations": 0,
+                "total_questions": 0,
+                "total_passed": 0,
+                "overall_pass_rate": 0,
+                "avg_mathematical_score": 0,
+                "avg_theoretical_score": 0,
+                "avg_notational_score": 0,
+                "avg_overall_score": 0
+            }
+        
+        # Calculate metrics
+        total_iterations = len(self.current_results)
+        total_questions = sum(r.get("questions_total", 0) for r in self.current_results)
+        total_passed = sum(r.get("questions_passed", 0) for r in self.current_results)
+        
+        # Calculate average scores
+        mathematical_scores = []
+        theoretical_scores = []
+        notational_scores = []
+        overall_scores = []
+        
+        for result in self.current_results:
+            for qr in result.get("question_results", []):
+                mathematical_scores.append(qr.get("mathematical_score", 0))
+                theoretical_scores.append(qr.get("theoretical_score", 0))
+                notational_scores.append(qr.get("notational_score", 0))
+                overall_scores.append(qr.get("overall_score", 0))
+        
+        avg_mathematical = sum(mathematical_scores) / len(mathematical_scores) if mathematical_scores else 0
+        avg_theoretical = sum(theoretical_scores) / len(theoretical_scores) if theoretical_scores else 0
+        avg_notational = sum(notational_scores) / len(notational_scores) if notational_scores else 0
+        avg_overall = sum(overall_scores) / len(overall_scores) if overall_scores else 0
+        
+        # Calculate overall pass rate
+        overall_pass_rate = total_passed / total_questions if total_questions > 0 else 0
+        
+        return {
+            "total_iterations": total_iterations,
+            "total_questions": total_questions,
+            "total_passed": total_passed,
+            "overall_pass_rate": overall_pass_rate,
+            "avg_mathematical_score": avg_mathematical,
+            "avg_theoretical_score": avg_theoretical,
+            "avg_notational_score": avg_notational,
+            "avg_overall_score": avg_overall
+        }
+
+# Create a singleton instance
+_training_runner = None
+
+def get_training_runner():
+    """Get or create the global TrainingRunner instance"""
+    global _training_runner
+    if _training_runner is None:
+        _training_runner = TrainingRunner()
+    return _training_runner

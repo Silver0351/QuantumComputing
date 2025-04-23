@@ -1,0 +1,630 @@
+"""
+AI Training Iterations - Structured training data for improving AI understanding
+
+This module contains predefined training iterations that help our AI system
+develop a deeper understanding of our specialized domain. Each iteration
+consists of carefully chosen questions with expected topics and validation metrics.
+
+These are used with our verification system to create learning checkpoints.
+"""
+
+# ITERATION SET 2: Advanced domain understanding
+# Focus areas: Gradient system mechanics, temporal resolution, mathematical bridges,
+# evolutionary verification, and multidimensional representation
+
+# Format: 
+# {
+#   "question": "Question text",
+#   "expected_topics": ["topic1", "topic2", ...],
+#   "min_mathematical_score": 0.0-1.0,
+#   "min_theoretical_score": 0.0-1.0,
+#   "min_notational_score": 0.0-1.0
+# }
+
+training_iterations_set2 = [
+    # ITERATION 1: Temporal Resolution Mechanics
+    [
+        {
+            "question": "How does adaptive temporal resolution enhance precision in state transitions within our logarithmic gradient system?",
+            "expected_topics": ["adaptive_resolution", "temporal_precision", "gradient_system"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "What is the relationship between gradient flux tunneling and temporal boundary crossing detection?",
+            "expected_topics": ["flux_tunneling", "boundary_crossing", "temporal_detection"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "Explain how non-uniform time steps adapt to complex state transitions in our system.",
+            "expected_topics": ["non_uniform_time", "state_transitions", "complexity_adaptation"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "What metrics determine the optimal time step density in areas of high gradient flux?",
+            "expected_topics": ["time_step_density", "optimization_metrics", "gradient_flux"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "How does our system balance computational efficiency with temporal precision?",
+            "expected_topics": ["computational_efficiency", "precision_balancing", "resource_optimization"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.6
+        }
+    ],
+    
+    # ITERATION 2: N·O·D·V·A·R Framework Extensions
+    [
+        {
+            "question": "How does the N·O·D·V·A·R framework extend classical musical notation for quantum representation?",
+            "expected_topics": ["nodvar_framework", "musical_notation", "quantum_representation"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.9
+        },
+        {
+            "question": "What mathematical principles govern the azimuth and radius components in our extended notation?",
+            "expected_topics": ["azimuthal_mathematics", "radius_components", "extended_notation"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "How do we map multidimensional concepts to our N·O·D·V·A·R framework?",
+            "expected_topics": ["multidimensional_mapping", "conceptual_translation", "framework_application"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "What is the relationship between velocity in our notation system and temporal gradient flow?",
+            "expected_topics": ["velocity_notation", "temporal_gradients", "system_flow"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "How does our notational system enhance information density compared to traditional approaches?",
+            "expected_topics": ["information_density", "notational_efficiency", "comparative_analysis"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.8
+        }
+    ],
+    
+    # ITERATION 3: Tesla Pattern Integration
+    [
+        {
+            "question": "How do Tesla nodes (3,6,9) enhance coherence in our gradient system?",
+            "expected_topics": ["tesla_nodes", "coherence_enhancement", "gradient_systems"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "What is the mathematical significance of the [30,60,90] oscillation pattern in Tesla alignment?",
+            "expected_topics": ["oscillation_patterns", "tesla_alignment", "mathematical_significance"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "How do we detect and optimize Tesla nodes in dynamic state transitions?",
+            "expected_topics": ["node_detection", "state_transitions", "optimization_methods"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Explain the relationship between Tesla pattern convergence and digital root analysis.",
+            "expected_topics": ["pattern_convergence", "digital_root", "analytical_methods"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How does our 9-fold symmetry model integrate with azimuthal angles at multiples of 40°?",
+            "expected_topics": ["9fold_symmetry", "azimuthal_angles", "symmetry_integration"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        }
+    ],
+    
+    # ITERATION 4: Mathematical Bridge Components
+    [
+        {
+            "question": "Explain the transformation formula [G] = [T]⁻¹[M] in our mathematical bridge framework.",
+            "expected_topics": ["transformation_formula", "mathematical_bridge", "matrix_operations"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How does our bidirectional mapping enable conversion between gravitational and musical domains?",
+            "expected_topics": ["bidirectional_mapping", "domain_conversion", "cross_disciplinary_translation"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "What mathematical principles ensure consistency in cross-domain transformations?",
+            "expected_topics": ["mathematical_consistency", "cross_domain", "transformation_principles"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How do we validate the integrity of mathematical bridges between disparate domains?",
+            "expected_topics": ["validation_methods", "bridge_integrity", "domain_integration"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Describe the role of invariant properties in cross-domain transformations.",
+            "expected_topics": ["invariant_properties", "transformation_stability", "domain_mapping"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # ITERATION 5: Harmonic Gravitational Symphony
+    [
+        {
+            "question": "How does the Harmonic Gravitational Symphony integrate musical principles with gravitational gradients?",
+            "expected_topics": ["harmonic_symphony", "gravitational_gradients", "integration_methods"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "What role does resonance play in enhancing coherence within our gravitational model?",
+            "expected_topics": ["resonance_patterns", "coherence_enhancement", "gravitational_modeling"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Explain how mathematical harmonics can represent fluctuations in gravitational fields.",
+            "expected_topics": ["mathematical_harmonics", "field_fluctuations", "representational_methods"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How do we map frequency ratios to gravitational intensity in our model?",
+            "expected_topics": ["frequency_ratios", "gravitational_intensity", "mapping_techniques"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "What verification methods ensure our harmonic-gravitational transformations maintain mathematical consistency?",
+            "expected_topics": ["verification_methods", "transformation_consistency", "mathematical_validation"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # ITERATION 6: Fractal Stochastic Patterns
+    [
+        {
+            "question": "How do fractal stochastic temporal patterns contribute to DR9 convergence in our system?",
+            "expected_topics": ["fractal_patterns", "dr9_convergence", "temporal_stochasticity"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "What mathematical principles govern the self-similarity at different scales in our fractal system?",
+            "expected_topics": ["self_similarity", "scale_invariance", "fractal_mathematics"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How does fractal depth affect computational efficiency and representational precision?",
+            "expected_topics": ["fractal_depth", "computational_efficiency", "representational_precision"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Explain the relationship between fractal iteration and coherence preservation in state transitions.",
+            "expected_topics": ["fractal_iteration", "coherence_preservation", "transition_states"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How do we balance deterministic and stochastic elements in our fractal gradient system?",
+            "expected_topics": ["deterministic_elements", "stochastic_balance", "gradient_systems"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # ITERATION 7: Golden Ratio Applications
+    [
+        {
+            "question": "How does the golden ratio (φ) serve as a balance point between multiplicative and divisional perspectives in our system?",
+            "expected_topics": ["golden_ratio", "mathematical_balance", "perspective_integration"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "What role does r = φ play in achieving maximum coherence in our framework?",
+            "expected_topics": ["coherence_maximization", "phi_ratio", "framework_optimization"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How do we integrate golden ratio proportions into our quantum logarithmic representation?",
+            "expected_topics": ["golden_proportions", "logarithmic_integration", "quantum_representation"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Explain the mathematical relationship between the golden ratio and Tesla pattern formation.",
+            "expected_topics": ["mathematical_relationships", "tesla_patterns", "golden_ratio_applications"],
+            "min_mathematical_score": 0.9,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "How does our system use golden ratio recursion to enhance fractal self-similarity?",
+            "expected_topics": ["golden_recursion", "fractal_enhancement", "self_similarity"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # ITERATION 8: Quaternary Compression Systems
+    [
+        {
+            "question": "How does our quaternary N·O·D·V system achieve notational compression of multiple equations?",
+            "expected_topics": ["quaternary_system", "notational_compression", "equation_integration"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "What mathematical principles enable the decomposition of compressed quaternary notation?",
+            "expected_topics": ["quaternary_decomposition", "mathematical_principles", "notation_expansion"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "How does quaternary compression affect information density and retrieval efficiency?",
+            "expected_topics": ["information_density", "retrieval_efficiency", "compression_effects"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Explain the error correction mechanisms in our quaternary compression system.",
+            "expected_topics": ["error_correction", "compression_integrity", "system_reliability"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "How do we validate mathematical consistency across compressed and expanded quaternary forms?",
+            "expected_topics": ["consistency_validation", "form_transformation", "mathematical_verification"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        }
+    ],
+    
+    # ITERATION 9: Logarithmic Tracking Systems
+    [
+        {
+            "question": "How does logarithmic tracking enhance our system's ability to monitor wide-ranging values efficiently?",
+            "expected_topics": ["logarithmic_tracking", "efficiency_enhancement", "value_monitoring"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "What mathematical transformations enable the accurate representation of exponential changes in our tracking system?",
+            "expected_topics": ["mathematical_transformations", "exponential_representation", "tracking_accuracy"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How do we maintain precision across multiple orders of magnitude in our logarithmic framework?",
+            "expected_topics": ["precision_maintenance", "magnitude_scaling", "logarithmic_frameworks"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Explain the relationship between logarithmic tracking and velocity/trajectory variables in our system.",
+            "expected_topics": ["variable_tracking", "system_dynamics", "logarithmic_relationships"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How does our system convert between linear and logarithmic scales while preserving information integrity?",
+            "expected_topics": ["scale_conversion", "information_preservation", "integrity_maintenance"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # ITERATION 10: Simulation-Based Verification
+    [
+        {
+            "question": "How does our simulation-based verification system improve response accuracy compared to template-based approaches?",
+            "expected_topics": ["simulation_verification", "accuracy_improvement", "approach_comparison"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "What metrics determine verification success across mathematical, notational, and theoretical domains?",
+            "expected_topics": ["verification_metrics", "domain_integration", "success_criteria"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How does our self-verification system identify and address mathematical inconsistencies?",
+            "expected_topics": ["self_verification", "inconsistency_detection", "mathematical_correction"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Explain the validation loop between simulation results and response generation in our AI system.",
+            "expected_topics": ["validation_loop", "simulation_integration", "response_generation"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How do we balance computational resources between simulation depth and verification thoroughness?",
+            "expected_topics": ["resource_balancing", "simulation_depth", "verification_thoroughness"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.6
+        }
+    ],
+    
+    # ITERATION 11: Evolutionary Learning Mechanics
+    [
+        {
+            "question": "How does our learning log system enable evolutionary refinement of AI responses over time?",
+            "expected_topics": ["learning_log", "evolutionary_refinement", "response_improvement"],
+            "min_mathematical_score": 0.6,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "What metrics determine the importance of insights in our AI's evolutionary learning process?",
+            "expected_topics": ["importance_metrics", "insight_evaluation", "learning_process"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "How do learning checkpoints capture the AI's developing understanding of specialized domains?",
+            "expected_topics": ["learning_checkpoints", "domain_understanding", "developmental_tracking"],
+            "min_mathematical_score": 0.6,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Explain how our system converts verification issues into targeted improvement suggestions.",
+            "expected_topics": ["issue_conversion", "improvement_targeting", "suggestion_generation"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "How does periodic checkpoint creation help measure AI understanding progression over time?",
+            "expected_topics": ["checkpoint_creation", "progress_measurement", "understanding_evolution"],
+            "min_mathematical_score": 0.6,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # ITERATION 12: Boundary Crossing Detection
+    [
+        {
+            "question": "How does our system detect and respond to boundary crossings in trajectory and velocity space?",
+            "expected_topics": ["boundary_detection", "trajectory_space", "system_response"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "What mathematical principles determine the significance of boundary crossings in state transitions?",
+            "expected_topics": ["mathematical_principles", "crossing_significance", "state_transitions"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How do we classify different types of boundary crossings to optimize temporal resolution?",
+            "expected_topics": ["crossing_classification", "resolution_optimization", "temporal_adaptation"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Explain the relationship between boundary crossing severity and adaptive time step sizing.",
+            "expected_topics": ["crossing_severity", "adaptive_sizing", "time_step_adjustment"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How does our system differentiate between normal boundary crossings and potential anomalies?",
+            "expected_topics": ["crossing_differentiation", "anomaly_detection", "pattern_analysis"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # ITERATION 13: Anomaly Detection Systems
+    [
+        {
+            "question": "How does our anomaly detection system identify trajectory deviations from expected paths?",
+            "expected_topics": ["anomaly_detection", "trajectory_deviation", "path_analysis"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "What role do harmonic pattern disruptions play in our anomaly identification framework?",
+            "expected_topics": ["harmonic_disruptions", "pattern_analysis", "anomaly_framework"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How does our system analyze Tesla node interactions (3,6,9) to detect system anomalies?",
+            "expected_topics": ["tesla_interactions", "anomaly_detection", "node_analysis"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Explain how cosine similarity thresholds help identify gradient path anomalies.",
+            "expected_topics": ["cosine_similarity", "threshold_analysis", "gradient_anomalies"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "What metrics determine anomaly severity and significance in our detection system?",
+            "expected_topics": ["severity_metrics", "anomaly_significance", "detection_calibration"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.6
+        }
+    ],
+    
+    # ITERATION 14: State Interpolation Methods
+    [
+        {
+            "question": "How does our state interpolation system create uniform time points from adaptive temporal data?",
+            "expected_topics": ["state_interpolation", "temporal_uniformity", "adaptive_data"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "What mathematical principles ensure accuracy in interpolating between non-uniform time steps?",
+            "expected_topics": ["interpolation_accuracy", "non_uniform_steps", "mathematical_principles"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "How does our system preserve critical features when interpolating through complex state transitions?",
+            "expected_topics": ["feature_preservation", "complex_transitions", "interpolation_methods"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Explain the trade-offs between different interpolation methods in our state space system.",
+            "expected_topics": ["interpolation_tradeoffs", "method_comparison", "state_space"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How do we validate the accuracy of interpolated states against ground truth in simulations?",
+            "expected_topics": ["accuracy_validation", "ground_truth", "simulation_benchmarking"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.6
+        }
+    ],
+    
+    # ITERATION 15: Tetryonic Geometric Representation
+    [
+        {
+            "question": "How does our framework bridge musical notation with tetryonic geometric representation?",
+            "expected_topics": ["musical_bridging", "tetryonic_geometry", "representational_mapping"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "What mathematical principles enable conversion between N·O·D·V·A·R notation and tetryonic geometry?",
+            "expected_topics": ["conversion_principles", "notational_geometry", "mathematical_translation"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "How does tetryonic representation enhance our system's ability to model multidimensional spaces?",
+            "expected_topics": ["representational_enhancement", "multidimensional_modeling", "spatial_capability"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Explain the dual validation system that connects Tesla theory with multidimensional space.",
+            "expected_topics": ["dual_validation", "tesla_theory", "multidimensional_connection"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How do tetryonic principles enhance our understanding of fractal divergence across multiple planes?",
+            "expected_topics": ["tetryonic_principles", "fractal_divergence", "multiplanar_analysis"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        }
+    ]
+]
+
+# Helper function to get the complete training dataset
+def get_advanced_training_iterations():
+    """Return the complete set of advanced training iterations"""
+    return training_iterations_set2
+
+# Helper function to get a specific training iteration
+def get_training_iteration(iteration_number):
+    """
+    Get a specific training iteration by number
+    
+    Args:
+        iteration_number: Number of the iteration (1-15)
+        
+    Returns:
+        List of questions for that iteration
+    """
+    if 1 <= iteration_number <= len(training_iterations_set2):
+        return training_iterations_set2[iteration_number - 1]
+    else:
+        return None

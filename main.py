@@ -19,6 +19,7 @@ from components.xai_pattern_analysis import render_xai_pattern_analysis
 from components.ai_expert_assistant import render_ai_expert_assistant 
 from components.ai_core import get_ai_expert, example_responses
 from components.learning_insights import render_learning_insights
+from components.ai_training_tab import render_ai_training_tab
 
 # Import other components from the application - we'll use try/except blocks for each group
 # to ensure the application can still run even if some components are missing
@@ -577,6 +578,9 @@ def main():
                 
             if st.sidebar.button("🧠 AI Self-Training", key="nav_ai_training", use_container_width=True):
                 st.session_state.active_tab = "AI Self-Training"
+
+            if st.sidebar.button("🔄 AI Training", key="nav_ai_training_tab", use_container_width=True):
+                st.session_state.active_tab = "AI Training"
                 
             if st.sidebar.button("🤖 AI Expert Assistant", key="nav_ai_expert_secondary", use_container_width=True):
                 st.session_state.active_tab = "AI Expert Assistant"
@@ -1112,6 +1116,12 @@ def main():
                 render_ai_self_training()
             except Exception as e:
                 st.warning(f"AI Self-Training component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "AI Training":
+            try:
+                render_ai_training_tab()
+            except Exception as e:
+                st.warning(f"AI Training component is not available: {str(e)}")
                 
         # TOROIDAL LOGIC TEST
         elif st.session_state.active_tab == "Toroidal Logic Test":
