@@ -45,8 +45,8 @@ def render_ai_expert_assistant():
         # Show training status - use updated metrics if available
         if 'training_metrics' not in st.session_state:
             st.session_state.training_metrics = {
-                'cycles': 12,
-                'memory_usage': 37.2,
+                'cycles': 14,
+                'memory_usage': 37.6,
                 'concepts': 24
             }
         
