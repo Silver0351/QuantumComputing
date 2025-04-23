@@ -18,7 +18,11 @@ from typing import List, Dict, Any
 # Import our components
 from components.ai_core import get_ai_expert
 from components.learning_log import get_learning_log
-from components.ai_training_iterations import get_advanced_training_iterations, get_training_iteration
+from components.ai_training_iterations import (
+    get_advanced_training_iterations, 
+    get_theoretical_training_iterations,
+    get_training_iteration
+)
 
 class TrainingRunner:
     """
@@ -30,23 +34,25 @@ class TrainingRunner:
         self.ai_expert = get_ai_expert()
         self.learning_log = get_learning_log()
         self.training_iterations = get_advanced_training_iterations()
+        self.theoretical_iterations = get_theoretical_training_iterations()
         self.current_results = []
         
-    def run_iteration(self, iteration_number: int, st_container=None) -> Dict[str, Any]:
+    def run_iteration(self, iteration_number: int, st_container=None, set_number=2) -> Dict[str, Any]:
         """
         Run a single training iteration
         
         Args:
-            iteration_number: The iteration number to run (1-15)
+            iteration_number: The iteration number to run (1-15 for set 2, 1-5 for set 3)
             st_container: Optional Streamlit container for progress display
+            set_number: Which training set to use (2=standard, 3=theoretical innovation)
             
         Returns:
             results: Dictionary with iteration results
         """
         # Get the questions for this iteration
-        questions = get_training_iteration(iteration_number)
+        questions = get_training_iteration(iteration_number, set_number)
         if not questions:
-            return {"success": False, "error": f"Invalid iteration number: {iteration_number}"}
+            return {"success": False, "error": f"Invalid iteration number: {iteration_number} for set {set_number}"}
         
         # Create results container
         results = {
