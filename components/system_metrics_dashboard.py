@@ -199,6 +199,7 @@ BASELINE_METRICS = {
     "Serial-Parallel Processing": 0.0,
     "Cross-Base Integration": 0.0,
     "N·O·D·V·A·R Parameter Efficiency": 62.5,
+    "Hybrid Architecture Coherence": 90.05,
     
     # Error Handling
     "Error Rate": 0.23,
