@@ -52,7 +52,7 @@ def render_ai_training_tab():
         st.subheader("Run Training Iterations")
         
         # Create sub-tabs for different training sets
-        train_tab1, train_tab2 = st.tabs(["Standard Training", "Theoretical Innovation"])
+        train_tab1, train_tab2, train_tab3 = st.tabs(["Standard Training", "Theoretical Innovation", "Mathematical Validation"])
         
         # Standard Training tab
         with train_tab1:
@@ -198,6 +198,103 @@ def render_ai_training_tab():
                         y=pass_rates,
                         labels={"x": "Iteration Number", "y": "Pass Rate (%)"},
                         title="Pass Rate by Iteration"
+                    )
+                    fig.update_layout(height=400)
+                    st.plotly_chart(fig, use_container_width=True)
+        
+        # Mathematical Validation tab
+        with train_tab3:
+            st.markdown("### Mathematical Proof Validation Set")
+            st.info("This set contains 15 iterations specifically designed to validate the mathematical framework and proofs of our system.")
+            
+            # Training options
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                # Single iteration option
+                st.markdown("### Run Single Iteration")
+                math_iteration_number = st.number_input(
+                    "Iteration Number (1-15)", 
+                    min_value=1, 
+                    max_value=15, 
+                    value=1,
+                    key="mathematical_iteration"
+                )
+                
+                # Pre-define containers for use in and out of button click
+                progress_container = st.empty()
+                results_container = st.empty()
+                
+                if st.button("Run Single Iteration", use_container_width=True, key="run_mathematical_single"):
+                    # Run the iteration with progress display
+                    with progress_container.container():
+                        st.write(f"Running mathematical validation iteration {math_iteration_number}...")
+                        
+                    # Run the iteration
+                    results = training_runner.run_iteration(math_iteration_number, progress_container, set_number=4)
+                    
+                    # Display results
+                    with results_container.container():
+                        if results.get("success", False):
+                            st.success(f"Mathematical validation iteration {math_iteration_number} completed!")
+                            st.metric("Questions Passed", f"{results['questions_passed']}/{results['questions_total']}")
+                            st.metric("Pass Rate", f"{results['pass_rate'] * 100:.1f}%")
+                            
+                            # Create a visual representation of the mathematical proof validation
+                            if results.get("question_results"):
+                                st.markdown("### Proof Validation Breakdown")
+                                
+                                for i, qr in enumerate(results.get("question_results", [])):
+                                    proof_valid = qr.get("mathematical_score", 0) >= qr.get("min_mathematical_score", 0)
+                                    status = "✅ Valid" if proof_valid else "❌ Invalid"
+                                    st.markdown(f"**Proof {i+1}:** {status} (Score: {qr.get('mathematical_score', 0):.2f})")
+                        else:
+                            st.error(f"Error running iteration: {results.get('error', 'Unknown error')}")
+            
+            with col2:
+                # All iterations option
+                st.markdown("### Run All Mathematical Validations")
+                st.warning("This will run all 15 mathematical validation iterations and may take some time.")
+                
+                # Pre-define containers for use in and out of button click
+                progress_container = st.empty()
+                results_container = st.empty()
+                
+                if st.button("Run All Mathematical Validations", use_container_width=True, key="run_all_mathematical"):
+                    # Run all mathematical validation iterations
+                    with progress_container.container():
+                        st.write("Running all mathematical validation iterations...")
+                        
+                    all_results = training_runner.run_mathematical_validations(progress_container)
+                    
+                    # Display summary results
+                    with results_container.container():
+                        st.success("All mathematical validation iterations completed!")
+                    
+                    # Get summary metrics
+                    metrics = training_runner.get_summary_metrics()
+                    
+                    # Display metrics
+                    col1, col2 = st.columns(2)
+                    with col1:
+                        st.metric("Total Proofs", metrics["total_questions"])
+                        st.metric("Validated Proofs", metrics["total_passed"])
+                        st.metric("Validation Rate", f"{metrics['overall_pass_rate'] * 100:.1f}%")
+                    
+                    with col2:
+                        st.metric("Avg. Mathematical Score", f"{metrics['avg_mathematical_score']:.2f}")
+                        st.metric("Avg. Theoretical Score", f"{metrics['avg_theoretical_score']:.2f}")
+                        st.metric("Avg. Notational Score", f"{metrics['avg_notational_score']:.2f}")
+                        
+                    # Create validation rate chart
+                    pass_rates = [r.get("pass_rate", 0) * 100 for r in all_results]
+                    iteration_numbers = list(range(1, len(all_results) + 1))
+                    
+                    fig = px.bar(
+                        x=iteration_numbers, 
+                        y=pass_rates,
+                        labels={"x": "Iteration Number", "y": "Validation Rate (%)"},
+                        title="Mathematical Proof Validation Rate by Iteration"
                     )
                     fig.update_layout(height=400)
                     st.plotly_chart(fig, use_container_width=True)
