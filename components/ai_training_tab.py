@@ -27,10 +27,14 @@ from components.ai_training_iterations import (
     get_convergent_fractal_calculus_iteration_count
 )
 
-# New training sets
+# Training file paths
+CONVERGENT_FRACTAL_TRAINING_FILE = "training_data/convergent_fractal_calculus_training.json"
 FRACTAL_STRING_TRAINING_FILE = "training_data/fractal_string_convergence_training.json"
-SEQUENTIAL_DEV_TRAINING_FILE = "training_data/system_sequential_development_training.json"
+SEQUENTIAL_TRAINING_FILE = "training_data/system_sequential_development_training.json"
 FRACTAL_CYMATIC_TRAINING_FILE = "training_data/fractal_cymatic_blending_training.json"
+
+# Training status
+TRAINING_COMPLETED = False
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -509,9 +513,7 @@ def render_ai_training_tab():
                         fig.update_layout(height=400)
                         st.plotly_chart(fig, use_container_width=True)
             
-        # Tab Exploration tab
-        with train_tab4:
-            st.markdown("### Tab Exploration Training Set")
+        # This section has been removed as part of the AI Training tab cleanup
             
             # Import the function to get iteration count
             from components.ai_training_iterations import get_tab_exploration_iteration_count
@@ -661,8 +663,7 @@ def render_ai_training_tab():
                     The AI has successfully been trained on all tabs and has developed a comprehensive understanding of the entire system.
                     """)
         
-        # Specialized Training tab - now disabled with the others
-        with train_tab5:
+        # This section has been removed as part of the AI Training tab cleanup
             st.markdown("### Specialized Mechanical & Linguistic Training")
             st.info("""
             This set contains 5 specialized training iterations focused on giving the AI proper domain-specific
@@ -921,8 +922,7 @@ def render_ai_training_tab():
                         if analysis:
                             st.markdown("**Analysis:**")
                             
-        # Linguistic and Creative Writing Training tab
-        with train_tab6:
+        # This section has been removed as part of the AI Training tab cleanup
             st.markdown("### Linguistic & Creative Writing Training")
             st.info("""
             This set contains 5 specialized training iterations focused on enhancing the AI's understanding
@@ -1321,7 +1321,7 @@ def render_ai_training_tab():
             """)
             
             # Get examples from training file
-            examples = get_training_set_examples(SEQUENTIAL_DEV_TRAINING_FILE)
+            examples = get_training_set_examples(SEQUENTIAL_TRAINING_FILE)
             iterations = len(examples)
             
             col1, col2 = st.columns(2)
