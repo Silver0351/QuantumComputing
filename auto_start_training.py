@@ -62,7 +62,7 @@ def main():
     
     # Keep track of successful modules
     success_count = 0
-    total_modules = 3
+    total_modules = 4
     
     # Run Fractal Calculus training
     if run_training_module(
@@ -82,6 +82,13 @@ def main():
     if run_training_module(
         "System Sequential Design",
         "auto_train_sequential_design.py"
+    ):
+        success_count += 1
+    
+    # Run Fractal Cymatic Blending training
+    if run_training_module(
+        "Fractal Cymatic Blending",
+        "auto_train_fractal_cymatic_blending.py"
     ):
         success_count += 1
     

@@ -1,42 +1,62 @@
 """
-Integration module to apply robust error handling fixes to the TrainingRunner class.
-This module uses monkey patching to safely update the training methods without
-modifying the original files directly.
+Apply fixes to the TrainingRunner class to improve error handling and provide robust methods.
+
+This module monkey-patches the TrainingRunner class with improved implementations 
+of specialized training methods, particularly focusing on error handling for 
+different AI providers.
 """
 
 import sys
-import importlib
-from training_runner_fixes import TrainingRunnerFixes
+import time
+import datetime
+from typing import Dict, Any, Optional, List, Tuple
+import json
 
-def apply_training_runner_fixes():
-    """
-    Apply fixes to the TrainingRunner class methods to improve error handling
-    and ensure training completion across all specialized training modules.
-    
-    This function safely monkey patches the necessary methods in the TrainingRunner class
-    without requiring modification to the original source files.
-    """
+def initialize_fixes():
+    """Initialize all training runner fixes and apply them to the TrainingRunner class."""
     try:
-        # Dynamically import the training_runner module
-        training_runner_module = importlib.import_module('components.training_runner')
+        from components.training_runner import TrainingRunner
+        from training_runner_fixes import TrainingRunnerFixes
         
-        # Get the TrainingRunner class
-        training_runner_class = getattr(training_runner_module, 'TrainingRunner')
+        # Add the safe_generate_response method
+        TrainingRunner.safe_generate_response = TrainingRunnerFixes.safe_generate_response
         
-        # Apply the fixes by replacing the methods
-        training_runner_class.run_fractal_calculus_iteration = TrainingRunnerFixes.run_fractal_calculus_iteration
-        training_runner_class.run_fractal_string_convergence_iteration = TrainingRunnerFixes.run_fractal_string_convergence_iteration
-        training_runner_class.run_sequential_development_iteration = TrainingRunnerFixes.run_sequential_development_iteration
+        # Add the safe_record_interaction method
+        TrainingRunner.safe_record_interaction = TrainingRunnerFixes.safe_record_interaction
+        
+        # Add the safe_create_checkpoint method
+        TrainingRunner.safe_create_checkpoint = TrainingRunnerFixes.safe_create_checkpoint
+        
+        # Replace the specialized training methods with robust versions
+        TrainingRunner.run_fractal_calculus_iteration = TrainingRunnerFixes.run_fractal_calculus_iteration
+        TrainingRunner.run_fractal_string_convergence_iteration = TrainingRunnerFixes.run_fractal_string_convergence_iteration
+        TrainingRunner.run_sequential_development_iteration = TrainingRunnerFixes.run_sequential_development_iteration
+        TrainingRunner.run_fractal_cymatic_blending_iteration = TrainingRunnerFixes.run_fractal_cymatic_blending_iteration
+        
+        # Initialize training sets if needed
+        if "fractal_calculus" not in TrainingRunner.completed_iterations:
+            TrainingRunner.completed_iterations["fractal_calculus"] = []
+            
+        if "fractal_string_convergence" not in TrainingRunner.completed_iterations:
+            TrainingRunner.completed_iterations["fractal_string_convergence"] = []
+            
+        if "sequential_development" not in TrainingRunner.completed_iterations:
+            TrainingRunner.completed_iterations["sequential_development"] = []
+            
+        if "fractal_cymatic_blending" not in TrainingRunner.completed_iterations:
+            TrainingRunner.completed_iterations["fractal_cymatic_blending"] = []
         
         print("Successfully applied fixes to TrainingRunner class")
         return True
     except Exception as e:
-        print(f"Error applying fixes to TrainingRunner: {e}")
+        print(f"Error applying fixes to TrainingRunner class: {e}")
         return False
 
-# This will be imported and called in main.py
-def initialize_fixes():
-    """
-    Initialize all fixes and patches for the application.
-    """
-    apply_training_runner_fixes()
+# Automatically apply fixes when the module is imported
+if __name__ != "__main__":
+    # When imported, automatically apply the fixes
+    try:
+        initialize_fixes()
+        print("Successfully applied training fixes")
+    except:
+        print("Failed to apply training fixes (this may be expected during initialization)")
