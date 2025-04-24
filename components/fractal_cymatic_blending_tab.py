@@ -922,8 +922,125 @@ def render_tesla_alignment_theory():
            logarithmic gradients maximizes the information density of the resulting fractal.
         """)
     
-    # Show a diagram explaining the theoretical framework
-    st.image("https://placehold.co/600x400?text=Tesla+Alignment+Diagram", caption="Theoretical framework connecting Tesla numbers, cymatic patterns, and fractal structures")
+    # Create and display the Tesla Alignment diagram
+    st.subheader("Tesla Alignment Diagram")
+    
+    # Create a network graph showing the relationships
+    fig = go.Figure()
+    
+    # Define node coordinates in a circular layout
+    theta = np.linspace(0, 2*np.pi, 9, endpoint=False)
+    radius = 0.8
+    x_coords = radius * np.cos(theta)
+    y_coords = radius * np.sin(theta)
+    
+    # Define connections
+    connections = [
+        (0, 3), (0, 6), # 1 connects to 4, 7 (digital root 3, 6, 9)
+        (1, 4), (1, 7), # 2 connects to 5, 8 (digital root 3, 6, 9) 
+        (2, 5), (2, 8), # 3 connects to 6, 9 (digital root 3, 6, 9)
+        (3, 6), # 4 connects to 7 (digital root 3, 6, 9)
+        (4, 7), # 5 connects to 8 (digital root 3, 6, 9)
+        (5, 8), # 6 connects to 9 (digital root 3, 6, 9)
+        (3, 4), (4, 5), # Connect the inner circle
+        (6, 7), (7, 8)  # Connect the outer circle
+    ]
+    
+    # Calculate digital roots
+    digital_roots = [calculate_digital_root(i+1) for i in range(9)]
+    
+    # Define colors based on digital root
+    colors = ['rgba(230, 230, 230, 0.8)'] * 9  # Default color
+    for i, dr in enumerate(digital_roots):
+        if dr in [3, 6, 9]:
+            colors[i] = 'rgba(100, 200, 255, 0.9)'  # Highlight Tesla numbers
+    
+    # Add nodes
+    fig.add_trace(go.Scatter(
+        x=x_coords,
+        y=y_coords,
+        mode='markers+text',
+        marker=dict(
+            size=[40 if dr in [3, 6, 9] else 30 for dr in digital_roots],
+            color=colors,
+            line=dict(width=1, color='rgba(50, 50, 50, 0.8)')
+        ),
+        text=[str(i+1) for i in range(9)],
+        textfont=dict(
+            size=[18 if dr in [3, 6, 9] else 14 for dr in digital_roots],
+            color=['rgba(10, 10, 10, 1)'] * 9
+        ),
+        hoverinfo='text',
+        hovertext=[f"Number: {i+1}<br>Digital Root: {dr}" for i, dr in enumerate(digital_roots)]
+    ))
+    
+    # Add connections
+    for start, end in connections:
+        fig.add_trace(go.Scatter(
+            x=[x_coords[start], x_coords[end]],
+            y=[y_coords[start], y_coords[end]],
+            mode='lines',
+            line=dict(
+                color='rgba(150, 150, 150, 0.5)' if (digital_roots[start] in [3, 6, 9] and 
+                                                      digital_roots[end] in [3, 6, 9]) else 'rgba(200, 200, 200, 0.3)',
+                width=2 if (digital_roots[start] in [3, 6, 9] and digital_roots[end] in [3, 6, 9]) else 1
+            ),
+            hoverinfo='none'
+        ))
+    
+    # Add labels to explain the diagram
+    fig.add_annotation(
+        x=0, y=0,
+        text="Tesla Numbers<br>Digital Roots: 3, 6, 9",
+        showarrow=False,
+        font=dict(size=14)
+    )
+    
+    # Add label for cymatic patterns
+    fig.add_annotation(
+        x=0, y=-1.1,
+        text="Cymatic Patterns Formation",
+        showarrow=True,
+        arrowhead=1,
+        arrowsize=1,
+        arrowwidth=1,
+        ax=0, ay=-40
+    )
+    
+    # Add label for fractal structures
+    fig.add_annotation(
+        x=0, y=1.1,
+        text="Fractal Structure Boundaries",
+        showarrow=True,
+        arrowhead=1,
+        arrowsize=1,
+        arrowwidth=1,
+        ax=0, ay=40
+    )
+    
+    # Layout
+    fig.update_layout(
+        showlegend=False,
+        xaxis=dict(
+            range=[-1.2, 1.2],
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False
+        ),
+        yaxis=dict(
+            range=[-1.2, 1.2],
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False
+        ),
+        plot_bgcolor='rgba(240, 240, 240, 0.2)',
+        paper_bgcolor='rgba(240, 240, 240, 0.2)',
+        margin=dict(l=20, r=20, t=10, b=20),
+        height=500,
+        width=700
+    )
+    
+    st.plotly_chart(fig, use_container_width=True, caption="Theoretical framework connecting Tesla numbers, cymatic patterns, and fractal structures")
     
     st.markdown("""
     Our approach to fractal generation based on these principles has demonstrated significant 
