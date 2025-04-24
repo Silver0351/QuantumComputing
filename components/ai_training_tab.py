@@ -118,13 +118,14 @@ def render_ai_training_tab():
         st.subheader("Run Training Iterations")
         
         # Create sub-tabs for different training sets
-        train_tab1, train_tab2, train_tab3, train_tab4, train_tab5, train_tab6 = st.tabs([
+        train_tab1, train_tab2, train_tab3, train_tab4, train_tab5, train_tab6, train_tab7 = st.tabs([
             "Standard Training", 
             "Theoretical Innovation", 
             "Mathematical Validation", 
             "Tab Exploration",
             "Specialized Training",
-            "Linguistic Training"
+            "Linguistic Training",
+            "Fractal Calculus Training"
         ])
         
         # Standard Training tab
@@ -928,3 +929,96 @@ def render_ai_training_tab():
                 else:
                     # Disable run button for disabled training
                     st.button("Run All Linguistic Iterations", use_container_width=True, key="run_all_linguistic", disabled=True)
+                    
+        # Fractal Calculus Training tab
+        with train_tab7:
+            st.markdown("### Convergent Multidimensional Fractal Calculus Training")
+            st.info("""
+            This specialized training set focuses on the Convergent Multidimensional Fractal Calculus framework,
+            which is inspired by neural synapses and uses node strings, convergence points, and flux tunneling
+            to create a multidimensional processing system. This training helps the AI understand:
+            
+            - **Node string topologies** - Neural dendrite-like structures in multidimensional space
+            - **Convergence point mathematics** - Establishing inverse equation relationships
+            - **Flux tunneling mechanics** - Creating direct pathways between processing nodes
+            - **Tesla's 3-6-9 pattern** - Energy distribution optimization through natural harmonic systems
+            - **Predictive neural firing** - Methods for reducing convergence time through anticipatory approaches
+            """)
+            
+            # Global training completion notice
+            st.warning("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+            
+            # Get completed iterations
+            completed_iterations = training_runner.get_completed_iterations()
+            
+            # Create columns for the controls
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                st.markdown("### Traditional Training Method")
+                st.markdown("""
+                This approach uses the standard training runner with regular API calls and
+                progress tracking within the Streamlit interface.
+                """)
+                
+                # Single iteration option
+                fractal_iteration_number = st.number_input(
+                    "Iteration Number (1-15)", 
+                    min_value=1, 
+                    max_value=15, 
+                    value=1,
+                    key="fractal_iteration"
+                )
+                
+                # Button for single iteration
+                st.button("Run Single Iteration", use_container_width=True, key="run_fractal_single", disabled=True)
+                
+                # Button for all iterations
+                st.button("Run All Fractal Calculus Iterations", use_container_width=True, key="run_all_fractal", disabled=True)
+            
+            with col2:
+                st.markdown("### Automated Training Method")
+                st.markdown("""
+                This approach uses a dedicated script (auto_train_fractal_calculus.py) that runs
+                independently of the Streamlit interface, using direct API calls to train the AI.
+                
+                **Benefits:**
+                - Can run in the background without UI interaction
+                - Continues even if the UI session disconnects
+                - More efficient API usage and error handling
+                """)
+                
+                # Status display
+                results_file = "fractal_calculus_training_results.json"
+                if os.path.exists(results_file):
+                    try:
+                        with open(results_file, "r") as f:
+                            results = json.load(f)
+                            
+                        iterations_completed = results.get("iterations_completed", 0)
+                        questions_completed = results.get("questions_completed", 0)
+                        total_iterations = 15  # Adjust based on your actual count
+                        
+                        st.metric("Progress", f"{iterations_completed}/{total_iterations} iterations")
+                        st.progress(iterations_completed / total_iterations)
+                        st.metric("Questions Processed", f"{questions_completed}")
+                    except Exception as e:
+                        st.error(f"Error loading results: {str(e)}")
+                else:
+                    st.info("No automated training has been run yet.")
+                
+                # Check for API keys
+                anthropic_key = os.environ.get("ANTHROPIC_API_KEY")
+                openai_key = os.environ.get("OPENAI_API_KEY")
+                
+                if not anthropic_key and not openai_key:
+                    st.error("No API keys available. Automated training requires either an Anthropic or OpenAI API key.")
+                    st.button("Run Automated Training", use_container_width=True, disabled=True)
+                else:
+                    api_provider = "Anthropic" if anthropic_key else "OpenAI"
+                    st.success(f"Using {api_provider} API for training.")
+                    if TRAINING_COMPLETED:
+                        st.button("Run Automated Training", use_container_width=True, key="run_automated_fractal", disabled=True)
+                    else:
+                        # This would be set to enabled in a real implementation
+                        st.button("Run Automated Training", use_container_width=True, key="run_automated_fractal", disabled=True)
