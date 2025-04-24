@@ -357,4 +357,5 @@ def render_convergent_multidimensional_tab():
 
 
 if __name__ == "__main__":
+    # This is run when the script is executed directly
     render_convergent_multidimensional_tab()
