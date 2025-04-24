@@ -73,7 +73,10 @@ class TrainingRunner:
             "mathematical": [],    # set_number 4
             "tab_exploration": [], # set_number 5
             "specialized": [],     # specialized mechanical/linguistic
-            "linguistic": []       # linguistic and creative writing
+            "linguistic": [],      # linguistic and creative writing
+            "fractal_calculus": [], # fractal calculus training
+            "fractal_string_convergence": [], # fractal string convergence training
+            "sequential_development": []  # system sequential development training
         }
     
     def _save_completed_iterations(self):
@@ -214,15 +217,22 @@ class TrainingRunner:
         # Save the results
         self.save_iteration_results(iteration_number, results)
         
-        # Mark this iteration as completed based on the set number
+        # Mark this iteration as completed based on the set number or set name
         set_type_map = {
             2: "standard",
             3: "theoretical",
             4: "mathematical",
-            5: "tab_exploration"
+            5: "tab_exploration",
+            6: "fractal_calculus",
+            7: "fractal_string_convergence",
+            8: "sequential_development"
         }
         
-        set_type = set_type_map.get(set_number, "standard")
+        # Use set_name directly if provided, otherwise map from set_number
+        if set_name and set_name.lower() in self.completed_iterations:
+            set_type = set_name.lower()
+        else:
+            set_type = set_type_map.get(set_number, "standard")
         
         # Mark as completed (if not already)
         if iteration_number not in self.completed_iterations[set_type]:
@@ -311,6 +321,456 @@ class TrainingRunner:
             all_results: List of dictionaries with iteration results
         """
         return self.run_all_iterations(st_container, set_number=4)
+        
+    def run_fractal_calculus_iteration(self, iteration_number: int, st_container=None) -> Dict[str, Any]:
+        """
+        Run a single fractal calculus training iteration
+        
+        Args:
+            iteration_number: The iteration number to run
+            st_container: Optional Streamlit container for progress display
+            
+        Returns:
+            results: Dictionary with iteration results
+        """
+        from components.ai_training_json_modules import get_fractal_calculus_questions
+        
+        # Get the questions for this iteration
+        questions = get_fractal_calculus_questions(iteration_number)
+        if not questions:
+            if st_container:
+                with st_container:
+                    st.error(f"Invalid iteration number: {iteration_number}")
+            return {"success": False, "error": f"Invalid iteration number: {iteration_number}"}
+            
+        # Create results container
+        results = {
+            "iteration_number": iteration_number,
+            "set_number": 6,  # Set number for fractal calculus
+            "timestamp": time.time(),
+            "date": datetime.datetime.fromtimestamp(time.time()).strftime("%Y-%m-%d %H:%M:%S"),
+            "questions_total": len(questions),
+            "questions_processed": 0,
+            "questions_passed": 0,
+            "question_results": []
+        }
+        
+        # Process each question (similar to run_iteration)
+        for i, question_data in enumerate(questions):
+            question = question_data["question"]
+            expected_answer = question_data["answer"]
+            
+            # Display progress if container provided
+            if st_container:
+                with st_container:
+                    st.write(f"Processing question {i+1}/{len(questions)}: {question[:60]}...")
+            
+            # Generate response from AI
+            response, metadata = self.ai_expert.generate_response(question)
+            
+            # Extract validation scores
+            validation_scores = metadata["validation_scores"]
+            mathematical_score = validation_scores["mathematical_validation"]
+            theoretical_score = validation_scores["theoretical_validation"]
+            notational_score = validation_scores["notational_validation"]
+            overall_score = validation_scores["overall_score"]
+            
+            # Use a minimum threshold for passing
+            min_score = 0.7
+            score_passed = (
+                mathematical_score >= min_score and
+                theoretical_score >= min_score and
+                notational_score >= min_score
+            )
+            
+            # Record the interaction in learning log
+            interaction_id = self.learning_log.record_interaction(
+                question=question,
+                response=response,
+                metadata=metadata
+            )
+            
+            # Add result to the list
+            question_result = {
+                "question": question,
+                "expected_answer": expected_answer,
+                "mathematical_score": mathematical_score,
+                "theoretical_score": theoretical_score,
+                "notational_score": notational_score,
+                "overall_score": overall_score,
+                "passed": score_passed,
+                "interaction_id": interaction_id
+            }
+            
+            results["question_results"].append(question_result)
+            results["questions_processed"] += 1
+            if score_passed:
+                results["questions_passed"] += 1
+            
+            # Add brief delay to prevent overloading API
+            time.sleep(1)
+        
+        # Create a learning checkpoint
+        checkpoint_id = self.learning_log.create_learning_checkpoint(
+            name=f"Fractal_Calculus_Iteration_{iteration_number}"
+        )
+        
+        # Update results with checkpoint id
+        results["checkpoint_id"] = checkpoint_id
+        results["success"] = True
+        
+        # Calculate pass rate
+        if results["questions_total"] > 0:
+            results["pass_rate"] = results["questions_passed"] / results["questions_total"]
+        else:
+            results["pass_rate"] = 0
+        
+        # Save the results
+        self.save_iteration_results(iteration_number, results)
+        
+        # Mark as completed
+        if iteration_number not in self.completed_iterations["fractal_calculus"]:
+            self.completed_iterations["fractal_calculus"].append(iteration_number)
+            self.completed_iterations["fractal_calculus"].sort()
+            self._save_completed_iterations()
+        
+        return results
+        
+    def run_all_fractal_calculus_iterations(self, st_container=None) -> List[Dict[str, Any]]:
+        """
+        Run all fractal calculus training iterations
+        
+        Args:
+            st_container: Optional Streamlit container for progress display
+            
+        Returns:
+            all_results: List of dictionaries with iteration results
+        """
+        from components.ai_training_json_modules import get_fractal_calculus_total_iterations
+        
+        all_results = []
+        total_iterations = get_fractal_calculus_total_iterations()
+        
+        # Run each iteration
+        for i in range(1, total_iterations + 1):
+            if st_container:
+                with st_container:
+                    st.write(f"## Running Fractal Calculus Iteration {i}/{total_iterations}")
+                    
+            iteration_results = self.run_fractal_calculus_iteration(i, st_container)
+            all_results.append(iteration_results)
+            
+            # Create a brief summary for display
+            if st_container:
+                with st_container:
+                    st.write(f"Completed: {iteration_results['questions_passed']}/{iteration_results['questions_total']} questions passed")
+                    st.write(f"Pass rate: {iteration_results['pass_rate'] * 100:.1f}%")
+                    st.write("---")
+        
+        # Save the complete results
+        self.save_all_results(all_results, set_number=6)
+        
+        return all_results
+        
+    def run_fractal_string_convergence_iteration(self, iteration_number: int, st_container=None) -> Dict[str, Any]:
+        """
+        Run a single fractal string convergence training iteration
+        
+        Args:
+            iteration_number: The iteration number to run
+            st_container: Optional Streamlit container for progress display
+            
+        Returns:
+            results: Dictionary with iteration results
+        """
+        from components.ai_training_json_modules import get_fractal_string_convergence_questions
+        
+        # Get the questions for this iteration
+        questions = get_fractal_string_convergence_questions(iteration_number)
+        if not questions:
+            if st_container:
+                with st_container:
+                    st.error(f"Invalid iteration number: {iteration_number}")
+            return {"success": False, "error": f"Invalid iteration number: {iteration_number}"}
+            
+        # Create results container
+        results = {
+            "iteration_number": iteration_number,
+            "set_number": 7,  # Set number for fractal string convergence
+            "timestamp": time.time(),
+            "date": datetime.datetime.fromtimestamp(time.time()).strftime("%Y-%m-%d %H:%M:%S"),
+            "questions_total": len(questions),
+            "questions_processed": 0,
+            "questions_passed": 0,
+            "question_results": []
+        }
+        
+        # Process each question
+        for i, question_data in enumerate(questions):
+            question = question_data["question"]
+            expected_answer = question_data["answer"]
+            
+            # Display progress if container provided
+            if st_container:
+                with st_container:
+                    st.write(f"Processing question {i+1}/{len(questions)}: {question[:60]}...")
+            
+            # Generate response from AI
+            response, metadata = self.ai_expert.generate_response(question)
+            
+            # Extract validation scores
+            validation_scores = metadata["validation_scores"]
+            mathematical_score = validation_scores["mathematical_validation"]
+            theoretical_score = validation_scores["theoretical_validation"]
+            notational_score = validation_scores["notational_validation"]
+            overall_score = validation_scores["overall_score"]
+            
+            # Use a minimum threshold for passing
+            min_score = 0.7
+            score_passed = (
+                mathematical_score >= min_score and
+                theoretical_score >= min_score and
+                notational_score >= min_score
+            )
+            
+            # Record the interaction in learning log
+            interaction_id = self.learning_log.record_interaction(
+                question=question,
+                response=response,
+                metadata=metadata
+            )
+            
+            # Add result to the list
+            question_result = {
+                "question": question,
+                "expected_answer": expected_answer,
+                "mathematical_score": mathematical_score,
+                "theoretical_score": theoretical_score,
+                "notational_score": notational_score,
+                "overall_score": overall_score,
+                "passed": score_passed,
+                "interaction_id": interaction_id
+            }
+            
+            results["question_results"].append(question_result)
+            results["questions_processed"] += 1
+            if score_passed:
+                results["questions_passed"] += 1
+            
+            # Add brief delay to prevent overloading API
+            time.sleep(1)
+        
+        # Create a learning checkpoint
+        checkpoint_id = self.learning_log.create_learning_checkpoint(
+            name=f"Fractal_String_Convergence_Iteration_{iteration_number}"
+        )
+        
+        # Update results with checkpoint id
+        results["checkpoint_id"] = checkpoint_id
+        results["success"] = True
+        
+        # Calculate pass rate
+        if results["questions_total"] > 0:
+            results["pass_rate"] = results["questions_passed"] / results["questions_total"]
+        else:
+            results["pass_rate"] = 0
+        
+        # Save the results
+        self.save_iteration_results(iteration_number, results)
+        
+        # Mark as completed
+        if iteration_number not in self.completed_iterations["fractal_string_convergence"]:
+            self.completed_iterations["fractal_string_convergence"].append(iteration_number)
+            self.completed_iterations["fractal_string_convergence"].sort()
+            self._save_completed_iterations()
+        
+        return results
+        
+    def run_all_fractal_string_convergence_iterations(self, st_container=None) -> List[Dict[str, Any]]:
+        """
+        Run all fractal string convergence training iterations
+        
+        Args:
+            st_container: Optional Streamlit container for progress display
+            
+        Returns:
+            all_results: List of dictionaries with iteration results
+        """
+        from components.ai_training_json_modules import get_fractal_string_convergence_total_iterations
+        
+        all_results = []
+        total_iterations = get_fractal_string_convergence_total_iterations()
+        
+        # Run each iteration
+        for i in range(1, total_iterations + 1):
+            if st_container:
+                with st_container:
+                    st.write(f"## Running Fractal String Convergence Iteration {i}/{total_iterations}")
+                    
+            iteration_results = self.run_fractal_string_convergence_iteration(i, st_container)
+            all_results.append(iteration_results)
+            
+            # Create a brief summary for display
+            if st_container:
+                with st_container:
+                    st.write(f"Completed: {iteration_results['questions_passed']}/{iteration_results['questions_total']} questions passed")
+                    st.write(f"Pass rate: {iteration_results['pass_rate'] * 100:.1f}%")
+                    st.write("---")
+        
+        # Save the complete results
+        self.save_all_results(all_results, set_number=7)
+        
+        return all_results
+        
+    def run_sequential_development_iteration(self, iteration_number: int, st_container=None) -> Dict[str, Any]:
+        """
+        Run a single sequential development training iteration
+        
+        Args:
+            iteration_number: The iteration number to run
+            st_container: Optional Streamlit container for progress display
+            
+        Returns:
+            results: Dictionary with iteration results
+        """
+        from components.ai_training_json_modules import get_sequential_development_questions
+        
+        # Get the questions for this iteration
+        questions = get_sequential_development_questions(iteration_number)
+        if not questions:
+            if st_container:
+                with st_container:
+                    st.error(f"Invalid iteration number: {iteration_number}")
+            return {"success": False, "error": f"Invalid iteration number: {iteration_number}"}
+            
+        # Create results container
+        results = {
+            "iteration_number": iteration_number,
+            "set_number": 8,  # Set number for sequential development
+            "timestamp": time.time(),
+            "date": datetime.datetime.fromtimestamp(time.time()).strftime("%Y-%m-%d %H:%M:%S"),
+            "questions_total": len(questions),
+            "questions_processed": 0,
+            "questions_passed": 0,
+            "question_results": []
+        }
+        
+        # Process each question
+        for i, question_data in enumerate(questions):
+            question = question_data["question"]
+            expected_answer = question_data["answer"]
+            
+            # Display progress if container provided
+            if st_container:
+                with st_container:
+                    st.write(f"Processing question {i+1}/{len(questions)}: {question[:60]}...")
+            
+            # Generate response from AI
+            response, metadata = self.ai_expert.generate_response(question)
+            
+            # Extract validation scores
+            validation_scores = metadata["validation_scores"]
+            mathematical_score = validation_scores["mathematical_validation"]
+            theoretical_score = validation_scores["theoretical_validation"]
+            notational_score = validation_scores["notational_validation"]
+            overall_score = validation_scores["overall_score"]
+            
+            # Use a minimum threshold for passing
+            min_score = 0.7
+            score_passed = (
+                mathematical_score >= min_score and
+                theoretical_score >= min_score and
+                notational_score >= min_score
+            )
+            
+            # Record the interaction in learning log
+            interaction_id = self.learning_log.record_interaction(
+                question=question,
+                response=response,
+                metadata=metadata
+            )
+            
+            # Add result to the list
+            question_result = {
+                "question": question,
+                "expected_answer": expected_answer,
+                "mathematical_score": mathematical_score,
+                "theoretical_score": theoretical_score,
+                "notational_score": notational_score,
+                "overall_score": overall_score,
+                "passed": score_passed,
+                "interaction_id": interaction_id
+            }
+            
+            results["question_results"].append(question_result)
+            results["questions_processed"] += 1
+            if score_passed:
+                results["questions_passed"] += 1
+            
+            # Add brief delay to prevent overloading API
+            time.sleep(1)
+        
+        # Create a learning checkpoint
+        checkpoint_id = self.learning_log.create_learning_checkpoint(
+            name=f"Sequential_Development_Iteration_{iteration_number}"
+        )
+        
+        # Update results with checkpoint id
+        results["checkpoint_id"] = checkpoint_id
+        results["success"] = True
+        
+        # Calculate pass rate
+        if results["questions_total"] > 0:
+            results["pass_rate"] = results["questions_passed"] / results["questions_total"]
+        else:
+            results["pass_rate"] = 0
+        
+        # Save the results
+        self.save_iteration_results(iteration_number, results)
+        
+        # Mark as completed
+        if iteration_number not in self.completed_iterations["sequential_development"]:
+            self.completed_iterations["sequential_development"].append(iteration_number)
+            self.completed_iterations["sequential_development"].sort()
+            self._save_completed_iterations()
+        
+        return results
+        
+    def run_all_sequential_development_iterations(self, st_container=None) -> List[Dict[str, Any]]:
+        """
+        Run all sequential development training iterations
+        
+        Args:
+            st_container: Optional Streamlit container for progress display
+            
+        Returns:
+            all_results: List of dictionaries with iteration results
+        """
+        from components.ai_training_json_modules import get_sequential_development_total_iterations
+        
+        all_results = []
+        total_iterations = get_sequential_development_total_iterations()
+        
+        # Run each iteration
+        for i in range(1, total_iterations + 1):
+            if st_container:
+                with st_container:
+                    st.write(f"## Running Sequential Development Iteration {i}/{total_iterations}")
+                    
+            iteration_results = self.run_sequential_development_iteration(i, st_container)
+            all_results.append(iteration_results)
+            
+            # Create a brief summary for display
+            if st_container:
+                with st_container:
+                    st.write(f"Completed: {iteration_results['questions_passed']}/{iteration_results['questions_total']} questions passed")
+                    st.write(f"Pass rate: {iteration_results['pass_rate'] * 100:.1f}%")
+                    st.write("---")
+        
+        # Save the complete results
+        self.save_all_results(all_results, set_number=8)
+        
+        return all_results
         
     def run_tab_exploration_iteration(self, iteration_number: int, st_container=None) -> Dict[str, Any]:
         """
@@ -774,6 +1234,12 @@ class TrainingRunner:
             set_name = "mathematical"
         elif set_number == 5:
             set_name = "tab_exploration"
+        elif set_number == 6:
+            set_name = "fractal_calculus"
+        elif set_number == 7:
+            set_name = "fractal_string_convergence"
+        elif set_number == 8:
+            set_name = "sequential_development" 
         else:
             set_name = "unknown"
         
