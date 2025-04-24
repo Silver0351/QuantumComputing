@@ -214,14 +214,35 @@ class TrainingRunnerFixes:
         else:
             results["pass_rate"] = 0
         
-        # Save the results
-        self.save_iteration_results(iteration_number, results, set_name="fractal_calculus")
+        # Save the results with proper error handling
+        try:
+            # First try with set_name parameter
+            self.save_iteration_results(iteration_number, results, set_name="fractal_calculus")
+        except TypeError as e:
+            if "unexpected keyword argument 'set_name'" in str(e):
+                # Fall back to calling without the set_name parameter
+                self.save_iteration_results(iteration_number, results)
+            else:
+                # Some other TypeError occurred
+                print(f"Error saving results: {e}")
+                # Try to save to a different location as backup
+                import json
+                with open(f"fractal_calculus_results_{iteration_number}.json", "w") as f:
+                    json.dump(results, f, indent=2)
         
-        # Mark this iteration as completed
-        if iteration_number not in self.completed_iterations["fractal_calculus"]:
-            self.completed_iterations["fractal_calculus"].append(iteration_number)
-            self.completed_iterations["fractal_calculus"].sort()
-            self._save_completed_iterations()
+        # Mark this iteration as completed with error handling
+        try:
+            # Ensure the key exists
+            if "fractal_calculus" not in self.completed_iterations:
+                self.completed_iterations["fractal_calculus"] = []
+                
+            # Add iteration if not already present
+            if iteration_number not in self.completed_iterations["fractal_calculus"]:
+                self.completed_iterations["fractal_calculus"].append(iteration_number)
+                self.completed_iterations["fractal_calculus"].sort()
+                self._save_completed_iterations()
+        except Exception as e:
+            print(f"Error updating completed iterations: {e}")
         
         return results
     
@@ -327,14 +348,35 @@ class TrainingRunnerFixes:
         else:
             results["pass_rate"] = 0
         
-        # Save the results
-        self.save_iteration_results(iteration_number, results, set_name="fractal_string_convergence")
+        # Save the results with proper error handling
+        try:
+            # First try with set_name parameter
+            self.save_iteration_results(iteration_number, results, set_name="fractal_string_convergence")
+        except TypeError as e:
+            if "unexpected keyword argument 'set_name'" in str(e):
+                # Fall back to calling without the set_name parameter
+                self.save_iteration_results(iteration_number, results)
+            else:
+                # Some other TypeError occurred
+                print(f"Error saving results: {e}")
+                # Try to save to a different location as backup
+                import json
+                with open(f"fractal_string_convergence_results_{iteration_number}.json", "w") as f:
+                    json.dump(results, f, indent=2)
         
-        # Mark this iteration as completed
-        if iteration_number not in self.completed_iterations["fractal_string_convergence"]:
-            self.completed_iterations["fractal_string_convergence"].append(iteration_number)
-            self.completed_iterations["fractal_string_convergence"].sort()
-            self._save_completed_iterations()
+        # Mark this iteration as completed with error handling
+        try:
+            # Ensure the key exists
+            if "fractal_string_convergence" not in self.completed_iterations:
+                self.completed_iterations["fractal_string_convergence"] = []
+                
+            # Add iteration if not already present
+            if iteration_number not in self.completed_iterations["fractal_string_convergence"]:
+                self.completed_iterations["fractal_string_convergence"].append(iteration_number)
+                self.completed_iterations["fractal_string_convergence"].sort()
+                self._save_completed_iterations()
+        except Exception as e:
+            print(f"Error updating completed iterations: {e}")
         
         return results
     
@@ -440,13 +482,34 @@ class TrainingRunnerFixes:
         else:
             results["pass_rate"] = 0
         
-        # Save the results
-        self.save_iteration_results(iteration_number, results, set_name="sequential_development")
+        # Save the results with proper error handling
+        try:
+            # First try with set_name parameter
+            self.save_iteration_results(iteration_number, results, set_name="sequential_development")
+        except TypeError as e:
+            if "unexpected keyword argument 'set_name'" in str(e):
+                # Fall back to calling without the set_name parameter
+                self.save_iteration_results(iteration_number, results)
+            else:
+                # Some other TypeError occurred
+                print(f"Error saving results: {e}")
+                # Try to save to a different location as backup
+                import json
+                with open(f"sequential_development_results_{iteration_number}.json", "w") as f:
+                    json.dump(results, f, indent=2)
         
-        # Mark this iteration as completed
-        if iteration_number not in self.completed_iterations["sequential_development"]:
-            self.completed_iterations["sequential_development"].append(iteration_number)
-            self.completed_iterations["sequential_development"].sort()
-            self._save_completed_iterations()
+        # Mark this iteration as completed with error handling
+        try:
+            # Ensure the key exists
+            if "sequential_development" not in self.completed_iterations:
+                self.completed_iterations["sequential_development"] = []
+                
+            # Add iteration if not already present
+            if iteration_number not in self.completed_iterations["sequential_development"]:
+                self.completed_iterations["sequential_development"].append(iteration_number)
+                self.completed_iterations["sequential_development"].sort()
+                self._save_completed_iterations()
+        except Exception as e:
+            print(f"Error updating completed iterations: {e}")
         
         return results
