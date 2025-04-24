@@ -282,6 +282,33 @@ def main():
         # Initialize session state
         initialize_session_state()
         
+        # Auto-train the AI on the Binary Standing Wave Optimization tab if it hasn't been trained yet
+        # This runs only once when needed and keeps the training disabled for end users
+        if 'binary_wave_trained' not in st.session_state:
+            # Check if binary wave training has already been completed
+            import os
+            import json
+            completed_iterations_path = os.path.join("training_data", "completed_iterations.json")
+            if os.path.exists(completed_iterations_path):
+                try:
+                    with open(completed_iterations_path, 'r') as f:
+                        completed_data = json.load(f)
+                        if "binary_wave" in completed_data and len(completed_data["binary_wave"]) > 0:
+                            # Already trained, no need to run again
+                            st.session_state.binary_wave_trained = True
+                except:
+                    # If there's any error reading the file, we'll just run the training
+                    pass
+            
+            if 'binary_wave_trained' not in st.session_state:
+                # Training hasn't been done yet, run it in the background
+                try:
+                    import auto_train_binary_wave
+                    auto_train_binary_wave.run_training_automatically()
+                    st.session_state.binary_wave_trained = True
+                except Exception as e:
+                    print(f"Error during auto-training: {str(e)}")
+        
         # Sidebar navigation
         st.sidebar.title("🌌 Navigation")
         
