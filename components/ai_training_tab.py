@@ -75,12 +75,18 @@ def render_ai_training_tab():
     # Training sets information
     with st.expander("Training Sets Information", expanded=False):
         st.markdown("""
-        The training system includes these sets of training iterations:
-        - **Standard Set**: 20 iterations covering the core framework concepts
-        - **Theoretical Innovation Set**: 10 iterations focused on groundbreaking theoretical concepts
-        - **Mathematical Validation Set**: 16 iterations for validating mathematical proofs
-        - **Tab Exploration Set**: Systematic training on all application tabs
-        - **Specialized Training Set**: Domain-specific training for engine tabs (mechanical/chemical) and language tabs (linguistic/psychological)
+        The training system currently focuses on these advanced sets of training iterations:
+        - **Fractal Calculus Training**: Training iterations for the Convergent Multidimensional Fractal Calculus framework
+        - **Fractal String Convergence**: Training for the Fractal String Convergence system with dimensional weighting
+        - **System Sequential Development**: Training on the sequential development process of our system components
+        
+        Previously completed training sets (archived):
+        - Standard Set (20/20 iterations)
+        - Theoretical Innovation Set (10/10 iterations)
+        - Mathematical Validation Set (16/16 iterations)
+        - Tab Exploration Set (17/17 iterations)
+        - Specialized Training Set (5/5 iterations)
+        - Linguistic Training Set (Completed)
         
         The training process:
         1. Sends specialized questions to the AI Expert Assistant
@@ -133,14 +139,8 @@ def render_ai_training_tab():
     with tab1:
         st.subheader("Run Training Iterations")
         
-        # Create sub-tabs for different training sets
-        train_tab1, train_tab2, train_tab3, train_tab4, train_tab5, train_tab6, train_tab7, train_tab8, train_tab9 = st.tabs([
-            "Standard Training", 
-            "Theoretical Innovation", 
-            "Mathematical Validation", 
-            "Tab Exploration",
-            "Specialized Training",
-            "Linguistic Training",
+        # Create sub-tabs for different training sets - only show the newest ones
+        train_tab7, train_tab8, train_tab9 = st.tabs([
             "Fractal Calculus Training",
             "Fractal String Convergence",
             "System Sequential Development"
