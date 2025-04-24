@@ -73,7 +73,11 @@ class TrainingRunner:
             "mathematical": [],    # set_number 4
             "tab_exploration": [], # set_number 5
             "specialized": [],     # specialized mechanical/linguistic
-            "linguistic": []       # linguistic and creative writing
+            "linguistic": [],      # linguistic and creative writing
+            "fractal_calculus": [], # convergent fractal calculus
+            "fractal_string": [],   # fractal string convergence
+            "system_sequential": [], # system sequential development
+            "fractal_cymatic_blending": [] # fractal cymatic blending
         }
     
     def _save_completed_iterations(self):
