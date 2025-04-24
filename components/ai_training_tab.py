@@ -21,6 +21,10 @@ from components.ai_training_iterations import get_training_iteration, get_theore
 
 def render_ai_training_tab():
     """Render the AI Training interface"""
+    
+    # Global flag to indicate that training has been completed
+    # Setting this to True will disable all training controls
+    TRAINING_COMPLETED = True
     st.title("🧠 AI Training System")
     
     # Description of the training system
@@ -82,7 +86,11 @@ def render_ai_training_tab():
                 progress_container = st.empty()
                 results_container = st.empty()
                 
-                if st.button("Run Single Iteration", use_container_width=True, key="run_standard_single"):
+                # Display disabled message when training is complete
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Single Iteration", use_container_width=True, key="run_standard_single", disabled=True)
+                elif st.button("Run Single Iteration", use_container_width=True, key="run_standard_single"):
                     # Run the iteration with progress display
                     with progress_container.container():
                         st.write(f"Running standard iteration {iteration_number}...")
@@ -108,7 +116,11 @@ def render_ai_training_tab():
                 progress_container = st.empty()
                 results_container = st.empty()
                 
-                if st.button("Run All Standard Iterations", use_container_width=True, key="run_all_standard"):
+                # Display disabled message when training is complete
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run All Standard Iterations", use_container_width=True, key="run_all_standard", disabled=True)
+                elif st.button("Run All Standard Iterations", use_container_width=True, key="run_all_standard"):
                     # Run all standard iterations
                     with progress_container.container():
                         st.write("Running all standard iterations...")
@@ -176,7 +188,11 @@ def render_ai_training_tab():
                 progress_container = st.empty()
                 results_container = st.empty()
                 
-                if st.button("Run Single Iteration", use_container_width=True, key="run_theoretical_single"):
+                # Display disabled message when training is complete
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Single Iteration", use_container_width=True, key="run_theoretical_single", disabled=True)
+                elif st.button("Run Single Iteration", use_container_width=True, key="run_theoretical_single"):
                     # Run the iteration with progress display
                     with progress_container.container():
                         st.write(f"Running theoretical iteration {theo_iteration_number}...")
@@ -202,7 +218,11 @@ def render_ai_training_tab():
                 progress_container = st.empty()
                 results_container = st.empty()
                 
-                if st.button("Run All Theoretical Iterations", use_container_width=True, key="run_all_theoretical"):
+                # Display disabled message when training is complete
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run All Theoretical Iterations", use_container_width=True, key="run_all_theoretical", disabled=True)
+                elif st.button("Run All Theoretical Iterations", use_container_width=True, key="run_all_theoretical"):
                     # Run all theoretical iterations
                     with progress_container.container():
                         st.write("Running all theoretical iterations...")
@@ -264,7 +284,11 @@ def render_ai_training_tab():
                 progress_container = st.empty()
                 results_container = st.empty()
                 
-                if st.button("Run Single Iteration", use_container_width=True, key="run_mathematical_single"):
+                # Display disabled message when training is complete
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Single Iteration", use_container_width=True, key="run_mathematical_single", disabled=True)
+                elif st.button("Run Single Iteration", use_container_width=True, key="run_mathematical_single"):
                     # Run the iteration with progress display
                     with progress_container.container():
                         st.write(f"Running mathematical validation iteration {math_iteration_number}...")
