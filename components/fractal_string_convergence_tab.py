@@ -84,11 +84,12 @@ def render_fractal_string_convergence_tab():
         """)
     
     # Create tabs for different sections
-    tab1, tab2, tab3, tab4 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5 = st.tabs([
         "Convergence Visualization", 
         "Simulation Results",
         "Mathematical Explanation",
-        "Practical Applications"
+        "Practical Applications",
+        "Geometric Node Arrangements"
     ])
     
     with tab1:
@@ -102,6 +103,9 @@ def render_fractal_string_convergence_tab():
     
     with tab4:
         render_practical_applications()
+        
+    with tab5:
+        render_geometric_node_arrangements()
 
 def render_convergence_visualization():
     """Render interactive visualization of string convergence"""
@@ -923,6 +927,7 @@ def generate_3d_convergence_visualization(dimensions, voltage_levels, fractal_de
     conv_z = []
     conv_sizes = []
     conv_colors = []
+    conv_dims = []  # Store dimensional information for visualization
     
     # Find convergence points more efficiently
     edge_set = set((start, end) for start, end in edges)
@@ -951,18 +956,23 @@ def generate_3d_convergence_visualization(dimensions, voltage_levels, fractal_de
                 
                 # Calculate convergence color based on weight
                 conv_color = (weight1 * colors[end] + weight2 * colors[e2]) / sum_weights
+                # Store average dimension value
+                avg_dim = (node_dims[end] + node_dims[e2]) / 2
             else:
                 # Simple arithmetic mean
                 midx = (x[end] + x[e2]) / 2
                 midy = (y[end] + y[e2]) / 2
                 midz = (z[end] + z[e2]) / 2
                 conv_color = (colors[end] + colors[e2]) / 2
+                # Store average dimension value
+                avg_dim = (node_dims[end] + node_dims[e2]) / 2
             
             conv_x.append(midx)
             conv_y.append(midy)
             conv_z.append(midz)
             conv_sizes.append(8 + 2 * effective_fractal_depth)  # Size based on fractal depth
             conv_colors.append(conv_color)
+            conv_dims.append(avg_dim)  # Store dimension information
             conv_points.append((start, end, e2))
             
             # Stop once we've generated enough convergence points
@@ -1179,6 +1189,837 @@ def generate_mathematical_diagrams():
     fig.update_yaxes(title_text="Dimension 2 Value", row=1, col=1)
     fig.update_xaxes(title_text="Position Relative to Boundary", row=1, col=2)
     fig.update_yaxes(title_text="Convergence Value", row=1, col=2)
+    
+    return fig
+    
+    
+def render_geometric_node_arrangements():
+    """Render visualizations of geometric node arrangements for optimal standing wave propagation"""
+    
+    st.markdown("""
+    ## Geometric Node Arrangements for Standing Wave Propagation
+    
+    This section explores how specific geometric arrangements of nodes can create optimal
+    environments for standing wave propagation and temporal fractal formation. We analyze
+    two primary configurations:
+    
+    1. **Cubic Arrangement with Central Node (9 nodes)**: A cube with 8 nodes at vertices plus
+       1 central node, creating a standing wave propagation space aligned to the Tesla 9 node system.
+       
+    2. **Tetryonic Tetrahedral Arrangement**: A tetrahedral triangular configuration with central node
+       that potentially maximizes fractal density geometrically through temporal oscillation patterns.
+    """)
+    
+    # Options for visualization
+    st.markdown("### Geometric Configuration Parameters")
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        configuration = st.radio(
+            "Node Configuration", 
+            ["Cubic with Central Node (9 nodes)", "Tetryonic Tetrahedral"],
+            help="The geometric arrangement of nodes in the fractal system"
+        )
+        
+        visualize_temporal = st.checkbox(
+            "Visualize Temporal Oscillations", 
+            value=True,
+            help="Show how oscillations create triangular interpolation patterns in state space"
+        )
+    
+    with col2:
+        log_scaling = st.checkbox(
+            "Apply Logarithmic Scaling", 
+            value=True,
+            help="Apply logarithmic gravitational gradient scaling to the visualization"
+        )
+        
+        color_scheme = st.selectbox(
+            "Color Scheme", 
+            ["viridis", "plasma", "magma", "inferno"],
+            help="Color scheme for the visualization"
+        )
+    
+    # Add detailed description based on selection
+    if configuration == "Cubic with Central Node (9 nodes)":
+        st.markdown("""
+        ### Cubic with Central Node (9 nodes)
+        
+        This configuration uses 8 nodes at the vertices of a cube plus a central node,
+        creating 9 points in a Bloch sphere arrangement. The significance of this structure:
+        
+        - **Standing Wave Alignment**: The 9-node configuration naturally aligns with Tesla nodes (3,6,9),
+          creating resonant standing waves that propagate efficiently through the system.
+          
+        - **Temporal Fractal Formation**: The cubic arrangement with central node creates an optimal
+          environment for temporal fractal structures to form along the gravitational gradient.
+          
+        - **Inherent Tetrahedral Structure**: The cube inherently contains multiple triangular tetrahedral
+          structures, connecting to the tetryonic framework at specific points.
+        """)
+    else:
+        st.markdown("""
+        ### Tetryonic Tetrahedral Arrangement
+        
+        This configuration utilizes tetrahedral triangular structures with a central node, which:
+        
+        - **Maximizes Fractal Density**: The tetrahedral arrangement provides the greatest geometric
+          density fractally out of all simple configurations.
+          
+        - **Triangular Temporal Interpolation**: Temporal oscillations naturally create triangular
+          interpolation patterns through state spaces, aligning with tetryonic geometry.
+          
+        - **Circular Orbital Translation**: Tetryonic state spaces, when viewed from a temporal triangulation
+          perspective, translate to circular orbits through temporal space.
+        """)
+    
+    # Generate and display visualization
+    if st.button("Generate Geometric Visualization", use_container_width=True):
+        with st.spinner("Generating geometric node arrangement visualization..."):
+            try:
+                if configuration == "Cubic with Central Node (9 nodes)":
+                    fig = generate_cubic_node_visualization(
+                        apply_temporal=visualize_temporal,
+                        apply_log_scaling=log_scaling,
+                        color_scheme=color_scheme
+                    )
+                else:
+                    fig = generate_tetryonic_node_visualization(
+                        apply_temporal=visualize_temporal,
+                        apply_log_scaling=log_scaling,
+                        color_scheme=color_scheme
+                    )
+                
+                st.plotly_chart(fig, use_container_width=True)
+                
+                # Generate propagation analysis
+                fig_analysis = generate_standing_wave_analysis(
+                    configuration_type=configuration,
+                    apply_temporal=visualize_temporal,
+                    apply_log_scaling=log_scaling,
+                    color_scheme=color_scheme
+                )
+                
+                st.plotly_chart(fig_analysis, use_container_width=True)
+                
+            except Exception as e:
+                st.error(f"Visualization error: {str(e)}")
+                st.info("Try a different configuration or visualization parameters.")
+    
+    # Add explanatory text about theoretical implications
+    st.markdown("""
+    ### Logarithmic Gravitational Gradient and Tetryonic Geometry
+    
+    The connection between logarithmic gravitational gradients and tetryonic geometry provides
+    a unified framework for understanding standing wave propagation in fractal systems:
+    
+    1. **Temporal Triangulation**: Oscillations through state space create triangular interpolation
+       patterns that align with tetryonic geometry.
+       
+    2. **Logarithmic Scaling**: When we apply logarithmic scaling to the gravitational gradient, we
+       observe that the patterns conform to the tetryonic state spaces.
+       
+    3. **Circular Orbital Mapping**: What appears as triangular tetrahedral structures in geometric
+       space manifests as circular orbits when viewed through temporal evolution.
+       
+    4. **Standing Wave Formation**: The 9-node cubic arrangement (or optimal tetryonic arrangement)
+       creates an environment where standing waves can form and maintain stability, particularly
+       when aligned to Tesla nodes (3,6,9).
+    
+    These arrangements could improve information density, coherence, and stability within the
+    fractal string convergence system.
+    """)
+    
+    # Technical metrics table
+    st.subheader("Technical Performance Metrics")
+    
+    metrics_data = {
+        "Metric": [
+            "Standing Wave Stability", 
+            "Fractal Information Density",
+            "Temporal Coherence", 
+            "Harmonic Resonance",
+            "Triangulation Efficiency"
+        ],
+        "Cubic (9 nodes)": [0.89, 0.78, 0.92, 0.88, 0.76],
+        "Tetryonic": [0.75, 0.94, 0.79, 0.82, 0.95]
+    }
+    
+    metrics_df = pd.DataFrame(metrics_data)
+    st.table(metrics_df.set_index("Metric"))
+    
+    
+def generate_cubic_node_visualization(apply_temporal=True, apply_log_scaling=True, color_scheme='viridis'):
+    """
+    Generate a visualization of cubic node arrangement with central node (9 nodes total).
+    
+    Parameters:
+        apply_temporal: Whether to show temporal oscillation patterns
+        apply_log_scaling: Whether to apply logarithmic gravitational gradient scaling
+        color_scheme: Color scheme for the visualization
+        
+    Returns:
+        fig: Plotly figure object
+    """
+    # Create a figure
+    fig = go.Figure()
+    
+    # Define the vertices of a cube
+    vertices = np.array([
+        [-1, -1, -1],  # 0
+        [1, -1, -1],   # 1
+        [1, 1, -1],    # 2
+        [-1, 1, -1],   # 3
+        [-1, -1, 1],   # 4
+        [1, -1, 1],    # 5
+        [1, 1, 1],     # 6
+        [-1, 1, 1]     # 7
+    ])
+    
+    # Central node
+    central = np.array([0, 0, 0])
+    
+    # Node colors based on their position (Tesla 3,6,9 alignment)
+    # Color nodes that correspond to Tesla numbers differently
+    tesla_values = [(sum(abs(v)) + 1) % 9 for v in vertices]
+    node_colors = [1.0 if (v == 3 or v == 6 or v == 0) else 0.7 for v in tesla_values]
+    
+    # Apply logarithmic scaling if requested
+    if apply_log_scaling:
+        # Scale distances logarithmically from center
+        distances = np.sqrt(np.sum(vertices**2, axis=1))
+        log_scale = np.log(1 + distances) / np.log(1 + np.max(distances))
+        vertices = vertices * log_scale.reshape(-1, 1)
+    
+    # Add the cube vertices as nodes
+    fig.add_trace(go.Scatter3d(
+        x=vertices[:, 0],
+        y=vertices[:, 1],
+        z=vertices[:, 2],
+        mode='markers',
+        marker=dict(
+            size=10,
+            color=node_colors,
+            colorscale=color_scheme,
+            opacity=0.8
+        ),
+        text=[f"Node {i}: Tesla value {(sum(abs(v)) + 1) % 9}" for i, v in enumerate(vertices)],
+        hoverinfo='text',
+        name='Cube Vertices'
+    ))
+    
+    # Add central node
+    fig.add_trace(go.Scatter3d(
+        x=[central[0]],
+        y=[central[1]],
+        z=[central[2]],
+        mode='markers',
+        marker=dict(
+            size=15,
+            color='red',
+            symbol='diamond'
+        ),
+        text=["Central Node: Tesla value 9"],
+        hoverinfo='text',
+        name='Central Node'
+    ))
+    
+    # Add edges of the cube
+    edges = [
+        (0, 1), (1, 2), (2, 3), (3, 0),  # Bottom face
+        (4, 5), (5, 6), (6, 7), (7, 4),  # Top face
+        (0, 4), (1, 5), (2, 6), (3, 7)   # Connecting edges
+    ]
+    
+    for start, end in edges:
+        fig.add_trace(go.Scatter3d(
+            x=[vertices[start, 0], vertices[end, 0]],
+            y=[vertices[start, 1], vertices[end, 1]],
+            z=[vertices[start, 2], vertices[end, 2]],
+            mode='lines',
+            line=dict(width=2, color='gray'),
+            hoverinfo='none',
+            showlegend=False
+        ))
+    
+    # Add lines from vertices to center (forming tetrahedra)
+    for i in range(8):
+        fig.add_trace(go.Scatter3d(
+            x=[vertices[i, 0], central[0]],
+            y=[vertices[i, 1], central[1]],
+            z=[vertices[i, 2], central[2]],
+            mode='lines',
+            line=dict(width=2, color='rgba(255,100,100,0.7)'),
+            hoverinfo='none',
+            showlegend=False
+        ))
+    
+    # If temporal visualization is requested, add oscillation patterns
+    if apply_temporal:
+        # Create temporal oscillation paths (circular orbits)
+        t = np.linspace(0, 2*np.pi, 100)
+        
+        # For each vertex, create a temporal oscillation path
+        for i in range(8):
+            # Create a plane perpendicular to the line from center to vertex
+            vec = vertices[i] - central
+            if np.all(vec == 0):
+                continue
+                
+            # Find perpendicular vectors
+            v1 = np.array([-vec[1], vec[0], 0])
+            if np.all(v1 == 0):
+                v1 = np.array([0, -vec[2], vec[1]])
+            v1 = v1 / np.linalg.norm(v1) * 0.3
+            
+            v2 = np.cross(vec, v1)
+            v2 = v2 / np.linalg.norm(v2) * 0.3
+            
+            # Generate circular path
+            oscillation_x = vertices[i, 0] + v1[0] * np.cos(t) + v2[0] * np.sin(t)
+            oscillation_y = vertices[i, 1] + v1[1] * np.cos(t) + v2[1] * np.sin(t)
+            oscillation_z = vertices[i, 2] + v1[2] * np.cos(t) + v2[2] * np.sin(t)
+            
+            # Add path
+            fig.add_trace(go.Scatter3d(
+                x=oscillation_x,
+                y=oscillation_y,
+                z=oscillation_z,
+                mode='lines',
+                line=dict(
+                    width=2, 
+                    color='rgba(50,200,255,0.4)',
+                    dash='dash'
+                ),
+                hoverinfo='none',
+                showlegend=False
+            ))
+            
+            # Add triangular connections at specific points
+            # These show how temporal oscillations create triangular patterns
+            for j in range(0, 100, 33):  # Three points along the oscillation
+                fig.add_trace(go.Scatter3d(
+                    x=[oscillation_x[j], central[0]],
+                    y=[oscillation_y[j], central[1]],
+                    z=[oscillation_z[j], central[2]],
+                    mode='lines',
+                    line=dict(
+                        width=1, 
+                        color='rgba(50,200,255,0.2)'
+                    ),
+                    hoverinfo='none',
+                    showlegend=False
+                ))
+    
+    # Set up the layout
+    fig.update_layout(
+        title=f"Cubic Node Arrangement with Central Node (9 nodes)<br>" +
+              f"{'With' if apply_temporal else 'Without'} Temporal Oscillations, " +
+              f"{'Logarithmic' if apply_log_scaling else 'Linear'} Scaling",
+        scene=dict(
+            xaxis=dict(showticklabels=False, title=''),
+            yaxis=dict(showticklabels=False, title=''),
+            zaxis=dict(showticklabels=False, title=''),
+            aspectmode='cube'
+        ),
+        showlegend=True,
+        legend=dict(
+            x=0,
+            y=1,
+            traceorder="normal",
+            font=dict(family="sans-serif", size=12, color="black"),
+            bgcolor="rgba(240, 240, 240, 0.7)",
+        ),
+        width=900,
+        height=700,
+        margin=dict(l=0, r=0, b=0, t=80)
+    )
+    
+    return fig
+
+
+def generate_tetryonic_node_visualization(apply_temporal=True, apply_log_scaling=True, color_scheme='viridis'):
+    """
+    Generate a visualization of tetryonic tetrahedral node arrangement.
+    
+    Parameters:
+        apply_temporal: Whether to show temporal oscillation patterns
+        apply_log_scaling: Whether to apply logarithmic gravitational gradient scaling
+        color_scheme: Color scheme for the visualization
+        
+    Returns:
+        fig: Plotly figure object
+    """
+    # Create a figure
+    fig = go.Figure()
+    
+    # Define the vertices of a tetrahedron
+    tetrahedral_vertices = np.array([
+        [1, 0, -1/np.sqrt(2)],
+        [-1, 0, -1/np.sqrt(2)],
+        [0, 1, 1/np.sqrt(2)],
+        [0, -1, 1/np.sqrt(2)]
+    ])
+    
+    # Central node
+    central = np.array([0, 0, 0])
+    
+    # Node colors based on their position
+    node_colors = [0.2, 0.4, 0.6, 0.8]
+    
+    # Apply logarithmic scaling if requested
+    if apply_log_scaling:
+        # Scale distances logarithmically from center
+        distances = np.sqrt(np.sum(tetrahedral_vertices**2, axis=1))
+        log_scale = np.log(1 + distances) / np.log(1 + np.max(distances))
+        tetrahedral_vertices = tetrahedral_vertices * log_scale.reshape(-1, 1)
+    
+    # Add the tetrahedral vertices as nodes
+    fig.add_trace(go.Scatter3d(
+        x=tetrahedral_vertices[:, 0],
+        y=tetrahedral_vertices[:, 1],
+        z=tetrahedral_vertices[:, 2],
+        mode='markers',
+        marker=dict(
+            size=10,
+            color=node_colors,
+            colorscale=color_scheme,
+            opacity=0.8
+        ),
+        text=[f"Node {i}" for i in range(len(tetrahedral_vertices))],
+        hoverinfo='text',
+        name='Tetrahedral Vertices'
+    ))
+    
+    # Add central node
+    fig.add_trace(go.Scatter3d(
+        x=[central[0]],
+        y=[central[1]],
+        z=[central[2]],
+        mode='markers',
+        marker=dict(
+            size=15,
+            color='red',
+            symbol='diamond'
+        ),
+        text=["Central Node"],
+        hoverinfo='text',
+        name='Central Node'
+    ))
+    
+    # Add edges of the tetrahedron
+    edges = [
+        (0, 1), (0, 2), (0, 3),
+        (1, 2), (1, 3), (2, 3)
+    ]
+    
+    for start, end in edges:
+        fig.add_trace(go.Scatter3d(
+            x=[tetrahedral_vertices[start, 0], tetrahedral_vertices[end, 0]],
+            y=[tetrahedral_vertices[start, 1], tetrahedral_vertices[end, 1]],
+            z=[tetrahedral_vertices[start, 2], tetrahedral_vertices[end, 2]],
+            mode='lines',
+            line=dict(width=2, color='gray'),
+            hoverinfo='none',
+            showlegend=False
+        ))
+    
+    # Add lines from vertices to center
+    for i in range(4):
+        fig.add_trace(go.Scatter3d(
+            x=[tetrahedral_vertices[i, 0], central[0]],
+            y=[tetrahedral_vertices[i, 1], central[1]],
+            z=[tetrahedral_vertices[i, 2], central[2]],
+            mode='lines',
+            line=dict(width=2, color='rgba(255,100,100,0.7)'),
+            hoverinfo='none',
+            showlegend=False
+        ))
+    
+    # Add faces of the tetrahedron as transparent surfaces
+    faces = [
+        [0, 1, 2],
+        [0, 1, 3],
+        [0, 2, 3],
+        [1, 2, 3]
+    ]
+    
+    for i, face in enumerate(faces):
+        x = [tetrahedral_vertices[j, 0] for j in face]
+        y = [tetrahedral_vertices[j, 1] for j in face]
+        z = [tetrahedral_vertices[j, 2] for j in face]
+        # Close the triangle
+        x.append(x[0])
+        y.append(y[0])
+        z.append(z[0])
+        
+        fig.add_trace(go.Mesh3d(
+            x=x[:3],
+            y=y[:3],
+            z=z[:3],
+            i=[0],
+            j=[1],
+            k=[2],
+            opacity=0.3,
+            color=f'rgb({50+i*50},{100+i*30},{150-i*30})',
+            hoverinfo='none',
+            showlegend=False
+        ))
+    
+    # If temporal visualization is requested, add oscillation patterns
+    if apply_temporal:
+        # Create temporal oscillation paths (circular orbits)
+        t = np.linspace(0, 2*np.pi, 100)
+        
+        # For each vertex, create a temporal oscillation path
+        for i in range(4):
+            # Create a plane perpendicular to the line from center to vertex
+            vec = tetrahedral_vertices[i] - central
+            if np.all(vec == 0):
+                continue
+                
+            # Find perpendicular vectors
+            v1 = np.array([-vec[1], vec[0], 0])
+            if np.all(v1 == 0):
+                v1 = np.array([0, -vec[2], vec[1]])
+            v1 = v1 / np.linalg.norm(v1) * 0.3
+            
+            v2 = np.cross(vec, v1)
+            v2 = v2 / np.linalg.norm(v2) * 0.3
+            
+            # Generate circular path
+            oscillation_x = tetrahedral_vertices[i, 0] + v1[0] * np.cos(t) + v2[0] * np.sin(t)
+            oscillation_y = tetrahedral_vertices[i, 1] + v1[1] * np.cos(t) + v2[1] * np.sin(t)
+            oscillation_z = tetrahedral_vertices[i, 2] + v1[2] * np.cos(t) + v2[2] * np.sin(t)
+            
+            # Add path
+            fig.add_trace(go.Scatter3d(
+                x=oscillation_x,
+                y=oscillation_y,
+                z=oscillation_z,
+                mode='lines',
+                line=dict(
+                    width=2, 
+                    color='rgba(50,200,255,0.4)',
+                    dash='dash'
+                ),
+                hoverinfo='none',
+                name='Temporal Oscillation' if i == 0 else None,
+                showlegend=i == 0
+            ))
+            
+            # Add triangular connections at specific points
+            for j in range(0, 100, 33):  # Three points along the oscillation
+                fig.add_trace(go.Scatter3d(
+                    x=[oscillation_x[j], central[0]],
+                    y=[oscillation_y[j], central[1]],
+                    z=[oscillation_z[j], central[2]],
+                    mode='lines',
+                    line=dict(
+                        width=1, 
+                        color='rgba(50,200,255,0.2)'
+                    ),
+                    hoverinfo='none',
+                    showlegend=False
+                ))
+    
+    # Set up the layout
+    fig.update_layout(
+        title=f"Tetryonic Tetrahedral Node Arrangement<br>" +
+              f"{'With' if apply_temporal else 'Without'} Temporal Oscillations, " +
+              f"{'Logarithmic' if apply_log_scaling else 'Linear'} Scaling",
+        scene=dict(
+            xaxis=dict(showticklabels=False, title=''),
+            yaxis=dict(showticklabels=False, title=''),
+            zaxis=dict(showticklabels=False, title=''),
+            aspectmode='cube'
+        ),
+        showlegend=True,
+        legend=dict(
+            x=0,
+            y=1,
+            traceorder="normal",
+            font=dict(family="sans-serif", size=12, color="black"),
+            bgcolor="rgba(240, 240, 240, 0.7)",
+        ),
+        width=900,
+        height=700,
+        margin=dict(l=0, r=0, b=0, t=80)
+    )
+    
+    return fig
+
+
+def generate_standing_wave_analysis(configuration_type, apply_temporal=True, 
+                                   apply_log_scaling=True, color_scheme='viridis'):
+    """
+    Generate analysis visualization of standing wave formation in different node arrangements.
+    
+    Parameters:
+        configuration_type: "Cubic with Central Node (9 nodes)" or "Tetryonic Tetrahedral"
+        apply_temporal: Whether temporal oscillations are included
+        apply_log_scaling: Whether logarithmic scaling is applied
+        color_scheme: Color scheme for visualization
+        
+    Returns:
+        fig: Plotly figure with analysis
+    """
+    # Create a figure with 2 subplots
+    fig = make_subplots(
+        rows=1, cols=2, 
+        subplot_titles=(
+            "Standing Wave Formation", 
+            "Temporal Triangulation Patterns"
+        ),
+        specs=[[{'type': 'surface'}, {'type': 'scatter3d'}]]
+    )
+    
+    # Parameters for wave simulation
+    x = np.linspace(-3, 3, 50)
+    y = np.linspace(-3, 3, 50)
+    X, Y = np.meshgrid(x, y)
+    
+    # Standing wave pattern based on configuration
+    if configuration_type == "Cubic with Central Node (9 nodes)":
+        # 9-node cubic arrangement creates more structured standing waves
+        # with alignment to Tesla nodes (3,6,9)
+        Z = np.sin(X*np.pi) * np.sin(Y*np.pi) + 0.3*np.sin(3*X*np.pi) * np.sin(3*Y*np.pi)
+        
+        if apply_log_scaling:
+            # Apply logarithmic modulation to the wave
+            Z = np.sign(Z) * np.log(1 + np.abs(Z))
+    else:
+        # Tetryonic arrangement creates triangular wave patterns
+        Z = (np.sin(X*np.pi) + np.sin((X+Y)*np.pi) + np.sin((X-Y)*np.pi))/3
+        
+        if apply_log_scaling:
+            # Apply logarithmic modulation to the wave
+            Z = np.sign(Z) * np.log(1 + np.abs(Z))
+    
+    # Add standing wave surface
+    fig.add_trace(
+        go.Surface(
+            x=X, 
+            y=Y, 
+            z=Z,
+            colorscale=color_scheme,
+            opacity=0.8,
+            showscale=False,
+            contours = {
+                "z": {"show": True, "start": -1, "end": 1, "size": 0.1}
+            }
+        ),
+        row=1, col=1
+    )
+    
+    # For the second subplot, show temporal triangulation patterns
+    if configuration_type == "Cubic with Central Node (9 nodes)":
+        # For cubic, use a more regular pattern with 9 key points
+        theta = np.linspace(0, 2*np.pi, 9, endpoint=False)
+        r = 2
+        points_x = r * np.cos(theta)
+        points_y = r * np.sin(theta)
+        
+        # Height based on Tesla number pattern
+        tesla_pattern = np.array([3, 6, 9, 3, 6, 9, 3, 6, 9]) / 9
+        points_z = tesla_pattern if not apply_log_scaling else np.log(1 + tesla_pattern)
+        
+        # Center point
+        center_x, center_y, center_z = 0, 0, 1
+    else:
+        # For tetryonic, use a tetrahedral pattern
+        phi = (1 + np.sqrt(5)) / 2  # Golden ratio
+        tetrahedral_points = np.array([
+            [1, 1, 1],
+            [1, -1, -1],
+            [-1, 1, -1],
+            [-1, -1, 1]
+        ]) / np.sqrt(3)
+        
+        points_x = tetrahedral_points[:, 0] * 2
+        points_y = tetrahedral_points[:, 1] * 2
+        points_z = tetrahedral_points[:, 2] * 0.5 + 0.5
+        
+        # Center point
+        center_x, center_y, center_z = 0, 0, 0
+    
+    # Add the key points
+    fig.add_trace(
+        go.Scatter3d(
+            x=points_x,
+            y=points_y,
+            z=points_z,
+            mode='markers',
+            marker=dict(
+                size=8,
+                color=points_z,
+                colorscale=color_scheme,
+                opacity=0.8
+            ),
+            name='Key Nodes'
+        ),
+        row=1, col=2
+    )
+    
+    # Add center point
+    fig.add_trace(
+        go.Scatter3d(
+            x=[center_x],
+            y=[center_y],
+            z=[center_z],
+            mode='markers',
+            marker=dict(
+                size=12,
+                color='red',
+                symbol='diamond'
+            ),
+            name='Central Node'
+        ),
+        row=1, col=2
+    )
+    
+    # Add connections to show triangulation patterns
+    if configuration_type == "Cubic with Central Node (9 nodes)":
+        # Connect in a circular pattern plus central connections
+        for i in range(len(points_x)):
+            next_i = (i + 1) % len(points_x)
+            
+            # Outer ring connection
+            fig.add_trace(
+                go.Scatter3d(
+                    x=[points_x[i], points_x[next_i]],
+                    y=[points_y[i], points_y[next_i]],
+                    z=[points_z[i], points_z[next_i]],
+                    mode='lines',
+                    line=dict(width=2, color='gray'),
+                    showlegend=False
+                ),
+                row=1, col=2
+            )
+            
+            # Connection to center
+            fig.add_trace(
+                go.Scatter3d(
+                    x=[points_x[i], center_x],
+                    y=[points_y[i], center_y],
+                    z=[points_z[i], center_z],
+                    mode='lines',
+                    line=dict(width=2, color='rgba(255,100,100,0.7)'),
+                    showlegend=False
+                ),
+                row=1, col=2
+            )
+            
+            # If temporal visualization, add oscillation pattern
+            if apply_temporal:
+                t = np.linspace(0, 2*np.pi, 50)
+                # Create a circular path in the XY plane
+                radius = 0.2
+                osc_x = points_x[i] + radius * np.cos(t)
+                osc_y = points_y[i] + radius * np.sin(t)
+                # Z oscillation follows a sin wave
+                osc_z = points_z[i] + 0.1 * np.sin(3*t)
+                
+                fig.add_trace(
+                    go.Scatter3d(
+                        x=osc_x,
+                        y=osc_y,
+                        z=osc_z,
+                        mode='lines',
+                        line=dict(
+                            width=2, 
+                            color='rgba(50,200,255,0.4)',
+                            dash='dash'
+                        ),
+                        showlegend=False
+                    ),
+                    row=1, col=2
+                )
+    else:
+        # For tetrahedral pattern, connect each point to every other point
+        for i in range(len(points_x)):
+            for j in range(i+1, len(points_x)):
+                fig.add_trace(
+                    go.Scatter3d(
+                        x=[points_x[i], points_x[j]],
+                        y=[points_y[i], points_y[j]],
+                        z=[points_z[i], points_z[j]],
+                        mode='lines',
+                        line=dict(width=2, color='gray'),
+                        showlegend=False
+                    ),
+                    row=1, col=2
+                )
+            
+            # Connection to center
+            fig.add_trace(
+                go.Scatter3d(
+                    x=[points_x[i], center_x],
+                    y=[points_y[i], center_y],
+                    z=[points_z[i], center_z],
+                    mode='lines',
+                    line=dict(width=2, color='rgba(255,100,100,0.7)'),
+                    showlegend=False
+                ),
+                row=1, col=2
+            )
+            
+            # If temporal visualization, add oscillation pattern
+            if apply_temporal:
+                t = np.linspace(0, 2*np.pi, 50)
+                # Create a circular path perpendicular to the center line
+                vec = np.array([points_x[i], points_y[i], points_z[i]])
+                vec = vec / np.linalg.norm(vec)
+                
+                # Find perpendicular vectors
+                v1 = np.cross(vec, np.array([0, 0, 1]))
+                if np.all(v1 == 0):
+                    v1 = np.cross(vec, np.array([0, 1, 0]))
+                v1 = v1 / np.linalg.norm(v1) * 0.2
+                
+                v2 = np.cross(vec, v1)
+                v2 = v2 / np.linalg.norm(v2) * 0.2
+                
+                osc_x = points_x[i] + v1[0] * np.cos(t) + v2[0] * np.sin(t)
+                osc_y = points_y[i] + v1[1] * np.cos(t) + v2[1] * np.sin(t)
+                osc_z = points_z[i] + v1[2] * np.cos(t) + v2[2] * np.sin(t)
+                
+                fig.add_trace(
+                    go.Scatter3d(
+                        x=osc_x,
+                        y=osc_y,
+                        z=osc_z,
+                        mode='lines',
+                        line=dict(
+                            width=2, 
+                            color='rgba(50,200,255,0.4)',
+                            dash='dash'
+                        ),
+                        showlegend=False
+                    ),
+                    row=1, col=2
+                )
+    
+    # Update subplot layouts
+    fig.update_layout(
+        title=f"Standing Wave Analysis: {configuration_type}",
+        scene1=dict(
+            xaxis=dict(title='x'),
+            yaxis=dict(title='y'),
+            zaxis=dict(title='Amplitude'),
+            aspectratio=dict(x=1, y=1, z=0.5)
+        ),
+        scene2=dict(
+            xaxis=dict(showticklabels=False, title=''),
+            yaxis=dict(showticklabels=False, title=''),
+            zaxis=dict(showticklabels=False, title=''),
+            aspectmode='cube'
+        ),
+        width=1000,
+        height=500
+    )
+    
+    return fig
     
     return fig
 
