@@ -114,20 +114,27 @@ def render_convergence_visualization():
     fractal boundary conditions and preserves proportionality across dimensional transitions.
     """)
     
+    # Add performance warning
+    st.warning("""
+    ⚠️ **Performance Note**: Higher dimensions and fractal depth values will increase visualization complexity.
+    For optimal performance, start with lower values and increase gradually. Very high dimensions (>8) or 
+    fractal depths (>6) may cause longer rendering times.
+    """)
+    
     # Control panel for visualization parameters
     st.markdown("### Visualization Parameters")
     col1, col2, col3 = st.columns(3)
     
     with col1:
-        dimensions = st.slider("Number of Dimensions", min_value=3, max_value=11, value=7, 
+        dimensions = st.slider("Number of Dimensions", min_value=3, max_value=9, value=5, 
                               help="The number of dimensions in the fractal system")
-        voltage_levels = st.slider("Voltage Levels", min_value=2, max_value=9, value=5,
+        voltage_levels = st.slider("Voltage Levels", min_value=2, max_value=7, value=4,
                                   help="The number of discrete voltage levels in the system")
     
     with col2:
-        fractal_depth = st.slider("Fractal Depth", min_value=2, max_value=8, value=5,
+        fractal_depth = st.slider("Fractal Depth", min_value=2, max_value=6, value=3,
                                  help="The recursion depth of the fractal structure")
-        connection_density = st.slider("Connection Density", min_value=0.1, max_value=1.0, value=0.75, step=0.05,
+        connection_density = st.slider("Connection Density", min_value=0.1, max_value=1.0, value=0.6, step=0.05,
                                       help="The density of connections in the dimensional network")
     
     with col3:
@@ -135,30 +142,52 @@ def render_convergence_visualization():
                                help="Whether to use weighted dimensional convergence or simple arithmetic mean")
         color_scheme = st.selectbox("Color Scheme", ["plasma", "viridis", "magma", "inferno", "cividis"],
                                    help="The color scheme for visualizations")
+        
+        # Add optimization options
+        visualization_mode = st.radio("Visualization Mode", ["Standard", "Simplified", "High Performance"], index=1,
+                                    help="Controls the level of detail in visualization to prevent timeouts")
+    
+    # Performance check and warning
+    complexity_score = dimensions * voltage_levels * fractal_depth * connection_density
+    
+    if complexity_score > 250:
+        st.warning(f"⚠️ High complexity score ({complexity_score:.1f}). Automatically switching to High Performance mode.")
+        visualization_mode = "High Performance"
+    elif complexity_score > 150:
+        st.info(f"ℹ️ Medium-high complexity score ({complexity_score:.1f}). Consider using Simplified mode.")
     
     # Generate visualization based on parameters
     if st.button("Generate Visualization", use_container_width=True):
         with st.spinner("Generating fractal string convergence visualization..."):
-            fig = generate_string_convergence_visualization(
-                dimensions=dimensions,
-                voltage_levels=voltage_levels,
-                fractal_depth=fractal_depth,
-                connection_density=connection_density,
-                use_weighted=use_weighted == "Weighted",
-                color_scheme=color_scheme
-            )
-            st.plotly_chart(fig, use_container_width=True)
-            
-            # Also create a 3D visualization
-            fig3d = generate_3d_convergence_visualization(
-                dimensions=dimensions,
-                voltage_levels=voltage_levels,
-                fractal_depth=fractal_depth,
-                connection_density=connection_density,
-                use_weighted=use_weighted == "Weighted",
-                color_scheme=color_scheme
-            )
-            st.plotly_chart(fig3d, use_container_width=True)
+            try:
+                fig = generate_string_convergence_visualization(
+                    dimensions=dimensions,
+                    voltage_levels=voltage_levels,
+                    fractal_depth=fractal_depth,
+                    connection_density=connection_density,
+                    use_weighted=use_weighted == "Weighted",
+                    color_scheme=color_scheme,
+                    visualization_mode=visualization_mode
+                )
+                st.plotly_chart(fig, use_container_width=True)
+                
+                # Only create 3D visualization for lower complexity or simplified modes
+                if visualization_mode == "High Performance" or complexity_score > 200:
+                    st.info("3D visualization disabled for high complexity settings to prevent timeout. Use simplified mode or reduce parameters for 3D view.")
+                else:
+                    fig3d = generate_3d_convergence_visualization(
+                        dimensions=dimensions,
+                        voltage_levels=voltage_levels,
+                        fractal_depth=fractal_depth,
+                        connection_density=connection_density,
+                        use_weighted=use_weighted == "Weighted",
+                        color_scheme=color_scheme,
+                        visualization_mode=visualization_mode
+                    )
+                    st.plotly_chart(fig3d, use_container_width=True)
+            except Exception as e:
+                st.error(f"Visualization error: {str(e)}")
+                st.info("Try reducing dimensions, fractal depth, or using High Performance mode.")
     
     # Explanation of the visualization
     st.markdown("""
