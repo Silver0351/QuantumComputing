@@ -899,7 +899,8 @@ class TeslaNodeNetwork:
             "coherence": [],
             "efficiency": [],
             "alignment": [],
-            "inverse_convergence": []
+            "inverse_convergence": [],
+            "temporal_coherence": []
         }
         
         # Initialize propagation
