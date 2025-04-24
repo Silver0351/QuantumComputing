@@ -134,7 +134,7 @@ def render_ai_training_tab():
         st.subheader("Run Training Iterations")
         
         # Create sub-tabs for different training sets
-        train_tab1, train_tab2, train_tab3, train_tab4, train_tab5, train_tab6, train_tab7, train_tab8, train_tab9 = st.tabs([
+        train_tab1, train_tab2, train_tab3, train_tab4, train_tab5, train_tab6, train_tab7, train_tab8, train_tab9, train_tab10 = st.tabs([
             "Standard Training", 
             "Theoretical Innovation", 
             "Mathematical Validation", 
@@ -143,7 +143,8 @@ def render_ai_training_tab():
             "Linguistic Training",
             "Fractal Calculus Training",
             "Fractal String Convergence",
-            "System Sequential Development"
+            "System Sequential Development",
+            "Fractal Cymatic Blending"
         ])
         
         # Standard Training tab
