@@ -549,30 +549,110 @@ def render_practical_applications():
     """)
 
 def generate_string_convergence_visualization(dimensions, voltage_levels, fractal_depth,
-                                             connection_density, use_weighted, color_scheme):
-    """Generate visualization of string convergence network"""
-    # This is a placeholder for the actual implementation
-    # In reality, this would call the FractalStringConvergence class
+                                             connection_density, use_weighted, color_scheme, 
+                                             visualization_mode="Standard"):
+    """
+    Generate visualization of string convergence network with performance optimization.
     
-    # Create a network of nodes
-    num_nodes = dimensions * voltage_levels
-    x = np.random.rand(num_nodes) * 10
-    y = np.random.rand(num_nodes) * 10
+    Parameters:
+        dimensions: Number of dimensions in the fractal system
+        voltage_levels: Number of discrete voltage levels
+        fractal_depth: Recursion depth of the fractal structure
+        connection_density: Density of connections (0.0-1.0)
+        use_weighted: Whether to use weighted dimensional convergence
+        color_scheme: Color scheme for visualization
+        visualization_mode: "Standard", "Simplified", or "High Performance"
     
-    # Node properties
-    sizes = 10 + np.random.rand(num_nodes) * 20
-    colors = np.random.rand(num_nodes)
+    Returns:
+        fig: Plotly figure object
+    """
+    # Apply performance optimizations based on mode
+    if visualization_mode == "Simplified":
+        # Reduce complexity for better performance
+        effective_dimensions = min(dimensions, 7)
+        effective_voltage_levels = min(voltage_levels, 4)
+        effective_fractal_depth = min(fractal_depth, 4)
+        effective_connection_density = min(connection_density, 0.6)
+    elif visualization_mode == "High Performance":
+        # Drastically reduce complexity for maximum performance
+        effective_dimensions = min(dimensions, 5)
+        effective_voltage_levels = min(voltage_levels, 3)
+        effective_fractal_depth = min(fractal_depth, 3)
+        effective_connection_density = min(connection_density, 0.4)
+    else:
+        # Standard mode - use original values but cap extremely high values
+        effective_dimensions = min(dimensions, 9)
+        effective_voltage_levels = min(voltage_levels, 7)
+        effective_fractal_depth = min(fractal_depth, 6)
+        effective_connection_density = connection_density
     
-    # Edge properties
+    # Calculate the actual number of nodes based on effective values
+    num_nodes = effective_dimensions * effective_voltage_levels
+    
+    # Set a seed for reproducibility
+    np.random.seed(42)
+    
+    # Create a network of nodes with deterministic layout based on fractal properties
+    # This creates more stable visualizations than pure random positioning
+    angles = np.linspace(0, 2*np.pi, effective_dimensions, endpoint=False)
+    radii = np.linspace(3, 8, effective_voltage_levels)
+    
+    x = []
+    y = []
+    for i in range(effective_dimensions):
+        for j in range(effective_voltage_levels):
+            # Place nodes in concentric rings based on dimension and voltage
+            r = radii[j]
+            theta = angles[i] + (j * 0.1)  # Small offset for each voltage level
+            x.append(r * np.cos(theta))
+            y.append(r * np.sin(theta))
+    
+    # Node properties - Size based on dimensional importance
+    node_dims = np.array([i % effective_dimensions for i in range(num_nodes)])
+    node_voltages = np.array([i // effective_dimensions for i in range(num_nodes)])
+    sizes = 8 + 4 * node_dims + 2 * node_voltages
+    
+    # Color nodes by their dimensional and voltage properties
+    colors = (node_dims / effective_dimensions) * 0.7 + (node_voltages / effective_voltage_levels) * 0.3
+    
+    # Edge properties - Create edges based on fractal pattern rules
     edges = []
     edge_weights = []
     
+    # Create a more structured connection pattern than pure random
     for i in range(num_nodes):
-        # Each node connects to some others based on connection density
+        dim_i = i % effective_dimensions
+        volt_i = i // effective_dimensions
+        
         for j in range(i+1, num_nodes):
-            if np.random.rand() < connection_density:
+            dim_j = j % effective_dimensions
+            volt_j = j // effective_dimensions
+            
+            # Connect nodes based on fractal pattern rules and connection density
+            # 1. Nodes in adjacent dimensions are more likely to connect
+            # 2. Nodes with similar voltage levels are more likely to connect
+            # 3. Overall connection probability is scaled by connection_density
+            dimension_factor = 1.0 - min(abs(dim_i - dim_j), effective_dimensions - abs(dim_i - dim_j)) / (effective_dimensions / 2)
+            voltage_factor = 1.0 - abs(volt_i - volt_j) / effective_voltage_levels
+            connection_prob = effective_connection_density * dimension_factor * voltage_factor
+            
+            if np.random.rand() < connection_prob:
                 edges.append((i, j))
-                edge_weights.append(np.random.rand())
+                # Edge weights influenced by dimensional properties
+                edge_weights.append(0.3 + 0.7 * dimension_factor * voltage_factor)
+    
+    # Limit the number of edges in High Performance mode
+    max_edges = 200 if visualization_mode == "Standard" else (
+                100 if visualization_mode == "Simplified" else 50)
+    if len(edges) > max_edges:
+        # Keep the strongest connections
+        sorted_indices = np.argsort(edge_weights)[-max_edges:]
+        edges = [edges[idx] for idx in sorted_indices]
+        edge_weights = [edge_weights[idx] for idx in sorted_indices]
+    
+    # Calculate maximum number of convergence points based on performance mode
+    max_convergence_points = 50 if visualization_mode == "Standard" else (
+                             30 if visualization_mode == "Simplified" else 15)
     
     # Create convergence points
     conv_points = []
@@ -580,29 +660,51 @@ def generate_string_convergence_visualization(dimensions, voltage_levels, fracta
     conv_y = []
     conv_sizes = []
     conv_colors = []
+    conv_values = []
     
-    # Find triangular connections as convergence points
-    for i, (start, end) in enumerate(edges):
-        for j, (s2, e2) in enumerate(edges[i+1:], i+1):
-            if start == s2 and end != e2:
-                # Found a convergence between start->end and start->e2
+    # Find triangular connections as convergence points, up to the maximum allowed
+    # Use more efficient algorithm that samples rather than checking all combinations
+    edge_set = set((start, end) for start, end in edges)
+    candidate_edges = list(edges)
+    np.random.shuffle(candidate_edges)
+    
+    for start, end in candidate_edges:
+        # Look for a random subset of potential convergence edges to improve performance
+        potential_endpoints = [e for e in range(num_nodes) 
+                             if e != start and e != end and (start, e) in edge_set]
+        
+        if potential_endpoints and len(conv_points) < max_convergence_points:
+            # Select one endpoint to form a convergence point
+            e2 = np.random.choice(potential_endpoints)
+            
+            # Calculate convergence position
+            if use_weighted:
+                # Weight by dimensional properties
+                weight1 = (node_dims[end] + 1) * (node_voltages[end] + 1)
+                weight2 = (node_dims[e2] + 1) * (node_voltages[e2] + 1)
+                sum_weights = weight1 + weight2
+                
+                midx = (weight1 * x[end] + weight2 * x[e2]) / sum_weights
+                midy = (weight1 * y[end] + weight2 * y[e2]) / sum_weights
+                
+                # Calculate convergence value based on weight
+                conv_value = (weight1 * colors[end] + weight2 * colors[e2]) / sum_weights
+            else:
+                # Simple arithmetic mean
                 midx = (x[end] + x[e2]) / 2
                 midy = (y[end] + y[e2]) / 2
-                
-                # Use weighted or arithmetic method
-                if use_weighted:
-                    # Weight by dimensional properties (node index as proxy)
-                    weight1 = end + 1  # Add 1 to avoid zero weight
-                    weight2 = e2 + 1
-                    midx = (weight1 * x[end] + weight2 * x[e2]) / (weight1 + weight2)
-                    midy = (weight1 * y[end] + weight2 * y[e2]) / (weight1 + weight2)
-                    
-                conv_x.append(midx)
-                conv_y.append(midy)
-                conv_sizes.append(15)  # Make convergence points larger
-                # Color based on average of connected node colors
-                conv_colors.append((colors[end] + colors[e2]) / 2)
-                conv_points.append((start, end, e2))
+                conv_value = (colors[end] + colors[e2]) / 2
+            
+            conv_x.append(midx)
+            conv_y.append(midy)
+            conv_sizes.append(12 + 3 * effective_fractal_depth)  # Size based on fractal depth
+            conv_colors.append(conv_value)
+            conv_values.append(conv_value)
+            conv_points.append((start, end, e2))
+            
+            # Stop once we've generated enough convergence points
+            if len(conv_points) >= max_convergence_points:
+                break
     
     # Create the figure
     fig = go.Figure()
@@ -702,31 +804,117 @@ def generate_string_convergence_visualization(dimensions, voltage_levels, fracta
     return fig
 
 def generate_3d_convergence_visualization(dimensions, voltage_levels, fractal_depth,
-                                         connection_density, use_weighted, color_scheme):
-    """Generate 3D visualization of string convergence network"""
-    # This is a placeholder for the actual implementation
+                                         connection_density, use_weighted, color_scheme,
+                                         visualization_mode="Standard"):
+    """
+    Generate 3D visualization of string convergence network with performance optimization.
     
-    # Create a network of nodes
-    num_nodes = dimensions * voltage_levels
-    x = np.random.rand(num_nodes) * 10
-    y = np.random.rand(num_nodes) * 10
-    z = np.random.rand(num_nodes) * 10
+    Parameters:
+        dimensions: Number of dimensions in the fractal system
+        voltage_levels: Number of discrete voltage levels
+        fractal_depth: Recursion depth of the fractal structure
+        connection_density: Density of connections (0.0-1.0)
+        use_weighted: Whether to use weighted dimensional convergence
+        color_scheme: Color scheme for visualization
+        visualization_mode: "Standard", "Simplified", or "High Performance"
     
-    # Node properties - color by dimensional level
-    node_dims = np.array([i % dimensions for i in range(num_nodes)])
-    node_voltages = np.array([i // dimensions for i in range(num_nodes)])
-    sizes = 5 + np.random.rand(num_nodes) * 10
+    Returns:
+        fig: Plotly figure object for 3D visualization
+    """
+    # Apply performance optimizations based on mode - even stricter limits for 3D
+    if visualization_mode == "Simplified":
+        # Reduce complexity for better performance
+        effective_dimensions = min(dimensions, 6)
+        effective_voltage_levels = min(voltage_levels, 3)
+        effective_fractal_depth = min(fractal_depth, 3)
+        effective_connection_density = min(connection_density, 0.5)
+    elif visualization_mode == "High Performance":
+        # Drastically reduce complexity for maximum performance
+        effective_dimensions = min(dimensions, 4)
+        effective_voltage_levels = min(voltage_levels, 3)
+        effective_fractal_depth = min(fractal_depth, 2)
+        effective_connection_density = min(connection_density, 0.3)
+    else:
+        # Standard mode - use original values but cap extremely high values
+        effective_dimensions = min(dimensions, 7)
+        effective_voltage_levels = min(voltage_levels, 5)
+        effective_fractal_depth = min(fractal_depth, 4)
+        effective_connection_density = min(connection_density, 0.7)
     
-    # Edge properties
+    # Calculate the actual number of nodes based on effective values
+    num_nodes = effective_dimensions * effective_voltage_levels
+    
+    # Set a seed for reproducibility
+    np.random.seed(42)
+    
+    # Create a network of nodes with deterministic 3D layout
+    # Use spherical coordinates for better 3D distribution
+    phi = np.linspace(0, np.pi, effective_dimensions)
+    theta = np.linspace(0, 2*np.pi, effective_voltage_levels)
+    radii = np.linspace(4, 8, effective_fractal_depth)
+    
+    # Use middle radius for nodes
+    mid_radius = radii[len(radii)//2]
+    
+    x = []
+    y = []
+    z = []
+    
+    # Generate node positions in a quasi-spherical arrangement
+    for i in range(effective_dimensions):
+        for j in range(effective_voltage_levels):
+            # Place nodes in a spherical pattern with dimensional organization
+            r = mid_radius + (i * 0.2) + (j * 0.1)
+            p = phi[i]
+            t = theta[j] + (i * 0.2)  # Offset theta by dimension for better distribution
+            
+            x.append(r * np.sin(p) * np.cos(t))
+            y.append(r * np.sin(p) * np.sin(t))
+            z.append(r * np.cos(p))
+    
+    # Node properties - Size and color based on dimensional properties
+    node_dims = np.array([i % effective_dimensions for i in range(num_nodes)])
+    node_voltages = np.array([i // effective_dimensions for i in range(num_nodes)])
+    sizes = 5 + 2 * node_dims + node_voltages
+    
+    # Color nodes by their dimensional and voltage properties
+    colors = (node_dims / effective_dimensions) * 0.7 + (node_voltages / effective_voltage_levels) * 0.3
+    
+    # Edge properties - Create edges based on fractal pattern rules
     edges = []
     edge_weights = []
     
+    # Create a more structured connection pattern 
     for i in range(num_nodes):
-        # Each node connects to some others based on connection density
+        dim_i = i % effective_dimensions
+        volt_i = i // effective_dimensions
+        
         for j in range(i+1, num_nodes):
-            if np.random.rand() < connection_density:
+            dim_j = j % effective_dimensions
+            volt_j = j // effective_dimensions
+            
+            # Connect nodes based on fractal pattern rules and connection density
+            dimension_factor = 1.0 - min(abs(dim_i - dim_j), effective_dimensions - abs(dim_i - dim_j)) / (effective_dimensions / 2)
+            voltage_factor = 1.0 - abs(volt_i - volt_j) / effective_voltage_levels
+            connection_prob = effective_connection_density * dimension_factor * voltage_factor
+            
+            if np.random.rand() < connection_prob:
                 edges.append((i, j))
-                edge_weights.append(0.2 + 0.8 * np.random.rand())
+                # Edge weights influenced by dimensional properties
+                edge_weights.append(0.3 + 0.7 * dimension_factor * voltage_factor)
+    
+    # Limit the number of edges for 3D performance
+    max_edges = 150 if visualization_mode == "Standard" else (
+                80 if visualization_mode == "Simplified" else 40)
+    if len(edges) > max_edges:
+        # Keep the strongest connections
+        sorted_indices = np.argsort(edge_weights)[-max_edges:]
+        edges = [edges[idx] for idx in sorted_indices]
+        edge_weights = [edge_weights[idx] for idx in sorted_indices]
+    
+    # Calculate maximum number of convergence points based on performance mode
+    max_convergence_points = 30 if visualization_mode == "Standard" else (
+                             20 if visualization_mode == "Simplified" else 10)
     
     # Create convergence points
     conv_points = []
@@ -734,34 +922,52 @@ def generate_3d_convergence_visualization(dimensions, voltage_levels, fractal_de
     conv_y = []
     conv_z = []
     conv_sizes = []
-    conv_dims = []
+    conv_colors = []
     
-    # Find triangular connections as convergence points
-    for i, (start, end) in enumerate(edges):
-        for j, (s2, e2) in enumerate(edges[i+1:], i+1):
-            if start == s2 and end != e2:
-                # Found a convergence between start->end and start->e2
-                if use_weighted:
-                    # Weight by dimensional properties (node index as proxy)
-                    weight1 = node_dims[end] + 1  # Add 1 to avoid zero weight
-                    weight2 = node_dims[e2] + 1
-                    sum_weights = weight1 + weight2
-                    
-                    midx = (weight1 * x[end] + weight2 * x[e2]) / sum_weights
-                    midy = (weight1 * y[end] + weight2 * y[e2]) / sum_weights
-                    midz = (weight1 * z[end] + weight2 * z[e2]) / sum_weights
-                else:
-                    # Simple arithmetic mean
-                    midx = (x[end] + x[e2]) / 2
-                    midy = (y[end] + y[e2]) / 2
-                    midz = (z[end] + z[e2]) / 2
-                    
-                conv_x.append(midx)
-                conv_y.append(midy)
-                conv_z.append(midz)
-                conv_sizes.append(10)  # Make convergence points larger
-                conv_dims.append((node_dims[end] + node_dims[e2]) / 2)  # Average dimension
-                conv_points.append((start, end, e2))
+    # Find convergence points more efficiently
+    edge_set = set((start, end) for start, end in edges)
+    candidate_edges = list(edges)
+    np.random.shuffle(candidate_edges)
+    
+    for start, end in candidate_edges:
+        # Look for a random subset of potential convergence edges
+        potential_endpoints = [e for e in range(num_nodes) 
+                             if e != start and e != end and (start, e) in edge_set]
+        
+        if potential_endpoints and len(conv_points) < max_convergence_points:
+            # Select one endpoint to form a convergence point
+            e2 = np.random.choice(potential_endpoints)
+            
+            # Calculate convergence position
+            if use_weighted:
+                # Weight by dimensional properties
+                weight1 = (node_dims[end] + 1) * (node_voltages[end] + 1)
+                weight2 = (node_dims[e2] + 1) * (node_voltages[e2] + 1)
+                sum_weights = weight1 + weight2
+                
+                midx = (weight1 * x[end] + weight2 * x[e2]) / sum_weights
+                midy = (weight1 * y[end] + weight2 * y[e2]) / sum_weights
+                midz = (weight1 * z[end] + weight2 * z[e2]) / sum_weights
+                
+                # Calculate convergence color based on weight
+                conv_color = (weight1 * colors[end] + weight2 * colors[e2]) / sum_weights
+            else:
+                # Simple arithmetic mean
+                midx = (x[end] + x[e2]) / 2
+                midy = (y[end] + y[e2]) / 2
+                midz = (z[end] + z[e2]) / 2
+                conv_color = (colors[end] + colors[e2]) / 2
+            
+            conv_x.append(midx)
+            conv_y.append(midy)
+            conv_z.append(midz)
+            conv_sizes.append(8 + 2 * effective_fractal_depth)  # Size based on fractal depth
+            conv_colors.append(conv_color)
+            conv_points.append((start, end, e2))
+            
+            # Stop once we've generated enough convergence points
+            if len(conv_points) >= max_convergence_points:
+                break
     
     # Create the figure
     fig = go.Figure()
