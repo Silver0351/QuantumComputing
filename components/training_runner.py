@@ -42,9 +42,13 @@ class TrainingRunner:
         self.training_iterations = get_advanced_training_iterations()
         self.theoretical_iterations = get_theoretical_training_iterations()
         self.current_results = []
+        self.iteration_history = []
         
         # Track completed iterations to avoid rerunning them
         self.completed_iterations = self._load_completed_iterations()
+        
+        # Initialize the iteration history file if needed
+        self._initialize_iteration_history()
         
     def _load_completed_iterations(self) -> Dict[str, List[int]]:
         """
@@ -550,6 +554,178 @@ class TrainingRunner:
         self.current_results = all_results
         
         return all_results
+        
+    def run_linguistic_creative_writing_iteration(self, iteration_number: int, st_container=None) -> Dict[str, Any]:
+        """
+        Run a single linguistic and creative writing training iteration
+        
+        Args:
+            iteration_number: The iteration number to run (1-5)
+            st_container: Optional Streamlit container for progress display
+            
+        Returns:
+            results: Dictionary with iteration results
+        """
+        iterations = get_linguistic_creative_writing_iterations()
+        
+        # Validate the iteration number
+        if iteration_number < 1 or iteration_number > len(iterations):
+            return {"success": False, "error": f"Invalid iteration number: {iteration_number}. Must be between 1 and {len(iterations)}."}
+        
+        # Get the questions for this iteration
+        questions = iterations[iteration_number-1]
+        
+        # Create results container
+        results = {
+            "iteration_number": iteration_number,
+            "set_number": 7,  # Special set number for linguistic training
+            "timestamp": time.time(),
+            "completion_time": datetime.datetime.fromtimestamp(time.time()).strftime("%Y-%m-%d %H:%M:%S"),
+            "questions_total": len(questions),
+            "questions_processed": 0,
+            "questions_passed": 0,
+            "question_results": [],
+            "type": "linguistic"
+        }
+        
+        # Process each question
+        for j, question_data in enumerate(questions):
+            question = question_data["question"]
+            expected_topics = question_data["expected_topics"]
+            min_mathematical_score = question_data["min_mathematical_score"]
+            min_theoretical_score = question_data["min_theoretical_score"]
+            min_notational_score = question_data["min_notational_score"]
+            
+            # Display progress if container provided
+            if st_container:
+                with st_container:
+                    st.write(f"Processing question {j+1}/{len(questions)}: {question[:60]}...")
+            
+            # Generate response from AI
+            response, metadata = self.ai_expert.generate_response(question)
+            
+            # Extract validation scores
+            validation_scores = metadata["validation_scores"]
+            mathematical_score = validation_scores["mathematical_validation"]
+            theoretical_score = validation_scores["theoretical_validation"]
+            notational_score = validation_scores["notational_validation"]
+            overall_score = validation_scores["overall_score"]
+            
+            # Check if the scores meet the minimum requirements
+            score_passed = (
+                mathematical_score >= min_mathematical_score and
+                theoretical_score >= min_theoretical_score and
+                notational_score >= min_notational_score
+            )
+            
+            # Get verification data if available
+            verification = None
+            if "verification" in validation_scores:
+                verification = validation_scores["verification"]
+            
+            # Record the interaction in learning log
+            interaction_id = self.learning_log.record_interaction(
+                question=question,
+                response=response,
+                metadata=metadata,
+                verification=verification
+            )
+            
+            # Add result to the list
+            question_result = {
+                "question": question,
+                "expected_topics": expected_topics,
+                "actual_topics": metadata["topics"],
+                "min_mathematical_score": min_mathematical_score,
+                "min_theoretical_score": min_theoretical_score,
+                "min_notational_score": min_notational_score,
+                "mathematical_score": mathematical_score,
+                "theoretical_score": theoretical_score,
+                "notational_score": notational_score,
+                "overall_score": overall_score,
+                "passed": score_passed,
+                "interaction_id": interaction_id,
+                "question_summary": question[:40] + "..." if len(question) > 40 else question
+            }
+            
+            results["question_results"].append(question_result)
+            results["questions_processed"] += 1
+            if score_passed:
+                results["questions_passed"] += 1
+            
+            # Add brief delay to prevent overloading API
+            time.sleep(1)
+        
+        # Create a learning checkpoint
+        checkpoint_id = self.learning_log.create_learning_checkpoint(
+            name=f"Linguistic_Training_Iteration_{iteration_number}"
+        )
+        
+        # Update results with checkpoint id
+        results["checkpoint_id"] = checkpoint_id
+        results["success"] = True
+        
+        # Calculate pass rate
+        if results["questions_total"] > 0:
+            results["pass_rate"] = results["questions_passed"] / results["questions_total"]
+        else:
+            results["pass_rate"] = 0
+            
+        # Calculate average scores
+        results["avg_mathematical_score"] = sum(qr["mathematical_score"] for qr in results["question_results"]) / len(results["question_results"]) if results["question_results"] else 0
+        results["avg_theoretical_score"] = sum(qr["theoretical_score"] for qr in results["question_results"]) / len(results["question_results"]) if results["question_results"] else 0
+        results["avg_notational_score"] = sum(qr["notational_score"] for qr in results["question_results"]) / len(results["question_results"]) if results["question_results"] else 0
+        
+        # Mark this iteration as completed (if not already)
+        if iteration_number not in self.completed_iterations["linguistic"]:
+            self.completed_iterations["linguistic"].append(iteration_number)
+            self.completed_iterations["linguistic"].sort()
+            self._save_completed_iterations()
+            
+        # Add to iteration history
+        self._add_to_iteration_history(results)
+        
+        return results
+        
+    def run_all_linguistic_creative_writing_iterations(self, st_container=None) -> List[Dict[str, Any]]:
+        """
+        Run all linguistic and creative writing training iterations
+        
+        This trains the AI on writing techniques, linguistic devices, and contextual writing strategies:
+        - Literary Devices and Creative Writing
+        - Contextual Writing Strategies
+        - Error-Free Writing and Precision
+        - Multimodal Communication
+        - Advanced Rhetorical Techniques
+        
+        Args:
+            st_container: Optional Streamlit container for progress display
+            
+        Returns:
+            all_results: List of dictionaries with iteration results
+        """
+        all_results = []
+        iterations = get_linguistic_creative_writing_iterations()
+        
+        # Run each iteration
+        for i in range(1, len(iterations) + 1):
+            if st_container:
+                with st_container:
+                    st.write(f"## Running Linguistic Training Iteration {i}/{len(iterations)}")
+            
+            # Run the iteration
+            results = self.run_linguistic_creative_writing_iteration(i, st_container)
+            
+            # Display summary if container provided
+            if st_container and results.get("success", False):
+                with st_container:
+                    st.write(f"Completed: {results['questions_passed']}/{results['questions_total']} questions passed")
+                    st.write(f"Pass rate: {results['pass_rate'] * 100:.1f}%")
+                    st.write("---")
+            
+            all_results.append(results)
+        
+        return all_results
     
     def save_iteration_results(self, iteration_number: int, results: Dict[str, Any], specialized=False) -> None:
         """
@@ -631,10 +807,60 @@ class TrainingRunner:
         """
         return self.completed_iterations
         
-    def get_summary_metrics(self) -> Dict[str, Any]:
+    def _initialize_iteration_history(self):
+        """Initialize the iteration history file if it doesn't exist"""
+        history_file = "data/iteration_history.json"
+        if not os.path.exists(history_file):
+            os.makedirs(os.path.dirname(history_file), exist_ok=True)
+            try:
+                with open(history_file, 'w') as f:
+                    json.dump([], f)
+            except Exception as e:
+                print(f"Error initializing iteration history: {e}")
+        else:
+            # Load existing history
+            try:
+                with open(history_file, 'r') as f:
+                    self.iteration_history = json.load(f)
+            except Exception as e:
+                print(f"Error loading iteration history: {e}")
+                
+    def _add_to_iteration_history(self, results: Dict[str, Any]):
+        """
+        Add an iteration result to the history
+        
+        Args:
+            results: Results dictionary from a training iteration
+        """
+        # Add to in-memory history
+        self.iteration_history.append(results)
+        
+        # Save to disk
+        history_file = "data/iteration_history.json"
+        os.makedirs(os.path.dirname(history_file), exist_ok=True)
+        
+        try:
+            with open(history_file, 'w') as f:
+                json.dump(self.iteration_history, f, indent=2)
+        except Exception as e:
+            print(f"Error saving iteration history: {e}")
+            
+    def get_iteration_history(self) -> List[Dict[str, Any]]:
+        """
+        Get the history of all completed iterations
+        
+        Returns:
+            List of dictionaries with iteration results
+        """
+        return self.iteration_history
+        
+    def get_summary_metrics(self, all_sets=False) -> Dict[str, Any]:
         """
         Get summary metrics across all iterations
         
+        Args:
+            all_sets: If True, include metrics from all training set types
+            
         Returns:
             metrics: Dictionary with summary metrics
         """
