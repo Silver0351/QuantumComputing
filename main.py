@@ -377,6 +377,9 @@ def main():
             if st.sidebar.button("📊 Expanded Vortex Mathematics", key="nav_vortex_expanded", use_container_width=True):
                 st.session_state.active_tab = "Expanded Vortex Mathematics"
                 
+            if st.sidebar.button("🌊 Binary Standing Wave Optimization", key="nav_binary_wave", use_container_width=True):
+                st.session_state.active_tab = "Binary Standing Wave Optimization"
+                
             if st.sidebar.button("🧮 Vortex Math Framework", key="nav_vortex_framework", use_container_width=True):
                 st.session_state.active_tab = "Vortex Math Framework"
                 
@@ -1157,6 +1160,18 @@ def main():
                 st.title("🧠 AI Training System")
                 st.info("The AI training system demonstrates how our specialized domain knowledge was trained and validated.")
                 st.warning("Note: There was an error loading the AI Training component. Please check the logs for details.")
+                
+        # Binary Standing Wave Optimization tab
+        elif st.session_state.active_tab == "Binary Standing Wave Optimization":
+            try:
+                # Call the render function from binary_standing_wave_tab
+                render_binary_standing_wave_tab()
+            except Exception as e:
+                st.warning(f"Binary Standing Wave Optimization component error: {str(e)}")
+                # Fallback information if there's an error
+                st.title("🌊 Binary Standing Wave Optimization")
+                st.info("This tab simulates and analyzes standing waves through binary digital root representations with vortex mathematics principles.")
+                st.warning("Note: There was an error loading the Binary Standing Wave Optimization component. Please check the logs for details.")
                 
         # TOROIDAL LOGIC TEST
         elif st.session_state.active_tab == "Toroidal Logic Test":

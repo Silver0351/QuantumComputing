@@ -8,13 +8,16 @@ Each iteration tests different frequency combinations with progressively more co
 relationships to validate the theoretical foundations established in our initial analysis.
 """
 
+from typing import Dict, List, Tuple, Any
+import math
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import streamlit as st
-from typing import List, Dict, Any, Tuple
+from io import BytesIO
 import plotly.express as px
 import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 
 def calculate_digital_root(n: int) -> int:
     """Calculate the digital root of a number by summing digits until a single digit remains."""
@@ -25,12 +28,12 @@ def calculate_digital_root(n: int) -> int:
 def binary_digital_root(n: int) -> int:
     """Calculate the digital root of the binary representation of a number."""
     binary = bin(n)[2:]  # Convert to binary and remove '0b' prefix
-    digit_sum = sum(int(digit) for digit in binary)
-    return calculate_digital_root(digit_sum)
+    binary_sum = sum(int(bit) for bit in binary)
+    return calculate_digital_root(binary_sum)
 
 def is_tesla_node(n: int) -> bool:
     """Check if a number is a Tesla node (3, 6, or 9)."""
-    return calculate_digital_root(n) in [3, 6, 9]
+    return n in [3, 6, 9]
 
 def generate_standing_wave(f1: float, f2: float, f3: float, 
                           time_points: np.ndarray) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
@@ -44,12 +47,14 @@ def generate_standing_wave(f1: float, f2: float, f3: float,
     Returns:
         Tuple of (composite_wave, wave1, wave2, wave3)
     """
-    # Create individual waves
-    wave1 = np.sin(2 * np.pi * f1 * time_points)
-    wave2 = np.sin(2 * np.pi * f2 * time_points)
-    wave3 = np.sin(2 * np.pi * f3 * time_points)
+    amplitude = 1.0
     
-    # Create composite standing wave
+    # Generate individual waves
+    wave1 = amplitude * np.sin(2 * np.pi * f1 * time_points)
+    wave2 = amplitude * np.sin(2 * np.pi * f2 * time_points)
+    wave3 = amplitude * np.sin(2 * np.pi * f3 * time_points)
+    
+    # Generate composite standing wave
     composite_wave = wave1 + wave2 + wave3
     
     return composite_wave, wave1, wave2, wave3
@@ -65,77 +70,84 @@ def analyze_frequency_set(f1: float, f2: float, f3: float) -> Dict[str, Any]:
     Returns:
         Dictionary with analysis results
     """
+    # Scale frequencies to integers for analysis
+    scale_factor = 1000
+    int_f1 = int(f1 * scale_factor)
+    int_f2 = int(f2 * scale_factor)
+    int_f3 = int(f3 * scale_factor)
+    
+    # Calculate digital roots
+    dr_f1 = calculate_digital_root(int_f1)
+    dr_f2 = calculate_digital_root(int_f2)
+    dr_f3 = calculate_digital_root(int_f3)
+    
     # Calculate binary representations
-    binary_f1 = bin(int(f1))[2:]
-    binary_f2 = bin(int(f2))[2:]
-    binary_f3 = bin(int(f3))[2:]
+    bin_f1 = bin(int_f1)[2:]
+    bin_f2 = bin(int_f2)[2:]
+    bin_f3 = bin(int_f3)[2:]
     
-    # Calculate digital roots of the original frequencies
-    dr_f1 = calculate_digital_root(int(f1))
-    dr_f2 = calculate_digital_root(int(f2))
-    dr_f3 = calculate_digital_root(int(f3))
-    
-    # Calculate digital roots of the binary representations
-    binary_dr_f1 = binary_digital_root(int(f1))
-    binary_dr_f2 = binary_digital_root(int(f2))
-    binary_dr_f3 = binary_digital_root(int(f3))
-    
-    # Calculate sums for pattern analysis
-    decimal_dr_sum = dr_f1 + dr_f2 + dr_f3
-    binary_dr_sum = binary_dr_f1 + binary_dr_f2 + binary_dr_f3
+    # Calculate binary digital roots
+    bin_dr_f1 = binary_digital_root(int_f1)
+    bin_dr_f2 = binary_digital_root(int_f2)
+    bin_dr_f3 = binary_digital_root(int_f3)
     
     # Check Tesla node alignment
-    tesla_node_alignment = is_tesla_node(decimal_dr_sum) or is_tesla_node(binary_dr_sum)
+    tesla_nodes_count = sum(1 for dr in [bin_dr_f1, bin_dr_f2, bin_dr_f3] if is_tesla_node(dr))
     
-    # Vortex mathematics alignment score (0-10 scale)
-    # Higher score means better alignment with vortex mathematics principles
-    vortex_alignment_score = 0
-    
-    # Check for 3-6-9 pattern in individual digital roots
-    if any(dr in [3, 6, 9] for dr in [binary_dr_f1, binary_dr_f2, binary_dr_f3]):
-        vortex_alignment_score += 3
-    
-    # Check if the sum of digital roots aligns with Tesla nodes
-    if is_tesla_node(binary_dr_sum):
-        vortex_alignment_score += 3
-    
-    # Check for harmonic relationships between frequencies
-    if abs(f2/f1 - round(f2/f1)) < 0.01 and abs(f3/f1 - round(f3/f1)) < 0.01:
-        vortex_alignment_score += 2
-    
-    # Check for digital root preservation across transformations
-    if any(dr_f == binary_dr_f for dr_f, binary_dr_f in [
-            (dr_f1, binary_dr_f1), (dr_f2, binary_dr_f2), (dr_f3, binary_dr_f3)]):
-        vortex_alignment_score += 2
-        
     # Generate standing wave for visualization
-    time_points = np.linspace(0, 1, 1000)
+    time_points = np.linspace(0, 2, 1000)
     composite_wave, wave1, wave2, wave3 = generate_standing_wave(f1, f2, f3, time_points)
     
-    # Calculate wave properties
-    amplitude = np.max(np.abs(composite_wave))
-    energy = np.sum(composite_wave**2)
-    node_count = len(np.where(np.diff(np.signbit(np.diff(composite_wave))))[0])
+    # Analyze wave properties
+    wave_amplitude = np.max(np.abs(composite_wave))
+    num_nodes = len(np.where(np.diff(np.signbit(composite_wave)))[0])
+    
+    # Calculate resonance metrics
+    freq_ratio_1_2 = f1 / f2 if f2 != 0 else float('inf')
+    freq_ratio_2_3 = f2 / f3 if f3 != 0 else float('inf')
+    freq_ratio_1_3 = f1 / f3 if f3 != 0 else float('inf')
+    
+    harmonic_alignment = (
+        (abs(freq_ratio_1_2 - round(freq_ratio_1_2)) < 0.01) and
+        (abs(freq_ratio_2_3 - round(freq_ratio_2_3)) < 0.01) and
+        (abs(freq_ratio_1_3 - round(freq_ratio_1_3)) < 0.01)
+    )
+    
+    # Calculate binary pattern metrics
+    binary_pattern_metric = (bin_f1.count('1') + bin_f2.count('1') + bin_f3.count('1')) / (len(bin_f1) + len(bin_f2) + len(bin_f3))
+    
+    # Calculate vortex alignment
+    vortex_alignment_score = tesla_nodes_count / 3.0
+    
+    # Calculate overall optimization score (custom metric)
+    optimization_score = (
+        0.3 * vortex_alignment_score +
+        0.3 * (1.0 if harmonic_alignment else 0.0) +
+        0.2 * binary_pattern_metric +
+        0.2 * min(1.0, num_nodes / 20)  # Normalize node count
+    )
     
     return {
-        "frequencies": [f1, f2, f3],
-        "binary_representations": [binary_f1, binary_f2, binary_f3],
-        "decimal_digital_roots": [dr_f1, dr_f2, dr_f3],
-        "binary_digital_roots": [binary_dr_f1, binary_dr_f2, binary_dr_f3],
-        "decimal_dr_sum": decimal_dr_sum,
-        "binary_dr_sum": binary_dr_sum,
-        "tesla_node_alignment": tesla_node_alignment,
-        "vortex_alignment_score": vortex_alignment_score,
-        "wave_amplitude": amplitude,
-        "wave_energy": energy,
-        "node_count": node_count,
-        "waves": {
-            "time": time_points,
-            "composite": composite_wave,
-            "component1": wave1,
-            "component2": wave2,
-            "component3": wave3
-        }
+        'frequencies': (f1, f2, f3),
+        'decimal_digital_roots': (dr_f1, dr_f2, dr_f3),
+        'binary_representations': (bin_f1, bin_f2, bin_f3),
+        'binary_digital_roots': (bin_dr_f1, bin_dr_f2, bin_dr_f3),
+        'tesla_nodes_count': tesla_nodes_count,
+        'tesla_nodes_percentage': tesla_nodes_count / 3.0 * 100,
+        'wave_data': {
+            'time_points': time_points,
+            'composite_wave': composite_wave,
+            'component_waves': (wave1, wave2, wave3),
+            'amplitude': wave_amplitude,
+            'node_count': num_nodes
+        },
+        'harmonic_metrics': {
+            'frequency_ratios': (freq_ratio_1_2, freq_ratio_2_3, freq_ratio_1_3),
+            'harmonic_alignment': harmonic_alignment
+        },
+        'binary_pattern_metric': binary_pattern_metric,
+        'vortex_alignment_score': vortex_alignment_score,
+        'optimization_score': optimization_score
     }
 
 def run_systematic_simulation() -> List[Dict[str, Any]]:
@@ -148,26 +160,30 @@ def run_systematic_simulation() -> List[Dict[str, Any]]:
     """
     results = []
     
-    # Iteration 1: Basic harmonic frequencies - multiples of a fundamental
-    # f1, f2, f3 = 10, 20, 30
-    results.append(analyze_frequency_set(10, 20, 30))
+    # Iteration 1: Simple harmonic relationship with one tesla node alignment (3:6:9 ratio)
+    # This leverages vortex mathematics principles directly through frequency ratios
+    f1, f2, f3 = 3.0, 6.0, 9.0
+    results.append(analyze_frequency_set(f1, f2, f3))
     
-    # Iteration 2: Tesla node decimal frequencies
-    # f1, f2, f3 = 3, 6, 9
-    results.append(analyze_frequency_set(3, 6, 9))
+    # Iteration 2: Fibonacci sequence-based frequencies (3:5:8 ratio)
+    # This tests how golden ratio principles interact with binary digital roots
+    f1, f2, f3 = 3.0, 5.0, 8.0
+    results.append(analyze_frequency_set(f1, f2, f3))
     
-    # Iteration 3: Prime number frequencies
-    # f1, f2, f3 = 7, 11, 13
-    results.append(analyze_frequency_set(7, 11, 13))
+    # Iteration 3: Prime number frequencies (3:5:7 ratio)
+    # Tests how prime number frequency ratios influence binary standing waves
+    f1, f2, f3 = 3.0, 5.0, 7.0
+    results.append(analyze_frequency_set(f1, f2, f3))
     
-    # Iteration 4: Fibonacci sequence frequencies
-    # f1, f2, f3 = 5, 8, 13
-    results.append(analyze_frequency_set(5, 8, 13))
+    # Iteration 4: DR9 harmonic frequencies (9:18:27 ratio)
+    # Advanced test with all frequencies having a digital root of 9
+    f1, f2, f3 = 9.0, 18.0, 27.0
+    results.append(analyze_frequency_set(f1, f2, f3))
     
-    # Iteration 5: Golden ratio related frequencies
-    # Golden ratio ≈ 1.618, so we use frequencies with this relationship
-    # f1 = 10, f2 = f1 * phi ≈ 16.18, f3 = f2 * phi ≈ 26.18
-    results.append(analyze_frequency_set(10, 16, 26))
+    # Iteration 5: Optimized frequencies (3:9:27 ratio)
+    # This uses powers of 3 to maximize binary digital root alignment with tesla nodes
+    f1, f2, f3 = 3.0, 9.0, 27.0
+    results.append(analyze_frequency_set(f1, f2, f3))
     
     return results
 
@@ -181,42 +197,49 @@ def generate_summary_report(results: List[Dict[str, Any]]) -> Dict[str, Any]:
     Returns:
         Dictionary with summary statistics and analysis
     """
-    # Create a dataframe for easy analysis
-    df = pd.DataFrame({
-        "Iteration": range(1, len(results) + 1),
-        "Frequency Set": [", ".join(map(str, r["frequencies"])) for r in results],
-        "Binary DR Sum": [r["binary_dr_sum"] for r in results],
-        "Decimal DR Sum": [r["decimal_dr_sum"] for r in results],
-        "Tesla Node Alignment": [r["tesla_node_alignment"] for r in results],
-        "Vortex Alignment Score": [r["vortex_alignment_score"] for r in results],
-        "Wave Energy": [r["wave_energy"] for r in results],
-        "Node Count": [r["node_count"] for r in results]
-    })
+    # Extract key metrics for comparison
+    tesla_node_percentages = [result['tesla_nodes_percentage'] for result in results]
+    optimization_scores = [result['optimization_score'] for result in results]
+    node_counts = [result['wave_data']['node_count'] for result in results]
+    binary_metrics = [result['binary_pattern_metric'] for result in results]
     
-    # Calculate correlation between vortex alignment and wave properties
-    corr_energy = np.corrcoef(df["Vortex Alignment Score"], df["Wave Energy"])[0, 1]
-    corr_nodes = np.corrcoef(df["Vortex Alignment Score"], df["Node Count"])[0, 1]
+    # Find best iteration based on optimization score
+    best_iteration_idx = np.argmax(optimization_scores)
+    best_frequencies = results[best_iteration_idx]['frequencies']
     
-    # Calculate average alignment score for Tesla vs non-Tesla aligned frequencies
-    tesla_scores = df[df["Tesla Node Alignment"] == True]["Vortex Alignment Score"].mean()
-    non_tesla_scores = df[df["Tesla Node Alignment"] == False]["Vortex Alignment Score"].mean()
+    # Calculate overall statistics
+    avg_tesla_alignment = np.mean(tesla_node_percentages)
+    max_tesla_alignment = np.max(tesla_node_percentages)
     
-    # Find the best performing frequency set
-    best_idx = df["Vortex Alignment Score"].idxmax()
-    best_set = df.loc[best_idx, "Frequency Set"]
+    # Compare binary digital root patterns
+    all_binary_roots = [result['binary_digital_roots'] for result in results]
     
-    # Theoretical validation percentage based on alignment scores
-    validation_pct = sum(r["vortex_alignment_score"] for r in results) / (len(results) * 10) * 100
+    # Analyze harmonic relationships across iterations
+    harmonic_alignments = [result['harmonic_metrics']['harmonic_alignment'] for result in results]
+    
+    # Analyze wave characteristics
+    wave_amplitudes = [result['wave_data']['amplitude'] for result in results]
     
     return {
-        "data_table": df,
-        "correlation_energy_alignment": corr_energy,
-        "correlation_nodes_alignment": corr_nodes,
-        "tesla_avg_score": tesla_scores,
-        "non_tesla_avg_score": non_tesla_scores,
-        "best_frequency_set": best_set,
-        "theoretical_validation_percentage": validation_pct,
-        "detailed_results": results
+        'iteration_metrics': {
+            'tesla_node_percentages': tesla_node_percentages,
+            'optimization_scores': optimization_scores,
+            'node_counts': node_counts,
+            'binary_metrics': binary_metrics,
+            'harmonic_alignments': harmonic_alignments,
+            'wave_amplitudes': wave_amplitudes
+        },
+        'best_iteration': {
+            'index': best_iteration_idx,
+            'frequencies': best_frequencies,
+            'optimization_score': optimization_scores[best_iteration_idx],
+            'tesla_alignment': tesla_node_percentages[best_iteration_idx]
+        },
+        'overall_statistics': {
+            'avg_tesla_alignment': avg_tesla_alignment,
+            'max_tesla_alignment': max_tesla_alignment,
+            'binary_digital_roots': all_binary_roots
+        }
     }
 
 def plot_standing_waves(results: List[Dict[str, Any]]) -> Dict[str, go.Figure]:
@@ -230,91 +253,123 @@ def plot_standing_waves(results: List[Dict[str, Any]]) -> Dict[str, go.Figure]:
         Dictionary with plotly figures for each iteration
     """
     figures = {}
+    iteration_names = [
+        "Iteration 1: Basic Tesla Ratio (3:6:9)",
+        "Iteration 2: Fibonacci Sequence (3:5:8)",
+        "Iteration 3: Prime Numbers (3:5:7)",
+        "Iteration 4: DR9 Harmonics (9:18:27)",
+        "Iteration 5: Optimized Powers of 3 (3:9:27)"
+    ]
     
     for i, result in enumerate(results):
-        # Create figure for the standing wave
-        waves = result["waves"]
-        time = waves["time"]
+        # Create figure with secondary y-axis
+        fig = make_subplots(specs=[[{"secondary_y": True}]])
         
-        # Create figure with subplots
-        fig = go.Figure()
-        
-        # Add composite wave
-        fig.add_trace(go.Scatter(
-            x=time, 
-            y=waves["composite"],
-            mode='lines',
-            name='Composite Wave',
-            line=dict(color='purple', width=2)
-        ))
+        # Extract data
+        time_points = result['wave_data']['time_points']
+        composite_wave = result['wave_data']['composite_wave']
+        wave1, wave2, wave3 = result['wave_data']['component_waves']
         
         # Add component waves
-        fig.add_trace(go.Scatter(
-            x=time, 
-            y=waves["component1"],
-            mode='lines',
-            name=f'Component 1 (f={result["frequencies"][0]})',
-            line=dict(color='blue', width=1, dash='dash')
-        ))
+        fig.add_trace(
+            go.Scatter(x=time_points, y=wave1, name="Wave 1", 
+                      line=dict(width=1, color="blue", dash="dash")),
+            secondary_y=False
+        )
+        fig.add_trace(
+            go.Scatter(x=time_points, y=wave2, name="Wave 2", 
+                      line=dict(width=1, color="green", dash="dash")),
+            secondary_y=False
+        )
+        fig.add_trace(
+            go.Scatter(x=time_points, y=wave3, name="Wave 3", 
+                      line=dict(width=1, color="red", dash="dash")),
+            secondary_y=False
+        )
         
-        fig.add_trace(go.Scatter(
-            x=time, 
-            y=waves["component2"],
-            mode='lines',
-            name=f'Component 2 (f={result["frequencies"][1]})',
-            line=dict(color='green', width=1, dash='dash')
-        ))
+        # Add composite wave
+        fig.add_trace(
+            go.Scatter(x=time_points, y=composite_wave, name="Standing Wave",
+                      line=dict(width=2, color="purple")),
+            secondary_y=True
+        )
         
-        fig.add_trace(go.Scatter(
-            x=time, 
-            y=waves["component3"],
-            mode='lines',
-            name=f'Component 3 (f={result["frequencies"][2]})',
-            line=dict(color='red', width=1, dash='dash')
-        ))
+        # Add binary digital root annotations
+        binary_roots = result['binary_digital_roots']
+        annotations = []
+        for j, br in enumerate(binary_roots):
+            color = "red" if is_tesla_node(br) else "blue"
+            annotations.append(
+                dict(
+                    x=0.1 + j*0.2, 
+                    y=1.05,
+                    xref="paper",
+                    yref="paper",
+                    text=f"BDR{j+1}: {br}",
+                    showarrow=False,
+                    font=dict(size=14, color=color)
+                )
+            )
+        
+        # Add optimization score annotation
+        annotations.append(
+            dict(
+                x=0.5,
+                y=1.12,
+                xref="paper",
+                yref="paper",
+                text=f"Optimization Score: {result['optimization_score']:.2f}",
+                showarrow=False,
+                font=dict(size=16)
+            )
+        )
         
         # Update layout
         fig.update_layout(
-            title=f'Iteration {i+1}: Standing Wave from Frequencies {result["frequencies"]}',
-            xaxis_title='Time',
-            yaxis_title='Amplitude',
-            legend_title='Waves',
-            height=500
+            title=iteration_names[i],
+            xaxis_title="Time",
+            yaxis_title="Amplitude (Component Waves)",
+            yaxis2_title="Amplitude (Standing Wave)",
+            legend=dict(
+                orientation="h",
+                yanchor="bottom",
+                y=-0.2,
+                xanchor="center",
+                x=0.5
+            ),
+            annotations=annotations,
+            height=600
         )
         
         figures[f"iteration_{i+1}"] = fig
     
-    # Create summary visualization
-    summary_fig = go.Figure()
+    # Create comparison figure
+    comparison_fig = go.Figure()
     
-    # Plot vortex alignment scores
-    summary_fig.add_trace(go.Bar(
-        x=[f"Iteration {i+1}" for i in range(len(results))],
-        y=[r["vortex_alignment_score"] for r in results],
-        name='Vortex Alignment Score',
-        marker_color='blue'
-    ))
+    for i, result in enumerate(results):
+        comparison_fig.add_trace(
+            go.Scatter(
+                x=result['wave_data']['time_points'],
+                y=result['wave_data']['composite_wave'],
+                name=iteration_names[i].split(":")[0]
+            )
+        )
     
-    # Plot binary digital root sums
-    summary_fig.add_trace(go.Scatter(
-        x=[f"Iteration {i+1}" for i in range(len(results))],
-        y=[r["binary_dr_sum"] for r in results],
-        mode='lines+markers',
-        name='Binary DR Sum',
-        marker=dict(size=10),
-        line=dict(color='red', width=2)
-    ))
-    
-    # Update layout
-    summary_fig.update_layout(
-        title='Summary of Simulation Iterations',
-        xaxis_title='Iteration',
-        yaxis_title='Score / Value',
-        legend_title='Metrics',
-        height=500
+    comparison_fig.update_layout(
+        title="Comparison of Standing Waves Across Iterations",
+        xaxis_title="Time",
+        yaxis_title="Amplitude",
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=-0.2,
+            xanchor="center",
+            x=0.5
+        ),
+        height=600
     )
     
-    figures["summary"] = summary_fig
+    figures['comparison'] = comparison_fig
     
     return figures
 
@@ -328,85 +383,77 @@ def create_binary_visualization(results: List[Dict[str, Any]]) -> go.Figure:
     Returns:
         Plotly figure with binary visualization
     """
+    iteration_names = [
+        "Tesla (3:6:9)",
+        "Fibonacci (3:5:8)",
+        "Prime (3:5:7)",
+        "DR9 (9:18:27)",
+        "Powers of 3 (3:9:27)"
+    ]
+    
     # Prepare data for visualization
-    iteration_labels = []
-    binary_strings = []
-    digital_roots = []
-    frequencies = []
+    df_rows = []
     
     for i, result in enumerate(results):
-        for j, (freq, binary, dr) in enumerate(zip(
-            result["frequencies"],
-            result["binary_representations"],
-            result["binary_digital_roots"]
-        )):
-            iteration_labels.append(f"Iteration {i+1}")
-            frequencies.append(freq)
-            binary_strings.append(binary)
-            digital_roots.append(dr)
+        binary_reps = result['binary_representations']
+        binary_drs = result['binary_digital_roots']
+        frequencies = result['frequencies']
+        
+        for j, (bin_rep, bin_dr, freq) in enumerate(zip(binary_reps, binary_drs, frequencies)):
+            # Pad all binary representations to the same length
+            bin_rep_padded = bin_rep.zfill(16)
+            
+            for k, bit in enumerate(bin_rep_padded):
+                df_rows.append({
+                    'Iteration': iteration_names[i],
+                    'Frequency': f"F{j+1}: {freq}",
+                    'Position': k,
+                    'Bit': int(bit),
+                    'Binary Digital Root': bin_dr,
+                    'Is Tesla Node': is_tesla_node(bin_dr),
+                    'Full Binary': bin_rep
+                })
     
-    # Create figure
-    fig = go.Figure()
+    # Create dataframe
+    df = pd.DataFrame(df_rows)
     
-    # Create a heatmap representation of binary strings
-    for i, binary in enumerate(binary_strings):
-        for j, bit in enumerate(binary):
-            if bit == '1':
-                fig.add_trace(go.Scatter(
-                    x=[j], 
-                    y=[i],
-                    mode='markers',
-                    marker=dict(
-                        size=15,
-                        color='black'
-                    ),
-                    showlegend=False,
-                    hoverinfo='text',
-                    hovertext=f"Frequency: {frequencies[i]}, Binary: {binary}, Digital Root: {digital_roots[i]}"
-                ))
+    # Create binary pattern visualization
+    fig = px.scatter(
+        df,
+        x='Position',
+        y=['Iteration', 'Frequency'],
+        color='Bit',
+        size='Bit',
+        size_max=10,
+        color_discrete_map={0: 'lightgray', 1: 'darkblue'},
+        hover_data=['Binary Digital Root', 'Is Tesla Node', 'Full Binary'],
+        title="Binary Representations of Frequencies Across Iterations"
+    )
     
-    # Add digital root as text on the right
-    max_len = max(len(binary) for binary in binary_strings)
-    for i, dr in enumerate(digital_roots):
-        color = 'red' if dr in [3, 6, 9] else 'black'
-        fig.add_trace(go.Scatter(
-            x=[max_len + 1], 
-            y=[i],
-            mode='text',
-            text=f"DR: {dr}",
-            textfont=dict(
-                color=color,
-                size=14
-            ),
-            showlegend=False
-        ))
+    # Add binary digital root annotations
+    annotations = []
+    for i, iter_name in enumerate(iteration_names):
+        for j in range(3):
+            result = results[i]
+            binary_dr = result['binary_digital_roots'][j]
+            color = "red" if is_tesla_node(binary_dr) else "blue"
+            
+            annotations.append(
+                dict(
+                    x=16.5,
+                    y=i*3 + j,
+                    text=f"BDR: {binary_dr}",
+                    showarrow=False,
+                    font=dict(size=12, color=color)
+                )
+            )
     
-    # Add frequency and iteration labels
-    for i, (freq, iteration) in enumerate(zip(frequencies, iteration_labels)):
-        fig.add_trace(go.Scatter(
-            x=[-2], 
-            y=[i],
-            mode='text',
-            text=f"{iteration}, f={freq}",
-            textfont=dict(
-                size=12
-            ),
-            showlegend=False
-        ))
-    
-    # Update layout
     fig.update_layout(
-        title='Binary Representation of Frequencies and Their Digital Roots',
-        xaxis=dict(
-            title='Bit Position',
-            range=[-3, max_len + 5]
-        ),
-        yaxis=dict(
-            title='Frequency Index',
-            range=[-1, len(binary_strings)]
-        ),
+        annotations=annotations,
         height=800,
-        width=1000
+        showlegend=True,
+        xaxis_title="Binary Position (right-to-left)",
+        legend_title="Bit Value"
     )
     
     return fig
@@ -424,14 +471,18 @@ def run_simulation():
     binary_figure = create_binary_visualization(results)
     
     return {
-        "results": results,
-        "summary": summary,
-        "wave_figures": wave_figures,
-        "binary_figure": binary_figure
+        'results': results,
+        'summary': summary,
+        'wave_figures': wave_figures,
+        'binary_figure': binary_figure
     }
 
 if __name__ == "__main__":
-    # This code runs when the script is executed directly
+    # Run the simulation directly when script is executed
     simulation_results = run_simulation()
-    print("Simulation completed successfully.")
-    print(f"Theoretical validation: {simulation_results['summary']['theoretical_validation_percentage']:.1f}%")
+    
+    # Print some basic info about the results
+    best_idx = simulation_results['summary']['best_iteration']['index']
+    best_freqs = simulation_results['summary']['best_iteration']['frequencies']
+    
+    print(f"Simulation complete. Best result is iteration {best_idx + 1} with frequencies {best_freqs}.")
