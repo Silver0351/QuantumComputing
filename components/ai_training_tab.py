@@ -35,6 +35,15 @@ def render_ai_training_tab():
     # Special exception for specialized training - always allow it
     ALLOW_SPECIALIZED_TRAINING = True
     
+    # Determine training completion status (all tabs except specialized training must be done)
+    all_standard_completed = len(completed_iterations.get("standard", [])) >= 20
+    all_theoretical_completed = len(completed_iterations.get("theoretical", [])) >= 10
+    all_mathematical_completed = len(completed_iterations.get("mathematical", [])) >= 16
+    all_tab_exploration_completed = len(completed_iterations.get("tab_exploration", [])) >= 17
+    
+    # Overall training status (for display and controls)
+    TRAINING_COMPLETED = all_standard_completed and all_theoretical_completed and all_mathematical_completed and all_tab_exploration_completed
+    
     st.title("🧠 AI Training System")
     
     # Description of the training system
@@ -61,9 +70,42 @@ def render_ai_training_tab():
         4. Creates learning checkpoints after each iteration
         5. Analyzes performance metrics across all iterations
         """)
+        
+    # Display completion status overview
+    st.subheader("Training Completion Status")
     
-    # Get the training runner
-    training_runner = get_training_runner()
+    # Create columns for each training set
+    col1, col2, col3, col4, col5 = st.columns(5)
+    
+    with col1:
+        standard_completed = len(completed_iterations.get("standard", []))
+        standard_total = 20
+        standard_percent = int((standard_completed / standard_total) * 100)
+        st.metric("Standard", f"{standard_completed}/{standard_total}", f"{standard_percent}% complete")
+        
+    with col2:
+        theoretical_completed = len(completed_iterations.get("theoretical", []))
+        theoretical_total = 10
+        theoretical_percent = int((theoretical_completed / theoretical_total) * 100)
+        st.metric("Theoretical", f"{theoretical_completed}/{theoretical_total}", f"{theoretical_percent}% complete")
+        
+    with col3:
+        mathematical_completed = len(completed_iterations.get("mathematical", []))
+        mathematical_total = 16
+        mathematical_percent = int((mathematical_completed / mathematical_total) * 100)
+        st.metric("Mathematical", f"{mathematical_completed}/{mathematical_total}", f"{mathematical_percent}% complete")
+        
+    with col4:
+        tab_completed = len(completed_iterations.get("tab_exploration", []))
+        tab_total = 17  # Approximately 85 tabs / 5 tabs per iteration
+        tab_percent = int((tab_completed / tab_total) * 100)
+        st.metric("Tab Exploration", f"{tab_completed}/{tab_total}", f"{tab_percent}% complete")
+        
+    with col5:
+        specialized_completed = len(completed_iterations.get("specialized", []))
+        specialized_total = 5
+        specialized_percent = int((specialized_completed / specialized_total) * 100)
+        st.metric("Specialized", f"{specialized_completed}/{specialized_total}", f"{specialized_percent}% complete")
     
     # Create tabs for different training functions
     tab1, tab2, tab3 = st.tabs(["🚀 Run Training", "📊 Results Analysis", "🔍 Iteration Details"])
