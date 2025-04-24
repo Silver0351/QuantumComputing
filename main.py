@@ -1228,6 +1228,18 @@ def main():
                 st.title("🌊 Binary Standing Wave Optimization")
                 st.info("This tab simulates and analyzes standing waves through binary digital root representations with vortex mathematics principles.")
                 st.warning("Note: There was an error loading the Binary Standing Wave Optimization component. Please check the logs for details.")
+        
+        # Convergent Multidimensional Fractal Calculus tab
+        elif st.session_state.active_tab == "Convergent Multidimensional Fractal Calculus":
+            try:
+                # Call the render function from convergent_multidimensional_tab
+                render_convergent_multidimensional_tab()
+            except Exception as e:
+                st.warning(f"Convergent Multidimensional Fractal Calculus component error: {str(e)}")
+                # Fallback information if there's an error
+                st.title("🧠 Convergent Multidimensional Fractal Calculus")
+                st.info("This tab models a neural synapse-inspired system where fractal components 'fire' predictively and create multidimensional convergence points with bidirectional flux tunneling.")
+                st.warning("Note: There was an error loading the Convergent Multidimensional Fractal Calculus component. Please check the logs for details.")
                 
         # TOROIDAL LOGIC TEST
         elif st.session_state.active_tab == "Toroidal Logic Test":

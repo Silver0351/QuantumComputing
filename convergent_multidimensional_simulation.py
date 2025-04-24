@@ -2031,6 +2031,87 @@ def run_comprehensive_analysis():
         "recommendations": recommendations
     }
 
+
+def analyze_voltage_level_impact(base_dimensions=3, max_voltage_levels=5):
+    """
+    Analyze the impact of different voltage levels on framework performance for the UI
+    
+    Args:
+        base_dimensions: Fixed number of dimensions to use
+        max_voltage_levels: Maximum number of voltage levels to test
+        
+    Returns:
+        List of performance metrics for each voltage level
+    """
+    results = []
+    
+    for voltage_level in range(1, max_voltage_levels + 1):
+        logger.info(f"Analyzing performance with {voltage_level} voltage levels...")
+        
+        # Run simulation with current voltage level configuration
+        sim_results = run_simulation(
+            dimensions=base_dimensions,
+            voltage_levels=voltage_level,
+            fractal_depth=4,  # Use lower fractal depth for faster analysis
+            simulation_steps=8  # Use fewer steps for faster analysis
+        )
+        
+        # Extract key performance metrics
+        performance = sim_results["performance"]
+        
+        # Store results
+        results.append({
+            "voltage_levels": voltage_level,
+            "overall_score": performance["overall_score"],
+            "stability": performance.get("stability", 0),
+            "convergence": performance.get("convergence", 0),
+            "coherence": performance.get("coherence", 0),
+            "temporal_coherence": performance.get("temporal_coherence", 0)
+        })
+    
+    return results
+
+
+def analyze_dimensional_impact(max_dimensions=6, base_voltage_levels=3):
+    """
+    Analyze the impact of different dimensions on framework performance for the UI
+    
+    Args:
+        max_dimensions: Maximum number of dimensions to test
+        base_voltage_levels: Fixed number of voltage levels to use
+        
+    Returns:
+        List of performance metrics for each dimension
+    """
+    results = []
+    
+    for dimension in range(1, max_dimensions + 1):
+        logger.info(f"Analyzing performance with {dimension} dimensions...")
+        
+        # Run simulation with current dimension configuration
+        sim_results = run_simulation(
+            dimensions=dimension,
+            voltage_levels=base_voltage_levels,
+            fractal_depth=4,  # Use lower fractal depth for faster analysis
+            simulation_steps=8  # Use fewer steps for faster analysis
+        )
+        
+        # Extract key performance metrics
+        performance = sim_results["performance"]
+        
+        # Store results
+        results.append({
+            "dimensions": dimension,
+            "overall_score": performance["overall_score"],
+            "stability": performance.get("stability", 0),
+            "convergence": performance.get("convergence", 0),
+            "alignment": performance.get("alignment", 0),
+            "inverse_convergence": performance.get("inverse_convergence", 0)
+        })
+    
+    return results
+
+
 if __name__ == "__main__":
     # Run full analysis
     analysis_results = run_comprehensive_analysis()
