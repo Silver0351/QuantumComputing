@@ -21,7 +21,9 @@ from components.ai_training_iterations import (
     get_training_iteration, 
     get_theoretical_training_iterations,
     get_specialized_mechanical_linguistic_iteration_count,
-    get_linguistic_creative_writing_iteration_count
+    get_linguistic_creative_writing_iteration_count,
+    get_convergent_fractal_calculus_iterations,
+    get_convergent_fractal_calculus_iteration_count
 )
 
 def render_ai_training_tab():
