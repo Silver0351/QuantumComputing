@@ -2214,3 +2214,224 @@ def get_specialized_mechanical_linguistic_iteration_count():
         int: Number of specialized training iterations
     """
     return len(specialized_mechanical_linguistic_iterations)
+
+# Linguistic and Creative Writing Training Iterations
+# These iterations focus on enhancing the AI's understanding of linguistic devices,
+# creative writing techniques, and contextual writing strategies to improve its
+# ability to generate rich, contextually appropriate content.
+
+linguistic_creative_writing_iterations = [
+    # Set 1: Literary Devices and Creative Writing
+    [
+        {
+            "question": "Analyze how metaphor and simile can be used to explain complex technical concepts in a more accessible way. Provide examples in the context of quantum computing.",
+            "expected_topics": ["metaphor", "simile", "technical_communication", "accessibility"],
+            "min_mathematical_score": 0.6,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Explain how narrative structure can be applied to technical documentation to enhance understanding and retention. What elements of storytelling are most effective?",
+            "expected_topics": ["narrative_structure", "technical_documentation", "knowledge_retention"],
+            "min_mathematical_score": 0.5,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How can rhetorical devices such as anaphora, chiasmus, and parallelism strengthen persuasive technical communication?",
+            "expected_topics": ["rhetorical_devices", "persuasive_writing", "technical_communication"],
+            "min_mathematical_score": 0.6,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Discuss the use of imagery and sensory language to make abstract concepts more concrete. How might this apply to explaining quantum mechanics?",
+            "expected_topics": ["imagery", "sensory_language", "abstract_concepts", "quantum_mechanics"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Analyze the effectiveness of different poetic forms (sonnet, haiku, etc.) for communicating scientific principles. What structural elements make certain forms more suitable?",
+            "expected_topics": ["poetic_forms", "scientific_communication", "structural_elements"],
+            "min_mathematical_score": 0.6,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        }
+    ],
+    
+    # Set 2: Contextual Writing Strategies
+    [
+        {
+            "question": "How should writing style adapt based on audience expertise levels (novice, intermediate, expert)? Provide examples for explaining neural networks.",
+            "expected_topics": ["audience_adaptation", "expertise_levels", "neural_networks", "communication_strategies"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Analyze the differences in writing approaches for academic papers, technical documentation, and popular science articles. When is each most appropriate?",
+            "expected_topics": ["genre_differences", "writing_approaches", "audience_targeting"],
+            "min_mathematical_score": 0.6,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Explain how cultural context influences technical communication. How should writing adapt for global audiences with different cultural backgrounds?",
+            "expected_topics": ["cultural_context", "global_communication", "adaptation_strategies"],
+            "min_mathematical_score": 0.5,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Discuss the concept of 'tone' in technical writing. When is a formal vs. conversational tone more effective, and how does this change by medium?",
+            "expected_topics": ["tone", "formality", "medium_adaptation", "effectiveness"],
+            "min_mathematical_score": 0.5,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How can temporal framing (past achievements, present capabilities, future possibilities) enhance technical narratives about emerging technologies?",
+            "expected_topics": ["temporal_framing", "narrative_techniques", "emerging_technologies"],
+            "min_mathematical_score": 0.6,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # Set 3: Error-Free Writing and Precision
+    [
+        {
+            "question": "Analyze common patterns of grammatical errors in technical writing and strategies to avoid them while maintaining readability.",
+            "expected_topics": ["grammatical_errors", "error_prevention", "technical_writing", "readability"],
+            "min_mathematical_score": 0.5,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Explain the importance of precision in technical language. How can writers balance precision with accessibility?",
+            "expected_topics": ["linguistic_precision", "technical_language", "accessibility_balance"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Discuss strategies for eliminating ambiguity in technical explanations while maintaining natural language flow.",
+            "expected_topics": ["ambiguity_elimination", "clarity", "natural_language", "technical_explanation"],
+            "min_mathematical_score": 0.6,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "How does proper citation and attribution improve the credibility of technical content? What citation styles are preferred in different contexts?",
+            "expected_topics": ["citation", "attribution", "credibility", "style_conventions"],
+            "min_mathematical_score": 0.5,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Analyze the role of technical editors in ensuring error-free communication. What systematic processes can writers implement to improve accuracy?",
+            "expected_topics": ["technical_editing", "quality_assurance", "systematic_review", "accuracy"],
+            "min_mathematical_score": 0.5,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        }
+    ],
+    
+    # Set 4: Multimodal Communication
+    [
+        {
+            "question": "Explain how written content can be effectively integrated with visual elements (diagrams, charts, etc.) to enhance understanding of complex systems.",
+            "expected_topics": ["multimodal_integration", "visual_elements", "complex_systems", "enhanced_understanding"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Discuss principles for writing effective captions and annotations for technical visuals. How do these differ from main body text?",
+            "expected_topics": ["caption_writing", "annotations", "technical_visuals", "stylistic_differences"],
+            "min_mathematical_score": 0.6,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "How can narrative and instructional elements be combined in technical tutorials to improve learning outcomes?",
+            "expected_topics": ["technical_tutorials", "instructional_design", "narrative_elements", "learning_outcomes"],
+            "min_mathematical_score": 0.6,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Analyze the relationship between written descriptions and code examples in programming documentation. What makes this combination most effective?",
+            "expected_topics": ["programming_documentation", "code_examples", "written_descriptions", "instructional_effectiveness"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Discuss strategies for maintaining consistency between written explanations and interactive demonstrations in technical presentations.",
+            "expected_topics": ["consistency", "interactive_demonstrations", "technical_presentations", "audience_comprehension"],
+            "min_mathematical_score": 0.6,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # Set 5: Advanced Rhetorical Techniques
+    [
+        {
+            "question": "Analyze the use of analogies and extended metaphors to explain emergent properties in complex systems. What makes an analogy effective vs. misleading?",
+            "expected_topics": ["analogies", "extended_metaphors", "emergent_properties", "complex_systems"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How can the principle of 'progressive disclosure' be applied to technical writing to accommodate readers of different expertise levels?",
+            "expected_topics": ["progressive_disclosure", "information_layering", "expertise_accommodation", "technical_writing"],
+            "min_mathematical_score": 0.6,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Discuss the role of counterarguments and qualification in strengthening technical explanations and building reader trust.",
+            "expected_topics": ["counterarguments", "qualification", "epistemic_humility", "reader_trust"],
+            "min_mathematical_score": 0.6,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Explain how classical rhetorical structures (exordium, narratio, etc.) can be adapted for modern technical communication.",
+            "expected_topics": ["classical_rhetoric", "rhetorical_structure", "technical_communication", "adaptation"],
+            "min_mathematical_score": 0.6,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.8
+        },
+        {
+            "question": "Analyze the effectiveness of different organizational patterns (problem-solution, comparative, chronological, etc.) for various types of technical content.",
+            "expected_topics": ["organizational_patterns", "content_structure", "information_architecture", "effectiveness"],
+            "min_mathematical_score": 0.6,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        }
+    ]
+]
+
+def get_linguistic_creative_writing_iterations():
+    """
+    Get the training iterations for linguistic devices and creative writing strategies.
+    
+    Returns:
+        List of training iterations focused on linguistic techniques, creative writing,
+        and contextual writing strategies
+    """
+    return linguistic_creative_writing_iterations
+
+def get_linguistic_creative_writing_iteration_count():
+    """
+    Get the total number of linguistic and creative writing training iterations
+    
+    Returns:
+        int: Number of linguistic training iterations
+    """
+    return len(linguistic_creative_writing_iterations)

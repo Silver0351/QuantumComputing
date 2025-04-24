@@ -25,7 +25,9 @@ from components.ai_training_iterations import (
     get_tab_exploration_iterations,
     get_tab_exploration_iteration_count,
     get_specialized_mechanical_linguistic_iterations,
-    get_specialized_mechanical_linguistic_iteration_count
+    get_specialized_mechanical_linguistic_iteration_count,
+    get_linguistic_creative_writing_iterations,
+    get_linguistic_creative_writing_iteration_count
 )
 
 class TrainingRunner:
@@ -66,7 +68,8 @@ class TrainingRunner:
             "theoretical": [],     # set_number 3
             "mathematical": [],    # set_number 4
             "tab_exploration": [], # set_number 5
-            "specialized": []      # specialized mechanical/linguistic
+            "specialized": [],     # specialized mechanical/linguistic
+            "linguistic": []       # linguistic and creative writing
         }
     
     def _save_completed_iterations(self):
