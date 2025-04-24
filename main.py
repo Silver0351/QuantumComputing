@@ -51,6 +51,15 @@ except ImportError as e:
     def render_logarithmic_granularity_section():
         st.warning("Logarithmic granularity transitions module not loaded. Please restart the application.")
 
+# Import fractal cymatic blending component
+try:
+    from components.fractal_cymatic_blending_tab import render_fractal_cymatic_blending_tab
+except ImportError as e:
+    print(f"Warning: Could not import fractal cymatic blending module: {e}")
+    # Define a placeholder function as fallback
+    def render_fractal_cymatic_blending_tab():
+        st.warning("Fractal cymatic blending module not loaded. Please restart the application.")
+
 # Import other components from the application - we'll use try/except blocks for each group
 # to ensure the application can still run even if some components are missing
 
