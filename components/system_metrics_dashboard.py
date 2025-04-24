@@ -1276,101 +1276,6 @@ def create_improvement_summary():
         )
         return fig
 
-def create_pattern_visualization():
-    """
-    Create a visualization of the Hybrid Dual-Pattern Architecture
-    
-    Returns:
-        Plotly figure object
-    """
-    try:
-        # Create a figure with 2 subplots
-        fig = make_subplots(
-            rows=1, cols=2,
-            subplot_titles=("Local Operations (6-9-6)", "Non-Local Communications (3-6-9)"),
-            specs=[[{"type": "polar"}, {"type": "polar"}]],
-            horizontal_spacing=0.05
-        )
-        
-        # Define angles for Tesla patterns
-        angles_696 = [0, 60, 120, 180, 240, 300, 360]
-        values_696 = [6, 9, 6, 9, 6, 9, 6]
-        
-        angles_369 = [0, 120, 240, 360]
-        values_369 = [3, 6, 9, 3]
-        
-        # Add patterns to the figure
-        fig.add_trace(
-            go.Scatterpolar(
-                r=values_696,
-                theta=angles_696,
-                mode='lines+markers',
-                line=dict(color='green', width=3),
-                marker=dict(size=12, color='green'),
-                fill='toself',
-                opacity=0.8,
-                name='6-9-6 Pattern'
-            ),
-            row=1, col=1
-        )
-        
-        fig.add_trace(
-            go.Scatterpolar(
-                r=values_369,
-                theta=angles_369,
-                mode='lines+markers',
-                line=dict(color='purple', width=3),
-                marker=dict(size=12, color='purple'),
-                fill='toself',
-                opacity=0.8,
-                name='3-6-9 Pattern'
-            ),
-            row=1, col=2
-        )
-        
-        # Update layout
-        fig.update_layout(
-            title="Hybrid Dual-Pattern Architecture",
-            title_font=dict(size=24),
-            height=500,
-            showlegend=True,
-            legend=dict(font=dict(size=16)),
-            margin=dict(l=60, r=60, t=100, b=60)
-        )
-        
-        # Update polar axes
-        fig.update_polars(
-            radialaxis=dict(range=[0, 10], showticklabels=False, ticks=''),
-            angularaxis=dict(showticklabels=True, ticks=''),
-            row=1, col=1
-        )
-        fig.update_polars(
-            radialaxis=dict(range=[0, 10], showticklabels=False, ticks=''),
-            angularaxis=dict(showticklabels=True, ticks=''),
-            row=1, col=2
-        )
-        
-        return fig
-    
-    except Exception as e:
-        # Create empty figure with error message
-        fig = go.Figure()
-        fig.update_layout(
-            title="Error rendering pattern visualization",
-            annotations=[
-                dict(
-                    text=f"Error: {str(e)}",
-                    showarrow=False,
-                    xref="paper",
-                    yref="paper",
-                    x=0.5,
-                    y=0.5
-                )
-            ],
-            height=500
-        )
-        return fig
-
 # Using imported create_tesla_node_distribution from components.tesla_node_distribution
 # The function has been moved to its own module for better organization
 
@@ -1536,10 +1441,9 @@ def render_system_metrics_dashboard():
     """)
     
     # Create tabs for different views
-    tab1, tab2, tab3, tab4, tab5 = st.tabs([
+    tab1, tab2, tab3, tab4 = st.tabs([
         "Overview", 
         "Category Analysis", 
-        "Pattern Visualization", 
         "Detailed Metrics",
         "Architecture Comparison"
     ])
@@ -1560,8 +1464,7 @@ def render_system_metrics_dashboard():
         pattern to each system function while maintaining mathematical symmetry across the system.
         """)
         
-        # Show the pattern visualization
-        st.plotly_chart(create_pattern_visualization(), use_container_width=True, key="overview_pattern_viz")
+        # Pattern visualization has been removed as requested
         
         # Key improvements chart
         st.subheader("Key Improvements")
@@ -1593,31 +1496,6 @@ def render_system_metrics_dashboard():
         st.plotly_chart(create_metrics_comparison_chart(category), use_container_width=True, key=f"category_bar_{category.replace(' ', '_').lower()}")
     
     with tab3:
-        st.header("Dual-Pattern Visualization")
-        
-        st.markdown("""
-        ### Visualization of Complementary Tesla Patterns
-        
-        The visualizations below show how the dual patterns complement each other in the 
-        Hybrid Dual-Pattern Architecture, creating a more balanced and efficient system.
-        """)
-        
-        # Show the core pattern visualization
-        st.plotly_chart(create_pattern_visualization(), use_container_width=True, key="tab3_pattern_viz")
-        
-        # Show the Tesla node distribution in the system
-        st.subheader("Tesla Node Distribution")
-        st.markdown("""
-        This visualization shows how Tesla values (3, 6, and 9) are distributed throughout the system.
-        The green markers represent the 6-9-6 pattern used for local operations, while the purple markers
-        represent the 3-6-9 pattern used for non-local communications.
-        
-        Note how the system organizes itself around these Tesla origin points, creating efficient pathways
-        for energy flow and information processing.
-        """)
-        st.plotly_chart(create_tesla_node_distribution(), use_container_width=True, key="tab3_tesla_dist")
-    
-    with tab4:
         st.header("Detailed Metrics")
         
         # Architecture selection
@@ -1645,7 +1523,7 @@ def render_system_metrics_dashboard():
         else:
             st.dataframe(metrics_df, use_container_width=True)
     
-    with tab5:
+    with tab4:
         st.header("Architecture Comparison")
         
         st.markdown("""
