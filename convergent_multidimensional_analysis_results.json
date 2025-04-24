@@ -1,0 +1,134 @@
+{
+  "recommendations": {
+    "is_valid_framework": false,
+    "optimal_configuration": {
+      "voltage_levels": 2,
+      "dimensions": 5
+    },
+    "performance_summary": {
+      "overall_score": 0.40111714653627845,
+      "stability": 0.3798066777262491,
+      "convergence": 0.4
+    },
+    "strengths": [],
+    "areas_for_improvement": [
+      "Tesla Node Stability",
+      "Fractal Convergence",
+      "Wave Coherence",
+      "Energy Efficiency",
+      "Dimensional Alignment",
+      "Inverse Convergence Efficiency",
+      "Temporal Coherence"
+    ],
+    "implementation_feasibility": "medium",
+    "create_new_tab": false
+  },
+  "voltage_analysis": [
+    {
+      "voltage_levels": 1,
+      "overall_score": 0.2455892350251883,
+      "stability": 0.46,
+      "convergence": 0.32,
+      "coherence": 0.0,
+      "temporal_coherence": 0.0
+    },
+    {
+      "voltage_levels": 2,
+      "overall_score": 0.5031169306823364,
+      "stability": 0.4884883591429294,
+      "convergence": 0.4,
+      "coherence": 0.8727714275279521,
+      "temporal_coherence": 0.08131452556512249
+    },
+    {
+      "voltage_levels": 3,
+      "overall_score": 0.3984975986581672,
+      "stability": 0.37980667772624904,
+      "convergence": 0.4,
+      "coherence": 0.29092380917598404,
+      "temporal_coherence": 0.11227184611589458
+    },
+    {
+      "voltage_levels": 4,
+      "overall_score": 0.4029688471890702,
+      "stability": 0.3317201571208296,
+      "convergence": 0.4,
+      "coherence": 0.3010991594899528,
+      "temporal_coherence": 0.12020380018837418
+    },
+    {
+      "voltage_levels": 5,
+      "overall_score": 0.38848281172351273,
+      "stability": 0.30304849040792803,
+      "convergence": 0.4,
+      "coherence": 0.18065949569397177,
+      "temporal_coherence": 0.12321925639128062
+    }
+  ],
+  "dimension_analysis": [
+    {
+      "dimensions": 1,
+      "overall_score": 0.6594598329494917,
+      "stability": 0.6869038290929828,
+      "convergence": 1.0,
+      "alignment": 0.4098021571077373,
+      "inverse_convergence": 0.6883685786723784
+    },
+    {
+      "dimensions": 2,
+      "overall_score": 0.35770818531019644,
+      "stability": 0.3317885892501916,
+      "convergence": 0.4,
+      "alignment": 0.38742588672279304,
+      "inverse_convergence": 0.7486666666666667
+    },
+    {
+      "dimensions": 3,
+      "overall_score": 0.3984975986581672,
+      "stability": 0.37980667772624904,
+      "convergence": 0.4,
+      "alignment": 0.4142135623730951,
+      "inverse_convergence": 0.5791084806649469
+    },
+    {
+      "dimensions": 4,
+      "overall_score": 0.6793942094587251,
+      "stability": 0.7188891983835535,
+      "convergence": 1.0,
+      "alignment": 0.46585994939217334,
+      "inverse_convergence": 0.6674941954209888
+    },
+    {
+      "dimensions": 5,
+      "overall_score": 0.6882813718201928,
+      "stability": 0.7381535834974297,
+      "convergence": 1.0,
+      "alignment": 0.4681345419951575,
+      "inverse_convergence": 0.6629315153693927
+    }
+  ],
+  "performance": {
+    "stability": 0.3798066777262491,
+    "convergence": 0.4,
+    "coherence": 0.2994057140074539,
+    "efficiency": 0.593828787878788,
+    "alignment": 0.4142135623730951,
+    "inverse_convergence": 0.5791084806649469,
+    "temporal_coherence": 0.12574446764980193,
+    "overall_score": 0.40111714653627845,
+    "is_valid_framework": false,
+    "stability_trend": -5.551115123125783e-17,
+    "convergence_trend": 1.1102230246251565e-16,
+    "temporal_coherence_trend": 0.07698640876518482,
+    "strengths": [],
+    "areas_for_improvement": [
+      "Tesla Node Stability",
+      "Fractal Convergence",
+      "Wave Coherence",
+      "Energy Efficiency",
+      "Dimensional Alignment",
+      "Inverse Convergence Efficiency",
+      "Temporal Coherence"
+    ]
+  }
+}

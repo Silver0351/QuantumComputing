@@ -2069,12 +2069,43 @@ def run_comprehensive_analysis():
         simulation_results
     )
     
+    # Determine optimized configuration
+    # Find optimal dimension and voltage level based on analysis results
+    best_voltage_idx = max(range(len(voltage_results)), key=lambda i: voltage_results[i]["overall_score"])
+    best_dimension_idx = max(range(len(dimension_results)), key=lambda i: dimension_results[i]["overall_score"])
+    
+    # Create optimized configuration object
+    optimized_config = {
+        "dimensions": dimension_results[best_dimension_idx]["dimensions"],
+        "voltage_levels": voltage_results[best_voltage_idx]["voltage_levels"],
+        "fractal_depth": 5,  # Default value, could be optimized further
+        "expected_score": max(
+            voltage_results[best_voltage_idx]["overall_score"],
+            dimension_results[best_dimension_idx]["overall_score"]
+        ),
+        "key_metrics": {
+            "stability": max(
+                voltage_results[best_voltage_idx]["stability"],
+                dimension_results[best_dimension_idx]["stability"]
+            ),
+            "convergence": max(
+                voltage_results[best_voltage_idx]["convergence"],
+                dimension_results[best_dimension_idx]["convergence"]
+            ),
+            "temporal_coherence": max(
+                voltage_results[best_voltage_idx].get("temporal_coherence", 0.0),
+                dimension_results[best_dimension_idx].get("temporal_coherence", 0.0)
+            )
+        }
+    }
+    
     # Save results to JSON
     with open("convergent_multidimensional_analysis_results.json", "w") as f:
         json.dump({
             "recommendations": recommendations,
             "voltage_analysis": voltage_results,
             "dimension_analysis": dimension_results,
+            "optimized_config": optimized_config,
             "performance": simulation_results["performance"]
         }, f, indent=2)
     
@@ -2083,7 +2114,8 @@ def run_comprehensive_analysis():
         "voltage_results": voltage_results,
         "dimension_results": dimension_results,
         "comparative_visualization": comparative_fig,
-        "recommendations": recommendations
+        "recommendations": recommendations,
+        "optimized_config": optimized_config
     }
 
 
