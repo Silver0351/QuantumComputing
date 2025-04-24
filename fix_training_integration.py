@@ -32,6 +32,7 @@ def initialize_fixes():
         TrainingRunner.run_fractal_string_convergence_iteration = TrainingRunnerFixes.run_fractal_string_convergence_iteration
         TrainingRunner.run_sequential_development_iteration = TrainingRunnerFixes.run_sequential_development_iteration
         TrainingRunner.run_fractal_cymatic_blending_iteration = TrainingRunnerFixes.run_fractal_cymatic_blending_iteration
+        TrainingRunner.run_all_fractal_cymatic_blending_iterations = TrainingRunnerFixes.run_all_fractal_cymatic_blending_iterations
         
         # Add initialization code for completed_iterations in instance initialization
         # The original error happens because we try to access a class attribute but it's an instance attribute
