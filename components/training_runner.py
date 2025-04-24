@@ -73,11 +73,7 @@ class TrainingRunner:
             "mathematical": [],    # set_number 4
             "tab_exploration": [], # set_number 5
             "specialized": [],     # specialized mechanical/linguistic
-            "linguistic": [],      # linguistic and creative writing
-            "fractal_calculus": [], # convergent fractal calculus
-            "fractal_string": [],   # fractal string convergence
-            "system_sequential": [], # system sequential development
-            "fractal_cymatic_blending": [] # fractal cymatic blending
+            "linguistic": []       # linguistic and creative writing
         }
     
     def _save_completed_iterations(self):
@@ -262,11 +258,6 @@ class TrainingRunner:
             from components.ai_training_iterations import get_mathematical_validation_iterations
             iterations_set = get_mathematical_validation_iterations()
             set_name = "Mathematical Validation"
-        elif set_number == 7:
-            # Get convergent fractal calculus iterations
-            from components.ai_training_iterations import get_convergent_fractal_calculus_iterations
-            iterations_set = get_convergent_fractal_calculus_iterations()
-            set_name = "Convergent Fractal Calculus"
         else:
             if st_container:
                 with st_container:

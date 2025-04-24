@@ -1,13 +1,1 @@
-{
-  "standard": [],
-  "theoretical": [],
-  "mathematical": [],
-  "tab_exploration": [],
-  "specialized": [],
-  "linguistic": [],
-  "fractal_calculus": [],
-  "fractal_string": [],
-  "system_sequential": [],
-  "fractal_cymatic_blending": [],
-  "binary_wave": [1, 2, 3, 4, 5]
-}
+{"standard": [], "theoretical": [], "mathematical": [], "tab_exploration": [], "specialized": [1, 2, 3, 4, 5], "linguistic": [1, 2, 3, 4, 5]}

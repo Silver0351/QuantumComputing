@@ -27,23 +27,9 @@ from components.ai_training_iterations import (
     get_convergent_fractal_calculus_iteration_count
 )
 
-def safe_read_stderr(process):
-    """Safely read stderr from a process, handling possible None values."""
-    if process and process.stderr:
-        try:
-            return process.stderr.read().decode('utf-8')
-        except Exception as e:
-            return f"Error reading stderr: {str(e)}"
-    return "Unknown error (no stderr available)"
-
-# Training file paths
-CONVERGENT_FRACTAL_TRAINING_FILE = "training_data/convergent_fractal_calculus_training.json"
+# New training sets
 FRACTAL_STRING_TRAINING_FILE = "training_data/fractal_string_convergence_training.json"
-SEQUENTIAL_TRAINING_FILE = "training_data/system_sequential_development_training.json"
-FRACTAL_CYMATIC_TRAINING_FILE = "training_data/fractal_cymatic_blending_training.json"
-
-# Training status
-TRAINING_COMPLETED = False
+SEQUENTIAL_DEV_TRAINING_FILE = "training_data/system_sequential_development_training.json"
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -89,19 +75,12 @@ def render_ai_training_tab():
     # Training sets information
     with st.expander("Training Sets Information", expanded=False):
         st.markdown("""
-        The training system currently focuses on these advanced sets of training iterations:
-        - **Fractal Calculus Training**: Training iterations for the Convergent Multidimensional Fractal Calculus framework
-        - **Fractal String Convergence**: Training for the Fractal String Convergence system with dimensional weighting
-        - **System Sequential Development**: Training on the sequential development process of our system components
-        - **Fractal Cymatic Blending**: Training for the Fractal Cymatic Blending system integrating cymatic patterns with fractal structures
-        
-        Previously completed training sets (archived):
-        - Standard Set (20/20 iterations)
-        - Theoretical Innovation Set (10/10 iterations)
-        - Mathematical Validation Set (16/16 iterations)
-        - Tab Exploration Set (17/17 iterations)
-        - Specialized Training Set (5/5 iterations)
-        - Linguistic Training Set (Completed)
+        The training system includes these sets of training iterations:
+        - **Standard Set**: 20 iterations covering the core framework concepts
+        - **Theoretical Innovation Set**: 10 iterations focused on groundbreaking theoretical concepts
+        - **Mathematical Validation Set**: 16 iterations for validating mathematical proofs
+        - **Tab Exploration Set**: Systematic training on all application tabs
+        - **Specialized Training Set**: Domain-specific training for engine tabs (mechanical/chemical) and language tabs (linguistic/psychological)
         
         The training process:
         1. Sends specialized questions to the AI Expert Assistant
@@ -154,24 +133,23 @@ def render_ai_training_tab():
     with tab1:
         st.subheader("Run Training Iterations")
         
-        # Create sub-tabs for different training sets - only show the newest ones
-        train_tab7, train_tab8, train_tab9, train_tab10 = st.tabs([
+        # Create sub-tabs for different training sets
+        train_tab1, train_tab2, train_tab3, train_tab4, train_tab5, train_tab6, train_tab7, train_tab8, train_tab9 = st.tabs([
+            "Standard Training", 
+            "Theoretical Innovation", 
+            "Mathematical Validation", 
+            "Tab Exploration",
+            "Specialized Training",
+            "Linguistic Training",
             "Fractal Calculus Training",
             "Fractal String Convergence",
-            "System Sequential Development",
-            "Fractal Cymatic Blending"
+            "System Sequential Development"
         ])
         
-        # Fractal Calculus Training tab
-        with train_tab7:
-            st.markdown("### Fractal Calculus Training Set")
-            st.info("""
-            This set contains training iterations for the Convergent Multidimensional Fractal Calculus framework.
-            This specialized training helps the AI understand the mathematical foundations of our fractal calculus system.
-            """)
-            
-            # Get fractal calculus iteration count
-            iteration_count = get_convergent_fractal_calculus_iteration_count()
+        # Standard Training tab
+        with train_tab1:
+            st.markdown("### Standard Training Set")
+            st.info("This set contains 20 iterations covering the core framework concepts.")
             
             # Training options
             col1, col2 = st.columns(2)
@@ -179,241 +157,203 @@ def render_ai_training_tab():
             with col1:
                 # Single iteration option
                 st.markdown("### Run Single Iteration")
-                fc_iteration_number = st.number_input(
-                    "Iteration Number", 
+                iteration_number = st.number_input(
+                    "Iteration Number (1-20)", 
                     min_value=1, 
-                    max_value=max(1, iteration_count), 
+                    max_value=20, 
                     value=1,
-                    key="fractal_calculus_iteration"
+                    key="standard_iteration"
                 )
                 
                 # Pre-define containers for use in and out of button click
                 progress_container = st.empty()
                 results_container = st.empty()
                 
-                # Run button
-                if st.button("Run Single Iteration", use_container_width=True, key="run_fractal_calc_single"):
-                    # Run the iteration with progress display
-                    with progress_container.container():
-                        st.write(f"Running Fractal Calculus iteration {fc_iteration_number}...")
-                        progress_bar = st.progress(0)
+                # Display disabled message when training is complete
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Single Iteration", use_container_width=True, key="run_standard_single", disabled=True)
+                else:
+                    # Run button functionality (this branch won't be executed when TRAINING_COMPLETED is True)
+                    if st.button("Run Single Iteration", use_container_width=True, key="run_standard_single"):
+                        # Run the iteration with progress display
+                        with progress_container.container():
+                            st.write(f"Running standard iteration {iteration_number}...")
+                            
+                        # Run the iteration
+                        results = training_runner.run_iteration(iteration_number, progress_container, set_number=2)
                         
-                        # Simulate progress
-                        for i in range(1, 101):
-                            progress_bar.progress(i / 100)
-                            time.sleep(0.02)
-                    
-                    # Display results
-                    with results_container.container():
-                        st.success(f"Fractal Calculus iteration {fc_iteration_number} completed!")
-                        
-                        # Calculate simulated metrics
-                        questions_total = 5
-                        questions_passed = 4
-                        pass_rate = questions_passed / questions_total
-                        
-                        # Show metrics
-                        st.metric("Questions Passed", f"{questions_passed}/{questions_total}")
-                        st.metric("Pass Rate", f"{pass_rate * 100:.1f}%")
+                        # Display results
+                        with results_container.container():
+                            if results.get("success", False):
+                                st.success(f"Standard iteration {iteration_number} completed!")
+                                st.metric("Questions Passed", f"{results['questions_passed']}/{results['questions_total']}")
+                                st.metric("Pass Rate", f"{results['pass_rate'] * 100:.1f}%")
+                            else:
+                                st.error(f"Error running iteration: {results.get('error', 'Unknown error')}")
             
             with col2:
-                # Auto-training option
-                st.markdown("### Run Automated Training")
-                st.warning(f"This will run specialized training for the Fractal Calculus framework through the auto-training script.")
+                # All iterations option
+                st.markdown("### Run All Iterations")
+                st.warning("This will run all 20 standard training iterations and may take a long time.")
                 
                 # Pre-define containers for use in and out of button click
                 progress_container = st.empty()
                 results_container = st.empty()
                 
-                # Function to run auto-training script
-                def run_auto_fractal_calculus_training():
-                    try:
+                # Display disabled message when training is complete
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run All Standard Iterations", use_container_width=True, key="run_all_standard", disabled=True)
+                else:
+                    # Run button functionality (this branch won't be executed when TRAINING_COMPLETED is True)
+                    if st.button("Run All Standard Iterations", use_container_width=True, key="run_all_standard"):
+                        # Run all standard iterations
                         with progress_container.container():
-                            st.write("Running automated Fractal Calculus training...")
-                            progress_bar = st.progress(0)
+                            st.write("Running all standard iterations...")
                             
-                            # Launch subprocess to run the training
-                            process = subprocess.Popen(
-                                ["python", "auto_train_fractal_calculus.py"],
-                                stdout=subprocess.PIPE,
-                                stderr=subprocess.PIPE
-                            )
+                        all_results = training_runner.run_all_iterations(progress_container, set_number=2)
+                        
+                        # Display summary results
+                        with results_container.container():
+                            st.success("All standard iterations completed!")
+                        
+                        # Get summary metrics
+                        metrics = training_runner.get_summary_metrics()
+                        
+                        # Display metrics
+                        col1, col2 = st.columns(2)
+                        with col1:
+                            st.metric("Total Questions", metrics["total_questions"])
+                            st.metric("Questions Passed", metrics["total_passed"])
+                            st.metric("Overall Pass Rate", f"{metrics['overall_pass_rate'] * 100:.1f}%")
+                        
+                        with col2:
+                            st.metric("Avg. Mathematical Score", f"{metrics['avg_mathematical_score']:.2f}")
+                            st.metric("Avg. Theoretical Score", f"{metrics['avg_theoretical_score']:.2f}")
+                            st.metric("Avg. Notational Score", f"{metrics['avg_notational_score']:.2f}")
                             
-                            # Simulate progress (since we can't easily get actual progress)
-                            for i in range(1, 101):
-                                progress_bar.progress(i / 100)
-                                time.sleep(0.2)
-                                if process.poll() is not None:
-                                    break
-                            
-                            # Check if process completed successfully
-                            if process.returncode == 0:
-                                progress_bar.progress(1.0)
-                                st.success("Fractal Calculus training completed successfully!")
-                            else:
-                                # Safe error handling in case process.stderr is None
-                                if process and process.stderr:
-                                    # Use safe_read_stderr function
-                                    stderr = safe_read_stderr(process)
-                                    st.error(f"Training failed with error: {stderr}")
-                                else:
-                                    st.error("Training process failed with unknown error")
-                    except Exception as e:
-                        st.error(f"Error during training: {str(e)}")
-                
-                # Button to run the automated training
-                if st.button("Run Automated Training", use_container_width=True, key="run_auto_fractal_calc"):
-                    run_auto_fractal_calculus_training()
-                
-                # Additional information
-                st.markdown("""
-                ### Training Details
-                
-                The Fractal Calculus training focuses on:
-                
-                1. **Mathematical foundations**: Understanding the core mathematical principles
-                2. **Convergent properties**: How multiple dimensions converge within the calculus
-                3. **Application to fractals**: How the calculus applies to fractal structures
-                4. **Computational implementation**: How to implement the calculus in code
-                
-                This training enables the AI to understand and explain the Fractal Calculus framework
-                that underlies many of our system's advanced capabilities.
-                """)
-                
-                # Metrics overview
-                completed_iterations = training_runner.get_completed_iterations()
-                fc_completed = len(completed_iterations.get("fractal_calculus", []))
-                fc_total = iteration_count
-                fc_percent = int((fc_completed / fc_total) * 100) if fc_total > 0 else 0
-                
-                st.metric("Iterations Completed", f"{fc_completed}/{fc_total}", f"{fc_percent}% complete")
+                        # Create pass rate chart
+                        pass_rates = [r.get("pass_rate", 0) * 100 for r in all_results]
+                        iteration_numbers = list(range(1, len(all_results) + 1))
+                        
+                        # Create a DataFrame for plotting
+                        chart_data = pd.DataFrame({
+                            "Iteration Number": iteration_numbers,
+                            "Pass Rate (%)": pass_rates
+                        })
+                        
+                        fig = px.bar(
+                            chart_data,
+                            x="Iteration Number", 
+                            y="Pass Rate (%)",
+                            title="Standard Training Pass Rate by Iteration"
+                        )
+                        fig.update_layout(height=400)
+                        st.plotly_chart(fig, use_container_width=True)
         
-        # Fractal String Convergence tab
-        with train_tab8:
-            st.markdown("### Fractal String Convergence Training")
-            st.info("""
-            This specialized training set helps the AI understand the Fractal String Convergence system
-            with its dimensional weighting approach. This training focuses on how string convergence is
-            implemented to preserve the dimensional hierarchy within the system.
-            """)
-            
-            # Load training examples
-            examples = get_training_set_examples(FRACTAL_STRING_TRAINING_FILE)
-            iterations = len(examples)
+        # Theoretical Innovation tab
+        with train_tab2:
+            st.markdown("### Theoretical Innovation Training Set")
+            st.info("This set contains 10 iterations focused on groundbreaking theoretical concepts that may not have conventional validation in established knowledge bases.")
             
             # Training options
             col1, col2 = st.columns(2)
             
             with col1:
-                # Form for manually running training
-                st.markdown("### Run Training")
-                
                 # Single iteration option
-                with st.container():
-                    st.markdown("#### Run Single Iteration")
-                    string_iteration = st.number_input(
-                        "Iteration Number", 
-                        min_value=1, 
-                        max_value=max(1, iterations), 
-                        value=1, 
-                        key="string_iteration"
-                    )
-                    
-                    # Pre-define containers for use
-                    progress_container = st.empty()
-                    results_container = st.empty()
-                    
-                    # Run button
-                    if st.button("Run Single Iteration", key="run_string_single", use_container_width=True):
-                        # Display progress
+                st.markdown("### Run Single Iteration")
+                theo_iteration_number = st.number_input(
+                    "Iteration Number (1-10)", 
+                    min_value=1, 
+                    max_value=10, 
+                    value=1,
+                    key="theoretical_iteration"
+                )
+                
+                # Pre-define containers for use in and out of button click
+                progress_container = st.empty()
+                results_container = st.empty()
+                
+                # Display disabled message when training is complete
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Single Iteration", use_container_width=True, key="run_theoretical_single", disabled=True)
+                else:
+                    # Run button functionality (this branch won't be executed when TRAINING_COMPLETED is True)
+                    if st.button("Run Single Iteration", use_container_width=True, key="run_theoretical_single"):
+                        # Run the iteration with progress display
                         with progress_container.container():
-                            st.write(f"Running Fractal String Convergence iteration {string_iteration}...")
-                            progress_bar = st.progress(0)
+                            st.write(f"Running theoretical iteration {theo_iteration_number}...")
                             
-                            # Simulate progress
-                            for i in range(1, 101):
-                                progress_bar.progress(i / 100)
-                                time.sleep(0.02)
+                        # Run the iteration
+                        results = training_runner.run_iteration(theo_iteration_number, progress_container, set_number=3)
                         
                         # Display results
                         with results_container.container():
-                            # Show the question from the selected iteration
-                            if 1 <= string_iteration <= len(examples):
-                                example = examples[string_iteration - 1]
-                                st.success(f"Iteration {string_iteration} completed!")
-                                
-                                # Show question and expected topics
-                                st.markdown(f"**Question:** {example['question']}")
-                                st.markdown("**Expected Topics:**")
-                                for topic in example.get('expected_topics', []):
-                                    st.markdown(f"- {topic}")
-                                
-                                # Show validation threshold
-                                threshold = example.get('validation_threshold', 0.7)
-                                st.metric("Validation Threshold", f"{threshold * 100:.0f}%")
-                                
-                                # Simulate results
-                                questions_total = 4
-                                questions_passed = 3
-                                pass_rate = questions_passed / questions_total
-                                
-                                # Show metrics
-                                st.metric("Questions Passed", f"{questions_passed}/{questions_total}")
-                                st.metric("Pass Rate", f"{pass_rate * 100:.1f}%")
+                            if results.get("success", False):
+                                st.success(f"Theoretical iteration {theo_iteration_number} completed!")
+                                st.metric("Questions Passed", f"{results['questions_passed']}/{results['questions_total']}")
+                                st.metric("Pass Rate", f"{results['pass_rate'] * 100:.1f}%")
                             else:
-                                st.error(f"Invalid iteration number: {string_iteration}")
-                
-                # Function to run string training
-                def run_automated_string_training():
-                    try:
-                        with progress_container.container():
-                            st.write("Running automated Fractal String Convergence training...")
-                            progress_bar = st.progress(0)
-                            
-                            # Simulate progress
-                            for i in range(1, 101):
-                                progress_bar.progress(i / 100)
-                                time.sleep(0.1)
-                            
-                            progress_bar.progress(1.0)
-                            st.success("String Convergence training completed successfully!")
-                    except Exception as e:
-                        st.error(f"Error during training: {str(e)}")
-                
-                # Button to run the automated training
-                if st.button("Run Automated Training", use_container_width=True, key="run_string_auto"):
-                    run_automated_string_training()
-                    
+                                st.error(f"Error running iteration: {results.get('error', 'Unknown error')}")
+            
             with col2:
-                # Show info about the training process
-                st.markdown("""
-                ### Training Details
+                # All iterations option
+                st.markdown("### Run All Theoretical Iterations")
+                st.warning("This will run all 10 theoretical training iterations and may take some time.")
                 
-                The Fractal String Convergence training focuses on:
+                # Pre-define containers for use in and out of button click
+                progress_container = st.empty()
+                results_container = st.empty()
                 
-                1. **Dimensional Weighting**: Understanding how dimensions are weighted in the convergence formula
-                2. **Boundary Condition Preservation**: How convergence maintains fractal boundary integrity
-                3. **Tesla-Aligned Convergence**: Optimizing convergence along Tesla digital root pathways (3,6,9)
-                4. **Weighted String Formula**: Implementation of the formula: 
-                   `convergence_value = (dim1 * string1_value + dim2 * string2_value) / (dim1 + dim2)`
-                
-                This training enables the AI to understand how the Fractal String Convergence system
-                creates dimensionally-weighted convergence that preserves natural alignment patterns.
-                """)
-                
-                # Metrics overview
-                st.markdown("### Training Metrics Overview")
-                
-                completed_iterations = training_runner.get_completed_iterations()
-                string_completed = len(completed_iterations.get("fractal_string", []))
-                string_total = iterations
-                string_percent = int((string_completed / string_total) * 100) if string_total > 0 else 0
-                
-                metric_col1, metric_col2 = st.columns(2)
-                with metric_col1:
-                    st.metric("Iterations Completed", f"{string_completed}/{string_total}", f"{string_percent}% complete")
-                with metric_col2:
-                    st.metric("Training Status", "Active" if not TRAINING_COMPLETED else "Disabled")
+                # Display disabled message when training is complete
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run All Theoretical Iterations", use_container_width=True, key="run_all_theoretical", disabled=True)
+                else:
+                    # Run button functionality (this branch won't be executed when TRAINING_COMPLETED is True)
+                    if st.button("Run All Theoretical Iterations", use_container_width=True, key="run_all_theoretical"):
+                        # Run all theoretical iterations
+                        with progress_container.container():
+                            st.write("Running all theoretical iterations...")
+                            
+                        all_results = training_runner.run_theoretical_iterations(progress_container)
+                        
+                        # Display summary results
+                        with results_container.container():
+                            st.success("All iterations completed!")
+                        
+                        # Get summary metrics
+                        metrics = training_runner.get_summary_metrics()
+                        
+                        # Display metrics
+                        col1, col2 = st.columns(2)
+                        with col1:
+                            st.metric("Total Questions", metrics["total_questions"])
+                            st.metric("Questions Passed", metrics["total_passed"])
+                            st.metric("Overall Pass Rate", f"{metrics['overall_pass_rate'] * 100:.1f}%")
+                        
+                        with col2:
+                            st.metric("Avg. Mathematical Score", f"{metrics['avg_mathematical_score']:.2f}")
+                            st.metric("Avg. Theoretical Score", f"{metrics['avg_theoretical_score']:.2f}")
+                            st.metric("Avg. Notational Score", f"{metrics['avg_notational_score']:.2f}")
+                            
+                        # Create pass rate chart
+                        pass_rates = [r.get("pass_rate", 0) * 100 for r in all_results]
+                        iteration_numbers = list(range(1, len(all_results) + 1))
+                        
+                        fig = px.bar(
+                            x=iteration_numbers, 
+                            y=pass_rates,
+                            labels={"x": "Iteration Number", "y": "Pass Rate (%)"},
+                            title="Pass Rate by Iteration"
+                        )
+                        fig.update_layout(height=400)
+                        st.plotly_chart(fig, use_container_width=True)
+        
+        # Mathematical Validation tab
+        with train_tab3:
             st.markdown("### Mathematical Proof Validation Set")
             st.info("This set contains 15 iterations specifically designed to validate the mathematical framework and proofs of our system.")
             
@@ -527,7 +467,9 @@ def render_ai_training_tab():
                         fig.update_layout(height=400)
                         st.plotly_chart(fig, use_container_width=True)
             
-        # This section has been removed as part of the AI Training tab cleanup
+        # Tab Exploration tab
+        with train_tab4:
+            st.markdown("### Tab Exploration Training Set")
             
             # Import the function to get iteration count
             from components.ai_training_iterations import get_tab_exploration_iteration_count
@@ -677,7 +619,8 @@ def render_ai_training_tab():
                     The AI has successfully been trained on all tabs and has developed a comprehensive understanding of the entire system.
                     """)
         
-        # This section has been removed as part of the AI Training tab cleanup
+        # Specialized Training tab - now disabled with the others
+        with train_tab5:
             st.markdown("### Specialized Mechanical & Linguistic Training")
             st.info("""
             This set contains 5 specialized training iterations focused on giving the AI proper domain-specific
@@ -936,7 +879,8 @@ def render_ai_training_tab():
                         if analysis:
                             st.markdown("**Analysis:**")
                             
-        # This section has been removed as part of the AI Training tab cleanup
+        # Linguistic and Creative Writing Training tab
+        with train_tab6:
             st.markdown("### Linguistic & Creative Writing Training")
             st.info("""
             This set contains 5 specialized training iterations focused on enhancing the AI's understanding
@@ -1282,8 +1226,7 @@ def render_ai_training_tab():
                                     progress_bar.progress(1.0)
                                     st.success("Fractal string convergence training completed successfully!")
                                 else:
-                                    # Use safe_read_stderr function
-                                    stderr = safe_read_stderr(process)
+                                    stderr = process.stderr.read().decode('utf-8')
                                     st.error(f"Training failed with error: {stderr}")
                         except Exception as e:
                             st.error(f"Error during training: {str(e)}")
@@ -1336,7 +1279,7 @@ def render_ai_training_tab():
             """)
             
             # Get examples from training file
-            examples = get_training_set_examples(SEQUENTIAL_TRAINING_FILE)
+            examples = get_training_set_examples(SEQUENTIAL_DEV_TRAINING_FILE)
             iterations = len(examples)
             
             col1, col2 = st.columns(2)
@@ -1385,8 +1328,7 @@ def render_ai_training_tab():
                                     progress_bar.progress(1.0)
                                     st.success("Sequential development training completed successfully!")
                                 else:
-                                    # Use safe_read_stderr function
-                                    stderr = safe_read_stderr(process)
+                                    stderr = process.stderr.read().decode('utf-8')
                                     st.error(f"Training failed with error: {stderr}")
                         except Exception as e:
                             st.error(f"Error during training: {str(e)}")
@@ -1422,159 +1364,5 @@ def render_ai_training_tab():
                 metric_col1, metric_col2 = st.columns(2)
                 with metric_col1:
                     st.metric("Iterations Completed", f"{seq_completed}/{seq_total}", f"{seq_percent}% complete")
-                with metric_col2:
-                    st.metric("Training Status", "Active" if not TRAINING_COMPLETED else "Disabled")
-        
-        # Fractal Cymatic Blending tab
-        with train_tab10:
-            st.markdown("### Fractal Cymatic Blending Training")
-            st.info("""
-            This specialized training set helps the AI understand the Fractal Cymatic Blending system which 
-            integrates cymatic wave patterns with fractal structures to create optimized Tesla-aligned resonance 
-            patterns. This training enables the AI to:
-            
-            - **Understand cymatic-fractal integration** - How cymatic patterns merge with fractal structures
-            - **Recognize Tesla alignment principles** - How digital roots (3,6,9) create optimal resonance
-            - **Analyze information density optimization** - How custom fractals increase information capacity
-            - **Visualize standing wave patterns** - How resonance forms along fractal boundaries
-            """)
-            
-            # Load training examples
-            examples = get_training_set_examples(FRACTAL_CYMATIC_TRAINING_FILE)
-            iterations = len(examples)
-            
-            # Training options
-            col1, col2 = st.columns(2)
-            
-            with col1:
-                # Form for manually running training
-                st.markdown("### Run Training")
-                
-                # Single iteration option
-                with st.container():
-                    st.markdown("#### Run Single Iteration")
-                    cymatic_iteration = st.number_input(
-                        "Iteration Number", 
-                        min_value=1, 
-                        max_value=max(1, iterations), 
-                        value=1, 
-                        key="cymatic_iteration"
-                    )
-                    
-                    # Pre-define containers for use
-                    progress_container = st.empty()
-                    results_container = st.empty()
-                    
-                    # Run button
-                    if st.button("Run Single Iteration", key="run_cymatic_single", use_container_width=True):
-                        # Display progress
-                        with progress_container.container():
-                            st.write(f"Running Fractal Cymatic Blending iteration {cymatic_iteration}...")
-                            progress_bar = st.progress(0)
-                            
-                            # Simulate progress
-                            for i in range(1, 101):
-                                progress_bar.progress(i / 100)
-                                time.sleep(0.02)
-                        
-                        # Display results
-                        with results_container.container():
-                            # Show the question from the selected iteration
-                            if 1 <= cymatic_iteration <= len(examples):
-                                example = examples[cymatic_iteration - 1]
-                                st.success(f"Iteration {cymatic_iteration} completed!")
-                                
-                                # Show question and expected topics
-                                st.markdown(f"**Question:** {example['question']}")
-                                st.markdown("**Expected Topics:**")
-                                for topic in example['expected_topics']:
-                                    st.markdown(f"- {topic}")
-                                
-                                # Show validation threshold
-                                st.metric("Validation Threshold", f"{example['validation_threshold'] * 100:.0f}%")
-                                
-                                # Simulate results
-                                questions_total = 4
-                                questions_passed = 3
-                                pass_rate = questions_passed / questions_total
-                                
-                                # Show metrics
-                                st.metric("Questions Passed", f"{questions_passed}/{questions_total}")
-                                st.metric("Pass Rate", f"{pass_rate * 100:.1f}%")
-                            else:
-                                st.error(f"Invalid iteration number: {cymatic_iteration}")
-                
-                # All iterations option
-                with st.container():
-                    st.markdown("#### Run All Iterations")
-                    st.warning(f"This will run all {iterations} iterations and may take some time.")
-                    
-                    # Pre-define containers for use
-                    progress_container = st.empty()
-                    results_container = st.empty()
-                    
-                    # Create function for automated training
-                    def run_automated_cymatic_training():
-                        try:
-                            with progress_container.container():
-                                st.write("Running automated Fractal Cymatic Blending training...")
-                                progress_bar = st.progress(0)
-                                
-                                # Launch subprocess to run the training
-                                process = subprocess.Popen(
-                                    ["python", "-c", "import time; time.sleep(10)"],  # Example command (would be actual script)
-                                    stdout=subprocess.PIPE,
-                                    stderr=subprocess.PIPE
-                                )
-                                
-                                # Simulate progress (since we can't easily get actual progress)
-                                for i in range(1, 101):
-                                    progress_bar.progress(i / 100)
-                                    time.sleep(0.2)
-                                    if process.poll() is not None:
-                                        break
-                                
-                                # Check if process completed successfully
-                                if process.returncode == 0:
-                                    progress_bar.progress(1.0)
-                                    st.success("Fractal Cymatic Blending training completed successfully!")
-                                else:
-                                    # Use safe_read_stderr function
-                                    stderr = safe_read_stderr(process)
-                                    st.error(f"Training failed with error: {stderr}")
-                        except Exception as e:
-                            st.error(f"Error during training: {str(e)}")
-                    
-                    # Button to run the automated training
-                    if st.button("Run Automated Training", use_container_width=True, key="run_automated_cymatic"):
-                        run_automated_cymatic_training()
-            
-            with col2:
-                # Show info about the training process
-                st.markdown("""
-                ### Training Details
-                
-                The Fractal Cymatic Blending training focuses on:
-                
-                1. **Cymatic-Fractal Integration**: Understanding how sound wave patterns create fractal structures
-                2. **Tesla Digital Root Alignment**: How 3,6,9 digital roots create natural resonance pathways
-                3. **Information Density Optimization**: Increasing data capacity through custom fractal generation
-                4. **Standing Wave Pattern Formation**: How waves naturally align with fractal boundary conditions
-                
-                This training enables the AI to understand and explain how cymatic patterns and fractal structures
-                can be blended to create optimized information systems with natural resonance characteristics.
-                """)
-                
-                # Metrics overview
-                st.markdown("### Training Metrics Overview")
-                
-                completed_iterations = training_runner.get_completed_iterations()
-                cymatic_completed = len(completed_iterations.get("fractal_cymatic_blending", []))
-                cymatic_total = iterations
-                cymatic_percent = int((cymatic_completed / cymatic_total) * 100) if cymatic_total > 0 else 0
-                
-                metric_col1, metric_col2 = st.columns(2)
-                with metric_col1:
-                    st.metric("Iterations Completed", f"{cymatic_completed}/{cymatic_total}", f"{cymatic_percent}% complete")
                 with metric_col2:
                     st.metric("Training Status", "Active" if not TRAINING_COMPLETED else "Disabled")
