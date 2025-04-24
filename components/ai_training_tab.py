@@ -52,7 +52,12 @@ def render_ai_training_tab():
         st.subheader("Run Training Iterations")
         
         # Create sub-tabs for different training sets
-        train_tab1, train_tab2, train_tab3 = st.tabs(["Standard Training", "Theoretical Innovation", "Mathematical Validation"])
+        train_tab1, train_tab2, train_tab3, train_tab4 = st.tabs([
+            "Standard Training", 
+            "Theoretical Innovation", 
+            "Mathematical Validation", 
+            "Tab Exploration"
+        ])
         
         # Standard Training tab
         with train_tab1:

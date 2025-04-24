@@ -1874,5 +1874,114 @@ def get_training_iteration(iteration_number, set_number=2):
             return training_iterations_set4[iteration_number - 1]
         else:
             return None
+    elif set_number == 5:
+        # Tab exploration training iterations
+        tab_iterations = get_tab_exploration_iterations()
+        if 1 <= iteration_number <= len(tab_iterations):
+            return tab_iterations[iteration_number - 1]
+        else:
+            return None
     else:
         return None
+
+# Create a new set of training iterations for tab exploration
+# This dynamically generates training sets that cover all app tabs in groups of 5
+def get_tab_exploration_iterations():
+    """
+    Generate training iterations for exploring all application tabs.
+    
+    Each iteration contains questions for 5 different tabs in the application,
+    allowing for comprehensive coverage of all ~85 tabs across multiple iterations.
+    
+    Returns:
+        List of tab exploration training iterations
+    """
+    # List of all tabs in the application
+    all_tabs = [
+        "Home", "Musical Calculus Systems", "Logarithmic Fractal Gradient", 
+        "AI Expert Assistant", "Learning Insights", "Quantum Tutorial",
+        "Quantum Visualization", "Quantum Compression", "Quantum-Hybrid Integration",
+        "Quantum Gravity", "Quantum Topology Matrix", "Theory Tests",
+        "Bloch Sphere Entanglement", "Quantum Holographic", "Holographic Storage",
+        "Algorithmic Hologram Design", "Optical Computing", "Hatori Tensor Axioms",
+        "Hash Decomposition", "Vortex Mathematics", "Expanded Vortex Mathematics",
+        "Vortex Math Framework", "Musical Theory Framework", "Numerological Matrix",
+        "Holographic Origin Harmonics", "Network Architecture", "Pixie Stick Analysis",
+        "Multilingual Translation", "Krebs Engine", "Plasma System", "Tonal Builder",
+        "Tonal Binary Encoder", "Autonomous Systems", "Engine Performance",
+        "State Space Monitor", "Serial Framework", "Static Tensor Network",
+        "Byzantine Network", "ESP32 Unified Implementation", "Tesla Pattern Benchmark",
+        "Quantum Gravity", "Color of Sound", "Global Resonance Network",
+        "Harmonic Serial Translation", "Dynamic Flux Gating", "Flux Optimization",
+        "Harmonic Topological Algorithms", "Harmonic Wheel Cipher",
+        "Multi-base Orchestration", "Unified Field Model", "Integrated Tensor-Vortex Mathematics",
+        "Nodal Plasma Flux", "Interdimensional Transport", "System Verification",
+        "System Metrics Dashboard", "Tandem Data Streaming", "Cross-Base Integration",
+        "Adaptive Gradient Optimization", "Elliptical Flux Network",
+        "Preemptive Harmonic Fold System", "Inductive Resonance Simulation",
+        "Improved Tandem Tunneling", "Tesla's 369 Hexagram Integration",
+        "Harmonic Origin Mapping", "Camelot Harmonic Integration", "Wow Signal Analysis",
+        "Wow Signal Integration", "WOW Signal Harmonic Channels", "Nested Frequency Stabilizer",
+        "Harmonic Gravitational Symphony", "Logarithmic Tracking System",
+        "Toroidal Multi-Tier System", "Holistic Vortex Oscillation",
+        "Temporal Hierarchical Log", "Adaptive Logic Routing", "Fractal DR9 Integration",
+        "Fractal Calculus", "Dimensional Extension", "Dual Dimensional Mapping",
+        "Preemptive Fractal Computing", "Logarithmic Flux Monitor",
+        "Quantum Logarithmic Harmonic Logging", "Polyphonic Calculus Bridge",
+        "Framework Optimization", "Toroidal Logic Test", "Triple Hybrid Engine",
+        "Quantum Tutor", "XAI Pattern Analysis", "AI Training", "Harmonic Flux Tunneling"
+    ]
+    
+    # Generate training iterations, 5 tabs per iteration
+    iterations = []
+    
+    for i in range(0, len(all_tabs), 5):
+        # Get current batch of 5 tabs (or fewer for the last batch)
+        current_tabs = all_tabs[i:i+5]
+        
+        # Create questions for each tab in this batch
+        questions = []
+        
+        for tab in current_tabs:
+            # Create three questions for each tab with different aspects
+            tab_questions = [
+                {
+                    "question": f"Provide a comprehensive overview of the '{tab}' tab in our application. What are its key features and how does it relate to our overall framework?",
+                    "expected_topics": ["tab_overview", "framework_integration", "key_features"],
+                    "min_mathematical_score": 0.6,
+                    "min_theoretical_score": 0.7,
+                    "min_notational_score": 0.6
+                },
+                {
+                    "question": f"What are the mathematical principles that underpin the '{tab}' tab? How do these principles connect to other parts of our system?",
+                    "expected_topics": ["mathematical_foundation", "system_connections", "theoretical_basis"],
+                    "min_mathematical_score": 0.7,
+                    "min_theoretical_score": 0.6,
+                    "min_notational_score": 0.5
+                },
+                {
+                    "question": f"How does the '{tab}' tab demonstrate or utilize our core concepts of Tesla numbers (3,6,9), digital root analysis, and/or fractal gradient principles?",
+                    "expected_topics": ["tesla_numbers", "digital_root", "fractal_principles", "core_concepts"],
+                    "min_mathematical_score": 0.65,
+                    "min_theoretical_score": 0.7,
+                    "min_notational_score": 0.6
+                }
+            ]
+            
+            # Add questions for this tab to the batch
+            questions.extend(tab_questions)
+        
+        # Add this batch as an iteration
+        iterations.append(questions)
+    
+    return iterations
+
+def get_tab_exploration_iteration_count():
+    """
+    Get the total number of tab exploration iterations
+    
+    Returns:
+        int: Number of tab exploration iterations
+    """
+    tab_iterations = get_tab_exploration_iterations()
+    return len(tab_iterations)

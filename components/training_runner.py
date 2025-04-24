@@ -21,7 +21,9 @@ from components.learning_log import get_learning_log
 from components.ai_training_iterations import (
     get_advanced_training_iterations, 
     get_theoretical_training_iterations,
-    get_training_iteration
+    get_training_iteration,
+    get_tab_exploration_iterations,
+    get_tab_exploration_iteration_count
 )
 
 class TrainingRunner:
@@ -230,6 +232,61 @@ class TrainingRunner:
             all_results: List of dictionaries with iteration results
         """
         return self.run_all_iterations(st_container, set_number=4)
+        
+    def run_tab_exploration_iteration(self, iteration_number: int, st_container=None) -> Dict[str, Any]:
+        """
+        Run a single tab exploration training iteration
+        
+        Args:
+            iteration_number: The iteration number to run
+            st_container: Optional Streamlit container for progress display
+            
+        Returns:
+            results: Dictionary with iteration results
+        """
+        return self.run_iteration(iteration_number, st_container, set_number=5)
+    
+    def run_all_tab_exploration_iterations(self, st_container=None) -> List[Dict[str, Any]]:
+        """
+        Run all tab exploration training iterations
+        
+        This systematically trains the AI on all tabs in the application,
+        with each iteration focusing on 5 different tabs (15 questions total).
+        
+        Args:
+            st_container: Optional Streamlit container for progress display
+            
+        Returns:
+            all_results: List of dictionaries with iteration results
+        """
+        # Get all tab exploration iterations
+        tab_iterations = get_tab_exploration_iterations()
+        all_results = []
+        
+        # Run each iteration
+        for i in range(1, len(tab_iterations) + 1):
+            if st_container:
+                with st_container:
+                    st.write(f"## Running Tab Exploration Iteration {i}/{len(tab_iterations)}")
+                    st.write(f"Training on tabs {(i-1)*5 + 1}-{min(i*5, len(tab_iterations)*5)}")
+                    
+            iteration_results = self.run_tab_exploration_iteration(i, st_container)
+            all_results.append(iteration_results)
+            
+            # Create a brief summary for display
+            if st_container:
+                with st_container:
+                    st.write(f"Completed: {iteration_results['questions_passed']}/{iteration_results['questions_total']} questions passed")
+                    st.write(f"Pass rate: {iteration_results['pass_rate'] * 100:.1f}%")
+                    st.write("---")
+        
+        # Save the complete results
+        self.save_all_results(all_results, set_number=5)
+        
+        # Store in current results
+        self.current_results = all_results
+        
+        return all_results
     
     def save_iteration_results(self, iteration_number: int, results: Dict[str, Any]) -> None:
         """
@@ -257,6 +314,7 @@ class TrainingRunner:
                       - 2 = standard
                       - 3 = theoretical innovation
                       - 4 = mathematical validation
+                      - 5 = tab exploration
         """
         # Create directory if it doesn't exist
         os.makedirs("./data/training_results", exist_ok=True)
@@ -268,6 +326,8 @@ class TrainingRunner:
             set_name = "theoretical"
         elif set_number == 4:
             set_name = "mathematical"
+        elif set_number == 5:
+            set_name = "tab_exploration"
         else:
             set_name = "unknown"
         
