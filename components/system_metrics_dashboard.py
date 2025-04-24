@@ -54,6 +54,20 @@ METRICS_CATEGORIES = {
         "Predictive Neural Firing Accuracy",
         "Temporal Coherence Preservation"
     ],
+    "Fractal String Convergence": [
+        "Dimensional Hierarchy Preservation",
+        "Boundary Condition Stability",
+        "Weighted Convergence Efficiency",
+        "Tesla Alignment Strength",
+        "Recursive Stability Index"
+    ],
+    "Fractal Cymatic Blending": [
+        "Standing Wave Pattern Stability",
+        "Tesla-Aligned Node Formation",
+        "Logarithmic Scaling Accuracy",
+        "Information Density",
+        "Gravitational Gradient Alignment"
+    ],
     "Error Handling": [
         "Error Rate",
         "Harmonic Error Correction Rate",
@@ -333,6 +347,20 @@ BASELINE_METRICS = {
     "Flux Tunneling Throughput": 38.5,
     "Predictive Neural Firing Accuracy": 61.7,
     "Temporal Coherence Preservation": 56.3,
+    
+    # Fractal String Convergence
+    "Dimensional Hierarchy Preservation": 68.4,
+    "Boundary Condition Stability": 72.3,
+    "Weighted Convergence Efficiency": 65.7,
+    "Tesla Alignment Strength": 59.8,
+    "Recursive Stability Index": 63.2,
+    
+    # Fractal Cymatic Blending
+    "Standing Wave Pattern Stability": 70.5,
+    "Tesla-Aligned Node Formation": 63.8,
+    "Logarithmic Scaling Accuracy": 67.2,
+    "Information Density": 71.4,
+    "Gravitational Gradient Alignment": 64.9,
     
     # Noise-Canceled Tandem Tunneling Metrics
     "Noise Reduction Capability": 64.3,
