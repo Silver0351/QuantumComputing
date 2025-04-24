@@ -332,10 +332,10 @@ def render_cymatic_pattern_generator():
         damping = st.slider("Damping Coefficient", min_value=0.0, max_value=0.5, value=0.1, step=0.01,
                           help="Damping coefficient for wave propagation")
         tesla_aligned = st.checkbox("Tesla-Aligned Frequencies Only", value=True,
-                                  help="Use only frequencies with digital roots 3, 6, or 9")
+                                  help="Use only frequencies with digital roots 3, 6, or 9", key="cymatic_pattern_tesla_aligned")
     
     # Generate button
-    if st.button("Generate Cymatic Pattern", use_container_width=True):
+    if st.button("Generate Cymatic Pattern", use_container_width=True, key="generate_cymatic_pattern_btn"):
         if tesla_aligned:
             # Use closest Tesla-aligned frequency
             tesla_freqs = generate_tesla_frequencies(max_freq=30)
@@ -407,10 +407,10 @@ def render_dimension_explorer():
         damping = st.slider("Damping", min_value=0.0, max_value=0.5, value=0.1, step=0.01,
                           help="Damping coefficient for wave propagation")
         tesla_aligned = st.checkbox("Use Tesla-Aligned Frequencies", value=True,
-                                  help="Use only frequencies with digital roots 3, 6, or 9")
+                                  help="Use only frequencies with digital roots 3, 6, or 9", key="dimension_explorer_tesla_aligned")
     
     # Generate button
-    if st.button("Generate Dimensional Patterns", use_container_width=True):
+    if st.button("Generate Dimensional Patterns", use_container_width=True, key="generate_dimensional_patterns_btn"):
         with st.spinner(f"Generating patterns for {dimensions} dimensions..."):
             # Generate frequencies for each dimension
             if tesla_aligned:
@@ -493,7 +493,7 @@ def render_fractal_generator():
         resolution = st.slider("Base Resolution", min_value=50, max_value=200, value=100,
                              help="Grid resolution for pattern generation")
         tesla_aligned = st.checkbox("Use Tesla-Aligned Frequencies", value=True,
-                                 help="Use only frequencies with digital roots 3, 6, or 9")
+                                 help="Use only frequencies with digital roots 3, 6, or 9", key="fractal_generator_tesla_aligned")
     
     with col2:
         iterations = st.slider("Fractal Evolution Iterations", min_value=1, max_value=5, value=3,
@@ -512,7 +512,7 @@ def render_fractal_generator():
                                          help="Weight of self-similarity in fractal evolution.")
     
     # Generate button
-    if st.button("Generate Custom Fractal", use_container_width=True):
+    if st.button("Generate Custom Fractal", use_container_width=True, key="generate_custom_fractal_btn"):
         with st.spinner("Generating custom fractal structure..."):
             # Generate Tesla-aligned frequencies
             if tesla_aligned:
