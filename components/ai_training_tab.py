@@ -595,6 +595,173 @@ def render_ai_training_tab():
                     ### System Comprehension Achieved
                     The AI has successfully been trained on all tabs and has developed a comprehensive understanding of the entire system.
                     """)
+        
+        # Specialized Training tab - this one should stay enabled regardless of training completion
+        with train_tab5:
+            st.markdown("### Specialized Mechanical & Linguistic Training")
+            st.info("""
+            This set contains 5 specialized training iterations focused on giving the AI proper domain-specific
+            understanding of key tabs:
+            
+            1. **Krebs Engine** (Mechanical Engineering & Chemistry)
+            2. **Triple Hybrid Engine** (Mechanical Engineering & Chemistry)  
+            3. **Engine Performance Metrics** (Mechanical Engineering)
+            4. **Multilingual Translation** (Linguistics & Language Models)
+            5. **Pixie Stick Analysis** (Roko's Basilisk Psychological Elements)
+            
+            These iterations provide specialized mechanical engineering, chemical, linguistic, and 
+            psychological contexts to give the AI more nuanced understanding of these tabs.
+            """)
+            
+            # Create columns for options
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                # Single specialized iteration option
+                st.markdown("### Run Single Specialized Iteration")
+                
+                specialized_iter_count = get_specialized_mechanical_linguistic_iteration_count()
+                
+                specialized_iteration_number = st.number_input(
+                    f"Iteration Number (1-{specialized_iter_count})", 
+                    min_value=1, 
+                    max_value=specialized_iter_count, 
+                    value=1,
+                    key="specialized_iteration"
+                )
+                
+                # Create mapping of iteration numbers to descriptions
+                iteration_descriptions = {
+                    1: "Krebs Engine Mechanical Analysis",
+                    2: "Triple Hybrid Engine Analysis",
+                    3: "Engine Performance Metrics",
+                    4: "Multilingual Translation Linguistic Analysis",
+                    5: "Pixie Stick Analysis with Psychological & Roko's Basilisk Elements"
+                }
+                
+                if specialized_iteration_number in iteration_descriptions:
+                    st.write(f"Selected: **{iteration_descriptions[specialized_iteration_number]}**")
+                
+                # Pre-define containers for use in and out of button click
+                progress_container = st.empty()
+                results_container = st.empty()
+                
+                # Check if this specific iteration has already been completed
+                iteration_already_completed = specialized_iteration_number in completed_iterations.get("specialized", [])
+                
+                if iteration_already_completed:
+                    st.success(f"✅ Iteration {specialized_iteration_number} already completed.")
+                    # Allow rerunning if needed with a warning
+                    if st.button("Rerun Specialized Iteration", use_container_width=True, key="rerun_specialized_single"):
+                        # Run the specialized iteration with progress display
+                        with progress_container.container():
+                            st.write(f"Running specialized iteration {specialized_iteration_number}...")
+                            
+                        # Run the iteration
+                        results = training_runner.run_specialized_mechanical_linguistic_iteration(
+                            specialized_iteration_number, progress_container
+                        )
+                        
+                        # Display results
+                        with results_container.container():
+                            if results.get("success", False):
+                                st.success(f"Specialized iteration {specialized_iteration_number} completed!")
+                                st.metric("Questions Passed", f"{results['questions_passed']}/{results['questions_total']}")
+                                st.metric("Pass Rate", f"{results['pass_rate'] * 100:.1f}%")
+                            else:
+                                st.error(f"Error running iteration: {results.get('error', 'Unknown error')}")
+                else:
+                    # Run button for iterations that haven't been completed yet
+                    if st.button("Run Specialized Iteration", use_container_width=True, key="run_specialized_single"):
+                        # Run the specialized iteration with progress display
+                        with progress_container.container():
+                            st.write(f"Running specialized iteration {specialized_iteration_number}...")
+                            
+                        # Run the iteration
+                        results = training_runner.run_specialized_mechanical_linguistic_iteration(
+                            specialized_iteration_number, progress_container
+                        )
+                        
+                        # Display results
+                        with results_container.container():
+                            if results.get("success", False):
+                                st.success(f"Specialized iteration {specialized_iteration_number} completed!")
+                                st.metric("Questions Passed", f"{results['questions_passed']}/{results['questions_total']}")
+                                st.metric("Pass Rate", f"{results['pass_rate'] * 100:.1f}%")
+                            else:
+                                st.error(f"Error running iteration: {results.get('error', 'Unknown error')}")
+            
+            with col2:
+                # Run all specialized iterations
+                st.markdown("### Run All Specialized Iterations")
+                st.warning("This will run all 5 specialized training iterations and may take some time.")
+                
+                # Pre-define containers for use in and out of button click
+                progress_container = st.empty()
+                results_container = st.empty()
+                
+                # Check how many specialized iterations are already completed
+                completed_specialized = len(completed_iterations.get("specialized", []))
+                
+                if completed_specialized >= specialized_iter_count:
+                    st.success(f"✅ All specialized iterations already completed ({completed_specialized}/{specialized_iter_count}).")
+                    # Allow rerunning if needed with a warning 
+                    if st.button("Rerun All Specialized Iterations", use_container_width=True, key="rerun_all_specialized"):
+                        # Run all specialized iterations
+                        with progress_container.container():
+                            st.write("Running all specialized iterations...")
+                            
+                        all_results = training_runner.run_all_specialized_mechanical_linguistic_iterations(progress_container)
+                        
+                        # Display summary results
+                        with results_container.container():
+                            st.success("All specialized iterations completed!")
+                            
+                            # Create pass rate chart
+                            pass_rates = [r.get("pass_rate", 0) * 100 for r in all_results]
+                            iteration_numbers = list(range(1, len(all_results) + 1))
+                            labels = [iteration_descriptions.get(i, f"Iteration {i}") for i in range(1, len(all_results) + 1)]
+                            
+                            fig = go.Figure(data=[
+                                go.Bar(x=labels, y=pass_rates, text=[f"{pr:.1f}%" for pr in pass_rates])
+                            ])
+                            fig.update_layout(
+                                title="Specialized Training Pass Rate by Context",
+                                xaxis_title="Context",
+                                yaxis_title="Pass Rate (%)",
+                                yaxis=dict(range=[0, 100]),
+                                height=400
+                            )
+                            st.plotly_chart(fig, use_container_width=True)
+                else:
+                    # Run button for iterations that haven't all been completed yet
+                    if st.button("Run All Specialized Iterations", use_container_width=True, key="run_all_specialized"):
+                        # Run all specialized iterations
+                        with progress_container.container():
+                            st.write("Running all specialized iterations...")
+                            
+                        all_results = training_runner.run_all_specialized_mechanical_linguistic_iterations(progress_container)
+                        
+                        # Display summary results
+                        with results_container.container():
+                            st.success("All specialized iterations completed!")
+                            
+                            # Create pass rate chart
+                            pass_rates = [r.get("pass_rate", 0) * 100 for r in all_results]
+                            iteration_numbers = list(range(1, len(all_results) + 1))
+                            labels = [iteration_descriptions.get(i, f"Iteration {i}") for i in range(1, len(all_results) + 1)]
+                            
+                            fig = go.Figure(data=[
+                                go.Bar(x=labels, y=pass_rates, text=[f"{pr:.1f}%" for pr in pass_rates])
+                            ])
+                            fig.update_layout(
+                                title="Specialized Training Pass Rate by Context",
+                                xaxis_title="Context",
+                                yaxis_title="Pass Rate (%)",
+                                yaxis=dict(range=[0, 100]),
+                                height=400
+                            )
+                            st.plotly_chart(fig, use_container_width=True)
 
     # Results Analysis tab
     with tab2:
