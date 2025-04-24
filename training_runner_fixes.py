@@ -5,7 +5,7 @@ This provides a robust implementation for all three specialized training methods
 
 import time
 import datetime
-import streamlit as st
+import streamlit as st  # type: ignore
 from typing import Dict, Any, List, Tuple
 
 class TrainingRunnerFixes:

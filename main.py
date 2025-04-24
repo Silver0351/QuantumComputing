@@ -3,6 +3,8 @@ import streamlit as st
 import time
 import random
 import hashlib
+import os
+import sys
 
 # Must be first Streamlit command
 st.set_page_config(
@@ -10,6 +12,15 @@ st.set_page_config(
     page_icon="🌌",
     layout="wide"
 )
+
+# Apply training runner fixes for robust error handling across all specialized training methods
+try:
+    from fix_training_integration import initialize_fixes
+    # Initialize all fixes
+    initialize_fixes()
+    print("Successfully applied training fixes")
+except Exception as e:
+    print(f"Warning: Could not apply training fixes: {e}")
 
 # Import our new consolidated components
 from components.musical_calculus_systems import render_musical_calculus_systems
