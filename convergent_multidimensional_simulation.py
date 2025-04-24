@@ -54,13 +54,21 @@ class TeslaNodeNetwork:
         # Tracking for tesla nodes (3, 6, 9)
         self.tesla_nodes = []
         
+        # Track convergence points where strings meet and create inverse relationships
+        self.convergence_points = []
+        
+        # Store flux tunnels for temporal coherence in bidirectional propagation
+        self.flux_tunnels = []
+        
         # Results from simulation
         self.results = {
             "stability_metrics": [],
             "convergence_rates": [],
             "energy_efficiency": [],
             "fractal_coherence": [],
-            "dimensional_alignment": []
+            "dimensional_alignment": [],
+            "inverse_convergence_efficiency": [],
+            "temporal_coherence": []
         }
     
     def calculate_digital_root(self, n: int) -> int:
@@ -443,6 +451,281 @@ class TeslaNodeNetwork:
         
         # Return average coherence score
         return np.mean(coherence_scores) if coherence_scores else 0.0
+        
+    def detect_inverse_convergence_points(self):
+        """
+        Detect points where propagating sequences meet and create inverse relationships
+        
+        This examines the network for places where bidirectional sequences meet, causing
+        an inverse mathematical relationship between the propagating strings.
+        
+        Returns:
+            List of convergence points with their properties
+        """
+        # Clear previous convergence points
+        self.convergence_points = []
+        
+        # We need to find nodes that are part of multiple vortex strings
+        # and where the sequence directions are different
+        node_to_strings = {}
+        
+        # Build a mapping of nodes to their vortex strings
+        for idx, vs in enumerate(self.vortex_strings):
+            start_node = vs["start_node"]
+            end_node = vs["end_node"]
+            
+            if start_node not in node_to_strings:
+                node_to_strings[start_node] = []
+            if end_node not in node_to_strings:
+                node_to_strings[end_node] = []
+                
+            node_to_strings[start_node].append((idx, "outgoing"))
+            node_to_strings[end_node].append((idx, "incoming"))
+        
+        # Now find nodes that are part of multiple strings
+        for node_id, connections in node_to_strings.items():
+            if len(connections) > 1:
+                # This node is part of multiple strings
+                # Find which voltage level it belongs to
+                voltage_level = None
+                node_data = None
+                
+                for v, nodes in self.nodes.items():
+                    if node_id in nodes:
+                        voltage_level = v
+                        node_data = nodes[node_id]
+                        break
+                
+                if voltage_level is None or not node_data:
+                    continue
+                
+                # Check if this node has both incoming and outgoing connections
+                has_incoming = any(direction == "incoming" for _, direction in connections)
+                has_outgoing = any(direction == "outgoing" for _, direction in connections)
+                
+                if has_incoming and has_outgoing and node_data["is_tesla_node"]:
+                    # This is a potential convergence point
+                    # Calculate the inverse relationship strength
+                    incoming_strings = [idx for idx, direction in connections if direction == "incoming"]
+                    outgoing_strings = [idx for idx, direction in connections if direction == "outgoing"]
+                    
+                    # Calculate the combined strength of these strings
+                    total_strength = sum(self.vortex_strings[idx]["strength"] for idx in incoming_strings + outgoing_strings)
+                    
+                    # Calculate the inversion factor - how strongly the signals invert
+                    # Higher values mean stronger inversion
+                    inversion_factor = 0.0
+                    
+                    if incoming_strings and outgoing_strings:
+                        # If we have both incoming and outgoing paths, calculate how
+                        # well they align for inverse relationships
+                        
+                        # For 3-6-9 optimal pattern, 3->6 incoming and 9->6 outgoing would be perfect
+                        # (or any other mirrored sequence)
+                        sequence_alignment = 0.0
+                        
+                        for in_idx in incoming_strings:
+                            in_vs = self.vortex_strings[in_idx]
+                            # Find the Tesla node value at the start of this string
+                            in_start_value = None
+                            
+                            # Find which voltage level contains the start node
+                            for v, nodes in self.nodes.items():
+                                if in_vs["start_node"] in nodes:
+                                    in_start_value = nodes[in_vs["start_node"]]["value"]
+                                    break
+                            
+                            for out_idx in outgoing_strings:
+                                out_vs = self.vortex_strings[out_idx]
+                                # Find the Tesla node value at the end of this string
+                                out_end_value = None
+                                
+                                # Find which voltage level contains the end node
+                                for v, nodes in self.nodes.items():
+                                    if out_vs["end_node"] in nodes:
+                                        out_end_value = nodes[out_vs["end_node"]]["value"]
+                                        break
+                                
+                                if in_start_value is not None and out_end_value is not None:
+                                    # Calculate how well these align for a mirrored sequence
+                                    # Perfect mirror would be 3→6→9 matching with 9→6→3
+                                    if in_start_value == 3 and out_end_value == 9:
+                                        sequence_alignment += 1.0
+                                    elif in_start_value == 6 and out_end_value == 6:
+                                        sequence_alignment += 0.8
+                                    elif in_start_value == 9 and out_end_value == 3:
+                                        sequence_alignment += 1.0
+                                    else:
+                                        # Some alignment but not perfect
+                                        sequence_alignment += 0.3
+                        
+                        # Normalize sequence alignment
+                        max_alignments = len(incoming_strings) * len(outgoing_strings)
+                        if max_alignments > 0:
+                            sequence_alignment /= max_alignments
+                        
+                        # Calculate inversion factor
+                        inversion_factor = sequence_alignment * node_data["vortex_strength"] / 9.0
+                    
+                    # Create convergence point
+                    convergence_point = {
+                        "node_id": node_id,
+                        "voltage_level": voltage_level,
+                        "coordinates": node_data["coordinates"],
+                        "tesla_value": node_data["value"],
+                        "incoming_strings": incoming_strings,
+                        "outgoing_strings": outgoing_strings,
+                        "total_strength": total_strength,
+                        "inversion_factor": inversion_factor,
+                        "origin_nodes": [],  # Will store nodes that send signals to this convergence point
+                        "has_flux_tunnel": False
+                    }
+                    
+                    self.convergence_points.append(convergence_point)
+        
+        return self.convergence_points
+        
+    def create_flux_tunnels(self):
+        """
+        Create flux tunnels for temporal coherence in bidirectional propagation
+        
+        These tunnels allow signals from convergence points to propagate back to their
+        origins with preserved information integrity, bypassing normal connection paths.
+        
+        Returns:
+            List of created flux tunnels
+        """
+        # First make sure we have convergence points
+        if not self.convergence_points:
+            self.detect_inverse_convergence_points()
+            
+        # Clear existing flux tunnels
+        self.flux_tunnels = []
+        
+        # For each convergence point, identify potential origin nodes
+        for cp_idx, cp in enumerate(self.convergence_points):
+            # Get all incoming strings for this convergence point
+            origins = []
+            
+            # For each incoming string, trace back to find origin
+            for in_string_idx in cp["incoming_strings"]:
+                in_string = self.vortex_strings[in_string_idx]
+                start_node_id = in_string["start_node"]
+                
+                # Find the voltage level and node data for this origin node
+                origin_voltage = None
+                origin_node = None
+                
+                for v, nodes in self.nodes.items():
+                    if start_node_id in nodes:
+                        origin_voltage = v
+                        origin_node = nodes[start_node_id]
+                        break
+                        
+                if origin_voltage is not None and origin_node is not None:
+                    # Only Tesla nodes can be origins for flux tunnels
+                    if origin_node["is_tesla_node"]:
+                        # Check if the origin node and convergence point form a valid tesla sequence
+                        origin_value = origin_node["value"]
+                        cp_value = cp["tesla_value"]
+                        
+                        # Valid sequences for flux tunneling are 3→6→9→3, 9→6→3→9, or 6→3→9→6
+                        valid_sequence = False
+                        
+                        if (origin_value == 3 and cp_value == 6) or \
+                           (origin_value == 6 and cp_value == 9) or \
+                           (origin_value == 9 and cp_value == 3) or \
+                           (origin_value == 9 and cp_value == 6) or \
+                           (origin_value == 6 and cp_value == 3) or \
+                           (origin_value == 3 and cp_value == 9):
+                            valid_sequence = True
+                            
+                        if valid_sequence:
+                            # Calculate the tunnel strength
+                            distance = np.linalg.norm(
+                                np.array(origin_node["coordinates"]) - 
+                                np.array(cp["coordinates"])
+                            )
+                            
+                            # Inverse square law for tunneling strength
+                            tunnel_strength = min(1.0, (origin_node["vortex_strength"] * 
+                                                     cp["inversion_factor"]) / 
+                                                (1.0 + distance))
+                                                
+                            # Tunneling only works above a threshold
+                            if tunnel_strength > 0.2:
+                                # Create flux tunnel
+                                flux_tunnel = {
+                                    "origin_node_id": start_node_id,
+                                    "origin_voltage": origin_voltage,
+                                    "convergence_point_id": cp["node_id"],
+                                    "convergence_voltage": cp["voltage_level"],
+                                    "tunnel_strength": tunnel_strength,
+                                    "temporal_coherence": 0.0,  # Will be calculated during simulation
+                                    "active": False
+                                }
+                                
+                                self.flux_tunnels.append(flux_tunnel)
+                                
+                                # Mark the convergence point as having a flux tunnel
+                                self.convergence_points[cp_idx]["has_flux_tunnel"] = True
+                                
+                                # Add this origin to the convergence point's origin nodes
+                                if start_node_id not in self.convergence_points[cp_idx]["origin_nodes"]:
+                                    self.convergence_points[cp_idx]["origin_nodes"].append(start_node_id)
+        
+        logger.info(f"Created {len(self.flux_tunnels)} flux tunnels for temporal coherence")
+        return self.flux_tunnels
+        
+    def calculate_temporal_coherence(self):
+        """
+        Calculate temporal coherence of flux tunnels in the network
+        
+        This measures how well the system maintains information integrity when
+        propagating signals bidirectionally through inverse convergence points.
+        
+        Returns:
+            Temporal coherence score between 0.0 and 1.0
+        """
+        # Make sure we have flux tunnels
+        if not self.flux_tunnels:
+            self.create_flux_tunnels()
+            
+        if not self.flux_tunnels:
+            return 0.0  # No flux tunnels means no temporal coherence
+        
+        # Calculate average tunnel strength
+        avg_strength = np.mean([ft["tunnel_strength"] for ft in self.flux_tunnels])
+        
+        # Count active tunnels
+        active_tunnels = len([ft for ft in self.flux_tunnels if ft["active"]])
+        active_ratio = active_tunnels / len(self.flux_tunnels) if self.flux_tunnels else 0
+        
+        # Calculate distribution of tunnels across voltage levels
+        voltage_pairs = {}
+        for ft in self.flux_tunnels:
+            voltage_pair = (ft["origin_voltage"], ft["convergence_voltage"])
+            if voltage_pair not in voltage_pairs:
+                voltage_pairs[voltage_pair] = 0
+            voltage_pairs[voltage_pair] += 1
+            
+        # Calculate voltage distribution evenness
+        # More voltage pairs is better for temporal coherence
+        voltage_evenness = min(1.0, len(voltage_pairs) / (self.voltage_levels * self.voltage_levels))
+        
+        # Calculate the temporal coherence based on weighted factors
+        temporal_coherence = (
+            0.4 * avg_strength +
+            0.3 * active_ratio +
+            0.3 * voltage_evenness
+        )
+        
+        # Update temporal coherence values for each flux tunnel
+        for i, ft in enumerate(self.flux_tunnels):
+            tunnel_coherence = ft["tunnel_strength"] * (1.0 if ft["active"] else 0.3)
+            self.flux_tunnels[i]["temporal_coherence"] = tunnel_coherence
+        
+        return temporal_coherence
     
     def calculate_energy_efficiency(self) -> float:
         """
@@ -510,6 +793,71 @@ class TeslaNodeNetwork:
         
         return np.mean(dimension_scores) if dimension_scores else 0.0
     
+    def calculate_inverse_convergence_efficiency(self) -> float:
+        """
+        Calculate how efficiently the convergence points handle inverting sequences
+        
+        Returns:
+            Efficiency score between 0.0 and 1.0
+        """
+        # Detect convergence points if none exist yet
+        if not self.convergence_points:
+            self.detect_inverse_convergence_points()
+            
+        if not self.convergence_points:
+            return 0.0  # No convergence points
+            
+        # Calculate average inversion factor
+        avg_inversion = np.mean([cp["inversion_factor"] for cp in self.convergence_points])
+        
+        # Calculate distribution of convergence points across voltage levels
+        voltage_distribution = {}
+        for cp in self.convergence_points:
+            if cp["voltage_level"] not in voltage_distribution:
+                voltage_distribution[cp["voltage_level"]] = 0
+            voltage_distribution[cp["voltage_level"]] += 1
+            
+        # Calculate how evenly distributed they are across voltage levels
+        # A perfectly even distribution would be ideal
+        voltage_evenness = 0.0
+        if voltage_distribution:
+            counts = list(voltage_distribution.values())
+            mean_count = np.mean(counts)
+            std_dev = np.std(counts)
+            # Lower std dev means more even distribution
+            voltage_evenness = 1.0 / (1.0 + std_dev / mean_count)
+        
+        # Calculate distribution across Tesla values (3, 6, 9)
+        value_distribution = {3: 0, 6: 0, 9: 0}
+        for cp in self.convergence_points:
+            if cp["tesla_value"] in value_distribution:
+                value_distribution[cp["tesla_value"]] += 1
+        
+        # Calculate how well distributed they are across Tesla values
+        # For optimal inversion, we want more 6's (middle value) than 3's or 9's
+        value_score = 0.0
+        total_points = len(self.convergence_points)
+        if total_points > 0:
+            # Ideal distribution would be 25% at 3, 50% at 6, 25% at 9
+            ratio_3 = value_distribution[3] / total_points
+            ratio_6 = value_distribution[6] / total_points
+            ratio_9 = value_distribution[9] / total_points
+            
+            value_score = 1.0 - (
+                abs(ratio_3 - 0.25) + 
+                abs(ratio_6 - 0.5) + 
+                abs(ratio_9 - 0.25)
+            ) / 2.0
+        
+        # Combine metrics with appropriate weights
+        inverse_efficiency = (
+            0.4 * avg_inversion +
+            0.3 * voltage_evenness +
+            0.3 * value_score
+        )
+        
+        return min(1.0, max(0.0, inverse_efficiency))
+
     def simulate_fractal_propagation(self, steps=10) -> Dict[str, List[float]]:
         """
         Simulate fractal propagation through the node network
@@ -526,7 +874,8 @@ class TeslaNodeNetwork:
             "convergence": [],
             "coherence": [],
             "efficiency": [],
-            "alignment": []
+            "alignment": [],
+            "inverse_convergence": []
         }
         
         # Initialize propagation
@@ -552,12 +901,16 @@ class TeslaNodeNetwork:
         for step in range(steps):
             logger.info(f"Running propagation step {step+1}/{steps}")
             
+            # Detect and analyze inverse convergence points
+            self.detect_inverse_convergence_points()
+            
             # Calculate current metrics
             stability = self.calculate_stability_metrics()
             convergence = self.calculate_convergence_rate()
             coherence = self.calculate_fractal_coherence(standing_waves)
             efficiency = self.calculate_energy_efficiency()
             alignment = self.calculate_dimensional_alignment()
+            inverse_convergence = self.calculate_inverse_convergence_efficiency()
             
             # Store metrics
             metrics_over_time["stability"].append(stability)
@@ -565,6 +918,7 @@ class TeslaNodeNetwork:
             metrics_over_time["coherence"].append(coherence)
             metrics_over_time["efficiency"].append(efficiency)
             metrics_over_time["alignment"].append(alignment)
+            metrics_over_time["inverse_convergence"].append(inverse_convergence)
             
             # Propagate activation through network
             new_activation = {voltage: {node_id: 0.0 for node_id in nodes} 
@@ -644,6 +998,7 @@ class TeslaNodeNetwork:
         self.results["fractal_coherence"] = metrics_over_time["coherence"]
         self.results["energy_efficiency"] = metrics_over_time["efficiency"]
         self.results["dimensional_alignment"] = metrics_over_time["alignment"]
+        self.results["inverse_convergence_efficiency"] = metrics_over_time["inverse_convergence"]
         
         return metrics_over_time
     
@@ -817,7 +1172,7 @@ class TeslaNodeNetwork:
         
         return fig
     
-    def evaluate_overall_performance(self) -> Dict[str, float]:
+    def evaluate_overall_performance(self):
         """
         Evaluate the overall performance of the convergent framework
         
@@ -884,15 +1239,15 @@ class TeslaNodeNetwork:
             improvements.append("Dimensional Alignment")
         
         return {
-            "stability": stability,
-            "convergence": convergence,
-            "coherence": coherence,
-            "efficiency": efficiency,
-            "alignment": alignment,
-            "overall_score": overall_score,
-            "is_valid_framework": is_valid,
-            "stability_trend": stability_trend,
-            "convergence_trend": convergence_trend,
+            "stability": float(stability),
+            "convergence": float(convergence),
+            "coherence": float(coherence),
+            "efficiency": float(efficiency),
+            "alignment": float(alignment),
+            "overall_score": float(overall_score),
+            "is_valid_framework": bool(is_valid),
+            "stability_trend": float(stability_trend),
+            "convergence_trend": float(convergence_trend),
             "strengths": strengths,
             "areas_for_improvement": improvements
         }
