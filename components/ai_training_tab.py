@@ -1343,3 +1343,95 @@ def render_ai_training_tab():
                     st.metric("Iterations Completed", f"{seq_completed}/{seq_total}", f"{seq_percent}% complete")
                 with metric_col2:
                     st.metric("Training Status", "Active" if not TRAINING_COMPLETED else "Disabled")
+                    
+        # Fractal Cymatic Blending Training tab
+        with train_tab10:
+            st.markdown("### Fractal Cymatic Blending Training")
+            st.info("""
+            This specialized training set helps the AI understand the integration of cymatic principles with fractal mathematics,
+            focusing on harmonic wave patterns that create resonant structures across dimensional boundaries. This training enables the AI to:
+            
+            - **Understand harmonic resonance patterns** - How vibrational patterns align with fractal boundaries
+            - **Identify Tesla nodal structures** - The role of 3-6-9 invariant points in dimensional transitions
+            - **Recognize gravitational gradient alignment** - How resonant channels follow natural force gradients
+            - **Synthesize dimensional information compression** - How complex data is preserved across transitions
+            """)
+            
+            # Get total iterations from the module
+            from components.ai_training_json_modules.fractal_cymatic_blending_questions import get_fractal_cymatic_blending_total_iterations
+            iterations = get_fractal_cymatic_blending_total_iterations()
+            
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                # Check if we have iterations
+                if iterations > 0:
+                    st.success(f"Found {iterations} training iterations in the fractal cymatic blending dataset.")
+                else:
+                    st.warning("No training iterations found. Please ensure the training module is properly configured.")
+                
+                # Show run button
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Automated Training", use_container_width=True, key="run_automated_cymatic", disabled=True)
+                else:
+                    api_provider = "XAI" if os.getenv("XAI_API_KEY") else ("Anthropic" if os.getenv("ANTHROPIC_API_KEY") else "OpenAI")
+                    st.success(f"Using {api_provider} API for training.")
+                    
+                    # Define a function to run the automated training using the new approach
+                    def run_automated_cymatic_training():
+                        try:
+                            st.info("Starting automated fractal cymatic blending training...")
+                            
+                            # Create a progress container
+                            progress_container = st.empty()
+                            
+                            # Run all fractal cymatic blending iterations using the training runner
+                            results = training_runner.run_all_fractal_cymatic_blending_iterations(progress_container)
+                            
+                            # Show success message
+                            if results:
+                                total_questions = sum(r.get("questions_total", 0) for r in results)
+                                total_passed = sum(r.get("questions_passed", 0) for r in results)
+                                pass_rate = total_passed / total_questions if total_questions > 0 else 0
+                                
+                                st.success(f"Fractal cymatic blending training completed successfully! " +
+                                          f"Passed {total_passed}/{total_questions} questions ({pass_rate*100:.1f}%)")
+                            else:
+                                st.warning("No training results were returned. Training may not have completed successfully.")
+                        except Exception as e:
+                            st.error(f"Error during training: {str(e)}")
+                    
+                    # Button to run the automated training
+                    if st.button("Run Automated Training", use_container_width=True, key="run_automated_cymatic"):
+                        run_automated_cymatic_training()
+            
+            with col2:
+                # Show info about the training process
+                st.markdown("""
+                ### Training Details
+                
+                The Fractal Cymatic Blending training focuses on:
+                
+                1. **Harmonic Integration**: Understanding the synthesis of wave patterns with fractal boundaries
+                2. **Tesla Nodal Invariance**: How 3-6-9 digital roots create stable transfer points
+                3. **Dimensional Information Compression**: How complex data is preserved across transitions
+                4. **Gravitational Gradient Alignment**: How resonant pathways follow natural force distributions
+                
+                This training enables the AI to explain how cymatic vibrational patterns interact with fractal
+                mathematics to create coherent information transfer across dimensional boundaries.
+                """)
+                
+                # Metrics overview
+                st.markdown("### Training Metrics Overview")
+                
+                completed_iterations = training_runner.get_completed_iterations()
+                cymatic_completed = len(completed_iterations.get("fractal_cymatic_blending", []))
+                cymatic_total = iterations
+                cymatic_percent = int((cymatic_completed / cymatic_total) * 100) if cymatic_total > 0 else 0
+                
+                metric_col1, metric_col2 = st.columns(2)
+                with metric_col1:
+                    st.metric("Iterations Completed", f"{cymatic_completed}/{cymatic_total}", f"{cymatic_percent}% complete")
+                with metric_col2:
+                    st.metric("Training Status", "Active" if not TRAINING_COMPLETED else "Disabled")
