@@ -683,8 +683,9 @@ class TeslaNodeNetwork:
         """
         Calculate temporal coherence of flux tunnels in the network
         
-        This measures how well the system maintains information integrity when
-        propagating signals bidirectionally through inverse convergence points.
+        This measures how well the convergence nodes serve as anchor points
+        for multidimensional parallel propagation without requiring full
+        backpropagation of information.
         
         Returns:
             Temporal coherence score between 0.0 and 1.0
@@ -718,36 +719,72 @@ class TeslaNodeNetwork:
         # More voltage pairs is better for temporal coherence
         voltage_evenness = min(1.0, len(voltage_pairs) / (self.voltage_levels * self.voltage_levels))
         
-        # Calculate predictive alignment score - how well the system predicts convergence
-        # Higher predictive ratio combined with active ratio indicates better predictive ability
+        # Calculate convergence node anchor quality
+        # Higher quality anchor nodes improve system efficiency by reducing backpropagation needs
+        anchor_quality = 0.0
+        convergence_nodes_with_origins = 0
+        
+        # Count convergence points that store their origin references 
+        # These are key to the optimized approach
+        for voltage in range(1, self.voltage_levels + 1):
+            for node_id, node in self.nodes[voltage].items():
+                if "origin_references" in node and node["origin_references"]:
+                    convergence_nodes_with_origins += 1
+                    # Calculate anchor quality based on number of origin connections
+                    # Multiple origins indicate better reusability as an anchor point
+                    num_origins = len(node["origin_references"])
+                    if num_origins > 1:  # Encourage multi-origin convergence points
+                        anchor_quality += min(1.0, num_origins / 5.0)  # Cap at 5 origins
+        
+        # Normalize anchor quality
+        if convergence_nodes_with_origins > 0:
+            anchor_quality /= convergence_nodes_with_origins
+        
+        # Calculate predictive alignment score with optimized weighting
+        # This now focuses on the system's ability to prepare for future convergence
         predictive_alignment = 0.0
         if active_tunnels > 0:
-            # Perfect alignment would be some predictive tunnels but not too many
-            # (indicates system can predict without being in constant predictive state)
-            optimal_predictive_ratio = 0.3  # About 30% of active tunnels should be predictive
+            # With our optimized approach, we want more predictive tunneling (40-50% is ideal)
+            # as it prepares convergence nodes for future parallel propagation
+            optimal_predictive_ratio = 0.45  # Increased from 0.3
             actual_ratio = predictive_tunnels / active_tunnels
-            predictive_alignment = 1.0 - abs(actual_ratio - optimal_predictive_ratio) * 2
+            predictive_alignment = 1.0 - abs(actual_ratio - optimal_predictive_ratio) * 1.5
             predictive_alignment = max(0.0, min(1.0, predictive_alignment))
         
         # Calculate the temporal coherence based on weighted factors
+        # We now prioritize anchor quality and parallel propagation capability
         temporal_coherence = (
-            0.3 * avg_strength +
-            0.2 * active_ratio +
-            0.2 * voltage_evenness +
-            0.3 * predictive_alignment  # Give significant weight to predictive capability
+            0.2 * avg_strength +
+            0.15 * active_ratio +
+            0.15 * voltage_evenness +
+            0.25 * anchor_quality +     # New factor for convergence node anchor quality
+            0.25 * predictive_alignment # Slightly reduced weight as anchors reduce dependency on prediction
         )
         
         # Update temporal coherence values for each flux tunnel
         for i, ft in enumerate(self.flux_tunnels):
+            # Get convergence point ID
+            cp_id = ft["convergence_point_id"]
+            cp_voltage = ft["convergence_voltage"]
+            
+            # Get origin references count if available
+            origin_refs = 0
+            if cp_id in self.nodes[cp_voltage] and "origin_references" in self.nodes[cp_voltage][cp_id]:
+                origin_refs = len(self.nodes[cp_voltage][cp_id]["origin_references"])
+            
+            # Factor in origin reference count to enhance temporal coherence
+            # More references = better temporal coherence through parallel processing
+            refs_boost = min(0.3, origin_refs * 0.1)  # Cap at 30% boost
+            
             is_predictive = ft.get("predictive_mode", False)
             base_coherence = ft["tunnel_strength"] * (1.0 if ft["active"] else 0.3)
             
-            # Predictive tunnels have special coherence calculation
+            # Combine predictive mode and origin references for enhanced coherence
             if is_predictive and ft["active"]:
                 predictive_boost = ft.get("predictive_strength", 0.0) * 0.3
-                self.flux_tunnels[i]["temporal_coherence"] = base_coherence + predictive_boost
+                self.flux_tunnels[i]["temporal_coherence"] = base_coherence + predictive_boost + refs_boost
             else:
-                self.flux_tunnels[i]["temporal_coherence"] = base_coherence
+                self.flux_tunnels[i]["temporal_coherence"] = base_coherence + refs_boost
         
         return temporal_coherence
     
@@ -1061,21 +1098,38 @@ class TeslaNodeNetwork:
                         # Store predictive state for visualization
                         self.flux_tunnels[i]["predictive_strength"] = cp_activation / predictive_threshold
                     
-                    # Direct propagation from convergence point back to origin
-                    # This bypasses normal connections, creating temporal coherence
+                    # Use convergence nodes as anchor points for string convergence
+                    # Rather than full backpropagation, store converged values at the node
+                    # This optimizes the system by reducing unnecessary information flow
                     
-                    # The key aspect is that information flows directly back to origin
-                    # Preserving value relationships in an "inverse echo" pattern
-                    new_activation[origin_voltage][origin_id] += (
-                        cp_activation * tunnel_strength * 1.2  # Boosted strength for tunneling
-                    )
+                    # Update the convergence point with both converged string values
+                    # These become reference points for future convergence sequences
+                    if cp_id in self.nodes[cp_voltage]:
+                        # Store original string value references at convergence point
+                        if "converged_values" not in self.nodes[cp_voltage][cp_id]:
+                            self.nodes[cp_voltage][cp_id]["converged_values"] = []
+                            
+                        # Add unique origin reference if not already present
+                        origin_reference = (origin_id, origin_voltage)
+                        if origin_reference not in self.nodes[cp_voltage][cp_id].get("origin_references", []):
+                            if "origin_references" not in self.nodes[cp_voltage][cp_id]:
+                                self.nodes[cp_voltage][cp_id]["origin_references"] = []
+                            self.nodes[cp_voltage][cp_id]["origin_references"].append(origin_reference)
                     
-                    # Also strengthen the convergence point (feedback loop)
-                    # This simulates the neural reinforcement pattern
-                    feedback_factor = 0.2
+                    # Minimal backpropagation - only update origin for predictive structuring
+                    # This allows the system to prepare for the next convergence sequence
                     if predictive_mode:
-                        # In predictive mode, we boost the feedback to accelerate convergence
-                        feedback_factor = 0.35
+                        # Send prediction signal to origin at reduced strength (optimization)
+                        new_activation[origin_voltage][origin_id] += (
+                            cp_activation * tunnel_strength * 0.7  # Reduced strength for efficiency
+                        )
+                    
+                    # Strengthen the convergence point as the primary anchor
+                    # This enables parallel propagation across dimensions
+                    feedback_factor = 0.4  # Increased for stronger anchoring
+                    if predictive_mode:
+                        # Boost the anchor point's predictive capability
+                        feedback_factor = 0.6
                         
                     new_activation[cp_voltage][cp_id] += (
                         origin_activation * tunnel_strength * feedback_factor
