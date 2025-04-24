@@ -20,7 +20,8 @@ from components.training_runner import get_training_runner
 from components.ai_training_iterations import (
     get_training_iteration, 
     get_theoretical_training_iterations,
-    get_specialized_mechanical_linguistic_iteration_count
+    get_specialized_mechanical_linguistic_iteration_count,
+    get_linguistic_creative_writing_iteration_count
 )
 
 def render_ai_training_tab():
@@ -939,4 +940,159 @@ def render_ai_training_tab():
                         analysis = qr.get("analysis", "")
                         if analysis:
                             st.markdown("**Analysis:**")
-                            st.markdown(analysis)
+                            
+        # Linguistic and Creative Writing Training tab
+        with train_tab6:
+            st.markdown("### Linguistic & Creative Writing Training")
+            st.info("""
+            This set contains 5 specialized training iterations focused on enhancing the AI's understanding
+            of linguistic devices, creative writing techniques, and contextual writing strategies:
+            
+            - **Literary Devices and Creative Writing** - Metaphor, simile, allegory, and narrative structures
+            - **Contextual Writing Strategies** - Adapting tone, style, and complexity to different contexts
+            - **Error-Free Writing and Precision** - Grammar, clarity, and technical accuracy
+            - **Multimodal Communication** - Combining text with visual and auditory elements
+            - **Advanced Rhetorical Techniques** - Persuasion, argumentation, and complex ideas
+            """)
+            
+            # Get completed iterations
+            completed_iterations = training_runner.get_completed_iterations()
+            
+            # Training options
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                # Single iteration option
+                st.markdown("### Run Single Iteration")
+                linguistic_iteration_number = st.number_input(
+                    "Iteration Number (1-5)", 
+                    min_value=1, 
+                    max_value=get_linguistic_creative_writing_iteration_count(), 
+                    value=1,
+                    key="linguistic_iteration"
+                )
+                
+                # Pre-define containers for use in and out of button click
+                progress_container = st.empty()
+                results_container = st.empty()
+                
+                # Check if this specific iteration has already been completed
+                iteration_already_completed = linguistic_iteration_number in completed_iterations.get("linguistic", [])
+                
+                if iteration_already_completed:
+                    st.success(f"✅ Iteration {linguistic_iteration_number} already completed.")
+                    # Allow rerunning if needed with a warning
+                    if st.button("Rerun Linguistic Iteration", use_container_width=True, key="rerun_linguistic_single"):
+                        # Run the linguistic iteration with progress display
+                        with progress_container.container():
+                            st.write(f"Running linguistic iteration {linguistic_iteration_number}...")
+                            
+                        # Run the iteration
+                        results = training_runner.run_linguistic_creative_writing_iteration(
+                            linguistic_iteration_number, progress_container
+                        )
+                        
+                        # Display results
+                        with results_container.container():
+                            if results.get("success", False):
+                                st.success(f"Linguistic iteration {linguistic_iteration_number} completed!")
+                                st.metric("Questions Passed", f"{results['questions_passed']}/{results['questions_total']}")
+                                st.metric("Pass Rate", f"{results['pass_rate'] * 100:.1f}%")
+                            else:
+                                st.error(f"Error running iteration: {results.get('error', 'Unknown error')}")
+                else:
+                    # Run button for iterations that haven't been completed yet
+                    if st.button("Run Linguistic Iteration", use_container_width=True, key="run_linguistic_single"):
+                        # Run the linguistic iteration with progress display
+                        with progress_container.container():
+                            st.write(f"Running linguistic iteration {linguistic_iteration_number}...")
+                            
+                        # Run the iteration
+                        results = training_runner.run_linguistic_creative_writing_iteration(
+                            linguistic_iteration_number, progress_container
+                        )
+                        
+                        # Display results
+                        with results_container.container():
+                            if results.get("success", False):
+                                st.success(f"Linguistic iteration {linguistic_iteration_number} completed!")
+                                st.metric("Questions Passed", f"{results['questions_passed']}/{results['questions_total']}")
+                                st.metric("Pass Rate", f"{results['pass_rate'] * 100:.1f}%")
+                            else:
+                                st.error(f"Error running iteration: {results.get('error', 'Unknown error')}")
+            
+            with col2:
+                # Run all linguistic iterations
+                st.markdown("### Run All Linguistic Iterations")
+                st.warning("This will run all 5 linguistic training iterations and may take some time.")
+                
+                # Pre-define containers for use in and out of button click
+                progress_container = st.empty()
+                results_container = st.empty()
+                
+                # Check if all iterations are already completed
+                all_completed = all(i in completed_iterations.get("linguistic", []) for i in range(1, get_linguistic_creative_writing_iteration_count() + 1))
+                
+                if all_completed:
+                    st.success("✅ All linguistic iterations already completed!")
+                    # Allow rerunning all if needed with a warning
+                    if st.button("Rerun All Linguistic Iterations", use_container_width=True, key="rerun_all_linguistic"):
+                        # Run all linguistic iterations
+                        with progress_container.container():
+                            st.write("Running all linguistic iterations...")
+                            
+                        all_results = training_runner.run_all_linguistic_creative_writing_iterations(progress_container)
+                        
+                        # Display summary results
+                        with results_container.container():
+                            st.success("All linguistic iterations completed!")
+                            
+                            # Create pass rate chart
+                            pass_rates = [r.get("pass_rate", 0) * 100 for r in all_results]
+                            iteration_numbers = list(range(1, len(all_results) + 1))
+                            
+                            # Create a DataFrame for plotting
+                            chart_data = pd.DataFrame({
+                                "Iteration Number": iteration_numbers,
+                                "Pass Rate (%)": pass_rates
+                            })
+                            
+                            fig = px.bar(
+                                chart_data,
+                                x="Iteration Number", 
+                                y="Pass Rate (%)",
+                                title="Linguistic Training Pass Rate by Iteration"
+                            )
+                            fig.update_layout(height=400)
+                            st.plotly_chart(fig, use_container_width=True)
+                else:
+                    # Run all iterations that haven't been completed yet
+                    if st.button("Run All Linguistic Iterations", use_container_width=True, key="run_all_linguistic"):
+                        # Run all linguistic iterations
+                        with progress_container.container():
+                            st.write("Running all linguistic iterations...")
+                            
+                        all_results = training_runner.run_all_linguistic_creative_writing_iterations(progress_container)
+                        
+                        # Display summary results
+                        with results_container.container():
+                            st.success("All linguistic iterations completed!")
+                            
+                            # Create pass rate chart
+                            pass_rates = [r.get("pass_rate", 0) * 100 for r in all_results]
+                            iteration_numbers = list(range(1, len(all_results) + 1))
+                            
+                            # Create a DataFrame for plotting
+                            chart_data = pd.DataFrame({
+                                "Iteration Number": iteration_numbers,
+                                "Pass Rate (%)": pass_rates
+                            })
+                            
+                            fig = px.bar(
+                                chart_data,
+                                x="Iteration Number", 
+                                y="Pass Rate (%)",
+                                title="Linguistic Training Pass Rate by Iteration"
+                            )
+                            fig.update_layout(height=400)
+                            st.plotly_chart(fig, use_container_width=True)
