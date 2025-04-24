@@ -21,6 +21,10 @@ def render_ai_expert_assistant():
     This creates a standalone page where users can interact with our AI assistant
     that can generate responses with controllable creativity levels.
     """
+    # Ensure we stay on this tab after form submission
+    if st.session_state.active_tab != "AI Expert Assistant":
+        st.session_state.active_tab = "AI Expert Assistant"
+        
     st.title("🧠 AI Expert Assistant")
     
     # Welcome message - full width
@@ -83,6 +87,9 @@ def render_ai_expert_assistant():
             st.caption("Balanced mode: Good mix of structured content with some variations")
         else:
             st.caption("High creativity mode: More diverse, naturally flowing responses with greater variation")
+        
+        # Add a hidden field to maintain the active tab state
+        st.session_state.active_tab = "AI Expert Assistant"
         
         # Single centered submit button
         submit_button = st.form_submit_button(
