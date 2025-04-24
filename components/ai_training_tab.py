@@ -60,8 +60,8 @@ def render_ai_training_tab():
     all_mathematical_completed = len(completed_iterations.get("mathematical", [])) >= 16
     all_tab_exploration_completed = len(completed_iterations.get("tab_exploration", [])) >= 17
     
-    # Enable training functionality by setting TRAINING_COMPLETED to False
-    TRAINING_COMPLETED = False
+    # Disable training functionality by setting TRAINING_COMPLETED to True
+    TRAINING_COMPLETED = True
     
     st.title("🧠 AI Training System")
     
