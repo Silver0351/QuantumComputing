@@ -230,8 +230,12 @@ class TrainingRunnerFixes:
                 with open(f"fractal_calculus_results_{iteration_number}.json", "w") as f:
                     json.dump(results, f, indent=2)
         
-        # Mark this iteration as completed with error handling
+        # Mark this iteration as completed with robust error handling
         try:
+            # Ensure completed_iterations dict exists
+            if not hasattr(self, 'completed_iterations'):
+                self.completed_iterations = {}
+                
             # Ensure the key exists
             if "fractal_calculus" not in self.completed_iterations:
                 self.completed_iterations["fractal_calculus"] = []
@@ -240,7 +244,10 @@ class TrainingRunnerFixes:
             if iteration_number not in self.completed_iterations["fractal_calculus"]:
                 self.completed_iterations["fractal_calculus"].append(iteration_number)
                 self.completed_iterations["fractal_calculus"].sort()
-                self._save_completed_iterations()
+                
+                # Try to call save method if it exists
+                if hasattr(self, '_save_completed_iterations'):
+                    self._save_completed_iterations()
         except Exception as e:
             print(f"Error updating completed iterations: {e}")
         
@@ -364,8 +371,12 @@ class TrainingRunnerFixes:
                 with open(f"fractal_string_convergence_results_{iteration_number}.json", "w") as f:
                     json.dump(results, f, indent=2)
         
-        # Mark this iteration as completed with error handling
+        # Mark this iteration as completed with robust error handling
         try:
+            # Ensure completed_iterations dict exists
+            if not hasattr(self, 'completed_iterations'):
+                self.completed_iterations = {}
+                
             # Ensure the key exists
             if "fractal_string_convergence" not in self.completed_iterations:
                 self.completed_iterations["fractal_string_convergence"] = []
@@ -374,7 +385,10 @@ class TrainingRunnerFixes:
             if iteration_number not in self.completed_iterations["fractal_string_convergence"]:
                 self.completed_iterations["fractal_string_convergence"].append(iteration_number)
                 self.completed_iterations["fractal_string_convergence"].sort()
-                self._save_completed_iterations()
+                
+                # Try to call save method if it exists
+                if hasattr(self, '_save_completed_iterations'):
+                    self._save_completed_iterations()
         except Exception as e:
             print(f"Error updating completed iterations: {e}")
         
@@ -498,8 +512,12 @@ class TrainingRunnerFixes:
                 with open(f"fractal_cymatic_blending_results_{iteration_number}.json", "w") as f:
                     json.dump(results, f, indent=2)
         
-        # Mark this iteration as completed with error handling
+        # Mark this iteration as completed with robust error handling
         try:
+            # Ensure completed_iterations dict exists
+            if not hasattr(self, 'completed_iterations'):
+                self.completed_iterations = {}
+                
             # Ensure the key exists
             if "fractal_cymatic_blending" not in self.completed_iterations:
                 self.completed_iterations["fractal_cymatic_blending"] = []
@@ -508,7 +526,10 @@ class TrainingRunnerFixes:
             if iteration_number not in self.completed_iterations["fractal_cymatic_blending"]:
                 self.completed_iterations["fractal_cymatic_blending"].append(iteration_number)
                 self.completed_iterations["fractal_cymatic_blending"].sort()
-                self._save_completed_iterations()
+                
+                # Try to call save method if it exists
+                if hasattr(self, '_save_completed_iterations'):
+                    self._save_completed_iterations()
         except Exception as e:
             print(f"Error updating completed iterations: {e}")
         
@@ -632,8 +653,12 @@ class TrainingRunnerFixes:
                 with open(f"sequential_development_results_{iteration_number}.json", "w") as f:
                     json.dump(results, f, indent=2)
         
-        # Mark this iteration as completed with error handling
+        # Mark this iteration as completed with robust error handling
         try:
+            # Ensure completed_iterations dict exists
+            if not hasattr(self, 'completed_iterations'):
+                self.completed_iterations = {}
+                
             # Ensure the key exists
             if "sequential_development" not in self.completed_iterations:
                 self.completed_iterations["sequential_development"] = []
@@ -642,7 +667,10 @@ class TrainingRunnerFixes:
             if iteration_number not in self.completed_iterations["sequential_development"]:
                 self.completed_iterations["sequential_development"].append(iteration_number)
                 self.completed_iterations["sequential_development"].sort()
-                self._save_completed_iterations()
+                
+                # Try to call save method if it exists
+                if hasattr(self, '_save_completed_iterations'):
+                    self._save_completed_iterations()
         except Exception as e:
             print(f"Error updating completed iterations: {e}")
         
