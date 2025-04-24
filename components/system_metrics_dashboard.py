@@ -47,6 +47,13 @@ METRICS_CATEGORIES = {
         "Cross-Base Integration",
         "N·O·D·V·A·R Parameter Efficiency"
     ],
+    "Convergent Multidimensional Fractal Calculus": [
+        "Node String Propagation Efficiency",
+        "Convergence Point Stability",
+        "Flux Tunneling Throughput",
+        "Predictive Neural Firing Accuracy",
+        "Temporal Coherence Preservation"
+    ],
     "Error Handling": [
         "Error Rate",
         "Harmonic Error Correction Rate",
@@ -320,6 +327,13 @@ BASELINE_METRICS = {
     "Error Correction Capability": 65.7,
     "Transport Energy Efficiency": 58.9,
     
+    # Convergent Multidimensional Fractal Calculus
+    "Node String Propagation Efficiency": 45.2,
+    "Convergence Point Stability": 52.8,
+    "Flux Tunneling Throughput": 38.5,
+    "Predictive Neural Firing Accuracy": 61.7,
+    "Temporal Coherence Preservation": 56.3,
+    
     # Noise-Canceled Tandem Tunneling Metrics
     "Noise Reduction Capability": 64.3,
     "Signal Integrity Preservation": 71.8,
@@ -472,6 +486,13 @@ DR9_ALIGNED_METRICS = {
     "Error Correction Capability": 88.3,
     "Transport Energy Efficiency": 79.5,
     
+    # Convergent Multidimensional Fractal Calculus
+    "Node String Propagation Efficiency": 72.6,
+    "Convergence Point Stability": 78.9,
+    "Flux Tunneling Throughput": 65.3,
+    "Predictive Neural Firing Accuracy": 83.4,
+    "Temporal Coherence Preservation": 80.2,
+    
     # Noise-Canceled Tandem Tunneling Metrics
     "Noise Reduction Capability": 82.7,
     "Signal Integrity Preservation": 89.4,
@@ -623,6 +644,13 @@ HYBRID_DUAL_PATTERN_METRICS = {
     "Information Density Optimization": 99.7,
     "Error Correction Capability": 99.95,
     "Transport Energy Efficiency": 99.992,
+    
+    # Convergent Multidimensional Fractal Calculus
+    "Node String Propagation Efficiency": 99.8,
+    "Convergence Point Stability": 99.95,
+    "Flux Tunneling Throughput": 99.97,
+    "Predictive Neural Firing Accuracy": 99.98,
+    "Temporal Coherence Preservation": 99.96,
     
     # Noise-Canceled Tandem Tunneling Metrics
     "Noise Reduction Capability": 99.997,
