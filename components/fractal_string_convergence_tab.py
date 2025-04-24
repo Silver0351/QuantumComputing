@@ -96,14 +96,15 @@ def render_fractal_string_convergence_tab():
         """)
     
     # Create tabs for different sections
-    tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
         "Convergence Visualization", 
         "Simulation Results",
         "Mathematical Explanation",
         "Practical Applications",
         "Geometric Node Arrangements",
         "Cymatic Fractal Propagation",
-        "Logarithmic Granularity"
+        "Logarithmic Granularity",
+        "Documentation"
     ])
     
     with tab1:
@@ -136,6 +137,14 @@ def render_fractal_string_convergence_tab():
             render_logarithmic_granularity_section()
         except ImportError:
             st.warning("Logarithmic granularity transitions module not loaded. Please restart the application.")
+            
+    with tab8:
+        # Import and render comprehensive documentation
+        try:
+            from components.fractal_string_convergence_documentation import render_documentation_section
+            render_documentation_section()
+        except ImportError:
+            st.warning("Fractal string convergence documentation module not loaded. Please restart the application.")
 
 def render_convergence_visualization():
     """Render interactive visualization of string convergence"""
