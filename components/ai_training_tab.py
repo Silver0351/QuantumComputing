@@ -45,8 +45,8 @@ def render_ai_training_tab():
     all_mathematical_completed = len(completed_iterations.get("mathematical", [])) >= 16
     all_tab_exploration_completed = len(completed_iterations.get("tab_exploration", [])) >= 17
     
-    # Force overall training status to COMPLETED for read-only demonstration
-    TRAINING_COMPLETED = True
+    # Enable training functionality by setting TRAINING_COMPLETED to False
+    TRAINING_COMPLETED = False
     
     st.title("🧠 AI Training System")
     
@@ -946,8 +946,8 @@ def render_ai_training_tab():
             - **Predictive neural firing** - Methods for reducing convergence time through anticipatory approaches
             """)
             
-            # Global training completion notice
-            st.warning("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+            # Training enabled notice
+            st.success("✅ Training functionality is now enabled and ready to use!")
             
             # Get completed iterations
             completed_iterations = training_runner.get_completed_iterations()
@@ -971,11 +971,92 @@ def render_ai_training_tab():
                     key="fractal_iteration"
                 )
                 
-                # Button for single iteration
-                st.button("Run Single Iteration", use_container_width=True, key="run_fractal_single", disabled=True)
+                # Pre-define containers for progress and results
+                progress_container = st.empty()
+                results_container = st.empty()
                 
-                # Button for all iterations
-                st.button("Run All Fractal Calculus Iterations", use_container_width=True, key="run_all_fractal", disabled=True)
+                # Button for single iteration
+                if TRAINING_COMPLETED:
+                    st.button("Run Single Iteration", use_container_width=True, key="run_fractal_single", disabled=True)
+                else:
+                    if st.button("Run Single Iteration", use_container_width=True, key="run_fractal_single"):
+                        # Run the iteration with progress display
+                        with progress_container.container():
+                            st.write(f"Running fractal calculus iteration {fractal_iteration_number}...")
+                            
+                        # Run the iteration
+                        results = training_runner.run_iteration(
+                            fractal_iteration_number, 
+                            progress_container, 
+                            set_name="fractal_calculus",
+                            set_number=7
+                        )
+                        
+                        # Display results
+                        with results_container.container():
+                            if results.get("success", False):
+                                st.success(f"Fractal calculus iteration {fractal_iteration_number} completed!")
+                                st.metric("Questions Passed", f"{results['questions_passed']}/{results['questions_total']}")
+                                st.metric("Pass Rate", f"{results['pass_rate'] * 100:.1f}%")
+                            else:
+                                st.error(f"Error running iteration: {results.get('error', 'Unknown error')}")
+                
+                # Button for all iterations with similar structure
+                progress_all_container = st.empty()
+                results_all_container = st.empty()
+                
+                if TRAINING_COMPLETED:
+                    st.button("Run All Fractal Calculus Iterations", use_container_width=True, key="run_all_fractal", disabled=True)
+                else:
+                    if st.button("Run All Fractal Calculus Iterations", use_container_width=True, key="run_all_fractal"):
+                        # Run all fractal calculus iterations
+                        with progress_all_container.container():
+                            st.write("Running all fractal calculus iterations...")
+                            
+                        all_results = training_runner.run_all_iterations(
+                            progress_all_container, 
+                            set_name="fractal_calculus",
+                            set_number=7
+                        )
+                        
+                        # Display summary results
+                        with results_all_container.container():
+                            st.success("All fractal calculus iterations completed!")
+                            
+                            # Get metrics
+                            metrics = training_runner.get_summary_metrics()
+                            
+                            # Display metrics
+                            col1, col2 = st.columns(2)
+                            with col1:
+                                st.metric("Total Questions", metrics["total_questions"])
+                                st.metric("Questions Passed", metrics["total_passed"])
+                                st.metric("Overall Pass Rate", f"{metrics['overall_pass_rate'] * 100:.1f}%")
+                            
+                            with col2:
+                                st.metric("Avg. Mathematical Score", f"{metrics['avg_mathematical_score']:.2f}")
+                                st.metric("Avg. Theoretical Score", f"{metrics['avg_theoretical_score']:.2f}")
+                                st.metric("Avg. Notational Score", f"{metrics['avg_notational_score']:.2f}")
+                                
+                            # Create pass rate chart if we have results
+                            if all_results:
+                                pass_rates = [r.get("pass_rate", 0) * 100 for r in all_results]
+                                iteration_numbers = list(range(1, len(all_results) + 1))
+                                
+                                # Create a DataFrame for plotting
+                                chart_data = pd.DataFrame({
+                                    "Iteration Number": iteration_numbers,
+                                    "Pass Rate (%)": pass_rates
+                                })
+                                
+                                fig = px.bar(
+                                    chart_data,
+                                    x="Iteration Number", 
+                                    y="Pass Rate (%)",
+                                    title="Fractal Calculus Training Pass Rate by Iteration"
+                                )
+                                fig.update_layout(height=400)
+                                st.plotly_chart(fig, use_container_width=True)
             
             with col2:
                 st.markdown("### Automated Training Method")
@@ -1059,7 +1140,7 @@ def render_ai_training_tab():
                         st.button("Run Automated Training", use_container_width=True, key="run_automated_fractal", 
                                  disabled=True, help="Training is currently locked in demonstration mode")
                     else:
-                        # This code would execute when TRAINING_COMPLETED is False
-                        # But since we've set TRAINING_COMPLETED=True for demonstration, this branch won't execute
+                        # This code executes when training is enabled (TRAINING_COMPLETED = False)
+                        # Now the training functionality is active
                         if st.button("Run Automated Training", use_container_width=True, key="run_automated_fractal"):
                             run_auto_training()

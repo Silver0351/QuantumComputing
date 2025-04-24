@@ -100,13 +100,14 @@ class TrainingRunner:
         """
         return iteration_number in self.completed_iterations.get(set_type, [])
         
-    def run_iteration(self, iteration_number: int, st_container=None, set_number=2) -> Dict[str, Any]:
+    def run_iteration(self, iteration_number: int, st_container=None, set_name=None, set_number=2) -> Dict[str, Any]:
         """
         Run a single training iteration
         
         Args:
             iteration_number: The iteration number to run (1-15 for set 2, 1-5 for set 3)
             st_container: Optional Streamlit container for progress display
+            set_name: Optional name of the training set (e.g., 'fractal_calculus')
             set_number: Which training set to use (2=standard, 3=theoretical innovation)
             
         Returns:
@@ -231,12 +232,13 @@ class TrainingRunner:
         
         return results
     
-    def run_all_iterations(self, st_container=None, set_number=2) -> List[Dict[str, Any]]:
+    def run_all_iterations(self, st_container=None, set_name=None, set_number=2) -> List[Dict[str, Any]]:
         """
         Run all training iterations
         
         Args:
             st_container: Optional Streamlit container for progress display
+            set_name: Optional name of the training set (e.g., 'fractal_calculus')
             set_number: Which training set to use (2=standard, 3=theoretical innovation, 4=mathematical validation)
             
         Returns:
@@ -268,7 +270,7 @@ class TrainingRunner:
                 with st_container:
                     st.write(f"## Running {set_name} Iteration {i}/{len(iterations_set)}")
                     
-            iteration_results = self.run_iteration(i, st_container, set_number)
+            iteration_results = self.run_iteration(i, st_container, set_name, set_number)
             all_results.append(iteration_results)
             
             # Create a brief summary for display
