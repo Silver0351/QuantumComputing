@@ -1320,6 +1320,18 @@ def main():
                 st.info("This tab demonstrates the weighted string convergence mechanism that preserves fractal boundary conditions and maintains depth proportionality across dimensional transitions.")
                 st.warning("Note: There was an error loading the Fractal String Convergence component. Please check the logs for details.")
                 
+        # Fractal Cymatic Blending tab
+        elif st.session_state.active_tab == "Fractal Cymatic Blending":
+            try:
+                # Call the render function from fractal_cymatic_blending_tab
+                render_fractal_cymatic_blending_tab()
+            except Exception as e:
+                st.warning(f"Fractal Cymatic Blending component error: {str(e)}")
+                # Fallback information if there's an error
+                st.title("🔊 Fractal Cymatic Blending")
+                st.info("This tab explores the generation of custom fractal structures directly from cymatic patterns using tensor log alignment, creating fractals that inherently align with Tesla principles (3,6,9) and logarithmic gravitational gradients.")
+                st.warning("Note: There was an error loading the Fractal Cymatic Blending component. Please check the logs for details.")
+                
         # TOROIDAL LOGIC TEST
         elif st.session_state.active_tab == "Toroidal Logic Test":
             try:
