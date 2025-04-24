@@ -78,15 +78,21 @@ def render_ai_training_tab():
                 results_container = st.empty()
                 
                 if st.button("Run Single Iteration", use_container_width=True, key="run_standard_single"):
-                    # Display disabled message
+                    # Run the iteration with progress display
                     with progress_container.container():
-                        st.warning("The AI training capability has been disabled to prevent unnecessary API usage. The system uses pre-trained models and stored validation results.")
+                        st.write(f"Running standard iteration {iteration_number}...")
                         
-                    # Display simulated results
+                    # Run the iteration
+                    results = training_runner.run_iteration(iteration_number, progress_container, set_number=2)
+                    
+                    # Display results
                     with results_container.container():
-                        st.info("AI Training has been disabled")
-                        st.write("Training is currently using cached results to minimize API usage.")
-                        st.write("For more information on how training was developed, please refer to the system documentation.")
+                        if results.get("success", False):
+                            st.success(f"Standard iteration {iteration_number} completed!")
+                            st.metric("Questions Passed", f"{results['questions_passed']}/{results['questions_total']}")
+                            st.metric("Pass Rate", f"{results['pass_rate'] * 100:.1f}%")
+                        else:
+                            st.error(f"Error running iteration: {results.get('error', 'Unknown error')}")
             
             with col2:
                 # All iterations option
@@ -98,15 +104,49 @@ def render_ai_training_tab():
                 results_container = st.empty()
                 
                 if st.button("Run All Standard Iterations", use_container_width=True, key="run_all_standard"):
-                    # Display disabled message
+                    # Run all standard iterations
                     with progress_container.container():
-                        st.warning("The AI training capability has been disabled to prevent unnecessary API usage. The system uses pre-trained models and stored validation results.")
+                        st.write("Running all standard iterations...")
                         
-                    # Display simulated results
+                    all_results = training_runner.run_all_iterations(progress_container, set_number=2)
+                    
+                    # Display summary results
                     with results_container.container():
-                        st.info("AI Training has been disabled")
-                        st.write("Training is currently using cached results to minimize API usage.")
-                        st.write("For more information on how training was developed, please refer to the system documentation.")
+                        st.success("All standard iterations completed!")
+                    
+                    # Get summary metrics
+                    metrics = training_runner.get_summary_metrics()
+                    
+                    # Display metrics
+                    col1, col2 = st.columns(2)
+                    with col1:
+                        st.metric("Total Questions", metrics["total_questions"])
+                        st.metric("Questions Passed", metrics["total_passed"])
+                        st.metric("Overall Pass Rate", f"{metrics['overall_pass_rate'] * 100:.1f}%")
+                    
+                    with col2:
+                        st.metric("Avg. Mathematical Score", f"{metrics['avg_mathematical_score']:.2f}")
+                        st.metric("Avg. Theoretical Score", f"{metrics['avg_theoretical_score']:.2f}")
+                        st.metric("Avg. Notational Score", f"{metrics['avg_notational_score']:.2f}")
+                        
+                    # Create pass rate chart
+                    pass_rates = [r.get("pass_rate", 0) * 100 for r in all_results]
+                    iteration_numbers = list(range(1, len(all_results) + 1))
+                    
+                    # Create a DataFrame for plotting
+                    chart_data = pd.DataFrame({
+                        "Iteration Number": iteration_numbers,
+                        "Pass Rate (%)": pass_rates
+                    })
+                    
+                    fig = px.bar(
+                        chart_data,
+                        x="Iteration Number", 
+                        y="Pass Rate (%)",
+                        title="Standard Training Pass Rate by Iteration"
+                    )
+                    fig.update_layout(height=400)
+                    st.plotly_chart(fig, use_container_width=True)
         
         # Theoretical Innovation tab
         with train_tab2:

@@ -588,7 +588,7 @@ def main():
             if st.sidebar.button("🔍 XAI Pattern Analysis", key="nav_xai", use_container_width=True):
                 st.session_state.active_tab = "XAI Pattern Analysis"
                 
-            # AI Training tab is accessible but functionality within is disabled
+            # AI Training tab with full functionality
             if st.sidebar.button("🔄 AI Training", key="nav_ai_training_tab", use_container_width=True):
                 st.session_state.active_tab = "AI Training"
         
@@ -1145,18 +1145,17 @@ def main():
             except Exception as e:
                 st.warning(f"Framework Optimization component is not available: {str(e)}")
                 
-        # AI Training tab is accessible but functionality is disabled
+        # AI Training tab with full functionality
         elif st.session_state.active_tab == "AI Training":
-            # Show the AI Training tab but with disabled functionality
             try:
-                # Call the render function from ai_training_tab but it will use the disabled versions we set up
+                # Call the render function from ai_training_tab with full API functionality
                 render_ai_training_tab()
             except Exception as e:
                 st.warning(f"AI Training component error: {str(e)}")
                 # Fallback information if there's an error
                 st.title("🧠 AI Training System")
                 st.info("The AI training system demonstrates how our specialized domain knowledge was trained and validated.")
-                st.warning("Note: Training functionality is disabled in this deployment to prevent unnecessary API usage.")
+                st.warning("Note: There was an error loading the AI Training component. Please check the logs for details.")
                 
         # TOROIDAL LOGIC TEST
         elif st.session_state.active_tab == "Toroidal Logic Test":
