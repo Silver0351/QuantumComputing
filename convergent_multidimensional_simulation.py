@@ -662,7 +662,9 @@ class TeslaNodeNetwork:
                                     "convergence_voltage": cp["voltage_level"],
                                     "tunnel_strength": tunnel_strength,
                                     "temporal_coherence": 0.0,  # Will be calculated during simulation
-                                    "active": False
+                                    "active": False,
+                                    "predictive_mode": False,
+                                    "predictive_strength": 0.0
                                 }
                                 
                                 self.flux_tunnels.append(flux_tunnel)
@@ -697,9 +699,12 @@ class TeslaNodeNetwork:
         # Calculate average tunnel strength
         avg_strength = np.mean([ft["tunnel_strength"] for ft in self.flux_tunnels])
         
-        # Count active tunnels
+        # Count active tunnels and predictive tunnels
         active_tunnels = len([ft for ft in self.flux_tunnels if ft["active"]])
+        predictive_tunnels = len([ft for ft in self.flux_tunnels if ft["active"] and ft.get("predictive_mode", False)])
+        
         active_ratio = active_tunnels / len(self.flux_tunnels) if self.flux_tunnels else 0
+        predictive_ratio = predictive_tunnels / len(self.flux_tunnels) if self.flux_tunnels else 0
         
         # Calculate distribution of tunnels across voltage levels
         voltage_pairs = {}
@@ -713,17 +718,36 @@ class TeslaNodeNetwork:
         # More voltage pairs is better for temporal coherence
         voltage_evenness = min(1.0, len(voltage_pairs) / (self.voltage_levels * self.voltage_levels))
         
+        # Calculate predictive alignment score - how well the system predicts convergence
+        # Higher predictive ratio combined with active ratio indicates better predictive ability
+        predictive_alignment = 0.0
+        if active_tunnels > 0:
+            # Perfect alignment would be some predictive tunnels but not too many
+            # (indicates system can predict without being in constant predictive state)
+            optimal_predictive_ratio = 0.3  # About 30% of active tunnels should be predictive
+            actual_ratio = predictive_tunnels / active_tunnels
+            predictive_alignment = 1.0 - abs(actual_ratio - optimal_predictive_ratio) * 2
+            predictive_alignment = max(0.0, min(1.0, predictive_alignment))
+        
         # Calculate the temporal coherence based on weighted factors
         temporal_coherence = (
-            0.4 * avg_strength +
-            0.3 * active_ratio +
-            0.3 * voltage_evenness
+            0.3 * avg_strength +
+            0.2 * active_ratio +
+            0.2 * voltage_evenness +
+            0.3 * predictive_alignment  # Give significant weight to predictive capability
         )
         
         # Update temporal coherence values for each flux tunnel
         for i, ft in enumerate(self.flux_tunnels):
-            tunnel_coherence = ft["tunnel_strength"] * (1.0 if ft["active"] else 0.3)
-            self.flux_tunnels[i]["temporal_coherence"] = tunnel_coherence
+            is_predictive = ft.get("predictive_mode", False)
+            base_coherence = ft["tunnel_strength"] * (1.0 if ft["active"] else 0.3)
+            
+            # Predictive tunnels have special coherence calculation
+            if is_predictive and ft["active"]:
+                predictive_boost = ft.get("predictive_strength", 0.0) * 0.3
+                self.flux_tunnels[i]["temporal_coherence"] = base_coherence + predictive_boost
+            else:
+                self.flux_tunnels[i]["temporal_coherence"] = base_coherence
         
         return temporal_coherence
     
@@ -970,7 +994,30 @@ class TeslaNodeNetwork:
                         activation[end_voltage][end_id] * propagation_factor * 0.4
                     )
             
-            # Handle flux tunnel propagation for temporal coherence
+            # Handle flux tunnel propagation for temporal coherence with predictive snap-alignment
+            # This simulates the neural jolt/firing that creates predictive alignment
+            # before physical convergence (like puzzle pieces snapping into place)
+            
+            # First, detect "about to converge" scenarios - where nodes are approaching convergence
+            approaching_convergence = []
+            
+            # Analyze node activations to detect approaching convergence patterns
+            for voltage, nodes in activation.items():
+                for node_id, act_value in nodes.items():
+                    if act_value > 0.3:  # Somewhat active nodes
+                        # Get node data
+                        node_data = self.nodes[voltage].get(node_id)
+                        if node_data and node_data["is_tesla_node"]:
+                            # Count active connected nodes to detect approaching convergence
+                            active_connections = sum(1 for conn_id in node_data["connected_nodes"] 
+                                                   if any(activation[v].get(conn_id, 0.0) > 0.2 
+                                                        for v in range(1, self.voltage_levels + 1)))
+                            
+                            # Neuron is getting ready to fire when multiple connections are active
+                            if active_connections >= 2:
+                                approaching_convergence.append((node_id, voltage, act_value, active_connections))
+            
+            # Handle existing flux tunnels with temporal coherence
             for i, flux_tunnel in enumerate(self.flux_tunnels):
                 origin_id = flux_tunnel["origin_node_id"]
                 cp_id = flux_tunnel["convergence_point_id"]
@@ -979,16 +1026,42 @@ class TeslaNodeNetwork:
                 
                 # Check if convergence point is active enough to create flux
                 cp_activation = activation[cp_voltage].get(cp_id, 0.0)
+                origin_activation = activation[origin_voltage].get(origin_id, 0.0)
                 
-                # Flux tunnels activate when convergence point activation is high enough
-                activation_threshold = 0.4  # Higher threshold for flux tunneling
-                if cp_activation > activation_threshold:
+                # Predictive activation: neurons fire in anticipation of full convergence
+                # This creates the "snapping" effect where patterns align before full contact
+                is_approaching = any(node_id == cp_id for node_id, _, _, _ in approaching_convergence)
+                
+                # Standard threshold for established tunnels
+                activation_threshold = 0.4
+                
+                # Lower threshold for predictive tunneling (anticipatory firing)
+                predictive_threshold = 0.25
+                
+                # Determine if tunnel should be active based on actual or predictive state
+                tunnel_active = (cp_activation > activation_threshold) or \
+                               (is_approaching and cp_activation > predictive_threshold)
+                
+                if tunnel_active:
                     # Activate the flux tunnel
                     self.flux_tunnels[i]["active"] = True
                     
+                    # Set the tunnel coherence mode (actual or predictive)
+                    predictive_mode = is_approaching and cp_activation <= activation_threshold
+                    self.flux_tunnels[i]["predictive_mode"] = predictive_mode
+                    
+                    # Calculate tunnel strength with boost for predictive alignment
+                    tunnel_strength = flux_tunnel["tunnel_strength"]
+                    if predictive_mode:
+                        # Predictive tunneling has a distinctive pattern - weaker but with 
+                        # harmonic oscillation that prepares the system for full convergence
+                        tunnel_strength *= 0.7
+                        
+                        # Store predictive state for visualization
+                        self.flux_tunnels[i]["predictive_strength"] = cp_activation / predictive_threshold
+                    
                     # Direct propagation from convergence point back to origin
                     # This bypasses normal connections, creating temporal coherence
-                    tunnel_strength = flux_tunnel["tunnel_strength"]
                     
                     # The key aspect is that information flows directly back to origin
                     # Preserving value relationships in an "inverse echo" pattern
@@ -996,13 +1069,20 @@ class TeslaNodeNetwork:
                         cp_activation * tunnel_strength * 1.2  # Boosted strength for tunneling
                     )
                     
-                    # Also slightly strengthen the convergence point (feedback loop)
+                    # Also strengthen the convergence point (feedback loop)
+                    # This simulates the neural reinforcement pattern
+                    feedback_factor = 0.2
+                    if predictive_mode:
+                        # In predictive mode, we boost the feedback to accelerate convergence
+                        feedback_factor = 0.35
+                        
                     new_activation[cp_voltage][cp_id] += (
-                        activation[origin_voltage].get(origin_id, 0.0) * tunnel_strength * 0.2
+                        origin_activation * tunnel_strength * feedback_factor
                     )
                 else:
                     # Deactivate if below threshold
                     self.flux_tunnels[i]["active"] = False
+                    self.flux_tunnels[i]["predictive_mode"] = False
             
             # Update activation
             activation = new_activation
@@ -1061,11 +1141,21 @@ class TeslaNodeNetwork:
         """
         # Create figure with subplots
         fig = make_subplots(
-            rows=2, cols=2,
-            subplot_titles=("Metrics Over Time", "Tesla Node Distribution", 
-                           "Vortex String Network", "Standing Waves by Voltage Level"),
-            specs=[[{"type": "scatter"}, {"type": "scatter3d"}],
-                  [{"type": "scatter"}, {"type": "scatter"}]]
+            rows=2, cols=3,
+            subplot_titles=(
+                "Metrics Over Time", 
+                "Tesla Node Distribution", 
+                "Neural Convergence Network",
+                "Vortex String Network", 
+                "Standing Waves by Voltage Level",
+                "Flux Tunnel Predictive Alignment"
+            ),
+            specs=[
+                [{"type": "scatter"}, {"type": "scatter3d"}, {"type": "scatter3d"}],
+                [{"type": "scatter"}, {"type": "scatter"}, {"type": "heatmap"}]
+            ],
+            column_widths=[0.3, 0.35, 0.35],
+            row_heights=[0.6, 0.4]
         )
         
         # Plot metrics over time
@@ -1208,12 +1298,283 @@ class TeslaNodeNetwork:
             # Update layout for connectivity plot
             fig.update_xaxes(title_text="Connections per Node", row=2, col=1)
             fig.update_yaxes(title_text="Count", row=2, col=1)
+            
+        # Create neural convergence network visualization with neural firing (3D)
+        # This visualizes the flux tunnels and convergence points as a neural network
+        if self.flux_tunnels and self.convergence_points and tesla_coords is not None:
+            # Extract convergence points and their coordinates
+            cp_coords = []
+            cp_values = []
+            cp_voltages = []
+            cp_has_tunnel = []
+            cp_id_to_index = {}
+            
+            for i, cp in enumerate(self.convergence_points):
+                cp_id = cp["node_id"]
+                cp_id_to_index[cp_id] = i
+                
+                # Find coordinates of this convergence point
+                coords = cp["coordinates"]
+                if len(coords) >= 3:
+                    cp_coords.append(coords[:3])
+                elif len(coords) == 2:
+                    cp_coords.append((coords[0], coords[1], 0))
+                else:
+                    cp_coords.append((coords[0], 0, 0))
+                    
+                cp_values.append(cp["tesla_value"])
+                cp_voltages.append(cp["voltage_level"])
+                cp_has_tunnel.append(cp["has_flux_tunnel"])
+            
+            # Create look-up for origin nodes
+            origin_node_coords = {}
+            origin_node_values = {}
+            origin_node_voltages = {}
+            
+            for voltage, nodes in self.nodes.items():
+                for node_id, node in nodes.items():
+                    if node["is_tesla_node"]:
+                        coords = node["coordinates"]
+                        if len(coords) >= 3:
+                            origin_node_coords[node_id] = coords[:3]
+                        elif len(coords) == 2:
+                            origin_node_coords[node_id] = (coords[0], coords[1], 0)
+                        else:
+                            origin_node_coords[node_id] = (coords[0], 0, 0)
+                            
+                        origin_node_values[node_id] = node["value"]
+                        origin_node_voltages[node_id] = voltage
+            
+            # Convert to arrays
+            if cp_coords:
+                cp_coords = np.array(cp_coords)
+                
+                # Plot convergence points
+                fig.add_trace(
+                    go.Scatter3d(
+                        x=cp_coords[:, 0],
+                        y=cp_coords[:, 1],
+                        z=cp_coords[:, 2],
+                        mode='markers',
+                        marker=dict(
+                            size=[8 + (4 if ht else 0) for ht in cp_has_tunnel],
+                            color=[f'rgb(255, {100 if ht else 20}, {200 if ht else 50})' 
+                                  for ht in cp_has_tunnel],
+                            symbol='diamond',
+                            opacity=0.9
+                        ),
+                        text=[f"CP: {v}, Tunnel: {ht}" for v, ht in zip(cp_values, cp_has_tunnel)],
+                        name='Convergence Points',
+                        showlegend=True
+                    ),
+                    row=1, col=3
+                )
+                
+                # Plot flux tunnels
+                for ft in self.flux_tunnels:
+                    origin_id = ft["origin_node_id"]
+                    cp_id = ft["convergence_point_id"]
+                    
+                    if origin_id in origin_node_coords and cp_id in cp_id_to_index:
+                        origin_coords = origin_node_coords[origin_id]
+                        cp_idx = cp_id_to_index[cp_id]
+                        if cp_idx < len(cp_coords):
+                            cp_coord = cp_coords[cp_idx]
+                            
+                            # Create tunnel visualization
+                            # Straight line for inactive tunnels
+                            # Curved line for active tunnels
+                            is_active = ft["active"]
+                            is_predictive = ft.get("predictive_mode", False)
+                            
+                            # Determine color based on tunnel state
+                            if is_active:
+                                if is_predictive:
+                                    # Purple for predictive tunnels
+                                    color = 'rgba(180, 20, 220, 0.8)'
+                                else:
+                                    # Blue for active tunnels
+                                    color = 'rgba(20, 120, 220, 0.8)'
+                            else:
+                                # Gray for inactive tunnels
+                                color = 'rgba(100, 100, 100, 0.5)'
+                            
+                            line_width = 3 if is_active else 1
+                            
+                            # For curved lines, create intermediate points to form arc
+                            if is_active:
+                                # Create curved tunnel for active tunnels
+                                # Midpoint with offset for curve
+                                mid_x = (origin_coords[0] + cp_coord[0]) / 2
+                                mid_y = (origin_coords[1] + cp_coord[1]) / 2
+                                mid_z = (origin_coords[2] + cp_coord[2]) / 2
+                                
+                                # Add more curve for predictive tunnels
+                                curve_factor = 0.3 if is_predictive else 0.15
+                                
+                                # Calculate perpendicular vector for curve
+                                dx = cp_coord[0] - origin_coords[0]
+                                dy = cp_coord[1] - origin_coords[1]
+                                dz = cp_coord[2] - origin_coords[2]
+                                
+                                # Cross product with up vector for perpendicular
+                                perp_x = dy
+                                perp_y = -dx
+                                perp_z = 0
+                                
+                                # Normalize
+                                norm = np.sqrt(perp_x**2 + perp_y**2 + perp_z**2)
+                                if norm > 0:
+                                    perp_x /= norm
+                                    perp_y /= norm
+                                    perp_z /= norm
+                                
+                                # Apply curve
+                                curve_x = mid_x + perp_x * curve_factor
+                                curve_y = mid_y + perp_y * curve_factor
+                                curve_z = mid_z + perp_z * curve_factor
+                                
+                                # Create points for curve
+                                x_points = [origin_coords[0], curve_x, cp_coord[0]]
+                                y_points = [origin_coords[1], curve_y, cp_coord[1]]
+                                z_points = [origin_coords[2], curve_z, cp_coord[2]]
+                            else:
+                                # Straight line for inactive tunnels
+                                x_points = [origin_coords[0], cp_coord[0]]
+                                y_points = [origin_coords[1], cp_coord[1]]
+                                z_points = [origin_coords[2], cp_coord[2]]
+                            
+                            # If tunnel is active and predictive, add "neuron firing" visualization effect
+                            if is_active and is_predictive:
+                                # Create pulsing sphere at halfway point for neural firing
+                                pulse_size = 4 + 2 * ft.get("predictive_strength", 0.5)
+                                pulse_x = (origin_coords[0] + cp_coord[0]) / 2
+                                pulse_y = (origin_coords[1] + cp_coord[1]) / 2
+                                pulse_z = (origin_coords[2] + cp_coord[2]) / 2
+                                
+                                fig.add_trace(
+                                    go.Scatter3d(
+                                        x=[pulse_x],
+                                        y=[pulse_y],
+                                        z=[pulse_z],
+                                        mode='markers',
+                                        marker=dict(
+                                            size=pulse_size,
+                                            color='rgba(255, 220, 50, 0.9)',
+                                            symbol='circle',
+                                            opacity=0.9
+                                        ),
+                                        name='Neural Firing',
+                                        showlegend=False
+                                    ),
+                                    row=1, col=3
+                                )
+                            
+                            # Add the tunnel line
+                            fig.add_trace(
+                                go.Scatter3d(
+                                    x=x_points,
+                                    y=y_points,
+                                    z=z_points,
+                                    mode='lines',
+                                    line=dict(
+                                        color=color,
+                                        width=line_width
+                                    ),
+                                    name=('Predictive Tunnel' if is_predictive else 
+                                         'Active Tunnel' if is_active else 'Inactive Tunnel'),
+                                    showlegend=False
+                                ),
+                                row=1, col=3
+                            )
+            
+            # Plot original Tesla nodes in neural network also
+            if tesla_coords is not None and len(tesla_coords) > 0:
+                fig.add_trace(
+                    go.Scatter3d(
+                        x=tesla_coords[:, 0],
+                        y=tesla_coords[:, 1],
+                        z=tesla_coords[:, 2],
+                        mode='markers',
+                        marker=dict(
+                            size=[s * 0.6 for s in sizes],  # Smaller than main plot
+                            color=['rgba(50, 50, 180, 0.6)' for _ in tesla_values],
+                            opacity=0.6
+                        ),
+                        name='Tesla Nodes',
+                        showlegend=False
+                    ),
+                    row=1, col=3
+                )
+        
+        # Create flux tunnel heatmap - showing temporal coherence by voltage levels
+        if self.flux_tunnels:
+            # Create matrix of temporal coherence by voltage pairs
+            voltage_matrix = np.zeros((self.voltage_levels, self.voltage_levels))
+            predictive_matrix = np.zeros((self.voltage_levels, self.voltage_levels))
+            count_matrix = np.zeros((self.voltage_levels, self.voltage_levels))
+            
+            for ft in self.flux_tunnels:
+                o_v = ft["origin_voltage"] - 1  # 0-indexed
+                c_v = ft["convergence_voltage"] - 1  # 0-indexed
+                
+                if 0 <= o_v < self.voltage_levels and 0 <= c_v < self.voltage_levels:
+                    # Add temporal coherence value
+                    voltage_matrix[o_v, c_v] += ft["temporal_coherence"]
+                    count_matrix[o_v, c_v] += 1
+                    
+                    # Track predictive tunnels separately
+                    if ft["active"] and ft.get("predictive_mode", False):
+                        predictive_matrix[o_v, c_v] += 1
+            
+            # Average the values where we have multiple tunnels
+            for i in range(self.voltage_levels):
+                for j in range(self.voltage_levels):
+                    if count_matrix[i, j] > 0:
+                        voltage_matrix[i, j] /= count_matrix[i, j]
+            
+            # Create labels
+            voltage_labels = [f"V{i+1}" for i in range(self.voltage_levels)]
+            
+            # Create heatmap
+            fig.add_trace(
+                go.Heatmap(
+                    z=voltage_matrix,
+                    x=voltage_labels,
+                    y=voltage_labels,
+                    colorscale='Viridis',
+                    colorbar=dict(title="Coherence"),
+                    name="Flux Tunnel Coherence"
+                ),
+                row=2, col=3
+            )
+            
+            # Add markers for predictive tunnels
+            for i in range(self.voltage_levels):
+                for j in range(self.voltage_levels):
+                    if predictive_matrix[i, j] > 0:
+                        # Add marker to show predictive tunnels
+                        fig.add_annotation(
+                            x=j,
+                            y=i,
+                            text="⚡",  # Lightning bolt for predictive tunnel
+                            showarrow=False,
+                            font=dict(
+                                size=14,
+                                color="yellow"
+                            ),
+                            row=2, col=3
+                        )
+            
+            # Update layout for heatmap
+            fig.update_xaxes(title_text="Convergence Voltage", row=2, col=3)
+            fig.update_yaxes(title_text="Origin Voltage", row=2, col=3)
         
         # Update overall layout
         fig.update_layout(
             title_text="Convergent Multidimensional Fractal Calculus Simulation Results",
-            height=800,
-            width=1200,
+            height=900,
+            width=1400,
             showlegend=True
         )
         
