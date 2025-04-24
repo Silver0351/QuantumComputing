@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Explain the concept of binary digital roots and how they relate to vortex mathematics in our binary standing wave optimization framework.",
+    "expected_topics": [
+      "binary_digital_roots",
+      "vortex_mathematics",
+      "standing_waves"
+    ],
+    "min_mathematical_score": 0.7,
+    "min_theoretical_score": 0.7,
+    "min_notational_score": 0.6
+  },
+  {
+    "question": "How do Tesla nodes (3, 6, 9) influence the optimization of standing waves when analyzing through binary digital representations?",
+    "expected_topics": [
+      "tesla_nodes",
+      "optimization",
+      "binary_representation"
+    ],
+    "min_mathematical_score": 0.75,
+    "min_theoretical_score": 0.8,
+    "min_notational_score": 0.7
+  },
+  {
+    "question": "Compare the 5 different frequency combinations (3:6:9, 3:5:8, 3:5:7, 9:18:27, 3:9:27) and explain why some form more stable standing waves with better binary digital root alignment.",
+    "expected_topics": [
+      "frequency_combinations",
+      "standing_wave_stability",
+      "binary_alignment"
+    ],
+    "min_mathematical_score": 0.8,
+    "min_theoretical_score": 0.7,
+    "min_notational_score": 0.7
+  },
+  {
+    "question": "Discuss how harmonic frequency relationships interact with binary digital root patterns to create optimal resonance in standing waves.",
+    "expected_topics": [
+      "harmonic_frequencies",
+      "resonance",
+      "standing_wave_patterns"
+    ],
+    "min_mathematical_score": 0.75,
+    "min_theoretical_score": 0.75,
+    "min_notational_score": 0.7
+  },
+  {
+    "question": "Explain the mathematical framework behind our optimization score that combines Tesla node alignment, harmonic relationships, binary pattern efficiency, and standing wave node formation.",
+    "expected_topics": [
+      "optimization_metrics",
+      "tesla_alignment",
+      "binary_efficiency"
+    ],
+    "min_mathematical_score": 0.8,
+    "min_theoretical_score": 0.75,
+    "min_notational_score": 0.75
+  }
+]

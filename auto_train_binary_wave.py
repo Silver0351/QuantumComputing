@@ -116,8 +116,8 @@ def run_training_automatically():
         print(f"\nRunning iteration {i+1}/{total_iterations}:")
         print(f"Question: {question_data['question']}")
         
-        # Get response from AI expert
-        response = ai_expert.ask_question(question_data["question"])
+        # Get response from AI expert using the correct method
+        response = ai_expert.generate_response(question_data["question"])
         
         # Evaluate response
         scores = {
