@@ -1001,12 +1001,10 @@ def render_ai_training_tab():
                         with progress_container.container():
                             st.write(f"Running fractal calculus iteration {fractal_iteration_number}...")
                             
-                        # Run the iteration
-                        results = training_runner.run_iteration(
+                        # Run the iteration using the specialized method
+                        results = training_runner.run_fractal_calculus_iteration(
                             fractal_iteration_number, 
-                            progress_container, 
-                            set_name="fractal_calculus",
-                            set_number=7
+                            progress_container
                         )
                         
                         # Display results
@@ -1030,10 +1028,8 @@ def render_ai_training_tab():
                         with progress_all_container.container():
                             st.write("Running all fractal calculus iterations...")
                             
-                        all_results = training_runner.run_all_iterations(
-                            progress_all_container, 
-                            set_name="fractal_calculus",
-                            set_number=7
+                        all_results = training_runner.run_all_fractal_calculus_iterations(
+                            progress_all_container
                         )
                         
                         # Display summary results
