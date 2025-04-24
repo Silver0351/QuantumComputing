@@ -1272,6 +1272,18 @@ def main():
                 st.info("This tab models a neural synapse-inspired system where fractal components 'fire' predictively and create multidimensional convergence points with bidirectional flux tunneling.")
                 st.warning("Note: There was an error loading the Convergent Multidimensional Fractal Calculus component. Please check the logs for details.")
                 
+        # Fractal String Convergence tab
+        elif st.session_state.active_tab == "Fractal String Convergence":
+            try:
+                # Call the render function from fractal_string_convergence_tab
+                render_fractal_string_convergence_tab()
+            except Exception as e:
+                st.warning(f"Fractal String Convergence component error: {str(e)}")
+                # Fallback information if there's an error
+                st.title("🔄 Fractal String Convergence")
+                st.info("This tab demonstrates the weighted string convergence mechanism that preserves fractal boundary conditions and maintains depth proportionality across dimensional transitions.")
+                st.warning("Note: There was an error loading the Fractal String Convergence component. Please check the logs for details.")
+                
         # TOROIDAL LOGIC TEST
         elif st.session_state.active_tab == "Toroidal Logic Test":
             try:
