@@ -358,13 +358,13 @@ def main():
         if st.sidebar.button("🏠 Home", key="nav_home", use_container_width=True):
             st.session_state.active_tab = "Home"
             
-        if st.sidebar.button("🎼 Musical Calculus Systems", key="nav_musical", use_container_width=True,
-                           help="Explore our N·O·D·V·A·R framework"):
-            st.session_state.active_tab = "Musical Calculus Systems"
+        if st.sidebar.button("📊 System Verification", key="nav_verification", use_container_width=True,
+                           help="View mathematical proofs and system validation"):
+            st.session_state.active_tab = "System Verification"
             
-        if st.sidebar.button("📉 Logarithmic Fractal Gradient", key="nav_log", use_container_width=True,
-                           help="Visualize the harmonic gravity gradient system"):
-            st.session_state.active_tab = "Logarithmic Fractal Gradient"
+        if st.sidebar.button("📈 System Metrics Dashboard", key="nav_metrics", use_container_width=True,
+                           help="View comprehensive system performance metrics"):
+            st.session_state.active_tab = "System Metrics Dashboard"
             
         if st.sidebar.button("🤖 AI Expert Assistant", key="nav_ai_expert", use_container_width=True,
                            help="Get expert answers about our system"):
@@ -376,6 +376,14 @@ def main():
             
         st.sidebar.markdown("### Additional Research Areas")
         
+        if st.sidebar.button("🎼 Musical Calculus Systems", key="nav_musical", use_container_width=True,
+                           help="Explore our N·O·D·V·A·R framework"):
+            st.session_state.active_tab = "Musical Calculus Systems"
+            
+        if st.sidebar.button("📉 Logarithmic Fractal Gradient", key="nav_log", use_container_width=True,
+                           help="Visualize the harmonic gravity gradient system"):
+            st.session_state.active_tab = "Logarithmic Fractal Gradient"
+            
         # Collapsible sections for better organization - grouped by category
         with st.sidebar.expander("Quantum Systems", expanded=False):
             if st.sidebar.button("📚 Quantum Tutorial", key="nav_quantum_tutorial", use_container_width=True):
@@ -468,11 +476,7 @@ def main():
             if st.sidebar.button("⚡ ESP32 Unified Implementation", key="nav_esp32", use_container_width=True):
                 st.session_state.active_tab = "ESP32 Unified Implementation"
                 
-            if st.sidebar.button("📊 System Verification", key="nav_verification", use_container_width=True):
-                st.session_state.active_tab = "System Verification"
-                
-            if st.sidebar.button("📈 System Metrics Dashboard", key="nav_metrics", use_container_width=True):
-                st.session_state.active_tab = "System Metrics Dashboard"
+            # System Verification and System Metrics Dashboard are moved to main navigation
                 
         with st.sidebar.expander("Engine & Plasma Systems", expanded=False):
             if st.sidebar.button("🔥 Krebs Engine", key="nav_krebs", use_container_width=True):
