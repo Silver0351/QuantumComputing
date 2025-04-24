@@ -1,0 +1,66 @@
+{
+  "name": "Fractal Cymatic Blending Training",
+  "description": "Training data for the Fractal Cymatic Blending system which merges cymatic wave patterns with fractal structures to create optimized Tesla-aligned resonance patterns.",
+  "examples": [
+    {
+      "id": 1,
+      "question": "Explain how the Fractal Cymatic Blending system creates standing wave patterns that naturally align with Tesla digital roots (3,6,9).",
+      "expected_topics": ["cymatic standing waves", "Tesla digital roots", "fractal boundary conditions", "resonance patterns"],
+      "validation_threshold": 0.7
+    },
+    {
+      "id": 2,
+      "question": "Describe how the logarithmic granularity transition system optimizes Tesla-aligned frequencies for improved standing wave stability.",
+      "expected_topics": ["logarithmic granularity", "Tesla-aligned frequencies", "wave stability", "optimization algorithm"],
+      "validation_threshold": 0.75
+    },
+    {
+      "id": 3,
+      "question": "Explain the mechanism by which custom cymatic-generated fractals increase information density beyond the current maximum.",
+      "expected_topics": ["information density", "fractal packing", "cymatic generation", "compression ratio"],
+      "validation_threshold": 0.7
+    },
+    {
+      "id": 4,
+      "question": "Describe the mathematical relationship between cymatic patterns and their corresponding fractal structures in our system.",
+      "expected_topics": ["pattern mapping", "mathematical transformation", "structural correlation", "dimensional mapping"],
+      "validation_threshold": 0.8
+    },
+    {
+      "id": 5,
+      "question": "Explain how the system analyzes and optimizes different fractal node configurations to naturally align vortex patterns.",
+      "expected_topics": ["node configuration", "vortex pattern alignment", "optimization process", "natural symmetry"],
+      "validation_threshold": 0.7
+    },
+    {
+      "id": 6,
+      "question": "Detail how the sequence convergence alignment works with fractal node structure to preserve dimensional hierarchy.",
+      "expected_topics": ["sequence convergence", "dimensional hierarchy", "fractal node structure", "preservation mechanism"],
+      "validation_threshold": 0.75
+    },
+    {
+      "id": 7,
+      "question": "Explain how the system implements the weighted string convergence approach with the formula: convergence_value = (dim1 * string1_value + dim2 * string2_value) / (dim1 + dim2).",
+      "expected_topics": ["weighted convergence", "dimensional weighting", "mathematical implementation", "value calculation"],
+      "validation_threshold": 0.8
+    },
+    {
+      "id": 8,
+      "question": "Describe how the Fractal Cymatic Blending system integrates with other components like Fractal String Convergence to create a unified framework.",
+      "expected_topics": ["system integration", "component interaction", "unified framework", "cross-functional capabilities"],
+      "validation_threshold": 0.7
+    },
+    {
+      "id": 9,
+      "question": "Explain the process of generating custom fractals directly from cymatic patterns aligned with Tesla principles.",
+      "expected_topics": ["fractal generation", "cymatic pattern source", "Tesla alignment", "generative process"],
+      "validation_threshold": 0.75
+    },
+    {
+      "id": 10,
+      "question": "Detail how the system visualizes the relationship between cymatic patterns and their corresponding fractal structures.",
+      "expected_topics": ["visualization techniques", "pattern-structure relationship", "visual mapping", "interactive display"],
+      "validation_threshold": 0.7
+    }
+  ]
+}

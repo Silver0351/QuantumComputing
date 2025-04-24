@@ -30,6 +30,7 @@ from components.ai_training_iterations import (
 # New training sets
 FRACTAL_STRING_TRAINING_FILE = "training_data/fractal_string_convergence_training.json"
 SEQUENTIAL_DEV_TRAINING_FILE = "training_data/system_sequential_development_training.json"
+FRACTAL_CYMATIC_TRAINING_FILE = "training_data/fractal_cymatic_blending_training.json"
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -79,6 +80,7 @@ def render_ai_training_tab():
         - **Fractal Calculus Training**: Training iterations for the Convergent Multidimensional Fractal Calculus framework
         - **Fractal String Convergence**: Training for the Fractal String Convergence system with dimensional weighting
         - **System Sequential Development**: Training on the sequential development process of our system components
+        - **Fractal Cymatic Blending**: Training for the Fractal Cymatic Blending system integrating cymatic patterns with fractal structures
         
         Previously completed training sets (archived):
         - Standard Set (20/20 iterations)
@@ -140,14 +142,15 @@ def render_ai_training_tab():
         st.subheader("Run Training Iterations")
         
         # Create sub-tabs for different training sets - only show the newest ones
-        train_tab7, train_tab8, train_tab9 = st.tabs([
+        train_tab7, train_tab8, train_tab9, train_tab10 = st.tabs([
             "Fractal Calculus Training",
             "Fractal String Convergence",
-            "System Sequential Development"
+            "System Sequential Development",
+            "Fractal Cymatic Blending"
         ])
         
-        # Standard Training tab
-        with train_tab1:
+        # Fractal Calculus Training tab
+        with train_tab7:
             st.markdown("### Standard Training Set")
             st.info("This set contains 20 iterations covering the core framework concepts.")
             
