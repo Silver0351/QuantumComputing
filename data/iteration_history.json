@@ -1,0 +1,681 @@
+[
+  {
+    "iteration_number": 1,
+    "set_number": 7,
+    "timestamp": 1745475805.4923208,
+    "completion_time": "2025-04-24 06:23:25",
+    "questions_total": 5,
+    "questions_processed": 5,
+    "questions_passed": 3,
+    "question_results": [
+      {
+        "question": "Analyze how metaphor and simile can be used to explain complex technical concepts in a more accessible way. Provide examples in the context of quantum computing.",
+        "expected_topics": [
+          "metaphor",
+          "simile",
+          "technical_communication",
+          "accessibility"
+        ],
+        "actual_topics": [
+          "quantum_concepts"
+        ],
+        "min_mathematical_score": 0.6,
+        "min_theoretical_score": 0.8,
+        "min_notational_score": 0.7,
+        "mathematical_score": 0.6976120901322704,
+        "theoretical_score": 0.8105916410001442,
+        "notational_score": 0.7292067521346101,
+        "overall_score": 0.74,
+        "passed": true,
+        "interaction_id": "b6697d79f80e",
+        "question_summary": "Analyze how metaphor and simile can be u..."
+      },
+      {
+        "question": "Explain how narrative structure can be applied to technical documentation to enhance understanding and retention. What elements of storytelling are most effective?",
+        "expected_topics": [
+          "narrative_structure",
+          "technical_documentation",
+          "knowledge_retention"
+        ],
+        "actual_topics": [
+          "mathematical_concepts",
+          "tesla_patterns",
+          "nodvar_framework"
+        ],
+        "min_mathematical_score": 0.5,
+        "min_theoretical_score": 0.8,
+        "min_notational_score": 0.7,
+        "mathematical_score": 0.8464435960652376,
+        "theoretical_score": 0.7706393064323331,
+        "notational_score": 0.8362899280536437,
+        "overall_score": 0.82,
+        "passed": false,
+        "interaction_id": "68331da85966",
+        "question_summary": "Explain how narrative structure can be a..."
+      },
+      {
+        "question": "How can rhetorical devices such as anaphora, chiasmus, and parallelism strengthen persuasive technical communication?",
+        "expected_topics": [
+          "rhetorical_devices",
+          "persuasive_writing",
+          "technical_communication"
+        ],
+        "actual_topics": [
+          "mathematical_concepts",
+          "tesla_patterns",
+          "nodvar_framework"
+        ],
+        "min_mathematical_score": 0.6,
+        "min_theoretical_score": 0.8,
+        "min_notational_score": 0.8,
+        "mathematical_score": 0.82555227784943,
+        "theoretical_score": 0.7537589414076268,
+        "notational_score": 0.8434812350715726,
+        "overall_score": 0.81,
+        "passed": false,
+        "interaction_id": "e49fc400aaef",
+        "question_summary": "How can rhetorical devices such as anaph..."
+      },
+      {
+        "question": "Discuss the use of imagery and sensory language to make abstract concepts more concrete. How might this apply to explaining quantum mechanics?",
+        "expected_topics": [
+          "imagery",
+          "sensory_language",
+          "abstract_concepts",
+          "quantum_mechanics"
+        ],
+        "actual_topics": [
+          "quantum_concepts"
+        ],
+        "min_mathematical_score": 0.7,
+        "min_theoretical_score": 0.8,
+        "min_notational_score": 0.7,
+        "mathematical_score": 0.7416314805668862,
+        "theoretical_score": 0.8580469649504308,
+        "notational_score": 0.7027616751359754,
+        "overall_score": 0.76,
+        "passed": true,
+        "interaction_id": "a7eb60ec82ce",
+        "question_summary": "Discuss the use of imagery and sensory l..."
+      },
+      {
+        "question": "Analyze the effectiveness of different poetic forms (sonnet, haiku, etc.) for communicating scientific principles. What structural elements make certain forms more suitable?",
+        "expected_topics": [
+          "poetic_forms",
+          "scientific_communication",
+          "structural_elements"
+        ],
+        "actual_topics": [
+          "mathematical_concepts",
+          "tesla_patterns",
+          "nodvar_framework"
+        ],
+        "min_mathematical_score": 0.6,
+        "min_theoretical_score": 0.7,
+        "min_notational_score": 0.8,
+        "mathematical_score": 0.8726825634627843,
+        "theoretical_score": 0.7370588637138857,
+        "notational_score": 0.859573837412869,
+        "overall_score": 0.83,
+        "passed": true,
+        "interaction_id": "f9713d4193bc",
+        "question_summary": "Analyze the effectiveness of different p..."
+      }
+    ],
+    "type": "linguistic",
+    "checkpoint_id": "2946188390fa",
+    "success": true,
+    "pass_rate": 0.6,
+    "avg_mathematical_score": 0.7967844016153216,
+    "avg_theoretical_score": 0.7860191435008842,
+    "avg_notational_score": 0.7942626855617341
+  },
+  {
+    "iteration_number": 2,
+    "set_number": 7,
+    "timestamp": 1745475859.0121713,
+    "completion_time": "2025-04-24 06:24:19",
+    "questions_total": 5,
+    "questions_processed": 5,
+    "questions_passed": 0,
+    "question_results": [
+      {
+        "question": "How should writing style adapt based on audience expertise levels (novice, intermediate, expert)? Provide examples for explaining neural networks.",
+        "expected_topics": [
+          "audience_adaptation",
+          "expertise_levels",
+          "neural_networks",
+          "communication_strategies"
+        ],
+        "actual_topics": [
+          "mathematical_concepts",
+          "tesla_patterns",
+          "nodvar_framework"
+        ],
+        "min_mathematical_score": 0.7,
+        "min_theoretical_score": 0.8,
+        "min_notational_score": 0.7,
+        "mathematical_score": 0.8289601326080368,
+        "theoretical_score": 0.7289137696788678,
+        "notational_score": 0.882774646105759,
+        "overall_score": 0.82,
+        "passed": false,
+        "interaction_id": "b72bd6613b0e",
+        "question_summary": "How should writing style adapt based on ..."
+      },
+      {
+        "question": "Analyze the differences in writing approaches for academic papers, technical documentation, and popular science articles. When is each most appropriate?",
+        "expected_topics": [
+          "genre_differences",
+          "writing_approaches",
+          "audience_targeting"
+        ],
+        "actual_topics": [
+          "mathematical_concepts",
+          "tesla_patterns",
+          "nodvar_framework"
+        ],
+        "min_mathematical_score": 0.6,
+        "min_theoretical_score": 0.8,
+        "min_notational_score": 0.7,
+        "mathematical_score": 0.8011449242281892,
+        "theoretical_score": 0.6845695807649457,
+        "notational_score": 0.893806205060186,
+        "overall_score": 0.79,
+        "passed": false,
+        "interaction_id": "8e76003a3458",
+        "question_summary": "Analyze the differences in writing appro..."
+      },
+      {
+        "question": "Explain how cultural context influences technical communication. How should writing adapt for global audiences with different cultural backgrounds?",
+        "expected_topics": [
+          "cultural_context",
+          "global_communication",
+          "adaptation_strategies"
+        ],
+        "actual_topics": [
+          "mathematical_concepts",
+          "tesla_patterns",
+          "nodvar_framework"
+        ],
+        "min_mathematical_score": 0.5,
+        "min_theoretical_score": 0.8,
+        "min_notational_score": 0.7,
+        "mathematical_score": 0.8280339900225592,
+        "theoretical_score": 0.688006344559718,
+        "notational_score": 0.871761293859449,
+        "overall_score": 0.8,
+        "passed": false,
+        "interaction_id": "abac2f7fc783",
+        "question_summary": "Explain how cultural context influences ..."
+      },
+      {
+        "question": "Discuss the concept of 'tone' in technical writing. When is a formal vs. conversational tone more effective, and how does this change by medium?",
+        "expected_topics": [
+          "tone",
+          "formality",
+          "medium_adaptation",
+          "effectiveness"
+        ],
+        "actual_topics": [
+          "mathematical_concepts",
+          "tesla_patterns",
+          "nodvar_framework"
+        ],
+        "min_mathematical_score": 0.5,
+        "min_theoretical_score": 0.8,
+        "min_notational_score": 0.7,
+        "mathematical_score": 0.7962904059655084,
+        "theoretical_score": 0.681291522961411,
+        "notational_score": 0.8802683371400537,
+        "overall_score": 0.79,
+        "passed": false,
+        "interaction_id": "aa1411443c94",
+        "question_summary": "Discuss the concept of 'tone' in technic..."
+      },
+      {
+        "question": "How can temporal framing (past achievements, present capabilities, future possibilities) enhance technical narratives about emerging technologies?",
+        "expected_topics": [
+          "temporal_framing",
+          "narrative_techniques",
+          "emerging_technologies"
+        ],
+        "actual_topics": [
+          "mathematical_concepts",
+          "tesla_patterns",
+          "nodvar_framework"
+        ],
+        "min_mathematical_score": 0.6,
+        "min_theoretical_score": 0.8,
+        "min_notational_score": 0.7,
+        "mathematical_score": 0.8195327094746836,
+        "theoretical_score": 0.7089213161738376,
+        "notational_score": 0.8120984399328445,
+        "overall_score": 0.78,
+        "passed": false,
+        "interaction_id": "686caa0b89f6",
+        "question_summary": "How can temporal framing (past achieveme..."
+      }
+    ],
+    "type": "linguistic",
+    "checkpoint_id": "9ea086e967be",
+    "success": true,
+    "pass_rate": 0.0,
+    "avg_mathematical_score": 0.8147924324597954,
+    "avg_theoretical_score": 0.698340506827756,
+    "avg_notational_score": 0.8681417844196584
+  },
+  {
+    "iteration_number": 3,
+    "set_number": 7,
+    "timestamp": 1745475908.9390776,
+    "completion_time": "2025-04-24 06:25:08",
+    "questions_total": 5,
+    "questions_processed": 5,
+    "questions_passed": 2,
+    "question_results": [
+      {
+        "question": "Analyze common patterns of grammatical errors in technical writing and strategies to avoid them while maintaining readability.",
+        "expected_topics": [
+          "grammatical_errors",
+          "error_prevention",
+          "technical_writing",
+          "readability"
+        ],
+        "actual_topics": [
+          "mathematical_concepts",
+          "tesla_patterns",
+          "nodvar_framework"
+        ],
+        "min_mathematical_score": 0.5,
+        "min_theoretical_score": 0.8,
+        "min_notational_score": 0.8,
+        "mathematical_score": 0.8288202145666136,
+        "theoretical_score": 0.7635424889144636,
+        "notational_score": 0.8258181032426017,
+        "overall_score": 0.81,
+        "passed": false,
+        "interaction_id": "e26d2522bcb4",
+        "question_summary": "Analyze common patterns of grammatical e..."
+      },
+      {
+        "question": "Explain the importance of precision in technical language. How can writers balance precision with accessibility?",
+        "expected_topics": [
+          "linguistic_precision",
+          "technical_language",
+          "accessibility_balance"
+        ],
+        "actual_topics": [
+          "mathematical_concepts",
+          "tesla_patterns",
+          "nodvar_framework"
+        ],
+        "min_mathematical_score": 0.7,
+        "min_theoretical_score": 0.8,
+        "min_notational_score": 0.8,
+        "mathematical_score": 0.8360011728354461,
+        "theoretical_score": 0.7730125175564105,
+        "notational_score": 0.8608835303305974,
+        "overall_score": 0.82,
+        "passed": false,
+        "interaction_id": "20e041b176f9",
+        "question_summary": "Explain the importance of precision in t..."
+      },
+      {
+        "question": "Discuss strategies for eliminating ambiguity in technical explanations while maintaining natural language flow.",
+        "expected_topics": [
+          "ambiguity_elimination",
+          "clarity",
+          "natural_language",
+          "technical_explanation"
+        ],
+        "actual_topics": [
+          "mathematical_concepts",
+          "tesla_patterns",
+          "nodvar_framework"
+        ],
+        "min_mathematical_score": 0.6,
+        "min_theoretical_score": 0.8,
+        "min_notational_score": 0.8,
+        "mathematical_score": 0.8477802986453583,
+        "theoretical_score": 0.767162690625866,
+        "notational_score": 0.8507060367134195,
+        "overall_score": 0.82,
+        "passed": false,
+        "interaction_id": "63919998bb8e",
+        "question_summary": "Discuss strategies for eliminating ambig..."
+      },
+      {
+        "question": "How does proper citation and attribution improve the credibility of technical content? What citation styles are preferred in different contexts?",
+        "expected_topics": [
+          "citation",
+          "attribution",
+          "credibility",
+          "style_conventions"
+        ],
+        "actual_topics": [
+          "mathematical_concepts",
+          "tesla_patterns",
+          "nodvar_framework"
+        ],
+        "min_mathematical_score": 0.5,
+        "min_theoretical_score": 0.7,
+        "min_notational_score": 0.8,
+        "mathematical_score": 0.8046796546833684,
+        "theoretical_score": 0.7712696434555759,
+        "notational_score": 0.8733447052046868,
+        "overall_score": 0.82,
+        "passed": true,
+        "interaction_id": "14f5e160ebaa",
+        "question_summary": "How does proper citation and attribution..."
+      },
+      {
+        "question": "Analyze the role of technical editors in ensuring error-free communication. What systematic processes can writers implement to improve accuracy?",
+        "expected_topics": [
+          "technical_editing",
+          "quality_assurance",
+          "systematic_review",
+          "accuracy"
+        ],
+        "actual_topics": [
+          "mathematical_concepts",
+          "tesla_patterns",
+          "nodvar_framework"
+        ],
+        "min_mathematical_score": 0.5,
+        "min_theoretical_score": 0.7,
+        "min_notational_score": 0.8,
+        "mathematical_score": 0.8265360127292183,
+        "theoretical_score": 0.7440157980865814,
+        "notational_score": 0.8597907099745965,
+        "overall_score": 0.81,
+        "passed": true,
+        "interaction_id": "12faaa6474f4",
+        "question_summary": "Analyze the role of technical editors in..."
+      }
+    ],
+    "type": "linguistic",
+    "checkpoint_id": "54f85575babc",
+    "success": true,
+    "pass_rate": 0.4,
+    "avg_mathematical_score": 0.828763470692001,
+    "avg_theoretical_score": 0.7638006277277796,
+    "avg_notational_score": 0.8541086170931804
+  },
+  {
+    "iteration_number": 4,
+    "set_number": 7,
+    "timestamp": 1745475959.9004006,
+    "completion_time": "2025-04-24 06:25:59",
+    "questions_total": 5,
+    "questions_processed": 5,
+    "questions_passed": 2,
+    "question_results": [
+      {
+        "question": "Explain how written content can be effectively integrated with visual elements (diagrams, charts, etc.) to enhance understanding of complex systems.",
+        "expected_topics": [
+          "multimodal_integration",
+          "visual_elements",
+          "complex_systems",
+          "enhanced_understanding"
+        ],
+        "actual_topics": [
+          "mathematical_concepts",
+          "tesla_patterns",
+          "nodvar_framework"
+        ],
+        "min_mathematical_score": 0.7,
+        "min_theoretical_score": 0.8,
+        "min_notational_score": 0.7,
+        "mathematical_score": 0.862987922961129,
+        "theoretical_score": 0.7756218610370234,
+        "notational_score": 0.8291898406329213,
+        "overall_score": 0.83,
+        "passed": false,
+        "interaction_id": "76067b795811",
+        "question_summary": "Explain how written content can be effec..."
+      },
+      {
+        "question": "Discuss principles for writing effective captions and annotations for technical visuals. How do these differ from main body text?",
+        "expected_topics": [
+          "caption_writing",
+          "annotations",
+          "technical_visuals",
+          "stylistic_differences"
+        ],
+        "actual_topics": [
+          "mathematical_concepts",
+          "tesla_patterns",
+          "nodvar_framework"
+        ],
+        "min_mathematical_score": 0.6,
+        "min_theoretical_score": 0.7,
+        "min_notational_score": 0.8,
+        "mathematical_score": 0.8713191500326942,
+        "theoretical_score": 0.7489115149381866,
+        "notational_score": 0.8970700784117309,
+        "overall_score": 0.84,
+        "passed": true,
+        "interaction_id": "65341844e950",
+        "question_summary": "Discuss principles for writing effective..."
+      },
+      {
+        "question": "How can narrative and instructional elements be combined in technical tutorials to improve learning outcomes?",
+        "expected_topics": [
+          "technical_tutorials",
+          "instructional_design",
+          "narrative_elements",
+          "learning_outcomes"
+        ],
+        "actual_topics": [
+          "mathematical_concepts",
+          "tesla_patterns",
+          "nodvar_framework"
+        ],
+        "min_mathematical_score": 0.6,
+        "min_theoretical_score": 0.8,
+        "min_notational_score": 0.7,
+        "mathematical_score": 0.7874548928371932,
+        "theoretical_score": 0.7436800584898895,
+        "notational_score": 0.8674924670600058,
+        "overall_score": 0.8,
+        "passed": false,
+        "interaction_id": "fe0a89a9b3ca",
+        "question_summary": "How can narrative and instructional elem..."
+      },
+      {
+        "question": "Analyze the relationship between written descriptions and code examples in programming documentation. What makes this combination most effective?",
+        "expected_topics": [
+          "programming_documentation",
+          "code_examples",
+          "written_descriptions",
+          "instructional_effectiveness"
+        ],
+        "actual_topics": [
+          "mathematical_concepts",
+          "tesla_patterns",
+          "nodvar_framework"
+        ],
+        "min_mathematical_score": 0.7,
+        "min_theoretical_score": 0.7,
+        "min_notational_score": 0.8,
+        "mathematical_score": 0.870383607574767,
+        "theoretical_score": 0.7595530474784573,
+        "notational_score": 0.805953230935583,
+        "overall_score": 0.82,
+        "passed": true,
+        "interaction_id": "155881a29822",
+        "question_summary": "Analyze the relationship between written..."
+      },
+      {
+        "question": "Discuss strategies for maintaining consistency between written explanations and interactive demonstrations in technical presentations.",
+        "expected_topics": [
+          "consistency",
+          "interactive_demonstrations",
+          "technical_presentations",
+          "audience_comprehension"
+        ],
+        "actual_topics": [
+          "mathematical_concepts",
+          "tesla_patterns",
+          "nodvar_framework"
+        ],
+        "min_mathematical_score": 0.6,
+        "min_theoretical_score": 0.8,
+        "min_notational_score": 0.7,
+        "mathematical_score": 0.8348897660531996,
+        "theoretical_score": 0.7513892481459019,
+        "notational_score": 0.8032758327865409,
+        "overall_score": 0.8,
+        "passed": false,
+        "interaction_id": "54ff82831d2b",
+        "question_summary": "Discuss strategies for maintaining consi..."
+      }
+    ],
+    "type": "linguistic",
+    "checkpoint_id": "f696adf5965c",
+    "success": true,
+    "pass_rate": 0.4,
+    "avg_mathematical_score": 0.8454070678917966,
+    "avg_theoretical_score": 0.7558311460178917,
+    "avg_notational_score": 0.8405962899653565
+  },
+  {
+    "iteration_number": 5,
+    "set_number": 7,
+    "timestamp": 1745476021.2193303,
+    "completion_time": "2025-04-24 06:27:01",
+    "questions_total": 5,
+    "questions_processed": 5,
+    "questions_passed": 0,
+    "question_results": [
+      {
+        "question": "Analyze the use of analogies and extended metaphors to explain emergent properties in complex systems. What makes an analogy effective vs. misleading?",
+        "expected_topics": [
+          "analogies",
+          "extended_metaphors",
+          "emergent_properties",
+          "complex_systems"
+        ],
+        "actual_topics": [
+          "mathematical_concepts",
+          "tesla_patterns",
+          "nodvar_framework"
+        ],
+        "min_mathematical_score": 0.7,
+        "min_theoretical_score": 0.8,
+        "min_notational_score": 0.7,
+        "mathematical_score": 0.860542303629987,
+        "theoretical_score": 0.7367954882432133,
+        "notational_score": 0.8487293126546768,
+        "overall_score": 0.82,
+        "passed": false,
+        "interaction_id": "a5eba0e9c62c",
+        "question_summary": "Analyze the use of analogies and extende..."
+      },
+      {
+        "question": "How can the principle of 'progressive disclosure' be applied to technical writing to accommodate readers of different expertise levels?",
+        "expected_topics": [
+          "progressive_disclosure",
+          "information_layering",
+          "expertise_accommodation",
+          "technical_writing"
+        ],
+        "actual_topics": [
+          "mathematical_concepts",
+          "tesla_patterns",
+          "nodvar_framework"
+        ],
+        "min_mathematical_score": 0.6,
+        "min_theoretical_score": 0.8,
+        "min_notational_score": 0.7,
+        "mathematical_score": 0.8634058057028808,
+        "theoretical_score": 0.6854743857911387,
+        "notational_score": 0.8570197190006338,
+        "overall_score": 0.81,
+        "passed": false,
+        "interaction_id": "aa88117d2f80",
+        "question_summary": "How can the principle of 'progressive di..."
+      },
+      {
+        "question": "Discuss the role of counterarguments and qualification in strengthening technical explanations and building reader trust.",
+        "expected_topics": [
+          "counterarguments",
+          "qualification",
+          "epistemic_humility",
+          "reader_trust"
+        ],
+        "actual_topics": [
+          "mathematical_concepts",
+          "tesla_patterns",
+          "nodvar_framework"
+        ],
+        "min_mathematical_score": 0.6,
+        "min_theoretical_score": 0.8,
+        "min_notational_score": 0.7,
+        "mathematical_score": 0.8687459020370893,
+        "theoretical_score": 0.7032459546958489,
+        "notational_score": 0.8781267812309215,
+        "overall_score": 0.82,
+        "passed": false,
+        "interaction_id": "f6f681ccb9ae",
+        "question_summary": "Discuss the role of counterarguments and..."
+      },
+      {
+        "question": "Explain how classical rhetorical structures (exordium, narratio, etc.) can be adapted for modern technical communication.",
+        "expected_topics": [
+          "classical_rhetoric",
+          "rhetorical_structure",
+          "technical_communication",
+          "adaptation"
+        ],
+        "actual_topics": [
+          "mathematical_concepts",
+          "tesla_patterns",
+          "nodvar_framework"
+        ],
+        "min_mathematical_score": 0.6,
+        "min_theoretical_score": 0.8,
+        "min_notational_score": 0.8,
+        "mathematical_score": 0.8613170883087556,
+        "theoretical_score": 0.7711167198830144,
+        "notational_score": 0.860737300299024,
+        "overall_score": 0.83,
+        "passed": false,
+        "interaction_id": "d04304cd51e6",
+        "question_summary": "Explain how classical rhetorical structu..."
+      },
+      {
+        "question": "Analyze the effectiveness of different organizational patterns (problem-solution, comparative, chronological, etc.) for various types of technical content.",
+        "expected_topics": [
+          "organizational_patterns",
+          "content_structure",
+          "information_architecture",
+          "effectiveness"
+        ],
+        "actual_topics": [
+          "mathematical_concepts",
+          "tesla_patterns",
+          "nodvar_framework"
+        ],
+        "min_mathematical_score": 0.6,
+        "min_theoretical_score": 0.8,
+        "min_notational_score": 0.7,
+        "mathematical_score": 0.8756110909330355,
+        "theoretical_score": 0.7159696514876116,
+        "notational_score": 0.8174330760848577,
+        "overall_score": 0.81,
+        "passed": false,
+        "interaction_id": "7160320326cc",
+        "question_summary": "Analyze the effectiveness of different o..."
+      }
+    ],
+    "type": "linguistic",
+    "checkpoint_id": "889719341c12",
+    "success": true,
+    "pass_rate": 0.0,
+    "avg_mathematical_score": 0.8659244381223496,
+    "avg_theoretical_score": 0.7225204400201655,
+    "avg_notational_score": 0.8524092378540228
+  }
+]

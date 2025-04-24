@@ -18,6 +18,13 @@ from datetime import datetime
 # Note: X.AI uses the OpenAI client with a different base URL
 from openai import OpenAI
 
+# Import our linguistic enhancement module
+try:
+    from components.linguistic_enhancement import get_linguistic_enhancer
+    LINGUISTIC_ENHANCEMENT_AVAILABLE = True
+except ImportError:
+    LINGUISTIC_ENHANCEMENT_AVAILABLE = False
+
 # AI Knowledge Base - Core concepts and relationships
 AI_KNOWLEDGE_BASE = {
     "tesla_patterns": {
@@ -346,7 +353,8 @@ class AIExpertSystem:
     def generate_response(self, question, creativity_level=None, adaptation_guidance=None):
         """
         Generate a comprehensive response to a user question with controlled creativity
-        and adaptation based on session learning
+        and adaptation based on session learning. Also applies linguistic enhancement
+        to improve response quality.
         
         Args:
             question: User's question as string
@@ -354,7 +362,7 @@ class AIExpertSystem:
             adaptation_guidance: Optional guidance from session learning to adapt the response
             
         Returns:
-            response: Generated AI response
+            response: Generated AI response with linguistic enhancement applied
             metadata: Dictionary of metadata about the response
         """
         # Use provided creativity level or instance default
@@ -374,32 +382,95 @@ class AIExpertSystem:
                 if topic not in topics:
                     topics.append(topic)
         
+        # Generate base response from APIs
+        response_text = None
+        response_metadata = None
+        
         # First, try to use X.AI/Grok API if available
         if self.xai_client:
             try:
-                response, metadata = self._generate_with_xai(question, topics, creativity, adaptation_guidance)
-                return response, metadata
+                response_text, response_metadata = self._generate_with_xai(question, topics, creativity, adaptation_guidance)
             except Exception as e:
                 print(f"Error using X.AI API: {e}")
                 # Fall back to other methods
         
-        # Next, try OpenAI API if available
-        if self.openai_client:
+        # Next, try OpenAI API if available and we don't have a response yet
+        if self.openai_client and response_text is None:
             try:
-                response, metadata = self._generate_with_openai(question, topics, creativity, adaptation_guidance)
-                return response, metadata
+                response_text, response_metadata = self._generate_with_openai(question, topics, creativity, adaptation_guidance)
             except Exception as e:
                 print(f"Error using OpenAI API: {e}")
                 # Fall back to other methods
                 
-        # Next, try Anthropic API if available  
-        if self.anthropic_client:
+        # Next, try Anthropic API if available and we don't have a response yet
+        if self.anthropic_client and response_text is None:
             try:
-                response, metadata = self._generate_with_anthropic(question, topics, creativity, adaptation_guidance)
-                return response, metadata
+                response_text, response_metadata = self._generate_with_anthropic(question, topics, creativity, adaptation_guidance)
             except Exception as e:
                 print(f"Error using Anthropic API: {e}")
                 # Fall back to template method
+        
+        # If we have a response, apply linguistic enhancement if available
+        if response_text and LINGUISTIC_ENHANCEMENT_AVAILABLE:
+            try:
+                # Get the linguistic enhancer
+                enhancer = get_linguistic_enhancer()
+                
+                # Determine the enhancement level based on creativity and question type
+                enhancement_level = "minimal"  # Default to minimal enhancement
+                if creativity > 0.6:
+                    enhancement_level = "expressive"
+                elif creativity > 0.3:
+                    enhancement_level = "standard"
+                
+                # Determine the domain from the topics
+                domain = "general"
+                technical_topics = ["quantum_", "mathematics", "algorithm", "code", "programming"]
+                creative_topics = ["music", "creative", "art", "design", "composition"]
+                
+                if any(tech in topic.lower() for tech in technical_topics for topic in topics):
+                    domain = "technical"
+                elif any(creative in topic.lower() for creative in creative_topics for topic in topics):
+                    domain = "creative"
+                
+                # Determine the purpose from the question
+                purpose = "inform"  # Default purpose
+                if "how" in question.lower() or "steps" in question.lower():
+                    purpose = "instruct"
+                elif "explain" in question.lower() or "describe" in question.lower():
+                    purpose = "explain"
+                elif "compare" in question.lower() or "better" in question.lower():
+                    purpose = "persuade"
+                
+                # Create context for enhancement
+                enhancement_context = {
+                    "domain": domain,
+                    "audience": "general",  # Default audience
+                    "purpose": purpose,
+                    "enhancement_level": enhancement_level,
+                }
+                
+                # Apply linguistic enhancement
+                enhanced_response = enhancer.enhance_response(response_text, enhancement_context)
+                
+                # Update metadata
+                if response_metadata:
+                    response_metadata["linguistic_enhancement"] = {
+                        "applied": True,
+                        "level": enhancement_level,
+                        "domain": domain,
+                        "purpose": purpose
+                    }
+                
+                # Return the enhanced response
+                return enhanced_response, response_metadata
+            except Exception as e:
+                print(f"Error applying linguistic enhancement: {e}")
+                # Fall back to the original response if enhancement fails
+        
+        # If we have a response from API, return it even without enhancement
+        if response_text is not None and response_metadata is not None:
+            return response_text, response_metadata
                 
         # Fall back to template-based approach if APIs aren't available or fail
         use_unique_response = creativity > 0.95 and random.random() < 0.7
