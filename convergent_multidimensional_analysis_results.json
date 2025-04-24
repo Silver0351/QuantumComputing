@@ -68,11 +68,11 @@
   "dimension_analysis": [
     {
       "dimensions": 1,
-      "overall_score": 0.6594598329494917,
-      "stability": 0.6869038290929828,
+      "overall_score": 0.6699300015728369,
+      "stability": 0.7264342950764917,
       "convergence": 1.0,
-      "alignment": 0.4098021571077373,
-      "inverse_convergence": 0.6883685786723784
+      "alignment": 0.4111913880301764,
+      "inverse_convergence": 0.6952066375078466
     },
     {
       "dimensions": 2,
@@ -92,21 +92,32 @@
     },
     {
       "dimensions": 4,
-      "overall_score": 0.6793942094587251,
-      "stability": 0.7188891983835535,
+      "overall_score": 0.6718434943471423,
+      "stability": 0.7278279765460818,
       "convergence": 1.0,
-      "alignment": 0.46585994939217334,
-      "inverse_convergence": 0.6674941954209888
+      "alignment": 0.4639879804386442,
+      "inverse_convergence": 0.6461152573629767
     },
     {
       "dimensions": 5,
-      "overall_score": 0.6882813718201928,
-      "stability": 0.7381535834974297,
+      "overall_score": 0.677944569658366,
+      "stability": 0.7079312582979107,
       "convergence": 1.0,
-      "alignment": 0.4681345419951575,
-      "inverse_convergence": 0.6629315153693927
+      "alignment": 0.4675155228919083,
+      "inverse_convergence": 0.6660448406478819
     }
   ],
+  "optimized_config": {
+    "dimensions": 5,
+    "voltage_levels": 2,
+    "fractal_depth": 5,
+    "expected_score": 0.677944569658366,
+    "key_metrics": {
+      "stability": 0.7079312582979107,
+      "convergence": 1.0,
+      "temporal_coherence": 0.08131452556512249
+    }
+  },
   "performance": {
     "stability": 0.3798066777262491,
     "convergence": 0.4,
