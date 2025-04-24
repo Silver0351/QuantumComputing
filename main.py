@@ -1255,7 +1255,7 @@ def main():
                 st.title("🌊 Binary Standing Wave Optimization")
                 st.info("This tab simulates and analyzes standing waves through binary digital root representations with vortex mathematics principles.")
                 st.warning("Note: There was an error loading the Binary Standing Wave Optimization component. Please check the logs for details.")
-        
+                
         # Convergent Multidimensional Fractal Calculus tab
         elif st.session_state.active_tab == "Convergent Multidimensional Fractal Calculus":
             try:
