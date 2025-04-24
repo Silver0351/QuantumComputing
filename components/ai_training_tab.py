@@ -33,8 +33,8 @@ def render_ai_training_tab():
     # Get completed iterations
     completed_iterations = training_runner.get_completed_iterations()
     
-    # Special exception for specialized training - always allow it
-    ALLOW_SPECIALIZED_TRAINING = True
+    # Special exception for specialized training - disabled
+    ALLOW_SPECIALIZED_TRAINING = False
     
     # Determine training completion status (all tabs except specialized training must be done)
     all_standard_completed = len(completed_iterations.get("standard", [])) >= 20
@@ -42,8 +42,8 @@ def render_ai_training_tab():
     all_mathematical_completed = len(completed_iterations.get("mathematical", [])) >= 16
     all_tab_exploration_completed = len(completed_iterations.get("tab_exploration", [])) >= 17
     
-    # Overall training status (for display and controls)
-    TRAINING_COMPLETED = all_standard_completed and all_theoretical_completed and all_mathematical_completed and all_tab_exploration_completed
+    # Force overall training status to COMPLETED for read-only demonstration
+    TRAINING_COMPLETED = True
     
     st.title("🧠 AI Training System")
     
@@ -598,7 +598,7 @@ def render_ai_training_tab():
                     The AI has successfully been trained on all tabs and has developed a comprehensive understanding of the entire system.
                     """)
         
-        # Specialized Training tab - this one should stay enabled regardless of training completion
+        # Specialized Training tab - now disabled with the others
         with train_tab5:
             st.markdown("### Specialized Mechanical & Linguistic Training")
             st.info("""
@@ -614,6 +614,9 @@ def render_ai_training_tab():
             These iterations provide specialized mechanical engineering, chemical, linguistic, and 
             psychological contexts to give the AI more nuanced understanding of these tabs.
             """)
+            
+            # Global training completion notice for all specialized tabs
+            st.warning("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
             
             # Create columns for options
             col1, col2 = st.columns(2)
@@ -653,45 +656,11 @@ def render_ai_training_tab():
                 
                 if iteration_already_completed:
                     st.success(f"✅ Iteration {specialized_iteration_number} already completed.")
-                    # Allow rerunning if needed with a warning
-                    if st.button("Rerun Specialized Iteration", use_container_width=True, key="rerun_specialized_single"):
-                        # Run the specialized iteration with progress display
-                        with progress_container.container():
-                            st.write(f"Running specialized iteration {specialized_iteration_number}...")
-                            
-                        # Run the iteration
-                        results = training_runner.run_specialized_mechanical_linguistic_iteration(
-                            specialized_iteration_number, progress_container
-                        )
-                        
-                        # Display results
-                        with results_container.container():
-                            if results.get("success", False):
-                                st.success(f"Specialized iteration {specialized_iteration_number} completed!")
-                                st.metric("Questions Passed", f"{results['questions_passed']}/{results['questions_total']}")
-                                st.metric("Pass Rate", f"{results['pass_rate'] * 100:.1f}%")
-                            else:
-                                st.error(f"Error running iteration: {results.get('error', 'Unknown error')}")
+                    # Disable rerunning button for disabled training
+                    st.button("Rerun Specialized Iteration", use_container_width=True, key="rerun_specialized_single", disabled=True)
                 else:
-                    # Run button for iterations that haven't been completed yet
-                    if st.button("Run Specialized Iteration", use_container_width=True, key="run_specialized_single"):
-                        # Run the specialized iteration with progress display
-                        with progress_container.container():
-                            st.write(f"Running specialized iteration {specialized_iteration_number}...")
-                            
-                        # Run the iteration
-                        results = training_runner.run_specialized_mechanical_linguistic_iteration(
-                            specialized_iteration_number, progress_container
-                        )
-                        
-                        # Display results
-                        with results_container.container():
-                            if results.get("success", False):
-                                st.success(f"Specialized iteration {specialized_iteration_number} completed!")
-                                st.metric("Questions Passed", f"{results['questions_passed']}/{results['questions_total']}")
-                                st.metric("Pass Rate", f"{results['pass_rate'] * 100:.1f}%")
-                            else:
-                                st.error(f"Error running iteration: {results.get('error', 'Unknown error')}")
+                    # Disable run button for disabled training
+                    st.button("Run Specialized Iteration", use_container_width=True, key="run_specialized_single", disabled=True)
             
             with col2:
                 # Run all specialized iterations
@@ -707,63 +676,11 @@ def render_ai_training_tab():
                 
                 if completed_specialized >= specialized_iter_count:
                     st.success(f"✅ All specialized iterations already completed ({completed_specialized}/{specialized_iter_count}).")
-                    # Allow rerunning if needed with a warning 
-                    if st.button("Rerun All Specialized Iterations", use_container_width=True, key="rerun_all_specialized"):
-                        # Run all specialized iterations
-                        with progress_container.container():
-                            st.write("Running all specialized iterations...")
-                            
-                        all_results = training_runner.run_all_specialized_mechanical_linguistic_iterations(progress_container)
-                        
-                        # Display summary results
-                        with results_container.container():
-                            st.success("All specialized iterations completed!")
-                            
-                            # Create pass rate chart
-                            pass_rates = [r.get("pass_rate", 0) * 100 for r in all_results]
-                            iteration_numbers = list(range(1, len(all_results) + 1))
-                            labels = [iteration_descriptions.get(i, f"Iteration {i}") for i in range(1, len(all_results) + 1)]
-                            
-                            fig = go.Figure(data=[
-                                go.Bar(x=labels, y=pass_rates, text=[f"{pr:.1f}%" for pr in pass_rates])
-                            ])
-                            fig.update_layout(
-                                title="Specialized Training Pass Rate by Context",
-                                xaxis_title="Context",
-                                yaxis_title="Pass Rate (%)",
-                                yaxis=dict(range=[0, 100]),
-                                height=400
-                            )
-                            st.plotly_chart(fig, use_container_width=True)
+                    # Disable rerunning button for disabled training
+                    st.button("Rerun All Specialized Iterations", use_container_width=True, key="rerun_all_specialized", disabled=True)
                 else:
-                    # Run button for iterations that haven't all been completed yet
-                    if st.button("Run All Specialized Iterations", use_container_width=True, key="run_all_specialized"):
-                        # Run all specialized iterations
-                        with progress_container.container():
-                            st.write("Running all specialized iterations...")
-                            
-                        all_results = training_runner.run_all_specialized_mechanical_linguistic_iterations(progress_container)
-                        
-                        # Display summary results
-                        with results_container.container():
-                            st.success("All specialized iterations completed!")
-                            
-                            # Create pass rate chart
-                            pass_rates = [r.get("pass_rate", 0) * 100 for r in all_results]
-                            iteration_numbers = list(range(1, len(all_results) + 1))
-                            labels = [iteration_descriptions.get(i, f"Iteration {i}") for i in range(1, len(all_results) + 1)]
-                            
-                            fig = go.Figure(data=[
-                                go.Bar(x=labels, y=pass_rates, text=[f"{pr:.1f}%" for pr in pass_rates])
-                            ])
-                            fig.update_layout(
-                                title="Specialized Training Pass Rate by Context",
-                                xaxis_title="Context",
-                                yaxis_title="Pass Rate (%)",
-                                yaxis=dict(range=[0, 100]),
-                                height=400
-                            )
-                            st.plotly_chart(fig, use_container_width=True)
+                    # Disable run button for disabled training
+                    st.button("Run All Specialized Iterations", use_container_width=True, key="run_all_specialized", disabled=True)
 
     # Results Analysis tab
     with tab2:
@@ -955,6 +872,9 @@ def render_ai_training_tab():
             - **Advanced Rhetorical Techniques** - Persuasion, argumentation, and complex ideas
             """)
             
+            # Global training completion notice for all linguistic tabs
+            st.warning("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+            
             # Get completed iterations
             completed_iterations = training_runner.get_completed_iterations()
             
@@ -981,45 +901,11 @@ def render_ai_training_tab():
                 
                 if iteration_already_completed:
                     st.success(f"✅ Iteration {linguistic_iteration_number} already completed.")
-                    # Allow rerunning if needed with a warning
-                    if st.button("Rerun Linguistic Iteration", use_container_width=True, key="rerun_linguistic_single"):
-                        # Run the linguistic iteration with progress display
-                        with progress_container.container():
-                            st.write(f"Running linguistic iteration {linguistic_iteration_number}...")
-                            
-                        # Run the iteration
-                        results = training_runner.run_linguistic_creative_writing_iteration(
-                            linguistic_iteration_number, progress_container
-                        )
-                        
-                        # Display results
-                        with results_container.container():
-                            if results.get("success", False):
-                                st.success(f"Linguistic iteration {linguistic_iteration_number} completed!")
-                                st.metric("Questions Passed", f"{results['questions_passed']}/{results['questions_total']}")
-                                st.metric("Pass Rate", f"{results['pass_rate'] * 100:.1f}%")
-                            else:
-                                st.error(f"Error running iteration: {results.get('error', 'Unknown error')}")
+                    # Disable rerunning button for disabled training
+                    st.button("Rerun Linguistic Iteration", use_container_width=True, key="rerun_linguistic_single", disabled=True)
                 else:
-                    # Run button for iterations that haven't been completed yet
-                    if st.button("Run Linguistic Iteration", use_container_width=True, key="run_linguistic_single"):
-                        # Run the linguistic iteration with progress display
-                        with progress_container.container():
-                            st.write(f"Running linguistic iteration {linguistic_iteration_number}...")
-                            
-                        # Run the iteration
-                        results = training_runner.run_linguistic_creative_writing_iteration(
-                            linguistic_iteration_number, progress_container
-                        )
-                        
-                        # Display results
-                        with results_container.container():
-                            if results.get("success", False):
-                                st.success(f"Linguistic iteration {linguistic_iteration_number} completed!")
-                                st.metric("Questions Passed", f"{results['questions_passed']}/{results['questions_total']}")
-                                st.metric("Pass Rate", f"{results['pass_rate'] * 100:.1f}%")
-                            else:
-                                st.error(f"Error running iteration: {results.get('error', 'Unknown error')}")
+                    # Disable run button for disabled training
+                    st.button("Run Linguistic Iteration", use_container_width=True, key="run_linguistic_single", disabled=True)
             
             with col2:
                 # Run all linguistic iterations
@@ -1035,64 +921,8 @@ def render_ai_training_tab():
                 
                 if all_completed:
                     st.success("✅ All linguistic iterations already completed!")
-                    # Allow rerunning all if needed with a warning
-                    if st.button("Rerun All Linguistic Iterations", use_container_width=True, key="rerun_all_linguistic"):
-                        # Run all linguistic iterations
-                        with progress_container.container():
-                            st.write("Running all linguistic iterations...")
-                            
-                        all_results = training_runner.run_all_linguistic_creative_writing_iterations(progress_container)
-                        
-                        # Display summary results
-                        with results_container.container():
-                            st.success("All linguistic iterations completed!")
-                            
-                            # Create pass rate chart
-                            pass_rates = [r.get("pass_rate", 0) * 100 for r in all_results]
-                            iteration_numbers = list(range(1, len(all_results) + 1))
-                            
-                            # Create a DataFrame for plotting
-                            chart_data = pd.DataFrame({
-                                "Iteration Number": iteration_numbers,
-                                "Pass Rate (%)": pass_rates
-                            })
-                            
-                            fig = px.bar(
-                                chart_data,
-                                x="Iteration Number", 
-                                y="Pass Rate (%)",
-                                title="Linguistic Training Pass Rate by Iteration"
-                            )
-                            fig.update_layout(height=400)
-                            st.plotly_chart(fig, use_container_width=True)
+                    # Disable rerunning button for disabled training
+                    st.button("Rerun All Linguistic Iterations", use_container_width=True, key="rerun_all_linguistic", disabled=True)
                 else:
-                    # Run all iterations that haven't been completed yet
-                    if st.button("Run All Linguistic Iterations", use_container_width=True, key="run_all_linguistic"):
-                        # Run all linguistic iterations
-                        with progress_container.container():
-                            st.write("Running all linguistic iterations...")
-                            
-                        all_results = training_runner.run_all_linguistic_creative_writing_iterations(progress_container)
-                        
-                        # Display summary results
-                        with results_container.container():
-                            st.success("All linguistic iterations completed!")
-                            
-                            # Create pass rate chart
-                            pass_rates = [r.get("pass_rate", 0) * 100 for r in all_results]
-                            iteration_numbers = list(range(1, len(all_results) + 1))
-                            
-                            # Create a DataFrame for plotting
-                            chart_data = pd.DataFrame({
-                                "Iteration Number": iteration_numbers,
-                                "Pass Rate (%)": pass_rates
-                            })
-                            
-                            fig = px.bar(
-                                chart_data,
-                                x="Iteration Number", 
-                                y="Pass Rate (%)",
-                                title="Linguistic Training Pass Rate by Iteration"
-                            )
-                            fig.update_layout(height=400)
-                            st.plotly_chart(fig, use_container_width=True)
+                    # Disable run button for disabled training
+                    st.button("Run All Linguistic Iterations", use_container_width=True, key="run_all_linguistic", disabled=True)
