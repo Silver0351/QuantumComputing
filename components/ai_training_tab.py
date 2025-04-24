@@ -1161,3 +1161,208 @@ def render_ai_training_tab():
                         # Now the training functionality is active
                         if st.button("Run Automated Training", use_container_width=True, key="run_automated_fractal"):
                             run_auto_training()
+                            
+        # Fractal String Convergence Training tab
+        with train_tab8:
+            st.markdown("### Fractal String Convergence Training")
+            st.info("""
+            This specialized training set focuses on the Fractal String Convergence framework,
+            which implements a weighted approach to dimensional boundary transitions that preserves
+            fractal boundary conditions and maintains depth proportionality. This training helps the AI understand:
+            
+            - **Weighted dimensional convergence** - Proportional blending using dimensional properties
+            - **Boundary condition preservation** - Maintaining coherence at dimensional interfaces
+            - **Fractal depth proportionality** - Preserving scaling relationships across recursion levels
+            - **String convergence network topology** - Structural organization of dimensional strings
+            """)
+            
+            # Get examples from training file
+            examples = get_training_set_examples(FRACTAL_STRING_TRAINING_FILE)
+            iterations = len(examples)
+            
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                # Check if we have examples
+                if iterations > 0:
+                    st.success(f"Found {iterations} training iterations in the fractal string convergence dataset.")
+                else:
+                    st.warning("No training examples found. Please ensure the training file exists and is properly formatted.")
+                
+                # Show run button
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Automated Training", use_container_width=True, key="run_automated_string", disabled=True)
+                else:
+                    api_provider = "Anthropic" if anthropic_key else "OpenAI"
+                    st.success(f"Using {api_provider} API for training.")
+                    
+                    # Define a function to run the automated training
+                    def run_automated_string_training():
+                        try:
+                            st.info("Starting automated fractal string convergence training...")
+                            
+                            # Create a progress bar
+                            progress_placeholder = st.empty()
+                            with progress_placeholder.container():
+                                progress_bar = st.progress(0)
+                                st.write("Launching string convergence training process...")
+                                
+                                # Run the automated training script
+                                cmd = ["python", "auto_train_new_components.py"]
+                                process = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                                
+                                # Update progress while the process is running
+                                while process.poll() is None:
+                                    # Simulate progress (since we can't easily get actual progress)
+                                    for i in range(1, 101):
+                                        progress_bar.progress(i / 100)
+                                        time.sleep(0.2)
+                                        if process.poll() is not None:
+                                            break
+                                
+                                # Check if process completed successfully
+                                if process.returncode == 0:
+                                    progress_bar.progress(1.0)
+                                    st.success("Fractal string convergence training completed successfully!")
+                                else:
+                                    stderr = process.stderr.read().decode('utf-8')
+                                    st.error(f"Training failed with error: {stderr}")
+                        except Exception as e:
+                            st.error(f"Error during training: {str(e)}")
+                    
+                    # Button to run the automated training
+                    if st.button("Run Automated Training", use_container_width=True, key="run_automated_string"):
+                        run_automated_string_training()
+            
+            with col2:
+                # Show info about the training process
+                st.markdown("""
+                ### Training Details
+                
+                The Fractal String Convergence training focuses on:
+                
+                1. **Concept Understanding**: How the weighted mechanism preserves fractal properties
+                2. **Mathematical Foundation**: Understanding the dimensional weighting equations
+                3. **Integration with Existing Framework**: How it connects to Binary Standing Wave and Convergent Multidimensional Fractal Calculus
+                4. **Practical Applications**: How the mechanism can be applied to real computational problems
+                
+                This training enables the AI to properly explain the advanced mathematical concepts
+                behind fractal string convergence and provide accurate guidance on its implementation.
+                """)
+                
+                # Metrics overview (placeholder)
+                st.markdown("### Training Metrics Overview")
+                
+                completed_iterations = training_runner.get_completed_iterations()
+                string_completed = len(completed_iterations.get("fractal_string_convergence", []))
+                string_total = iterations
+                string_percent = int((string_completed / string_total) * 100) if string_total > 0 else 0
+                
+                metric_col1, metric_col2 = st.columns(2)
+                with metric_col1:
+                    st.metric("Iterations Completed", f"{string_completed}/{string_total}", f"{string_percent}% complete")
+                with metric_col2:
+                    st.metric("Training Status", "Active" if not TRAINING_COMPLETED else "Disabled")
+        
+        # System Sequential Development Training tab
+        with train_tab9:
+            st.markdown("### System Sequential Development Training")
+            st.info("""
+            This specialized training set helps the AI understand how our system has developed sequentially over time,
+            with each component building upon concepts introduced in earlier modules. This training enables the AI to:
+            
+            - **Understand developmental chronology** - The sequence in which components were developed
+            - **Identify conceptual dependencies** - How later components rely on earlier foundations
+            - **Recognize iterative refinement** - How concepts evolved through multiple implementations
+            - **Synthesize cohesive understanding** - How the entire system fits together as a unified whole
+            """)
+            
+            # Get examples from training file
+            examples = get_training_set_examples(SEQUENTIAL_DEV_TRAINING_FILE)
+            iterations = len(examples)
+            
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                # Check if we have examples
+                if iterations > 0:
+                    st.success(f"Found {iterations} training iterations in the sequential development dataset.")
+                else:
+                    st.warning("No training examples found. Please ensure the training file exists and is properly formatted.")
+                
+                # Show run button
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Automated Training", use_container_width=True, key="run_automated_seq", disabled=True)
+                else:
+                    api_provider = "Anthropic" if anthropic_key else "OpenAI"
+                    st.success(f"Using {api_provider} API for training.")
+                    
+                    # Define a function to run the automated training
+                    def run_automated_sequential_training():
+                        try:
+                            st.info("Starting automated sequential development training...")
+                            
+                            # Create a progress bar
+                            progress_placeholder = st.empty()
+                            with progress_placeholder.container():
+                                progress_bar = st.progress(0)
+                                st.write("Launching sequential development training process...")
+                                
+                                # Run the automated training script
+                                cmd = ["python", "auto_train_new_components.py"]
+                                process = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                                
+                                # Update progress while the process is running
+                                while process.poll() is None:
+                                    # Simulate progress (since we can't easily get actual progress)
+                                    for i in range(1, 101):
+                                        progress_bar.progress(i / 100)
+                                        time.sleep(0.2)
+                                        if process.poll() is not None:
+                                            break
+                                
+                                # Check if process completed successfully
+                                if process.returncode == 0:
+                                    progress_bar.progress(1.0)
+                                    st.success("Sequential development training completed successfully!")
+                                else:
+                                    stderr = process.stderr.read().decode('utf-8')
+                                    st.error(f"Training failed with error: {stderr}")
+                        except Exception as e:
+                            st.error(f"Error during training: {str(e)}")
+                    
+                    # Button to run the automated training
+                    if st.button("Run Automated Training", use_container_width=True, key="run_automated_seq"):
+                        run_automated_sequential_training()
+            
+            with col2:
+                # Show info about the training process
+                st.markdown("""
+                ### Training Details
+                
+                The System Sequential Development training focuses on:
+                
+                1. **Developmental Timeline**: Understanding the chronology of system evolution
+                2. **Conceptual Building Blocks**: How core ideas were established and extended
+                3. **Cross-Component Dependencies**: How different parts of the system connect
+                4. **Evolutionary Design Philosophy**: The principles driving system development
+                
+                This training enables the AI to explain how the system evolved over time and
+                how each component builds upon earlier foundations to create a cohesive whole.
+                """)
+                
+                # Metrics overview
+                st.markdown("### Training Metrics Overview")
+                
+                completed_iterations = training_runner.get_completed_iterations()
+                seq_completed = len(completed_iterations.get("system_sequential_development", []))
+                seq_total = iterations
+                seq_percent = int((seq_completed / seq_total) * 100) if seq_total > 0 else 0
+                
+                metric_col1, metric_col2 = st.columns(2)
+                with metric_col1:
+                    st.metric("Iterations Completed", f"{seq_completed}/{seq_total}", f"{seq_percent}% complete")
+                with metric_col2:
+                    st.metric("Training Status", "Active" if not TRAINING_COMPLETED else "Disabled")
