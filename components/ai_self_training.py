@@ -387,18 +387,15 @@ class AISelfTrainer:
                 # Determine which training strategy to use
                 training_strategy = st.session_state.get('training_strategy', 'deterministic_first')
                 
-                # In production mode, always enforce deterministic training regardless of selection
-                is_production = os.environ.get('ENVIRONMENT', 'production') != 'development'
-                if is_production:
-                    training_strategy = 'deterministic_first'
+                # Allow all training strategies now that we have API keys
                 
-                if training_strategy == 'full_api_training' and st.session_state.get('use_api_for_training', False) and not is_production:
-                    # Full API training - use external API for all questions (development mode only)
+                if training_strategy == 'full_api_training' and st.session_state.get('use_api_for_training', False):
+                    # Full API training - use external API for all questions
                     relevant_knowledge = get_relevant_knowledge(question)
                     enhanced_context = build_enhanced_context(question, relevant_knowledge)
                     response = ask_about_framework(question, enable_learning=False)
                 
-                elif training_strategy == 'selective_api_validation' and not is_production:
+                elif training_strategy == 'selective_api_validation':
                     # Hybrid approach - use API selectively for certain topics (development mode only)
                     
                     # Key validation topics that benefit from external validation
@@ -1529,43 +1526,27 @@ def render_ai_self_training():
         if 'training_strategy' not in st.session_state:
             st.session_state.training_strategy = "deterministic_first"
         
-        # For deployed version, only allow deterministic training to prevent API costs
-        is_development = os.environ.get('ENVIRONMENT', 'production') == 'development'
+        # Enable all training strategies now that we have API keys
+        strategy_options = [
+            "deterministic_first", 
+            "selective_api_validation", 
+            "full_api_training"
+        ]
         
-        if is_development:
-            strategy_options = [
-                "deterministic_first", 
-                "selective_api_validation", 
-                "full_api_training"
-            ]
-            
-            strategy_labels = {
-                "deterministic_first": "🧠 Deterministic Foundation (No API Cost)",
-                "selective_api_validation": "🔄 Hybrid: Deterministic + API Validation (Low API Cost)",
-                "full_api_training": "🌐 Full API Training (Higher API Cost)"
-            }
-        else:
-            # Production mode - only deterministic training allowed
-            strategy_options = ["deterministic_first"]
-            
-            strategy_labels = {
-                "deterministic_first": "🧠 Deterministic Foundation (No API Cost)"
-            }
-            
-            # Add clear notice about production mode limitations
-            st.warning("""
-            **Production Mode: API-Based Training Disabled**
-            
-            In this deployed version, only deterministic training is available to avoid API costs.
-            This ensures continuous learning capabilities without incurring any external API expenses.
-            
-            The system will use our internal knowledge base for all training cycles, providing
-            comprehensive coverage of system concepts without external API calls.
-            """)
-            
-            # Force deterministic training strategy in production
-            st.session_state.training_strategy = "deterministic_first"
-            st.session_state.use_api_for_training = False
+        strategy_labels = {
+            "deterministic_first": "🧠 Deterministic Foundation (No API Cost)",
+            "selective_api_validation": "🔄 Hybrid: Deterministic + API Validation (Low API Cost)",
+            "full_api_training": "🌐 Full API Training (Higher API Cost)"
+        }
+        
+        # Add info message about API usage
+        st.info("""
+        **API Integration Enabled**
+        
+        All training strategies are now available with our Anthropic API integration.
+        You can choose between deterministic (no API cost), hybrid (low API usage),
+        or full API training based on your needs.
+        """)
         
         strategy_descriptions = {
             "deterministic_first": """
@@ -1627,9 +1608,8 @@ def render_ai_self_training():
                 
                 st.success(f"Training strategy set to: {strategy_labels[selected_strategy]}")
         
-        # Only show API options for strategies that use APIs and only in development mode
-        is_development = os.environ.get('ENVIRONMENT', 'production') == 'development'
-        if is_development and selected_strategy in ["selective_api_validation", "full_api_training"]:
+        # Show API options for strategies that use APIs
+        if selected_strategy in ["selective_api_validation", "full_api_training"]:
             st.markdown("### API Configuration")
             if selected_strategy == "selective_api_validation":
                 st.info("In hybrid mode, API calls will only be used for validation of key concepts")
@@ -1697,9 +1677,8 @@ def render_ai_self_training():
     col3.metric("Cross-Domain Connections", f"{trainer.performance_metrics['cross_domain_connections']:.2f}")
     col4.metric("Framework Familiarity", f"{trainer.performance_metrics['framework_familiarity']:.2f}")
     
-    # Add validation tracking - only in development mode
-    is_development = os.environ.get('ENVIRONMENT', 'production') == 'development'
-    if is_development and st.session_state.get('training_strategy') == 'selective_api_validation':
+    # Add validation tracking for selective API validation
+    if st.session_state.get('training_strategy') == 'selective_api_validation':
         st.write("### Hybrid Training Status")
         
         # Track validation status for key topics
