@@ -277,6 +277,11 @@ def visualize_patterns(patterns, titles=None, nodal_points=None, colorscale="Vir
         fig: Plotly figure with visualization
     """
     n_patterns = len(patterns)
+    
+    # Initialize rows and cols variables
+    grid_rows = 1
+    grid_cols = 1
+    
     if n_patterns == 1:
         fig = go.Figure()
         fig.add_trace(go.Heatmap(z=patterns[0], colorscale=colorscale))
@@ -289,14 +294,14 @@ def visualize_patterns(patterns, titles=None, nodal_points=None, colorscale="Vir
             fig.add_trace(go.Scatter(x=x_coords, y=y_coords, mode='markers', 
                                      marker=dict(color='red', size=8), name='Nodal Points'))
     else:
-        rows = int(np.ceil(np.sqrt(n_patterns)))
-        cols = int(np.ceil(n_patterns / rows))
+        grid_rows = int(np.ceil(np.sqrt(n_patterns)))
+        grid_cols = int(np.ceil(n_patterns / grid_rows))
         
-        fig = make_subplots(rows=rows, cols=cols, subplot_titles=titles if titles else None)
+        fig = make_subplots(rows=grid_rows, cols=grid_cols, subplot_titles=titles if titles else None)
         
         for i, pattern in enumerate(patterns):
-            row = i // cols + 1
-            col = i % cols + 1
+            row = i // grid_cols + 1
+            col = i % grid_cols + 1
             
             fig.add_trace(go.Heatmap(z=pattern, colorscale=colorscale), row=row, col=col)
             
@@ -306,7 +311,7 @@ def visualize_patterns(patterns, titles=None, nodal_points=None, colorscale="Vir
                                          marker=dict(color='red', size=8), name='Nodal Points'),
                               row=row, col=col)
     
-    fig.update_layout(height=250 * rows, width=250 * cols, margin=dict(l=10, r=10, t=30, b=10))
+    fig.update_layout(height=250 * grid_rows, width=250 * grid_cols, margin=dict(l=10, r=10, t=30, b=10))
     return fig
 
 def render_cymatic_pattern_generator():
