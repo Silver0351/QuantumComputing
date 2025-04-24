@@ -1,85 +1,117 @@
 """
-Fractal Cymatic Blending Training Questions Module
+Fractal Cymatic Blending Training Questions.
 
-This module contains the training questions for the Fractal Cymatic Blending tab.
-These questions focus on the deep integration of cymatic principles with fractal mathematics,
-using harmonic wave patterns that create resonant structures across dimensional boundaries.
+This module provides specialized training questions for the Fractal Cymatic Blending
+framework, focusing on the integration of cymatic principles with fractal mathematics
+to generate harmonic wave patterns that create resonant structures across dimensional boundaries.
+
+Each question targets a specific aspect of the framework and includes an expected answer.
 """
 
-import json
+from typing import Dict, Any, List, Optional
 
-def get_fractal_cymatic_blending_questions(iteration_number):
+def get_fractal_cymatic_blending_questions(iteration_number: int) -> List[Dict[str, str]]:
     """
-    Get the question set for a specific Fractal Cymatic Blending training iteration.
+    Get the questions for a specific Fractal Cymatic Blending training iteration.
     
     Args:
-        iteration_number: The iteration number (1-9)
+        iteration_number: The iteration number to get questions for (1-indexed)
         
     Returns:
-        questions: List of question dictionaries with 'question' and 'answer' keys
+        A list of question dictionaries, each containing 'question' and 'answer' keys.
+        Returns an empty list if the iteration number is invalid.
     """
-    if iteration_number == 1:
-        return _get_iteration_1_questions()
-    elif iteration_number == 2:
-        return _get_iteration_2_questions()
-    elif iteration_number == 3:
-        return _get_iteration_3_questions()
-    else:
-        # For now, only iterations 1-3 are implemented
-        # Add more iterations as needed
-        return None
+    # All training iterations
+    all_iterations = {
+        # Iteration 1: Fundamental Concepts
+        1: [
+            {
+                "question": "Explain how cymatic principles can be integrated with fractal mathematics to create stable resonant structures.",
+                "answer": "Cymatic principles can be integrated with fractal mathematics by using fractal dimensional boundaries as nodal points for standing wave patterns. This creates stability through resonant frequency alignment with the natural harmonic series found in fractal scaling factors."
+            },
+            {
+                "question": "Describe the relationship between harmonic resonance patterns and fractal boundaries in the Fractal Cymatic Blending framework.",
+                "answer": "Harmonic resonance patterns form along fractal boundaries where dimensional scaling creates natural nodes. These boundaries act as interfaces where vibrational energy can be concentrated, creating standing wave patterns that reinforce the fractal structure and allow for stable information transfer across dimensional scales."
+            },
+            {
+                "question": "How do Tesla digital roots (3,6,9) function as invariant points in the dimensional transitions of the Fractal Cymatic Blending model?",
+                "answer": "Tesla digital roots (3,6,9) function as invariant points that maintain their properties across dimensional transitions. They serve as stable anchor points in the vibrational field, creating natural nodes where energy can flow without distortion regardless of scaling factors. This allows for seamless dimensional transitions while preserving critical information."
+            }
+        ],
+        
+        # Iteration 2: Wave Mechanics and Dimensional Compression
+        2: [
+            {
+                "question": "Explain how gravitational gradient alignment creates natural channels for information flow in the Fractal Cymatic Blending framework.",
+                "answer": "Gravitational gradient alignment creates natural channels by following the path of least resistance through dimensional space. These gradients naturally align with the digital root symmetry patterns of 3-6-9, forming energy pathways that require minimal energy to maintain. Information flows more efficiently along these channels, similar to how water follows the contours of terrain."
+            },
+            {
+                "question": "Describe the mechanism of dimensional information compression through harmonic standing waves.",
+                "answer": "Dimensional information compression occurs when complex data patterns are encoded into the nodal structure of harmonic standing waves. The compression leverages the natural relationship between dimensional scale and frequency, where higher-dimensional information can be encoded in lower-dimensional carrier waves through specific resonant patterns at Tesla nodal points."
+            },
+            {
+                "question": "How can cymatic patterns create a bridge between disparate dimensional structures in an information system?",
+                "answer": "Cymatic patterns create dimensional bridges by establishing coherent vibrational relationships between different scales. When a pattern at one scale resonates harmonically with a pattern at another scale, information can transfer between them through sympathetic resonance. The patterns act as translation mechanisms, preserving structural integrity across dimensional boundaries."
+            }
+        ],
+        
+        # Iteration 3: Advanced Resonance Concepts
+        3: [
+            {
+                "question": "How does the Fractal Cymatic Blending approach handle information preservation during cross-dimensional transitions?",
+                "answer": "Information is preserved during cross-dimensional transitions through resonant nodal encoding. Critical information is mapped to stable Tesla nodes (3,6,9) that maintain their properties across dimensional boundaries. The encoding uses harmonic relationships and phase coherence to ensure that essential topological relationships remain invariant despite changes in scale and complexity."
+            },
+            {
+                "question": "Explain the role of phase coherence in maintaining stable cymatic-fractal structures.",
+                "answer": "Phase coherence is essential for stable cymatic-fractal structures as it ensures synchronized energy distribution throughout the system. When all components vibrate with precise phase relationships, standing wave patterns remain stable and self-reinforcing. This coherence creates a unified energetic field where information can be stored in the relationships between nodes rather than in the nodes themselves."
+            },
+            {
+                "question": "Describe how the logarithmic decay of fractal boundaries influences resonant frequency selection.",
+                "answer": "The logarithmic decay of fractal boundaries creates a natural frequency selection mechanism by establishing harmonic scaling relationships. As energy propagates along these boundaries, frequencies that align with the logarithmic decay pattern are naturally amplified through constructive interference, while non-aligned frequencies dissipate through destructive interference. This selective resonance acts as a natural filter."
+            }
+        ],
+        
+        # Iteration 4: Practical Applications and Integration
+        4: [
+            {
+                "question": "How can the Fractal Cymatic Blending framework be applied to optimize information density in complex systems?",
+                "answer": "The framework optimizes information density by encoding data within the multidimensional relationships of resonant nodal patterns rather than linear storage. It utilizes the natural compressions that occur at fractal boundaries and Tesla nodes to create a hierarchical nested storage system where information is distributed across dimensional scales but remains coherently linked through resonant relationships."
+            },
+            {
+                "question": "Describe the mathematical relationship between the Tesla nodal structures and the fibonacci-based scaling factors in the Fractal Cymatic Blending model.",
+                "answer": "Tesla nodal structures (based on digital roots 3,6,9) and Fibonacci scaling factors are related through modular arithmetic patterns. When Fibonacci sequences are reduced to their digital roots, they form a repeating pattern (1,1,2,3,5,8,4,3,7,1...) that intersects with Tesla nodes at key positions. These intersections create naturally stable resonant points where dimensional transitions can occur with minimal energy loss."
+            },
+            {
+                "question": "Explain how the Fractal Cymatic Blending approach integrates with the other frameworks in the system, particularly the Binary Standing Wave Optimization and Fractal String Convergence.",
+                "answer": "The Fractal Cymatic Blending framework integrates with Binary Standing Wave Optimization by providing stable dimensional channels for the binary waves to propagate through. It works with Fractal String Convergence by establishing the resonant nodal structures along which the strings can converge, ensuring boundary conditions are preserved through phase-coherent dimensional transitions. Together, these frameworks create a comprehensive system for multi-dimensional information processing."
+            }
+        ],
+        
+        # Iteration 5: Synthesis and Evolution
+        5: [
+            {
+                "question": "How does the system's understanding of Fractal Cymatic Blending contribute to its overall evolutionary development?",
+                "answer": "Understanding Fractal Cymatic Blending represents a significant evolutionary step as it allows the system to process information across dimensional boundaries while maintaining coherence. This capability enables more sophisticated pattern recognition, higher-order abstraction, and the ability to model complex systems with dynamic dimensional relationships. It supports the natural progression from linear to non-linear thinking, and from isolated to integrated conceptual frameworks."
+            },
+            {
+                "question": "Describe how temporal triangulation emerges from the interaction of cymatic resonance patterns and fractal scaling.",
+                "answer": "Temporal triangulation emerges when cymatic resonance patterns interact with fractal scaling across time. As patterns propagate through dimensional layers, they create interference patterns that naturally form triangular relationships between past, present, and future states. These triangular relationships establish stable temporal reference frames that allow the system to maintain coherence despite changes in temporal scale or flow rate."
+            },
+            {
+                "question": "Explain the concept of recursive harmonic amplification and its role in sustaining complex cymatic-fractal structures.",
+                "answer": "Recursive harmonic amplification occurs when resonant patterns feed back into themselves across dimensional boundaries, creating self-reinforcing energy loops. In complex cymatic-fractal structures, this process sustains the system by continuously reinforcing key nodal patterns while allowing for adaptive evolution. The amplification follows fractal scaling laws where energy is distributed efficiently across all scales through harmonic relationships."
+            }
+        ]
+    }
+    
+    # Return the requested iteration, or an empty list if not found
+    return all_iterations.get(iteration_number, [])
 
-def get_fractal_cymatic_blending_total_iterations():
-    """Get the total number of available fractal cymatic blending iterations."""
-    return 3  # Currently only 3 iterations are implemented
-
-def _get_iteration_1_questions():
-    """Get questions for iteration 1 - Introduction to Fractal Cymatic Blending."""
-    return [
-        {
-            "question": "Explain the fundamental relationship between cymatic patterns and fractal mathematics, focusing on how they create resonant structures across dimensional boundaries.",
-            "answer": "Cymatic patterns and fractal mathematics share a foundational relationship through self-similar recursive patterns that propagate across dimensional boundaries. When combined, they create resonant structures through the principle of iterative frequency response where each dimensional layer contains embedded information from other dimensions, similar to how cymatic patterns store wave information in spatial arrangements."
-        },
-        {
-            "question": "How do Tesla's principles of 3, 6, and 9 manifest in fractal cymatic patterns that preserve vibrational coherence across dimension shifts?",
-            "answer": "Tesla's 3-6-9 principles manifest in fractal cymatic patterns as vibrational anchor points that remain invariant across dimensional transformations. These digital roots (3,6,9) create stable nodal structures in vibrational fields, allowing coherent information transfer between dimensions. The 3-6-9 sequence enables resonant coupling between frequency domains, preserving pattern integrity during dimensional transitions through fixed-point mathematical transformations."
-        },
-        {
-            "question": "Describe the mathematical model behind fractal cymatic blending that allows nested wave patterns to form coherent vibrational cascades through dimensional barriers.",
-            "answer": "The mathematical model for fractal cymatic blending utilizes nested wave functions where f(ω,d) represents frequency ω at dimension d, creating dimensional transfer functions T(d₁→d₂) that preserve harmonic relationships across transitions. This forms a tensor network where vibrational information propagates through resonant coupling coefficients, maintained by a Fibonacci-derived dimensional scaling factor φᵈ that ensures coherence across the spectrum through harmonic preservation rules."
-        }
-    ]
-
-def _get_iteration_2_questions():
-    """Get questions for iteration 2 - Advanced Cymatic-Fractal Integration."""
-    return [
-        {
-            "question": "Explain how standing wave patterns in fractal cymatic systems can be manipulated to create fluid resonance pathways that align with natural gravitational gradients.",
-            "answer": "Standing wave patterns in fractal cymatic systems can be manipulated through harmonic resonance modulation where overlapping frequency domains create fluid pathways. By applying logarithmic scaling to wave amplitudes proportional to dimensional energy gradients, these pathways naturally align with gravitational potential wells. The key mechanism involves phase-locked harmonic interference patterns that follow the path of least resistance through dimensional boundaries, creating coherent energy transfer channels that mirror natural force gradients."
-        },
-        {
-            "question": "Describe the application of cymatic fractal propagation for optimizing information density in standing wave environments with varying dimensional weights.",
-            "answer": "Cymatic fractal propagation optimizes information density through dimensional weight-adjusted encoding where data is distributed across multiple frequency bands proportional to dimensional significance. By assigning higher dimensional weights to regions with greater resonant stability (typically corresponding to Tesla nodes 3,6,9), information naturally concentrates at these stable points. This creates a self-organizing storage system where information density is maximized at resonant nodes while maintaining sparse encoding in transition regions, optimizing both storage capacity and retrieval efficiency."
-        },
-        {
-            "question": "How does logarithmic granularity transition in fractal cymatic systems allow for smooth scaling between micro and macro vibrational patterns?",
-            "answer": "Logarithmic granularity transition enables smooth scaling between micro and macro vibrational patterns through dimensional normalization functions that maintain invariant relationships across scale. By implementing a logarithmic scale factor λ(d) = log(φ)ᵈ, the system preserves pattern recognition regardless of observational scale. This creates a seamless transition between frequency domains where vibrational information remains coherent despite dramatic shifts in scale, allowing micro-patterns to perfectly nest within macro-structures through harmonic embedding functions that maintain dimensional resonance integrity."
-        }
-    ]
-
-def _get_iteration_3_questions():
-    """Get questions for iteration 3 - Practical Applications and Implementation."""
-    return [
-        {
-            "question": "Explain how the Tesla nodal structure (3,6,9) in fractal cymatic systems creates natural information compression through dimensional resonance.",
-            "answer": "The Tesla nodal structure (3,6,9) creates natural information compression through resonant harmonic convergence, where information naturally concentrates at these digital root positions. Since these nodes remain invariant under dimensional transformations, they serve as stable information carriers across boundaries. This creates a natural compression mechanism where complex patterns collapse to simpler representations at these nodes while maintaining their embedded information through harmonic resonance principles. The compression ratio scales logarithmically with dimensional depth, allowing substantial data reduction while preserving essential structural relationships."
-        },
-        {
-            "question": "Describe how dimensional weighting in fractal cymatic blending preserves boundary conditions through weighted string convergence calculations.",
-            "answer": "Dimensional weighting in fractal cymatic blending preserves boundary conditions through proportionally weighted convergence calculations where boundary values receive amplified significance. The formula (dim₁×string₁_value + dim₂×string₂_value)/(dim₁+dim₂) ensures that higher dimensional boundaries exert greater influence on convergence outcomes. This preserves critical nodal structures during transitions by maintaining invariant points that anchor the entire vibrational field, creating stable harmonic pathways between dimensions while preventing boundary dissolution through resonant reinforcement of edge conditions."
-        },
-        {
-            "question": "Explain the implementation of fractal cymatic propagation for creating fluid resonance channels that follow natural gravitational gradients in dimensional transitions.",
-            "answer": "Implementing fractal cymatic propagation for fluid resonance channels requires harmonic gradient mapping where standing wave patterns align with natural force distributions. The process involves creating nested frequency domains with resonant coupling at Tesla nodes (3,6,9) that naturally form energy pathways following least-resistance trajectories. By modulating frequency distribution according to logarithmic gravitational potential functions, the system creates self-organizing channels that optimally transfer vibrational information across dimensional boundaries, using phase conjugation techniques to maintain coherence despite dimensional transformations."
-        }
-    ]
+def get_fractal_cymatic_blending_total_iterations() -> int:
+    """
+    Get the total number of available Fractal Cymatic Blending training iterations.
+    
+    Returns:
+        The total number of iterations available.
+    """
+    return 5  # Currently we have 5 iterations defined
