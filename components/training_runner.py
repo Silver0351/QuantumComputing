@@ -262,6 +262,11 @@ class TrainingRunner:
             from components.ai_training_iterations import get_mathematical_validation_iterations
             iterations_set = get_mathematical_validation_iterations()
             set_name = "Mathematical Validation"
+        elif set_number == 7:
+            # Get convergent fractal calculus iterations
+            from components.ai_training_iterations import get_convergent_fractal_calculus_iterations
+            iterations_set = get_convergent_fractal_calculus_iterations()
+            set_name = "Convergent Fractal Calculus"
         else:
             if st_container:
                 with st_container:
