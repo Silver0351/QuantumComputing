@@ -20,6 +20,7 @@ from components.ai_expert_assistant import render_ai_expert_assistant
 from components.ai_core import get_ai_expert, example_responses
 from components.learning_insights import render_learning_insights
 from components.ai_training_tab import render_ai_training_tab
+from components.binary_standing_wave_tab import render_binary_standing_wave_tab
 
 # Import other components from the application - we'll use try/except blocks for each group
 # to ensure the application can still run even if some components are missing
