@@ -24,6 +24,24 @@ from components.binary_standing_wave_tab import render_binary_standing_wave_tab
 from components.convergent_multidimensional_tab import render_convergent_multidimensional_tab
 from components.fractal_string_convergence_tab import render_fractal_string_convergence_tab
 
+# Import new fractal adaptive nodes components
+try:
+    from components.fractal_adaptive_nodes import render_fractal_adaptive_nodes_section
+except ImportError as e:
+    print(f"Warning: Could not import fractal adaptive nodes module: {e}")
+    # Define a placeholder function as fallback
+    def render_fractal_adaptive_nodes_section():
+        st.warning("Fractal adaptive nodes module not loaded. Please restart the application.")
+
+# Import cymatic fractal propagation component
+try:
+    from components.cymatic_fractal_propagation import render_cymatic_fractal_propagation_section
+except ImportError as e:
+    print(f"Warning: Could not import cymatic fractal propagation module: {e}")
+    # Define a placeholder function as fallback
+    def render_cymatic_fractal_propagation_section():
+        st.warning("Cymatic fractal propagation module not loaded. Please restart the application.")
+
 # Import other components from the application - we'll use try/except blocks for each group
 # to ensure the application can still run even if some components are missing
 

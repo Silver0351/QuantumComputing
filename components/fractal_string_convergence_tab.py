@@ -96,12 +96,13 @@ def render_fractal_string_convergence_tab():
         """)
     
     # Create tabs for different sections
-    tab1, tab2, tab3, tab4, tab5 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
         "Convergence Visualization", 
         "Simulation Results",
         "Mathematical Explanation",
         "Practical Applications",
-        "Geometric Node Arrangements"
+        "Geometric Node Arrangements",
+        "Cymatic Fractal Propagation"
     ])
     
     with tab1:
@@ -118,6 +119,14 @@ def render_fractal_string_convergence_tab():
         
     with tab5:
         render_geometric_node_arrangements()
+        
+    with tab6:
+        # Import and render cymatic fractal propagation
+        try:
+            from components.cymatic_fractal_propagation import render_cymatic_fractal_propagation_section
+            render_cymatic_fractal_propagation_section()
+        except ImportError:
+            st.warning("Cymatic fractal propagation module not loaded. Please restart the application.")
 
 def render_convergence_visualization():
     """Render interactive visualization of string convergence"""
