@@ -22,6 +22,7 @@ from components.learning_insights import render_learning_insights
 from components.ai_training_tab import render_ai_training_tab
 from components.binary_standing_wave_tab import render_binary_standing_wave_tab
 from components.convergent_multidimensional_tab import render_convergent_multidimensional_tab
+from components.fractal_string_convergence_tab import render_fractal_string_convergence_tab
 
 # Import other components from the application - we'll use try/except blocks for each group
 # to ensure the application can still run even if some components are missing
@@ -466,6 +467,9 @@ def main():
                 
             if st.sidebar.button("🧠 Convergent Multidimensional Fractal Calculus", key="nav_convergent_fractal", use_container_width=True):
                 st.session_state.active_tab = "Convergent Multidimensional Fractal Calculus"
+                
+            if st.sidebar.button("🔄 Fractal String Convergence", key="nav_fractal_string", use_container_width=True):
+                st.session_state.active_tab = "Fractal String Convergence"
                 
             if st.sidebar.button("🧮 Vortex Math Framework", key="nav_vortex_framework", use_container_width=True):
                 st.session_state.active_tab = "Vortex Math Framework"
