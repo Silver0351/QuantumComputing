@@ -1197,37 +1197,27 @@ def render_ai_training_tab():
                     api_provider = "Anthropic" if anthropic_key else "OpenAI"
                     st.success(f"Using {api_provider} API for training.")
                     
-                    # Define a function to run the automated training
+                    # Define a function to run the automated training using the new approach
                     def run_automated_string_training():
                         try:
                             st.info("Starting automated fractal string convergence training...")
                             
-                            # Create a progress bar
-                            progress_placeholder = st.empty()
-                            with progress_placeholder.container():
-                                progress_bar = st.progress(0)
-                                st.write("Launching string convergence training process...")
+                            # Create a progress container
+                            progress_container = st.empty()
+                            
+                            # Run all fractal string convergence iterations using the training runner
+                            results = training_runner.run_all_fractal_string_convergence_iterations(progress_container)
+                            
+                            # Show success message
+                            if results:
+                                total_questions = sum(r.get("questions_total", 0) for r in results)
+                                total_passed = sum(r.get("questions_passed", 0) for r in results)
+                                pass_rate = total_passed / total_questions if total_questions > 0 else 0
                                 
-                                # Run the automated training script
-                                cmd = ["python", "auto_train_new_components.py"]
-                                process = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-                                
-                                # Update progress while the process is running
-                                while process.poll() is None:
-                                    # Simulate progress (since we can't easily get actual progress)
-                                    for i in range(1, 101):
-                                        progress_bar.progress(i / 100)
-                                        time.sleep(0.2)
-                                        if process.poll() is not None:
-                                            break
-                                
-                                # Check if process completed successfully
-                                if process.returncode == 0:
-                                    progress_bar.progress(1.0)
-                                    st.success("Fractal string convergence training completed successfully!")
-                                else:
-                                    stderr = process.stderr.read().decode('utf-8')
-                                    st.error(f"Training failed with error: {stderr}")
+                                st.success(f"Fractal string convergence training completed successfully! " +
+                                          f"Passed {total_passed}/{total_questions} questions ({pass_rate*100:.1f}%)")
+                            else:
+                                st.warning("No training results were returned. Training may not have completed successfully.")
                         except Exception as e:
                             st.error(f"Error during training: {str(e)}")
                     
@@ -1299,37 +1289,27 @@ def render_ai_training_tab():
                     api_provider = "Anthropic" if anthropic_key else "OpenAI"
                     st.success(f"Using {api_provider} API for training.")
                     
-                    # Define a function to run the automated training
+                    # Define a function to run the automated training using the new approach
                     def run_automated_sequential_training():
                         try:
                             st.info("Starting automated sequential development training...")
                             
-                            # Create a progress bar
-                            progress_placeholder = st.empty()
-                            with progress_placeholder.container():
-                                progress_bar = st.progress(0)
-                                st.write("Launching sequential development training process...")
+                            # Create a progress container
+                            progress_container = st.empty()
+                            
+                            # Run all sequential development iterations using the training runner
+                            results = training_runner.run_all_sequential_development_iterations(progress_container)
+                            
+                            # Show success message
+                            if results:
+                                total_questions = sum(r.get("questions_total", 0) for r in results)
+                                total_passed = sum(r.get("questions_passed", 0) for r in results)
+                                pass_rate = total_passed / total_questions if total_questions > 0 else 0
                                 
-                                # Run the automated training script
-                                cmd = ["python", "auto_train_new_components.py"]
-                                process = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-                                
-                                # Update progress while the process is running
-                                while process.poll() is None:
-                                    # Simulate progress (since we can't easily get actual progress)
-                                    for i in range(1, 101):
-                                        progress_bar.progress(i / 100)
-                                        time.sleep(0.2)
-                                        if process.poll() is not None:
-                                            break
-                                
-                                # Check if process completed successfully
-                                if process.returncode == 0:
-                                    progress_bar.progress(1.0)
-                                    st.success("Sequential development training completed successfully!")
-                                else:
-                                    stderr = process.stderr.read().decode('utf-8')
-                                    st.error(f"Training failed with error: {stderr}")
+                                st.success(f"Sequential development training completed successfully! " +
+                                          f"Passed {total_passed}/{total_questions} questions ({pass_rate*100:.1f}%)")
+                            else:
+                                st.warning("No training results were returned. Training may not have completed successfully.")
                         except Exception as e:
                             st.error(f"Error during training: {str(e)}")
                     
@@ -1357,7 +1337,7 @@ def render_ai_training_tab():
                 st.markdown("### Training Metrics Overview")
                 
                 completed_iterations = training_runner.get_completed_iterations()
-                seq_completed = len(completed_iterations.get("system_sequential_development", []))
+                seq_completed = len(completed_iterations.get("sequential_development", []))
                 seq_total = iterations
                 seq_percent = int((seq_completed / seq_total) * 100) if seq_total > 0 else 0
                 
