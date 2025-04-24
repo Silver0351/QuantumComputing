@@ -27,6 +27,21 @@ from components.ai_training_iterations import (
     get_convergent_fractal_calculus_iteration_count
 )
 
+# New training sets
+FRACTAL_STRING_TRAINING_FILE = "training_data/fractal_string_convergence_training.json"
+SEQUENTIAL_DEV_TRAINING_FILE = "training_data/system_sequential_development_training.json"
+
+def get_training_set_examples(file_path):
+    """Get training examples from a JSON file"""
+    if os.path.exists(file_path):
+        try:
+            with open(file_path, 'r') as f:
+                data = json.load(f)
+                return data.get("examples", [])
+        except Exception as e:
+            print(f"Error loading training file {file_path}: {str(e)}")
+    return []
+
 def render_ai_training_tab():
     """Render the AI Training interface"""
     
@@ -119,14 +134,16 @@ def render_ai_training_tab():
         st.subheader("Run Training Iterations")
         
         # Create sub-tabs for different training sets
-        train_tab1, train_tab2, train_tab3, train_tab4, train_tab5, train_tab6, train_tab7 = st.tabs([
+        train_tab1, train_tab2, train_tab3, train_tab4, train_tab5, train_tab6, train_tab7, train_tab8, train_tab9 = st.tabs([
             "Standard Training", 
             "Theoretical Innovation", 
             "Mathematical Validation", 
             "Tab Exploration",
             "Specialized Training",
             "Linguistic Training",
-            "Fractal Calculus Training"
+            "Fractal Calculus Training",
+            "Fractal String Convergence",
+            "System Sequential Development"
         ])
         
         # Standard Training tab
