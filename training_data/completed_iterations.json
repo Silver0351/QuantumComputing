@@ -1,0 +1,29 @@
+{
+  "binary_wave": [
+    {
+      "iteration_number": 1,
+      "timestamp": 1745483187.2579238,
+      "success": true
+    },
+    {
+      "iteration_number": 2,
+      "timestamp": 1745483195.0011451,
+      "success": true
+    },
+    {
+      "iteration_number": 3,
+      "timestamp": 1745483208.2714415,
+      "success": true
+    },
+    {
+      "iteration_number": 4,
+      "timestamp": 1745483221.3211136,
+      "success": true
+    },
+    {
+      "iteration_number": 5,
+      "timestamp": 1745483231.346831,
+      "success": true
+    }
+  ]
+}
