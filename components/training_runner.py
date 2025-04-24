@@ -23,7 +23,9 @@ from components.ai_training_iterations import (
     get_theoretical_training_iterations,
     get_training_iteration,
     get_tab_exploration_iterations,
-    get_tab_exploration_iteration_count
+    get_tab_exploration_iteration_count,
+    get_specialized_mechanical_linguistic_iterations,
+    get_specialized_mechanical_linguistic_iteration_count
 )
 
 class TrainingRunner:
@@ -245,6 +247,126 @@ class TrainingRunner:
             results: Dictionary with iteration results
         """
         return self.run_iteration(iteration_number, st_container, set_number=5)
+        
+    def run_specialized_mechanical_linguistic_iteration(self, iteration_number: int, st_container=None) -> Dict[str, Any]:
+        """
+        Run a specialized training iteration focused on mechanical engineering and linguistic contexts
+        
+        Args:
+            iteration_number: The iteration number to run (1-5)
+            st_container: Optional Streamlit container for progress display
+            
+        Returns:
+            results: Dictionary with iteration results
+        """
+        # Get the specialized questions for this iteration
+        specialized_iterations = get_specialized_mechanical_linguistic_iterations()
+        
+        if iteration_number < 1 or iteration_number > len(specialized_iterations):
+            if st_container:
+                with st_container:
+                    st.error(f"Invalid iteration number: {iteration_number}. Must be between 1 and {len(specialized_iterations)}")
+            return {"success": False, "error": f"Invalid iteration number: {iteration_number}"}
+            
+        questions = specialized_iterations[iteration_number - 1]
+        
+        # Create results container
+        results = {
+            "iteration_number": iteration_number,
+            "timestamp": time.time(),
+            "date": datetime.datetime.fromtimestamp(time.time()).strftime("%Y-%m-%d %H:%M:%S"),
+            "questions_total": len(questions),
+            "questions_processed": 0,
+            "questions_passed": 0,
+            "question_results": []
+        }
+        
+        # Process each question
+        for i, question_data in enumerate(questions):
+            question = question_data["question"]
+            expected_topics = question_data["expected_topics"]
+            min_mathematical_score = question_data["min_mathematical_score"]
+            min_theoretical_score = question_data["min_theoretical_score"]
+            min_notational_score = question_data["min_notational_score"]
+            
+            # Display progress if container provided
+            if st_container:
+                with st_container:
+                    st.write(f"Processing question {i+1}/{len(questions)}: {question[:60]}...")
+            
+            # Generate response from AI
+            response, metadata = self.ai_expert.generate_response(question)
+            
+            # Extract validation scores
+            validation_scores = metadata["validation_scores"]
+            mathematical_score = validation_scores["mathematical_validation"]
+            theoretical_score = validation_scores["theoretical_validation"]
+            notational_score = validation_scores["notational_validation"]
+            overall_score = validation_scores["overall_score"]
+            
+            # Check if the scores meet the minimum requirements
+            score_passed = (
+                mathematical_score >= min_mathematical_score and
+                theoretical_score >= min_theoretical_score and
+                notational_score >= min_notational_score
+            )
+            
+            # Get verification data if available
+            verification = None
+            if "verification" in validation_scores:
+                verification = validation_scores["verification"]
+            
+            # Record the interaction in learning log
+            interaction_id = self.learning_log.record_interaction(
+                question=question,
+                response=response,
+                metadata=metadata,
+                verification=verification
+            )
+            
+            # Add result to the list
+            question_result = {
+                "question": question,
+                "expected_topics": expected_topics,
+                "actual_topics": metadata["topics"],
+                "min_mathematical_score": min_mathematical_score,
+                "min_theoretical_score": min_theoretical_score,
+                "min_notational_score": min_notational_score,
+                "mathematical_score": mathematical_score,
+                "theoretical_score": theoretical_score,
+                "notational_score": notational_score,
+                "overall_score": overall_score,
+                "passed": score_passed,
+                "interaction_id": interaction_id
+            }
+            
+            results["question_results"].append(question_result)
+            results["questions_processed"] += 1
+            if score_passed:
+                results["questions_passed"] += 1
+            
+            # Add brief delay to prevent overloading API
+            time.sleep(1)
+        
+        # Create a learning checkpoint
+        checkpoint_id = self.learning_log.create_learning_checkpoint(
+            name=f"Specialized_Training_Iteration_{iteration_number}"
+        )
+        
+        # Update results with checkpoint id
+        results["checkpoint_id"] = checkpoint_id
+        results["success"] = True
+        
+        # Calculate pass rate
+        if results["questions_total"] > 0:
+            results["pass_rate"] = results["questions_passed"] / results["questions_total"]
+        else:
+            results["pass_rate"] = 0
+        
+        # Save the results
+        self.save_iteration_results(iteration_number, results, specialized=True)
+        
+        return results
     
     def run_all_tab_exploration_iterations(self, st_container=None) -> List[Dict[str, Any]]:
         """
@@ -288,19 +410,24 @@ class TrainingRunner:
         
         return all_results
     
-    def save_iteration_results(self, iteration_number: int, results: Dict[str, Any]) -> None:
+    def save_iteration_results(self, iteration_number: int, results: Dict[str, Any], specialized=False) -> None:
         """
         Save iteration results to disk
         
         Args:
             iteration_number: The iteration number
             results: Results dictionary
+            specialized: Whether this is a specialized training iteration
         """
         # Create directory if it doesn't exist
         os.makedirs("./data/training_results", exist_ok=True)
         
         # Save the results
-        filename = f"./data/training_results/iteration_{iteration_number}_results.json"
+        if specialized:
+            filename = f"./data/training_results/specialized_iteration_{iteration_number}_results.json"
+        else:
+            filename = f"./data/training_results/iteration_{iteration_number}_results.json"
+            
         with open(filename, 'w') as f:
             json.dump(results, f, indent=2)
     

@@ -1985,3 +1985,232 @@ def get_tab_exploration_iteration_count():
     """
     tab_iterations = get_tab_exploration_iterations()
     return len(tab_iterations)
+
+# Specialized training iterations for mechanical and linguistic contexts
+# These training sets focus on understanding engine tabs from a mechanical/chemical perspective
+# and language tabs from a linguistic perspective
+
+# Format: 
+# {
+#   "question": "Question text",
+#   "expected_topics": ["topic1", "topic2", ...],
+#   "min_mathematical_score": 0.0-1.0,
+#   "min_theoretical_score": 0.0-1.0,
+#   "min_notational_score": 0.0-1.0
+# }
+
+specialized_mechanical_linguistic_iterations = [
+    # Set 1: Krebs Engine Mechanical Analysis
+    [
+        {
+            "question": "Analyze the Krebs Engine tab from a mechanical engineering perspective. How does it represent the thermodynamic principles of combustion engines?",
+            "expected_topics": ["thermodynamics", "combustion_efficiency", "mechanical_engineering"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "How does the Krebs Engine tab model fuel-air mixture ratios and their impact on engine performance?",
+            "expected_topics": ["fuel_air_mixture", "combustion_chemistry", "performance_modeling"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "Explain how the Krebs Engine tab integrates mechanical engineering principles with our computational framework.",
+            "expected_topics": ["mechanical_integration", "computational_modeling", "engineering_principles"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How does the Krebs Engine tab represent chemical reactions occurring during combustion cycles?",
+            "expected_topics": ["chemical_reactions", "combustion_cycles", "stoichiometry"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "What mechanical efficiency metrics are modeled in the Krebs Engine tab and how do they relate to real-world engine performance?",
+            "expected_topics": ["efficiency_metrics", "real_world_correlation", "performance_analysis"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.6
+        }
+    ],
+    
+    # Set 2: Triple Hybrid Engine Analysis
+    [
+        {
+            "question": "From a mechanical engineering perspective, how does the Triple Hybrid Engine tab model the integration of multiple power sources?",
+            "expected_topics": ["power_integration", "hybrid_mechanics", "energy_flow"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "Analyze the chemical energy conversion processes represented in the Triple Hybrid Engine tab.",
+            "expected_topics": ["energy_conversion", "chemical_processes", "efficiency_calculation"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "How does the Triple Hybrid Engine tab model heat exchange and thermal management across different engine components?",
+            "expected_topics": ["heat_exchange", "thermal_management", "component_integration"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Explain the mechanical synchronization challenges modeled in the Triple Hybrid Engine tab when integrating different power sources.",
+            "expected_topics": ["mechanical_synchronization", "power_timing", "integration_challenges"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "How does the Triple Hybrid Engine tab incorporate principles of materials science in component design and interaction?",
+            "expected_topics": ["materials_science", "component_design", "mechanical_stress"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.6
+        }
+    ],
+    
+    # Set 3: Engine Performance Metrics
+    [
+        {
+            "question": "From a mechanical engineering standpoint, how does the Engine Performance tab model and analyze power-to-weight ratios?",
+            "expected_topics": ["power_weight_ratio", "performance_analysis", "mechanical_efficiency"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "How does the Engine Performance tab represent torque curves and power bands from a mechanical perspective?",
+            "expected_topics": ["torque_curves", "power_bands", "mechanical_output"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "Explain how the Engine Performance tab models fuel efficiency and emissions from a chemistry and engineering perspective.",
+            "expected_topics": ["fuel_efficiency", "emissions_chemistry", "environmental_engineering"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How does the Engine Performance tab integrate mechanical vibration analysis and its impact on overall engine performance?",
+            "expected_topics": ["vibration_analysis", "mechanical_harmonics", "performance_impact"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "Analyze how the Engine Performance tab represents the relationship between combustion timing, mechanical efficiency, and power output.",
+            "expected_topics": ["combustion_timing", "mechanical_efficiency", "power_output_correlation"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        }
+    ],
+    
+    # Set 4: Multilingual Translation Tab Language Analysis
+    [
+        {
+            "question": "From a linguistic perspective, how does the Multilingual Translation tab model language structure and syntax across different languages?",
+            "expected_topics": ["language_structure", "syntax_analysis", "cross_linguistic_modeling"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How does the Multilingual Translation tab represent semantic preservation when converting concepts between languages with different cultural frameworks?",
+            "expected_topics": ["semantic_preservation", "cultural_frameworks", "concept_translation"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Explain how the Multilingual Translation tab integrates computational linguistics with our mathematical framework.",
+            "expected_topics": ["computational_linguistics", "mathematical_integration", "translation_algorithms"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How does the Multilingual Translation tab handle idiomatic expressions and cultural context from a linguistic perspective?",
+            "expected_topics": ["idiomatic_expressions", "cultural_context", "translation_challenges"],
+            "min_mathematical_score": 0.6,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Analyze how the Multilingual Translation tab represents phonological patterns and their preservation across language boundaries.",
+            "expected_topics": ["phonological_patterns", "cross_language_preservation", "sound_systems"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # Set 5: Pixie Stick Analysis with Psychological and Roko's Basilisk Elements
+    [
+        {
+            "question": "How does the Pixie Stick Analysis tab incorporate psychological decision-making models and cognitive biases?",
+            "expected_topics": ["decision_modeling", "cognitive_biases", "psychological_frameworks"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Explain how the Pixie Stick Analysis tab utilizes Roko's Basilisk-type thought experiments for exploring decision consequences and commitment patterns.",
+            "expected_topics": ["rokos_basilisk", "decision_consequences", "commitment_analysis"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.9,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How does the Pixie Stick Analysis tab integrate linguistic pattern recognition with psychological models of persuasion and belief formation?",
+            "expected_topics": ["pattern_recognition", "persuasion_psychology", "belief_formation"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Analyze how the Pixie Stick Analysis tab models the psychological impacts of recursive self-improvement concepts and acausal trade theories.",
+            "expected_topics": ["recursive_self_improvement", "acausal_trade", "psychological_impact"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "From a cognitive psychology perspective, how does the Pixie Stick Analysis tab represent the interplay between rational decision-making and existential risk assessment?",
+            "expected_topics": ["cognitive_psychology", "rational_decision", "existential_risk"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        }
+    ]
+]
+
+def get_specialized_mechanical_linguistic_iterations():
+    """
+    Get the specialized training iterations for mechanical and linguistic contexts.
+    
+    Returns:
+        List of specialized training iterations focused on mechanical, chemical,
+        and linguistic perspectives for specific tabs
+    """
+    return specialized_mechanical_linguistic_iterations
+
+def get_specialized_mechanical_linguistic_iteration_count():
+    """
+    Get the total number of specialized mechanical and linguistic training iterations
+    
+    Returns:
+        int: Number of specialized training iterations
+    """
+    return len(specialized_mechanical_linguistic_iterations)
