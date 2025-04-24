@@ -14,6 +14,7 @@ import json
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+import subprocess
 from typing import List, Dict, Any
 
 from components.training_runner import get_training_runner
@@ -1017,8 +1018,48 @@ def render_ai_training_tab():
                 else:
                     api_provider = "Anthropic" if anthropic_key else "OpenAI"
                     st.success(f"Using {api_provider} API for training.")
+                    # Define a function to run the automated training script
+                    def run_auto_training():
+                        try:
+                            st.info("Starting automated training process in the background...")
+                            
+                            # Create a progress bar for visual feedback
+                            progress_placeholder = st.empty()
+                            with progress_placeholder.container():
+                                progress_bar = st.progress(0)
+                                st.write("Launching background training process...")
+                                
+                                # Run the auto_train_fractal_calculus.py script as a subprocess
+                                process = subprocess.Popen(
+                                    ["python", "auto_train_fractal_calculus.py"],
+                                    stdout=subprocess.PIPE,
+                                    stderr=subprocess.PIPE,
+                                    text=True
+                                )
+                                
+                                # Update the progress bar to indicate process started
+                                progress_bar.progress(10)
+                                st.write("Training process started successfully!")
+                                time.sleep(1)
+                                
+                                # Show a message about checking results
+                                progress_bar.progress(100)
+                                st.success("""
+                                Automated training process is now running in the background. 
+                                
+                                You can check the progress by refreshing this page periodically.
+                                The results will be updated in real-time in the results file.
+                                """)
+                                
+                        except Exception as e:
+                            st.error(f"Error starting automated training: {str(e)}")
+                        
                     if TRAINING_COMPLETED:
-                        st.button("Run Automated Training", use_container_width=True, key="run_automated_fractal", disabled=True)
+                        # In real implementation, this would be enabled when TRAINING_COMPLETED is False
+                        st.button("Run Automated Training", use_container_width=True, key="run_automated_fractal", 
+                                 disabled=True, help="Training is currently locked in demonstration mode")
                     else:
-                        # This would be set to enabled in a real implementation
-                        st.button("Run Automated Training", use_container_width=True, key="run_automated_fractal", disabled=True)
+                        # This code would execute when TRAINING_COMPLETED is False
+                        # But since we've set TRAINING_COMPLETED=True for demonstration, this branch won't execute
+                        if st.button("Run Automated Training", use_container_width=True, key="run_automated_fractal"):
+                            run_auto_training()
