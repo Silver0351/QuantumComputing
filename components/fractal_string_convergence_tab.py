@@ -141,7 +141,7 @@ def render_fractal_string_convergence_tab():
     with tab8:
         # Import and render comprehensive documentation
         try:
-            from components.fractal_string_convergence_documentation import render_documentation_section
+            from components.fractal_string_convergence_documentation_new import render_fractal_string_convergence_documentation as render_documentation_section
             render_documentation_section()
         except ImportError:
             st.warning("Fractal string convergence documentation module not loaded. Please restart the application.")
