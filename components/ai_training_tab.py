@@ -242,8 +242,12 @@ def render_ai_training_tab():
                                 progress_bar.progress(1.0)
                                 st.success("Fractal Calculus training completed successfully!")
                             else:
-                                stderr = process.stderr.read().decode('utf-8')
-                                st.error(f"Training failed with error: {stderr}")
+                                # Safe error handling in case process.stderr is None
+                                if process and process.stderr:
+                                    stderr = process.stderr.read().decode('utf-8')
+                                    st.error(f"Training failed with error: {stderr}")
+                                else:
+                                    st.error("Training process failed with unknown error")
                     except Exception as e:
                         st.error(f"Error during training: {str(e)}")
                 
@@ -1440,7 +1444,7 @@ def render_ai_training_tab():
                     cymatic_iteration = st.number_input(
                         "Iteration Number", 
                         min_value=1, 
-                        max_value=iterations, 
+                        max_value=max(1, iterations), 
                         value=1, 
                         key="cymatic_iteration"
                     )
