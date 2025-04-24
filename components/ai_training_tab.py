@@ -343,6 +343,220 @@ def render_ai_training_tab():
                     )
                     fig.update_layout(height=400)
                     st.plotly_chart(fig, use_container_width=True)
+            
+        # Tab Exploration tab
+        with train_tab4:
+            st.markdown("### Tab Exploration Training Set")
+            
+            # Import the function to get iteration count
+            from components.ai_training_iterations import get_tab_exploration_iteration_count
+            
+            # Get the total number of iterations for tab exploration
+            iteration_count = get_tab_exploration_iteration_count()
+            
+            st.info(f"""
+            This specialized training set systematically trains the AI on all ~85 tabs in our application.
+            
+            Each iteration covers 5 different tabs (with 3 questions per tab), allowing comprehensive exploration
+            of the entire system. There are {iteration_count} iterations in total to cover all tabs.
+            
+            This training helps the AI build a complete understanding of all application areas and their relationships.
+            """)
+            
+            # Training options
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                # Single iteration option
+                st.markdown("### Run Single Iteration")
+                tab_iteration_number = st.number_input(
+                    f"Iteration Number (1-{iteration_count})", 
+                    min_value=1, 
+                    max_value=iteration_count, 
+                    value=1,
+                    key="tab_exploration_iteration"
+                )
+                
+                # Show which tabs are covered in this iteration
+                tabs_covered = [f"Tabs {(tab_iteration_number-1)*5 + 1}-{min(tab_iteration_number*5, 85)}"]
+                st.write("📋 This iteration covers:", ", ".join(tabs_covered))
+                
+                # Pre-define containers for use in and out of button click
+                progress_container = st.empty()
+                results_container = st.empty()
+                
+                if st.button("Run Single Tab Exploration", use_container_width=True, key="run_tab_exploration_single"):
+                    # Run the iteration with progress display
+                    with progress_container.container():
+                        st.write(f"Running tab exploration iteration {tab_iteration_number}...")
+                        
+                    # Run the iteration
+                    results = training_runner.run_tab_exploration_iteration(tab_iteration_number, progress_container)
+                    
+                    # Display results
+                    with results_container.container():
+                        if results.get("success", False):
+                            st.success(f"Tab exploration iteration {tab_iteration_number} completed!")
+                            st.metric("Questions Passed", f"{results['questions_passed']}/{results['questions_total']}")
+                            st.metric("Pass Rate", f"{results['pass_rate'] * 100:.1f}%")
+                            
+                            # Show coverage summary
+                            st.markdown("### Tab Coverage Summary")
+                            
+                            # Get the topics that were covered
+                            topics_covered = []
+                            for qr in results.get("question_results", []):
+                                topics_covered.extend(qr.get("actual_topics", []))
+                            
+                            # Remove duplicates and sort
+                            unique_topics = sorted(set(topics_covered))
+                            
+                            # Display as chips/tags
+                            st.write("Topics covered in this iteration:")
+                            
+                            # Create a grid of topic tags
+                            topic_cols = st.columns(3)
+                            for i, topic in enumerate(unique_topics):
+                                with topic_cols[i % 3]:
+                                    st.markdown(f"<div style='background-color:#f0f2f6;padding:8px;border-radius:5px;margin:2px;'>{topic}</div>", unsafe_allow_html=True)
+                        else:
+                            st.error(f"Error running iteration: {results.get('error', 'Unknown error')}")
+            
+            with col2:
+                # All iterations option
+                st.markdown("### Run All Tab Explorations")
+                st.warning(f"This will run all {iteration_count} tab exploration iterations and may take a significant amount of time.")
+                
+                # Pre-define containers for use in and out of button click
+                progress_container = st.empty()
+                results_container = st.empty()
+                
+                if st.button("Run All Tab Explorations", use_container_width=True, key="run_all_tab_explorations"):
+                    # Run all tab exploration iterations
+                    with progress_container.container():
+                        st.write("Running all tab exploration iterations...")
+                        
+                    all_results = training_runner.run_all_tab_exploration_iterations(progress_container)
+                    
+                    # Display summary results
+                    with results_container.container():
+                        st.success("All tab exploration iterations completed!")
+                    
+                    # Get summary metrics
+                    metrics = training_runner.get_summary_metrics()
+                    
+                    # Display metrics
+                    col1, col2 = st.columns(2)
+                    with col1:
+                        st.metric("Total Tabs Covered", round(metrics["total_questions"]/3))  # 3 questions per tab
+                        st.metric("Total Questions", metrics["total_questions"])
+                        st.metric("Questions Passed", metrics["total_passed"])
+                    
+                    with col2:
+                        st.metric("Pass Rate", f"{metrics['overall_pass_rate'] * 100:.1f}%")
+                        st.metric("Avg. Mathematical Score", f"{metrics['avg_mathematical_score']:.2f}")
+                        st.metric("Avg. Theoretical Score", f"{metrics['avg_theoretical_score']:.2f}")
+                        
+                    # Create pass rate chart
+                    pass_rates = [r.get("pass_rate", 0) * 100 for r in all_results]
+                    iteration_numbers = list(range(1, len(all_results) + 1))
+                    
+                    # Create a DataFrame for plotting
+                    chart_data = pd.DataFrame({
+                        "Iteration Number": iteration_numbers,
+                        "Pass Rate (%)": pass_rates
+                    })
+                    
+                    fig = px.bar(
+                        chart_data,
+                        x="Iteration Number", 
+                        y="Pass Rate (%)",
+                        title="Tab Exploration Pass Rate by Iteration"
+                    )
+                    fig.update_layout(height=400)
+                    st.plotly_chart(fig, use_container_width=True)
+                    
+                    # Show a summary of all tabs covered
+                    st.markdown("### Complete Tab Coverage")
+                    st.success(f"Successfully completed training across all {round(metrics['total_questions']/3)} application tabs!")
+                    # Run the iteration with progress display
+                    with progress_container.container():
+                        st.write(f"Running mathematical validation iteration {math_iteration_number}...")
+                        
+                    # Run the iteration
+                    results = training_runner.run_iteration(math_iteration_number, progress_container, set_number=4)
+                    
+                    # Display results
+                    with results_container.container():
+                        if results.get("success", False):
+                            st.success(f"Mathematical validation iteration {math_iteration_number} completed!")
+                            st.metric("Questions Passed", f"{results['questions_passed']}/{results['questions_total']}")
+                            st.metric("Pass Rate", f"{results['pass_rate'] * 100:.1f}%")
+                            
+                            # Create a visual representation of the mathematical proof validation
+                            if results.get("question_results"):
+                                st.markdown("### Proof Validation Breakdown")
+                                
+                                for i, qr in enumerate(results.get("question_results", [])):
+                                    proof_valid = qr.get("mathematical_score", 0) >= qr.get("min_mathematical_score", 0)
+                                    status = "✅ Valid" if proof_valid else "❌ Invalid"
+                                    st.markdown(f"**Proof {i+1}:** {status} (Score: {qr.get('mathematical_score', 0):.2f})")
+                        else:
+                            st.error(f"Error running iteration: {results.get('error', 'Unknown error')}")
+            
+            with col2:
+                # All iterations option
+                st.markdown("### Run All Mathematical Validations")
+                st.warning("This will run all 16 mathematical validation iterations and may take some time.")
+                
+                # Pre-define containers for use in and out of button click
+                progress_container = st.empty()
+                results_container = st.empty()
+                
+                if st.button("Run All Mathematical Validations", use_container_width=True, key="run_all_mathematical"):
+                    # Run all mathematical validation iterations
+                    with progress_container.container():
+                        st.write("Running all mathematical validation iterations...")
+                        
+                    all_results = training_runner.run_mathematical_validations(progress_container)
+                    
+                    # Display summary results
+                    with results_container.container():
+                        st.success("All mathematical validation iterations completed!")
+                    
+                    # Get summary metrics
+                    metrics = training_runner.get_summary_metrics()
+                    
+                    # Display metrics
+                    col1, col2 = st.columns(2)
+                    with col1:
+                        st.metric("Total Proofs", metrics["total_questions"])
+                        st.metric("Validated Proofs", metrics["total_passed"])
+                        st.metric("Validation Rate", f"{metrics['overall_pass_rate'] * 100:.1f}%")
+                    
+                    with col2:
+                        st.metric("Avg. Mathematical Score", f"{metrics['avg_mathematical_score']:.2f}")
+                        st.metric("Avg. Theoretical Score", f"{metrics['avg_theoretical_score']:.2f}")
+                        st.metric("Avg. Notational Score", f"{metrics['avg_notational_score']:.2f}")
+                        
+                    # Create validation rate chart
+                    pass_rates = [r.get("pass_rate", 0) * 100 for r in all_results]
+                    iteration_numbers = list(range(1, len(all_results) + 1))
+                    
+                    # Create a DataFrame for plotting
+                    chart_data = pd.DataFrame({
+                        "Iteration Number": iteration_numbers,
+                        "Validation Rate (%)": pass_rates
+                    })
+                    
+                    fig = px.bar(
+                        chart_data,
+                        x="Iteration Number", 
+                        y="Validation Rate (%)",
+                        title="Mathematical Proof Validation Rate by Iteration"
+                    )
+                    fig.update_layout(height=400)
+                    st.plotly_chart(fig, use_container_width=True)
     
     # Results Analysis tab
     with tab2:
