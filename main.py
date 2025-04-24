@@ -507,6 +507,9 @@ def main():
             if st.sidebar.button("🔄 Fractal String Convergence", key="nav_fractal_string", use_container_width=True):
                 st.session_state.active_tab = "Fractal String Convergence"
                 
+            if st.sidebar.button("🔊 Fractal Cymatic Blending", key="nav_fractal_cymatic", use_container_width=True):
+                st.session_state.active_tab = "Fractal Cymatic Blending"
+                
             if st.sidebar.button("🧮 Vortex Math Framework", key="nav_vortex_framework", use_container_width=True):
                 st.session_state.active_tab = "Vortex Math Framework"
                 

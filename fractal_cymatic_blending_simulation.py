@@ -51,21 +51,15 @@ class CymaticTensorGenerator:
         self.tesla_weighted = tesla_weighted
         self.log_scale = log_scale
         
-        # Generate Tesla-aligned base frequencies
-        self.base_frequencies = self._generate_tesla_frequencies(max_freq=30)
+        # Generate frequencies for each dimension
+        if tesla_weighted:
+            self.frequencies = self._generate_tesla_frequencies(max_freq=30)[:dimensions]
+        else:
+            self.frequencies = list(range(1, dimensions + 1))
         
-        # Initialize tensor for multidimensional analysis
-        self.pattern_tensor = np.zeros((dimensions, resolution, resolution))
+        # Initialize pattern tensor
+        self.pattern_tensor = None
         
-        # Initialize results tracking
-        self.results = {
-            "resonance_scores": [],
-            "alignment_scores": [],
-            "stability_scores": [],
-            "information_density": [],
-            "dimensional_coherence": []
-        }
-    
     def _generate_tesla_frequencies(self, max_freq=30):
         """
         Generate a set of frequencies that align with Tesla's 3-6-9 principle.
@@ -77,11 +71,12 @@ class CymaticTensorGenerator:
             tesla_freqs: List of frequencies with digital roots of 3, 6, or 9
         """
         tesla_freqs = []
-        for i in range(1, max_freq + 1):
-            # Calculate digital root
-            dr = self._digital_root(i)
+        
+        for f in range(1, max_freq + 1):
+            dr = self._digital_root(f)
             if dr in [3, 6, 9]:
-                tesla_freqs.append(i)
+                tesla_freqs.append(f)
+        
         return tesla_freqs
     
     def _digital_root(self, n):
@@ -104,18 +99,26 @@ class CymaticTensorGenerator:
         x = np.linspace(-1, 1, self.resolution)
         y = np.linspace(-1, 1, self.resolution)
         X, Y = np.meshgrid(x, y)
+        
+        # Distance from center
         R = np.sqrt(X**2 + Y**2)
         
-        # Generate standing wave pattern
-        pattern = np.cos(frequency * R) * np.exp(-damping * R)
+        # Generate frequency-dependent wave pattern
+        angle = np.arctan2(Y, X)
+        f = frequency / 10.0  # Normalize frequency
         
-        # Apply Tesla weighting if requested
-        if self.tesla_weighted:
-            dr = self._digital_root(int(frequency * 10))
-            if dr in [3, 6, 9]:
-                # Enhance resonance for Tesla-aligned frequencies
-                tesla_factor = 1.0 + (0.3 * dr / 9.0)
-                pattern *= tesla_factor
+        # Use Bessel functions for the radial component and harmonics for angular
+        pattern = np.sin(f * 10 * R) * np.cos(f * angle)
+        
+        # Apply damping based on distance from center and frequency
+        damping_factor = np.exp(-damping * R * frequency)
+        pattern = pattern * damping_factor
+        
+        # Add Tesla-aligned modulation for Tesla numbers
+        dr_f = self._digital_root(frequency)
+        if dr_f in [3, 6, 9]:
+            # Add resonant enhancement for Tesla numbers
+            pattern += 0.2 * np.sin(dr_f * np.pi * R) * np.cos(dr_f * angle)
         
         return pattern
     
@@ -132,37 +135,52 @@ class CymaticTensorGenerator:
             nodes: List of (x,y) coordinates for nodal points
             node_values: Values at each nodal point
         """
-        # Flatten the pattern for peak finding
-        flat_pattern = pattern.flatten()
-        indices = np.argsort(flat_pattern)[-num_nodes*3:]  # Get more than needed to filter by distance
+        resolution = pattern.shape[0]
+        flat_idx = np.argsort(pattern.flatten())
         
-        # Convert flat indices to 2D coordinates
-        coords = []
-        for idx in indices:
-            y, x = np.unravel_index(idx, pattern.shape)
-            coords.append((x / self.resolution * 2 - 1, y / self.resolution * 2 - 1))
+        # Get the indices of top values
+        top_flat_idx = flat_idx[-num_nodes*5:]  # Get more than needed to filter by distance
         
-        # Filter nodes by minimum distance
-        filtered_nodes = []
+        # Convert to 2D indices
+        top_idx = np.array(np.unravel_index(top_flat_idx, pattern.shape)).T
+        
+        # Normalize coordinates to [-1, 1]
+        coordinates = []
+        for i in range(len(top_idx)):
+            y, x = top_idx[i]
+            x_norm = 2 * (x / resolution) - 1
+            y_norm = 2 * (y / resolution) - 1
+            coordinates.append((x_norm, y_norm))
+        
+        # Filter by minimum distance
+        filtered_coordinates = []
         filtered_values = []
         
-        for i, (x, y) in enumerate(coords):
-            # Check if this node is far enough from all selected nodes
-            if all(np.sqrt((x - nx)**2 + (y - ny)**2) > min_distance for nx, ny in filtered_nodes):
-                filtered_nodes.append((x, y))
-                # Get the value at this point in the pattern
-                pattern_x = int((x + 1) / 2 * self.resolution)
-                pattern_y = int((y + 1) / 2 * self.resolution)
-                if 0 <= pattern_x < self.resolution and 0 <= pattern_y < self.resolution:
-                    filtered_values.append(pattern[pattern_y, pattern_x])
-                else:
-                    filtered_values.append(0)
+        for i, (x, y) in enumerate(coordinates):
+            # Check distance from previously selected points
+            too_close = False
+            for x2, y2 in filtered_coordinates:
+                dist = np.sqrt((x - x2)**2 + (y - y2)**2)
+                if dist < min_distance:
+                    too_close = True
+                    break
+            
+            if not too_close:
+                # Convert back to grid indices to get the value
+                xi = int((x + 1) * resolution / 2)
+                yi = int((y + 1) * resolution / 2)
                 
-                # Stop once we have enough nodes
-                if len(filtered_nodes) >= num_nodes:
+                # Boundary check
+                xi = max(0, min(xi, resolution-1))
+                yi = max(0, min(yi, resolution-1))
+                
+                filtered_coordinates.append((x, y))
+                filtered_values.append(pattern[yi, xi])
+                
+                if len(filtered_coordinates) >= num_nodes:
                     break
         
-        return filtered_nodes, filtered_values
+        return filtered_coordinates, filtered_values
     
     def generate_pattern_tensor(self):
         """
@@ -173,25 +191,18 @@ class CymaticTensorGenerator:
             pattern_tensor: Tensor of cymatic patterns
             nodal_points: List of nodal points for each dimension
         """
+        pattern_tensor = []
         nodal_points = []
-        nodal_values = []
         
-        # Use different frequencies for each dimension
-        for dim in range(self.dimensions):
-            # Use dimension index to select frequency, wrapping around if needed
-            freq_idx = dim % len(self.base_frequencies)
-            frequency = self.base_frequencies[freq_idx]
+        for freq in self.frequencies:
+            pattern = self.generate_cymatic_pattern(freq)
+            nodes, _ = self.identify_nodal_points(pattern)
             
-            # Generate pattern for this dimension
-            pattern = self.generate_cymatic_pattern(frequency)
-            self.pattern_tensor[dim] = pattern
-            
-            # Identify nodal points
-            nodes, values = self.identify_nodal_points(pattern)
+            pattern_tensor.append(pattern)
             nodal_points.append(nodes)
-            nodal_values.append(values)
         
-        return self.pattern_tensor, nodal_points, nodal_values
+        self.pattern_tensor = pattern_tensor
+        return pattern_tensor, nodal_points
     
     def visualize_pattern_tensor(self, nodal_points=None):
         """
@@ -203,62 +214,33 @@ class CymaticTensorGenerator:
         Returns:
             fig: Plotly figure with visualization
         """
-        # Create a grid of subplots, one for each dimension
-        rows = min(3, self.dimensions)
-        cols = (self.dimensions + rows - 1) // rows
+        if self.pattern_tensor is None:
+            self.generate_pattern_tensor()
         
-        fig = make_subplots(
-            rows=rows, 
-            cols=cols,
-            subplot_titles=[f"Dimension {dim+1} (Freq: {self.base_frequencies[dim % len(self.base_frequencies)]})" 
-                            for dim in range(self.dimensions)]
-        )
+        # Create a grid of subplots
+        rows = int(np.ceil(np.sqrt(self.dimensions)))
+        cols = int(np.ceil(self.dimensions / rows))
         
-        for dim in range(self.dimensions):
-            row = dim // cols + 1
-            col = dim % cols + 1
+        fig = make_subplots(rows=rows, cols=cols, subplot_titles=[
+            f"Dim {i+1} (f={self.frequencies[i]}, DR={self._digital_root(self.frequencies[i])})" 
+            for i in range(self.dimensions)
+        ])
+        
+        for i in range(self.dimensions):
+            row = i // cols + 1
+            col = i % cols + 1
             
-            # Add contour plot for the pattern
-            fig.add_trace(
-                go.Heatmap(
-                    z=self.pattern_tensor[dim],
-                    colorscale="Viridis",
-                    showscale=False
-                ),
-                row=row, col=col
-            )
+            fig.add_trace(go.Heatmap(z=self.pattern_tensor[i], colorscale="Viridis"), 
+                         row=row, col=col)
             
-            # Add nodal points if provided
-            if nodal_points and dim < len(nodal_points):
-                x_points = [p[0] for p in nodal_points[dim]]
-                y_points = [p[1] for p in nodal_points[dim]]
-                
-                # Map from [-1,1] to [0, resolution-1]
-                x_scaled = [(x + 1) / 2 * (self.resolution - 1) for x in x_points]
-                y_scaled = [(y + 1) / 2 * (self.resolution - 1) for y in y_points]
-                
-                fig.add_trace(
-                    go.Scatter(
-                        x=x_scaled,
-                        y=y_scaled,
-                        mode="markers",
-                        marker=dict(
-                            size=10,
-                            color="red",
-                            line=dict(width=2, color="white")
-                        ),
-                        showlegend=False
-                    ),
-                    row=row, col=col
-                )
+            if nodal_points and i < len(nodal_points) and len(nodal_points[i]) > 0:
+                x_coords, y_coords = zip(*nodal_points[i])
+                fig.add_trace(go.Scatter(x=x_coords, y=y_coords, mode='markers', 
+                                       marker=dict(color='red', size=8), 
+                                       name=f'Dim {i+1} Nodes'),
+                             row=row, col=col)
         
-        # Update layout
-        fig.update_layout(
-            title="Cymatic Pattern Tensor Across Dimensions",
-            height=300 * rows,
-            width=400 * cols
-        )
-        
+        fig.update_layout(height=300*rows, width=300*cols)
         return fig
 
 
@@ -280,20 +262,14 @@ class FractalGenerator:
         self.max_iterations = max_iterations
         self.threshold = threshold
         
-        # Initialize fractal structure
-        self.dimensions = cymatic_generator.dimensions
-        self.resolution = cymatic_generator.resolution
-        self.fractal_structure = np.zeros((self.dimensions, self.resolution, self.resolution))
+        # Initialize member variables
+        self.fractal_tensor = None
+        self.evolution_history = []
+        self.metrics_history = []
+        self.converged = False
+        self.convergence_value = 0.0
+        self.final_fractal = None
         
-        # Initialize performance metrics
-        self.metrics = {
-            "iterations": [],
-            "convergence": [],
-            "tesla_alignment": [],
-            "information_density": [],
-            "stability": []
-        }
-    
     def _tensor_mapping(self, pattern_tensor, nodal_points):
         """
         Map cymatic patterns to fractal structures using tensor mathematics.
@@ -305,23 +281,60 @@ class FractalGenerator:
         Returns:
             fractal_tensor: Initial fractal tensor derived from pattern_tensor
         """
-        # Create initial fractal tensor from pattern tensor
-        fractal_tensor = np.copy(pattern_tensor)
+        dimensions = len(pattern_tensor)
+        resolution = pattern_tensor[0].shape[0]
         
-        # Apply dimensional weighting based on digital roots
-        for dim in range(self.dimensions):
-            freq_idx = dim % len(self.cymatic_generator.base_frequencies)
-            frequency = self.cymatic_generator.base_frequencies[freq_idx]
-            dr = self.cymatic_generator._digital_root(int(frequency * 10))
-            
-            # Weight dimensions by Tesla alignment
-            if dr in [3, 6, 9]:
-                # Higher weight for Tesla-aligned dimensions
-                weight = 1.0 + (0.3 * dr / 9.0)
-            else:
-                weight = 0.8
-            
-            fractal_tensor[dim] *= weight
+        # Initialize fractal tensor as a copy of pattern tensor
+        fractal_tensor = pattern_tensor.copy()
+        
+        # Enhancement: Apply nodal point mapping between dimensions
+        for i in range(dimensions):
+            for j in range(dimensions):
+                if i == j:
+                    continue
+                
+                # Map nodal points from dimension i to dimension j
+                for x, y in nodal_points[i]:
+                    # Convert normalized coordinates back to grid indices
+                    xi = int((x + 1) * resolution / 2)
+                    yi = int((y + 1) * resolution / 2)
+                    
+                    # Skip if out of bounds
+                    if xi < 0 or xi >= resolution or yi < 0 or yi >= resolution:
+                        continue
+                    
+                    # Apply cross-dimensional resonance
+                    dr_i = self.cymatic_generator._digital_root(self.cymatic_generator.frequencies[i])
+                    dr_j = self.cymatic_generator._digital_root(self.cymatic_generator.frequencies[j])
+                    
+                    # Weight by Tesla alignment
+                    weight = 0.1
+                    if dr_i in [3, 6, 9] and dr_j in [3, 6, 9]:
+                        weight = 0.2  # Stronger influence for Tesla-aligned dimensions
+                    
+                    # Create a small, weighted influence region
+                    radius = int(resolution * 0.05)
+                    for di in range(-radius, radius+1):
+                        for dj in range(-radius, radius+1):
+                            nx, ny = xi + di, yi + dj
+                            
+                            # Skip if out of bounds
+                            if nx < 0 or nx >= resolution or ny < 0 or ny >= resolution:
+                                continue
+                            
+                            # Calculate distance and decay factor
+                            dist = np.sqrt(di**2 + dj**2) / radius
+                            if dist > 1:
+                                continue
+                                
+                            decay = np.exp(-3 * dist)
+                            
+                            # Apply cross-dimensional influence
+                            fractal_tensor[j][ny, nx] += weight * decay * pattern_tensor[i][yi, xi]
+        
+        # Normalize each fractal
+        for i in range(dimensions):
+            fractal_tensor[i] = (fractal_tensor[i] - fractal_tensor[i].min()) / (fractal_tensor[i].max() - fractal_tensor[i].min() + 1e-10)
         
         return fractal_tensor
     
@@ -336,39 +349,86 @@ class FractalGenerator:
         Returns:
             evolved_tensor: Evolved fractal tensor with enhanced self-similarity
         """
-        evolved_tensor = np.copy(fractal_tensor)
+        dimensions = len(fractal_tensor)
+        resolution = fractal_tensor[0].shape[0]
         
-        # Apply self-similarity at different scales
-        scale_factor = 1.0 / (iteration + 1.0)  # Smaller scales with each iteration
+        # Make a copy of the tensor
+        evolved_tensor = []
         
-        for dim in range(self.dimensions):
-            # Create scaled copy of the pattern
-            x = np.linspace(-1, 1, self.resolution)
-            y = np.linspace(-1, 1, self.resolution)
-            X, Y = np.meshgrid(x, y)
+        for dim in range(dimensions):
+            # Apply self-similarity to each dimension
+            pattern = fractal_tensor[dim]
             
-            # Scale coordinates
-            X_scaled = X * scale_factor
-            Y_scaled = Y * scale_factor
+            # Create scaled-down versions of the pattern
+            scaled_pattern = np.zeros_like(pattern)
             
-            # Sample original pattern at scaled coordinates where in bounds
-            mask = (X_scaled >= -1) & (X_scaled <= 1) & (Y_scaled >= -1) & (Y_scaled <= 1)
+            # Identify nodal points in the original pattern
+            nodes, _ = self.cymatic_generator.identify_nodal_points(pattern, num_nodes=7, min_distance=0.1)
             
-            # Map scaled coordinates to indices
-            X_idx = ((X_scaled[mask] + 1) / 2 * (self.resolution - 1)).astype(int)
-            Y_idx = ((Y_scaled[mask] + 1) / 2 * (self.resolution - 1)).astype(int)
+            # For each nodal point, add a scaled version of the pattern
+            for x, y in nodes:
+                # Convert normalized coordinates back to grid indices
+                xi = int((x + 1) * resolution / 2)
+                yi = int((y + 1) * resolution / 2)
+                
+                # Boundary check
+                if xi < 0 or xi >= resolution or yi < 0 or yi >= resolution:
+                    continue
+                
+                # Determine region to update
+                scale_factor = 0.5 / (iteration + 1)  # Scale factor decreases with iteration
+                scaled_res = int(resolution * scale_factor)
+                half_scaled = scaled_res // 2
+                
+                x_start = max(0, xi - half_scaled)
+                x_end = min(resolution, xi + half_scaled)
+                y_start = max(0, yi - half_scaled)
+                y_end = min(resolution, yi + half_scaled)
+                
+                # Skip if region is too small
+                if x_end - x_start < 3 or y_end - y_start < 3:
+                    continue
+                
+                # Get the region from the original pattern
+                region_width = x_end - x_start
+                region_height = y_end - y_start
+                
+                # Resize the whole pattern to match the region size
+                from scipy.ndimage import zoom
+                zoom_factor = min(region_width, region_height) / resolution
+                try:
+                    scaled = zoom(pattern, zoom_factor)
+                    
+                    # If scaled is too big, crop it
+                    if scaled.shape[0] > region_height or scaled.shape[1] > region_width:
+                        center_y, center_x = scaled.shape[0] // 2, scaled.shape[1] // 2
+                        half_h, half_w = region_height // 2, region_width // 2
+                        scaled = scaled[center_y-half_h:center_y+half_h, center_x-half_w:center_x+half_w]
+                    
+                    # If scaled is too small, pad it
+                    if scaled.shape[0] < region_height or scaled.shape[1] < region_width:
+                        pad_y = max(0, (region_height - scaled.shape[0]) // 2)
+                        pad_x = max(0, (region_width - scaled.shape[1]) // 2)
+                        scaled = np.pad(scaled, ((pad_y, pad_y), (pad_x, pad_x)), mode='constant')
+                    
+                    # Trim to exact size if needed
+                    scaled = scaled[:region_height, :region_width]
+                    
+                    # Add to the result with a scaling factor
+                    scaling_weight = 0.3 / (iteration + 1)  # Weight decreases with iteration
+                    scaled_pattern[y_start:y_end, x_start:x_end] += scaling_weight * scaled
+                except:
+                    # Skip if scaling fails
+                    continue
             
-            # Create scaled pattern
-            scaled_pattern = np.zeros_like(fractal_tensor[dim])
-            original_indices = np.where(mask)
-            scaled_pattern[original_indices] = fractal_tensor[dim][Y_idx, X_idx] * 0.5  # Half weight for smaller scale
-            
-            # Combine original and scaled patterns
-            evolved_tensor[dim] = fractal_tensor[dim] + scaled_pattern
+            # Combine original pattern with self-similar components
+            weight = 1.0 - (0.3 / (iteration + 1))  # Weight increases with iteration
+            evolved = weight * pattern + scaled_pattern
             
             # Normalize
-            if np.max(evolved_tensor[dim]) > 0:
-                evolved_tensor[dim] = evolved_tensor[dim] / np.max(evolved_tensor[dim])
+            evolved = (evolved - evolved.min()) / (evolved.max() - evolved.min() + 1e-10)
+            
+            evolved_tensor.append(evolved)
         
         return evolved_tensor
     
@@ -382,37 +442,69 @@ class FractalGenerator:
         Returns:
             aligned_tensor: Fractal tensor aligned with logarithmic gradients
         """
-        aligned_tensor = np.copy(fractal_tensor)
+        dimensions = len(fractal_tensor)
+        resolution = fractal_tensor[0].shape[0]
         
-        # Define logarithmic gradient function (based on Euler's function)
-        def log_gradient(x, y, a=0.5, b=0.3, c=1.0):
-            r = np.sqrt(x**2 + y**2) + 1e-10  # Avoid log(0)
-            theta = np.arctan2(y, x)
-            return a * np.log(r) * np.cos(b * np.pi * theta) + c
-        
-        # Create coordinate grid
-        x = np.linspace(-1, 1, self.resolution)
-        y = np.linspace(-1, 1, self.resolution)
-        X, Y = np.meshgrid(x, y)
-        
-        # Calculate logarithmic gradient
-        gradient_map = log_gradient(X, Y)
-        
-        # Normalize gradient map
-        gradient_map = (gradient_map - np.min(gradient_map)) / (np.max(gradient_map) - np.min(gradient_map))
-        
-        # Apply logarithmic gradient alignment with dimensional weighting
-        for dim in range(self.dimensions):
-            # Weight by dimension
-            dim_weight = 1.0 - (dim / self.dimensions * 0.5)  # Higher dimensions get less weight
+        # Generate logarithmic gradients for each dimension
+        log_gradients = []
+        for i in range(dimensions):
+            # Generate a logarithmic gradient
+            x = np.linspace(-1, 1, resolution)
+            y = np.linspace(-1, 1, resolution)
+            X, Y = np.meshgrid(x, y)
             
-            # Blend original pattern with gradient-aligned version
-            gradient_influence = 0.3 + (dim / self.dimensions * 0.4)  # Gradient influence increases with dimension
-            aligned_tensor[dim] = (1 - gradient_influence) * aligned_tensor[dim] + gradient_influence * (aligned_tensor[dim] * gradient_map) * dim_weight
+            # Distance from center
+            R = np.sqrt(X**2 + Y**2)
+            
+            # Digital root of dimension's frequency
+            freq = self.cymatic_generator.frequencies[i]
+            dr_f = self.cymatic_generator._digital_root(freq)
+            
+            # Create logarithmic gradient with Tesla enhancement
+            def log_gradient(x, y, a=0.5, b=0.3, c=1.0):
+                r = np.sqrt(x**2 + y**2)
+                if r < 1e-10:
+                    return 0
+                
+                # Base logarithmic form
+                base = np.log(1 + a * r) * c
+                
+                # Tesla enhancement
+                if dr_f in [3, 6, 9]:
+                    # Add Tesla-specific modulation
+                    theta = np.arctan2(y, x)
+                    base += 0.2 * np.sin(dr_f * np.pi * r) * np.cos(dr_f * theta)
+                
+                return base
+            
+            gradient = np.zeros((resolution, resolution))
+            for ix in range(resolution):
+                for iy in range(resolution):
+                    x_norm = 2 * (ix / resolution) - 1
+                    y_norm = 2 * (iy / resolution) - 1
+                    gradient[iy, ix] = log_gradient(x_norm, y_norm)
             
             # Normalize
-            if np.max(aligned_tensor[dim]) > 0:
-                aligned_tensor[dim] = aligned_tensor[dim] / np.max(aligned_tensor[dim])
+            gradient = (gradient - gradient.min()) / (gradient.max() - gradient.min() + 1e-10)
+            log_gradients.append(gradient)
+        
+        # Apply logarithmic gradient influence
+        aligned_tensor = []
+        
+        for i in range(dimensions):
+            # Weight by Tesla alignment
+            dr_f = self.cymatic_generator._digital_root(self.cymatic_generator.frequencies[i])
+            gradient_weight = 0.3
+            if dr_f in [3, 6, 9]:
+                gradient_weight = 0.4  # Stronger influence for Tesla-aligned dimensions
+            
+            # Apply gradient
+            aligned = (1 - gradient_weight) * fractal_tensor[i] + gradient_weight * log_gradients[i]
+            
+            # Normalize
+            aligned = (aligned - aligned.min()) / (aligned.max() - aligned.min() + 1e-10)
+            
+            aligned_tensor.append(aligned)
         
         return aligned_tensor
     
@@ -428,9 +520,17 @@ class FractalGenerator:
             converged: Whether the process has converged
             convergence_value: Degree of convergence
         """
+        dimensions = len(current_tensor)
+        
         # Calculate mean squared difference
-        mse = np.mean((current_tensor - prev_tensor) ** 2)
+        mse = 0.0
+        for i in range(dimensions):
+            mse += np.mean((current_tensor[i] - prev_tensor[i])**2)
+        mse /= dimensions
+        
+        # Check convergence
         converged = mse < self.threshold
+        
         return converged, mse
     
     def _calculate_metrics(self, fractal_tensor, iteration):
@@ -444,94 +544,89 @@ class FractalGenerator:
         Returns:
             metrics: Dictionary of performance metrics
         """
-        # Track iteration
-        self.metrics["iterations"].append(iteration)
+        dimensions = len(fractal_tensor)
+        resolution = fractal_tensor[0].shape[0]
         
         # Calculate Tesla alignment score
-        tesla_scores = []
-        for dim in range(self.dimensions):
-            # Analyze frequency components
-            fft = np.fft.fft2(fractal_tensor[dim])
-            fft_mag = np.abs(fft)
+        tesla_aligned = 0
+        for f in self.cymatic_generator.frequencies:
+            dr = self.cymatic_generator._digital_root(f)
+            if dr in [3, 6, 9]:
+                tesla_aligned += 1
+        tesla_ratio = tesla_aligned / dimensions
+        
+        # Calculate fractal dimension estimates
+        fractal_dimensions = []
+        
+        # Using a simplified box-counting method
+        def estimate_fractal_dimension(pattern, threshold=0.5):
+            # Convert to binary based on threshold
+            binary = (pattern > threshold).astype(int)
             
-            # Identify dominant frequencies
-            flat_fft = fft_mag.flatten()
-            peaks = np.argsort(flat_fft)[-10:]  # Top 10 frequencies
+            # Count boxes at different scales
+            scales = [2, 4, 8, 16]
+            counts = []
             
-            # Check if dominant frequencies have Tesla digital roots
-            tesla_count = 0
-            for peak in peaks:
-                # Convert flat index to 2D frequency coordinates
-                fy, fx = np.unravel_index(peak, fft_mag.shape)
-                # Calculate frequency magnitude (rough approximation)
-                f_mag = np.sqrt(fx**2 + fy**2)
-                if f_mag > 0:  # Skip DC component
-                    dr = self.cymatic_generator._digital_root(int(f_mag * 10) % 100)
-                    if dr in [3, 6, 9]:
-                        tesla_count += 1
+            for scale in scales:
+                box_size = resolution // scale
+                if box_size < 1:
+                    continue
+                    
+                boxes = np.zeros((scale, scale))
+                for i in range(scale):
+                    for j in range(scale):
+                        # Extract box
+                        box = binary[i*box_size:(i+1)*box_size, j*box_size:(j+1)*box_size]
+                        boxes[i, j] = np.any(box)
+                
+                counts.append(np.sum(boxes))
             
-            tesla_score = tesla_count / min(10, len(peaks)) if len(peaks) > 0 else 0
-            tesla_scores.append(tesla_score)
-        
-        self.metrics["tesla_alignment"].append(np.mean(tesla_scores))
-        
-        # Calculate information density
-        # Higher entropy & more peaks = higher information density
-        info_density = []
-        for dim in range(self.dimensions):
-            # Normalize pattern for entropy calculation
-            pattern = fractal_tensor[dim]
-            if np.max(pattern) > np.min(pattern):
-                pattern_norm = (pattern - np.min(pattern)) / (np.max(pattern) - np.min(pattern))
+            # Calculate fractal dimension from log-log plot
+            if len(counts) < 2:
+                return np.nan
                 
-                # Calculate entropy
-                hist, _ = np.histogram(pattern_norm, bins=20, range=(0, 1))
-                hist = hist / np.sum(hist)
-                entropy = -np.sum(hist * np.log2(hist + 1e-10))
-                max_entropy = np.log2(20)  # Maximum possible entropy
-                entropy_ratio = entropy / max_entropy
-                
-                # Count peaks as measure of structure
-                peaks, _ = find_peaks(pattern_norm.mean(axis=0), height=0.5, distance=5)
-                peak_count = len(peaks)
-                peak_ratio = min(1.0, peak_count / 10)  # Cap at 1.0
-                
-                # Combine entropy and peak metrics
-                dim_density = 0.5 * entropy_ratio + 0.5 * peak_ratio
-                info_density.append(dim_density)
-            else:
-                info_density.append(0)
-        
-        self.metrics["information_density"].append(np.mean(info_density))
-        
-        # Calculate stability (resistance to perturbation)
-        stability_scores = []
-        for dim in range(self.dimensions):
-            # Apply small random perturbation
-            noise = np.random.normal(0, 0.1, fractal_tensor[dim].shape)
-            perturbed = fractal_tensor[dim] + noise
+            log_scales = np.log(scales[:len(counts)])
+            log_counts = np.log(counts)
             
-            # Calculate similarity after perturbation
-            if np.max(fractal_tensor[dim]) > np.min(fractal_tensor[dim]) and np.max(perturbed) > np.min(perturbed):
-                # Normalize both for comparison
-                original_norm = (fractal_tensor[dim] - np.min(fractal_tensor[dim])) / (np.max(fractal_tensor[dim]) - np.min(fractal_tensor[dim]))
-                perturbed_norm = (perturbed - np.min(perturbed)) / (np.max(perturbed) - np.min(perturbed))
-                
-                # Calculate similarity
-                similarity = 1.0 - np.mean(np.abs(original_norm - perturbed_norm))
-                stability_scores.append(similarity)
-            else:
-                stability_scores.append(0)
+            # Linear regression
+            slope, _ = np.polyfit(log_scales, log_counts, 1)
+            return -slope
         
-        self.metrics["stability"].append(np.mean(stability_scores))
+        for dim in range(dimensions):
+            fd = estimate_fractal_dimension(fractal_tensor[dim])
+            fractal_dimensions.append(fd)
         
-        # Store convergence
-        if iteration > 0:
-            self.metrics["convergence"].append(self._convergence_check(self.fractal_structure, fractal_tensor)[1])
-        else:
-            self.metrics["convergence"].append(1.0)  # Initial state
+        # Calculate average fractal dimension
+        avg_fractal_dim = np.nanmean(fractal_dimensions)
         
-        return self.metrics
+        # Calculate nodal point stability
+        # More stable nodal points means better convergence
+        nodal_stability = 0.0
+        for dim in range(dimensions):
+            nodes, _ = self.cymatic_generator.identify_nodal_points(fractal_tensor[dim])
+            
+            # Higher number of stable nodes indicates better structure
+            nodal_stability += len(nodes) / 7.0  # Normalize by expected number of nodes
+        
+        nodal_stability /= dimensions
+        
+        # Combined performance metric
+        performance = (tesla_ratio * 0.4 + nodal_stability * 0.3 + 
+                      min(avg_fractal_dim / 2.0, 1.0) * 0.3)
+        
+        # Create metrics dictionary
+        metrics = {
+            "iteration": iteration,
+            "tesla_ratio": tesla_ratio,
+            "fractal_dimensions": {
+                "individual": {i+1: fd for i, fd in enumerate(fractal_dimensions)},
+                "average": avg_fractal_dim
+            },
+            "nodal_stability": nodal_stability,
+            "performance": performance
+        }
+        
+        return metrics
     
     def generate_fractal(self):
         """
@@ -541,39 +636,67 @@ class FractalGenerator:
             fractal_structure: Final fractal structure
             metrics: Performance metrics during generation
         """
-        # Generate initial cymatic patterns
-        pattern_tensor, nodal_points, _ = self.cymatic_generator.generate_pattern_tensor()
+        # Generate initial cymatic patterns and nodal points
+        pattern_tensor, nodal_points = self.cymatic_generator.generate_pattern_tensor()
         
-        # Initialize fractal structure from cymatic patterns using tensor mapping
-        self.fractal_structure = self._tensor_mapping(pattern_tensor, nodal_points)
+        # Map cymatic patterns to initial fractal structures
+        fractal_tensor = self._tensor_mapping(pattern_tensor, nodal_points)
+        
+        # Store initial state in history
+        self.evolution_history = [fractal_tensor]
         
         # Calculate initial metrics
-        self._calculate_metrics(self.fractal_structure, 0)
+        metrics = self._calculate_metrics(fractal_tensor, 0)
+        self.metrics_history = [metrics]
         
-        # Iterative refinement
-        for iteration in range(1, self.max_iterations + 1):
-            # Store previous state for convergence check
-            prev_structure = np.copy(self.fractal_structure)
+        # Iteratively refine the fractal structure
+        for i in range(1, self.max_iterations + 1):
+            # Previous tensor for convergence check
+            prev_tensor = fractal_tensor
             
-            # Apply self-similarity rules
-            evolved_structure = self._apply_self_similarity(self.fractal_structure, iteration)
+            # Apply self-similarity
+            fractal_tensor = self._apply_self_similarity(fractal_tensor, i)
             
             # Apply logarithmic gradient alignment
-            aligned_structure = self._apply_logarithmic_gradient(evolved_structure)
+            fractal_tensor = self._apply_logarithmic_gradient(fractal_tensor)
             
-            # Update fractal structure
-            self.fractal_structure = aligned_structure
+            # Store in history
+            self.evolution_history.append(fractal_tensor)
             
             # Calculate metrics
-            self._calculate_metrics(self.fractal_structure, iteration)
+            metrics = self._calculate_metrics(fractal_tensor, i)
+            self.metrics_history.append(metrics)
             
-            # Check for convergence
-            converged, _ = self._convergence_check(prev_structure, self.fractal_structure)
-            if converged:
-                print(f"Converged after {iteration} iterations")
+            # Check convergence
+            self.converged, self.convergence_value = self._convergence_check(prev_tensor, fractal_tensor)
+            
+            if self.converged:
+                print(f"Converged after {i} iterations")
                 break
         
-        return self.fractal_structure, self.metrics
+        # Store the final fractal tensor
+        self.fractal_tensor = fractal_tensor
+        
+        # Create a combined fractal structure as the final result
+        dimensions = len(fractal_tensor)
+        resolution = fractal_tensor[0].shape[0]
+        
+        combined_fractal = np.zeros((resolution, resolution))
+        for i in range(dimensions):
+            # Weight by Tesla alignment
+            dr = self.cymatic_generator._digital_root(self.cymatic_generator.frequencies[i])
+            weight = 1.0
+            if dr in [3, 6, 9]:
+                weight = 1.5  # Enhance Tesla-aligned dimensions
+            
+            combined_fractal += weight * fractal_tensor[i]
+        
+        # Normalize
+        combined_fractal = (combined_fractal - combined_fractal.min()) / (combined_fractal.max() - combined_fractal.min() + 1e-10)
+        
+        self.final_fractal = combined_fractal
+        
+        return self.final_fractal, self.metrics_history
     
     def visualize_fractal(self):
         """
@@ -582,35 +705,14 @@ class FractalGenerator:
         Returns:
             fig: Plotly figure with visualization
         """
-        # Create a grid of subplots, one for each dimension
-        rows = min(3, self.dimensions)
-        cols = (self.dimensions + rows - 1) // rows
+        if self.final_fractal is None:
+            raise ValueError("No fractal has been generated yet")
         
-        fig = make_subplots(
-            rows=rows, 
-            cols=cols,
-            subplot_titles=[f"Dimension {dim+1}" for dim in range(self.dimensions)]
-        )
-        
-        for dim in range(self.dimensions):
-            row = dim // cols + 1
-            col = dim % cols + 1
-            
-            # Add heatmap for the fractal structure
-            fig.add_trace(
-                go.Heatmap(
-                    z=self.fractal_structure[dim],
-                    colorscale="Viridis",
-                    showscale=False
-                ),
-                row=row, col=col
-            )
-        
-        # Update layout
+        fig = go.Figure(data=go.Heatmap(z=self.final_fractal, colorscale="Viridis"))
         fig.update_layout(
-            title="Generated Fractal Structure Across Dimensions",
-            height=300 * rows,
-            width=400 * cols
+            title="Generated Fractal Structure",
+            height=500,
+            width=500
         )
         
         return fig
@@ -622,70 +724,40 @@ class FractalGenerator:
         Returns:
             fig: Plotly figure with metrics visualization
         """
-        # Create figure
-        fig = make_subplots(
-            rows=2, 
-            cols=2,
-            subplot_titles=[
-                "Tesla Alignment", 
-                "Information Density",
-                "Stability", 
-                "Convergence"
-            ]
-        )
+        if not self.metrics_history:
+            raise ValueError("No metrics available")
         
-        # Add metrics traces
-        fig.add_trace(
-            go.Scatter(
-                x=self.metrics["iterations"],
-                y=self.metrics["tesla_alignment"],
-                mode="lines+markers",
-                name="Tesla Alignment"
-            ),
-            row=1, col=1
-        )
+        # Extract metrics
+        iterations = [m["iteration"] for m in self.metrics_history]
+        tesla_ratios = [m["tesla_ratio"] for m in self.metrics_history]
+        avg_fractal_dims = [m["fractal_dimensions"]["average"] for m in self.metrics_history]
+        nodal_stabilities = [m["nodal_stability"] for m in self.metrics_history]
+        performances = [m["performance"] for m in self.metrics_history]
         
-        fig.add_trace(
-            go.Scatter(
-                x=self.metrics["iterations"],
-                y=self.metrics["information_density"],
-                mode="lines+markers",
-                name="Information Density"
-            ),
-            row=1, col=2
-        )
+        # Create figure with multiple traces
+        fig = go.Figure()
         
-        fig.add_trace(
-            go.Scatter(
-                x=self.metrics["iterations"],
-                y=self.metrics["stability"],
-                mode="lines+markers",
-                name="Stability"
-            ),
-            row=2, col=1
-        )
+        fig.add_trace(go.Scatter(x=iterations, y=tesla_ratios, mode='lines+markers',
+                               name='Tesla Ratio'))
         
-        fig.add_trace(
-            go.Scatter(
-                x=self.metrics["iterations"][1:] if len(self.metrics["iterations"]) > 1 else [0],
-                y=self.metrics["convergence"][1:] if len(self.metrics["convergence"]) > 1 else [0],
-                mode="lines+markers",
-                name="Convergence"
-            ),
-            row=2, col=2
-        )
+        fig.add_trace(go.Scatter(x=iterations, y=avg_fractal_dims, mode='lines+markers',
+                               name='Avg Fractal Dimension'))
+        
+        fig.add_trace(go.Scatter(x=iterations, y=nodal_stabilities, mode='lines+markers',
+                               name='Nodal Stability'))
+        
+        fig.add_trace(go.Scatter(x=iterations, y=performances, mode='lines+markers',
+                               name='Overall Performance'))
         
         # Update layout
         fig.update_layout(
             title="Fractal Generation Metrics",
-            height=600,
-            width=900
+            xaxis_title="Iteration",
+            yaxis_title="Metric Value",
+            legend=dict(x=0, y=1, traceorder="normal"),
+            height=400,
+            width=700
         )
-        
-        # Update y-axis ranges
-        fig.update_yaxes(range=[0, 1.05], row=1, col=1)
-        fig.update_yaxes(range=[0, 1.05], row=1, col=2)
-        fig.update_yaxes(range=[0, 1.05], row=2, col=1)
         
         return fig
 
@@ -703,13 +775,16 @@ class LogarithmicGradientMapper:
             fractal_generator: Instance of FractalGenerator with generated fractal
         """
         self.fractal_generator = fractal_generator
-        self.dimensions = fractal_generator.dimensions
-        self.resolution = fractal_generator.resolution
-        self.fractal_structure = fractal_generator.fractal_structure
+        
+        # Extract necessary data
+        self.fractal_tensor = fractal_generator.fractal_tensor
+        self.dimensions = len(self.fractal_tensor)
+        self.resolution = self.fractal_tensor[0].shape[0]
+        self.frequencies = fractal_generator.cymatic_generator.frequencies
         
         # Initialize gradient maps
-        self.gradient_maps = np.zeros((self.dimensions, self.resolution, self.resolution))
-    
+        self.gradient_maps = None
+        
     def _generate_logarithmic_gradient(self, dim):
         """
         Generate a logarithmic gradient for a specific dimension.
@@ -720,40 +795,30 @@ class LogarithmicGradientMapper:
         Returns:
             gradient_map: Logarithmic gradient map
         """
-        # Create coordinate grid
+        # Generate a logarithmic gradient
         x = np.linspace(-1, 1, self.resolution)
         y = np.linspace(-1, 1, self.resolution)
         X, Y = np.meshgrid(x, y)
         
-        # Get frequency for this dimension
-        freq_idx = dim % len(self.fractal_generator.cymatic_generator.base_frequencies)
-        frequency = self.fractal_generator.cymatic_generator.base_frequencies[freq_idx]
+        # Distance from center
+        R = np.sqrt(X**2 + Y**2)
         
-        # Calculate digital root for parameter tuning
-        dr = self.fractal_generator.cymatic_generator._digital_root(int(frequency * 10))
+        # Digital root of dimension's frequency
+        freq = self.frequencies[dim]
+        dr_f = self.fractal_generator.cymatic_generator._digital_root(freq)
         
-        # Tune parameters based on digital root
-        if dr in [3, 6, 9]:
-            # Enhance parameters for Tesla-aligned frequencies
-            a = 0.5 + (0.1 * dr / 9)
-            b = 0.3 * (dr / 3)
-            c = 1.0
-        else:
-            a = 0.5
-            b = 0.3
-            c = 1.0
+        # Create logarithmic gradient with Tesla enhancement
+        gradient = np.log(1 + R * dr_f)
         
-        # Calculate radius and angle
-        R = np.sqrt(X**2 + Y**2) + 1e-10  # Avoid log(0)
-        Theta = np.arctan2(Y, X)
-        
-        # Apply Euler's logarithmic function
-        gradient_map = a * np.log(R) * np.cos(b * np.pi * Theta) + c
+        # Add Tesla-specific modulation
+        if dr_f in [3, 6, 9]:
+            angle = np.arctan2(Y, X)
+            gradient += 0.2 * np.sin(dr_f * np.pi * R) * np.cos(dr_f * angle)
         
         # Normalize
-        gradient_map = (gradient_map - np.min(gradient_map)) / (np.max(gradient_map) - np.min(gradient_map))
+        gradient = (gradient - gradient.min()) / (gradient.max() - gradient.min() + 1e-10)
         
-        return gradient_map
+        return gradient
     
     def generate_gradient_maps(self):
         """
@@ -762,10 +827,14 @@ class LogarithmicGradientMapper:
         Returns:
             gradient_maps: Tensor of logarithmic gradient maps
         """
-        for dim in range(self.dimensions):
-            self.gradient_maps[dim] = self._generate_logarithmic_gradient(dim)
+        gradient_maps = []
         
-        return self.gradient_maps
+        for dim in range(self.dimensions):
+            gradient = self._generate_logarithmic_gradient(dim)
+            gradient_maps.append(gradient)
+        
+        self.gradient_maps = gradient_maps
+        return gradient_maps
     
     def calculate_alignment(self):
         """
@@ -775,27 +844,39 @@ class LogarithmicGradientMapper:
             alignment_scores: Alignment scores for each dimension
             overall_alignment: Overall alignment score
         """
+        if self.gradient_maps is None:
+            self.generate_gradient_maps()
+        
         alignment_scores = []
         
         for dim in range(self.dimensions):
-            # Normalize fractal structure for comparison
-            if np.max(self.fractal_structure[dim]) > np.min(self.fractal_structure[dim]):
-                fractal_norm = (self.fractal_structure[dim] - np.min(self.fractal_structure[dim])) / (np.max(self.fractal_structure[dim]) - np.min(self.fractal_structure[dim]))
-                
-                # Calculate correlation
-                correlation = np.corrcoef(fractal_norm.flatten(), self.gradient_maps[dim].flatten())[0, 1]
-                
-                # Calculate weighted alignment score
-                dr = self.fractal_generator.cymatic_generator._digital_root(int(dim * 10) % 100)
-                weight = 1.0 + (0.2 * (dr in [3, 6, 9]))  # Higher weight for Tesla-aligned dimensions
-                
-                alignment = ((correlation + 1) / 2) * weight  # Map from [-1,1] to [0,1] and apply weight
-                alignment_scores.append(alignment)
-            else:
-                alignment_scores.append(0)
+            # Calculate correlation between fractal and gradient
+            fractal = self.fractal_tensor[dim]
+            gradient = self.gradient_maps[dim]
+            
+            # Flatten arrays
+            flat_fractal = fractal.flatten()
+            flat_gradient = gradient.flatten()
+            
+            # Calculate correlation coefficient
+            correlation = np.corrcoef(flat_fractal, flat_gradient)[0, 1]
+            
+            # Calculate weighted alignment score
+            dr_f = self.fractal_generator.cymatic_generator._digital_root(self.frequencies[dim])
+            weight = 1.0
+            if dr_f in [3, 6, 9]:
+                weight = 1.5  # Higher weight for Tesla-aligned dimensions
+            
+            alignment_score = (correlation + 1) / 2  # Normalize to [0, 1]
+            weighted_alignment = alignment_score * weight
+            
+            alignment_scores.append(weighted_alignment)
         
         # Calculate overall alignment
-        overall_alignment = np.mean(alignment_scores)
+        overall_alignment = sum(alignment_scores) / sum([
+            1.0 if self.fractal_generator.cymatic_generator._digital_root(f) not in [3, 6, 9] else 1.5
+            for f in self.frequencies
+        ])
         
         return alignment_scores, overall_alignment
     
@@ -809,56 +890,44 @@ class LogarithmicGradientMapper:
         Returns:
             fig: Plotly figure with alignment visualization
         """
-        # Create a grid of subplots
-        rows = min(3, self.dimensions)
-        cols = (self.dimensions + rows - 1) // rows
+        # Create dimension labels
+        dimensions = list(range(1, self.dimensions + 1))
         
-        fig = make_subplots(
-            rows=rows, 
-            cols=cols,
-            subplot_titles=[f"Dimension {dim+1} (Alignment: {alignment_scores[dim]:.3f})" 
-                           for dim in range(self.dimensions)]
-        )
+        # Create color array based on Tesla alignment
+        colors = []
+        for f in self.frequencies:
+            dr = self.fractal_generator.cymatic_generator._digital_root(f)
+            colors.append('rgb(255, 65, 54)' if dr in [3, 6, 9] else 'rgb(53, 201, 255)')
         
-        for dim in range(self.dimensions):
-            row = dim // cols + 1
-            col = dim % cols + 1
+        # Create bar chart
+        fig = go.Figure(data=go.Bar(
+            x=dimensions,
+            y=alignment_scores,
+            marker_color=colors
+        ))
+        
+        # Add dimension details as text
+        annotations = []
+        for i, score in enumerate(alignment_scores):
+            f = self.frequencies[i]
+            dr = self.fractal_generator.cymatic_generator._digital_root(f)
             
-            # Create a blended visualization showing alignment
-            fractal_norm = (self.fractal_structure[dim] - np.min(self.fractal_structure[dim])) / (np.max(self.fractal_structure[dim]) - np.min(self.fractal_structure[dim])) if np.max(self.fractal_structure[dim]) > np.min(self.fractal_structure[dim]) else np.zeros_like(self.fractal_structure[dim])
-            
-            # Add contour for fractal structure
-            fig.add_trace(
-                go.Contour(
-                    z=fractal_norm,
-                    colorscale="Blues",
-                    showscale=False,
-                    contours=dict(
-                        start=0,
-                        end=1,
-                        size=0.1
-                    ),
-                    line=dict(width=1)
-                ),
-                row=row, col=col
-            )
-            
-            # Add gradient map as heatmap
-            fig.add_trace(
-                go.Heatmap(
-                    z=self.gradient_maps[dim],
-                    colorscale="Reds",
-                    opacity=0.5,
-                    showscale=False
-                ),
-                row=row, col=col
-            )
+            annotations.append(dict(
+                x=i+1,
+                y=score + 0.05,
+                text=f"f={f}, DR={dr}",
+                showarrow=False
+            ))
         
         # Update layout
         fig.update_layout(
-            title="Fractal Structure Alignment with Logarithmic Gradients",
-            height=300 * rows,
-            width=400 * cols
+            title="Fractal-Gradient Alignment by Dimension",
+            xaxis_title="Dimension",
+            yaxis_title="Alignment Score",
+            yaxis=dict(range=[0, 1.2]),
+            annotations=annotations,
+            height=400,
+            width=700
         )
         
         return fig
@@ -884,16 +953,15 @@ class BlendingLoopSimulator:
         self.max_iterations = max_iterations
         self.num_cycles = num_cycles
         
-        # Initialize results tracking
+        # Initialize results
         self.results = {
-            "cycle": [],
-            "tesla_alignment": [],
-            "information_density": [],
-            "stability": [],
-            "logarithmic_alignment": [],
-            "overall_performance": []
+            "cycles": [],
+            "best_fractal": None,
+            "best_performance": 0.0,
+            "best_cycle": 0,
+            "convergence_history": []
         }
-    
+        
     def run_simulation(self):
         """
         Run the blending loop simulation.
@@ -902,136 +970,67 @@ class BlendingLoopSimulator:
             results: Simulation results
             final_fractal: Final fractal structure
         """
-        # Initialize with basic cymatic patterns
-        cymatic_generator = CymaticTensorGenerator(
-            resolution=self.resolution,
-            dimensions=self.dimensions,
-            tesla_weighted=True,
-            log_scale=True
-        )
-        
-        # Track best results
+        best_performance = 0.0
         best_fractal = None
-        best_performance = 0
+        best_cycle = 0
         
-        # Run multiple feedback cycles
         for cycle in range(self.num_cycles):
             print(f"Running cycle {cycle+1}/{self.num_cycles}")
             
-            # Generate fractal from cymatic patterns
-            fractal_generator = FractalGenerator(
-                cymatic_generator=cymatic_generator,
-                max_iterations=self.max_iterations,
-                threshold=0.001
+            # Create CymaticTensorGenerator with Tesla weighting
+            cymatic_generator = CymaticTensorGenerator(
+                resolution=self.resolution,
+                dimensions=self.dimensions,
+                tesla_weighted=True,
+                log_scale=True
             )
             
-            fractal_structure, metrics = fractal_generator.generate_fractal()
+            # Create FractalGenerator
+            fractal_generator = FractalGenerator(
+                cymatic_generator,
+                max_iterations=self.max_iterations,
+                threshold=0.01
+            )
             
-            # Map to logarithmic gradients
+            # Generate fractal
+            final_fractal, metrics = fractal_generator.generate_fractal()
+            
+            # Check if this is the best result so far
+            final_performance = metrics[-1]["performance"]
+            if final_performance > best_performance:
+                best_performance = final_performance
+                best_fractal = final_fractal.copy()
+                best_cycle = cycle + 1
+            
+            # Create LogarithmicGradientMapper
             gradient_mapper = LogarithmicGradientMapper(fractal_generator)
-            gradient_maps = gradient_mapper.generate_gradient_maps()
+            
+            # Calculate alignment
             alignment_scores, overall_alignment = gradient_mapper.calculate_alignment()
             
-            # Calculate overall performance
-            # Weighted combination of key metrics from the last iteration
-            tesla_alignment = metrics["tesla_alignment"][-1]
-            information_density = metrics["information_density"][-1]
-            stability = metrics["stability"][-1]
+            # Store results for this cycle
+            cycle_results = {
+                "cycle": cycle + 1,
+                "performance": final_performance,
+                "alignment": {
+                    "scores": alignment_scores,
+                    "overall": overall_alignment
+                },
+                "metrics": metrics,
+                "converged": fractal_generator.converged,
+                "iterations_to_converge": len(metrics) - 1,
+                "tesla_ratio": metrics[-1]["tesla_ratio"],
+                "final_fractal_dimension": metrics[-1]["fractal_dimensions"]["average"]
+            }
             
-            overall_performance = (
-                0.3 * tesla_alignment +
-                0.3 * information_density +
-                0.2 * stability +
-                0.2 * overall_alignment
-            )
-            
-            # Save results
-            self.results["cycle"].append(cycle + 1)
-            self.results["tesla_alignment"].append(tesla_alignment)
-            self.results["information_density"].append(information_density)
-            self.results["stability"].append(stability)
-            self.results["logarithmic_alignment"].append(overall_alignment)
-            self.results["overall_performance"].append(overall_performance)
-            
-            # Keep track of best fractal
-            if overall_performance > best_performance:
-                best_performance = overall_performance
-                best_fractal = np.copy(fractal_structure)
-            
-            # Feedback loop: Update cymatic generator based on results
-            # This is where we refine the approach based on results
-            if cycle < self.num_cycles - 1:
-                # Extract successful patterns to inform the next cycle
-                
-                # Find dimensions with highest performance
-                dim_performance = []
-                for dim in range(self.dimensions):
-                    # Calculate performance for this dimension
-                    dim_tesla = 0
-                    freq_idx = dim % len(cymatic_generator.base_frequencies)
-                    frequency = cymatic_generator.base_frequencies[freq_idx]
-                    dr = cymatic_generator._digital_root(int(frequency * 10))
-                    dim_tesla = 1 if dr in [3, 6, 9] else 0
-                    
-                    # Score based on pattern characteristics and alignment
-                    dim_score = (
-                        0.3 * dim_tesla +
-                        0.3 * (np.max(fractal_structure[dim]) - np.min(fractal_structure[dim])) +
-                        0.4 * alignment_scores[dim]
-                    )
-                    dim_performance.append((dim, dim_score))
-                
-                # Sort dimensions by performance
-                dim_performance.sort(key=lambda x: x[1], reverse=True)
-                top_dims = [d[0] for d in dim_performance[:max(1, self.dimensions // 2)]]
-                
-                # Extract patterns from top-performing dimensions
-                successful_patterns = [fractal_structure[dim] for dim in top_dims]
-                
-                # Use these patterns to inform next cycle's cymatic generation
-                # (In a real implementation, this would involve more sophisticated pattern analysis)
-                
-                # Simple approach: Analyze frequency characteristics and adjust base frequencies
-                new_base_freqs = []
-                for pattern in successful_patterns:
-                    # Perform FFT to find dominant frequencies
-                    fft = np.fft.fft2(pattern)
-                    fft_mag = np.abs(fft)
-                    
-                    # Find peak frequencies
-                    flat_fft = fft_mag.flatten()
-                    peaks = np.argsort(flat_fft)[-5:]  # Top 5 frequencies
-                    
-                    for peak in peaks:
-                        # Convert flat index to 2D frequency coordinates
-                        fy, fx = np.unravel_index(peak, fft_mag.shape)
-                        # Calculate frequency magnitude (rough approximation)
-                        f_mag = np.sqrt(fx**2 + fy**2)
-                        if f_mag > 0:  # Skip DC component
-                            # Add frequency if it has Tesla digital root
-                            dr = cymatic_generator._digital_root(int(f_mag))
-                            if dr in [3, 6, 9]:
-                                new_base_freqs.append(int(f_mag) % 30)
-                
-                # Filter out duplicates and zeros
-                new_base_freqs = [f for f in set(new_base_freqs) if f > 0]
-                
-                # If we found useful frequencies, use them
-                if new_base_freqs:
-                    # Combine with original Tesla frequencies, favoring the new ones
-                    combined_freqs = new_base_freqs + cymatic_generator.base_frequencies
-                    # Keep unique frequencies, preserving order
-                    unique_freqs = []
-                    for f in combined_freqs:
-                        if f not in unique_freqs:
-                            unique_freqs.append(f)
-                    
-                    # Update cymatic generator
-                    cymatic_generator.base_frequencies = unique_freqs[:min(len(unique_freqs), 10)]  # Limit to 10 frequencies
-                
-                print(f"Updated base frequencies: {cymatic_generator.base_frequencies}")
+            self.results["cycles"].append(cycle_results)
+            self.results["convergence_history"].append(fractal_generator.convergence_value if fractal_generator.converged else None)
         
-        # Return best fractal and results
+        # Store best results
+        self.results["best_fractal"] = best_fractal
+        self.results["best_performance"] = best_performance
+        self.results["best_cycle"] = best_cycle
+        
         return self.results, best_fractal
     
     def visualize_results(self):
@@ -1041,119 +1040,46 @@ class BlendingLoopSimulator:
         Returns:
             fig: Plotly figure with results visualization
         """
-        # Create figure
-        fig = make_subplots(
-            rows=3, 
-            cols=2,
-            subplot_titles=[
-                "Tesla Alignment", 
-                "Information Density",
-                "Stability", 
-                "Logarithmic Alignment",
-                "Overall Performance", 
-                "Performance Metrics Comparison"
-            ],
-            specs=[
-                [{"type": "scatter"}, {"type": "scatter"}],
-                [{"type": "scatter"}, {"type": "scatter"}],
-                [{"type": "scatter"}, {"type": "bar"}]
-            ]
-        )
+        if not self.results["cycles"]:
+            raise ValueError("No simulation results available")
         
-        # Add metrics traces
-        fig.add_trace(
-            go.Scatter(
-                x=self.results["cycle"],
-                y=self.results["tesla_alignment"],
-                mode="lines+markers",
-                name="Tesla Alignment"
-            ),
-            row=1, col=1
-        )
+        # Extract data from cycles
+        cycles = [r["cycle"] for r in self.results["cycles"]]
+        performances = [r["performance"] for r in self.results["cycles"]]
+        alignments = [r["alignment"]["overall"] for r in self.results["cycles"]]
+        tesla_ratios = [r["tesla_ratio"] for r in self.results["cycles"]]
+        fractal_dims = [r["final_fractal_dimension"] for r in self.results["cycles"]]
         
-        fig.add_trace(
-            go.Scatter(
-                x=self.results["cycle"],
-                y=self.results["information_density"],
-                mode="lines+markers",
-                name="Information Density"
-            ),
-            row=1, col=2
-        )
+        # Create figure with multiple traces
+        fig = make_subplots(rows=2, cols=1,
+                         subplot_titles=("Performance Metrics by Cycle", "Alignment and Dimensions by Cycle"))
         
-        fig.add_trace(
-            go.Scatter(
-                x=self.results["cycle"],
-                y=self.results["stability"],
-                mode="lines+markers",
-                name="Stability"
-            ),
-            row=2, col=1
-        )
+        # Performance subplot
+        fig.add_trace(go.Scatter(x=cycles, y=performances, mode='lines+markers',
+                              name='Overall Performance'), row=1, col=1)
         
-        fig.add_trace(
-            go.Scatter(
-                x=self.results["cycle"],
-                y=self.results["logarithmic_alignment"],
-                mode="lines+markers",
-                name="Logarithmic Alignment"
-            ),
-            row=2, col=2
-        )
+        fig.add_trace(go.Scatter(x=cycles, y=tesla_ratios, mode='lines+markers',
+                              name='Tesla Ratio'), row=1, col=1)
         
-        fig.add_trace(
-            go.Scatter(
-                x=self.results["cycle"],
-                y=self.results["overall_performance"],
-                mode="lines+markers",
-                name="Overall Performance",
-                line=dict(width=3, color="purple")
-            ),
-            row=3, col=1
-        )
+        # Alignment and dimensions subplot
+        fig.add_trace(go.Scatter(x=cycles, y=alignments, mode='lines+markers',
+                              name='Gradient Alignment'), row=2, col=1)
         
-        # Add comparison bar chart for final cycle
-        if self.results["cycle"]:
-            final_cycle = max(self.results["cycle"])
-            final_idx = self.results["cycle"].index(final_cycle)
-            
-            metrics = [
-                self.results["tesla_alignment"][final_idx],
-                self.results["information_density"][final_idx],
-                self.results["stability"][final_idx],
-                self.results["logarithmic_alignment"][final_idx],
-                self.results["overall_performance"][final_idx]
-            ]
-            
-            metric_names = [
-                "Tesla Alignment",
-                "Information Density",
-                "Stability",
-                "Logarithmic Alignment",
-                "Overall Performance"
-            ]
-            
-            fig.add_trace(
-                go.Bar(
-                    x=metric_names,
-                    y=metrics,
-                    marker_color=["blue", "green", "red", "orange", "purple"]
-                ),
-                row=3, col=2
-            )
+        fig.add_trace(go.Scatter(x=cycles, y=fractal_dims, mode='lines+markers',
+                              name='Fractal Dimension'), row=2, col=1)
         
         # Update layout
         fig.update_layout(
-            title="Fractal Cymatic Blending Loop Simulation Results",
-            height=800,
-            width=1000
+            title=f"Fractal Cymatic Blending Simulation Results ({self.num_cycles} cycles)",
+            height=700,
+            width=800,
+            showlegend=True
         )
         
-        # Update y-axis ranges for the line plots
-        for row in range(1, 3):
-            for col in range(1, 3):
-                fig.update_yaxes(range=[0, 1.05], row=row, col=col)
-        fig.update_yaxes(range=[0, 1.05], row=3, col=1)
+        # Update axes
+        fig.update_xaxes(title_text="Cycle", row=2, col=1)
+        fig.update_yaxes(title_text="Metric Value", row=1, col=1)
+        fig.update_yaxes(title_text="Metric Value", row=2, col=1)
         
         return fig
     
@@ -1167,49 +1093,26 @@ class BlendingLoopSimulator:
         Returns:
             filepath: Path to the saved file
         """
-        # Create results dictionary
-        results_dict = {
-            "simulation_parameters": {
-                "dimensions": self.dimensions,
-                "resolution": self.resolution,
-                "max_iterations": self.max_iterations,
-                "num_cycles": self.num_cycles,
-                "timestamp": datetime.now().strftime("%Y%m%d_%H%M%S")
-            },
-            "metrics": {
-                "cycle": self.results["cycle"],
-                "tesla_alignment": self.results["tesla_alignment"],
-                "information_density": self.results["information_density"],
-                "stability": self.results["stability"],
-                "logarithmic_alignment": self.results["logarithmic_alignment"],
-                "overall_performance": self.results["overall_performance"]
-            },
-            "final_metrics": {
-                "tesla_alignment": self.results["tesla_alignment"][-1] if self.results["tesla_alignment"] else None,
-                "information_density": self.results["information_density"][-1] if self.results["information_density"] else None,
-                "stability": self.results["stability"][-1] if self.results["stability"] else None,
-                "logarithmic_alignment": self.results["logarithmic_alignment"][-1] if self.results["logarithmic_alignment"] else None,
-                "overall_performance": self.results["overall_performance"][-1] if self.results["overall_performance"] else None
-            },
-            "conclusion": {
-                "validity": "high" if (self.results["overall_performance"][-1] if self.results["overall_performance"] else 0) >= 0.8 else
-                           "moderate" if (self.results["overall_performance"][-1] if self.results["overall_performance"] else 0) >= 0.6 else
-                           "low",
-                "recommendation": "implement" if (self.results["overall_performance"][-1] if self.results["overall_performance"] else 0) >= 0.8 else
-                                 "refine" if (self.results["overall_performance"][-1] if self.results["overall_performance"] else 0) >= 0.6 else
-                                 "reconsider"
-            }
-        }
+        if not self.results["cycles"]:
+            raise ValueError("No simulation results available")
         
-        # Generate timestamp for filename
+        # Create a serializable version of the results
+        # (numpy arrays need to be converted to lists)
+        serializable_results = self.results.copy()
+        serializable_results.pop("best_fractal")  # Can't serialize 2D array easily
+        
+        # Add timestamp
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        filepath = f"./fractal_calculus_results/{filename}_{timestamp}.json"
+        filepath = os.path.join("fractal_calculus_results", f"{filename}_{timestamp}.json")
         
-        # Save to file
         with open(filepath, "w") as f:
-            json.dump(results_dict, f, indent=2)
+            json.dump(serializable_results, f, indent=2, default=lambda x: x.tolist() if isinstance(x, np.ndarray) else x)
         
-        print(f"Results saved to {filepath}")
+        # Save best fractal as a separate file
+        if self.results["best_fractal"] is not None:
+            np.save(os.path.join("fractal_calculus_results", f"best_fractal_{timestamp}.npy"), 
+                   self.results["best_fractal"])
+        
         return filepath
 
 
@@ -1227,7 +1130,7 @@ def run_simulation_and_visualization(dimensions=5, resolution=100, max_iteration
         results: Simulation results
         best_fractal: Best fractal structure found
     """
-    # Initialize simulator
+    # Create BlendingLoopSimulator
     simulator = BlendingLoopSimulator(
         dimensions=dimensions,
         resolution=resolution,
@@ -1236,74 +1139,36 @@ def run_simulation_and_visualization(dimensions=5, resolution=100, max_iteration
     )
     
     # Run simulation
+    print(f"Starting simulation with {dimensions} dimensions, {max_iterations} iterations, {num_cycles} cycles...")
     results, best_fractal = simulator.run_simulation()
     
-    # Visualize results
-    results_fig = simulator.visualize_results()
+    # Save results
+    filepath = simulator.save_results()
+    print(f"Results saved to {filepath}")
     
-    # Save results to file
-    results_filepath = simulator.save_results()
+    # Create visualizations
+    fig_results = simulator.visualize_results()
     
-    # Display final performance
-    if results["overall_performance"]:
-        final_performance = results["overall_performance"][-1]
-        validity = "high" if final_performance >= 0.8 else "moderate" if final_performance >= 0.6 else "low"
-        recommendation = "implement" if final_performance >= 0.8 else "refine" if final_performance >= 0.6 else "reconsider"
-        
-        print(f"\nFinal Performance: {final_performance:.4f}")
-        print(f"Validity: {validity}")
-        print(f"Recommendation: {recommendation}")
-        print(f"Results saved to: {results_filepath}")
+    # Create visualization for best fractal
+    fig_fractal = go.Figure(data=go.Heatmap(z=best_fractal, colorscale="Viridis"))
+    fig_fractal.update_layout(
+        title=f"Best Fractal Structure (Cycle {results['best_cycle']})",
+        height=500,
+        width=500
+    )
     
-    return results, best_fractal, results_fig
+    # Show figures
+    fig_results.show()
+    fig_fractal.show()
+    
+    return results, best_fractal
 
 
 if __name__ == "__main__":
-    # Set parameters
-    dimensions = 5
-    resolution = 100
-    max_iterations = 10
-    num_cycles = 3
-    
-    # Run simulation
-    results, best_fractal, results_fig = run_simulation_and_visualization(
-        dimensions=dimensions,
-        resolution=resolution,
-        max_iterations=max_iterations,
-        num_cycles=num_cycles
+    # Run a simple simulation
+    results, best_fractal = run_simulation_and_visualization(
+        dimensions=4,
+        resolution=100,
+        max_iterations=5,
+        num_cycles=3
     )
-    
-    # Save visualization
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    vis_filepath = f"./fractal_calculus_results/fractal_cymatic_blending_vis_{timestamp}.html"
-    results_fig.write_html(vis_filepath)
-    print(f"Visualization saved to: {vis_filepath}")
-    
-    # Output final recommendation
-    if results["overall_performance"]:
-        final_performance = results["overall_performance"][-1]
-        validity = "high" if final_performance >= 0.8 else "moderate" if final_performance >= 0.6 else "low"
-        recommendation = "implement" if final_performance >= 0.8 else "refine" if final_performance >= 0.6 else "reconsider"
-        
-        print("\nFinal Assessment:")
-        print("----------------")
-        print(f"Tesla Alignment: {results['tesla_alignment'][-1]:.4f}")
-        print(f"Information Density: {results['information_density'][-1]:.4f}")
-        print(f"Stability: {results['stability'][-1]:.4f}")
-        print(f"Logarithmic Alignment: {results['logarithmic_alignment'][-1]:.4f}")
-        print(f"Overall Performance: {final_performance:.4f}")
-        print(f"Validity: {validity}")
-        print(f"Recommendation: {recommendation}")
-        
-        if recommendation == "implement":
-            print("\nThe simulation results strongly support implementing the fractal cymatic blending approach.")
-            print("The custom fractal structures generated from cymatic patterns show excellent alignment")
-            print("with Tesla principles and logarithmic gradients, suggesting this approach will")
-            print("significantly enhance the system's capabilities.")
-        elif recommendation == "refine":
-            print("\nThe simulation results suggest the approach is promising but needs refinement.")
-            print("Consider adjusting the parameters or enhancing the feedback mechanism before implementation.")
-        else:
-            print("\nThe simulation results suggest reconsidering this approach.")
-            print("The generated fractal structures do not sufficiently align with Tesla principles")
-            print("or logarithmic gradients to justify implementation in the current system.")
