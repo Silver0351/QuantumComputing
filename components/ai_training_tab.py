@@ -173,7 +173,7 @@ def render_ai_training_tab():
                 fc_iteration_number = st.number_input(
                     "Iteration Number", 
                     min_value=1, 
-                    max_value=iteration_count, 
+                    max_value=max(1, iteration_count), 
                     value=1,
                     key="fractal_calculus_iteration"
                 )
@@ -300,7 +300,7 @@ def render_ai_training_tab():
                     string_iteration = st.number_input(
                         "Iteration Number", 
                         min_value=1, 
-                        max_value=iterations, 
+                        max_value=max(1, iterations), 
                         value=1, 
                         key="string_iteration"
                     )

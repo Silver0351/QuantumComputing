@@ -1,0 +1,36 @@
+{
+  "name": "Convergent Fractal Calculus Training",
+  "description": "Training data for the Convergent Multidimensional Fractal Calculus framework, which creates a mathematical system for processing across multiple dimensions with enhanced convergence properties.",
+  "examples": [
+    {
+      "id": 1,
+      "question": "Explain how the Convergent Multidimensional Fractal Calculus framework uses node strings and convergence points to create a multidimensional processing system.",
+      "expected_topics": ["node strings", "convergence points", "multidimensional processing", "fractal calculus"],
+      "validation_threshold": 0.7
+    },
+    {
+      "id": 2,
+      "question": "Describe the mathematical principles behind the flux tunneling mechanics in the fractal calculus framework.",
+      "expected_topics": ["flux tunneling", "direct pathways", "node connectivity", "computational efficiency"],
+      "validation_threshold": 0.75
+    },
+    {
+      "id": 3,
+      "question": "Explain how Tesla's 3-6-9 pattern is utilized for energy distribution optimization in the fractal calculus system.",
+      "expected_topics": ["Tesla pattern", "energy distribution", "harmonic systems", "optimization"],
+      "validation_threshold": 0.75
+    },
+    {
+      "id": 4,
+      "question": "Detail the predictive neural firing methods used to reduce convergence time in the fractal calculus framework.",
+      "expected_topics": ["predictive neural firing", "anticipatory approaches", "convergence time reduction", "efficiency improvements"],
+      "validation_threshold": 0.7
+    },
+    {
+      "id": 5,
+      "question": "Describe how the fractal calculus framework's node string topologies were inspired by neural dendrite structures.",
+      "expected_topics": ["node string topologies", "neural dendrites", "biomimicry", "multidimensional space"],
+      "validation_threshold": 0.7
+    }
+  ]
+}
