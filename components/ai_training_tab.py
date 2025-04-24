@@ -17,14 +17,20 @@ import plotly.graph_objects as go
 from typing import List, Dict, Any
 
 from components.training_runner import get_training_runner
-from components.ai_training_iterations import get_training_iteration, get_theoretical_training_iterations
+from components.ai_training_iterations import (
+    get_training_iteration, 
+    get_theoretical_training_iterations,
+    get_specialized_mechanical_linguistic_iteration_count
+)
 
 def render_ai_training_tab():
     """Render the AI Training interface"""
     
     # Global flag to indicate that training has been completed
-    # Setting this to True will disable all training controls
+    # Setting this to True will disable all training controls except specialized training
+    # We'll temporarily allow specialized training to run
     TRAINING_COMPLETED = True
+    ALLOW_SPECIALIZED_TRAINING = True  # Special exception for specialized mechanical/linguistic training
     st.title("🧠 AI Training System")
     
     # Description of the training system
@@ -33,9 +39,12 @@ def render_ai_training_tab():
     of our specialized domain. Each iteration consists of carefully crafted questions
     that test the AI's knowledge across mathematical, theoretical, and notational domains.
     
-    The training system includes two sets of training iterations:
+    The training system includes these sets of training iterations:
     - **Standard Set**: 20 iterations covering the core framework concepts
     - **Theoretical Innovation Set**: 10 iterations focused on groundbreaking theoretical concepts
+    - **Mathematical Validation Set**: 16 iterations for validating mathematical proofs
+    - **Tab Exploration Set**: Systematic training on all application tabs
+    - **Specialized Training Set**: Domain-specific training for engine tabs (mechanical/chemical) and language tabs (linguistic/psychological)
     
     The training process:
     1. Sends specialized questions to the AI Expert Assistant
@@ -56,11 +65,12 @@ def render_ai_training_tab():
         st.subheader("Run Training Iterations")
         
         # Create sub-tabs for different training sets
-        train_tab1, train_tab2, train_tab3, train_tab4 = st.tabs([
+        train_tab1, train_tab2, train_tab3, train_tab4, train_tab5 = st.tabs([
             "Standard Training", 
             "Theoretical Innovation", 
             "Mathematical Validation", 
-            "Tab Exploration"
+            "Tab Exploration",
+            "Specialized Training"
         ])
         
         # Standard Training tab

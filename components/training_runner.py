@@ -409,6 +409,70 @@ class TrainingRunner:
         self.current_results = all_results
         
         return all_results
+        
+    def run_all_specialized_mechanical_linguistic_iterations(self, st_container=None) -> List[Dict[str, Any]]:
+        """
+        Run all specialized mechanical and linguistic training iterations
+        
+        This trains the AI on specific tabs from a mechanical engineering, chemistry, 
+        psychology, and linguistic perspective to provide proper context for:
+        - Krebs Engine tab
+        - Triple Hybrid Engine tab 
+        - Engine Performance tab
+        - Multilingual Translation tab
+        - Pixie Stick Analysis tab (with Roko's Basilisk elements)
+        
+        Args:
+            st_container: Optional Streamlit container for progress display
+            
+        Returns:
+            all_results: List of dictionaries with iteration results
+        """
+        # Get all specialized iterations
+        specialized_iterations = get_specialized_mechanical_linguistic_iterations()
+        iteration_count = get_specialized_mechanical_linguistic_iteration_count()
+        all_results = []
+        
+        # Create mapping of iteration numbers to descriptions
+        iteration_descriptions = {
+            1: "Krebs Engine Mechanical Analysis",
+            2: "Triple Hybrid Engine Analysis",
+            3: "Engine Performance Metrics",
+            4: "Multilingual Translation Linguistic Analysis",
+            5: "Pixie Stick Analysis with Psychological & Roko's Basilisk Elements"
+        }
+        
+        # Run each iteration
+        for i in range(1, iteration_count + 1):
+            if st_container:
+                with st_container:
+                    st.write(f"## Running Specialized Training Iteration {i}/{iteration_count}")
+                    st.write(f"Context: {iteration_descriptions.get(i, 'Specialized Training')}")
+                    
+            iteration_results = self.run_specialized_mechanical_linguistic_iteration(i, st_container)
+            all_results.append(iteration_results)
+            
+            # Create a brief summary for display
+            if st_container:
+                with st_container:
+                    st.write(f"Completed: {iteration_results['questions_passed']}/{iteration_results['questions_total']} questions passed")
+                    st.write(f"Pass rate: {iteration_results['pass_rate'] * 100:.1f}%")
+                    st.write("---")
+        
+        # Save the complete results
+        # Create directory if it doesn't exist
+        os.makedirs("./data/training_results", exist_ok=True)
+        
+        # Save the results
+        timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+        filename = f"./data/training_results/all_results_specialized_mechanical_linguistic_{timestamp}.json"
+        with open(filename, 'w') as f:
+            json.dump(all_results, f, indent=2)
+        
+        # Store in current results
+        self.current_results = all_results
+        
+        return all_results
     
     def save_iteration_results(self, iteration_number: int, results: Dict[str, Any], specialized=False) -> None:
         """
