@@ -929,6 +929,18 @@ class TeslaNodeNetwork:
                 for node_id, value in nodes.items():
                     new_activation[voltage][node_id] = value * 0.8  # Decay factor
             
+            # Create or update flux tunnels if we have convergence points
+            if step > 0 and step % 3 == 0:  # Check periodically to reduce computational load
+                self.create_flux_tunnels()
+                temporal_coherence = self.calculate_temporal_coherence()
+                metrics_over_time["temporal_coherence"].append(temporal_coherence)
+            elif "temporal_coherence" in metrics_over_time and metrics_over_time["temporal_coherence"]:
+                # Reuse previous value if not recalculating
+                metrics_over_time["temporal_coherence"].append(metrics_over_time["temporal_coherence"][-1])
+            else:
+                # Initial value if none exists
+                metrics_over_time["temporal_coherence"].append(0.0)
+            
             # Propagate through vortex strings
             for vortex in self.vortex_strings:
                 start_id = vortex["start_node"]
@@ -957,6 +969,40 @@ class TeslaNodeNetwork:
                     new_activation[start_voltage][start_id] += (
                         activation[end_voltage][end_id] * propagation_factor * 0.4
                     )
+            
+            # Handle flux tunnel propagation for temporal coherence
+            for i, flux_tunnel in enumerate(self.flux_tunnels):
+                origin_id = flux_tunnel["origin_node_id"]
+                cp_id = flux_tunnel["convergence_point_id"]
+                origin_voltage = flux_tunnel["origin_voltage"]
+                cp_voltage = flux_tunnel["convergence_voltage"]
+                
+                # Check if convergence point is active enough to create flux
+                cp_activation = activation[cp_voltage].get(cp_id, 0.0)
+                
+                # Flux tunnels activate when convergence point activation is high enough
+                activation_threshold = 0.4  # Higher threshold for flux tunneling
+                if cp_activation > activation_threshold:
+                    # Activate the flux tunnel
+                    self.flux_tunnels[i]["active"] = True
+                    
+                    # Direct propagation from convergence point back to origin
+                    # This bypasses normal connections, creating temporal coherence
+                    tunnel_strength = flux_tunnel["tunnel_strength"]
+                    
+                    # The key aspect is that information flows directly back to origin
+                    # Preserving value relationships in an "inverse echo" pattern
+                    new_activation[origin_voltage][origin_id] += (
+                        cp_activation * tunnel_strength * 1.2  # Boosted strength for tunneling
+                    )
+                    
+                    # Also slightly strengthen the convergence point (feedback loop)
+                    new_activation[cp_voltage][cp_id] += (
+                        activation[origin_voltage].get(origin_id, 0.0) * tunnel_strength * 0.2
+                    )
+                else:
+                    # Deactivate if below threshold
+                    self.flux_tunnels[i]["active"] = False
             
             # Update activation
             activation = new_activation
@@ -999,6 +1045,7 @@ class TeslaNodeNetwork:
         self.results["energy_efficiency"] = metrics_over_time["efficiency"]
         self.results["dimensional_alignment"] = metrics_over_time["alignment"]
         self.results["inverse_convergence_efficiency"] = metrics_over_time["inverse_convergence"]
+        self.results["temporal_coherence"] = metrics_over_time["temporal_coherence"]
         
         return metrics_over_time
     
@@ -1185,6 +1232,8 @@ class TeslaNodeNetwork:
         coherence = np.mean(self.results["fractal_coherence"]) if self.results["fractal_coherence"] else 0
         efficiency = np.mean(self.results["energy_efficiency"]) if self.results["energy_efficiency"] else 0
         alignment = np.mean(self.results["dimensional_alignment"]) if self.results["dimensional_alignment"] else 0
+        inv_convergence = np.mean(self.results["inverse_convergence_efficiency"]) if self.results["inverse_convergence_efficiency"] else 0
+        temporal_coherence = np.mean(self.results["temporal_coherence"]) if self.results["temporal_coherence"] else 0
         
         # Calculate final trend (improving or worsening)
         stability_trend = 0
@@ -1198,14 +1247,22 @@ class TeslaNodeNetwork:
             recent = np.mean(self.results["convergence_rates"][-3:])
             earlier = np.mean(self.results["convergence_rates"][:-3])
             convergence_trend = recent - earlier
+            
+        temporal_trend = 0
+        if len(self.results["temporal_coherence"]) >= 3:
+            recent = np.mean(self.results["temporal_coherence"][-3:])
+            earlier = np.mean(self.results["temporal_coherence"][:-3]) if len(self.results["temporal_coherence"]) > 3 else 0
+            temporal_trend = recent - earlier
         
         # Overall performance score (weighted average)
         overall_score = (
-            0.25 * stability +
-            0.25 * convergence +
-            0.2 * coherence +
-            0.15 * efficiency +
-            0.15 * alignment
+            0.20 * stability +
+            0.20 * convergence +
+            0.15 * coherence +
+            0.10 * efficiency +
+            0.10 * alignment +
+            0.15 * inv_convergence +
+            0.10 * temporal_coherence
         )
         
         # Framework validity assessment
@@ -1224,6 +1281,10 @@ class TeslaNodeNetwork:
             strengths.append("High Energy Efficiency")
         if alignment > 0.7:
             strengths.append("Strong Dimensional Alignment")
+        if inv_convergence > 0.7:
+            strengths.append("Effective Inverse Convergence")
+        if temporal_coherence > 0.7:
+            strengths.append("High Temporal Coherence")
         
         # Areas for improvement
         improvements = []
@@ -1237,6 +1298,10 @@ class TeslaNodeNetwork:
             improvements.append("Energy Efficiency")
         if alignment < 0.6:
             improvements.append("Dimensional Alignment")
+        if inv_convergence < 0.6:
+            improvements.append("Inverse Convergence Efficiency")
+        if temporal_coherence < 0.6:
+            improvements.append("Temporal Coherence")
         
         return {
             "stability": float(stability),
@@ -1244,10 +1309,13 @@ class TeslaNodeNetwork:
             "coherence": float(coherence),
             "efficiency": float(efficiency),
             "alignment": float(alignment),
+            "inverse_convergence": float(inv_convergence),
+            "temporal_coherence": float(temporal_coherence),
             "overall_score": float(overall_score),
             "is_valid_framework": bool(is_valid),
             "stability_trend": float(stability_trend),
             "convergence_trend": float(convergence_trend),
+            "temporal_coherence_trend": float(temporal_trend),
             "strengths": strengths,
             "areas_for_improvement": improvements
         }
