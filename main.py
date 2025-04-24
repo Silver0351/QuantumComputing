@@ -21,6 +21,7 @@ from components.ai_core import get_ai_expert, example_responses
 from components.learning_insights import render_learning_insights
 from components.ai_training_tab import render_ai_training_tab
 from components.binary_standing_wave_tab import render_binary_standing_wave_tab
+from components.convergent_multidimensional_tab import render_convergent_multidimensional_tab
 
 # Import other components from the application - we'll use try/except blocks for each group
 # to ensure the application can still run even if some components are missing
@@ -435,6 +436,9 @@ def main():
                 
             if st.sidebar.button("🌊 Binary Standing Wave Optimization", key="nav_binary_wave", use_container_width=True):
                 st.session_state.active_tab = "Binary Standing Wave Optimization"
+                
+            if st.sidebar.button("🧠 Convergent Multidimensional Fractal Calculus", key="nav_convergent_calculus", use_container_width=True):
+                st.session_state.active_tab = "Convergent Multidimensional Fractal Calculus"
                 
             if st.sidebar.button("🧮 Vortex Math Framework", key="nav_vortex_framework", use_container_width=True):
                 st.session_state.active_tab = "Vortex Math Framework"
