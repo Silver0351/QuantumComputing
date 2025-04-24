@@ -27,6 +27,15 @@ from components.ai_training_iterations import (
     get_convergent_fractal_calculus_iteration_count
 )
 
+def safe_read_stderr(process):
+    """Safely read stderr from a process, handling possible None values."""
+    if process and process.stderr:
+        try:
+            return process.stderr.read().decode('utf-8')
+        except Exception as e:
+            return f"Error reading stderr: {str(e)}"
+    return "Unknown error (no stderr available)"
+
 # Training file paths
 CONVERGENT_FRACTAL_TRAINING_FILE = "training_data/convergent_fractal_calculus_training.json"
 FRACTAL_STRING_TRAINING_FILE = "training_data/fractal_string_convergence_training.json"
@@ -244,7 +253,8 @@ def render_ai_training_tab():
                             else:
                                 # Safe error handling in case process.stderr is None
                                 if process and process.stderr:
-                                    stderr = process.stderr.read().decode('utf-8')
+                                    # Use safe_read_stderr function
+                                    stderr = safe_read_stderr(process)
                                     st.error(f"Training failed with error: {stderr}")
                                 else:
                                     st.error("Training process failed with unknown error")
@@ -1272,7 +1282,8 @@ def render_ai_training_tab():
                                     progress_bar.progress(1.0)
                                     st.success("Fractal string convergence training completed successfully!")
                                 else:
-                                    stderr = process.stderr.read().decode('utf-8')
+                                    # Use safe_read_stderr function
+                                    stderr = safe_read_stderr(process)
                                     st.error(f"Training failed with error: {stderr}")
                         except Exception as e:
                             st.error(f"Error during training: {str(e)}")
@@ -1374,7 +1385,8 @@ def render_ai_training_tab():
                                     progress_bar.progress(1.0)
                                     st.success("Sequential development training completed successfully!")
                                 else:
-                                    stderr = process.stderr.read().decode('utf-8')
+                                    # Use safe_read_stderr function
+                                    stderr = safe_read_stderr(process)
                                     st.error(f"Training failed with error: {stderr}")
                         except Exception as e:
                             st.error(f"Error during training: {str(e)}")
@@ -1527,7 +1539,8 @@ def render_ai_training_tab():
                                     progress_bar.progress(1.0)
                                     st.success("Fractal Cymatic Blending training completed successfully!")
                                 else:
-                                    stderr = process.stderr.read().decode('utf-8')
+                                    # Use safe_read_stderr function
+                                    stderr = safe_read_stderr(process)
                                     st.error(f"Training failed with error: {stderr}")
                         except Exception as e:
                             st.error(f"Error during training: {str(e)}")
