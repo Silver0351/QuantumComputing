@@ -26,33 +26,41 @@ from components.ai_training_iterations import (
 def render_ai_training_tab():
     """Render the AI Training interface"""
     
-    # Global flag to indicate that training has been completed
-    # Setting this to True will disable all training controls except specialized training
-    # We'll temporarily allow specialized training to run
-    TRAINING_COMPLETED = True
-    ALLOW_SPECIALIZED_TRAINING = True  # Special exception for specialized mechanical/linguistic training
+    # Get the training runner
+    training_runner = get_training_runner()
+    
+    # Get completed iterations
+    completed_iterations = training_runner.get_completed_iterations()
+    
+    # Special exception for specialized training - always allow it
+    ALLOW_SPECIALIZED_TRAINING = True
+    
     st.title("🧠 AI Training System")
     
     # Description of the training system
     st.markdown("""
-    This page allows you to run training iterations that enhance the AI's understanding
-    of our specialized domain. Each iteration consists of carefully crafted questions
-    that test the AI's knowledge across mathematical, theoretical, and notational domains.
-    
-    The training system includes these sets of training iterations:
-    - **Standard Set**: 20 iterations covering the core framework concepts
-    - **Theoretical Innovation Set**: 10 iterations focused on groundbreaking theoretical concepts
-    - **Mathematical Validation Set**: 16 iterations for validating mathematical proofs
-    - **Tab Exploration Set**: Systematic training on all application tabs
-    - **Specialized Training Set**: Domain-specific training for engine tabs (mechanical/chemical) and language tabs (linguistic/psychological)
-    
-    The training process:
-    1. Sends specialized questions to the AI Expert Assistant
-    2. Verifies responses against expected validation thresholds
-    3. Records interactions in the learning log
-    4. Creates learning checkpoints after each iteration
-    5. Analyzes performance metrics across all iterations
+    This training system enhances the AI's understanding of our specialized domain through
+    carefully crafted questions and learning cycles. The system tracks completed training
+    to avoid unnecessary retraining and API usage.
     """)
+    
+    # Training sets information
+    with st.expander("Training Sets Information", expanded=False):
+        st.markdown("""
+        The training system includes these sets of training iterations:
+        - **Standard Set**: 20 iterations covering the core framework concepts
+        - **Theoretical Innovation Set**: 10 iterations focused on groundbreaking theoretical concepts
+        - **Mathematical Validation Set**: 16 iterations for validating mathematical proofs
+        - **Tab Exploration Set**: Systematic training on all application tabs
+        - **Specialized Training Set**: Domain-specific training for engine tabs (mechanical/chemical) and language tabs (linguistic/psychological)
+        
+        The training process:
+        1. Sends specialized questions to the AI Expert Assistant
+        2. Verifies responses against expected validation thresholds
+        3. Records interactions in the learning log
+        4. Creates learning checkpoints after each iteration
+        5. Analyzes performance metrics across all iterations
+        """)
     
     # Get the training runner
     training_runner = get_training_runner()

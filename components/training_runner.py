@@ -41,6 +41,58 @@ class TrainingRunner:
         self.theoretical_iterations = get_theoretical_training_iterations()
         self.current_results = []
         
+        # Track completed iterations to avoid rerunning them
+        self.completed_iterations = self._load_completed_iterations()
+        
+    def _load_completed_iterations(self) -> Dict[str, List[int]]:
+        """
+        Load record of completed iterations from disk.
+        If the file doesn't exist, initialize with empty tracking.
+        
+        Returns:
+            Dict with keys for each training set type, values are lists of completed iteration numbers
+        """
+        completed_file = "data/completed_iterations.json"
+        if os.path.exists(completed_file):
+            try:
+                with open(completed_file, 'r') as f:
+                    return json.load(f)
+            except Exception as e:
+                print(f"Error loading completed iterations: {e}")
+        
+        # Initialize with empty tracking for each training set
+        return {
+            "standard": [],        # set_number 2
+            "theoretical": [],     # set_number 3
+            "mathematical": [],    # set_number 4
+            "tab_exploration": [], # set_number 5
+            "specialized": []      # specialized mechanical/linguistic
+        }
+    
+    def _save_completed_iterations(self):
+        """Save the record of completed iterations to disk"""
+        completed_file = "data/completed_iterations.json"
+        os.makedirs(os.path.dirname(completed_file), exist_ok=True)
+        
+        try:
+            with open(completed_file, 'w') as f:
+                json.dump(self.completed_iterations, f)
+        except Exception as e:
+            print(f"Error saving completed iterations: {e}")
+    
+    def is_iteration_completed(self, iteration_number: int, set_type: str) -> bool:
+        """
+        Check if a specific iteration has already been completed
+        
+        Args:
+            iteration_number: The iteration number to check
+            set_type: Type of training set ('standard', 'theoretical', etc.)
+            
+        Returns:
+            True if iteration is already completed, False otherwise
+        """
+        return iteration_number in self.completed_iterations.get(set_type, [])
+        
     def run_iteration(self, iteration_number: int, st_container=None, set_number=2) -> Dict[str, Any]:
         """
         Run a single training iteration
@@ -153,6 +205,22 @@ class TrainingRunner:
         
         # Save the results
         self.save_iteration_results(iteration_number, results)
+        
+        # Mark this iteration as completed based on the set number
+        set_type_map = {
+            2: "standard",
+            3: "theoretical",
+            4: "mathematical",
+            5: "tab_exploration"
+        }
+        
+        set_type = set_type_map.get(set_number, "standard")
+        
+        # Mark as completed (if not already)
+        if iteration_number not in self.completed_iterations[set_type]:
+            self.completed_iterations[set_type].append(iteration_number)
+            self.completed_iterations[set_type].sort()
+            self._save_completed_iterations()
         
         return results
     
@@ -366,6 +434,12 @@ class TrainingRunner:
         # Save the results
         self.save_iteration_results(iteration_number, results, specialized=True)
         
+        # Mark specialized training as completed
+        if iteration_number not in self.completed_iterations["specialized"]:
+            self.completed_iterations["specialized"].append(iteration_number)
+            self.completed_iterations["specialized"].sort()
+            self._save_completed_iterations()
+        
         return results
     
     def run_all_tab_exploration_iterations(self, st_container=None) -> List[Dict[str, Any]]:
@@ -545,6 +619,15 @@ class TrainingRunner:
         except Exception as e:
             return {"success": False, "error": str(e)}
     
+    def get_completed_iterations(self) -> Dict[str, List[int]]:
+        """
+        Get list of all completed iterations
+        
+        Returns:
+            Dict with completed iteration numbers for each training set type
+        """
+        return self.completed_iterations
+        
     def get_summary_metrics(self) -> Dict[str, Any]:
         """
         Get summary metrics across all iterations
