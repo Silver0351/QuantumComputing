@@ -62,7 +62,7 @@ def main():
     
     # Keep track of successful modules
     success_count = 0
-    total_modules = 4
+    total_modules = 5
     
     # Run Fractal Calculus training
     if run_training_module(
@@ -89,6 +89,13 @@ def main():
     if run_training_module(
         "Fractal Cymatic Blending",
         "auto_train_fractal_cymatic_blending.py"
+    ):
+        success_count += 1
+    
+    # Run Volumetric Fractal Flux training
+    if run_training_module(
+        "E=mc³ Volumetric Fractal Flux",
+        "auto_train_volumetric_fractal_flux.py"
     ):
         success_count += 1
     
