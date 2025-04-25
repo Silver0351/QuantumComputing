@@ -846,79 +846,37 @@ def render_volumetric_fractal_flux_tab():
         # Display a simple diagram of the architecture
         st.markdown("#### Architectural Integration Diagram")
         
-        # Generate the diagram data
-        import numpy as np
-        import pandas as pd
+        # Create node and edge data for a simple architecture diagram
+        st.markdown("""
+        ```
+        Root Node
+        ├── φ-Domain (99.2% efficiency)
+        │   ├── Vortex 1 (99.8% efficiency) 
+        │   └── Vortex 2 (99.8% efficiency)
+        ├── π-Domain (98.7% efficiency)
+        │   ├── Vortex 3 (99.95% efficiency)
+        │   └── Vortex 4 (99.95% efficiency) 
+        └── e-Domain (99.5% efficiency)
+            ├── Vortex 5 (99.7% efficiency)
+            └── Vortex 6 (99.7% efficiency)
+        ```
+        """)
         
-        # Create nodes and connections for visualization
-        nodes = pd.DataFrame({
-            'Node': ['Root', 'φ-Domain', 'π-Domain', 'e-Domain', 'V1', 'V2', 'V3', 'V4', 'V5', 'V6'],
-            'Domain': ['Multi', 'Phi', 'Pi', 'Euler', 'Vortex', 'Vortex', 'Vortex', 'Vortex', 'Vortex', 'Vortex'],
-            'Efficiency': [99.5, 99.2, 98.7, 99.5, 99.8, 99.8, 99.95, 99.95, 99.7, 99.7],
-            'Position_X': [0, -3, 0, 3, -4, -2, -1, 1, 2, 4],
-            'Position_Y': [5, 3, 3, 3, 1, 1, 1, 1, 1, 1]
+        # Create a simple bar chart showing domain efficiencies
+        domain_data = pd.DataFrame({
+            'Domain': ['φ-Domain', 'π-Domain', 'e-Domain', 'Vortex Pattern', 'Merkle-Musical'],
+            'Efficiency': [99.2, 98.7, 99.5, 99.8, 97.4]
         })
         
-        # Create connections
-        connections = pd.DataFrame({
-            'Source': ['Root', 'Root', 'Root', 'φ-Domain', 'φ-Domain', 'π-Domain', 'π-Domain', 'e-Domain', 'e-Domain'],
-            'Target': ['φ-Domain', 'π-Domain', 'e-Domain', 'V1', 'V2', 'V3', 'V4', 'V5', 'V6'],
-            'Strength': [0.9, 0.9, 0.9, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8]
-        })
-        
-        # Create the network visualization
-        import plotly.graph_objects as go
-        
-        # Create edges
-        edge_x = []
-        edge_y = []
-        for _, edge in connections.iterrows():
-            source_node = nodes[nodes['Node'] == edge['Source']].iloc[0]
-            target_node = nodes[nodes['Node'] == edge['Target']].iloc[0]
-            
-            edge_x.extend([source_node['Position_X'], target_node['Position_X'], None])
-            edge_y.extend([source_node['Position_Y'], target_node['Position_Y'], None])
-        
-        edge_trace = go.Scatter(
-            x=edge_x, y=edge_y,
-            line=dict(width=1, color='#888'),
-            hoverinfo='none',
-            mode='lines')
-        
-        # Create nodes
-        node_colors = {'Multi': '#8A2BE2', 'Phi': '#FFD700', 'Pi': '#00CED1', 'Euler': '#FF4500', 'Vortex': '#32CD32'}
-        node_x = nodes['Position_X']
-        node_y = nodes['Position_Y']
-        
-        node_trace = go.Scatter(
-            x=node_x, y=node_y,
-            mode='markers+text',
-            text=nodes['Node'],
-            textposition="bottom center",
-            hovertext=[f"Node: {node}<br>Domain: {domain}<br>Efficiency: {eff}%" 
-                      for node, domain, eff in zip(nodes['Node'], nodes['Domain'], nodes['Efficiency'])],
-            hoverinfo='text',
-            marker=dict(
-                size=20,
-                color=[node_colors[domain] for domain in nodes['Domain']],
-                line_width=2,
-                line=dict(color='black')
-            )
-        )
-        
-        # Create the figure
-        fig = go.Figure(
-            data=[edge_trace, node_trace],
-            layout=go.Layout(
-                title="E=mc³ Fractal Framework - Architectural Node Integration",
-                titlefont_size=16,
-                showlegend=False,
-                hovermode='closest',
-                margin=dict(b=20, l=5, r=5, t=40),
-                xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
-                yaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
-                width=650, height=500
-            )
+        # Create the chart with px instead of go
+        fig = px.bar(
+            domain_data, 
+            x='Domain', 
+            y='Efficiency',
+            color='Efficiency',
+            color_continuous_scale='Viridis',
+            title='Domain Efficiency Metrics',
+            text='Efficiency'
         )
         
         st.plotly_chart(fig, use_container_width=True)
@@ -988,31 +946,34 @@ def render_volumetric_fractal_flux_tab():
         # Run the simulation
         sim_results = flux_tunneling_simulation()
         
-        # Create the plot
-        fig = go.Figure()
+        # Create the plot using plotly express instead of go directly
+        velocity_data = pd.DataFrame({
+            'Time': sim_results['time'],
+            'Standard Velocity': sim_results['velocity_standard'],
+            'Flux Tunneling Velocity': sim_results['velocity_flux']
+        })
         
-        # Add velocity traces
-        fig.add_trace(go.Scatter(
-            x=sim_results['time'],
-            y=sim_results['velocity_standard'],
-            mode='lines',
-            name='Standard Velocity',
-            line=dict(color='blue', width=2)
-        ))
+        # Melt the dataframe for easier plotting
+        velocity_data_melted = pd.melt(
+            velocity_data, 
+            id_vars=['Time'], 
+            value_vars=['Standard Velocity', 'Flux Tunneling Velocity'],
+            var_name='Method',
+            value_name='Velocity'
+        )
         
-        fig.add_trace(go.Scatter(
-            x=sim_results['time'],
-            y=sim_results['velocity_flux'],
-            mode='lines',
-            name='Flux Tunneling Velocity',
-            line=dict(color='red', width=2)
-        ))
-        
-        # Update layout
-        fig.update_layout(
+        # Create the plot with px
+        fig = px.line(
+            velocity_data_melted,
+            x='Time',
+            y='Velocity',
+            color='Method',
             title='Velocity Comparison: Standard vs. Flux Tunneling',
-            xaxis_title='Time',
-            yaxis_title='Velocity',
+            labels={'Velocity': 'Velocity', 'Time': 'Time'}
+        )
+        
+        # Update layout with better formatting
+        fig.update_layout(
             legend=dict(
                 orientation="h",
                 yanchor="bottom",
@@ -1025,30 +986,34 @@ def render_volumetric_fractal_flux_tab():
         # Display the chart
         st.plotly_chart(fig, use_container_width=True)
         
-        # Create precision comparison
-        fig2 = go.Figure()
+        # Create precision comparison using px for better compatibility
+        precision_data = pd.DataFrame({
+            'Time': sim_results['time'],
+            'Standard Precision': sim_results['precision_standard'],
+            'Flux Tunneling Precision': sim_results['precision_flux']
+        })
         
-        fig2.add_trace(go.Scatter(
-            x=sim_results['time'],
-            y=sim_results['precision_standard'],
-            mode='lines',
-            name='Standard Precision',
-            line=dict(color='blue', width=2)
-        ))
+        # Melt the dataframe for easier plotting
+        precision_data_melted = pd.melt(
+            precision_data, 
+            id_vars=['Time'], 
+            value_vars=['Standard Precision', 'Flux Tunneling Precision'],
+            var_name='Method',
+            value_name='Precision'
+        )
         
-        fig2.add_trace(go.Scatter(
-            x=sim_results['time'],
-            y=sim_results['precision_flux'],
-            mode='lines',
-            name='Flux Tunneling Precision',
-            line=dict(color='red', width=2)
-        ))
-        
-        # Update layout
-        fig2.update_layout(
+        # Create the plot with px
+        fig2 = px.line(
+            precision_data_melted,
+            x='Time',
+            y='Precision',
+            color='Method',
             title='Precision Comparison: Standard vs. Flux Tunneling',
-            xaxis_title='Time',
-            yaxis_title='Precision',
+            labels={'Precision': 'Precision', 'Time': 'Time'}
+        )
+        
+        # Update layout for better formatting
+        fig2.update_layout(
             legend=dict(
                 orientation="h",
                 yanchor="bottom",
@@ -1095,42 +1060,46 @@ def render_volumetric_fractal_flux_tab():
         # Run the simulation
         string_results = simulate_parallel_strings()
         
-        # Create the plot
-        fig3 = go.Figure()
+        # Convert simulation results to dataframe for px
+        string_data = pd.DataFrame({
+            'Time': string_results['time'],
+            'φ-String': string_results['strings'][0],
+            'π-String': string_results['strings'][1],
+            'e-String': string_results['strings'][2],
+            'Harmonic String': string_results['strings'][3],
+            'Vortex String': string_results['strings'][4]
+        })
         
-        # Add string traces
-        colors = ['blue', 'red', 'green', 'purple', 'orange']
-        string_names = ['φ-String', 'π-String', 'e-String', 'Harmonic String', 'Vortex String']
+        # Melt the dataframe for easier plotting
+        string_data_melted = pd.melt(
+            string_data, 
+            id_vars=['Time'], 
+            value_vars=['φ-String', 'π-String', 'e-String', 'Harmonic String', 'Vortex String'],
+            var_name='String Type',
+            value_name='Value'
+        )
         
-        for i in range(5):
-            fig3.add_trace(go.Scatter(
-                x=string_results['time'],
-                y=string_results['strings'][i],
-                mode='lines',
-                name=string_names[i],
-                line=dict(color=colors[i], width=2)
-            ))
+        # Create the plot with px
+        fig3 = px.line(
+            string_data_melted,
+            x='Time',
+            y='Value',
+            color='String Type',
+            title='Parallel String Processing with Temporal Alignment Points',
+            labels={'Value': 'String State', 'Time': 'Time'}
+        )
         
-        # Add vertical lines for alignment points
+        # Add vertical lines for alignment points (need to do this manually since px doesn't support it directly)
         for point in string_results['alignment_points']:
-            fig3.add_shape(
-                type="line",
-                x0=string_results['time'][point],
-                y0=-1.5,
-                x1=string_results['time'][point],
-                y1=1.5,
-                line=dict(
-                    color="rgba(0,0,0,0.3)",
-                    width=1,
-                    dash="dash",
-                )
+            fig3.add_vline(
+                x=string_results['time'][point],
+                line_width=1,
+                line_dash="dash",
+                line_color="rgba(0,0,0,0.3)"
             )
         
         # Update layout
         fig3.update_layout(
-            title='Parallel String Processing with Temporal Alignment Points',
-            xaxis_title='Time',
-            yaxis_title='String State',
             yaxis=dict(range=[-1.5, 1.5]),
             legend=dict(
                 orientation="h",
@@ -1198,29 +1167,28 @@ def render_volumetric_fractal_flux_tab():
             'Improvement': [11.1, 42.8, 23.6, 4.0, 7.65, 16.3, 19.3]
         })
         
-        # Create the plot
-        fig4 = go.Figure()
+        # Convert to long format for px
+        metrics_melted = pd.melt(
+            metrics,
+            id_vars='Metric',
+            value_vars=['Before', 'After'],
+            var_name='Stage',
+            value_name='Value'
+        )
         
-        fig4.add_trace(go.Bar(
-            x=metrics['Metric'],
-            y=metrics['Before'],
-            name='Before Integration',
-            marker_color='blue'
-        ))
-        
-        fig4.add_trace(go.Bar(
-            x=metrics['Metric'],
-            y=metrics['After'],
-            name='After Integration',
-            marker_color='green'
-        ))
+        # Create the plot using px
+        fig4 = px.bar(
+            metrics_melted,
+            x='Metric',
+            y='Value',
+            color='Stage',
+            barmode='group',
+            title='Performance Metrics: Before vs. After Integration',
+            color_discrete_map={'Before': 'blue', 'After': 'green'}
+        )
         
         # Update layout
         fig4.update_layout(
-            title='Performance Metrics: Before vs. After Integration',
-            xaxis_title='Metric',
-            yaxis_title='Value',
-            barmode='group',
             legend=dict(
                 orientation="h",
                 yanchor="bottom",
@@ -1247,22 +1215,22 @@ def render_volumetric_fractal_flux_tab():
         
         domains = ['φ-Domain', 'π-Domain', 'e-Domain', 'Musical Domain', 'Binary Vortex']
         
-        # Create heatmap
-        fig5 = go.Figure(data=go.Heatmap(
-            z=domain_matrix,
+        # Create a dataframe for the heatmap
+        heatmap_df = pd.DataFrame(domain_matrix, columns=domains, index=domains)
+        
+        # Create the heatmap using plotly express
+        fig5 = px.imshow(
+            heatmap_df, 
             x=domains,
             y=domains,
-            colorscale='Viridis',
-            text=[[f"{val:.1%}" for val in row] for row in domain_matrix],
-            texttemplate="%{text}",
-            textfont={"size":12}
-        ))
+            color_continuous_scale='Viridis',
+            text_auto='.1%',
+            labels=dict(x="Domain", y="Domain", color="Synchronization"),
+            title='Domain Synchronization Matrix'
+        )
         
         # Update layout
         fig5.update_layout(
-            title='Domain Synchronization Matrix',
-            xaxis_title='Domain',
-            yaxis_title='Domain',
             height=500
         )
         
