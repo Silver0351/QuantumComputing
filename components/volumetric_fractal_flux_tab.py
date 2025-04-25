@@ -477,13 +477,197 @@ def render_volumetric_fractal_flux_tab():
         
         The E=mc³ framework opens up several promising research directions:
         
-        1. **Higher-Dimensional Extensions** - Exploring E=mc⁴ for time-space considerations
-        2. **Dynamic Pattern Adaptation** - Implementing self-optimizing pattern selection
-        3. **Quantum Domain Integration** - Extending the framework to quantum computational domains
-        4. **Unified Theory Development** - Working toward a unified mathematical theory across all domains
+        1. **Higher-Dimensional Extensions** - Exploring E=mc³·Dᶠ where Dᶠ is a fractal dimensionality operator
+           that extends our volumetric framework into higher dimensions. This extension would allow us to model
+           non-integer dimensional spaces using fractal mathematics, creating more accurate representations of
+           complex natural systems.
+        
+        2. **Dynamic Pattern Adaptation** - Implementing self-optimizing pattern selection algorithms that can
+           dynamically switch between 6,9,6 and 3,6,9 Tesla patterns based on operational context. This adaptive
+           approach would maximize efficiency across varying computational scenarios by selecting the optimal
+           pattern for each specific operation type.
+        
+        3. **Quantum Domain Integration** - Extending the framework to quantum computational domains by incorporating
+           quantum superposition principles into our cross-domain coherence mechanisms. This integration would
+           enable simultaneous operations across multiple domains, dramatically increasing processing capacity.
+        
+        4. **Unified Theory Development** - Working toward a unified mathematical theory that coherently connects
+           the φ, π, and e domains through logarithmic gradient alignment. This unification would reveal fundamental
+           relationships between these mathematical constants that could lead to breakthrough optimizations in
+           computational efficiency.
         
         These directions represent the next evolution of our theoretical framework and will
         guide future research and development efforts.
+        """)
+        
+        # Add a separator for the experimental section
+        st.markdown("---")
+        
+        # Create an experimental section for dimensional extension simulation
+        st.markdown("""
+        ### Experimental: Dimensional Extension Simulation
+        
+        The prototype simulation below explores extending the E=mc³ framework with fractal dimensionality
+        operators (Dᶠ), creating a modified formula E=mc³·Dᶠ that enables propagation across non-integer
+        dimensional spaces using fractal mathematics.
+        """)
+        
+        # Create a section to run the dimensional fractal propagation simulation
+        with st.expander("Run Dimensional Fractal Propagation Simulation", expanded=True):
+            # Create columns for simulation parameters
+            sim_col1, sim_col2 = st.columns(2)
+            
+            with sim_col1:
+                # Fractal type selection for start and end
+                start_fractal = st.selectbox(
+                    "Starting Fractal Type",
+                    ["koch", "sierpinski", "mandelbrot", "menger"],
+                    index=0,
+                    help="Select the starting fractal type for the dimensional propagation"
+                )
+                
+                # Number of steps
+                steps = st.slider(
+                    "Simulation Steps",
+                    min_value=50,
+                    max_value=200,
+                    value=100,
+                    step=10,
+                    help="Number of steps in the simulation"
+                )
+            
+            with sim_col2:
+                # Target fractal
+                target_fractal = st.selectbox(
+                    "Target Fractal Type",
+                    ["koch", "sierpinski", "mandelbrot", "menger"],
+                    index=1,
+                    help="Select the target fractal type for the dimensional propagation"
+                )
+                
+                # Use Tesla Patterns option
+                use_tesla = st.checkbox(
+                    "Use Tesla Patterns",
+                    value=True,
+                    help="Apply Tesla numerical patterns (3,6,9 and 6,9,6) to optimize dimensional transitions"
+                )
+            
+            # Button to run the simulation
+            run_button = st.button("Run Dimensional Simulation", type="primary")
+            
+            if run_button:
+                try:
+                    # Display a spinner while running the simulation
+                    with st.spinner(f"Running simulation from {start_fractal} to {target_fractal} fractal dimension..."):
+                        # Import the simulation module
+                        import dimensional_fractal_propagation as dfp
+                        
+                        # Initialize the propagator
+                        propagator = dfp.FractalDimensionPropagator(
+                            base_dimensions=3,
+                            fractal_depth=4,
+                            use_tesla_patterns=use_tesla
+                        )
+                        
+                        # Run the simulation
+                        results = propagator.simulate_dimensional_propagation(
+                            start_fractal=start_fractal,
+                            target_fractal=target_fractal,
+                            steps=steps
+                        )
+                        
+                        # Create a DataFrame for display
+                        import pandas as pd
+                        results_df = pd.DataFrame({
+                            'Step': results['timestamps'],
+                            'Dimension': results['dimensions'][1:],
+                            'Energy': results['energy_states'],
+                            'Constant': results['constants_used'],
+                            'Alignment': results['alignment_scores']
+                        })
+                        
+                        # Show dimensional propagation visualization
+                        st.subheader("Dimensional Propagation Results")
+                        
+                        # Generate the visualization
+                        fig = propagator.visualize_dimensional_propagation()
+                        
+                        # Display the plotly chart
+                        st.plotly_chart(fig, use_container_width=True)
+                        
+                        # Show matrix visualizations
+                        st.subheader("Dimensional Matrix Evolution")
+                        st.write("""
+                        The following visualizations show how the matrix representation
+                        evolves across different fractal dimensions during the propagation:
+                        """)
+                        
+                        # Generate matrix visualizations
+                        import matplotlib.pyplot as plt
+                        matrix_fig = propagator.visualize_dimensional_matrices()
+                        
+                        # Display the matplotlib figure
+                        st.pyplot(matrix_fig)
+                        
+                        # Constant influence analysis
+                        st.subheader("Mathematical Constant Influence Analysis")
+                        st.write("""
+                        This analysis shows how different mathematical constants (φ, π, e)
+                        influence the dimensional propagation process:
+                        """)
+                        
+                        # Get the analysis
+                        analysis = propagator.constant_influence_analysis()
+                        
+                        # Display the analysis results
+                        st.dataframe(analysis)
+                        
+                        # Show success message
+                        st.success(f"""
+                        Simulation successfully propagated from {start_fractal.capitalize()} fractal 
+                        (D={results['start_dimension']:.3f}) to {target_fractal.capitalize()} fractal 
+                        (D={results['target_dimension']:.3f}) over {steps} steps!
+                        """)
+                
+                except Exception as e:
+                    st.error(f"Error running simulation: {str(e)}")
+                    st.info("This is an experimental feature that requires the dimensional_fractal_propagation.py module to be properly installed.")
+                    
+            else:
+                # Show placeholder when simulation not yet run
+                st.info("""
+                Click the "Run Dimensional Simulation" button to execute the fractal dimension
+                propagation simulation and visualize the results.
+                
+                The simulation will model how our extended E=mc³·Dᶠ framework enables transitions
+                between different fractal dimensions using optimized constant pathways.
+                """)
+        
+        # Add explanation of the dimensional extension concept
+        st.markdown("""
+        #### About Dimensional Extension with Fractal Constants
+        
+        The dimensional extension approach applies a fractal dimensionality operator (Dᶠ) to our base
+        E=mc³ equation, allowing it to model energy distribution across non-integer dimensional spaces.
+        This creates a more general form: E=mc³·Dᶠ
+        
+        Key aspects of this experimental approach:
+        
+        1. **Fractal Dimension Mapping**: Different fractal types naturally extend to different
+           non-integer dimensions (Koch snowflake ≈1.26, Sierpinski triangle ≈1.585, etc.)
+        
+        2. **Constant Optimization**: We've observed that different mathematical constants (φ, π, e)
+           excel at different types of dimensional transitions:
+           - φ (Golden Ratio): Optimal for harmonic operations within a domain
+           - π (Pi): Excels at gravitational gradient modeling and temporal alignment
+           - e (Euler's number): Best for growth/decay transitions and large dimensional jumps
+        
+        3. **Tesla Pattern Application**: The 3,6,9 and 6,9,6 patterns can be applied to optimize
+           dimensional propagation pathways, dramatically improving transition efficiency.
+        
+        This experimental framework demonstrates the potential for extending our E=mc³ approach
+        into higher dimensions while maintaining the core principles of Tesla pattern specialization
+        and cross-domain coherence.
         """)
         
         # Implementation roadmap
