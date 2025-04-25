@@ -11,7 +11,7 @@ import os
 from components.training_runner import get_training_runner
 
 # Global constants
-TRAINING_COMPLETED = True  # Set to True as all training is now complete
+TRAINING_COMPLETED = False  # Set to False to enable training functionality
 
 def get_volumetric_fractal_flux_iteration_count():
     """Get the total number of iterations for volumetric fractal flux training"""
@@ -174,8 +174,11 @@ def render_volumetric_fractal_flux_tab(training_runner, train_tab):
         These {iteration_count} iterations provide comprehensive training on the framework's principles, mathematical foundations, and practical applications for the Quantum Harmonic Symphony Platform.
         """)
         
-        # Global training completion notice
-        st.warning("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+        # Global training status notice
+        if TRAINING_COMPLETED:
+            st.warning("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+        else:
+            st.info("✓ Training is now enabled. You can run training iterations.")
         
         # Create columns for options
         col1, col2 = st.columns(2)
@@ -206,7 +209,27 @@ def render_volumetric_fractal_flux_tab(training_runner, train_tab):
             except:
                 st.caption("Iteration details not available")
             
-            st.button("Run Single Iteration", use_container_width=True, key="run_volumetric_fractal_flux_single", disabled=True)
+            # Enable or disable button based on training status
+            if TRAINING_COMPLETED:
+                st.button("Run Single Iteration", use_container_width=True, key="run_volumetric_fractal_flux_single", disabled=True)
+            else:
+                # Create progress container
+                progress_container = st.empty()
+                results_container = st.empty()
+                
+                # Add button with functionality
+                if st.button("Run Single Iteration", use_container_width=True, key="run_volumetric_fractal_flux_single"):
+                    # Run the iteration
+                    results = training_runner.run_iteration(iteration_number, progress_container, set_number=9)
+                    
+                    # Display results
+                    with results_container.container():
+                        if results.get("success", False):
+                            st.success(f"E=mc³ iteration {iteration_number} completed!")
+                            st.metric("Questions Passed", f"{results['questions_passed']}/{results['questions_total']}")
+                            st.metric("Pass Rate", f"{results['pass_rate'] * 100:.1f}%")
+                        else:
+                            st.error(f"Error running iteration: {results.get('error', 'Unknown error')}")
         
         with col2:
             # All iterations option
@@ -224,7 +247,63 @@ def render_volumetric_fractal_flux_tab(training_runner, train_tab):
             st.metric("Boundary Crossing Efficiency", "99.95%", "↑ 11.65%")
             st.metric("System Energy Efficiency", "99.95%", "↑ 46.25%")
             
-            st.button("Run All E=mc³ Iterations", use_container_width=True, key="run_all_volumetric_fractal_flux", disabled=True)
+            # Enable or disable button based on training status
+            if TRAINING_COMPLETED:
+                st.button("Run All E=mc³ Iterations", use_container_width=True, key="run_all_volumetric_fractal_flux", disabled=True)
+            else:
+                # Create progress container
+                progress_container = st.empty()
+                results_container = st.empty()
+                
+                # Add button with functionality
+                if st.button("Run All E=mc³ Iterations", use_container_width=True, key="run_all_volumetric_fractal_flux"):
+                    # Run all iterations
+                    with progress_container.container():
+                        st.write("Running all E=mc³ Volumetric Fractal Flux iterations...")
+                        
+                    # Run the iterations
+                    all_results = training_runner.run_all_volumetric_fractal_flux_iterations(progress_container)
+                    
+                    # Display summary results
+                    with results_container.container():
+                        st.success("All E=mc³ Volumetric Fractal Flux iterations completed!")
+                        
+                        # Get summary metrics
+                        metrics = training_runner.get_summary_metrics()
+                        
+                        # Display metrics
+                        col1, col2 = st.columns(2)
+                        with col1:
+                            st.metric("Total Questions", metrics["total_questions"])
+                            st.metric("Questions Passed", metrics["total_passed"])
+                            st.metric("Overall Pass Rate", f"{metrics['overall_pass_rate'] * 100:.1f}%")
+                        
+                        with col2:
+                            st.metric("Avg. Mathematical Score", f"{metrics['avg_mathematical_score']:.2f}")
+                            st.metric("Avg. Theoretical Score", f"{metrics['avg_theoretical_score']:.2f}")
+                            st.metric("Avg. Notational Score", f"{metrics['avg_notational_score']:.2f}")
+                            
+                        # Create pass rate chart
+                        pass_rates = [r.get("pass_rate", 0) * 100 for r in all_results]
+                        iteration_numbers = list(range(1, len(all_results) + 1))
+                        
+                        # Create a DataFrame for plotting
+                        import pandas as pd
+                        import plotly.express as px
+                        
+                        chart_data = pd.DataFrame({
+                            "Iteration Number": iteration_numbers,
+                            "Pass Rate (%)": pass_rates
+                        })
+                        
+                        fig = px.bar(
+                            chart_data,
+                            x="Iteration Number", 
+                            y="Pass Rate (%)",
+                            title="E=mc³ Training Pass Rate by Iteration"
+                        )
+                        fig.update_layout(height=400)
+                        st.plotly_chart(fig, use_container_width=True)
             
         # Training details section
         st.markdown("### Training Details")
