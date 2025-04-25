@@ -685,20 +685,99 @@ def render_ai_training_tab():
                             
                             # Start the actual training in a separate thread to not block the UI
                             import threading
+                            import time
+                            
+                            # Create status containers that will be updated by the thread
+                            status_container = st.empty()
+                            progress_details = st.empty()
+                            result_container = st.empty()
+                            
                             def run_training():
                                 try:
+                                    # Show initial status
+                                    status_container.info("Training starting - this will take several minutes. Please wait...")
+                                    
+                                    # Create a file to track progress
+                                    with open("math_proof_training_progress.txt", "w") as f:
+                                        f.write("0/8 proofs processed\n")
+                                    
+                                    # Start the actual training
                                     result = training_module.run_mathematical_proofs_training()
+                                    
+                                    # Check the result
                                     if result:
-                                        st.success("Mathematical proofs training completed successfully!")
-                                        st.info("The AI can now validate mathematical responses using the available APIs.")
+                                        # Update status containers
+                                        status_container.success("Mathematical proofs training completed successfully!")
+                                        progress_details.info("The AI can now validate mathematical responses using the available APIs.")
+                                        
+                                        # Load and display the training results if they exist
+                                        try:
+                                            import json
+                                            with open("mathematical_validation_metrics.json", "r") as f:
+                                                metrics = json.load(f)
+                                                result_container.json(metrics)
+                                        except:
+                                            result_container.warning("Training completed, but no metrics file was found.")
                                     else:
-                                        st.error("Mathematical proofs training failed. See logs for details.")
+                                        status_container.error("Mathematical proofs training failed. See logs for details.")
                                 except Exception as e:
-                                    st.error(f"Error in training process: {e}")
+                                    status_container.error(f"Error in training process: {e}")
+                                    import traceback
+                                    progress_details.code(traceback.format_exc())
                             
                             # Start training in a thread
                             training_thread = threading.Thread(target=run_training)
                             training_thread.start()
+                            
+                            # Show progress updates while the thread is running
+                            progress_text = st.empty()
+                            progress_text.text("Training in progress... (checking status every 5 seconds)")
+                            
+                            # This part still runs in the main thread and keeps the UI responsive
+                            import os
+                            proof_count = 0
+                            last_count = 0
+                            
+                            # Display a placeholder for training logs
+                            logs_container = st.expander("View training logs", expanded=False)
+                            logs_text = logs_container.empty()
+                            
+                            # Main thread monitors progress through a file
+                            for i in range(60):  # Maximum 5 minutes (60 * 5 seconds)
+                                # Check if results file exists (indicating completion)
+                                if os.path.exists("mathematical_proofs_training_results.json"):
+                                    progress_text.success("Training completed! Results saved.")
+                                    break
+                                
+                                # Check logs to display progress
+                                try:
+                                    with open("math_proof_training_progress.txt", "r") as f:
+                                        progress_info = f.read().strip()
+                                        progress_text.text(f"Training in progress... {progress_info}")
+                                except:
+                                    # If file doesn't exist, just show generic message
+                                    pass
+                                    
+                                # Display some log details
+                                try:
+                                    import subprocess
+                                    result = subprocess.run(["tail", "-n", "20", ".replit/workflow_storage/logs/Production Server.log"], 
+                                                          capture_output=True, text=True)
+                                    if result.stdout:
+                                        logs_text.code(result.stdout)
+                                except:
+                                    pass
+                                
+                                # Check if thread is still running
+                                if not training_thread.is_alive():
+                                    if os.path.exists("mathematical_proofs_training_results.json"):
+                                        progress_text.success("Training completed successfully!")
+                                    else:
+                                        progress_text.warning("Training process ended but no results file was found.")
+                                    break
+                                
+                                # Wait a bit before checking again
+                                time.sleep(5)
                             
                         except Exception as e:
                             st.error(f"Error loading training module: {e}")

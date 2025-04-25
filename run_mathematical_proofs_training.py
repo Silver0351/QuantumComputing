@@ -45,6 +45,10 @@ def run_mathematical_proofs_training():
     """
     print("Starting mathematical proofs training process...")
     
+    # Create a progress tracking file
+    with open("math_proof_training_progress.txt", "w") as f:
+        f.write("Starting training process...")
+    
     # Step 1: Ensure dependencies are installed
     print("\nStep 1: Installing dependencies...")
     try:
@@ -52,6 +56,10 @@ def run_mathematical_proofs_training():
         os.system("pip install -q openai")
         os.system("pip install -q numpy pandas matplotlib")
         print("Dependencies installed successfully.")
+        
+        # Update progress tracking file
+        with open("math_proof_training_progress.txt", "w") as f:
+            f.write("Installed dependencies")
     except Exception as e:
         print(f"Error installing dependencies: {e}")
         return False
@@ -97,6 +105,10 @@ def run_mathematical_proofs_training():
                     result = {"proof": proof, "error": str(e), "timestamp": datetime.now().isoformat()}
             
             results.append(result)
+            
+            # Update progress tracking file
+            with open("math_proof_training_progress.txt", "w") as f:
+                f.write(f"{i}/{len(proofs)} proofs processed")
             
             # Add a small delay to avoid rate limits
             time.sleep(1)
