@@ -347,6 +347,9 @@ def render_volumetric_fractal_flux_tab():
         post_optimization = [85.4, 92.7, 95.3, 97.8, 99.5]
         improvement = [x - y for x, y in zip(post_optimization, pre_optimization)]
         
+        # Import pandas for dataframe creation
+        import pandas as pd
+        
         # Create a dataframe for plotting
         system_data = pd.DataFrame({
             'Implementation Stage': integration_stages,
