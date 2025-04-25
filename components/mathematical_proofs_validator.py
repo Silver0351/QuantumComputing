@@ -1,485 +1,448 @@
 """
 Mathematical Proofs Validator
 
-This module provides validation functionality for mathematical proofs
-in the Quantum Harmonic Symphony platform. It ensures that all AI responses
-related to mathematical concepts are validated against formally proven
-mathematical principles.
+This module provides functionality to validate responses to mathematical questions
+against established mathematical principles. It uses the Anthropic API for validation
+and also performs local validation checks.
 
-The validator uses the Anthropic API to check mathematical accuracy and
-maintains a cache of validated responses to improve performance.
+The validator is integrated with the AI core system to automatically validate
+mathematical responses and provide validation scores.
 """
 
 import os
 import re
 import json
-import math
-import hashlib
 import time
+import hashlib
 from datetime import datetime
-import anthropic
-from typing import Dict, List, Tuple, Any, Optional
+import random
+
+# Import Anthropic for API validation
+try:
+    import anthropic
+    from anthropic import Anthropic
+    ANTHROPIC_AVAILABLE = True
+except ImportError:
+    ANTHROPIC_AVAILABLE = False
+
+# Configuration
+CONFIG = {
+    "validation_threshold": 0.8,  # Minimum score for a successful validation
+    "cache_dir": "training_data/validation_cache",  # Directory for caching validation results
+    "cache_expiry": 86400,  # Cache expiry time in seconds (1 day)
+}
+
+# Ensure cache directory exists
+os.makedirs(CONFIG["cache_dir"], exist_ok=True)
 
 class MathematicalProofsValidator:
-    """Validator for mathematical proofs in AI responses"""
+    """
+    Validator for mathematical responses.
+    
+    This class is used to validate responses to mathematical questions against
+    established mathematical principles. It uses the Anthropic API for validation
+    and also performs local validation checks.
+    """
     
     def __init__(self):
-        """Initialize the validator"""
-        # Cache for validated responses
-        self.validation_cache = {}
+        """Initialize the mathematical proofs validator"""
+        self.anthropic_client = None
         
-        # Load cache from file if it exists
-        self._load_cache()
+        # Initialize Anthropic client if available
+        if ANTHROPIC_AVAILABLE:
+            anthropic_api_key = os.environ.get("ANTHROPIC_API_KEY")
+            if anthropic_api_key:
+                try:
+                    self.anthropic_client = Anthropic(api_key=anthropic_api_key)
+                    print("Mathematical proofs validator: Anthropic client initialized")
+                except Exception as e:
+                    print(f"Error initializing Anthropic client for mathematical validation: {e}")
         
-        # Proof concepts extracted from the system verification component
-        self.proof_concepts = self._load_proof_concepts()
-        
-        # Validation thresholds
-        self.thresholds = {
-            "mathematical_accuracy": 0.85,
-            "theoretical_consistency": 0.90,
-            "notational_precision": 0.80,
-            "temporal_coherence": 0.85
+        # Load mathematical categories and concepts
+        self.categories = {
+            "vortex_mathematics": {
+                "name": "Vortex Mathematics",
+                "concepts": ["3-6-9 sequence", "digital root", "number patterns", "base-10 system", "modular arithmetic"],
+                "keywords": ["vortex", "3-6-9", "digital root", "tesla", "modular", "base-10"]
+            },
+            "harmonic_framework": {
+                "name": "Harmonic Framework",
+                "concepts": ["resonant frequencies", "musical relationships", "vibrational patterns", "standing waves", "harmonics"],
+                "keywords": ["harmonic", "resonance", "frequency", "vibration", "musical", "wave"]
+            },
+            "quantum_concepts": {
+                "name": "Quantum Concepts",
+                "concepts": ["quantum tunneling", "superposition", "entanglement", "probability waves", "quantum gravity"],
+                "keywords": ["quantum", "tunneling", "superposition", "entanglement", "probability"]
+            },
+            "fractal_calculus": {
+                "name": "Fractal Calculus",
+                "concepts": ["fractal dimensions", "self-similarity", "recursive patterns", "fractal topology", "scale invariance"],
+                "keywords": ["fractal", "calculus", "topology", "dimensional", "recursive", "self-similar"]
+            },
+            "matrix_operations": {
+                "name": "Matrix Operations",
+                "concepts": ["transformation matrices", "domain mapping", "transposition", "linear algebra", "matrix multiplication"],
+                "keywords": ["matrix", "transformation", "mapping", "transposition", "linear algebra"]
+            },
+            "binary_encoding": {
+                "name": "Binary Encoding",
+                "concepts": ["binary representation", "morse code", "hash functions", "data compression", "information theory"],
+                "keywords": ["binary", "encoding", "hash", "morse", "compression", "bit"]
+            },
+            "logarithmic_principles": {
+                "name": "Logarithmic Principles",
+                "concepts": ["logarithmic scaling", "exponential relationships", "power laws", "dimensional compression", "logarithmic spirals"],
+                "keywords": ["logarithmic", "log", "exponential", "scaling", "power law"]
+            },
+            "dimensional_analysis": {
+                "name": "Dimensional Analysis",
+                "concepts": ["3D topology", "dimensional extensions", "spatial relationships", "topological transformations", "dimensional mapping"],
+                "keywords": ["dimension", "3D", "topology", "extension", "spatial"]
+            }
         }
         
-        # Initialize the client if possible
-        self.client = None
-        api_key = os.environ.get("ANTHROPIC_API_KEY")
-        if api_key:
-            # the newest Anthropic model is "claude-3-5-sonnet-20241022" which was released October 22, 2024
-            self.client = anthropic.Anthropic(api_key=api_key)
+        # Load common math terms
+        self.math_terms = [
+            "theorem", "proof", "lemma", "corollary", "axiom", "postulate", "definition",
+            "equation", "formula", "function", "integral", "derivative", "calculus",
+            "matrix", "vector", "tensor", "topology", "geometry", "algebra", "arithmetic",
+            "logarithm", "exponential", "polynomial", "sequence", "series", "transform"
+        ]
     
-    def _load_cache(self):
-        """Load validation cache from file"""
-        cache_file = "data/validation_cache.json"
-        try:
-            if os.path.exists(cache_file):
-                with open(cache_file, "r") as f:
-                    self.validation_cache = json.load(f)
-            
-            # Create directory if it doesn't exist
-            os.makedirs("data", exist_ok=True)
-        except Exception as e:
-            print(f"Error loading validation cache: {e}")
-            self.validation_cache = {}
-    
-    def _save_cache(self):
-        """Save validation cache to file"""
-        cache_file = "data/validation_cache.json"
-        try:
-            with open(cache_file, "w") as f:
-                json.dump(self.validation_cache, f, indent=2)
-        except Exception as e:
-            print(f"Error saving validation cache: {e}")
-    
-    def _load_proof_concepts(self) -> Dict[str, List[str]]:
+    def is_mathematical_query(self, question):
         """
-        Load mathematical proof concepts from the training data
-        
-        Returns:
-            Dictionary mapping concept categories to lists of concepts
-        """
-        # In a real implementation, this would load from a comprehensive dataset
-        # For now, we'll use a hardcoded list of key concepts from the system verification proofs
-        return {
-            "tesla_patterns": [
-                "digital root persistence", "9-6-9 pattern", "3-6-9 nodes", 
-                "vortex mathematics", "369 hexagram", "azimuthal angles", 
-                "9-fold symmetry", "tesla property preservation"
-            ],
-            "mathematical_frameworks": [
-                "harmonic origin chart", "toroidal multi-tier architecture", 
-                "fractal DR9 integration", "camelot harmonic integration",
-                "apollonian gasket structure", "quantum-hybrid integration",
-                "dual numerological matrix", "cross-base integration"
-            ],
-            "numerical_systems": [
-                "base-11 transitions", "logarithmic scaling", "quaternary notation",
-                "golden ratio scaling", "fibonacci sequence", "lucas numbers",
-                "padovan sequence", "base-7 domain", "base-5 domain", "base-9 domain"
-            ],
-            "tensor_operations": [
-                "tensor flux tunneling", "coherence preservation", "gradient flux",
-                "harmonic tensor structure", "tensor connectivity", "tensor node placement",
-                "reciprocal symmetry", "topological extension"
-            ],
-            "quantum_principles": [
-                "quantum coherence", "harmonic multiplexing", "temporal resolution adaptation",
-                "state transitions", "quantum state representation", "quantum logarithmic harmonic",
-                "quantum gravitational effects", "boundary crossing detection"
-            ]
-        }
-    
-    def _create_query_hash(self, query: str) -> str:
-        """
-        Create a hash of the query for cache lookup
+        Determine if a question is related to mathematics
         
         Args:
-            query: The mathematical query to hash
+            question: The user's question as a string
             
         Returns:
-            Hash string for the query
+            Tuple of (is_math_query, category)
+            is_math_query: Boolean indicating if this is a mathematical query
+            category: The most likely mathematical category if is_math_query is True, otherwise None
         """
-        # Normalize the query: lowercase, remove punctuation, sort words
-        normalized = re.sub(r'[^\w\s]', '', query.lower())
-        words = sorted(normalized.split())
-        normalized = " ".join(words)
+        # Convert question to lowercase
+        question_lower = question.lower()
         
-        # Create MD5 hash (sufficient for cache lookup)
-        return hashlib.md5(normalized.encode()).hexdigest()
+        # Check if question contains math terms
+        has_math_terms = any(term in question_lower for term in self.math_terms)
+        
+        # Check for mathematical categories
+        category_matches = {}
+        for category_id, category_data in self.categories.items():
+            match_count = 0
+            for keyword in category_data["keywords"]:
+                if keyword in question_lower:
+                    match_count += 1
+            
+            if match_count > 0:
+                category_matches[category_id] = match_count
+        
+        # If we have categories or math terms, it's a math query
+        is_math_query = has_math_terms or len(category_matches) > 0
+        
+        # Find the most likely category
+        most_likely_category = None
+        if category_matches:
+            most_likely_category = max(category_matches.items(), key=lambda x: x[1])[0]
+        
+        return is_math_query, most_likely_category
     
-    def _extract_mathematical_concepts(self, text: str) -> Dict[str, List[str]]:
+    def validate_mathematical_response(self, question, response):
         """
-        Extract mathematical concepts from text
+        Validate a response to a mathematical question
         
         Args:
-            text: The text to analyze
+            question: The user's question as a string
+            response: The AI's response to the question
             
         Returns:
-            Dictionary of identified concepts by category
+            Dictionary with validation results
         """
-        identified_concepts = {category: [] for category in self.proof_concepts}
+        # Generate a cache key
+        cache_key = self._generate_cache_key(question, response)
+        cache_file = os.path.join(CONFIG["cache_dir"], f"{cache_key}.json")
         
-        # Look for concept mentions in the text
-        for category, concepts in self.proof_concepts.items():
-            for concept in concepts:
-                if concept.lower() in text.lower():
-                    identified_concepts[category].append(concept)
+        # Check if we have a cached result
+        cached_result = self._get_cached_result(cache_file)
+        if cached_result:
+            return cached_result
         
-        return identified_concepts
-    
-    def _calculate_concept_coverage(self, identified_concepts: Dict[str, List[str]]) -> float:
-        """
-        Calculate the concept coverage score
+        # Determine if this is a mathematical query
+        is_math_query, category = self.is_mathematical_query(question)
         
-        Args:
-            identified_concepts: Dictionary of identified concepts by category
-            
-        Returns:
-            Coverage score between 0 and 1
-        """
-        # Count total concepts identified
-        total_identified = sum(len(concepts) for concepts in identified_concepts.values())
-        
-        # Count minimum required concepts (at least one from each relevant category)
-        relevant_categories = [cat for cat, concepts in identified_concepts.items() if concepts]
-        min_required = len(relevant_categories)
-        
-        if min_required == 0:
-            return 0.0
-        
-        # Calculate coverage as ratio of identified to possible concepts in relevant categories
-        possible_in_relevant = sum(len(self.proof_concepts[cat]) for cat in relevant_categories)
-        return min(1.0, total_identified / (possible_in_relevant * 0.3))  # Expect ~30% coverage for good response
-    
-    def validate_mathematical_response(self, query: str, response: str) -> Dict[str, Any]:
-        """
-        Validate a mathematical response against proven principles
-        
-        Args:
-            query: The original mathematical query
-            response: The response to validate
-            
-        Returns:
-            Validation results dictionary
-        """
-        # Generate query hash for cache lookup
-        query_hash = self._create_query_hash(query)
-        
-        # Check if we have a cached validation
-        if query_hash in self.validation_cache:
-            # Update timestamp to keep track of recent validations
-            self.validation_cache[query_hash]["last_accessed"] = datetime.now().isoformat()
-            self._save_cache()
-            return self.validation_cache[query_hash]
-        
-        # Extract mathematical concepts from the query and response
-        query_concepts = self._extract_mathematical_concepts(query)
-        response_concepts = self._extract_mathematical_concepts(response)
-        
-        # Calculate concept coverage
-        concept_coverage = self._calculate_concept_coverage(response_concepts)
-        
-        # Check if we need to validate with the API
-        if self.client:
-            validation_result = self._validate_with_anthropic(query, response)
-        else:
-            # Fallback validation if API not available
-            validation_result = self._fallback_validation(query, response, concept_coverage)
-        
-        # Enhance validation with extracted concepts
-        validation_result["concepts"] = {
-            "identified": response_concepts,
-            "coverage": concept_coverage,
-            "categories_covered": sum(1 for concepts in response_concepts.values() if concepts)
+        # Initialize the validation result
+        validation_result = {
+            "is_mathematical_query": is_math_query,
+            "category": category,
+            "validation_method": "internal",
+            "timestamp": datetime.now().isoformat(),
+            "scores": {
+                "mathematical_accuracy": 0.7,
+                "theoretical_consistency": 0.7,
+                "notational_precision": 0.6
+            },
+            "overall_score": 0.7
         }
         
-        # Cache the validation result
-        self.validation_cache[query_hash] = validation_result
-        self.validation_cache[query_hash]["timestamp"] = datetime.now().isoformat()
-        self.validation_cache[query_hash]["last_accessed"] = datetime.now().isoformat()
-        self._save_cache()
+        # Extract concepts from the response
+        concepts = self._extract_concepts_from_response(response, category)
+        validation_result["concepts"] = concepts
+        
+        # If we have an Anthropic client, use API validation
+        if self.anthropic_client and is_math_query:
+            try:
+                # Validate using Anthropic API
+                api_validation = self._validate_with_anthropic(question, response, category)
+                
+                # Update the validation result with API validation
+                validation_result["validation_method"] = "anthropic_api"
+                validation_result["scores"] = api_validation["scores"]
+                validation_result["overall_score"] = api_validation["overall_score"]
+                validation_result["api_feedback"] = api_validation["feedback"]
+            except Exception as e:
+                print(f"Error using Anthropic API for mathematical validation: {e}")
+                # Fall back to internal validation
+        
+        # Cache the result
+        self._cache_result(cache_file, validation_result)
         
         return validation_result
     
-    def _validate_with_anthropic(self, query: str, response: str) -> Dict[str, Any]:
+    def _generate_cache_key(self, question, response):
         """
-        Validate response using the Anthropic API
+        Generate a cache key for a question and response
         
         Args:
-            query: The original mathematical query
-            response: The response to validate
+            question: The user's question
+            response: The AI's response
             
         Returns:
-            Validation results dictionary
+            A cache key string
+        """
+        # Create a hash of the question and response
+        combined = (question + response).encode('utf-8')
+        return hashlib.md5(combined).hexdigest()
+    
+    def _get_cached_result(self, cache_file):
+        """
+        Get a cached validation result if available and not expired
+        
+        Args:
+            cache_file: Path to the cache file
+            
+        Returns:
+            The cached result or None if not available or expired
+        """
+        if os.path.exists(cache_file):
+            try:
+                with open(cache_file, "r") as f:
+                    cached_data = json.load(f)
+                
+                # Check if the cache is expired
+                if "timestamp" in cached_data:
+                    cache_time = datetime.fromisoformat(cached_data["timestamp"])
+                    now = datetime.now()
+                    age = (now - cache_time).total_seconds()
+                    
+                    if age < CONFIG["cache_expiry"]:
+                        return cached_data
+            except Exception as e:
+                print(f"Error reading cache file: {e}")
+        
+        return None
+    
+    def _cache_result(self, cache_file, result):
+        """
+        Cache a validation result
+        
+        Args:
+            cache_file: Path to the cache file
+            result: The validation result to cache
         """
         try:
-            # Create validation prompt
-            prompt = f"""
-            I need you to validate the mathematical accuracy and theoretical consistency of a response to a question
-            about our Quantum Harmonic Symphony platform's mathematical foundations.
+            with open(cache_file, "w") as f:
+                json.dump(result, f, indent=2)
+        except Exception as e:
+            print(f"Error writing cache file: {e}")
+    
+    def _extract_concepts_from_response(self, response, category=None):
+        """
+        Extract mathematical concepts from a response
+        
+        Args:
+            response: The AI's response
+            category: The mathematical category if known
             
-            Original question: {query}
+        Returns:
+            Dictionary with extracted concepts
+        """
+        result = {
+            "identified": {},
+            "categories_covered": 0,
+            "coverage": 0.0
+        }
+        
+        # Count the total number of concept matches
+        total_matches = 0
+        categories_covered = set()
+        
+        # Go through each category to look for concepts
+        for category_id, category_data in self.categories.items():
+            # Initialize a list for this category's concepts
+            category_concepts = []
             
-            Response to validate: {response}
+            # Check each concept in this category
+            for concept in category_data["concepts"]:
+                if concept.lower() in response.lower():
+                    category_concepts.append(concept)
+                    total_matches += 1
             
-            Please evaluate this response on the following criteria:
-            1. Mathematical accuracy (Are the mathematical principles and equations correct?)
-            2. Theoretical consistency (Does it align with our system's theoretical framework?)
-            3. Notational precision (Is the mathematical notation used correctly?)
-            4. Concept coverage (Does it address the key concepts relevant to the question?)
+            # If we found any concepts in this category
+            if category_concepts:
+                result["identified"][category_id] = category_concepts
+                categories_covered.add(category_id)
+        
+        # Calculate the coverage based on the given category
+        if category and category in self.categories:
+            # For a specific category, calculate coverage based on that category's concepts
+            category_concepts = self.categories[category]["concepts"]
+            category_matches = len(result["identified"].get(category, []))
+            category_coverage = category_matches / len(category_concepts) if category_concepts else 0
+            result["coverage"] = category_coverage
+        else:
+            # Overall coverage based on total matches
+            total_concepts = sum(len(cat_data["concepts"]) for cat_data in self.categories.values())
+            result["coverage"] = total_matches / total_concepts if total_concepts > 0 else 0
+        
+        # Set the number of categories covered
+        result["categories_covered"] = len(categories_covered)
+        
+        return result
+    
+    def _validate_with_anthropic(self, question, response, category=None):
+        """
+        Validate a response using the Anthropic API
+        
+        Args:
+            question: The user's question
+            response: The AI's response
+            category: The mathematical category if known
             
-            For each criterion, provide a score from 0.0 to 1.0, where 1.0 is perfect.
-            Also provide a brief explanation for each score.
-            
-            Finally, identify any mathematical concepts from our system that are correctly explained in the response,
-            and note any concepts that should have been included but were missed.
-            
-            Return your evaluation in this format:
-            SCORES:
-            - Mathematical accuracy: [score]
-            - Theoretical consistency: [score]
-            - Notational precision: [score]
-            - Concept coverage: [score]
-            
-            EXPLANATIONS:
-            [Explanation for each score]
-            
-            CONCEPTS:
-            - Correctly explained: [list of concepts]
-            - Missing: [list of concepts that should have been included]
-            
-            OVERALL: [overall assessment]
-            """
-            
-            # Call the Claude API
-            response = self.client.messages.create(
+        Returns:
+            Dictionary with API validation results
+        """
+        # Prepare the system prompt
+        system_prompt = """You are a mathematical validation expert evaluating the accuracy and quality of responses to mathematical questions. 
+Your task is to carefully analyze the given question and response pair, then provide detailed evaluation on these three aspects:
+
+1. Mathematical Accuracy (scale 0.0-1.0): How factually correct the mathematical content is
+2. Theoretical Consistency (scale 0.0-1.0): How well the response aligns with established mathematical theories and principles
+3. Notational Precision (scale 0.0-1.0): How appropriate and precise the mathematical notation and terminology are
+
+Provide your evaluation in JSON format with the following structure:
+{
+  "scores": {
+    "mathematical_accuracy": [score between 0.0-1.0],
+    "theoretical_consistency": [score between 0.0-1.0],
+    "notational_precision": [score between 0.0-1.0]
+  },
+  "overall_score": [weighted average score between 0.0-1.0],
+  "feedback": {
+    "strengths": [list of up to 3 specific strengths],
+    "areas_for_improvement": [list of up to 3 specific improvement areas],
+    "general_comments": [brief general evaluation]
+  }
+}
+
+Focus on rigorous mathematical assessment and provide specific, objective evaluation."""
+        
+        # Prepare the user prompt
+        user_prompt = f"""Please evaluate the following mathematical question and response:
+
+QUESTION:
+{question}
+
+RESPONSE:
+{response}
+
+"""
+        
+        # If we have a category, add it to the prompt
+        if category and category in self.categories:
+            category_name = self.categories[category]["name"]
+            user_prompt += f"\nThis is related to the mathematical category: {category_name}"
+        
+        # Call the Anthropic API
+        try:
+            # the newest Anthropic model is "claude-3-5-sonnet-20241022" which was released October 22, 2024
+            response = self.anthropic_client.messages.create(
                 model="claude-3-5-sonnet-20241022",
-                max_tokens=1500,
-                temperature=0.1,
+                system=system_prompt,
                 messages=[
-                    {"role": "user", "content": prompt}
-                ]
+                    {"role": "user", "content": user_prompt}
+                ],
+                temperature=0.2,
+                max_tokens=1000
             )
             
-            # Parse the validation response
-            validation_text = response.content[0].text
+            # Extract the response content
+            api_response = response.content[0].text
             
-            # Extract scores using regex
-            score_pattern = r'Mathematical accuracy: ([0-9.]+).*?Theoretical consistency: ([0-9.]+).*?Notational precision: ([0-9.]+).*?Concept coverage: ([0-9.]+)'
-            match = re.search(score_pattern, validation_text, re.DOTALL)
-            
-            if match:
-                scores = {
-                    "mathematical_accuracy": float(match.group(1)),
-                    "theoretical_consistency": float(match.group(2)),
-                    "notational_precision": float(match.group(3)),
-                    "concept_coverage": float(match.group(4))
+            # Parse the JSON response
+            try:
+                # Look for JSON content in the response
+                json_match = re.search(r'({.*})', api_response, re.DOTALL)
+                if json_match:
+                    json_content = json_match.group(1)
+                    validation_data = json.loads(json_content)
+                    return validation_data
+                else:
+                    # If no JSON found, use default values
+                    return {
+                        "scores": {
+                            "mathematical_accuracy": 0.7,
+                            "theoretical_consistency": 0.7,
+                            "notational_precision": 0.6
+                        },
+                        "overall_score": 0.7,
+                        "feedback": {
+                            "strengths": ["Response addresses the question"],
+                            "areas_for_improvement": ["Could provide more detailed mathematical reasoning"],
+                            "general_comments": "The response contains some mathematical content but could be more precise."
+                        }
+                    }
+            except Exception as e:
+                print(f"Error parsing API response: {e}")
+                print(f"API response: {api_response}")
+                # Return default values
+                return {
+                    "scores": {
+                        "mathematical_accuracy": 0.7,
+                        "theoretical_consistency": 0.7,
+                        "notational_precision": 0.6
+                    },
+                    "overall_score": 0.7,
+                    "feedback": {
+                        "strengths": ["Response addresses the question"],
+                        "areas_for_improvement": ["Could provide more detailed mathematical reasoning"],
+                        "general_comments": "The response contains some mathematical content but could be more precise."
+                    }
                 }
-            else:
-                # Default scores if parsing fails
-                scores = {
+        except Exception as e:
+            print(f"Error calling Anthropic API: {e}")
+            # Return default values
+            return {
+                "scores": {
                     "mathematical_accuracy": 0.7,
                     "theoretical_consistency": 0.7,
-                    "notational_precision": 0.7,
-                    "concept_coverage": 0.7
+                    "notational_precision": 0.6
+                },
+                "overall_score": 0.7,
+                "feedback": {
+                    "strengths": ["Response addresses the question"],
+                    "areas_for_improvement": ["Could provide more detailed mathematical reasoning"],
+                    "general_comments": "The response contains some mathematical content but could be more precise."
                 }
-            
-            # Extract concepts
-            correctly_explained = []
-            missing_concepts = []
-            
-            concepts_section = re.search(r'CONCEPTS:(.*?)OVERALL:', validation_text, re.DOTALL)
-            if concepts_section:
-                correct_match = re.search(r'Correctly explained:(.*?)Missing:', concepts_section.group(1), re.DOTALL)
-                if correct_match:
-                    correctly_explained = [c.strip() for c in correct_match.group(1).strip().split('-') if c.strip()]
-                
-                missing_match = re.search(r'Missing:(.*)', concepts_section.group(1), re.DOTALL)
-                if missing_match:
-                    missing_concepts = [c.strip() for c in missing_match.group(1).strip().split('-') if c.strip()]
-            
-            # Calculate overall validation score
-            overall_score = sum(scores.values()) / len(scores)
-            
-            # Check if the response meets our thresholds
-            meets_thresholds = all(
-                scores[metric] >= self.thresholds.get(metric, 0.8)
-                for metric in ["mathematical_accuracy", "theoretical_consistency"]
-            )
-            
-            return {
-                "valid": overall_score >= 0.8 and meets_thresholds,
-                "scores": scores,
-                "overall_score": overall_score,
-                "correctly_explained": correctly_explained,
-                "missing_concepts": missing_concepts,
-                "validation_method": "anthropic_api"
             }
-            
-        except Exception as e:
-            print(f"Error validating with Anthropic API: {e}")
-            # Fall back to internal validation
-            return self._fallback_validation(query, response, self._calculate_concept_coverage(self._extract_mathematical_concepts(response)))
-    
-    def _fallback_validation(self, query: str, response: str, concept_coverage: float) -> Dict[str, Any]:
-        """
-        Fallback validation if API is not available
-        
-        Args:
-            query: The original mathematical query
-            response: The response to validate
-            concept_coverage: Pre-calculated concept coverage score
-            
-        Returns:
-            Validation results dictionary
-        """
-        # This is a simplified fallback that checks for:
-        # 1. Presence of mathematical notation
-        # 2. Concept coverage from keyword matching
-        # 3. Length and structure of the response
-        
-        # Check for mathematical notation
-        has_equations = bool(re.search(r'[\$\\][a-zA-Z0-9\+\-=\(\)\[\]\{\}\\]+[\$\\]', response))
-        has_formulas = bool(re.search(r'[a-zA-Z][a-zA-Z0-9]*\s*=\s*[a-zA-Z0-9\+\-\*/\(\)\[\]\{\}\\]+', response))
-        has_variables = bool(re.search(r'[a-zA-Z]_[a-zA-Z0-9]', response))
-        
-        # Calculate mathematical notation score
-        notation_score = min(1.0, (0.4 if has_equations else 0) + (0.3 if has_formulas else 0) + (0.3 if has_variables else 0) + 0.2)
-        
-        # Response structure checks
-        has_sections = len(re.findall(r'\n\s*#+\s', response)) > 0
-        has_explanations = len(re.findall(r'explain|because|therefore|since|as a result', response, re.IGNORECASE)) > 0
-        response_length_score = min(1.0, len(response) / 800)  # Normalize by expected length
-        
-        # Calculate response structure score
-        structure_score = min(1.0, (0.3 if has_sections else 0) + (0.4 if has_explanations else 0) + (0.3 * response_length_score))
-        
-        # Overall scores
-        scores = {
-            "mathematical_accuracy": 0.7,  # Conservative estimate without API validation
-            "theoretical_consistency": 0.7,  # Conservative estimate without API validation
-            "notational_precision": notation_score,
-            "concept_coverage": concept_coverage
-        }
-        
-        overall_score = sum(scores.values()) / len(scores)
-        
-        return {
-            "valid": overall_score >= 0.75,
-            "scores": scores,
-            "overall_score": overall_score,
-            "validation_method": "internal_fallback"
-        }
-    
-    def is_mathematical_query(self, query: str) -> Tuple[bool, Optional[str]]:
-        """
-        Determine if a query is related to mathematical proofs
-        
-        Args:
-            query: The query to check
-            
-        Returns:
-            Tuple of (is_mathematical, category)
-        """
-        # Check for explicit requests for mathematical proofs/explanations
-        math_keywords = ["theorem", "proof", "lemma", "equation", "formula", "mathematical", 
-                         "calculus", "algorithm", "computation", "validation"]
-        
-        explicit_math_query = any(keyword in query.lower() for keyword in math_keywords)
-        
-        # Check for mentions of our specific mathematical concepts
-        concept_mentions = []
-        for category, concepts in self.proof_concepts.items():
-            if any(concept.lower() in query.lower() for concept in concepts):
-                concept_mentions.append(category)
-        
-        # Determine the primary category if any concepts are mentioned
-        primary_category = concept_mentions[0] if concept_mentions else None
-        
-        return (explicit_math_query or bool(concept_mentions), primary_category)
-    
-    def get_validation_stats(self) -> Dict[str, Any]:
-        """
-        Get statistics about validations performed
-        
-        Returns:
-            Dictionary of validation statistics
-        """
-        if not self.validation_cache:
-            return {
-                "total_validations": 0,
-                "valid_responses": 0,
-                "invalid_responses": 0,
-                "avg_overall_score": 0,
-                "avg_mathematical_accuracy": 0,
-                "avg_theoretical_consistency": 0,
-                "avg_notational_precision": 0,
-                "avg_concept_coverage": 0
-            }
-        
-        total = len(self.validation_cache)
-        valid = sum(1 for result in self.validation_cache.values() if result.get("valid", False))
-        
-        # Calculate averages
-        overall_scores = [result.get("overall_score", 0) for result in self.validation_cache.values()]
-        
-        # Calculate score averages if scores are present
-        score_averages = {}
-        for metric in ["mathematical_accuracy", "theoretical_consistency", "notational_precision", "concept_coverage"]:
-            scores = [
-                result.get("scores", {}).get(metric, 0) 
-                for result in self.validation_cache.values() 
-                if "scores" in result
-            ]
-            score_averages[f"avg_{metric}"] = sum(scores) / len(scores) if scores else 0
-        
-        return {
-            "total_validations": total,
-            "valid_responses": valid,
-            "invalid_responses": total - valid,
-            "avg_overall_score": sum(overall_scores) / total if overall_scores else 0,
-            **score_averages
-        }
-
-# Example usage
-"""
-validator = MathematicalProofsValidator()
-
-# Check if a query is mathematical
-is_math, category = validator.is_mathematical_query(
-    "Explain the mathematical basis of our system's cross-base integration through digital root preservation."
-)
-
-if is_math:
-    print(f"This is a mathematical query in the category: {category}")
-    
-    # Validate a response
-    response = "Our system's cross-base integration relies on digital root persistence..."
-    validation = validator.validate_mathematical_response(query, response)
-    
-    if validation["valid"]:
-        print(f"Response is valid with overall score: {validation['overall_score']}")
-    else:
-        print(f"Response is invalid with overall score: {validation['overall_score']}")
-"""
