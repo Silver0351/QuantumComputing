@@ -256,6 +256,9 @@ def render_volumetric_fractal_flux_tab():
         domains = ['φ-Domain', 'π-Domain', 'e-Domain']
         efficiency = [95.8, 92.3, 94.1]
         
+        # Import pandas for dataframe creation
+        import pandas as pd
+        
         # Create a dataframe for the bar chart
         domain_data = pd.DataFrame({
             'Domain': domains,
@@ -293,6 +296,9 @@ def render_volumetric_fractal_flux_tab():
         categories = ['Computational Efficiency', 'Energy Conservation', 'Information Density', 'Cross-Domain Coherence']
         local_pattern = [99.8, 97.5, 95.2, 86.3]
         boundary_pattern = [86.5, 89.7, 95.8, 99.95]
+        
+        # Import pandas for dataframe operations
+        import pandas as pd
         
         # Create a dataframe for plotting
         comparison_data = pd.DataFrame({
@@ -755,6 +761,9 @@ def render_volumetric_fractal_flux_tab():
         # Create a roadmap visualization
         phases = ['Phase 1', 'Phase 2', 'Phase 3', 'Phase 4']
         completion = [100, 65, 15, 0]
+        
+        # Import pandas at the function level to ensure it's available
+        import pandas as pd
         
         # Create a dataframe for plotting
         roadmap_data = pd.DataFrame({
