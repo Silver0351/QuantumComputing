@@ -62,7 +62,14 @@ def main():
     
     # Keep track of successful modules
     success_count = 0
-    total_modules = 5
+    total_modules = 6  # Updated to include Mathematical Proofs
+    
+    # Run Mathematical Proofs training first (covers all 32 proofs)
+    if run_training_module(
+        "32 Mathematical Proofs",
+        "auto_train_mathematical_proofs.py"
+    ):
+        success_count += 1
     
     # Run Fractal Calculus training
     if run_training_module(
