@@ -71,6 +71,15 @@ except ImportError as e:
     def render_fractal_cymatic_blending_tab():
         st.warning("Fractal cymatic blending module not loaded. Please restart the application.")
 
+# Import base alignment framework component
+try:
+    from components.base_alignment_tab import render_base_alignment_tab
+except ImportError as e:
+    print(f"Warning: Could not import base alignment framework module: {e}")
+    # Define a placeholder function as fallback
+    def render_base_alignment_tab():
+        st.warning("Base alignment framework module not loaded. Please restart the application.")
+
 # Import other components from the application - we'll use try/except blocks for each group
 # to ensure the application can still run even if some components are missing
 
@@ -563,6 +572,10 @@ def main():
                 
             if st.sidebar.button("🔊 Fractal Cymatic Blending", key="nav_fractal_cymatic", use_container_width=True):
                 st.session_state.active_tab = "Fractal Cymatic Blending"
+                
+            if st.sidebar.button("🔢 Base Alignment Framework", key="nav_base_alignment", use_container_width=True,
+                              help="Align base-11 and base-12 number systems with convergence density thresholds"):
+                st.session_state.active_tab = "Base Alignment Framework"
                 
             if st.sidebar.button("🧮 Vortex Math Framework", key="nav_vortex_framework", use_container_width=True):
                 st.session_state.active_tab = "Vortex Math Framework"
@@ -1394,6 +1407,18 @@ def main():
                 st.title("🔊 Fractal Cymatic Blending")
                 st.info("This tab explores the generation of custom fractal structures directly from cymatic patterns using tensor log alignment, creating fractals that inherently align with Tesla principles (3,6,9) and logarithmic gravitational gradients.")
                 st.warning("Note: There was an error loading the Fractal Cymatic Blending component. Please check the logs for details.")
+                
+        # Base Alignment Framework tab
+        elif st.session_state.active_tab == "Base Alignment Framework":
+            try:
+                # Call the render function from base_alignment_tab
+                render_base_alignment_tab()
+            except Exception as e:
+                st.warning(f"Base Alignment Framework component error: {str(e)}")
+                # Fallback information if there's an error
+                st.title("🔢 Base Alignment Framework")
+                st.info("This tab demonstrates the alignment between Base-11 and Base-12 number systems using convergence density thresholds and controlled fractal propagation, transforming exponential problems into multiplicative scaling.")
+                st.warning("Note: There was an error loading the Base Alignment Framework component. Please check the logs for details.")
                 
         # TOROIDAL LOGIC TEST
         elif st.session_state.active_tab == "Toroidal Logic Test":

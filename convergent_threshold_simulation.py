@@ -1993,4 +1993,3 @@ def render_simulation_ui():
 
 if __name__ == "__main__":
     render_simulation_ui()
-"""

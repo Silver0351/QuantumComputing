@@ -1703,4 +1703,3 @@ def get_all_nodes(root_node):
 
 if __name__ == "__main__":
     render_base_alignment_tab()
-"""
