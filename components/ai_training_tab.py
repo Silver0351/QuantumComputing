@@ -21,7 +21,7 @@ import sys
 from tempfile import NamedTemporaryFile
 
 # Global settings
-TRAINING_COMPLETED = False  # Set to False to enable training functionality
+TRAINING_COMPLETED = True  # Set to True to disable training functionality for deployment
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -341,6 +341,8 @@ def run_automated_cymatic_training():
 def render_ai_training_tab():
     """Render the AI Training interface"""
     try:
+        # Make TRAINING_COMPLETED variable accessible
+        global TRAINING_COMPLETED
         # Apply patches
         patch_training_runner()
         apply_training_fixes()

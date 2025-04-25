@@ -11,7 +11,7 @@ import os
 from components.training_runner import get_training_runner
 
 # Global constants
-TRAINING_COMPLETED = False  # Set to False to enable training functionality
+TRAINING_COMPLETED = True  # Set to True to disable training functionality for deployment
 
 def get_volumetric_fractal_flux_iteration_count():
     """Get the total number of iterations for volumetric fractal flux training"""
