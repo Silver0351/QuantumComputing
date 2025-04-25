@@ -18,15 +18,14 @@ import subprocess
 from typing import List, Dict, Any
 
 from components.training_runner import get_training_runner
+from components.volumetric_fractal_flux_tab import render_volumetric_fractal_flux_tab, get_volumetric_fractal_flux_iterations, get_volumetric_fractal_flux_iteration_count
 from components.ai_training_iterations import (
     get_training_iteration, 
     get_theoretical_training_iterations,
     get_specialized_mechanical_linguistic_iteration_count,
     get_linguistic_creative_writing_iteration_count,
     get_convergent_fractal_calculus_iterations,
-    get_convergent_fractal_calculus_iteration_count,
-    get_volumetric_fractal_flux_iterations,
-    get_volumetric_fractal_flux_iteration_count
+    get_convergent_fractal_calculus_iteration_count
 )
 
 # New training sets
@@ -1437,4 +1436,5 @@ def render_ai_training_tab():
                 with metric_col1:
                     st.metric("Iterations Completed", f"{cymatic_completed}/{cymatic_total}", f"{cymatic_percent}% complete")
                 with metric_col2:
-                    st.metric("Training Status", "Active" if not TRAINING_COMPLETED else "Disabled")
+                    st.metric("Training Status", "Active" if not TRAINING_COMPLETED else "Disabled")        # E=mc³ Volumetric Fractal Flux Training tab
+        render_volumetric_fractal_flux_tab(training_runner, train_tab11)
