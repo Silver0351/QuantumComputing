@@ -18,6 +18,13 @@ from datetime import datetime
 # Note: X.AI uses the OpenAI client with a different base URL
 from openai import OpenAI
 
+# Import our mathematical proofs validator
+try:
+    from components.mathematical_proofs_validator import MathematicalProofsValidator
+    MATHEMATICAL_VALIDATOR_AVAILABLE = True
+except ImportError:
+    MATHEMATICAL_VALIDATOR_AVAILABLE = False
+
 # Import our linguistic enhancement module
 try:
     from components.linguistic_enhancement import get_linguistic_enhancer
