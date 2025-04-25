@@ -1088,8 +1088,7 @@ def generate_tesla_pattern_effectiveness():
         opacity=0.5,
         showscale=True,
         colorbar=dict(
-            title='Effectiveness',
-            titleside='right'
+            title='Effectiveness'
         ),
         hovertemplate='Local-Nonlocal: %{x:.2f}<br>Simple-Complex: %{y:.2f}<br>Effectiveness: %{z:.2f}<extra></extra>'
     ))
@@ -1547,8 +1546,7 @@ def generate_constant_emergence_heatmap():
         opacity=0.5,
         showscale=True,
         colorbar=dict(
-            title='Emergence Strength',
-            titleside='right'
+            title='Emergence Strength'
         ),
         hovertemplate='Position: (%{x:.2f}, %{y:.2f})<br>Strength: %{z:.2f}<extra></extra>'
     ))
