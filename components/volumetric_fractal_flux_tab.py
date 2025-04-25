@@ -1352,59 +1352,62 @@ def render_volumetric_fractal_flux_tab():
             [0.00, 0.00, 0.00, 0.02, 0.05, 0.15, 0.78]
         ])
         
-        # Create the heatmap with improved visibility
-        fig7 = px.imshow(
-            transition_matrix,
-            labels=dict(x="Destination Dimension", y="Source Dimension", color="Transition Probability"),
-            x=dimensions,
-            y=dimensions,
-            title="Inter-Dimensional Transition Probability Matrix",
-            color_continuous_scale="Viridis",
-            text_auto=".2f",  # Automatically add text labels with 2 decimal places
-            aspect="auto"     # Ensure proper aspect ratio
+        # Create a cleaner version of the heatmap using go instead of px to avoid nested heatmap issue
+        fig7 = go.Figure()
+        
+        # Add the heatmap
+        fig7.add_trace(
+            go.Heatmap(
+                z=transition_matrix,
+                x=dimensions,
+                y=dimensions,
+                colorscale='Viridis',
+                colorbar=dict(
+                    title="Probability",
+                    thickness=20,
+                    len=0.6,
+                    y=0.5
+                )
+            )
         )
         
-        # Add annotations with probability values and improved visibility
+        # Add annotations manually
         for i in range(len(dimensions)):
             for j in range(len(dimensions)):
-                # Determine text color based on cell darkness for better contrast
-                text_color = "white" if transition_matrix[i, j] < 0.5 else "black"
+                value = transition_matrix[i, j]
+                text_color = "white" if value < 0.5 else "black"
                 
                 fig7.add_annotation(
-                    x=j,
-                    y=i,
-                    text=f"{transition_matrix[i, j]:.2f}",
+                    x=dimensions[j],
+                    y=dimensions[i],
+                    text=f"{value:.2f}",
                     showarrow=False,
                     font=dict(
                         color=text_color,
-                        size=12,  # Increase font size
-                        family="Arial Black"  # Use a bolder font
+                        size=12,
+                        family="Arial Black"
                     ),
-                    bgcolor="rgba(255,255,255,0.2)" if transition_matrix[i, j] < 0.3 else None  # Add slight background for dark cells
+                    bgcolor="rgba(255,255,255,0.2)" if value < 0.3 else None
                 )
         
-        # Update layout with improved settings for better visibility
+        # Update layout
         fig7.update_layout(
+            title="Inter-Dimensional Transition Probability Matrix",
             height=550,
-            width=700,
-            xaxis_title="Destination Dimension",
-            yaxis_title="Source Dimension",
-            margin=dict(l=50, r=50, t=100, b=50),
-            coloraxis_colorbar=dict(
-                title="Probability",
-                thicknessmode="pixels", 
-                thickness=20,
-                lenmode="pixels",
-                len=300,
-                yanchor="middle",
-                y=0.5
+            xaxis=dict(
+                title="Destination Dimension",
+                tickmode='array',
+                tickvals=dimensions,
+                ticktext=[f"{d:.2f}" for d in dimensions]
             ),
-            font=dict(size=14),
-            title=dict(
-                text="Inter-Dimensional Transition Probability Matrix",
-                font=dict(size=18),
-                y=0.98
-            )
+            yaxis=dict(
+                title="Source Dimension",
+                tickmode='array', 
+                tickvals=dimensions,
+                ticktext=[f"{d:.2f}" for d in dimensions]
+            ),
+            margin=dict(l=60, r=50, t=80, b=60),
+            font=dict(size=14)
         )
         
         # Display the heatmap
