@@ -152,6 +152,10 @@ def get_volumetric_fractal_flux_iterations():
 
 def render_volumetric_fractal_flux_tab(training_runner, train_tab):
     """Render the E=mc³ Volumetric Fractal Flux Training tab"""
+    # Check if the tab is None (which occurs when tab categories are toggled)
+    if train_tab is None:
+        return
+        
     with train_tab:
         st.markdown("### E=mc³ Volumetric Fractal Flux Training")
         
