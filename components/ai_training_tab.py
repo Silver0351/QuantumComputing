@@ -134,20 +134,53 @@ def render_ai_training_tab():
     with tab1:
         st.subheader("Run Training Iterations")
         
-        # Create sub-tabs for different training sets
-        train_tab1, train_tab2, train_tab3, train_tab4, train_tab5, train_tab6, train_tab7, train_tab8, train_tab9, train_tab10, train_tab11 = st.tabs([
-            "Standard Training", 
-            "Theoretical Innovation", 
-            "Mathematical Validation", 
-            "Tab Exploration",
-            "Specialized Training",
-            "Linguistic Training",
-            "Fractal Calculus Training",
-            "Fractal String Convergence",
-            "System Sequential Development",
-            "Fractal Cymatic Blending",
-            "E=mc³ Volumetric Fractal Flux"
-        ])
+        # Add category selection first to help navigate many tabs
+        training_category = st.selectbox(
+            "Select Training Category",
+            [
+                "Core Training",
+                "Domain-Specific Training",
+                "Framework Development",
+                "Advanced Framework"
+            ],
+            index=3  # Default to Advanced Framework to show E=mc³ tab
+        )
+        
+        # Show tabs based on selected category
+        if training_category == "Core Training":
+            train_tab1, train_tab2, train_tab3, train_tab4, train_tab5 = st.tabs([
+                "Standard Training", 
+                "Theoretical Innovation", 
+                "Mathematical Validation", 
+                "Tab Exploration",
+                "Specialized Training"
+            ])
+            
+            # Set all other tabs to None
+            train_tab6 = train_tab7 = train_tab8 = train_tab9 = train_tab10 = train_tab11 = None
+            
+        elif training_category == "Domain-Specific Training":
+            train_tab1 = train_tab2 = train_tab3 = train_tab4 = train_tab5 = None
+            train_tab6, train_tab7 = st.tabs([
+                "Linguistic Training",
+                "Fractal Calculus Training"
+            ])
+            train_tab8 = train_tab9 = train_tab10 = train_tab11 = None
+            
+        elif training_category == "Framework Development":
+            train_tab1 = train_tab2 = train_tab3 = train_tab4 = train_tab5 = train_tab6 = train_tab7 = None
+            train_tab8, train_tab9 = st.tabs([
+                "Fractal String Convergence",
+                "System Sequential Development"
+            ])
+            train_tab10 = train_tab11 = None
+            
+        else:  # Advanced Framework
+            train_tab1 = train_tab2 = train_tab3 = train_tab4 = train_tab5 = train_tab6 = train_tab7 = train_tab8 = train_tab9 = None
+            train_tab10, train_tab11 = st.tabs([
+                "Fractal Cymatic Blending",
+                "E=mc³ Volumetric Fractal Flux"
+            ])
         
         # Standard Training tab
         with train_tab1:
