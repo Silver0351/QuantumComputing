@@ -8,7 +8,10 @@ It includes functions to get the training iterations and render the tab content.
 import streamlit as st
 import json
 import os
+import pandas as pd
+import plotly.express as px
 from components.training_runner import get_training_runner
+from components.training_fixes import patch_training_runner, apply_training_fixes
 
 # Global constants
 TRAINING_COMPLETED = True  # Set to True to disable training functionality for deployment
@@ -150,13 +153,48 @@ def get_volumetric_fractal_flux_iterations():
     
     return iterations
 
-def render_volumetric_fractal_flux_tab(training_runner, train_tab):
+def render_volumetric_fractal_flux_tab():
     """Render the E=mc³ Volumetric Fractal Flux Training tab"""
-    # Check if the tab is None (which occurs when tab categories are toggled)
-    if train_tab is None:
-        return
+    # Display the Tab UI directly in the main application space
+    try:
+        # Make TRAINING_COMPLETED variable accessible
+        global TRAINING_COMPLETED
         
-    with train_tab:
+        from components.training_runner import get_training_runner
+        from components.training_fixes import patch_training_runner, apply_training_fixes
+        
+        # Apply patches
+        patch_training_runner()
+        apply_training_fixes()
+        
+        # Initialize training runner
+        training_runner = get_training_runner()
+        
+        # Add missing method if needed for running all iterations
+        if not hasattr(training_runner, 'run_all_volumetric_fractal_flux_iterations'):
+            # Add a compatible method that processes all iterations
+            def run_all_volumetric_fractal_flux_iterations(progress_container):
+                all_results = []
+                iterations = get_volumetric_fractal_flux_iterations()
+                
+                for i, _ in enumerate(iterations, 1):
+                    # Update progress
+                    with progress_container.container():
+                        st.write(f"Running iteration {i} of {len(iterations)}...")
+                        progress = st.progress(i / len(iterations))
+                    
+                    # Run the iteration
+                    result = training_runner.run_iteration(i, progress_container, set_number=9)
+                    all_results.append(result)
+                
+                return all_results
+            
+            # Add the method to the training runner
+            training_runner.run_all_volumetric_fractal_flux_iterations = run_all_volumetric_fractal_flux_iterations
+        
+        # Display content directly in the main application space
+        # No need for a separate train_tab container
+        
         st.markdown("### E=mc³ Volumetric Fractal Flux Training")
         
         # Get the total number of iterations
@@ -333,3 +371,6 @@ def render_volumetric_fractal_flux_tab(training_runner, train_tab):
             st.metric("Iterations Completed", f"{volumetric_completed}/{volumetric_total}", f"{volumetric_percent}% complete")
         with metric_col2:
             st.metric("Training Status", "Active" if not TRAINING_COMPLETED else "Disabled")
+    
+    except Exception as e:
+        st.error(f"Error in E=mc³ Volumetric Fractal Flux tab: {str(e)}")
