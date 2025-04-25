@@ -24,7 +24,9 @@ from components.ai_training_iterations import (
     get_specialized_mechanical_linguistic_iteration_count,
     get_linguistic_creative_writing_iteration_count,
     get_convergent_fractal_calculus_iterations,
-    get_convergent_fractal_calculus_iteration_count
+    get_convergent_fractal_calculus_iteration_count,
+    get_volumetric_fractal_flux_iterations,
+    get_volumetric_fractal_flux_iteration_count
 )
 
 # New training sets
@@ -134,7 +136,7 @@ def render_ai_training_tab():
         st.subheader("Run Training Iterations")
         
         # Create sub-tabs for different training sets
-        train_tab1, train_tab2, train_tab3, train_tab4, train_tab5, train_tab6, train_tab7, train_tab8, train_tab9, train_tab10 = st.tabs([
+        train_tab1, train_tab2, train_tab3, train_tab4, train_tab5, train_tab6, train_tab7, train_tab8, train_tab9, train_tab10, train_tab11 = st.tabs([
             "Standard Training", 
             "Theoretical Innovation", 
             "Mathematical Validation", 
@@ -144,7 +146,8 @@ def render_ai_training_tab():
             "Fractal Calculus Training",
             "Fractal String Convergence",
             "System Sequential Development",
-            "Fractal Cymatic Blending"
+            "Fractal Cymatic Blending",
+            "E=mc³ Volumetric Fractal Flux"
         ])
         
         # Standard Training tab
