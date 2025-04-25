@@ -205,6 +205,7 @@ try:
     from components.logarithmic_flux_monitor_tab import render_logarithmic_flux_monitor_tab
     from components.quantum_logarithmic_harmonic_logging_new import render_quantum_logarithmic_harmonic_logging
     from components.fractal_calculus import render_fractal_calculus
+    from components.volumetric_fractal_flux_tab import render_volumetric_fractal_flux_tab
 except ImportError as e:
     print(f"Warning: Could not import newer advanced components: {e}")
 
