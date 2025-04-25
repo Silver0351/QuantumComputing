@@ -984,4 +984,3 @@ if __name__ == "__main__":
     sync_viz = visualize_domain_synchronization()
     
     print("\nSimulation complete. Results saved to fractal_dimension_results/ directory.")
-"""
