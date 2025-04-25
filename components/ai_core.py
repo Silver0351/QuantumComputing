@@ -346,6 +346,15 @@ class AIExpertSystem:
             except Exception as e:
                 print(f"Error initializing Anthropic client: {e}")
         
+        # Initialize mathematical proofs validator if available
+        self.math_validator = None
+        if MATHEMATICAL_VALIDATOR_AVAILABLE:
+            try:
+                self.math_validator = MathematicalProofsValidator()
+                print("Mathematical proofs validator initialized successfully")
+            except Exception as e:
+                print(f"Error initializing mathematical proofs validator: {e}")
+        
         # Initialize session memory if not already present
         if 'ai_session_memory' not in st.session_state:
             st.session_state.ai_session_memory = {
@@ -485,6 +494,73 @@ class AIExpertSystem:
         
         # Update learning model based on the interaction
         self._update_learning_model(question, topics, response, metadata)
+        
+        # Validate mathematical proofs if applicable and validator is available
+        if self.math_validator:
+            try:
+                # Check if this is a mathematical query
+                is_math_query, math_category = self.math_validator.is_mathematical_query(question)
+                
+                if is_math_query:
+                    print(f"Validating mathematical response in category: {math_category}")
+                    
+                    # Validate the response
+                    validation_result = self.math_validator.validate_mathematical_response(question, response)
+                    
+                    # Update the metadata with validation results
+                    metadata["validation_scores"]["mathematical_validation"] = validation_result.get("scores", {}).get("mathematical_accuracy", 0.8)
+                    metadata["validation_scores"]["theoretical_validation"] = validation_result.get("scores", {}).get("theoretical_consistency", 0.8)
+                    metadata["validation_scores"]["notational_validation"] = validation_result.get("scores", {}).get("notational_precision", 0.7)
+                    
+                    # Update overall score with validation result
+                    metadata["validation_scores"]["overall_score"] = validation_result.get("overall_score", 0.8)
+                    
+                    # Add mathematical proof verification details
+                    if "verification" not in metadata["validation_scores"]:
+                        metadata["validation_scores"]["verification"] = {}
+                    
+                    metadata["validation_scores"]["verification"]["mathematical_validation"] = True
+                    metadata["validation_scores"]["verification"]["validation_method"] = validation_result.get("validation_method", "internal")
+                    
+                    # Add concept coverage information
+                    if "concepts" in validation_result:
+                        concepts_info = validation_result["concepts"]
+                        metadata["validation_scores"]["verification"]["concept_coverage"] = concepts_info.get("coverage", 0.7)
+                        metadata["validation_scores"]["verification"]["categories_covered"] = concepts_info.get("categories_covered", 1)
+                        
+                        # Add strengths and issues based on concept coverage
+                        metadata["validation_scores"]["verification"]["strengths"] = []
+                        metadata["validation_scores"]["verification"]["issues"] = []
+                        
+                        # Add strengths
+                        if concepts_info.get("coverage", 0) > 0.6:
+                            metadata["validation_scores"]["verification"]["strengths"].append(
+                                "Good coverage of relevant mathematical concepts"
+                            )
+                        
+                        # Add specific concept coverages as strengths
+                        for category, concepts in concepts_info.get("identified", {}).items():
+                            if len(concepts) > 2:  # If covering multiple concepts in a category
+                                metadata["validation_scores"]["verification"]["strengths"].append(
+                                    f"Comprehensive explanation of {category.replace('_', ' ')} concepts"
+                                )
+                        
+                        # Add issues
+                        if concepts_info.get("coverage", 0) < 0.5:
+                            metadata["validation_scores"]["verification"]["issues"].append(
+                                "Limited coverage of relevant mathematical concepts"
+                            )
+                        
+                        if validation_result.get("scores", {}).get("notational_precision", 1.0) < 0.7:
+                            metadata["validation_scores"]["verification"]["issues"].append(
+                                "Mathematical notation could be more precise"
+                            )
+                    
+                    # Set response type based on validation method
+                    if validation_result.get("validation_method", "") == "anthropic_api":
+                        metadata["response_type"] = "anthropic_api"
+            except Exception as e:
+                print(f"Error during mathematical validation: {e}")
         
         return response, metadata
         
