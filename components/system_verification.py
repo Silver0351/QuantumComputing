@@ -701,7 +701,7 @@ def render_system_verification():
             Through complex multi-path simulations with up to 100 starting points, we've verified optimization convergence with 99.99% accuracy, proving the effectiveness of the Adaptive Gradient Optimization system.
             """)
             
-        with st.expander("Proof 16: N·O·D·V·A·R Bidirectional Transformation Framework", expanded=True):
+        with st.expander("Proof 16: N·O·D·V·A·R Bidirectional Transformation Framework", expanded=False):
             st.markdown("""
             **Theorem 16**: The N·O·D·V·A·R framework enables perfect bidirectional mathematical matrix transposition between musical notation and tetryonic geometric representation through transformation matrices.
             
