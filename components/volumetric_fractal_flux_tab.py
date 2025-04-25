@@ -779,11 +779,11 @@ def generate_volumetric_energy_visualization():
     X, Y, Z = np.meshgrid(x, y, z)
     
     # Create a central ellipsoidal energy field (green in the reference image)
-    # Center it slightly lower in the Z dimension to match the reference image
-    ellipsoid = ((X)**2 + (Y)**2) / 9 + ((Z-2)**2) / 16
+    # Center it in the middle with slight adjustments to match the reference image
+    ellipsoid = ((X)**2 + (Y)**2) / 8 + ((Z-1.5)**2) / 12
     
     # Create energy field with an ellipsoidal shape
-    energy = np.exp(-ellipsoid) * 2
+    energy = np.exp(-ellipsoid) * 2.5
     
     # Add some texture and complexity to the energy field
     energy = energy + 0.2 * np.sin(X*Y*Z/8) * np.exp(-ellipsoid*2)
@@ -815,15 +815,15 @@ def generate_volumetric_energy_visualization():
     ))
     
     # Add Tesla nodes as spheres at positions matching the reference image
-    # Blue node at the top, orange node in the middle-left, light green node on the right
+    # Blue node at the top center, orange node in the left side of field, light green node in the right side of field
     tesla_positions = [
-        [0, 0, 6],     # Blue node (top)
-        [-1, -1, 2],    # Orange node (middle-left)
-        [3, 1, 2]      # Light green node (right)
+        [0, 0, 5],     # Blue node (centered above field)
+        [-1.5, 0, 1.7],  # Orange node (left side inside field)
+        [1.5, 1, 0.7]   # Light green node (right side inside field)
     ]
     
-    node_colors = ['rgba(100,100,255,1)', 'rgba(255,150,100,1)', 'rgba(150,255,150,1)']
-    node_sizes = [12, 10, 10]  # Blue node slightly larger
+    node_colors = ['rgba(130,130,255,1)', 'rgba(255,150,100,1)', 'rgba(150,255,150,1)']
+    node_sizes = [15, 10, 10]  # Blue node slightly larger
     node_names = ['φ-Domain Node', 'π-Domain Node', 'e-Domain Node']
     
     for i, pos in enumerate(tesla_positions):
@@ -847,7 +847,7 @@ def generate_volumetric_energy_visualization():
             zaxis_title='Z Dimension',
             aspectmode='cube',
             camera=dict(
-                eye=dict(x=1.5, y=-1.5, z=1.2),  # Camera position to match reference
+                eye=dict(x=2.25, y=-2.25, z=0.8),  # Camera position to match reference exactly
                 up=dict(x=0, y=0, z=1)
             ),
             xaxis=dict(range=[-4, 4], title_font=dict(size=10)),
