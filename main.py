@@ -71,14 +71,7 @@ except ImportError as e:
     def render_fractal_cymatic_blending_tab():
         st.warning("Fractal cymatic blending module not loaded. Please restart the application.")
 
-# Import base alignment framework component
-try:
-    from components.base_alignment_tab import render_base_alignment_tab
-except ImportError as e:
-    print(f"Warning: Could not import base alignment framework module: {e}")
-    # Define a placeholder function as fallback
-    def render_base_alignment_tab():
-        st.warning("Base alignment framework module not loaded. Please restart the application.")
+# Base alignment framework component removed temporarily
 
 # Import other components from the application - we'll use try/except blocks for each group
 # to ensure the application can still run even if some components are missing
@@ -573,9 +566,7 @@ def main():
             if st.sidebar.button("🔊 Fractal Cymatic Blending", key="nav_fractal_cymatic", use_container_width=True):
                 st.session_state.active_tab = "Fractal Cymatic Blending"
                 
-            if st.sidebar.button("🔢 Base Alignment Framework", key="nav_base_alignment", use_container_width=True,
-                              help="Align base-11 and base-12 number systems with convergence density thresholds"):
-                st.session_state.active_tab = "Base Alignment Framework"
+            # Base Alignment Framework temporarily removed
                 
             if st.sidebar.button("🧮 Vortex Math Framework", key="nav_vortex_framework", use_container_width=True):
                 st.session_state.active_tab = "Vortex Math Framework"
