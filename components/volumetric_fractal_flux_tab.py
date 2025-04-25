@@ -814,10 +814,10 @@ def generate_volumetric_energy_visualization():
         showscale=False
     ))
     
-    # Add Tesla nodes as spheres at positions matching the reference image
-    # Blue node at the top center, orange node in the left side of field, light green node in the right side of field
+    # Add Tesla nodes as spheres at positions within the volumetric field
+    # Blue node at the top portion inside green field, orange and green nodes inside field
     tesla_positions = [
-        [0, 0, 5],     # Blue node (centered above field)
+        [0, 0, 3],     # Blue node (centered within the upper part of field)
         [-1.5, 0, 1.7],  # Orange node (left side inside field)
         [1.5, 1, 0.7]   # Light green node (right side inside field)
     ]
