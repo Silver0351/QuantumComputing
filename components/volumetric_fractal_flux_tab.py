@@ -19,7 +19,14 @@ PHI = 1.618033988749895  # Golden ratio
 PI = 3.141592653589793
 E = 2.718281828459045
 
-def render_volumetric_fractal_flux_tab():
+def render_volumetric_fractal_flux_tab(training_runner=None, train_tab=None):
+    """
+    Render the volumetric fractal flux tab with the option to include training functionality
+    
+    Args:
+        training_runner: Optional TrainingRunner instance for AI training
+        train_tab: Optional streamlit tab for rendering training UI
+    """
     """Render the E=mc³ Volumetric Fractal Flux tab with detailed visualization"""
     
     # Display main header with appropriate styling

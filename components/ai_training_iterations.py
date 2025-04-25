@@ -2818,6 +2818,123 @@ volumetric_fractal_flux_iterations = [
             "min_theoretical_score": 0.9,
             "min_notational_score": 0.7
         }
+    ],
+    
+    # ITERATION 6: Dimensional Extension Framework
+    [
+        {
+            "question": "Explain how the E=mc³ framework has been extended to E=mc^n with variable dimensional exponents.",
+            "expected_topics": ["variable_exponent", "dimensional_scaling", "hyperdimensional_gradients"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.9,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "What are Hyperdimensional Gradient Bridges and how do they facilitate transitions between dimensions?",
+            "expected_topics": ["gradient_bridges", "tesla_nodal_anchoring", "dimensional_transitions"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How does the framework handle fractional dimensions (3.1-3.9) as gradient pathways between integer dimensions?",
+            "expected_topics": ["fractional_dimensions", "gradient_pathways", "dimensional_continuity"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Explain the importance of Tesla nodal anchoring at positions 3, 6, and 9 across dimensional transitions.",
+            "expected_topics": ["tesla_nodes", "dimensional_stability", "nodal_anchoring"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How does N-Dimensional Tensor Flow preserve coherence across dimensional boundaries?",
+            "expected_topics": ["tensor_flow", "coherence_preservation", "boundary_crossing"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # ITERATION 7: Temporal-Spatial Fusion
+    [
+        {
+            "question": "Describe how time is implemented as an active dimensional component in the extended framework.",
+            "expected_topics": ["temporal_gradient", "dimensional_resonance", "adaptive_resolution"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How do mathematical constants (φ, π, e) function as gradient synchronizers in dimensional transitions?",
+            "expected_topics": ["constant_synchronization", "gradient_alignment", "transition_synchronization"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Explain the concept of Dimensional Resonance Tuning and its relationship to mathematical constants.",
+            "expected_topics": ["resonance_tuning", "dimensional_frequencies", "mathematical_relationships"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How does Adaptive Dimensional Resolution dynamically adjust based on computational requirements?",
+            "expected_topics": ["adaptive_resolution", "computational_efficiency", "dynamic_adjustment"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "What is the temporal gradient transformation function ℑ(t) and how does it interact with spatial dimensions?",
+            "expected_topics": ["transformation_function", "gradient_interaction", "dimensional_mapping"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # ITERATION 8: Practical Applications of Dimensional Extensions
+    [
+        {
+            "question": "Explain how the variable exponent in E=mc^n enhances information density and boundary transition efficiency.",
+            "expected_topics": ["information_density", "transition_efficiency", "scaling_laws"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.6
+        },
+        {
+            "question": "How does the dimensional extension framework improve pattern recognition and information routing?",
+            "expected_topics": ["pattern_recognition", "information_routing", "computational_overhead"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Describe the trade-offs between dimensional complexity and computational efficiency in the extended framework.",
+            "expected_topics": ["dimensional_complexity", "efficiency_tradeoffs", "optimization_balance"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How does the inter-dimensional transition probability matrix guide optimal dimensional pathways?",
+            "expected_topics": ["transition_matrix", "pathway_optimization", "probability_modeling"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "What metrics validate the 37.4% improvement in hyperdimensional pattern matching accuracy?",
+            "expected_topics": ["validation_metrics", "accuracy_improvement", "performance_measurement"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        }
     ]
 ]
 

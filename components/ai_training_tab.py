@@ -21,7 +21,7 @@ import sys
 from tempfile import NamedTemporaryFile
 
 # Global settings
-TRAINING_COMPLETED = True  # Set to True to disable training functionality for deployment
+TRAINING_COMPLETED = False  # Set to False to enable training functionality for the new dimensional extensions
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -281,7 +281,7 @@ class TrainingRunner:
         
     def run_all_volumetric_fractal_flux_iterations(self, progress_container):
         """Run all volumetric fractal flux iterations"""
-        return self.run_all_iterations(progress_container, set_number=9, max_iterations=5)
+        return self.run_all_iterations(progress_container, set_number=9, max_iterations=8)
 
 
 def patch_training_runner():
