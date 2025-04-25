@@ -527,7 +527,7 @@ class FractalDimensionPropagator:
             yaxis=dict(
                 title='Fractal Dimension',
                 range=[min(df['Dimension'])*0.9, max(df['Dimension'])*1.1],
-                titlefont=dict(color='#3366CC'),
+                title_font=dict(color='#3366CC'),
                 tickfont=dict(color='#3366CC')
             ),
             yaxis2=dict(
@@ -535,7 +535,7 @@ class FractalDimensionPropagator:
                 anchor='x',
                 overlaying='y',
                 side='right',
-                titlefont=dict(color='#DC3912'),
+                title_font=dict(color='#DC3912'),
                 tickfont=dict(color='#DC3912')
             ),
             yaxis3=dict(
