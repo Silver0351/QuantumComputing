@@ -772,83 +772,95 @@ def generate_volumetric_energy_visualization():
     """Generate a visualization of the volumetric energy concept."""
     
     # Create a 3D visualization of volumetric energy distribution
-    x = np.linspace(-5, 5, 20)
-    y = np.linspace(-5, 5, 20)
-    z = np.linspace(-5, 5, 20)
+    x = np.linspace(-4, 4, 20)
+    y = np.linspace(-4, 4, 20)
+    z = np.linspace(-4, 8, 20)
     
     X, Y, Z = np.meshgrid(x, y, z)
     
-    # Create a sample volumetric energy distribution with Tesla node enhancement
-    r = np.sqrt(X**2 + Y**2 + Z**2)
-    energy = np.exp(-0.2 * r) * (1 + 0.5 * np.sin(X) * np.sin(Y) * np.sin(Z))
+    # Create a central ellipsoidal energy field (green in the reference image)
+    # Center it slightly lower in the Z dimension to match the reference image
+    ellipsoid = ((X)**2 + (Y)**2) / 9 + ((Z-2)**2) / 16
     
-    # Enhance energy at positions corresponding to Tesla nodes
-    tesla_enhancement = (np.sin(X*3)**2 + np.sin(Y*6)**2 + np.sin(Z*9)**2) / 3
-    energy = energy * (1 + tesla_enhancement)
+    # Create energy field with an ellipsoidal shape
+    energy = np.exp(-ellipsoid) * 2
     
-    # Create isosurfaces at different energy levels
-    isovals = [0.3, 0.5, 0.7, 0.9]
+    # Add some texture and complexity to the energy field
+    energy = energy + 0.2 * np.sin(X*Y*Z/8) * np.exp(-ellipsoid*2)
+    
+    # Create a single isosurface for the main green area
+    isoval = 0.5
     
     fig = go.Figure()
     
-    # Add isosurfaces
-    for i, val in enumerate(isovals):
-        vertices, triangles = measure_marching_cubes(energy, val)
-        
-        x_mesh = vertices[:, 0]
-        y_mesh = vertices[:, 1]
-        z_mesh = vertices[:, 2]
-        
-        i_mesh = triangles[:, 0]
-        j_mesh = triangles[:, 1]
-        k_mesh = triangles[:, 2]
-        
-        colorscale = [[0, 'blue'], [0.5, 'green'], [1, 'red']]
-        opacity = 0.3 + 0.2 * i  # Increasing opacity for higher values
-        
-        fig.add_trace(go.Mesh3d(
-            x=x_mesh, y=y_mesh, z=z_mesh,
-            i=i_mesh, j=j_mesh, k=k_mesh,
-            colorscale=colorscale,
-            intensity=np.ones_like(x_mesh) * val,
-            opacity=opacity,
-            name=f'Energy Level {val}',
-            showscale=False
-        ))
+    # Add the primary isosurface (green blob)
+    vertices, triangles = measure_marching_cubes(energy, isoval)
     
-    # Add Tesla nodes as spheres
+    x_mesh = vertices[:, 0]
+    y_mesh = vertices[:, 1]
+    z_mesh = vertices[:, 2]
+    
+    i_mesh = triangles[:, 0]
+    j_mesh = triangles[:, 1]
+    k_mesh = triangles[:, 2]
+    
+    fig.add_trace(go.Mesh3d(
+        x=x_mesh, y=y_mesh, z=z_mesh,
+        i=i_mesh, j=j_mesh, k=k_mesh,
+        colorscale=[[0, 'rgba(0,130,0,0.8)'], [1, 'rgba(0,200,0,0.8)']],
+        intensity=np.ones_like(x_mesh) * isoval,
+        opacity=0.8,
+        name='Fractal Flux Field',
+        showscale=False
+    ))
+    
+    # Add Tesla nodes as spheres at positions matching the reference image
+    # Blue node at the top, orange node in the middle-left, light green node on the right
     tesla_positions = [
-        [3, 0, 0],  # Tesla node 3
-        [0, 6, 0],  # Tesla node 6
-        [0, 0, 9]   # Tesla node 9
+        [0, 0, 6],     # Blue node (top)
+        [-1, -1, 2],    # Orange node (middle-left)
+        [3, 1, 2]      # Light green node (right)
     ]
     
-    colors = ['rgba(255,100,100,0.8)', 'rgba(100,255,100,0.8)', 'rgba(100,100,255,0.8)']
+    node_colors = ['rgba(100,100,255,1)', 'rgba(255,150,100,1)', 'rgba(150,255,150,1)']
+    node_sizes = [12, 10, 10]  # Blue node slightly larger
+    node_names = ['φ-Domain Node', 'π-Domain Node', 'e-Domain Node']
     
     for i, pos in enumerate(tesla_positions):
         fig.add_trace(go.Scatter3d(
             x=[pos[0]], y=[pos[1]], z=[pos[2]],
             mode='markers',
             marker=dict(
-                size=15,
-                color=colors[i],
+                size=node_sizes[i],
+                color=node_colors[i],
                 symbol='circle'
             ),
-            name=f'Tesla Node {[3,6,9][i]}'
+            name=node_names[i]
         ))
     
-    # Update layout
+    # Update layout to match the reference image styling
     fig.update_layout(
-        title='E=mc³ Volumetric Energy Visualization',
+        title='E=mc³ Volumetric Fractal Flux',
         scene=dict(
             xaxis_title='X Dimension',
             yaxis_title='Y Dimension',
             zaxis_title='Z Dimension',
-            aspectmode='cube'
+            aspectmode='cube',
+            camera=dict(
+                eye=dict(x=1.5, y=-1.5, z=1.2),  # Camera position to match reference
+                up=dict(x=0, y=0, z=1)
+            ),
+            xaxis=dict(range=[-4, 4], title_font=dict(size=10)),
+            yaxis=dict(range=[-4, 4], title_font=dict(size=10)),
+            zaxis=dict(range=[-4, 8], title_font=dict(size=10)),
+            bgcolor='rgba(0,0,0,0)'
         ),
         width=800,
         height=600,
-        margin=dict(l=0, r=0, b=0, t=30)
+        margin=dict(l=0, r=0, b=0, t=30),
+        paper_bgcolor='rgba(0,0,0,0.9)',
+        plot_bgcolor='rgba(0,0,0,0.9)',
+        font=dict(color='white')
     )
     
     return fig
