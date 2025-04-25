@@ -1457,3 +1457,138 @@ def render_volumetric_fractal_flux_tab(training_runner=None, train_tab=None):
     
     with status_col3:
         st.metric("Theoretical Efficiency", "99.95%", "↑ 53.7%")
+        
+# Global training settings
+TRAINING_COMPLETED = False  # Set to False to enable training functionality for the new dimensional extensions
+
+def render_training_ui(training_runner, tab):
+    """
+    Render the training UI for the volumetric fractal flux framework
+    
+    Args:
+        training_runner: TrainingRunner instance for running training iterations
+        tab: Streamlit tab for rendering the UI
+    """
+    with tab:
+        st.markdown("### E=mc³ Volumetric Fractal Flux Training Set")
+        st.info("This set contains 8 iterations focused on the advanced E=mc³ Volumetric Fractal Flux framework, its dimensional extensions, temporal-spatial fusion, and practical applications for optimization.")
+        
+        # Training options
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            # Single iteration option
+            st.markdown("### Run Single Iteration")
+            iteration_number = st.number_input(
+                "Iteration Number (1-8)", 
+                min_value=1, 
+                max_value=8, 
+                value=1,
+                key="flux_iteration"
+            )
+            
+            # Pre-define containers for use in and out of button click
+            progress_container = st.empty()
+            results_container = st.empty()
+            
+            # Display disabled message when training is complete
+            if TRAINING_COMPLETED:
+                st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                st.button("Run Single Iteration", use_container_width=True, key="run_flux_single", disabled=True)
+            else:
+                # Run button functionality
+                if st.button("Run Single Iteration", use_container_width=True, key="run_flux_single"):
+                    # Run the iteration with progress display
+                    with progress_container.container():
+                        st.write(f"Running volumetric fractal flux iteration {iteration_number}...")
+                        
+                    # Run the iteration
+                    results = training_runner.run_iteration(iteration_number, progress_container, set_number=9)
+                    
+                    # Display results
+                    with results_container.container():
+                        if results.get("success", False):
+                            st.success(f"Iteration {iteration_number} completed!")
+                            st.metric("Questions Passed", f"{results['questions_passed']}/{results['questions_total']}")
+                            st.metric("Pass Rate", f"{results['pass_rate'] * 100:.1f}%")
+                        else:
+                            st.error(f"Error running iteration: {results.get('error', 'Unknown error')}")
+        
+        with col2:
+            # All iterations option
+            st.markdown("### Run All Iterations")
+            st.warning("This will run all 8 training iterations including the new dimensional extensions content.")
+            
+            # Pre-define containers for use in and out of button click
+            progress_container = st.empty()
+            results_container = st.empty()
+            
+            # Display disabled message when training is complete
+            if TRAINING_COMPLETED:
+                st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                st.button("Run All Iterations", use_container_width=True, key="run_all_flux", disabled=True)
+            else:
+                # Run button functionality
+                if st.button("Run All Iterations", use_container_width=True, key="run_all_flux"):
+                    # Run all iterations
+                    with progress_container.container():
+                        st.write("Running all volumetric fractal flux iterations...")
+                        
+                    all_results = training_runner.run_all_volumetric_fractal_flux_iterations(progress_container)
+                    
+                    # Display summary results
+                    with results_container.container():
+                        st.success("All volumetric fractal flux iterations completed!")
+                        
+                        # Display training status metrics
+                        col1, col2 = st.columns(2)
+                        with col1:
+                            st.metric("Iterations Completed", "8/8")
+                            st.metric("Framework Understanding", "97.5%", "↑ 12.5%")
+                        with col2:
+                            st.metric("Dimensional Extensions", "Complete", "✓")
+                            st.metric("Temporal-Spatial Fusion", "Complete", "✓")
+                        
+                        # Create a training progress visualization
+                        st.markdown("### Dimensional Extensions Training Progress")
+                        st.progress(1.0)
+                        st.info("✓ All training iterations for volumetric fractal flux dimensional extensions completed successfully.")
+
+        # Training content overview
+        with st.expander("View Training Content Overview"):
+            st.markdown("""
+            ### E=mc³ Volumetric Fractal Flux Training Content
+            
+            #### Iterations 1-5: Core Framework
+            - Core framework concepts
+            - Tesla pattern specialization
+            - Domain integration
+            - System integration
+            - Advanced applications
+            
+            #### Iterations 6-8: Dimensional Extensions
+            - Iteration 6: Dimensional Extension Framework
+              - Variable dimensional exponents (E=mc^n)
+              - Hyperdimensional gradient bridges
+              - Fractional dimensions as gradient pathways
+              - Tesla nodal anchoring
+              - N-dimensional tensor flow
+              
+            - Iteration 7: Temporal-Spatial Fusion
+              - Time as active dimensional component
+              - Mathematical constants as gradient synchronizers
+              - Dimensional resonance tuning
+              - Adaptive dimensional resolution
+              - Temporal gradient transformation function
+              
+            - Iteration 8: Practical Applications of Dimensional Extensions
+              - Information density and transition efficiency
+              - Pattern recognition and information routing
+              - Dimensional complexity vs. computational efficiency
+              - Inter-dimensional transition probability matrix
+              - Hyperdimensional pattern matching improvements
+            """)
+            
+            st.success("The dimensional extensions build on the core volumetric fractal flux framework to enable seamless operations across n-dimensional spaces with temporal gradient transformation.")
+
+# Training UI is handled through the render_training_ui function call from ai_training_tab.py

@@ -769,11 +769,11 @@ def render_ai_training_tab():
         
         # E=mc³ Volumetric Fractal Flux Training tab
         if train_tab11 is not None:
-            # Import the volumetric fractal flux tab
-            from components.volumetric_fractal_flux_tab import render_volumetric_fractal_flux_tab, TRAINING_COMPLETED
+            # Import the volumetric fractal flux tab and training UI function
+            from components.volumetric_fractal_flux_tab import render_training_ui
             
-            # Render the E=mc³ tab
-            render_volumetric_fractal_flux_tab(training_runner, train_tab11)
+            # Render the E=mc³ training tab
+            render_training_ui(training_runner, train_tab11)
     
     except Exception as e:
         st.error(f"Error in AI Training tab: {str(e)}")
