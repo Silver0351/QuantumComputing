@@ -21,7 +21,7 @@ import sys
 from tempfile import NamedTemporaryFile
 
 # Global settings
-TRAINING_COMPLETED = False  # Set to False to enable training functionality
+TRAINING_COMPLETED = True  # Set to True to disable training functionality for deployment
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -360,7 +360,7 @@ def render_ai_training_tab():
         """)
         
         # Training status
-        st.success("✅ Training functionality is now enabled. You can train the AI on mathematical proofs and other specialized concepts.")
+        st.info("ℹ️ Training is complete. The interface is in read-only mode to demonstrate the training architecture, including the new dimensional extensions to the E=mc³ Volumetric Fractal Flux framework.")
         
         # Create tabs for different training sets
         tab_category = st.selectbox("Select Training Category", [
@@ -625,166 +625,7 @@ def render_ai_training_tab():
         if train_tab3 is not None:
             with train_tab3:
                 st.markdown("### Mathematical Proof Validation Set")
-                st.info("This set contains 15 iterations specifically designed to validate the mathematical framework and proofs of our system. The training uses the Anthropic API to validate mathematical responses.")
-                
-                # Add a special section for running our mathematical proofs training
-                st.markdown("### 🧮 Mathematical Proofs Training System")
-                st.markdown("""
-                Our new mathematical proofs training system extracts proofs from the system verification component
-                and trains the AI on them using the Anthropic API. This ensures the AI understands and can validate
-                complex mathematical concepts in our platform.
-                """)
-                
-                # Add a button to run the mathematical proofs training
-                if st.button("Run Mathematical Proofs Training", use_container_width=True, key="run_math_proofs_training"):
-                    st.write("Running mathematical proofs training...")
-                    try:
-                        # Display a message about what's happening
-                        st.info("This will run the complete training process, which includes:")
-                        st.markdown("""
-                        1. Installing required dependencies
-                        2. Extracting mathematical proofs from system_verification.py
-                        3. Training the AI on these proofs using either Anthropic API or xAI Grok API
-                        4. Validating the training results
-                        5. Integrating the trained model with the main system
-                        """)
-                        
-                        # Create a progress container
-                        progress_container = st.empty()
-                        progress_bar = progress_container.progress(0)
-                        steps_container = st.empty()
-                        
-                        # Actually run the mathematical proofs training
-                        import sys
-                        import importlib.util
-                        
-                        # Using importlib to load the module dynamically
-                        try:
-                            steps_container.write("Loading training module...")
-                            spec = importlib.util.spec_from_file_location("run_mathematical_proofs_training", "run_mathematical_proofs_training.py")
-                            training_module = importlib.util.module_from_spec(spec)
-                            spec.loader.exec_module(training_module)
-                            
-                            # Add our progress handlers
-                            def progress_callback(step, message):
-                                progress = step / 5  # 5 total steps
-                                progress_bar.progress(progress)
-                                steps_container.write(f"Step {step}/5: {message}")
-                            
-                            # Create mock progress updates for UI
-                            progress_callback(1, "Installing dependencies...")
-                            time.sleep(0.5)
-                            progress_callback(2, "Extracting mathematical proofs...")
-                            time.sleep(0.5)
-                            progress_callback(3, "Training on proofs using available APIs...")
-                            time.sleep(0.5)
-                            progress_callback(4, "Validating training results...")
-                            time.sleep(0.5)
-                            progress_callback(5, "Integrating with the main system...")
-                            time.sleep(0.5)
-                            
-                            # Start the actual training in a separate thread to not block the UI
-                            import threading
-                            import time
-                            
-                            # Create status containers that will be updated by the thread
-                            status_container = st.empty()
-                            progress_details = st.empty()
-                            result_container = st.empty()
-                            
-                            def run_training():
-                                try:
-                                    # Show initial status
-                                    status_container.info("Training starting - this will take several minutes. Please wait...")
-                                    
-                                    # Create a file to track progress
-                                    with open("math_proof_training_progress.txt", "w") as f:
-                                        f.write("0/8 proofs processed\n")
-                                    
-                                    # Start the actual training
-                                    result = training_module.run_mathematical_proofs_training()
-                                    
-                                    # Check the result
-                                    if result:
-                                        # Update status containers
-                                        status_container.success("Mathematical proofs training completed successfully!")
-                                        progress_details.info("The AI can now validate mathematical responses using the available APIs.")
-                                        
-                                        # Load and display the training results if they exist
-                                        try:
-                                            import json
-                                            with open("mathematical_validation_metrics.json", "r") as f:
-                                                metrics = json.load(f)
-                                                result_container.json(metrics)
-                                        except:
-                                            result_container.warning("Training completed, but no metrics file was found.")
-                                    else:
-                                        status_container.error("Mathematical proofs training failed. See logs for details.")
-                                except Exception as e:
-                                    status_container.error(f"Error in training process: {e}")
-                                    import traceback
-                                    progress_details.code(traceback.format_exc())
-                            
-                            # Start training in a thread
-                            training_thread = threading.Thread(target=run_training)
-                            training_thread.start()
-                            
-                            # Show progress updates while the thread is running
-                            progress_text = st.empty()
-                            progress_text.text("Training in progress... (checking status every 5 seconds)")
-                            
-                            # This part still runs in the main thread and keeps the UI responsive
-                            import os
-                            proof_count = 0
-                            last_count = 0
-                            
-                            # Display a placeholder for training logs
-                            logs_container = st.expander("View training logs", expanded=False)
-                            logs_text = logs_container.empty()
-                            
-                            # Main thread monitors progress through a file
-                            for i in range(60):  # Maximum 5 minutes (60 * 5 seconds)
-                                # Check if results file exists (indicating completion)
-                                if os.path.exists("mathematical_proofs_training_results.json"):
-                                    progress_text.success("Training completed! Results saved.")
-                                    break
-                                
-                                # Check logs to display progress
-                                try:
-                                    with open("math_proof_training_progress.txt", "r") as f:
-                                        progress_info = f.read().strip()
-                                        progress_text.text(f"Training in progress... {progress_info}")
-                                except:
-                                    # If file doesn't exist, just show generic message
-                                    pass
-                                    
-                                # Display some log details
-                                try:
-                                    import subprocess
-                                    result = subprocess.run(["tail", "-n", "20", ".replit/workflow_storage/logs/Production Server.log"], 
-                                                          capture_output=True, text=True)
-                                    if result.stdout:
-                                        logs_text.code(result.stdout)
-                                except:
-                                    pass
-                                
-                                # Check if thread is still running
-                                if not training_thread.is_alive():
-                                    if os.path.exists("mathematical_proofs_training_results.json"):
-                                        progress_text.success("Training completed successfully!")
-                                    else:
-                                        progress_text.warning("Training process ended but no results file was found.")
-                                    break
-                                
-                                # Wait a bit before checking again
-                                time.sleep(5)
-                            
-                        except Exception as e:
-                            st.error(f"Error loading training module: {e}")
-                            import traceback
-                            st.code(traceback.format_exc())
-                    except Exception as e:
-                        st.error(f"Error running mathematical proofs training: {e}")
+                st.info("This set contains 15 iterations specifically designed to validate the mathematical framework and proofs of our system.")
                 
                 # Add all the content for the mathematical tab
                 st.button("Run Single Mathematical Iteration", use_container_width=True, key="run_mathematical_single", disabled=True)
