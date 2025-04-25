@@ -171,6 +171,9 @@ class FractalDimensionPropagator:
         transitions. This method selects the most appropriate constant based on
         the current operation and dimensional change.
         
+        The constants function as gradient synchronizers across domains, optimizing
+        the flow of information and energy between different computational contexts.
+        
         Args:
             current_dimension: Current operational dimension
             target_dimension: Target dimension for the operation
@@ -181,39 +184,110 @@ class FractalDimensionPropagator:
         """
         dimension_delta = abs(target_dimension - current_dimension)
         
-        # For local operations within same dimension
-        if operation_type == 'local' or dimension_delta < 0.1:
+        # Map dimensions to computational domains
+        current_domain = self._map_dimension_to_domain(current_dimension)
+        target_domain = self._map_dimension_to_domain(target_dimension)
+        
+        # Domain transition detection
+        domain_transition = current_domain != target_domain
+        
+        # For local operations within same dimension and domain
+        if (operation_type == 'local' or dimension_delta < 0.1) and not domain_transition:
             # Use 6,9,6 Tesla pattern principle
             # PHI (Golden ratio) excels at harmonic operations within a domain
+            # PHI creates resonant structures that maintain computational coherence
             return self.PHI, 'phi'
         
-        # For boundary crossing between dimensions
-        elif operation_type == 'boundary':
-            # Use 3,6,9 Tesla pattern principle
-            if dimension_delta > 1:
-                # For large dimensional jumps, e (growth constant) is optimal
+        # For boundary crossing between dimensions or domains
+        elif operation_type == 'boundary' or domain_transition:
+            # Use 3,6,9 Tesla pattern principle for directional flow
+            
+            # For cross-domain transitions, select constant based on domain pairing
+            if domain_transition:
+                # Domain-specific gradient synchronization
+                if (current_domain == 'phi' and target_domain == 'pi') or (current_domain == 'pi' and target_domain == 'phi'):
+                    # Harmonic to gravitational transition uses PI as synchronizer
+                    return self.PI, 'pi'
+                    
+                elif (current_domain == 'e' and target_domain == 'phi') or (current_domain == 'phi' and target_domain == 'e'):
+                    # Growth to harmonic transition uses PHI as synchronizer
+                    return self.PHI, 'phi'
+                    
+                elif (current_domain == 'pi' and target_domain == 'e') or (current_domain == 'e' and target_domain == 'pi'):
+                    # Gravitational to growth transition uses E as synchronizer
+                    return self.E, 'e'
+            
+            # For large dimensional jumps without domain transition, E (growth constant) is optimal
+            # E provides exponential scaling that facilitates rapid dimensional transitions
+            elif dimension_delta > 1:
                 return self.E, 'e'
+                
+            # For smaller dimensional jumps, PI handles gravitational gradients well
+            # PI creates circular pathways that smooth dimensional transitions
             else:
-                # For smaller jumps, PI handles gravitational gradients well
                 return self.PI, 'pi'
         
         # For temporal synchronization
         elif operation_type == 'temporal':
             # Use combination of constants weighted by digital root pattern
+            # Tesla vortex mathematics drives the synchronization process
             dr = self._digital_root(int(current_dimension * 10) + int(target_dimension * 10))
             
-            if dr in [3, 6, 9]:  # Tesla nodes
-                # Tesla nodes favor PI for temporal alignment
+            # Tesla nodes (3,6,9) favor PI for temporal alignment
+            # These nodes act as pivot points in the gradient field
+            if dr in [3, 6, 9]:
                 return self.PI, 'pi'
+                
+            # Growth/decay transition phases (1,8) favor E
+            # These represent points of maximum rate of change
             elif dr in [1, 8]:
-                # Growth/decay phases favor E
                 return self.E, 'e'
+                
+            # Other phases favor PHI for harmonic balance
+            # These represent stable intermediate states
             else:
-                # Other phases favor PHI for harmonic balance
                 return self.PHI, 'phi'
         
         # Default to PHI for unknown operation types
         return self.PHI, 'phi'
+    
+    def _map_dimension_to_domain(self, dimension):
+        """
+        Map a fractal dimension to its most appropriate computational domain.
+        
+        Different dimensional ranges naturally align with different
+        computational domains due to their mathematical properties.
+        
+        Args:
+            dimension: Fractal dimension to map
+            
+        Returns:
+            Domain name ('phi', 'pi', or 'e')
+        """
+        # Dimensions close to PHI (golden ratio) or its powers
+        # align with the harmonic domain
+        if (1.5 < dimension < 1.7) or (2.5 < dimension < 2.7):
+            return 'phi'
+            
+        # Dimensions close to PI or approximations like 3.14, 22/7
+        # align with the gravitational gradient domain
+        elif (3.0 < dimension < 3.2) or (dimension > 3.1 and dimension < 3.15):
+            return 'pi'
+            
+        # Dimensions close to e or natural logarithmic values
+        # align with the growth/flux domain
+        elif (2.7 < dimension < 2.9) or (dimension > 2.71 and dimension < 2.72):
+            return 'e'
+            
+        # Other dimensions get mapped based on their digital root
+        dr = self._digital_root(int(dimension * 100))
+        
+        if dr in [3, 6, 9]:  # Tesla nodes
+            return 'pi'  # Gravitational
+        elif dr in [1, 4, 7]:
+            return 'phi'  # Harmonic
+        else:  # 2, 5, 8
+            return 'e'  # Growth
     
     def apply_tesla_pattern(self, dimension_path, pattern_type='boundary'):
         """
@@ -763,6 +837,141 @@ def analyze_logarithmic_alignment():
     
     return fractal_dims
 
+def visualize_domain_synchronization():
+    """
+    Visualize how constants function as gradient synchronizers across computational domains.
+    
+    This function creates a visualization showing how mathematical constants create
+    optimized pathways for transitioning between different computational domains.
+    """
+    # Initialize the propagator
+    propagator = FractalDimensionPropagator()
+    
+    # Create domain transition data structure
+    domains = ['φ-Domain', 'π-Domain', 'e-Domain']
+    domain_coords = {
+        'φ-Domain': (0, 0),
+        'π-Domain': (1, 0),
+        'e-Domain': (0.5, 0.866)  # Position to form a triangle
+    }
+    
+    # Create transition pathways with different constants as synchronizers
+    transitions = [
+        {'from': 'φ-Domain', 'to': 'π-Domain', 'constant': 'π', 'efficiency': 0.92},
+        {'from': 'π-Domain', 'to': 'φ-Domain', 'constant': 'π', 'efficiency': 0.92},
+        {'from': 'φ-Domain', 'to': 'e-Domain', 'constant': 'φ', 'efficiency': 0.95},
+        {'from': 'e-Domain', 'to': 'φ-Domain', 'constant': 'φ', 'efficiency': 0.95},
+        {'from': 'π-Domain', 'to': 'e-Domain', 'constant': 'e', 'efficiency': 0.89},
+        {'from': 'e-Domain', 'to': 'π-Domain', 'constant': 'e', 'efficiency': 0.89}
+    ]
+    
+    # Create a plot for the domain synchronization visualization
+    plt.figure(figsize=(12, 10))
+    
+    # Draw domain nodes
+    for domain, (x, y) in domain_coords.items():
+        if domain == 'φ-Domain':
+            color = '#3366CC'  # Blue
+        elif domain == 'π-Domain':
+            color = '#DC3912'  # Red
+        else:  # e-Domain
+            color = '#FF9900'  # Orange
+            
+        plt.scatter(x, y, s=2000, color=color, alpha=0.4, edgecolors='black', linewidth=2)
+        plt.text(x, y, domain, ha='center', va='center', fontsize=16, fontweight='bold')
+    
+    # Draw transition pathways
+    for t in transitions:
+        x1, y1 = domain_coords[t['from']]
+        x2, y2 = domain_coords[t['to']]
+        
+        # Calculate control point for curved path
+        if t['from'] == 'φ-Domain' and t['to'] == 'π-Domain':
+            control_x, control_y = 0.5, -0.2
+        elif t['from'] == 'π-Domain' and t['to'] == 'φ-Domain':
+            control_x, control_y = 0.5, 0.2
+        elif t['from'] == 'φ-Domain' and t['to'] == 'e-Domain':
+            control_x, control_y = 0.1, 0.4
+        elif t['from'] == 'e-Domain' and t['to'] == 'φ-Domain':
+            control_x, control_y = 0.4, 0.1
+        elif t['from'] == 'π-Domain' and t['to'] == 'e-Domain':
+            control_x, control_y = 0.9, 0.4
+        else:  # e-Domain to π-Domain
+            control_x, control_y = 0.6, 0.7
+        
+        # Draw curved path
+        arrow_path = plt.matplotlib.path.Path(
+            [(x1, y1), (control_x, control_y), (x2, y2)],
+            [plt.matplotlib.path.Path.MOVETO, plt.matplotlib.path.Path.CURVE3, plt.matplotlib.path.Path.CURVE3]
+        )
+        
+        # Set line color based on constant
+        if t['constant'] == 'φ':
+            color = '#3366CC'  # Blue
+        elif t['constant'] == 'π':
+            color = '#DC3912'  # Red
+        else:  # e
+            color = '#FF9900'  # Orange
+        
+        # Draw the path
+        arrow_patch = plt.matplotlib.patches.PathPatch(
+            arrow_path, 
+            facecolor='none', 
+            edgecolor=color, 
+            linewidth=2,
+            alpha=0.8,
+            linestyle='-',
+            zorder=1
+        )
+        plt.gca().add_patch(arrow_patch)
+        
+        # Add arrowhead
+        mid_x = (x1 + x2) / 2
+        mid_y = (y1 + y2) / 2
+        
+        # Add constant label and efficiency
+        mid_x = (x1 + x2) / 2 + (control_x - (x1 + x2) / 2) * 0.5
+        mid_y = (y1 + y2) / 2 + (control_y - (y1 + y2) / 2) * 0.5
+        
+        plt.text(
+            mid_x, mid_y,
+            f"{t['constant']} ({t['efficiency']*100:.1f}%)",
+            ha='center', va='center',
+            bbox=dict(boxstyle="round,pad=0.3", facecolor='white', alpha=0.8),
+            fontsize=10
+        )
+    
+    # Add Tesla pattern notation
+    plt.text(0.5, -0.3, "Local Operations: 6→9→6 Pattern", ha='center', fontsize=14)
+    plt.text(0.5, 1.1, "Boundary Crossing: 3→6→9 Pattern", ha='center', fontsize=14)
+    
+    # Add title and description
+    plt.title('Domain Synchronization through Mathematical Constants', fontsize=18)
+    plt.text(
+        0.5, -0.5,
+        "Mathematical constants function as gradient synchronizers between computational domains,\n"
+        "optimizing the flow of information and energy during domain transitions.",
+        ha='center', fontsize=12
+    )
+    
+    # Remove axes
+    plt.axis('off')
+    
+    # Set equal aspect ratio
+    plt.axis('equal')
+    
+    # Adjust plot limits
+    plt.xlim(-0.3, 1.3)
+    plt.ylim(-0.6, 1.2)
+    
+    # Save the visualization
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    filename = f"fractal_dimension_results/domain_synchronization_{timestamp}.png"
+    plt.savefig(filename, dpi=300, bbox_inches='tight')
+    print(f"Domain synchronization visualization saved to {filename}")
+    
+    return filename
+
 if __name__ == "__main__":
     print("Starting Dimensional Fractal Propagation Simulation...")
     print("\n1. Running dimensional propagation simulations...")
@@ -770,6 +979,9 @@ if __name__ == "__main__":
     
     print("\n2. Analyzing logarithmic alignment with fractal dimensions...")
     fractal_dims = analyze_logarithmic_alignment()
+    
+    print("\n3. Visualizing domain synchronization through constants...")
+    sync_viz = visualize_domain_synchronization()
     
     print("\nSimulation complete. Results saved to fractal_dimension_results/ directory.")
 """

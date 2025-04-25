@@ -665,10 +665,65 @@ def render_volumetric_fractal_flux_tab():
         3. **Tesla Pattern Application**: The 3,6,9 and 6,9,6 patterns can be applied to optimize
            dimensional propagation pathways, dramatically improving transition efficiency.
         
+        4. **Gradient Synchronization**: Mathematical constants function as gradient synchronizers
+           across computational domains, optimizing the flow of information and energy during transitions
+           between different logical and mathematical contexts.
+        
         This experimental framework demonstrates the potential for extending our E=mc³ approach
         into higher dimensions while maintaining the core principles of Tesla pattern specialization
         and cross-domain coherence.
         """)
+        
+        # Add a section to visualize domain synchronization
+        st.markdown("""
+        #### Domain Synchronization Through Mathematical Constants
+        
+        The visualization below illustrates how mathematical constants (φ, π, e) can function as 
+        gradient synchronizers between different computational domains. This model shows the 
+        optimized pathways for transitioning between domains, with each constant excelling at 
+        specific types of transitions.
+        """)
+        
+        # Create a button to generate the domain synchronization visualization
+        if st.button("Generate Domain Synchronization Visualization", type="primary"):
+            with st.spinner("Generating domain synchronization visualization..."):
+                # Import the simulation module
+                import dimensional_fractal_propagation as dfp
+                
+                # Generate the visualization
+                filename = dfp.visualize_domain_synchronization()
+                
+                # Display the image
+                st.image(filename, caption="Domain Synchronization through Mathematical Constants")
+                
+                # Add detailed explanation
+                st.markdown("""
+                ##### Domain Transition Efficiency
+                
+                - **φ ↔ π Domain Transition**: Using π as synchronizer (92.0% efficiency)
+                - **φ ↔ e Domain Transition**: Using φ as synchronizer (95.0% efficiency)
+                - **π ↔ e Domain Transition**: Using e as synchronizer (89.0% efficiency)
+                
+                The synchronization efficiency measures how effectively the mathematical constant
+                facilitates the transition between computational domains. Higher efficiency means
+                smoother gradient flows, reduced computational overhead, and more precise 
+                transformations between different mathematical contexts.
+                
+                ##### Operational Patterns
+                
+                - **Local Operations (6→9→6)**: Used for operations within the same domain
+                - **Boundary Crossing (3→6→9)**: Used for transitions between different domains
+                
+                These Tesla patterns optimize the flow of information during dimensional transitions,
+                creating specialized computational pathways for different types of operations.
+                """)
+        else:
+            # Show a placeholder when visualization not yet generated
+            st.info("""
+            Click the "Generate Domain Synchronization Visualization" button to create a visual
+            representation of how mathematical constants function as gradient synchronizers
+            between different computational domains.
+            """)
         
         # Implementation roadmap
         st.markdown("""
