@@ -1399,17 +1399,7 @@ def main():
                 st.info("This tab explores the generation of custom fractal structures directly from cymatic patterns using tensor log alignment, creating fractals that inherently align with Tesla principles (3,6,9) and logarithmic gravitational gradients.")
                 st.warning("Note: There was an error loading the Fractal Cymatic Blending component. Please check the logs for details.")
                 
-        # Base Alignment Framework tab
-        elif st.session_state.active_tab == "Base Alignment Framework":
-            try:
-                # Call the render function from base_alignment_tab
-                render_base_alignment_tab()
-            except Exception as e:
-                st.warning(f"Base Alignment Framework component error: {str(e)}")
-                # Fallback information if there's an error
-                st.title("🔢 Base Alignment Framework")
-                st.info("This tab demonstrates the alignment between Base-11 and Base-12 number systems using convergence density thresholds and controlled fractal propagation, transforming exponential problems into multiplicative scaling.")
-                st.warning("Note: There was an error loading the Base Alignment Framework component. Please check the logs for details.")
+        # Base Alignment Framework tab temporarily removed
                 
         # TOROIDAL LOGIC TEST
         elif st.session_state.active_tab == "Toroidal Logic Test":
