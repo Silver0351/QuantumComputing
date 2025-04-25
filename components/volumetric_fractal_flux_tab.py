@@ -803,11 +803,12 @@ def render_volumetric_fractal_flux_tab():
     all concepts discussed above into a cohesive computational system.
     """)
     
-    # Create three tabs for different aspects of the implementation
-    impl_tab1, impl_tab2, impl_tab3 = st.tabs([
+    # Create four tabs for different aspects of the implementation
+    impl_tab1, impl_tab2, impl_tab3, impl_tab4 = st.tabs([
         "Core Architecture", 
         "Temporal Capabilities", 
-        "Multi-Domain Integration"
+        "Multi-Domain Integration",
+        "Dimensional Extensions"
     ])
     
     with impl_tab1:
