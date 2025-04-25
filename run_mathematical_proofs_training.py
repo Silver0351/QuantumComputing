@@ -3,7 +3,7 @@ Mathematical Proofs Training Runner
 
 This script orchestrates the entire mathematical proofs training process.
 It calls the system_verification_training_coordinator to extract proofs,
-and then processes them using the Anthropic API for validation.
+and then processes them using either Anthropic API or xAI's Grok API for validation.
 
 Usage:
     python run_mathematical_proofs_training.py
@@ -25,10 +25,18 @@ except ImportError:
     import anthropic
     from anthropic import Anthropic
 
-# Check for Anthropic API key
-if 'ANTHROPIC_API_KEY' not in os.environ:
-    print("ANTHROPIC_API_KEY environment variable is not set.")
-    print("Please set it before running this script.")
+# Import OpenAI for xAI's API (which uses OpenAI's format)
+try:
+    from openai import OpenAI
+except ImportError:
+    print("OpenAI package not found. Installing...")
+    os.system("pip install openai")
+    from openai import OpenAI
+
+# Check for API keys
+if 'ANTHROPIC_API_KEY' not in os.environ and 'XAI_API_KEY' not in os.environ:
+    print("Neither ANTHROPIC_API_KEY nor XAI_API_KEY environment variables are set.")
+    print("Please set at least one of them before running this script.")
     sys.exit(1)
 
 def run_mathematical_proofs_training():
@@ -41,6 +49,7 @@ def run_mathematical_proofs_training():
     print("\nStep 1: Installing dependencies...")
     try:
         os.system("pip install -q anthropic")
+        os.system("pip install -q openai")
         os.system("pip install -q numpy pandas matplotlib")
         print("Dependencies installed successfully.")
     except Exception as e:
@@ -57,15 +66,36 @@ def run_mathematical_proofs_training():
         print(f"Error extracting proofs: {e}")
         return False
     
-    # Step 3: Train on proofs using Anthropic API
-    print("\nStep 3: Training on proofs using Anthropic API...")
+    # Step 3: Train on proofs using available APIs
+    print("\nStep 3: Training on proofs using AI APIs...")
     try:
         results = []
         for i, proof in enumerate(proofs, 1):
             print(f"Processing proof {i}/{len(proofs)}: {proof['name']}")
             
-            # Process proof with Anthropic API
-            result = process_proof_with_anthropic(proof)
+            # First try with Anthropic API, fall back to xAI if needed
+            try:
+                if 'ANTHROPIC_API_KEY' in os.environ:
+                    print(f"  Using Anthropic API for {proof['name']}")
+                    result = process_proof_with_anthropic(proof)
+                elif 'XAI_API_KEY' in os.environ:
+                    print(f"  Using xAI Grok API for {proof['name']}")
+                    result = process_proof_with_xai(proof)
+                else:
+                    raise ValueError("No API keys available")
+            except Exception as e:
+                print(f"  Error with primary API: {e}")
+                # Try the other API as fallback
+                if 'ANTHROPIC_API_KEY' in os.environ and 'XAI_API_KEY' in os.environ:
+                    try:
+                        print(f"  Falling back to xAI Grok API for {proof['name']}")
+                        result = process_proof_with_xai(proof)
+                    except Exception as e2:
+                        print(f"  Error with fallback API: {e2}")
+                        result = {"proof": proof, "error": f"Both APIs failed: {e}, {e2}", "timestamp": datetime.now().isoformat()}
+                else:
+                    result = {"proof": proof, "error": str(e), "timestamp": datetime.now().isoformat()}
+            
             results.append(result)
             
             # Add a small delay to avoid rate limits
@@ -140,7 +170,59 @@ def process_proof_with_anthropic(proof):
     result = {
         "proof": proof,
         "analysis": response.content[0].text,
-        "timestamp": datetime.now().isoformat()
+        "timestamp": datetime.now().isoformat(),
+        "api_used": "anthropic"
+    }
+    
+    return result
+
+def process_proof_with_xai(proof):
+    """
+    Process a mathematical proof using the xAI Grok API.
+    
+    Args:
+        proof: Dictionary containing the proof details
+        
+    Returns:
+        Dictionary with the proof and API response
+    """
+    # Initialize xAI client (using OpenAI's client structure)
+    client = OpenAI(
+        base_url="https://api.x.ai/v1",
+        api_key=os.environ.get('XAI_API_KEY')
+    )
+    
+    # Create a prompt for the proof
+    prompt = f"""
+    Mathematical Proof Analysis:
+    
+    Name: {proof['name']}
+    Description: {proof['description']}
+    
+    Mathematical formulation:
+    {proof['formulation']}
+    
+    Please validate this mathematical proof. Analyze its logical structure,
+    check for any errors or inconsistencies, and confirm whether the proof
+    is correct and complete. Provide a detailed explanation of your analysis.
+    """
+    
+    # Call the xAI API with Grok-2 model
+    response = client.chat.completions.create(
+        model="grok-2-1212",  # Using the text-only model with large context window
+        max_tokens=2000,
+        temperature=0.2,
+        messages=[
+            {"role": "user", "content": prompt}
+        ]
+    )
+    
+    # Process and return the result
+    result = {
+        "proof": proof,
+        "analysis": response.choices[0].message.content,
+        "timestamp": datetime.now().isoformat(),
+        "api_used": "xai_grok"
     }
     
     return result
