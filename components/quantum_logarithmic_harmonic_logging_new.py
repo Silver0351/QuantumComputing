@@ -1091,7 +1091,7 @@ def plot_tesla_pathways(tesla_paths):
     fig = go.Figure(data=[edge_trace, node_trace],
                  layout=go.Layout(
                     title="Tesla Number (3-6-9) Pathways",
-                    titlefont_size=16,
+                    title_font_size=16,
                     showlegend=False,
                     hovermode='closest',
                     margin=dict(b=20,l=5,r=5,t=40),
