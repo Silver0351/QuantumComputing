@@ -1459,7 +1459,7 @@ def render_volumetric_fractal_flux_tab(training_runner=None, train_tab=None):
         st.metric("Theoretical Efficiency", "99.95%", "↑ 53.7%")
         
 # Global training settings
-TRAINING_COMPLETED = False  # Set to False to enable training functionality for the new dimensional extensions
+TRAINING_COMPLETED = True  # Set to True to disable training functionality for deployment
 
 def render_training_ui(training_runner, tab):
     """
