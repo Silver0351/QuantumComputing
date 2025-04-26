@@ -346,6 +346,10 @@ def render_component_hmf():
 
 def render_harmonic_framework_tab():
     """Render the harmonic framework tab."""
+    # Import plotly inside the function to avoid variable scope issues
+    import plotly.graph_objects as go
+    from plotly.subplots import make_subplots
+    
     st.title("Harmonic Modulation Framework")
     
     st.markdown("""
@@ -417,6 +421,10 @@ def render_harmonic_framework_tab():
 
 def render_value_representation_section(harmonic_rep):
     """Render the value representation section."""
+    # Import plotly inside the function to avoid variable scope issues
+    import plotly.graph_objects as go
+    from plotly.subplots import make_subplots
+    
     st.header("Logarithmic Harmonic Value Representation")
     
     st.markdown("""
@@ -614,6 +622,10 @@ def render_value_representation_section(harmonic_rep):
 
 def render_math_operations_section(harmonic_rep, modulation_ops):
     """Render the mathematical operations section."""
+    # Import plotly inside the function to avoid variable scope issues
+    import plotly.graph_objects as go
+    from plotly.subplots import make_subplots
+    
     st.header("Mathematical Operations using Harmonic Modulation")
     
     st.markdown("""
@@ -812,6 +824,10 @@ def render_math_operations_section(harmonic_rep, modulation_ops):
 
 def render_emc3_framework_section(harmonic_rep, modulation_ops):
     """Render the E=mc³ framework section."""
+    # Import plotly inside the function to avoid variable scope issues
+    import plotly.graph_objects as go
+    from plotly.subplots import make_subplots
+    
     st.header("E=mc³ Framework")
     
     st.markdown("""
@@ -1092,6 +1108,10 @@ def render_emc3_framework_section(harmonic_rep, modulation_ops):
 
 def render_merkle_tree_section(harmonic_rep):
     """Render the Merkle tree traversal section."""
+    # Import plotly inside the function to avoid variable scope issues
+    import plotly.graph_objects as go
+    from plotly.subplots import make_subplots
+    
     st.header("Merkle Tree Traversal")
     
     st.markdown("""
@@ -1378,6 +1398,10 @@ def render_merkle_tree_section(harmonic_rep):
 
 def render_digital_root_functions_section(harmonic_rep, modulation_ops):
     """Render the digital root functions analysis section."""
+    # Import plotly inside the function to avoid variable scope issues
+    import plotly.graph_objects as go
+    from plotly.subplots import make_subplots
+    
     st.header("Digital Root Function Analysis")
     
     st.markdown("""
