@@ -97,7 +97,8 @@ def render_harmonic_modulation_tab():
         """)
         
         st.image("https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Mandelbrot_set_illustration.png/800px-Mandelbrot_set_illustration.png", 
-                 caption="Fractal patterns emerge naturally from harmonic relationships (Illustration: Mandelbrot Set)")
+                 caption="Fractal patterns emerge naturally from harmonic relationships (Illustration: Mandelbrot Set)",
+                 use_container_width=True)
     
     # Interactive Demo Tab
     with demo_tab:
