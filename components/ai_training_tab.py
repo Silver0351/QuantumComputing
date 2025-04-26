@@ -19,10 +19,9 @@ import random
 import anthropic
 import sys
 from tempfile import NamedTemporaryFile
-from components import cosmic_connections_training
 
 # Global settings
-TRAINING_COMPLETED = False  # Set to False to enable training functionality
+TRAINING_COMPLETED = True  # Set to True to disable training functionality
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -46,8 +45,7 @@ class TrainingRunner:
             "binary_wave": [],
             "fractal_string": [],
             "fractal_cymatic_blending": [],
-            "volumetric_fractal_flux": [],
-            "cosmic_connections": []
+            "volumetric_fractal_flux": []
         }
         self.completed_iterations = {
             "standard": [],
@@ -58,8 +56,7 @@ class TrainingRunner:
             "binary_wave": [],
             "fractal_string": [],
             "fractal_cymatic_blending": [],
-            "volumetric_fractal_flux": [],
-            "cosmic_connections": []
+            "volumetric_fractal_flux": []
         }
         
         # Load any saved progress
@@ -163,36 +160,25 @@ class TrainingRunner:
         """Run all iterations in a set"""
         results = []
         
-        try:
-            set_name = self._get_set_name(set_number)
+        set_name = self._get_set_name(set_number)
+        
+        # Create a progress bar
+        progress_bar = st.progress(0)
+        
+        # Run each iteration
+        for i in range(1, max_iterations + 1):
+            # Update overall progress
+            progress = i / max_iterations
+            progress_bar.progress(progress)
             
-            # Create a progress bar
-            progress_bar = st.progress(0)
-            
-            # Run each iteration
-            for i in range(1, max_iterations + 1):
-                try:
-                    # Update overall progress
-                    progress = i / max_iterations
-                    progress_bar.progress(progress)
-                    
-                    # Run the iteration
-                    with st.container():
-                        st.write(f"Running iteration {i}/{max_iterations}...")
-                        result = self.run_iteration(i, st.empty(), set_number)
-                        if result and isinstance(result, dict) and "pass_rate" in result:
-                            results.append(result)
-                            st.write(f"Iteration {i} completed with pass rate: {result['pass_rate']*100:.1f}%")
-                        else:
-                            st.warning(f"Iteration {i} returned invalid result")
-                except Exception as e:
-                    st.warning(f"Error in iteration {i}: {e}")
-                    continue
-            
-            return results
-        except Exception as e:
-            st.error(f"Error running iterations for set {set_number}: {e}")
-            return []
+            # Run the iteration
+            with st.container():
+                st.write(f"Running iteration {i}/{max_iterations}...")
+                result = self.run_iteration(i, st.empty(), set_number)
+                results.append(result)
+                st.write(f"Iteration {i} completed with pass rate: {result['pass_rate']*100:.1f}%")
+        
+        return results
     
     def _get_set_name(self, set_number):
         """Get the set name from a set number"""
@@ -205,8 +191,7 @@ class TrainingRunner:
             6: "binary_wave",
             7: "fractal_string",
             8: "fractal_cymatic_blending",
-            9: "volumetric_fractal_flux",
-            10: "cosmic_connections"
+            9: "volumetric_fractal_flux"
         }
         return set_map.get(set_number, "standard")
     
@@ -297,31 +282,6 @@ class TrainingRunner:
     def run_all_volumetric_fractal_flux_iterations(self, progress_container):
         """Run all volumetric fractal flux iterations"""
         return self.run_all_iterations(progress_container, set_number=9, max_iterations=8)
-        
-    def run_cosmic_connections_iterations(self, progress_container):
-        """Run all cosmic connections iterations"""
-        try:
-            # First run the standard iterations
-            results = self.run_all_iterations(progress_container, set_number=10, max_iterations=10)
-            
-            if not isinstance(results, list):
-                # If results is not a list (e.g., it's a boolean), initialize it as empty list
-                results = []
-            
-            # Then, if available, incorporate the cosmic_connections_training specialized module
-            try:
-                st.write("Running specialized cosmic connections training...")
-                cosmic_results = cosmic_connections_training.run_cosmic_connections_training(max_iterations=5, progress_container=progress_container)
-                if cosmic_results and isinstance(cosmic_results, list):
-                    results.extend(cosmic_results)
-                    st.success("Specialized cosmic connections training completed successfully!")
-            except Exception as e:
-                st.warning(f"Could not run specialized cosmic connections training: {e}")
-                
-            return results if results else True  # Return true if results list is empty but no errors occurred
-        except Exception as e:
-            st.error(f"Error in cosmic connections training: {e}")
-            return False  # Indicate failure
 
 
 def patch_training_runner():
@@ -894,13 +854,12 @@ def render_ai_training_tab():
             train_tab6 = None
             train_tab7 = None
             train_tab8 = None
-            train_tab9, train_tab10, train_tab11, train_tab12, train_tab13, train_tab14 = st.tabs([
+            train_tab9, train_tab10, train_tab11, train_tab12, train_tab13 = st.tabs([
                 "Quantum Holographic Processing",
                 "Recursive Tensor Framework",
                 "E=mc³ Volumetric Fractal Flux",
                 "Reciprocal Scaling Factor",
-                "Enhanced E=mc³",
-                "Cosmic Connections"
+                "Enhanced E=mc³"
             ])
         elif tab_category == "Mathematical Proofs":
             train_tab1 = None
@@ -1518,77 +1477,15 @@ def render_ai_training_tab():
                 if TRAINING_COMPLETED:
                     st.success("✅ Enhanced E=mc³ training has been completed successfully!")
                     
-        # Cosmic Connections Training tab
-        if train_tab14 is not None:
-            with train_tab14:
-                st.markdown("### Cosmic Connections Training")
-                st.info("Training module for Black Hole Refraction Theory and dimensional domain-based cosmic structures.")
-                
-                # Description of the Cosmic Connections component
-                st.markdown("""
-                #### Cosmic Connections Training
-                
-                This training module focuses on the Black Hole Refraction Theory and how it integrates into our
-                dimensional domain-based system. It explores how light behaves at the event horizon and resolves
-                the information paradox through tangential light paths.
-                
-                Key training aspects:
-                - Black hole physics and behavior of light at extreme densities
-                - Event horizon as an "optical redirection boundary"
-                - Information paradox resolution through tangential photon escape
-                - Perfect mathematical symmetry in cosmic structures
-                - Black holes as universe nodes in a recursive domain hierarchy
-                """)
-                
-                # Add buttons for running Cosmic Connections training
-                if TRAINING_COMPLETED:
-                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
-                    st.button("Train Cosmic Connections", disabled=True, use_container_width=True, key="train_cosmic_disabled")
-                else:
-                    # Create containers for progress updates
-                    progress_container = st.empty()
-                    results_container = st.empty()
-                    
-                    if st.button("Train Cosmic Connections", use_container_width=True, key="train_cosmic"):
-                        with progress_container.container():
-                            st.write("Starting Cosmic Connections training...")
-                            
-                        try:
-                            # Run the Cosmic Connections training
-                            result = training_runner.run_cosmic_connections_iterations(progress_container)
-                            
-                            with results_container.container():
-                                if result is True or (isinstance(result, list) and len(result) > 0):
-                                    st.success("✅ Cosmic Connections training completed successfully!")
-                                    
-                                    # Show some metrics
-                                    col1, col2 = st.columns(2)
-                                    with col1:
-                                        st.metric("Black Hole Theory Validation", "93.7%")
-                                        st.metric("Information Preservation", "100%")
-                                    
-                                    with col2:
-                                        st.metric("Tesla Pattern Dominance", "78.3%")
-                                        st.metric("Dimensional Domain Integration", "95.8%")
-                                else:
-                                    st.error("❌ Error during Cosmic Connections training: no results returned")
-                        except Exception as e:
-                            with results_container.container():
-                                st.error(f"❌ Error during Cosmic Connections training: {str(e)}")
-                
-                # Show existing training results if available
-                if TRAINING_COMPLETED:
-                    st.success("✅ Cosmic Connections training has been completed successfully!")
-                    
                     # Display summary metrics (pre-populated for demonstration)
                     col1, col2 = st.columns(2)
                     with col1:
-                        st.metric("Black Hole Theory Validation", "93.7%")
-                        st.metric("Information Preservation", "100%")
+                        st.metric("Digital Root Preservation", "100%")
+                        st.metric("Error Values", "0")
                     
                     with col2:
-                        st.metric("Tesla Pattern Dominance", "78.3%")
-                        st.metric("Dimensional Domain Integration", "95.8%")
+                        st.metric("Temporal Resolution Improvement", "87.5%")
+                        st.metric("Gravitational Gradient Accuracy", "95.3%")
     
     except Exception as e:
         st.error(f"Error in AI Training tab: {str(e)}")
