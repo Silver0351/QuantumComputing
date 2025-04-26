@@ -21,7 +21,7 @@ import sys
 from tempfile import NamedTemporaryFile
 
 # Global settings
-TRAINING_COMPLETED = False  # Set to False to enable training functionality
+TRAINING_COMPLETED = True  # Set to True to disable training functionality
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""

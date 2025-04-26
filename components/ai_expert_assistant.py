@@ -103,8 +103,14 @@ def render_ai_expert_assistant():
         # Get the AI Expert System and generate a response
         ai_expert = get_ai_expert()
         
-        # Update the AI's creativity level from session state
-        ai_expert.creativity_level = st.session_state.creativity_level
+        # Make sure ai_expert is not None before updating its properties
+        if ai_expert is not None:
+            # Update the AI's creativity level from session state
+            ai_expert.creativity_level = st.session_state.creativity_level
+        else:
+            # If the AI expert couldn't be initialized, show an error
+            st.error("Unable to initialize AI Expert System. Please check API settings.")
+            return
         
         # Store the question for verification
         st.session_state.last_question = user_question
