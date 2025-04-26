@@ -135,6 +135,7 @@ def render_reciprocal_scaling_factor_tab():
             dr_preserved = original_dr == transformed_dr
             dr_color = "green" if dr_preserved else "red"
             
+            # Display results with highlighting if digital roots are preserved
             st.info(f"""
             **Transformation Results**
             
@@ -142,8 +143,8 @@ def render_reciprocal_scaling_factor_tab():
             - **Original Digital Root**: {original_dr}
             - **Transformed Value**: {transformed:.4f}
             - **Transformed Digital Root**: {transformed_dr}
-            - **Digital Root Preserved**: <span style="color:{dr_color};font-weight:bold">{dr_preserved}</span>
-            """, unsafe_allow_html=True)
+            - **Digital Root Preserved**: {dr_preserved}
+            """)
         
         with col2:
             # Display visualization of RSF
