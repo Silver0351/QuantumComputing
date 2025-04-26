@@ -21,7 +21,7 @@ import sys
 from tempfile import NamedTemporaryFile
 
 # Global settings
-TRAINING_COMPLETED = True  # Set to True to disable training functionality
+TRAINING_COMPLETED = False  # Set to False to enable training functionality
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -45,7 +45,8 @@ class TrainingRunner:
             "binary_wave": [],
             "fractal_string": [],
             "fractal_cymatic_blending": [],
-            "volumetric_fractal_flux": []
+            "volumetric_fractal_flux": [],
+            "cosmic_connections": []
         }
         self.completed_iterations = {
             "standard": [],
@@ -56,7 +57,8 @@ class TrainingRunner:
             "binary_wave": [],
             "fractal_string": [],
             "fractal_cymatic_blending": [],
-            "volumetric_fractal_flux": []
+            "volumetric_fractal_flux": [],
+            "cosmic_connections": []
         }
         
         # Load any saved progress
@@ -191,7 +193,8 @@ class TrainingRunner:
             6: "binary_wave",
             7: "fractal_string",
             8: "fractal_cymatic_blending",
-            9: "volumetric_fractal_flux"
+            9: "volumetric_fractal_flux",
+            10: "cosmic_connections"
         }
         return set_map.get(set_number, "standard")
     
@@ -282,6 +285,10 @@ class TrainingRunner:
     def run_all_volumetric_fractal_flux_iterations(self, progress_container):
         """Run all volumetric fractal flux iterations"""
         return self.run_all_iterations(progress_container, set_number=9, max_iterations=8)
+        
+    def run_cosmic_connections_iterations(self, progress_container):
+        """Run all cosmic connections iterations"""
+        return self.run_all_iterations(progress_container, set_number=10, max_iterations=10)
 
 
 def patch_training_runner():
