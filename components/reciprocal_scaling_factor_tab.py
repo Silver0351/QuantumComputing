@@ -108,8 +108,8 @@ def render_reciprocal_scaling_factor_tab():
         with col1:
             # Interactive controls
             st.subheader("Domain Parameters")
-            s1 = st.slider("Scale Factor 1 (s₁)", 1, 100, 9, 3)
-            s2 = st.slider("Scale Factor 2 (s₂)", 1, 100, 27, 3)
+            s1 = st.slider("Scale Factor 1 (s₁)", min_value=1, max_value=100, value=9, step=1)
+            s2 = st.slider("Scale Factor 2 (s₂)", min_value=1, max_value=100, value=27, step=1)
             
             rho = reciprocal_scaling_factor(s1, s2)
             h_rho = harmonic_adjustment(rho)
@@ -124,7 +124,7 @@ def render_reciprocal_scaling_factor_tab():
             
             # Value transformation
             st.subheader("Value Transformation")
-            test_value = st.number_input("Test Value", 1, 1000, 9)
+            test_value = st.number_input("Test Value", min_value=1, max_value=1000, value=9, step=1)
             
             transformed = domain_boundary_mapping(test_value, s1, s2)
             
@@ -232,7 +232,7 @@ def render_reciprocal_scaling_factor_tab():
             st.subheader("Fault Tolerance Demonstration")
             
             # Create interactive demo
-            error_level = st.slider("Error Level (%)", 0.0, 30.0, 10.0, 0.5)
+            error_level = st.slider("Error Level (%)", min_value=0.0, max_value=30.0, value=10.0, step=0.5)
             
             # Test values
             test_values = [3, 6, 9, 1, 2, 4, 5, 7, 8]
@@ -340,10 +340,7 @@ def render_reciprocal_scaling_factor_tab():
                     [8/9, 'plum'],             # 8
                     [1, 'gold']                # 9 (Tesla)
                 ],
-                hoverinfo='text',
-                hovertext=[[f"Number: {num}<br>Digital Root: {dr}" 
-                          for num, dr in zip(row_nums, row_drs)]
-                          for row_nums, row_drs in zip(numbers, digital_roots)]
+                hoverinfo='text'
             ))
             
             fig.update_layout(
@@ -421,9 +418,9 @@ def render_reciprocal_scaling_factor_tab():
             # Interactive E=mc³ explorer
             st.subheader("Extended E=mc³ Explorer")
             
-            mass = st.slider("Mass (m)", 1, 99, 9)
-            energy_scale = st.slider("Energy Domain Scale", 1, 100, 27)
-            mass_scale = st.slider("Mass Domain Scale", 1, 100, 9)
+            mass = st.slider("Mass (m)", min_value=1, max_value=99, value=9, step=1)
+            energy_scale = st.slider("Energy Domain Scale", min_value=1, max_value=100, value=27, step=1)
+            mass_scale = st.slider("Mass Domain Scale", min_value=1, max_value=100, value=9, step=1)
             
             c = 3.0  # Speed of light constant (3 in our framework)
             
