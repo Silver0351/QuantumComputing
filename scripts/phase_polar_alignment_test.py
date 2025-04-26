@@ -416,9 +416,46 @@ def run_alignment_tests():
     
     print(f"\nOverall alignment score: {results['overall_alignment']:.2f}%")
     
-    # Save results to JSON file
+    # Convert results for JSON serialization
+    json_results = {
+        "overall_alignment": float(results["overall_alignment"]),
+        "computational_impact": float(results["computational_impact"]),
+        "digital_root_conservation": float(results["digital_root_conservation"]),
+        "visualization_compatibility": float(results["visualization_compatibility"]),
+        "tests": []
+    }
+    
+    for test in results["tests"]:
+        json_test = {
+            "name": test["name"],
+            "alignment_score": float(test["alignment_score"]),
+            "details": []
+        }
+        
+        # Convert only a sample of details to avoid huge files
+        if len(test["details"]) > 10:
+            sample_details = test["details"][:5] + test["details"][-5:]
+        else:
+            sample_details = test["details"]
+            
+        for detail in sample_details:
+            # Convert any boolean values to strings
+            clean_detail = {}
+            for k, v in detail.items():
+                if isinstance(v, bool):
+                    clean_detail[k] = str(v)
+                elif isinstance(v, (list, dict)):
+                    # Skip complex nested structures
+                    clean_detail[k] = str(v)
+                else:
+                    clean_detail[k] = v
+            json_test["details"].append(clean_detail)
+            
+        json_results["tests"].append(json_test)
+    
+    # Save JSON-friendly results to file
     with open("alignment_test_results/alignment_test_results.json", 'w') as f:
-        json.dump(results, f, indent=2)
+        json.dump(json_results, f, indent=2)
     
     return results
 
