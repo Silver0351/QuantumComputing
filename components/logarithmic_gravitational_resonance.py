@@ -758,6 +758,7 @@ def render_logarithmic_gravitational_resonance_tab():
             "Select Test Type",
             ["Light Coherence Decay Rate Analysis", 
              "Pointwise Convergence Mathematical Validation",
+             "Central Axis Straight-Trajectory Model",
              "Observer Positioning Probability Model",
              "Gravitational Lensing Effects on Yoyo Paths",
              "Full Mathematical Validation Suite"]
