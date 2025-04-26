@@ -16,424 +16,508 @@ The training covers:
 
 import os
 import json
+import time
+import random
+from datetime import datetime
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-import time
-import random
+from io import BytesIO
+import base64
+
 import streamlit as st
-from datetime import datetime
-import traceback
-import sys
+
+# API client imports
 import openai
 import anthropic
 from openai import OpenAI
 
-# Constants for training parameters
-MAX_ITERATIONS = 12
-MODEL_PREFERENCES = {
-    "xai": "grok-2-1212",
-    "openai": "gpt-4o",  # the newest OpenAI model is "gpt-4o" which was released May 13, 2024
-    "anthropic": "claude-3-5-sonnet-20241022"  # the newest Anthropic model is "claude-3-5-sonnet-20241022" which was released October 22, 2024
+# Training questions and expected topics
+TRAINING_DATA = {
+    "iterations": [
+        {
+            "name": "Logarithmic Geodesic Foundations",
+            "questions": [
+                {
+                    "question": "Explain the fundamental principles of logarithmic geodesic mechanics in the context of our gravitational resonance theory.",
+                    "expected_topics": [
+                        "logarithmic curvature", 
+                        "null geodesics", 
+                        "vacuum mechanics",
+                        "massless particles",
+                        "gravitational field equations"
+                    ]
+                },
+                {
+                    "question": "How does our logarithmic gravitational model differ from conventional gravitational theories?",
+                    "expected_topics": [
+                        "light path differences", 
+                        "conventional falling", 
+                        "geodesic mechanics",
+                        "trajectory predictions",
+                        "mathematical framework"
+                    ]
+                },
+                {
+                    "question": "Describe the mathematical basis for logarithmic geodesic paths and how they relate to standard geodesics in General Relativity.",
+                    "expected_topics": [
+                        "mathematical derivation", 
+                        "general relativity comparison", 
+                        "geodesic equations",
+                        "field equations",
+                        "logarithmic transformation"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Central Axis Flip Mechanics",
+            "questions": [
+                {
+                    "question": "Explain the tennis racket theorem-like flip that occurs at the central axis in our model and its significance.",
+                    "expected_topics": [
+                        "tennis racket theorem", 
+                        "central axis flip", 
+                        "trajectory reversal",
+                        "mathematical explanation",
+                        "physical implications"
+                    ]
+                },
+                {
+                    "question": "How does the central axis phenomenon affect light path predictability in black hole environments?",
+                    "expected_topics": [
+                        "trajectory prediction", 
+                        "mandala patterns", 
+                        "symmetrical paths",
+                        "light coherence",
+                        "detection probability"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Coherence Window Formation",
+            "questions": [
+                {
+                    "question": "Describe how coherence windows form in our gravitational model and why they create narrow angular regions for detection.",
+                    "expected_topics": [
+                        "coherence window", 
+                        "angular constraints", 
+                        "detection probability",
+                        "observer positioning",
+                        "statistical challenge"
+                    ]
+                },
+                {
+                    "question": "What mathematical factors determine the width and stability of coherence windows?",
+                    "expected_topics": [
+                        "window width calculation", 
+                        "stability factors", 
+                        "gravitational strength",
+                        "distance relationships",
+                        "probabilistic modeling"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Mandala Pattern Formation",
+            "questions": [
+                {
+                    "question": "Explain how mandala-like patterns emerge from light trajectories in our logarithmic gravitational model.",
+                    "expected_topics": [
+                        "mandala patterns", 
+                        "symmetrical trajectories", 
+                        "path visualization",
+                        "mathematical beauty",
+                        "physical significance"
+                    ]
+                },
+                {
+                    "question": "How do these mandala patterns relate to the underlying physics of light propagation?",
+                    "expected_topics": [
+                        "physical basis", 
+                        "light propagation", 
+                        "geometric significance",
+                        "mathematical foundation",
+                        "predictive capacity"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Observer Positioning Probability",
+            "questions": [
+                {
+                    "question": "Explain our Observer Positioning Probability Model and how it quantifies the statistical challenge of detecting light from black holes.",
+                    "expected_topics": [
+                        "probability model", 
+                        "observer positioning", 
+                        "detection challenges",
+                        "statistical framework",
+                        "numerical predictions"
+                    ]
+                },
+                {
+                    "question": "What specific factors make the observation of escaping light from black holes so improbable according to our model?",
+                    "expected_topics": [
+                        "angular constraints", 
+                        "coherence decay", 
+                        "distance factors",
+                        "timing precision",
+                        "probabilistic calculations"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Light Coherence Decay Analysis",
+            "questions": [
+                {
+                    "question": "Explain our Light Coherence Decay Analysis and how it models the preservation and loss of coherence in black hole environments.",
+                    "expected_topics": [
+                        "coherence decay", 
+                        "decay rate modeling", 
+                        "mathematical formulation",
+                        "gravitational influence",
+                        "detection implications"
+                    ]
+                },
+                {
+                    "question": "What are the key parameters affecting light coherence decay and how do they interrelate?",
+                    "expected_topics": [
+                        "key parameters", 
+                        "parameter relationships", 
+                        "decay curves",
+                        "threshold values",
+                        "detection probability"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Integration with Conventional GR",
+            "questions": [
+                {
+                    "question": "How does our logarithmic gravitational resonance theory integrate with conventional General Relativity?",
+                    "expected_topics": [
+                        "general relativity integration", 
+                        "mathematical compatibility", 
+                        "physical consistency",
+                        "observational predictions",
+                        "theoretical frameworks"
+                    ]
+                },
+                {
+                    "question": "What aspects of our theory extend beyond conventional GR, and what aspects maintain compatibility?",
+                    "expected_topics": [
+                        "extensions", 
+                        "compatibility points", 
+                        "theoretical differences",
+                        "mathematical framework",
+                        "observational tests"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Vacuum Mechanics for Massless Particles",
+            "questions": [
+                {
+                    "question": "Explain how vacuum mechanics govern the behavior of massless particles in our model, as opposed to conventional 'falling'.",
+                    "expected_topics": [
+                        "vacuum mechanics", 
+                        "massless particles", 
+                        "non-falling behavior",
+                        "null geodesics",
+                        "physical interpretation"
+                    ]
+                },
+                {
+                    "question": "What mathematical formulations describe vacuum mechanics for massless particles in strong gravitational fields?",
+                    "expected_topics": [
+                        "mathematical formulation", 
+                        "strong field equations", 
+                        "vacuum state dynamics",
+                        "particle behavior modeling",
+                        "predictive equations"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Experimental Detection Proposals",
+            "questions": [
+                {
+                    "question": "What experimental methods could potentially validate our logarithmic gravitational resonance theory?",
+                    "expected_topics": [
+                        "experimental proposals", 
+                        "validation methods", 
+                        "observational tests",
+                        "equipment requirements",
+                        "detection protocols"
+                    ]
+                },
+                {
+                    "question": "What specific observational signatures would provide evidence for our model versus conventional theories?",
+                    "expected_topics": [
+                        "observational signatures", 
+                        "distinguishing evidence", 
+                        "comparative predictions",
+                        "detection technology",
+                        "data analysis methods"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Quantum Coherence Implications",
+            "questions": [
+                {
+                    "question": "Discuss the quantum implications of our logarithmic gravitational resonance theory, particularly regarding coherence.",
+                    "expected_topics": [
+                        "quantum implications", 
+                        "quantum coherence", 
+                        "quantum gravity relationship",
+                        "wave function considerations",
+                        "quantum measurement"
+                    ]
+                },
+                {
+                    "question": "How might quantum effects influence the coherence windows and detection probability in our model?",
+                    "expected_topics": [
+                        "quantum influence", 
+                        "coherence window modification", 
+                        "detection probability",
+                        "quantum measurement theory",
+                        "observer effects"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Mathematical Model Validation",
+            "questions": [
+                {
+                    "question": "Describe the mathematical validation approaches we've used to test our logarithmic gravitational resonance theory.",
+                    "expected_topics": [
+                        "mathematical validation", 
+                        "simulation approaches", 
+                        "numerical methods",
+                        "comparison metrics",
+                        "error analysis"
+                    ]
+                },
+                {
+                    "question": "What specific numerical simulations provide the strongest support for our model?",
+                    "expected_topics": [
+                        "simulation results", 
+                        "supporting evidence", 
+                        "comparative metrics",
+                        "predictive accuracy",
+                        "validation methodology"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Cosmological Implications",
+            "questions": [
+                {
+                    "question": "What broader cosmological implications arise from our logarithmic gravitational resonance theory?",
+                    "expected_topics": [
+                        "cosmological implications", 
+                        "large scale effects", 
+                        "observational predictions",
+                        "universe models",
+                        "theoretical extensions"
+                    ]
+                },
+                {
+                    "question": "How might our theory influence our understanding of black holes on a cosmological scale?",
+                    "expected_topics": [
+                        "black hole cosmology", 
+                        "cosmological scale effects", 
+                        "observational astronomy",
+                        "theoretical predictions",
+                        "detection methods"
+                    ]
+                }
+            ]
+        }
+    ]
 }
-
-# Evaluation metrics for the training
-EVALUATION_METRICS = [
-    "theoretical_understanding",
-    "mathematical_accuracy",
-    "physical_model_coherence",
-    "geodesic_mechanics_comprehension",
-    "black_hole_dynamics_comprehension",
-    "observer_model_accuracy",
-    "predictive_capability", 
-    "consistency_with_tensor_framework"
-]
 
 def load_training_data():
     """Load the logarithmic gravitational resonance training data"""
-    training_data = {
-        "iterations": [
-            {
-                "id": 1,
-                "title": "Logarithmic Geodesic Foundations",
-                "description": "Establishes the basic principles of logarithmic geodesic mechanics",
-                "questions": [
-                    {
-                        "question": "Explain how the null geodesic path of light differs from the timelike geodesic of massive particles in a gravitational field, particularly near a black hole.",
-                        "expected_topics": ["null geodesics", "vacuum mechanics", "massless propagation", "timelike vs. null paths"],
-                        "complexity": 0.7
-                    },
-                    {
-                        "question": "Derive the mathematical relationship between logarithmic curvature of spacetime and the trajectory of massless particles. Why does light follow these specific paths?",
-                        "expected_topics": ["logarithmic curvature", "massless trajectories", "vacuum state propagation", "path equations"],
-                        "complexity": 0.8
-                    }
-                ]
-            },
-            {
-                "id": 2,
-                "title": "Central Axis Flip Mechanics",
-                "description": "Describes the tennis racket theorem-like flip at the central axis",
-                "questions": [
-                    {
-                        "question": "Compare and contrast the central axis flip observed in our logarithmic gravitational model with the classical tennis racket theorem. What are the key similarities and differences?",
-                        "expected_topics": ["central axis dynamics", "angular momentum conservation", "deterministic flipping", "massless vs. massive object behavior"],
-                        "complexity": 0.75
-                    },
-                    {
-                        "question": "For a light ray entering a black hole at angle θ, derive the expected exit angle based on our logarithmic flip model. How does black hole mass affect this relationship?",
-                        "expected_topics": ["entry-exit angle relationship", "mass dependency", "logarithmic angular transformation", "deterministic mapping"],
-                        "complexity": 0.85
-                    }
-                ]
-            },
-            {
-                "id": 3,
-                "title": "Coherence Window Formation",
-                "description": "Explores the narrow angular regions where light coherence is maintained",
-                "questions": [
-                    {
-                        "question": "Define 'coherence windows' in the context of our logarithmic gravitational model. Why are these windows so narrow, and how does black hole mass affect their width?",
-                        "expected_topics": ["coherence definition", "window width calculation", "mass inverse relationship", "angular precision requirements"],
-                        "complexity": 0.7
-                    },
-                    {
-                        "question": "Calculate the mathematical relationship between black hole mass and coherence window width. What are the implications for observation probability?",
-                        "expected_topics": ["inverse mass relationship", "window width formula", "statistical detection challenges", "observer positioning"],
-                        "complexity": 0.8
-                    }
-                ]
-            },
-            {
-                "id": 4,
-                "title": "Mandala Pattern Formation",
-                "description": "Examines the symmetrical patterns formed by light trajectories",
-                "questions": [
-                    {
-                        "question": "Describe the formation of mandala patterns in our logarithmic gravitational model. How do entry parameters determine the specific pattern structure?",
-                        "expected_topics": ["symmetrical trajectories", "central axis reflection", "pattern determinism", "entry parameter mapping"],
-                        "complexity": 0.7
-                    },
-                    {
-                        "question": "Why are these patterns expected to be consistent and deterministic rather than chaotic? What does this imply about information preservation?",
-                        "expected_topics": ["pattern determinism", "information conservation", "reversibility", "quantum state preservation"],
-                        "complexity": 0.75
-                    }
-                ]
-            },
-            {
-                "id": 5,
-                "title": "Observer Positioning Probability",
-                "description": "Quantifies the statistical challenge of detecting light from black holes",
-                "questions": [
-                    {
-                        "question": "Derive the mathematical model for observer positioning probability in relation to coherence windows. Why is this probability so astronomically small for typical black holes?",
-                        "expected_topics": ["statistical positioning model", "solid angle calculations", "coherence window narrowness", "detection probability formula"],
-                        "complexity": 0.85
-                    },
-                    {
-                        "question": "How does the observer positioning probability scale with black hole mass? Calculate expected probabilities for stellar-mass and supermassive black holes.",
-                        "expected_topics": ["mass scaling relationship", "probability calculations", "orders of magnitude differences", "practical detection limitations"],
-                        "complexity": 0.8
-                    }
-                ]
-            },
-            {
-                "id": 6,
-                "title": "Light Coherence Decay Analysis",
-                "description": "Analyzes how coherence decays with various parameters",
-                "questions": [
-                    {
-                        "question": "Develop the exponential decay model for light coherence as a function of black hole mass and angular deviation. How do these parameters interact?",
-                        "expected_topics": ["exponential decay formulation", "mass effect constant", "angular effect constant", "parameter interaction"],
-                        "complexity": 0.75
-                    },
-                    {
-                        "question": "Why does coherence decay exponentially rather than linearly with these parameters? What physical mechanisms explain this relationship?",
-                        "expected_topics": ["exponential vs. linear decay", "physical mechanisms", "information theory principles", "quantum coherence principles"],
-                        "complexity": 0.8
-                    }
-                ]
-            },
-            {
-                "id": 7,
-                "title": "Integration with Conventional GR",
-                "description": "Reconciles the model with conventional General Relativity",
-                "questions": [
-                    {
-                        "question": "How does our logarithmic gravitational model extend or modify conventional General Relativity? Identify key areas of compatibility and potential departure.",
-                        "expected_topics": ["GR compatibility", "extension points", "theoretical boundaries", "experimental predictions"],
-                        "complexity": 0.9
-                    },
-                    {
-                        "question": "In what specific ways does our model address the information paradox while remaining consistent with other established GR predictions?",
-                        "expected_topics": ["information paradox resolution", "consistency with GR predictions", "observational compatibility", "theoretical elegance"],
-                        "complexity": 0.85
-                    }
-                ]
-            },
-            {
-                "id": 8,
-                "title": "Vacuum Mechanics for Massless Particles",
-                "description": "Details how massless particles follow vacuum state dynamics",
-                "questions": [
-                    {
-                        "question": "Elaborate on the concept of 'vacuum mechanics' in our model. How does the massless nature of light allow it to follow these specific trajectories?",
-                        "expected_topics": ["vacuum state propagation", "massless particle dynamics", "null geodesic principles", "quantum field interactions"],
-                        "complexity": 0.8
-                    },
-                    {
-                        "question": "Contrast how massive particles 'fall' conventionally versus how massless light propagates through curved spacetime. Why is this distinction crucial to our model?",
-                        "expected_topics": ["falling vs. propagation", "mass-dependent dynamics", "force experience differences", "trajectory determinism"],
-                        "complexity": 0.75
-                    }
-                ]
-            },
-            {
-                "id": 9,
-                "title": "Experimental Detection Proposals",
-                "description": "Proposes methods for experimental verification",
-                "questions": [
-                    {
-                        "question": "Design a theoretical experiment that could detect the coherence windows predicted by our logarithmic gravitational model. What observational signatures would be definitive?",
-                        "expected_topics": ["detection methodology", "observational signatures", "equipment requirements", "signal characteristics"],
-                        "complexity": 0.8
-                    },
-                    {
-                        "question": "What existing astronomical data might already contain evidence of this phenomenon? How could it be distinguished from conventional gravitational lensing?",
-                        "expected_topics": ["existing data sources", "signature identification", "differentiation from standard lensing", "retroactive analysis methods"],
-                        "complexity": 0.75
-                    }
-                ]
-            },
-            {
-                "id": 10,
-                "title": "Quantum Coherence Implications",
-                "description": "Examines quantum aspects of the coherence model",
-                "questions": [
-                    {
-                        "question": "How might quantum effects modify the classical predictions of our logarithmic model, particularly at the central pivot point?",
-                        "expected_topics": ["quantum modifications", "central pivot quantum effects", "coherence preservation", "quantum tunneling implications"],
-                        "complexity": 0.9
-                    },
-                    {
-                        "question": "Explore the relationship between quantum entanglement and the deterministic central axis flip in our model. Could information be preserved through entanglement?",
-                        "expected_topics": ["quantum entanglement", "information preservation", "deterministic quantum processes", "entanglement across horizons"],
-                        "complexity": 0.95
-                    }
-                ]
-            },
-            {
-                "id": 11,
-                "title": "Mathematical Model Validation",
-                "description": "Validates the mathematical framework with simulations",
-                "questions": [
-                    {
-                        "question": "Describe the key validation metrics for our logarithmic gravitational model and how simulation results support the theoretical predictions.",
-                        "expected_topics": ["validation metrics", "simulation correspondence", "predictive accuracy", "parameter sensitivity analysis"],
-                        "complexity": 0.75
-                    },
-                    {
-                        "question": "What are the specific mathematical tests that validate the central axis straight-trajectory model against conventional black hole theories?",
-                        "expected_topics": ["comparative testing methodology", "distinguishing predictions", "mathematical uniqueness", "error analysis"],
-                        "complexity": 0.85
-                    }
-                ]
-            },
-            {
-                "id": 12,
-                "title": "Cosmological Implications",
-                "description": "Explores broader implications for cosmology",
-                "questions": [
-                    {
-                        "question": "If our logarithmic gravitational model is correct, what implications would it have for our understanding of black holes throughout the universe? How might it change our cosmological models?",
-                        "expected_topics": ["cosmological implications", "black hole population effects", "universe evolution impact", "observational astronomy changes"],
-                        "complexity": 0.85
-                    },
-                    {
-                        "question": "How does our model relate to other alternative theories of gravity? Where does it fit within the spectrum of gravitational theories?",
-                        "expected_topics": ["comparative theory analysis", "theoretical positioning", "unique contributions", "integration possibilities"],
-                        "complexity": 0.9
-                    }
-                ]
-            }
-        ]
-    }
-    
-    return training_data
+    return TRAINING_DATA
 
 def get_question_prompt(iteration, question_data):
     """Generate a detailed prompt for the AI model"""
-    
-    system_prompt = f"""You are an expert in advanced physics with specialized knowledge in general relativity, quantum mechanics, 
-    and particularly in logarithmic gravitational resonance theory. You are trained in understanding how light propagates along 
-    null geodesics in curved spacetime and the unique properties of massless particles near black holes.
-    
-    Key framework principles to include in your reasoning:
-    1. Light follows null geodesics in curved spacetime rather than falling like massive particles
-    2. For black holes, light that reaches the central axis experiences a deterministic "flip" (similar to tennis racket theorem)
-    3. The exit trajectory is nearly straight, creating extremely narrow coherence windows
-    4. These windows become exponentially narrower with increased black hole mass
-    5. The phenomenon creates consistent mandala-like patterns through deterministic central axis dynamics
-    6. The probability of an observer detecting light follows logarithmic relationships with mass
-    
-    You will provide a comprehensive, mathematically precise answer that:
-    - Covers all aspects of the question thoroughly
-    - Includes rigorous mathematical derivations where appropriate
-    - Connects to established physical principles while extending the framework
-    - Provides clear physical interpretations of mathematical relationships
-    - Distinguishes this model from conventional gravitational theories where relevant
-    
-    Answer the following question about {iteration['title']} (Complexity: {question_data['complexity']*10}/10):
-    """
-    
-    return {
-        "system": system_prompt,
-        "user": question_data['question']
-    }
+    prompt = f"""You are an expert physicist specializing in gravitational theory and black hole dynamics. 
+You're analyzing our novel logarithmic gravitational resonance theory, which proposes:
+
+1) Light (and other massless particles) doesn't "fall" into black holes in the conventional sense
+2) Instead, they follow vacuum mechanics (null geodesics) that curve logarithmically
+3) When reaching the central axis, trajectories flip in a manner similar to the tennis racket theorem
+4) This creates mandala-like patterns where light that spirals inward will then follow a path back outward
+5) This creates very narrow "coherence windows" where light can maintain coherence and potentially be observed
+6) The observer positioning probability model quantifies why this is extremely difficult to detect
+
+Training Iteration: {iteration["name"]}
+
+Question: {question_data["question"]}
+
+Provide a detailed, scientifically rigorous response that demonstrates deep understanding of our theoretical framework.
+Reference relevant mathematical concepts, physical principles, and the unique aspects of our logarithmic gravitational model.
+"""
+    return prompt
 
 def evaluate_response(prompt, response, question_data):
     """Evaluate AI response against expected topics and metrics"""
-    
-    # Initialize scores
-    scores = {metric: 0.0 for metric in EVALUATION_METRICS}
-    topic_coverage = []
+    expected_topics = question_data["expected_topics"]
     
     # Check for expected topics
-    for topic in question_data['expected_topics']:
+    topic_scores = {}
+    topic_coverage = 0
+    for topic in expected_topics:
         if topic.lower() in response.lower():
-            topic_coverage.append(1.0)
+            topic_scores[topic] = 1.0
+            topic_coverage += 1
         else:
-            # Check for partial matches or synonyms
-            potential_matches = [
-                term.lower() for term in response.split() 
-                if any(t in term.lower() for t in topic.split())
-            ]
-            if potential_matches:
-                topic_coverage.append(0.5)
-            else:
-                topic_coverage.append(0.0)
+            # Check for partial matches
+            match_score = 0
+            topic_words = topic.lower().split()
+            for word in topic_words:
+                if len(word) > 3 and word in response.lower():  # Only count meaningful words
+                    match_score += 0.5 / len(topic_words)
+            topic_scores[topic] = min(1.0, match_score)
+            topic_coverage += topic_scores[topic]
     
-    # Calculate scores based on complexity and content
-    complexity_factor = question_data['complexity']
-    response_length_factor = min(1.0, len(response.split()) / 500)
+    # Calculate coverage percentage
+    coverage_pct = (topic_coverage / len(expected_topics)) * 100
     
-    # Calculate specific metric scores
-    if "mathematical" in question_data['question'].lower():
-        scores["mathematical_accuracy"] = 0.7 + (sum(topic_coverage) / len(topic_coverage)) * 0.3
+    # Evaluate mathematical accuracy, theoretical coherence, and physical model consistency
+    # These would ideally use more sophisticated NLP but we'll use simple heuristics for now
     
-    if "theoretical" in question_data['question'].lower() or "concept" in question_data['question'].lower():
-        scores["theoretical_understanding"] = 0.6 + (sum(topic_coverage) / len(topic_coverage)) * 0.4
+    # Math accuracy (look for equations, mathematical terms, etc.)
+    math_terms = ["equation", "formula", "calculation", "mathematical", "numerically", 
+                 "computation", "function", "variable", "parameter", "coefficient",
+                 "logarithmic", "exponential", "differential", "integration", "derivative"]
+    math_score = 0
+    for term in math_terms:
+        if term in response.lower():
+            math_score += 0.1  # 10% for each term found, max 100%
+    math_score = min(1.0, math_score)
     
-    if "geodesic" in question_data['question'].lower() or "path" in question_data['question'].lower():
-        scores["geodesic_mechanics_comprehension"] = 0.65 + (sum(topic_coverage) / len(topic_coverage)) * 0.35
+    # Theoretical coherence
+    theory_coherence = 0.5 + (coverage_pct / 200)  # Baseline 0.5, max 1.0
     
-    if "black hole" in question_data['question'].lower():
-        scores["black_hole_dynamics_comprehension"] = 0.7 + (sum(topic_coverage) / len(topic_coverage)) * 0.3
+    # Physical model consistency - check for physics terms
+    physics_terms = ["physics", "physical", "gravity", "gravitational", "mass", "energy",
+                    "trajectory", "path", "geodesic", "spacetime", "relativity",
+                    "quantum", "particle", "wave", "field", "force", "momentum"]
+    physics_score = 0
+    for term in physics_terms:
+        if term in response.lower():
+            physics_score += 0.0625  # 6.25% for each term found, max 100%
+    physics_score = min(1.0, physics_score)
     
-    if "observer" in question_data['question'].lower() or "detect" in question_data['question'].lower():
-        scores["observer_model_accuracy"] = 0.65 + (sum(topic_coverage) / len(topic_coverage)) * 0.35
+    # Comprehensiveness (length-based heuristic)
+    min_length = 300
+    ideal_length = 800
+    response_length = len(response)
+    if response_length < min_length:
+        comprehensive_score = response_length / min_length * 0.5  # Max 50% if below minimum
+    else:
+        comprehensive_score = min(1.0, 0.5 + 0.5 * min(1.0, (response_length / ideal_length)))
     
-    if "predict" in question_data['question'].lower() or "experiment" in question_data['question'].lower():
-        scores["predictive_capability"] = 0.6 + (sum(topic_coverage) / len(topic_coverage)) * 0.4
+    # Weighted total score
+    total_score = (
+        0.4 * (topic_coverage / len(expected_topics)) +  # 40% topic coverage
+        0.2 * math_score +                              # 20% math accuracy
+        0.2 * theory_coherence +                        # 20% theory coherence
+        0.1 * physics_score +                           # 10% physics consistency
+        0.1 * comprehensive_score                       # 10% comprehensiveness
+    )
     
-    if "consistent" in question_data['question'].lower() or "integrate" in question_data['question'].lower():
-        scores["consistency_with_tensor_framework"] = 0.75 + (sum(topic_coverage) / len(topic_coverage)) * 0.25
+    # Determine pass/fail (70% threshold)
+    passed = total_score >= 0.7
     
-    # Set default value for any metrics not specifically addressed
-    for metric in scores:
-        if scores[metric] == 0.0:
-            scores[metric] = 0.5 + (sum(topic_coverage) / len(topic_coverage)) * 0.3 + complexity_factor * 0.1 + response_length_factor * 0.1
-    
-    # Calculate physical model coherence based on consistency across all metrics
-    variance = np.std(list(scores.values()))
-    scores["physical_model_coherence"] = 1.0 - min(1.0, variance * 2)
-    
-    # Apply complexity and response length factors
-    for metric in scores:
-        scores[metric] = scores[metric] * complexity_factor * (0.8 + response_length_factor * 0.2)
-        # Cap at 1.0
-        scores[metric] = min(1.0, scores[metric])
-    
-    # Results
-    result = {
-        "scores": scores,
-        "topic_coverage": {
-            "expected": question_data['expected_topics'],
-            "coverage": topic_coverage,
-            "average": sum(topic_coverage) / len(topic_coverage)
-        },
-        "passed": sum(topic_coverage) / len(topic_coverage) >= 0.7
+    return {
+        "prompt": prompt,
+        "response": response,
+        "expected_topics": expected_topics,
+        "topic_scores": topic_scores,
+        "topic_coverage_pct": coverage_pct,
+        "mathematical_score": math_score,
+        "theoretical_coherence": theory_coherence,
+        "physics_consistency": physics_score,
+        "comprehensive_score": comprehensive_score,
+        "total_score": total_score,
+        "passed": passed
     }
-    
-    return result
 
 def call_openai_api(prompt, max_tokens=2500):
     """Call the OpenAI API with the given prompt"""
     try:
-        openai_client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
+        api_key = os.environ.get("OPENAI_API_KEY")
+        if not api_key:
+            st.error("OpenAI API key not found in environment variables")
+            return None
         
-        response = openai_client.chat.completions.create(
-            model=MODEL_PREFERENCES["openai"],
-            messages=[
-                {"role": "system", "content": prompt["system"]},
-                {"role": "user", "content": prompt["user"]}
-            ],
-            max_tokens=max_tokens,
-            temperature=0.3
+        # the newest OpenAI model is "gpt-4o" which was released May 13, 2024
+        # do not change this unless explicitly requested by the user
+        client = OpenAI(api_key=api_key)
+        response = client.chat.completions.create(
+            model="gpt-4o",
+            messages=[{"role": "user", "content": prompt}],
+            max_tokens=max_tokens
         )
-        
         return response.choices[0].message.content
     except Exception as e:
-        print(f"Error calling OpenAI API: {e}")
-        traceback.print_exc()
-        return f"Error: {str(e)}"
+        st.error(f"Error calling OpenAI API: {e}")
+        return None
 
 def call_anthropic_api(prompt, max_tokens=2500):
     """Call the Anthropic API with the given prompt"""
     try:
-        anthropic_client = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
+        api_key = os.environ.get("ANTHROPIC_API_KEY")
+        if not api_key:
+            st.error("Anthropic API key not found in environment variables")
+            return None
         
-        response = anthropic_client.messages.create(
-            model=MODEL_PREFERENCES["anthropic"],
+        # the newest Anthropic model is "claude-3-5-sonnet-20241022" which was released October 22, 2024
+        client = anthropic.Anthropic(api_key=api_key)
+        response = client.messages.create(
+            model="claude-3-5-sonnet-20241022",
             max_tokens=max_tokens,
-            temperature=0.3,
-            system=prompt["system"],
-            messages=[
-                {"role": "user", "content": prompt["user"]}
-            ]
+            messages=[{"role": "user", "content": prompt}]
         )
-        
         return response.content[0].text
     except Exception as e:
-        print(f"Error calling Anthropic API: {e}")
-        traceback.print_exc()
-        return f"Error: {str(e)}"
+        st.error(f"Error calling Anthropic API: {e}")
+        return None
 
 def call_xai_api(prompt, max_tokens=2500):
     """Call the xAI Grok API with the given prompt"""
     try:
-        # Use OpenAI client with xAI base URL
-        xai_client = OpenAI(
-            base_url="https://api.x.ai/v1",
-            api_key=os.environ.get("XAI_API_KEY")
-        )
+        api_key = os.environ.get("XAI_API_KEY")
+        if not api_key:
+            st.error("xAI API key not found in environment variables")
+            return None
         
-        response = xai_client.chat.completions.create(
-            model=MODEL_PREFERENCES["xai"],
-            messages=[
-                {"role": "system", "content": prompt["system"]},
-                {"role": "user", "content": prompt["user"]}
-            ],
-            max_tokens=max_tokens,
-            temperature=0.3
+        # Using OpenAI's format but with xAI's endpoint and models
+        client = OpenAI(base_url="https://api.x.ai/v1", api_key=api_key)
+        response = client.chat.completions.create(
+            model="grok-2-1212",  # Using Grok-2 model
+            messages=[{"role": "user", "content": prompt}],
+            max_tokens=max_tokens
         )
-        
         return response.choices[0].message.content
     except Exception as e:
-        print(f"Error calling xAI API: {e}")
-        traceback.print_exc()
-        return f"Error: {str(e)}"
+        st.error(f"Error calling xAI Grok API: {e}")
+        return None
 
 def auto_train_logarithmic_gravity():
     """
@@ -442,111 +526,97 @@ def auto_train_logarithmic_gravity():
     Returns:
         List of training results for each iteration
     """
-    try:
-        # Check for valid API keys
-        if not os.environ.get("XAI_API_KEY") and not os.environ.get("OPENAI_API_KEY") and not os.environ.get("ANTHROPIC_API_KEY"):
-            st.error("No valid API keys found in environment variables. Please set one of: XAI_API_KEY, OPENAI_API_KEY, or ANTHROPIC_API_KEY")
-            return None
-        
-        # Load training data
-        training_data = load_training_data()
-        
-        # Initialize results
-        results = []
-        
-        # Set up progress tracking
-        progress_placeholder = st.empty()
-        iteration_container = st.empty()
-        
-        # Loop through iterations
-        for i, iteration in enumerate(training_data["iterations"]):
-            # Update progress
-            progress = (i / len(training_data["iterations"]))
-            progress_placeholder.progress(progress)
-            
-            # Handle this iteration
-            with iteration_container.container():
-                st.subheader(f"Iteration {iteration['id']}: {iteration['title']}")
-                st.write(iteration['description'])
-                
-                # Initialize iteration results
-                iteration_result = {
-                    "id": iteration['id'],
-                    "title": iteration['title'],
-                    "questions": [],
-                    "metrics": {metric: 0.0 for metric in EVALUATION_METRICS},
-                    "topics_coverage_avg": 0.0
-                }
-                
-                # Process each question in this iteration
-                for j, question in enumerate(iteration['questions']):
-                    st.write(f"Question {j+1}: {question['question'][:100]}...")
-                    
-                    # Generate prompt for this question
-                    prompt = get_question_prompt(iteration, question)
-                    
-                    # Select which API to use (prioritize xAI/Grok, fallback to OpenAI, then Anthropic)
-                    api_response = None
-                    api_used = None
-                    
-                    if os.environ.get("XAI_API_KEY"):
-                        api_response = call_xai_api(prompt)
-                        api_used = "XAI Grok"
-                    elif os.environ.get("OPENAI_API_KEY"):
-                        api_response = call_openai_api(prompt)
-                        api_used = "OpenAI"
-                    elif os.environ.get("ANTHROPIC_API_KEY"):
-                        api_response = call_anthropic_api(prompt)
-                        api_used = "Anthropic"
-                    
-                    if api_response and not api_response.startswith("Error:"):
-                        # Evaluate the response
-                        evaluation = evaluate_response(prompt, api_response, question)
-                        
-                        # Store results for this question
-                        question_result = {
-                            "question": question['question'],
-                            "response": api_response,
-                            "api_used": api_used,
-                            "evaluation": evaluation,
-                            "passed": evaluation["passed"]
-                        }
-                        
-                        iteration_result["questions"].append(question_result)
-                        
-                        # Update iteration metrics based on this question
-                        for metric in EVALUATION_METRICS:
-                            iteration_result["metrics"][metric] += evaluation["scores"][metric] / len(iteration['questions'])
-                        
-                        # Update topic coverage
-                        iteration_result["topics_coverage_avg"] += evaluation["topic_coverage"]["average"] / len(iteration['questions'])
-                        
-                        # Show evaluation summary
-                        st.write(f"Response using {api_used} ({len(api_response.split())} words)")
-                        st.write(f"Topic coverage: {evaluation['topic_coverage']['average']:.2f} - Passed: {evaluation['passed']}")
-                    else:
-                        st.error(f"Failed to get valid response from AI API: {api_response}")
-                
-                # Add iteration results to overall results
-                results.append(iteration_result)
-                
-                # Show iteration summary
-                st.write("---")
-                st.write(f"Iteration {iteration['id']} complete")
-                st.write(f"Average topic coverage: {iteration_result['topics_coverage_avg']:.2f}")
-                for metric in EVALUATION_METRICS:
-                    st.write(f"{metric}: {iteration_result['metrics'][metric]:.2f}")
-        
-        # Complete progress
-        progress_placeholder.progress(1.0)
-        
-        # Return all results
-        return results
+    # Load training data
+    training_data = load_training_data()
+    iterations = training_data["iterations"]
     
-    except Exception as e:
-        st.error(f"Error during logarithmic gravitational resonance training: {e}")
-        traceback.print_exc()
-        return None
+    all_results = []
+    
+    # Process each iteration
+    for iteration in iterations:
+        iteration_results = []
+        iteration_name = iteration["name"]
+        
+        st.write(f"Processing iteration: {iteration_name}")
+        
+        # Process each question in the iteration
+        for question_data in iteration["questions"]:
+            question = question_data["question"]
+            st.write(f"Question: {question[:50]}...")
+            
+            # Generate prompt
+            prompt = get_question_prompt(iteration, question_data)
+            
+            # Try different APIs in order of preference
+            response = None
+            api_used = None
+            
+            # First try xAI Grok API
+            if os.environ.get("XAI_API_KEY"):
+                response = call_xai_api(prompt)
+                if response:
+                    api_used = "xAI/Grok"
+            
+            # Fall back to OpenAI if needed
+            if not response and os.environ.get("OPENAI_API_KEY"):
+                response = call_openai_api(prompt)
+                if response:
+                    api_used = "OpenAI"
+            
+            # Fall back to Anthropic as last resort
+            if not response and os.environ.get("ANTHROPIC_API_KEY"):
+                response = call_anthropic_api(prompt)
+                if response:
+                    api_used = "Anthropic"
+            
+            if not response:
+                st.error("All APIs failed. Please check your API keys.")
+                continue
+            
+            # Evaluate the response
+            evaluation = evaluate_response(prompt, response, question_data)
+            evaluation["api_used"] = api_used
+            evaluation["question"] = question
+            
+            # Show result
+            if evaluation["passed"]:
+                st.success(f"Question passed with score: {evaluation['total_score']:.2f}")
+            else:
+                st.error(f"Question failed with score: {evaluation['total_score']:.2f}")
+            
+            st.write(f"Topic coverage: {evaluation['topic_coverage_pct']:.1f}%")
+            
+            # Add to results
+            iteration_results.append(evaluation)
+            
+            # Small delay to avoid rate limiting
+            time.sleep(1)
+        
+        # Aggregate metrics for the iteration
+        if iteration_results:
+            total_score_avg = sum(r["total_score"] for r in iteration_results) / len(iteration_results)
+            topic_coverage_avg = sum(r["topic_coverage_pct"] for r in iteration_results) / len(iteration_results)
+            math_score_avg = sum(r["mathematical_score"] for r in iteration_results) / len(iteration_results)
+            theoretical_avg = sum(r["theoretical_coherence"] for r in iteration_results) / len(iteration_results)
+            physics_avg = sum(r["physics_consistency"] for r in iteration_results) / len(iteration_results)
+            comprehensive_avg = sum(r["comprehensive_score"] for r in iteration_results) / len(iteration_results)
+            
+            iteration_summary = {
+                "name": iteration_name,
+                "questions": iteration_results,
+                "total_score_avg": total_score_avg,
+                "topic_coverage_avg": topic_coverage_avg,
+                "mathematical_score_avg": math_score_avg,
+                "theoretical_coherence_avg": theoretical_avg,
+                "physics_consistency_avg": physics_avg,
+                "comprehensive_score_avg": comprehensive_avg,
+                "passed": total_score_avg >= 0.7,
+                "timestamp": datetime.now().isoformat()
+            }
+            
+            all_results.append(iteration_summary)
+    
+    return all_results
 
 def run_logarithmic_gravity_training():
     """
@@ -555,185 +625,137 @@ def run_logarithmic_gravity_training():
     Returns:
         bool: Whether the training completed successfully
     """
-    st.write("# Logarithmic Gravitational Resonance Theory Training")
-    st.write("""
-    This training module focuses on the novel principles of our logarithmic gravitational
-    resonance theory, which proposes a unique understanding of how light (being massless)
-    follows vacuum mechanics along logarithmically curved geodesics near black holes.
-    
-    The training covers theoretical foundations, mathematical validation, and experimental
-    predictions of our model that describes the central axis straight-trajectory mechanism
-    and coherence window formation.
-    """)
+    st.write("Starting logarithmic gravitational resonance training...")
     
     # Check for API keys
-    api_status = []
+    api_keys_available = []
     if os.environ.get("XAI_API_KEY"):
-        api_status.append("✓ xAI/Grok API key available (primary)")
-    else:
-        api_status.append("✗ xAI/Grok API key not found")
-    
+        api_keys_available.append("xAI/Grok API")
     if os.environ.get("OPENAI_API_KEY"):
-        api_status.append("✓ OpenAI API key available (fallback 1)")
-    else:
-        api_status.append("✗ OpenAI API key not found")
-    
+        api_keys_available.append("OpenAI API")
     if os.environ.get("ANTHROPIC_API_KEY"):
-        api_status.append("✓ Anthropic API key available (fallback 2)")
-    else:
-        api_status.append("✗ Anthropic API key not found")
+        api_keys_available.append("Anthropic API")
     
-    # Display API status
-    st.sidebar.subheader("API Status")
-    for status in api_status:
-        st.sidebar.write(status)
+    if not api_keys_available:
+        st.error("No API keys found. Please provide at least one of: XAI_API_KEY, OPENAI_API_KEY, or ANTHROPIC_API_KEY")
+        return False
     
-    if not any([os.environ.get("XAI_API_KEY"), os.environ.get("OPENAI_API_KEY"), os.environ.get("ANTHROPIC_API_KEY")]):
-        st.error("No API keys found. Please set at least one API key.")
-        st.stop()
+    st.write(f"Using available APIs: {', '.join(api_keys_available)}")
     
-    # Run training or load previous results
-    cache_file = "logarithmic_gravity_training_results.json"
+    # Create a progress bar
+    progress_bar = st.progress(0)
     
-    if os.path.exists(cache_file):
-        st.info("Previous training results found. You can load them or run a fresh training session.")
+    try:
+        # Run the training
+        results = auto_train_logarithmic_gravity()
         
-        col1, col2 = st.columns(2)
-        with col1:
-            if st.button("Load Previous Results"):
-                with open(cache_file, 'r') as f:
-                    results = json.load(f)
-                st.success("Previous training results loaded successfully")
-                display_training_results(results)
-                return True
-                
-        with col2:
-            if st.button("Run Fresh Training"):
-                with st.spinner("Running logarithmic gravitational resonance training..."):
-                    results = auto_train_logarithmic_gravity()
-                    
-                    if results:
-                        # Save results to cache
-                        with open(cache_file, 'w') as f:
-                            json.dump(results, f)
-                        
-                        st.success("Training completed successfully")
-                        display_training_results(results)
-                        return True
-                    else:
-                        st.error("Training failed. Check the error messages above.")
-                        return False
-    else:
-        if st.button("Start Logarithmic Gravity Training"):
-            with st.spinner("Running logarithmic gravitational resonance training..."):
-                results = auto_train_logarithmic_gravity()
-                
-                if results:
-                    # Save results to cache
-                    with open(cache_file, 'w') as f:
-                        json.dump(results, f)
-                    
-                    st.success("Training completed successfully")
-                    display_training_results(results)
-                    return True
-                else:
-                    st.error("Training failed. Check the error messages above.")
-                    return False
+        if not results:
+            st.error("Training failed - no results returned")
+            return False
+        
+        # Save results to file
+        try:
+            with open('logarithmic_gravity_training_results.json', 'w') as f:
+                json.dump(results, f, indent=2)
+            st.success("Training results saved to logarithmic_gravity_training_results.json")
+        except Exception as e:
+            st.warning(f"Could not save results to file: {e}")
+        
+        # Display results
+        display_training_results(results)
+        
+        return True
     
-    return False
+    except Exception as e:
+        st.error(f"Error during logarithmic gravitational resonance training: {e}")
+        return False
+    finally:
+        # Ensure progress bar completion
+        progress_bar.progress(1.0)
 
 def display_training_results(results):
     """Display the results of the training session"""
+    if not results:
+        st.warning("No training results to display")
+        return
     
-    st.header("Training Results Summary")
+    # Calculate overall metrics
+    total_iterations = len(results)
+    passed_iterations = sum(1 for r in results if r.get("passed", False))
     
-    # Calculate aggregate metrics
-    total_questions = sum(len(r["questions"]) for r in results)
-    passed_questions = sum(sum(1 for q in r["questions"] if q["passed"]) for r in results)
-    pass_rate = passed_questions / total_questions if total_questions > 0 else 0
+    # Calculate averages
+    avg_total_score = sum(r.get("total_score_avg", 0) for r in results) / total_iterations if total_iterations else 0
+    avg_topic_coverage = sum(r.get("topic_coverage_avg", 0) for r in results) / total_iterations if total_iterations else 0
+    avg_math_score = sum(r.get("mathematical_score_avg", 0) for r in results) / total_iterations if total_iterations else 0
+    avg_theoretical = sum(r.get("theoretical_coherence_avg", 0) for r in results) / total_iterations if total_iterations else 0
+    avg_physics = sum(r.get("physics_consistency_avg", 0) for r in results) / total_iterations if total_iterations else 0
     
-    # Average metrics across all iterations
-    avg_metrics = {metric: sum(r["metrics"][metric] for r in results) / len(results) for metric in EVALUATION_METRICS}
-    avg_topic_coverage = sum(r["topics_coverage_avg"] for r in results) / len(results)
+    # Display summary
+    st.subheader("Training Summary")
     
-    # Display summary statistics
     col1, col2 = st.columns(2)
-    
     with col1:
-        st.subheader("Overall Performance")
-        st.metric("Total Iterations", len(results))
-        st.metric("Total Questions", total_questions)
-        st.metric("Questions Passed", f"{passed_questions}/{total_questions} ({pass_rate:.1%})")
-        st.metric("Topic Coverage", f"{avg_topic_coverage:.2f}")
+        st.metric("Total Iterations", total_iterations)
+        st.metric("Passed Iterations", f"{passed_iterations}/{total_iterations}")
+        st.metric("Overall Score", f"{avg_total_score:.2f}")
     
     with col2:
-        st.subheader("Metrics")
-        for metric in EVALUATION_METRICS:
-            formatted_metric = " ".join(word.capitalize() for word in metric.split("_"))
-            st.metric(formatted_metric, f"{avg_metrics[metric]:.2f}")
+        st.metric("Topic Coverage", f"{avg_topic_coverage:.1f}%")
+        st.metric("Mathematical Accuracy", f"{avg_math_score:.2f}")
+        st.metric("Physical Model Consistency", f"{avg_physics:.2f}")
     
-    # Create metric chart
-    st.subheader("Training Metrics Performance")
-    metrics_df = pd.DataFrame(avg_metrics.items(), columns=["Metric", "Score"])
-    fig = px.bar(metrics_df, x="Metric", y="Score", color="Score", 
-                 color_continuous_scale="viridis", range_y=[0, 1])
-    fig.update_layout(height=400)
-    st.plotly_chart(fig)
+    # Create a visualization
+    st.subheader("Training Results Visualization")
     
-    # Show iteration progress
-    st.subheader("Performance by Iteration")
-    iteration_data = {
-        "Iteration": [r["title"] for r in results],
-        "Topic Coverage": [r["topics_coverage_avg"] for r in results]
-    }
-    for metric in EVALUATION_METRICS:
-        iteration_data[metric] = [r["metrics"][metric] for r in results]
+    # Prepare data for visualization
+    iteration_names = [r.get("name", f"Iteration {i+1}") for i, r in enumerate(results)]
+    total_scores = [r.get("total_score_avg", 0) for r in results]
+    topic_coverage = [r.get("topic_coverage_avg", 0)/100 for r in results]  # Convert to 0-1 scale
+    math_scores = [r.get("mathematical_score_avg", 0) for r in results]
+    physics_scores = [r.get("physics_consistency_avg", 0) for r in results]
     
-    iteration_df = pd.DataFrame(iteration_data)
+    # Create a DataFrame for plotting
+    data = pd.DataFrame({
+        "Iteration": iteration_names,
+        "Overall Score": total_scores,
+        "Topic Coverage": topic_coverage,
+        "Mathematical Accuracy": math_scores,
+        "Physical Consistency": physics_scores
+    })
     
-    # Plot the iteration performance
-    topic_fig = px.line(iteration_df, x="Iteration", y="Topic Coverage", markers=True)
-    topic_fig.update_layout(height=400)
-    st.plotly_chart(topic_fig)
+    # Display as a bar chart
+    st.bar_chart(data.set_index("Iteration"))
     
-    # Allow drilling down to specific iterations
-    st.subheader("Detailed Iteration Results")
-    selected_iteration = st.selectbox(
-        "Select an iteration to view details",
-        options=range(1, len(results) + 1),
-        format_func=lambda i: f"Iteration {i}: {results[i-1]['title']}"
-    )
+    # Detailed results for each iteration
+    st.subheader("Detailed Results by Iteration")
     
-    # Show details for selected iteration
-    iteration = results[selected_iteration - 1]
-    st.write(f"## {iteration['title']}")
-    
-    for i, question in enumerate(iteration["questions"]):
-        with st.expander(f"Question {i+1}: {question['question'][:100]}..."):
-            st.write("**Question:**")
-            st.write(question["question"])
+    for i, result in enumerate(results):
+        with st.expander(f"{i+1}. {result.get('name', 'Iteration')} - Score: {result.get('total_score_avg', 0):.2f}"):
+            st.write(f"**Topic Coverage:** {result.get('topic_coverage_avg', 0):.1f}%")
+            st.write(f"**Mathematical Score:** {result.get('mathematical_score_avg', 0):.2f}")
+            st.write(f"**Theoretical Coherence:** {result.get('theoretical_coherence_avg', 0):.2f}")
+            st.write(f"**Physics Consistency:** {result.get('physics_consistency_avg', 0):.2f}")
+            st.write(f"**Comprehensive Score:** {result.get('comprehensive_score_avg', 0):.2f}")
             
-            st.write("**Response:**")
-            st.write(question["response"])
-            
-            st.write("**Evaluation:**")
-            st.write(f"API Used: {question['api_used']}")
-            st.write(f"Passed: {question['passed']}")
-            st.write(f"Topic Coverage: {question['evaluation']['topic_coverage']['average']:.2f}")
-            
-            # Show topic coverage details
-            topic_data = []
-            for j, topic in enumerate(question['evaluation']['topic_coverage']['expected']):
-                topic_data.append({
-                    "Topic": topic,
-                    "Coverage": question['evaluation']['topic_coverage']['coverage'][j]
-                })
-            
-            topic_df = pd.DataFrame(topic_data)
-            st.write("Topic Coverage Details:")
-            st.dataframe(topic_df)
-            
-            # Show scores
-            st.write("Metric Scores:")
-            score_df = pd.DataFrame(question['evaluation']['scores'].items(), columns=["Metric", "Score"])
-            st.dataframe(score_df)
+            # Display questions and results
+            st.write("### Questions")
+            for j, question in enumerate(result.get("questions", [])):
+                with st.expander(f"Question {j+1}: {question.get('question', 'Unknown')[:80]}..."):
+                    st.write(f"**API Used:** {question.get('api_used', 'Unknown')}")
+                    st.write(f"**Score:** {question.get('total_score', 0):.2f}")
+                    st.write(f"**Topic Coverage:** {question.get('topic_coverage_pct', 0):.1f}%")
+                    
+                    # Display topic coverage
+                    st.write("**Topic Coverage Breakdown:**")
+                    topic_scores = question.get("topic_scores", {})
+                    for topic, score in topic_scores.items():
+                        st.write(f"- {topic}: {score:.1f}")
+                    
+                    # Show the response
+                    st.write("**AI Response:**")
+                    st.write(question.get("response", "No response available"))
+
+# If this module is run directly, run a test training session
+if __name__ == "__main__":
+    st.title("Logarithmic Gravitational Resonance Training")
+    run_logarithmic_gravity_training()

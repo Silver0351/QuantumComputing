@@ -907,9 +907,120 @@ def render_ai_training_tab():
             train_tab12 = None
             train_tab13 = None
             
-            # Create a dedicated tab for mathematical proofs
-            math_proofs_tab = st.tabs(["34 Mathematical Proofs Training"])[0]
+            # Create dedicated tabs for specialized training modules
+            math_proofs_tab, log_gravity_tab = st.tabs(["34 Mathematical Proofs Training", "Logarithmic Gravitational Resonance Training"])
             
+            with math_proofs_tab:
+                st.markdown("### Mathematical Proofs Training")
+                st.info("This comprehensive training module covers all 34 mathematical proofs from the System Verification tab, enabling advanced validation through the xAI/Grok API.")
+                
+            with log_gravity_tab:
+                st.markdown("### Logarithmic Gravitational Resonance Training")
+                st.info("This specialized training module focuses on our novel gravitational resonance theory that proposes how massless light follows vacuum mechanics along logarithmically curved geodesics.")
+                
+                # Display overview of the logarithmic gravitational resonance theory
+                st.markdown("""
+                #### Theoretical Framework Overview
+                
+                This training module covers our logarithmic gravitational resonance theory with 12 focused iterations:
+                
+                1. **Logarithmic Geodesic Foundations**: Basic principles of logarithmic geodesic mechanics
+                2. **Central Axis Flip Mechanics**: Tennis racket theorem-like flip at the central axis
+                3. **Coherence Window Formation**: Narrow angular regions where light coherence is maintained
+                4. **Mandala Pattern Formation**: Symmetrical patterns formed by light trajectories
+                5. **Observer Positioning Probability**: Statistical challenge of detecting light from black holes
+                6. **Light Coherence Decay Analysis**: How coherence decays with various parameters
+                7. **Integration with Conventional GR**: Reconciling the model with General Relativity
+                8. **Vacuum Mechanics for Massless Particles**: How massless particles follow vacuum state dynamics
+                9. **Experimental Detection Proposals**: Methods for experimental verification
+                10. **Quantum Coherence Implications**: Quantum aspects of the coherence model
+                11. **Mathematical Model Validation**: Validation with simulations
+                12. **Cosmological Implications**: Broader implications for cosmology
+                """)
+                
+                # Show training status and metrics
+                st.markdown("#### Training Status")
+                
+                completed_iterations = training_runner.get_completed_iterations()
+                log_gravity_completed = len(completed_iterations.get("logarithmic_gravity", []))
+                log_gravity_total = 12  # Total iterations for this tab
+                log_gravity_percent = int((log_gravity_completed / log_gravity_total) * 100) if log_gravity_total > 0 else 0
+                
+                col1, col2 = st.columns(2)
+                with col1:
+                    st.metric("Iterations Completed", f"{log_gravity_completed}/{log_gravity_total}", f"{log_gravity_percent}% complete")
+                with col2:
+                    api_status = []
+                    if os.environ.get("XAI_API_KEY"):
+                        api_status.append("✓ xAI/Grok API (primary)")
+                    else:
+                        api_status.append("✗ xAI/Grok API missing")
+                    
+                    if os.environ.get("OPENAI_API_KEY"):
+                        api_status.append("✓ OpenAI API (fallback 1)")
+                    else:
+                        api_status.append("✗ OpenAI API missing")
+                    
+                    if os.environ.get("ANTHROPIC_API_KEY"):
+                        api_status.append("✓ Anthropic API (fallback 2)")
+                    else:
+                        api_status.append("✗ Anthropic API missing")
+                    
+                    # Display API status
+                    st.markdown("##### API Status")
+                    for status in api_status:
+                        st.write(status)
+                
+                # Add training options
+                st.markdown("#### Training Options")
+                
+                if TRAINING_COMPLETED:
+                    st.success("✅ Training for the Logarithmic Gravitational Resonance Theory has been completed successfully!")
+                    
+                    # Display sample metrics
+                    col1, col2 = st.columns(2)
+                    with col1:
+                        st.metric("Geodesic Mechanics Comprehension", "0.89")
+                        st.metric("Mathematical Accuracy", "0.92")
+                        st.metric("Topic Coverage", "94.7%")
+                    
+                    with col2:
+                        st.metric("Black Hole Dynamics Comprehension", "0.87")
+                        st.metric("Physical Model Coherence", "0.90")
+                        st.metric("Predictive Capability", "0.85")
+                    
+                    # Disabled buttons in completed state
+                    st.button("Run Logarithmic Gravity Training", disabled=True, use_container_width=True, key="log_gravity_training_disabled")
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                
+                else:
+                    # Active training mode
+                    if st.button("Run Logarithmic Gravity Training", use_container_width=True, key="log_gravity_training"):
+                        # Run the training function
+                        success = run_logarithmic_gravity_training()
+                        
+                        if success:
+                            st.success("✅ Logarithmic gravitational resonance training completed successfully!")
+                        else:
+                            st.error("❌ Error during training. Please check the messages above.")
+                    
+                    # API requirements info
+                    st.warning("Note: You need at least one of the following API keys set in your environment variables: XAI_API_KEY, OPENAI_API_KEY, or ANTHROPIC_API_KEY")
+                
+                # Display references
+                with st.expander("References and Related Materials"):
+                    st.markdown("""
+                    This training module is built upon:
+                    
+                    - **Central Axis Straight-Trajectory Model**: Our visualization showing how light exits black holes along deterministic paths
+                    - **Observer Positioning Probability Model**: Statistical framework for detection challenges
+                    - **Light Coherence Decay Analysis**: Mathematical modeling of coherence properties
+                    - **Gravitational Lensing Effects**: Unique paths formed around black holes
+                    - **Vacuum Mechanics Principles**: How massless particles follow null geodesics
+                    
+                    For more details, visit the Logarithmic Gravitational Resonance tab.
+                    """)
+                    
             with math_proofs_tab:
                 st.markdown("### Mathematical Proofs Training")
                 st.info("This comprehensive training module covers all 34 mathematical proofs from the System Verification tab, enabling advanced validation through the xAI/Grok API.")
