@@ -2136,12 +2136,259 @@ def render_digital_root_functions_section(harmonic_rep, modulation_ops):
                 width=800
             )
             
+            # Run the voltage-controlled oscillator simulation if selected
+            elif simulation_type == "Voltage-Controlled Symmetry Oscillator":
+                # Create a simulation of voltage-controlled symmetry breaking and energy release
+                # Parameters for voltage cycles
+                num_frames = 40
+                voltage_cycle = np.sin(np.linspace(0, 2*np.pi, num_frames)) * 0.9 + 0.1  # Voltage varies from 0.1 to 1.0
+                energy_state = np.zeros(num_frames)
+                symmetry_measure = np.ones(num_frames)
+                energy_release = np.zeros(num_frames)
+                
+                # Calculate energy states and symmetry measures for each frame
+                for i in range(1, num_frames):
+                    curr_voltage = voltage_cycle[i]
+                    
+                    # Symmetry breaks as voltage increases (inverse relationship)
+                    symmetry_measure[i] = max(0.05, 1.0 - curr_voltage)
+                    
+                    # Energy state depends on previous state and current symmetry
+                    if symmetry_measure[i] < symmetry_measure[i-1]:
+                        # Symmetry is decreasing (voltage increasing) - energy is released
+                        energy_release[i] = (symmetry_measure[i-1] - symmetry_measure[i]) * 1.5
+                        energy_state[i] = max(0, energy_state[i-1] - energy_release[i])
+                    else:
+                        # Symmetry is increasing (voltage decreasing) - energy is locked again
+                        energy_release[i] = 0
+                        energy_state[i] = min(1.0, energy_state[i-1] + 0.05)  # Slow energy build-up
+                
+                # Create animation frames
+                frames = []
+                for i in range(num_frames):
+                    # Calculate visual elements for the current frame
+                    curr_voltage = voltage_cycle[i]
+                    curr_symmetry = symmetry_measure[i]
+                    curr_energy = energy_state[i]
+                    curr_release = energy_release[i]
+                    
+                    # Visual indicators for the animation
+                    symmetry_radius = 0.2 + curr_symmetry * 0.3
+                    energy_radius = 0.1 + curr_energy * 0.2
+                    release_radius = curr_release * 2.0
+                    
+                    # Create the frame data - visualizing the boson, symmetry, energy and release
+                    frame_data = [
+                        # Background grid showing the voltage field
+                        go.Heatmap(
+                            z=np.ones_like(X) * curr_voltage,
+                            colorscale="Inferno",
+                            showscale=(i==0),
+                            colorbar=dict(title="Applied<br>Voltage"),
+                            zmin=0,
+                            zmax=1
+                        ),
+                        
+                        # Symmetry envelope - decreases with voltage
+                        go.Scatter(
+                            x=[np.cos(theta) * symmetry_radius for theta in np.linspace(0, 2*np.pi, 50)],
+                            y=[np.sin(theta) * symmetry_radius for theta in np.linspace(0, 2*np.pi, 50)],
+                            fill="toself",
+                            fillcolor="rgba(173, 216, 230, 0.5)",
+                            line=dict(color="rgba(70, 130, 180, 0.8)", width=2),
+                            name="Symmetry Envelope",
+                            showlegend=(i==0)
+                        ),
+                        
+                        # Energy state - inner circle representing locked energy
+                        go.Scatter(
+                            x=[np.cos(theta) * energy_radius for theta in np.linspace(0, 2*np.pi, 50)],
+                            y=[np.sin(theta) * energy_radius for theta in np.linspace(0, 2*np.pi, 50)],
+                            fill="toself",
+                            fillcolor="rgba(255, 215, 0, 0.7)",
+                            line=dict(color="rgba(218, 165, 32, 0.9)", width=2),
+                            name="Locked Energy",
+                            showlegend=(i==0)
+                        )
+                    ]
+                    
+                    # Add energy release visualization if energy is being released
+                    if curr_release > 0.05:
+                        frame_data.append(
+                            go.Scatter(
+                                x=[np.cos(theta) * (symmetry_radius + release_radius * np.random.random()) 
+                                   for theta in np.linspace(0, 2*np.pi, 20)],
+                                y=[np.sin(theta) * (symmetry_radius + release_radius * np.random.random()) 
+                                   for theta in np.linspace(0, 2*np.pi, 20)],
+                                mode="markers",
+                                marker=dict(
+                                    color="rgba(255, 69, 0, 0.8)",
+                                    size=8 + curr_release * 40,
+                                    symbol="circle",
+                                    line=dict(width=1, color="rgba(255, 0, 0, 0.6)")
+                                ),
+                                name="Energy Release",
+                                showlegend=(i==0 and curr_release > 0.05)
+                            )
+                        )
+                    
+                    # Add current voltage indicator
+                    frame_data.append(
+                        go.Scatter(
+                            x=[-1.5],
+                            y=[-1.5],
+                            mode="text",
+                            text=f"Voltage: {curr_voltage:.2f}<br>Symmetry: {curr_symmetry:.2f}<br>Energy State: {curr_energy:.2f}",
+                            textposition="bottom right",
+                            textfont=dict(size=14, color="white"),
+                            showlegend=False
+                        )
+                    )
+                    
+                    # Add voltage waveform
+                    x_volt = np.linspace(-1.5, 1.5, num_frames)
+                    y_volt = -1.0 + voltage_cycle * 0.4
+                    
+                    # Add voltage waveform
+                    frame_data.append(
+                        go.Scatter(
+                            x=x_volt,
+                            y=y_volt,
+                            mode="lines",
+                            line=dict(color="rgba(255, 255, 255, 0.7)", width=2),
+                            name="Voltage Waveform",
+                            showlegend=(i==0)
+                        )
+                    )
+                    
+                    # Add current position indicator on waveform
+                    frame_data.append(
+                        go.Scatter(
+                            x=[x_volt[i]],
+                            y=[y_volt[i]],
+                            mode="markers",
+                            marker=dict(color="red", size=10),
+                            showlegend=False
+                        )
+                    )
+                    
+                    # Add frame to animation
+                    frames.append(go.Frame(data=frame_data, name=str(i)))
+                
+                # Create base figure for animation
+                fig = go.Figure(
+                    data=frames[0].data,
+                    layout=go.Layout(
+                        title="Voltage-Controlled Symmetry Oscillator",
+                        xaxis=dict(range=[-2, 2], autorange=False),
+                        yaxis=dict(range=[-2, 2], autorange=False),
+                        updatemenus=[
+                            {
+                                "buttons": [
+                                    {
+                                        "args": [None, {"frame": {"duration": 200, "redraw": True}, "fromcurrent": True}],
+                                        "label": "Play",
+                                        "method": "animate"
+                                    },
+                                    {
+                                        "args": [[None], {"frame": {"duration": 0, "redraw": True}, "mode": "immediate", "transition": {"duration": 0}}],
+                                        "label": "Pause",
+                                        "method": "animate"
+                                    }
+                                ],
+                                "direction": "left",
+                                "pad": {"r": 10, "t": 10},
+                                "type": "buttons",
+                                "x": 0.1,
+                                "y": 0
+                            }
+                        ],
+                        sliders=[{
+                            "active": 0,
+                            "yanchor": "top",
+                            "xanchor": "left",
+                            "currentvalue": {
+                                "font": {"size": 16},
+                                "prefix": "Frame: ",
+                                "visible": True,
+                                "xanchor": "right"
+                            },
+                            "transition": {"duration": 300, "easing": "cubic-in-out"},
+                            "pad": {"b": 10, "t": 50},
+                            "len": 0.9,
+                            "x": 0.1,
+                            "y": 0,
+                            "steps": [
+                                {
+                                    "args": [
+                                        [str(i)],
+                                        {
+                                            "frame": {"duration": 300, "redraw": True},
+                                            "mode": "immediate",
+                                            "transition": {"duration": 300}
+                                        }
+                                    ],
+                                    "label": str(i),
+                                    "method": "animate"
+                                }
+                                for i in range(num_frames)
+                            ]
+                        }]
+                    ),
+                    frames=frames
+                )
+                
+                # Update layout
+                fig.update_layout(
+                    width=800,
+                    height=800,
+                    plot_bgcolor="rgba(10, 10, 40, 1)",
+                    paper_bgcolor="rgba(0, 0, 0, 0)",
+                    font=dict(color="white"),
+                    showlegend=True,
+                    legend=dict(
+                        x=0.01,
+                        y=0.99,
+                        bgcolor="rgba(0, 0, 0, 0.5)",
+                        bordercolor="rgba(255, 255, 255, 0.2)",
+                        borderwidth=1
+                    )
+                )
+                
+                fig.update_xaxes(showgrid=False, zeroline=False, visible=False)
+                fig.update_yaxes(showgrid=False, zeroline=False, visible=False)
+                
             # Show the simulation in the placeholder
             sim_placeholder.plotly_chart(fig, use_container_width=True)
             
             # Add explanatory text for the simulation
-            st.markdown("""
-            ### Simulation Interpretation
+            if simulation_type == "Voltage-Controlled Symmetry Oscillator":
+                st.markdown("""
+                ### Voltage-Controlled Symmetry Oscillator Interpretation
+                
+                This simulation demonstrates how applying voltage to a perfect symmetry state (boson) can break its symmetry, 
+                releasing the energy that was locked in self-cancelling loops.
+                
+                #### Key Observations:
+                
+                - **Symmetry-Voltage Inverse Relationship**: As voltage increases, symmetry decreases, creating asymmetry in the
+                  otherwise perfectly balanced boson
+                  
+                - **Energy Release During Symmetry Breaking**: When voltage rises and symmetry breaks, energy is released in 
+                  bursts (red particles) - visually representing the unlocking of previously trapped potential
+                  
+                - **Energy Re-Locking**: When voltage decreases, symmetry is restored and energy is gradually locked back into
+                  the self-cancelling loops of the boson
+                  
+                - **Cyclical Control**: The process can be repeated cyclically, creating a controlled oscillation between
+                  energy-locked and energy-releasing states
+                  
+                This model illustrates how the theoretical perfect symmetry of digital root 0/10 states could be modulated
+                to create controlled energy release mechanisms, similar to capacitor discharge or lightning phenomena.
+                """)
+            else:
+                st.markdown("""
+                ### Simulation Interpretation
             
             This simulation illustrates the theoretical concept of how perfect symmetry nodes (analogous to digital
             root 0/10) might create gravitational anomalies that shape the surrounding flux network.
