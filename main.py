@@ -63,6 +63,15 @@ except ImportError as e:
     # Define a placeholder function as fallback
     def render_logarithmic_granularity_section():
         st.warning("Logarithmic granularity transitions module not loaded. Please restart the application.")
+        
+# Import cosmic connections tab
+try:
+    from components.cosmic_connections_tab import render_cosmic_connections_tab
+except ImportError as e:
+    print(f"Warning: Could not import cosmic connections tab module: {e}")
+    # Define a placeholder function as fallback
+    def render_cosmic_connections_tab():
+        st.warning("Cosmic connections tab module not loaded. Please restart the application.")
 
 # Import fractal cymatic blending component
 try:
