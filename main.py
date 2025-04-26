@@ -579,6 +579,9 @@ def main():
             if st.sidebar.button("🔊 Fractal Cymatic Blending", key="nav_fractal_cymatic", use_container_width=True):
                 st.session_state.active_tab = "Fractal Cymatic Blending"
                 
+            if st.sidebar.button("🌌 Cosmic Connections", key="nav_cosmic_connections", use_container_width=True):
+                st.session_state.active_tab = "Cosmic Connections"
+                
             if st.sidebar.button("⚖️ Reciprocal Scaling Factor", key="nav_reciprocal_scaling", use_container_width=True):
                 st.session_state.active_tab = "Reciprocal Scaling Factor"
                 
@@ -1417,6 +1420,18 @@ def main():
                 st.title("🔊 Fractal Cymatic Blending")
                 st.info("This tab explores the generation of custom fractal structures directly from cymatic patterns using tensor log alignment, creating fractals that inherently align with Tesla principles (3,6,9) and logarithmic gravitational gradients.")
                 st.warning("Note: There was an error loading the Fractal Cymatic Blending component. Please check the logs for details.")
+                
+        # Cosmic Connections tab
+        elif st.session_state.active_tab == "Cosmic Connections":
+            try:
+                # Call the render function from cosmic_connections_tab
+                render_cosmic_connections_tab()
+            except Exception as e:
+                st.warning(f"Cosmic Connections component error: {str(e)}")
+                # Fallback information if there's an error
+                st.title("🌌 Cosmic Connections: Black Hole Refractive Theory")
+                st.info("This tab explores our revolutionary theory about how a shrinking void inside a black hole could create the appearance of an expanding universe through refractive illusion, potentially explaining cosmic expansion without dark energy.")
+                st.warning("Note: There was an error loading the Cosmic Connections component. Please check the logs for details.")
                 
         # Reciprocal Scaling Factor tab
         elif st.session_state.active_tab == "Reciprocal Scaling Factor":
