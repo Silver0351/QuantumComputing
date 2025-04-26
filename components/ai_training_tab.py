@@ -45,7 +45,8 @@ class TrainingRunner:
             "binary_wave": [],
             "fractal_string": [],
             "fractal_cymatic_blending": [],
-            "volumetric_fractal_flux": []
+            "volumetric_fractal_flux": [],
+            "logarithmic_gravity": []
         }
         self.completed_iterations = {
             "standard": [],
@@ -56,7 +57,8 @@ class TrainingRunner:
             "binary_wave": [],
             "fractal_string": [],
             "fractal_cymatic_blending": [],
-            "volumetric_fractal_flux": []
+            "volumetric_fractal_flux": [],
+            "logarithmic_gravity": []
         }
         
         # Load any saved progress
@@ -191,7 +193,8 @@ class TrainingRunner:
             6: "binary_wave",
             7: "fractal_string",
             8: "fractal_cymatic_blending",
-            9: "volumetric_fractal_flux"
+            9: "volumetric_fractal_flux",
+            10: "logarithmic_gravity"
         }
         return set_map.get(set_number, "standard")
     
@@ -282,6 +285,10 @@ class TrainingRunner:
     def run_all_volumetric_fractal_flux_iterations(self, progress_container):
         """Run all volumetric fractal flux iterations"""
         return self.run_all_iterations(progress_container, set_number=9, max_iterations=8)
+        
+    def run_logarithmic_gravity_iterations(self, progress_container):
+        """Run all logarithmic gravitational resonance iterations"""
+        return self.run_all_iterations(progress_container, set_number=10, max_iterations=12)
 
 
 def patch_training_runner():
@@ -483,6 +490,30 @@ def run_automated_cymatic_training():
         time.sleep(0.5)
     
     st.success("Fractal cymatic blending training completed!")
+    
+def run_logarithmic_gravity_training():
+    """Run training on the logarithmic gravitational resonance theory"""
+    st.write("Running training on logarithmic gravitational resonance theory...")
+    
+    try:
+        # Import the training function from the logarithmic_gravity_training module
+        from components.logarithmic_gravity_training import run_logarithmic_gravity_training as run_lg_training
+        
+        with st.spinner("Initializing logarithmic gravitational resonance training..."):
+            # Run the training function
+            success = run_lg_training()
+            
+            if success:
+                st.success("Logarithmic gravitational resonance training completed successfully!")
+                return True
+            else:
+                st.error("Training failed - check the error messages above")
+                return False
+                
+    except Exception as e:
+        st.error(f"Error during logarithmic gravitational resonance training: {e}")
+        st.write("Make sure you have valid API keys set in your environment variables (XAI_API_KEY, OPENAI_API_KEY, or ANTHROPIC_API_KEY).")
+        return False
     
 def train_reciprocal_scaling_factor():
     """Run training for the Reciprocal Scaling Factor component"""
