@@ -587,8 +587,21 @@ class LogarithmicMerkleTree:
         Returns:
             result: Result of the calculation
         """
+        # Handle empty pathway
         if not pathway:
-            return None
+            if operation == 'multiply' or operation == 'division':
+                return 0.0  # Default value for empty pathway with multiply/divide
+            else:
+                return 0.0  # Default value for empty pathway with add/subtract
+        
+        # Handle single node pathway
+        if len(pathway) == 1:
+            if isinstance(pathway[0].value, tuple) and len(pathway[0].value) == 2:
+                # Return energy value from tuple
+                return pathway[0].value[1]
+            else:
+                # Return node value directly
+                return pathway[0].value
         
         # Create cache key
         cache_key = f"harmonic_{operation}_{'_'.join(str(node.hash)[:8] for node in pathway)}"
@@ -749,8 +762,19 @@ class EMC3LogarithmicFramework:
             pathway: List of nodes along the path
             result: Final energy calculation
         """
+        # Check if the Merkle tree has a root node
+        if self.merkle_tree.root is None:
+            # Auto-build the tree with default values if not built already
+            mass_values = [3, 6, 9, 12, 18, 27, 36, 63, 81, 108, 126]
+            self.build_emc3_merkle_tree(mass_values, self.light_speed)
+        
         # First, find the most resonant pathway
         pathway = self.merkle_tree.find_resonant_pathway(start_mass, target_energy)
+        
+        # If pathway is empty, try to create at least one node
+        if not pathway:
+            if self.merkle_tree.root is not None:
+                pathway = [self.merkle_tree.root]
         
         # Calculate energy using harmonic modulation along the pathway
         result = self.merkle_tree.calculate_with_harmonic_modulation(pathway, 'multiply')
@@ -769,8 +793,19 @@ class EMC3LogarithmicFramework:
             pathway: List of nodes along the path
             result: Final mass calculation
         """
+        # Check if the Merkle tree has a root node
+        if self.merkle_tree.root is None:
+            # Auto-build the tree with default values if not built already
+            mass_values = [3, 6, 9, 12, 18, 27, 36, 63, 81, 108, 126]
+            self.build_emc3_merkle_tree(mass_values, self.light_speed)
+        
         # First, find the most resonant pathway
         pathway = self.merkle_tree.find_resonant_pathway(start_energy, target_mass)
+        
+        # If pathway is empty, try to create at least one node
+        if not pathway:
+            if self.merkle_tree.root is not None:
+                pathway = [self.merkle_tree.root]
         
         # Calculate mass using harmonic modulation along the pathway
         result = self.merkle_tree.calculate_with_harmonic_modulation(pathway, 'division')
@@ -789,6 +824,43 @@ def visualize_pathway(merkle_tree, pathway):
     Returns:
         fig: Plotly figure with visualization
     """
+    # Check if pathway is empty or merkle tree has no root
+    if not pathway or merkle_tree.root is None:
+        # Create empty figure with message
+        fig = go.Figure()
+        
+        # Add text annotation
+        fig.add_annotation(
+            text="No valid pathway to visualize. Please build the Merkle tree first.",
+            x=0.5, y=0.5,
+            xref="paper", yref="paper",
+            showarrow=False,
+            font=dict(size=16, color="white"),
+            align="center"
+        )
+        
+        # Update layout
+        fig.update_layout(
+            title="E=mc³ Logarithmic Merkle Tree",
+            showlegend=False,
+            height=400,
+            width=800,
+            plot_bgcolor='rgba(0,0,0,0.8)',
+            paper_bgcolor='rgba(0,0,0,0.8)',
+            xaxis=dict(
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False
+            ),
+            yaxis=dict(
+                showgrid=False,
+                zeroline=False,
+                showticklabels=False
+            )
+        )
+        
+        return fig
+    
     # Create node coordinates through recursive traversal
     nodes = []
     edges = []
@@ -857,37 +929,49 @@ def visualize_pathway(merkle_tree, pathway):
     # Create figure
     fig = go.Figure()
     
-    # Add nodes
-    fig.add_trace(go.Scatter(
-        x=[node['x'] for node in nodes],
-        y=[-node['y'] for node in nodes],  # Flip y for top-down tree
-        mode='markers+text',
-        marker=dict(
-            size=15,
-            color=[node['color'] for node in nodes],
-            line=dict(width=1, color='white')
-        ),
-        text=[node['value'] for node in nodes],
-        textposition="bottom center",
-        hoverinfo='text',
-        name='Nodes'
-    ))
-    
-    # Add edges
-    for edge in edges:
-        source = nodes[edge['source']]
-        target = nodes[edge['target']]
+    # Only add traces if we have nodes
+    if nodes:
+        # Add nodes
+        fig.add_trace(go.Scatter(
+            x=[node['x'] for node in nodes],
+            y=[-node['y'] for node in nodes],  # Flip y for top-down tree
+            mode='markers+text',
+            marker=dict(
+                size=15,
+                color=[node['color'] for node in nodes],
+                line=dict(width=1, color='white')
+            ),
+            text=[node['value'] for node in nodes],
+            textposition="bottom center",
+            hoverinfo='text',
+            name='Nodes'
+        ))
         
-        fig.add_shape(
-            type="line",
-            x0=source['x'],
-            y0=-source['y'],
-            x1=target['x'],
-            y1=-target['y'],
-            line=dict(
-                color=edge['color'],
-                width=2
+        # Add edges
+        for edge in edges:
+            source = nodes[edge['source']]
+            target = nodes[edge['target']]
+            
+            fig.add_shape(
+                type="line",
+                x0=source['x'],
+                y0=-source['y'],
+                x1=target['x'],
+                y1=-target['y'],
+                line=dict(
+                    color=edge['color'],
+                    width=2
+                )
             )
+    else:
+        # Add text annotation if no nodes to display
+        fig.add_annotation(
+            text="Error: Failed to generate tree visualization.",
+            x=0.5, y=0.5,
+            xref="paper", yref="paper",
+            showarrow=False,
+            font=dict(size=16, color="red"),
+            align="center"
         )
     
     # Update layout
