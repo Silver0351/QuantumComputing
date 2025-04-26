@@ -869,14 +869,20 @@ def render_logarithmic_gravitational_resonance_tab():
                             row=1, col=2
                         )
                     
-                    # Plot 3: 3D View
+                    # Plot 3: 3D View - using scatter3d instead of mesh3d
                     fig.add_trace(
-                        go.Mesh3d(
+                        go.Scatter3d(
                             x=results_df['mass'],
                             y=results_df['angle'],
                             z=results_df['coherence_window'],
-                            intensity=results_df['coherence_window'],
-                            colorscale='Viridis',
+                            mode='markers',
+                            marker=dict(
+                                size=6,
+                                color=results_df['coherence_window'],
+                                colorscale='Viridis',
+                                opacity=0.8,
+                                colorbar=dict(title='Coherence')
+                            ),
                             name='Coherence Window'
                         ),
                         row=2, col=1
@@ -1361,14 +1367,19 @@ def render_logarithmic_gravitational_resonance_tab():
                     )
                     
                     # Plot 6: Phase space view (parametric plot)
+                    # Create a unique colorscale for this subplot without a colorbar
                     fig.add_trace(
                         go.Scatter(
                             x=coherence_profile,
                             y=phase,
                             mode='lines+markers',
-                            marker=dict(color=curvature, colorscale='Viridis', 
-                                       size=5, colorbar=dict(title='Curvature')),
-                            line=dict(color='rgba(255,255,255,0.2)'),
+                            marker=dict(
+                                color=curvature, 
+                                colorscale='Viridis', 
+                                size=5,
+                                showscale=False  # Remove colorbar to prevent subplot incompatibility
+                            ),
+                            line=dict(color='rgba(100,100,100,0.3)'),
                             name='Phase Space'
                         ),
                         row=3, col=2
