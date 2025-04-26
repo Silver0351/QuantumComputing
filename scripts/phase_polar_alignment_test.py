@@ -24,6 +24,39 @@ from datetime import datetime
 # Add project root to path for imports
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+def json_serializable(obj):
+    """
+    Convert an object to a JSON serializable format.
+    Recursively handles nested dicts, lists and non-serializable types.
+    
+    Args:
+        obj: Object to convert
+        
+    Returns:
+        JSON serializable version of the object
+    """
+    if isinstance(obj, dict):
+        return {k: json_serializable(v) for k, v in obj.items()}
+    elif isinstance(obj, list):
+        return [json_serializable(item) for item in obj]
+    elif isinstance(obj, tuple):
+        return [json_serializable(item) for item in obj]
+    elif isinstance(obj, (np.integer, np.int32, np.int64)):
+        return int(obj)
+    elif isinstance(obj, (np.floating, np.float32, np.float64)):
+        return float(obj)
+    elif isinstance(obj, np.ndarray):
+        return json_serializable(obj.tolist())
+    elif isinstance(obj, bool):
+        return bool(obj)  # This should be serializable, but convert explicitly anyway
+    elif isinstance(obj, (datetime, np.datetime64)):
+        return str(obj)
+    elif obj is None:
+        return None
+    else:
+        # For any other type, convert to string
+        return str(obj)
+
 # Import framework integration modules
 from utils.framework_integration import FrameworkIntegration
 from utils.tensor_utilities import TensorUtilities
@@ -455,7 +488,7 @@ def run_alignment_tests():
     
     # Save JSON-friendly results to file
     with open("alignment_test_results/alignment_test_results.json", 'w') as f:
-        json.dump(json_results, f, indent=2)
+        json.dump(json_serializable(json_results), f, indent=2)
     
     return results
 
