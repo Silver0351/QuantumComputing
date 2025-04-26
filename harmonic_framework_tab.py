@@ -2135,9 +2135,9 @@ def render_digital_root_functions_section(harmonic_rep, modulation_ops):
                 height=500,
                 width=800
             )
-            
-            # Run the voltage-controlled oscillator simulation if selected
-            elif simulation_type == "Voltage-Controlled Symmetry Oscillator":
+        
+        # Run the voltage-controlled oscillator simulation if selected
+        elif simulation_type == "Voltage-Controlled Symmetry Oscillator":
                 # Create a simulation of voltage-controlled symmetry breaking and energy release
                 # Parameters for voltage cycles
                 num_frames = 40
