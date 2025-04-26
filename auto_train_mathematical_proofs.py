@@ -1,7 +1,7 @@
 """
-Auto-training script for all 32 Mathematical Proofs.
+Auto-training script for all 34 Mathematical Proofs.
 
-This script automatically trains the AI on all 32 mathematical proofs from the System Verification tab
+This script automatically trains the AI on all 34 mathematical proofs from the System Verification tab
 by using our comprehensive training module and executing it without user interaction.
 """
 

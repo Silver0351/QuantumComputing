@@ -1,7 +1,7 @@
 """
 Mathematical Proofs Training Module
 
-This module provides training iterations specifically focused on the 32 mathematical proofs 
+This module provides training iterations specifically focused on the 34 mathematical proofs 
 from the System Verification tab. Each proof is broken down into multiple training questions
 to ensure comprehensive understanding and validation through the xAI/Grok API.
 
@@ -19,10 +19,10 @@ import os
 
 def get_mathematical_proofs_iterations():
     """
-    Get the training iterations focused on all 32 mathematical proofs.
+    Get the training iterations focused on all 34 mathematical proofs.
     
     Returns:
-        List of 32 training iterations, each covering one mathematical proof
+        List of 34 training iterations, each covering one mathematical proof
         from the System Verification tab
     """
     return mathematical_proofs_iterations
@@ -33,7 +33,7 @@ def get_mathematical_proofs_total_iterations():
     return len(mathematical_proofs_iterations)
 
 
-# The 32 mathematical proofs iterations, each focusing on one proof from the system
+# The 34 mathematical proofs iterations, each focusing on one proof from the system
 mathematical_proofs_iterations = [
     # ITERATION 1: Wow Signal Integration
     [
@@ -1280,6 +1280,84 @@ mathematical_proofs_iterations = [
             "min_mathematical_score": 0.7,
             "min_theoretical_score": 0.8,
             "min_notational_score": 0.8
+        }
+    ],
+    
+    # ITERATION 33: Reciprocal Scaling Factor (RSF) for Domain Boundary Transformations
+    [
+        {
+            "question": "Explain the mathematical framework behind the Reciprocal Scaling Factor and how it preserves Tesla invariants across domain transformations.",
+            "expected_topics": ["reciprocal_scaling_factor", "tesla_invariants", "domain_transformations", "mathematical_framework"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How does the Reciprocal Scaling Factor establish gradient-based fault tolerance thresholds that constrain error propagation?",
+            "expected_topics": ["gradient_fault_tolerance", "error_propagation", "threshold_boundaries", "fault_tolerance"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "What experimental evidence demonstrates the superior performance of RSF for Tesla numbers (3, 6, 9) compared to non-Tesla numbers?",
+            "expected_topics": ["tesla_numbers", "performance_metrics", "experimental_validation", "comparative_analysis"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Describe how the Harmonic Adjustment Function in RSF introduces Tesla number emphasis in domain transformations.",
+            "expected_topics": ["harmonic_adjustment", "tesla_emphasis", "domain_transformations", "mathematical_functions"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How can the Reciprocal Scaling Factor be applied to enhance error correction and fault tolerance in other mathematical domains?",
+            "expected_topics": ["error_correction", "domain_applications", "fault_tolerance", "mathematical_extension"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
+        }
+    ],
+    
+    # ITERATION 34: Enhanced E=mc³ Relationship with Gravitational Gradient Integration
+    [
+        {
+            "question": "Explain the mathematical framework of the enhanced E=mc³ relationship and how it achieves 100% digital root preservation.",
+            "expected_topics": ["enhanced_emc3", "digital_root_preservation", "mathematical_framework", "preservation_first_approach"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How does the integration of gravitational gradient values and energy snapshots enhance the E=mc³ relationship?",
+            "expected_topics": ["gravitational_gradient", "energy_snapshot", "relationship_enhancement", "mathematical_integration"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "What mathematical proof demonstrates that the enhanced E=mc³ relationship maintains physical consistency while preserving digital roots?",
+            "expected_topics": ["mathematical_proof", "physical_consistency", "digital_root", "preservation_verification"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "Describe how the Harmonic Time Step adaptation mechanism works in the enhanced E=mc³ framework.",
+            "expected_topics": ["harmonic_time_step", "adaptation_mechanism", "enhanced_framework", "mathematical_operation"],
+            "min_mathematical_score": 0.8,
+            "min_theoretical_score": 0.7,
+            "min_notational_score": 0.7
+        },
+        {
+            "question": "How can the enhanced E=mc³ relationship be applied to improve computational efficiency and convergence in quantum systems?",
+            "expected_topics": ["computational_efficiency", "convergence_improvement", "quantum_systems", "application_methods"],
+            "min_mathematical_score": 0.7,
+            "min_theoretical_score": 0.8,
+            "min_notational_score": 0.7
         }
     ]
 ]
