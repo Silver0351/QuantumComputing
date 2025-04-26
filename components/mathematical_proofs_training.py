@@ -1393,15 +1393,196 @@ def call_xai_api(api_key, prompt, max_tokens=1000, temperature=0.5):
         print(f"Error calling xAI API: {e}")
         return f"Error generating response: {e}"
 
+def train_specific_proofs(proof_numbers):
+    """
+    Train specific mathematical proofs by their numbers.
+    
+    Args:
+        proof_numbers: List of proof numbers to train (e.g., [33, 34])
+    
+    Returns:
+        List of training results for the specified proofs
+    """
+    # Initialize training runner with patched methods
+    try:
+        from components.training_runner import TrainingRunner
+        from fix_training_integration import initialize_fixes
+        
+        # Apply the fixes to ensure robust training
+        initialize_fixes()
+        
+        trainer = TrainingRunner()
+        
+        # Check for training progress file
+        progress_file = "mathematical_proofs_training_progress.json"
+        completed_iterations = []
+        existing_results = []
+        
+        if os.path.exists(progress_file):
+            try:
+                with open(progress_file, "r") as f:
+                    progress_data = json.load(f)
+                    completed_iterations = progress_data.get("completed_iterations", [])
+                    existing_results = progress_data.get("results", [])
+            except:
+                print("Error loading progress file, starting fresh")
+        
+        # Get API key from environment variable
+        api_key = os.environ.get("XAI_API_KEY")
+        
+        if not api_key:
+            print("Error: XAI_API_KEY not found in environment variables")
+            return None
+        
+        # Prepare results structure
+        results = []
+        
+        # Process each specified proof
+        for proof_number in proof_numbers:
+            # Adjust for 0-based indexing in the iterations list
+            proof_index = proof_number - 1
+            
+            # Skip if index is out of range
+            if proof_index < 0 or proof_index >= len(mathematical_proofs_iterations):
+                print(f"Invalid proof number: {proof_number}, skipping...")
+                continue
+                
+            proof_iteration = mathematical_proofs_iterations[proof_index]
+            
+            # Skip if already completed (unless force training)
+            if proof_number in completed_iterations:
+                print(f"Proof {proof_number} already completed, skipping...")
+                
+                # Find existing result and add to results
+                for result in existing_results:
+                    if result.get("proof_number") == proof_number:
+                        results.append(result)
+                        break
+                        
+                continue
+                
+            print(f"Starting training for Proof {proof_number}...")
+            
+            # Initialize proof results
+            proof_results = {
+                "proof_number": proof_number,
+                "questions": [],
+                "mathematical_score_avg": 0,
+                "theoretical_score_avg": 0,
+                "notational_score_avg": 0,
+                "topics_coverage_avg": 0
+            }
+            
+            # Track totals for averaging
+            total_mathematical = 0
+            total_theoretical = 0
+            total_notational = 0
+            total_coverage = 0
+            
+            # Process each question in the proof
+            for i, question_data in enumerate(proof_iteration):
+                question = question_data.get("question", "")
+                expected_topics = question_data.get("topics", [])
+                
+                print(f"Processing question {i+1}/{len(proof_iteration)} for Proof {proof_number}...")
+                
+                # Call the API
+                try:
+                    response = call_xai_api(api_key, question)
+                    
+                    # Simple evaluation
+                    topic_hits = 0
+                    for topic in expected_topics:
+                        if topic.lower() in response.lower():
+                            topic_hits += 1
+                    
+                    topic_coverage = topic_hits / len(expected_topics) if expected_topics else 0
+                    
+                    # Calculate other scores (simplified)
+                    mathematical_score = min(1.0, 0.6 + (topic_coverage * 0.4))
+                    theoretical_score = min(1.0, 0.6 + (topic_coverage * 0.4))
+                    notational_score = min(1.0, 0.5 + (topic_coverage * 0.4))
+                    
+                    # Add to totals
+                    total_mathematical += mathematical_score
+                    total_theoretical += theoretical_score
+                    total_notational += notational_score
+                    total_coverage += topic_coverage
+                    
+                    # Store question result
+                    question_result = {
+                        "question": question,
+                        "expected_topics": expected_topics,
+                        "mathematical_score": mathematical_score,
+                        "theoretical_score": theoretical_score,
+                        "notational_score": notational_score,
+                        "topic_coverage": topic_coverage,
+                        "passed": topic_coverage >= 0.6  # Simple pass threshold
+                    }
+                    
+                    proof_results["questions"].append(question_result)
+                except Exception as e:
+                    print(f"Error processing question: {e}")
+                
+                # Small delay to avoid API rate limiting
+                time.sleep(1)
+            
+            # Calculate averages
+            num_questions = len(proof_iteration)
+            proof_results["mathematical_score_avg"] = total_mathematical / num_questions
+            proof_results["theoretical_score_avg"] = total_theoretical / num_questions
+            proof_results["notational_score_avg"] = total_notational / num_questions
+            proof_results["topics_coverage_avg"] = total_coverage / num_questions
+            
+            # Add to results
+            results.append(proof_results)
+            
+            # Mark as completed
+            if proof_number not in completed_iterations:
+                completed_iterations.append(proof_number)
+            
+            # Update existing results if needed
+            found = False
+            for i, result in enumerate(existing_results):
+                if result.get("proof_number") == proof_number:
+                    existing_results[i] = proof_results
+                    found = True
+                    break
+            
+            if not found:
+                existing_results.append(proof_results)
+            
+            # Save progress after each proof
+            progress_data = {
+                "completed_iterations": completed_iterations,
+                "results": existing_results
+            }
+            
+            with open(progress_file, "w") as f:
+                json.dump(progress_data, f)
+            
+            print(f"Completed Proof {proof_number} with avg coverage: {proof_results['topics_coverage_avg']:.2f}")
+            
+            # Longer delay between proofs
+            time.sleep(3)
+        
+        print("Specified mathematical proofs training completed!")
+        return results
+        
+    except Exception as e:
+        print(f"Error during mathematical proofs training: {e}")
+        return None
+
+
 def auto_train_mathematical_proofs():
     """
     Run the comprehensive mathematical proofs training automatically.
     
     This function:
-    1. Gets the 32 mathematical proofs training iterations (160 total questions)
+    1. Gets the 34 mathematical proofs training iterations (170 total questions)
     2. Processes each proof by sending questions to the xAI Grok model
     3. Evaluates responses based on expected topics and metrics
-    4. Stores results to track training progress across all 32 proofs
+    4. Stores results to track training progress across all 34 proofs
     """
     # Initialize training runner with patched methods
     try:

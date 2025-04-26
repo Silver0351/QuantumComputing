@@ -327,6 +327,71 @@ def run_automated_sequential_training():
     
     st.success("Sequential design training completed!")
 
+def train_new_mathematical_proofs():
+    """Run training specifically on the new mathematical proofs (proofs 33 and 34)"""
+    st.write("Running training on just the new mathematical proofs (33-34)...")
+    
+    try:
+        # Import the training function from the mathematical_proofs_training module
+        from components.mathematical_proofs_training import train_specific_proofs
+        
+        with st.spinner("Initializing training for new mathematical proofs..."):
+            # Set up a progress container for updates
+            progress_container = st.empty()
+            
+            # Create a progress bar
+            progress_bar = st.progress(0)
+            
+            # Run the training with progress updates
+            with progress_container.container():
+                st.write("Starting training on mathematical proofs 33 and 34...")
+                
+                # Run the training function for just proofs 33 and 34
+                results = train_specific_proofs([33, 34])
+                
+                if results:
+                    # Calculate overall metrics
+                    total_proofs = len(results)
+                    completed_proofs = sum(1 for r in results if r.get("topics_coverage_avg", 0) >= 0.7)
+                    
+                    # Count total questions
+                    total_questions = sum(len(r.get("questions", [])) for r in results)
+                    passed_questions = sum(sum(1 for q in r.get("questions", []) if q.get("passed", False)) for r in results)
+                    
+                    # Calculate average scores
+                    avg_mathematical = sum(r.get("mathematical_score_avg", 0) for r in results) / total_proofs if total_proofs else 0
+                    avg_theoretical = sum(r.get("theoretical_score_avg", 0) for r in results) / total_proofs if total_proofs else 0
+                    avg_notational = sum(r.get("notational_score_avg", 0) for r in results) / total_proofs if total_proofs else 0
+                    avg_coverage = sum(r.get("topics_coverage_avg", 0) for r in results) / total_proofs if total_proofs else 0
+                    
+                    # Create a results visualization
+                    st.subheader("New Proofs Performance")
+                    
+                    # Prepare data for chart
+                    proof_numbers = [r.get("proof_number", i+33) for i, r in enumerate(results)]
+                    topic_coverage = [r.get("topics_coverage_avg", 0) for r in results]
+                    math_scores = [r.get("mathematical_score_avg", 0) for r in results]
+                    
+                    # Create bar chart
+                    chart_data = pd.DataFrame({
+                        "Proof #": proof_numbers,
+                        "Topic Coverage": topic_coverage,
+                        "Math Score": math_scores
+                    })
+                    
+                    st.bar_chart(chart_data.set_index("Proof #"))
+                    st.success("New mathematical proofs training completed!")
+                    return True
+                else:
+                    st.error("Training failed - no results returned")
+                    return False
+                
+    except Exception as e:
+        st.error(f"Error during new mathematical proofs training: {e}")
+        st.write("Make sure you have valid API keys set in your environment variables.")
+        return False
+
+
 def run_mathematical_proofs_training():
     """Run training on all 34 mathematical proofs"""
     st.write("Running training on all 34 mathematical proofs...")
