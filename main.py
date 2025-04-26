@@ -1229,6 +1229,12 @@ def main():
             except Exception as e:
                 st.warning(f"WOW Signal Harmonic Channels component is not available: {str(e)}")
                 
+        elif st.session_state.active_tab == "Cosmic Connections":
+            try:
+                render_cosmic_connections()
+            except Exception as e:
+                st.warning(f"Cosmic Connections component is not available: {str(e)}")
+                
         # ORIGIN AND FUNDAMENTALS COMPONENTS
         elif st.session_state.active_tab == "Holographic Origin Harmonics":
             try:
