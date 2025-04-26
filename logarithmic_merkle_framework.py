@@ -97,9 +97,14 @@ class LogarithmicMerkleNode:
     
     def generate_hash(self):
         """Generate cryptographic hash from energy tensor."""
-        # Extract key components from energy tensor
-        signal = self.energy_tensor.get('signal', np.zeros(10))
-        dr_energy = self.energy_tensor.get('digital_root_energy', np.zeros(10))
+        if self.energy_tensor is None:
+            # Handle case where energy tensor is None
+            signal = np.zeros(10)
+            dr_energy = np.zeros(10)
+        else:
+            # Extract key components from energy tensor
+            signal = self.energy_tensor.get('signal', np.zeros(10))
+            dr_energy = self.energy_tensor.get('digital_root_energy', np.zeros(10))
         
         # Create a binary representation
         signal_bytes = np.array(signal * 1000, dtype=np.int16).tobytes()
@@ -164,8 +169,15 @@ class LogarithmicMerkleNode:
             if self.energy_tensor is not None and child.energy_tensor is not None:
                 # Calculate coherence between energy tensors
                 # Just a basic coherence measure for now
-                dr_a = self.energy_tensor.get('digital_root', 0)
-                dr_b = child.energy_tensor.get('digital_root', 0)
+                if isinstance(self.value, (int, float)):
+                    dr_a = self.harmonic_rep.digital_root(int(self.value))
+                else:
+                    dr_a = 0
+                
+                if isinstance(child.value, (int, float)):
+                    dr_b = child.harmonic_rep.digital_root(int(child.value))
+                else:
+                    dr_b = 0
                 
                 # Tesla nodes have higher coherence
                 if dr_a in [3, 6, 9] and dr_b in [3, 6, 9]:
