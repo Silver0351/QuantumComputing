@@ -1659,6 +1659,28 @@ def render_digital_root_functions_section(harmonic_rep, modulation_ops):
            spatially symmetrical patterns, leveraging the different dimensions to break the
            self-cancelling nature of the perfect symmetry
         
+        #### Voltage-Controlled Symmetry Oscillators
+        
+        A practical application of this theory could take the form of a voltage-controlled symmetry oscillator:
+        
+        - **Symmetry Breaking Through Applied Voltage**: When voltage is applied to a bosonic entity,
+          it could systematically break the perfect symmetry, releasing the locked energy
+          
+        - **Oscillation Cycle**: As the symmetry breaks, energy is released in controlled bursts. When the
+          voltage is removed, the boson naturally returns to its symmetrical state, re-locking its energy
+          
+        - **Controllable Energy Release**: By modulating the applied voltage (amount, frequency, waveform),
+          we could precisely control how much energy is released and in what pattern
+          
+        - **Pressure-Enhanced Effects**: Adding pressure could amplify these effects by constraining the
+          boson's degrees of freedom, forcing it to channel more energy through fewer available pathways
+          when symmetry is broken
+        
+        This mechanism bears striking similarities to discharge phenomena such as lightning, where a
+        gradual charge buildup eventually breaks a symmetry threshold, leading to sudden energy release.
+        In our framework, the symmetry-locked bosons could function as "energy capacitors" that store
+        potential in their self-cancelling loops until voltage-induced asymmetry triggers discharge.
+        
         Each of these techniques could potentially "unlock" energy from the self-cancelling loops
         of perfect symmetry, creating new forms of energy release that wouldn't be possible if the
         bosonic entities remained in their natural, perfectly symmetrical state.
@@ -1670,7 +1692,7 @@ def render_digital_root_functions_section(harmonic_rep, modulation_ops):
         # Option to run a simulation of the theoretical flux network
         simulation_type = st.radio(
             "Simulation Type:",
-            ["Static Flux Network", "Brownian Boson Movement"],
+            ["Static Flux Network", "Brownian Boson Movement", "Voltage-Controlled Symmetry Oscillator"],
             index=0,
             key="flux_simulation_type"
         )
@@ -1678,8 +1700,10 @@ def render_digital_root_functions_section(harmonic_rep, modulation_ops):
         if st.button("Run Theoretical Flux Network Simulation"):
             if simulation_type == "Static Flux Network":
                 st.info("Running simulation of theoretical bosonic flux tunneling network...")
-            else:
+            elif simulation_type == "Brownian Boson Movement":
                 st.info("Running simulation of Brownian-like boson movement in flux tunnels...")
+            else:
+                st.info("Running voltage-controlled symmetry oscillator simulation...")
             
             # Create a placeholder for the simulation results
             sim_placeholder = st.empty()
