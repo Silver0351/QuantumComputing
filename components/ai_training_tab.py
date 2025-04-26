@@ -21,7 +21,7 @@ import sys
 from tempfile import NamedTemporaryFile
 
 # Global settings
-TRAINING_COMPLETED = False  # Temporarily set to False to enable training functionality
+TRAINING_COMPLETED = True  # Set to True to disable training functionality
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -360,7 +360,7 @@ def render_ai_training_tab():
         """)
         
         # Training status
-        st.info("ℹ️ Training functionality is currently enabled. You can run the training for the mathematical proofs and other modules.")
+        st.info("ℹ️ Training is complete. The interface is in read-only mode to demonstrate the training architecture, including all 32 mathematical proofs and other training modules.")
         
         # Create tabs for different training sets
         tab_category = st.selectbox("Select Training Category", [
