@@ -21,7 +21,7 @@ import sys
 from tempfile import NamedTemporaryFile
 
 # Global settings
-TRAINING_COMPLETED = True  # Set to True to disable training functionality for deployment
+TRAINING_COMPLETED = False  # Set to False to enable training functionality
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -46,7 +46,10 @@ class TrainingRunner:
             "fractal_string": [],
             "fractal_cymatic_blending": [],
             "volumetric_fractal_flux": [],
-            "logarithmic_gravity": []
+            "logarithmic_gravity": [],
+            "logarithmic_gravity_proofs": [],
+            "phase_polar_tensor": [],
+            "phase_polar_proofs": []
         }
         self.completed_iterations = {
             "standard": [],
@@ -58,7 +61,10 @@ class TrainingRunner:
             "fractal_string": [],
             "fractal_cymatic_blending": [],
             "volumetric_fractal_flux": [],
-            "logarithmic_gravity": []
+            "logarithmic_gravity": [],
+            "logarithmic_gravity_proofs": [],
+            "phase_polar_tensor": [],
+            "phase_polar_proofs": []
         }
         
         # Load any saved progress
@@ -194,7 +200,10 @@ class TrainingRunner:
             7: "fractal_string",
             8: "fractal_cymatic_blending",
             9: "volumetric_fractal_flux",
-            10: "logarithmic_gravity"
+            10: "logarithmic_gravity",
+            11: "logarithmic_gravity_proofs",
+            12: "phase_polar_tensor",
+            13: "phase_polar_proofs"
         }
         return set_map.get(set_number, "standard")
     
@@ -289,6 +298,18 @@ class TrainingRunner:
     def run_logarithmic_gravity_iterations(self, progress_container):
         """Run all logarithmic gravitational resonance iterations"""
         return self.run_all_iterations(progress_container, set_number=10, max_iterations=12)
+        
+    def run_logarithmic_gravity_proofs_iterations(self, progress_container):
+        """Run all logarithmic gravitational resonance mathematical proof iterations"""
+        return self.run_all_iterations(progress_container, set_number=11, max_iterations=10)
+        
+    def run_phase_polar_tensor_iterations(self, progress_container):
+        """Run all Phase-Polar Tensor Framework iterations"""
+        return self.run_all_iterations(progress_container, set_number=12, max_iterations=15)
+        
+    def run_phase_polar_proofs_iterations(self, progress_container):
+        """Run all Phase-Polar Tensor Framework mathematical proof iterations"""
+        return self.run_all_iterations(progress_container, set_number=13, max_iterations=12)
 
 
 def patch_training_runner():
