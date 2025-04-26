@@ -192,7 +192,6 @@ try:
     from components.holographic_origin_harmonics import render_holographic_origin_harmonics
     from components.holistic_vortex_oscillation import render_holistic_vortex_oscillation
     from components.tesla_pattern_benchmark import render_tesla_pattern_benchmark
-    from components.cosmic_connections_tab import render_cosmic_connections
 except ImportError as e:
     print(f"Warning: Could not import signal analysis components: {e}")
 
@@ -706,9 +705,6 @@ def main():
                 
             if st.sidebar.button("📻 WOW Signal Harmonic Channels", key="nav_wow_harmonic", use_container_width=True):
                 st.session_state.active_tab = "WOW Signal Harmonic Channels"
-                
-            if st.sidebar.button("🌌 Cosmic Connections", key="nav_cosmic_connections", use_container_width=True):
-                st.session_state.active_tab = "Cosmic Connections"
                 
         with st.sidebar.expander("Flux & Optimization", expanded=False):
             if st.sidebar.button("⚡ Dynamic Flux Gating", key="nav_dynamic_flux", use_container_width=True):
@@ -1228,12 +1224,6 @@ def main():
                 render_wow_signal_harmonic_channels()
             except Exception as e:
                 st.warning(f"WOW Signal Harmonic Channels component is not available: {str(e)}")
-                
-        elif st.session_state.active_tab == "Cosmic Connections":
-            try:
-                render_cosmic_connections()
-            except Exception as e:
-                st.warning(f"Cosmic Connections component is not available: {str(e)}")
                 
         # ORIGIN AND FUNDAMENTALS COMPONENTS
         elif st.session_state.active_tab == "Holographic Origin Harmonics":

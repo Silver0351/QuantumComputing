@@ -876,8 +876,8 @@ def render_ai_training_tab():
             train_tab12 = None
             train_tab13 = None
             
-            # Create dedicated tabs for specialized training modules
-            math_proofs_tab, cosmic_connections_tab = st.tabs(["34 Mathematical Proofs Training", "Cosmic Connections Training"])
+            # Create a dedicated tab for mathematical proofs
+            math_proofs_tab = st.tabs(["34 Mathematical Proofs Training"])[0]
             
             with math_proofs_tab:
                 st.markdown("### Mathematical Proofs Training")
@@ -981,74 +981,7 @@ def render_ai_training_tab():
                                     st.error("❌ Error during new proofs training.")
                             except Exception as e:
                                 st.error(f"❌ Error during new proofs training: {str(e)}")
-            
-            # Add the Cosmic Connections training tab
-            with cosmic_connections_tab:
-                st.markdown("### Cosmic Connections Training")
-                st.info("This module trains the AI system on signal analysis using the N·O·D·V·A·R notation system and Tesla's principles, with pre-rendered visualizations instead of interactive simulations.")
-                
-                # Display information about the module
-                st.markdown("""
-                #### Signal Analysis with N·O·D·V·A·R Notation
-                
-                This training module focuses on analyzing signal patterns and harmonic relationships:
-                
-                1. **Tesla Pattern Recognition**: Identifying Tesla patterns (3,6,9) in signal data
-                2. **N·O·D·V·A·R Notation Mapping**: Converting signal characteristics to musical notation
-                3. **Harmonic Channel Coherence**: Measuring and optimizing coherence in signal channels
-                4. **Timeline Pattern Analysis**: Detecting patterns in temporal signal data
-                5. **Mathematical Verification**: Applying tests to verify signal integrity
-                """)
-                
-                # Create progress container
-                cosmic_progress_container = st.container()
-                
-                # Add buttons for running the training
-                col1, col2 = st.columns(2)
-                
-                with col1:
-                    if TRAINING_COMPLETED:
-                        st.button("Run Cosmic Connections Training", disabled=True, use_container_width=True, key="run_cosmic_full")
-                        st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
-                    else:
-                        if st.button("Run Cosmic Connections Training", use_container_width=True, key="run_cosmic_full"):
-                            st.info("Starting training on cosmic connections...")
-                            
-                            try:
-                                # Import and run the cosmic connections training
-                                from components.cosmic_connections_training import run_cosmic_connections_training
-                                results = run_cosmic_connections_training(cosmic_progress_container)
-                                
-                                if results:
-                                    st.success("✅ Cosmic Connections training completed successfully!")
-                                else:
-                                    st.error("❌ Error during Cosmic Connections training.")
-                            except Exception as e:
-                                st.error(f"❌ Error during Cosmic Connections training: {str(e)}")
-                
-                with col2:
-                    if TRAINING_COMPLETED:
-                        st.button("Generate Training Materials", disabled=True, use_container_width=True, key="gen_cosmic_materials")
-                    else:
-                        if st.button("Generate Training Materials", use_container_width=True, key="gen_cosmic_materials"):
-                            st.info("Generating training materials for Cosmic Connections...")
-                            
-                            try:
-                                # Import and generate the training materials
-                                from components.cosmic_connections_training import generate_training_materials, save_training_materials
-                                materials = generate_training_materials()
-                                saved = save_training_materials()
-                                
-                                if saved:
-                                    st.success("✅ Training materials generated and saved successfully!")
-                                    
-                                    # Show a preview
-                                    st.json(materials["metadata"])
-                                    st.write(f"Generated {len(materials['iterations'])} training iterations")
-                                else:
-                                    st.error("❌ Error saving training materials.")
-                            except Exception as e:
-                                st.error(f"❌ Error generating training materials: {str(e)}")
+
                 
         
         # Standard Training tab
