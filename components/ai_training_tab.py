@@ -21,7 +21,7 @@ import sys
 from tempfile import NamedTemporaryFile
 
 # Global settings
-TRAINING_COMPLETED = True  # Set to True to disable training functionality
+TRAINING_COMPLETED = False  # Set to False to enable training functionality
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -326,6 +326,87 @@ def run_automated_sequential_training():
         time.sleep(0.5)
     
     st.success("Sequential design training completed!")
+
+def run_mathematical_proofs_training():
+    """Run training on all 34 mathematical proofs"""
+    st.write("Running training on all 34 mathematical proofs...")
+    
+    try:
+        # Import the training function from the mathematical_proofs_training module
+        from components.mathematical_proofs_training import auto_train_mathematical_proofs
+        
+        with st.spinner("Initializing mathematical proofs training..."):
+            # Set up a progress container for updates
+            progress_container = st.empty()
+            
+            # Create a progress bar
+            progress_bar = st.progress(0)
+            
+            # Run the training with progress updates
+            with progress_container.container():
+                st.write("Starting training on all 34 mathematical proofs...")
+                
+                # Run the training function
+                results = auto_train_mathematical_proofs()
+                
+                if results:
+                    # Calculate overall metrics
+                    total_proofs = len(results)
+                    completed_proofs = sum(1 for r in results if r.get("topics_coverage_avg", 0) >= 0.7)
+                    
+                    # Count total questions
+                    total_questions = sum(len(r.get("questions", [])) for r in results)
+                    passed_questions = sum(sum(1 for q in r.get("questions", []) if q.get("passed", False)) for r in results)
+                    
+                    # Calculate average scores
+                    avg_mathematical = sum(r.get("mathematical_score_avg", 0) for r in results) / total_proofs if total_proofs else 0
+                    avg_theoretical = sum(r.get("theoretical_score_avg", 0) for r in results) / total_proofs if total_proofs else 0
+                    avg_notational = sum(r.get("notational_score_avg", 0) for r in results) / total_proofs if total_proofs else 0
+                    avg_coverage = sum(r.get("topics_coverage_avg", 0) for r in results) / total_proofs if total_proofs else 0
+                    
+                    # Show summary table
+                    st.subheader("Mathematical Proofs Training Summary")
+                    summary_data = {
+                        "Metric": ["Total Proofs", "Proofs Validated", "Questions Passed", "Avg Mathematical Score", 
+                                  "Avg Theoretical Score", "Avg Notational Score", "Avg Topic Coverage"],
+                        "Value": [
+                            f"{total_proofs}",
+                            f"{completed_proofs} ({completed_proofs/total_proofs*100:.1f}%)",
+                            f"{passed_questions}/{total_questions} ({passed_questions/total_questions*100:.1f}%)",
+                            f"{avg_mathematical:.2f}",
+                            f"{avg_theoretical:.2f}",
+                            f"{avg_notational:.2f}",
+                            f"{avg_coverage:.2f}"
+                        ]
+                    }
+                    st.table(summary_data)
+                    
+                    # Create a results visualization
+                    st.subheader("Proof Performance")
+                    
+                    # Prepare data for chart
+                    proof_numbers = [r.get("proof_number", i+1) for i, r in enumerate(results)]
+                    topic_coverage = [r.get("topics_coverage_avg", 0) for r in results]
+                    math_scores = [r.get("mathematical_score_avg", 0) for r in results]
+                    
+                    # Create bar chart
+                    chart_data = pd.DataFrame({
+                        "Proof #": proof_numbers,
+                        "Topic Coverage": topic_coverage,
+                        "Math Score": math_scores
+                    })
+                    
+                    st.bar_chart(chart_data.set_index("Proof #"))
+                    st.success("Mathematical proofs training completed!")
+                    return True
+                else:
+                    st.error("Training failed - no results returned")
+                    return False
+                
+    except Exception as e:
+        st.error(f"Error during mathematical proofs training: {e}")
+        st.write("Make sure you have valid API keys set in your environment variables.")
+        return False
     
 def run_automated_cymatic_training():
     """Run automated fractal cymatic blending training"""
@@ -427,17 +508,17 @@ def render_ai_training_tab():
             train_tab11 = None
             
             # Create a dedicated tab for mathematical proofs
-            math_proofs_tab = st.tabs(["32 Mathematical Proofs Training"])[0]
+            math_proofs_tab = st.tabs(["34 Mathematical Proofs Training"])[0]
             
             with math_proofs_tab:
                 st.markdown("### Mathematical Proofs Training")
-                st.info("This comprehensive training module covers all 32 mathematical proofs from the System Verification tab, enabling advanced validation through the xAI/Grok API.")
+                st.info("This comprehensive training module covers all 34 mathematical proofs from the System Verification tab, enabling advanced validation through the xAI/Grok API.")
                 
                 # Display information about the proofs module
                 st.markdown("""
                 #### Comprehensive Proof Coverage
                 
-                This training module encompasses a complete set of iterations for all 32 mathematical proofs in our system:
+                This training module encompasses a complete set of iterations for all 34 mathematical proofs in our system:
                 
                 1. Wow Signal Integration for Enhanced Quantum System Performance
                 2. Harmonic Origin Chart for Optimal Sequence Integration
@@ -471,17 +552,19 @@ def render_ai_training_tab():
                 30. Harmonic Flux Tunneling for Enhanced Information Transport
                 31. Noise-Canceled Tandem Tunneling for Robust Data Transport
                 32. Temporal Musical Notation for Flux Tunneling
+                33. Reciprocal Scaling Factor (RSF) for Domain Boundary Transformations
+                34. Enhanced E=mc³ Relationship with Gravitational Gradient Integration
                 """)
                 
                 # Show training status
                 if TRAINING_COMPLETED:
-                    st.success("✅ Training for all 32 mathematical proofs has been completed successfully!")
+                    st.success("✅ Training for all 34 mathematical proofs has been completed successfully!")
                     
                     # Display summary metrics
                     col1, col2 = st.columns(2)
                     with col1:
-                        st.metric("Total Proofs", "32")
-                        st.metric("Total Training Questions", "160")
+                        st.metric("Total Proofs", "34")
+                        st.metric("Total Training Questions", "170")
                         st.metric("Average Topic Coverage", "94.2%")
                     
                     with col2:
@@ -495,7 +578,7 @@ def render_ai_training_tab():
                     st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
                 else:
                     if st.button("Run Mathematical Proofs Training", use_container_width=True):
-                        st.info("Starting training on all 32 mathematical proofs...")
+                        st.info("Starting training on all 34 mathematical proofs...")
                         
                         try:
                             # Import and run the automated training

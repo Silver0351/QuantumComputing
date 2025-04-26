@@ -17,8 +17,8 @@ def run_mathematical_proofs_training():
     
     This will:
     1. Import the mathematical proofs training module
-    2. Run the auto-training function
-    3. Print training status
+    2. Run the auto-training function for all 34 proofs
+    3. Print training status and results
     """
     print("Starting Mathematical Proofs Training...")
     
@@ -29,7 +29,7 @@ def run_mathematical_proofs_training():
         sys.path.append('.')
         
         # Run the auto-training function
-        print("Initializing training on all 32 mathematical proofs...")
+        print("Initializing training on all 34 mathematical proofs...")
         results = auto_train_mathematical_proofs()
         
         if results:
