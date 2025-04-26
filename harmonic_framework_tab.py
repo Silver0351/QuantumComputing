@@ -199,10 +199,14 @@ def render_value_representation_section(harmonic_rep):
     fig.update_yaxes(title_text="Amplitude", row=1, col=2)
     fig.update_yaxes(title_text="Energy", row=2, col=2)
     
-    # Update polar axes
-    fig.update_polar(
-        angularaxis_tickvals=[0, 45, 90, 135, 180, 225, 270, 315],
-        row=2, col=1
+    # Update polar axes - use layout.polar instead of update_polar
+    fig.update_layout(
+        polar=dict(
+            angularaxis=dict(
+                tickvals=[0, 45, 90, 135, 180, 225, 270, 315]
+            )
+        ),
+        polar_subplot_name="polar"
     )
     
     st.plotly_chart(fig, use_container_width=True)
