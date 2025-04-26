@@ -35,6 +35,7 @@ from components.binary_standing_wave_tab import render_binary_standing_wave_tab
 from components.convergent_multidimensional_tab import render_convergent_multidimensional_tab
 from components.fractal_string_convergence_tab import render_fractal_string_convergence_tab
 from components.reciprocal_scaling_factor_tab import render_reciprocal_scaling_factor_tab
+from components.enhanced_emc3_tab import render_enhanced_emc3_tab, render_gradient_explorer
 
 # Import new fractal adaptive nodes components
 try:
@@ -569,6 +570,9 @@ def main():
                 
             if st.sidebar.button("⚖️ Reciprocal Scaling Factor", key="nav_reciprocal_scaling", use_container_width=True):
                 st.session_state.active_tab = "Reciprocal Scaling Factor"
+                
+            if st.sidebar.button("🌀 Enhanced E=mc³", key="nav_enhanced_emc3", use_container_width=True):
+                st.session_state.active_tab = "Enhanced EMC3"
                 
             # Base Alignment Framework temporarily removed
                 
@@ -1413,8 +1417,20 @@ def main():
                 # Fallback information if there's an error
                 st.title("⚖️ Reciprocal Scaling Factor (RSF)")
                 st.info("This tab explores the Reciprocal Scaling Factor approach which provides mathematical alignment and gradient-based fault tolerance across different domains and scales while preserving Tesla invariants (3,6,9).")
+                
+        # Enhanced E=mc³ tab
+        elif st.session_state.active_tab == "Enhanced EMC3":
+            try:
+                # Call the render functions from enhanced_emc3_tab
+                render_enhanced_emc3_tab()
+                render_gradient_explorer()
+            except Exception as e:
+                st.warning(f"Enhanced E=mc³ component error: {str(e)}")
+                # Fallback information if there's an error
+                st.title("🌀 Enhanced E=mc³ Relationship")
+                st.info("This tab demonstrates the enhanced E=mc³ relationship that incorporates gravitational gradient values and energy snapshot integration to achieve 100% digital root preservation.")
                 st.info("The RSF framework enhances our logarithmic system's ability to handle errors and maintain mathematical consistency during transformations between different scales and domains.")
-                st.warning("Note: There was an error loading the Reciprocal Scaling Factor component. Please check the logs for details.")
+                st.warning("Note: There was an error loading the Enhanced E=mc³ component. Please check the logs for details.")
                 
         # Base Alignment Framework tab temporarily removed
                 
