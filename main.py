@@ -539,6 +539,9 @@ def main():
             if st.sidebar.button("🔮 Quantum Holographic", key="nav_quantum_holo", use_container_width=True):
                 st.session_state.active_tab = "Quantum Holographic"
                 
+            if st.sidebar.button("🌠 Logarithmic Gravitational Resonance", key="nav_log_grav_resonance", use_container_width=True):
+                st.session_state.active_tab = "Logarithmic Gravitational Resonance"
+                
         with st.sidebar.expander("Holographic Systems", expanded=False):
             if st.sidebar.button("⚙️ Holographic Storage", key="nav_holographic", use_container_width=True):
                 st.session_state.active_tab = "Holographic Storage"
@@ -1037,6 +1040,12 @@ def main():
                 render_quantum_topology_matrix()
             except Exception as e:
                 st.warning(f"Quantum Topology Matrix component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Logarithmic Gravitational Resonance":
+            try:
+                render_logarithmic_gravitational_resonance_tab()
+            except Exception as e:
+                st.warning(f"Logarithmic Gravitational Resonance component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Color of Sound":
             try:
