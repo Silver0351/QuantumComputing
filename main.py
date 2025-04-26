@@ -157,6 +157,7 @@ try:
     from components.harmonic_origin_mapping import render_harmonic_origin_mapping
     from components.camelot_harmonic_integration import render_camelot_integration
     from components.polyphonic_calculus_bridge import render_polyphonic_calculus_bridge
+    from harmonic_framework_tab import render_harmonic_framework_tab
 except ImportError as e:
     print(f"Warning: Could not import harmonic and specialized components: {e}")
 
@@ -696,6 +697,9 @@ def main():
                 st.session_state.active_tab = "Tesla's 369 Hexagram Integration"
                 
         with st.sidebar.expander("Harmonic Systems", expanded=False):
+            if st.sidebar.button("📊 Harmonic Modulation Framework", key="nav_harmonic_framework", use_container_width=True):
+                st.session_state.active_tab = "Harmonic Modulation Framework"
+                
             if st.sidebar.button("🎵 Harmonic Serial Translation", key="nav_harmonic_serial", use_container_width=True):
                 st.session_state.active_tab = "Harmonic Serial Translation"
                 
@@ -879,6 +883,13 @@ def main():
             except Exception as e:
                 st.error(f"Error loading Quantum Tutor: {str(e)}")
                 st.info("The Quantum Tutor provides interactive explanations of our 231 training concepts with adaptive learning paths.")
+                
+        elif st.session_state.active_tab == "Harmonic Modulation Framework":
+            try:
+                render_harmonic_framework_tab()
+            except Exception as e:
+                st.error(f"Error loading Harmonic Modulation Framework: {str(e)}")
+                st.info("The Harmonic Modulation Framework provides a dedicated interface for E=mc³ calculations and mathematical operations using harmonic wave modulations.")
             
         # Additional tabs handlers - all tabs from original implementation
         # BASIC COMPONENTS
