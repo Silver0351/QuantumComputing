@@ -756,11 +756,16 @@ def render_merkle_tree_section(harmonic_rep):
     # Find pathway button
     if st.button("Find Pathway", key="find_pathway_button"):
         with st.spinner("Finding resonant pathway..."):
-            # Find pathway
-            pathway, result = emc3_framework.find_energy_pathway(start_value, target_energy)
-            
-            # Show results
-            st.success(f"Pathway found with {len(pathway)} nodes")
+            try:
+                # Find pathway
+                pathway, result = emc3_framework.find_energy_pathway(start_value, target_energy)
+                
+                # Show results
+                st.success(f"Pathway found with {len(pathway)} nodes")
+            except Exception as e:
+                st.error(f"Error finding pathway: {str(e)}")
+                import traceback
+                st.write(traceback.format_exc())
             
             # Display pathway details
             st.subheader("Pathway Details")
