@@ -26,6 +26,13 @@ SCHUMANN_RESONANCE = 7.83  # Base frequency for nested carrier
 # Predefined test metrics data - organized into categories for better visualization
 # Each category contains related metrics for more meaningful comparison
 METRICS_CATEGORIES = {
+    "Phase-Polar Tensor Framework": [
+        "Coherence Enhancement at Tesla Nodes",
+        "Digital Root Conservation",
+        "Light Escape Probability",
+        "Memory Usage Reduction",
+        "Convergence Speed Improvement"
+    ],
     "Core System Performance": [
         "Node Coherence", 
         "Tensor Connectivity", 
@@ -209,6 +216,12 @@ METRICS_CATEGORIES = {
 
 # Baseline metrics 
 BASELINE_METRICS = {
+    # Phase-Polar Tensor Framework
+    "Coherence Enhancement at Tesla Nodes": 0.0,
+    "Digital Root Conservation": 0.0,
+    "Light Escape Probability": 0.0,
+    "Memory Usage Reduction": 0.0,
+    "Convergence Speed Improvement": 0.0,
     # Core System Performance
     "Node Coherence": 67.3,
     "Tensor Connectivity": 72.8,
@@ -392,6 +405,12 @@ BASELINE_METRICS = {
 
 # Digital Root 9 Alignment with WOW Signal metrics
 DR9_ALIGNED_METRICS = {
+    # Phase-Polar Tensor Framework
+    "Coherence Enhancement at Tesla Nodes": 1.50,
+    "Digital Root Conservation": 92.5,
+    "Light Escape Probability": 65.0,
+    "Memory Usage Reduction": 15.0,
+    "Convergence Speed Improvement": 2.2,
     # Core System Performance
     "Node Coherence": 99.998,
     "Tensor Connectivity": 99.9,
