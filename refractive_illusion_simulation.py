@@ -1,47 +1,46 @@
 """
-Refractive Illusion Simulation
+Refractive Illusion Simulation (Optimized Version)
 
-This script simulates our theory about how a shrinking void inside a black hole could create 
+This script demonstrates our theory about how a shrinking void inside a black hole could create 
 the appearance of an expanding universe through refractive illusion.
 
-When run standalone, this script will display the simulation without requiring the full application.
+This version uses pre-rendered visualizations instead of interactive simulations for better performance.
 """
 
 import streamlit as st
-import numpy as np
-import plotly.graph_objects as go
-from plotly.subplots import make_subplots
-import matplotlib.pyplot as plt
-import pandas as pd
+import os
 
+# Import our optimized cosmic connections tab
 from components.cosmic_connections_tab import render_cosmic_connections_tab
 
-if __name__ == "__main__":
+def main():
+    """Main entry point for the refractive illusion simulation"""
     st.set_page_config(
-        page_title="Refractive Illusion Simulation", 
+        page_title="Black Hole Refractive Theory", 
         layout="wide",
         initial_sidebar_state="collapsed"
     )
     
     # Add a title at the top
-    st.title("Black Hole Refractive Illusion Simulation")
+    st.title("Black Hole Refractive Illusion Theory")
     st.markdown("""
     ### Understanding the Cosmic Expansion Illusion
     
     This simulation demonstrates our theory that cosmic expansion might be an optical illusion created by 
     viewing the universe from inside a black hole with a shrinking central void.
     
-    The simulation below includes:
+    In this model, we explore:
     - The "Crystal Ball" refractive model
     - Cosmic zooming effect visualization 
-    - Black hole collapse cycle diagrams
+    - Black hole collapse cycle
     - Gravity tunneling escape mechanism
+    - Cosmic filter test for advanced civilizations
     
-    Note: This is a simplified visualization of complex theoretical physics concepts.
+    Note: This is a theoretical exploration of speculative cosmological concepts.
     """)
     
     # Create a button to transition to the full interface
-    if st.button("View Full Interactive Interface", type="primary"):
+    if st.button("View Full Theory Explanation", type="primary"):
         st.session_state.show_full_interface = True
     else:
         st.session_state.show_full_interface = False
@@ -50,78 +49,44 @@ if __name__ == "__main__":
     if st.session_state.get('show_full_interface', False):
         render_cosmic_connections_tab()
     else:
-        # Show a simplified version of the refractive illusion model
-        st.subheader("Refractive Illusion Simplified Model")
-        
-        # Create a basic visualization
-        fig = go.Figure()
-        
-        # Create outer sphere (observable universe boundary)
-        outer_radius = 10.0
-        u, v = np.mgrid[0:2*np.pi:40j, 0:np.pi:20j]
-        x_outer = outer_radius * np.cos(u) * np.sin(v)
-        y_outer = outer_radius * np.sin(u) * np.sin(v)
-        z_outer = outer_radius * np.cos(v)
-        
-        # Create inner void sphere
-        void_size = 3.0
-        x_inner = void_size * np.cos(u) * np.sin(v)
-        y_inner = void_size * np.sin(u) * np.sin(v)
-        z_inner = void_size * np.cos(v)
-        
-        # Add outer sphere
-        fig.add_trace(go.Surface(
-            x=x_outer, y=y_outer, z=z_outer,
-            colorscale=[[0, 'rgb(200, 200, 250)'], [1, 'rgb(200, 200, 250)']],
-            opacity=0.3,
-            showscale=False,
-            name="Observable Universe Boundary"
-        ))
-        
-        # Add inner void sphere
-        fig.add_trace(go.Surface(
-            x=x_inner, y=y_inner, z=z_inner,
-            colorscale=[[0, 'rgb(50, 50, 50)'], [1, 'rgb(50, 50, 50)']],
-            opacity=0.8,
-            showscale=False,
-            name="Void"
-        ))
-        
-        # Update layout
-        fig.update_layout(
-            title="Crystal Ball Model of a Black Hole Universe",
-            scene=dict(
-                xaxis_title="",
-                yaxis_title="",
-                zaxis_title="",
-                aspectmode='cube',
-                camera=dict(
-                    eye=dict(x=1.5, y=1.5, z=1.5)
-                )
-            ),
-            height=600
-        )
-        
-        st.plotly_chart(fig, use_container_width=True)
+        # Show a simplified version that leads into the full theory
+        st.subheader("The Refractive Illusion Model: Key Concepts")
         
         st.markdown("""
-        ### Key Insights
+        ### 1. Refractive Illusion
         
-        1. **Refractive Illusion**: If we consider the possibility that our universe exists within a black hole, 
-        with a shrinking void at its center, the refractive properties could create an optical illusion of expansion.
-        
-        2. **Zooming Effect**: As the void shrinks, distant objects appear to move away from us 
-        when in reality, it's the refractive medium changing.
-        
-        3. **Black Hole Collapse Cycle**: When a black hole void completely collapses, it may trigger 
-        a new big bang, suggesting a recursive, cyclical cosmos.
-        
-        4. **Gravity Tunneling**: This approach raises the question of whether advanced civilizations 
-        could escape the cycle through "gravity tunneling" - essentially exiting through the event horizon 
-        before the collapse triggers a new big bang.
-        
-        5. **Great Filter**: The requirement to develop gravity tunneling technology could represent 
-        a cosmic "filter" for advanced civilizations.
+        If we consider the possibility that our universe exists within a black hole, with a shrinking void at its center, 
+        the refractive properties could create an optical illusion of expansion. As the void shrinks, light paths bend 
+        differently through the medium, making distant objects appear to be moving away from us.
         """)
-            
-        st.caption("Click the 'View Full Interactive Interface' button for the complete simulation.")
+        
+        # Show placeholder image
+        st.image("assets/crystal_ball_model.png", 
+                caption="Crystal Ball Model of a Black Hole Universe", 
+                use_column_width=True)
+        
+        # Show placeholder if the image doesn't exist
+        if not os.path.exists("assets/crystal_ball_model.png"):
+            st.info("Pre-rendered visualization will appear here. The concept shows a spherical universe with a black void at the center, where light rays bend through the medium creating a refractive illusion.")
+        
+        st.markdown("""
+        ### 2. Cosmic Evolution Filter
+        
+        If our model is correct, advanced civilizations would need to develop "gravity tunneling" technology to escape 
+        the impending void collapse and big bang rebirth. This creates a natural selection mechanism where only the most 
+        technologically advanced species can escape to the parent universe, while others are recycled in the new big bang.
+        """)
+        
+        # Show placeholder image
+        st.image("assets/recursive_universe_cycle.png", 
+                caption="Recursive Universe Structure - Black Holes as Universe Generators", 
+                use_column_width=True)
+        
+        # Show placeholder if the image doesn't exist
+        if not os.path.exists("assets/recursive_universe_cycle.png"):
+            st.info("Pre-rendered visualization will appear here. The concept shows a hierarchical structure where black holes in one universe give birth to new universes when they collapse, creating a recursive cosmic structure.")
+        
+        st.caption("Click the 'View Full Theory Explanation' button above for the complete theoretical framework.")
+
+if __name__ == "__main__":
+    main()
