@@ -211,7 +211,7 @@ def render_reciprocal_scaling_factor_tab():
             
             with col1:
                 st.subheader("Error Level vs. Preservation Rate")
-                st.image(fault_tolerance_img, use_column_width=True)
+                st.image(fault_tolerance_img, use_container_width=True)
                 
                 st.markdown("""
                 This chart shows how digital root preservation rates vary with different error levels.
@@ -220,7 +220,7 @@ def render_reciprocal_scaling_factor_tab():
             
             with col2:
                 st.subheader("Gradient Threshold Impact")
-                st.image(threshold_img, use_column_width=True)
+                st.image(threshold_img, use_container_width=True)
                 
                 st.markdown("""
                 This chart shows how different gradient threshold ranges affect digital root preservation.
