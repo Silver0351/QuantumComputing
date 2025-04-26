@@ -2530,6 +2530,7 @@ def render_logarithmic_gravitational_resonance_tab():
     
     # Footer with theory summary
     st.markdown("---")
+    st.markdown("""
     **Logarithmic Gravitational Resonance Theory** proposes that gravitational systems
     exhibit harmonic relationships that scale logarithmically with mass and field strength,
     creating distinguishable "gravitational fingerprints" across different scales from
