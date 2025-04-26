@@ -567,6 +567,9 @@ def main():
             if st.sidebar.button("🔊 Fractal Cymatic Blending", key="nav_fractal_cymatic", use_container_width=True):
                 st.session_state.active_tab = "Fractal Cymatic Blending"
                 
+            if st.sidebar.button("⚖️ Reciprocal Scaling Factor", key="nav_reciprocal_scaling", use_container_width=True):
+                st.session_state.active_tab = "Reciprocal Scaling Factor"
+                
             # Base Alignment Framework temporarily removed
                 
             if st.sidebar.button("🧮 Vortex Math Framework", key="nav_vortex_framework", use_container_width=True):
@@ -1399,6 +1402,19 @@ def main():
                 st.title("🔊 Fractal Cymatic Blending")
                 st.info("This tab explores the generation of custom fractal structures directly from cymatic patterns using tensor log alignment, creating fractals that inherently align with Tesla principles (3,6,9) and logarithmic gravitational gradients.")
                 st.warning("Note: There was an error loading the Fractal Cymatic Blending component. Please check the logs for details.")
+                
+        # Reciprocal Scaling Factor tab
+        elif st.session_state.active_tab == "Reciprocal Scaling Factor":
+            try:
+                # Call the render function from reciprocal_scaling_factor_tab
+                render_reciprocal_scaling_factor_tab()
+            except Exception as e:
+                st.warning(f"Reciprocal Scaling Factor component error: {str(e)}")
+                # Fallback information if there's an error
+                st.title("⚖️ Reciprocal Scaling Factor (RSF)")
+                st.info("This tab explores the Reciprocal Scaling Factor approach which provides mathematical alignment and gradient-based fault tolerance across different domains and scales while preserving Tesla invariants (3,6,9).")
+                st.info("The RSF framework enhances our logarithmic system's ability to handle errors and maintain mathematical consistency during transformations between different scales and domains.")
+                st.warning("Note: There was an error loading the Reciprocal Scaling Factor component. Please check the logs for details.")
                 
         # Base Alignment Framework tab temporarily removed
                 
