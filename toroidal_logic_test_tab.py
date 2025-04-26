@@ -327,12 +327,12 @@ def show_toroidal_logic_test_tab():
                 with col1:
                     st.image(os.path.join(output_dir, "dr9_cross_section.png"), 
                             caption="DR9-Aligned Logic System: Temporal Cross-Section",
-                            use_column_width=True)
+                            use_container_width=True)
                 
                 with col2:
                     st.image(os.path.join(output_dir, "std_cross_section.png"), 
                             caption="Standard Logic System: Temporal Cross-Section",
-                            use_column_width=True)
+                            use_container_width=True)
                 
                 st.image(os.path.join(output_dir, "logical_operations_dr9_mapping.png"), 
                         caption="Logical Operations in DR9 Space",

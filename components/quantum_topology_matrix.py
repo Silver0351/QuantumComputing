@@ -441,7 +441,7 @@ def render_harmonic_symphony_concept():
         """)
         
         # Display the Music Theory Tree image
-        st.image("assets/music_theory_tree.png", caption="Music Theory Tree: C Major Scale, Triads, & Relative Modes", use_column_width=True)
+        st.image("assets/music_theory_tree.png", caption="Music Theory Tree: C Major Scale, Triads, & Relative Modes", use_container_width=True)
         
         st.markdown("""
         ### Integrating Music Theory with Quantum Topology
@@ -505,7 +505,7 @@ def render_harmonic_symphony_concept():
             """)
             
             # Show integration diagram
-            st.image("assets/music_theory_integration.png", caption="Music Theory Integration with Klein's Quartic Topology", use_column_width=True)
+            st.image("assets/music_theory_integration.png", caption="Music Theory Integration with Klein's Quartic Topology", use_container_width=True)
             
             st.info("""
             When we position nodes based on musical theory principles within the Klein's quartic topology, we achieve:
