@@ -69,12 +69,13 @@ def render_harmonic_framework_tab():
     """)
     
     # Create tabs for different sections
-    tab1, tab2, tab3, tab4, tab5 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
         "📊 Value Representation", 
         "🧮 Mathematical Operations", 
         "⚛️ E=mc³ Framework",
         "🌐 Merkle Tree Traversal",
-        "🔄 Digital Root Functions"
+        "🔄 Digital Root Functions",
+        "🔬 Harmonic Modulation"
     ])
     
     # Initialize harmonic representation
@@ -103,6 +104,28 @@ def render_harmonic_framework_tab():
     # Tab 5: Digital Root Functions
     with tab5:
         render_digital_root_functions_section(harmonic_rep, modulation_ops)
+    
+    # Tab 6: Harmonic Modulation (using the imported component)
+    with tab6:
+        try:
+            # Call the imported component function
+            render_component_hmf()
+        except Exception as e:
+            st.error(f"Error rendering Harmonic Modulation Framework component: {e}")
+            st.markdown("""
+            ### Harmonic Modulation Framework
+            
+            This tab integrates the advanced Harmonic Modulation Framework component for simulating and 
+            visualizing harmonic wave transformations and signal modulations. The component provides:
+            
+            1. Interactive demonstrations of mathematical operations as wave transformations
+            2. Validation tools for digital root preservation and Tesla node advantages
+            3. Harmonic simulation capabilities with fractal string representations
+            4. Theoretical framework analysis and exploration
+            
+            If you're seeing this message, there may be a problem with the component integration.
+            Please check the console logs for more details.
+            """)
 
 
 def render_value_representation_section(harmonic_rep):
