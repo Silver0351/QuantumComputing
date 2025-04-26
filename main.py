@@ -289,6 +289,7 @@ def render_home():
     with col1:
         st.markdown("### Research Highlights")
         st.markdown("""
+        - **Phase-Polar Tensor Framework**: Integrated model combining phase shifts, polarization, and gravitational gradients for enhanced light coherence in strong gravitational fields
         - **Interdimensional N·O·D·V·A·R Framework**: A novel system for notational compression with higher dimensional representation
         - **Logarithmic Gravitational Symphony**: Bridging quantum and gravitational gradient representation using musical principles
         - **Reciprocal Scaling Factor (RSF)**: Mathematical framework for preserving Tesla invariants across domain transformations with gradient-based fault tolerance
