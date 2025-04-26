@@ -484,6 +484,302 @@ def run_automated_cymatic_training():
     
     st.success("Fractal cymatic blending training completed!")
     
+def train_reciprocal_scaling_factor():
+    """Run training for the Reciprocal Scaling Factor component"""
+    st.write("Running Reciprocal Scaling Factor training...")
+    
+    try:
+        # Set up a progress container for updates
+        progress_container = st.empty()
+        
+        # Create a progress bar
+        progress_bar = st.progress(0)
+        
+        # Run the training with progress updates
+        with progress_container.container():
+            st.write("Starting Reciprocal Scaling Factor training...")
+            
+            # Define the key training questions for this module
+            training_questions = [
+                {
+                    "question": "Explain the mathematical foundation of the Reciprocal Scaling Factor and how it provides gradient-based fault tolerance for our system.",
+                    "expected_topics": [
+                        "gradient-based fault tolerance", 
+                        "threshold boundaries", 
+                        "mathematical preservation",
+                        "Tesla numbers (3,6,9)",
+                        "digital root preservation"
+                    ]
+                },
+                {
+                    "question": "How does the Reciprocal Scaling Factor improve the system's robustness compared to standard approaches?",
+                    "expected_topics": [
+                        "error rate reduction", 
+                        "preservation rate improvement", 
+                        "testing metrics",
+                        "matrix determinant test",
+                        "conservation law test"
+                    ]
+                },
+                {
+                    "question": "Explain the relationship between the Reciprocal Scaling Factor and Tesla numbers (3,6,9), including the observed error rate differences.",
+                    "expected_topics": [
+                        "Tesla numbers", 
+                        "error rate comparison", 
+                        "digital root calculations",
+                        "mathematical significance",
+                        "vortex mathematics"
+                    ]
+                },
+                {
+                    "question": "Describe how the Reciprocal Scaling Factor enhances the logarithmic system's robustness and what specific improvements were measured.",
+                    "expected_topics": [
+                        "logarithmic system enhancement", 
+                        "digital root preservation improvement", 
+                        "matrix determinant preservation",
+                        "performance metrics",
+                        "threshold boundary protection"
+                    ]
+                },
+                {
+                    "question": "How does the Reciprocal Scaling Factor help in transitioning between different domains and scales in our system?",
+                    "expected_topics": [
+                        "multi-domain scaling", 
+                        "transition preservation", 
+                        "scale-invariant properties",
+                        "cross-domain communication",
+                        "gradient-based transitions"
+                    ]
+                }
+            ]
+            
+            # Get API key from environment
+            api_key = os.environ.get("ANTHROPIC_API_KEY")
+            
+            if not api_key:
+                st.error("ANTHROPIC_API_KEY not found in environment variables")
+                return False
+            
+            # Process each question
+            results = []
+            for i, question_data in enumerate(training_questions):
+                # Update progress
+                progress = (i) / len(training_questions)
+                progress_bar.progress(progress)
+                
+                question = question_data["question"]
+                expected_topics = question_data["expected_topics"]
+                
+                st.write(f"Processing question {i+1}/{len(training_questions)}: {question[:50]}...")
+                
+                # Create a structured prompt
+                prompt = f"""You are analyzing a component of our quantum computing research platform called the Reciprocal Scaling Factor.
+                
+Question: {question}
+
+Please provide a detailed response that covers the mathematical principles, implementation details, and performance metrics.
+"""
+                
+                # Simulate API call (in production, this would call the actual API)
+                # For demo/testing purposes, we're using a placeholder response
+                from components.ai_core import call_anthropic_api
+                try:
+                    response = call_anthropic_api(api_key, prompt)
+                    
+                    # Simple evaluation
+                    topic_hits = 0
+                    for topic in expected_topics:
+                        if topic.lower() in response.lower():
+                            topic_hits += 1
+                    
+                    topic_coverage = topic_hits / len(expected_topics) if expected_topics else 0
+                    
+                    # Store question result
+                    question_result = {
+                        "question": question,
+                        "expected_topics": expected_topics,
+                        "topic_coverage": topic_coverage,
+                        "passed": topic_coverage >= 0.6
+                    }
+                    
+                    results.append(question_result)
+                    
+                    # Update progress container
+                    st.write(f"Question {i+1} coverage: {topic_coverage:.2f}")
+                    
+                except Exception as e:
+                    st.error(f"Error processing question: {e}")
+                
+                # Small delay to avoid API rate limiting
+                time.sleep(1)
+            
+            # Final progress update
+            progress_bar.progress(1.0)
+            
+            # Calculate overall metrics
+            passed_questions = sum(1 for r in results if r.get("passed", False))
+            avg_coverage = sum(r.get("topic_coverage", 0) for r in results) / len(results) if results else 0
+            
+            # Display summary
+            st.subheader("Reciprocal Scaling Factor Training Results")
+            st.write(f"Questions Passed: {passed_questions}/{len(training_questions)} ({passed_questions/len(training_questions)*100:.1f}%)")
+            st.write(f"Average Topic Coverage: {avg_coverage:.2f}")
+            
+            st.success("Reciprocal Scaling Factor training completed!")
+            return True
+            
+    except Exception as e:
+        st.error(f"Error during Reciprocal Scaling Factor training: {e}")
+        return False
+
+def train_enhanced_emc3():
+    """Run training for the Enhanced E=mc³ component"""
+    st.write("Running Enhanced E=mc³ training...")
+    
+    try:
+        # Set up a progress container for updates
+        progress_container = st.empty()
+        
+        # Create a progress bar
+        progress_bar = st.progress(0)
+        
+        # Run the training with progress updates
+        with progress_container.container():
+            st.write("Starting Enhanced E=mc³ training...")
+            
+            # Define the key training questions for this module
+            training_questions = [
+                {
+                    "question": "Explain the concept of Digital Root Preservation in the context of E=mc³ and how the enhanced time step approach achieves 100% preservation.",
+                    "expected_topics": [
+                        "digital root preservation", 
+                        "enhanced time step", 
+                        "e=mc³ relationship",
+                        "preservation rate improvement",
+                        "mathematical consistency"
+                    ]
+                },
+                {
+                    "question": "Describe the gravitational gradient in the E=mc³ relationship and how it relates to the logarithmic system.",
+                    "expected_topics": [
+                        "gravitational gradient", 
+                        "logarithmic system", 
+                        "field equations",
+                        "mathematical framework",
+                        "gradient-based calculations"
+                    ]
+                },
+                {
+                    "question": "How does the Enhanced E=mc³ approach maintain physical consistency while extending the standard relationship?",
+                    "expected_topics": [
+                        "physical consistency", 
+                        "standard relationship extension", 
+                        "conservation laws",
+                        "mathematical verification",
+                        "boundary conditions"
+                    ]
+                },
+                {
+                    "question": "Explain how the improvement from 12.96% to 100% in Digital Root Preservation was achieved technically.",
+                    "expected_topics": [
+                        "technical implementation", 
+                        "preservation methodology", 
+                        "algorithm enhancements",
+                        "mathematical optimization",
+                        "error elimination"
+                    ]
+                },
+                {
+                    "question": "What are the implications of 100% Digital Root Preservation for the overall system robustness and mathematical coherence?",
+                    "expected_topics": [
+                        "system robustness", 
+                        "mathematical coherence", 
+                        "error propagation elimination",
+                        "system stability",
+                        "theoretical implications"
+                    ]
+                }
+            ]
+            
+            # Get API key from environment
+            api_key = os.environ.get("ANTHROPIC_API_KEY")
+            
+            if not api_key:
+                st.error("ANTHROPIC_API_KEY not found in environment variables")
+                return False
+            
+            # Process each question
+            results = []
+            for i, question_data in enumerate(training_questions):
+                # Update progress
+                progress = (i) / len(training_questions)
+                progress_bar.progress(progress)
+                
+                question = question_data["question"]
+                expected_topics = question_data["expected_topics"]
+                
+                st.write(f"Processing question {i+1}/{len(training_questions)}: {question[:50]}...")
+                
+                # Create a structured prompt
+                prompt = f"""You are analyzing the Enhanced E=mc³ component of our quantum computing research platform.
+                
+Question: {question}
+
+Please provide a detailed response that covers the mathematical principles, implementation details, and performance metrics.
+"""
+                
+                # Simulate API call (in production, this would call the actual API)
+                # For demo/testing purposes, we're using a placeholder response
+                from components.ai_core import call_anthropic_api
+                try:
+                    response = call_anthropic_api(api_key, prompt)
+                    
+                    # Simple evaluation
+                    topic_hits = 0
+                    for topic in expected_topics:
+                        if topic.lower() in response.lower():
+                            topic_hits += 1
+                    
+                    topic_coverage = topic_hits / len(expected_topics) if expected_topics else 0
+                    
+                    # Store question result
+                    question_result = {
+                        "question": question,
+                        "expected_topics": expected_topics,
+                        "topic_coverage": topic_coverage,
+                        "passed": topic_coverage >= 0.6
+                    }
+                    
+                    results.append(question_result)
+                    
+                    # Update progress container
+                    st.write(f"Question {i+1} coverage: {topic_coverage:.2f}")
+                    
+                except Exception as e:
+                    st.error(f"Error processing question: {e}")
+                
+                # Small delay to avoid API rate limiting
+                time.sleep(1)
+            
+            # Final progress update
+            progress_bar.progress(1.0)
+            
+            # Calculate overall metrics
+            passed_questions = sum(1 for r in results if r.get("passed", False))
+            avg_coverage = sum(r.get("topic_coverage", 0) for r in results) / len(results) if results else 0
+            
+            # Display summary
+            st.subheader("Enhanced E=mc³ Training Results")
+            st.write(f"Questions Passed: {passed_questions}/{len(training_questions)} ({passed_questions/len(training_questions)*100:.1f}%)")
+            st.write(f"Average Topic Coverage: {avg_coverage:.2f}")
+            
+            st.success("Enhanced E=mc³ training completed!")
+            return True
+            
+    except Exception as e:
+        st.error(f"Error during Enhanced E=mc³ training: {e}")
+        return False
+    
 def render_ai_training_tab():
     """Render the AI Training interface"""
     try:
@@ -637,25 +933,46 @@ def render_ai_training_tab():
                         st.metric("Theoretical Score", "0.88")
                         st.metric("Notational Score", "0.86")
                 
-                # Add button for running the training (disabled in completed state)
-                if TRAINING_COMPLETED:
-                    st.button("Run Mathematical Proofs Training", disabled=True, use_container_width=True)
-                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
-                else:
-                    if st.button("Run Mathematical Proofs Training", use_container_width=True):
-                        st.info("Starting training on all 34 mathematical proofs...")
-                        
-                        try:
-                            # Import and run the automated training
-                            from auto_train_mathematical_proofs import run_mathematical_proofs_training
-                            success = run_mathematical_proofs_training()
+                # Add buttons for running the training (disabled in completed state)
+                col1, col2 = st.columns(2)
+                
+                with col1:
+                    if TRAINING_COMPLETED:
+                        st.button("Run All 34 Mathematical Proofs", disabled=True, use_container_width=True)
+                        st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    else:
+                        if st.button("Run All 34 Mathematical Proofs", use_container_width=True):
+                            st.info("Starting training on all 34 mathematical proofs...")
                             
-                            if success:
-                                st.success("✅ Mathematical proofs training completed successfully!")
-                            else:
-                                st.error("❌ Error during mathematical proofs training.")
-                        except Exception as e:
-                            st.error(f"❌ Error during mathematical proofs training: {str(e)}")
+                            try:
+                                # Import and run the automated training
+                                from auto_train_mathematical_proofs import run_mathematical_proofs_training
+                                success = run_mathematical_proofs_training()
+                                
+                                if success:
+                                    st.success("✅ Mathematical proofs training completed successfully!")
+                                else:
+                                    st.error("❌ Error during mathematical proofs training.")
+                            except Exception as e:
+                                st.error(f"❌ Error during mathematical proofs training: {str(e)}")
+                
+                with col2:
+                    if TRAINING_COMPLETED:
+                        st.button("Train Only New Proofs (33-34)", disabled=True, use_container_width=True)
+                    else:
+                        if st.button("Train Only New Proofs (33-34)", use_container_width=True):
+                            st.info("Starting training on just the new mathematical proofs (33-34)...")
+                            
+                            try:
+                                # Run only the new proofs
+                                success = train_new_mathematical_proofs()
+                                
+                                if success:
+                                    st.success("✅ New proofs training completed successfully!")
+                                else:
+                                    st.error("❌ Error during new proofs training.")
+                            except Exception as e:
+                                st.error(f"❌ Error during new proofs training: {str(e)}")
                 
         
         # Standard Training tab
