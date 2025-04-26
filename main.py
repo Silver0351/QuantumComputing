@@ -289,6 +289,8 @@ def render_home():
         st.markdown("""
         - **Interdimensional N·O·D·V·A·R Framework**: A novel system for notational compression with higher dimensional representation
         - **Logarithmic Gravitational Symphony**: Bridging quantum and gravitational gradient representation using musical principles
+        - **Reciprocal Scaling Factor (RSF)**: Mathematical framework for preserving Tesla invariants across domain transformations with gradient-based fault tolerance
+        - **Enhanced E=mc³ Relationship**: Advanced energy-mass formulation integrating gravitational gradient values and energy snapshot information for perfect mathematical consistency
         - **Fractal Pattern Encoding**: Highly efficient data encoding with self-similar patterns
         - **Binary Standing Wave Optimization**: Mathematical framework for optimizing frequency combinations using binary digital roots
         - **Convergent Multidimensional Fractal Calculus**: Neural synapse-inspired system for bidirectional fractal propagation with flux tunneling
