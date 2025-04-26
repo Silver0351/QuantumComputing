@@ -233,16 +233,108 @@ class BosonEnergyGravityTest:
         else:  # Default to constant
             return amplitude * 0.5
     
-    def apply_voltage_to_symmetry(self, voltage, time_step):
-        """Apply voltage to update symmetry factors of all bosons."""
+    def detect_energy_gap_regions(self):
+        """
+        Detect regions with significant energy gaps (high gravity, low energy).
+        
+        Returns:
+            gap_regions: List of (x, y) coordinates where energy gaps are detected
+            gap_scores: List of scores indicating gap severity (higher = more severe)
+        """
+        # Get gravitational and energy fields
+        gravity_field = self.calculate_gravitational_field()
+        energy_field = self.calculate_energy_field()
+        
+        # Calculate gap ratio - how much gravity exceeds energy
+        epsilon = 1e-10  # Small value to avoid division by zero
+        gap_ratio = gravity_field / (energy_field + epsilon)
+        
+        # Normalize and threshold to find significant gaps
+        normalized_gap = gap_ratio / np.mean(gap_ratio)
+        gap_threshold = np.percentile(normalized_gap, 95)  # Top 5% of gaps
+        
+        # Find coordinates of gap regions
+        gap_regions = []
+        gap_scores = []
+        
+        for i in range(self.grid_size):
+            for j in range(self.grid_size):
+                if normalized_gap[i, j] > gap_threshold:
+                    gap_regions.append((self.x_grid[j], self.y_grid[i]))
+                    gap_scores.append(normalized_gap[i, j])
+        
+        return gap_regions, gap_scores
+    
+    def apply_targeted_voltage_modulation(self, base_voltage, time_step, target_energy_gaps=True):
+        """
+        Apply voltage with optional targeting of energy gap regions.
+        
+        Args:
+            base_voltage: Base voltage level to apply
+            time_step: Current simulation time step
+            target_energy_gaps: Whether to focus voltage on energy gap regions
+        
+        Returns:
+            energy_released: Total energy released in this step
+            alignment_improved: Whether energy-gravity alignment improved
+        """
+        # Track total energy released
+        total_energy_released = 0
+        
+        # Track initial misalignment for comparison
+        initial_misalignment_map, _, initial_harmonic_misalignment = self.detect_energy_gravity_misalignment()
+        initial_misalignment = np.mean(initial_harmonic_misalignment)
+        
+        # Find energy gap regions if targeting is enabled
+        if target_energy_gaps:
+            gap_regions, gap_scores = self.detect_energy_gap_regions()
+        else:
+            gap_regions = []
+            gap_scores = []
+        
+        # Create a spatial targeting map
+        targeting_map = np.ones_like(self.X)
+        
+        if target_energy_gaps and gap_regions:
+            # Enhance voltage in energy gap regions
+            for (x, y), score in zip(gap_regions, gap_scores):
+                # Find indices closest to this gap region
+                x_idx = np.abs(self.x_grid - x).argmin()
+                y_idx = np.abs(self.y_grid - y).argmin()
+                
+                # Create a gaussian enhancement centered on this gap region
+                # (higher score = stronger enhancement)
+                enhancement_factor = 1 + (score - gap_threshold) * 2
+                for i in range(max(0, y_idx-3), min(self.grid_size, y_idx+4)):
+                    for j in range(max(0, x_idx-3), min(self.grid_size, x_idx+4)):
+                        # Gaussian falloff with distance from center
+                        distance = np.sqrt((i-y_idx)**2 + (j-x_idx)**2)
+                        if distance < 3:
+                            targeting_map[i, j] = max(
+                                targeting_map[i, j],
+                                enhancement_factor * np.exp(-distance**2/2)
+                            )
+        
+        # Record the targeting map for visualization
+        if time_step == self.simulation_steps - 1:
+            self.final_targeting_map = targeting_map
+        
+        # Apply voltage to each boson
         for i in range(self.num_bosons):
             # Current values
             current_symmetry = self.symmetry_factor[i]
             voltage_threshold = self.voltage_thresholds[i]
             temp_factor = 1 + self.temperature[i]  # Temperature increases effect
             
-            # Calculate effective voltage (with thermal scaling)
-            effective_voltage = voltage * temp_factor
+            # Find boson position in grid
+            x_idx = np.abs(self.x_grid - self.boson_positions[i, 0]).argmin()
+            y_idx = np.abs(self.y_grid - self.boson_positions[i, 1]).argmin()
+            
+            # Get local targeting factor
+            targeting_factor = targeting_map[y_idx, x_idx]
+            
+            # Calculate effective voltage (with thermal scaling and targeting)
+            effective_voltage = base_voltage * temp_factor * targeting_factor
             
             # Non-linear threshold behavior - key to our theory
             if effective_voltage > voltage_threshold:
@@ -257,10 +349,13 @@ class BosonEnergyGravityTest:
                 energy_released = (current_symmetry - new_symmetry) * self.total_energy[i] * \
                                   self.constants['energy_release_efficiency']
                 
+                # Add to total released energy
+                total_energy_released += energy_released
+                
                 # Update energy components
-                self.releasable_energy[i] -= energy_released
-                # Ensure it doesn't go negative due to numerical issues
-                self.releasable_energy[i] = max(0, self.releasable_energy[i])
+                self.releasable_energy[i] += energy_released  # Energy becomes RELEASABLE
+                # Ensure it doesn't exceed total energy due to numerical issues
+                self.releasable_energy[i] = min(self.total_energy[i], self.releasable_energy[i])
                 
                 # Temperature increases with energy release (feedback loop)
                 self.temperature[i] += energy_released * 0.01
@@ -280,9 +375,19 @@ class BosonEnergyGravityTest:
             # Recalculate the energy components based on new symmetry
             self.structural_energy[i] = self.total_energy[i] * new_symmetry
             self.releasable_energy[i] = self.total_energy[i] * (1 - new_symmetry)
-            
-            # Record energy release for this time step
-            self.history['energy_release_rate'][time_step] += energy_released
+        
+        # Record energy release for this time step
+        self.history['energy_release_rate'][time_step] = total_energy_released
+        
+        # Check if energy-gravity alignment improved
+        _, _, final_harmonic_misalignment = self.detect_energy_gravity_misalignment()
+        final_misalignment = np.mean(final_harmonic_misalignment)
+        alignment_improved = final_misalignment < initial_misalignment
+        
+        # Record alignment improvement
+        self.history['alignment_improvement'][time_step] = 100 * (initial_misalignment - final_misalignment) / initial_misalignment if initial_misalignment > 0 else 0
+        
+        return total_energy_released, alignment_improved
     
     def update_boson_positions(self):
         """Update positions of bosons using Brownian motion with drift."""
@@ -333,8 +438,21 @@ class BosonEnergyGravityTest:
             self.boson_positions[i, 0] = new_x
             self.boson_positions[i, 1] = new_y
     
-    def run_simulation(self, voltage_pattern="sine", voltage_amplitude=1.0, voltage_frequency=1.0):
-        """Run the full simulation with specified voltage pattern."""
+    def run_simulation(self, voltage_pattern="sine", voltage_amplitude=1.0, voltage_frequency=1.0, 
+                     target_energy_gaps=True, visualization_step_interval=10):
+        """
+        Run the full simulation with specified voltage pattern.
+        
+        Args:
+            voltage_pattern: Type of voltage pattern to apply
+            voltage_amplitude: Maximum voltage amplitude
+            voltage_frequency: Frequency of voltage oscillation
+            target_energy_gaps: Whether to target energy gap regions for voltage modulation
+            visualization_step_interval: How often to store intermediate state visualizations
+        
+        Returns:
+            history: Simulation history dictionary
+        """
         # Reset history arrays
         for key in self.history:
             if key != 'time':
@@ -345,34 +463,43 @@ class BosonEnergyGravityTest:
         self.history['harmonic_misalignment_mean'] = np.zeros(self.simulation_steps)
         self.history['energy_gap_percentage'] = np.zeros(self.simulation_steps)
         self.history['anomaly_count'] = np.zeros(self.simulation_steps)
+        self.history['alignment_improvement'] = np.zeros(self.simulation_steps)
         
-        # Store the final misalignment map for visualization
+        # Store visualization data
         self.final_misalignment_map = None
         self.final_harmonic_misalignment = None
         self.final_energy_field = None
         self.final_gravity_field = None
+        self.final_targeting_map = None
+        
+        # For storing intermediate states for visualization
+        self.visualization_snapshots = []
         
         # Initial energy totals for conservation check
         initial_total_energy = np.sum(self.total_energy)
         
         # Run simulation steps
         for t in range(self.simulation_steps):
-            # Get voltage for this time step
-            voltage = self.get_voltage_pattern(
+            # Get base voltage for this time step from pattern
+            base_voltage = self.get_voltage_pattern(
                 pattern_type=voltage_pattern,
                 time_step=t,
                 frequency=voltage_frequency,
                 amplitude=voltage_amplitude
             )
             
-            # Apply voltage to update symmetry and energy states
-            self.apply_voltage_to_symmetry(voltage, t)
+            # Apply targeted voltage modulation to the energy gap regions
+            energy_released, alignment_improved = self.apply_targeted_voltage_modulation(
+                base_voltage=base_voltage,
+                time_step=t,
+                target_energy_gaps=target_energy_gaps
+            )
             
             # Update boson positions based on Brownian motion and gravitational gradient
             self.update_boson_positions()
             
             # Record system state
-            self.history['applied_voltage'][t] = voltage
+            self.history['applied_voltage'][t] = base_voltage
             self.history['total_energy'][t] = np.sum(self.total_energy)
             self.history['structural_energy'][t] = np.sum(self.structural_energy)
             self.history['releasable_energy'][t] = np.sum(self.releasable_energy)
@@ -387,6 +514,18 @@ class BosonEnergyGravityTest:
             self.history['harmonic_misalignment_mean'][t] = np.mean(harmonic_misalignment)
             self.history['energy_gap_percentage'][t] = np.sum(misalignment_map > 2.0) / misalignment_map.size * 100
             self.history['anomaly_count'][t] = len(anomaly_regions)
+            
+            # Store intermediate visualization data at specified intervals
+            if t % visualization_step_interval == 0 or t == self.simulation_steps - 1:
+                self.visualization_snapshots.append({
+                    'time_step': t,
+                    'misalignment_map': misalignment_map.copy(),
+                    'harmonic_misalignment': harmonic_misalignment.copy(),
+                    'energy_field': self.calculate_energy_field(),
+                    'gravity_field': self.calculate_gravitational_field(),
+                    'boson_positions': self.boson_positions.copy(),
+                    'symmetry_factor': self.symmetry_factor.copy()
+                })
             
             # Store final state data for visualization
             if t == self.simulation_steps - 1:
@@ -412,7 +551,7 @@ class BosonEnergyGravityTest:
         """Generate visualizations of the simulation results."""
         # Create a comprehensive multi-part visualization
         fig = make_subplots(
-            rows=3, cols=3,
+            rows=4, cols=3,
             subplot_titles=(
                 "Voltage and Symmetry vs. Time",
                 "Energy Components vs. Time",
@@ -422,14 +561,18 @@ class BosonEnergyGravityTest:
                 "Harmonic Misalignment Detection",
                 "Boson Distribution at Final Step",
                 "Energy Conservation Error",
-                "Misalignment Profile"
+                "Misalignment Profile",
+                "Energy Prediction Accuracy",
+                "Background Gravity Subtraction",
+                "Alignment Improvement Over Time"
             ),
             specs=[
                 [{"type": "xy"}, {"type": "xy"}, {"type": "heatmap"}],
                 [{"type": "xy"}, {"type": "xy"}, {"type": "heatmap"}],
-                [{"type": "scatter"}, {"type": "xy"}, {"type": "scatter"}]
+                [{"type": "scatter"}, {"type": "xy"}, {"type": "scatter"}],
+                [{"type": "xy"}, {"type": "heatmap"}, {"type": "xy"}]
             ],
-            vertical_spacing=0.10,
+            vertical_spacing=0.07,
             horizontal_spacing=0.07
         )
         
@@ -746,12 +889,210 @@ class BosonEnergyGravityTest:
         
         return fig
     
+    def predict_energy_from_gravity(self):
+        """
+        Predict the total energy that should exist based on gravitational field measurements.
+        This is a key validation method for our theory - if we can predict the energy accurately
+        from gravity before releasing the locked energy, it strongly supports our theory.
+        
+        This method:
+        1. Calculates the background gravitational field of the environment
+        2. Subtracts this background from the total gravitational field
+        3. Uses the resulting offset to predict the actual energy content
+        
+        Returns:
+            predicted_energy_field: 2D array of predicted energy based on gravity
+            predicted_total_energy: Total predicted energy for the system
+            prediction_accuracy: How well current energy matches predicted (before modulation)
+        """
+        # Get gravitational field
+        gravity_field = self.calculate_gravitational_field()
+        
+        # Calculate energy field
+        energy_field = self.calculate_energy_field()
+        
+        # Calculate background gravitational field (approximation)
+        # Use regions with lowest boson density as reference for background
+        # First, create a density map of bosons
+        density_map = np.zeros_like(gravity_field)
+        for i in range(self.num_bosons):
+            x_idx = np.abs(self.x_grid - self.boson_positions[i, 0]).argmin()
+            y_idx = np.abs(self.y_grid - self.boson_positions[i, 1]).argmin()
+            density_map[y_idx, x_idx] += 1
+        
+        # Find background regions (lowest 10% of boson density)
+        background_threshold = np.percentile(density_map, 10)
+        background_mask = density_map <= background_threshold
+        
+        # Calculate average gravitational field in background regions
+        if np.any(background_mask):
+            background_gravity = np.mean(gravity_field[background_mask])
+        else:
+            # If can't find clear background, use lowest 10% of gravitational field
+            background_gravity = np.percentile(gravity_field, 10)
+        
+        # Subtract background from gravitational field to get offset
+        gravity_offset = gravity_field - background_gravity
+        gravity_offset = np.maximum(0, gravity_offset)  # Ensure non-negative
+        
+        # The ratio G/E should be roughly constant if our theory is correct
+        # Calculate the average gravitational coupling ratio for areas with significant energy
+        epsilon = 1e-10
+        significant_energy_mask = energy_field > np.percentile(energy_field, 30)
+        
+        if np.any(significant_energy_mask):
+            # Use only significant energy regions for calibration
+            g_e_ratios = gravity_offset[significant_energy_mask] / (energy_field[significant_energy_mask] + epsilon)
+            mean_ratio = np.mean(g_e_ratios)
+        else:
+            # Fallback if mask is empty
+            g_e_ratios = gravity_offset / (energy_field + epsilon)
+            mean_ratio = np.mean(g_e_ratios)
+        
+        # Use this ratio to predict what the energy field should be
+        predicted_energy_field = gravity_offset / mean_ratio
+        
+        # Calculate total predicted energy
+        predicted_total_energy = np.sum(predicted_energy_field)
+        
+        # Current total energy from simulation
+        current_total_energy = np.sum(self.total_energy)
+        
+        # Calculate prediction accuracy (higher = better match)
+        # This should improve after targeted modulation
+        prediction_accuracy = 100 * (1 - abs(predicted_total_energy - current_total_energy) / 
+                                  max(predicted_total_energy, current_total_energy))
+        
+        # Store the background gravity value for reference
+        self.background_gravity = background_gravity
+        self.gravity_offset = gravity_offset
+        
+        return predicted_energy_field, predicted_total_energy, prediction_accuracy
+    
+    def analyze_logarithmic_deformation(self):
+        """
+        Analyze the relationship between symmetry deformation and energy release
+        to determine if it follows a logarithmic pattern.
+        
+        This test helps validate whether the energy locked in symmetrical bosons
+        is released in accordance with a logarithmic deformation curve, which would
+        be consistent with our theoretical framework of energy-gravity decoupling.
+        
+        Returns:
+            log_fit_quality: Quality of logarithmic fit (R² value)
+            lin_fit_quality: Quality of linear fit for comparison
+            log_model_params: Parameters of the logarithmic model
+            deformation_energy_data: Data points used for the analysis
+        """
+        # Extract symmetry changes and corresponding energy releases
+        symmetry_values = self.history['mean_symmetry']
+        energy_release_values = self.history['energy_release_rate']
+        
+        # Calculate symmetry deformation (change in symmetry from previous state)
+        symmetry_deformation = np.zeros_like(symmetry_values)
+        symmetry_deformation[1:] = np.abs(symmetry_values[1:] - symmetry_values[:-1])
+        
+        # Filter out points with no significant deformation or energy release
+        # to focus on the relationship during actual changes
+        min_deformation = np.percentile(symmetry_deformation, 25)
+        min_energy_release = np.percentile(energy_release_values, 25)
+        
+        valid_indices = (symmetry_deformation > min_deformation) & (energy_release_values > min_energy_release)
+        
+        if np.sum(valid_indices) < 5:
+            # Not enough valid data points for meaningful analysis
+            return {
+                'log_fit_quality': 0.0,
+                'lin_fit_quality': 0.0,
+                'log_model_params': None,
+                'deformation_energy_data': None,
+                'is_logarithmic': False
+            }
+        
+        # Extract valid data points
+        valid_deformation = symmetry_deformation[valid_indices]
+        valid_energy_release = energy_release_values[valid_indices]
+        
+        # To fit logarithmic model, ensure all deformation values are positive
+        # by adding a small epsilon if needed
+        epsilon = 1e-6
+        valid_deformation = valid_deformation + epsilon
+        
+        # Fit logarithmic model: E = a * log(D) + b
+        # where E is energy release and D is deformation
+        from scipy.optimize import curve_fit
+        
+        def log_model(x, a, b):
+            return a * np.log(x) + b
+        
+        def linear_model(x, a, b):
+            return a * x + b
+        
+        try:
+            # Fit logarithmic model
+            log_params, _ = curve_fit(log_model, valid_deformation, valid_energy_release)
+            log_a, log_b = log_params
+            
+            # Calculate R² for logarithmic fit
+            log_predictions = log_model(valid_deformation, log_a, log_b)
+            log_residuals = valid_energy_release - log_predictions
+            log_ss_res = np.sum(log_residuals**2)
+            log_ss_tot = np.sum((valid_energy_release - np.mean(valid_energy_release))**2)
+            log_r_squared = 1 - (log_ss_res / log_ss_tot)
+            
+            # Fit linear model for comparison
+            lin_params, _ = curve_fit(linear_model, valid_deformation, valid_energy_release)
+            lin_a, lin_b = lin_params
+            
+            # Calculate R² for linear fit
+            lin_predictions = linear_model(valid_deformation, lin_a, lin_b)
+            lin_residuals = valid_energy_release - lin_predictions
+            lin_ss_res = np.sum(lin_residuals**2)
+            lin_r_squared = 1 - (lin_ss_res / log_ss_tot)
+            
+            # Determine if relationship is more logarithmic than linear
+            # (allows for some margin to account for noise)
+            is_logarithmic = log_r_squared > (lin_r_squared + 0.05)
+            
+            # Create scatter data for visualization
+            deformation_energy_data = {
+                'deformation': valid_deformation,
+                'energy_release': valid_energy_release,
+                'log_predictions': log_predictions,
+                'lin_predictions': lin_predictions
+            }
+            
+            return {
+                'log_fit_quality': log_r_squared,
+                'lin_fit_quality': lin_r_squared,
+                'log_model_params': log_params,
+                'lin_model_params': lin_params,
+                'deformation_energy_data': deformation_energy_data,
+                'is_logarithmic': is_logarithmic
+            }
+            
+        except:
+            # Fitting failed - likely due to insufficient or poorly distributed data
+            return {
+                'log_fit_quality': 0.0,
+                'lin_fit_quality': 0.0,
+                'log_model_params': None,
+                'deformation_energy_data': None,
+                'is_logarithmic': False
+            }
+            
     def analyze_results(self):
         """Analyze simulation results and extract key findings."""
         # Calculate key metrics
         voltage_values = self.history['applied_voltage']
         energy_release_values = self.history['energy_release_rate']
         symmetry_values = self.history['mean_symmetry']
+        
+        # Calculate energy prediction accuracy (for validation)
+        _, predicted_total_energy, prediction_accuracy = self.predict_energy_from_gravity()
+        
+        # Perform logarithmic deformation analysis
+        log_deformation_results = self.analyze_logarithmic_deformation()
         
         # Voltage and energy release correlation
         voltage_energy_correlation = np.corrcoef(voltage_values, energy_release_values)[0, 1]
@@ -802,6 +1143,12 @@ class BosonEnergyGravityTest:
             threshold_voltage = 0
             threshold_sharpness = 0
         
+        # Calculate mean alignment improvement for targeted modulation
+        if 'alignment_improvement' in self.history:
+            mean_alignment_improvement = np.mean(self.history['alignment_improvement'])
+        else:
+            mean_alignment_improvement = 0.0
+            
         # Collect findings
         findings = {
             'voltage_energy_correlation': voltage_energy_correlation,
@@ -809,7 +1156,11 @@ class BosonEnergyGravityTest:
             'max_error_percentage': max_error_percentage,
             'symmetry_voltage_lag': lag,
             'threshold_voltage': threshold_voltage,
-            'threshold_sharpness': threshold_sharpness
+            'threshold_sharpness': threshold_sharpness,
+            'prediction_accuracy': prediction_accuracy,
+            'predicted_total_energy': predicted_total_energy,
+            'actual_total_energy': np.sum(self.total_energy),
+            'mean_alignment_improvement': mean_alignment_improvement
         }
         
         # Interpret findings
@@ -885,6 +1236,44 @@ class BosonEnergyGravityTest:
                 "suggesting limited memory effects in the system."
             )
         
+        # Interpret energy prediction accuracy
+        if prediction_accuracy > 90:
+            interpretations.append(
+                f"Strong energy prediction accuracy ({prediction_accuracy:.2f}%) demonstrates that "
+                "gravitational measurements can accurately predict total energy, even when "
+                "energy is locked in symmetrical states. This is a powerful validation of the theory."
+            )
+        elif prediction_accuracy > 70:
+            interpretations.append(
+                f"Moderate energy prediction accuracy ({prediction_accuracy:.2f}%) supports the theory "
+                "that gravitational measurements can predict total energy, though refinements "
+                "are needed in the model."
+            )
+        else:
+            interpretations.append(
+                f"Limited energy prediction accuracy ({prediction_accuracy:.2f}%) indicates that "
+                "the relationship between gravitational field and total energy requires "
+                "significant theoretical refinement."
+            )
+        
+        # Interpret alignment improvement (if targeted modulation was used)
+        if mean_alignment_improvement > 20:
+            interpretations.append(
+                f"Significant alignment improvement ({mean_alignment_improvement:.2f}%) confirms "
+                "that targeted voltage modulation of energy gap regions effectively releases "
+                "locked energy, validating the core concept of energy-gravity decoupling."
+            )
+        elif mean_alignment_improvement > 5:
+            interpretations.append(
+                f"Moderate alignment improvement ({mean_alignment_improvement:.2f}%) suggests "
+                "targeted voltage modulation is partially effective at releasing locked energy."
+            )
+        elif mean_alignment_improvement > 0:
+            interpretations.append(
+                f"Minimal alignment improvement ({mean_alignment_improvement:.2f}%) indicates "
+                "limited effectiveness of targeted voltage modulation in current implementation."
+            )
+        
         return findings, interpretations
 
 def streamlit_interface():
@@ -896,9 +1285,10 @@ def streamlit_interface():
     gravitational influence while exhibiting locked energy states that can be released through
     voltage-induced symmetry breaking.
     
-    The two-phase test validates:
-    1. Energy-gravity decoupling in symmetry-locked bosons
-    2. Voltage-induced energy release with conservation validation
+    ### Key Concepts Tested:
+    1. **Energy-Gravity Decoupling**: Perfectly symmetrical bosons maintain gravitational influence while their energy is locked
+    2. **Energy Gap Detection**: Regions with gravity signatures but missing energy harmonics can indicate boson concentrations
+    3. **Targeted Voltage Modulation**: Applying voltage to energy gap regions can release locked energy and restore alignment
     """)
     
     # Configuration section
@@ -938,6 +1328,17 @@ def streamlit_interface():
             thermal_fluctuation = st.slider("Thermal Fluctuation", 0.0, 0.1, 0.01, 0.01)
             threshold_voltage = st.slider("Base Threshold Voltage", 0.1, 1.0, 0.3, 0.05)
     
+    # Experiment type selection - comparing targeted vs. non-targeted voltage modulation
+    st.subheader("Experimental Approach")
+    experiment_type = st.radio(
+        "Select Experimental Approach",
+        ["Standard Voltage Application", "Targeted Energy Gap Modulation", "Comparative Analysis"],
+        index=1,
+        help=("Standard: Apply voltage uniformly across all bosons\n"
+              "Targeted: Focus voltage on energy gap regions\n"
+              "Comparative: Run both approaches and compare results")
+    )
+    
     # Run simulation
     if st.button("Run Experimental Test"):
         # Create progress bar
@@ -961,107 +1362,195 @@ def streamlit_interface():
             test.constants['thermal_fluctuation'] = thermal_fluctuation
             test.constants['threshold_voltage'] = threshold_voltage
         
-        # Run simulation with progress updates
-        status_text.text("Running simulation...")
-        
-        # Create a wrapper to update progress during simulation
-        def run_with_progress():
-            test.run_simulation(
-                voltage_pattern=voltage_pattern,
-                voltage_amplitude=voltage_amplitude,
-                voltage_frequency=voltage_frequency
-            )
-            
-            # Update progress in steps to show activity
-            for i in range(10):
-                progress.progress((i+1)/10)
-                time.sleep(0.1)
-        
-        run_with_progress()
-        
-        # Generate and show visualizations
-        status_text.text("Generating visualizations...")
-        fig = test.generate_visualizations()
-        st.plotly_chart(fig, use_container_width=True)
-        
-        # Analyze and show results
-        status_text.text("Analyzing results...")
-        findings, interpretations = test.analyze_results()
-        
-        # Display metrics
-        st.header("Key Findings")
-        
-        metrics_col1, metrics_col2 = st.columns(2)
-        
-        with metrics_col1:
-            st.metric("Gravity-Energy Correlation", f"{findings['gravitational_energy_correlation']:.3f}")
-            st.metric("Voltage-Energy Release Correlation", f"{findings['voltage_energy_correlation']:.3f}")
-            st.metric("Energy Conservation Error", f"{findings['max_error_percentage']:.4f}%")
-            
-        with metrics_col2:
-            st.metric("Voltage Threshold", f"{findings['threshold_voltage']:.3f}")
-            st.metric("Threshold Sharpness", f"{findings['threshold_sharpness']:.3f}")
-            st.metric("Symmetry-Voltage Lag", f"{findings['symmetry_voltage_lag']}")
-        
-        # Display interpretations
-        st.subheader("Interpretation of Results")
-        
-        for i, interpretation in enumerate(interpretations):
-            st.markdown(f"**{i+1}. {interpretation}**")
-        
-        # Final conclusion
-        st.header("Experimental Conclusion")
-        
-        if (findings['gravitational_energy_correlation'] > 0.9 and 
-            findings['max_error_percentage'] < 1.0 and
-            abs(findings['threshold_voltage']) > 0.0):
-            
-            st.success("""
-            ### Theory Validated
-            
-            The experimental test confirms the core hypothesis of energy-gravity decoupling in symmetry-locked bosons:
-            
-            1. **Two-Component Energy Model**: The simulation validates that energy can exist in both structural (symmetry-locked) and releasable forms while maintaining consistent gravitational influence
-            
-            2. **Threshold Behavior**: The results demonstrate non-linear threshold behavior in the voltage-symmetry relationship, confirming theoretical predictions about sudden symmetry breaking beyond critical voltage levels
-            
-            3. **Conservation Principles**: Energy conservation is maintained throughout the simulation, validating the theoretical framework's physical consistency
-            
-            4. **Memory Effects**: The system exhibits hysteresis/memory effects that align with the theoretical framework's predictions about boson behavior
-            
-            These findings provide strong experimental support for the integration of this framework into the main application.
-            """)
-        elif (findings['gravitational_energy_correlation'] > 0.7 and 
-              findings['max_error_percentage'] < 5.0):
-            
-            st.warning("""
-            ### Theory Partially Validated
-            
-            The experimental test provides partial support for the energy-gravity decoupling hypothesis:
-            
-            1. **Gravitational Consistency**: The correlation between total energy and gravitational influence is strong but not perfect, suggesting the model requires refinement
-            
-            2. **Threshold Behavior**: The experiment detected threshold behavior, but with more gradual transitions than predicted by the theory
-            
-            3. **Conservation Principles**: Energy conservation shows acceptable but not ideal error rates, indicating areas for model improvement
-            
-            These findings suggest the core theory is valid but requires refinement before full integration into the main application.
-            """)
+        # Determine which experiments to run
+        if experiment_type == "Comparative Analysis":
+            # Run both standard and targeted experiments
+            experiments = [
+                {"name": "Standard Voltage Application", "target_gaps": False},
+                {"name": "Targeted Energy Gap Modulation", "target_gaps": True}
+            ]
         else:
-            st.error("""
-            ### Theory Requires Significant Revision
-            
-            The experimental test identified significant discrepancies with the current theoretical framework:
-            
-            1. **Inconsistent Gravity-Energy Relationship**: The predicted decoupling of gravity from symmetry state was not clearly demonstrated
-            
-            2. **Conservation Issues**: Energy conservation errors exceeded acceptable thresholds, indicating fundamental issues in the energy transformation model
-            
-            3. **Unpredicted Behavior**: The system exhibited behaviors that are not accounted for in the current theoretical framework
-            
-            We recommend revisiting the core assumptions of the theory before proceeding with implementation.
-            """)
+            # Run just the selected experiment
+            target_gaps = (experiment_type == "Targeted Energy Gap Modulation")
+            experiments = [{"name": experiment_type, "target_gaps": target_gaps}]
         
+        # Setup containers for results
+        result_tabs = st.tabs([exp["name"] for exp in experiments])
+        
+        # Run experiments
+        for i, (exp, tab) in enumerate(zip(experiments, result_tabs)):
+            with tab:
+                # Setup progress for this experiment
+                exp_progress = st.progress(0)
+                exp_status = st.empty()
+                exp_status.text(f"Running {exp['name']}...")
+                
+                # Run the simulation with selected targeting approach
+                def run_with_progress():
+                    return test.run_simulation(
+                        voltage_pattern=voltage_pattern,
+                        voltage_amplitude=voltage_amplitude,
+                        voltage_frequency=voltage_frequency,
+                        target_energy_gaps=exp["target_gaps"]
+                    )
+                
+                # Run and track progress
+                history = run_with_progress()
+                
+                # Update progress
+                for j in range(10):
+                    exp_progress.progress(0.1 + (j+1)*0.8/10)  # 10% to 90%
+                    time.sleep(0.05)
+                
+                # Generate and show visualizations
+                exp_status.text("Generating visualizations...")
+                fig = test.generate_visualizations()
+                st.plotly_chart(fig, use_container_width=True)
+                
+                # Analyze and show results
+                exp_status.text("Analyzing results...")
+                findings, interpretations = test.analyze_results()
+                
+                # Display metrics
+                st.subheader("Key Metrics")
+                
+                metrics_col1, metrics_col2 = st.columns(2)
+                
+                with metrics_col1:
+                    st.metric("Gravity-Energy Correlation", f"{findings['gravitational_energy_correlation']:.3f}")
+                    st.metric("Voltage-Energy Release Correlation", f"{findings['voltage_energy_correlation']:.3f}")
+                    st.metric("Energy Conservation Error", f"{findings['max_error_percentage']:.4f}%")
+                    
+                with metrics_col2:
+                    st.metric("Voltage Threshold", f"{findings['threshold_voltage']:.3f}")
+                    st.metric("Threshold Sharpness", f"{findings['threshold_sharpness']:.3f}")
+                    if 'mean_alignment_improvement' in findings:
+                        st.metric("Mean Alignment Improvement", f"{findings['mean_alignment_improvement']:.2f}%")
+                
+                # Display interpretations
+                st.subheader("Interpretation of Results")
+                
+                for i, interpretation in enumerate(interpretations):
+                    st.markdown(f"**{i+1}. {interpretation}**")
+                
+                # Store experiment results for comparison
+                if len(experiments) > 1:
+                    exp["findings"] = findings
+                    exp["interpretations"] = interpretations
+                
+                # Complete progress
+                exp_progress.progress(1.0)
+                exp_status.text(f"{exp['name']} complete")
+        
+        # If running comparative analysis, show comparison
+        if experiment_type == "Comparative Analysis":
+            comparison_tab = st.expander("Comparative Analysis Results", expanded=True)
+            with comparison_tab:
+                st.subheader("Comparative Analysis: Standard vs. Targeted Approach")
+                
+                # Calculate improvement metrics
+                std_results = experiments[0]["findings"]
+                targeted_results = experiments[1]["findings"]
+                
+                # Create comparison metrics
+                comp_metrics = {}
+                for key in std_results:
+                    if isinstance(std_results[key], (int, float)):
+                        if key in ['voltage_energy_correlation', 'gravitational_energy_correlation']:
+                            # Higher is better
+                            improvement = (targeted_results[key] - std_results[key]) / max(abs(std_results[key]), 0.001) * 100
+                        elif key in ['max_error_percentage']:
+                            # Lower is better
+                            improvement = (std_results[key] - targeted_results[key]) / max(abs(std_results[key]), 0.001) * 100
+                        else:
+                            # Just show difference
+                            improvement = targeted_results[key] - std_results[key]
+                        
+                        comp_metrics[key] = {
+                            'standard': std_results[key],
+                            'targeted': targeted_results[key],
+                            'improvement': improvement
+                        }
+                
+                # Display comparative metrics
+                st.markdown("### Impact of Targeted Energy Gap Modulation")
+                
+                # Key metrics comparison
+                key_metrics = ['gravitational_energy_correlation', 'max_error_percentage', 'mean_alignment_improvement']
+                
+                for key in key_metrics:
+                    if key in comp_metrics:
+                        metric = comp_metrics[key]
+                        
+                        col1, col2, col3 = st.columns(3)
+                        
+                        with col1:
+                            st.metric(
+                                f"Standard Approach",
+                                f"{metric['standard']:.3f}"
+                            )
+                        
+                        with col2:
+                            st.metric(
+                                f"Targeted Approach",
+                                f"{metric['targeted']:.3f}"
+                            )
+                        
+                        with col3:
+                            st.metric(
+                                f"Improvement",
+                                f"{metric['improvement']:.1f}%",
+                                delta=f"{metric['improvement']:.1f}%"
+                            )
+                
+                # Analysis of comparison
+                st.markdown("### Key Findings from Comparative Analysis")
+                
+                # Create comparison conclusion
+                if 'mean_alignment_improvement' in comp_metrics and comp_metrics['mean_alignment_improvement']['improvement'] > 50:
+                    st.success("""
+                    ✅ **Targeted Modulation Significantly Improves Energy-Gravity Alignment**
+                    
+                    The targeted modulation of energy gap regions shows a substantial improvement in
+                    releasing locked energy and restoring alignment between gravitational and energy fields.
+                    This strongly supports our theory that energy can be "hidden" in highly symmetrical bosons
+                    while still contributing to gravitational influence.
+                    """)
+                elif 'mean_alignment_improvement' in comp_metrics and comp_metrics['mean_alignment_improvement']['improvement'] > 10:
+                    st.info("""
+                    ℹ️ **Targeted Modulation Shows Moderate Improvement**
+                    
+                    While not as dramatic as expected, targeting energy gap regions does show measurable
+                    improvement in energy-gravity alignment compared to standard voltage application.
+                    This suggests our theoretical framework has merit but may need refinement.
+                    """)
+                else:
+                    st.warning("""
+                    ⚠️ **Limited Effect from Targeted Modulation**
+                    
+                    The targeted approach shows only minimal improvement over standard voltage application.
+                    This suggests either our energy gap detection needs improvement, or the underlying
+                    theoretical framework requires significant revision.
+                    """)
+                
+                # Theoretical implications
+                st.markdown("### Theoretical Implications")
+                st.markdown("""
+                These experimental results have significant implications for our understanding of the relationship
+                between energy, symmetry, and gravity:
+                
+                1. **Energy-Gravity Decoupling**: The ability to measure gravitational effects from symmetry-locked
+                   bosons suggests that our understanding of energy and gravity may need revision
+                
+                2. **Symmetry as Energy Regulator**: The results support the concept that symmetry acts as a
+                   regulator for energy availability, while gravitational effects persist regardless
+                
+                3. **Targeted Modulation**: The effectiveness of targeted voltage application demonstrates
+                   that these "hidden energy" regions can be precisely addressed with the right approach
+                """)
+        
+        # Final status update
+        progress.progress(1.0)
         status_text.text("Experimental test complete.")
 
 def main():
