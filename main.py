@@ -1097,6 +1097,12 @@ def main():
             except Exception as e:
                 st.warning(f"Logarithmic Gravitational Resonance component is not available: {str(e)}")
                 
+        elif st.session_state.active_tab == "Phase-Polar Tensor Framework":
+            try:
+                render_phase_polar_tensor_framework()
+            except Exception as e:
+                st.warning(f"Phase-Polar Tensor Framework component is not available: {str(e)}")
+                
         elif st.session_state.active_tab == "Color of Sound":
             try:
                 render_color_of_sound()

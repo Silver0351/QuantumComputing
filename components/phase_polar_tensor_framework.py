@@ -477,7 +477,7 @@ Step 12:
             )
             
             # Plot escape probability
-            if show_escape:
+            if show_escape and 'escape_prob' in locals():
                 fig.add_trace(
                     go.Scatter(x=angles * 180/np.pi, y=escape_prob, mode='lines',
                               name='Escape Probability', line=dict(color='red', width=2))
