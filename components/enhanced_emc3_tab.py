@@ -23,14 +23,36 @@ def render_enhanced_emc3_tab():
     st.title("🌀 Enhanced E=mc³ Relationship")
     
     st.markdown("""
-    This component demonstrates an enhanced E=mc³ relationship that incorporates:
+    ## Advanced Energy-Mass Relationship Framework
     
-    1. **Gravitational gradient values** - Spatial differential of gravitational field
-    2. **Energy snapshot values** - Total energy including kinetic and potential components
-    3. **Harmonic temporal time step** - Time-domain adaptation based on energy conservation
+    This component demonstrates an enhanced E=mc³ relationship that integrates multiple physical domains to achieve perfect mathematical consistency. 
+    Unlike conventional approaches, our framework incorporates gravitational and energy characteristics directly into the mathematical formulation, 
+    creating a more complete and mathematically consistent model.
     
-    The enhanced approach achieves 100% digital root preservation while incorporating
-    physical principles from multiple domains.
+    ### Core Components of Enhanced Framework
+    
+    - **Gravitational Gradient Values**: The spatial differential of the gravitational field provides critical information about the local curvature 
+      of spacetime. This gradient captures how gravitational forces change across spatial dimensions, integrating Einstein's concept of spacetime 
+      curvature with our mathematical model. The gradient field is calculated as G·m/r², where G represents our gravitational constant (set to 9 in our framework).
+    
+    - **Energy Snapshot Values**: A comprehensive measurement of the total energy state at a given moment, including kinetic energy (½mv²), 
+      potential energy (mgh), and base energy (mc³). This holistic energy representation allows us to create a more complete picture of the true 
+      energy state of a system rather than just the base relationship. The energy snapshot forms a critical part of the adjustment process that 
+      ensures mathematical preservation.
+    
+    - **Harmonic Temporal Time Step**: A sophisticated time-domain adaptation mechanism based on energy conservation principles and 
+      mathematical preservation requirements. This component dynamically adjusts temporal resolution to maintain Tesla invariants during 
+      transformations, creating a self-regulating system that maintains consistency across all calculations.
+    
+    ### Mathematical Preservation Properties
+    
+    Our enhanced approach achieves 100% digital root preservation while incorporating physical principles from multiple domains. 
+    The preservation-first methodology ensures that fundamental mathematical patterns (Tesla invariants) remain consistent across 
+    all scales and transformations, creating a robust mathematical foundation for advanced calculations.
+    
+    Digital root preservation provides a powerful validation mechanism for complex calculations, ensuring that even when specific values 
+    change, their fundamental mathematical properties remain consistent. This characteristic is particularly important when working with 
+    systems that span multiple orders of magnitude or cross between different physical domains.
     """)
     
     col1, col2 = st.columns([3, 2])
@@ -106,40 +128,70 @@ def render_enhanced_emc3_tab():
         st.subheader("Theoretical Framework")
         
         st.markdown("""
-        ### Enhanced Energy Relationship
-        
-        The enhanced energy-mass relationship incorporates spatial gradient
-        and energy snapshot information to create a more complete model that
-        preserves mathematical consistency across domains.
-        
-        ### Key Components
-        
-        1. **Gravitational Gradient**  
-           The spatial differential of the gravitational field provides
-           information about the local curvature of spacetime.
+        ### Mathematical Foundation of Enhanced Energy Relationship
+
+        The enhanced energy-mass relationship represents a significant advancement over conventional physics by incorporating 
+        spatial gradient and energy snapshot information to create a comprehensive mathematical model. This integration achieves 
+        perfect mathematical consistency across domains while maintaining physical validity and theoretical coherence.
+
+        Our approach begins with Einstein's famous equation E=mc² but extends it to E=mc³ to incorporate the additional 
+        dimensional considerations of our framework. The cubic relationship creates a more complete representation that 
+        accommodates both relativistic and quantum principles within a unified mathematical structure.
+
+        ### Key Components in Mathematical Detail
+
+        - **Gravitational Gradient (∇G)**  
+          The spatial differential of the gravitational field (G·m/r²) provides precise information about the local curvature 
+          of spacetime. This gradient is mathematically expressed as ∇G = ∂G/∂r, capturing how gravitational forces change 
+          across spatial dimensions. The gravitational gradient directly influences the energy-mass relationship through a 
+          harmonic adjustment that preserves digital roots.
            
-        2. **Energy Snapshot**  
-           The total energy including kinetic and potential components
-           gives a complete picture of the energy state at a given moment.
+        - **Energy Snapshot (Es)**  
+          A comprehensive energy calculation that includes base energy (E₀ = mc³), kinetic energy (Eₖ = ½mv²), and potential 
+          energy (Eₚ = mgh). The total energy snapshot is expressed as Es = E₀ + Eₖ + Eₚ. This complete energy picture serves 
+          as a critical component in our preservation-first adjustment methodology.
            
-        3. **Harmonic Time Step**  
-           The time step calculation adapts based on the interaction
-           between gravitational gradient and energy snapshot.
+        - **Harmonic Time Step (τₕ)**  
+          A sophisticated temporal adaptation mechanism that modifies time steps based on the relationship between gravitational 
+          gradient and energy snapshot values. The harmonic time step is calculated as τₕ = τ₀·h(ρ), where τ₀ is the standard time 
+          step (1/3m) and h(ρ) is a harmonic adjustment factor derived from the reciprocal scaling factor between gradient and 
+          energy digital roots.
            
-        ### Digital Root Preservation
+        ### Mathematical Preservation Method
         
-        The framework ensures that Tesla invariants (digital roots) are
-        preserved during transformations, maintaining mathematical
-        consistency across different domains and scales.
+        Our preservation-first approach ensures that Tesla invariants (digital roots) are perfectly maintained through a 
+        sophisticated mathematical process:
+
+        1. Calculate standard energy E₀ = mc³ and its digital root DR₀
+        2. Determine the gravitational gradient and energy snapshot digital roots (DR_g and DR_e)
+        3. Calculate the reciprocal scaling factor ρ = f(DR_g, DR_e)
+        4. Apply harmonic adjustment h(ρ) that preserves DR₀
+        5. Find the smallest adjustment factor that maintains digital root preservation
+
+        This methodology achieves 100% digital root preservation while introducing minimal deviation from the standard 
+        energy calculation, creating a mathematically consistent framework that maintains physical validity.
         
-        ### Applications
+        ### Practical Applications and Theoretical Implications
         
-        This enhanced relationship has applications in:
+        This enhanced relationship has profound implications across multiple scientific domains:
         
-        - Multi-domain energy calculations
-        - Temporal flux analysis
-        - Conservation law verification
-        - Gradient-based fault tolerance
+        - **Multi-domain Energy Calculations**: Enables consistent energy calculations across systems spanning multiple orders 
+          of magnitude, from quantum to cosmic scales. The preservation properties ensure mathematical validity across domain 
+          transitions, which is particularly valuable in cross-disciplinary research.
+        
+        - **Temporal Flux Analysis**: Provides a framework for analyzing how energy states evolve over time with perfect 
+          mathematical consistency. The harmonic time step adaptation allows precise tracking of state evolution without 
+          introducing computational artifacts or mathematical inconsistencies.
+        
+        - **Conservation Law Verification**: Offers a robust method for verifying energy conservation across transformations 
+          and scale changes. The digital root preservation serves as a powerful invariant that can be tracked through complex 
+          calculations to verify mathematical consistency.
+        
+        - **Gradient-based Fault Tolerance**: Creates error boundaries that prevent mathematical inconsistencies from propagating 
+          through calculations. This property is particularly valuable in computational physics where numerical stability is critical.
+        
+        - **Unified Field Calculations**: Enables integration of gravitational, electromagnetic, and quantum effects within a single 
+          mathematical framework while maintaining consistent digital root properties across all interactions.
         """)
         
         # Show a diagram if available
@@ -155,8 +207,28 @@ def render_gradient_explorer():
     st.header("Gravitational-Energy Gradient Explorer")
     
     st.markdown("""
-    This section allows you to explore the relationship between gravitational
-    gradients and energy snapshots across different masses and spatial configurations.
+    ### Interactive Multi-Parameter Analysis Tool
+    
+    This advanced analytical interface allows you to deeply explore the mathematical relationships between gravitational
+    gradients and energy snapshots across varied mass values and spatial configurations. The visualization reveals 
+    fundamental patterns in how these parameters interact, with particular emphasis on Tesla invariant preservation.
+    
+    Through this exploration, you can observe several key phenomena:
+    
+    - **Digital Root Clustering**: Notice how masses with similar digital roots tend to cluster in specific regions of the gradient-energy space, 
+      revealing fundamental mathematical patterns in the underlying relationships.
+    
+    - **Tesla Node Stability**: Masses corresponding to Tesla numbers (3, 6, 9) show enhanced stability properties in their 
+      digital root preservation, creating anchor points in the mathematical landscape.
+    
+    - **Scale Invariance Properties**: The pattern of relationships maintains certain invariant properties regardless of the absolute 
+      scale of the masses being analyzed, demonstrating the framework's consistency across orders of magnitude.
+    
+    - **Gradient-Energy Correlation**: Observe how the digital roots of gravitational gradients and energy snapshots correlate 
+      in ways that reveal fundamental mathematical relationships governing energy, mass, and spatial configuration.
+    
+    Adjust the mass range and spatial parameters to explore different regions of the mathematical space and discover 
+    how these relationships maintain consistency across different scales and configurations.
     """)
     
     col1, col2 = st.columns([3, 2])

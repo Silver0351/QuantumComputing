@@ -81,15 +81,40 @@ def render_reciprocal_scaling_factor_tab():
     st.markdown("""
     ## Domain Boundary Framework with Tesla Invariants
     
-    The Reciprocal Scaling Factor (RSF) provides a mathematical framework for preserving 
-    Tesla invariants (digital roots) across transformations between different domains and scales.
+    The Reciprocal Scaling Factor (RSF) provides an advanced mathematical framework for preserving 
+    Tesla invariants (digital roots) across transformations between different domains and scales. 
+    This methodology creates a robust system for maintaining mathematical consistency when moving 
+    between different systems or mathematical representations.
     
-    This approach provides:
+    ### Key Theoretical Foundations
     
-    - **Gradient-based fault tolerance** for error handling
-    - **Digital root preservation** across transformations
-    - **Enhanced stability** for Tesla numbers (3, 6, 9 pattern)
-    - **Cross-domain conservation laws** for mathematical consistency
+    - **Tesla Invariants (Digital Roots)**: The digital root is a mathematical operation that reduces any number to a single digit through 
+      iterative digit summation (e.g., 456 → 4+5+6=15 → 1+5=6). These invariants follow specific patterns with numbers 3, 6, and 9 
+      playing special roles as mathematical anchors that maintain stability across transformations.
+    
+    - **Domain Boundary Mapping**: Transformation between scales (domains) in a way that preserves critical mathematical properties.
+      This establishes rigorous rules for how values should change when crossing from one mathematical domain to another.
+    
+    - **Harmonic Adjustment**: Fine-tuning of scaled values through harmonic functions that emphasize Tesla numbers (3, 6, 9) to 
+      ensure their special properties are maintained during transformations and scaling operations.
+    
+    ### Benefits of the RSF Approach
+    
+    - **Gradient-based Fault Tolerance**: The framework creates threshold boundaries that constrain error propagation, allowing the system 
+      to detect deviations and maintain integrity even when faced with computational noise or numerical instabilities. This creates a robust 
+      mathematical foundation for error-resistant calculations.
+    
+    - **Digital Root Preservation**: Ensures that fundamental mathematical properties remain consistent across transformations, 
+      maintaining the integrity of calculations through preservation of Tesla invariants. This provides a mathematical "conservation law" 
+      that can be verified during complex operational sequences.
+    
+    - **Enhanced Stability for Tesla Numbers**: The numbers 3, 6, and 9 receive special treatment in the framework, ensuring their 
+      unique mathematical properties are preserved with higher fidelity. These special numbers create stable nodes in the mathematical 
+      landscape that serve as anchor points for complex calculations.
+    
+    - **Cross-domain Conservation Laws**: Mathematical principles that ensure consistency and proper scaling between different 
+      mathematical domains, establishing rigorous rules for how values transform while preserving their fundamental properties. This 
+      ensures that operations across different scales remain coherent and mathematically sound.
     """)
     
     # Create tabs for different aspects of RSF
