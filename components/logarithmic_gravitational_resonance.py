@@ -1137,6 +1137,467 @@ def render_logarithmic_gravitational_resonance_tab():
                     light to exit at specific angles.
                     """)
         
+        # Central Axis Straight-Trajectory Model
+        elif test_type == "Central Axis Straight-Trajectory Model":
+            st.subheader("Central Axis Straight-Trajectory Model")
+            
+            st.markdown("""
+            This visualization demonstrates the logarithmic flip phenomenon that occurs when light reaches the
+            central point of a black hole. Being massless, light follows vacuum mechanics and null geodesics in curved spacetime.
+            
+            Unlike massive particles, light doesn't "fall" conventionally but follows the curvature of spacetime.
+            When it reaches the central point, it continues along another geodesic determined by its entry trajectory,
+            creating a deterministic "flip" at the central axis - similar to the tennis racket theorem effect but governed
+            by vacuum mechanics.
+            """)
+            
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                black_hole_mass = st.slider("Black Hole Mass (M)", 
+                                       1.0, 10.0, 5.0, step=0.5,
+                                       key="st_bh_mass",
+                                       help="Mass in normalized units")
+                
+                num_trajectories = st.slider("Number of Light Trajectories", 
+                                       3, 12, 8, 
+                                       key="st_traj_count",
+                                       help="Number of entry trajectories to simulate")
+            
+            with col2:
+                entry_angle_range = st.slider("Entry Angle Range (degrees)", 
+                                         10, 180, 160, 
+                                         key="st_angle_range",
+                                         help="Range of entry angles to simulate")
+                
+                trajectory_type = st.selectbox(
+                    "Trajectory Type",
+                    ["Logarithmic Flip", "Mandala Pattern", "Combined View"],
+                    key="st_traj_type",
+                    help="Type of trajectory visualization"
+                )
+            
+            if st.button("Run Straight-Trajectory Simulation", key="run_st_sim"):
+                with st.spinner("Simulating central axis straight-trajectory paths..."):
+                    # Calculate Schwarzschild radius
+                    rs = 2 * black_hole_mass
+                    
+                    # Create figure
+                    if trajectory_type == "Combined View":
+                        # Create a 2x2 subplot for different visualizations
+                        fig = make_subplots(
+                            rows=2, cols=2,
+                            subplot_titles=("Logarithmic Flip Trajectories", 
+                                          "Mandala Pattern Trajectories",
+                                          "Vacuum Geodesics", 
+                                          "Coherence Windows"),
+                            specs=[
+                                [{"type": "xy"}, {"type": "xy"}],
+                                [{"type": "xy"}, {"type": "xy"}]
+                            ]
+                        )
+                        current_row, current_col = 1, 1  # For the first subplot
+                    else:
+                        fig = go.Figure()
+                        current_row, current_col = None, None  # For single plot
+                    
+                    # Draw black hole
+                    theta = np.linspace(0, 2*np.pi, 100)
+                    if current_row:
+                        # For subplots
+                        fig.add_trace(
+                            go.Scatter(
+                                x=rs*np.cos(theta)/2, 
+                                y=rs*np.sin(theta)/2,
+                                fill='toself',
+                                fillcolor='black',
+                                line=dict(color='black'),
+                                name='Black Hole'
+                            ),
+                            row=current_row, col=current_col
+                        )
+                    else:
+                        # For single plot
+                        fig.add_trace(
+                            go.Scatter(
+                                x=rs*np.cos(theta)/2, 
+                                y=rs*np.sin(theta)/2,
+                                fill='toself',
+                                fillcolor='black',
+                                line=dict(color='black'),
+                                name='Black Hole'
+                            )
+                        )
+                    
+                    # Generate entry angles
+                    start_angle = (180 - entry_angle_range) / 2
+                    end_angle = start_angle + entry_angle_range
+                    entry_angles = np.linspace(start_angle, end_angle, num_trajectories)
+                    
+                    # Colors for trajectories
+                    colors = [
+                        'red', 'orange', 'yellow', 'green', 'cyan', 'blue', 
+                        'purple', 'magenta', 'pink', 'brown', 'olive', 'teal'
+                    ]
+                    
+                    # Simulation parameters
+                    path_length = 25  # Length of trajectories
+                    start_distance = 20  # Starting distance from center
+                    
+                    # Draw trajectories
+                    for i, angle in enumerate(entry_angles):
+                        color = colors[i % len(colors)]
+                        
+                        # Convert to radians
+                        angle_rad = angle * np.pi / 180
+                        
+                        # Calculate entry point
+                        entry_x = start_distance * np.cos(angle_rad)
+                        entry_y = start_distance * np.sin(angle_rad)
+                        
+                        # Calculate entry vector (normalized)
+                        entry_vector = np.array([-np.cos(angle_rad), -np.sin(angle_rad)])
+                        
+                        # For logarithmic trajectories, we'll use a specialized parametric path
+                        # that simulates the behavior of light bending in a gravitational field
+                        
+                        # Entry trajectory
+                        t_values = np.linspace(0, 1, 100)
+                        
+                        # Logarithmic spiral approaching center
+                        if trajectory_type in ["Logarithmic Flip", "Combined View"]:
+                            # Parameters for logarithmic approach
+                            a = 1.0  # Controls spiral tightness
+                            decay = 5.0  # How quickly it approaches center
+                            
+                            # Calculate spiral approach with logarithmic decay toward center
+                            r_in = start_distance * np.exp(-decay * t_values)
+                            
+                            # Calculate angular change (increasing as it gets closer to center)
+                            theta_in = angle_rad + a * np.log(1 / (1 - 0.9 * t_values))
+                            
+                            # Convert to Cartesian
+                            x_in = r_in * np.cos(theta_in)
+                            y_in = r_in * np.sin(theta_in)
+                            
+                            # Calculate exit angle - the tennis racket theorem-like "flip"
+                            # For entry angle θ, exit angle is approximately -θ + π
+                            # This represents the logarithmic flip at the central axis
+                            exit_angle_rad = -angle_rad + np.pi
+                            
+                            # Exit trajectory is nearly straight but with slight logarithmic bend
+                            # due to vacuum mechanics in curved spacetime
+                            t_out = np.linspace(0, 1, 100)
+                            r_out = 0.5 * rs + start_distance * t_out  # Start from near center
+                            
+                            # Calculate exit path with very slight bend
+                            bend_factor = 0.1  # Very small bend factor for nearly straight paths
+                            theta_out = exit_angle_rad + bend_factor * np.log(1 + t_out)
+                            
+                            # Convert to Cartesian
+                            x_out = r_out * np.cos(theta_out)
+                            y_out = r_out * np.sin(theta_out)
+                            
+                            # Combine paths
+                            x_full = np.concatenate([x_in, x_out])
+                            y_full = np.concatenate([y_in, y_out])
+                            
+                            # Add to plot
+                            if current_row:
+                                fig.add_trace(
+                                    go.Scatter(
+                                        x=x_full, y=y_full,
+                                        mode='lines',
+                                        line=dict(color=color, width=2),
+                                        name=f'Path {i+1} ({angle:.1f}°)'
+                                    ),
+                                    row=current_row, col=current_col
+                                )
+                            else:
+                                fig.add_trace(
+                                    go.Scatter(
+                                        x=x_full, y=y_full,
+                                        mode='lines',
+                                        line=dict(color=color, width=2),
+                                        name=f'Path {i+1} ({angle:.1f}°)'
+                                    )
+                                )
+                            
+                            # Show central pivot point
+                            if current_row:
+                                fig.add_trace(
+                                    go.Scatter(
+                                        x=[0], y=[0],
+                                        mode='markers',
+                                        marker=dict(color=color, size=8, symbol='x'),
+                                        showlegend=False
+                                    ),
+                                    row=current_row, col=current_col
+                                )
+                            else:
+                                fig.add_trace(
+                                    go.Scatter(
+                                        x=[0], y=[0],
+                                        mode='markers',
+                                        marker=dict(color=color, size=8, symbol='x'),
+                                        showlegend=False
+                                    )
+                                )
+                        
+                        # For mandala pattern trajectories
+                        if trajectory_type in ["Mandala Pattern", "Combined View"]:
+                            current_row = 1 if trajectory_type == "Combined View" else None
+                            current_col = 2 if trajectory_type == "Combined View" else None
+                            
+                            # For mandala patterns, we show light spiraling in and then back out with
+                            # symmetrical patterns around the central axis
+                            
+                            # Parameters for mandala patterns
+                            a = 0.5  # Spiral tightness
+                            decay_in = 4.0  # How quickly it approaches center
+                            decay_out = 5.0  # How quickly it expands from center
+                            
+                            # Calculate spiral approach
+                            r_in = start_distance * np.exp(-decay_in * t_values)
+                            theta_in = angle_rad + a * np.log(1 / (1 - 0.9 * t_values))
+                            
+                            # Convert to Cartesian
+                            x_in = r_in * np.cos(theta_in)
+                            y_in = r_in * np.sin(theta_in)
+                            
+                            # Calculate exit spiral - this creates the mandala-like pattern
+                            # The exit trajectory is like a mirror image of the entry trajectory
+                            t_out = np.linspace(0, 1, 100)
+                            r_out = 0.5 * rs + start_distance * t_out**2  # Quadratic expansion
+                            
+                            # The exit angle is mirrored around the central axis
+                            # This is the key to creating the mandala pattern
+                            exit_base_angle = np.pi + angle_rad
+                            theta_out = exit_base_angle - a * np.log(1 / (1 - 0.9 * (1-t_out)))
+                            
+                            # Convert to Cartesian
+                            x_out = r_out * np.cos(theta_out)
+                            y_out = r_out * np.sin(theta_out)
+                            
+                            # Combine paths
+                            x_full = np.concatenate([x_in, x_out])
+                            y_full = np.concatenate([y_in, y_out])
+                            
+                            # Add to plot
+                            if current_row:
+                                fig.add_trace(
+                                    go.Scatter(
+                                        x=x_full, y=y_full,
+                                        mode='lines',
+                                        line=dict(color=color, width=2),
+                                        name=f'Mandala {i+1}'
+                                    ),
+                                    row=current_row, col=current_col
+                                )
+                            elif trajectory_type == "Mandala Pattern":
+                                fig.add_trace(
+                                    go.Scatter(
+                                        x=x_full, y=y_full,
+                                        mode='lines',
+                                        line=dict(color=color, width=2),
+                                        name=f'Mandala {i+1}'
+                                    )
+                                )
+                    
+                    # Add additional plots for combined view
+                    if trajectory_type == "Combined View":
+                        # Vacuum geodesics plot
+                        current_row, current_col = 2, 1
+                        
+                        # Add black hole
+                        fig.add_trace(
+                            go.Scatter(
+                                x=rs*np.cos(theta)/2, 
+                                y=rs*np.sin(theta)/2,
+                                fill='toself',
+                                fillcolor='black',
+                                line=dict(color='black'),
+                                name='Black Hole'
+                            ),
+                            row=current_row, col=current_col
+                        )
+                        
+                        # Create simplified geodesic paths to show the vacuum mechanics
+                        # These demonstrate how light follows null geodesics in curved spacetime
+                        for i, angle in enumerate(entry_angles[::2]):  # Use subset of angles
+                            if i >= 4:  # Limit to 4 paths
+                                break
+                                
+                            color = colors[i % len(colors)]
+                            angle_rad = angle * np.pi / 180
+                            
+                            # Calculate geodesic parameters
+                            impact_parameter = 10 * np.sin(angle_rad)
+                            
+                            # Simplified geodesic path
+                            phi = np.linspace(-np.pi, np.pi, 200)
+                            r = impact_parameter / (1 + np.abs(0.8 * np.sin(phi)))
+                            
+                            # Convert to Cartesian
+                            x = r * np.cos(phi)
+                            y = r * np.sin(phi)
+                            
+                            # Add to plot
+                            fig.add_trace(
+                                go.Scatter(
+                                    x=x, y=y,
+                                    mode='lines',
+                                    line=dict(color=color, width=2, dash='dash'),
+                                    name=f'Geodesic {i+1}'
+                                ),
+                                row=current_row, col=current_col
+                            )
+                        
+                        # Coherence windows plot
+                        current_row, current_col = 2, 2
+                        
+                        # Add black hole
+                        fig.add_trace(
+                            go.Scatter(
+                                x=rs*np.cos(theta)/2, 
+                                y=rs*np.sin(theta)/2,
+                                fill='toself',
+                                fillcolor='black',
+                                line=dict(color='black'),
+                                name='Black Hole'
+                            ),
+                            row=current_row, col=current_col
+                        )
+                        
+                        # Add coherence windows
+                        # These are the narrow angular regions where an observer could detect light
+                        for i, angle in enumerate(entry_angles):
+                            if i >= 4:  # Limit to 4 angles
+                                break
+                                
+                            color = colors[i % len(colors)]
+                            angle_rad = angle * np.pi / 180
+                            
+                            # Calculate exit angle using the logarithmic flip model
+                            exit_angle_rad = -angle_rad + np.pi
+                            
+                            # Create wedge to represent coherence window
+                            # Window width decreases with black hole mass
+                            window_width = 5.0 / black_hole_mass  # degrees
+                            window_width_rad = window_width * np.pi / 180
+                            
+                            r_max = 25  # Maximum radius for window
+                            
+                            # Create wedge points
+                            wedge_angle = np.linspace(
+                                exit_angle_rad - window_width_rad/2,
+                                exit_angle_rad + window_width_rad/2,
+                                20
+                            )
+                            wedge_r = np.ones_like(wedge_angle) * r_max
+                            
+                            # Convert to Cartesian
+                            wedge_x = wedge_r * np.cos(wedge_angle)
+                            wedge_y = wedge_r * np.sin(wedge_angle)
+                            
+                            # Add points at the center to complete the wedge
+                            wedge_x = np.concatenate([[0], wedge_x, [0]])
+                            wedge_y = np.concatenate([[0], wedge_y, [0]])
+                            
+                            # Add to plot
+                            fig.add_trace(
+                                go.Scatter(
+                                    x=wedge_x, y=wedge_y,
+                                    fill='toself',
+                                    fillcolor=f'rgba({i*50}, {i*50}, 255, 0.3)',
+                                    line=dict(color=color),
+                                    name=f'Window {i+1}'
+                                ),
+                                row=current_row, col=current_col
+                            )
+                    
+                    # Update layout
+                    if trajectory_type == "Combined View":
+                        fig.update_layout(
+                            title="Central Axis Straight-Trajectory Model - Combined View",
+                            height=900,
+                            width=1000,
+                            showlegend=False
+                        )
+                        
+                        # Set axis properties for each subplot
+                        for i in range(1, 3):
+                            for j in range(1, 3):
+                                fig.update_xaxes(scaleanchor=f"y{(i-1)*2+j}", scaleratio=1, row=i, col=j)
+                                fig.update_yaxes(scaleanchor=f"x{(i-1)*2+j}", scaleratio=1, row=i, col=j)
+                    else:
+                        fig.update_layout(
+                            title=f"Central Axis Straight-Trajectory Model - {trajectory_type}",
+                            xaxis=dict(scaleanchor="y", scaleratio=1),
+                            yaxis=dict(scaleanchor="x", scaleratio=1),
+                            height=700,
+                            width=900
+                        )
+                    
+                    # Display the figure
+                    st.plotly_chart(fig)
+                    
+                    # Theoretical explanation
+                    st.subheader("Theoretical Explanation")
+                    
+                    col1, col2 = st.columns(2)
+                    
+                    with col1:
+                        st.markdown("""
+                        ### Key Physics Principles
+                        
+                        1. **Massless Light Propagation**: Light follows null geodesics in spacetime rather than 
+                           timelike geodesics like massive particles
+                           
+                        2. **Vacuum Mechanics**: The vacuum state allows light to propagate along
+                           logarithmically curved geodesics without "falling" in the conventional sense
+                           
+                        3. **Deterministic Central Axis Flip**: When light reaches the central point, 
+                           it continues along another geodesic determined by its entry trajectory
+                           
+                        4. **Coherence Window Formation**: This creates extremely narrow angular regions
+                           where an observer could detect light emerging from the black hole
+                        """)
+                    
+                    with col2:
+                        st.markdown("""
+                        ### Mathematical Framework
+                        
+                        The central axis straight-trajectory model follows these mathematical principles:
+                        
+                        1. **Entry-Exit Relationship**: For an entry angle θ, the primary exit angle is approximately -θ + π
+                        
+                        2. **Coherence Window Width**: Window width is inversely proportional to black hole mass:
+                           $W \\propto \\frac{1}{M}$
+                           
+                        3. **Detection Probability**: The probability of an observer detecting light decreases
+                           logarithmically with black hole mass: $P(detection) \\propto \\frac{1}{\\log(M)}$
+                           
+                        4. **Quantum Effects**: At the central pivot point, quantum tunneling effects may further
+                           modify trajectories in ways that classical GR cannot predict
+                        """)
+                    
+                    # Detail the tennis racket theorem analogy
+                    st.markdown("""
+                    ### Tennis Racket Theorem Analogy
+                    
+                    The behavior observed in this model has similarities and differences with the tennis racket theorem:
+                    
+                    - **Similarity**: Both involve flips around a central axis with predictable exit trajectories
+                    - **Similarity**: Both demonstrate conservation principles in physical systems
+                    - **Difference**: The tennis racket theorem involves rotation of rigid bodies with mass
+                    - **Difference**: Our model involves massless light following null geodesics
+                    
+                    The deterministic nature of this "logarithmic flip" on the central axis is key to resolving
+                    the black hole information paradox: information isn't truly lost, but the paths along which
+                    it can escape become exponentially difficult to detect as black hole mass increases.
+                    """)
+            
         # Pointwise Convergence Mathematical Validation
         elif test_type == "Pointwise Convergence Mathematical Validation":
             st.subheader("Pointwise Convergence Mathematical Validation")
