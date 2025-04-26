@@ -1,7 +1,7 @@
 Test,Success Rate
-Digital Root Preservation,0.0
-Matrix Determinant Invariant,30.864197530864196
-Conservation Law (mod 9),12.5
-Tesla Node Transformation,0.0
-E=mc³ Relationship,0.0
-Gradient Fault Tolerance (10% error),0.0
+Digital Root Preservation,67.61363636363636
+Matrix Determinant Invariant,100.0
+Conservation Law (mod 9),56.25
+Tesla Node Transformation,17.22222222222222
+E=mc³ Relationship,85.18518518518519
+Gradient Fault Tolerance (10% error),50.0

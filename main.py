@@ -34,6 +34,7 @@ from components.ai_training_tab import render_ai_training_tab
 from components.binary_standing_wave_tab import render_binary_standing_wave_tab
 from components.convergent_multidimensional_tab import render_convergent_multidimensional_tab
 from components.fractal_string_convergence_tab import render_fractal_string_convergence_tab
+from components.reciprocal_scaling_factor_tab import render_reciprocal_scaling_factor_tab
 
 # Import new fractal adaptive nodes components
 try:
