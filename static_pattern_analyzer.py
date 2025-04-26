@@ -889,7 +889,7 @@ def render_static_pattern_analyzer_tab():
     if uploaded_file is not None:
         # Display the uploaded image
         image_bytes = uploaded_file.getvalue()
-        st.image(image_bytes, caption="Uploaded Image", use_column_width=True)
+        st.image(image_bytes, caption="Uploaded Image", use_container_width=True)
         
         if st.button("Run Analysis"):
             with st.spinner("Analyzing static pattern..."):

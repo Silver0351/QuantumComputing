@@ -340,7 +340,7 @@ def show_toroidal_logic_test_tab():
                 
                 st.image(os.path.join(output_dir, "resistance_reduction.png"), 
                         caption="DR9 Alignment Effect on Logic Operation Resistance",
-                        use_column_width=True)
+                        use_container_width=True)
                 
                 st.markdown("""
                 **Note**: More detailed visualizations are available in the 'Visualization Gallery' tab.
@@ -385,7 +385,7 @@ def show_toroidal_logic_test_tab():
                     for vis_file in categories[category]:
                         st.image(os.path.join(output_dir, vis_file), 
                                 caption=vis_file.replace("_", " ").replace(".png", "").title(),
-                                use_column_width=True)
+                                use_container_width=True)
                 else:
                     st.warning(f"No visualizations found for category: {category}")
             else:

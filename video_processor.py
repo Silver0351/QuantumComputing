@@ -576,7 +576,7 @@ def render_video_analyzer_tab():
                     cols = st.columns(len(frames))
                     for i, (col, frame) in enumerate(zip(cols, frames)):
                         timestamp = video_processor.frame_timestamps[i]
-                        col.image(frame, caption=f"Frame at {timestamp:.2f}s", use_column_width=True)
+                        col.image(frame, caption=f"Frame at {timestamp:.2f}s", use_container_width=True)
                     
                     # Analyze the frames
                     with st.spinner("Analyzing static patterns in frames..."):
