@@ -689,7 +689,7 @@ def visualize_test_results(states, transitions, mappings, target_results, stream
             return [convert_to_native(item) for item in obj]
         elif isinstance(obj, (np.integer, np.int32, np.int64)):
             return int(obj)
-        elif isinstance(obj, (np.float, np.float32, np.float64)):
+        elif isinstance(obj, (np.float32, np.float64)):
             return float(obj)
         elif isinstance(obj, np.ndarray):
             return convert_to_native(obj.tolist())

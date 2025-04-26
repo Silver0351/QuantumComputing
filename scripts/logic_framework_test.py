@@ -100,7 +100,7 @@ def create_example_framework():
     
     # 4. Digital Root Preservation Triggers
     # When DR9 preservation is low, apply phase shift to enhance it
-    low_dr9_preservation = DigitalRootCondition("preservation", "<", 30.0, value=9)
+    low_dr9_preservation = DigitalRootCondition("preservation", "<", 30.0)
     enhance_dr9 = PhaseShiftAction(np.pi, "tesla_nodes")
     framework.add_trigger(
         TensorTrigger(

@@ -609,15 +609,16 @@ class TemporalCondition(TensorCondition):
 class DigitalRootCondition(TensorCondition):
     """Condition that checks digital root properties in the tensor state."""
     
-    def __init__(self, dr_type, operator, value, position=None):
+    def __init__(self, dr_type, operator, value, position=None, dr_value=9):
         """
         Initialize a digital root condition.
         
         Args:
             dr_type: Type of digital root to check ("phase", "polarization", "preservation")
             operator: String operator ("==", "!=", ">", "<", ">=", "<=")
-            value: Digital root value to compare against
+            value: Value to compare against (threshold for preservation %)
             position: Optional (i,j) position tuple to check
+            dr_value: Digital root value to check for preservation (3, 6, or 9)
         """
         op_desc = {
             "==": "equals",
@@ -638,14 +639,19 @@ class DigitalRootCondition(TensorCondition):
             loc = f"at position {position}"
         else:
             loc = ""
-            
-        description = f"{type_desc[dr_type]} {loc} {op_desc[operator]} {value}"
+        
+        # For preservation type, include the digital root value we're checking
+        if dr_type == "preservation":
+            description = f"{type_desc[dr_type]} of DR{dr_value} {loc} {op_desc[operator]} {value}%"
+        else:    
+            description = f"{type_desc[dr_type]} {loc} {op_desc[operator]} {value}"
         
         super().__init__(description)
         self.dr_type = dr_type
         self.operator = operator
         self.value = value
         self.position = position
+        self.dr_value = dr_value
     
     def evaluate(self, tensor_state):
         """
@@ -684,14 +690,14 @@ class DigitalRootCondition(TensorCondition):
         elif self.dr_type == "preservation":
             # Calculate metrics to get preservation values
             metrics = tensor_state.calculate_metrics()
-            if self.value == 3:
+            if self.dr_value == 3:
                 actual = metrics["dr3_preservation"]
-            elif self.value == 6:
+            elif self.dr_value == 6:
                 actual = metrics["dr6_preservation"]
-            elif self.value == 9:
+            elif self.dr_value == 9:
                 actual = metrics["dr9_preservation"]
             else:
-                raise ValueError(f"Digital root preservation only valid for 3, 6, 9, not {self.value}")
+                raise ValueError(f"Digital root preservation only valid for 3, 6, 9, not {self.dr_value}")
         
         # Compare using the specified operator
         if self.operator == "==":

@@ -324,3 +324,31 @@ class UnifiedTensorState:
             "accidental": self.temporal_notation["accidental"],
             "average_duration": float(np.mean([n["duration"] for n in phase_notes]))
         }
+        
+    def copy(self):
+        """
+        Create a deep copy of this tensor state.
+        
+        Returns:
+            copy: A new UnifiedTensorState with copied data
+        """
+        new_state = UnifiedTensorState(
+            dimensions=self.dimensions,
+            r=self.r,
+            rs=self.rs
+        )
+        
+        # Copy all arrays
+        new_state.amplitude = self.amplitude.copy()
+        new_state.phase = self.phase.copy()
+        new_state.polarization = self.polarization.copy()
+        new_state.polarization_strength = self.polarization_strength.copy()
+        new_state.coherence = self.coherence.copy()
+        new_state.temporal_shift = self.temporal_shift.copy()
+        new_state.tesla_mask = self.tesla_mask.copy()
+        
+        # Copy calculated values
+        new_state.temporal_notation = self.temporal_notation.copy()
+        new_state.time_signature = self.time_signature.copy() if hasattr(self.time_signature, "copy") else self.time_signature
+        
+        return new_state
