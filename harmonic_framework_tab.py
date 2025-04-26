@@ -2368,66 +2368,66 @@ def render_digital_root_functions_section(harmonic_rep, modulation_ops):
                     
                     This simulation demonstrates how applying voltage to a perfect symmetry state (boson) can break its symmetry, 
                     releasing the energy that was locked in self-cancelling loops.
-                
-                #### Key Observations:
-                
-                - **Symmetry-Voltage Inverse Relationship**: As voltage increases, symmetry decreases, creating asymmetry in the
-                  otherwise perfectly balanced boson
-                  
-                - **Energy Release During Symmetry Breaking**: When voltage rises and symmetry breaks, energy is released in 
-                  bursts (red particles) - visually representing the unlocking of previously trapped potential
-                  
-                - **Energy Re-Locking**: When voltage decreases, symmetry is restored and energy is gradually locked back into
-                  the self-cancelling loops of the boson
-                  
-                - **Cyclical Control**: The process can be repeated cyclically, creating a controlled oscillation between
-                  energy-locked and energy-releasing states
-                  
-                This model illustrates how the theoretical perfect symmetry of digital root 0/10 states could be modulated
-                to create controlled energy release mechanisms, similar to capacitor discharge or lightning phenomena.
-                """)
-            else:
-                st.markdown("""
-                ### Simulation Interpretation
-            
-            This simulation illustrates the theoretical concept of how perfect symmetry nodes (analogous to digital
-            root 0/10) might create gravitational anomalies that shape the surrounding flux network.
-            
-            #### Key Observations:
-            
-            1. **Arterial Pathways**: Notice the high-probability tunneling channels (bright regions in the right panel)
-               forming between perfect symmetry nodes, creating main "arterial" pathways
-               
-            2. **Capillary Networks**: Observe the lower-probability tunneling regions (dimmer areas) forming
-               "capillary-like" networks that connect to the main arterial pathways
-               
-            3. **Gravitational Influence**: The left panel shows how these perfect symmetry nodes create
-               gravitational-like fields that modulate the surrounding mathematical space
-               
-            4. **Circulatory Structure**: The overall network exhibits a structure reminiscent of a circulatory
-               system, with main channels and branching pathways optimized for information flow
-            
-            #### Bosonic Flux Pooling Behavior
-            
-            The simulation also suggests how bosons might exhibit Brownian-like motion in this system:
-            
-            - **Flux Reservoirs**: Notice regions with intermediate gravitational influence but lower tunneling
-              probability. These would act as "flux reservoirs" where bosons could accumulate and remain suspended
-              in a metastable state.
-              
-            - **Pressure-Driven Flow**: As more bosons accumulate in these reservoirs, they would create pressure
-              that eventually opens or enlarges tunneling pathways, leading to sudden "bursts" of movement.
-              
-            - **Stationary Suspension**: Between these bursts, bosons might remain essentially stationary from an
-              external perspective, suspended in the flux field despite significant internal activity.
-              
-            - **Preferential Pathways**: The varying tunnel sizes create a system where bosons would preferentially
-              flow through certain pathways depending on their energy levels and symmetry properties.
-            
-            This theoretical model explains how bosonic particles might appear stationary or exhibit discontinuous
-            movement patterns when observed externally, while internally participating in a complex flux tunneling
-            network with Brownian-like characteristics.
-            """)
+                    
+                    #### Key Observations:
+                    
+                    - **Symmetry-Voltage Inverse Relationship**: As voltage increases, symmetry decreases, creating asymmetry in the
+                      otherwise perfectly balanced boson
+                      
+                    - **Energy Release During Symmetry Breaking**: When voltage rises and symmetry breaks, energy is released in 
+                      bursts (red particles) - visually representing the unlocking of previously trapped potential
+                      
+                    - **Energy Re-Locking**: When voltage decreases, symmetry is restored and energy is gradually locked back into
+                      the self-cancelling loops of the boson
+                      
+                    - **Cyclical Control**: The process can be repeated cyclically, creating a controlled oscillation between
+                      energy-locked and energy-releasing states
+                      
+                    This model illustrates how the theoretical perfect symmetry of digital root 0/10 states could be modulated
+                    to create controlled energy release mechanisms, similar to capacitor discharge or lightning phenomena.
+                    """)
+                else:
+                    st.markdown("""
+                    ### Simulation Interpretation
+                    
+                    This simulation illustrates the theoretical concept of how perfect symmetry nodes (analogous to digital
+                    root 0/10) might create gravitational anomalies that shape the surrounding flux network.
+                    
+                    #### Key Observations:
+                    
+                    1. **Arterial Pathways**: Notice the high-probability tunneling channels (bright regions in the right panel)
+                       forming between perfect symmetry nodes, creating main "arterial" pathways
+                       
+                    2. **Capillary Networks**: Observe the lower-probability tunneling regions (dimmer areas) forming
+                       "capillary-like" networks that connect to the main arterial pathways
+                       
+                    3. **Gravitational Influence**: The left panel shows how these perfect symmetry nodes create
+                       gravitational-like fields that modulate the surrounding mathematical space
+                       
+                    4. **Circulatory Structure**: The overall network exhibits a structure reminiscent of a circulatory
+                       system, with main channels and branching pathways optimized for information flow
+                    
+                    #### Bosonic Flux Pooling Behavior
+                    
+                    The simulation also suggests how bosons might exhibit Brownian-like motion in this system:
+                    
+                    - **Flux Reservoirs**: Notice regions with intermediate gravitational influence but lower tunneling
+                      probability. These would act as "flux reservoirs" where bosons could accumulate and remain suspended
+                      in a metastable state.
+                      
+                    - **Pressure-Driven Flow**: As more bosons accumulate in these reservoirs, they would create pressure
+                      that eventually opens or enlarges tunneling pathways, leading to sudden "bursts" of movement.
+                      
+                    - **Stationary Suspension**: Between these bursts, bosons might remain essentially stationary from an
+                      external perspective, suspended in the flux field despite significant internal activity.
+                      
+                    - **Preferential Pathways**: The varying tunnel sizes create a system where bosons would preferentially
+                      flow through certain pathways depending on their energy levels and symmetry properties.
+                    
+                    This theoretical model explains how bosonic particles might appear stationary or exhibit discontinuous
+                    movement patterns when observed externally, while internally participating in a complex flux tunneling
+                    network with Brownian-like characteristics.
+                    """)
     
     # Add experimental validation section for voltage-controlled symmetry breaking
     st.header("Experimental Validation: Voltage-Controlled Symmetry Breaking")
