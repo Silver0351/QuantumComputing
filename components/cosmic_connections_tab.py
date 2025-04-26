@@ -39,11 +39,12 @@ def render_cosmic_connections_tab():
     """)
     
     # Create tabs for different aspects of the theory
-    tab1, tab2, tab3, tab4 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5 = st.tabs([
         "Refractive Illusion Model", 
         "Cosmic Zooming Effect", 
         "Black Hole Collapse Cycle", 
-        "Mathematical Framework"
+        "Mathematical Framework",
+        "Trajectory-Based Radiation"
     ])
     
     with tab1:

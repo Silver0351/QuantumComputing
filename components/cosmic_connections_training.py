@@ -220,6 +220,17 @@ def get_training_questions():
                 "massless particle escape mechanism",
                 "information projection rather than destruction"
             ]
+        },
+        {
+            "question": "Explain how light exiting a black hole horizontally due to OAM effects produces radiation as it returns to normal trajectory.",
+            "expected_topics": [
+                "gradient-based resistance",
+                "logarithmic trajectory curve",
+                "energy conservation requirements",
+                "wavelength stretching",
+                "microwave to far infrared radiation signature",
+                "cosmic background anomalies correlation"
+            ]
         }
     ]
     
@@ -316,6 +327,16 @@ def get_training_data():
                     "Quantum mechanical consistency maintained through projection",
                     "Tesla nodal patterns (3-6-9) governing information encoding"
                 ]
+            },
+            {
+                "name": "Trajectory-Based Radiation",
+                "description": "Radiation produced when light exiting a black hole horizontally due to OAM effects gradually returns to its normal trajectory through gradient-based resistance.",
+                "examples": [
+                    "Logarithmic curve trajectory transition creating radiation",
+                    "Energy conservation producing wavelength stretching effects",
+                    "Microwave to far infrared radiation signature",
+                    "Correlations with unexplained cosmic background anomalies"
+                ]
             }
         ],
         "examples": [
@@ -371,6 +392,17 @@ def get_training_data():
                     "encoding_redundancy": 3.0
                 },
                 "description": "Analysis of information encoding patterns in tangential light paths at black hole boundaries showing Tesla nodal frequencies."
+            },
+            {
+                "name": "Trajectory-Based Radiation Analysis",
+                "data": {
+                    "radiation_peak_frequency": {"min": 3.0e10, "max": 8.2e12}, 
+                    "wavelength_stretching_factor": 1.63,
+                    "energy_conservation_delta": 0.0012,
+                    "trajectory_curve_coefficient": {"a": 0.37, "b": 1.44, "c": 0.09},
+                    "cosmic_background_correlation": 0.82
+                },
+                "description": "Analysis of the radiation signature produced when light exiting a black hole horizontally due to OAM gradually returns to normal trajectory through gradient-based resistance."
             }
         ]
     }
