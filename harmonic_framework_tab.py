@@ -1640,6 +1640,7 @@ def render_digital_root_functions_section(harmonic_rep, modulation_ops):
                 time_points_sample = list(range(0, 100, 10))  # Reduced sample for display
                 
                 # Create a 2x2 set of charts with pre-simulated data
+                # Using columns instead of subplots for better Streamlit layout
                 col1, col2 = st.columns(2)
                 
                 with col1:
@@ -3294,7 +3295,7 @@ def render_digital_root_functions_section(harmonic_rep, modulation_ops):
         
         # Placeholder for experiment visualization before running
         if not run_experiment:
-            st.image("https://via.placeholder.com/400x300?text=Experiment+Setup+Visualization", use_column_width=True)
+            st.image("https://via.placeholder.com/400x300?text=Experiment+Setup+Visualization", use_container_width=True)
     
     if run_experiment:
         st.subheader("Validation Results")

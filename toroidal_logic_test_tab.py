@@ -336,7 +336,7 @@ def show_toroidal_logic_test_tab():
                 
                 st.image(os.path.join(output_dir, "logical_operations_dr9_mapping.png"), 
                         caption="Logical Operations in DR9 Space",
-                        use_column_width=True)
+                        use_container_width=True)
                 
                 st.image(os.path.join(output_dir, "resistance_reduction.png"), 
                         caption="DR9 Alignment Effect on Logic Operation Resistance",
