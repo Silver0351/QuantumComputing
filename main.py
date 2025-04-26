@@ -138,6 +138,7 @@ try:
     from components.interdimensional_transport import render_interdimensional_transport
     from components.bloch_sphere_entanglement import render_elliptical_bloch_entanglement
     from components.quantum_hybrid_integration import render_quantum_hybrid_integration
+    from components.logarithmic_gravitational_resonance import render_logarithmic_gravitational_resonance_tab
 except ImportError as e:
     print(f"Warning: Could not import advanced quantum components: {e}")
 
