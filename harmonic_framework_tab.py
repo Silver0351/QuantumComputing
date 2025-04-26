@@ -762,67 +762,80 @@ def render_merkle_tree_section(harmonic_rep):
                 
                 # Show results
                 st.success(f"Pathway found with {len(pathway)} nodes")
+                
+                # Display pathway details
+                st.subheader("Pathway Details")
+                
+                # Create table of pathway nodes
+                pathway_data = []
+                
+                for i, node in enumerate(pathway):
+                    try:
+                        if isinstance(node.value, tuple) and len(node.value) == 2:
+                            mass_val, energy_val = node.value
+                        else:
+                            mass_val = node.value
+                            energy_val = mass_val * (c_value ** 3)
+                        
+                        pathway_data.append({
+                            'Step': i+1,
+                            'Mass': mass_val,
+                            'Energy': energy_val,
+                            'Digital Root': harmonic_rep.digital_root(int(mass_val)),
+                            'Is Tesla Node': 'Yes' if harmonic_rep.digital_root(int(mass_val)) in [3, 6, 9] else 'No'
+                        })
+                    except Exception as e:
+                        st.warning(f"Error processing node {i+1}: {str(e)}")
+                
+                if pathway_data:
+                    # Create dataframe
+                    pathway_df = pd.DataFrame(pathway_data)
+                    
+                    # Format columns with explicit error handling
+                    try:
+                        if 'Energy' in pathway_df.columns:
+                            pathway_df['Energy'] = pathway_df['Energy'].apply(lambda x: f"{x:.2f}")
+                    except Exception as e:
+                        st.error(f"Error formatting Energy column: {str(e)}")
+                    
+                    # Display table
+                    st.dataframe(pathway_df, use_container_width=True)
+                    
+                    # Visualize pathway
+                    st.subheader("Pathway Visualization")
+                    
+                    try:
+                        # Generate visualization
+                        fig = visualize_pathway(merkle_tree, pathway)
+                        
+                        # Display
+                        st.plotly_chart(fig, use_container_width=True)
+                    except Exception as e:
+                        st.error(f"Error visualizing pathway: {str(e)}")
+                    
+                    # Show result
+                    st.metric(
+                        "Calculation Result", 
+                        f"{result:.8g}",
+                        help="Energy calculated along the resonant pathway"
+                    )
+                    
+                    # Calculate expected result
+                    expected = start_value * (c_value ** 3)
+                    
+                    # Calculate error
+                    error = abs(result - expected) / expected if expected != 0 else 0
+                    
+                    st.metric(
+                        "Calculation Error",
+                        f"{error:.8%}"
+                    )
+                else:
+                    st.warning("No valid pathway data could be created.")
             except Exception as e:
                 st.error(f"Error finding pathway: {str(e)}")
                 import traceback
                 st.write(traceback.format_exc())
-            
-            # Display pathway details
-            st.subheader("Pathway Details")
-            
-            # Create table of pathway nodes
-            pathway_data = []
-            
-            for i, node in enumerate(pathway):
-                if isinstance(node.value, tuple) and len(node.value) == 2:
-                    mass_val, energy_val = node.value
-                else:
-                    mass_val = node.value
-                    energy_val = mass_val * (c_value ** 3)
-                
-                pathway_data.append({
-                    'Step': i+1,
-                    'Mass': mass_val,
-                    'Energy': energy_val,
-                    'Digital Root': harmonic_rep.digital_root(int(mass_val)),
-                    'Is Tesla Node': 'Yes' if harmonic_rep.digital_root(int(mass_val)) in [3, 6, 9] else 'No'
-                })
-            
-            # Create dataframe
-            pathway_df = pd.DataFrame(pathway_data)
-            
-            # Format columns
-            pathway_df['Energy'] = pathway_df['Energy'].apply(lambda x: f"{x:.2f}")
-            
-            # Display table
-            st.dataframe(pathway_df, use_container_width=True)
-            
-            # Visualize pathway
-            st.subheader("Pathway Visualization")
-            
-            # Generate visualization
-            fig = visualize_pathway(merkle_tree, pathway)
-            
-            # Display
-            st.plotly_chart(fig, use_container_width=True)
-            
-            # Show result
-            st.metric(
-                "Calculation Result", 
-                f"{result:.8g}",
-                help="Energy calculated along the resonant pathway"
-            )
-            
-            # Calculate expected result
-            expected = start_value * (c_value ** 3)
-            
-            # Calculate error
-            error = abs(result - expected) / expected if expected != 0 else 0
-            
-            st.metric(
-                "Calculation Error",
-                f"{error:.8%}"
-            )
     
     # Show more info about the framework
     with st.expander("Learn More About the Framework"):
