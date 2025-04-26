@@ -19,6 +19,7 @@ import random
 import anthropic
 import sys
 from tempfile import NamedTemporaryFile
+from components import cosmic_connections_training
 
 # Global settings
 TRAINING_COMPLETED = False  # Set to False to enable training functionality
@@ -288,7 +289,20 @@ class TrainingRunner:
         
     def run_cosmic_connections_iterations(self, progress_container):
         """Run all cosmic connections iterations"""
-        return self.run_all_iterations(progress_container, set_number=10, max_iterations=10)
+        # First run the standard iterations
+        results = self.run_all_iterations(progress_container, set_number=10, max_iterations=10)
+        
+        # Then, if available, incorporate the cosmic_connections_training specialized module
+        try:
+            st.write("Running specialized cosmic connections training...")
+            cosmic_results = cosmic_connections_training.run_cosmic_connections_training(max_iterations=5, progress_container=progress_container)
+            if cosmic_results:
+                results.extend(cosmic_results)
+                st.success("Specialized cosmic connections training completed successfully!")
+        except Exception as e:
+            st.warning(f"Could not run specialized cosmic connections training: {e}")
+            
+        return results
 
 
 def patch_training_runner():
