@@ -36,6 +36,7 @@ from components.convergent_multidimensional_tab import render_convergent_multidi
 from components.fractal_string_convergence_tab import render_fractal_string_convergence_tab
 from components.reciprocal_scaling_factor_tab import render_reciprocal_scaling_factor_tab
 from components.enhanced_emc3_tab import render_enhanced_emc3_tab, render_gradient_explorer
+from components.phase_polar_tensor_framework import render_phase_polar_tensor_framework
 
 # Import new fractal adaptive nodes components
 try:
@@ -642,6 +643,9 @@ def main():
                 
             if st.sidebar.button("🔮 Hatori Tensor Axioms", key="nav_hatori", use_container_width=True):
                 st.session_state.active_tab = "Hatori Tensor Axioms"
+                
+            if st.sidebar.button("⚛️ Phase-Polar Tensor Framework", key="nav_phase_polar", use_container_width=True):
+                st.session_state.active_tab = "Phase-Polar Tensor Framework"
                 
             if st.sidebar.button("🔐 Hash Decomposition", key="nav_hash", use_container_width=True):
                 st.session_state.active_tab = "Hash Decomposition"
