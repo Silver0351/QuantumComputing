@@ -93,7 +93,8 @@ def render_value_representation_section(harmonic_rep):
             min_value=0.001,
             max_value=10000.0,
             value=9.0,
-            step=1.0
+            step=1.0,
+            key="value_representation_input"
         )
     
     with col2:
@@ -258,7 +259,8 @@ def render_math_operations_section(harmonic_rep, modulation_ops):
             min_value=0.001,
             max_value=1000.0,
             value=3.0,
-            step=1.0
+            step=1.0,
+            key="math_operations_value_a"
         )
     
     with col2:
@@ -267,7 +269,8 @@ def render_math_operations_section(harmonic_rep, modulation_ops):
             min_value=0.001,
             max_value=1000.0,
             value=9.0,
-            step=1.0
+            step=1.0,
+            key="math_operations_value_b"
         )
     
     # Operation selection
@@ -422,7 +425,8 @@ def render_emc3_framework_section(harmonic_rep, modulation_ops):
             min_value=0.001,
             max_value=1000.0,
             value=3.0,
-            step=1.0
+            step=1.0,
+            key="emc3_mass_input"
         )
     
     with col2:
