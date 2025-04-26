@@ -2358,16 +2358,16 @@ def render_digital_root_functions_section(harmonic_rep, modulation_ops):
                 fig.update_xaxes(showgrid=False, zeroline=False, visible=False)
                 fig.update_yaxes(showgrid=False, zeroline=False, visible=False)
                 
-            # Show the simulation in the placeholder
-            sim_placeholder.plotly_chart(fig, use_container_width=True)
-            
-            # Add explanatory text for the simulation
-            if simulation_type == "Voltage-Controlled Symmetry Oscillator":
-                st.markdown("""
-                ### Voltage-Controlled Symmetry Oscillator Interpretation
+                # Show the simulation in the placeholder
+                sim_placeholder.plotly_chart(fig, use_container_width=True)
                 
-                This simulation demonstrates how applying voltage to a perfect symmetry state (boson) can break its symmetry, 
-                releasing the energy that was locked in self-cancelling loops.
+                # Add explanatory text for the simulation
+                if simulation_type == "Voltage-Controlled Symmetry Oscillator":
+                    st.markdown("""
+                    ### Voltage-Controlled Symmetry Oscillator Interpretation
+                    
+                    This simulation demonstrates how applying voltage to a perfect symmetry state (boson) can break its symmetry, 
+                    releasing the energy that was locked in self-cancelling loops.
                 
                 #### Key Observations:
                 
