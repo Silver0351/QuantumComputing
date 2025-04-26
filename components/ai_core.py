@@ -1395,8 +1395,13 @@ Your responses should include specific technical details and always emphasize ma
 # Create a global instance of the AI Expert System
 def get_ai_expert():
     """Get or create the global AI Expert System instance"""
-    if 'ai_expert_system' not in st.session_state:
-        st.session_state.ai_expert_system = AIExpertSystem()
+    try:
+        if 'ai_expert_system' not in st.session_state:
+            st.session_state.ai_expert_system = AIExpertSystem()
+        return st.session_state.ai_expert_system
+    except Exception as e:
+        print(f"Error creating AI Expert System: {e}")
+        return None
 
 
 def call_grok_api(api_key, prompt, max_tokens=1000, temperature=0.7):
@@ -1539,4 +1544,3 @@ def call_anthropic_api(api_key, prompt, max_tokens=1000, temperature=0.7):
         
         print(f"Error calling Anthropic API: {e}")
         return simulated_response
-    return st.session_state.ai_expert_system
