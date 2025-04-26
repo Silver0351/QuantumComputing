@@ -436,7 +436,8 @@ def render_emc3_framework_section(harmonic_rep, modulation_ops):
             max_value=100.0,
             value=9.0,
             step=1.0,
-            help="Using 9 (Tesla node) provides optimal calculations"
+            help="Using 9 (Tesla node) provides optimal calculations",
+            key="emc3_c_value_input"
         )
         
         # Show if it's a Tesla node
@@ -678,7 +679,8 @@ def render_merkle_tree_section(harmonic_rep):
             "Tree Structure:",
             ["tesla", "binary", "temporal"],
             index=0,
-            help="Tesla structure prioritizes nodes with digital roots 3,6,9"
+            help="Tesla structure prioritizes nodes with digital roots 3,6,9",
+            key="merkle_tree_structure"
         )
     
     with col2:
@@ -688,7 +690,8 @@ def render_merkle_tree_section(harmonic_rep):
             max_value=100.0,
             value=9.0,
             step=1.0,
-            help="Using 9 (Tesla node) provides optimal calculations"
+            help="Using 9 (Tesla node) provides optimal calculations",
+            key="merkle_c_value_input"
         )
     
     # Generate mass values
@@ -699,7 +702,8 @@ def render_merkle_tree_section(harmonic_rep):
     
     mass_values_input = st.text_input(
         "Enter Mass Values (comma-separated):",
-        value=",".join(str(m) for m in default_masses)
+        value=",".join(str(m) for m in default_masses),
+        key="merkle_mass_values_input"
     )
     
     try:
