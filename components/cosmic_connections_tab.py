@@ -309,6 +309,28 @@ def render_cosmic_connections_tab():
        
     This correlation between planetary resonance sizes and gravitational fields provides another layer of validation for our
     framework, suggesting that the same principles operate at both cosmic and solar system scales.
+    
+    ### Scale-Based Deviations in Black Holes
+    
+    While the same resonance principles apply across scales, we expect significant deviations in the black hole regime:
+    
+    1. **Extreme Density Effects**: At black hole densities, we predict that the resonance patterns will shift from the standard Tesla
+       distribution to a modified pattern with more emphasis on the 9-node (completeness)
+       
+    2. **Boundary Layer Compression**: The boundary layers in black holes would be extremely compressed, creating much steeper
+       gradient transitions than seen in planetary systems
+       
+    3. **Resonance Pattern Inversion**: In the most extreme cases, we might observe a resonance pattern inversion, where the
+       "expelled but attracting" properties of gravity become more pronounced at the event horizon
+       
+    4. **Tunneling Probability Enhancement**: The compressed resonance fields at black hole boundaries should actually
+       enhance the probability of quantum tunneling through these regions compared to planetary-scale boundaries
+       
+    5. **Temporal Distortion Effects**: The resonance mechanisms at black hole scales would interact with temporal
+       distortion effects in ways not observed at planetary scales
+    
+    These scale-based deviations provide testable predictions for our gravitational resonance model across the full spectrum
+    of cosmic structures.
     """)
     
     # Additional insights and integration with our system
