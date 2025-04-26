@@ -834,13 +834,17 @@ def render_logarithmic_gravitational_resonance_tab():
                     # Convert to DataFrame
                     results_df = pd.DataFrame(coherence_results)
                     
-                    # Create interactive plots with Plotly
+                    # Create interactive plots with Plotly - specify 3D subplot
                     fig = make_subplots(
                         rows=2, cols=2,
                         subplot_titles=("Coherence Window vs. Mass", 
                                         "Coherence Window vs. Angular Deviation",
                                         "3D View: Mass, Angle, and Coherence", 
-                                        "Coherence Decay Rate Distribution")
+                                        "Coherence Decay Rate Distribution"),
+                        specs=[
+                            [{"type": "xy"}, {"type": "xy"}],
+                            [{"type": "scene"}, {"type": "xy"}]
+                        ]
                     )
                     
                     # Plot 1: Coherence Window vs. Mass
@@ -1268,7 +1272,7 @@ def render_logarithmic_gravitational_resonance_tab():
                         model_name = "Custom Wavefunction"
                         model_equation = r"$\psi(r) = \max\left(e^{-\frac{(r-r_s)^2}{0.1r_s^2}}, e^{-\frac{(r-r_{exit})^2}{2(r_s/2)^2}}\right)$"
                     
-                    # Create visualization of results
+                    # Create visualization of results - all 2D plots for simplicity
                     fig = make_subplots(
                         rows=3, cols=2,
                         subplot_titles=("Light Path with Convergence Points", 
@@ -1276,7 +1280,12 @@ def render_logarithmic_gravitational_resonance_tab():
                                         "Coherence Profile", 
                                         "Phase Evolution",
                                         "Convergence Rate", 
-                                        "Combined Phase Space View")
+                                        "Combined Phase Space View"),
+                        specs=[
+                            [{"type": "xy"}, {"type": "xy"}],
+                            [{"type": "xy"}, {"type": "xy"}],
+                            [{"type": "xy"}, {"type": "xy"}]
+                        ]
                     )
                     
                     # Plot 1: Light path with convergence points
