@@ -205,8 +205,7 @@ def render_value_representation_section(harmonic_rep):
             angularaxis=dict(
                 tickvals=[0, 45, 90, 135, 180, 225, 270, 315]
             )
-        ),
-        polar_subplot_name="polar"
+        )
     )
     
     st.plotly_chart(fig, use_container_width=True)
