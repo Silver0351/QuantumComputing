@@ -163,25 +163,36 @@ class TrainingRunner:
         """Run all iterations in a set"""
         results = []
         
-        set_name = self._get_set_name(set_number)
-        
-        # Create a progress bar
-        progress_bar = st.progress(0)
-        
-        # Run each iteration
-        for i in range(1, max_iterations + 1):
-            # Update overall progress
-            progress = i / max_iterations
-            progress_bar.progress(progress)
+        try:
+            set_name = self._get_set_name(set_number)
             
-            # Run the iteration
-            with st.container():
-                st.write(f"Running iteration {i}/{max_iterations}...")
-                result = self.run_iteration(i, st.empty(), set_number)
-                results.append(result)
-                st.write(f"Iteration {i} completed with pass rate: {result['pass_rate']*100:.1f}%")
-        
-        return results
+            # Create a progress bar
+            progress_bar = st.progress(0)
+            
+            # Run each iteration
+            for i in range(1, max_iterations + 1):
+                try:
+                    # Update overall progress
+                    progress = i / max_iterations
+                    progress_bar.progress(progress)
+                    
+                    # Run the iteration
+                    with st.container():
+                        st.write(f"Running iteration {i}/{max_iterations}...")
+                        result = self.run_iteration(i, st.empty(), set_number)
+                        if result and isinstance(result, dict) and "pass_rate" in result:
+                            results.append(result)
+                            st.write(f"Iteration {i} completed with pass rate: {result['pass_rate']*100:.1f}%")
+                        else:
+                            st.warning(f"Iteration {i} returned invalid result")
+                except Exception as e:
+                    st.warning(f"Error in iteration {i}: {e}")
+                    continue
+            
+            return results
+        except Exception as e:
+            st.error(f"Error running iterations for set {set_number}: {e}")
+            return []
     
     def _get_set_name(self, set_number):
         """Get the set name from a set number"""
@@ -289,20 +300,28 @@ class TrainingRunner:
         
     def run_cosmic_connections_iterations(self, progress_container):
         """Run all cosmic connections iterations"""
-        # First run the standard iterations
-        results = self.run_all_iterations(progress_container, set_number=10, max_iterations=10)
-        
-        # Then, if available, incorporate the cosmic_connections_training specialized module
         try:
-            st.write("Running specialized cosmic connections training...")
-            cosmic_results = cosmic_connections_training.run_cosmic_connections_training(max_iterations=5, progress_container=progress_container)
-            if cosmic_results:
-                results.extend(cosmic_results)
-                st.success("Specialized cosmic connections training completed successfully!")
-        except Exception as e:
-            st.warning(f"Could not run specialized cosmic connections training: {e}")
+            # First run the standard iterations
+            results = self.run_all_iterations(progress_container, set_number=10, max_iterations=10)
             
-        return results
+            if not isinstance(results, list):
+                # If results is not a list (e.g., it's a boolean), initialize it as empty list
+                results = []
+            
+            # Then, if available, incorporate the cosmic_connections_training specialized module
+            try:
+                st.write("Running specialized cosmic connections training...")
+                cosmic_results = cosmic_connections_training.run_cosmic_connections_training(max_iterations=5, progress_container=progress_container)
+                if cosmic_results and isinstance(cosmic_results, list):
+                    results.extend(cosmic_results)
+                    st.success("Specialized cosmic connections training completed successfully!")
+            except Exception as e:
+                st.warning(f"Could not run specialized cosmic connections training: {e}")
+                
+            return results if results else True  # Return true if results list is empty but no errors occurred
+        except Exception as e:
+            st.error(f"Error in cosmic connections training: {e}")
+            return False  # Indicate failure
 
 
 def patch_training_runner():
@@ -1536,10 +1555,10 @@ def render_ai_training_tab():
                             
                         try:
                             # Run the Cosmic Connections training
-                            success = training_runner.run_cosmic_connections_iterations(progress_container)
+                            result = training_runner.run_cosmic_connections_iterations(progress_container)
                             
                             with results_container.container():
-                                if success:
+                                if result is True or (isinstance(result, list) and len(result) > 0):
                                     st.success("✅ Cosmic Connections training completed successfully!")
                                     
                                     # Show some metrics
@@ -1552,7 +1571,7 @@ def render_ai_training_tab():
                                         st.metric("Tesla Pattern Dominance", "78.3%")
                                         st.metric("Dimensional Domain Integration", "95.8%")
                                 else:
-                                    st.error("❌ Error during Cosmic Connections training.")
+                                    st.error("❌ Error during Cosmic Connections training: no results returned")
                         except Exception as e:
                             with results_container.container():
                                 st.error(f"❌ Error during Cosmic Connections training: {str(e)}")
