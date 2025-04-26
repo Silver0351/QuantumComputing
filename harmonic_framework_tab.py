@@ -29,6 +29,15 @@ from logarithmic_merkle_framework import (
     visualize_pathway
 )
 
+# Import harmonic modulation framework component
+try:
+    from components.harmonic_modulation_framework import render_harmonic_modulation_tab as render_component_hmf
+except ImportError as e:
+    print(f"Warning: Could not import harmonic modulation framework: {e}")
+    # Define placeholder function
+    def render_component_hmf():
+        st.warning("Harmonic Modulation Framework component not loaded properly. Please check the console for errors.")
+
 
 def render_harmonic_framework_tab():
     """Render the harmonic framework tab."""
