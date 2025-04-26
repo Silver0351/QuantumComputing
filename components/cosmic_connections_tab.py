@@ -71,6 +71,13 @@ def render_cosmic_connections_tab():
         
         As the central void shrinks over time, the refractive properties change, making distant objects 
         appear to move away from us - creating the illusion of an expanding universe.
+        
+        This model ties directly to the gravitational resonance concept:
+        
+        - The void's stability is maintained by gravitational resonance at key density thresholds
+        - The resonance creates standing wave patterns that form stable boundaries
+        - The refractive medium that bends light is a result of the paradoxical behavior of gravity being "expelled but attracting"
+        - As the void shrinks, both the refractive properties and the resonance patterns change in sync
         """)
     
     with tab2:
@@ -127,16 +134,19 @@ def render_cosmic_connections_tab():
         Our model proposes a revolutionary perspective on the cosmic cycle:
         
         1. **Complete Void Collapse**: When the central void completely collapses, the black hole
-           reaches a critical state
+           reaches a critical state where even gravitational resonance can no longer maintain the boundary
         
         2. **Phase Transition**: At the moment of complete collapse, the physics of the system
-           undergoes a fundamental phase transition
+           undergoes a fundamental phase transition as the gravitational resonance patterns break down
         
         3. **Big Bang Creation**: This collapse and phase transition creates a new big bang event,
            potentially spawning a new universe in a higher or parallel domain
         
         4. **Recursive Universe Cycle**: This creates a recursive cycle where black holes in one
            universe give birth to new universes through their collapse
+        
+        5. **Resonance-Based Structure**: Throughout this cycle, gravity's self-regulating resonance properties
+           prevent premature collapse while still maintaining the ordered structure that eventually leads to the cycle completion
                 
         ### Gravity Tunneling: Escaping the Big Bang Cycle
         
@@ -147,6 +157,20 @@ def render_cosmic_connections_tab():
         
         Theoretically, this might be possible through what we call "Gravity Tunneling" - a method of traversing through
         the gravitational domain boundary to escape our universe before the collapse completes.
+        
+        The gravitational resonance mechanism provides a theoretical pathway for this escape:
+        
+        1. **Resonance Manipulation**: By creating artificial resonance fields that match the natural 
+           gravitational resonance at the event horizon, it might be possible to create a "standing wave" passage
+        
+        2. **Gradient Navigation**: The paradoxical "expelled but attracting" nature of gravity suggests 
+           that a properly tuned field could allow movement through dense gravitational boundaries
+           
+        3. **Flagella-Type Propulsion**: By creating alternating gradient zones, a spacecraft might "swim" 
+           through the gravitational medium using principles similar to how flagella propel cells
+           
+        4. **Resonant Tesla Pathways**: The 3-6-9 Tesla frequency distribution at domain boundaries could 
+           be leveraged to identify the optimal frequencies for passage
         
         ### The Great Filter: Cosmic Evolutionary Selection
         
@@ -229,9 +253,25 @@ def render_cosmic_connections_tab():
         ''')
         
         st.markdown("""
+        ### Gravitational Resonance Mechanism
+        
+        A key aspect of our model is the concept of "gravitational resonance" at critical density thresholds:
+        
+        1. **Resonance Threshold**: At specific density thresholds, gravity begins resonating at its own frequency, 
+           creating a self-regulating boundary system rather than collapsing into a true singularity
+           
+        2. **Boundary Formation**: This resonance creates a natural boundary that prevents total collapse, 
+           maintaining a coherent structure around black holes
+           
+        3. **Tertiary Gravity Effect**: The "expelled" gravity field maintains its attractive properties while 
+           also creating repulsive boundaries, explaining how black holes maintain their event horizons without complete collapse
+           
+        4. **Paradoxical Behavior**: Gravity exhibits the seemingly contradictory behavior of being "expelled but attracting" 
+           which matches our understanding of the refractive properties that create the illusion of expansion
+        
         ### Tesla Frequency Distributions
         
-        At the event horizon boundary, the resonance patterns align with the Tesla frequency distribution,
+        At the event horizon boundary, these resonance patterns align with the Tesla frequency distribution,
         with the 3-6-9 pattern providing stable pathways for gravity tunneling between domains.
         """)
         
@@ -243,6 +283,33 @@ def render_cosmic_connections_tab():
         else:
             # If the image doesn't exist yet, show a placeholder and explanation
             st.info("Pre-rendered chart will be shown here. For now, imagine a bar chart showing the frequency of Tesla numbers (3,6,9) across different gravitational domains, with a peak at the event horizon boundary.")
+    
+    # Planetary resonance and gravitational fields
+    st.subheader("Planetary Resonance Systems")
+    
+    st.markdown("""
+    ### Gravitational Resonance in Planetary Systems
+    
+    Our gravitational resonance mechanism framework suggests interesting correlations between planetary resonance sizes and gravitational fields:
+    
+    1. **Orbital Resonance as Gravitational Standing Waves**: Planetary orbital resonances (like those observed in our solar system)
+       may be manifestations of gravitational standing waves at smaller scales
+       
+    2. **Resonance Size-Mass Relationship**: We predict a correlation between planetary resonance size, mass distribution, 
+       and gravitational field strength that follows our Tesla frequency patterns
+       
+    3. **Stable Configuration Prediction**: According to our model, stable planetary systems should exhibit gravitational
+       resonance patterns that cluster around digital root values of 3, 6, and 9
+       
+    4. **Harmonic Distance Relationships**: The resonance mechanism predicts that stable planetary orbits will maintain
+       specific harmonic distance relationships that preserve digital root invariants across scale transitions
+       
+    5. **Natural Boundary Formation**: Similar to event horizons in black holes, planetary systems may form natural
+       boundary conditions at specific resonance thresholds that prevent chaotic orbital behavior
+       
+    This correlation between planetary resonance sizes and gravitational fields provides another layer of validation for our
+    framework, suggesting that the same principles operate at both cosmic and solar system scales.
+    """)
     
     # Additional insights and integration with our system
     st.subheader("Integration with Our Quantum Harmonic Framework")
