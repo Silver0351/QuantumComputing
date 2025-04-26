@@ -820,15 +820,25 @@ def render_merkle_tree_section(harmonic_rep):
                         help="Energy calculated along the resonant pathway"
                     )
                     
-                    # Calculate expected result
-                    expected = start_value * (c_value ** 3)
+                    # Calculate expected result based on the last node in the pathway
+                    if pathway and pathway[-1].value:
+                        if isinstance(pathway[-1].value, tuple) and len(pathway[-1].value) == 2:
+                            # If the last node has a tuple (mass, energy), use the energy value
+                            expected = pathway[-1].value[1]
+                        else:
+                            # Otherwise calculate expected energy
+                            expected = pathway[-1].value * (c_value ** 3)
+                    else:
+                        # Fallback to calculating from start value
+                        expected = start_value * (c_value ** 3)
                     
                     # Calculate error
                     error = abs(result - expected) / expected if expected != 0 else 0
                     
                     st.metric(
-                        "Calculation Error",
-                        f"{error:.8%}"
+                        "Calculation Result Accuracy",
+                        f"{(1 - error):.8%}",
+                        help="Shows how closely the calculated result matches the expected value for the resonant pathway"
                     )
                 else:
                     st.warning("No valid pathway data could be created.")
