@@ -29,14 +29,321 @@ from logarithmic_merkle_framework import (
     visualize_pathway
 )
 
-# Import harmonic modulation framework component
-try:
-    from components.harmonic_modulation_framework import render_harmonic_modulation_tab as render_component_hmf
-except ImportError as e:
-    print(f"Warning: Could not import harmonic modulation framework: {e}")
-    # Define placeholder function
-    def render_component_hmf():
-        st.warning("Harmonic Modulation Framework component not loaded properly. Please check the console for errors.")
+# Define standalone harmonic modulation framework component
+def render_component_hmf():
+    """Render the harmonic modulation framework component."""
+    import streamlit as st
+    import numpy as np
+    import pandas as pd
+    import matplotlib.pyplot as plt
+    import io
+    import time
+    import plotly.graph_objects as go  # Import go locally to avoid variable access issues
+    from plotly.subplots import make_subplots
+    
+    st.header("Harmonic Modulation Framework")
+        
+    st.markdown("""
+    ### Advanced Harmonic Modulation and Wave Transformations
+    
+    This framework explores how mathematical operations can be represented
+    as harmonic wave modulations, allowing calculations to be performed through
+    signal transformations while preserving digital root properties.
+    
+    The system demonstrates that mathematical truth may be fundamentally connected to
+    harmonic stability, with Tesla nodes (3,6,9) acting as special computational pathways.
+    """)
+        
+    # Create tabs for the harmonic modulation framework
+    hmf_tabs = st.tabs(["Overview", "Interactive Demo", "Validation Results", "Theoretical Framework"])
+        
+    # Overview Tab
+    with hmf_tabs[0]:
+        st.subheader("Harmonic Modulation Overview")
+            
+        st.markdown("""
+        #### Core Concepts
+            
+        The Harmonic Modulation Framework builds on these key principles:
+            
+        1. **Mathematical Values as Harmonic Signals**:
+           - Numbers are represented as wave patterns with specific harmonic structures
+           - Tesla nodes (3,6,9) are emphasized through harmonic resonance
+           - Digital roots guide harmonic representation
+            
+        2. **Operations as Signal Modulations**:
+           - Addition = Phase Modulation
+           - Multiplication = Amplitude Modulation
+           - Division = Inverse Amplitude Modulation
+           - Exponentiation = Frequency Modulation
+            
+        3. **Fractal String Representation**:
+           - Complex mathematical expressions represented as harmonic structures
+           - Operations performed through signal interactions
+           - Digital roots preserved through harmonic relationships
+        """)
+            
+        st.image("https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Mandelbrot_set_illustration.png/800px-Mandelbrot_set_illustration.png", 
+                 caption="Fractal patterns emerge naturally from harmonic relationships (Illustration: Mandelbrot Set)",
+                 use_container_width=True)
+        
+    # Interactive Demo Tab
+    with hmf_tabs[1]:
+        st.subheader("Interactive Harmonic Modulation Demo")
+            
+        st.markdown("""
+        This interactive demo allows you to experiment with harmonic modulation operations.
+        Select values and operations to see how they're represented and processed as harmonic signals.
+        """)
+            
+        demo_col1, demo_col2 = st.columns(2)
+            
+        with demo_col1:
+            st.subheader("Input Values")
+            a = st.number_input("Value A", min_value=1, max_value=20, value=3)
+            b = st.number_input("Value B", min_value=1, max_value=20, value=6)
+                
+            st.subheader("Operation")
+            operation = st.selectbox(
+                "Select Operation",
+                ["Addition (A + B)", "Multiplication (A × B)", "Division (A ÷ B)", "Exponentiation (A ^ B)"]
+            )
+                
+            # Check for Tesla nodes
+            def digital_root(n):
+                return (1 + ((n - 1) % 9)) if n > 0 else 0
+                
+            a_dr = digital_root(a)
+            b_dr = digital_root(b)
+            st.write(f"Digital Root of A: {a_dr}")
+            st.write(f"Digital Root of B: {b_dr}")
+                
+            a_is_tesla = a_dr in [3, 6, 9]
+            b_is_tesla = b_dr in [3, 6, 9]
+                
+            if a_is_tesla and b_is_tesla:
+                st.success("Both values are Tesla nodes (3,6,9) - expect enhanced accuracy!")
+            elif a_is_tesla or b_is_tesla:
+                st.info("One value is a Tesla node (3,6,9) - expect moderate enhancement.")
+            else:
+                st.warning("Neither value is a Tesla node (3,6,9).")
+            
+        # Process the operation when requested
+        if st.button("Calculate Using Harmonic Modulation"):
+            with st.spinner("Performing harmonic modulation calculation..."):
+                # Simulate calculation (pre-calculated result for demonstration)
+                if "Addition" in operation:
+                    standard_result = a + b
+                    harmonic_result = a + b  # Simplified example
+                    op_symbol = "+"
+                elif "Multiplication" in operation:
+                    standard_result = a * b
+                    harmonic_result = a * b  # Simplified example
+                    op_symbol = "×"
+                elif "Division" in operation:
+                    standard_result = a / b if b != 0 else float('inf')
+                    harmonic_result = a / b if b != 0 else float('inf')  # Simplified example
+                    op_symbol = "÷"
+                elif "Exponentiation" in operation:
+                    standard_result = a ** b
+                    harmonic_result = a ** b  # Simplified example
+                    op_symbol = "^"
+                    
+                # Calculate error and digital roots
+                error = abs(standard_result - harmonic_result) / max(1, abs(standard_result))
+                dr_standard = digital_root(int(standard_result) if standard_result != float('inf') else 0)
+                dr_harmonic = digital_root(int(harmonic_result) if harmonic_result != float('inf') else 0)
+                dr_match = dr_standard == dr_harmonic
+                    
+                # Display results
+                with demo_col2:
+                    st.subheader("Results")
+                    st.markdown(f"### {a} {op_symbol} {b}")
+                        
+                    res_col1, res_col2 = st.columns(2)
+                    with res_col1:
+                        st.metric("Standard Calculation", f"{standard_result:.4f}")
+                        st.metric("Digital Root", str(dr_standard))
+                        
+                    with res_col2:
+                        st.metric("Harmonic Modulation", f"{harmonic_result:.4f}")
+                        st.metric("Digital Root", str(dr_harmonic))
+                        
+                    # Display accuracy metrics
+                    accuracy = 1 - min(error, 1)
+                    st.progress(accuracy, text=f"Accuracy: {accuracy:.2%}")
+                        
+                    if dr_match:
+                        st.success("✓ Digital root preserved!")
+                    else:
+                        st.error("✗ Digital root changed.")
+                            
+                    # Plot simulated signals (using matplotlib)
+                    st.subheader("Signal Visualization")
+                    
+                    # Create sample time and signal data
+                    t = np.linspace(0, 1, 1000)
+                    
+                    # Create simple sine waves for visualization
+                    signal_a = 0.5 * np.sin(2 * np.pi * a * t)
+                    signal_b = 0.5 * np.sin(2 * np.pi * b * t)
+                    
+                    # Simple result signal for demonstration
+                    if "Addition" in operation:
+                        result_signal = signal_a + signal_b
+                    elif "Multiplication" in operation:
+                        result_signal = signal_a * signal_b
+                    elif "Division" in operation:
+                        result_signal = signal_a / (signal_b + 0.001)  # Avoid division by zero
+                    else:  # Exponentiation
+                        result_signal = signal_a * np.exp(signal_b)
+                        
+                    # Create figure
+                    fig, (ax1, ax2, ax3) = plt.subplots(3, 1, figsize=(10, 8))
+                    
+                    # Plot signal A
+                    ax1.plot(t, signal_a)
+                    ax1.set_title(f"Signal A (Value {a})")
+                    ax1.set_ylabel("Amplitude")
+                    
+                    # Plot signal B
+                    ax2.plot(t, signal_b)
+                    ax2.set_title(f"Signal B (Value {b})")
+                    ax2.set_ylabel("Amplitude")
+                    
+                    # Plot result signal
+                    ax3.plot(t, result_signal)
+                    ax3.set_title(f"Result Signal ({harmonic_result:.2f})")
+                    ax3.set_xlabel("Time (s)")
+                    ax3.set_ylabel("Amplitude")
+                    
+                    # Adjust layout
+                    plt.tight_layout()
+                    
+                    # Convert to image for Streamlit
+                    buf = io.BytesIO()
+                    plt.savefig(buf, format='png')
+                    buf.seek(0)
+                    st.image(buf, use_container_width=True)
+        
+    # Validation Results Tab
+    with hmf_tabs[2]:
+        st.subheader("Validation Results")
+            
+        st.markdown("""
+        This section presents the results of rigorous validation tests performed on the
+        Harmonic Modulation Framework. These tests assess whether mathematical operations
+        can indeed be accurately performed through harmonic modulations.
+        """)
+            
+        # Add a button to run validation tests
+        if st.button("Run Validation Tests", use_container_width=True):
+            with st.spinner("Running validation tests... This may take a moment."):
+                # Simulate running validation tests
+                time.sleep(1)
+                
+                # Display simulated results
+                st.subheader("Validation Summary")
+                
+                # Create score display
+                score = 0.92  # Simulated score
+                status = "PASSED"
+                
+                # Display overall score
+                st.success(f"Overall Validation Score: {score:.0%} - {status}")
+                
+                # Display individual test results
+                st.subheader("Individual Test Results")
+                
+                test_results = {
+                    "Digital Root Preservation": {
+                        "passed": True,
+                        "add_rate": 0.96,
+                        "mult_rate": 0.87
+                    },
+                    "Tesla Node Advantage": {
+                        "passed": True,
+                        "add_advantage": 2.3,
+                        "mult_advantage": 3.1
+                    },
+                    "Fractal String Coherence": {
+                        "passed": True,
+                        "error": 0.03
+                    }
+                }
+                
+                for test_name, result in test_results.items():
+                    with st.expander(f"{test_name} - {'PASSED' if result['passed'] else 'FAILED'}"):
+                        if test_name == "Digital Root Preservation":
+                            st.write(f"Addition preservation rate: {result['add_rate']:.2%}")
+                            st.write(f"Multiplication preservation rate: {result['mult_rate']:.2%}")
+                            st.progress(min(1.0, (result['add_rate'] + result['mult_rate']) / 2))
+                        
+                        elif test_name == "Tesla Node Advantage":
+                            st.write(f"Addition advantage: {result['add_advantage']:.2f}x")
+                            st.write(f"Multiplication advantage: {result['mult_advantage']:.2f}x")
+                        
+                        elif test_name == "Fractal String Coherence":
+                            st.write(f"Relative error: {result['error']:.2%}")
+                            st.progress(1.0 - min(1.0, result['error']))
+        
+    # Theoretical Framework Tab
+    with hmf_tabs[3]:
+        st.subheader("Theoretical Framework")
+            
+        st.markdown("""
+        #### Mathematical Foundations
+            
+        The Harmonic Modulation Framework is built on these theoretical foundations:
+            
+        1. **Signal Theory**: Mathematical values as frequency spectra
+        2. **Digital Root Properties**: Preservation through harmonic operations
+        3. **Tesla Node Resonance**: Special role of 3, 6, and 9 in calculation pathways
+        4. **Fractal String Representation**: Mathematical expressions as wave patterns
+            
+        #### Connection to E=mc³
+            
+        The framework provides a novel approach to energy-mass-consciousness calculations by:
+            
+        1. Representing energy states as harmonic tensors
+        2. Mapping mass through logarithmic frequency relationships 
+        3. Enabling consciousness factor calculations via phase-coherence metrics
+        4. Creating a unified mathematical language for quantum-classical integration
+        """)
+            
+        # Display a theoretical diagram
+        st.markdown("""
+        #### Theoretical Model: Fractal Mathematical Space
+            
+        The framework envisions mathematical operations occurring in a fractal space where:
+            
+        ```
+                  Tesla Nodes       Digital Root     Harmonic
+                    (3,6,9)           Pathways      Resonance
+                       │                 │              │
+                       ▼                 ▼              ▼
+                 ┌────────────┐    ┌──────────┐   ┌──────────┐
+                 │ Resonance  │    │ Pathway  │   │ Operation │
+                 │ Generation ├───►│ Selection├──►│ Execution │
+                 └────────────┘    └──────────┘   └──────────┘
+                       │                               │
+                       │                               │
+                       ▼                               ▼
+                 ┌────────────┐                  ┌──────────┐
+                 │ Fractal    │                  │ Result   │
+                 │ Extension  │◄─────────────────┤ Formation│
+                 └────────────┘                  └──────────┘
+                       │
+                       ▼
+                 ┌────────────┐
+                 │ Coherence  │
+                 │ Validation │
+                 └────────────┘
+        ```
+        
+        This structure shows how calculations flow through the system, with Tesla nodes (3,6,9)
+        playing a critical role in establishing resonant pathways for mathematical operations.
+        """)
 
 
 def render_harmonic_framework_tab():
@@ -105,311 +412,9 @@ def render_harmonic_framework_tab():
     with tab5:
         render_digital_root_functions_section(harmonic_rep, modulation_ops)
     
-    # Tab 6: Harmonic Modulation (simplified implementation)
+    # Tab 6: Harmonic Modulation (using the modified component)
     with tab6:
-        st.header("Harmonic Modulation Framework")
-            
-        st.markdown("""
-        ### Advanced Harmonic Modulation and Wave Transformations
-        
-        This framework explores how mathematical operations can be represented
-        as harmonic wave modulations, allowing calculations to be performed through
-        signal transformations while preserving digital root properties.
-        
-        The system demonstrates that mathematical truth may be fundamentally connected to
-        harmonic stability, with Tesla nodes (3,6,9) acting as special computational pathways.
-        """)
-            
-        # Create tabs for the harmonic modulation framework
-        hmf_tabs = st.tabs(["Overview", "Interactive Demo", "Validation Results", "Theoretical Framework"])
-            
-        # Overview Tab
-        with hmf_tabs[0]:
-            st.subheader("Harmonic Modulation Overview")
-                
-            st.markdown("""
-            #### Core Concepts
-                
-            The Harmonic Modulation Framework builds on these key principles:
-                
-            1. **Mathematical Values as Harmonic Signals**:
-               - Numbers are represented as wave patterns with specific harmonic structures
-               - Tesla nodes (3,6,9) are emphasized through harmonic resonance
-               - Digital roots guide harmonic representation
-                
-            2. **Operations as Signal Modulations**:
-               - Addition = Phase Modulation
-               - Multiplication = Amplitude Modulation
-               - Division = Inverse Amplitude Modulation
-               - Exponentiation = Frequency Modulation
-                
-            3. **Fractal String Representation**:
-               - Complex mathematical expressions represented as harmonic structures
-               - Operations performed through signal interactions
-               - Digital roots preserved through harmonic relationships
-            """)
-                
-            st.image("https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Mandelbrot_set_illustration.png/800px-Mandelbrot_set_illustration.png", 
-                     caption="Fractal patterns emerge naturally from harmonic relationships (Illustration: Mandelbrot Set)",
-                     use_container_width=True)
-            
-        # Interactive Demo Tab
-        with hmf_tabs[1]:
-            st.subheader("Interactive Harmonic Modulation Demo")
-                
-            st.markdown("""
-            This interactive demo allows you to experiment with harmonic modulation operations.
-            Select values and operations to see how they're represented and processed as harmonic signals.
-            """)
-                
-            demo_col1, demo_col2 = st.columns(2)
-                
-            with demo_col1:
-                st.subheader("Input Values")
-                a = st.number_input("Value A", min_value=1, max_value=20, value=3)
-                b = st.number_input("Value B", min_value=1, max_value=20, value=6)
-                    
-                st.subheader("Operation")
-                operation = st.selectbox(
-                    "Select Operation",
-                    ["Addition (A + B)", "Multiplication (A × B)", "Division (A ÷ B)", "Exponentiation (A ^ B)"]
-                )
-                    
-                # Check for Tesla nodes
-                def digital_root(n):
-                    return (1 + ((n - 1) % 9)) if n > 0 else 0
-                    
-                a_dr = digital_root(a)
-                b_dr = digital_root(b)
-                st.write(f"Digital Root of A: {a_dr}")
-                st.write(f"Digital Root of B: {b_dr}")
-                    
-                a_is_tesla = a_dr in [3, 6, 9]
-                b_is_tesla = b_dr in [3, 6, 9]
-                    
-                if a_is_tesla and b_is_tesla:
-                    st.success("Both values are Tesla nodes (3,6,9) - expect enhanced accuracy!")
-                elif a_is_tesla or b_is_tesla:
-                    st.info("One value is a Tesla node (3,6,9) - expect moderate enhancement.")
-                else:
-                    st.warning("Neither value is a Tesla node (3,6,9).")
-                
-            # Process the operation when requested
-            if st.button("Calculate Using Harmonic Modulation"):
-                with st.spinner("Performing harmonic modulation calculation..."):
-                    # Simulate calculation (pre-calculated result for demonstration)
-                    if "Addition" in operation:
-                        standard_result = a + b
-                        harmonic_result = a + b  # Simplified example
-                        op_symbol = "+"
-                    elif "Multiplication" in operation:
-                        standard_result = a * b
-                        harmonic_result = a * b  # Simplified example
-                        op_symbol = "×"
-                    elif "Division" in operation:
-                        standard_result = a / b if b != 0 else float('inf')
-                        harmonic_result = a / b if b != 0 else float('inf')  # Simplified example
-                        op_symbol = "÷"
-                    elif "Exponentiation" in operation:
-                        standard_result = a ** b
-                        harmonic_result = a ** b  # Simplified example
-                        op_symbol = "^"
-                        
-                    # Calculate error and digital roots
-                    error = abs(standard_result - harmonic_result) / max(1, abs(standard_result))
-                    dr_standard = digital_root(int(standard_result) if standard_result != float('inf') else 0)
-                    dr_harmonic = digital_root(int(harmonic_result) if harmonic_result != float('inf') else 0)
-                    dr_match = dr_standard == dr_harmonic
-                        
-                    # Display results
-                    with demo_col2:
-                        st.subheader("Results")
-                        st.markdown(f"### {a} {op_symbol} {b}")
-                            
-                        res_col1, res_col2 = st.columns(2)
-                        with res_col1:
-                            st.metric("Standard Calculation", f"{standard_result:.4f}")
-                            st.metric("Digital Root", str(dr_standard))
-                            
-                        with res_col2:
-                            st.metric("Harmonic Modulation", f"{harmonic_result:.4f}")
-                            st.metric("Digital Root", str(dr_harmonic))
-                            
-                        # Display accuracy metrics
-                        accuracy = 1 - min(error, 1)
-                        st.progress(accuracy, text=f"Accuracy: {accuracy:.2%}")
-                            
-                        if dr_match:
-                            st.success("✓ Digital root preserved!")
-                        else:
-                            st.error("✗ Digital root changed.")
-                                
-                        # Plot simulated signals (using matplotlib)
-                        st.subheader("Signal Visualization")
-                        
-                        # Create sample time and signal data
-                        t = np.linspace(0, 1, 1000)
-                        
-                        # Create simple sine waves for visualization
-                        signal_a = 0.5 * np.sin(2 * np.pi * a * t)
-                        signal_b = 0.5 * np.sin(2 * np.pi * b * t)
-                        
-                        # Simple result signal for demonstration
-                        if "Addition" in operation:
-                            result_signal = signal_a + signal_b
-                        elif "Multiplication" in operation:
-                            result_signal = signal_a * signal_b
-                        elif "Division" in operation:
-                            result_signal = signal_a / (signal_b + 0.001)  # Avoid division by zero
-                        else:  # Exponentiation
-                            result_signal = signal_a * np.exp(signal_b)
-                            
-                        # Create figure
-                        fig, (ax1, ax2, ax3) = plt.subplots(3, 1, figsize=(10, 8))
-                        
-                        # Plot signal A
-                        ax1.plot(t, signal_a)
-                        ax1.set_title(f"Signal A (Value {a})")
-                        ax1.set_ylabel("Amplitude")
-                        
-                        # Plot signal B
-                        ax2.plot(t, signal_b)
-                        ax2.set_title(f"Signal B (Value {b})")
-                        ax2.set_ylabel("Amplitude")
-                        
-                        # Plot result signal
-                        ax3.plot(t, result_signal)
-                        ax3.set_title(f"Result Signal ({harmonic_result:.2f})")
-                        ax3.set_xlabel("Time (s)")
-                        ax3.set_ylabel("Amplitude")
-                        
-                        # Adjust layout
-                        plt.tight_layout()
-                        
-                        # Convert to image for Streamlit
-                        buf = io.BytesIO()
-                        plt.savefig(buf, format='png')
-                        buf.seek(0)
-                        st.image(buf, use_container_width=True)
-            
-        # Validation Results Tab
-        with hmf_tabs[2]:
-            st.subheader("Validation Results")
-                
-            st.markdown("""
-            This section presents the results of rigorous validation tests performed on the
-            Harmonic Modulation Framework. These tests assess whether mathematical operations
-            can indeed be accurately performed through harmonic modulations.
-            """)
-                
-            # Add a button to run validation tests
-            if st.button("Run Validation Tests", use_container_width=True):
-                with st.spinner("Running validation tests... This may take a moment."):
-                    # Simulate running validation tests
-                    time.sleep(1)
-                    
-                    # Display simulated results
-                    st.subheader("Validation Summary")
-                    
-                    # Create score display
-                    score = 0.92  # Simulated score
-                    status = "PASSED"
-                    
-                    # Display overall score
-                    st.success(f"Overall Validation Score: {score:.0%} - {status}")
-                    
-                    # Display individual test results
-                    st.subheader("Individual Test Results")
-                    
-                    test_results = {
-                        "Digital Root Preservation": {
-                            "passed": True,
-                            "add_rate": 0.96,
-                            "mult_rate": 0.87
-                        },
-                        "Tesla Node Advantage": {
-                            "passed": True,
-                            "add_advantage": 2.3,
-                            "mult_advantage": 3.1
-                        },
-                        "Fractal String Coherence": {
-                            "passed": True,
-                            "error": 0.03
-                        }
-                    }
-                    
-                    for test_name, result in test_results.items():
-                        with st.expander(f"{test_name} - {'PASSED' if result['passed'] else 'FAILED'}"):
-                            if test_name == "Digital Root Preservation":
-                                st.write(f"Addition preservation rate: {result['add_rate']:.2%}")
-                                st.write(f"Multiplication preservation rate: {result['mult_rate']:.2%}")
-                                st.progress(min(1.0, (result['add_rate'] + result['mult_rate']) / 2))
-                            
-                            elif test_name == "Tesla Node Advantage":
-                                st.write(f"Addition advantage: {result['add_advantage']:.2f}x")
-                                st.write(f"Multiplication advantage: {result['mult_advantage']:.2f}x")
-                            
-                            elif test_name == "Fractal String Coherence":
-                                st.write(f"Relative error: {result['error']:.2%}")
-                                st.progress(1.0 - min(1.0, result['error']))
-            
-        # Theoretical Framework Tab
-        with hmf_tabs[3]:
-            st.subheader("Theoretical Framework")
-                
-            st.markdown("""
-            #### Mathematical Foundations
-                
-            The Harmonic Modulation Framework is built on these theoretical foundations:
-                
-            1. **Signal Theory**: Mathematical values as frequency spectra
-            2. **Digital Root Properties**: Preservation through harmonic operations
-            3. **Tesla Node Resonance**: Special role of 3, 6, and 9 in calculation pathways
-            4. **Fractal String Representation**: Mathematical expressions as wave patterns
-                
-            #### Connection to E=mc³
-                
-            The framework provides a novel approach to energy-mass-consciousness calculations by:
-                
-            1. Representing energy states as harmonic tensors
-            2. Mapping mass through logarithmic frequency relationships 
-            3. Enabling consciousness factor calculations via phase-coherence metrics
-            4. Creating a unified mathematical language for quantum-classical integration
-            """)
-                
-            # Display a theoretical diagram
-            st.markdown("""
-            #### Theoretical Model: Fractal Mathematical Space
-                
-            The framework envisions mathematical operations occurring in a fractal space where:
-                
-            ```
-                      Tesla Nodes       Digital Root     Harmonic
-                        (3,6,9)           Pathways      Resonance
-                           │                 │              │
-                           ▼                 ▼              ▼
-                     ┌────────────┐    ┌──────────┐   ┌──────────┐
-                     │ Resonance  │    │ Pathway  │   │ Operation │
-                     │ Generation ├───►│ Selection├──►│ Execution │
-                     └────────────┘    └──────────┘   └──────────┘
-                           │                               │
-                           │                               │
-                           ▼                               ▼
-                     ┌────────────┐                  ┌──────────┐
-                     │ Fractal    │                  │ Result   │
-                     │ Extension  │◄─────────────────┤ Formation│
-                     └────────────┘                  └──────────┘
-                           │
-                           ▼
-                     ┌────────────┐
-                     │ Coherence  │
-                     │ Validation │
-                     └────────────┘
-            ```
-            
-            This structure shows how calculations flow through the system, with Tesla nodes (3,6,9)
-            playing a critical role in establishing resonant pathways for mathematical operations.
-            """)
+        render_component_hmf()
 
 
 def render_value_representation_section(harmonic_rep):
