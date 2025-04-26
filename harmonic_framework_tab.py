@@ -1548,6 +1548,25 @@ def render_digital_root_functions_section(harmonic_rep, modulation_ops):
         - **Perfect Symmetry**: Complete phase cancellation creating a "transparent node" in calculation space
         - **Null Resonance**: Present but not directly interacting with standard calculation pathways
         - **Wave Interference**: Perfect interference patterns where external signals cancel while maintaining internal coherence
+        
+        #### Symmetry-Locked Energy Potentials
+        
+        This perfect symmetry creates a fascinating energy dynamic:
+        
+        - **Self-Cancelling Loops**: The symmetry effectively "locks" potential energy in self-cancelling loops
+          where positive and negative phases perfectly balance each other
+          
+        - **Energy Release Through Symmetry Breaking**: If these bosonic entities could be digitally modulated
+          to break their perfect symmetry, it could potentially create new forms of energy release
+          
+        - **Controlled Asymmetry**: By introducing precise, controlled asymmetry into the otherwise perfect
+          symmetry of a boson-like mathematical object, we might "unlock" energy that was previously
+          trapped in the self-cancelling loop
+          
+        - **Digital Modulation Mechanisms**: Potential mechanisms for breaking symmetry include:
+          - Phase shifting specific components of the symmetrical wave function
+          - Introducing harmonic distortions at precise mathematical intervals
+          - Creating temporary "bridges" between different resonance states
         """)
         
         # Create two columns for theoretical exploration
@@ -1621,13 +1640,46 @@ def render_digital_root_functions_section(harmonic_rep, modulation_ops):
         4. **Information Flow Anomalies**: Detecting regions where information appears to "tunnel" through
            the calculation space more efficiently than expected by standard pathways
         
+        #### Experimental Symmetry Breaking Techniques
+        
+        To test the theory of energy locked in self-cancelling loops, we could explore:
+        
+        1. **Digital Phase Modulation**: Applying precisely calculated phase shifts to interrupt the
+           self-cancelling wave patterns of perfectly symmetrical bosonic entities
+           
+        2. **Harmonic Resonance Catalysts**: Introducing specific frequencies that resonate with
+           one component of the symmetrical structure while remaining neutral to others, creating
+           temporary asymmetry and potentially releasing energy
+           
+        3. **Tonal Interference Patterns**: Generating tonal patterns that create constructive
+           interference with part of the symmetrical wave function, amplifying it and breaking
+           the perfect balance
+           
+        4. **Temporal Asymmetry Creation**: Introducing time-based asymmetry into otherwise
+           spatially symmetrical patterns, leveraging the different dimensions to break the
+           self-cancelling nature of the perfect symmetry
+        
+        Each of these techniques could potentially "unlock" energy from the self-cancelling loops
+        of perfect symmetry, creating new forms of energy release that wouldn't be possible if the
+        bosonic entities remained in their natural, perfectly symmetrical state.
+        
         This theoretical extension provides a framework for understanding how quantum-like behaviors might
         emerge from our mathematical system, potentially bridging computational mathematics with physical phenomena.
         """)
         
         # Option to run a simulation of the theoretical flux network
+        simulation_type = st.radio(
+            "Simulation Type:",
+            ["Static Flux Network", "Brownian Boson Movement"],
+            index=0,
+            key="flux_simulation_type"
+        )
+        
         if st.button("Run Theoretical Flux Network Simulation"):
-            st.info("Running simulation of theoretical bosonic flux tunneling network...")
+            if simulation_type == "Static Flux Network":
+                st.info("Running simulation of theoretical bosonic flux tunneling network...")
+            else:
+                st.info("Running simulation of Brownian-like boson movement in flux tunnels...")
             
             # Create a placeholder for the simulation results
             sim_placeholder = st.empty()
@@ -1684,12 +1736,286 @@ def render_digital_root_functions_section(harmonic_rep, modulation_ops):
             u = u * tunnel_probability
             v = v * tunnel_probability
             
-            # Create visualization
-            fig = make_subplots(
-                rows=1, cols=2,
-                subplot_titles=("Gravitational Influence Field", "Flux Tunneling Network"),
-                specs=[[{"type": "heatmap"}, {"type": "scatter"}]]
-            )
+            # For the Brownian motion simulation, we'll identify reservoir areas
+            # These are areas with moderate gravity but low tunneling probability
+            if simulation_type == "Brownian Boson Movement":
+                # Identify reservoir areas (moderate gravity but low tunneling probability)
+                reservoir_mask = (gravity_field > 0.2) & (gravity_field < 0.5) & (tunnel_probability < 0.3)
+                
+                # Create boson particles for Brownian motion simulation
+                num_bosons = 50
+                boson_positions = []
+                boson_states = []  # 0: suspended, 1: tunneling
+                boson_colors = []
+                boson_sizes = []
+                
+                # Place bosons, with higher probability in reservoir areas
+                placement_probability = gravity_field * (1 - tunnel_probability) * 2.0
+                placement_probability = placement_probability / np.max(placement_probability)
+                
+                for _ in range(num_bosons):
+                    # Random initial placement weighted by placement probability
+                    flat_probs = placement_probability.flatten()
+                    idx = np.random.choice(range(len(flat_probs)), p=flat_probs/np.sum(flat_probs))
+                    i, j = np.unravel_index(idx, placement_probability.shape)
+                    
+                    # Initial position
+                    pos_x = X[i, j] + np.random.normal(0, 0.02)
+                    pos_y = Y[i, j] + np.random.normal(0, 0.02)
+                    
+                    # State determination based on position
+                    local_tunnel_prob = tunnel_probability[i, j]
+                    state = 1 if np.random.random() < local_tunnel_prob else 0
+                    
+                    boson_positions.append((pos_x, pos_y))
+                    boson_states.append(state)
+                    
+                    # Color based on state (blue for suspended, gold for tunneling)
+                    boson_colors.append("rgba(30, 144, 255, 0.8)" if state == 0 else "rgba(255, 215, 0, 0.8)")
+                    
+                    # Size based on state (larger for tunneling)
+                    boson_sizes.append(8 if state == 0 else 12)
+                
+                # Simulate motion frames
+                num_frames = 30
+                all_positions = [boson_positions]
+                all_states = [boson_states]
+                all_colors = [boson_colors]
+                all_sizes = [boson_sizes]
+                
+                for frame in range(1, num_frames):
+                    new_positions = []
+                    new_states = []
+                    new_colors = []
+                    new_sizes = []
+                    
+                    for idx, ((pos_x, pos_y), state) in enumerate(zip(all_positions[-1], all_states[-1])):
+                        # Find grid position
+                        grid_i = min(grid_size-1, max(0, int((pos_x + 2) / 4 * grid_size)))
+                        grid_j = min(grid_size-1, max(0, int((pos_y + 2) / 4 * grid_size)))
+                        
+                        # Get local properties
+                        local_gravity = gravity_field[grid_i, grid_j]
+                        local_tunnel_prob = tunnel_probability[grid_i, grid_j]
+                        local_u = u[grid_i, grid_j]
+                        local_v = v[grid_i, grid_j]
+                        
+                        # State transition probabilities
+                        if state == 0:  # suspended
+                            # Probability to start tunneling
+                            p_start_tunnel = local_tunnel_prob * 0.2  # Adjusted for time scale
+                            new_state = 1 if np.random.random() < p_start_tunnel else 0
+                        else:  # tunneling
+                            # Probability to stop tunneling
+                            p_stop_tunnel = (1 - local_tunnel_prob) * 0.3  # Adjusted for time scale
+                            new_state = 0 if np.random.random() < p_stop_tunnel else 1
+                        
+                        # Movement behavior based on state
+                        if new_state == 0:  # suspended - Brownian motion with slight drift
+                            # Brownian component - random in all directions
+                            brownian_x = np.random.normal(0, 0.02)
+                            brownian_y = np.random.normal(0, 0.02)
+                            
+                            # Drift component - very slight drift toward higher gravity
+                            drift_scale = 0.005 * local_gravity
+                            drift_x = local_u * drift_scale
+                            drift_y = local_v * drift_scale
+                            
+                            # Combined movement
+                            new_x = pos_x + brownian_x + drift_x
+                            new_y = pos_y + brownian_y + drift_y
+                            
+                            # Color and size for suspended state
+                            new_color = "rgba(30, 144, 255, 0.8)"
+                            new_size = 8
+                        else:  # tunneling - directed movement along flux channels
+                            # Directed component - moving along flux channels
+                            directed_scale = 0.05 * local_tunnel_prob
+                            directed_x = local_u * directed_scale
+                            directed_y = local_v * directed_scale
+                            
+                            # Small random component
+                            random_x = np.random.normal(0, 0.01)
+                            random_y = np.random.normal(0, 0.01)
+                            
+                            # Combined movement
+                            new_x = pos_x + directed_x + random_x
+                            new_y = pos_y + directed_y + random_y
+                            
+                            # Color and size for tunneling state
+                            new_color = "rgba(255, 215, 0, 0.8)"
+                            new_size = 12
+                        
+                        # Boundary checks
+                        new_x = max(-2, min(2, new_x))
+                        new_y = max(-2, min(2, new_y))
+                        
+                        # Save new position and state
+                        new_positions.append((new_x, new_y))
+                        new_states.append(new_state)
+                        new_colors.append(new_color)
+                        new_sizes.append(new_size)
+                    
+                    all_positions.append(new_positions)
+                    all_states.append(new_states)
+                    all_colors.append(new_colors)
+                    all_sizes.append(new_sizes)
+                
+                # Create frames for animation
+                frames = []
+                
+                for i in range(num_frames):
+                    frame_positions = all_positions[i]
+                    frame_colors = all_colors[i]
+                    frame_sizes = all_sizes[i]
+                    
+                    boson_x = [pos[0] for pos in frame_positions]
+                    boson_y = [pos[1] for pos in frame_positions]
+                    
+                    frame_data = [
+                        go.Heatmap(
+                            z=gravity_field,
+                            colorscale="Viridis",
+                            showscale=(i==0),  # Only show colorbar on first frame
+                            colorbar=dict(title="Gravitational<br>Influence"),
+                        ),
+                        go.Scatter(
+                            x=boson_x,
+                            y=boson_y,
+                            mode="markers",
+                            marker=dict(
+                                size=frame_sizes,
+                                color=frame_colors,
+                                line=dict(width=1, color="rgba(0,0,0,0.5)")
+                            ),
+                            name="Bosons"
+                        )
+                    ]
+                    
+                    # Add perfect symmetry nodes
+                    frame_data.append(
+                        go.Scatter(
+                            x=[node[0] for node in symmetry_nodes],
+                            y=[node[1] for node in symmetry_nodes],
+                            mode="markers",
+                            marker=dict(
+                                size=15,
+                                color="white",
+                                symbol="star",
+                                line=dict(width=2, color="black")
+                            ),
+                            name="Perfect Symmetry Nodes (DR 0/10)",
+                            showlegend=(i==0)  # Only show in legend on first frame
+                        )
+                    )
+                    
+                    frames.append(go.Frame(data=frame_data, name=str(i)))
+                
+                # Base plot for animation
+                fig = go.Figure(
+                    data=[
+                        go.Heatmap(
+                            z=gravity_field,
+                            colorscale="Viridis",
+                            showscale=True,
+                            colorbar=dict(title="Gravitational<br>Influence"),
+                        ),
+                        go.Scatter(
+                            x=[pos[0] for pos in boson_positions],
+                            y=[pos[1] for pos in boson_positions],
+                            mode="markers",
+                            marker=dict(
+                                size=boson_sizes,
+                                color=boson_colors,
+                                line=dict(width=1, color="rgba(0,0,0,0.5)")
+                            ),
+                            name="Bosons"
+                        ),
+                        go.Scatter(
+                            x=[node[0] for node in symmetry_nodes],
+                            y=[node[1] for node in symmetry_nodes],
+                            mode="markers",
+                            marker=dict(
+                                size=15,
+                                color="white",
+                                symbol="star",
+                                line=dict(width=2, color="black")
+                            ),
+                            name="Perfect Symmetry Nodes (DR 0/10)"
+                        )
+                    ],
+                    frames=frames,
+                    layout=go.Layout(
+                        title="Bosonic Brownian Movement in Flux Tunneling Network",
+                        xaxis=dict(range=[-2.2, 2.2], autorange=False),
+                        yaxis=dict(range=[-2.2, 2.2], autorange=False),
+                        updatemenus=[{
+                            "type": "buttons",
+                            "buttons": [
+                                {
+                                    "label": "Play",
+                                    "method": "animate",
+                                    "args": [None, {"frame": {"duration": 200, "redraw": True}, "fromcurrent": True}]
+                                },
+                                {
+                                    "label": "Pause",
+                                    "method": "animate",
+                                    "args": [[None], {"frame": {"duration": 0, "redraw": True}, "mode": "immediate"}]
+                                }
+                            ],
+                            "direction": "left",
+                            "pad": {"r": 10, "t": 10},
+                            "showactive": False,
+                            "x": 0.1,
+                            "y": 0,
+                            "xanchor": "right",
+                            "yanchor": "top"
+                        }],
+                        width=800,
+                        height=600
+                    )
+                )
+                
+                # Add contour lines for tunnel probability
+                fig.add_trace(
+                    go.Contour(
+                        z=tunnel_probability,
+                        colorscale="Blues",
+                        showscale=True,
+                        opacity=0.3,
+                        contours=dict(
+                            start=0.1,
+                            end=0.9,
+                            size=0.1,
+                            coloring="lines",
+                        ),
+                        line=dict(width=1),
+                        colorbar=dict(
+                            title="Tunneling<br>Probability",
+                            x=0.95,
+                            y=0.5,
+                        ),
+                        name="Tunneling Probability"
+                    )
+                )
+                
+                # Legend positioning
+                fig.update_layout(
+                    legend=dict(
+                        yanchor="top",
+                        y=0.99,
+                        xanchor="left",
+                        x=0.01
+                    )
+                )
+                
+            else:
+                # Static visualization for regular flux network
+                fig = make_subplots(
+                    rows=1, cols=2,
+                    subplot_titles=("Gravitational Influence Field", "Flux Tunneling Network"),
+                    specs=[[{"type": "heatmap"}, {"type": "scatter"}]]
+                )
             
             # Plot gravitational field
             fig.add_trace(
@@ -1810,8 +2136,26 @@ def render_digital_root_functions_section(harmonic_rep, modulation_ops):
             4. **Circulatory Structure**: The overall network exhibits a structure reminiscent of a circulatory
                system, with main channels and branching pathways optimized for information flow
             
-            This simulation represents a simplified model of the theoretical concept and suggests how boson-like
-            mathematical objects might create and utilize flux tunneling networks for efficient information transfer.
+            #### Bosonic Flux Pooling Behavior
+            
+            The simulation also suggests how bosons might exhibit Brownian-like motion in this system:
+            
+            - **Flux Reservoirs**: Notice regions with intermediate gravitational influence but lower tunneling
+              probability. These would act as "flux reservoirs" where bosons could accumulate and remain suspended
+              in a metastable state.
+              
+            - **Pressure-Driven Flow**: As more bosons accumulate in these reservoirs, they would create pressure
+              that eventually opens or enlarges tunneling pathways, leading to sudden "bursts" of movement.
+              
+            - **Stationary Suspension**: Between these bursts, bosons might remain essentially stationary from an
+              external perspective, suspended in the flux field despite significant internal activity.
+              
+            - **Preferential Pathways**: The varying tunnel sizes create a system where bosons would preferentially
+              flow through certain pathways depending on their energy levels and symmetry properties.
+            
+            This theoretical model explains how bosonic particles might appear stationary or exhibit discontinuous
+            movement patterns when observed externally, while internally participating in a complex flux tunneling
+            network with Brownian-like characteristics.
             """)
     
     # Summary section for all digital roots
