@@ -61,12 +61,12 @@ def main():
         """)
         
         # Show placeholder image
-        st.image("assets/crystal_ball_model.png", 
-                caption="Crystal Ball Model of a Black Hole Universe", 
-                use_column_width=True)
-        
-        # Show placeholder if the image doesn't exist
-        if not os.path.exists("assets/crystal_ball_model.png"):
+        if os.path.exists("assets/crystal_ball_model.png"):
+            st.image("assets/crystal_ball_model.png", 
+                    caption="Crystal Ball Model of a Black Hole Universe", 
+                    use_container_width=True)
+        else:
+            # Show placeholder if the image doesn't exist
             st.info("Pre-rendered visualization will appear here. The concept shows a spherical universe with a black void at the center, where light rays bend through the medium creating a refractive illusion.")
         
         st.markdown("""
@@ -78,12 +78,12 @@ def main():
         """)
         
         # Show placeholder image
-        st.image("assets/recursive_universe_cycle.png", 
-                caption="Recursive Universe Structure - Black Holes as Universe Generators", 
-                use_column_width=True)
-        
-        # Show placeholder if the image doesn't exist
-        if not os.path.exists("assets/recursive_universe_cycle.png"):
+        if os.path.exists("assets/recursive_universe_cycle.png"):
+            st.image("assets/recursive_universe_cycle.png", 
+                    caption="Recursive Universe Structure - Black Holes as Universe Generators", 
+                    use_container_width=True)
+        else:
+            # Show placeholder if the image doesn't exist
             st.info("Pre-rendered visualization will appear here. The concept shows a hierarchical structure where black holes in one universe give birth to new universes when they collapse, creating a recursive cosmic structure.")
         
         st.caption("Click the 'View Full Theory Explanation' button above for the complete theoretical framework.")
