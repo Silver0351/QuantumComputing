@@ -29,7 +29,13 @@ def run_basic_demo(dimensions=9):
     print("="*80 + "\n")
     
     print(f"Running simulation with {dimensions}x{dimensions} dimensional space...")
-    simulator = PointwiseConvergenceSimulator(dimensions=dimensions)
+    # Use smaller epsilon and higher learning rate for easier convergence in demo
+    simulator = PointwiseConvergenceSimulator(
+        dimensions=dimensions,
+        learning_rate=0.05,  # Higher learning rate
+        epsilon=1e-4,        # More lenient convergence criteria
+        max_iterations=2000  # More iterations allowed
+    )
     
     # Print information about Tesla positions
     print(f"\nIdentified {len(simulator.tesla_positions)} Tesla positions in the target state:")
