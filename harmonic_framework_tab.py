@@ -276,7 +276,8 @@ def render_math_operations_section(harmonic_rep, modulation_ops):
     # Operation selection
     operation = st.selectbox(
         "Select Operation:",
-        ["Addition", "Multiplication", "Division", "Exponentiation"]
+        ["Addition", "Multiplication", "Division", "Exponentiation"],
+        key="math_operations_operation"
     )
     
     # Calculate standard result
@@ -713,7 +714,7 @@ def render_merkle_tree_section(harmonic_rep):
         mass_values = default_masses
     
     # Build tree button
-    if st.button("Build Merkle Tree"):
+    if st.button("Build Merkle Tree", key="build_merkle_tree_button"):
         with st.spinner("Building tree..."):
             # Build tree
             emc3_framework.build_emc3_merkle_tree(mass_values, c_value)
@@ -732,7 +733,8 @@ def render_merkle_tree_section(harmonic_rep):
         start_value = st.selectbox(
             "Start Mass:",
             options=start_options,
-            index=0
+            index=0,
+            key="merkle_start_mass"
         )
     
     with col2:
@@ -747,11 +749,12 @@ def render_merkle_tree_section(harmonic_rep):
             "Target Energy:",
             options=target_options,
             index=0,
-            format_func=lambda x: f"{x:.0f}"
+            format_func=lambda x: f"{x:.0f}",
+            key="merkle_target_energy"
         )
     
     # Find pathway button
-    if st.button("Find Pathway"):
+    if st.button("Find Pathway", key="find_pathway_button"):
         with st.spinner("Finding resonant pathway..."):
             # Find pathway
             pathway, result = emc3_framework.find_energy_pathway(start_value, target_energy)
